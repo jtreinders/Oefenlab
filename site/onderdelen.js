@@ -168,6 +168,22 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Hefbomen en katrollen",
+    soort: "Oefenen",
+    tekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
+    plaatje: "img/hefbomen-katrollen.jpg",
+    bestand: "natuurkunde/hefbomen-katrollen.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Druk",
+    soort: "Oefenen",
+    tekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
+    plaatje: "img/druk.jpg",
+    bestand: "natuurkunde/druk.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "licht",
     titel: "Reflections",
     soort: "Spel",

@@ -1,0 +1,18 @@
+mission droog PASS Waarneming bij Grassen & kruidenRonde 3: 72% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+mission kap PASS Waarneming bij KoolmeesRonde 3: 49% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+mission rups PASS Waarneming bij StruikgewasRonde 2: 61% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+mission vis PASS Waarneming bij HaringRonde 1: 81% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+mission algen PASS Waarneming bij FytoplanktonRonde 1: 189% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een toename.Laagste zuurstofwaarde deze ronde: 13%. Kijk ook naar eerdere rondes: een korte daling kan aan het einde van een ronde al deels hersteld zijn.
+mission licht PASS Waarneming bij FytoplanktonRonde 3: 29% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+mission mestgras PASS Waarneming bij Engels raaigrasRonde 3: 183% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een toename.
+mission specialist PASS Waarneming bij Oranjetipje (rups)Ronde 6: 0% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+mission oever PASS Waarneming bij Grof hoornbladRonde 6: 60% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+mission beheer PASS Waarneming bij PinksterbloemRonde 6: 88% van de beginbiomassa. Je voorspelde: afname. De uitkomst is een afname.
+hunger PASS
+isolated state PASS
+scene keyboard PASS
+two-arm reload PASS
+unmet goals rejected PASS
+reload PASS
+blocked storage PASS
+errors []

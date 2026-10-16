@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oefen met krachtpijlen, meten en rekenen. Bekijk de uitleg stap voor stap.">
 <title>Krachten tekenen</title>
-<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <style>
 /* Layout: tabbladen Oefenen / Vrij proberen / Uitleg; tekenveld links als werkblad, kaart rechts. */
 :root{
@@ -16,20 +17,6 @@
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0e1520; --surface:#17202e; --canvas:#131b28; --tray:#1b2636;
-  --ink:#e8eef8; --muted:#a3b1c6; --line:#2d3b51;
-  --kracht:#5eb2ff; --good:#62d394; --good-bg:#143326; --bad:#ff8f85; --bad-bg:#3a1c1a;
-  --g-fill:#9db4c6; --g-ink:#e3edf5; --g-scale:#8cc4f5; --g-band:#75640c; --g-red:#ff5c8a; --g-disc:#10202e;
-  --staal:#7d8ba0; --hout:#a07c4c; --rood:#cf5b50; --grond:#394a61; --water:rgba(70,150,235,.26); --karton:#ad9068; --licht:#e9c84f; --pen:#9cc3ff; --mark:#ffb347;
-  color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0e1520; --surface:#17202e; --canvas:#131b28; --tray:#1b2636;
-  --ink:#e8eef8; --muted:#a3b1c6; --line:#2d3b51;
-  --kracht:#5eb2ff; --good:#62d394; --good-bg:#143326; --bad:#ff8f85; --bad-bg:#3a1c1a;
-  --g-fill:#9db4c6; --g-ink:#e3edf5; --g-scale:#8cc4f5; --g-band:#75640c; --g-red:#ff5c8a; --g-disc:#10202e;
-  --staal:#7d8ba0; --hout:#a07c4c; --rood:#cf5b50; --grond:#394a61; --water:rgba(70,150,235,.26); --karton:#ad9068; --licht:#e9c84f; --pen:#9cc3ff; --mark:#ffb347;
-  color-scheme:dark }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -149,9 +136,12 @@ details .theorie{padding-top:4px}
 .vervolg a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}
 .vervolg a.verder{background:var(--ink);color:var(--surface);margin-left:auto}
 .vervolg a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Aansluiting op de gedeelde Oefenlab-stijl; diagramkleuren blijven onderscheidbaar. */
+:root{--bg:var(--ol-bg);--surface:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--good:var(--ol-good);--bad:var(--ol-bad);--good-bg:var(--ol-good-bg);--bad-bg:var(--ol-bad-bg);--body:var(--ol-font)}
+.niveau[aria-pressed="true"]{border-color:var(--vak)}
 </style>
 </head>
-<body>
+<body data-vak="natuurkunde">
 
 <div class="wrap">
   <header>
@@ -227,11 +217,11 @@ details .theorie{padding-top:4px}
         </ul>
         <h3>Waar begint de pijl?</h3>
         <ul>
-          <li>Zwaartekracht: in het midden van het voorwerp. Dat heet het zwaartepunt Z.</li>
+          <li>Zwaartekracht: in het zwaartepunt Z. Bij een rechte balk met gelijkmatige massaverdeling ligt Z in het midden. Bij andere voorwerpen hoeft dat niet zo te zijn.</li>
           <li>Trekkracht of spankracht: waar het touw of snoer vastzit.</li>
-          <li>Normaalkracht: midden op het vlak waar het voorwerp op staat.</li>
+          <li>Normaalkracht: in deze symmetrische situaties midden op het contactvlak. In andere situaties kan de plaats van de resulterende normaalkracht anders zijn.</li>
         </ul>
-        <h3>Rekenen</h3>
+        <h3>Van kracht naar moment</h3><p>Een kracht kan ook een draaiend effect hebben. Daarvoor is de afstand van het draaipunt tot de werklijn van belang. Oefen het verlengen van de werklijn en het tekenen van de loodrechte arm in <a href="../hefbomen-katrollen.html">Hefbomen en katrollen</a>.</p><h3>Rekenen</h3>
         <ul>
           <li>Zwaartekracht: F = m × g. Met g = 10 N/kg en de massa in kg.</li>
           <li>Lengte van de pijl = kracht ÷ krachtenschaal.</li>
@@ -272,8 +262,9 @@ details .theorie{padding-top:4px}
     </aside>
   </main>
   <nav class="vervolg" id="vervolg" aria-label="Andere onderdelen">
-    <a href="index.html">← Alle onderdelen</a>
+    <a href="index.html">← Krachtenoverzicht</a>
     <a class="verder" href="krachten-samenstellen.html">Krachten samenstellen →</a>
+  <a href="../hefbomen-katrollen.html">Hefbomen en katrollen →</a>
   </nav>
 </div>
 
@@ -344,7 +335,7 @@ function sBoot(){
 }
 
 /* ---------- opgaven ---------- */
-var ZW='De zwaartekracht grijpt aan in het zwaartepunt. Dat is het midden van ';
+var ZW='De zwaartekracht grijpt aan in het zwaartepunt. In deze vereenvoudigde tekening ligt dat in het midden van ';
 var OPGAVEN=[
  function(){return{scene:sKrachtmeter(),punt:{x:600,y:295},label:'Z',hoek:270,schalen:[0.1,0.2,0.5],maxL:5,soort:'zwaarte',
    intro:function(w){return 'Een gewichtje van '+w+' hangt stil aan een krachtmeter.'},kracht:'zwaartekracht op het gewichtje',puntHint:ZW+'het gewichtje.',richting:'recht omlaag'}},
