@@ -85,7 +85,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Vergelijkingen oplossen",
     soort: "Leerpad",
-    tekst: "Zeven lessen met uitleg, vrij proberen en oefenen. Van 'wat is een oplossing' tot haakjes, met een les alles door elkaar.",
+    tekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies KGT, vmbo-T of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
     plaatje: "img/vergelijkingen.jpg",
     bestand: "wiskunde/vergelijkingen/index.html",
     varianten: [

@@ -1,0 +1,79 @@
+/* ---- Audit 12-10-2026: leesbaarheid, knoppen, feedback ---- */
+/* Kalam alleen voor titels; instructies en uitleg in Atkinson, recht */
+.hand,.caption .hand,.prompt .ask,.lvtxt .ex,.stage-msg{font-family:var(--font-body);font-style:normal;line-height:1.5}
+.hand{font-size:1.02rem}
+.prompt .ask{font-size:1.1rem;font-weight:700}
+h3{font-family:var(--font-body);font-size:1.15rem}
+.path li.ghead{font-family:var(--font-body);font-weight:700;font-size:1.05rem}
+body{line-height:1.5}
+.small{font-size:.94rem}
+/* knoppen minstens 44 px hoog (digibord, telefoon) */
+.btn,.opt,.chipbtn,.seg button,nav.tabs button,.choice{min-height:44px}
+.opt,.chipbtn,.seg button{display:inline-flex;align-items:center;justify-content:center;gap:.3em}
+.link{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.qhead{gap:2px 14px}
+/* feedback nooit alleen met kleur */
+.fb.good::before{content:"✓ ";font-weight:700;color:var(--good)}
+.fb.bad::before{content:"✗ ";font-weight:700;color:var(--bad)}
+/* regellengte */
+.uitleg p,.stappar,.card>p{max-width:68ch}
+/* stap voor stap */
+.umode{display:flex;justify-content:flex-start}
+.stapcard{display:grid;gap:10px}
+.stapkop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:700;font-size:.94rem;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot2{width:14px;height:14px;border-radius:50%;border:2px solid var(--green);background:var(--card);padding:0;cursor:pointer}
+.dot2.done{background:var(--wash)}
+.dot2.on{background:var(--green)}
+.stappar{margin:0;font-size:1.06rem}
+.calcboard{display:grid;gap:4px;background:var(--wash);border-radius:12px;padding:10px 14px;font-variant-numeric:tabular-nums}
+.cline{font-size:1.05rem}
+.cline.new{font-weight:700;animation:clin .6s ease-out}
+@keyframes clin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stapnav .btn{flex:1 1 auto}
+.bigformula{display:grid;gap:18px;justify-items:center;font-size:clamp(1.3rem,3vw,1.8rem);text-align:center}
+.bigformula.small2{font-size:1.3rem;gap:10px}
+.bigformula .frac span:first-child{border-bottom-width:2px}
+.pv{display:flex;flex-direction:column;width:100%;height:320px;gap:4px}
+#view .pv canvas.pcan{width:100%;height:120px;flex:none}
+.pv .svgwrap{height:195px;flex:none}
+.pv .svgwrap svg{width:100%;height:195px;max-height:195px}
+@media (max-width:880px){.pv{height:250px}#view .pv canvas.pcan{height:90px}.pv .svgwrap,.pv .svgwrap svg{height:155px;max-height:155px}}
+.pbwrap{width:min(100%,380px)}
+#view:has(.pbwrap){display:grid;align-content:center;gap:12px}
+/* ---- onderdelen, navigatie en afspeelknop (13-10-2026) ---- */
+.viewer-card{position:sticky}
+.vplay{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.8;transition:opacity .15s,transform .15s}
+.vplay:hover,.vplay:focus-visible{opacity:1;transform:scale(1.06)}
+.vplay svg{width:22px;height:22px}
+.vplay[hidden]{display:none}
+@media (max-width:880px){.viewer-card{position:relative}}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;height:100%;align-items:center}
+.duo2>*{min-width:0;height:100%}
+.duo2 .svgwrap svg{max-height:300px}
+.duo2 canvas.pcan{width:100%!important;height:100%!important;max-height:300px}
+@media (max-width:880px){.duo2 .svgwrap svg{max-height:230px}}
+.vboard{display:grid;gap:3px;background:var(--wash);border-radius:10px;padding:8px 12px;margin:0 0 8px;font-variant-numeric:tabular-nums;font-size:1rem;text-align:left}
+.vboard .cline{font-size:1rem}
+.caption .pctbar{margin-bottom:8px}
+.parthead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
+.parthead h2{margin:0}
+.partsel{display:grid;gap:2px;min-width:min(100%,280px)}
+.partsel select{min-height:44px;font:inherit;padding:4px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.golinks{flex-wrap:wrap}
+.lvlinks{display:flex;gap:2px 10px;flex-wrap:wrap}
+.lvlinks .link{min-height:32px;font-size:.92rem}
+nav.bottom{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:4px}
+.navbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.navbtn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper);margin-left:auto}
+.navbtn:hover{filter:brightness(1.05)}
+details.sam summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view .duo2 .svgwrap+.svgwrap{height:100%}
+#view:has(.duo2){grid-template-rows:none;place-items:center}
+.duo2 .svgwrap{height:100%}
+.duo2 .svgwrap svg{width:100%;height:100%}
+.layout>*{min-width:0}
+.card{min-width:0}
+.seg{flex-wrap:wrap}
+.navbtn{max-width:100%;white-space:normal}
+.partsel select{max-width:100%}

@@ -1,0 +1,17 @@
+@import url("lettertypen.css");
+:root{
+  --ol-ink:#16233b;--ol-soft:#55647e;--ol-surface:#ffffff;--ol-bg:#f3f6fb;--ol-line:#c9d4e5;--ol-good:#17703f;--ol-bad:#b3261e;--ol-hint:#8a5a00;
+  --ol-good-bg:#e4f3ea;--ol-bad-bg:#fbe7e5;--ol-hint-bg:#fbf1da;--vak:#1d4fd8;--vak-soft:#e3eafc;
+  --ol-font:"Atkinson Hyperlegible","Atkinson Hyperlegible Next",Verdana,"Segoe UI",system-ui,sans-serif;
+  --ol-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;color-scheme:light;
+}
+body[data-vak="wiskunde"]{--vak:#1d4fd8;--vak-soft:#e3eafc}
+body[data-vak="natuurkunde"]{--vak:#c2410c;--vak-soft:#fbe9df}
+body[data-vak="scheikunde"]{--vak:#6d28d9;--vak-soft:#eee6fb}
+body[data-vak="biologie"]{--vak:#15803d;--vak-soft:#e3f3e8}
+body[data-vak="aardrijkskunde"]{--vak:#7a5a12;--vak-soft:#f4ecd9}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ol-bg);color:var(--ol-ink);font:17px/1.5 var(--ol-font)}
+:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
