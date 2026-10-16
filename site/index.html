@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefenlab</title>
+<meta name="description" content="Oefenlab: oefenonderdelen, simulaties en spellen voor wiskunde, natuurkunde, scheikunde, biologie en aardrijkskunde. Werkt direct in de browser, zonder account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316233b'/%3E%3Cpath d='M6 22h20M6 16h20M6 10h20M10 6v20M16 6v20M22 6v20' stroke='%2333466b' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  /* De teksten, vakken, kleuren en onderdelen staan in onderdelen.js.
+     Hier staat alleen de vormgeving. De startpagina is altijd licht. */
+  :root {
+    --papier: #f3f6fb;
+    --ruit: #dde6f3;
+    --vlak: #ffffff;
+    --inkt: #16233b;
+    --zacht: #55647e;
+    --lijn: #c9d4e5;
+    --breedte: 1280px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--inkt);
+    font-family: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
+    /* ruitjespapier */
+    background-color: var(--papier);
+    background-image: linear-gradient(var(--ruit) 1px, transparent 1px), linear-gradient(90deg, var(--ruit) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
+  .binnen { max-width: var(--breedte); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* ---------- smalle kop: titel en vakken naast elkaar ---------- */
+  .kop { background: var(--vlak); border-bottom: 1px solid var(--lijn); }
+  .kop .binnen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-top: 12px; padding-bottom: 12px; }
+  .kop h1 { margin: 0; font-size: 1.625rem; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+  .vakken { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vakken a {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--kleur, var(--inkt));
+    background: var(--vlak);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .vakken a[aria-current="true"], .vakken a:hover { background: var(--kleur, var(--inkt)); color: #fff; }
+  .intro { margin: 16px 0 0; color: var(--zacht); max-width: 60em; }
+
+  /* ---------- een vak ---------- */
+  .vak { padding-top: 28px; }
+  /* tabblad op een lijn, zoals in een multomap */
+  .vak-kop { border-bottom: 3px solid var(--kleur); }
+  .vak-kop h2 {
+    display: inline-block;
+    margin: 0;
+    padding: 5px 18px 4px;
+    border-radius: 10px 10px 0 0;
+    background: var(--kleur);
+    color: #fff;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* Onderwerpen staan naast elkaar. Een onderwerp is zo breed als het aantal kaarten erin. */
+  .onderwerpen { --k: 5; display: grid; grid-template-columns: repeat(var(--k), minmax(0, 1fr)); gap: 18px 12px; padding-top: 14px; }
+  .onderwerp { --s: 1; grid-column: span var(--s); display: grid; grid-template-columns: repeat(var(--s), minmax(0, 1fr)); gap: 6px 12px; align-content: start; }
+  .onderwerp h3 { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; line-height: 1.25; color: var(--kleur); }
+  .n2 { --s: 2; } .n3 { --s: 3; } .n4 { --s: 4; } .n5 { --s: 5; }
+  @media (max-width: 1180px) { .onderwerpen { --k: 4; } .n5 { --s: 4; } }
+  @media (max-width: 940px)  { .onderwerpen { --k: 3; } .n4, .n5 { --s: 3; } }
+  @media (max-width: 700px)  { .onderwerpen { --k: 2; } .n3, .n4, .n5 { --s: 2; } }
+  @media (max-width: 480px)  { .onderwerpen { --k: 1; } .n2, .n3, .n4, .n5 { --s: 1; } }
+
+  .kaart {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px 10px;
+    align-content: start;
+    padding: 12px;
+    background: var(--vlak);
+    border: 1px solid var(--lijn);
+    border-radius: 10px;
+  }
+  .kaart:hover { border-color: var(--kleur); box-shadow: 0 0 0 1px var(--kleur); }
+  /* uitsnede uit de app, bovenaan de kaart */
+  .kaart .beeld { grid-column: 1 / -1; margin: -12px -12px 6px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 9px 9px 0 0; border-bottom: 3px solid var(--kleur); background: var(--papier); }
+  .kaart .beeld img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kaart.met-beeld { grid-template-columns: minmax(0, 1fr); }
+  .kaart .icoon { grid-row: span 2; width: 36px; height: 36px; border-radius: 8px; background: var(--kleur); display: flex; align-items: center; justify-content: center; }
+  .kaart .icoon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .kaart .icoon svg .vol { fill: #fff; stroke: none; }
+  .kaart h4 { margin: 0; font-size: 1.0625rem; line-height: 1.2; letter-spacing: -0.01em; }
+  .kaart h4 a { text-decoration: none; }
+  /* de hele kaart is aanklikbaar via de titel */
+  .kaart h4 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+  .kaart h4 a:focus-visible { outline: none; }
+  .kaart h4 a:focus-visible::after { outline: 3px solid var(--kleur); outline-offset: 2px; }
+  .kaart .soort { font-size: 0.8125rem; color: var(--zacht); }
+  .kaart .soort .slot { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--inkt); color: #fff; font-size: 0.75rem; font-weight: 700; }
+  .kaart p { grid-column: 1 / -1; margin: 4px 0 0; color: var(--zacht); font-size: 0.875rem; }
+  .kaart .varianten { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .kaart .varianten a {
+    position: relative; z-index: 1;   /* boven de klikbare kaart */
+    padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--kleur);
+    font-size: 0.8125rem; font-weight: 700; text-decoration: none; background: var(--vlak);
+  }
+  .kaart .varianten a:hover { background: var(--kleur); color: #fff; }
+
+  .melding { margin-top: 32px; padding: 16px 20px; background: var(--vlak); border: 1px solid var(--lijn); border-radius: 10px; max-width: 40em; }
+
+  footer { margin-top: 48px; border-top: 1px solid var(--lijn); background: var(--papier); padding: 16px 0 32px; color: var(--zacht); font-size: 0.875rem; }
+  footer p { margin: 0; max-width: 70em; }
+
+  @media (max-width: 700px) {
+    .binnen { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="kop">
+  <div class="binnen">
+    <h1 id="titel">Oefenlab</h1>
+    <nav class="vakken" id="vakken" aria-label="Kies een vak"></nav>
+  </div>
+</header>
+
+<main class="binnen" id="inhoud">
+  <p class="intro" id="ondertitel"></p>
+  <noscript><p class="melding">Deze site heeft JavaScript nodig. Zet JavaScript aan in je browser.</p></noscript>
+</main>
+
+<footer><div class="binnen"><p id="voettekst"></p></div></footer>
+
+<script src="onderdelen.js"></script>
+<script>
+(function () {
+  /* Pictogrammen: eenvoudige lijntekeningen van 24 x 24. De namen gebruik je in onderdelen.js bij "icoon". */
+  var ICONEN = {
+    balans:       '<path d="M12 5v14M8 19h8M4 8h16M4 8l-2.5 6h5zM20 8l-2.5 6h5z"/>',
+    hoek:         '<path d="M4 19h16M4 19L15 5M11 19a7 7 0 0 0-2.7-5.5"/>',
+    rekenmachine: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01" stroke-width="2.4"/>',
+    bliksem:      '<path d="M13 2L5 13h6l-1 9 9-12h-6z"/>',
+    pijl:         '<circle cx="5.5" cy="18.5" r="2" class="vol"/><path d="M7 17L19 5M12.5 5H19v6.5"/>',
+    lichtstraal:  '<path d="M3 19h18M4 5l8 14 8-14"/>',
+    straling:     '<circle cx="12" cy="12" r="2" class="vol"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>',
+    kolf:         '<path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/>',
+    reactie:      '<circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M10 12h4.5M12.5 9.8l2.2 2.2-2.2 2.2"/>',
+    procent:      '<circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M18 5L6 19"/>',
+    deeltjes:     '<circle cx="7.5" cy="8" r="3.2"/><circle cx="16.5" cy="7" r="2.4"/><circle cx="13" cy="16.5" r="3.6"/>',
+    druppel:      '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
+    plant:        '<path d="M12 21V10M12 14c-4 0-6-2-6-6 4 0 6 2 6 6zM12 10c0-4 2-6 6-6 0 4-2 6-6 6z"/>',
+    blad:         '<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15zM5 19l8-8"/>',
+    wereldbol:    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    grafiek:      '<path d="M4 4v16h16M7 15l4-5 3 3 5-7"/>',
+    boek:         '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13"/>',
+    ster:         '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/>'
+  };
+
+  var inhoud = document.getElementById('inhoud');
+  if (!window.ONDERDELEN || !window.VAKKEN) {
+    var fout = document.createElement('p');
+    fout.className = 'melding';
+    fout.textContent = 'De lijst met onderdelen kan niet worden gelezen. Kijk in onderdelen.js of er ergens een komma of aanhalingsteken mist.';
+    inhoud.appendChild(fout);
+    return;
+  }
+  var site = window.SITE || {};
+  function el(naam, klasse, tekst) {
+    var e = document.createElement(naam);
+    if (klasse) e.className = klasse;
+    if (tekst != null) e.textContent = tekst;
+    return e;
+  }
+  if (site.titel) { document.getElementById('titel').textContent = site.titel; document.title = site.titel; }
+  document.getElementById('ondertitel').textContent = site.ondertitel || '';
+  document.getElementById('voettekst').textContent = site.voettekst || '';
+
+  function kaart(o, icoon) {
+    var k = el('article', 'kaart');
+    var ic = el('span', 'icoon');
+    ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONEN[icoon] || ICONEN.ster) + '</svg>';
+    if (o.plaatje) {
+      // met plaatje: de uitsnede uit de app; lukt het laden niet, dan het pictogram
+      var beeld = el('div', 'beeld'), img = el('img');
+      img.src = o.plaatje; img.alt = ''; img.loading = 'lazy';
+      img.onerror = function () { beeld.remove(); k.classList.remove('met-beeld'); k.insertBefore(ic, k.firstChild); };
+      beeld.appendChild(img);
+      k.appendChild(beeld);
+      k.classList.add('met-beeld');
+    } else {
+      k.appendChild(ic);
+    }
+    var h = el('h4');
+    var a = el('a', '', o.titel);
+    a.href = o.bestand;
+    h.appendChild(a);
+    k.appendChild(h);
+    var s = el('span', 'soort', o.soort || '');
+    if (o.slot) s.appendChild(el('span', 'slot', 'met vraag'));
+    k.appendChild(s);
+    if (o.tekst) k.appendChild(el('p', '', o.tekst));
+    if (o.varianten && o.varianten.length) {
+      var v = el('div', 'varianten');
+      o.varianten.forEach(function (x) { var l = el('a', '', x.naam); l.href = x.bestand; v.appendChild(l); });
+      k.appendChild(v);
+    }
+    return k;
+  }
+
+  // alleen vakken met minstens één onderdeel
+  var vakken = window.VAKKEN.filter(function (v) {
+    return window.ONDERDELEN.some(function (o) { return o.vak === v.id; });
+  });
+
+  var nav = document.getElementById('vakken');
+  function knop(id, naam, kleur) {
+    var a = el('a', '', naam);
+    a.href = '#' + id;
+    a.dataset.vak = id;
+    if (kleur) a.style.setProperty('--kleur', kleur);
+    nav.appendChild(a);
+  }
+  knop('', 'Alles');
+  vakken.forEach(function (v) { knop(v.id, v.naam, v.kleur); });
+
+  vakken.forEach(function (v) {
+    var sec = el('section', 'vak');
+    sec.dataset.vak = v.id;
+    sec.style.setProperty('--kleur', v.kleur || '#16233b');
+    var kop = el('div', 'vak-kop');
+    kop.appendChild(el('h2', '', v.naam));
+    sec.appendChild(kop);
+
+    var van = window.ONDERDELEN.filter(function (o) { return o.vak === v.id; });
+    var groepen = (v.onderwerpen || []).map(function (w) { return { naam: w.naam, icoon: w.icoon, id: w.id }; });
+    var bekend = groepen.map(function (g) { return g.id; });
+    // onderdelen met een onderwerp dat niet in de lijst staat, komen onderaan bij "Overig"
+    if (van.some(function (o) { return bekend.indexOf(o.onderwerp) < 0; })) groepen.push({ naam: 'Overig', icoon: 'ster', id: null });
+
+    var rij = el('div', 'onderwerpen');
+    groepen.forEach(function (g) {
+      var lijst = van.filter(function (o) { return g.id === null ? bekend.indexOf(o.onderwerp) < 0 : o.onderwerp === g.id; });
+      if (!lijst.length) return;
+      var blok = el('div', 'onderwerp n' + Math.min(lijst.length, 5));
+      blok.appendChild(el('h3', '', g.naam));
+      lijst.forEach(function (o) { blok.appendChild(kaart(o, g.icoon)); });
+      rij.appendChild(blok);
+    });
+    sec.appendChild(rij);
+    inhoud.appendChild(sec);
+  });
+
+  // #wiskunde in het adres laat alleen dat vak zien; zo kun je per vak een link delen
+  function kies() {
+    var id = location.hash.slice(1);
+    if (!vakken.some(function (v) { return v.id === id; })) id = '';
+    document.querySelectorAll('.vak').forEach(function (s) { s.hidden = !!id && s.dataset.vak !== id; });
+    nav.querySelectorAll('a').forEach(function (a) {
+      if (a.dataset.vak === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, '', a.dataset.vak ? '#' + a.dataset.vak : location.pathname + location.search);
+    kies();
+  });
+  window.addEventListener('hashchange', kies);
+  kies();
+})();
+</script>
+</body>
+</html>

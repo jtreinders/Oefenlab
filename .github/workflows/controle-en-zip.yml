@@ -1,0 +1,51 @@
+name: Controle en zip
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Afspraken controleren
+        run: python3 tools/controleer.py
+      - name: Browser installeren
+        run: |
+          pip install playwright==1.47.0
+          python3 -m playwright install --with-deps chromium
+      - name: Elke pagina openen in de browser
+        run: python3 tools/browsertest.py
+
+  zip:
+    needs: controle
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip maken van site/
+        run: cd site && zip -qr -X ../oefenlab-site.zip .
+      - name: Zip klaarzetten bij Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATUM=$(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M')
+          NOTES="Zip voor upload naar httpdocs bij Mijndomein. Gemaakt op $DATUM uit commit ${GITHUB_SHA::7}."
+          if gh release view laatste >/dev/null 2>&1; then
+            gh release edit laatste --title "Laatste versie van de site" --notes "$NOTES"
+          else
+            gh release create laatste --title "Laatste versie van de site" --notes "$NOTES" --latest
+          fi
+          gh release upload laatste oefenlab-site.zip --clobber

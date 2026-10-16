@@ -1,0 +1,129 @@
+Oefenlab - website voor jtreinders.nl
+=====================================
+
+INDELING
+  index.html        startpagina: vakken, daarbinnen onderwerpen, daarbinnen kaarten
+  onderdelen.js     alle vakken, onderwerpen, kleuren, teksten en onderdelen  <-- dit pas je aan
+  terug.js          zet in elk onderdeel de link "Alle onderdelen"
+  img/              de plaatjes op de kaarten: een uitsnede uit elke app
+  gedeeld/          lettertypen en de 3D-bibliotheek, zodat niets van buiten wordt geladen
+  wiskunde/         geodriehoek, koershoekmeter, rekenmachine
+  wiskunde/vergelijkingen/     leerpad in zeven lessen + balansmethode
+  wiskunde/vlakke-figuren/     leerpad in zes onderdelen + alles door elkaar
+  natuurkunde/      verkeerslab, gaslab, materialenlab, reflections, reflections-en, reflections-kleur, reflections-kleur-en
+  natuurkunde/schakelingenlab/ schakelingenlab + practicum (opdrachten in practicum-levels.js)
+  natuurkunde/krachten/        overzicht, krachten-tekenen, krachten-samenstellen
+  natuurkunde/straling/        animatie achter een vraag (zie hieronder)
+  gedeeld/oefenlab.css         gedeelde opmaak (nu gebruikt door Geodriehoek en Koershoekmeter)
+  gedeeld/three-r128/          oudere 3D-bibliotheek (Spijsverteringslab heeft nu een eigen kopie)
+  scheikunde/       stoffenlab, scheidingslab, deeltjeslab, meetlab, formulelab, reactielab, massalab, titreerlab
+  aardrijkskunde/   boerenlab-sahel, boerenlab-groningen
+  biologie/         ecosysteemlab
+  biologie/spijsvertering/     spijsverteringslab met eigen js/ en fonts/, 3D-lichaam en plaat
+  engels/           engelse-literatuur (vwo 6, tijdelijk)
+  toetslab/         oefentoetsen; nieuwe vragenbank = .js in toetslab/banken/ + regel in toetslab.html
+
+  Afspraak voor mappen: een onderdeel van één bestand staat los in de map van
+  het vak. Een onderdeel van meerdere bestanden krijgt een eigen map.
+  Verplaats bestaande bestanden liever niet: dan breken gedeelde links.
+  Groeperen doe je in onderdelen.js, niet met mappen.
+
+  De losse bestanden schakelingenlab.html, reflections.html en
+  reflections-kleur.html in de hoofdmap, wiskunde/balansmethode.html,
+  natuurkunde/schakelingenlab.html en natuurkunde/krachten-*.html sturen
+  oude links door naar de nieuwe plek. Die mag je weggooien als je de oude
+  links nergens hebt gedeeld. In de map img/ staan nog oude
+  plaatjes van de vorige versie; die doen geen kwaad.
+
+ONLINE ZETTEN (Plesk bij Mijndomein)
+  1. Bestanden > map httpdocs.
+  2. Upload het zip-bestand en kies "Bestanden uitpakken".
+     Bestaande bestanden worden overschreven.
+  3. Controleer dat index.html direct in httpdocs staat en ga naar jtreinders.nl.
+  Zie je de oude pagina nog? Ververs met Ctrl+F5.
+  De oude map natuurkunde/straling/ruffle/ wordt niet meer gebruikt en mag weg.
+  Engels tijdelijk weghalen: verwijder het blok "Engels (tijdelijk)" onderaan
+  onderdelen.js. Het vak verdwijnt dan vanzelf van de startpagina.
+
+EEN ONDERDEEL TOEVOEGEN
+  1. Zet het html-bestand in de map van het vak, bijvoorbeeld wiskunde/breuken.html.
+     Gebruik kleine letters en geen spaties in de bestandsnaam.
+  2. Open onderdelen.js in Kladblok, kopieer bij ONDERDELEN een blok van { tot }
+     en pas het aan:
+       vak, onderwerp   de id's uit de lijst VAKKEN bovenaan
+       titel, tekst     wat de leerling leest
+       soort            Leerpad, Oefenen, Simulatie, Spel, Animatie of Hulpmiddel
+       bestand          het bestand dat opent
+       plaatje          (mag weg) een uitsnede uit de app. Maak een schermafbeelding
+                        van het kenmerkende deel, liggend 2:1 (ongeveer 480 x 240
+                        pixels), zet hem in img/ en vul de naam in. Zonder
+                        plaatje krijgt de kaart het pictogram van het onderwerp.
+  3. Upload het html-bestand en onderdelen.js.
+
+  Meerdere versies op één kaart (talen, niveaus): voeg "varianten" toe, zoals
+  bij Reflections. Elke variant wordt een knopje op de kaart.
+
+  Slotje op de kaart: voeg  slot: true  toe. Dat toont alleen het label
+  "met vraag"; de vraag zelf zit in het onderdeel (zie Straling).
+
+EEN NIEUW ONDERWERP OF VAK
+  Onderwerp: voeg in onderdelen.js bij het vak een regel toe, bijvoorbeeld
+      { id: "breuken", naam: "Breuken", icoon: "procent" }
+  Vak: kopieer in VAKKEN een heel vak, geef het een id, naam en kleur, en maak
+  een map met dezelfde naam als het id. Biologie staat al klaar.
+  Een vak of onderwerp zonder onderdelen wordt niet getoond.
+  Pictogrammen: balans, hoek, rekenmachine, bliksem, pijl, lichtstraal,
+  straling, kolf, reactie, procent, deeltjes, druppel, plant, blad, wereldbol,
+  grafiek, boek, ster.
+
+EEN ONDERDEEL VERVANGEN DOOR EEN NIEUWE VERSIE
+  Geef het nieuwe bestand dezelfde naam en upload het over het oude heen.
+  Twee regels gaan dan verloren, tenzij ze al in je eigen bestand staan:
+
+  a. De link terug. Zet vlak boven </body>:
+         <script src="../terug.js" defer></script>
+     Een map dieper (zoals wiskunde/vergelijkingen/) is het ../../terug.js.
+     Bij een schermvullend onderdeel komt er een knopje in een hoek. Staat het
+     in de weg, kies dan een hoek:
+         <script src="../terug.js" data-plek="linksonder" defer></script>
+
+  b. De lettertypen en 3D uit de site zelf. Vervang in het bestand
+         https://fonts.googleapis.com/css2?...        door  ../gedeeld/lettertypen.css
+         https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+                                                      door  ../gedeeld/three/three.module.min.js
+         https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/
+                                                      door  ../gedeeld/three/addons/
+     en haal de twee regels met rel="preconnect" weg.
+     Sla je dit over, dan werkt het onderdeel ook, maar laadt het weer van
+     Google Fonts en jsdelivr.
+
+  In gedeeld/lettertypen.css staan: Atkinson Hyperlegible, Kalam, Bricolage
+  Grotesque, Barlow Semi Condensed, IBM Plex Sans, Share Tech Mono en Space
+  Grotesk. Gebruikt een nieuw onderdeel een ander lettertype, dan moet dat
+  erbij.
+
+ANIMATIE STRALING EN DE VRAAG
+  natuurkunde/straling/index.html     de vraag
+  natuurkunde/straling/vraag.js       de tekst van de vraag en de code van het antwoord
+  natuurkunde/straling/animatie.html  de animatie
+
+  Het antwoord (nu 83) staat niet leesbaar in de bestanden, maar als code.
+  Ander antwoord: open  jtreinders.nl/natuurkunde/straling/index.html#maak=NIEUW
+  en zet de code die je ziet in vraag.js. De vraag zelf pas je daar gewoon aan.
+
+  Wie het goede antwoord geeft, kan de animatie openen tot het tabblad dicht
+  gaat. Een doorgestuurde link naar animatie.html werkt niet zonder antwoord.
+
+  LET OP: dit is een drempel, geen beveiliging. Het bestand staat gewoon op de
+  server en iemand met technische kennis kan het zonder antwoord ophalen.
+  Moet het echt afgeschermd zijn, zet dan in Plesk een wachtwoord op de map
+  natuurkunde/straling ("Met wachtwoord beveiligde mappen").
+
+GOED OM TE WETEN
+  - De startpagina is altijd licht, ook als het apparaat op donker staat.
+  - Link per vak: jtreinders.nl/wiskunde, /natuurkunde, /scheikunde, /aardrijkskunde.
+  - Open je de site vanaf je eigen computer (dubbelklik op index.html), dan
+    werken de 3D-weergave in Reactielab en Formulelab en de stralingsanimatie
+    niet of alleen met internet. Op de server werkt alles.
+  - De zes lessen van Vergelijkingen zijn ongewijzigd. In de andere onderdelen
+    zijn alleen de regels uit a en b hierboven aangepast.

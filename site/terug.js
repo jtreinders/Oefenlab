@@ -1,0 +1,47 @@
+/* Zet in elk onderdeel een link terug naar de startpagina.
+   Wordt geladen door deze regel vlak boven </body> in een onderdeel:
+       <script src="../terug.js" defer></script>
+   Vanuit een submap (zoals wiskunde/vergelijkingen/) is het ../../terug.js
+
+   Bij een schermvullend onderdeel komt er een klein knopje in een hoek.
+   Staat het in de weg? Kies een andere hoek met data-plek:
+       <script src="../terug.js" data-plek="rechtsonder" defer></script>
+   Mogelijk: linksboven (standaard), rechtsboven, linksonder, rechtsonder.
+
+   Wil je nergens een link? Maak dit bestand leeg; de onderdelen blijven werken. */
+(function () {
+  if (window.top !== window.self) return;            // niet als de pagina in een andere pagina is ingebed
+  var script = document.currentScript;
+  if (!script) return;
+  var start = new URL('.', script.src).href;         // de hoofdmap van de site
+  var rest = location.href.indexOf(start) === 0 ? location.href.slice(start.length) : '';
+  var map = rest.indexOf('/') > 0 ? rest.split('/')[0] : '';
+  var a = document.createElement('a');
+  a.href = start + 'index.html' + (map ? '#' + map : '');
+
+  var balk = document.querySelector('#bar .name');   // Schakelingenlab: knop in de onderbalk
+  var wrap = document.querySelector('.wrap');        // gewone pagina's: regel boven de titel
+  var plek = script.getAttribute('data-plek');
+  if (balk && !plek) {
+    a.textContent = '← Alle onderdelen';
+    a.style.cssText = 'color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;' +
+      'border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;margin-right:4px';
+    balk.parentNode.insertBefore(a, balk);
+  } else if (wrap && !plek) {
+    a.textContent = '← Alle onderdelen';
+    a.style.cssText = 'display:inline-block;align-self:flex-start;color:inherit;opacity:.75;font-size:14px;' +
+      'text-decoration:none;border-bottom:1px solid currentColor;margin-bottom:8px';
+    wrap.insertBefore(a, wrap.firstChild);
+  } else {                                           // schermvullend: klein knopje in een hoek
+    plek = plek || 'linksboven';
+    a.textContent = '←';
+    a.title = 'Alle onderdelen';
+    a.setAttribute('aria-label', 'Terug naar alle onderdelen');
+    a.style.cssText = 'position:fixed;z-index:9999;width:30px;height:30px;text-align:center;' +
+      'font:600 18px/28px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);' +
+      'border:1px solid rgba(255,255,255,.45);border-radius:8px;text-decoration:none;' +
+      (plek.indexOf('rechts') >= 0 ? 'right:6px;' : 'left:6px;') +
+      (plek.indexOf('onder') >= 0 ? 'bottom:6px;' : 'top:6px;');
+    document.body.appendChild(a);
+  }
+})();

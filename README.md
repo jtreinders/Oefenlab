@@ -1,0 +1,43 @@
+# Oefenlab – jtreinders.nl
+
+Zelfgemaakte oefenapps voor wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde en Engels.
+Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens heen.
+
+## Wat staat waar
+
+| Map of bestand | Wat het is |
+|---|---|
+| `site/` | De website zelf. Dit is precies wat in `httpdocs` bij Mijndomein staat. |
+| `site/onderdelen.js` | De lijst met vakken, onderwerpen en tegels op de startpagina. |
+| `AGENTS.md` | De afspraken voor iedereen die aan de site werkt: Claude, Codex, ChatGPT. |
+| `CLAUDE.md` | Verwijst Claude naar `AGENTS.md`. |
+| `tools/` | Controles: `controleer.py` (afspraken) en `browsertest.py` (elke pagina openen in een browser). |
+| `bronnen/` | Broncode waaruit een app gebouwd wordt (nu: het Ecosysteemlab). Komt niet online. |
+| `.github/workflows/` | Wat GitHub automatisch doet: controleren en de zip maken. |
+
+## De site online zetten
+
+1. Ga in deze repository naar **Releases** → **Laatste versie van de site**.
+2. Download `oefenlab-site.zip`. GitHub maakt die vanzelf opnieuw na elke wijziging in `main`.
+3. Plesk bij Mijndomein → **Bestanden** → map `httpdocs` → zip uploaden → **Bestanden uitpakken**.
+4. Ga naar jtreinders.nl en ververs met Ctrl+F5.
+
+## Zo werk je eraan
+
+- Elke wijziging komt binnen als een **pull request**: een voorstel met precies de gewijzigde bestanden en een uitleg.
+- GitHub controleert elk voorstel automatisch. Een groen vinkje betekent: geen fouten, niets van buiten, alle pagina's openen.
+- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main` en maakt GitHub een nieuwe zip.
+- Iets toch niet goed? Bij de gemergde pull request staat de knop **Revert**. Die zet alles terug.
+
+Een losse zip uit een chat die niet in deze repository werkt? Geef die aan Claude in een sessie op deze repository,
+met de vraag hem in te bouwen. Claude maakt er dan een pull request van.
+
+## Afspraken in het kort
+
+Zie `AGENTS.md` voor alles. De belangrijkste punten:
+
+- Gewone html/css/js, geen bouwstap. Niets laden van andere sites.
+- Elke app gebruikt `gedeeld/oefenlab.css` en `terug.js`, heeft `lang="nl"` en is altijd licht.
+- Tabbladen heten Oefenen · Vrij proberen · Uitleg.
+- Bestaande bestanden niet hernoemen of verplaatsen: er zijn links naar gedeeld.
+- Oefentoetsen komen in het Toetslab, niet als losse tegel.

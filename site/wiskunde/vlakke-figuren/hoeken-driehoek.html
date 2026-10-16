@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlakke figuren · Hoeken in een driehoek</title>
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<style>
+/* Layout: werkblad op ruitjespapier. Per les drie tabbladen: Oefenen, Vrij proberen, Uitleg. Altijd licht, geen externe bronnen. */
+:root{
+  --paper:#f3f6fb; --grid:#e0e8f4; --panel:#ffffff; --ink:#16233b; --muted:#55647e; --line:#c9d4e5;
+  --pen:var(--vak,#1d4fd8); --pen-soft:#e2eaff; --on-pen:#ffffff;
+  --good:#17703f; --good-bg:#e1f3e8; --bad:#b3261e; --bad-bg:#fbe5e3; --info-bg:#fff2d1; --hint:#8a5a00; --hint-bg:#fdf3dc; --hl:#ffe9a3;
+  --ui: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --math: "Cambria Math", Cambria, "STIX Two Text", "Times New Roman", Times, serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--ui); font-size:17px; line-height:1.5; color:var(--ink); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px; padding-block:18px 48px; padding-inline:16px}
+[hidden]{display:none!important}
+.wrap{max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:16px}
+a{color:var(--pen)}
+.top,.bottom{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between}
+.top a{font-weight:700; text-decoration:none; padding:10px 0; display:inline-block}
+.top .nr{color:var(--muted)}
+.navbtn{display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); text-decoration:none; font-weight:700; color:var(--ink)}
+.navbtn.primary{background:var(--pen); border-color:var(--pen); color:var(--on-pen)}
+header h1{font-size:1.8rem; margin:0; letter-spacing:-.01em; text-wrap:balance; line-height:1.2}
+header p{margin:6px 0 0; color:var(--muted); max-width:62ch}
+.views{display:flex; flex-wrap:wrap; gap:8px}
+.views button{min-height:48px; padding:10px 22px; border:1px solid var(--line); border-radius:12px; background:var(--panel); font-weight:700; font-size:1.05rem}
+.views button[aria-pressed="true"]{background:var(--pen); color:var(--on-pen); border-color:var(--pen)}
+.view{display:flex; flex-direction:column; gap:16px}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px}
+.panel>h2{margin:0 0 12px; font-size:1.15rem}
+.uitleg p,.uitleg li,.intro,.pl-note{max-width:68ch}
+.uitleg p{margin:0 0 10px} .uitleg ul,.uitleg ol{margin:0 0 10px; padding-left:1.3em} .uitleg li{margin-bottom:5px}
+.uitleg .regel{background:var(--pen-soft); border-radius:10px; padding:10px 14px; font-weight:700}
+.uitleg :last-child{margin-bottom:0}
+.math,.big,.pl,.board{font-family:var(--math)}
+i{font-family:var(--math); font-style:italic}
+.uitleg .math{font-size:1.3rem; margin:0 0 6px} .uitleg .math span{font-family:var(--ui); font-size:.95rem; color:var(--muted); margin-left:10px}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.78em; line-height:1.15; margin:0 .12em}
+.fr span:first-child{border-bottom:1.5px solid currentColor; padding:0 .25em}
+.vak{display:inline-block; width:1.5em; height:1.1em; border:2px solid var(--pen); background:var(--pen-soft); border-radius:4px; vertical-align:-.15em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:disabled{opacity:.4; cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.btn{border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:9px 16px; min-height:46px; font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--pen)}
+.btn.primary{background:var(--pen); border-color:var(--pen); color:var(--on-pen)}
+.btn.math{font-size:1.25rem; font-weight:400}
+.link{border:0; background:none; color:var(--pen); text-decoration:underline; padding:10px 0; min-height:44px; font-weight:700}
+.bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px}
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row input[type=text]{font-family:var(--math); font-size:1.25rem; padding:6px 10px; min-height:46px; border:2px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); flex:1 1 220px; min-width:0}
+/* stap voor stap */
+.pl-scroll{overflow-x:auto; padding:6px 0}
+.pl{display:grid; grid-template-columns:auto auto auto auto auto; justify-content:center; column-gap:.35em; font-size:1.6rem; line-height:1.5; font-variant-numeric:tabular-nums}
+.pl .l{text-align:right; white-space:nowrap} .pl .r{white-space:nowrap}
+.pl .fin{color:var(--good); font-weight:700}
+.pl .gap{height:8px}
+.opl,.opr{height:14px; display:flex; align-items:center; gap:3px; color:var(--pen); font-size:1.05rem; white-space:nowrap; min-width:3.4em}
+.opl{justify-content:flex-end}
+.opl svg,.opr svg{width:18px; height:40px; flex:none; overflow:visible}
+.opr svg{transform:scaleX(-1)}
+.ar{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round} .ah{fill:currentColor}
+u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0 0 0 3px var(--hl)}
+.pl-note{margin:10px 0 0; font-size:1.08rem; min-height:3.1em; background:var(--pen-soft); border-radius:10px; padding:10px 14px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0; transform:translateY(-14px)}to{opacity:1; transform:none}}
+.new .ar{stroke-dasharray:46; stroke-dashoffset:46; animation:draw .6s ease-out .15s forwards}
+.new .ah,.new .lab{opacity:0; animation:fade .3s ease-out .65s forwards}
+.neweq{opacity:0; animation:rise .5s ease-out 1s forwards}
+.neweq.quick{animation-delay:.2s}
+/* termen die verhuizen */
+.board{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:1.6rem; padding:8px 0; min-height:70px}
+.chip{border:2px solid var(--line); background:var(--panel); border-radius:12px; padding:4px 12px; min-height:52px; font-family:var(--math); font-size:1.5rem; position:relative}
+.chip:disabled{opacity:1; cursor:default}
+.chip.cx{border-color:#9db4ee} .chip.cn{border-color:#e5c58a}
+.chip.moved{background:var(--hl)}
+.board .is{padding:0 6px} .board .zero{color:var(--muted)}
+.tb-res{font-size:1.6rem; color:var(--good); font-weight:700; min-height:1.5em; margin:6px 0 0}
+/* haakjes */
+.hk-wrap{position:relative; padding-top:64px}
+.hk-svg{position:absolute; left:0; top:0; pointer-events:none; overflow:visible}
+.hk-arc{fill:none; stroke:var(--pen); stroke-width:2.2; stroke-linecap:round}
+.hk-arc.a2{stroke:#b4590a}
+.hk{font-size:1.9rem; line-height:1.15; white-space:nowrap; overflow-x:auto; overflow-y:visible; padding-top:4px}
+.hk .hl{background:var(--hl); border-radius:5px}
+.hk-r1,.hk-r2{opacity:0; transition:opacity .4s}
+.hk-r1.on,.hk-r2.on{opacity:1}
+.hk-note{margin:10px 0 0; font-family:var(--math); font-size:1.2rem; min-height:3em}
+.stps{display:flex; flex-wrap:wrap; gap:10px 20px; margin-bottom:8px}
+.stp{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.stp-l{flex-basis:100%; color:var(--muted); font-size:.95rem}
+.stp output{min-width:2.4em; text-align:center; font-family:var(--math); font-size:1.4rem}
+.stp .btn{width:46px; padding:0; font-size:1.3rem}
+.dpick{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px}
+.dpick button{min-height:44px; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:6px 12px; font-size:1.15rem}
+.dpick button[aria-pressed="true"]{border-color:var(--pen); background:var(--pen-soft)}
+/* invul-machine */
+.im{display:flex; flex-direction:column; gap:8px}
+.im label{font-weight:700}
+.im #imV{flex:0 0 7em}
+.im-out{margin-top:8px; display:flex; flex-direction:column; gap:10px}
+.im-grid{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; align-items:center; font-size:1.3rem}
+.im-grid .k{font-family:var(--ui); font-size:1rem; color:var(--muted)}
+.imbar{grid-column:2; height:12px; border-radius:6px; display:block; min-width:2px; transition:width .3s}
+.imbar.l{background:var(--pen)} .imbar.r{background:#b4590a}
+/* oefenen */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.tabs button{border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:8px 14px; text-align:left; display:flex; flex-direction:column; min-height:56px}
+.tabs button[aria-pressed="true"]{border-color:var(--pen); background:var(--pen-soft)}
+.tabs .t{font-weight:700} .tabs .t em{font-style:normal; font-weight:400; font-size:.85rem; color:var(--muted); margin-left:4px}
+.tabs .c{font-size:.95rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.tabs .done .c{color:var(--good); font-weight:700}
+.intro{margin:0 0 12px; color:var(--muted)} .intro:empty{display:none}
+.som{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; padding:12px 0; border-top:1px dashed var(--line)}
+.som .lbl{font-size:1rem; color:var(--muted); font-weight:700}
+.som .tag{font-size:.9rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 10px}
+.big{font-size:1.75rem; line-height:1.3}
+.steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.steps li{border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.steps li.ok{border-color:transparent; background:var(--good-bg); display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; justify-content:space-between}
+.steps li.ok .q{color:var(--muted); font-size:.98rem} .steps li.ok .a{font-size:1.3rem; color:var(--good)}
+.steps li.cur{border:2px solid var(--pen)}
+.steps .q{margin-bottom:10px; max-width:68ch} .steps li.ok .q{margin:0}
+.in{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.in .row{font-size:1.4rem; display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3em}
+.in input{font-family:var(--math); font-size:1.3rem; width:6.5em; max-width:100%; height:46px; padding:4px 10px; border:2px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink)}
+.mc{display:flex; flex-wrap:wrap; gap:10px}
+.fb{margin-top:10px} .fb:empty{display:none}
+.msg{border-radius:10px; padding:9px 12px; font-size:1rem; max-width:68ch; margin:0}
+.msg.info{background:var(--info-bg)} .msg.bad{background:var(--bad-bg); color:var(--bad)} .msg.ok{background:var(--good-bg); color:var(--good)}
+.hint{display:block; margin-top:6px; background:var(--hint-bg); color:var(--hint); border-radius:8px; padding:6px 10px}
+.end{margin-top:12px; border:2px solid var(--good); background:var(--good-bg); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:10px}
+.muted{color:var(--muted)}
+.appframe{width:100%; border:0; display:block; height:820px; background:transparent}
+.chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-family:var(--math); font-size:1.5rem}
+.chips button{border:2px solid var(--line); background:var(--panel); border-radius:10px; padding:4px 12px; min-height:48px; font-family:var(--math); font-size:1.4rem}
+.chips button:hover{border-color:var(--pen)} .chips button.sel{border-color:var(--pen); background:var(--pen-soft)}
+.kies{flex-basis:100%; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-family:var(--ui); font-size:1rem; margin-top:6px}
+/* startpagina */
+.cards{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); padding:0; margin:0; list-style:none}
+.cards a{display:flex; flex-direction:column; gap:6px; height:100%; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; text-decoration:none; color:var(--ink)}
+.cards a:hover{border-color:var(--pen)}
+.cards .nr{font-family:var(--math); font-size:1.6rem; color:var(--pen); line-height:1}
+.cards h2{margin:0; font-size:1.15rem} .cards p{margin:0; color:var(--muted); font-size:1rem; flex:1}
+.cards .vg{font-size:.95rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.cards .vg.klaar{color:var(--good); font-weight:700}
+.meter{height:6px; border-radius:3px; background:var(--grid); overflow:hidden} .meter i{display:block; height:100%; background:var(--pen)}
+@media (max-width:600px){ .pl{font-size:1.3rem} .board{font-size:1.3rem} .chip{font-size:1.25rem} .hk{font-size:1.5rem} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} .neweq,.new .ah,.new .lab{opacity:1} .new .ar{stroke-dashoffset:0} }
+
+/* knop in het animatieblok */
+.abox{position:relative; border:1px solid var(--line); border-radius:12px; padding:14px 56px 10px 12px; min-height:64px}
+.ovl{position:absolute; top:8px; right:8px; z-index:2; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--pen); display:grid; place-items:center; padding:0; opacity:.92}
+.ovl:hover{opacity:1; border-color:var(--pen)}
+.ovl svg{width:22px; height:22px; fill:currentColor}
+.hk-wrap.abox{padding-top:64px}
+/* teken wisselt bij overbrengen */
+.chip .sg{display:inline-block}
+.chip.flying{z-index:3; box-shadow:0 6px 18px rgba(22,35,59,.25); border-color:var(--pen)}
+@keyframes signpop{0%{transform:scale(1)}35%{transform:scale(2.2); color:#c2410c}100%{transform:scale(1)}}
+.chip.signpop .sg{animation:signpop 1.2s ease-out; color:#c2410c; font-weight:700}
+.bubble{position:absolute; left:50%; bottom:100%; transform:translate(-50%,-6px); white-space:nowrap; font-family:var(--ui); font-size:.85rem; font-weight:700; background:var(--ink); color:var(--panel); border-radius:8px; padding:3px 8px; animation:fade .3s ease-out}
+@media (prefers-reduced-motion: reduce){ .chip.signpop .sg{animation:none} }
+.abox .tbw{padding-top:72px}
+/* niveau */
+.niv{display:flex; flex-wrap:wrap; gap:10px}
+.niv button{min-height:64px; min-width:150px; padding:10px 16px; border:2px solid var(--line); border-radius:12px; background:var(--panel); display:flex; flex-direction:column; align-items:flex-start; text-align:left}
+.niv button b{font-size:1.15rem} .niv button span{font-size:.92rem; color:var(--muted)}
+.niv button[aria-pressed="true"]{border-color:var(--pen); background:var(--pen-soft)}
+.vd{font-family:var(--ui); font-size:.8rem; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px; vertical-align:middle; letter-spacing:0}
+.top .nr a{color:var(--muted)}
+/* verhaal */
+.ctx{display:block; font-family:var(--ui); font-size:1.05rem; line-height:1.55; max-width:68ch}
+.ctx i{font-size:1.1em}
+.som .big .gbox,.som .big .tblw{margin-top:10px; font-family:var(--ui); font-size:1rem}
+.som .big{min-width:0; flex:1 1 100%}
+/* grafiek */
+.gbox{max-width:620px; width:100%}
+.gr{display:block; width:100%; height:auto; touch-action:manipulation; font-family:var(--ui)}
+.gr-grid line{stroke:var(--grid); stroke-width:1}
+.gr-ax line{stroke:var(--muted); stroke-width:1.6}
+.gr text{fill:var(--muted); font-size:15px}
+.gr .tx{text-anchor:middle} .gr .ty{text-anchor:end} .gr .lx{text-anchor:end; fill:var(--ink); font-weight:700} .gr .ly{fill:var(--ink); font-weight:700}
+.gr-hit{fill:transparent; cursor:crosshair}
+.gl{stroke-width:3.2; stroke-linecap:round}
+.gl.s1,.gd.s1{stroke:var(--pen)} .gd.s1{fill:var(--pen)}
+.gl.s2,.gd.s2{stroke:#c2410c} .gd.s2{fill:#c2410c}
+.gn{font-weight:700; text-anchor:end; font-size:16px} .gn.s1{fill:var(--pen)} .gn.s2{fill:#c2410c}
+.gd{stroke-width:2; stroke:var(--panel)!important}
+.gd.snij{fill:#f5b400; stroke:var(--ink)!important; r:9}
+.gt{fill:var(--ink); font-weight:700}
+.gg{stroke:var(--muted); stroke-width:1.6; stroke-dasharray:5 5}
+.gg.tgt{stroke:#c2410c}
+.gs{stroke:#17703f; stroke-width:3; stroke-linecap:round} .gst{fill:#17703f; font-weight:700; font-size:15px}
+/* tabel */
+.tblw{overflow-x:auto}
+.tbl{border-collapse:collapse; font-family:var(--math); font-size:1.15rem; margin:4px 0 10px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:center; min-width:3.2em}
+.tbl th{font-family:var(--ui); font-size:.95rem; text-align:left; background:var(--pen-soft)}
+.tbl input{width:4.6em; height:44px; font-family:var(--math); font-size:1.1rem; border:2px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); text-align:center}
+.tbl input.ok{border-color:var(--good)} .tbl input.no{border-color:var(--bad)}
+.klem tr.teveel td:last-child{color:var(--bad); font-family:var(--ui)} .klem tr.teweinig td:last-child{color:var(--hint); font-family:var(--ui)} .klem tr.klopt td{color:var(--good); font-weight:700}
+.klem td:last-child{font-family:var(--ui); font-size:1rem}
+.klem-in{font-size:1.4rem} .klem-in input{font-family:var(--math); font-size:1.3rem; width:6em; height:46px; padding:4px 10px; border:2px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink)}
+.klem-iv{margin:4px 0 0; color:var(--ink)}
+.in .gbox{flex-basis:100%}
+.pl-who{margin:0 0 6px; font-weight:400}
+/* inklem-animatie */
+.kd-eq{font-size:1.35rem; margin:0 0 8px}
+.kd{display:grid; gap:10px; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); align-items:center}
+@media (max-width:640px){ .kd{grid-template-columns:minmax(0,1fr)} }
+.klem tr.nieuw{animation:rise .5s ease-out}
+.klemlijn{width:100%; height:auto}
+.kl-as{stroke:var(--muted); stroke-width:2} .kl-t{stroke:var(--muted); stroke-width:1.5}
+.kl-n{fill:var(--muted); font-size:15px; text-anchor:middle; font-family:var(--ui)} .kl-l{fill:var(--ink); font-size:15px; font-weight:700; text-anchor:middle; font-family:var(--ui)}
+.kl-iv{fill:var(--hl); opacity:.9}
+.kl-d{stroke:var(--panel); stroke-width:2} .kl-d.hoog{fill:var(--bad)} .kl-d.laag{fill:var(--hint)} .kl-d.ok{fill:var(--good)}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.kl-d.nieuw{transform-box:fill-box; transform-origin:center; animation:pop .5s ease-out}
+.gr-tabel{margin-top:6px}
+/* schema formule */
+.schema{font-family:var(--math); font-size:1.35rem; margin-top:8px; display:flex; flex-wrap:wrap; gap:.3em; align-items:center}
+.schema span{border:2px dashed var(--line); border-radius:8px; padding:2px 10px; min-width:2em; text-align:center; transition:background .4s}
+.schema span.on{border-style:solid; border-color:var(--pen); background:var(--pen-soft)}
+.stg{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; border-left:5px solid var(--pen); padding-left:10px}
+.stg.s2{border-left-color:#c2410c}
+.vF{font-size:1.4rem; margin:6px 0}
+@media (prefers-reduced-motion: reduce){ .klem tr.nieuw,.kl-d.nieuw{animation:none} }
+.in > .gbox,.in > .pl-who,.in > .bar{flex-basis:100%}
+.klem-in .btn{font-family:var(--ui); font-size:1rem}
+.gr .gt,.gr .gst,.gr .gn{paint-order:stroke; stroke:var(--panel); stroke-width:5px; stroke-linejoin:round}
+/* ---------- figuren ---------- */
+.fgw,.hfig,.fgbox,.tbw,.gbx{width:100%}
+.fg{display:block;width:100%;height:auto;font-family:var(--ui);overflow:hidden}
+.tbw .fg-hit,.svf .fg-hit{touch-action:none}
+.fg-hit{fill:transparent;cursor:crosshair;touch-action:manipulation}
+.fg-grid line{stroke:#d6dfee;stroke-width:1}
+.fg-ax line{stroke:#55647e;stroke-width:1.5}
+.fg-ax text{fill:#55647e;font-size:13px}
+.fg .tx{text-anchor:middle}.fg .ty{text-anchor:end}
+.fp{fill:none;stroke:#16233b;stroke-width:2.5;stroke-linejoin:round}
+.fp.s1{fill:#e3eafc;stroke:#1d4fd8}
+.fp.pre{fill:rgba(29,79,216,.10);stroke-dasharray:7 5}
+.fp.bad{fill:#fbe7e5;stroke:#b3261e}
+.fp.fill{fill:#e3eafc;stroke:none}
+.fp.arcl{fill:none;stroke:#55647e;stroke-width:1.7}
+.fp.tri1{fill:rgba(29,79,216,.20);stroke:none}.fp.tri2{fill:rgba(194,65,12,.18);stroke:none}
+.fp.sk{fill:#fff;stroke:#16233b;stroke-width:2}
+.fp.papier{fill:#fff7dc;stroke:#16233b}
+.fs{stroke:#16233b;stroke-width:2;stroke-linecap:round}
+.fs.side{stroke-width:2.6}
+.fs.ray{stroke:#55647e;stroke-width:1.4}
+.fs.draft{stroke:#1d4fd8;stroke-width:3.2}
+.fs.help{stroke:#55647e;stroke-width:1.7;stroke-dasharray:6 5}
+.fs.symax{stroke:#c2410c;stroke-width:1.8;stroke-dasharray:9 5}
+.fs.stair{stroke:#15803d;stroke-width:3.2}
+.fd{fill:#16233b}.fd.new{fill:#1d4fd8}
+.fd.drag{fill:#1d4fd8;stroke:#fff;stroke-width:2.5;cursor:grab}
+.fd.cand{fill:#fff;stroke:#c2410c;stroke-width:2.6}
+.fl{font-weight:700;font-size:17px;fill:#16233b;text-anchor:middle}
+.fl.cl{fill:#a3360a}
+.ft{fill:#16233b;font-size:15px;text-anchor:middle}
+.fname{font-weight:700;font-size:18px;fill:#1d4fd8;text-anchor:middle}
+.fa path{fill:none;stroke:#16233b;stroke-width:1.6}
+.fa.ask path{stroke:#a3360a;stroke-width:2.2}
+.fat{font-size:14px;text-anchor:middle;fill:#16233b;font-weight:700}
+.fa.ask .fat{fill:#a3360a}
+.fa.small .fat{font-size:13px}
+.fr{fill:none;stroke:#16233b;stroke-width:1.6}
+.fk{stroke:#16233b;stroke-width:2}
+.fpa{fill:none;stroke:#16233b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skt{font-size:13px;fill:#16233b;text-anchor:middle;font-weight:700}
+.sttx{fill:#15803d;font-weight:700}
+.sect-t{font-size:13px;fill:#fff;font-weight:700;text-anchor:middle}
+.fat,.fl,.ft,.skt,.fname,.readout,.sttx{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+/* liniaal */
+.rl-body{fill:rgba(255,246,206,.94);stroke:#8a5a00;stroke-width:1}
+.rl-t{stroke:#5b4300;stroke-width:1}
+.rl-n{font-size:11px;fill:#5b4300;text-anchor:middle}
+.handle{fill:rgba(29,79,216,.22);stroke:#1d4fd8;stroke-width:2.5}
+.readout{font-size:14px;font-weight:700;fill:#1d4fd8;text-anchor:middle}
+.readout.red{fill:#b3261e}
+/* koershoekmeter (zelfde uiterlijk als de app Koershoekmeter) */
+.k-body{fill:#fff;fill-opacity:.55;stroke:#17324a;stroke-width:1.2}
+.k-t{stroke:#17324a;stroke-width:.7;fill:none}
+.k-n{font-size:9.5px;fill:#17324a;text-anchor:middle}
+.k-north{stroke:#17324a;stroke-width:2.2}.k-northh{fill:#17324a}
+.k-N{font-size:13px;font-weight:700;fill:#17324a;text-anchor:middle}
+.k-grip{fill:#17324a;stroke:#fff;stroke-width:2}.k-gript{fill:#fff;font-size:14px;text-anchor:middle}
+.k-red{stroke:#d1124e;stroke-width:2}
+.k-knob{fill:#d1124e;stroke:#fff;stroke-width:2}
+.k-hub{fill:none;stroke:#b8923a;stroke-width:2.5}.k-dot{fill:#17324a}
+/* passer */
+.p-leg{stroke:#55647e;stroke-width:4;stroke-linecap:round}
+.p-leg.pen{stroke:#8a5a00}
+.p-hinge,.p-needle{fill:#16233b}
+/* opmaak */
+.tbw{max-width:640px}
+.tb-bar{margin-top:8px}
+.som .big .hfig,.som .big .duo,.som .big .trio{margin-top:6px}
+.hfig .fg{margin:0}
+.duo,.trio{display:flex;flex-wrap:wrap;gap:10px 18px;font-family:var(--ui);font-size:1rem}
+.duo figure,.trio figure{margin:0;text-align:center;color:var(--muted)}
+.duo .fg{max-width:200px}.trio .fg{max-width:150px}
+.mc .btn .fg{width:180px;max-width:100%}
+.mc .btn:has(.fg){padding:6px}
+.gals{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.gal{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.gal .fg{max-width:150px;margin:0 auto}
+.gal figcaption b{display:block}.gal figcaption span{font-size:.92rem;color:var(--muted)}
+.gh{font-size:1.05rem;margin:16px 0 8px}
+.sv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:700px){.sv{grid-template-columns:minmax(0,1fr)}}
+.svn{font-size:1.25rem;margin:0 0 6px}
+.svi ul{margin:0;padding-left:1.2em}.svi li{margin-bottom:4px}
+.coord{font-family:var(--math);font-size:1.3rem;display:inline-flex;align-items:center;gap:4px}
+.coord input{width:3.4em;height:46px;font-family:var(--math);font-size:1.2rem;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.ol-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.ol-check input{width:22px;height:22px;accent-color:#1d4fd8}
+.ptbl{border-collapse:collapse;font-size:.95rem;margin:4px 0}
+.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.ptbl th{background:var(--pen-soft)}
+.ptbl td:first-child,.ptbl th:first-child{text-align:left}
+.ptbl td.j{color:var(--good);font-weight:700}
+.ptbl td.n{color:var(--muted)}
+.cs{margin-top:8px}
+.uitleg .tekens{display:flex;flex-wrap:wrap;gap:10px 22px;margin:4px 0 10px}
+.uitleg .tekens figure{margin:0;display:flex;align-items:center;gap:8px}
+.uitleg .tekens svg{width:70px;height:46px}
+.in .row input[type=text]{flex:0 0 auto;width:6.5em}
+
+.pinkdot{fill:#d6336c;stroke:#fff;stroke-width:2}
+.fs.pinkleg{stroke:#d6336c;stroke-width:2.4;stroke-dasharray:8 5}
+.lens-bg{fill:#fbfbf6}.lens-rim{fill:none;stroke:#17324a;stroke-width:4}.lens-rim2{fill:none;stroke:#fff;stroke-width:1.5}
+.lens{pointer-events:none}
+.tb-bar .grp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tb-bar .btn[aria-pressed="true"]{background:var(--pen-soft);border-color:var(--pen)}
+.tbw .fg:focus-visible{outline:3px solid #16233b;outline-offset:2px}
+</style>
+</head>
+<body data-vak="wiskunde">
+<main class="wrap">
+  <nav class="top" aria-label="Navigatie"><a href="index.html">Vlakke figuren: overzicht</a><span class="nr" id="lesnr"></span></nav>
+  <header><h1>Hoeken in een driehoek</h1><p>De drie hoeken van een driehoek zijn samen altijd 180°.</p></header>
+  <nav class="views" id="views" aria-label="Delen van dit onderdeel">
+    <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
+    <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>
+    <button type="button" data-v="uitleg" aria-pressed="false">Uitleg</button>
+  </nav>
+  <section class="view" id="v-oefen" hidden><div class="panel"><h2>Oefenen</h2><div class="tabs" id="tabs"></div><div id="stage"></div></div></section>
+  <section class="view" id="v-vrij" hidden><div class="panel"><h2>Vrij proberen</h2><div id="vrij"></div></div></section>
+  <section class="view" id="v-uitleg" hidden>
+    <div class="panel uitleg"><h2>Uitleg</h2>
+<ul><li>De drie hoeken van een driehoek zijn samen <b>180°</b>. Dat heet de <b>hoekensom</b>.</li>
+<li>Een <b>gelijkbenige</b> driehoek heeft een symmetrieas. De twee hoeken bij de basis zijn even groot.</li>
+<li>In een <b>gelijkzijdige</b> driehoek zijn alle hoeken 60°.</li>
+<li>In een <b>rechthoekige</b> driehoek is één hoek 90°. De andere twee zijn samen 90°.</li>
+<li>Twee hoeken die samen een rechte lijn vormen, zijn samen 180°: een <b>gestrekte hoek</b>.</li></ul>
+<p>Zijn er bij één hoekpunt meer hoeken? Dan geef je ze een nummer: <span class="math">∠D₁</span> en <span class="math">∠D₂</span>.</p>
+<p class="regel">Reken een ontbrekende hoek uit met 180 min de hoeken die je al weet.</p>
+    </div>
+    <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
+    <div id="extra"></div>
+  </section>
+  <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
+</main>
+<script>
+var SITE=[{"id": "p1", "f": "namen.html", "t": "Namen van vlakke figuren", "lv": "kt"}, {"id": "p2", "f": "hoeken-driehoek.html", "t": "Hoeken in een driehoek", "lv": "kt"}, {"id": "p3", "f": "driehoeken-tekenen.html", "t": "Driehoeken tekenen", "lv": "kt"}, {"id": "p4", "f": "parallellogram-ruit.html", "t": "Parallellogram en ruit", "lv": "kt"}, {"id": "p5", "f": "vlieger-trapezium.html", "t": "Vlieger en trapezium", "lv": "kt"}, {"id": "p6", "f": "hoeken-vierhoek.html", "t": "Hoeken in vierhoeken", "lv": "kt"}, {"id": "p7", "f": "door-elkaar.html", "t": "Alles door elkaar", "lv": "kt"}], THIS='p2';
+'use strict';
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function still(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+
+/* ---------- rekenen met breuken ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function Q(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}var g=gcd(n,d);return {n:n/g,d:d/g}}
+function add(a,b){return Q(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sub(a,b){return Q(a.n*b.d-b.n*a.d,a.d*b.d)}
+function mul(a,b){return Q(a.n*b.n,a.d*b.d)}
+function div(a,b){return Q(a.n*b.d,a.d*b.n)}
+function eq(a,b){return a.n===b.n&&a.d===b.d}
+function isZ(a){return a.n===0}
+function isOne(a){return a.n===1&&a.d===1}
+function num(a){return a.n/a.d}
+function exact(a){var t=a.d;while(t%2===0)t/=2;while(t%5===0)t/=5;return t===1}
+function fmt(a){
+  var s=a.n<0?'−':'', n=Math.abs(a.n), d=a.d;
+  if(d===1) return s+n;
+  if(!exact(a)) return s+n+'/'+d;
+  var k=0,p=1; while((n*p)%d!==0){p*=10;k++}
+  return s+(n/d).toFixed(k).replace('.',',');
+}
+function frH(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'}
+function fmtH(a){return exact(a)?fmt(a):(a.n<0?'−':'')+frH(Math.abs(a.n),a.d)}
+function mixedH(a){var n=Math.abs(a.n),w=Math.floor(n/a.d);return (a.n<0?'−':'')+(w?w:'')+frH(n-w*a.d,a.d)}
+function niceH(a){return !exact(a)&&Math.abs(a.n)>a.d?fmtH(a)+' = '+mixedH(a):fmtH(a)}
+function unmix(s){return String(s).replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g,function(_,w,n,d){return (+w*+d+ +n)+'/'+d})}
+function norm(s){return unmix(String(s).replace(/\u00b0|graden|cm/g,'')).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'.')}
+function parseNum(str){
+  var m=/^([+-]?)(\d+)(?:\.(\d+))?(?:\/(\d+))?$/.exec(norm(str)); if(!m) return null;
+  var dec=m[3]||'', n=parseInt(m[2]+dec,10), d=Math.pow(10,dec.length);
+  if(m[4]){ if(+m[4]===0) return null; d*=+m[4]; }
+  return Q(m[1]==='-'?-n:n,d);
+}
+function simplified(str){
+  var s=String(str).trim().replace(/[−–]/g,'-');
+  var m=/^-?\s*(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/.exec(s); if(!m) return true;
+  if(gcd(+m[2],+m[3])>1) return false;
+  return !(m[1]&&+m[2]>=+m[3]);
+}
+/* lineaire uitdrukking met haakjes: "2(x+3) - 4", "-x-19", "0,05x" -> {x,k}; null als het niet lukt */
+function parseSide(str,v){
+  var s=norm(str).replace(/[·*×]/g,'*');
+  if(v&&v!=='x') s=s.replace(new RegExp(v,'gi'),'x'); else s=s.replace(/X/g,'x');
+  if(!s) return null;
+  var i=0;
+  function peek(){return s.charAt(i)}
+  function lin(x,k){return {x:x,k:k}}
+  function addL(a,b,sg){return lin(sg>0?add(a.x,b.x):sub(a.x,b.x),sg>0?add(a.k,b.k):sub(a.k,b.k))}
+  function mulL(a,b){ if(!isZ(a.x)&&!isZ(b.x)) throw 0; return lin(add(mul(a.x,b.k),mul(a.k,b.x)),mul(a.k,b.k)) }
+  function expr(){
+    var sg=1; if(peek()==='+'||peek()==='-'){sg=peek()==='-'?-1:1;i++}
+    var r=termP(); if(sg<0) r=lin(Q(-r.x.n,r.x.d),Q(-r.k.n,r.k.d));
+    while(peek()==='+'||peek()==='-'){var g=peek()==='-'?-1:1;i++;r=addL(r,termP(),g)}
+    return r;
+  }
+  function termP(){
+    var r=factor();
+    while(i<s.length){
+      var c=peek();
+      if(c==='*'){i++;r=mulL(r,factor())}
+      else if(c==='('||c==='x'){r=mulL(r,factor())}
+      else break;
+    }
+    return r;
+  }
+  function factor(){
+    var c=peek();
+    if(c==='('){i++;var r=expr();if(peek()!==')')throw 0;i++;return r}
+    if(c==='x'){i++;return lin(Q(1),Q(0))}
+    if(c==='-'){i++;var f=factor();return lin(Q(-f.x.n,f.x.d),Q(-f.k.n,f.k.d))}
+    var m=/^\d+(?:\.\d+)?(?:\/\d+)?/.exec(s.slice(i)); if(!m) throw 0;
+    i+=m[0].length; var q=parseNum(m[0]); if(!q) throw 0; return lin(Q(0),q);
+  }
+  try{var r=expr(); if(i!==s.length) return null; return r}catch(e){return null}
+}
+/* losse termen in volgorde, zonder samen te nemen: "12x - 7" -> [{c,x}] */
+function parseTerms(str){
+  var s=norm(str).replace(/X/g,'x'); if(!s) return null;
+  var re=/([+-]?)(\d+(?:\.\d+)?(?:\/\d+)?)?(x?)/y, pos=0, out=[], first=true;
+  while(pos<s.length){
+    re.lastIndex=pos; var m=re.exec(s);
+    if(!m||!m[0]||(!m[2]&&!m[3])) return null;
+    if(!first&&!m[1]) return null;
+    var v=m[2]?parseNum(m[2]):Q(1); if(!v) return null;
+    if(m[1]==='-') v=Q(-v.n,v.d);
+    out.push({c:v,x:!!m[3]}); pos=re.lastIndex; first=false;
+  }
+  return out;
+}
+function term(c,isX,v,first){
+  var a=Q(Math.abs(c.n),c.d), body=isX?((isOne(a)?'':fmtH(a))+'<i>'+(v||'x')+'</i>'):fmtH(a);
+  return first?((c.n<0?'−':'')+body):((c.n<0?' − ':' + ')+body);
+}
+function fmtTerms(list,v){ if(!list.length) return '0'; return list.map(function(t,i){return term(t.c,t.x,v||'x',i===0)}).join('') }
+function sideTerms(s){var l=[];if(!isZ(s.x))l.push({c:s.x,x:true});if(!isZ(s.k)||!l.length)l.push({c:s.k,x:false});return l}
+function fmtSide(s,v){return fmtTerms(sideTerms(s),v)}
+function S2(x,k){return {x:typeof x==='number'?Q(x):x,k:typeof k==='number'?Q(k):k}}
+function sideEq(a,b){return eq(a.x,b.x)&&eq(a.k,b.k)}
+function evalSide(s,v){return add(mul(s.x,v),s.k)}
+function plainSide(s){var o='';if(!isZ(s.x))o+=fmt(s.x)+'x';if(!isZ(s.k)||!o)o+=(s.k.n>=0&&o?'+':'')+fmt(s.k);return o}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[ri(0,a.length-1)]}
+function nz(a,b){var v=0;while(!v)v=ri(a,b);return v}
+function tryGen(f){for(var i=0;i<4000;i++){var r=f();if(r)return r}throw new Error('geen som gevonden')}
+function it(v){return '<i>'+v+'</i>'}
+function N(n){return fmt(Q(n))}
+
+/* ---------- niveau ---------- */
+var LKEY='vlakke-figuren-niveau', LNAME={k:'KGT',t:'vmbo-T'};
+function LV(){try{var v=localStorage.getItem(LKEY)||localStorage.getItem('vergelijkingen-niveau');return v==='k'?'k':'t'}catch(e){return 't'}}
+function LVset(){try{return !!localStorage.getItem(LKEY)}catch(e){return false}}
+function onLv(lv){return !lv||lv.indexOf(LV())>=0}
+var LVL=LV();
+function letter(){return LVL==='k'?pick(['x','a','t','p','b']):pick(['x','x','a','b','t','p','n','y','k'])}
+/* ---------- navigatie tussen de onderdelen ---------- */
+function sitePages(){return (window.SITE||[]).filter(function(p){return onLv(p.lv)})}
+function buildNav(){
+  var L=sitePages(), i=-1; L.forEach(function(p,j){if(p.id===window.THIS)i=j});
+  var top=$('#lesnr'); if(top&&i>=0) top.innerHTML='Onderdeel '+(i+1)+' van '+L.length+' \u00b7 <a href="index.html">niveau '+LNAME[LVL]+'</a>';
+  var nav=$('#nav'); if(!nav) return;
+  var prev=i>0?L[i-1]:null, next=i>=0&&i<L.length-1?L[i+1]:null;
+  nav.innerHTML=(prev?'<a class="navbtn" href="'+prev.f+'">\u2190 '+prev.t+'</a>':'<a class="navbtn" href="index.html">\u2190 Overzicht</a>')+
+    (next?'<a class="navbtn primary" href="'+next.f+'">'+next.t+' \u2192</a>':'<a class="navbtn primary" href="index.html">Naar het overzicht</a>');
+  if(i<0){var me=(window.SITE||[]).filter(function(p){return p.id===window.THIS})[0]; if(me&&top) top.innerHTML='Hoort niet bij niveau '+LNAME[LVL]+' \u00b7 <a href="index.html">niveau kiezen</a>'}
+}
+/* ---------- voortgang ---------- */
+var PKEY='vlakke-figuren-voortgang';
+function loadP(){try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return {}}}
+function saveP(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}}
+function getCount(page,part){return (loadP()[page]||{})[part]||0}
+function bump(page,part){var p=loadP();p[page]=p[page]||{};p[page][part]=(p[page][part]||0)+1;saveP(p)}
+
+/* ---------- iconen voor de knop in het animatieblok ---------- */
+var ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+ replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.5L7 6l5 4.5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'};
+function setOvl(btn,state){btn.innerHTML=ICON[state];btn.setAttribute('aria-label',state==='pause'?'Pauzeren':state==='replay'?'Opnieuw afspelen':'Afspelen')}
+/* ---------- pijl uit het schrift ---------- */
+var ARROW='<svg viewBox="0 0 20 40" aria-hidden="true"><path class="ar" d="M17 3C3 10 3 28 13 35"/><path class="ah" d="M16.5 37.5l-7.5 .2 4.6-6.2z"/></svg>';
+
+/* ---------- stap voor stap, geanimeerd ---------- */
+function Player(box,ex){
+  var i=0, play=false, t=0, n=ex.lines.length;
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div></div><p class="pl-note" aria-live="polite"></p>'+
+    '<div class="bar"><button type="button" class="btn primary pl-play">Afspelen</button><button type="button" class="btn pl-prev">Vorige</button>'+
+    '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div>';
+  var g=$('.pl',box), note=$('.pl-note',box);
+  function draw(anim){
+    var h='';
+    for(var k=0;k<=i;k++){
+      var L=ex.lines[k], nw=anim&&k===i&&k>0, mk=(k===i-1&&ex.lines[i].mark)?ex.lines[i].mark:null, cls=nw?(L.op?' neweq':' neweq quick'):'';
+      if(k>0) h+=L.op?'<span class="opl'+(nw?' new':'')+'"><span class="lab">'+L.op+'</span>'+ARROW+'</span><span></span><span></span><span></span><span class="opr'+(nw?' new':'')+'">'+ARROW+'<span class="lab">'+L.op+'</span></span>'
+                    :'<span class="gap"></span><span></span><span></span><span></span><span></span>';
+      h+='<span></span><span class="l'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.l||L.l)+'</span><span class="e'+cls+(L.fin?' fin':'')+'">=</span><span class="r'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.r||L.r)+'</span><span></span>';
+    }
+    g.innerHTML=h; note.innerHTML=ex.lines[i].note||'';
+    $('.pl-count',box).textContent='Stap '+(i+1)+' van '+n;
+    $('.pl-prev',box).disabled=i===0; $('.pl-next',box).disabled=i>=n-1;
+    $('.pl-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
+    setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+  }
+  function next(){ if(i<n-1){i++;draw(true)} if(i>=n-1){play=false;draw(true)} else if(play){t=setTimeout(next,still()?1800:3800)} }
+  $('.pl-next',box).onclick=function(){play=false;clearTimeout(t);next()};
+  $('.pl-prev',box).onclick=function(){play=false;clearTimeout(t);if(i>0){i--;draw(false)}};
+  $('.pl-again',box).onclick=function(){play=false;clearTimeout(t);i=0;draw(false)};
+  $('.ovl',box).onclick=function(){$('.pl-play',box).click()};
+  $('.pl-play',box).onclick=function(){
+    if(play){play=false;clearTimeout(t);draw(false);return}
+    if(i>=n-1){i=0;draw(false)}
+    play=true;draw(false);t=setTimeout(next,still()?600:1400);
+  };
+  draw(false);
+}
+
+/* ---------- een script met eigen tekening: afspelen, volgende, opnieuw ---------- */
+function Script(box,opt){
+  /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
+  var i=0, play=false, t=0, n=opt.steps.length;
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div></div><p class="pl-note" aria-live="polite"></p><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
+    '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
+  var stage=$('.sc-stage',box);
+  function show(){
+    $('.pl-note',box).innerHTML=opt.steps[i].t; $('.sc-count',box).textContent='Stap '+(i+1)+' van '+n;
+    $('.sc-next',box).disabled=i>=n-1; $('.sc-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
+    setOvl($('.ovl',box),play?'pause':(i>=n-1?'replay':'play'));
+  }
+  function start(){clearTimeout(t);i=0;opt.setup(stage);show()}
+  function next(){ if(i>=n-1){play=false;show();return} i++; if(opt.steps[i].run)opt.steps[i].run(stage); if(i>=n-1)play=false; show(); if(play)t=setTimeout(next,still()?1800:(opt.delay||3600)) }
+  $('.ovl',box).onclick=function(){$('.sc-play',box).click()};
+  $('.sc-next',box).onclick=function(){play=false;clearTimeout(t);next()};
+  $('.sc-again',box).onclick=function(){play=false;start()};
+  $('.sc-play',box).onclick=function(){ if(play){play=false;clearTimeout(t);show();return} if(i>=n-1)start(); play=true;show();t=setTimeout(next,still()?500:1000) };
+  start();
+}
+
+/* ---------- termen die verhuizen (FLIP-animatie) ---------- */
+function TermBoard(box,opt){
+  var L=[],R=[],uid=0,self={};
+  opt=opt||{};
+  function inner(t,first,explicit){var a=Q(Math.abs(t.c.n),t.c.d),body=t.x?((isOne(a)?'':fmtH(a))+'<i>x</i>'):fmtH(a),sg=t.c.n<0?'\u2212':((first&&!explicit)?'':'+');
+    return (sg?'<span class="sg">'+sg+'</span>'+(first&&t.c.n<0?'':' '):'')+body}
+  function chip(t,first){return '<button type="button" class="chip '+(t.x?'cx':'cn')+(t.fresh?' moved':'')+'" data-id="'+t.id+'"'+(opt.click?'':' tabindex="-1" disabled')+' aria-label="term '+esc(term(t.c,t.x,'x',true).replace(/<[^>]+>/g,''))+'">'+inner(t,first)+'</button>'}
+  function draw(){
+    box.innerHTML='<div class="board math">'+(L.length?L.map(function(t,i){return chip(t,i===0)}).join(''):'<span class="zero">0</span>')+'<span class="is">=</span>'+
+      (R.length?R.map(function(t,i){return chip(t,i===0)}).join(''):'<span class="zero">0</span>')+'</div>';
+    L.concat(R).forEach(function(t){t.fresh=false});
+  }
+  function rects(){var m={};$$('.chip',box).forEach(function(c){m[c.dataset.id]=c.getBoundingClientRect()});return m}
+  function flip(before){
+    if(still()) return;
+    var after=rects();
+    $$('.chip',box).forEach(function(c){var a=before[c.dataset.id],b=after[c.dataset.id];if(!a||!b)return;
+      var dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy)return;c.style.transition='none';c.style.transform='translate('+dx+'px,'+dy+'px)'});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){$$('.chip',box).forEach(function(c){c.style.transition='transform .85s cubic-bezier(.3,.7,.2,1)';c.style.transform=''})})});
+  }
+  self.set=function(e){L=e.L.map(function(t){return {c:t.c,x:t.x,id:++uid}});R=e.R.map(function(t){return {c:t.c,x:t.x,id:++uid}});draw()};
+  self.find=function(pred){var all=L.concat(R);for(var i=0;i<all.length;i++)if(pred(all[i],L.indexOf(all[i])>=0?'L':'R'))return all[i].id;return null};
+  self.move=function(id){
+    var before=rects(), from=L, to=R, ix=-1;
+    L.forEach(function(t,i){if(t.id==id)ix=i}); if(ix<0){from=R;to=L;R.forEach(function(t,i){if(t.id==id)ix=i})}
+    if(ix<0) return;
+    var t=from.splice(ix,1)[0], nt={c:Q(-t.c.n,t.c.d),x:t.x,id:t.id,fresh:true}; to.push(nt); draw();
+    var c=box.querySelector('.chip[data-id="'+id+'"]'), a0=before[id], dur=opt.slow?2800:1600;
+    if(c&&a0&&!still()&&c.animate){
+      var newH=inner(nt,to.length===1,true), oldH=inner(t,false,true), b0=c.getBoundingClientRect(), dx=a0.left-b0.left, dy=a0.top-b0.top;
+      var oldS=t.c.n<0?'\u2212':'+', newS=t.c.n<0?'+':'\u2212';
+      c.innerHTML=oldH; c.classList.add('flying');
+      var others=before; delete others[id]; flip(others);
+      c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate('+(dx/2)+'px,'+(dy/2-78)+'px) scale(1.12)',offset:.5},{transform:'none'}],{duration:dur,easing:'ease-in-out'});
+      setTimeout(function(){c.innerHTML=newH+'<span class="bubble">'+oldS+' wordt '+newS+'</span>';c.classList.add('signpop')},dur*.5);
+      setTimeout(function(){c.classList.remove('flying','signpop');var bb=$('.bubble',c);if(bb)bb.remove()},dur+1400);
+    } else flip(before);
+    if(opt.onChange) opt.onChange(self);
+  };
+  self.combine=function(){
+    function comb(side){var x=Q(0),k=Q(0);side.forEach(function(t){if(t.x)x=add(x,t.c);else k=add(k,t.c)});var o=[];if(!isZ(x))o.push({c:x,x:true,id:++uid,fresh:true});if(!isZ(k))o.push({c:k,x:false,id:++uid,fresh:true});return o}
+    L=comb(L);R=comb(R);draw();if(opt.onChange)opt.onChange(self);
+  };
+  self.sorted=function(){return L.every(function(t){return t.x})&&R.every(function(t){return !t.x})};
+  self.state=function(){return {L:L,R:R}};
+  box.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c&&opt.click)self.move(+c.dataset.id)});
+  return self;
+}
+
+/* ---------- haakjes wegwerken met bogen ---------- */
+function HaakAnim(box){
+  var self={}, T=[];
+  function clear(){T.forEach(clearTimeout);T=[]}
+  self.show=function(k,a,b,play){
+    clear();
+    var kt=k===-1?'−':N(k);
+    box.innerHTML='<div class="hk-wrap abox"><button type="button" class="ovl"></button><svg class="hk-svg" aria-hidden="true"></svg><div class="hk math"><span class="hk-k">'+kt+'</span><span>(</span><span class="hk-t1">'+fmtSide(S2(a,0))+'</span><span class="hk-t2">'+(b<0?' \u2212 ':' + ')+'<span class="hk-n">'+N(Math.abs(b))+'</span></span><span>)</span>'+
+      '<span class="hk-is"> = </span><span class="hk-r1">'+fmtSide(S2(k*a,0))+'</span><span class="hk-r2">'+term(Q(k*b),false,'x',false)+'</span></div>'+
+      '<p class="hk-note" aria-live="polite"></p></div>';
+    var note=$('.hk-note',box), svg=$('.hk-svg',box), wrap=$('.hk-wrap',box);
+    var n1=(k===-1?'−1':N(k))+' · '+fmtSide(S2(a,0))+' = '+fmtSide(S2(k*a,0)),
+        n2=(k===-1?'−1':N(k))+' · '+N(b)+' = '+N(k*b)+(k<0&&b<0?': min keer min is plus.':k<0?': min keer plus is min.':b<0?': plus keer min is min.':'.');
+    function pos(el){var r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();return {x:r.left-w.left+r.width/2,y:r.top-w.top}}
+    function arc(from,to,cls){var h=Math.max(30,Math.abs(to.x-from.x)*.45);
+      var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d','M'+from.x+' '+(from.y+2)+' C'+from.x+' '+(from.y-h)+' '+to.x+' '+(to.y-h)+' '+to.x+' '+(to.y+2));p.setAttribute('class','hk-arc '+cls);svg.appendChild(p);
+      var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=still()?0:L;
+      requestAnimationFrame(function(){p.style.transition='stroke-dashoffset .7s ease-out';p.style.strokeDashoffset=0})}
+    var seq=[], idx=0, paused=false, ovl=$('.ovl',box);
+    function stateIcon(){setOvl(ovl,idx>=seq.length?'replay':(paused||!T.length&&idx===0?'play':'pause'))}
+    function reset(){
+      svg.innerHTML=''; $('.hk-r1',box).classList.remove('on'); $('.hk-r2',box).classList.remove('on'); note.innerHTML='';
+      svg.setAttribute('width',wrap.offsetWidth); svg.setAttribute('height',wrap.offsetHeight);
+      var K=pos($('.hk-k',box)), A=pos($('.hk-t1',box)), B=pos($('.hk-t2 .hk-n',box));
+      seq=[[200,function(){arc(K,A,'a1');note.innerHTML=n1;$('.hk-t1',box).classList.add('hl')}],
+           [800,function(){$('.hk-r1',box).classList.add('on')}],
+           [1100,function(){arc(K,B,'a2');note.innerHTML=n1+'<br>'+n2;$('.hk-t1',box).classList.remove('hl');$('.hk-t2',box).classList.add('hl')}],
+           [800,function(){$('.hk-r2',box).classList.add('on');$('.hk-t2',box).classList.remove('hl')}]];
+      idx=0;
+    }
+    function run(){ if(idx>=seq.length){T=[];stateIcon();return} T=[setTimeout(function(){seq[idx][1]();idx++;run()},still()?0:seq[idx][0])]; stateIcon() }
+    function go(){ clear(); paused=false; reset(); run() }
+    ovl.onclick=function(){
+      if(idx>=seq.length||(!T.length&&idx===0&&!paused)){go();return}
+      if(paused){paused=false;run()} else {clear();paused=true;stateIcon()}
+    };
+    self.play=go;
+    setOvl($('.ovl',box),'play');
+    if(play!==false) requestAnimationFrame(go);
+  };
+  return self;
+}
+
+/* ---------- pagina: tabbladen Oefenen, Vrij proberen, Uitleg ---------- */
+var PG=null, CUR=null, ST=null, MOUNTED={};
+function frame(container,src,title){
+  container.insertAdjacentHTML('beforeend','<iframe class="appframe" title="'+esc(title||'Balansmethode')+'" src="'+src+'"></iframe>');
+}
+function initPage(page){
+  page.parts=page.parts.filter(function(p){return onLv(p.lv)});
+  PG=page; buildNav();
+  window.addEventListener('message',function(e){
+    var d=e.data||{};
+    $$('iframe.appframe').forEach(function(f){ if(f.contentWindow!==e.source) return;
+      if(d.lv==='h') f.style.height=Math.max(240,d.h+4)+'px';
+      if(d.lv==='solved'&&!d.custom&&f.dataset.part){bump(PG.id,f.dataset.part);drawTabs()}
+    });
+  });
+  $('#views').onclick=function(e){var b=e.target.closest('button');if(b)showView(b.dataset.v)};
+  var h=location.hash.slice(1), part=null;
+  page.parts.forEach(function(p){if(p.id===h)part=p});
+  var any=page.parts.some(function(p){return getCount(page.id,p.id)>0});
+  CUR=part||page.parts[0];
+  showView(h==='uitleg'||h==='vrij'?h:(part||any?'oefen':'uitleg'));
+}
+function showView(v){
+  $$('#views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
+  ['oefen','vrij','uitleg'].forEach(function(k){$('#v-'+k).hidden=k!==v});
+  if(!MOUNTED[v]){
+    MOUNTED[v]=true;
+    if(v==='uitleg'){ if(PG.player) PG.player($('#player')); else if(PG.example) Player($('#player'),PG.example); if(PG.uitlegExtra) PG.uitlegExtra($('#extra')); }
+    if(v==='vrij'){ PG.vrij($('#vrij')) }
+    if(v==='oefen'){ selectPart(CUR) }
+  }
+}
+function drawTabs(){
+  var h='';
+  PG.parts.forEach(function(p){
+    var c=getCount(PG.id,p.id), done=c>=p.goal;
+    h+='<button type="button" data-id="'+p.id+'" aria-pressed="'+(CUR===p)+'" class="'+(done?'done':'')+'"><span class="t">'+p.title+(p.extra?' <em>verdieping</em>':'')+'</span>'+
+       '<span class="c">'+(done?'✓ klaar · ':'')+Math.min(c,99)+' van '+p.goal+'</span></button>';
+  });
+  var t=$('#tabs'); t.innerHTML=h;
+  t.onclick=function(e){var b=e.target.closest('button');if(!b)return;PG.parts.forEach(function(p){if(p.id===b.dataset.id)selectPart(p)})};
+}
+function selectPart(p){
+  CUR=p; drawTabs();
+  var st=$('#stage');
+  if(p.app){
+    st.innerHTML='<p class="intro">'+(p.intro||'')+'</p>'; frame(st,'balansmethode.html#'+p.app+'&vast=1&embed=1');
+    $('iframe',st).dataset.part=p.id;
+  } else newTask();
+}
+function newTask(){ ST={t:CUR.make(),i:0,tries:0,shown:false,done:[]}; drawTask(true) }
+function drawTask(focus){
+  var t=ST.t, st=$('#stage'), h='';
+  if(CUR.intro) h+='<p class="intro">'+CUR.intro+'</p>';
+  h+='<div class="som"><span class="lbl">'+(t.label||'Som')+'</span><span class="big">'+t.head+'</span>'+(t.tag?'<span class="tag">'+t.tag+'</span>':'')+'</div><ol class="steps">';
+  ST.done.forEach(function(d){h+='<li class="ok"><div class="q">'+d.q+'</div><div class="a math">✓ '+d.a+'</div></li>'});
+  var s=t.steps[ST.i];
+  if(s) h+='<li class="cur"><div class="q">'+s.q+'</div><div class="in" id="in"></div><div class="fb" id="fb" role="status"></div></li>';
+  h+='</ol>';
+  if(!s){
+    h+='<div class="end"><div>✓ <b>Goed gedaan.</b> '+(t.done||'')+(ST.shown?' <span class="muted">Deze som telt niet mee, omdat je een antwoord hebt laten zien.</span>':'')+'</div>'+
+       '<div><button type="button" class="btn primary" id="nextTask">Volgende som</button></div></div>';
+  }
+  st.innerHTML=h; if(t.after) t.after();
+  if(!s){ $('#nextTask').onclick=newTask; if(focus) $('#nextTask').focus(); return }
+  mountStep(s,focus);
+}
+function fb(type,html){var f=$('#fb');if(!f)return;f.className='fb '+(html?'msg '+type:'');f.innerHTML=html||''}
+function stepDone(s,answerHtml){
+  ST.done.push({q:s.q,a:answerHtml}); ST.i++; ST.tries=0;
+  if(ST.i>=ST.t.steps.length&&!ST.shown){bump(PG.id,CUR.id);drawTabs()}
+  drawTask(true);
+}
+function wrong(s,msg){
+  ST.tries++;
+  var h='✗ <b>Nog niet goed.</b> '+(msg||'Kijk je berekening nog eens na.');
+  if(ST.tries>=2&&s.hint) h+='<span class="hint"><b>Hint:</b> '+s.hint+'</span>';
+  if(ST.tries>=3) h+=' <button type="button" class="link" id="showAns">Laat het antwoord zien</button>';
+  fb('bad',h);
+  var b=$('#showAns'); if(b) b.onclick=function(){ST.shown=true;stepDone(s,stepAnswer(s))};
+}
+function stepAnswer(s){
+  if(s.show) return s.show;
+  var v=ST.t.v||'x';
+  if(s.kind==='num') return (s.pre||'')+fmtH(s.ans)+(s.post||'');
+  if(s.kind==='side') return (s.pre||'')+fmtSide(s.ans,v);
+  if(s.kind==='eq') return fmtSide(s.L,v)+' = '+fmtSide(s.R,v);
+  if(s.kind==='mc') return s.opts.filter(function(o){return o.ok})[0].h;
+  return '';
+}
+function inp(id,ph,label){return '<input id="'+id+'" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(ph||'')+'" aria-label="'+(label||'Antwoord')+'">'}
+function mountStep(s,focus){
+  var box=$('#in'), v=ST.t.v||'x';
+  if(s.kind==='mc'){
+    box.innerHTML='<div class="mc">'+s.opts.map(function(o,i){return '<button type="button" class="btn math" data-i="'+i+'">'+o.h+'</button>'}).join('')+'</div>';
+    box.onclick=function(e){var b=e.target.closest('button');if(!b)return;var o=s.opts[+b.dataset.i];
+      if(o.ok) stepDone(s,o.h); else {b.disabled=true;wrong(s,o.fb)}};
+    return;
+  }
+  if(s.kind==='custom'){ s.mount(box,function(html){stepDone(s,html)},function(msg){wrong(s,msg)}); return }
+  var check;
+  if(s.kind==='eq'){
+    box.innerHTML='<span class="math row">'+inp('i1','','Linkerkant')+' = '+inp('i2','','Rechterkant')+'</span><button type="button" class="btn primary" id="go">Controleer</button>';
+    check=function(){
+      var a=parseSide($('#i1').value,v), b=parseSide($('#i2').value,v);
+      if(!a||!b) return fb('info','Vul links en rechts van het =-teken iets in.');
+      var okL=sideEq(a,s.L), okR=sideEq(b,s.R);
+      if(s.swapOK&&!(okL&&okR)&&sideEq(a,s.R)&&sideEq(b,s.L)){okL=okR=true}
+      if(okL&&okR){ if(!simplified($('#i1').value)||!simplified($('#i2').value)) return fb('info','Het klopt, maar vereenvoudig de breuk nog.'); return stepDone(s,stepAnswer(s)) }
+      var m=s.fb&&s.fb(a,b);
+      wrong(s,m||(okL?'De linkerkant klopt. Kijk nog eens naar de rechterkant.':okR?'De rechterkant klopt. Kijk nog eens naar de linkerkant.':null));
+    };
+  } else {
+    box.innerHTML='<span class="math row">'+(s.pre||'')+inp('i1',s.ph)+(s.post||'')+'</span><button type="button" class="btn primary" id="go">Controleer</button>';
+    check=function(){
+      var raw=$('#i1').value;
+      if(s.kind==='num'){
+        var n=parseNum(raw); if(!n) return fb('info','Vul een getal in. Een breuk typ je als 7/3 of 2 1/3.');
+        if(s.tol!==undefined){ if(Math.abs(num(n)-num(s.ans))<=s.tol) return stepDone(s,(s.pre||'')+fmtH(n)+(s.post||'')+(s.okNote?' <span class="muted">'+s.okNote+'</span>':'')); return wrong(s,s.fb&&s.fb(n)) }
+        if(!eq(n,s.ans)) return wrong(s,s.fb&&s.fb(n));
+        if(!simplified(raw)) return fb('info','Het getal klopt, maar vereenvoudig de breuk nog en haal de helen eruit.');
+        return stepDone(s,stepAnswer(s));
+      }
+      var p=parseSide(raw,v); if(!p) return fb('info','Dit kan ik niet lezen. Schrijf het bijvoorbeeld als 6'+v+' − 8.');
+      if(sideEq(p,s.ans)) return stepDone(s,stepAnswer(s));
+      wrong(s,s.fb&&s.fb(p));
+    };
+  }
+  $('#go').onclick=check;
+  box.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var i2=$('#i2');if(e.target.id==='i1'&&i2&&!i2.value)i2.focus();else check()});
+  if(focus) $('#i1').focus();
+}
+/* voor het testen: vul de huidige stap goed in */
+window.__solve=function(){
+  var s=ST&&ST.t.steps[ST.i]; if(!s) return false;
+  if(s.kind==='mc'){var i=0;s.opts.forEach(function(o,j){if(o.ok)i=j});$('#in button[data-i="'+i+'"]').click()}
+  else if(s.kind==='custom') s.auto();
+  else if(s.kind==='eq'){$('#i1').value=plainSide(s.L);$('#i2').value=plainSide(s.R);$('#go').click()}
+  else if(s.kind==='num'){$('#i1').value=fmt(s.ans).replace('\u2212','-');$('#go').click()}
+  else {$('#i1').value=plainSide(s.ans);$('#go').click()}
+  return true;
+};
+
+/* ---------- vrij proberen: invul-machine ---------- */
+function InvulMachine(box,def){
+  box.innerHTML='<div class="im"><label for="imEq">Vergelijking</label><div class="row"><input id="imEq" type="text" autocomplete="off" spellcheck="false" value="'+esc(def)+'"></div>'+
+    '<label for="imV">Vul in voor <span id="imL">x</span></label><div class="row"><button type="button" class="btn" id="imMin" aria-label="1 minder">− 1</button>'+
+    '<input id="imV" type="text" inputmode="text" autocomplete="off" value="1"><button type="button" class="btn" id="imPlus" aria-label="1 meer">+ 1</button></div>'+
+    '<div class="im-out" id="imOut" aria-live="polite"></div></div>';
+  function letter(s){var m=/[a-wyz]/i.exec(String(s).replace(/x/gi,''));return /x/i.test(s)||!m?'x':m[0].toLowerCase()}
+  function subH(raw,v,val){ /* vervang de letter door de waarde, met een keer-punt als er een getal voor staat */
+    var vs=fmt(val);
+    return esc(raw).replace(new RegExp('(\\d|\\))\\s*'+v,'g'),'$1 · '+(val.n<0?'('+vs+')':vs)).replace(new RegExp(v,'g'),val.n<0?'('+vs+')':vs).replace(/-/g,'−').replace(/\*/g,'·');
+  }
+  function upd(){
+    var raw=$('#imEq').value, v=letter(raw), parts=raw.split('='), out=$('#imOut'), val=parseNum($('#imV').value);
+    $('#imL').textContent=v;
+    if(parts.length!==2){out.innerHTML='<p class="msg info">Typ een vergelijking met een =-teken, bijvoorbeeld 15u + 20 = 80.</p>';return}
+    var L=parseSide(parts[0],v), R=parseSide(parts[1],v);
+    if(!L||!R){out.innerHTML='<p class="msg info">Deze vergelijking kan ik niet lezen.</p>';return}
+    if(!val){out.innerHTML='<p class="msg info">Vul een getal in.</p>';return}
+    var a=evalSide(L,val), b=evalSide(R,val), ok=eq(a,b), mx=Math.max(Math.abs(num(a)),Math.abs(num(b)),1);
+    function bar(w,c){return '<span class="imbar '+c+'" style="width:'+Math.round(100*Math.abs(num(w))/mx)+'%"></span>'}
+    out.innerHTML='<div class="im-grid"><span class="k">Links</span><span class="math">'+subH(parts[0].trim(),v,val)+' = <b>'+fmtH(a)+'</b></span>'+(a.n>=0&&b.n>=0?bar(a,'l'):'<span></span>')+
+      '<span class="k">Rechts</span><span class="math">'+subH(parts[1].trim(),v,val)+(sideEq(R,S2(0,b))&&/^[\s\d,.\-−]+$/.test(parts[1])?'':' = <b>'+fmtH(b)+'</b>')+'</span>'+(a.n>=0&&b.n>=0?bar(b,'r'):'<span></span>')+'</div>'+
+      (ok?'<p class="msg ok">✓ <b>Klopt.</b> '+it(v)+' = '+fmtH(val)+' is een oplossing van deze vergelijking.</p>'
+         :'<p class="msg info"><b>Klopt niet.</b> Links komt er '+(num(a)>num(b)?'meer':'minder')+' uit dan rechts. Probeer een ander getal.</p>');
+  }
+  $('#imEq').oninput=upd; $('#imV').oninput=upd;
+  $('#imMin').onclick=function(){var v=parseNum($('#imV').value)||Q(0);$('#imV').value=fmt(sub(v,Q(1))).replace('−','-');upd()};
+  $('#imPlus').onclick=function(){var v=parseNum($('#imV').value)||Q(0);$('#imV').value=fmt(add(v,Q(1))).replace('−','-');upd()};
+  upd();
+}
+/* ================= meetkunde ================= */
+var NS='http://www.w3.org/2000/svg';
+function P(x,y){return {x:x,y:y}}
+function vsub(a,b){return P(a.x-b.x,a.y-b.y)} function vadd(a,b){return P(a.x+b.x,a.y+b.y)} function vmul(a,k){return P(a.x*k,a.y*k)}
+function dot(a,b){return a.x*b.x+a.y*b.y} function cross(a,b){return a.x*b.y-a.y*b.x}
+function len(a){return Math.hypot(a.x,a.y)} function dist(a,b){return len(vsub(a,b))}
+function unit(a){var l=len(a)||1;return P(a.x/l,a.y/l)}
+function rot(p,deg,c){c=c||P(0,0);var r=deg*Math.PI/180,s=Math.sin(r),co=Math.cos(r),d=vsub(p,c);return P(c.x+d.x*co-d.y*s,c.y+d.x*s+d.y*co)}
+function angAt(v,a,b){var u=vsub(a,v),w=vsub(b,v);return Math.acos(Math.max(-1,Math.min(1,dot(u,w)/(len(u)*len(w)))))*180/Math.PI}
+function dirDeg(a){return Math.atan2(a.y,a.x)*180/Math.PI}
+function centroid(ps){var x=0,y=0;ps.forEach(function(p){x+=p.x;y+=p.y});return P(x/ps.length,y/ps.length)}
+function interLines(p1,d1,p2,d2){var c=cross(d1,d2);if(Math.abs(c)<1e-9)return null;var t=cross(vsub(p2,p1),d2)/c;return vadd(p1,vmul(d1,t))}
+function reflect(p,a,b){var d=unit(vsub(b,a)),v=vsub(p,a),pr=vadd(a,vmul(d,dot(v,d)));return vsub(vmul(pr,2),p)}
+function polyAngles(ps){var n=ps.length;return ps.map(function(p,i){return angAt(p,ps[(i+n-1)%n],ps[(i+1)%n])})}
+function isConvex(ps){var n=ps.length,s=0;for(var i=0;i<n;i++){var c=cross(vsub(ps[(i+1)%n],ps[i]),vsub(ps[(i+2)%n],ps[(i+1)%n]));if(Math.abs(c)<1e-9)return false;if(!s)s=Math.sign(c);else if(Math.sign(c)!==s)return false}return true}
+function selfCross(ps){if(ps.length<4)return false;function x(a,b,c,d){var d1=cross(vsub(b,a),vsub(c,a)),d2=cross(vsub(b,a),vsub(d,a)),d3=cross(vsub(d,c),vsub(a,c)),d4=cross(vsub(d,c),vsub(b,c));return d1*d2<0&&d3*d4<0}
+  var n=ps.length;for(var i=0;i<n;i++)for(var j=i+2;j<n;j++){if(i===0&&j===n-1)continue;if(x(ps[i],ps[(i+1)%n],ps[j],ps[(j+1)%n]))return true}return false}
+
+/* eigenschappen + naam van een veelhoek; tol in graden en relatief voor lengtes */
+function analyse(ps,o){
+  o=o||{}; var ta=o.ta||1.2, tl=o.tl||0.025, n=ps.length;
+  var sides=[],i,j; for(i=0;i<n;i++) sides.push(vsub(ps[(i+1)%n],ps[i]));
+  var L=sides.map(len), A=polyAngles(ps), mean=L.reduce(function(a,b){return a+b},0)/n;
+  function eqL(a,b){return Math.abs(a-b)<=tl*mean}
+  function par(a,b){return Math.abs(Math.asin(Math.max(-1,Math.min(1,cross(unit(a),unit(b))))))*180/Math.PI<ta}
+  var right=A.map(function(a){return Math.abs(a-90)<ta});
+  /* groepen gelijke zijden */
+  var grp=new Array(n).fill(0),g=0; for(i=0;i<n;i++){if(grp[i])continue;var m=[i];for(j=i+1;j<n;j++)if(!grp[j]&&eqL(L[i],L[j]))m.push(j);if(m.length>1){g++;m.forEach(function(k){grp[k]=g})}}
+  var pars=[]; for(i=0;i<n;i++)for(j=i+1;j<n;j++)if(par(sides[i],sides[j]))pars.push([i,j]);
+  var r={n:n,L:L,A:A,right:right,grp:grp,pars:pars,convex:isConvex(ps),cross:selfCross(ps)};
+  var nr=right.filter(Boolean).length, allEq=L.every(function(l){return eqL(l,L[0])});
+  if(n===3){
+    var e=[eqL(L[0],L[1]),eqL(L[1],L[2]),eqL(L[2],L[0])].filter(Boolean).length;
+    r.name=e===3?'gelijkzijdige driehoek':(e>=1&&nr?'gelijkbenige rechthoekige driehoek':nr?'rechthoekige driehoek':e>=1?'gelijkbenige driehoek':'gewone driehoek');
+  } else if(n===4){
+    if(r.cross){r.name='geen vierhoek (de zijden kruisen)';}
+    else {
+      var p1=par(sides[0],sides[2]),p2=par(sides[1],sides[3]);
+      if(p1&&p2) r.name=nr===4&&allEq?'vierkant':nr===4?'rechthoek':allEq?'ruit':'parallellogram';
+      else if(p1||p2){var legs=p1?[1,3]:[0,2];
+        r.name=nr>=2?'rechthoekig trapezium':eqL(L[legs[0]],L[legs[1]])?'gelijkbenig trapezium':'trapezium';}
+      else if(r.convex&&((eqL(L[0],L[1])&&eqL(L[2],L[3]))||(eqL(L[1],L[2])&&eqL(L[3],L[0])))) r.name='vlieger';
+      else r.name='gewone vierhoek';
+    }
+  } else r.name=['','','','','','vijfhoek','zeshoek','zevenhoek','achthoek'][n]||n+'-hoek';
+  r.sum=A.reduce(function(a,b){return a+b},0);
+  r.sym=r.cross?[]:symAxes(ps,tl*mean);
+  return r;
+}
+
+/* symmetrieassen: lijnen door het zwaartepunt en een hoekpunt of het midden van een zijde */
+function symAxes(ps,tol){
+  var n=ps.length,c=centroid(ps),cand=[],out=[];tol=tol||0.05;
+  ps.forEach(function(p,i){cand.push(p);cand.push(vmul(vadd(p,ps[(i+1)%n]),.5))});
+  cand.forEach(function(q){ if(dist(q,c)<1e-6) return;
+    var d=unit(vsub(q,c));
+    if(out.some(function(o){return Math.abs(cross(o.d,d))<1e-3})) return;
+    var b=vadd(c,d), ok=ps.every(function(p){var r=reflect(p,c,b);return ps.some(function(t){return dist(t,r)<=tol})});
+    if(ok) out.push({c:c,d:d});
+  });
+  return out;
+}
+/* ================= tekenen ================= */
+function Fig(box,o){
+  o=o||{}; var f={};
+  var pad=o.pad===undefined?28:o.pad, cw=box.clientWidth||520, W=o.sx?Math.round((o.x1-o.x0)*o.sx+2*pad):Math.max(300,Math.min(o.maxW||560,cw)), sx=o.sx||(W-2*pad)/(o.x1-o.x0), H=Math.round((o.y1-o.y0)*sx+2*pad);
+  function X(x){return pad+(x-o.x0)*sx} function Y(y){return H-pad-(y-o.y0)*sx}
+  function iX(px){return o.x0+(px-pad)/sx} function iY(py){return o.y0+(H-pad-py)/sx}
+  var h='<svg class="fg" viewBox="0 0 '+W+' '+H+'" style="max-width:'+W+'px" role="img" aria-label="'+esc(o.title||'Figuur')+'">';var sid='fgs'+(Fig.n=(Fig.n||0)+1);h+='<g class="fg-scene" id="'+sid+'">';
+  if(o.grid){h+='<g class="fg-grid">';for(var x=Math.ceil(o.x0);x<=o.x1;x++)h+='<line x1="'+X(x)+'" y1="'+Y(o.y0)+'" x2="'+X(x)+'" y2="'+Y(o.y1)+'"/>';for(var y=Math.ceil(o.y0);y<=o.y1;y++)h+='<line x1="'+X(o.x0)+'" y1="'+Y(y)+'" x2="'+X(o.x1)+'" y2="'+Y(y)+'"/>';h+='</g>'}
+  if(o.axes){h+='<g class="fg-ax"><line x1="'+X(o.x0)+'" y1="'+Y(0)+'" x2="'+X(o.x1)+'" y2="'+Y(0)+'"/><line x1="'+X(0)+'" y1="'+Y(o.y0)+'" x2="'+X(0)+'" y2="'+Y(o.y1)+'"/>';
+    for(x=Math.ceil(o.x0);x<=o.x1;x++)if(x)h+='<text x="'+X(x)+'" y="'+(Y(0)+17)+'" class="tx">'+String(x).replace('-','−')+'</text>';
+    for(y=Math.ceil(o.y0);y<=o.y1;y++)if(y)h+='<text x="'+(X(0)-7)+'" y="'+(Y(y)+5)+'" class="ty">'+String(y).replace('-','−')+'</text>';
+    h+='<text x="'+(X(0)-7)+'" y="'+(Y(0)+17)+'" class="ty">0</text></g>'}
+  h+='<g class="fg-l"></g><g class="fg-t"></g></g><rect class="fg-hit" x="0" y="0" width="'+W+'" height="'+H+'"/></svg>';
+  box.innerHTML='<div class="fgw">'+h+'</div>';
+  var svg=$('svg',box), L=$('.fg-l',box), T=$('.fg-t',box);
+  function el(t,a,par){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);(par||L).appendChild(n);return n}
+  function S(p){return P(X(p.x),Y(p.y))}
+  f.sid=sid; f.el=el; f.S=S; f.X=X; f.Y=Y; f.W=W; f.H=H; f.sx=sx; f.o=o; f.svg=svg; f.L=L; f.T=T;
+  f.clear=function(){L.innerHTML='';T.innerHTML=''};
+  f.wp=function(ev){var r=svg.getBoundingClientRect();return P(iX((ev.clientX-r.left)/r.width*W),iY((ev.clientY-r.top)/r.height*H))};
+  f.sp=function(ev){var r=svg.getBoundingClientRect();return P((ev.clientX-r.left)/r.width*W,(ev.clientY-r.top)/r.height*H)};
+  f.hit=$('.fg-hit',box);
+  f.poly=function(ps,cls,close){return el(close===false?'polyline':'polygon',{points:ps.map(function(p){var s=S(p);return s.x.toFixed(1)+','+s.y.toFixed(1)}).join(' '),'class':'fp '+(cls||'')})};
+  f.seg=function(a,b,cls){var A=S(a),B=S(b);return el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,'class':'fs '+(cls||'')})};
+  f.dot=function(p,cls,r){var s=S(p);return el('circle',{cx:s.x,cy:s.y,r:r||5,'class':'fd '+(cls||'')},T)};
+  f.text=function(p,t,cls,dx,dy){var s=S(p);var n=el('text',{x:s.x+(dx||0),y:s.y+(dy||0),'class':'ft '+(cls||'')},T);n.textContent=t;return n};
+  /* letter bij een hoekpunt, naar buiten */
+  f.label=function(ps,i,t,cls){var c=centroid(ps),p=ps[i],d=unit(vsub(S(p),S(c)));var s=S(p);var n=el('text',{x:s.x+d.x*16,y:s.y+d.y*16+6,'class':'fl '+(cls||'')},T);n.textContent=t;return n};
+  /* hoekboog met tekst */
+  f.arc=function(v,a,b,txt,cls,r){
+    r=r||26; var V=S(v),A=S(a),B=S(b), u=unit(vsub(A,V)), w=unit(vsub(B,V));
+    var ang=Math.acos(Math.max(-1,Math.min(1,dot(u,w)))), sweep=cross(u,w)>0?1:0;
+    var p1=vadd(V,vmul(u,r)), p2=vadd(V,vmul(w,r));
+    var g=el('g',{'class':'fa '+(cls||'')});
+    el('path',{d:'M'+p1.x+' '+p1.y+' A'+r+' '+r+' 0 0 '+sweep+' '+p2.x+' '+p2.y},g);
+    if(txt!==undefined&&txt!==null&&txt!==''){var m=unit(vadd(u,w)); if(len(vadd(u,w))<1e-6)m=P(-u.y,u.x); var rr=r+(ang<0.6?26:16), q=vadd(V,vmul(m,rr));
+      var t=el('text',{x:q.x,y:q.y+5,'class':'fat'},g);t.textContent=txt}
+    return g;
+  };
+  f.rightMark=function(v,a,b,cls){var V=S(v),u=unit(vsub(S(a),V)),w=unit(vsub(S(b),V)),k=12;
+    var p1=vadd(V,vmul(u,k)),p2=vadd(p1,vmul(w,k)),p3=vadd(V,vmul(w,k));return el('path',{d:'M'+p1.x+' '+p1.y+' L'+p2.x+' '+p2.y+' L'+p3.x+' '+p3.y,'class':'fr '+(cls||'')})};
+  f.ticks=function(a,b,n,cls){var A=S(a),B=S(b),m=vmul(vadd(A,B),.5),d=unit(vsub(B,A)),nn=P(-d.y,d.x);
+    for(var i=0;i<n;i++){var c=vadd(m,vmul(d,(i-(n-1)/2)*6));el('line',{x1:c.x-nn.x*7,y1:c.y-nn.y*7,x2:c.x+nn.x*7,y2:c.y+nn.y*7,'class':'fk '+(cls||'')})}};
+  f.parArrow=function(a,b,n,cls){var A=S(a),B=S(b),m=vmul(vadd(A,B),.5),d=unit(vsub(B,A)),nn=P(-d.y,d.x);
+    for(var i=0;i<n;i++){var c=vadd(m,vmul(d,(i-(n-1)/2)*8+4)),t1=vadd(vsub(c,vmul(d,8)),vmul(nn,6)),t2=vsub(vsub(c,vmul(d,8)),vmul(nn,6));
+      el('path',{d:'M'+t1.x+' '+t1.y+' L'+c.x+' '+c.y+' L'+t2.x+' '+t2.y,'class':'fpa '+(cls||'')})}};
+  /* alle tekens van een veelhoek */
+  f.marks=function(ps,an,opt){opt=opt||{};an=an||analyse(ps);var n=ps.length;
+    if(opt.right!==false) an.right.forEach(function(r,i){if(r)f.rightMark(ps[i],ps[(i+n-1)%n],ps[(i+1)%n])});
+    if(opt.ticks!==false) an.grp.forEach(function(g,i){if(g)f.ticks(ps[i],ps[(i+1)%n],g)});
+    if(opt.par!==false&&n>3) an.pars.forEach(function(pr,k){if(k<2){f.parArrow(ps[pr[0]],ps[(pr[0]+1)%n],k+1);var a=ps[pr[1]],b=ps[(pr[1]+1)%n];
+      var d0=vsub(ps[(pr[0]+1)%n],ps[pr[0]]),d1=vsub(b,a); if(dot(d0,d1)<0){f.parArrow(b,a,k+1)}else f.parArrow(a,b,k+1)}});
+  };
+  f.onPick=function(cb){$('.fg-hit',box).addEventListener('click',function(ev){var r=svg.getBoundingClientRect();cb(P(iX((ev.clientX-r.left)/r.width*W),iY((ev.clientY-r.top)/r.height*H)))})};
+  f.pickAt=function(p){var r=svg.getBoundingClientRect();$('.fg-hit',box).dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+X(p.x)/W*r.width,clientY:r.top+Y(p.y)/H*r.height}))};
+  /* slepen van punten: cb(index, wereldpunt) */
+  f.draggable=function(getPts,cb,snap){
+    var hit=$('.fg-hit',box), cur=-1;
+    function wp(ev){var r=svg.getBoundingClientRect();return P(iX((ev.clientX-r.left)/r.width*W),iY((ev.clientY-r.top)/r.height*H))}
+    hit.addEventListener('pointerdown',function(ev){var p=wp(ev),ps=getPts(),best=-1,bd=1e9;ps.forEach(function(q,i){var d=dist(S(q),S(p));if(d<bd){bd=d;best=i}});
+      if(bd<34){cur=best;hit.setPointerCapture(ev.pointerId);ev.preventDefault()}});
+    hit.addEventListener('pointermove',function(ev){if(cur<0)return;var p=wp(ev);p.x=Math.max(o.x0,Math.min(o.x1,p.x));p.y=Math.max(o.y0,Math.min(o.y1,p.y));if(snap)p=snap(p);cb(cur,p)});
+    function up(){cur=-1} hit.addEventListener('pointerup',up); hit.addEventListener('pointercancel',up);
+  };
+  return f;
+}
+/* passend kader rond punten */
+function frameFor(ps,m){m=m||0.9;var xs=ps.map(function(p){return p.x}),ys=ps.map(function(p){return p.y});return {x0:Math.min.apply(null,xs)-m,x1:Math.max.apply(null,xs)+m,y0:Math.min.apply(null,ys)-m,y1:Math.max.apply(null,ys)+m}}
+function drawPoly(box,ps,opt){opt=opt||{};var fr=frameFor(ps,opt.margin||1);var F=Fig(box,Object.assign(fr,{maxW:opt.maxW||420,title:opt.title}));F.poly(ps,opt.cls||'s1');
+  if(opt.marks!==false)F.marks(ps,null,opt.marksOpt);if(opt.letters)opt.letters.forEach(function(t,i){F.label(ps,i,t)});return F}
+/* ================= tekenbord met liniaal, koershoekmeter en passer ================= */
+function dv(deg){var r=deg*Math.PI/180;return P(Math.cos(r),Math.sin(r))}
+function dirOf(a,b){return dirDeg(vsub(b,a))}
+function adiff(a,b){var d=((a-b)%360+540)%360-180;return d}        /* verschil in graden, -180..180 */
+function cm(v){return String(Math.round(v*10)/10).replace('.',',')+' cm'}
+function gr(v){return Math.round(v)+'°'}
+function svgEl(t,a,par){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);if(par)par.appendChild(n);return n}
+
+/* Bord: tekent de toestand st op een Fig. Wereldmaat: cm. */
+function Bord(box,fr,opt){
+  opt=opt||{};
+  var f=Fig(box,Object.assign({},fr,{maxW:opt.maxW||600,pad:8,title:opt.title||'Tekenblad'}));
+  var b={f:f,st:opt.st||{pts:{},segs:[],rays:[],arcs:[]}};
+  b.draw=function(){
+    var st=b.st; f.clear();
+    if(st.fill) f.poly(st.fill.map(function(n){return st.pts[n]}),'fill');
+    (st.arcs||[]).forEach(function(a){var ps=[];for(var t=a.a0;t<=a.a1+0.01;t+=2)ps.push(vadd(a.c,vmul(dv(t),a.r)));f.poly(ps,'arcl',false)});
+    (st.rays||[]).forEach(function(r){f.seg(r.p,vadd(r.p,vmul(dv(r.d),40)),'ray')});
+    (st.segs||[]).forEach(function(s){f.seg(st.pts[s[0]],st.pts[s[1]],'side')});
+    (st.marks||[]).forEach(function(m){f.arc(st.pts[m[0]],st.pts[m[1]],st.pts[m[2]],m[3],'small',22)});
+    var names=Object.keys(st.pts), all=names.map(function(n){return st.pts[n]}), c=all.length>1?centroid(all):P(0,-1);
+    if(st.center) c=st.center;
+    names.forEach(function(n){var p=st.pts[n];f.dot(p,'pt',4.5);var s=f.S(p),d=unit(vsub(s,f.S(c)));if(len(vsub(s,f.S(c)))<1)d=P(0,1);
+      var t=f.el('text',{x:s.x+d.x*17,y:s.y+d.y*17+6,'class':'fl'},f.T);t.textContent=n});
+    if(st.ruler) drawRuler(b,st.ruler);
+    if(st.passer) drawPasser(b,st.passer);
+    if(st.koers) drawKoers(b,st.koers);
+    if(st.pink){if(st.pinkFrom)f.seg(st.pinkFrom,st.pink,'pinkleg');var ps=f.S(st.pink);svgEl('circle',{cx:ps.x,cy:ps.y,r:8,'class':'pinkdot'},f.T);}
+  };
+  return b;
+}
+/* liniaal langs richting u (graden) vanaf punt s; val = getekende lengte */
+function drawRuler(b,R){
+  var f=b.f, g=svgEl('g',{'class':'ruler'},f.T), u=dv(R.u), n=P(u.y,-u.x), w=0.95, L=R.len;
+  function S(p){return f.S(p)}
+  var a=vadd(R.s,vmul(u,-0.35)), bb=vadd(R.s,vmul(u,L+0.35)), c=vadd(bb,vmul(n,w)), d=vadd(a,vmul(n,w));
+  svgEl('polygon',{points:[a,bb,c,d].map(function(p){var q=S(p);return q.x+','+q.y}).join(' '),'class':'rl-body'},g);
+  for(var k=0;k<=L*10+0.01;k++){var t=k%10===0?0.42:k%5===0?0.28:0.16, p=vadd(R.s,vmul(u,k/10)), q=vadd(p,vmul(n,t)), P1=S(p),Q1=S(q);
+    svgEl('line',{x1:P1.x,y1:P1.y,x2:Q1.x,y2:Q1.y,'class':'rl-t'},g);
+    if(k%10===0){var lp=S(vadd(p,vmul(n,0.66)));var tx=svgEl('text',{x:lp.x,y:lp.y+5,'class':'rl-n'},g);tx.textContent=k/10}}
+  if(R.val!==undefined){
+    var e=vadd(R.s,vmul(u,R.val));
+    f.seg(R.s,e,'side draft'); var E=S(e);
+    svgEl('circle',{cx:E.x,cy:E.y,r:11,'class':'handle'},g);
+    if(R.read){var tp=S(vadd(e,vmul(n,-0.55)));var t2=svgEl('text',{x:tp.x,y:tp.y+5,'class':'readout'},g);t2.textContent=cm(R.val)}
+  }
+}
+/* koershoekmeter, zoals in de app Koershoekmeter: schaal met de klok mee, noordpijl op 0, rode lijn met knop, zwarte draaiknop */
+function drawKoers(b,K){
+  var f=b.f, C=f.S(K.c), R=K.R, k=R/170, g=svgEl('g',{'class':'koers'},f.T);
+  function at(w,r){var a=-w*Math.PI/180;return P(C.x+Math.cos(a)*r,C.y+Math.sin(a)*r)}
+  function sdeg(w){return -w+90}
+  svgEl('circle',{cx:C.x,cy:C.y,r:R,'class':'k-body'},g);
+  var d='';for(var i=0;i<360;i++){var w=K.rho+K.dir*i,l=(i%10===0?16:i%5===0?11:7)*k,p1=at(w,R),p2=at(w,R-l);d+='M'+p1.x.toFixed(1)+' '+p1.y.toFixed(1)+'L'+p2.x.toFixed(1)+' '+p2.y.toFixed(1)}
+  svgEl('path',{d:d,'class':'k-t'},g);
+  var stepL=R<80?30:10;for(i=0;i<360;i+=stepL){var q=at(K.rho+K.dir*i,R-27*k),t=svgEl('text',{x:q.x.toFixed(1),y:q.y.toFixed(1),'class':'k-n','dominant-baseline':'middle',transform:'rotate('+sdeg(K.rho+K.dir*i).toFixed(1)+' '+q.x.toFixed(1)+' '+q.y.toFixed(1)+')'},g);t.textContent=i}
+  var n1=at(K.rho,8*k),n2=at(K.rho,98*k),n3=at(K.rho,120*k),n4=at(K.rho,138*k),tip=at(K.rho,134*k),bl=at(K.rho-3,122*k),br=at(K.rho+3,122*k);
+  svgEl('path',{d:'M'+n1.x+' '+n1.y+'L'+n2.x+' '+n2.y+'M'+n3.x+' '+n3.y+'L'+n4.x+' '+n4.y,'class':'k-north'},g);
+  svgEl('path',{d:'M'+tip.x+' '+tip.y+'L'+bl.x+' '+bl.y+'L'+br.x+' '+br.y+'Z','class':'k-northh'},g);
+  var nl=at(K.rho,110*k),tn=svgEl('text',{x:nl.x.toFixed(1),y:nl.y.toFixed(1),'class':'k-N','dominant-baseline':'middle',transform:'rotate('+sdeg(K.rho).toFixed(1)+' '+nl.x.toFixed(1)+' '+nl.y.toFixed(1)+')'},g);tn.textContent='N';
+  var gp=at(K.rho+180,R+14);svgEl('circle',{cx:gp.x,cy:gp.y,r:12,'class':'k-grip'},g);var gt=svgEl('text',{x:gp.x,y:gp.y+5,'class':'k-gript'},g);gt.textContent='↻';
+  var rl=at(K.rho+K.dir*K.line,R+14);
+  svgEl('line',{x1:C.x,y1:C.y,x2:rl.x,y2:rl.y,'class':'k-red'},g);
+  svgEl('circle',{cx:rl.x,cy:rl.y,r:10,'class':'k-knob'},g);
+  svgEl('circle',{cx:C.x,cy:C.y,r:6,'class':'k-hub'},g);svgEl('circle',{cx:C.x,cy:C.y,r:1.4,'class':'k-dot'},g);
+  if(K.read||R<100){var tp=at(K.rho+K.dir*K.line,R+36);var t2=svgEl('text',{x:tp.x,y:tp.y+6,'class':'readout red'},g);t2.textContent=Math.round(K.line)+'°'}
+}
+function gripPos(b,K){var r=-(K.rho+180)*Math.PI/180,C=b.f.S(K.c);return P(C.x+Math.cos(r)*(K.R+14),C.y+Math.sin(r)*(K.R+14))}
+/* passer: punt op c, potlood op afstand r in richting phi. Zonder c staat hij op de liniaal onderaan. */
+function drawPasser(b,Pa){
+  var f=b.f, g=svgEl('g',{'class':'passer'},f.T), fr=f.o;
+  var base=Pa.c||Pa.rest, phi=Pa.c?Pa.phi:0;
+  if(!Pa.c){ drawRuler(b,{s:Pa.rest,u:0,len:Pa.max}); }
+  var A=f.S(base), B=f.S(vadd(base,vmul(dv(phi),Pa.r))), m=vmul(vadd(A,B),.5), d=unit(vsub(B,A)), nrm=P(d.y,-d.x);
+  if(nrm.y>0) nrm=vmul(nrm,-1);
+  var hgt=Math.max(40,len(vsub(B,A))*0.55), H=vadd(m,vmul(nrm,hgt));
+  svgEl('line',{x1:A.x,y1:A.y,x2:H.x,y2:H.y,'class':'p-leg'},g);
+  svgEl('line',{x1:B.x,y1:B.y,x2:H.x,y2:H.y,'class':'p-leg pen'},g);
+  svgEl('circle',{cx:H.x,cy:H.y,r:7,'class':'p-hinge'},g);
+  svgEl('line',{x1:H.x,y1:H.y,x2:H.x+nrm.x*16,y2:H.y+nrm.y*16,'class':'p-leg'},g);
+  svgEl('circle',{cx:A.x,cy:A.y,r:3.5,'class':'p-needle'},g);
+  svgEl('circle',{cx:B.x,cy:B.y,r:11,'class':'handle'},g);
+  if(Pa.read){var t=svgEl('text',{x:H.x,y:H.y-14,'class':'readout'},g);t.textContent=cm(Pa.r)}
+}
+function tween(dur,fn,done){
+  if(still()||dur<=0){fn(1);if(done)done();return function(){}}
+  var t0=0,stop=false;function fr(t){if(stop)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);fn(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(k<1)requestAnimationFrame(fr);else if(done)done()}
+  requestAnimationFrame(fr);return function(){stop=true};
+}
+
+/* ---------- interactie op het bord ---------- */
+function bindDrag(b,handlers){
+  var f=b.f, cur=null;
+  f.hit.addEventListener('pointerdown',function(ev){var s=f.sp(ev);cur=null;
+    for(var i=0;i<handlers.length;i++){var h=handlers[i];if(h.test(s,ev)){cur=h;break}}
+    if(cur){f.hit.setPointerCapture(ev.pointerId);ev.preventDefault();cur.start&&cur.start(s,f.wp(ev))}});
+  f.hit.addEventListener('pointermove',function(ev){if(!cur)return;cur.move(f.sp(ev),f.wp(ev));b.draw()});
+  function up(){if(cur&&cur.end)cur.end();cur=null;b.draw()}
+  f.hit.addEventListener('pointerup',up);f.hit.addEventListener('pointercancel',up);
+}
+function bar(box,html){var d=document.createElement('div');d.className='bar tb-bar';d.innerHTML=html;box.appendChild(d);return d}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+
+/* Een constructieopdracht: task.B = toestand die over de stappen heen bewaard blijft. */
+function tbMount(box,task,lab){
+  box.innerHTML='<div class="tbw"></div>';
+  var b=Bord($('.tbw',box),task.fr,{st:task.B,title:lab||'Tekenblad'});
+  b.draw(); return b;
+}
+var READ=function(){return LVL==='k'};
+/* stap: lijnstuk tekenen met de liniaal */
+function stepLijn(task,o){
+  /* o: {from:'A', to:'B', deg:0, L:5, q} */
+  return {kind:'custom', q:o.q||('Teken lijnstuk '+o.from+o.to+' van '+cm(o.L)+'. Sleep het blauwe rondje langs de liniaal.'),
+    mount:function(box,done,fail){
+      var b=tbMount(box,task), Rl={s:task.B.pts[o.from],u:o.deg,len:Math.ceil(o.L+1.5),val:o.start||1,read:READ()};
+      b.st.ruler=Rl; b.draw();
+      bindDrag(b,[{test:function(s){return dist(s,b.f.S(vadd(Rl.s,vmul(dv(Rl.u),Rl.val))))<30},
+        move:function(s,w){Rl.val=Math.max(0.1,Math.min(Rl.len,Math.round(dot(vsub(w,Rl.s),dv(Rl.u))*10)/10))}}]);
+      var br=bar(box,'<button type="button" class="btn primary">Klaar</button><button type="button" class="btn" data-d="-1">− 1 mm</button><button type="button" class="btn" data-d="1">+ 1 mm</button>');
+      br.onclick=function(e){var t=e.target.closest('button');if(!t)return;
+        if(t.dataset.d){Rl.val=Math.max(0.1,Math.min(Rl.len,Math.round(Rl.val*10+ +t.dataset.d)/10));b.draw();return}
+        if(Math.abs(Rl.val-o.L)<0.05){fin()} else fail('Je lijnstuk is '+cm(Rl.val)+'. Het moet '+cm(o.L)+' zijn. Lees de liniaal af bij het blauwe rondje.')};
+      function fin(){delete b.st.ruler;b.st.pts[o.to]=vadd(Rl.s,vmul(dv(o.deg),o.L));b.st.segs.push([o.from,o.to]);if(o.after)o.after(b.st);done(o.from+o.to+' = '+cm(o.L)+' getekend')}
+      task._auto=function(){Rl.val=o.L;fin()};
+    }, auto:function(){task._auto()}};
+}
+/* stap: hoek tekenen met de koershoekmeter */
+/* vergrootglas, zoals in de app Koershoekmeter */
+function makeLens(b){
+  var f=b.f, Kz=2.2, RL=Math.round(Math.min(92,f.W*0.21)), Lp={x:f.W-RL-8,y:RL+8}, id='cl'+f.sid;
+  var g=svgEl('g',{'class':'lens',hidden:''},f.svg);
+  var cp=svgEl('clipPath',{id:id},g);svgEl('circle',{r:RL},cp);
+  var inner=svgEl('g',{'clip-path':'url(#'+id+')'},g);svgEl('circle',{r:RL,'class':'lens-bg'},inner);
+  var use=svgEl('use',{href:'#'+f.sid},inner);
+  svgEl('circle',{r:RL,'class':'lens-rim'},g);svgEl('circle',{r:RL+2.5,'class':'lens-rim2'},g);
+  var L={on:false,R:RL,p:Lp};
+  L.put=function(){g.setAttribute('transform','translate('+Lp.x.toFixed(1)+' '+Lp.y.toFixed(1)+')');use.setAttribute('transform','scale('+Kz+') translate('+(-Lp.x).toFixed(1)+' '+(-Lp.y).toFixed(1)+')')};
+  L.set=function(on){L.on=on;if(on)g.removeAttribute('hidden');else g.setAttribute('hidden','')};
+  L.put();return L;
+}
+/* stap: hoek tekenen met de koershoekmeter, net als op papier:
+   meter neerleggen en draaien, rode lijn draaien, roze punt op de rode lijn zetten */
+function stepHoek(task,o){
+  /* o: {at:'A', ref:'B', a:40, name:'∠A'} */
+  var V0=task.B.pts[o.at],R0=task.B.pts[o.ref],cwDown=V0&&R0?dv(dirOf(V0,R0)-o.a).y<0:false;
+  var tip=cwDown?' Met de klok mee kom je onder '+o.at+o.ref+' uit. Zet de rode lijn daarom op 360 − '+o.a+' = '+(360-o.a)+'°.':'';
+  return {kind:'custom', q:o.q||('Teken bij '+o.at+' een hoek van '+o.a+'°, boven '+o.at+o.ref+'. Leg de koershoekmeter neer, draai de rode lijn en sleep het roze punt op de rode lijn.'+(LVL==='k'?tip:'')),
+    hint:'Leg het midden op '+o.at+'. Draai de koershoekmeter tot de noordpijl over '+o.at+o.ref+' ligt. Draai de rode lijn met de klok mee.'+tip,
+    mount:function(box,done,fail){
+      var b=tbMount(box,task), st=b.st, f=b.f, V=st.pts[o.at], Rp=st.pts[o.ref], base=dirOf(V,Rp);
+      var Rpx=Math.max(85,Math.min(130,2.3*f.sx)),Rcm=Rpx/f.sx,fr=task.fr;
+      var pl=Object.keys(st.pts).map(function(n){return st.pts[n]}),m=Rcm+0.35,start=null,bd=-1;
+      [P(fr.x1-m,fr.y0+m),P(fr.x0+m,fr.y0+m),P(fr.x1-m,fr.y1-m),P(fr.x0+m,fr.y1-m),P((fr.x0+fr.x1)/2,fr.y1-m)].forEach(function(c){var d=Math.min.apply(null,pl.map(function(p){return dist(p,c)}));if(d>bd){bd=d;start=c}});
+      var K={c:start,rho:90+ri(-20,20),dir:-1,line:ri(40,300),R:Rpx}; st.koers=K;
+      /* roze punt: boven de lijn, op een andere plek dan het antwoord */
+      var pd=base+(dv(base+90).y>0?90:-90)+pick([-1,1])*ri(25,45);if(dv(pd).y<0.2)pd=base+(dv(base+90).y>0?90:-90);
+      var pink=vadd(V,vmul(dv(pd),2.6)); pink=P(Math.max(fr.x0+0.3,Math.min(fr.x1-0.3,pink.x)),Math.max(fr.y0+0.3,Math.min(fr.y1-0.3,pink.y)));
+      st.pink=pink; st.pinkFrom=V;
+      var lens=makeLens(b); b.draw();
+      f.svg.setAttribute('tabindex','0');f.svg.setAttribute('role','application');
+      f.svg.setAttribute('aria-label','Tekenblad met koershoekmeter. Sleep het midden om te verplaatsen, de rand of de zwarte knop om te draaien en de rode knop om de rode lijn te draaien. Pijltjestoetsen verplaatsen de koershoekmeter.');
+      function snap(){var best=null,bd=16;Object.keys(st.pts).forEach(function(n){var d=dist(f.S(st.pts[n]),f.S(K.c));if(d<bd){bd=d;best=n}});if(best)K.c=st.pts[best]}
+      function knob(){var C=f.S(K.c),r=-(K.rho+K.dir*K.line)*Math.PI/180;return P(C.x+Math.cos(r)*(K.R+14),C.y+Math.sin(r)*(K.R+14))}
+      var last=0, lo=null;
+      bindDrag(b,[
+        {test:function(s){return lens.on&&dist(s,P(lens.p.x,lens.p.y))<lens.R}, start:function(s){lo=P(lens.p.x-s.x,lens.p.y-s.y)},
+         move:function(s){lens.p.x=Math.max(0,Math.min(f.W,s.x+lo.x));lens.p.y=Math.max(0,Math.min(f.H,s.y+lo.y));lens.put()}},
+        {test:function(s){return dist(s,f.S(st.pink))<22}, move:function(s,w){st.pink=P(Math.max(fr.x0,Math.min(fr.x1,w.x)),Math.max(fr.y0,Math.min(fr.y1,w.y)))}},
+        {test:function(s){return dist(s,knob())<24}, move:function(s,w){var a=dirDeg(vsub(w,K.c));K.line=Math.round((((a-K.rho)*K.dir)%360+360)%360*10)/10}},
+        {test:function(s){return dist(s,f.S(K.c))<K.R*0.8}, start:function(s,w){last=vsub(w,K.c)}, move:function(s,w){K.c=vsub(w,last)}, end:snap},
+        {test:function(s){var d=dist(s,f.S(K.c));return d<K.R+8||dist(s,gripPos(b,K))<22}, start:function(s,w){last=dirDeg(vsub(w,K.c))},
+         move:function(s,w){var a=dirDeg(vsub(w,K.c));K.rho+=adiff(a,last);last=a}}
+      ]);
+      f.svg.addEventListener('keydown',function(e){var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!k||e.target!==f.svg)return;e.preventDefault();
+        var mm=(e.shiftKey?10:1)/f.sx;K.c=P(K.c.x+k[0]*mm,K.c.y+k[1]*mm);snap();b.draw()});
+      var br=bar(box,'<button type="button" class="btn primary" data-a="ok">Controleer</button>'+
+        '<span class="grp">Koershoekmeter <button type="button" class="btn" data-r="0.5" aria-label="Koershoekmeter een halve graad linksom">↺</button><button type="button" class="btn" data-r="-0.5" aria-label="Koershoekmeter een halve graad rechtsom">↻</button></span>'+
+        '<span class="grp">Rode lijn <button type="button" class="btn" data-l="-0.5" aria-label="Rode lijn een halve graad linksom">↺</button><button type="button" class="btn" data-l="0.5" aria-label="Rode lijn een halve graad rechtsom">↻</button></span>'+
+        '<button type="button" class="btn" data-a="lens" aria-pressed="false">Vergrootglas</button>');
+      br.onclick=function(e){var t=e.target.closest('button');if(!t)return;
+        if(t.dataset.r){K.rho+= +t.dataset.r;b.draw();return}
+        if(t.dataset.l){K.line=((K.line+ +t.dataset.l)%360+360)%360;b.draw();return}
+        if(t.dataset.a==='lens'){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);if(on){var kp=knob(),C=f.S(K.c),q=vadd(C,vmul(unit(vsub(kp,C)),K.R-10));lens.p.x=Math.max(lens.R,Math.min(f.W-lens.R,q.x));lens.p.y=Math.max(lens.R,Math.min(f.H-lens.R,q.y));lens.put()}lens.set(on);return}
+        var th=dirOf(V,st.pink), g=Math.abs(adiff(th,base));
+        if(dist(V,st.pink)<0.8) return fail('Het roze punt ligt te dicht bij '+o.at+'. Sleep het verder weg, op de rode lijn.');
+        if(Math.abs(g-o.a)<=1.5&&dv(th).y>0) return fin();
+        var msg='Je hoek is nu '+Math.round(g)+'°. ';
+        if(Math.abs(g-o.a)<=1.5) msg+='De grootte klopt, maar je been ligt onder '+o.at+o.ref+'. Teken de hoek erboven: zet de rode lijn op 360 − '+o.a+' = '+(360-o.a)+'°.';
+        else if(dist(f.S(K.c),f.S(V))>2) msg+='Leg eerst het midden van de koershoekmeter op punt '+o.at+'.';
+        else if(Math.abs(adiff(K.rho,base))>1.5) msg+='Draai de koershoekmeter tot de noordpijl precies over zijde '+o.at+o.ref+' ligt.';
+        else { var want=cwDown?360-o.a:o.a;
+          if(Math.abs(adiff(K.line,want))>1) msg+='Draai de rode lijn met de klok mee tot '+want+'°. Gebruik het vergrootglas om precies af te lezen.';
+          else msg+='De koershoekmeter ligt goed. Sleep het roze punt precies op de rode lijn.'; }
+        fail(msg);
+      };
+      function fin(){var th=dv(base+o.a).y>0?base+o.a:base-o.a;delete st.koers;delete st.pink;st.rays.push({p:V,d:th,at:o.at});if(o.after)o.after(st);done(o.name||('∠'+o.at)+' = '+o.a+'° getekend')}
+      task._auto=fin;
+    }, auto:function(){task._auto()}};
+}
+/* stap: een lengte afzetten op een been */
+function stepAfzet(task,o){
+  /* o: {from:'L', to:'K', L:3, close:['K','M']} */
+  return {kind:'custom', q:o.q||('Zet op het been '+cm(o.L)+' af vanaf '+o.from+'. Zo vind je punt '+o.to+'.'),
+    mount:function(box,done,fail){
+      var b=tbMount(box,task), st=b.st, ray=st.rays.filter(function(r){return r.at===o.from}).pop();
+      var Rl={s:st.pts[o.from],u:ray.d,len:Math.ceil(o.L+1.5),val:1,read:READ()}; st.ruler=Rl; b.draw();
+      bindDrag(b,[{test:function(s){return dist(s,b.f.S(vadd(Rl.s,vmul(dv(Rl.u),Rl.val))))<30},
+        move:function(s,w){Rl.val=Math.max(0.1,Math.min(Rl.len,Math.round(dot(vsub(w,Rl.s),dv(Rl.u))*10)/10))}}]);
+      var br=bar(box,'<button type="button" class="btn primary">Zet punt '+o.to+'</button><button type="button" class="btn" data-d="-1">− 1 mm</button><button type="button" class="btn" data-d="1">+ 1 mm</button>');
+      br.onclick=function(e){var t=e.target.closest('button');if(!t)return;
+        if(t.dataset.d){Rl.val=Math.max(0.1,Math.min(Rl.len,Math.round(Rl.val*10+ +t.dataset.d)/10));b.draw();return}
+        if(Math.abs(Rl.val-o.L)<0.05) fin(); else fail('Je hebt '+cm(Rl.val)+' afgezet. Het moet '+cm(o.L)+' zijn.')};
+      function fin(){delete st.ruler;st.pts[o.to]=vadd(Rl.s,vmul(dv(ray.d),o.L));st.segs.push([o.from,o.to]);if(o.close)o.close.forEach(function(s){st.segs.push(s)});if(o.after)o.after(st);
+        done(o.from+o.to+' = '+cm(o.L)+(o.close?', zijde '+o.close.map(function(s){return s.join('')}).join(' en ')+' getrokken':''))}
+      task._auto=fin;
+    }, auto:function(){task._auto()}};
+}
+/* stap: cirkelboog met de passer */
+function stepPasser(task,o){
+  /* o: {at:'A', r:5, toward: punt (verwacht snijpunt)} */
+  return {kind:'custom', q:o.q||('Zet de passer op '+o.at+' met een opening van '+cm(o.r)+'. Teken een boog boven de lijn.'),
+    mount:function(box,done,fail){
+      var b=tbMount(box,task), st=b.st, fr=task.fr;
+      var Pa={c:null,r:2,phi:0,rest:P(fr.x0+0.6,fr.y0+0.35),max:Math.min(9,Math.floor(fr.x1-fr.x0-1.5)),read:READ()}; st.passer=Pa; b.draw();
+      function pen(){return Pa.c?vadd(Pa.c,vmul(dv(Pa.phi),Pa.r)):vadd(Pa.rest,P(Pa.r,0))}
+      bindDrag(b,[{test:function(s){return dist(s,b.f.S(pen()))<30},
+        move:function(s,w){var base=Pa.c||Pa.rest;var v=Pa.c?len(vsub(w,base)):dot(vsub(w,base),P(1,0));Pa.r=Math.max(0.5,Math.min(Pa.max,Math.round(v*10)/10));if(Pa.c)Pa.phi=dirOf(base,w)}}]);
+      var zet=Object.keys(st.pts).map(function(n){return '<button type="button" class="btn" data-z="'+n+'">Zet op '+n+'</button>'}).join('');
+      var br=bar(box,'<button type="button" class="btn primary" data-a="boog">Teken een boog</button>'+zet+'<button type="button" class="btn" data-d="-1">− 1 mm</button><button type="button" class="btn" data-d="1">+ 1 mm</button>');
+      br.onclick=function(e){var t=e.target.closest('button');if(!t)return;
+        if(t.dataset.d){Pa.r=Math.max(0.5,Math.min(Pa.max,Math.round(Pa.r*10+ +t.dataset.d)/10));b.draw();return}
+        if(t.dataset.z){Pa.c=st.pts[t.dataset.z];Pa.cn=t.dataset.z;Pa.phi=dirOf(Pa.c,o.toward);b.draw();return}
+        if(!Pa.c) return fail('Zet de punt van de passer eerst op een punt. Gebruik de knop Zet op '+o.at+'.');
+        if(Pa.cn!==o.at) return fail('De passer staat op '+Pa.cn+'. Zet hem op '+o.at+'.');
+        if(Math.abs(Pa.r-o.r)>0.05) return fail('De opening van de passer is '+cm(Pa.r)+'. Die moet '+cm(o.r)+' zijn.');
+        fin()};
+      function fin(){delete st.passer;var c=st.pts[o.at],ph=dirOf(c,o.toward);st.arcs.push({c:c,r:o.r,a0:ph-28,a1:ph+28});done('boog om '+o.at+' met straal '+cm(o.r))}
+      task._auto=fin;
+    }, auto:function(){task._auto()}};
+}
+/* stap: tik het snijpunt aan */
+function stepSnij(task,o){
+  /* o: {name:'C', p:punt, sides:[['A','C'],['B','C']], fill:['A','B','C']} */
+  return {kind:'custom', q:o.q||('Tik op het snijpunt. Dat wordt punt '+o.name+'.'),
+    mount:function(box,done,fail){
+      var b=tbMount(box,task), st=b.st;
+      b.f.hit.addEventListener('click',function(ev){var w=b.f.wp(ev);
+        if(dist(w,o.p)<=Math.max(0.3,16/b.f.sx)) fin(); else fail('Dat is niet het snijpunt. Zoek de plek waar de '+(st.arcs.length>1?'bogen':'benen')+' elkaar kruisen.')});
+      bar(box,'<span class="muted">Tik precies op de plek waar de '+(st.arcs.length>1?'twee bogen':'twee benen')+' elkaar snijden.</span>');
+      function fin(){st.pts[o.name]=o.p;(o.sides||[]).forEach(function(s){st.segs.push(s)});if(o.fill){st.fill=o.fill;st.rays=[]}done('punt '+o.name+' gevonden'+(o.sides?', zijden getrokken':''))}
+      task._auto=fin;
+    }, auto:function(){task._auto()}};
+}
+/* kader rond de figuur, met ruimte voor de instrumenten */
+function tbFrame(ps){var xs=ps.map(function(p){return p.x}),ys=ps.map(function(p){return p.y});
+  var x0=Math.min.apply(null,xs)-1.6,x1=Math.max.apply(null,xs)+1.6,y0=-2.7,y1=Math.max.apply(null,ys)+1.4;
+  var w=x1-x0; if(w<10){x0-=(10-w)/2;x1+=(10-w)/2} if(y1-y0<6)y1=y0+6; return {x0:x0,x1:x1,y0:y0,y1:y1}}
+
+/* ---------- roosteropdracht: tik een punt aan ---------- */
+function gridStep(o){
+  /* o: {fr, pts:{A:P,...}, name:'D', q, hint, check(D)->msg|null, ans:P, draw(F,D) optioneel, half, axes} */
+  return {kind:'custom', q:o.q, hint:o.hint, mount:function(box,done,fail){
+    box.innerHTML='<div class="gbx"></div><div class="bar tb-bar"><button type="button" class="btn primary">Controleer</button>'+
+      '<span class="coord">'+o.name+'(<input type="text" inputmode="decimal" aria-label="x-coördinaat van '+o.name+'" class="cx">'+(o.half?'; ':', ')+'<input type="text" inputmode="decimal" aria-label="y-coördinaat van '+o.name+'" class="cy">)</span></div>';
+    var f=Fig($('.gbx',box),Object.assign({grid:true,axes:o.axes!==false,maxW:520,title:'Rooster met de punten'},o.fr)), D=null, k=o.half?2:1;
+    function draw(){f.clear();
+      if(o.draw) o.draw(f,D); else gridDefault(f,o,D);
+      var all=Object.keys(o.pts).map(function(n){return o.pts[n]}), c=o.center||centroid(all);
+      Object.keys(o.pts).forEach(function(n){ptLabel(f,o.pts[n],n,c,'pt')});
+      if(D) ptLabel(f,D,o.name,c,'pt new');
+    }
+    function set(p){D=P(Math.round(p.x*k)/k,Math.round(p.y*k)/k);D.x=Math.max(Math.ceil(o.fr.x0),Math.min(Math.floor(o.fr.x1),D.x));D.y=Math.max(Math.ceil(o.fr.y0),Math.min(Math.floor(o.fr.y1),D.y));
+      $('.cx',box).value=fmtc(D.x);$('.cy',box).value=fmtc(D.y);draw()}
+    f.onPick(set); draw();
+    function rd(){var x=parseFloat(norm($('.cx',box).value)),y=parseFloat(norm($('.cy',box).value));if(isFinite(x)&&isFinite(y))set(P(x,y))}
+    $('.cx',box).onchange=rd;$('.cy',box).onchange=rd;
+    $('.btn',box).onclick=function(){rd();if(!D)return fail('Tik eerst een roosterpunt aan, of vul de coördinaten in.');
+      var m=o.check(D);if(m)return fail(m);done(o.name+'('+fmtc(D.x)+(o.half?'; ':', ')+fmtc(D.y)+')')};
+    o._auto=function(){set(o.ans);$('.btn',box).click()};
+  }, auto:function(){o._auto()}};
+}
+function ptLabel(f,p,n,c,cls){f.dot(p,cls,5);var s=f.S(p),d=unit(vsub(s,f.S(c)));if(len(vsub(s,f.S(c)))<1)d=P(-0.7,-0.7);
+  var t=f.el('text',{x:s.x+d.x*17,y:s.y+d.y*17+6,'class':'fl'},f.T);t.textContent=n}
+/* standaard: A-B-C getekend, met D erbij een voorbeeld van de vierhoek */
+function gridDefault(f,o,D){var N=o.order||['A','B','C'];
+  if(D) f.poly(N.map(function(n){return o.pts[n]}).concat([D]),'s1 pre');
+  else for(var i=0;i<N.length-1;i++) f.seg(o.pts[N[i]],o.pts[N[i+1]],'side');
+  (o.extra||[]).forEach(function(e){f.seg(o.pts[e[0]],o.pts[e[1]],'help')});
+}
+function fmtc(v){return String(v).replace('.',',').replace('-','\u2212')}
+
+/* ---------- vrij proberen: speelveld met sleepbare hoekpunten ---------- */
+function Speelveld(box,opt){
+  opt=opt||{};
+  var shapes=opt.shapes||{3:[[1,1],[7,1],[3,5]],4:[[1,1],[7,1],[6,5],[2,4]],5:[[2,1],[7,1],[8,4],[5,6],[1,4]],6:[[2,1],[6,1],[8,3.5],[6,6],[2,6],[0,3.5]]};
+  var ns=opt.n||[3,4];
+  box.innerHTML='<p class="intro">'+(opt.intro||'Sleep de hoekpunten. Je ziet meteen hoe de figuur heet en welke eigenschappen hij heeft.')+'</p>'+
+    (ns.length>1?'<div class="dpick" role="group" aria-label="Aantal hoekpunten">'+ns.map(function(n){return '<button type="button" data-n="'+n+'" aria-pressed="false">'+['','','','Driehoek','Vierhoek','Vijfhoek','Zeshoek'][n]+'</button>'}).join('')+'</div>':'')+
+    '<div class="sv"><div class="svf"></div><div class="svi" aria-live="polite"></div></div>'+
+    '<div class="bar">'+(opt.diag?'<label class="ol-check"><input type="checkbox" class="cbd"> Diagonalen</label>':'')+'<label class="ol-check"><input type="checkbox" class="cbs" '+(opt.sym===false?'':'checked')+'> Symmetrieassen</label>'+
+    '<label class="ol-check"><input type="checkbox" class="cbg" checked> Vastklikken op het rooster</label></div>';
+  var ps, n, f, fr={x0:-0.5,x1:9.5,y0:-0.5,y1:7};
+  function pick(k){n=k;ps=shapes[k].map(function(q){return P(q[0],q[1])});$$('.dpick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===k)});
+    f=Fig($('.svf',box),Object.assign({grid:true,maxW:520,title:'Figuur met sleepbare hoekpunten'},fr));
+    f.draggable(function(){return ps},function(i,p){ps[i]=p;draw()},function(p){return $('.cbg',box).checked?P(Math.round(p.x*2)/2,Math.round(p.y*2)/2):p});
+    draw()}
+  function draw(){
+    f.clear(); var an=analyse(ps,{ta:0.6,tl:0.012}), L='ABCDEF';
+    f.poly(ps,'s1'+(an.cross?' bad':''));
+    if(!an.cross){
+      if($('.cbs',box).checked) an.sym.forEach(function(s){f.seg(vadd(s.c,vmul(s.d,-12)),vadd(s.c,vmul(s.d,12)),'symax')});
+      if(opt.diag&&$('.cbd',box).checked&&n===4){f.seg(ps[0],ps[2],'help');f.seg(ps[1],ps[3],'help')}
+      if(opt.tri&&n>3) for(var i=2;i<n-1;i++) f.seg(ps[0],ps[i],'help');
+      f.marks(ps,an,{par:!(an.right.filter(Boolean).length===4||an.grp.every(function(g){return g&&g===an.grp[0]}))});
+      if(opt.angles){var rd=roundSum(an.A,(n-2)*180);ps.forEach(function(p,i){f.arc(p,ps[(i+n-1)%n],ps[(i+1)%n],an.right[i]?null:rd[i]+'°','small',24)})}
+    }
+    ps.forEach(function(p,i){f.dot(p,'drag',9);f.label(ps,i,L[i])});
+    var h='<p class="svn">'+(an.cross?'✗ ':'')+'<b>'+cap(an.name)+'</b></p><ul>';
+    if(!an.cross){
+      var eqs=an.grp.filter(Boolean).length, np=an.pars.length, nr=an.right.filter(Boolean).length;
+      h+='<li>'+(eqs?eqs+' zijden even lang (zie streepjes)':'geen even lange zijden')+'</li>';
+      if(n>3) h+='<li>'+(np?np+(np===1?' paar':' paar')+' evenwijdige zijden':'geen evenwijdige zijden')+'</li>';
+      h+='<li>'+(nr?nr+' rechte '+(nr===1?'hoek':'hoeken'):'geen rechte hoek')+'</li>';
+      h+='<li>'+(an.sym.length?an.sym.length+' '+(an.sym.length===1?'symmetrieas':'symmetrieassen'):'geen symmetrieas')+'</li>';
+      if(opt.angles){var rd2=roundSum(an.A,(n-2)*180);h+='<li class="math">'+rd2.map(function(a,i){return '∠'+L[i]}).join(' + ')+' = '+(n-2)*180+'°</li>'}
+      if(opt.diag&&n===4&&$('.cbd',box).checked){var m1=vmul(vadd(ps[0],ps[2]),.5),m2=vmul(vadd(ps[1],ps[3]),.5),perp=Math.abs(dot(unit(vsub(ps[2],ps[0])),unit(vsub(ps[3],ps[1]))))<0.01;
+        h+='<li>diagonalen '+(dist(m1,m2)<0.02?'delen elkaar middendoor':'delen elkaar niet middendoor')+(perp?', staan loodrecht op elkaar':'')+'</li>'}
+    } else h+='<li>De zijden kruisen elkaar. Sleep een punt terug.</li>';
+    $('.svi',box).innerHTML=h+'</ul>';
+  }
+  box.addEventListener('change',function(){draw()});
+  var dp=$('.dpick',box); if(dp) dp.onclick=function(e){var b=e.target.closest('button');if(b)pick(+b.dataset.n)};
+  pick(opt.start||ns[ns.length>1?1:0]);
+}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+/* afronden op hele graden zodat de som klopt */
+function roundSum(a,total){var r=a.map(Math.floor),rest=total-r.reduce(function(x,y){return x+y},0),idx=a.map(function(v,i){return i}).sort(function(i,j){return (a[j]-Math.floor(a[j]))-(a[i]-Math.floor(a[i]))});
+  for(var k=0;k<rest&&k<idx.length;k++)r[idx[k]]++;return r}
+/* ================= figuren maken ================= */
+function rf(a,b){return a+Math.random()*(b-a)}
+var DRIE=['gewone driehoek','rechthoekige driehoek','gelijkbenige driehoek','gelijkzijdige driehoek','gelijkbenige rechthoekige driehoek'];
+var VIER=['vierkant','rechthoek','parallellogram','ruit','vlieger','gelijkbenig trapezium','trapezium','rechthoekig trapezium','gewone vierhoek'];
+var VEEL=['vijfhoek','zeshoek','zevenhoek','achthoek'];
+function baseShape(name){
+  var a,b,h,s,d,t;
+  switch(name){
+    case 'gelijkzijdige driehoek': s=rf(3,4);return [P(0,0),P(s,0),P(s/2,s*Math.sqrt(3)/2)];
+    case 'gelijkbenige driehoek': b=rf(2.6,4);h=pick([rf(1.3,1.6),rf(2.6,4.2)]);return [P(0,0),P(b,0),P(b/2,h)];
+    case 'rechthoekige driehoek': a=rf(3,4.4);b=a*pick([rf(0.5,0.8),rf(1.2,1.4)]);return [P(0,0),P(a,0),P(0,b)];
+    case 'gelijkbenige rechthoekige driehoek': a=rf(2.8,3.8);return [P(0,0),P(a,0),P(0,a)];
+    case 'gewone driehoek': b=rf(3.5,4.5);return [P(0,0),P(b,0),P(b*rf(0.62,0.85),rf(1.8,2.8))];
+    case 'vierkant': s=rf(2.6,3.4);return [P(0,0),P(s,0),P(s,s),P(0,s)];
+    case 'rechthoek': a=rf(3.6,4.6);b=rf(1.8,2.6);return [P(0,0),P(a,0),P(a,b),P(0,b)];
+    case 'parallellogram': a=rf(3.4,4.2);d=rf(1,1.6);h=rf(1.6,2.2);return [P(0,0),P(a,0),P(a+d,h),P(d,h)];
+    case 'ruit': s=rf(2.6,3.2);t=rf(50,68)*Math.PI/180;return [P(0,0),P(s,0),P(s+s*Math.cos(t),s*Math.sin(t)),P(s*Math.cos(t),s*Math.sin(t))];
+    case 'vlieger': a=rf(4,5);b=rf(1.2,1.5);d=a*rf(0.24,0.32);return [P(0,0),P(d,-b),P(a,0),P(d,b)];
+    case 'gelijkbenig trapezium': a=rf(4,4.8);d=rf(0.8,1.3);h=rf(1.7,2.3);return [P(0,0),P(a,0),P(a-d,h),P(d,h)];
+    case 'trapezium': a=rf(4.2,5);h=rf(1.7,2.3);return [P(0,0),P(a,0),P(a-rf(0.4,0.8),h),P(rf(1.3,1.9),h)];
+    case 'rechthoekig trapezium': a=rf(3.8,4.6);h=rf(1.8,2.4);return [P(0,0),P(a,0),P(a*rf(0.55,0.72),h),P(0,h)];
+    case 'gewone vierhoek': return [P(0,0),P(rf(3.8,4.6),rf(-0.4,0.3)),P(rf(3.2,4),rf(2.2,2.8)),P(rf(0.4,1),rf(1.4,1.9))];
+    default:
+      var n=VEEL.indexOf(name)+5, ps=[], r=2.2, reg=Math.random()<0.5;
+      for(var i=0;i<n;i++){var w=(i+rf(-0.15,0.15)*(reg?0:1))/n*2*Math.PI+Math.PI/2, rr=r*(reg?1:rf(0.82,1.12));ps.push(P(rr*Math.cos(w),rr*Math.sin(w)))}
+      return ps;
+  }
+}
+function place(ps,o){o=o||{};var ang=o.rot===undefined?rf(-35,35):o.rot, c=centroid(ps);
+  var q=ps.map(function(p){return rot(p,ang,c)}); if(o.flip&&Math.random()<0.5)q=q.map(function(p){return P(-p.x,p.y)}).reverse(); return q}
+function makeShape(name,o){
+  for(var k=0;k<200;k++){var ps=place(baseShape(name),o);if(VEEL.indexOf(name)>=0)return ps;var an=analyse(ps,{ta:6,tl:0.1});if(name.indexOf('gewone')===0&&(an.right.some(Boolean)||an.grp.some(Boolean)||an.pars.length))continue;an=analyse(ps,{ta:3,tl:0.06});if(an.name===name&&!an.cross)return ps}
+  throw new Error('vorm '+name);
+}
+function shapeSVG(name,o){
+  o=o||{}; var d=document.createElement('div');d.style.width=(o.w||300)+'px';document.body.appendChild(d);
+  var ps,F;
+  if(name==='cirkel'||name==='ellips'){
+    F=Fig(d,{x0:-3,x1:3,y0:-2.2,y1:2.2,maxW:o.w||300,pad:6,title:name});
+    var rx=2.4,ry=name==='cirkel'?2.4:rf(1.2,1.6), e=F.el('ellipse',{cx:F.X(0),cy:F.Y(0),rx:rx*F.sx*(name==='cirkel'?0.8:1),ry:ry*F.sx*0.8,'class':'fp s1'});
+    if(name==='ellips'){var r=rf(-25,25);e.setAttribute('transform','rotate('+r+' '+F.X(0)+' '+F.Y(0)+')')}
+    else F.dot(P(0,0),'pt',3.5);
+  } else {
+    ps=o.ps||makeShape(name,o); var fr=frameFor(ps,o.margin||0.8);
+    F=Fig(d,Object.assign(fr,{maxW:o.w||300,pad:6,title:o.title||'Figuur'}));
+    F.poly(ps,'s1');
+    if(o.marks!==false){var an=analyse(ps,{ta:3,tl:0.06});F.marks(ps,an,{par:!(an.right.filter(Boolean).length===4||an.grp.every(function(g){return g&&g===an.grp[0]})),ticks:o.ticks!==false})}
+    if(o.letters) o.letters.forEach(function(t,i){F.label(ps,i,t)});
+  }
+  var h=$('svg',d).outerHTML; d.remove(); return h;
+}
+/* ================= gedeeld voor de pagina's ================= */
+function figHTML(fr,fn,o){
+  o=o||{}; var d=document.createElement('div');d.style.width=(o.w||360)+'px';document.body.appendChild(d);
+  var F=Fig(d,Object.assign({},fr,{maxW:o.w||360,pad:o.pad===undefined?10:o.pad,title:o.title||'Figuur'}));fn(F);
+  var h='<div class="hfig">'+$('svg',d).outerHTML+'</div>';d.remove();return h;
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var LETS=['ABCD','KLMN','PQRS','DEFG','ABCD'];
+function sideName(L,i,n){var a=L[i],b=L[(i+1)%n];return i===n-1?b+a:a+b}
+var DEF={
+ 'vierkant':'heeft vier rechte hoeken én vier even lange zijden.',
+ 'rechthoek':'heeft vier rechte hoeken.',
+ 'parallellogram':'heeft twee paar evenwijdige zijden.',
+ 'ruit':'heeft vier even lange zijden.',
+ 'vlieger':'heeft twee paar even lange zijden die naast elkaar liggen.',
+ 'gelijkbenig trapezium':'heeft één paar evenwijdige zijden en twee even lange schuine zijden.',
+ 'trapezium':'heeft één paar evenwijdige zijden.',
+ 'rechthoekig trapezium':'heeft één paar evenwijdige zijden en twee rechte hoeken.',
+ 'gewone vierhoek':'heeft geen evenwijdige zijden en geen even lange zijden.',
+ 'gelijkzijdige driehoek':'heeft drie even lange zijden.',
+ 'gelijkbenige driehoek':'heeft twee even lange zijden.',
+ 'rechthoekige driehoek':'heeft een rechte hoek.',
+ 'gelijkbenige rechthoekige driehoek':'heeft een rechte hoek én twee even lange zijden.',
+ 'gewone driehoek':'heeft geen even lange zijden en geen rechte hoek.',
+ 'cirkel':'is overal even breed. Elk punt van de rand ligt even ver van het middelpunt.',
+ 'ellips':'is rond, maar in de ene richting breder dan in de andere.',
+ 'vijfhoek':'heeft vijf hoekpunten.','zeshoek':'heeft zes hoekpunten.','zevenhoek':'heeft zeven hoekpunten.','achthoek':'heeft acht hoekpunten.'
+};
+var SUPER={'vierkant':['rechthoek','ruit','parallellogram','vlieger'],'rechthoek':['parallellogram','gelijkbenig trapezium'],'ruit':['parallellogram','vlieger'],
+  'gelijkzijdige driehoek':['gelijkbenige driehoek'],'gelijkbenige rechthoekige driehoek':['gelijkbenige driehoek','rechthoekige driehoek'],
+  'gelijkbenig trapezium':['trapezium'],'rechthoekig trapezium':['trapezium'],'parallellogram':['trapezium']};
+function een(n){return 'Een '+n}
+function nameFb(chosen,actual){
+  if((SUPER[actual]||[]).indexOf(chosen)>=0) return 'Dat is niet fout, maar er is een betere naam. Deze figuur heeft nog meer eigenschappen. Kies de naam die het best past.';
+  return een(chosen)+' '+DEF[chosen]+' Klopt dat bij deze figuur? Kijk naar de tekens.';
+}
+function nameOpts(actual,list){return list.map(function(n){return {h:n,ok:n===actual,fb:nameFb(n,actual)}})}
+var CONF={'vierkant':['ruit','rechthoek','parallellogram'],'rechthoek':['vierkant','parallellogram','gelijkbenig trapezium'],'parallellogram':['ruit','trapezium','rechthoek'],
+ 'ruit':['vierkant','vlieger','parallellogram'],'vlieger':['ruit','gewone vierhoek','gelijkbenig trapezium'],'gelijkbenig trapezium':['trapezium','parallellogram','vlieger'],
+ 'trapezium':['gelijkbenig trapezium','parallellogram','rechthoekig trapezium'],'rechthoekig trapezium':['trapezium','rechthoek','gelijkbenig trapezium'],'gewone vierhoek':['trapezium','vlieger','parallellogram']};
+function deg(n){return n+'°'}
+function hoek(L){return '∠'+L}
+function numStep(q,ans,o){o=o||{};return Object.assign({kind:'num',q:q,ans:Q(ans),pre:o.pre||'',post:o.post===undefined?'°':o.post,ph:''},o,{ans:Q(ans)})}
+
+/* ================= 1 · namen van vlakke figuren ================= */
+var P1={};
+P1.tekens=function(){
+  var name=pick(['rechthoek','parallellogram','vlieger','gelijkbenig trapezium','trapezium','rechthoekig trapezium','ruit','vierkant','gelijkbenige driehoek','rechthoekige driehoek']);
+  var ps=makeShape(name,{rot:rf(-25,25)}), n=ps.length, L=pick(LETS).slice(0,n), an=analyse(ps,{ta:3,tl:0.06}), steps=[];
+  /* vraag 1: even lang of evenwijdig */
+  var cands=[];
+  an.grp.forEach(function(g,i){if(!g)return;var part=[];an.grp.forEach(function(h,j){if(h===g&&j!==i)part.push(j)});if(part.length===1)cands.push({t:'even',i:i,j:part[0]})});
+  an.pars.forEach(function(p){if(n>3)cands.push({t:'evw',i:p[0],j:p[1]})});
+  if(cands.length){
+    var c=pick(cands), others=[];for(var k=0;k<n;k++)if(k!==c.i)others.push(k);
+    steps.push({kind:'mc',q:c.t==='even'?'Welke zijde is even lang als '+sideName(L,c.i,n)+'?':'Welke zijde is evenwijdig met '+sideName(L,c.i,n)+'?',
+      hint:c.t==='even'?'Zijden met evenveel streepjes zijn even lang.':'Zijden met dezelfde pijltjes zijn evenwijdig.',
+      opts:others.map(function(k){return {h:sideName(L,k,n),ok:k===c.j,fb:c.t==='even'?'Kijk naar de streepjes op de zijden.':'Kijk naar de pijltjes op de zijden.'}})});
+  }
+  var nr=an.right.filter(Boolean).length;
+  if(Math.random()<0.5||!steps.length) steps.push(numStep('Hoeveel rechte hoeken heeft de figuur?',nr,{post:'',hint:'Een rechte hoek zie je aan het vierkantje in de hoek.',fb:function(){return 'Tel de vierkantjes in de hoeken.'}}));
+  else steps.push(numStep('Hoeveel symmetrieassen heeft de figuur?',an.sym.length,{post:'',hint:'Een symmetrieas verdeelt de figuur in twee helften die precies op elkaar passen als je vouwt.',fb:function(){return 'Stel je voor dat je de figuur dubbelvouwt. Langs welke lijnen passen de helften precies op elkaar?'}}));
+  return {label:'Figuur',head:shapeSVG(name,{ps:ps,letters:L.split(''),w:300}),steps:steps,done:'Dit is '+een(name).toLowerCase()+'.'};
+};
+P1.drie=function(){
+  var name=pick(DRIE), ps=makeShape(name,{flip:true});
+  return {label:'Figuur',head:shapeSVG(name,{ps:ps,w:280}),steps:[{kind:'mc',q:'Hoe heet deze driehoek?',hint:'Kijk naar de streepjes (even lange zijden) en het vierkantje (rechte hoek).',opts:nameOpts(name,DRIE)}],done:een(name)+' '+DEF[name]};
+};
+P1.vier=function(){
+  var name=pick(VIER), ps=makeShape(name,{flip:true}), list=VIER.filter(function(n){return n===name||CONF[name].indexOf(n)>=0});
+  return {label:'Figuur',head:shapeSVG(name,{ps:ps,w:300}),steps:[{kind:'mc',q:'Hoe heet deze vierhoek?',hint:'Begin bij de pijltjes: zijn er evenwijdige zijden? Kijk dan naar de streepjes en de rechte hoeken.',opts:nameOpts(name,list)}],done:een(name)+' '+DEF[name]};
+};
+P1.veel=function(){
+  var name=pick(['cirkel','ellips','vijfhoek','zeshoek','zevenhoek','achthoek','zeshoek','vijfhoek']), steps=[];
+  var ps=VEEL.indexOf(name)>=0?makeShape(name):null, n=ps?ps.length:0;
+  if(ps) steps.push(numStep('Hoeveel hoekpunten heeft de figuur?',n,{post:'',hint:'Tel de punten waar twee zijden samenkomen. Zet in gedachten een stip bij elk punt.'}));
+  var list=ps?shuffle(VEEL.filter(function(x){return x!==name})).slice(0,2).concat([name,'cirkel']):['cirkel','ellips','zeshoek','achthoek'];
+  list=['cirkel','ellips'].concat(VEEL).filter(function(x){return list.indexOf(x)>=0});
+  steps.push({kind:'mc',q:'Hoe heet deze figuur?',hint:ps?'De naam zegt hoeveel hoekpunten de figuur heeft.':'Is de figuur overal even breed?',opts:nameOpts(name,list)});
+  return {label:'Figuur',head:shapeSVG(name,{ps:ps,w:260,marks:false}),steps:steps,done:een(name)+' '+DEF[name]};
+};
+var RAAD=[
+ ['vierkant','Ik ben een vierhoek met vier even lange zijden en vier rechte hoeken.'],['vierkant','Ik ben een vierhoek met vier symmetrieassen.'],
+ ['rechthoek','Ik heb vier rechte hoeken. Niet al mijn zijden zijn even lang.'],['rechthoek','Ik ben een vierhoek met twee symmetrieassen en vier rechte hoeken.'],
+ ['ruit','Al mijn vier zijden zijn even lang, maar ik heb geen rechte hoeken.'],['ruit','Mijn diagonalen staan loodrecht op elkaar en delen elkaar middendoor. Ik heb geen rechte hoeken.'],
+ ['parallellogram','Mijn overstaande zijden zijn evenwijdig. Ik heb geen rechte hoeken en geen symmetrieas.'],
+ ['vlieger','Ik heb twee paar even lange zijden die naast elkaar liggen. Eén diagonaal is mijn symmetrieas.'],
+ ['trapezium','Ik heb precies één paar evenwijdige zijden. Ik heb geen rechte hoek en geen symmetrieas.'],
+ ['gelijkbenig trapezium','Ik heb precies één paar evenwijdige zijden en één symmetrieas.'],
+ ['rechthoekig trapezium','Ik heb precies één paar evenwijdige zijden en twee rechte hoeken.'],
+ ['gelijkzijdige driehoek','Ik ben een driehoek met drie even lange zijden.'],
+ ['gelijkbenige driehoek','Ik ben een driehoek met precies twee even lange zijden. Ik heb geen rechte hoek.'],
+ ['rechthoekige driehoek','Ik ben een driehoek met een rechte hoek. Mijn zijden zijn allemaal verschillend.'],
+ ['gelijkbenige rechthoekige driehoek','Ik ben een driehoek met een rechte hoek en twee even lange zijden.'],
+ ['cirkel','Ik heb geen hoekpunten. Elk punt van mijn rand ligt even ver van mijn middelpunt.'],
+ ['ellips','Ik heb geen hoekpunten. Ik ben rond, maar niet overal even breed.'],
+ ['zeshoek','Ik heb zes zijden en zes hoekpunten.'],['achthoek','Ik heb acht hoekpunten.']
+];
+P1.raadsel=function(){
+  var r=pick(RAAD), name=r[0], pool;
+  if(VIER.indexOf(name)>=0) pool=CONF[name]; else if(DRIE.indexOf(name)>=0) pool=shuffle(DRIE.filter(function(x){return x!==name})).slice(0,3);
+  else pool=shuffle(['cirkel','ellips','zeshoek','achthoek','vijfhoek'].filter(function(x){return x!==name})).slice(0,3);
+  var list=shuffle(pool.concat([name]));
+  return {label:'Raadsel',head:'<span class="ctx">'+r[1]+' Wie ben ik?</span>',steps:[{kind:'mc',q:'Welke figuur is dit?',hint:'Lees elke zin apart. Streep de figuren weg die niet passen.',opts:nameOpts(name,list)}],
+    done:een(name)+' '+DEF[name],after:null};
+};
+/* uitleg: van gewone vierhoek naar vierkant */
+var FAM=[
+ ['gewone vierhoek',[[0,0],[6,0],[5.2,3.4],[0.6,2.4]],'Een <b>gewone vierhoek</b>: vier zijden, geen bijzondere eigenschappen.'],
+ ['trapezium',[[0,0],[6,0],[4.6,3],[1.4,3]],'Maak de bovenkant evenwijdig met de onderkant. Nu heb je een <b>trapezium</b>: één paar evenwijdige zijden (pijltjes).'],
+ ['gelijkbenig trapezium',[[0,0],[6,0],[4.5,3],[1.5,3]],'Maak de schuine zijden even lang. Dit is een <b>gelijkbenig trapezium</b>. Het heeft een symmetrieas.'],
+ ['rechthoekig trapezium',[[0,0],[6,0],[3.5,3],[0,3]],'Zet een schuine zijde rechtop. Twee rechte hoeken: een <b>rechthoekig trapezium</b>.'],
+ ['parallellogram',[[0,0],[4.5,0],[6,3],[1.5,3]],'Maak ook de schuine zijden evenwijdig. Twee paar evenwijdige zijden: een <b>parallellogram</b>.'],
+ ['rechthoek',[[0,0],[5,0],[5,3],[0,3]],'Zet het parallellogram rechtop. Vier rechte hoeken: een <b>rechthoek</b>.'],
+ ['vierkant',[[0.5,0],[4.5,0],[4.5,4],[0.5,4]],'Maak alle zijden even lang. Een <b>vierkant</b>: vier rechte hoeken én vier even lange zijden.'],
+ ['ruit',[[0,0],[4,0],[6,3.4641],[2,3.4641]],'Duw het vierkant scheef, maar houd de zijden even lang. Dat is een <b>ruit</b>.'],
+ ['vlieger',[[0,1.7],[1.6,0],[6,1.7],[1.6,3.4]],'Twee paar even lange zijden die naast elkaar liggen: een <b>vlieger</b>. Eén diagonaal is de symmetrieas.']
+];
+function famScript(box){
+  var F,cur=null,stop=function(){};
+  function show(ps,name){F.clear();F.poly(ps,'s1');var an=analyse(ps,{ta:2,tl:0.03});
+    if(name){an.sym.forEach(function(s){F.seg(vadd(s.c,vmul(s.d,-4)),vadd(s.c,vmul(s.d,4)),'symax')});
+      F.marks(ps,an,{par:!(an.right.filter(Boolean).length===4||an.grp.every(function(g){return g&&g===an.grp[0]}))});
+      var t=F.el('text',{x:F.W/2,y:24,'class':'fname'},F.T);t.textContent=name}}
+  function go(k){stop();var to=FAM[k][1].map(function(q){return P(q[0],q[1])}),from=cur||to;
+    stop=tween(1100,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(to[i],p),e))});show(ps,e>=1?FAM[k][0]:null);if(e>=1)cur=to})}
+  Script(box,{delay:4200,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.6,x1:6.6,y0:-0.8,y1:4.6,maxW:520,title:'Vierhoek die van vorm verandert'});cur=null;stop();go(0)},
+    steps:FAM.map(function(f,k){return {t:f[2],run:function(){go(k)}}})});
+}
+function galerij(box){
+  function card(name,o){return '<figure class="gal">'+shapeSVG(name,Object.assign({w:150,rot:0},o||{}))+'<figcaption><b>'+name+'</b><span>'+DEF[name]+'</span></figcaption></figure>'}
+  var h='<div class="panel"><h2>Alle figuren op een rij</h2><h3 class="gh">Driehoeken</h3><div class="gals">'+DRIE.map(function(n){return card(n)}).join('')+'</div>'+
+    '<h3 class="gh">Vierhoeken</h3><div class="gals">'+VIER.map(function(n){return card(n)}).join('')+'</div>'+
+    '<h3 class="gh">Andere figuren</h3><div class="gals">'+['cirkel','ellips'].concat(VEEL).map(function(n){return card(n,{marks:false})}).join('')+'</div></div>';
+  box.innerHTML=h;
+}
+
+/* ================= 2 · hoeken in driehoeken ================= */
+function triAngles(a,b,base){base=base||5;var A=P(0,0),B=P(base,0);var C=interLines(A,dv(a),B,dv(180-b));return [A,B,C]}
+function angVals(k){return LVL==='k'?k*5:k}
+function randTri(min){min=min||25;return tryGen(function(){var a,b;if(LVL==='k'){a=ri(5,20)*5;b=ri(5,20)*5}else{a=ri(25,110);b=ri(25,110)}var c=180-a-b;return c>=min&&a+b<=155?[a,b,c]:null})}
+function triFig(ps,L,labels,o){o=o||{};var fr=frameFor(ps,1.1);
+  return figHTML(fr,function(F){F.poly(ps,'s1');var n=3;
+    if(o.ticks)o.ticks.forEach(function(t){F.ticks(ps[t[0]],ps[t[1]],1)});
+    labels.forEach(function(t,i){if(t===null)return;if(t==='R')F.rightMark(ps[i],ps[(i+2)%3],ps[(i+1)%3]);else F.arc(ps[i],ps[(i+2)%3],ps[(i+1)%3],t,t==='?'?'ask':'')});
+    L.split('').forEach(function(l,i){F.label(ps,i,l)});if(o.more)o.more(F)},{w:o.w||340,title:'Driehoek '+L});}
+var P2={};
+P2.som=function(){
+  var t=randTri(), L=pick(['ABC','KLM','PQR','DEF']), miss=ri(0,2), ps=place(triAngles(t[0],t[1]),{rot:rf(-20,20)});
+  var an=polyAngles(ps); /* volgorde van de hoeken na draaien blijft gelijk */
+  var lab=t.map(function(v,i){return i===miss?'?':deg(v)}), g=t.filter(function(v,i){return i!==miss});
+  return {label:'Driehoek',head:triFig(ps,L,lab),steps:[numStep('Bereken '+hoek(L[miss])+'.',t[miss],{pre:hoek(L[miss])+' = ',hint:'De drie hoeken van een driehoek zijn samen 180°. Reken 180 − '+g[0]+' − '+g[1]+'.',
+    fb:function(n){var v=num(n);if(v===180-g[0]||v===180-g[1])return 'Je hebt maar één hoek van 180° afgetrokken. Trek ze allebei af.';if(v===g[0]+g[1])return 'Dat zijn de twee hoeken samen. Hoeveel blijft er over van 180°?';return null}})],
+    done:hoek(L[0])+' + '+hoek(L[1])+' + '+hoek(L[2])+' = '+t.join(' + ')+' = 180°.'};
+};
+P2.bijz=function(){
+  var v=pick(['top','top','basis','basis','recht','recht','zijdig']), L=pick(['ABC','KLM','PQR']), A=L[0],B=L[1],C=L[2], steps=[], ps, lab;
+  if(v==='top'){var top=LVL==='k'?ri(3,14)*10:ri(15,70)*2, bs=(180-top)/2; ps=place(triAngles(bs,bs),{rot:rf(-15,15)});lab=['?',null,deg(top)];
+    steps.push(numStep('Hoeveel graden zijn '+hoek(A)+' en '+hoek(B)+' samen?',180-top,{pre:hoek(A)+' + '+hoek(B)+' = ',hint:'Alle hoeken samen zijn 180°.'}));
+    steps.push(numStep('Bereken '+hoek(A)+'.',bs,{pre:hoek(A)+' = ',hint:'De driehoek is gelijkbenig. '+hoek(A)+' en '+hoek(B)+' zijn even groot. Deel door 2.'}));
+    return {label:'Gelijkbenige driehoek',head:triFig(ps,L,lab,{ticks:[[0,2],[1,2]]}),steps:steps,done:hoek(A)+' = '+hoek(B)+' = '+bs+'°.'}}
+  if(v==='basis'){var bs2=LVL==='k'?ri(5,16)*5:ri(25,80);ps=place(triAngles(bs2,bs2),{rot:rf(-15,15)});lab=[deg(bs2),'?','?'];
+    steps.push(numStep('Hoe groot is '+hoek(B)+'?',bs2,{pre:hoek(B)+' = ',hint:'De driehoek is gelijkbenig: de hoeken bij de basis zijn even groot.'}));
+    steps.push(numStep('Bereken '+hoek(C)+'.',180-2*bs2,{pre:hoek(C)+' = ',hint:'Reken 180 − '+bs2+' − '+bs2+'.'}));
+    return {label:'Gelijkbenige driehoek',head:triFig(ps,L,lab,{ticks:[[0,2],[1,2]]}),steps:steps,done:hoek(C)+' = '+(180-2*bs2)+'°.'}}
+  if(v==='recht'){var a=LVL==='k'?ri(4,13)*5:ri(20,70);ps=place(triAngles(a,90-a).map(function(p){return p}),{rot:rf(-15,15)});
+    /* rechte hoek bij C */ lab=[deg(a),'?','R'];
+    steps.push(numStep('Bereken '+hoek(B)+'.',90-a,{pre:hoek(B)+' = ',hint:hoek(C)+' is 90°. Er blijft 180 − 90 = 90° over voor '+hoek(A)+' en '+hoek(B)+' samen.'}));
+    return {label:'Rechthoekige driehoek',head:triFig(ps,L,lab),steps:steps,done:hoek(A)+' + '+hoek(B)+' = 90°.'}}
+  ps=place(triAngles(60,60),{rot:rf(-30,30)});
+  steps.push(numStep('Alle zijden zijn even lang. Hoe groot is '+hoek(A)+'?',60,{pre:hoek(A)+' = ',hint:'Alle hoeken zijn even groot. Deel 180° door 3.'}));
+  return {label:'Gelijkzijdige driehoek',head:triFig(ps,L,['?',null,null],{ticks:[[0,1],[1,2],[2,0]]}),steps:steps,done:'In een gelijkzijdige driehoek is elke hoek 60°.'};
+};
+P2.gestrekt=function(){
+  var t=randTri(30), a=t[0], b=t[1], e=180-b, L=pick(['ABC','PQR','KLM']), A=L[0],B=L[1],C=L[2];
+  var ps=triAngles(a,b), D=P(ps[1].x+2.6,0);
+  var all=place(ps.concat([D]),{rot:rf(-12,12)}); ps=all.slice(0,3); D=all[3];
+  var fr=frameFor(all,1.1);
+  var head=figHTML(fr,function(F){F.poly(ps,'s1');F.seg(ps[1],D,'side');F.arc(ps[0],ps[1],ps[2],deg(a));F.arc(ps[1],D,ps[2],deg(e));F.arc(ps[1],ps[2],ps[0],B+'₁','ask');
+    L.split('').forEach(function(l,i){F.label(ps,i,l)});},{w:380,title:'Driehoek met een verlengde zijde'});
+  var B1=hoek(B)+'₁';
+  return {label:'Gestrekte hoek',head:head,steps:[
+    numStep('Bereken '+B1+'.',b,{pre:B1+' = ',hint:B1+' en de hoek van '+e+'° liggen samen op een rechte lijn. Samen zijn ze 180°: een gestrekte hoek.',
+      fb:function(n){return num(n)===e?'Dat is de hoek ernaast. Samen met '+B1+' is die 180°.':null}}),
+    numStep('Bereken '+hoek(C)+'.',180-a-b,{pre:hoek(C)+' = ',hint:'Reken 180 − '+a+' − '+b+'.'})],done:hoek(C)+' = '+(180-a-b)+'°.'};
+};
+P2.puzzel=function(){
+  var g=tryGen(function(){var a=LVL==='k'?ri(7,16)*5:ri(35,80),b=LVL==='k'?ri(7,16)*5:ri(35,80),c=180-a-b;if(c<50)return null;var c1=LVL==='k'?ri(3,Math.floor(c/5)-3)*5:ri(15,c-15);
+    var d1=180-a-c1;if(d1<35||d1>145)return null;return [a,b,c,c1,d1]});
+  var a=g[0],b=g[1],c1=g[3],d1=g[4],d2=180-d1,c2=180-d2-b;
+  var ps=triAngles(a,b,6),A=ps[0],B=ps[1],C=ps[2];
+  var dCA=dirOf(C,A),dCB=dirOf(C,B),s=adiff(dCB,dCA)>0?1:-1,rayD=dv(dCA+s*c1),D=interLines(C,rayD,A,P(1,0));
+  var fr=frameFor([A,B,C,D],1.1);
+  var head=figHTML(fr,function(F){F.poly([A,B,C],'s1');F.seg(C,D,'side');
+    F.arc(A,B,C,deg(a));F.arc(B,C,A,deg(b));F.arc(C,A,D,deg(c1),'',30);F.arc(C,D,B,'C₂','ask',30);F.arc(D,C,A,'D₁','ask');F.arc(D,B,C,'D₂','ask');
+    F.label([A,B,C],0,'A');F.label([A,B,C],1,'B');F.label([A,B,C],2,'C');F.text(D,'D','fl',0,26);F.dot(D,'pt',3.5)},{w:400,title:'Driehoek ABC met lijnstuk CD'});
+  return {label:'Puzzel',head:head,intro:'',steps:[
+    numStep('Bereken '+hoek('D')+'₁. Kijk in driehoek ADC.',d1,{pre:hoek('D')+'₁ = ',hint:'In driehoek ADC ken je '+hoek('A')+' = '+a+'° en '+hoek('C')+'₁ = '+c1+'°.'}),
+    numStep('Bereken '+hoek('D')+'₂.',d2,{pre:hoek('D')+'₂ = ',hint:hoek('D')+'₁ en '+hoek('D')+'₂ vormen samen een gestrekte hoek van 180°.'}),
+    numStep('Bereken '+hoek('C')+'₂. Kijk in driehoek DBC.',c2,{pre:hoek('C')+'₂ = ',hint:'In driehoek DBC ken je nu '+hoek('D')+'₂ = '+d2+'° en '+hoek('B')+' = '+b+'°.'})],
+    done:'Controle: '+hoek('C')+'₁ + '+hoek('C')+'₂ = '+c1+' + '+c2+' = '+(c1+c2)+'° en '+a+' + '+b+' + '+(c1+c2)+' = 180°.'};
+};
+/* uitleg: hoeken afscheuren */
+function scheurScript(box){
+  var F, A, B, C, cols=['#1d4fd8','#c2410c','#15803d'], ps, angs, grp=[];
+  function sector(V,U,W,col,txt){var r=0.95,u=unit(vsub(U,V)),w=unit(vsub(W,V));var a0=dirDeg(u),sw=adiff(dirDeg(w),a0);var pts=[V];
+    for(var k=0;k<=24;k++)pts.push(vadd(V,vmul(dv(a0+sw*k/24),r)));
+    var g=F.el('g',{'class':'sect'});F.el('polygon',{points:pts.map(function(p){var s=F.S(p);return s.x+','+s.y}).join(' '),fill:col,'fill-opacity':'.85',stroke:'#16233b','stroke-width':1.2},g);
+    var m=F.S(vadd(V,vmul(dv(a0+sw/2),r*0.62)));var t=F.el('text',{x:m.x,y:m.y+5,'class':'sect-t'},g);t.textContent=txt;return {g:g,V:V,a0:a0,sw:sw}}
+  function move(s,to,rotDeg,ms){var Vs=F.S(s.V),Ts=F.S(to);s.g.style.transition=still()?'none':'transform '+(ms||1200)+'ms ease-in-out';
+    s.g.style.transform='translate('+(Ts.x-Vs.x)+'px,'+(Ts.y-Vs.y)+'px) rotate('+(-rotDeg)+'deg)';s.g.style.transformOrigin=Vs.x+'px '+Vs.y+'px'}
+  Script(box,{delay:3600,setup:function(st){st.innerHTML='<div class="fgbox"></div>';
+      F=Fig($('.fgbox',st),{x0:-0.5,x1:7.5,y0:-2.6,y1:4.8,maxW:540,title:'Driehoek waarvan de hoeken worden afgescheurd'});
+      ps=triAngles(62,48,6);ps=ps.map(function(p){return vadd(p,P(0.5,0))});A=ps[0];B=ps[1];C=ps[2];angs=polyAngles(ps).map(Math.round);
+      F.poly(ps,'s1 papier');F.label(ps,0,'A');F.label(ps,1,'B');F.label(ps,2,'C');
+      grp=[sector(A,B,C,cols[0],deg(angs[0])),sector(B,C,A,cols[1],deg(angs[1])),sector(C,A,B,cols[2],deg(angs[2]))];},
+    steps:[
+      {t:'Knip een driehoek uit papier. Kleur de drie hoeken.'},
+      {t:'Scheur de drie hoeken eraf.',run:function(){grp.forEach(function(s,i){var c=centroid(ps),o=vmul(unit(vsub(s.V,c)),0.6);move(s,vadd(s.V,o),0,800)})}},
+      {t:'Leg de hoeken tegen elkaar, met de punten op één plek.',run:function(){
+        var O=P(3.5,-1.9), base=0; F.seg(P(0.6,-1.9),P(6.4,-1.9),'help');
+        grp.forEach(function(s){var sw=Math.abs(s.sw), start=s.sw>0?s.a0:s.a0+s.sw;move(s,O,base-start,1400);base+=sw})}},
+      {t:'Samen vormen ze een rechte lijn: een <b>gestrekte hoek</b> van 180°. Dat geldt voor élke driehoek.',run:function(){var t=F.el('text',{x:F.X(3.5),y:F.Y(-2.45),'class':'fname'},F.T);t.textContent=angs.join('° + ')+'° = 180°'}}
+    ]});
+}
+/* ================= 3 · driehoeken tekenen ================= */
+function lenVal(lo,hi){return LVL==='k'?ri(lo*2,hi*2)/2:ri(lo*10,hi*10)/10}
+function angVal(lo,hi){return LVL==='k'?ri(Math.ceil(lo/5),Math.floor(hi/5))*5:ri(lo,hi)}
+function zzzPoint(c,b,a){/* AB=c langs de x-as, AC=b, BC=a */var x=(c*c+b*b-a*a)/(2*c),y2=b*b-x*x;return y2>0?P(x,Math.sqrt(y2)):null}
+function tbTask(pts){return {B:{pts:pts,segs:[],rays:[],arcs:[]}}}
+var P3={};
+/* laat de afgemaakte tekening staan bij de laatste vraag en aan het eind */
+function boardAfter(t){return function(){var cur=$('#stage .steps li.cur .q'),end=$('#stage .end');var host=cur||end;if(!host||!t.B.fill)return;
+  var d=document.createElement('div');d.className='tbw';if(end&&!cur)end.insertBefore(d,end.firstChild);else host.appendChild(d);Bord(d,t.fr,{st:t.B,title:'Je tekening'}).draw()}}
+P3.hzh=function(){
+  var g=tryGen(function(){var L=lenVal(4,7),a=angVal(30,80),b=angVal(30,80);if(a+b>140)return null;var C=interLines(P(0,0),dv(a),P(L,0),dv(180-b));return C.y<=5.6?[L,a,b,C]:null});
+  var L=g[0],a=g[1],b=g[2],C=g[3],t=tbTask({A:P(0,0)});t.fr=tbFrame([P(0,0),P(L,0),C]);
+  return {label:'Opdracht',head:'<span class="ctx">Teken driehoek ABC met AB = '+cm(L)+', '+hoek('A')+' = '+a+'° en '+hoek('B')+' = '+b+'°.</span>',tag:'hoek-zijde-hoek',
+    steps:[stepLijn(t,{from:'A',to:'B',deg:0,L:L}),stepHoek(t,{at:'A',ref:'B',a:a}),stepHoek(t,{at:'B',ref:'A',a:b}),
+      stepSnij(t,{name:'C',p:C,sides:[['A','C'],['B','C']],fill:['A','B','C'],q:'De twee benen snijden elkaar. Tik op het snijpunt: dat is punt C.'}),
+      numStep('Controleer je tekening met een berekening. Hoe groot moet '+hoek('C')+' zijn?',180-a-b,{pre:hoek('C')+' = ',hint:'De drie hoeken zijn samen 180°.'})],
+    after:boardAfter(t),done:'Driehoek ABC staat op papier. Meet je '+hoek('C')+' na, dan moet je ongeveer '+(180-a-b)+'° vinden.'};
+};
+P3.zhz=function(){
+  var g=tryGen(function(){var LM=lenVal(4,7),KL=lenVal(3,5.5),a=angVal(35,115);var K=vmul(dv(a),KL);return K.y<=5.6&&K.x>-2.5?[LM,KL,a,K]:null});
+  var LM=g[0],KL=g[1],a=g[2],K=g[3],t=tbTask({L:P(0,0)});t.fr=tbFrame([P(0,0),P(LM,0),K]);
+  return {label:'Opdracht',head:'<span class="ctx">Teken driehoek KLM met LM = '+cm(LM)+', KL = '+cm(KL)+' en '+hoek('L')+' = '+a+'°.</span>',tag:'zijde-hoek-zijde',
+    steps:[stepLijn(t,{from:'L',to:'M',deg:0,L:LM,q:'Teken eerst zijde LM van '+cm(LM)+'. Sleep het blauwe rondje langs de liniaal.'}),
+      stepHoek(t,{at:'L',ref:'M',a:a}),
+      stepAfzet(t,{from:'L',to:'K',L:KL,close:[['K','M']],after:function(st){st.fill=['K','L','M'];st.rays=[]}})],
+    after:boardAfter(t),done:'Driehoek KLM staat op papier.'};
+};
+P3.zzz=function(){
+  var g=tryGen(function(){var c=lenVal(4.5,7),b=lenVal(3,6.5),a=lenVal(3,6.5);if(a+b<c+1||Math.abs(a-b)>c-1)return null;var C=zzzPoint(c,b,a);return C&&C.y>=1.8&&C.y<=5.6?[c,b,a,C]:null});
+  var c=g[0],b=g[1],a=g[2],C=g[3],t=tbTask({A:P(0,0)});t.fr=tbFrame([P(0,0),P(c,0),C]);
+  return {label:'Opdracht',head:'<span class="ctx">Teken driehoek ABC met AB = '+cm(c)+', AC = '+cm(b)+' en BC = '+cm(a)+'.</span>',tag:'zijde-zijde-zijde',
+    steps:[stepLijn(t,{from:'A',to:'B',deg:0,L:c}),stepPasser(t,{at:'A',r:b,toward:C,q:'Punt C ligt '+cm(b)+' van A af. Zet de passer op A met een opening van '+cm(b)+' en teken een boog.'}),
+      stepPasser(t,{at:'B',r:a,toward:C,q:'Punt C ligt '+cm(a)+' van B af. Zet de passer op B met een opening van '+cm(a)+' en teken een boog.'}),
+      stepSnij(t,{name:'C',p:C,sides:[['A','C'],['B','C']],fill:['A','B','C'],q:'Waar de bogen elkaar snijden, ligt C. Tik op het snijpunt.'})],
+    after:boardAfter(t),done:'Driehoek ABC staat op papier. Gum de bogen niet uit: zo ziet je docent hoe je hem getekend hebt.'};
+};
+function sketch(ps,L,sides,angs){
+  var fr=frameFor(ps,1.2);
+  return figHTML(fr,function(F){F.poly(ps,'s1 sk');var c=centroid(ps);
+    L.split('').forEach(function(l,i){F.label(ps,i,l)});
+    Object.keys(sides).forEach(function(i){i=+i;var a=ps[i],b=ps[(i+1)%3],m=vmul(vadd(a,b),.5),d=unit(vsub(F.S(m),F.S(c)));var s=F.S(m);var t=F.el('text',{x:s.x+d.x*20,y:s.y+d.y*20+5,'class':'skt'},F.T);t.textContent=sides[i]});
+    Object.keys(angs).forEach(function(i){i=+i;F.arc(ps[i],ps[(i+2)%3],ps[(i+1)%3],angs[i],'',20)})},{w:190,pad:6,title:'Schets'});
+}
+P3.schets=function(){
+  var type=pick(['hzh','zhz','zzz']), L=pick(['ABC','PQR','KLM']), X=L[0],Y=L[1],Z=L[2], ps=[P(0,0),P(5,0),P(rf(1.6,3.4),rf(2.6,3.2))], opts, txt, tool;
+  if(type==='hzh'){var s=lenVal(4,7),a=angVal(30,70),b=angVal(30,70);
+    txt=X+Y+' = '+cm(s)+', '+hoek(X)+' = '+a+'° en '+hoek(Y)+' = '+b+'°';tool='koershoekmeter';
+    opts=[{h:sketch(ps,L,{0:cm(s)},{0:a+'°',1:b+'°'}),ok:true},
+      {h:sketch(ps,L,{0:cm(s)},{0:a+'°',2:b+'°'}),fb:'In deze schets staat de hoek van '+b+'° bij '+Z+'. Die hoort bij '+Y+'.'},
+      {h:sketch(ps,L,{1:cm(s)},{0:a+'°',1:b+'°'}),fb:'Hier staat '+cm(s)+' bij zijde '+Y+Z+'. Zijde '+X+Y+' ligt tussen '+X+' en '+Y+'.'}];}
+  else if(type==='zhz'){var s1=lenVal(3,6),s2=lenVal(3,6),h=angVal(40,110);
+    txt=X+Y+' = '+cm(s1)+', '+Y+Z+' = '+cm(s2)+' en '+hoek(Y)+' = '+h+'°';tool='koershoekmeter';
+    opts=[{h:sketch(ps,L,{0:cm(s1),1:cm(s2)},{1:h+'°'}),ok:true},
+      {h:sketch(ps,L,{0:cm(s1),1:cm(s2)},{0:h+'°'}),fb:'De hoek van '+h+'° hoort bij '+Y+', tussen de twee zijden in.'},
+      {h:sketch(ps,L,{0:cm(s1),2:cm(s2)},{1:h+'°'}),fb:'Zijde '+Y+Z+' ligt tussen '+Y+' en '+Z+'. Kijk waar '+cm(s2)+' staat.'}];}
+  else {var c=lenVal(4,7),d=lenVal(3,6),e=lenVal(3,6);
+    txt=X+Y+' = '+cm(c)+', '+X+Z+' = '+cm(d)+' en '+Y+Z+' = '+cm(e);tool='passer';
+    opts=[{h:sketch(ps,L,{0:cm(c),2:cm(d),1:cm(e)},{}),ok:true},
+      {h:sketch(ps,L,{0:cm(c),1:cm(d),2:cm(e)},{}),fb:'Kijk bij welke zijde '+cm(d)+' staat. '+X+Z+' ligt tussen '+X+' en '+Z+'.'},
+      {h:sketch(ps,L,{1:cm(c),2:cm(d),0:cm(e)},{}),fb:'Zijde '+X+Y+' ligt tussen '+X+' en '+Y+'. Daar hoort '+cm(c)+' bij.'}];}
+  opts.forEach(function(o){if(!o.ok)o.ok=false});
+  return {label:'Schets',head:'<span class="ctx">Je gaat driehoek '+L+' tekenen met '+txt+'. Eerst maak je een schets.</span>',
+    steps:[{kind:'mc',q:'Welke schets is goed?',hint:'Een zijde heet naar de twee punten aan de uiteinden. Een hoek heet naar het hoekpunt.',opts:shuffle(opts),show:'de goede schets'},
+      {kind:'mc',q:type==='zzz'?'Je kent alleen de drie zijden. Wat gebruik je om punt '+Z+' te vinden?':'Wat gebruik je om de hoeken te tekenen?',hint:type==='zzz'?'Je weet hoe ver '+Z+' van '+X+' en van '+Y+' af ligt.':'Met dit hulpmiddel teken je een hoek van een bepaald aantal graden.',
+        opts:['koershoekmeter','passer','alleen een liniaal'].map(function(n){return {h:n,ok:n===tool,fb:n==='alleen een liniaal'?'Met een liniaal meet je lengtes, geen hoeken.':n==='passer'?'Een passer gebruik je als je de lengte van twee zijden kent maar geen hoek.':'Je kent geen enkele hoek. Daarom heb je de koershoekmeter niet nodig.'}})}],
+    done:'Met een goede schets weet je waar elke maat hoort.'};
+};
+P3.kan=function(){
+  var v=pick(['h','h','z','z','ok']),txt,ok,why;
+  if(v==='h'){var a=angVal(60,120),b=Math.min(175,180-a+(LVL==='k'?ri(0,5)*5:ri(0,25)));txt='AB = '+cm(lenVal(4,7))+', '+hoek('A')+' = '+a+'° en '+hoek('B')+' = '+b+'°';ok=false;why=hoek('A')+' + '+hoek('B')+' = '+(a+b)+'°. Dat is 180° of meer. De benen snijden elkaar dan niet.'}
+  else if(v==='z'){var c=lenVal(6,8),d=lenVal(1.5,3),e=Math.round((c-d-ri(1,15)/10)*10)/10;txt='AB = '+cm(c)+', AC = '+cm(d)+' en BC = '+cm(e);ok=false;why='AC + BC = '+cm(d+e)+'. Dat is korter dan AB. De bogen raken elkaar niet.'}
+  else if(Math.random()<0.5){var a2=angVal(30,80),b2=angVal(30,80);txt='AB = '+cm(lenVal(4,7))+', '+hoek('A')+' = '+a2+'° en '+hoek('B')+' = '+b2+'°';ok=true;why='Samen zijn de hoeken '+(a2+b2)+'°. Dat is minder dan 180°, dus het kan.'}
+  else {var c3=lenVal(4,6),d3=lenVal(3,5),e3=lenVal(3,5);if(d3+e3<=c3+0.5)e3=Math.round((c3-d3+1.5)*10)/10;txt='AB = '+cm(c3)+', AC = '+cm(d3)+' en BC = '+cm(e3);ok=true;why='AC + BC is langer dan AB. Dan snijden de bogen elkaar.'}
+  return {label:'Kan het?',head:'<span class="ctx">Driehoek ABC met '+txt+'.</span>',steps:[{kind:'mc',q:'Kun je deze driehoek tekenen?',hint:'Tel de twee hoeken op. Of: zijn de twee kortste zijden samen langer dan de langste?',
+    opts:[{h:'Ja',ok:ok,fb:'Kijk nog eens. Snijden de benen of bogen elkaar wel?'},{h:'Nee',ok:!ok,fb:'Probeer het in gedachten. Snijden de benen of bogen elkaar?'}]}],done:why};
+};
+
+/* ---------- geanimeerde constructie (uitleg en vrij proberen) ---------- */
+function consScript(box,spec){
+  var b,st,stopT=function(){},pend=null,fr,pts={};
+  function flush(){stopT();if(pend){var p=pend;pend=null;p();b.draw()}}
+  function anim(dur,fn,end){flush();pend=end||null;stopT=tween(still()?0:dur,function(e){fn(e);b.draw()},function(){if(pend){var p=pend;pend=null;p();b.draw()}})}
+  var steps=[],t=spec.type;
+  function ruler(from,deg,L,to,extra){return function(){st.ruler={s:st.pts[from],u:deg,len:Math.ceil(L+1),val:0,read:true};
+    anim(1600,function(e){st.ruler.val=Math.round(L*e*10)/10},function(){delete st.ruler;st.pts[to]=vadd(st.pts[from],vmul(dv(deg),L));st.segs.push([from,to]);if(extra)extra()})}}
+  function meter(at,rho,dir){return function(){var c0=vadd(st.pts[at],P(1.4,-1.1));st.koers={c:c0,rho:rho+35,dir:-1,line:0,R:Math.max(70,Math.min(125,2.2*b.f.sx)),read:true};
+    anim(1500,function(e){if(!st.koers)return;st.koers.c=vadd(c0,vmul(vsub(st.pts[at],c0),Math.min(1,e*1.6)));st.koers.rho=rho+35*(1-e)},function(){if(!st.koers)return;st.koers.dir=dir;st.koers.c=st.pts[at];st.koers.rho=rho})}}
+  function line(at,a,base){return function(){anim(1500,function(e){if(st.koers)st.koers.line=Math.round(a*e)},function(){if(!st.koers)return;var d=st.koers.rho+st.koers.dir*a;st.rays.push({p:st.pts[at],d:d,at:at});delete st.koers})}}
+  function passOpen(r){return function(){st.passer={c:null,rest:P(fr.x0+0.6,fr.y0+0.35),r:0.6,max:Math.min(9,Math.floor(fr.x1-fr.x0-1.5)),phi:0,read:true};anim(1300,function(e){st.passer.r=Math.round((0.6+(r-0.6)*e)*10)/10})}}
+  function passArc(at,r,ph){return function(){var c=st.pts[at];st.passer.c=c;st.passer.r=r;var arc={c:c,r:r,a0:ph-28,a1:ph-28};st.arcs.push(arc);
+    anim(1500,function(e){arc.a1=ph-28+56*e;st.passer.phi=arc.a1},function(){arc.a1=ph+28;delete st.passer})}}
+  function close(sides,fill,extra){return function(){flush();sides.forEach(function(s){st.segs.push(s)});st.fill=fill;st.rays=[];if(extra)extra();b.draw()}}
+  if(t==='hzh'){var L=spec.L,a=spec.a,bb=spec.b,C=a+bb<180?interLines(P(0,0),dv(a),P(L,0),dv(180-bb)):null;
+    pts.A=P(0,0);fr=tbFrame([P(0,0),P(L,0),C||P(L/2,3.5)]);
+    steps=[{t:'Maak eerst een schets met de maten erbij. Teken dan zijde AB van '+cm(L)+'.',run:ruler('A',0,L,'B')},
+      {t:'Zet het midden van de koershoekmeter op A. Draai hem tot de noordpijl precies over AB ligt.',run:meter('A',0,-1)},
+      {t:'De schaal loopt met de klok mee. Dan kom je bij A onder AB uit. Draai de rode lijn daarom naar 360 − '+a+' = '+(360-a)+'°. Teken langs de rode lijn het been.',run:line('A',360-a)},
+      {t:'Nu bij B. Leg de noordpijl over BA. Met de klok mee kom je nu wél boven de lijn uit.',run:meter('B',180,-1)},
+      {t:'Draai de rode lijn naar '+bb+'° en teken het been.',run:line('B',bb)}];
+    if(C) steps.push({t:'De benen snijden elkaar in C. Trek de zijden AC en BC en zet de letter C erbij.',run:function(){flush();st.pts.C=C;close([['A','C'],['B','C']],['A','B','C'])()}},
+      {t:'Controle: meet '+hoek('C')+'. Die moet 180 − '+a+' − '+bb+' = '+(180-a-bb)+'° zijn.',run:function(){st.marks=[['C','A','B',(180-a-bb)+'°']];b.draw()}});
+    else steps.push({t:'De benen gaan uit elkaar. '+hoek('A')+' + '+hoek('B')+' = '+(a+bb)+'°, en dat is 180° of meer. Deze driehoek bestaat niet.',run:function(){flush()}});
+  } else if(t==='zhz'){var LM=spec.LM,KL=spec.KL,h=spec.a,K=vmul(dv(h),KL);
+    pts.L=P(0,0);fr=tbFrame([P(0,0),P(LM,0),K]);
+    steps=[{t:'Maak eerst een schets. Teken dan zijde LM van '+cm(LM)+'.',run:ruler('L',0,LM,'M')},
+      {t:'Zet de koershoekmeter op L, met de noordpijl over LM.',run:meter('L',0,-1)},
+      {t:'Met de klok mee kom je onder LM uit. Draai de rode lijn naar 360 − '+h+' = '+(360-h)+'° en teken het been.',run:line('L',360-h)},
+      {t:'Leg de liniaal langs het been. Zet '+cm(KL)+' af vanaf L: dat is punt K.',run:ruler('L',h,KL,'K')},
+      {t:'Trek zijde KM. Klaar!',run:close([['K','M']],['K','L','M'])}];
+  } else {var c=spec.c,bq=spec.b,aq=spec.a,C2=zzzPoint(c,bq,aq);
+    pts.A=P(0,0);fr=tbFrame([P(0,0),P(c,0),C2||P(c/2,Math.min(5,Math.max(bq,aq)))]);
+    var phA=C2?dirOf(P(0,0),C2):60,phB=C2?dirOf(P(c,0),C2):120;
+    steps=[{t:'Maak eerst een schets. Teken dan zijde AB van '+cm(c)+'.',run:ruler('A',0,c,'B')},
+      {t:'Punt C ligt '+cm(bq)+' van A af. Zet de passer op de liniaal en maak de opening '+cm(bq)+'.',run:passOpen(bq)},
+      {t:'Zet de punt van de passer op A en teken een boog boven AB.',run:passArc('A',bq,phA)},
+      {t:'Punt C ligt '+cm(aq)+' van B af. Maak de opening van de passer '+cm(aq)+'.',run:passOpen(aq)},
+      {t:'Zet de punt van de passer op B en teken weer een boog.',run:passArc('B',aq,phB)}];
+    if(C2) steps.push({t:'De bogen snijden elkaar in C. Trek de zijden AC en BC. Gum de bogen niet uit.',run:function(){flush();st.pts.C=C2;close([['A','C'],['B','C']],['A','B','C'])();st.rays=[]}});
+    else steps.push({t:'De bogen raken elkaar niet. '+(bq+aq<=c?'AC + BC is niet langer dan AB.':'Het verschil tussen AC en BC is te groot.')+' Deze driehoek bestaat niet.',run:function(){flush()}});
+  }
+  Script(box,{delay:3400,setup:function(stage){flush();stage.innerHTML='<div class="tbw"></div>';st={pts:clone(pts),segs:[],rays:[],arcs:[]};Object.keys(st.pts).forEach(function(k){st.pts[k]=P(st.pts[k].x,st.pts[k].y)});
+      b=Bord($('.tbw',stage),fr,{st:st,title:'Tekenblad met een constructie'});b.draw()},
+    steps:[{t:'Zo teken je de driehoek. Druk op afspelen of op volgende stap.'}].concat(steps)});
+}
+function consUitleg(box){
+  var ex=[{n:'Twee hoeken en de zijde ertussen',s:{type:'hzh',L:4,a:51,b:43}},{n:'Twee zijden en de hoek ertussen',s:{type:'zhz',LM:4,KL:3,a:72}},{n:'Drie zijden',s:{type:'zzz',c:3,b:2,a:1.5}}];
+  box.innerHTML='<div class="dpick" role="group" aria-label="Kies een voorbeeld">'+ex.map(function(e,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+e.n+'</button>'}).join('')+'</div><div class="cs"></div>';
+  function go(i){$$('.dpick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)});consScript($('.cs',box),ex[i].s)}
+  $('.dpick',box).onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)};go(0);
+}
+function stepper(id,label,val,step,min,max,unit){return '<div class="stp"><span class="stp-l" id="'+id+'l">'+label+'</span><button type="button" class="btn" data-s="'+id+'" data-d="-1" aria-label="'+label+' kleiner">−</button><output id="'+id+'" aria-labelledby="'+id+'l" data-v="'+val+'" data-step="'+step+'" data-min="'+min+'" data-max="'+max+'" data-u="'+unit+'"></output><button type="button" class="btn" data-s="'+id+'" data-d="1" aria-label="'+label+' groter">+</button></div>'}
+function consVrij(box){
+  var T={hzh:[['L','AB',5,0.5,2,8,'cm'],['a',hoek('A'),50,5,5,175,'°'],['b',hoek('B'),60,5,5,175,'°']],zhz:[['LM','LM',5,0.5,2,8,'cm'],['KL','KL',3.5,0.5,1,6,'cm'],['a',hoek('L'),70,5,10,170,'°']],zzz:[['c','AB',6,0.5,2,8,'cm'],['b','AC',4,0.5,1,8,'cm'],['a','BC',3.5,0.5,1,8,'cm']]};
+  var N={hzh:'hoek-zijde-hoek',zhz:'zijde-hoek-zijde',zzz:'zijde-zijde-zijde'}, cur='hzh';
+  box.innerHTML='<p class="intro">Kies zelf de maten. Kun je ook een driehoek bedenken die niet bestaat?</p><div class="dpick" role="group" aria-label="Soort opdracht">'+Object.keys(T).map(function(k){return '<button type="button" data-k="'+k+'">'+N[k]+'</button>'}).join('')+'</div><div class="stps"></div><div class="bar"><button type="button" class="btn primary" id="cvGo">Teken de driehoek</button></div><div class="cs"></div>';
+  function fmtv(v,u){return (u==='cm'?String(v).replace('.',','):v)+(u==='cm'?' cm':'°')}
+  function sel(k){cur=k;$$('.dpick button',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+    $('.stps',box).innerHTML=T[k].map(function(r){return stepper('cv'+r[0],r[1],r[2],r[3],r[4],r[5],r[6])}).join('');
+    $$('.stps output',box).forEach(function(o){o.textContent=fmtv(+o.dataset.v,o.dataset.u)});go()}
+  function go(){var s={type:cur};$$('.stps output',box).forEach(function(o){s[o.id.slice(2)]=+o.dataset.v});consScript($('.cs',box),s)}
+  box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.k){sel(b.dataset.k);return}
+    if(b.dataset.s){var o=$('#'+b.dataset.s,box),v=Math.round((+o.dataset.v+(+b.dataset.d)*(+o.dataset.step))*10)/10;v=Math.max(+o.dataset.min,Math.min(+o.dataset.max,v));o.dataset.v=v;o.textContent=fmtv(v,o.dataset.u);return}
+    if(b.id==='cvGo')go()});
+  sel('hzh');
+}
+/* ================= 4 · parallellogram en ruit ================= */
+var GF={x0:-1,x1:10,y0:-1,y1:8};
+function inGrid(p){return p.x>=0&&p.x<=9&&p.y>=0&&p.y<=7}
+function quadName(ps){var an=analyse(ps,{ta:0.5,tl:0.004});return an.cross?'geen vierhoek':(!an.convex&&an.name!=='gewone vierhoek'?'gewone vierhoek':an.name)}
+function eqP(a,b){return Math.abs(a.x-b.x)<1e-9&&Math.abs(a.y-b.y)<1e-9}
+function nameMsg(n){return n==='geen vierhoek'?'De zijden van ABCD kruisen elkaar nu.':'ABCD is nu '+een(n).toLowerCase()+'.'}
+var P4={};
+var EIG4=[['De overstaande zijden zijn evenwijdig.','b'],['De overstaande zijden zijn even lang.','b'],['Alle zijden zijn even lang.','r'],['De diagonalen delen elkaar middendoor.','b'],
+ ['De diagonalen staan loodrecht op elkaar.','r'],['Beide diagonalen zijn symmetrieassen.','r'],['De overstaande hoeken zijn even groot.','b'],['De diagonalen delen de hoeken middendoor.','r'],
+ ['Alle hoeken zijn 90°.','g'],['Er is maar één paar evenwijdige zijden.','g'],['Twee hoeken die naast elkaar liggen, zijn samen 180°.','b']];
+P4.eig=function(){
+  var e=pick(EIG4), pp=place(baseShape('parallellogram'),{rot:rf(-10,10)}), rr=place(baseShape('ruit'),{rot:rf(-10,10)});
+  var head='<div class="duo"><figure>'+shapeSVG('parallellogram',{ps:pp,w:200})+'<figcaption>parallellogram</figcaption></figure><figure>'+shapeSVG('ruit',{ps:rr,w:200})+'<figcaption>ruit</figcaption></figure></div><span class="ctx">'+e[0]+'</span>';
+  var opts=[{h:'bij allebei',ok:e[1]==='b',fb:e[1]==='r'?'Bij een ruit klopt het. Maar ook bij het parallellogram? Teken het in gedachten.':'Kijk goed: klopt het echt bij een parallellogram?'},
+    {h:'alleen bij de ruit',ok:e[1]==='r',fb:e[1]==='b'?'Een ruit is een bijzonder parallellogram. Dit geldt al voor elk parallellogram.':'Klopt het wel bij de ruit?'},
+    {h:'bij geen van beide',ok:e[1]==='g',fb:'Kijk nog eens naar de tekens in de figuren.'}];
+  return {label:'Eigenschap',head:head,steps:[{kind:'mc',q:'Bij welke figuur klopt deze zin?',hint:'Een ruit is een parallellogram met vier even lange zijden. Alles wat bij een parallellogram geldt, geldt ook bij een ruit.',opts:opts}],
+    done:e[1]==='b'?'Dit geldt voor elk parallellogram, dus ook voor de ruit.':e[1]==='r'?'Dit geldt alleen voor de ruit.':'Dit geldt voor geen van beide.'};
+};
+P4.punt=function(){
+  var g=tryGen(function(){var A=P(ri(0,4),ri(0,3)),u=P(ri(3,5),ri(-1,1)),v=P(ri(-2,2),ri(2,4));if(Math.abs(cross(u,v))<1e-9)return null;
+    var B=vadd(A,u),C=vadd(B,v),D=vadd(A,v);if(![B,C,D].every(inGrid))return null;return quadName([A,B,C,D])==='parallellogram'?[A,B,C,D,v]:null});
+  var A=g[0],B=g[1],C=g[2],D=g[3],v=g[4],pts={A:A,B:B,C:C},S=vmul(vadd(A,C),.5);
+  var steps=[gridStep({fr:GF,pts:pts,name:'D',ans:D,q:'A, B en C zijn hoekpunten van parallellogram ABCD. Tik punt D aan.',
+    hint:'Van B naar C ga je '+Math.abs(v.x)+(v.x<0?' naar links':' naar rechts')+' en '+v.y+' omhoog. Doe hetzelfde vanaf A.',
+    check:function(X){if(eqP(X,D))return null;var n=quadName([A,B,C,X]);if(n==='parallellogram'||quadName([A,B,X,C])==='parallellogram'||quadName([A,X,B,C])==='parallellogram')return 'Dat is wel een parallellogram, maar dan heet hij niet ABCD. Loop rond: A, B, C en dan D. D ligt tegenover B.';
+      return nameMsg(n)+' Bij een parallellogram is AD evenwijdig met BC en even lang.'}})];
+  steps.push(gridStep({fr:GF,pts:{A:A,B:B,C:C,D:D},name:'S',ans:S,half:true,q:'Teken in gedachten de diagonalen AC en BD. Tik hun snijpunt S aan. Een halve stap mag ook.',
+    hint:'De diagonalen van een parallellogram delen elkaar middendoor. S ligt precies in het midden van AC.',
+    draw:function(f,X){f.poly([A,B,C,D],'s1');f.seg(A,C,'help');f.seg(B,D,'help')},
+    check:function(X){return eqP(X,S)?null:'Dat is niet het snijpunt. Het midden van AC ligt halverwege A en C.'}}));
+  return {label:'Rooster',head:'<span class="ctx">Parallellogram ABCD in een assenstelsel</span>',steps:steps,done:'S is het midden van AC én van BD.'};
+};
+P4.ruit=function(){
+  var g=tryGen(function(){var c=pick([[pick([2,3,4]),0,0,pick([1,2,3])],[0,pick([1,2,3]),pick([2,3,4]),0],[2,2,-1,1],[1,1,-2,2],[2,1,-2,4],[1,-1,2,2]]),p=P(c[0],c[1]),q=P(c[2],c[3]);
+    var M=P(ri(2,7),ri(2,5)),A=vsub(M,p),B=vadd(M,q),C=vadd(M,p),D=vsub(M,q);if(![A,B,C,D].every(inGrid))return null;return quadName([A,B,C,D])==='ruit'?[A,B,C,D,M]:null});
+  var A=g[0],B=g[1],C=g[2],D=g[3];
+  return {label:'Rooster',head:'<span class="ctx">Ruit ABCD in een assenstelsel</span>',steps:[gridStep({fr:GF,pts:{A:A,B:B,C:C},name:'D',ans:D,extra:[['A','C']],
+    q:'A, B en C zijn hoekpunten van ruit ABCD. De stippellijn is diagonaal AC. Tik punt D aan.',
+    hint:'De diagonalen van een ruit staan loodrecht op elkaar en delen elkaar middendoor. D ligt even ver van AC als B, aan de andere kant.',
+    check:function(X){if(eqP(X,D))return null;var n=quadName([A,B,C,X]);return nameMsg(n)+(n==='vlieger'?' Bij een ruit zijn alle vier de zijden even lang.':' Spiegel B in diagonaal AC.')}})],done:'Alle vier de zijden van ABCD zijn even lang.'};
+};
+P4.maten=function(){
+  var ruit=Math.random()<0.4, L=lenVal(3,5), a=angVal(55,125), s=ruit?L:lenVal(2.5,4.5);
+  if(!ruit&&Math.abs(s-L)<0.5)s=Math.round((L-1)*10)/10;
+  var D=P(0,0),E=P(L,0),G=vmul(dv(a),s),F=vadd(E,G),t=tbTask({D:D});t.fr=tbFrame([D,E,F,G]);
+  var head=ruit?'Teken ruit DEFG met zijden van '+cm(L)+' en '+hoek('D')+' = '+a+'°.':'Teken parallellogram DEFG met DE = '+cm(L)+', DG = '+cm(s)+' en '+hoek('D')+' = '+a+'°.';
+  return {label:'Opdracht',head:'<span class="ctx">'+head+'</span>',tag:ruit?'ruit':'parallellogram',steps:[
+    stepLijn(t,{from:'D',to:'E',deg:0,L:L}),stepHoek(t,{at:'D',ref:'E',a:a}),stepAfzet(t,{from:'D',to:'G',L:s}),
+    stepPasser(t,{at:'E',r:s,toward:F,q:'Overstaande zijden zijn even lang, dus EF = DG = '+cm(s)+'. Zet de passer op E met een opening van '+cm(s)+'. Teken een boog.'}),
+    stepPasser(t,{at:'G',r:L,toward:F,q:'GF = DE = '+cm(L)+'. Zet de passer op G en teken een boog.'}),
+    stepSnij(t,{name:'F',p:F,sides:[['E','F'],['G','F']],fill:['D','E','F','G'],q:'De bogen snijden elkaar in F. Tik op het snijpunt.'})],
+    after:boardAfter(t),done:(ruit?'Ruit':'Parallellogram')+' DEFG staat op papier.'};
+};
+function parScript(box){
+  var F,A=P(1,1),B=P(5,1),C=P(7,4),D=P(3,4),R=[P(2,3),P(5,1),P(8,3),P(5,5)],cur,stop=function(){};
+  function base(){F.clear()}
+  function lab(ps,names){var c=centroid(ps);ps.forEach(function(p,i){ptLabel(F,p,names[i],c,'pt')})}
+  function stair(from,col){var m=vadd(from,P(2,0)),e=vadd(from,P(2,3));F.seg(from,m,'stair');F.seg(m,e,'stair');F.text(vmul(vadd(from,m),.5),'2','sttx',0,18);F.text(vmul(vadd(m,e),.5),'3','sttx',14,4)}
+  Script(box,{delay:3800,setup:function(st){stop();st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:9.5,y0:-0.5,y1:6.5,grid:true,maxW:520,title:'Parallellogram in een rooster'});
+      F.seg(A,B,'side');F.seg(B,C,'side');lab([A,B,C],['A','B','C'])},
+    steps:[{t:'A, B en C zijn gegeven. Waar ligt D, zodat ABCD een parallellogram is?'},
+      {t:'Van B naar C ga je 2 hokjes naar rechts en 3 hokjes omhoog.',run:function(){stair(B)}},
+      {t:'Doe hetzelfde vanaf A. Daar ligt D.',run:function(){stair(A);lab([A,B,C,D],['A','B','C','D'])}},
+      {t:'Trek de zijden. De overstaande zijden zijn evenwijdig en even lang.',run:function(){base();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));lab(ps,['A','B','C','D'])}},
+      {t:'Teken de diagonalen. Ze delen elkaar <b>middendoor</b>: S ligt in het midden van AC én van BD.',run:function(){var S=vmul(vadd(A,C),.5);F.seg(A,C,'help');F.seg(B,D,'help');F.ticks(A,S,1);F.ticks(S,C,1);F.ticks(B,S,2);F.ticks(S,D,2);ptLabel(F,S,'S',P(S.x,S.y+5),'pt')}},
+      {t:'Maak alle zijden even lang: een <b>ruit</b>. Nu staan de diagonalen ook loodrecht op elkaar, en ze zijn symmetrieassen.',run:function(){var from=[A,B,C,D];stop();
+        stop=tween(1300,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(R[i],p),e))});F.clear();F.poly(ps,'s1');if(e>=1){var M=P(5,3);F.marks(ps,analyse(ps),{par:false});F.seg(ps[0],ps[2],'symax');F.seg(ps[1],ps[3],'symax');F.rightMark(M,ps[2],ps[3])}lab(ps,['A','B','C','D'])})}}]});
+}
+
+/* ================= 5 · vlieger en trapezium ================= */
+var P5={};
+var EIG5=[['Eén diagonaal is een symmetrieas.','vlieger'],['De diagonalen staan loodrecht op elkaar.','vlieger'],['Er zijn twee paar even lange zijden die naast elkaar liggen.','vlieger'],
+ ['Twee zijden zijn evenwijdig en de twee andere zijden zijn even lang.','gelijkbenig trapezium'],['De symmetrieas gaat door het midden van de twee evenwijdige zijden.','gelijkbenig trapezium'],
+ ['De hoeken zijn twee aan twee even groot: de twee onderste en de twee bovenste.','gelijkbenig trapezium'],['Twee zijden zijn evenwijdig en er zijn twee rechte hoeken.','rechthoekig trapezium'],
+ ['Eén zijde staat loodrecht op de twee evenwijdige zijden.','rechthoekig trapezium']];
+P5.eig=function(){
+  var e=pick(EIG5), list=['vlieger','gelijkbenig trapezium','rechthoekig trapezium'];
+  var head='<div class="trio">'+list.map(function(n){return '<figure>'+shapeSVG(n,{w:150,rot:0})+'<figcaption>'+n+'</figcaption></figure>'}).join('')+'</div><span class="ctx">'+e[0]+'</span>';
+  return {label:'Eigenschap',head:head,steps:[{kind:'mc',q:'Bij welke figuur hoort deze eigenschap?',hint:'Kijk naar de tekens in de figuren: pijltjes, streepjes en rechte hoeken.',opts:list.map(function(n){return {h:n,ok:n===e[1],fb:een(n)+' '+DEF[n]}})}],done:'Dit hoort bij '+een(e[1]).toLowerCase()+'.'};
+};
+P5.vlieger=function(){
+  var g=tryGen(function(){var t=pick(['h','v','d']),A,C,B;
+    if(t==='h'){A=P(ri(0,2),ri(2,5));C=P(A.x+ri(5,8),A.y);B=P(ri(A.x+1,C.x-1),A.y-ri(1,2))}
+    else if(t==='v'){A=P(ri(2,7),ri(0,1));C=P(A.x,A.y+ri(5,7));B=P(A.x+ri(1,2),ri(A.y+1,C.y-1))}
+    else {A=P(ri(0,2),ri(0,2));var k=ri(4,6);C=P(A.x+k,A.y+k);var j=ri(1,k-1),o=ri(1,2);B=P(A.x+j+o,A.y+j-o)}
+    if(Math.random()<0.5){var T=A;A=C;C=T}
+    var D=reflect(B,A,C);D=P(Math.round(D.x*1e6)/1e6,Math.round(D.y*1e6)/1e6);if(!(Number.isInteger(D.x)&&Number.isInteger(D.y)))return null;
+    if(![A,B,C,D].every(inGrid))return null;return quadName([A,B,C,D])==='vlieger'?[A,B,C,D]:null});
+  var A=g[0],B=g[1],C=g[2],D=g[3];
+  return {label:'Rooster',head:'<span class="ctx">Vlieger ABCD in een assenstelsel</span>',steps:[gridStep({fr:GF,pts:{A:A,B:B,C:C},name:'D',ans:D,extra:[['A','C']],
+    q:'ABCD is een vlieger. Diagonaal AC (stippellijn) is de symmetrieas. Tik punt D aan.',
+    hint:'Spiegel B in de lijn AC. D ligt even ver van AC als B, maar aan de andere kant. De lijn BD staat loodrecht op AC.',
+    check:function(X){if(eqP(X,D))return null;var n=quadName([A,B,C,X]);return nameMsg(n)+(n==='vlieger'?' Maar dan is AC geen symmetrieas.':' Spiegel B in AC.')}})],done:'AB = AD en CB = CD.'};
+};
+function gridAll(A,B,C){var out={};for(var x=0;x<=9;x++)for(var y=0;y<=7;y++){var D=P(x,y);if(eqP(D,A)||eqP(D,B)||eqP(D,C))continue;var n=quadName([A,B,C,D]);(out[n]=out[n]||[]).push(D)}return out}
+function acceptName(n,target){return n===target||(SUPER[n]||[]).indexOf(target)>=0}
+P5.trap=function(){
+  var targets=['gelijkbenig trapezium','rechthoekig trapezium','trapezium','vlieger','parallellogram'];
+  var g=tryGen(function(){var A=P(ri(0,2),ri(0,2)),B=P(A.x+ri(4,6),A.y),C=P(B.x+ri(-3,1),B.y+ri(2,4));if(!inGrid(C))return null;
+    var all=gridAll(A,B,C),tg=pick(targets);if(!all[tg])return null;return [A,B,C,tg,all[tg][0],all]});
+  var A=g[0],B=g[1],C=g[2],tg=g[3];
+  return {label:'Rooster',head:'<span class="ctx">Kies zelf punt D</span>',steps:[gridStep({fr:GF,pts:{A:A,B:B,C:C},name:'D',ans:g[4],
+    q:'Kies punt D zo dat ABCD '+een(tg).toLowerCase()+' is.',hint:een(tg)+' '+DEF[tg],
+    check:function(X){var n=quadName([A,B,C,X]);if(acceptName(n,tg))return null;return nameMsg(n)+' '+een(tg)+' '+DEF[tg]}})],
+    done:'Er zijn soms meer punten D die goed zijn. Probeer er nog een te vinden.'};
+};
+P5.welke=function(){
+  var g=tryGen(function(){var A=P(ri(0,3),ri(0,3)),B=P(A.x+ri(3,6),A.y+ri(-1,1)),C=P(B.x+ri(-3,1),B.y+ri(2,4));if(!inGrid(B)||!inGrid(C))return null;
+    var all=gridAll(A,B,C),names=['parallellogram','vlieger','gelijkbenig trapezium','rechthoekig trapezium','ruit','rechthoek','vierkant','trapezium'].filter(function(n){return all[n]});
+    if(names.length<3)return null;var ch=shuffle(names).slice(0,3);return [A,B,C,ch.map(function(n){return {n:n,p:pick(all[n])}})]});
+  var A=g[0],B=g[1],C=g[2],c=g[3],tg=c[0].n,lab=['P','Q','R'],items=shuffle(c);
+  items.forEach(function(it,i){it.l=lab[i]});
+  var head;
+  var d=document.createElement('div');d.style.width='420px';document.body.appendChild(d);
+  var F=Fig(d,Object.assign({grid:true,axes:false,maxW:420,pad:10,title:'Rooster met A, B, C en de punten P, Q en R'},{x0:-0.5,x1:9.5,y0:-0.5,y1:7.5}));
+  F.seg(A,B,'side');F.seg(B,C,'side');var cc=centroid([A,B,C]);ptLabel(F,A,'A',cc,'pt');ptLabel(F,B,'B',cc,'pt');ptLabel(F,C,'C',cc,'pt');
+  items.forEach(function(it){F.dot(it.p,'cand',6);F.text(it.p,it.l,'fl cl',12,-10)});
+  head='<div class="hfig">'+$('svg',d).outerHTML+'</div>';d.remove();
+  return {label:'Rooster',head:head,steps:[{kind:'mc',q:'Met welk punt als D wordt ABCD '+een(tg).toLowerCase()+'?',hint:een(tg)+' '+DEF[tg]+' Teken elke mogelijkheid in gedachten.',
+    opts:items.map(function(it){return {h:'punt '+it.l,ok:it.n===tg,fb:'Met punt '+it.l+' wordt ABCD '+een(it.n).toLowerCase()+'.'}})}],done:'Met de andere punten krijg je: '+items.filter(function(it){return it.n!==tg}).map(function(it){return it.l+' → '+it.n}).join(', ')+'.'};
+};
+function vliegScript(box){
+  var F,A=P(1,3),C=P(8,3),B=P(3,1),D=P(3,5),stop=function(){};
+  function lab(ps,names){var c=centroid(ps);ps.forEach(function(p,i){ptLabel(F,p,names[i],c,'pt')})}
+  function morph(from,to,names,after){stop();stop=tween(1300,function(e){var ps=from.map(function(p,i){return vadd(p,vmul(vsub(to[i],p),e))});F.clear();F.poly(ps,'s1');if(e>=1&&after)after(ps);lab(ps,names)})}
+  Script(box,{delay:3800,setup:function(st){stop();st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:9.5,y0:-0.5,y1:6.5,grid:true,maxW:520,title:'Vlieger en trapezium in een rooster'});
+      F.seg(A,C,'symax');F.seg(A,B,'side');F.seg(B,C,'side');lab([A,B,C],['A','B','C'])},
+    steps:[{t:'AC is de symmetrieas van vlieger ABCD. A, B en C zijn gegeven.'},
+      {t:'Spiegel B in AC. B ligt 2 hokjes onder AC, dus D ligt 2 hokjes erboven.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);var g=F.dot(B,'pt new',6);var s0=F.S(B),s1=F.S(D);
+        if(!still()){g.style.transition='transform 1.2s ease-in-out';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.transform='translate(0px,'+(s1.y-s0.y)+'px)'})})}else g.setAttribute('cy',s1.y);ptLabel(F,D,'D',P(3,3),'pt')}},
+      {t:'Trek de zijden. AB = AD en CB = CD: twee paar even lange zijden die naast elkaar liggen.',run:function(){F.clear();var ps=[A,B,C,D];F.poly(ps,'s1');F.marks(ps,analyse(ps));F.seg(A,C,'symax');lab(ps,['A','B','C','D'])}},
+      {t:'De diagonalen staan loodrecht op elkaar. Diagonaal AC deelt BD middendoor.',run:function(){F.seg(B,D,'help');F.rightMark(P(3,3),C,D);F.ticks(B,P(3,3),1);F.ticks(P(3,3),D,1)}},
+      {t:'Een <b>gelijkbenig trapezium</b> heeft ook een symmetrieas. Die gaat door het midden van de twee evenwijdige zijden.',run:function(){morph([A,B,C,D],[P(1,1),P(8,1),P(6,5),P(3,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps));F.seg(P(4.5,0),P(4.5,6),'symax')})}},
+      {t:'Een <b>rechthoekig trapezium</b> heeft twee evenwijdige zijden en twee rechte hoeken.',run:function(){morph([P(1,1),P(8,1),P(6,5),P(3,5)],[P(1,1),P(8,1),P(5,5),P(1,5)],['A','B','C','D'],function(ps){F.marks(ps,analyse(ps))})}}]});
+}
+/* ================= 6 · hoeken in vierhoeken en veelhoeken ================= */
+function quadAng(a,b,c,d,w,p){w=w||5;p=p||rf(2.6,3.4);var A=P(0,0),B=P(w,0),D=vmul(dv(a),p),C=interLines(B,dv(180-b),D,dv(a+180+d));
+  if(!C)return null;var ps=[A,B,C,D],an=polyAngles(ps);if(!isConvex(ps))return null;
+  if(Math.abs(an[2]-c)>0.5||dist(B,C)<1.5||dist(C,D)<1.5||C.y>4.6)return null;return ps}
+function randQuad(){return tryGen(function(){var a,b,c;if(LVL==='k'){a=ri(11,27)*5;b=ri(11,27)*5;c=ri(11,27)*5}else{a=ri(55,135);b=ri(55,135);c=ri(55,135)}
+  var d=360-a-b-c;if(d<55||d>135)return null;var ps=quadAng(a,b,c,d);return ps?{v:[a,b,c,d],ps:ps}:null})}
+function quadFig(ps,L,labels,o){o=o||{};var fr=frameFor(ps,1.1),n=ps.length;
+  return figHTML(fr,function(F){F.poly(ps,'s1');if(o.marks)F.marks(ps,analyse(ps,{ta:0.8,tl:0.01}),{right:false,par:o.par!==false});
+    labels.forEach(function(t,i){if(t===null)return;if(t==='R')F.rightMark(ps[i],ps[(i+n-1)%n],ps[(i+1)%n]);else F.arc(ps[i],ps[(i+n-1)%n],ps[(i+1)%n],t,t==='?'?'ask':'',n>6?20:26)});
+    if(o.diag)for(var i=2;i<n-1;i++)F.seg(ps[0],ps[i],'help');
+    L.split('').forEach(function(l,i){F.label(ps,i,l)})},{w:o.w||360,title:o.title||'Vierhoek '+L});}
+var P6={};
+P6.som=function(){
+  var q=randQuad(),L=pick(['ABCD','KLMN','PQRS']),m=ri(0,3),ps=place(q.ps,{rot:rf(-15,15)}),g=q.v.filter(function(v,i){return i!==m});
+  return {label:'Vierhoek',head:quadFig(ps,L,q.v.map(function(v,i){return i===m?'?':deg(v)})),steps:[numStep('Bereken '+hoek(L[m])+'.',q.v[m],{pre:hoek(L[m])+' = ',
+    hint:'De vier hoeken van een vierhoek zijn samen 360°. Reken 360 − '+g.join(' − ')+'.',fb:function(n){var v=num(n);if(v===180-g[0]-g[1]-g[2]||v===q.v[m]-180)return 'Bij een vierhoek zijn de hoeken samen 360°, niet 180°.';return null}})],
+    done:L.split('').map(hoek).join(' + ')+' = '+q.v.join(' + ')+' = 360°.'};
+};
+P6.eig=function(){
+  var t=pick(['par','ruit','vlieger','gbt','rht']),L='ABCD',ps,lab,steps=[],name;
+  if(t==='par'||t==='ruit'){name=t==='par'?'parallellogram':'ruit';var a=LVL==='k'?pick([50,55,60,65,70,75,80,100,105,110,115,120,125]):pick([ri(48,84),ri(96,132)]);
+    var s1=t==='ruit'?3:4.2,s2=3;ps=[P(0,0),P(s1,0),vadd(P(s1,0),vmul(dv(a),s2)),vmul(dv(a),s2)];lab=[deg(a),'?','?','?'];
+    steps=[numStep('Bereken '+hoek('C')+'.',a,{pre:hoek('C')+' = ',hint:'In een '+name+' zijn de overstaande hoeken even groot.'}),
+      numStep('Bereken '+hoek('B')+'.',180-a,{pre:hoek('B')+' = ',hint:hoek('B')+' en '+hoek('D')+' zijn samen 360 − '+a+' − '+a+' = '+(360-2*a)+'°. Ze zijn even groot, dus deel door 2.'}),
+      numStep('Bereken '+hoek('D')+'.',180-a,{pre:hoek('D')+' = ',hint:hoek('D')+' ligt tegenover '+hoek('B')+'.'})];}
+  else if(t==='vlieger'){name='vlieger';var g=tryGen(function(){var a=LVL==='k'?ri(10,22)*5:ri(50,110),b=LVL==='k'?ri(14,24)*5:ri(70,120),c=360-a-2*b;if(c<40||c>130)return null;
+      var A=P(0,0),C0=P(6,0),Bp=interLines(A,dv(-a/2),C0,dv(180+c/2));if(!Bp||Bp.x<=0.4||Bp.x>=5.6)return null;return [a,b,c,Bp]});
+    var a2=g[0],b2=g[1],c2=g[2],B=g[3];ps=[P(0,0),B,P(6,0),P(B.x,-B.y)];lab=[deg(a2),deg(b2),'?','?'];
+    steps=[numStep('Bereken '+hoek('D')+'.',b2,{pre:hoek('D')+' = ',hint:'Diagonaal AC is de symmetrieas. '+hoek('D')+' is het spiegelbeeld van '+hoek('B')+'.'}),
+      numStep('Bereken '+hoek('C')+'.',c2,{pre:hoek('C')+' = ',hint:'Alle hoeken samen zijn 360°. Reken 360 − '+a2+' − '+b2+' − '+b2+'.'})];}
+  else if(t==='gbt'){name='gelijkbenig trapezium';var a3=LVL==='k'?ri(10,16)*5:ri(48,80),h=rf(2,2.6),dx=h/Math.tan(a3*Math.PI/180);ps=[P(0,0),P(5.4,0),P(5.4-dx,h),P(dx,h)];lab=[deg(a3),'?','?','?'];
+    steps=[numStep('Bereken '+hoek('B')+'.',a3,{pre:hoek('B')+' = ',hint:'Een gelijkbenig trapezium is symmetrisch. '+hoek('B')+' is het spiegelbeeld van '+hoek('A')+'.'}),
+      numStep('Bereken '+hoek('C')+'.',180-a3,{pre:hoek('C')+' = ',hint:hoek('C')+' en '+hoek('D')+' zijn samen 360 − '+a3+' − '+a3+' = '+(360-2*a3)+'°. Deel door 2.'})];}
+  else {name='rechthoekig trapezium';var b4=LVL==='k'?ri(10,16)*5:ri(48,80),h4=rf(2,2.6),w=5.4;ps=[P(0,0),P(w,0),P(w-h4/Math.tan(b4*Math.PI/180),h4),P(0,h4)];lab=['R',deg(b4),'?','R'];
+    steps=[numStep('Bereken '+hoek('C')+'.',180-b4,{pre:hoek('C')+' = ',hint:hoek('A')+' en '+hoek('D')+' zijn allebei 90°. Dan blijft er 360 − 90 − 90 = 180° over voor '+hoek('B')+' en '+hoek('C')+'.'})];}
+  ps=place(ps,{rot:rf(-12,12)});
+  return {label:cap(name),head:quadFig(ps,L,lab,{marks:true,par:t!=='ruit'}),steps:steps,done:'Gebruik altijd eerst de eigenschappen van de figuur. Daarna de hoekensom van 360°.'};
+};
+P6.veel=function(){
+  var reg=LVL==='t'&&Math.random()<0.4, n=reg?pick([5,6,8]):(LVL==='k'?pick([5,6]):pick([5,6,7,8])), L='ABCDEFGH'.slice(0,n), ps=[];
+  for(var i=0;i<n;i++){var w=(i+(reg?0:rf(-0.18,0.18)))/n*2*Math.PI-Math.PI/2-Math.PI/n,r=reg?2.4:2.4*rf(0.85,1.1);ps.push(P(r*Math.cos(w),r*Math.sin(w)))}
+  var tot=(n-2)*180, an=roundSum(polyAngles(ps),tot), m=ri(1,n-1), steps=[];
+  steps.push(numStep('Teken in gedachten alle diagonalen vanuit A. In hoeveel driehoeken is de '+VEEL[n-5]+' dan verdeeld?',n-2,{post:'',hint:'Tel de driehoeken in de figuur. Je ziet ze aan de stippellijnen.'}));
+  steps.push(numStep('Hoeveel graden zijn alle hoeken van de '+VEEL[n-5]+' samen?',tot,{hint:'Elke driehoek heeft een hoekensom van 180°. Reken '+(n-2)+' × 180.'}));
+  if(reg) steps.push(numStep('Alle hoeken zijn even groot. Hoe groot is één hoek?',tot/n,{hint:'Deel '+tot+'° door '+n+'.'}));
+  else steps.push(numStep('Bereken '+hoek(L[m])+'.',an[m],{pre:hoek(L[m])+' = ',hint:'Trek de andere hoeken af van '+tot+'°.'}));
+  var lab=reg?ps.map(function(){return null}):an.map(function(v,i){return i===m?'?':deg(v)});
+  return {label:reg?'Regelmatige '+VEEL[n-5]:cap(VEEL[n-5]),head:quadFig(ps,L,lab,{diag:true,w:n>6?400:360,title:VEEL[n-5]}),steps:steps,done:'Een '+VEEL[n-5]+' bestaat uit '+(n-2)+' driehoeken: '+(n-2)+' × 180 = '+tot+'°.'};
+};
+function vierScript(box){
+  var F,ps=[P(0.5,0.5),P(6,0.2),P(5.2,3.6),P(1.2,3)],L='ABCD',an=roundSum(polyAngles(ps),360);
+  function base(){F.clear();F.poly(ps,'s1');L.split('').forEach(function(l,i){F.label(ps,i,l)})}
+  Script(box,{delay:3800,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.5,x1:7,y0:-0.6,y1:4.6,maxW:520,title:'Vierhoek verdeeld in twee driehoeken'});base();
+      ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))})},
+    steps:[{t:'Hoeveel graden zijn de vier hoeken van een vierhoek samen?'},
+      {t:'Trek diagonaal AC. Nu heb je twee driehoeken.',run:function(){base();F.poly([ps[0],ps[1],ps[2]],'tri1');F.poly([ps[0],ps[2],ps[3]],'tri2');F.seg(ps[0],ps[2],'help');L.split('').forEach(function(l,i){F.label(ps,i,l)})}},
+      {t:'De hoeken van elke driehoek zijn samen 180°.',run:function(){var c1=centroid([ps[0],ps[1],ps[2]]),c2=centroid([ps[0],ps[2],ps[3]]);F.text(c1,'180°','fname',0,6);F.text(c2,'180°','fname',0,6)}},
+      {t:'Samen vormen de hoeken van de twee driehoeken precies de hoeken van de vierhoek. Dus: 180 + 180 = <b>360°</b>.',run:function(){ps.forEach(function(p,i){F.arc(p,ps[(i+3)%4],ps[(i+1)%4],deg(an[i]))});var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=an.join('° + ')+'° = 360°'}},
+      {t:'Bij een vijfhoek passen er drie driehoeken in: 3 × 180 = 540°. Bij een zeshoek vier: 4 × 180 = 720°.',run:function(){F.clear();var q=[];for(var i=0;i<5;i++){var w=i/5*2*Math.PI-Math.PI/2-Math.PI/5;q.push(P(3.2+2.1*Math.cos(w),2+2.1*Math.sin(w)))}
+        F.poly(q,'s1');F.poly([q[0],q[1],q[2]],'tri1');F.poly([q[0],q[2],q[3]],'tri2');F.poly([q[0],q[3],q[4]],'tri1');F.seg(q[0],q[2],'help');F.seg(q[0],q[3],'help');'ABCDE'.split('').forEach(function(l,i){F.label(q,i,l)});
+        var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent='3 × 180° = 540°'}}]});
+}
+
+/* ================= 7 · alles door elkaar ================= */
+var POOL=[[P1.tekens,'Namen'],[P1.drie,'Namen'],[P1.vier,'Namen'],[P1.raadsel,'Namen'],[P2.som,'Hoeken in driehoeken'],[P2.bijz,'Hoeken in driehoeken'],[P2.gestrekt,'Hoeken in driehoeken'],
+  [P3.schets,'Driehoeken tekenen'],[P4.eig,'Parallellogram en ruit'],[P4.punt,'Parallellogram en ruit'],[P5.eig,'Vlieger en trapezium'],[P5.welke,'Vlieger en trapezium'],[P5.trap,'Vlieger en trapezium'],
+  [P6.som,'Hoeken in vierhoeken'],[P6.eig,'Hoeken in vierhoeken'],[P6.veel,'Hoeken in vierhoeken']];
+function mixMake(){var p=pick(POOL),r=p[0]();r.tag=p[1];return r}
+function tekenMix(){var f=pick([P3.hzh,P3.zhz,P3.zzz,P4.maten]);return f()}
+function welkeScript(box){
+  var F,EX=[['ruit',[[0,0],[3,0],[4.6,2.6],[1.6,2.6]]],['gelijkbenig trapezium',[[0,0],[5,0],[3.8,2.4],[1.2,2.4]]],['vlieger',[[0,1.4],[1.4,0],[5,1.4],[1.4,2.8]]]];
+  function show(k,stage){var ps=EX[k][1].map(function(q){return P(q[0],q[1])}),an=analyse(ps,{ta:1,tl:0.02});F.clear();F.poly(ps,'s1');
+    if(stage>=1)an.pars.forEach(function(pr,j){F.parArrow(ps[pr[0]],ps[(pr[0]+1)%4],j+1);var a=ps[pr[1]],b=ps[(pr[1]+1)%4];if(dot(vsub(ps[(pr[0]+1)%4],ps[pr[0]]),vsub(b,a))<0)F.parArrow(b,a,j+1);else F.parArrow(a,b,j+1)});
+    if(stage>=2)an.right.forEach(function(r,i){if(r)F.rightMark(ps[i],ps[(i+3)%4],ps[(i+1)%4])});
+    if(stage>=3)an.grp.forEach(function(g,i){if(g)F.ticks(ps[i],ps[(i+1)%4],g)});
+    if(stage>=4){var t=F.el('text',{x:F.W/2,y:22,'class':'fname'},F.T);t.textContent=EX[k][0]}}
+  var steps=[];EX.forEach(function(e,k){var an=analyse(e[1].map(function(q){return P(q[0],q[1])}),{ta:1,tl:0.02}),np=an.pars.length,nr=an.right.filter(Boolean).length,eq=an.grp.filter(Boolean).length;
+    steps.push({t:'<b>Vraag 1.</b> Hoeveel paar evenwijdige zijden zie je? Hier: '+(np===0?'geen.':np===1?'één paar.':'twee paar.'),run:function(){show(k,1)}});
+    steps.push({t:'<b>Vraag 2.</b> Zijn er rechte hoeken? Hier: '+(nr?nr+'.':'nee.'),run:function(){show(k,2)}});
+    steps.push({t:'<b>Vraag 3.</b> Welke zijden zijn even lang? Hier: '+(eq===4?'alle vier.':eq===2?'twee zijden.':eq===0?'geen.':'twee paar.'),run:function(){show(k,3)}});
+    steps.push({t:'Dus dit is '+een(e[0]).toLowerCase()+'. '+een(e[0])+' '+DEF[e[0]],run:function(){show(k,4)}});});
+  Script(box,{delay:3600,setup:function(st){st.innerHTML='<div class="fgbox"></div>';F=Fig($('.fgbox',st),{x0:-0.8,x1:5.8,y0:-0.8,y1:3.6,maxW:480,title:'Vierhoek die je stap voor stap herkent'});show(0,0)},
+    steps:[{t:'Hoe heet deze vierhoek? Stel jezelf drie vragen.'}].concat(steps.slice(0,4),[{t:'Een nieuwe vierhoek. Begin weer bij vraag 1.',run:function(){show(1,0)}}],steps.slice(4,8),[{t:'En nog een.',run:function(){show(2,0)}}],steps.slice(8))});
+}
+
+/* ================= pagina's ================= */
+var PDEF={
+ p1:{id:'p1',parts:[{id:'tekens',title:'Tekens lezen',goal:4,make:P1.tekens,intro:'Wat vertellen de streepjes, pijltjes en hoekjes?'},{id:'drie',title:'Driehoeken',goal:4,make:P1.drie},{id:'vier',title:'Vierhoeken',goal:5,make:P1.vier},
+   {id:'veel',title:'Veelhoeken en ronde figuren',goal:3,make:P1.veel},{id:'raadsel',title:'Raadsels',goal:4,make:P1.raadsel}],
+   player:famScript,uitlegExtra:galerij,vrij:function(b){Speelveld(b,{n:[3,4,5,6]})}},
+ p2:{id:'p2',parts:[{id:'som',title:'Hoekensom 180°',goal:4,make:P2.som},{id:'bijz',title:'Bijzondere driehoeken',goal:4,make:P2.bijz},{id:'gestrekt',title:'Gestrekte hoek',goal:3,make:P2.gestrekt},{id:'puzzel',title:'Hoekenpuzzels',goal:3,make:P2.puzzel}],
+   player:scheurScript,vrij:function(b){Speelveld(b,{n:[3],angles:true,intro:'Sleep de hoekpunten. Kijk wat er met de hoeken gebeurt. Hoe groot zijn ze samen?'})}},
+ p3:{id:'p3',parts:[{id:'schets',title:'Eerst een schets',goal:3,make:P3.schets},{id:'hzh',title:'Hoek, zijde, hoek',goal:2,make:P3.hzh,intro:'Je tekent met een liniaal en een koershoekmeter. Sleep de koershoekmeter aan het midden. Draai hem aan de rand of aan de zwarte knop. Draai de rode lijn aan de rode knop.'},
+   {id:'zhz',title:'Zijde, hoek, zijde',goal:2,make:P3.zhz,intro:'Je tekent met een liniaal en een koershoekmeter.'},{id:'zzz',title:'Drie zijden',goal:2,make:P3.zzz,intro:'Je tekent met een liniaal en een passer. Stel de opening van de passer in op de liniaal.'},
+   {id:'kan',title:'Kan het?',goal:3,lv:'t',make:P3.kan}],player:consUitleg,vrij:consVrij},
+ p4:{id:'p4',parts:[{id:'eig',title:'Eigenschappen',goal:4,make:P4.eig},{id:'punt',title:'Vierde punt',goal:3,make:P4.punt},{id:'ruit',title:'Ruit in een rooster',goal:3,make:P4.ruit},{id:'maten',title:'Tekenen met maten',goal:2,make:P4.maten,intro:'Je tekent met liniaal, koershoekmeter en passer.'}],
+   player:parScript,vrij:function(b){Speelveld(b,{n:[4],diag:true,intro:'Sleep de hoekpunten. Maak een parallellogram, een ruit, een rechthoek en een vierkant. Zet de diagonalen aan.'})}},
+ p5:{id:'p5',parts:[{id:'eig',title:'Eigenschappen',goal:4,make:P5.eig},{id:'vlieger',title:'Vlieger spiegelen',goal:3,make:P5.vlieger},{id:'welke',title:'Welk punt?',goal:3,make:P5.welke},{id:'trap',title:'Kies zelf D',goal:4,make:P5.trap}],
+   player:vliegScript,vrij:function(b){Speelveld(b,{n:[4],diag:true,intro:'Sleep de hoekpunten. Maak een vlieger, een gelijkbenig trapezium en een rechthoekig trapezium. Zet de diagonalen aan.'})}},
+ p6:{id:'p6',parts:[{id:'som',title:'Hoekensom 360°',goal:4,make:P6.som},{id:'eig',title:'Met eigenschappen',goal:4,make:P6.eig},{id:'veel',title:'Veelhoeken',goal:3,make:P6.veel}],
+   player:vierScript,vrij:function(b){Speelveld(b,{n:[3,4,5,6],angles:true,tri:true,sym:false,intro:'Sleep de hoekpunten. De stippellijnen verdelen de figuur in driehoeken. Wat zie je aan de hoekensom?'})}},
+ p7:{id:'p7',parts:[{id:'mix',title:'Door elkaar',goal:8,make:mixMake},{id:'teken',title:'Tekenen',goal:2,make:tekenMix}],
+   player:welkeScript,vrij:function(b){Speelveld(b,{n:[3,4,5,6],diag:true})}}
+};
+initPage(PDEF[THIS]);
+
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

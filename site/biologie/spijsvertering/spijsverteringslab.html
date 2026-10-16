@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oefen met het spijsverteringsstelsel: uitleg stap voor stap, vrij proberen in 2D en 3D, en oefenvragen.">
+<title>Spijsverteringslab</title>
+<style>
+/* Layout: kop met niveauknop en tabbladen Oefenen / Vrij proberen / Uitleg; Vrij proberen = lichaam (2D of 3D) links + uitlegkaart rechts.
+   Afspraken uit de audit (oefenlab): Atkinson voor alle tekst, Kalam alleen in de titel, 17 px / 1,5, max. 68 tekens, knoppen 44 px, focus 3 px inkt. */
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-400.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-700.woff2) format("woff2")}
+@font-face{font-family:"Kalam";font-weight:700;font-display:swap;src:url(fonts/kalam-700.woff2) format("woff2")}
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#16233b; --soft:#55647e; --line:#c9d4e5;
+  --accent:#2c7a67; --accent-soft:#dcefe8; --warn:#b3261e; --good:#17703f; --hint:#8a5a00; --hi:#f4c84a;
+  --skin:#f3e1d3; --skin-line:#c9a58f; --lung:#e3e9ea;
+  --o-liver:#9b3b33; --o-stomach:#e58f78; --o-eso:#e07a5f; --o-si:#ee9a72; --o-colon:#7fae55;
+  --o-panc:#ead25a; --o-gall:#2f6b4f; --o-gland:#e8b347; --o-line:#5a372d; --blood:#c4413a; --water:#3d8fd6;
+  --f-display:"Kalam","Comic Neue",cursive; --f-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#121a26; --card:#1c2636; --ink:#e6edf7; --soft:#a9b6c9; --line:#33415a;
+  --accent:#6cc4ad; --accent-soft:#1f3a33; --warn:#f2867c; --good:#7ccf8f; --hint:#e2b45a; --hi:#e8bf45;
+  --skin:#3b322d; --skin-line:#7a6555; --lung:#2a3336; --o-line:#170f0c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121a26; --card:#1c2636; --ink:#e6edf7; --soft:#a9b6c9; --line:#33415a;
+  --accent:#6cc4ad; --accent-soft:#1f3a33; --warn:#f2867c; --good:#7ccf8f; --hint:#e2b45a; --hi:#e8bf45;
+  --skin:#3b322d; --skin-line:#7a6555; --lung:#2a3336; --o-line:#170f0c; color-scheme:dark}
+[hidden]{display:none!important}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--f-body);font-size:17px;line-height:1.5;padding-inline:16px;padding-block:12px 40px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-family:var(--f-display);font-size:2.1rem;line-height:1.1}
+h2{font-size:1.35rem} h3{font-size:1.15rem}
+p,li{max-width:68ch}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;padding-block:6px 12px;border-bottom:2px solid var(--ink)}
+header p{margin:0;color:var(--soft)}
+.hdr-right{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{background:none;border:2px solid var(--ink);border-radius:8px;padding:6px 16px;min-height:44px;font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.switch button{background:none;border:0;padding:6px 12px;min-height:40px;font-weight:700;font-size:.95rem}
+.switch button+button{border-left:2px solid var(--ink)}
+.switch button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btn{background:var(--accent);color:var(--paper);border:0;border-radius:8px;padding:8px 16px;min-height:44px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.organ:focus-visible{outline:none}
+.organ:focus-visible .hot{stroke:var(--ink)!important;stroke-width:4!important}
+.panel{display:none;padding-top:16px}.panel.on{display:block}
+.explore{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.explore{grid-template-columns:1fr}}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px;position:relative;min-width:0}
+.stage svg{display:block;width:100%;height:auto;max-height:78vh}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px}
+.toolbar label{display:flex;gap:6px;align-items:center;color:var(--soft);font-size:.95rem;min-height:44px}
+.toolbar input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.view3d{position:relative;width:min(100%,calc(78vh * 600 / 642));aspect-ratio:600/642;margin:0 auto;touch-action:none;border-radius:8px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,var(--card),color-mix(in srgb,var(--accent) 10%,var(--card)))}
+.view3d canvas{display:block;width:100%;height:100%}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag3d{position:absolute;transform:translate(-50%,-50%);font-size:15px;line-height:1.15;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.tag3d.d{font-weight:700;border-color:var(--accent);white-space:normal;width:max-content;max-width:180px;text-align:center}
+.hint3d{position:absolute;left:10px;bottom:8px;font-size:.9rem;color:var(--soft);pointer-events:none}
+.msg3d{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
+.card p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.9rem;font-weight:700;padding:2px 10px;border-radius:99px;border:1.5px solid currentColor}
+.c-mech{color:#9a5a0f}.c-chem{color:#6b45a3}.c-opn{color:#b3261e}.c-tr{color:var(--accent)}.c-help{color:#2f6b3c}
+.detail{background:var(--paper);border-radius:10px;border:1.5px dashed var(--line);position:relative}
+.detail svg{display:block;width:100%;height:auto}
+ul.steps{margin:0;padding-left:20px;display:grid;gap:4px}
+.small{font-size:.9rem;color:var(--soft)}
+.organ{cursor:pointer;transition:opacity .4s}
+.hot{fill:transparent;stroke:transparent;stroke-width:3;stroke-linejoin:round;pointer-events:all;transition:fill .2s,stroke .2s}
+.organ:hover .hot{fill:rgba(244,200,74,.2);stroke:#e0a91a}
+.sel .hot{stroke:#2c7a67;fill:transparent}
+.dimmer{fill:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+.dim .dimmer{opacity:.62}
+#focus,.focus{pointer-events:none}
+.stage svg#body,.stage svg.plaatsvg{background:#fff;border-radius:8px}
+.lab text{font-family:var(--f-body);font-size:19px;font-weight:700;fill:#16233b;pointer-events:none}
+.lab line{stroke:#16233b;stroke-width:1.5}
+.lab circle{fill:#16233b}
+.hidelab .lab{display:none}
+.glow .hot{fill:rgba(244,200,74,.3)!important;stroke:#e0a91a!important;stroke-width:4!important}
+.station{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700}
+.trip{display:grid;gap:4px;margin:0;padding-left:22px}
+.trip li{opacity:.5;transition:opacity .3s}.trip li.now{opacity:1;font-weight:700}.trip li.done{opacity:.85}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:44px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.linkbtn{background:none;border:0;padding:6px 4px;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.msg{min-height:3em;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+.msg.bad{background:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.msg.good{background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.slider{display:grid;grid-template-columns:7.5em 1fr 4.5em;align-items:center;gap:10px}
+.slider output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--accent)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:1rem}
+/* afspeelknop in elk animatieblok */
+.pp{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
+  background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);display:grid;place-items:center;padding:0;opacity:.85}
+.pp:hover{opacity:1;border-color:var(--ink)}
+.pp svg{width:20px;height:20px;display:block}
+/* uitleg */
+.ulay{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media (max-width:860px){.ulay{grid-template-columns:1fr}}
+.route{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.route li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start}
+.route button{background:none;border:0;padding:0;min-height:32px;font-size:1.05rem;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.route p{margin:0}
+.proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.proc div{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.mt{margin-top:20px}
+/* stap voor stap */
+.svs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+@media (max-width:860px){.svs{grid-template-columns:1fr}}
+.svs-dots{display:flex;flex-wrap:wrap;gap:6px}
+.svs-dots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:700;padding:0}
+.svs-dots button[aria-current="step"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.svs-dots button.seen{border-color:var(--accent)}
+.svs-nav{display:flex;flex-wrap:wrap;gap:8px}
+.svs-text{display:grid;gap:10px;min-height:12em}
+.svs-text h3{font-size:1.2rem}
+.svs-fig{position:relative}
+.svs-fig .plaatsvg{max-height:62vh}
+/* oefenen */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.quiz{grid-template-columns:1fr}}
+.qopts{display:grid;gap:8px}
+.qopts .opt{text-align:left;padding:10px 12px}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.opt.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.dot.g{background:var(--good);border-color:var(--good)}.dot.f{background:var(--warn);border-color:var(--warn)}.dot.n{border-color:var(--ink)}
+.order{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:6px;border:2px dashed var(--line);border-radius:8px}
+/* navigatie onderaan */
+.pnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;padding-top:16px;border-top:2px solid var(--line)}
+.pnav .btn{max-width:100%}
+footer{margin-top:20px;color:var(--soft);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Spijsverteringslab</h1><p>Volg je eten van mond tot anus, zoom in op elk orgaan en ontdek hoe enzymen werken.</p></div>
+  <div class="hdr-right">
+    <div class="switch" id="level" role="group" aria-label="Niveau">
+      <button data-lv="onder" aria-pressed="false">Onderbouw</button><button data-lv="boven" aria-pressed="true">Bovenbouw</button>
+    </div>
+    <nav role="tablist">
+      <button class="tab" role="tab" aria-selected="false" data-tab="oefen">Oefenen</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="vrij">Vrij proberen</button>
+      <button class="tab" role="tab" aria-selected="true" data-tab="uitleg">Uitleg</button>
+    </nav>
+  </div>
+</header>
+
+<section class="panel" id="p-vrij">
+ <div class="subnav switch" role="group" aria-label="Onderdeel">
+  <button data-sub="lichaam" aria-pressed="true">Spijsverteringsstelsel</button><button data-sub="enzym" aria-pressed="false">Enzymlab</button>
+ </div>
+ <div id="sub-lichaam">
+ <div class="explore">
+  <div class="stage">
+   <div class="toolbar">
+    <button class="btn" id="travel">▶ Laat een hapje reizen</button>
+    <button class="btn ghost" id="back" hidden>← Hele lichaam</button>
+    <div class="switch" id="dim" role="group" aria-label="Weergave"><button data-d="2" aria-pressed="true">2D</button><button data-d="3" aria-pressed="false">3D</button></div>
+    <label><input type="checkbox" id="names" checked> Namen tonen</label>
+   </div>
+   <div id="viewwrap" style="position:relative">
+   <div id="wrap2d">
+   <svg id="body" viewBox="-20 0 745 1000" role="img" aria-label="Spijsverteringsstelsel in het lichaam">
+    <defs><clipPath id="fclip"><path id="fpath" d=""/></clipPath></defs>
+    <image class="plaat" href="spijsvertering-plaat.jpg" x="0" y="0" width="705" height="1000"/>
+    <rect id="dimmer" class="dimmer" x="-20" y="0" width="745" height="1000"/>
+    <g id="focus" clip-path="url(#fclip)"><image href="spijsvertering-plaat.jpg" x="0" y="0" width="705" height="1000"/></g>
+    <g class="organ" data-organ="dikke" tabindex="0" role="button" aria-label="Dikke darm"><path class="ol hot" d="M488.8 634.5 L478.4 634.5 L469.8 635.4 L463.2 637.1 L458.4 639.8 L455.6 643.2 L452.6 646.0 L449.6 648.1 L446.5 649.4 L443.2 650.1 L440.5 650.9 L438.4 651.9 L436.8 653.1 L435.7 654.4 L434.3 655.6 L432.8 656.6 L431.1 657.5 L429.2 658.1 L427.3 659.3 L425.3 660.9 L423.4 663.0 L421.5 665.5 L419.2 667.4 L416.4 668.5 L413.2 669.0 L409.7 668.7 L406.4 668.8 L403.6 669.3 L401.1 670.2 L399.0 671.5 L397.3 672.7 L396.1 673.8 L395.3 674.9 L394.9 676.0 L393.7 676.6 L391.7 676.9 L388.9 676.8 L385.2 676.3 L381.8 676.3 L378.7 676.8 L375.8 677.8 L373.3 679.3 L370.2 680.4 L366.6 681.1 L362.5 681.5 L357.9 681.5 L354.4 681.9 L351.9 682.6 L350.5 683.7 L350.1 685.2 L348.7 686.2 L346.2 686.7 L342.7 686.7 L338.1 686.2 L334.2 685.6 L330.9 684.8 L328.3 683.8 L326.4 682.8 L324.3 682.0 L322.1 681.5 L319.6 681.2 L317.1 681.3 L314.7 681.1 L312.6 680.6 L310.7 679.8 L309.1 678.8 L307.3 677.9 L305.4 677.3 L303.3 677.0 L301.1 676.9 L298.8 675.5 L296.3 672.9 L293.7 669.1 L290.9 664.1 L288.5 660.1 L286.5 657.1 L284.9 655.2 L283.6 654.2 L282.1 653.5 L280.4 653.0 L278.4 652.6 L276.3 652.4 L274.3 652.4 L272.3 652.6 L270.4 653.1 L268.6 653.7 L266.8 654.1 L265.2 654.1 L263.7 653.9 L262.4 653.3 L260.8 652.9 L259.0 652.6 L257.0 652.5 L254.8 652.5 L252.5 652.8 L250.2 653.5 L247.8 654.6 L245.3 655.9 L243.1 657.5 L241.2 659.1 L239.5 660.9 L238.2 662.8 L237.0 665.0 L236.1 667.5 L235.4 670.2 L235.0 673.3 L234.2 676.0 L233.2 678.4 L231.9 680.6 L230.4 682.4 L229.1 684.4 L228.3 686.5 L227.7 688.7 L227.6 690.9 L227.0 693.2 L226.1 695.5 L224.8 697.7 L223.2 699.9 L221.8 703.2 L220.7 707.7 L219.9 713.2 L219.3 719.9 L218.7 725.4 L218.1 729.7 L217.4 732.7 L216.6 734.6 L216.1 736.8 L215.9 739.4 L215.9 742.4 L216.2 745.8 L216.3 749.0 L216.3 751.9 L216.2 754.6 L215.9 757.1 L215.5 759.3 L215.0 761.2 L214.4 762.9 L213.7 764.2 L213.1 766.1 L212.8 768.4 L212.6 771.1 L212.6 774.4 L212.9 777.1 L213.6 779.5 L214.5 781.4 L215.8 782.8 L216.7 785.2 L217.3 788.5 L217.6 792.7 L217.5 797.9 L217.8 802.3 L218.3 806.0 L219.2 808.9 L220.3 811.1 L221.8 812.9 L223.4 814.4 L225.3 815.5 L227.4 816.3 L229.0 817.6 L230.1 819.5 L230.6 821.9 L230.6 825.0 L231.0 827.7 L231.8 830.1 L232.9 832.1 L234.5 833.9 L235.8 836.0 L236.8 838.6 L237.6 841.6 L238.2 844.9 L239.0 848.3 L240.2 851.8 L241.6 855.2 L243.4 858.8 L245.2 861.9 L247.2 864.6 L249.3 866.9 L251.5 868.8 L253.8 870.5 L256.3 872.0 L258.9 873.2 L261.7 874.2 L264.6 875.0 L267.8 875.5 L271.2 875.9 L274.8 876.0 L278.1 875.8 L281.2 875.5 L284.0 875.0 L286.6 874.3 L288.9 874.2 L291.0 874.9 L292.9 876.2 L294.6 878.2 L296.1 879.8 L297.5 881.1 L298.8 882.1 L299.9 882.6 L300.8 883.3 L301.5 884.1 L302.0 885.0 L302.4 886.0 L303.0 886.7 L303.8 887.2 L305.0 887.3 L306.3 887.3 L307.4 886.8 L308.1 886.0 L308.4 884.8 L308.4 883.2 L307.7 881.3 L306.3 878.9 L304.3 876.2 L301.5 873.1 L300.1 869.3 L299.9 864.9 L301.1 859.7 L303.6 854.0 L305.5 848.9 L306.9 844.5 L307.7 840.7 L308.0 837.7 L308.0 834.8 L307.9 832.2 L307.5 829.7 L306.8 827.4 L306.1 825.2 L305.2 823.0 L304.1 820.8 L302.9 818.7 L301.4 817.0 L299.7 815.9 L297.7 815.2 L295.3 815.1 L293.6 814.0 L292.6 812.0 L292.1 809.1 L292.2 805.4 L292.0 802.3 L291.5 799.9 L290.7 798.2 L289.6 797.2 L288.3 796.4 L287.0 795.9 L285.5 795.5 L284.0 795.5 L282.8 794.9 L281.9 793.8 L281.5 792.3 L281.4 790.2 L281.1 788.3 L280.6 786.5 L279.8 784.7 L278.7 783.1 L277.3 781.5 L275.6 780.1 L273.5 778.7 L271.0 777.4 L269.1 774.4 L267.7 769.8 L266.9 763.4 L266.6 755.3 L266.7 747.2 L267.0 739.1 L267.7 730.9 L268.7 722.8 L269.9 716.7 L271.3 712.8 L272.8 710.9 L274.6 711.2 L276.1 711.9 L277.4 713.0 L278.4 714.6 L279.3 716.7 L280.6 718.7 L282.5 720.7 L284.9 722.7 L287.9 724.8 L291.1 726.3 L294.5 727.5 L298.1 728.2 L301.9 728.5 L305.3 728.9 L308.3 729.5 L310.7 730.2 L312.8 731.2 L314.9 731.9 L317.2 732.4 L319.5 732.7 L322.0 732.7 L324.3 733.1 L326.5 733.7 L328.6 734.5 L330.5 735.6 L332.5 736.5 L334.5 737.0 L336.6 737.3 L338.7 737.3 L340.7 737.2 L342.5 737.0 L344.1 736.6 L345.5 736.2 L346.6 735.7 L347.4 735.3 L347.8 734.8 L348.0 734.3 L348.6 734.0 L349.9 733.8 L351.8 733.8 L354.3 733.8 L356.6 733.6 L358.8 733.1 L360.9 732.3 L362.8 731.3 L364.7 730.4 L366.7 729.9 L368.6 729.6 L370.5 729.6 L372.5 729.4 L374.4 728.9 L376.4 728.1 L378.5 727.1 L380.5 726.4 L382.6 725.9 L384.7 725.7 L386.8 725.8 L388.9 725.7 L391.0 725.5 L393.0 725.1 L395.0 724.5 L397.2 723.6 L399.5 722.4 L402.0 720.8 L404.7 718.9 L407.7 717.2 L410.9 715.7 L414.5 714.3 L418.3 713.3 L421.3 712.2 L423.3 711.3 L424.5 710.5 L424.8 709.8 L425.9 709.3 L427.8 708.9 L430.4 708.8 L433.9 708.9 L436.8 708.6 L439.0 708.0 L440.6 706.9 L441.4 705.6 L442.5 704.5 L443.6 703.6 L444.8 703.1 L446.0 702.8 L447.7 702.1 L449.8 701.0 L452.3 699.4 L455.1 697.4 L457.7 695.2 L460.1 692.7 L462.3 690.0 L464.2 687.0 L466.1 684.6 L468.0 682.8 L469.8 681.5 L471.7 680.8 L473.2 681.2 L474.4 682.6 L475.4 685.2 L476.0 688.9 L476.3 692.2 L476.1 695.3 L475.5 698.0 L474.4 700.3 L473.7 702.4 L473.2 704.3 L472.9 705.8 L472.9 707.1 L473.2 708.1 L473.8 708.8 L474.7 709.3 L475.9 709.5 L477.2 710.0 L478.7 710.7 L480.3 711.7 L482.1 713.0 L483.6 714.8 L484.8 717.1 L485.8 720.0 L486.5 723.4 L487.0 726.7 L487.4 729.8 L487.5 732.8 L487.4 735.6 L487.1 738.8 L486.6 742.4 L485.8 746.2 L484.7 750.5 L484.1 754.7 L483.9 759.0 L484.2 763.4 L484.8 767.8 L484.8 772.2 L484.0 776.7 L482.5 781.1 L480.3 785.6 L478.2 789.4 L476.1 792.5 L474.1 794.9 L472.2 796.5 L470.0 798.1 L467.5 799.6 L464.7 801.1 L461.7 802.4 L459.0 803.5 L456.7 804.3 L454.8 804.8 L453.2 804.9 L452.0 805.8 L451.2 807.4 L450.8 809.6 L450.7 812.6 L450.0 815.3 L448.7 817.9 L446.9 820.3 L444.6 822.5 L442.7 825.4 L441.4 829.0 L440.6 833.2 L440.3 838.2 L439.6 842.1 L438.6 844.9 L437.1 846.6 L435.3 847.2 L433.5 848.2 L431.7 849.4 L429.9 850.9 L428.2 852.8 L426.6 854.2 L425.3 855.2 L424.1 855.9 L423.0 856.2 L422.0 856.9 L421.0 858.1 L420.0 859.8 L419.0 861.9 L417.3 863.4 L414.9 864.2 L411.7 864.3 L407.9 863.7 L405.0 863.6 L403.0 863.9 L402.0 864.7 L401.8 865.9 L401.6 867.0 L401.2 868.1 L400.6 869.0 L399.9 870.0 L398.4 870.9 L396.0 872.0 L392.9 873.1 L388.9 874.3 L383.5 875.3 L376.6 876.0 L368.3 876.5 L358.4 876.8 L350.9 877.4 L345.7 878.4 L342.7 879.8 L342.1 881.6 L341.6 883.8 L341.4 886.5 L341.4 889.7 L341.6 893.4 L343.8 896.1 L347.9 898.0 L354.0 898.9 L362.1 898.9 L368.1 898.5 L372.2 897.6 L374.2 896.3 L374.2 894.5 L374.4 893.2 L374.7 892.3 L375.3 891.7 L376.0 891.7 L377.3 892.0 L379.1 892.9 L381.5 894.3 L384.5 896.1 L389.4 897.5 L396.4 898.4 L405.4 898.9 L416.4 898.9 L425.0 898.7 L431.3 898.3 L435.3 897.8 L436.8 897.0 L438.5 896.4 L440.3 896.0 L442.2 895.8 L444.2 895.7 L446.8 895.0 L450.0 893.6 L453.8 891.5 L458.3 888.7 L462.1 886.0 L465.5 883.2 L468.3 880.4 L470.6 877.7 L472.9 874.4 L475.1 870.6 L477.3 866.3 L479.6 861.6 L481.9 857.2 L484.3 853.2 L486.7 849.6 L489.3 846.4 L491.3 843.5 L492.8 840.8 L493.8 838.3 L494.3 836.1 L495.0 834.0 L496.0 831.9 L497.2 829.9 L498.6 828.0 L499.7 825.5 L500.4 822.3 L500.8 818.6 L500.8 814.3 L501.2 810.4 L502.0 806.9 L503.2 803.8 L504.7 801.2 L505.8 798.3 L506.4 795.2 L506.5 791.8 L506.2 788.2 L506.3 784.6 L507.0 781.1 L508.2 777.6 L510.0 774.1 L511.3 771.1 L512.2 768.5 L512.6 766.4 L512.6 764.8 L512.4 763.0 L511.9 761.1 L511.2 759.0 L510.3 756.8 L509.7 753.9 L509.5 750.3 L509.6 746.0 L510.1 741.1 L510.3 736.7 L510.2 733.0 L509.8 729.9 L509.2 727.4 L509.0 725.1 L509.3 722.8 L510.0 720.7 L511.2 718.6 L511.9 716.0 L512.0 712.7 L511.6 708.7 L510.7 704.2 L510.2 700.2 L510.3 696.8 L510.8 694.1 L511.8 692.0 L512.6 689.5 L513.2 686.8 L513.6 683.7 L513.8 680.4 L513.7 677.3 L513.4 674.4 L512.7 671.9 L511.8 669.6 L511.2 666.7 L510.9 663.4 L511.0 659.5 L511.3 655.1 L511.2 650.9 L510.4 647.0 L509.1 643.2 L507.3 639.8 L503.3 637.1 L497.1 635.4 Z"/></g>
+    <g class="organ" data-organ="dunne" tabindex="0" role="button" aria-label="Dunne darm"><path class="ol hot" d="M463.8 700.2 L456.7 700.2 L451.1 700.3 L447.0 700.5 L444.5 700.8 L443.3 701.1 L442.2 701.8 L441.0 702.8 L439.8 704.0 L438.5 705.6 L436.7 706.7 L434.4 707.3 L431.5 707.5 L428.1 707.2 L425.5 707.2 L423.7 707.6 L422.7 708.2 L422.6 709.1 L421.4 710.0 L419.4 711.0 L416.4 711.9 L412.4 712.8 L409.1 713.8 L406.5 714.9 L404.5 716.0 L403.3 717.2 L401.7 718.3 L399.8 719.4 L397.6 720.3 L395.1 721.3 L393.2 722.0 L392.0 722.7 L391.3 723.3 L391.2 723.8 L390.4 724.1 L388.9 724.2 L386.7 724.2 L383.7 724.0 L381.1 724.1 L378.7 724.4 L376.7 725.1 L374.9 726.0 L373.1 726.7 L371.1 727.2 L369.0 727.5 L366.8 727.6 L364.8 728.0 L362.9 728.7 L361.2 729.6 L359.6 730.7 L357.9 731.6 L356.0 732.2 L353.9 732.5 L351.6 732.5 L349.3 732.7 L347.0 733.1 L344.8 733.6 L342.6 734.4 L340.5 734.9 L338.6 735.2 L336.8 735.3 L335.2 735.3 L333.6 734.9 L332.2 734.4 L330.9 733.6 L329.7 732.6 L328.1 731.8 L326.2 731.3 L323.9 731.0 L321.2 730.9 L318.9 730.6 L317.0 730.2 L315.6 729.7 L314.4 729.1 L312.4 728.5 L309.3 728.0 L305.2 727.6 L300.2 727.2 L296.4 726.8 L293.8 726.3 L292.5 725.7 L292.4 725.1 L291.9 724.5 L290.9 724.0 L289.5 723.5 L287.7 723.2 L286.0 722.6 L284.5 721.8 L283.2 720.8 L282.1 719.7 L281.2 718.3 L280.5 716.7 L280.0 714.9 L279.6 712.8 L278.8 711.2 L277.5 710.1 L275.7 709.4 L273.3 709.1 L271.3 710.8 L269.6 714.5 L268.1 720.1 L266.9 727.7 L266.1 734.5 L265.8 740.5 L265.9 745.7 L266.5 750.2 L266.8 754.5 L266.8 758.9 L266.6 763.1 L266.2 767.4 L265.9 770.8 L265.9 773.3 L266.2 775.0 L266.6 776.0 L267.4 776.9 L268.5 777.8 L269.9 778.8 L271.7 779.9 L273.2 781.0 L274.6 782.1 L275.8 783.3 L276.8 784.6 L277.6 786.1 L278.3 787.9 L278.9 789.9 L279.2 792.2 L280.0 794.0 L281.0 795.3 L282.4 796.1 L284.2 796.4 L285.6 796.8 L286.8 797.3 L287.6 798.0 L288.2 798.9 L289.2 799.5 L290.8 799.9 L293.0 800.1 L295.6 800.1 L297.7 800.6 L299.2 801.5 L300.2 802.8 L300.5 804.7 L300.2 806.1 L299.1 807.0 L297.2 807.5 L294.7 807.6 L292.7 808.3 L291.4 809.5 L290.7 811.2 L290.6 813.6 L291.0 815.3 L292.1 816.5 L293.7 817.2 L296.0 817.2 L298.0 818.0 L299.8 819.4 L301.5 821.4 L302.9 824.0 L304.1 826.8 L304.9 829.6 L305.5 832.4 L305.8 835.4 L305.7 838.5 L305.2 841.7 L304.3 845.0 L303.0 848.5 L302.1 851.5 L301.4 853.9 L301.1 855.9 L301.1 857.4 L301.6 858.6 L302.6 859.6 L304.1 860.3 L306.2 860.7 L308.2 861.6 L310.3 862.9 L312.3 864.7 L314.4 866.9 L316.9 869.0 L319.8 871.0 L323.0 872.8 L326.5 874.6 L332.5 875.9 L340.8 876.8 L351.6 877.2 L364.7 877.2 L375.4 877.0 L383.5 876.7 L389.2 876.1 L392.5 875.4 L395.2 874.6 L397.5 873.8 L399.2 872.9 L400.5 872.0 L401.5 870.4 L402.3 868.1 L402.8 865.1 L403.1 861.4 L403.9 858.8 L405.3 857.2 L407.2 856.6 L409.8 857.1 L412.3 857.4 L415.0 857.7 L417.7 857.8 L420.6 857.8 L422.9 857.7 L424.8 857.4 L426.2 857.1 L427.1 856.6 L428.3 855.6 L429.9 854.1 L431.7 852.0 L433.8 849.5 L435.7 846.9 L437.3 844.3 L438.7 841.8 L439.8 839.2 L440.6 836.7 L441.2 834.2 L441.5 831.8 L441.6 829.4 L441.5 827.3 L441.3 825.5 L441.0 824.0 L440.6 822.8 L440.6 821.8 L441.2 821.0 L442.2 820.3 L443.8 819.9 L445.2 819.3 L446.5 818.6 L447.8 817.7 L448.8 816.7 L449.8 815.4 L450.6 813.8 L451.3 811.9 L451.9 809.6 L452.9 807.8 L454.4 806.4 L456.4 805.5 L458.9 804.9 L461.6 804.1 L464.6 802.9 L467.6 801.4 L470.9 799.5 L474.1 796.9 L477.1 793.5 L480.0 789.4 L482.8 784.4 L484.7 779.5 L485.8 774.5 L486.1 769.4 L485.5 764.4 L485.3 759.5 L485.5 754.9 L486.1 750.5 L487.0 746.2 L487.7 742.0 L488.2 737.9 L488.4 733.7 L488.4 729.6 L488.1 725.7 L487.4 722.0 L486.3 718.6 L485.0 715.3 L483.4 712.7 L481.6 710.8 L479.7 709.4 L477.6 708.7 L476.0 707.7 L474.9 706.4 L474.4 704.8 L474.4 703.0 L472.6 701.6 L469.1 700.7 Z"/></g>
+    <g class="organ" data-organ="endel" tabindex="0" role="button" aria-label="Endeldarm en anus"><path class="ol hot" d="M372.8 876.8 L361.3 876.9 L352.6 877.2 L346.7 877.6 L343.5 878.2 L343.2 878.8 L342.8 880.6 L342.6 883.6 L342.3 887.6 L342.2 892.9 L342.3 897.4 L342.8 901.1 L343.5 904.2 L344.7 906.4 L345.4 909.7 L345.9 913.8 L346.0 918.9 L345.8 924.8 L345.9 930.1 L346.4 934.6 L347.2 938.5 L348.2 941.5 L349.5 944.5 L351.0 947.2 L352.7 949.7 L354.5 951.9 L356.0 954.3 L357.1 956.8 L357.8 959.4 L358.2 962.1 L358.8 964.1 L359.6 965.4 L360.6 966.1 L361.9 966.1 L363.1 965.4 L364.0 964.0 L364.7 961.8 L365.3 959.0 L365.9 956.7 L366.7 954.9 L367.5 953.6 L368.4 952.9 L369.5 951.6 L370.7 949.6 L372.1 947.1 L373.7 944.0 L374.8 940.2 L375.5 935.8 L375.8 930.8 L375.8 925.1 L375.5 920.3 L375.0 916.6 L374.4 913.9 L373.5 912.1 L373.0 909.6 L372.8 906.4 L372.9 902.5 L373.2 897.8 L373.7 894.3 L374.2 891.9 L374.8 890.6 L375.4 890.5 L376.6 890.9 L378.4 891.8 L380.7 893.2 L383.5 895.0 L386.0 896.4 L388.0 897.3 L389.7 897.8 L391.0 897.8 L391.9 896.6 L392.6 894.2 L392.9 890.6 L392.9 885.9 L392.7 882.1 L392.4 879.5 L391.8 877.9 L391.1 877.3 L387.7 877.0 L381.6 876.8 Z"/></g>
+    <g class="organ" data-organ="twaalf" tabindex="0" role="button" aria-label="Twaalfvingerige darm"><path class="ol hot" d="M345.6 600.7 L344.3 600.7 L343.2 600.8 L342.5 601.1 L342.1 601.4 L342.0 601.9 L341.6 602.2 L340.9 602.5 L339.9 602.6 L338.6 602.6 L337.6 602.7 L336.8 602.9 L336.3 603.3 L336.0 603.7 L333.9 604.0 L330.1 604.2 L324.5 604.1 L317.0 604.0 L310.6 604.3 L305.2 605.2 L300.8 606.7 L297.4 608.7 L294.9 610.5 L293.2 612.2 L292.3 613.6 L292.3 614.9 L292.6 615.9 L293.3 616.6 L294.4 617.0 L295.7 617.1 L296.6 617.6 L297.0 618.4 L297.0 619.7 L296.4 621.4 L295.8 622.6 L295.1 623.5 L294.4 623.9 L293.5 623.9 L292.9 623.7 L292.4 623.3 L292.2 622.6 L292.1 621.8 L291.6 621.2 L290.8 620.9 L289.6 620.9 L288.0 621.2 L286.5 622.2 L285.1 624.0 L283.8 626.4 L282.5 629.7 L281.4 633.3 L280.5 637.4 L279.8 641.9 L279.4 646.9 L279.5 650.8 L280.1 653.8 L281.3 655.8 L283.1 656.9 L285.0 658.9 L287.2 661.9 L289.7 665.8 L292.3 670.8 L294.7 674.5 L296.8 676.9 L298.7 678.1 L300.2 677.9 L301.8 677.3 L303.2 676.0 L304.7 674.1 L306.0 671.6 L307.5 669.6 L308.9 668.0 L310.4 666.9 L312.0 666.3 L313.1 666.4 L313.8 667.3 L314.0 669.0 L313.9 671.5 L313.4 673.4 L312.7 674.7 L311.7 675.4 L310.3 675.5 L309.4 675.9 L308.7 676.6 L308.4 677.7 L308.4 679.0 L309.0 680.1 L310.1 680.7 L311.8 681.0 L314.2 680.9 L316.5 681.0 L318.8 681.4 L321.2 681.9 L323.6 682.6 L325.6 683.4 L327.1 684.3 L328.1 685.2 L328.8 686.2 L330.6 687.0 L333.6 687.6 L337.8 688.0 L343.3 688.2 L347.4 688.2 L350.3 688.1 L352.0 687.8 L352.3 687.3 L352.6 684.9 L352.8 680.6 L352.9 674.4 L352.9 666.2 L352.8 660.1 L352.5 656.0 L352.1 653.8 L351.5 653.8 L351.1 653.2 L350.8 652.3 L350.7 651.0 L350.7 649.2 L350.8 647.9 L351.1 647.0 L351.5 646.5 L352.1 646.4 L352.5 645.4 L352.8 643.5 L352.9 640.7 L352.9 637.1 L352.7 634.3 L352.4 632.4 L351.9 631.3 L351.3 631.1 L350.8 630.8 L350.4 630.4 L350.2 630.0 L350.0 629.4 L349.7 629.0 L349.0 628.7 L348.0 628.6 L346.7 628.6 L345.2 628.9 L343.5 629.4 L341.5 630.2 L339.3 631.3 L337.2 632.0 L335.2 632.3 L333.2 632.2 L331.4 631.6 L330.0 631.1 L329.1 630.5 L328.8 629.9 L328.9 629.2 L329.4 628.6 L330.3 628.0 L331.7 627.3 L333.6 626.7 L335.0 626.0 L336.1 625.2 L336.9 624.5 L337.2 623.6 L338.5 622.9 L340.5 622.2 L343.5 621.6 L347.2 621.0 L350.1 620.0 L352.0 618.5 L352.9 616.5 L352.9 614.0 L352.6 611.6 L351.9 609.1 L350.9 606.7 L349.6 604.3 L348.3 602.5 L347.0 601.3 Z"/></g>
+    <g class="organ" data-organ="alvleesklier" tabindex="0" role="button" aria-label="Alvleesklier"><path class="ol hot" d="M477.7 596.9 L476.6 596.8 L475.4 596.0 L474.2 594.5 L473.0 592.3 L471.8 589.3 L470.4 587.1 L468.9 585.5 L467.3 584.6 L465.4 584.5 L463.1 585.0 L460.2 586.2 L456.9 588.1 L453.0 590.6 L449.6 592.8 L446.5 594.5 L443.9 595.7 L441.7 596.6 L437.1 597.7 L430.0 599.1 L420.5 600.8 L408.6 602.9 L399.6 604.5 L393.7 605.8 L390.7 606.7 L390.7 607.3 L390.3 607.8 L389.6 608.3 L388.5 608.8 L387.0 609.2 L385.8 609.7 L385.0 610.3 L384.4 611.0 L384.1 611.7 L382.6 612.3 L379.9 612.8 L376.0 613.1 L370.8 613.3 L366.8 613.6 L363.8 614.0 L362.0 614.4 L361.3 615.0 L359.7 615.6 L357.3 616.3 L354.0 617.0 L349.9 617.9 L346.4 618.5 L343.6 618.8 L341.3 619.0 L339.8 618.9 L338.6 618.2 L337.9 617.1 L337.6 615.4 L337.7 613.2 L337.9 611.5 L338.4 610.2 L339.0 609.3 L339.9 609.0 L340.5 608.2 L341.0 606.9 L341.2 605.2 L341.3 603.2 L339.9 601.5 L336.9 600.2 L332.4 599.3 L326.3 598.8 L321.7 600.9 L318.6 605.5 L316.9 612.7 L316.8 622.5 L317.5 629.7 L319.2 634.3 L321.9 636.4 L325.4 635.9 L328.4 635.4 L330.9 634.8 L332.8 634.1 L334.0 633.4 L335.3 632.9 L336.5 632.6 L337.6 632.6 L338.8 632.7 L339.7 633.1 L340.5 633.8 L341.1 634.7 L341.5 635.8 L342.5 636.7 L344.0 637.5 L346.1 638.2 L348.6 638.8 L350.6 639.6 L351.9 640.6 L352.7 641.8 L352.8 643.3 L353.3 644.4 L354.2 645.2 L355.5 645.7 L357.2 645.8 L358.5 646.2 L359.4 647.1 L359.8 648.4 L359.8 650.0 L360.1 651.3 L360.8 652.2 L361.8 652.8 L363.0 652.9 L364.0 653.3 L364.8 653.7 L365.2 654.3 L365.2 655.1 L365.6 655.7 L366.2 656.1 L367.0 656.3 L368.2 656.4 L369.0 656.9 L369.5 657.9 L369.8 659.3 L369.8 661.1 L370.3 662.5 L371.2 663.5 L372.7 664.0 L374.6 664.1 L376.0 665.0 L376.9 666.6 L377.2 669.0 L377.0 672.3 L377.2 674.7 L377.9 676.3 L379.1 677.1 L380.6 677.1 L382.0 676.9 L383.2 676.5 L384.1 675.9 L384.8 675.0 L385.4 673.9 L385.8 672.5 L386.0 670.8 L386.2 668.7 L387.0 667.2 L388.6 666.1 L391.0 665.6 L394.1 665.4 L396.4 665.0 L397.9 664.2 L398.7 663.0 L398.5 661.4 L397.6 660.1 L395.7 659.1 L392.9 658.3 L389.2 657.7 L386.7 656.9 L385.2 655.8 L384.9 654.4 L385.8 652.8 L386.9 651.4 L388.4 650.2 L390.3 649.3 L392.5 648.7 L394.6 648.5 L396.7 648.8 L398.7 649.6 L400.6 650.9 L402.4 651.9 L404.1 652.6 L405.6 652.9 L406.9 652.9 L408.1 652.6 L409.0 652.1 L409.7 651.2 L410.2 650.2 L412.8 648.3 L417.5 645.8 L424.2 642.6 L433.2 638.6 L440.8 635.1 L447.2 631.9 L452.3 629.1 L456.1 626.7 L459.5 624.9 L462.5 623.6 L465.1 622.8 L467.2 622.7 L468.8 622.3 L469.9 621.9 L470.4 621.3 L470.4 620.5 L470.5 619.9 L470.8 619.5 L471.2 619.3 L471.8 619.2 L472.3 618.9 L472.9 618.3 L473.5 617.5 L474.2 616.4 L474.7 614.9 L475.0 613.0 L475.2 610.8 L475.3 608.3 L475.7 606.3 L476.2 605.0 L477.0 604.2 L478.0 604.2 L478.8 603.6 L479.2 602.7 L479.5 601.4 L479.5 599.6 L479.2 598.3 L478.6 597.4 Z"/></g>
+    <g class="organ" data-organ="maag" tabindex="0" role="button" aria-label="Maag"><path class="ol hot" d="M457.3 520.7 L453.3 520.3 L449.0 520.4 L444.5 521.2 L439.8 522.5 L434.8 524.4 L429.5 527.0 L423.9 530.1 L417.9 533.9 L411.6 538.3 L406.5 542.3 L402.6 546.0 L399.9 549.3 L398.4 552.3 L396.7 554.4 L394.8 555.8 L392.7 556.3 L390.5 556.0 L388.3 556.1 L386.3 556.6 L384.4 557.5 L382.6 558.8 L381.2 560.4 L380.1 562.4 L379.3 564.7 L378.9 567.3 L379.0 569.8 L379.8 572.2 L381.2 574.5 L383.3 576.6 L385.0 579.1 L386.5 582.0 L387.8 585.2 L388.8 588.7 L389.6 592.4 L390.2 596.0 L390.6 599.8 L390.8 603.5 L394.1 605.8 L400.5 606.6 L410.0 605.9 L422.5 603.7 L432.6 601.8 L440.2 600.1 L445.4 598.7 L448.0 597.6 L450.8 596.2 L453.6 594.5 L456.5 592.6 L459.6 590.4 L462.1 588.9 L464.2 588.1 L465.9 587.9 L467.1 588.5 L468.2 589.5 L469.3 591.0 L470.3 593.0 L471.2 595.5 L471.9 598.0 L472.4 600.5 L472.6 603.1 L472.6 605.6 L472.4 607.6 L472.0 608.9 L471.5 609.7 L470.7 609.8 L469.1 610.8 L466.5 612.8 L463.0 615.8 L458.6 619.8 L452.4 624.1 L444.4 628.8 L434.5 633.8 L422.9 639.3 L413.6 643.2 L406.6 645.6 L401.9 646.4 L399.6 645.8 L397.3 645.4 L394.8 645.3 L392.3 645.5 L389.8 645.9 L387.5 646.7 L385.4 647.9 L383.7 649.4 L382.2 651.2 L381.1 653.0 L380.4 654.6 L380.0 656.1 L380.0 657.4 L380.3 658.5 L380.8 659.3 L381.5 659.8 L382.6 659.9 L383.3 660.6 L383.8 661.8 L384.0 663.5 L383.8 665.7 L385.4 667.3 L388.7 668.2 L393.7 668.4 L400.5 668.1 L405.7 667.6 L409.4 667.2 L411.6 666.7 L412.4 666.1 L413.0 665.4 L413.4 664.5 L413.6 663.4 L413.7 662.1 L414.4 661.1 L415.7 660.2 L417.7 659.6 L420.2 659.3 L422.2 658.9 L423.5 658.5 L424.2 658.0 L424.3 657.6 L425.3 656.8 L427.1 655.6 L429.7 654.2 L433.2 652.3 L436.0 650.9 L438.3 650.0 L439.9 649.5 L441.0 649.4 L443.1 648.1 L446.2 645.6 L450.5 641.9 L455.8 637.0 L460.0 633.3 L462.9 630.9 L464.7 629.6 L465.4 629.5 L466.0 629.2 L466.5 628.5 L467.0 627.6 L467.5 626.4 L468.0 625.4 L468.6 624.7 L469.3 624.2 L470.0 623.9 L470.8 622.9 L471.6 621.1 L472.5 618.5 L473.4 615.2 L474.4 612.7 L475.3 611.0 L476.3 610.1 L477.3 610.0 L478.3 609.0 L479.3 606.9 L480.3 603.8 L481.4 599.8 L482.1 596.4 L482.6 593.6 L482.9 591.4 L482.9 589.8 L482.8 588.5 L482.5 587.5 L482.2 586.7 L481.7 586.1 L481.4 585.3 L481.1 584.3 L481.0 583.0 L481.0 581.4 L481.1 580.2 L481.3 579.4 L481.6 579.0 L481.9 578.9 L482.0 576.9 L481.8 573.2 L481.4 567.7 L480.6 560.3 L479.9 554.8 L479.4 551.1 L478.8 549.1 L478.4 549.0 L478.0 548.4 L477.6 547.1 L477.3 545.2 L477.0 542.7 L476.7 540.8 L476.3 539.5 L475.8 538.7 L475.2 538.6 L474.6 537.7 L473.8 536.2 L472.9 534.0 L471.9 531.2 L470.7 528.8 L469.4 527.0 L467.9 525.7 L466.3 524.8 L465.0 524.1 L464.1 523.4 L463.7 522.8 L463.5 522.2 L462.5 521.7 L460.4 521.2 Z"/></g>
+    <g class="organ" data-organ="lever" tabindex="0" role="button" aria-label="Lever"><path class="ol hot" d="M432.5 505.7 L424.9 504.4 L415.8 503.4 L405.3 502.7 L393.4 502.4 L379.9 502.6 L366.4 502.3 L352.8 501.8 L339.2 500.9 L325.4 499.7 L313.5 499.0 L303.3 498.9 L295.0 499.4 L288.5 500.4 L282.5 501.7 L277.2 503.2 L272.4 504.9 L268.1 507.0 L263.9 509.4 L259.8 512.4 L255.6 515.8 L251.5 519.6 L247.6 524.0 L243.9 529.0 L240.5 534.6 L237.2 540.8 L234.6 547.5 L232.5 554.7 L230.9 562.4 L229.9 570.7 L229.3 580.9 L229.1 592.9 L229.2 606.9 L229.8 622.8 L230.5 634.7 L231.4 642.6 L232.5 646.6 L233.8 646.6 L235.4 645.2 L237.5 642.3 L239.9 638.1 L242.6 632.4 L245.2 628.2 L247.4 625.3 L249.4 623.9 L251.1 623.9 L252.3 623.3 L253.1 622.2 L253.3 620.6 L253.0 618.3 L253.0 616.4 L253.2 614.8 L253.6 613.5 L254.2 612.5 L254.9 611.8 L255.7 611.2 L256.6 611.0 L257.5 611.0 L258.2 610.5 L258.8 609.5 L259.2 608.0 L259.3 605.9 L259.8 604.4 L260.7 603.3 L261.8 602.8 L263.3 602.7 L264.4 602.1 L265.1 600.8 L265.5 599.0 L265.5 596.6 L265.3 594.3 L264.9 592.0 L264.3 589.8 L263.4 587.8 L263.0 585.8 L263.1 584.0 L263.6 582.4 L264.4 580.9 L265.9 579.5 L267.9 578.0 L270.4 576.6 L273.4 575.3 L276.9 574.2 L280.8 573.6 L285.2 573.3 L289.9 573.4 L293.7 573.4 L296.6 573.2 L298.4 573.0 L299.3 572.6 L300.1 572.1 L300.8 571.5 L301.3 570.7 L301.6 569.8 L302.4 569.1 L303.7 568.6 L305.3 568.2 L307.4 568.2 L309.1 567.8 L310.2 567.1 L310.8 566.1 L310.9 564.8 L311.3 563.9 L312.1 563.2 L313.3 562.9 L314.9 562.9 L316.1 562.5 L316.9 561.6 L317.3 560.3 L317.4 558.5 L318.5 556.9 L320.5 555.3 L323.5 553.8 L327.5 552.5 L330.9 551.4 L333.9 550.7 L336.4 550.4 L338.5 550.4 L340.0 550.2 L341.1 549.9 L341.8 549.4 L341.9 548.8 L343.0 548.1 L344.8 547.5 L347.6 546.9 L351.1 546.2 L353.8 545.5 L355.7 544.8 L356.7 543.9 L356.8 543.0 L357.1 542.3 L357.8 541.7 L358.8 541.3 L360.1 541.2 L361.2 541.1 L362.2 541.1 L363.1 541.3 L363.9 541.6 L364.4 542.6 L364.7 544.2 L364.7 546.5 L364.5 549.6 L364.5 551.9 L364.7 553.4 L365.1 554.2 L365.6 554.3 L366.1 554.6 L366.4 555.1 L366.5 555.8 L366.5 556.8 L366.2 557.5 L365.7 558.2 L364.8 558.7 L363.7 559.0 L362.8 559.8 L362.2 561.1 L361.9 562.8 L361.8 564.8 L362.0 566.5 L362.4 567.6 L363.1 568.3 L364.0 568.5 L364.7 568.8 L365.2 569.2 L365.5 569.6 L365.6 570.2 L366.0 570.6 L366.7 570.9 L367.8 571.0 L369.1 571.0 L370.2 571.5 L370.9 572.5 L371.3 574.0 L371.5 576.1 L371.8 577.6 L372.5 578.6 L373.5 579.1 L374.8 579.1 L375.8 578.9 L376.5 578.4 L377.0 577.7 L377.2 576.8 L377.6 576.0 L378.3 575.5 L379.3 575.1 L380.4 574.9 L381.3 574.2 L381.8 572.9 L381.9 571.2 L381.8 568.9 L382.1 566.8 L382.9 564.8 L384.1 562.9 L385.9 561.1 L387.8 559.9 L390.0 559.3 L392.4 559.2 L394.9 559.6 L397.0 559.5 L398.6 558.7 L399.7 557.4 L400.4 555.5 L400.8 553.6 L401.1 551.7 L401.3 549.9 L401.3 548.0 L400.9 546.7 L400.2 545.8 L399.1 545.3 L397.7 545.3 L396.6 545.5 L395.8 545.9 L395.3 546.5 L395.2 547.4 L394.9 547.9 L394.3 548.2 L393.5 548.2 L392.3 547.9 L391.4 546.8 L390.6 544.8 L389.9 542.0 L389.3 538.3 L389.3 535.5 L389.8 533.6 L390.8 532.6 L392.4 532.5 L393.5 532.1 L394.3 531.3 L394.7 530.1 L394.7 528.5 L395.1 527.1 L395.9 525.9 L397.2 524.8 L398.8 523.9 L400.2 523.2 L401.4 522.8 L402.3 522.7 L402.9 522.8 L403.4 523.1 L403.7 523.6 L403.9 524.4 L403.9 525.4 L404.4 526.1 L405.3 526.6 L406.6 526.9 L408.5 526.9 L409.9 526.4 L410.8 525.5 L411.3 524.0 L411.5 522.1 L412.9 520.3 L415.6 518.7 L419.6 517.1 L424.9 515.8 L429.6 514.7 L433.6 513.9 L437.0 513.4 L439.8 513.3 L441.8 512.8 L443.2 512.1 L443.9 511.0 L443.9 509.8 L442.0 508.4 L438.2 507.1 Z"/></g>
+    <g class="organ" data-organ="galblaas" tabindex="0" role="button" aria-label="Galblaas"><path class="ol hot" d="M325.3 579.9 L321.6 579.7 L318.3 579.4 L315.4 578.9 L312.9 578.3 L310.8 577.6 L309.2 576.6 L307.9 575.4 L307.1 574.0 L306.8 572.4 L305.9 571.3 L304.5 570.7 L302.6 570.7 L300.3 571.3 L297.1 571.6 L293.1 571.8 L288.3 571.8 L282.7 571.6 L277.8 571.8 L273.6 572.5 L270.0 573.7 L267.2 575.2 L264.8 576.8 L263.0 578.3 L261.7 579.8 L260.8 581.3 L260.3 583.1 L260.1 585.2 L260.2 587.7 L260.5 590.6 L261.5 592.8 L263.1 594.6 L265.4 595.8 L268.2 596.4 L271.8 596.9 L276.0 597.2 L280.9 597.4 L286.5 597.4 L291.6 597.2 L296.2 596.9 L300.4 596.3 L304.0 595.6 L308.1 594.5 L312.6 593.1 L317.5 591.3 L322.8 589.2 L326.8 587.2 L329.5 585.4 L330.8 583.8 L330.8 582.4 L329.9 581.2 L328.0 580.4 Z"/></g>
+    <g class="organ" data-organ="slokdarm" tabindex="0" role="button" aria-label="Slokdarm"><path class="ol hot" d="M361.4 229.7 L359.8 231.9 L358.5 233.7 L357.6 235.3 L357.2 236.6 L357.0 237.8 L357.0 240.2 L357.0 244.0 L357.0 249.2 L357.2 255.7 L357.1 261.2 L356.9 265.8 L356.6 269.4 L356.1 271.9 L356.0 275.4 L356.3 279.8 L356.9 285.0 L358.0 291.2 L358.0 296.1 L357.1 299.7 L355.2 302.2 L352.4 303.3 L350.3 306.6 L348.9 312.0 L348.2 319.4 L348.3 329.0 L348.6 336.5 L349.0 342.0 L349.6 345.5 L350.3 347.0 L350.6 351.4 L350.3 358.9 L349.6 369.3 L348.4 382.7 L347.7 396.9 L347.4 412.0 L347.6 427.9 L348.2 444.6 L348.8 457.1 L349.4 465.5 L349.9 469.8 L350.3 469.8 L351.0 472.1 L352.0 476.5 L353.2 483.1 L354.7 491.8 L357.2 498.4 L360.9 502.7 L365.6 504.9 L371.3 504.9 L375.7 503.4 L378.6 500.3 L380.2 495.8 L380.2 489.7 L380.2 485.1 L380.0 482.0 L379.7 480.3 L379.3 480.2 L378.3 473.5 L376.9 460.4 L375.0 440.8 L372.6 414.7 L370.8 394.4 L369.8 379.9 L369.3 371.2 L369.5 368.3 L369.5 366.1 L369.4 364.6 L369.1 363.8 L368.6 363.7 L368.2 363.0 L367.9 361.7 L367.6 359.8 L367.5 357.3 L367.7 350.3 L368.5 338.9 L369.7 322.9 L371.3 302.4 L372.5 287.0 L373.1 276.8 L373.1 271.6 L372.7 271.5 L372.1 268.7 L371.6 263.0 L370.9 254.6 L370.1 243.4 L369.2 235.0 L368.2 229.4 L367.1 226.6 L365.8 226.6 L364.4 227.1 L363.0 228.2 Z"/></g>
+    <g class="organ" data-organ="mond" tabindex="0" role="button" aria-label="Mond"><path class="ol hot" d="M250.8 125.4 L255.2 123.6 L261.0 122.7 L268.0 122.6 L276.2 123.2 L285.8 124.8 L295.2 125.9 L304.8 126.8 L314.2 127.4 L323.8 127.6 L331.6 129.8 L337.9 133.9 L342.5 140.0 L345.5 148.0 L347.3 155.8 L347.9 163.2 L347.4 170.5 L345.6 177.5 L341.6 183.1 L335.4 187.4 L326.9 190.2 L316.1 191.8 L305.7 192.6 L295.6 192.9 L285.8 192.5 L276.2 191.5 L268.1 189.9 L261.4 187.6 L256.0 184.8 L252.0 181.2 L248.6 177.0 L245.9 172.0 L243.8 166.2 L242.2 159.8 L241.4 153.5 L241.1 147.5 L241.5 141.8 L242.5 136.2 L244.4 131.7 L247.1 128.1 Z"/><path class="ol hot" d="M369.0 152.0 L368.4 159.0 L366.7 165.5 L364.0 171.1 L360.5 175.4 L356.4 178.1 L352.0 179.0 L347.6 178.1 L343.5 175.4 L340.0 171.1 L337.3 165.5 L335.6 159.0 L335.0 152.0 L335.6 145.0 L337.3 138.5 L340.0 132.9 L343.5 128.6 L347.6 125.9 L352.0 125.0 L356.4 125.9 L360.5 128.6 L364.0 132.9 L366.7 138.5 L368.4 145.0 Z M342.0 207.0 L341.4 209.6 L339.7 212.0 L337.0 214.1 L333.5 215.7 L329.4 216.7 L325.0 217.0 L320.6 216.7 L316.5 215.7 L313.0 214.1 L310.3 212.0 L308.6 209.6 L308.0 207.0 L308.6 204.4 L310.3 202.0 L313.0 199.9 L316.5 198.3 L320.6 197.3 L325.0 197.0 L329.4 197.3 L333.5 198.3 L337.0 199.9 L339.7 202.0 L341.4 204.4 Z M313.0 193.0 L312.5 194.8 L311.0 196.5 L308.6 197.9 L305.5 199.1 L301.9 199.8 L298.0 200.0 L294.1 199.8 L290.5 199.1 L287.4 198.0 L285.0 196.5 L283.5 194.8 L283.0 193.0 L283.5 191.2 L285.0 189.5 L287.4 188.1 L290.5 186.9 L294.1 186.2 L298.0 186.0 L301.9 186.2 L305.5 186.9 L308.6 188.0 L311.0 189.5 L312.5 191.2 Z"/></g>
+    <g id="routes" fill="none" stroke="none">
+     <path id="r-mond" d="M250 150 L300 160 L338 176 L352 215"/>
+     <path id="r-slokdarm" d="M352 215 L356 240 C360 300 362 400 366 505"/>
+     <path id="r-maag" d="M366 505 C400 512 458 525 466 565 C472 600 440 614 400 612 C380 611 365 608 352 612"/>
+     <path id="r-twaalf" d="M352 612 C320 610 296 625 292 650 C290 675 310 690 335 688 C352 686 362 678 368 668"/>
+     <path id="r-dunne" d="M368 668 C390 690 430 700 465 728 L285 735 C275 748 275 758 290 762 L468 768 C480 780 480 790 466 795 L288 800 C276 812 276 822 290 828 L460 832 C472 845 468 856 452 858 L300 858 C280 858 268 856 252 852"/>
+     <path id="r-dikke" d="M250 852 C236 830 230 790 230 740 C230 700 236 680 256 668 C320 690 420 690 480 655 C500 645 508 660 508 700 L504 820 C500 860 480 885 440 893 C410 898 380 892 362 886"/>
+     <path id="r-endel" d="M362 886 L360 930 L360 970"/>
+     <path id="d-gal" d="M332 572 C326 600 320 620 316 642"/>
+     <path id="d-panc" d="M470 602 C430 622 380 632 318 644"/>
+    </g>
+    <g id="flow"></g>
+    <circle id="bolus" r="9" fill="#c9a24a" stroke="var(--o-line)" stroke-width="2" visibility="hidden"/>
+    <g class="lab" id="labels"></g>
+   </svg>
+   </div>
+   <div id="wrap3d" hidden></div>
+   </div>
+  </div>
+  <div class="card" id="info"></div>
+ </div>
+ </div>
+
+ <div id="sub-enzym" hidden>
+ <div class="grid2">
+  <div class="card">
+   <h2>Slot en sleutel</h2>
+   <p>Een enzym heeft een holte met een vaste vorm: het <b>actieve centrum</b>. Alleen een stof met precies de goede vorm past erin. Net als een sleutel in een slot. Het enzym knipt de stof in kleinere stukken. Het enzym zelf blijft heel.</p>
+   <p class="small"><b>Voorspel eerst:</b> past de stof die je kiest in het enzym? Kies dan pas.</p>
+   <div><div class="small">1. Kies een enzym</div><div class="seg" id="kEnz"></div></div>
+   <div><div class="small">2. Kies een voedingsstof</div><div class="seg" id="kSub"></div></div>
+   <div class="detail anim" data-anim="lock"><svg id="lockSvg" viewBox="0 0 400 220"></svg></div>
+   <div class="msg" id="lockMsg"></div>
+  </div>
+  <div class="card">
+   <h2>Temperatuur en zuurgraad</h2>
+   <p>Elk enzym werkt het snelst bij één temperatuur en één pH. Dat heet het <b>optimum</b>. Schuif met de knoppen. Kijk hoe snel het enzym zijn stof afbreekt.</p>
+   <p class="small"><b>Voorspel eerst:</b> wat gebeurt er als je het enzym verwarmt tot 70 °C en daarna weer afkoelt?</p>
+   <div class="seg" id="tEnz"></div>
+   <div class="slider"><label for="tT">Temperatuur</label><input type="range" id="tT" min="0" max="80" value="37"><output id="oT">37 °C</output></div>
+   <div class="slider"><label for="tP">pH</label><input type="range" id="tP" min="1" max="12" step="0.5" value="7"><output id="oP">7</output></div>
+   <div class="detail anim" data-anim="rate"><svg id="rateSvg" viewBox="0 0 400 300"></svg></div>
+   <div class="msg" id="rateMsg"></div>
+   <div><button class="btn ghost" id="fresh">Nieuw enzym (niet verhit)</button></div>
+  </div>
+ </div>
+ </div>
+</section>
+
+<section class="panel on" id="p-uitleg"></section>
+
+<section class="panel" id="p-oefen">
+ <div class="quiz">
+  <div class="card" id="qCard"></div>
+  <div class="stage" id="qStage" hidden></div>
+ </div>
+</section>
+<nav class="pnav" aria-label="Andere onderdelen">
+ <a class="btn ghost" id="navPrev" href="../../index.html#biologie">← Alle onderdelen</a>
+ <a class="btn" id="navNext" href="#" hidden></a>
+</nav>
+<footer>Spijsverteringslab · gemaakt door Jan Tiemen Reinders · plaat: Mariana Ruiz (Wikimedia Commons, publiek domein) · 3D-torso: MakeHuman (CC0).</footer>
+</div>
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function E(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+function T(p,x,y,s,o={}){return E('text',Object.assign({x,y,'font-family':'Atkinson Hyperlegible,sans-serif','font-size':12,fill:'var(--ink)',text:s},o),p);}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- afspeelknop (play / pauze / opnieuw) voor elk animatieblok ---------- */
+const ICON={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16.5 10 L6 16.5 Z" fill="currentColor"/></svg>',
+ pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/></svg>',
+ replay:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 11.2A6 6 0 1 1 13.8 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.2 2.6 L16.4 4.2 L13.4 8.8 Z" fill="currentColor"/></svg>'};
+function makePP(host,onClick,start){
+  const b=document.createElement('button');b.type='button';b.className='pp';host.appendChild(b);let st='playing';
+  const set=s=>{st=s;b.innerHTML=ICON[s==='playing'?'pause':s==='done'?'replay':'play'];
+    b.setAttribute('aria-label',s==='playing'?'Pauzeer de animatie':s==='done'?'Speel de uitleg opnieuw af':'Speel de animatie af');b.title=b.getAttribute('aria-label');};
+  b.onclick=e=>{e.stopPropagation();onClick(st);};set(start||(RM?'paused':'playing'));return {el:b,set,get:()=>st};
+}
+/* klok die stilstaat als de animatie gepauzeerd is */
+function makeClock(){return {t:0,last:0,on:!RM,step(now){if(this.last&&this.on)this.t+=Math.min(.1,(now-this.last)/1000);this.last=now;return this.t;}};}
+/* navigatie onderaan: pas hier aan als er meer biologie-onderdelen bijkomen */
+const PNAV={vorige:{href:'../../index.html#biologie',tekst:'← Alle onderdelen'},volgende:null};
+(function(){const p=document.getElementById('navPrev'),n=document.getElementById('navNext');
+  if(p){p.href=PNAV.vorige.href;p.textContent=PNAV.vorige.tekst;}
+  if(n&&PNAV.volgende){n.href=PNAV.volgende.href;n.textContent=PNAV.volgende.tekst;n.hidden=false;}})();
+const store={get(k,d){try{const v=localStorage.getItem('spijsvertering-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('spijsvertering-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- niveau: onderbouw ziet enzym 1/2/3, bovenbouw de echte namen ---------- */
+let LEVEL=store.get('niveau','boven');
+const ENZN={amy:['speekselamylase','enzym 1'],amy2:['amylase','enzym 1'],pep:['pepsine','enzym 2'],prot:['protease','enzym 2'],lip:['lipase','enzym 3'],malt:['maltase','darmenzymen']};
+function en(k){const low=k.toLowerCase(),n=ENZN[low][LEVEL==='boven'?0:1];return k[0]!==low[0]?n[0].toUpperCase()+n.slice(1):n;}
+function tx(s){return s.replace(/\{(\w+)\}/g,(m,k)=>ENZN[k.toLowerCase()]?en(k):m);}
+const onLevel=[];
+function setLevel(lv){LEVEL=lv;store.set('niveau',lv);$$('#level button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));onLevel.forEach(f=>{try{f()}catch(e){console.error(e)}});}
+$$('#level button').forEach(b=>b.onclick=()=>setLevel(b.dataset.lv));
+
+/* ---------- tabbladen ---------- */
+const onTab=[];
+function openTab(name){
+  $$('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===name));
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
+  store.set('tab',name); onTab.forEach(f=>f(name));
+}
+$$('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+function openSub(name){$$('.subnav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===name));$('#sub-lichaam').hidden=name!=='lichaam';$('#sub-enzym').hidden=name!=='enzym';store.set('sub',name);}
+$$('.subnav button').forEach(b=>b.onclick=()=>openSub(b.dataset.sub));
+
+/* ---------- gegevens per orgaan ---------- */
+const CH={mech:['c-mech','mechanisch'],chem:['c-chem','chemisch'],opn:['c-opn','opname'],tr:['c-tr','transport'],help:['c-help','hulporgaan'],uit:['c-tr','uitscheiding']};
+const ORG={
+ mond:{n:'Mond',t:['mech','chem'],tijd:'ongeveer een halve minuut kauwen',kort:'Kauwen en speeksel: de vertering van zetmeel begint.',s:[
+  'Snijtanden bijten af, kiezen malen het voedsel fijn. Dat is mechanische vertering: de stof zelf verandert niet.',
+  'Drie paar speekselklieren maken samen ongeveer een liter speeksel per dag. De tong mengt het voedsel ermee.',
+  'Speeksel maakt het voedsel glad en bevat een enzym: <b>{amy}</b>. Dat knipt zetmeel in stukjes van twee glucose (maltose). Dat is chemische vertering.',
+  'Bij het slikken sluit het strotklepje de luchtpijp af.']},
+ slokdarm:{n:'Slokdarm',t:['tr'],tijd:'5 tot 10 seconden',kort:'Peristaltiek duwt de hap naar de maag.',s:[
+  'Een gespierde buis van ongeveer 25 cm. Hij loopt achter de luchtpijp en het hart en gaat door het middenrif naar de maag.',
+  'Kringspieren knijpen achter de hap samen, vóór de hap ontspannen ze. Die golf heet <b>peristaltiek</b>. Daarom kun je zelfs op je hoofd slikken.',
+  'Slijm maakt de wand glad. In de slokdarm wordt niets verteerd.']},
+ maag:{n:'Maag',t:['mech','chem'],tijd:'2 tot 4 uur',kort:'Kneden en maagsap: de vertering van eiwit begint.',s:[
+  'De maag ligt links in je buik, net onder het middenrif en deels achter de onderste ribben. Er past ruim een liter in.',
+  'Drie spierlagen kneden het voedsel tot een dikke brij: maagbrij (mechanisch).',
+  'Maagsap bevat <b>zoutzuur</b> (pH ongeveer 2). Dat doodt bacteriën en zorgt dat {pep} kan werken.',
+  '<b>{Pep}</b> knipt lange eiwitten in kortere stukjes (chemisch).',
+  'Een slijmlaag beschermt de maagwand tegen het zuur. De maagportier laat de maagbrij beetje bij beetje door.']},
+ twaalf:{n:'Twaalfvingerige darm',t:['chem','help'],tijd:'enkele minuten',kort:'Gal en alvleessap komen erbij.',s:[
+  'Het eerste stuk van de dunne darm, ongeveer 25 cm, in een C-vorm om de kop van de alvleesklier.',
+  'Via één opening komen hier <b>gal</b> (uit lever en galblaas) en <b>alvleessap</b> (uit de alvleesklier) bij de maagbrij.',
+  'Gal maakt grote vetdruppels klein: emulgeren. Gal is <b>geen</b> enzym.',
+  'Alvleessap bevat {amy2}, {prot} en {lip}. Het maakt de zure maagbrij ook minder zuur, tot ongeveer pH 8.']},
+ dunne:{n:'Dunne darm',t:['chem','opn'],tijd:'3 tot 5 uur',kort:'Vertering afmaken en opnemen in het bloed.',s:[
+  'Ongeveer 6 meter lang en opgerold midden in je buik, binnen de lijst van de dikke darm.',
+  'Enzymen maken de vertering af: zetmeel wordt <b>glucose</b>, eiwit wordt <b>aminozuren</b>, vet wordt <b>vetzuren en glycerol</b>.',
+  'De binnenwand zit vol <b>darmvlokken</b>: kleine uitstulpingen die het oppervlak enorm groot maken.',
+  'In elke darmvlok lopen haarvaten. De kleine voedingsstoffen gaan door de wand het bloed in. Ook het meeste water wordt hier opgenomen.']},
+ dikke:{n:'Dikke darm',t:['opn'],tijd:'12 tot 48 uur',kort:'Het laatste water gaat terug het bloed in.',s:[
+  'Ongeveer 1,5 meter. Hij ligt als een lijst om de dunne darm: rechts omhoog, dwars, links omlaag.',
+  'Aan het begin zit de blinde darm met het wormvormig aanhangsel.',
+  'De dikke darm neemt water en zouten op. De resten worden steeds dikker.',
+  'Miljarden darmbacteriën breken een deel van de vezels af en maken onder andere vitamine K.']},
+ endel:{n:'Endeldarm en anus',t:['uit'],tijd:'tot je naar de wc gaat',kort:'Ontlasting opslaan en naar buiten.',s:[
+  'De endeldarm slaat de ontlasting op: onverteerbare resten zoals vezels, bacteriën en wat water.',
+  'Raakt hij vol, dan voel je aandrang.',
+  'De kringspier van de anus blijft dicht tot je hem zelf ontspant.']},
+ lever:{n:'Lever',t:['help'],tijd:'er gaat geen voedsel doorheen',kort:'Maakt gal.',s:[
+  'Het grootste orgaan in je buik. Hij ligt rechts, direct onder het middenrif en grotendeels achter de ribben. Op de tekening zie je hem links, omdat je de persoon aankijkt.',
+  'De lever maakt <b>gal</b>: een halve tot een hele liter per dag.',
+  'Bloed uit de darmen gaat eerst naar de lever. De lever slaat glucose op als glycogeen en maakt giftige stoffen onschadelijk.']},
+ galblaas:{n:'Galblaas',t:['help'],tijd:'er gaat geen voedsel doorheen',kort:'Bewaart gal.',s:[
+  'Een zakje van een paar centimeter onder de lever.',
+  'De galblaas bewaart gal en dikt die in.',
+  'Komt er vet in de twaalfvingerige darm, dan knijpt de galblaas samen en spuit gal door de galgang naar de darm.']},
+ alvleesklier:{n:'Alvleesklier',t:['help','chem'],tijd:'er gaat geen voedsel doorheen',kort:'Maakt alvleessap met enzymen.',s:[
+  'Ligt achter de maag, met zijn kop in de bocht van de twaalfvingerige darm.',
+  'Maakt per dag ruim een liter <b>alvleessap</b> met enzymen voor zetmeel ({amy2}), eiwit ({prot}) en vet ({lip}).',
+  'Alvleessap bevat ook een stof die het maagzuur neutraliseert.',
+  'Kleine eilandjes maken het hormoon insuline. Dat is geen verteringsenzym: het regelt de hoeveelheid suiker in je bloed.']}
+};
+const ORDER=['mond','slokdarm','maag','twaalf','dunne','dikke','endel'];
+const HELP=['lever','galblaas','alvleesklier'];
+/* labels: [orgaan, wijspunt x,y, kant, label-y, tekst, tweede regel] */
+const LAB=[['mond',258,150,'L',140,'Mond'],['mond',322,207,'L',212,'Speekselklieren'],['lever',282,545,'L',505,'Lever'],
+ ['galblaas',286,588,'L',575,'Galblaas'],['twaalf',300,660,'L',645,'Twaalfvingerige','darm'],['dikke',232,760,'L',745,'Dikke darm'],
+ ['dikke',252,850,'L',840,'Blinde darm'],['slokdarm',366,380,'R',370,'Slokdarm'],['maag',452,560,'R',540,'Maag'],
+ ['alvleesklier',440,612,'R',612,'Alvleesklier'],['dunne',420,790,'R',780,'Dunne darm'],['endel',360,925,'R',915,'Endeldarm'],['endel',360,968,'R',968,'Anus']];
+function drawLabels(svg,grp){
+  grp.innerHTML='';
+  LAB.forEach(([k,px,py,side,ly,a,b])=>{
+    const L=side==='L', lx=L?150:568, g=E('g',{'data-l':k},grp);
+    E('line',{x1:px,y1:py,x2:L?lx+6:lx-6,y2:ly-5},g);
+    E('circle',{cx:px,cy:py,r:4},g);
+    const t=E('text',{x:lx,y:ly,'text-anchor':L?'end':'start'},g);
+    E('tspan',{text:a},t); if(b)E('tspan',{x:lx,dy:19,text:b},t);
+  });
+}
+const body=$('#body'), labG=$('#labels');
+drawLabels(body,labG);
+$('#names').onchange=e=>{body.classList.toggle('hidelab',!e.target.checked);if(window.V3&&V3.ready)V3.labels(e.target.checked);};
+</script>
+<script>
+/* ---------- uitlegkaart naast het lichaam ---------- */
+const info=$('#info');
+let current=null;
+function homeCard(){
+  current=null;
+  info.innerHTML=`<h2>Wat gebeurt er met je eten?</h2>
+  <p><b>Klik op een orgaan</b> om in te zoomen en te zien wat daar gebeurt. Of druk op <i>Laat een hapje reizen</i>.</p>
+  <p class="small">${V3on()?'Je kijkt in 3D. Sleep om het lichaam te draaien.':'Kies 3D om het lichaam van alle kanten te bekijken.'}</p>
+  <ol class="trip">${ORDER.map(k=>`<li class="done"><button class="opt" data-go="${k}" style="border:0;padding:2px 4px;background:none;font-weight:700">${ORG[k].n}</button> <span class="small">· ${ORG[k].tijd}</span></li>`).join('')}</ol>
+  <p class="small"><b>Hulporganen:</b> ${HELP.map(k=>`<button class="opt" data-go="${k}" style="padding:1px 6px">${ORG[k].n}</button>`).join(' ')} Hier gaat geen voedsel doorheen.</p>
+  <div class="chips"><span class="chip c-mech">mechanisch = kleiner maken</span><span class="chip c-chem">chemisch = afbreken met enzymen</span><span class="chip c-opn">opname = het bloed in</span></div>`;
+  info.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>zoomTo(b.dataset.go));
+}
+function V3on(){return !!(window.V3&&V3.on);}
+
+/* ---------- inzoomen in 2D ---------- */
+const BASE=body.getAttribute('viewBox').split(' ').map(Number), AR=BASE[2]/BASE[3]; let VB=BASE.slice(), vbAnim=null;
+function setVB(v){VB=v;body.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));}
+function animVB(to,ms=650){
+  const from=VB.slice(), t0=performance.now(); cancelAnimationFrame(vbAnim);
+  if(RM){setVB(to);return;}
+  const step=now=>{let k=Math.min(1,(now-t0)/ms);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    setVB(from.map((f,i)=>f+(to[i]-f)*k)); if(k<1)vbAnim=requestAnimationFrame(step);};
+  vbAnim=requestAnimationFrame(step);
+}
+function zoom2D(k){
+  const g=body.querySelector(`.organ[data-organ="${k}"]`), b=g.getBBox();
+  let w=Math.max(b.width,b.height*AR)+80, h=w/AR;
+  animVB([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]);
+  $$('#body .organ').forEach(o=>o.classList.toggle('sel',o===g)); body.classList.add('dim');$('#fpath').setAttribute('d',[...g.querySelectorAll('.hot')].map(p=>p.getAttribute('d')).join(' '));
+  $$('#labels g').forEach(l=>l.style.display=l.dataset.l===k?'':'none');
+}
+function unzoom2D(){animVB(BASE);body.classList.remove('dim');$('#fpath').setAttribute('d','');$$('#body .organ').forEach(o=>o.classList.remove('sel'));$$('#labels g').forEach(l=>l.style.display='');}
+function zoomTo(k){
+  stopTrip(); current=k;
+  if(V3on())V3.zoom(k); else zoom2D(k);
+  $('#back').hidden=false; showDetail(k); stageState();
+}
+function unzoom(){
+  if(V3on())V3.unzoom(); else unzoom2D();
+  $('#back').hidden=true; stopDetail(); homeCard(); current=null; stageState();
+}
+$$('#body .organ').forEach(g=>{g.onclick=()=>zoomTo(g.dataset.organ);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoomTo(g.dataset.organ);}}});
+$('#back').onclick=unzoom;
+
+/* ---------- detailkaart ---------- */
+let detTick=null, detRaf=0, detClk=null, detPP=null;
+function showDetail(k){
+  const o=ORG[k], i=ORDER.indexOf(k), three=V3on();
+  info.innerHTML=`<div class="station">${i>=0?`<span class="num">${i+1}</span>`:''}<h2>${o.n}</h2></div>
+  <div class="chips">${o.t.map(t=>`<span class="chip ${CH[t][0]}">${CH[t][1]}</span>`).join('')}</div>
+  ${three?'<p class="small">De 3D-animatie links laat zien wat hier gebeurt. Sleep om te draaien.</p>':`<div class="detail"><svg id="det" viewBox="0 0 360 230" role="img" aria-label="Animatie: ${o.n}"></svg></div>`}
+  <ul class="steps">${o.s.map(s=>`<li>${tx(s)}</li>`).join('')}</ul>
+  <p class="small">Hoe lang? ${o.tijd}.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${i>0?`<button class="btn ghost" data-go="${ORDER[i-1]}">← ${ORG[ORDER[i-1]].n}</button>`:''}${i>=0&&i<6?`<button class="btn" data-go="${ORDER[i+1]}">${ORG[ORDER[i+1]].n} →</button>`:''}</div>`;
+  info.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>zoomTo(b.dataset.go));
+  stopDetail(); if(three)return;
+  detTick=DET[k]($('#det')); detClk=makeClock(); if(RM)detClk.t=2.5;
+  detPP=makePP(info.querySelector('.detail'),()=>{detClk.on=!detClk.on;detPP.set(detClk.on?'playing':'paused');});
+  const loop=now=>{detTick(detClk.step(now));detRaf=requestAnimationFrame(loop)};
+  detRaf=requestAnimationFrame(loop);
+}
+function stopDetail(){cancelAnimationFrame(detRaf);detTick=null;}
+onLevel.push(()=>{if(current)showDetail(current);});
+/* bouwstenen */
+const UNIT={
+ zetmeel:(p,c)=>E('polygon',{points:'-7,0 -3.5,-6 3.5,-6 7,0 3.5,6 -3.5,6',fill:c||'#e8cf6f',stroke:'var(--o-line)','stroke-width':1},p),
+ eiwit:(p,c)=>E('circle',{r:6,fill:c||'#e48a8a',stroke:'var(--o-line)','stroke-width':1},p),
+ vet:(p,c)=>E('rect',{x:-6,y:-3,width:12,height:6,rx:2,fill:c||'#f2d64b',stroke:'var(--o-line)','stroke-width':1},p)};
+const ECOL={zetmeel:'#4f8fd0',eiwit:'#8c5bc4',vet:'#d17a2c'};
+const NOTCH={zetmeel:'L-14,10 L-3,0 L-14,-10',eiwit:'L-14,9 A9,9 0 0 0 -14,-9',vet:'L-14,8 L-3,8 L-3,-8 L-14,-8'};
+function enzymeShape(p,kind,col,broken){
+  const d=broken?'M-16,-22 C6,-38 36,-10 26,8 C34,30 0,36 -16,22 C-6,12 -20,4 -10,-2 C-20,-8 -8,-14 -16,-22 Z'
+    :`M-14,-24 C10,-36 34,-14 30,6 C28,26 6,34 -14,24 ${NOTCH[kind]} Z`;
+  return E('path',{d,fill:col||ECOL[kind],stroke:'var(--o-line)','stroke-width':1.5},p);
+}
+/* ketting die door een enzym in stukjes wordt geknipt */
+function chain(p,x,y,n,kind,every,colors,label){
+  const g=E('g',{},p), us=[], gap=15;
+  for(let i=0;i<n;i++){const u=E('g',{},g);UNIT[kind](u,colors&&colors[i%colors.length]);us.push(u);}
+  const links=[];for(let i=0;i<n-1;i++)links.push(E('line',{stroke:'var(--o-line)','stroke-width':2},g));
+  const enz=E('g',{},p); enzymeShape(enz,kind); if(label)T(enz,0,44,label,{'text-anchor':'middle','font-size':11});
+  const P=7;
+  const f=t=>{const c=(t%P)/P, ex=x+n*gap+30-c*(n*gap+60);
+    let shift=0;const pos=[];
+    for(let i=0;i<n;i++){const jx=x+i*gap+gap/2; if(i>0&&(i%every===0)&&ex<jx-gap/2)shift+=10*Math.min(1,(jx-gap/2-ex)/20);pos.push(x+i*gap-shift);}
+    us.forEach((u,i)=>u.setAttribute('transform',`translate(${pos[i]},${y})`));
+    links.forEach((l,i)=>{const cut=(i+1)%every===0&&ex<x+(i+1)*gap; l.setAttribute('x1',pos[i]+5);l.setAttribute('x2',pos[i+1]-5);l.setAttribute('y1',y);l.setAttribute('y2',y);l.style.opacity=cut?0:1;});
+    enz.setAttribute('transform',`translate(${ex},${y})`);
+  };
+  f.enz=enz; return f;
+}
+function wallTube(p,x0,x1,y,h,col){return E('rect',{x:x0,y:y-h/2,width:x1-x0,height:h,rx:h/2,fill:col,stroke:'var(--o-line)','stroke-width':2},p);}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+const DET={
+ mond(s){
+  T(s,90,20,'Kauwen (mechanisch)',{'text-anchor':'middle','font-weight':700});
+  T(s,265,20,'Speeksel: '+en('amy')+' (chemisch)',{'text-anchor':'middle','font-weight':700});
+  const up=E('g',{},s), lo=E('g',{},s);
+  E('path',{d:'M20 60 Q90 40 160 60 L160 74 Q90 56 20 74 Z',fill:'#d9746c',stroke:'var(--o-line)'},up);
+  for(let i=0;i<8;i++)E('rect',{x:24+i*17,y:66-(i>2&&i<5?3:0),width:13,height:16,rx:3,fill:'#fff',stroke:'var(--o-line)'},up);
+  E('path',{d:'M20 190 Q90 210 160 190 L160 176 Q90 194 20 176 Z',fill:'#d9746c',stroke:'var(--o-line)'},lo);
+  for(let i=0;i<8;i++)E('rect',{x:24+i*17,y:168,width:13,height:16,rx:3,fill:'#fff',stroke:'var(--o-line)'},lo);
+  const crumbs=[];for(let i=0;i<12;i++)crumbs.push({c:E('circle',{fill:'#c9a24a',stroke:'var(--o-line)','stroke-width':.8},s),a:rnd(0,6.3),r:rnd(6,30)});
+  T(s,90,222,'grote hap → kleine stukjes',{'text-anchor':'middle','font-size':11,fill:'var(--soft)'});
+  const ch=chain(s,200,120,8,'zetmeel',2,null,en('amy'));
+  T(s,265,190,'zetmeel → maltose',{'text-anchor':'middle','font-size':12});
+  T(s,265,206,'(2 glucose-eenheden)',{'text-anchor':'middle','font-size':11,fill:'var(--soft)'});
+  return t=>{const bite=(Math.sin(t*5)+1)/2; up.setAttribute('transform',`translate(0,${bite*38})`);
+    const k=Math.min(1,(t%8)/6);
+    crumbs.forEach((q,i)=>{const sp=k*q.r;q.c.setAttribute('cx',90+Math.cos(q.a)*sp);q.c.setAttribute('cy',138+Math.sin(q.a)*sp*.5);q.c.setAttribute('r',Math.max(3,22*(1-k)/(1+i*0)+3*(k)));});
+    ch(t);};
+ },
+ slokdarm(s){
+  const L=E('path',{fill:'none',stroke:'var(--o-line)','stroke-width':3},s),R=E('path',{fill:'none',stroke:'var(--o-line)','stroke-width':3},s);
+  const fill=E('path',{fill:'var(--o-eso)',opacity:.5},s);
+  const bol=E('ellipse',{rx:16,ry:20,fill:'#c9a24a',stroke:'var(--o-line)'},s);
+  const ar=E('g',{},s);E('path',{d:'M0 0 L10 0 M6 -5 L11 0 L6 5',stroke:'var(--warn)','stroke-width':2.5,fill:'none'},ar);
+  T(s,250,70,'Ringspieren knijpen',{'font-weight':700});T(s,250,86,'achter de hap samen');
+  T(s,250,120,'Zo schuift de hap',{'font-weight':700});T(s,250,136,'golf voor golf omlaag:');T(s,250,152,'peristaltiek');
+  T(s,40,30,'keel',{fill:'var(--soft)'});T(s,40,220,'naar de maag',{fill:'var(--soft)'});
+  return t=>{const by=(t*45)%290-30, sq=by-26;
+    const w=y=>22-16*Math.exp(-((y-sq)**2)/180)+(Math.abs(y-by)<22?Math.cos((y-by)/22*1.57)*4:0);
+    let l='',r='',f='';for(let y=0;y<=230;y+=5){const ww=w(y);l+=(y?'L':'M')+(160-ww)+' '+y;r+=(y?'L':'M')+(160+ww)+' '+y;}
+    for(let y=230;y>=0;y-=5)f+='L'+(160+w(y))+' '+y;
+    L.setAttribute('d',l);R.setAttribute('d',r);fill.setAttribute('d',l+f.replace('L','L')+'Z');
+    bol.setAttribute('cx',160);bol.setAttribute('cy',by);
+    ar.setAttribute('transform',`translate(${160-w(sq)-26},${sq})`);};
+ },
+ maag(s){
+  const wall=E('path',{fill:'var(--o-stomach)',stroke:'var(--o-line)','stroke-width':3},s);
+  const muc=E('path',{fill:'none',stroke:'#f4e6b8','stroke-width':4,opacity:.9},s);
+  const bits=[];for(let i=0;i<14;i++)bits.push({e:E('circle',{r:rnd(3,6),fill:i%3?'#c9a24a':'#e48a8a',stroke:'var(--o-line)','stroke-width':.6},s),a:rnd(0,6.3),r:rnd(10,50),v:rnd(.4,1)});
+  const hs=[];for(let i=0;i<10;i++)hs.push({e:T(s,0,0,'H⁺',{'font-size':10,fill:'var(--warn)','font-weight':700}),a:rnd(0,6.3),r:rnd(15,60)});
+  T(s,230,40,'Kneden + maagsap',{'font-weight':700});T(s,230,56,'zoutzuur: pH ≈ 2');T(s,230,72,'slijmlaag beschermt de wand',{fill:'var(--soft)','font-size':11});
+  const ch=chain(s,200,150,7,'eiwit',2,['#e48a8a','#8ec98e','#e6b45a','#86b4e0'],en('pep'));
+  T(s,250,206,'eiwit → kortere stukjes',{'text-anchor':'middle'});
+  return t=>{let d='';for(let a=0;a<=6.3;a+=.2){const r=70+6*Math.sin(a*3+t*3);d+=(a?'L':'M')+(95+Math.cos(a)*r*1)+' '+(125+Math.sin(a)*r*.82);}
+    wall.setAttribute('d',d+'Z');
+    let m='';for(let a=0;a<=6.3;a+=.2){const r=62+6*Math.sin(a*3+t*3);m+=(a?'L':'M')+(95+Math.cos(a)*r)+' '+(125+Math.sin(a)*r*.82);}muc.setAttribute('d',m+'Z');
+    bits.forEach(b=>{const a=b.a+t*b.v;b.e.setAttribute('cx',95+Math.cos(a)*b.r);b.e.setAttribute('cy',125+Math.sin(a*1.3)*b.r*.7);});
+    hs.forEach((h,i)=>{const a=h.a-t*.5;h.e.setAttribute('x',90+Math.cos(a)*h.r);h.e.setAttribute('y',128+Math.sin(a)*h.r*.6);});
+    ch(t);};
+ },
+ twaalf(s){
+  T(s,12,22,'1. Gal maakt vet klein (emulgeren)',{'font-weight':700});
+  T(s,12,128,'2. '+en('Lip')+' breekt de kleine druppels af',{'font-weight':700});
+  const big=E('circle',{cx:120,cy:70,fill:'#f2d64b',stroke:'var(--o-line)'},s), small=[];
+  for(let i=0;i<12;i++)small.push({e:E('circle',{r:6,fill:'#f2d64b',stroke:'var(--o-line)'},s),a:i/12*6.28,r:rnd(26,46)});
+  const gal=[];for(let i=0;i<10;i++)gal.push({e:E('circle',{r:3,fill:'var(--o-gall)'},s),o:i/10});
+  const ph=E('g',{},s);E('rect',{x:270,y:40,width:70,height:12,rx:6,fill:'url(#none)',stroke:'var(--o-line)'},ph);
+  for(let i=0;i<7;i++)E('rect',{x:270+i*10,y:40,width:10,height:12,fill:['#d9433a','#e9803a','#f0c43a','#8cc63f','#3fa86a','#3a7fc9','#6b4fb0'][i]},ph);
+  const pk=E('path',{d:'M0 0 L-5 -8 L5 -8 Z',fill:'var(--ink)'},ph);
+  T(s,270,30,'alvleessap maakt',{'font-size':11});T(s,270,68,'pH van 2 naar 8',{'font-size':11});
+  const ch=chain(s,110,180,8,'vet',1,['#f2d64b','#f2d64b','#f2d64b'],en('lip'));
+  T(s,12,148,"vet → vetzuren + glycerol",{"font-size":11,fill:"var(--soft)"});
+  return t=>{const c=(t%7)/7, e=Math.min(1,Math.max(0,(c-.25)/.4));
+    gal.forEach(g=>{const k=(c*2+g.o)%1;g.e.setAttribute('cx',40+k*70);g.e.setAttribute('cy',40+Math.sin(k*9)*6);g.e.style.opacity=c<.7?1:0;});
+    big.setAttribute('r',30*(1-e)); big.style.opacity=e<1?1:0;
+    small.forEach(q=>{q.e.setAttribute('cx',120+Math.cos(q.a)*q.r*e);q.e.setAttribute('cy',70+Math.sin(q.a)*q.r*e*.7);q.e.style.opacity=e>0?1:0;});
+    pk.setAttribute('transform',`translate(${275+Math.min(1,c*1.6)*36},40)`); ch(t);};
+ },
+ dunne(s){
+  T(s,12,20,'Darmvlokken: voedingsstoffen gaan het bloed in',{'font-weight':700});
+  const base=170;E('rect',{x:0,y:base,width:360,height:60,fill:'var(--o-si)',stroke:'var(--o-line)'},s);
+  E('path',{d:`M0 ${base+30} H360`,stroke:'var(--blood)','stroke-width':8,opacity:.75},s);
+  T(s,300,base+50,'bloedvat',{fill:'var(--paper)','font-size':11,'font-weight':700});
+  for(let i=0;i<7;i++){const x=24+i*50;E('path',{d:`M${x-14} ${base} L${x-12} ${base-62} Q${x} ${base-80} ${x+12} ${base-62} L${x+14} ${base}`,fill:'var(--o-si)',stroke:'var(--o-line)','stroke-width':1.5},s);
+    E('path',{d:`M${x-5} ${base+30} L${x-5} ${base-58} Q${x} ${base-68} ${x+5} ${base-58} L${x+5} ${base+30}`,fill:'none',stroke:'var(--blood)','stroke-width':2},s);}
+  const types=[['zetmeel','glucose'],['eiwit','aminozuur'],['vet','vetzuur']];const ps=[];
+  for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{},s);UNIT[ty[0]](g);ps.push({g,x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
+  const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuur',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});
+  return t=>{ps.forEach(p=>{const c=(t*p.v+p.ph)%1;let x=p.x,y;
+    const vx=24+Math.round((x-24)/50)*50; if(c<.5){y=60+c*2*80;} else if(c<.75){x=x+(vx-x)*(c-.5)*4;y=140+(c-.5)*4*60;} else {x=vx+(c-.75)*4*120;y=base+30;}
+    p.g.setAttribute('transform',`translate(${x},${y}) scale(.8)`);p.g.style.opacity=c>.96?0:1;});};
+ },
+ dikke(s){
+  T(s,12,20,'Water gaat terug het bloed in, de rest dikt in',{'font-weight':700});
+  wallTube(s,10,350,120,90,'var(--o-colon)');
+  const lump=[];for(let i=0;i<9;i++)lump.push(E('circle',{fill:'#7a4a2a',stroke:'var(--o-line)','stroke-width':.8},s));
+  const water=[];for(let i=0;i<16;i++)water.push({e:E('path',{d:'M0 -5 Q4 0 0 4 Q-4 0 0 -5 Z',fill:'var(--water)'},s),x:rnd(20,340),o:rnd(0,1),up:i%2});
+  const bac=[];for(let i=0;i<10;i++)bac.push({e:E('rect',{width:9,height:4,rx:2,fill:'#5aa36a'},s),x:rnd(30,330),y:rnd(95,145),o:rnd(0,6)});
+  E('path',{d:'M10 40 H350 M10 200 H350',stroke:'var(--blood)','stroke-width':6,opacity:.6},s);
+  T(s,12,222,'bloedvat',{'font-size':11,fill:'var(--soft)'});T(s,250,222,'groen = darmbacteriën',{'font-size':11,fill:'var(--soft)'});
+  return t=>{const c=(t%8)/8;
+    lump.forEach((e,i)=>{const x=40+c*270+(i%3)*12,y=110+Math.floor(i/3)*12;e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',9-c*3.5);e.setAttribute('fill',c>.5?'#5c351d':'#8b5a35');});
+    water.forEach(w=>{const k=(t*.35+w.o)%1;const y=w.up?120-k*80:120+k*80;w.e.setAttribute('transform',`translate(${w.x},${y})`);w.e.style.opacity=1-k*.6;});
+    bac.forEach(b=>{b.e.setAttribute('x',b.x+Math.sin(t*2+b.o)*5);b.e.setAttribute('y',b.y+Math.cos(t*2.5+b.o)*3);});};
+ },
+ endel(s){
+  const rect=E('path',{fill:'var(--o-colon)',stroke:'var(--o-line)','stroke-width':3,d:'M130 10 L230 10 L230 150 Q230 175 200 182 L160 182 Q130 175 130 150 Z'},s);
+  const fill=E('rect',{x:134,width:92,fill:'#6b3e22',rx:10},s);
+  const spL=E('rect',{y:182,width:30,height:18,rx:6,fill:'#c9786a',stroke:'var(--o-line)'},s), spR=E('rect',{y:182,width:30,height:18,rx:6,fill:'#c9786a',stroke:'var(--o-line)'},s);
+  const msg=T(s,250,90,'',{'font-weight':700});
+  T(s,250,140,'kringspier',{fill:'var(--soft)'});E('line',{x1:248,y1:136,x2:212,y2:188,stroke:'var(--soft)'},s);
+  return t=>{const c=(t%9)/9; let lvl=Math.min(1,c/.6), open=c>.75&&c<.92?1:0;
+    if(c>.75)lvl=Math.max(0,1-(c-.75)/.17);
+    fill.setAttribute('y',178-lvl*150);fill.setAttribute('height',lvl*150+2);
+    spL.setAttribute('x',150-open*14);spR.setAttribute('x',180+open*14);
+    msg.textContent=c<.45?'Ontlasting komt binnen':c<.75?'Vol: je voelt aandrang!':'Kringspier ontspant';};
+ },
+ lever(s){
+  E('path',{d:'M20 60 C80 20 220 20 300 50 C330 62 320 90 280 110 C200 150 90 170 40 150 C10 130 8 90 20 60 Z',fill:'var(--o-liver)',stroke:'var(--o-line)','stroke-width':2},s);
+  E('path',{d:'M140 140 C150 170 160 190 180 215',stroke:'var(--o-gall)','stroke-width':5,fill:'none'},s);
+  E('path',{d:'M0 200 C80 190 120 160 150 120',stroke:'var(--blood)','stroke-width':7,fill:'none',opacity:.7},s);
+  T(s,4,190,'bloed uit de darmen',{'font-size':11});T(s,190,215,'gal → galblaas',{'font-size':11});
+  T(s,90,80,'maakt gal',{fill:'#fff','font-weight':700});T(s,90,100,'slaat glucose op (glycogeen)',{fill:'#fff','font-size':11});
+  const g=[],n=[];for(let i=0;i<6;i++)g.push(E('circle',{r:4,fill:'var(--o-gall)',stroke:'#fff'},s));
+  for(let i=0;i<6;i++){const q=E('g',{},s);UNIT.zetmeel(q,'#f3e19a');n.push(q);}
+  return t=>{g.forEach((e,i)=>{const k=(t*.4+i/6)%1;e.setAttribute('cx',140+k*40+Math.sin(k*3)*4);e.setAttribute('cy',140+k*75);});
+    n.forEach((e,i)=>{const k=(t*.3+i/6)%1;e.setAttribute('transform',`translate(${k*150},${200-k*80-Math.sin(k*3)*10}) scale(.7)`);e.style.opacity=k>.9?0:1;});};
+ },
+ galblaas(s){
+  const sac=E('path',{fill:'var(--o-gall)',stroke:'var(--o-line)','stroke-width':2},s);
+  E('path',{d:'M180 150 L180 200 L360 200',stroke:'var(--o-line)','stroke-width':2,fill:'none'},s);
+  wallTube(s,120,360,206,26,'var(--o-si)');
+  const drops=[];for(let i=0;i<8;i++)drops.push(E('circle',{r:3.5,fill:'var(--o-gall)',stroke:'#fff'},s));
+  const fat=E('circle',{r:9,fill:'#f2d64b',stroke:'var(--o-line)'},s);
+  const msg=T(s,220,60,'',{'font-weight':700});T(s,220,80,'twaalfvingerige darm ↓',{'font-size':11,fill:'var(--soft)'});
+  return t=>{const c=(t%6)/6, sq=c>.45&&c<.75?Math.sin((c-.45)/.3*Math.PI):0, w=46-sq*14;
+    sac.setAttribute('d',`M180 150 C${180-w} 140 ${180-w} 40 180 30 C${180+w} 40 ${180+w} 140 180 150 Z`);
+    fat.setAttribute('cx',380-c*260);fat.setAttribute('cy',206);
+    drops.forEach((d,i)=>{const k=((c-.45)/.4*1.4-i*.12);const on=k>0&&k<1;d.style.opacity=on?1:0;d.setAttribute('cx',180+(k>0.5?(k-.5)*80:0));d.setAttribute('cy',on?150+Math.min(k,.5)*112:150);});
+    msg.textContent=c<.45?'Gal wordt bewaard':c<.8?'Vet komt eraan: knijpen!':'Gal maakt vet klein';};
+ },
+ alvleesklier(s){
+  E('path',{d:'M20 120 C40 80 120 90 200 95 C260 98 310 70 345 60 C355 80 340 100 320 110 C270 140 200 150 120 150 C60 156 14 150 20 120 Z',fill:'var(--o-panc)',stroke:'var(--o-line)','stroke-width':2},s);
+  E('path',{d:'M330 82 C250 110 150 118 40 118',stroke:'var(--o-line)','stroke-width':1.5,fill:'none',opacity:.6},s);
+  wallTube(s,0,60,200,30,'var(--o-si)');E('path',{d:'M40 118 L40 186',stroke:'var(--o-line)','stroke-width':2},s);
+  const isle=E('circle',{cx:240,cy:122,r:8,fill:'#fff',stroke:'var(--o-line)','stroke-dasharray':'2 2'},s);
+  T(s,226,175,'eilandje: maakt insuline (hormoon)',{'font-size':11});E('line',{x1:240,y1:131,x2:240,y2:163,stroke:'var(--soft)'},s);
+  T(s,70,215,'naar de twaalfvingerige darm',{'font-size':11,fill:'var(--soft)'});
+  T(s,12,30,'Alvleessap: enzymen voor zetmeel, eiwit en vet',{'font-weight':700});
+  const es=[];['zetmeel','eiwit','vet','zetmeel','eiwit','vet'].forEach((k,i)=>{const g=E('g',{},s);enzymeShape(g,k);es.push({g,o:i/6});});
+  return t=>{es.forEach(e=>{const k=(t*.18+e.o)%1;let x,y;if(k<.8){x=320-k/.8*280;y=84+(k/.8)*34;}else{x=40;y=118+(k-.8)/.2*70;}
+    e.g.setAttribute('transform',`translate(${x},${y}) scale(.45)`);});
+    isle.setAttribute('r',8+Math.sin(t*3));};
+ }
+};
+
+
+/* ---------- reis van een hapje (2D en 3D) ---------- */
+const TRIP=[['mond',2.4,'#c9a24a',6,'Kauwen en speeksel: {amy} begint met zetmeel.'],['slokdarm',1.8,'#c9a24a',6,'Peristaltiek duwt de hap omlaag.'],
+ ['maag',4,'#d7a37a',7,'Kneden en maagsap: {pep} begint met eiwit.'],['twaalf',2.4,'#e0b57c',6,'Gal en alvleessap komen erbij.'],
+ ['dunne',7,'#e8c690',5,'Vertering afmaken en opnemen in het bloed.'],['dikke',4.5,'#8b5a35',8,'Het laatste water gaat het bloed in.'],['endel',2,'#5c351d',8,'Opslaan en via de anus naar buiten.']];
+let tripRaf=0, tripOn=false, tripDone=false, tripPaused=false, guess=null;
+const bolus=$('#bolus'), flow=$('#flow');
+/* afspeelknop in het beeld: pauzeert de reis of de 3D-animatie, en speelt de reis opnieuw af */
+const stagePP=makePP($('#viewwrap'),st=>{
+  if(tripOn){tripPaused=!tripPaused;stagePP.set(tripPaused?'paused':'playing');}
+  else if(tripDone){startTrip();}
+  else if(V3on()&&current){V3.paused=!V3.paused;stagePP.set(V3.paused?'paused':'playing');}
+});
+function stageState(){
+  const show=tripOn||tripDone||(V3on()&&!!current);stagePP.el.hidden=!show;
+  if(tripOn)stagePP.set(tripPaused?'paused':'playing');else if(tripDone)stagePP.set('done');else if(window.V3)stagePP.set(V3.paused?'paused':'playing');
+}
+function stopTrip(keepDone){cancelAnimationFrame(tripRaf);tripOn=false;tripPaused=false;if(!keepDone)tripDone=false;bolus.setAttribute('visibility','hidden');flow.innerHTML='';$$('#body .organ').forEach(o=>o.classList.remove('glow'));$('#travel').disabled=false;if(V3on())V3.trip(-1);stageState();}
+/* eerst voorspellen, dan kijken */
+const GUESS=[['maag','Maag'],['dunne','Dunne darm'],['dikke','Dikke darm']];
+$('#travel').onclick=()=>{
+  if(current)unzoom(); stopTrip();
+  info.innerHTML=`<h2>Een hapje boterham op reis</h2>
+   <p><b>Voorspel eerst:</b> in welk orgaan blijft het hapje het langst?</p>
+   <div class="seg">${GUESS.map(([k,n])=>`<button class="opt" data-g="${k}">${n}</button>`).join('')}</div>
+   <button class="linkbtn" data-g="">Sla over en kijk meteen</button>`;
+  info.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{guess=b.dataset.g||null;startTrip();});
+  info.querySelector('[data-g]').focus();
+};
+function afterTrip(){
+  const n=ORG.dikke.n;
+  if(guess===null){info.insertAdjacentHTML('beforeend',`<p class="msg">Het hapje blijft het langst in de <b>dikke darm</b>: 12 tot 48 uur.</p>`);return;}
+  const ok=guess==='dikke';
+  info.insertAdjacentHTML('beforeend',ok?`<p class="msg good" role="status"><span aria-hidden="true">✓</span> <b>Goed voorspeld.</b> In de dikke darm blijft het hapje 12 tot 48 uur. Daar gaat langzaam het laatste water het bloed in.</p>`
+   :`<p class="msg bad" role="status"><span aria-hidden="true">✗</span> <b>Niet goed voorspeld.</b> Je koos de ${ORG[guess].n.toLowerCase()} (${ORG[guess].tijd}). Het langst blijft het hapje in de dikke darm: 12 tot 48 uur.</p>`);
+}
+function startTrip(){
+  if(current)unzoom(); stopTrip(); $('#travel').disabled=true; tripOn=true; tripDone=false; stageState();
+  info.innerHTML=`<h2>Een hapje boterham op reis</h2><ol class="trip">${TRIP.map(([k,,,,w])=>`<li><b>${ORG[k].n}</b> <span class="small">(${ORG[k].tijd})</span><br><span class="small">${tx(w)}</span></li>`).join('')}</ol><p class="small">De echte reis duurt één tot drie dagen. Hier gaat het sneller.</p>`;
+  const segs=TRIP.map(s=>{const p=$('#r-'+s[0]);return{s,p,L:p.getTotalLength()}});
+  const clk=makeClock();clk.on=true; const three=V3on(); if(!three)bolus.setAttribute('visibility','visible');
+  const drops=[];if(!three)['d-gal','d-panc'].forEach((id,j)=>{const p=$('#'+id),L=p.getTotalLength();for(let i=0;i<5;i++)drops.push({p,L,o:i/5,e:E('circle',{r:4,fill:j?'#e7a530':'var(--o-gall)',stroke:'#fff','stroke-width':1},flow)});});
+  const step=now=>{clk.on=!tripPaused;let t=clk.step(now)*(RM?100:1), acc=0, i=0;
+    while(i<segs.length&&t>acc+segs[i].s[1]){acc+=segs[i].s[1];i++;}
+    if(i>=segs.length){stopTrip();tripDone=true;stageState();info.querySelectorAll('.trip li').forEach(l=>l.className='done');afterTrip();return;}
+    const sg=segs[i], k=(t-acc)/sg.s[1];
+    info.querySelectorAll('.trip li').forEach((l,j)=>l.className=j<i?'done':j===i?'now':'');
+    if(V3on()){V3.trip(i,k);}
+    else{const pt=sg.p.getPointAtLength(k*sg.L);
+      bolus.setAttribute('cx',pt.x);bolus.setAttribute('cy',pt.y);bolus.setAttribute('fill',sg.s[2]);bolus.setAttribute('r',sg.s[3]*1.4);
+      $$('#body .organ').forEach(o=>o.classList.toggle('glow',o.dataset.organ===sg.s[0]||(sg.s[0]==='twaalf'&&['galblaas','alvleesklier'].includes(o.dataset.organ))));
+      drops.forEach(d=>{const on=sg.s[0]==='twaalf';d.e.style.display=on?'':'none';if(on){const q=d.p.getPointAtLength(((k*2+d.o)%1)*d.L);d.e.setAttribute('cx',q.x);d.e.setAttribute('cy',q.y);}});}
+    tripRaf=requestAnimationFrame(step);};
+  tripRaf=requestAnimationFrame(step);
+}
+
+/* ---------- 2D / 3D wisselen ---------- */
+function setDim(d){
+  $$('#dim button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+  stopTrip(); if(current){if(V3on())V3.unzoom();else unzoom2D();$('#back').hidden=true;stopDetail();current=null;}
+  if(window.V3)V3.paused=false;
+  store.set('dim',d);
+  if(d==='3'){
+    $('#wrap3d').hidden=false;
+    V3.start(()=>{$('#wrap2d').hidden=true;homeCard();stageState();});
+  } else {
+    if(window.V3)V3.stop(); $('#wrap3d').hidden=true; $('#wrap2d').hidden=false; homeCard(); stageState();
+  }
+}
+$$('#dim button').forEach(b=>b.onclick=()=>setDim(b.dataset.d));
+
+/* ---------- uitleg ---------- */
+const ENZROWS=[['amy','speekselklieren','mond','zetmeel','maltose (2 glucose aan elkaar)','≈ 7'],['pep','maagwand','maag','eiwit','kortere stukjes eiwit','≈ 2'],
+ ['amy2','alvleesklier','dunne darm','zetmeel','maltose','≈ 8'],['prot','alvleesklier','dunne darm','eiwit','aminozuren','≈ 8'],
+ ['lip','alvleesklier','dunne darm','vet','vetzuren en glycerol','≈ 8'],['malt','wand van de dunne darm','dunne darm','maltose, stukjes eiwit','glucose, aminozuren','≈ 8']];
+function lockFigure(){
+  /* klein, statisch slot-sleutelplaatje */
+  const kinds=[['zetmeel','#4f8fd0','{amy2}'],['eiwit','#8c5bc4','{prot}'],['vet','#d17a2c','{lip}']];
+  return `<svg viewBox="0 0 440 130" role="img" aria-label="Elk enzym past op één stof">${kinds.map(([k,c,n],i)=>{const x=20+i*140;
+    const notch={zetmeel:'L-14,10 L-3,0 L-14,-10',eiwit:'L-14,9 A9,9 0 0 0 -14,-9',vet:'L-14,8 L-3,8 L-3,-8 L-14,-8'}[k];
+    const key={zetmeel:'<polygon points="-7,0 -3.5,-6 3.5,-6 7,0 3.5,6 -3.5,6" fill="#e8cf6f" stroke="#5a372d"/>',eiwit:'<circle r="6" fill="#e48a8a" stroke="#5a372d"/>',vet:'<rect x="-6" y="-3" width="12" height="6" rx="2" fill="#f2d64b" stroke="#5a372d"/>'}[k];
+    return `<g transform="translate(${x+78},56) scale(1.6)"><path d="M-14,-24 C10,-36 34,-14 30,6 C28,26 6,34 -14,24 ${notch} Z" fill="${c}" stroke="#5a372d" stroke-width="1"/></g>
+    <g transform="translate(${x+34},56) scale(1.6)">${key}<g transform="translate(-12,0)">${key}</g></g>
+    <text x="${x+70}" y="118" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="13" font-weight="700" fill="var(--ink)">${tx(n)} + ${k}</text>`;}).join('')}</svg>`;
+}
+function renderUitleg(){
+  const P=$('#p-uitleg');
+  P.innerHTML=`<div class="card" id="svsCard"></div>
+  <div class="ulay mt">
+   <div class="stage" id="uFig"></div>
+   <div class="card"><h2>De weg van het voedsel</h2>
+    <p>Je eten legt in één tot drie dagen ongeveer 9 meter af. Onderweg wordt het <b>kleiner gemaakt</b>, <b>afgebroken</b> door enzymen en <b>opgenomen</b> in je bloed. Wat overblijft, gaat eruit.</p>
+    <ol class="route">${ORDER.map((k,i)=>`<li><span class="num">${i+1}</span><div><button data-go="${k}">${ORG[k].n}</button><p>${tx(ORG[k].kort)} <span class="small">(${ORG[k].tijd})</span></p></div></li>`).join('')}</ol>
+    <p class="small">Klik op een orgaan om het in <b>Vrij proberen</b> van dichtbij te bekijken.</p>
+   </div></div>
+  <div class="grid2 mt">
+   <div class="card"><h2>Vier soorten processen</h2><div class="proc">
+    <div><span class="chip c-mech" style="justify-self:start">mechanisch</span><p>Voedsel kleiner maken: kauwen in de mond, kneden in de maag. De stof verandert niet.</p></div>
+    <div><span class="chip c-chem" style="justify-self:start">chemisch</span><p>Grote moleculen afbreken tot kleine. Dat doen <b>enzymen</b>.</p></div>
+    <div><span class="chip c-opn" style="justify-self:start">opname</span><p>Kleine voedingsstoffen gaan door de darmwand het bloed in, vooral in de dunne darm.</p></div>
+    <div><span class="chip c-tr" style="justify-self:start">transport</span><p>Spieren in de wand duwen het voedsel verder: peristaltiek.</p></div></div></div>
+   <div class="card"><h2>Hulporganen</h2><p>Door deze organen gaat geen voedsel. Ze maken of bewaren sappen voor de vertering.</p>
+    <ul class="steps"><li><b>Lever</b> maakt gal.</li><li><b>Galblaas</b> bewaart gal en spuit die in de twaalfvingerige darm.</li><li><b>Alvleesklier</b> maakt alvleessap met ${tx('{amy2}, {prot} en {lip}')}.</li></ul>
+    <p class="small">Gal is geen enzym. Gal maakt grote vetdruppels klein (emulgeren), zodat ${tx('{lip}')} meer vet tegelijk kan afbreken.</p></div>
+  </div>
+  <div class="card mt"><h2>Enzymen</h2>
+   <div class="grid2">
+    <div style="display:grid;gap:10px;align-content:start">
+     <p>Een enzym is een eiwit dat een stof in stukken knipt. Het heeft een uitsparing met een vaste vorm: het <b>actieve centrum</b>. Alleen de stof met precies de goede vorm past erin, zoals een sleutel in een slot. Daarom breekt ${tx('{amy2}')} wel zetmeel af, maar geen eiwit.</p>
+     <p>Na het knippen laat het enzym de stukjes los en pakt het het volgende molecuul. Het enzym zelf blijft heel en kan steeds opnieuw werken.</p>
+     ${LEVEL==='onder'?'<p class="small">In de onderbouw noemen we de enzymen enzym 1 (zetmeel), enzym 2 (eiwit) en enzym 3 (vet). Zet de knop bovenaan op Bovenbouw voor de echte namen.</p>':''}
+    </div>
+    <div class="detail">${lockFigure()}</div>
+   </div>
+   <div class="proc">
+    <div><b>Temperatuur</b><p>Enzymen in je lichaam werken het snelst bij ongeveer 37 °C. Bij kou bewegen de deeltjes langzaam: het enzym werkt traag maar is niet kapot. Boven ongeveer 55 °C verandert het enzym blijvend van vorm. Het werkt dan nooit meer.</p></div>
+    <div><b>Zuurgraad (pH)</b><p>Elk enzym heeft een eigen beste pH. ${tx('{Pep}')} werkt in de zure maag (pH 2). De enzymen in de dunne darm werken het best bij pH 8.</p></div>
+    <div><b>Eindproducten</b><p>Zetmeel → glucose. Eiwit → aminozuren. Vet → vetzuren en glycerol. Deze kleine deeltjes kunnen door de darmwand het bloed in.</p></div>
+   </div>
+   <div class="tablewrap"><table><thead><tr><th>Enzym</th><th>Gemaakt in</th><th>Werkt in</th><th>Breekt af</th><th>Tot</th><th>Beste pH</th></tr></thead>
+    <tbody>${ENZROWS.map(r=>`<tr><td><b>${en(r[0][0].toUpperCase()+r[0].slice(1))}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>
+   <p class="small">Probeer het zelf in <b>Vrij proberen → Enzymlab</b>.</p>
+  </div>`;
+  const fig=body.cloneNode(true); fig.removeAttribute('id'); fig.setAttribute('viewBox',BASE.join(' '));
+  fig.classList.remove('dim','hidelab'); ['#routes','#flow','#bolus'].forEach(s=>{const x=fig.querySelector(s);if(x)x.remove();});
+  fig.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  ['#routes','#flow','#bolus','#dimmer','#focus','defs'].forEach(s=>{const x=fig.querySelector(s);if(x)x.remove();});
+  fig.querySelectorAll('.lab g').forEach(l=>l.style.display='');
+  fig.querySelectorAll('.organ').forEach(o=>{o.classList.remove('sel','glow');o.style.opacity='';o.onclick=()=>goOrgan(o.dataset.organ);});
+  $('#uFig').appendChild(fig);
+  P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goOrgan(b.dataset.go));
+  if(window.SVS)SVS.mount();
+}
+function goOrgan(k){openTab('vrij');openSub('lichaam');zoomTo(k);$('#p-vrij').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});}
+onLevel.push(renderUitleg);
+homeCard();stageState();
+</script>
+<script>
+/* ---------- Uitleg: stap voor stap, geanimeerd ---------- */
+window.SVS=(function(){
+const STEPS=[
+ {k:'mond',r:'r-mond',t:'De mond',chips:['mech','chem'],dur:4,tekst:['Je tanden snijden en malen het eten klein. Dat heet mechanische vertering.','Je tong mengt het eten met speeksel. In speeksel zit een enzym: {amy}. Dat begint met het afbreken van zetmeel. Dat heet chemische vertering.','Bij het slikken sluit het strotklepje je luchtpijp af.']},
+ {k:'slokdarm',r:'r-slokdarm',t:'De slokdarm',chips:['tr'],dur:4,tekst:['De slokdarm is een gespierde buis van je keel naar je maag.','Kringspieren knijpen achter de hap samen. Zo duwen ze de hap omlaag. Dat heet peristaltiek.','In de slokdarm wordt niets verteerd.']},
+ {k:'maag',r:'r-maag',t:'De maag',chips:['mech','chem'],dur:5,tekst:['De maagwand kneedt het eten tot een dikke brij.','Maagsap bevat zoutzuur. Dat doodt bacteriën.','{Pep} begint met het afbreken van eiwit.','De maagportier laat de brij beetje bij beetje door naar de darm.']},
+ {k:'twaalf',r:'r-twaalf',t:'De twaalfvingerige darm',chips:['chem','help'],dur:5,juice:true,extra:['galblaas','alvleesklier','lever'],tekst:['Hier komen twee sappen bij het eten.','Gal komt uit de lever en de galblaas. Gal maakt vet in kleine druppeltjes. Gal is geen enzym.','Alvleessap komt uit de alvleesklier. Daarin zitten {amy2}, {prot} en {lip}.']},
+ {k:'dunne',r:'r-dunne',t:'De dunne darm',chips:['chem','opn'],dur:6,tekst:['Enzymen maken de vertering af. Zetmeel wordt glucose. Eiwit wordt aminozuren. Vet wordt vetzuren en glycerol.','De wand zit vol darmvlokken. Daardoor is het oppervlak heel groot.','De kleine deeltjes gaan door de wand het bloed in. Dat heet opname.']},
+ {k:'dikke',r:'r-dikke',t:'De dikke darm',chips:['opn'],dur:5,tekst:['Hier gaat het laatste water terug het bloed in.','De resten worden steeds dikker.','Darmbacteriën breken een deel van de vezels af.']},
+ {k:'endel',r:'r-endel',t:'De endeldarm en de anus',chips:['uit'],dur:3,tekst:['De endeldarm bewaart de ontlasting.','Is hij vol, dan voel je aandrang.','Je ontspant de kringspier van de anus. Dan gaat de ontlasting naar buiten.']},
+ {k:null,r:null,t:'Samengevat',chips:['mech','chem','opn'],dur:4,tekst:['Je eten wordt kleiner gemaakt: mechanische vertering.','Enzymen breken het af tot kleine deeltjes: chemische vertering.','Die kleine deeltjes gaan in de dunne darm het bloed in. Wat overblijft, gaat via de anus naar buiten.']}];
+const ROUTES=['r-mond','r-slokdarm','r-maag','r-twaalf','r-dunne','r-dikke','r-endel'];
+let cur=0,seen=new Set([0]),all=false,figClk=null,figPP=null,miniClk=null,miniPP=null,miniTick=null,raf=0,phase='playing',doneAt=0,vb=null,vbFrom=null,vbTo=null,vbT=1;
+let S={};
+function mount(){
+  const host=$('#svsCard');if(!host)return;
+  host.innerHTML=`<h2>Stap voor stap: de reis van je eten</h2>
+  <div class="svs">
+   <div class="svs-text">
+    <p class="small" id="svsCount"></p>
+    <h3 id="svsTitle"></h3>
+    <div class="chips" id="svsChips"></div>
+    <div id="svsBody" style="display:grid;gap:8px"></div>
+    <div class="detail" id="svsMini" hidden><svg id="svsMiniSvg" viewBox="0 0 360 230" role="img" aria-label="Animatie bij deze stap"></svg></div>
+    <div class="svs-nav"><button class="btn ghost" id="svsPrev">← Vorige</button><button class="btn" id="svsNext">Volgende →</button><button class="btn ghost" id="svsAll">▶ Speel alles af</button></div>
+    <div class="svs-dots" role="group" aria-label="Kies een stap">${STEPS.map((s,i)=>`<button data-i="${i}" aria-label="Stap ${i+1}: ${s.t}">${i+1}</button>`).join('')}</div>
+   </div>
+   <div class="stage svs-fig" id="svsFig"></div>
+  </div>`;
+  buildFig();
+  $('#svsPrev').onclick=()=>{all=false;go(cur-1);};
+  $('#svsNext').onclick=()=>{all=false;go(cur+1);};
+  $('#svsAll').onclick=()=>{all=true;go(0);};
+  host.querySelectorAll('.svs-dots button').forEach(b=>b.onclick=()=>{all=false;go(+b.dataset.i);});
+  figPP=makePP($('#svsFig'),st=>{
+    if(st==='done'){if(all&&cur===STEPS.length-1){go(0);}else play();}
+    else{figClk.on=!figClk.on;figPP.set(figClk.on?'playing':'paused');if(all&&!figClk.on)all=false;}
+  });
+  miniPP=makePP($('#svsMini'),()=>{miniClk.on=!miniClk.on;miniPP.set(miniClk.on?'playing':'paused');});
+  go(cur,true);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function buildFig(){
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','plaatsvg');svg.setAttribute('viewBox',BASE.join(' '));svg.setAttribute('role','img');svg.setAttribute('aria-label','De plaat zoomt in op het orgaan van deze stap');
+  $('#svsFig').appendChild(svg);
+  E('rect',{x:BASE[0],y:BASE[1],width:BASE[2],height:BASE[3],fill:'#fff'},svg);
+  const defs=E('defs',{},svg),cp=E('clipPath',{id:'svsclip'},defs);S.fp=E('path',{d:''},cp);
+  const href=$('#body .plaat').getAttribute('href');
+  E('image',{href,x:0,y:0,width:705,height:1000},svg);
+  S.dim=E('rect',{x:-20,y:0,width:745,height:1000,fill:'#fff',opacity:0},svg);
+  const fg=E('g',{'clip-path':'url(#svsclip)'},svg);E('image',{href,x:0,y:0,width:705,height:1000},fg);
+  S.hot={};$$('#body .organ').forEach(o=>{const g=E('g',{},svg);o.querySelectorAll('.hot').forEach(p=>E('path',{d:p.getAttribute('d'),fill:'none',stroke:'none'},g));S.hot[o.dataset.organ]=g;});
+  S.outline=E('g',{fill:'none',stroke:'#e0a91a','stroke-width':4,'stroke-linejoin':'round'},svg);
+  S.routes={};ROUTES.concat(['d-gal','d-panc']).forEach(id=>{S.routes[id]=E('path',{d:$('#'+id).getAttribute('d'),fill:'none',stroke:'none'},svg);});
+  S.trail=E('path',{fill:'none',stroke:'#2c7a67','stroke-width':6,'stroke-linecap':'round',opacity:.75},svg);
+  S.drops=[];['d-gal','d-panc'].forEach((id,j)=>{for(let i=0;i<6;i++)S.drops.push({p:S.routes[id],o:i/6,e:E('circle',{r:5,fill:j?'#e7a530':'#2f6b4f',stroke:'#fff','stroke-width':1.2},svg)});});
+  S.bolus=E('circle',{r:11,fill:'#c9a24a',stroke:'#5a372d','stroke-width':2},svg);
+  S.lab=E('g',{},svg);S.labBg=E('rect',{rx:8,fill:'#fff',stroke:'#16233b','stroke-width':2},S.lab);S.labT=E('text',{'font-size':24,'font-weight':700,fill:'#16233b','font-family':'Atkinson Hyperlegible,system-ui,sans-serif'},S.lab);
+  S.svg=svg;vb=BASE.slice();
+}
+function bbox(keys){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const g=S.hot[k];if(!g)return;const b=g.getBBox();if(!b.width)return;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height);});
+  return x0<1e9?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null;}
+function go(i,first){
+  i=Math.max(0,Math.min(STEPS.length-1,i));cur=i;seen.add(i);const st=STEPS[i];
+  $('#svsCount').textContent=`Stap ${i+1} van ${STEPS.length}`;$('#svsTitle').textContent=st.t;
+  $('#svsChips').innerHTML=st.chips.map(c=>`<span class="chip ${CH[c][0]}">${CH[c][1]}</span>`).join('');
+  $('#svsBody').innerHTML=st.tekst.map(p=>`<p>${tx(p)}</p>`).join('');
+  $('#svsPrev').disabled=i===0;$('#svsNext').disabled=i===STEPS.length-1;
+  $$('.svs-dots button').forEach((b,j)=>{b.toggleAttribute('aria-current',false);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('seen',seen.has(j));});
+  /* kleine animatie van het orgaan */
+  const mini=$('#svsMini');mini.hidden=!st.k;
+  if(st.k){const sv=$('#svsMiniSvg');sv.innerHTML='';miniTick=DET[st.k](sv);miniClk=makeClock();if(RM)miniClk.t=2.5;miniPP.set(miniClk.on?'playing':'paused');}else miniTick=null;
+  /* plaat: inzoomen, omtrek, route */
+  S.outline.innerHTML='';
+  const keys=st.k?[st.k].concat(st.extra||[]):Object.keys(S.hot);
+  keys.forEach(k=>{if(S.hot[k])S.hot[k].querySelectorAll('path').forEach(p=>E('path',{d:p.getAttribute('d')},S.outline));});
+  S.fp.setAttribute('d',st.k?[...S.outline.querySelectorAll('path')].map(p=>p.getAttribute('d')).join(' '):'');
+  S.dim.setAttribute('opacity',st.k?.6:0);
+  let to=BASE.slice();const b=st.k?bbox(keys):null;
+  if(b){const AR=BASE[2]/BASE[3];let w=Math.max(b.w,b.h*AR)*1.5+160,h=w/AR;if(h>BASE[3]){h=BASE[3];w=h*AR;}to=[b.x+b.w/2-w/2,b.y+b.h/2-h/2,w,h];}
+  vbFrom=vb.slice();vbTo=to;vbT=first||RM?1:0;
+  S.lab.style.display=st.k?'':'none';
+  if(st.k){const L=LAB.find(l=>l[0]===st.k);S.labT.textContent=st.t.replace(/^De /,'');const bx=b||{x:300,y:300,w:0,h:0};
+    S.labT.setAttribute('x',bx.x+bx.w/2);S.labT.setAttribute('y',Math.max(28,bx.y-16));S.labT.setAttribute('text-anchor','middle');}
+  play();
+}
+function play(){figClk=makeClock();figClk.on=true;phase='playing';figPP.set('playing');doneAt=0;}
+function routeD(i){const st=STEPS[i];if(st.r)return S.routes[st.r];return null;}
+function loop(now){
+  raf=requestAnimationFrame(loop);
+  if(!$('#p-uitleg').classList.contains('on')||!S.svg)return;
+  if(miniTick)miniTick(miniClk.step(now));
+  if(vbT<1){vbT=Math.min(1,vbT+.035);const k=vbT<.5?2*vbT*vbT:1-Math.pow(-2*vbT+2,2)/2;vb=vbFrom.map((f,j)=>f+(vbTo[j]-f)*k);S.svg.setAttribute('viewBox',vb.map(n=>n.toFixed(1)).join(' '));}
+  const st=STEPS[cur],t=figClk.step(now),dur=st.dur,k=Math.min(1,t/dur);
+  /* labelkader */
+  if(st.k){const bb=S.labT.getBBox();S.labBg.setAttribute('x',bb.x-8);S.labBg.setAttribute('y',bb.y-4);S.labBg.setAttribute('width',bb.width+16);S.labBg.setAttribute('height',bb.height+8);}
+  if(st.r){const p=routeD(cur),L=p.getTotalLength(),q=p.getPointAtLength(L*k);
+    S.bolus.style.display='';S.bolus.setAttribute('cx',q.x);S.bolus.setAttribute('cy',q.y);
+    if(S.trail.getAttribute('d')!==p.getAttribute('d')){S.trail.setAttribute('d',p.getAttribute('d'));S.trail.setAttribute('pathLength',100);}
+    S.trail.style.display='';S.trail.setAttribute('stroke-dasharray',`${(k*100).toFixed(2)} 1000`);
+  } else {S.bolus.style.display='none';S.trail.style.display='none';}
+  S.drops.forEach(d=>{const on=!!st.juice;d.e.style.display=on?'':'none';if(on){const L=d.p.getTotalLength(),q=d.p.getPointAtLength(((t*.45+d.o)%1)*L);d.e.setAttribute('cx',q.x);d.e.setAttribute('cy',q.y);}});
+  if(k>=1&&phase==='playing'){
+    if(all&&cur<STEPS.length-1){if(!doneAt)doneAt=now;if(now-doneAt>1400)go(cur+1);}
+    else{phase='done';figPP.set('done');if(all&&cur===STEPS.length-1)all=false;}
+  }
+}
+onTab.push(n=>{if(n==='uitleg'&&$('#svsBody'))go(cur,true);});
+return {mount};
+})();
+</script>
+<script>
+/* ---------- enzymlab: slot en sleutel ---------- */
+const EK={zetmeel:'Amy2',eiwit:'Prot',vet:'Lip'}, SUB={zetmeel:'Zetmeel',eiwit:'Eiwit',vet:'Vet'};
+const PROD={zetmeel:'maltose en daarna glucose',eiwit:'aminozuren',vet:'vetzuren en glycerol'};
+let kE='zetmeel',kS='zetmeel',made=0;
+function seg(el,obj,get,set){el.innerHTML='';Object.keys(obj).forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=typeof obj[k]==='function'?obj[k]():obj[k];b.setAttribute('aria-pressed',get()===k);b.onclick=()=>{set(k);el.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));};el.appendChild(b);});}
+const ls=$('#lockSvg'); let lock={};
+function buildLock(){
+  ls.innerHTML=''; made=0; const S=2.2;
+  lock.enz=E('g',{transform:`translate(270,110) scale(${S})`},ls); enzymeShape(lock.enz,kE);
+  T(ls,270,190,en(EK[kE]),{'text-anchor':'middle','font-weight':700});
+  T(ls,226,80,'actief centrum',{'text-anchor':'end','font-size':11,fill:'var(--soft)'});
+  lock.sub=E('g',{},ls); const inner=E('g',{transform:`scale(${S})`},lock.sub);
+  const col={zetmeel:'#e8cf6f',eiwit:'#e48a8a',vet:'#f2d64b'}[kS];
+  lock.A=E('g',{transform:'translate(-40,0)'},inner);UNIT[kS](lock.A);
+  lock.B=E('g',{transform:'translate(-22,0)'},inner);UNIT[kS](lock.B,kS==='eiwit'?'#8ec98e':null);
+  const kp={zetmeel:'M-14,10 L-3,0 L-14,-10 Z',eiwit:'M-14,9 A9,9 0 0 0 -14,-9 Z',vet:'M-14,8 L-3,8 L-3,-8 L-14,-8 Z'}[kS];
+  lock.key=E('path',{d:kp,fill:col,stroke:'var(--o-line)','stroke-width':.8},inner);
+  lock.bond=E('line',{x1:-34,x2:-28,y1:0,y2:0,stroke:'var(--o-line)','stroke-width':1.5},inner);
+  lock.cnt=T(ls,12,24,'',{'font-weight':700});
+  const fit=kE===kS, m=$('#lockMsg'), N=en(EK[kE]), Nl=N, M2=en(EK[kS]);
+  m.className='msg'+(fit?' good':' bad');
+  m.innerHTML=fit?`<span aria-hidden="true">✓</span> <b>Past.</b> ${SUB[kS]} past precies in het actieve centrum van ${Nl}. Het enzym knipt de binding door, laat de stukjes los en pakt meteen het volgende molecuul. Het enzym zelf verandert niet. Eindproduct: ${PROD[kS]}.`
+    :`<span aria-hidden="true">✗</span> <b>Past niet.</b> ${SUB[kS]} heeft een andere vorm dan het actieve centrum van ${Nl}. Er gebeurt niets. ${N} breekt alleen ${SUB[kE].toLowerCase()} af. Voor ${SUB[kS].toLowerCase()} heb je ${M2} nodig.`;
+  lock.t0=performance.now(); lock.last=-1;
+}
+function tickLock(now){
+  if(!lock.sub)return; const fit=kE===kS, t=(now-lock.t0)/1000, n=Math.floor(t/4), c=(t%4)/4;
+  let x, sp=0;
+  if(fit){x=c<.35?270-170*(1-c/.35):270; sp=c>.6?(c-.6)/.4:0;
+    if(n!==lock.last&&c>.6){lock.last=n;made++;}
+    lock.enz.children[0].setAttribute('stroke-width',c>.35&&c<.6?3:1.5);
+  } else {x=c<.35?270-170*(1-c/.35)-26*(c/.35):c<.6?244-Math.sin((c-.35)/.25*Math.PI)*6:244-200*((c-.6)/.4);}
+  lock.sub.setAttribute('transform',`translate(${x},110)`);
+  lock.A.setAttribute('transform',`translate(${-40-sp*40},${-sp*30})`);
+  lock.B.setAttribute('transform',`translate(${-22-sp*20},${sp*34})`);
+  lock.key.style.opacity=1-sp; lock.bond.style.opacity=sp>0?0:1; lock.sub.style.opacity=fit&&sp>.85?1-(sp-.85)/.15:1;
+  lock.cnt.textContent=fit?`Afgebroken moleculen: ${made} · enzym nog heel: 1`:'Afgebroken moleculen: 0';
+}
+function lockSegs(){
+  seg($('#kEnz'),{zetmeel:()=>en(EK.zetmeel),eiwit:()=>en(EK.eiwit),vet:()=>en(EK.vet)},()=>kE,k=>{kE=k;buildLock();});
+  seg($('#kSub'),SUB,()=>kS,k=>{kS=k;buildLock();});
+}
+lockSegs(); buildLock();
+
+/* ---------- enzymlab: temperatuur en pH ---------- */
+const TE={amy:{k:'zetmeel',p:7,w:'in de mond'},pep:{k:'eiwit',p:2,w:'in de maag'},lip:{k:'vet',p:8,w:'in de dunne darm'}};
+let tE='amy', broken=false, tt=0, lastNow=0;
+const rs=$('#rateSvg');
+function fT(T){return T<=37?Math.pow(2,(T-37)/10):Math.max(0,1-Math.pow((T-37)/18,2));}
+function fP(P,o){return Math.exp(-((P-o)**2)/(2*1.3*1.3));}
+let R={};
+function buildRate(){
+  rs.innerHTML='';const e=TE[tE];
+  const chart=(x0,lab,xmin,xmax,fn,ticks,unit)=>{
+    const g=E('g',{},rs),W=170,H=95,y0=112;
+    E('line',{x1:x0,y1:y0,x2:x0+W,y2:y0,stroke:'var(--soft)'},g);E('line',{x1:x0,y1:y0,x2:x0,y2:y0-H,stroke:'var(--soft)'},g);
+    let d='';for(let i=0;i<=60;i++){const v=xmin+(xmax-xmin)*i/60;d+=(i?'L':'M')+(x0+W*i/60).toFixed(1)+' '+(y0-H*fn(v)).toFixed(1);}
+    E('path',{d,fill:'none',stroke:'var(--accent)','stroke-width':2.5},g);
+    ticks.forEach(v=>{const x=x0+W*(v-xmin)/(xmax-xmin);E('line',{x1:x,x2:x,y1:y0,y2:y0+4,stroke:'var(--soft)'},g);T(g,x,y0+16,String(v),{'text-anchor':'middle','font-size':10,fill:'var(--soft)'});});
+    T(g,x0,12,lab,{'font-size':11,'font-weight':700});T(g,x0+W,y0+30,unit,{'text-anchor':'end','font-size':10,fill:'var(--soft)'});
+    const m=E('circle',{r:5,fill:'var(--warn)',stroke:'var(--paper)','stroke-width':1.5},g);
+    return v=>{m.setAttribute('cx',x0+W*(v-xmin)/(xmax-xmin));m.setAttribute('cy',y0-H*(broken?0:fn(v)));};
+  };
+  R.mT=chart(20,'Snelheid bij pH '+e.p,0,80,fT,[0,20,37,60,80],'temperatuur (°C)');
+  R.mP=chart(215,'Snelheid bij 37 °C',1,12,v=>fP(v,e.p),[2,4,7,10,12],'pH');
+  E('rect',{x:10,y:150,width:380,height:140,rx:10,fill:'var(--card)',stroke:'var(--line)'},rs);
+  R.mol=[];for(let i=0;i<14;i++)R.mol.push({e:E('circle',{r:3,fill:'var(--soft)',opacity:.5},rs),x:rnd(30,370),y:rnd(165,280),o:rnd(0,6)});
+  R.ch=chain(rs,70,230,14,e.k,1,null,en(tE));
+  R.bro=E('g',{},rs);enzymeShape(R.bro,e.k,null,true);R.bro.style.display='none';
+  R.cnt=T(rs,22,172,'',{'font-size':12,'font-weight':700});
+  updRate();
+}
+function act(){const T=+$('#tT').value,P=+$('#tP').value;return broken?0:fT(T)*fP(P,TE[tE].p);}
+function updRate(){
+  const T=+$('#tT').value,P=+$('#tP').value,e=TE[tE],N=en(tE),Nc=en(tE[0].toUpperCase()+tE.slice(1));
+  if(T>=55)broken=true;
+  $('#oT').textContent=T+' °C';$('#oP').textContent=String(P).replace('.',',');
+  R.mT(T);R.mP(P);const a=act();
+  const m=$('#rateMsg');m.className='msg'+(a<.3?' bad':'');
+  m.innerHTML=broken?`<span aria-hidden="true">✗</span> <b>Kapot.</b> Boven ongeveer 55 °C verandert het enzym blijvend van vorm. Het actieve centrum past niet meer op ${e.k}. Afkoelen helpt niet.`
+   :T<15?`<span aria-hidden="true">!</span> <b>Langzaam.</b> Bij ${T} °C bewegen de deeltjes langzaam. Ze botsen minder vaak op het enzym. Het enzym is niet kapot: maak het warmer en het werkt weer sneller.`
+   :fP(P,e.p)<.3?`<span aria-hidden="true">✗</span> <b>Verkeerde pH.</b> Bij pH ${String(P).replace('.',',')} verandert de vorm van het actieve centrum. ${Nc} werkt het best bij pH ${e.p} (${e.w}).`
+   :a>.85?`<span aria-hidden="true">✓</span> <b>Bijna optimaal.</b> ${Nc} werkt het snelst bij 37 °C en pH ${e.p}, precies zoals ${e.w}.`
+   :`Het enzym werkt, maar niet op volle snelheid: ${Math.round(a*100)}% van het maximum.`;
+}
+$('#tT').oninput=updRate;$('#tP').oninput=updRate;
+$('#fresh').onclick=()=>{broken=false;$('#tT').value=37;$('#tP').value=TE[tE].p;tt=0;buildRate();};
+function rateSegs(){seg($('#tEnz'),{amy:()=>en('Amy'),pep:()=>en('Pep'),lip:()=>en('Lip')},()=>tE,k=>{tE=k;broken=false;$('#tT').value=37;$('#tP').value=TE[k].p;tt=0;buildRate();});}
+rateSegs(); $('#tP').value=7; buildRate();
+function tickRate(now){
+  const dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;const a=act(),T=+$('#tT').value;
+  tt+=dt*a; R.ch(tt); R.ch.enz.style.display=broken?'none':''; R.bro.style.display=broken?'':'none';
+  if(broken)R.bro.setAttribute('transform','translate(330,230)');
+  const amp=.5+T/12;R.mol.forEach(m=>{m.e.setAttribute('cx',m.x+Math.sin(now/1000*(1+T/10)+m.o)*amp);m.e.setAttribute('cy',m.y+Math.cos(now/1000*(1.3+T/10)+m.o)*amp);});
+  R.cnt.textContent=`Snelheid: ${Math.round(a*100)}%`+(T<15&&!broken?' · deeltjes traag':'');
+}
+let lockOn=!RM,rateOn=!RM,prevNow=0;
+const lockPP=makePP($('.anim[data-anim="lock"]'),()=>{lockOn=!lockOn;lockPP.set(lockOn?'playing':'paused');});
+const ratePP=makePP($('.anim[data-anim="rate"]'),()=>{rateOn=!rateOn;ratePP.set(rateOn?'playing':'paused');});
+(function loop(now){const dt=now-(prevNow||now);prevNow=now;
+  if($('#p-vrij').classList.contains('on')&&!$('#sub-enzym').hidden){
+    if(lockOn)tickLock(now);else if(lock.t0)lock.t0+=dt;
+    if(rateOn)tickRate(now);else lastNow=now;
+  }else lastNow=now;requestAnimationFrame(loop);})(0);
+onLevel.push(()=>{lockSegs();buildLock();rateSegs();buildRate();});
+
+/* ---------- oefenen ---------- */
+const KLIK=[['Klik op de lever.','lever'],['Klik op de maag.','maag'],['Klik op de alvleesklier.','alvleesklier'],['Klik op de galblaas.','galblaas'],
+ ['Klik op de slokdarm.','slokdarm'],['Klik op de twaalfvingerige darm.','twaalf'],['Klik op de dikke darm.','dikke'],['Klik op de dunne darm.','dunne'],
+ ['Klik op het orgaan dat gal maakt.','lever'],['Klik op het orgaan dat gal bewaart.','galblaas'],['Klik op het orgaan waar de vertering van eiwit begint.','maag'],
+ ['Klik op het orgaan waar de vertering van zetmeel begint.','mond'],['Klik op het orgaan waar het laatste water wordt opgenomen.','dikke'],
+ ['Klik op het orgaan waar de meeste voedingsstoffen het bloed in gaan.','dunne'],['Klik op het orgaan dat alvleessap maakt.','alvleesklier'],
+ ['Klik op de plek waar gal en alvleessap bij het voedsel komen.','twaalf'],['Klik op het orgaan dat de ontlasting opslaat.','endel']];
+const MC=[
+ ['Wat is chemische vertering?','Grote moleculen afbreken tot kleine, met enzymen','Voedsel kleiner kauwen','Voedsel verplaatsen door de darm','Water opnemen in het bloed','Bij chemische vertering verandert de stof: enzymen knippen grote moleculen in kleine.'],
+ ['Wat is mechanische vertering?','Voedsel kleiner maken zonder dat de stof verandert','Zetmeel afbreken tot glucose','Voedingsstoffen opnemen in het bloed','Vet afbreken met {lip}','Kauwen en kneden maken stukjes kleiner. De stof blijft dezelfde.'],
+ ['Gal is ...','geen enzym: het maakt vet in kleine druppeltjes','een enzym dat vet afbreekt','een enzym dat eiwit afbreekt','het zuur uit de maag','Gal emulgeert vet. Daardoor kan {lip} meer vet tegelijk afbreken.'],
+ ['Welk enzym begint in de maag met de vertering van eiwit?','{Pep}','{Amy}','{Lip}','Gal','{Pep} werkt het best in het zure maagsap (pH ongeveer 2).'],
+ ['Welk enzym in speeksel breekt zetmeel af?','{Amy}','{Pep}','{Lip}','Zoutzuur','Daarom wordt brood zoet als je er lang op kauwt: er ontstaat maltose.'],
+ ['Welk enzym breekt vet af?','{Lip}','{Amy2}','{Prot}','Gal','Vet wordt afgebroken tot vetzuren en glycerol.'],
+ ['Wat gebeurt er met een enzym na de reactie?','Het blijft heel en kan opnieuw gebruikt worden','Het wordt ook afgebroken','Het wordt opgenomen in het bloed','Het verandert in glucose','Een enzym helpt alleen. Het wordt zelf niet verbruikt.'],
+ ['Waarom breekt {amy2} geen eiwit af?','Het actieve centrum past alleen op zetmeel','Eiwit is te klein','Het werkt alleen in de maag','Eiwit lost niet op','Slot-sleutelmodel: elk enzym past op één soort stof.'],
+ ['Wat gebeurt er met een enzym bij 70 °C?','Het verandert van vorm en werkt niet meer, ook niet na afkoelen','Het werkt extra snel','Het werkt weer zodra het 37 °C is','Er gebeurt niets','Hoge temperatuur verandert de vorm van het enzym blijvend.'],
+ ['Waarom werkt een enzym langzaam bij 5 °C?','De deeltjes bewegen langzaam en botsen minder vaak','Het enzym is kapot','Het enzym is opgelost','Er is te weinig zuur','Bij kou is het enzym niet kapot. Opwarmen maakt het weer sneller.'],
+ ['Bij welke pH werkt {pep} het best?','Ongeveer 2','Ongeveer 7','Ongeveer 8','Ongeveer 12','De maag is erg zuur door zoutzuur.'],
+ ['Zetmeel wordt uiteindelijk afgebroken tot ...','glucose','aminozuren','vetzuren','glycerol','Zetmeel is een lange keten van glucose.'],
+ ['Eiwitten worden afgebroken tot ...','aminozuren','glucose','vetzuren en glycerol','maltose','Een eiwit is een keten van aminozuren.'],
+ ['Vetten worden afgebroken tot ...','vetzuren en glycerol','aminozuren','glucose','maltose','{Lip} knipt de vetzuren los van het glycerol.'],
+ ['Door welk orgaan gaat geen voedsel?','Lever','Maag','Slokdarm','Dunne darm','De lever is een hulporgaan: hij maakt gal.'],
+ ['Waar worden de meeste voedingsstoffen opgenomen?','Dunne darm','Maag','Dikke darm','Slokdarm','De dunne darm is lang en heeft darmvlokken: een enorm groot oppervlak.'],
+ ['Wat zijn darmvlokken?','Uitstulpingen die het oppervlak van de darm groot maken','Bacteriën in de dikke darm','Stukjes onverteerd voedsel','Klieren die gal maken','Hoe groter het oppervlak, hoe sneller de opname in het bloed.'],
+ ['Wat is peristaltiek?','Knijpbewegingen van de darmwand die voedsel verder duwen','Het afbreken van eiwit','Het opnemen van water','Het maken van speeksel','Kringspieren knijpen achter het voedsel samen.'],
+ ['Wat doet het zoutzuur in de maag?','Het doodt bacteriën en laat {pep} werken','Het breekt vet af','Het neemt water op','Het maakt het voedsel minder zuur','Zoutzuur maakt de maag zuur (pH ongeveer 2).'],
+ ['Wat doet alvleessap behalve enzymen leveren?','Het maakt de zure maagbrij minder zuur','Het maakt vet in druppeltjes','Het neemt water op','Het doodt bacteriën','De enzymen in de dunne darm werken het best bij pH ongeveer 8.'],
+ ['Waarvoor dient het strotklepje?','Het sluit de luchtpijp af bij het slikken','Het houdt de maag dicht','Het maakt speeksel','Het knijpt de slokdarm samen','Zo komt eten niet in je longen.'],
+ ['Welke stof hoeft niet verteerd te worden?','Water','Zetmeel','Eiwit','Vet','Water is al een klein molecuul en wordt direct opgenomen.'],
+ ['Hoe lang blijft voedsel ongeveer in de maag?','2 tot 4 uur','10 seconden','2 tot 3 dagen','10 minuten','Daarna laat de maagportier de maagbrij beetje bij beetje door.'],
+ ['Waar ligt de lever?','Rechts in de buik, direct onder het middenrif','Links onder de maag','Midden in de buik, onder de navel','Achter het hart','Een groot deel van de lever zit achter de onderste ribben.'],
+ ['Waar komen gal en alvleessap bij het voedsel?','In de twaalfvingerige darm','In de maag','In de dikke darm','In de slokdarm','Ze komen samen binnen via een kleine opening in de darmwand.'],
+ ['Waaruit bestaat ontlasting vooral?','Onverteerbare resten, bacteriën en water','Alleen water','Glucose en aminozuren','Gal en speeksel','Vezels kunnen we niet verteren. Ze houden de darm wel in beweging.']];
+const Q={started:false};
+const qc=$('#qCard'), qs=$('#qStage');
+let qsvg=null;
+function makeQuizSvg(){
+  qsvg=body.cloneNode(true); qsvg.removeAttribute('id'); qsvg.setAttribute('viewBox',BASE.join(' '));
+  qsvg.classList.remove('dim','hidelab'); ['#labels','#routes','#flow','#bolus'].forEach(s=>{const x=qsvg.querySelector(s);if(x)x.remove();});
+  qsvg.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  ['#routes','#flow','#bolus','#dimmer','#focus','defs'].forEach(s=>{const x=qsvg.querySelector(s);if(x)x.remove();});
+  qsvg.querySelectorAll('.organ').forEach(o=>{o.classList.remove('sel','glow');o.style.opacity='';o.onclick=()=>Q.pick&&Q.pick(o.dataset.organ);o.onkeydown=e=>{if(e.key==='Enter'){Q.pick&&Q.pick(o.dataset.organ);}};});
+  qs.appendChild(qsvg);
+}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nm=k=>ORG[k].n.toLowerCase();
+Q.start=function(){Q.started=true;if(!qsvg)makeQuizSvg();Q.intro();};
+Q.intro=function(){
+  const st=store.get('quiz',{rondes:0,best:0}); qs.hidden=true;
+  qc.innerHTML=`<h2>Oefenen</h2><p>Een ronde heeft 10 vragen: organen aanwijzen, meerkeuzevragen over vertering en enzymen, en stappen in de goede volgorde zetten.</p>
+  <p class="small">Niveau: <b>${LEVEL==='boven'?'bovenbouw':'onderbouw'}</b> (wissel bovenaan). Gemaakte rondes: ${st.rondes} · beste score: ${st.best} van 10. ${st.best>=8?'Gehaald!':'Gehaald bij 8 van 10 goed.'}</p>
+  <div><button class="btn" id="qGo">Start een ronde</button></div>`;
+  $('#qGo').onclick=Q.round;
+};
+Q.round=function(){
+  const k=shuf(KLIK).slice(0,4).map(x=>({t:'klik',q:x[0],a:x[1]})), m=shuf(MC).slice(0,4).map(x=>({t:'mc',q:tx(x[0]),a:tx(x[1]),w:x.slice(2,5).map(tx),u:tx(x[5])}));
+  Q.list=shuf([...k,...m,{t:'volg'},{t:'volg'}]); Q.i=0; Q.res=[]; Q.ask();
+};
+function dots(){return `<div class="dots">${Q.list.map((_,j)=>`<span class="dot ${Q.res[j]===true?'g':Q.res[j]===false?'f':j===Q.i?'n':''}"></span>`).join('')}</div>`;}
+function done(ok,txt){
+  Q.res[Q.i]=ok; Q.pick=null;
+  const f=document.createElement('div');f.className='msg'+(ok?' good':' bad');f.setAttribute('role','status');f.innerHTML=(ok?'<span aria-hidden="true">✓</span> <b>Goed.</b> ':'<span aria-hidden="true">✗</span> <b>Niet goed.</b> ')+txt;
+  const b=document.createElement('button');b.className='btn';b.textContent=Q.i<9?'Volgende vraag':'Bekijk je score';b.onclick=()=>{Q.i++;Q.i<10?Q.ask():Q.end();};
+  qc.append(f,b); qc.querySelector('.dots').outerHTML=dots(); b.focus();
+}
+Q.ask=function(){
+  const it=Q.list[Q.i]; qs.hidden=it.t!=='klik';
+  qsvg.querySelectorAll('.organ').forEach(o=>{o.classList.remove('glow');o.style.opacity='';});
+  if(it.t==='klik'){
+    qc.innerHTML=`${dots()}<h3>Vraag ${Q.i+1}</h3><p style="font-size:1.15rem">${it.q}</p><p class="small">Klik op de tekening${innerWidth<860?' hieronder':' hiernaast'}.</p>`;
+    Q.pick=k=>{const ok=k===it.a; qsvg.querySelectorAll('.organ').forEach(o=>{if(o.dataset.organ===it.a)o.classList.add('glow');else if(o.dataset.organ!==k)o.style.opacity=.35;});
+      done(ok,ok?`Dat is de ${nm(it.a)}.`:`Je klikte op de ${nm(k)}. Het goede antwoord is de ${nm(it.a)} (geel omrand).`);};
+  } else if(it.t==='mc'){
+    const opts=shuf([it.a,...it.w]);
+    qc.innerHTML=`${dots()}<h3>Vraag ${Q.i+1}</h3><p style="font-size:1.15rem">${it.q}</p><div class="qopts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div>`;
+    qc.querySelectorAll('.qopts .opt').forEach(b=>b.onclick=()=>{qc.querySelectorAll('.qopts .opt').forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add('right');});
+      const ok=b.textContent===it.a;if(!ok)b.classList.add('wrong');done(ok,it.u);});
+  } else {
+    const pick=shuf(ORDER).slice(0,4), sol=ORDER.filter(k=>pick.includes(k)); let chosen=[];
+    qc.innerHTML=`${dots()}<h3>Vraag ${Q.i+1}</h3><p style="font-size:1.15rem">Zet in de volgorde waarin het voedsel erdoorheen gaat.</p>
+     <div class="seg" id="vPool">${pick.map(k=>`<button class="opt" data-k="${k}">${ORG[k].n}</button>`).join('')}</div>
+     <div class="order" id="vOrd" aria-label="Jouw volgorde"></div><div><button class="btn ghost" id="vReset">Opnieuw</button></div>`;
+    const draw=()=>{$('#vOrd').innerHTML=chosen.map((k,j)=>`<span class="chip c-tr" style="font-size:.95rem;text-transform:none">${j+1}. ${ORG[k].n}</span>`).join('');
+      qc.querySelectorAll('#vPool .opt').forEach(b=>b.disabled=chosen.includes(b.dataset.k));
+      if(chosen.length===4){$('#vReset').disabled=true;const ok=chosen.every((k,j)=>k===sol[j]);done(ok,'Goede volgorde: '+sol.map(k=>ORG[k].n).join(' → ')+'.');}};
+    qc.querySelectorAll('#vPool .opt').forEach(b=>b.onclick=()=>{chosen.push(b.dataset.k);draw();});
+    $('#vReset').onclick=()=>{chosen=[];draw();};
+  }
+};
+Q.end=function(){
+  const n=Q.res.filter(x=>x).length, st=store.get('quiz',{rondes:0,best:0});st.rondes++;st.best=Math.max(st.best,n);store.set('quiz',st);qs.hidden=true;
+  qc.innerHTML=`${dots()}<h2>${n} van 10 goed</h2><p>${n>=8?'Gehaald! Je kent het spijsverteringsstelsel goed.':'Nog niet gehaald (8 van 10 nodig). Kijk bij Uitleg en Vrij proberen nog eens naar de onderdelen die fout gingen.'}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="qAgain">Nog een ronde</button><button class="btn ghost" id="qHome">Overzicht</button></div>`;
+  $('#qAgain').onclick=Q.round;$('#qHome').onclick=Q.intro;
+};
+onTab.push(n=>{if(n==='oefen'&&!Q.started)Q.start();});
+onLevel.push(()=>{if(Q.started&&!Q.list)Q.intro();});
+</script>
+<script>
+/* ================= 3D-weergave (three.js r128, pas geladen bij de eerste keer 3D) ================= */
+window.V3=(function(){
+const S={on:false,ready:false};
+let R,scene,cam,root,box,tagSvg,tagDiv,hoverTag,raf=0,camTgt,tAcc=0,lastF=0;
+const organs={},pickers=[],OI={},ROUTE={};
+let mode='body',anim=null,D=null,userYaw=0,userPitch=0,detYaw=0,hovered=null,tripBall=null,tripDrops=[],glowK=null;
+const CLIP=[];
+const HOME={};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#999';
+let C={};
+function V(x,y,z){return new THREE.Vector3(x,y||0,z||0);}
+function P2(x,y,z){return new THREE.Vector3((x-210)/40,(340-y)/40,z||0);}
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function load(cb,fail){
+  if(window.THREE&&THREE.GLTFLoader)return cb();
+  const s=document.createElement('script');
+  s.src='js/three.min.js';
+  s.onload=()=>{const l=document.createElement('script');l.src='js/GLTFLoader.js';l.onload=cb;l.onerror=fail;document.head.appendChild(l);};
+  s.onerror=fail; document.head.appendChild(s);
+}
+S.start=function(cb){
+  const w=$('#wrap3d');
+  if(S.ready){S.on=true;resize();cancelAnimationFrame(raf);loop();cb&&cb();return;}
+  w.innerHTML='<div class="view3d"><div class="msg3d">3D wordt geladen…</div></div>';
+  const bad=e=>{console.error(e);w.innerHTML='<div class="view3d"><div class="msg3d">3D werkt niet op dit apparaat of het model kon niet laden. Gebruik de 2D-weergave.</div></div>';};
+  load(()=>{try{build(()=>{S.ready=true;S.on=true;loop();cb&&cb();},bad);}catch(e){bad(e);}},
+    ()=>{w.innerHTML='<div class="view3d"><div class="msg3d">3D kon niet laden. Controleer de internetverbinding of gebruik 2D.</div></div>';});
+};
+S.stop=function(){S.on=false;cancelAnimationFrame(raf);if(S.ready){if(mode!=='body')instantHome();}};
+
+/* ---------- bouwstenen ---------- */
+const lin=c=>new THREE.Color(c).convertSRGBToLinear();
+function std(c,o){o=o||{};if(o.emissive)o.emissive=lin(o.emissive);return new THREE.MeshStandardMaterial(Object.assign({color:lin(c),roughness:.55,metalness:0,transparent:true,side:THREE.DoubleSide},o));}
+function cutM(c,inner){const m=std(c,{side:inner?THREE.BackSide:THREE.FrontSide});m.clippingPlanes=CLIP;return m;}
+const dark=(c,f)=>'#'+new THREE.Color(c).multiplyScalar(f||.68).getHexString();
+/* buis met straal-functie rf(u,hoek,tijd); hoekpunten wijzen naar buiten */
+function Tube(pts,segs,rs,rf){
+  const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal'),fr=curve.computeFrenetFrames(segs,false),P=[];
+  for(let i=0;i<=segs;i++)P.push(curve.getPointAt(i/segs));
+  const pos=new Float32Array((segs+1)*(rs+1)*3),idx=[];
+  for(let i=0;i<segs;i++)for(let j=0;j<rs;j++){const a=i*(rs+1)+j,b=a+rs+1;idx.push(a,a+1,b,b,a+1,b+1);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(idx);
+  const upd=t=>{let o=0;for(let i=0;i<=segs;i++){const u=i/segs,N=fr.normals[i],B=fr.binormals[i],p=P[i];
+      for(let j=0;j<=rs;j++){const a=j/rs*Math.PI*2,r=rf(u,a,t||0),c=Math.cos(a),s=Math.sin(a);
+        pos[o++]=p.x+r*(c*N.x+s*B.x);pos[o++]=p.y+r*(c*N.y+s*B.y);pos[o++]=p.z+r*(c*N.z+s*B.z);}}
+    geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();};
+  upd(0);geo.computeBoundingSphere();
+  /* punt op de wand: u langs de buis, hoek a, fractie f van de straal */
+  const at=(u,a,f,t)=>{const i=Math.round(clamp(u,0,1)*segs),N=fr.normals[i],B=fr.binormals[i],r=rf(i/segs,a,t||0)*f;
+    return P[i].clone().addScaledVector(N,r*Math.cos(a)).addScaledVector(B,r*Math.sin(a));};
+  return {geo,upd,curve,at};
+}
+/* mode: 'solid' | 'cut' (opengesneden, binnenkant donkerder) | 'inner' (alleen binnenkant) */
+function tube(g,pts,segs,rs,rf,c,mode,inner){
+  const T=Tube(pts,segs,rs,rf);
+  if(mode==='cut'||mode==='inner'){
+    if(mode==='cut')g.add(new THREE.Mesh(T.geo,cutM(c)));
+    g.add(new THREE.Mesh(T.geo,cutM(inner||dark(c),true)));
+  } else g.add(new THREE.Mesh(T.geo,std(c)));
+  return T;
+}
+const SPH=()=>new THREE.SphereGeometry(1,16,12);
+function blobGeo(seed,amt){const g=new THREE.IcosahedronGeometry(1,3),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=1+(amt||.15)*Math.sin(x*3+seed)*Math.sin(y*4+seed*2)*Math.sin(z*3.5+seed*.7);p.setXYZ(i,x*n,y*n,z*n);}
+  g.computeVertexNormals();return g;}
+function ball(g,c,s,geo,o){const m=new THREE.Mesh(geo||SPH(),std(c,o));m.scale.setScalar(s);g.add(m);return m;}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function sample(id,n,zf){const p=$('#'+id),L=p.getTotalLength(),a=[];
+  for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);a.push(P2(q.x,q.y,zf(i/n)));}return a;}
+const LIVER_PTS=[[114,302],[128,280],[162,264],[204,264],[254,272],[270,286],[266,304],[222,322],[204,330],[178,348],[160,354],[132,350],[116,336],[110,320]];
+function shapeFrom(id,n){const p=$('#'+id);if(!p){const c=new THREE.CatmullRomCurve3(LIVER_PTS.map(q=>V((q[0]-210)/40,(340-q[1])/40,0)),true);return new THREE.Shape(c.getPoints(n).map(v=>new THREE.Vector2(v.x,v.y)));}
+  const L=p.getTotalLength(),pts=[];
+  for(let i=0;i<n;i++){const q=p.getPointAtLength(L*i/n);pts.push(new THREE.Vector2((q.x-210)/40,(340-q.y)/40));}
+  return new THREE.Shape(pts);}
+function slab(id,depth,bev,c,z){
+  const g=new THREE.ExtrudeGeometry(shapeFrom(id,90),{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.7,bevelSegments:5,curveSegments:2,steps:1});
+  g.translate(0,0,-depth/2);g.computeVertexNormals();const m=new THREE.Mesh(g,std(c));m.position.z=z;return m;}
+
+/* ---------- lichaam en organen: het torsomodel (MakeHuman CC0) ---------- */
+const GLB='spijsvertering-torso.js';
+let ctxMats=[],DUCT={},TOP=0;
+function build(done,fail){
+  C={liver:css('--o-liver'),stomach:css('--o-stomach'),eso:css('--o-eso'),si:css('--o-si'),colon:css('--o-colon'),panc:css('--o-panc'),
+     gall:css('--o-gall'),gland:css('--o-gland'),blood:css('--blood'),water:css('--water'),food:'#d4ad5a',brown:'#7a4a2a',skin:css('--skin-line')};
+  const w=$('#wrap3d');
+  w.innerHTML='<div class="view3d" id="v3"><svg class="tags" id="v3lines"></svg><div class="tags" id="v3tags"></div><div class="hint3d" id="v3hint">Model wordt geladen…</div></div>';
+  box=$('#v3');tagSvg=$('#v3lines');tagDiv=$('#v3tags');
+  R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.localClippingEnabled=true;
+  if(THREE.sRGBEncoding)R.outputEncoding=THREE.sRGBEncoding;
+  box.prepend(R.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,600/642,.02,200);
+  HOME.pos=V(0,.9,36.5);HOME.tgt=V(0,.75,0);cam.position.copy(HOME.pos);camTgt=HOME.tgt.clone();cam.lookAt(camTgt);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x7a6a60,.9));
+  const d1=new THREE.DirectionalLight(0xffffff,.85);d1.position.set(5,8,12);scene.add(d1);
+  const d2=new THREE.DirectionalLight(0xffffff,.35);d2.position.set(-6,-3,-5);scene.add(d2);
+  CLIP.push(new THREE.Plane(V(0,0,-1),0));
+  root=new THREE.Group();scene.add(root);
+  const ok=g=>{try{place(g.scene);buildTags();events();resize();new ResizeObserver(resize).observe(box);$('#v3hint').textContent='Sleep om te draaien · klik op een orgaan';done();}catch(e){fail(e);}};
+  const parse=()=>{try{const bin=atob(window.TORSO_GLB),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);new THREE.GLTFLoader().parse(u.buffer,'',ok,fail);}catch(e){fail(e);}};
+  if(window.TORSO_GLB)parse();else{const sc=document.createElement('script');sc.src=GLB;sc.onload=parse;sc.onerror=fail;document.head.appendChild(sc);}
+}
+function place(model){
+  /* het model is gespiegeld (maag en hart rechts): in de breedte omklappen en schalen naar ~15 eenheden hoog */
+  const bb=new THREE.Box3().setFromObject(model),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
+  const s=15.5/sz.y;model.scale.set(-s,s,s);model.position.set(c.x*s,-c.y*s,-c.z*s);root.add(model);model.updateMatrixWorld(true);
+  TOP=(bb.max.y-c.y)*s;const BOT=(bb.min.y-c.y)*s,HALF=sz.x/2*s;
+  const KEY=[[/Liver/i,'lever'],[/Stomach/i,'maag'],[/small_?bowel/i,'dunne'],[/Large_?intestine/i,'dikke'],[/torso_?shell/i,'skin']];
+  const meshes={};
+  model.traverse(o=>{if(!o.isMesh)return;let k=null;KEY.forEach(([re,n])=>{if(re.test(o.name))k=n;});
+    o.material=o.material.clone();o.material.transparent=true;
+    if(k&&k!=='skin'){o.userData.k=k;(organs[k]=organs[k]||[]).push(o);pickers.push(o);o.material.userData.base=1;meshes[k]=o;}
+    else{o.material.userData.base=k==='skin'?.3:.4;o.material.opacity=o.material.userData.base;o.material.depthWrite=false;
+      if(k!=='skin'){o.material.color.lerp(new THREE.Color('#b9b3ae'),.45);}else o.renderOrder=-1;ctxMats.push(o.material);}});
+  const wb=k=>new THREE.Box3().setFromObject(meshes[k]);
+  const verts=(m,f)=>{const p=m.geometry.attributes.position,v=new THREE.Vector3(),out=[];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);m.localToWorld(v);if(f(v))out.push(v.clone());}return out;};
+  const avg=a=>a.reduce((s_,v)=>s_.add(v),V(0,0,0)).multiplyScalar(1/Math.max(1,a.length));
+  const st=wb('maag'),lv=wb('lever'),sb=wb('dunne'),co=wb('dikke');
+  const cardia=avg(verts(meshes.maag,v=>v.y>st.max.y-.25));
+  /* maagportier: het uiteinde van de maag dat het dichtst bij het midden en laag ligt */
+  const pv=verts(meshes.maag,v=>v.y<st.min.y+(st.max.y-st.min.y)*.45);let pyl=pv[0]||cardia.clone();pv.forEach(v=>{if(v.x<pyl.x)pyl=v;});
+  const rect=avg(verts(meshes.dikke,v=>v.y<co.min.y+.35));
+  const reg=(k,m,fat)=>{m.userData.k=k;(organs[k]=organs[k]||[]).push(m);root.add(m);pickers.push(fat||m);if(fat){fat.userData.k=k;fat.material=new THREE.MeshBasicMaterial({visible:false});root.add(fat);}m.material.userData.base=1;};
+  const tubeOrgan=(k,pts,segs,rs,rf,c)=>{const T=Tube(pts,segs,rs,rf);const m=new THREE.Mesh(T.geo,std(c));reg(k,m,new THREE.Mesh(Tube(pts,Math.min(segs,80),8,(u,a)=>rf(u,a,0)+.22).geo));return T;};
+  /* slokdarm: van de hals achter het hart langs naar de maagmond */
+  /* mond los boven de hals (het torso heeft geen hoofd): tandvlees, tanden, tong en speekselklieren */
+  const MO=V(0,TOP+1.75,.35),ms=1,mouth=new THREE.Group();mouth.position.copy(MO);mouth.scale.setScalar(ms);root.add(mouth);
+  const arch=(grp,y,lower)=>{const pts=[];for(let i=0;i<=14;i++){const th=Math.PI*i/14;pts.push(V(.95*Math.cos(th),y,.85*Math.sin(th)-.25));}
+    grp.add(new THREE.Mesh(Tube(pts,48,14,()=>.17).geo,std('#e8848a',{roughness:.45})));
+    for(let i=0;i<14;i++){const th=Math.PI*(i+.5)/14,front=Math.abs(th-Math.PI/2)<.55,molar=Math.abs(th-Math.PI/2)>1.05;
+      const m=new THREE.Mesh(new THREE.BoxGeometry(front?.12:molar?.2:.15,.21,front?.08:molar?.19:.13),std('#fbf8ef',{roughness:.3}));
+      m.position.set(.93*Math.cos(th),y+(lower?.17:-.17),.83*Math.sin(th)-.25);m.rotation.y=-th+Math.PI/2;grp.add(m);}};
+  const upperJ=new THREE.Group(),lowerJ=new THREE.Group();mouth.add(upperJ);mouth.add(lowerJ);arch(upperJ,.22,false);arch(lowerJ,-.22,true);
+  lowerJ.position.set(0,0,-.6);lowerJ.children.forEach(c=>c.position.z+=.6);lowerJ.rotation.x=.16;S.jaw=lowerJ;
+  const tongue=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),std('#d9706a'));tongue.scale.set(.6,.2,.72);tongue.position.set(0,-.2,.55);lowerJ.add(tongue);
+  [[1.3,.12,-.45,.34],[-1.3,.12,-.45,.34],[.72,-.68,-.12,.24],[-.72,-.68,-.12,.24],[.28,-.55,.3,.15],[-.28,-.55,.3,.15]].forEach(([x,y,z,r])=>{
+    const m=new THREE.Mesh(blobGeo(x*5+y,.16),std(C.gland));m.scale.set(r,r*.8,r);m.position.set(x,y,z);mouth.add(m);});
+  mouth.updateMatrixWorld(true);
+  mouth.traverse(o=>{if(o.isMesh){o.userData.k='mond';o.material.userData.base=1;(organs.mond=organs.mond||[]).push(o);pickers.push(o);}});
+  const PH=V(0,MO.y-.12,MO.z-.62*ms);
+  ROUTE.slokdarm=[PH.clone(),V(0,TOP+.5,-.45),V(0,TOP-.2,-.6),V(-.05,TOP-3,-.9),V(cardia.x*.4,cardia.y+2.2,-.8),V(cardia.x*.85,cardia.y+.8,cardia.z-.3),cardia.clone()];
+  tubeOrgan('slokdarm',ROUTE.slokdarm,60,12,()=>.2,C.eso);
+  ROUTE.mond=[V(0,MO.y+.05,MO.z+1.1),V(0,MO.y,MO.z+.1),PH.clone()];
+  /* twaalfvingerige darm: C-bocht vanaf de maagportier naar rechts (van de leerling uit links) en omlaag */
+  const dz=pyl.z-.5;
+  ROUTE.twaalf=[pyl.clone(),V(pyl.x-.7,pyl.y-.05,dz),V(pyl.x-1.3,pyl.y-.7,dz),V(pyl.x-1.2,pyl.y-1.6,dz),V(pyl.x-.4,pyl.y-2.0,dz),V(pyl.x+.5,pyl.y-1.7,dz)];
+  tubeOrgan('twaalf',ROUTE.twaalf,60,14,()=>.27,C.si);
+  /* alvleesklier: kop in de bocht, staart achter de maag naar links in het lichaam */
+  const pk=[V(pyl.x-.75,pyl.y-1.1,dz-.15),V(pyl.x+.3,pyl.y-.85,dz-.35),V(pyl.x+1.6,pyl.y-.5,dz-.45),V(st.max.x-.2,pyl.y-.05,dz-.45)];
+  tubeOrgan('alvleesklier',pk,50,18,(u,a)=>Math.sqrt(Math.sin(Math.min((1-u)/.1,1)*Math.PI/2))*(.42-.2*u)*(1+.06*Math.sin(a*4+u*9)*Math.sin(u*14)),C.panc);
+  DUCT.panc=new THREE.CatmullRomCurve3([pk[3].clone().add(V(0,0,.3)),pk[2].clone().add(V(0,0,.35)),pk[1].clone().add(V(0,0,.38)),V(pyl.x-1.15,pyl.y-1.1,dz)]);
+  /* galblaas onder de rechter leverkwab, met galgang naar de twaalfvingerige darm */
+  const gb=V(lv.min.x+(lv.max.x-lv.min.x)*.32,lv.min.y+.15,lv.max.z-.35);
+  tubeOrgan('galblaas',[gb.clone().add(V(-.25,-.55,.15)),gb.clone(),gb.clone().add(V(.25,.45,-.15))],24,16,u=>.33*Math.sqrt(Math.sin(Math.min(u/.25,1)*Math.PI/2))*(1-.55*u),C.gall);
+  DUCT.gal=new THREE.CatmullRomCurve3([gb.clone().add(V(.25,.45,-.15)),V((gb.x+pyl.x)/2-.6,gb.y+.1,dz+.2),V(pyl.x-1.25,pyl.y-.9,dz)]);
+  tubeOrgan('galblaas',DUCT.gal.getPoints(12),24,8,()=>.06,dark(C.gall,.9));
+  /* endeldarm en anus onder de dikke darm */
+  ROUTE.endel=[rect.clone().add(V(0,.4,0)),rect.clone(),V(rect.x*.5,BOT+1.2,rect.z-.2),V(0,BOT+.35,-.3)];
+  tubeOrgan('endel',ROUTE.endel,30,14,u=>.34-.12*sm((u-.6)/.4),C.colon);
+  const an=new THREE.Mesh(new THREE.TorusGeometry(.16,.07,10,24),std('#7a3a2c'));an.position.set(0,BOT+.3,-.3);an.rotation.x=Math.PI/2;reg('endel',an);
+  /* routes voor het hapje door maag, dunne en dikke darm */
+  const sc=st.getCenter(new THREE.Vector3());
+  ROUTE.maag=[cardia.clone(),V(sc.x+.3,sc.y+.6,st.max.z-.4),V(sc.x,st.min.y+.7,st.max.z-.5),V((sc.x+pyl.x)/2,st.min.y+.5,pyl.z+.1),pyl.clone()];
+  const zf=sb.max.z-.35,rows=5,sp=[V(pyl.x+.5,pyl.y-1.7,dz)];
+  for(let i=0;i<rows;i++){const y=sb.max.y-.4-i*(sb.max.y-sb.min.y-.8)/(rows-1),a=i%2?sb.min.x+.5:sb.max.x-.5,b=i%2?sb.max.x-.5:sb.min.x+.5;sp.push(V(a,y,zf),V(b,y,zf));}
+  sp.push(V(co.min.x+.4,sb.min.y+.2,zf-.3));ROUTE.dunne=sp;
+  const cz=(co.max.z+co.min.z)/2+.2,cl=co.min.x+.4,cr=co.max.x-.4;
+  ROUTE.dikke=[V(cl,sb.min.y+.2,cz),V(cl,co.max.y-.4,cz),V((cl+cr)/2,co.max.y-.6,cz+.3),V(cr,co.max.y-.4,cz),V(cr,co.min.y+.8,cz),V(rect.x+.5,rect.y+.5,cz),rect.clone().add(V(0,.4,0))];
+  Object.keys(ROUTE).forEach(k=>ROUTE[k]=new THREE.CatmullRomCurve3(ROUTE[k],false,'centripetal'));
+  /* midden en grootte per orgaan; de mond zit niet in het torso: inzoomen op de hals */
+  Object.keys(organs).forEach(k=>{const b=new THREE.Box3();organs[k].forEach(m=>b.expandByObject(m));const c_=new THREE.Vector3(),s_=new THREE.Vector3();b.getCenter(c_);b.getSize(s_);OI[k]={c:c_,size:Math.max(s_.x,s_.y)};});
+  S.half=HALF;
+}
+
+/* ---------- namen (zelfde stijl als 2D: lijntjes naar de zijkant) ---------- */
+let tagEls=[],showNames=true;
+function buildTags(){
+  tagSvg.innerHTML='';tagEls=[];
+  const NS2='http://www.w3.org/2000/svg';
+  const list=[['mond','Mond','L',.5],['slokdarm','Slokdarm','R',.55],['lever','Lever','L',.5],['galblaas','Galblaas','L',.5],['maag','Maag','R',.5],['alvleesklier','Alvleesklier','R',.5],
+    ['twaalf','Twaalfvingerige darm','L',.5],['dikke','Dikke darm','L',.15],['dunne','Dunne darm','R',.5],['endel','Endeldarm','R',.5]];
+  const items=list.map(([k,t,side,f])=>{const b=new THREE.Box3();organs[k].forEach(m=>b.expandByObject(m));const c_=b.getCenter(new THREE.Vector3());
+    const a=V(k==='dikke'?b.min.x+.35:c_.x,k==='slokdarm'?b.max.y-(b.max.y-b.min.y)*.45:c_.y,b.max.z);return {k,t,side,anchor:a,y:a.y};});
+  ['L','R'].forEach(sd=>{const it=items.filter(i=>i.side===sd).sort((a,b)=>b.y-a.y);for(let i=1;i<it.length;i++)if(it[i-1].y-it[i].y<.9)it[i].y=it[i-1].y-.9;});
+  items.forEach(e=>{
+    const g=document.createElementNS(NS2,'g');tagSvg.appendChild(g);
+    const ln=document.createElementNS(NS2,'line');ln.setAttribute('stroke','var(--ink)');ln.setAttribute('stroke-width','1.2');g.appendChild(ln);
+    const dt=document.createElementNS(NS2,'circle');dt.setAttribute('r','3');dt.setAttribute('fill','var(--ink)');g.appendChild(dt);
+    const t=document.createElementNS(NS2,'text');t.setAttribute('font-family','Atkinson Hyperlegible,system-ui,sans-serif');t.setAttribute('font-weight','700');t.setAttribute('font-size','15');t.setAttribute('fill','var(--ink)');
+    t.setAttribute('text-anchor',e.side==='L'?'end':'start');t.textContent=e.t;g.appendChild(t);
+    tagEls.push({k:e.k,g,ln,dt,t,anchor:e.anchor,lab:V(e.side==='L'?-S.half*.78:S.half*.78,e.y,0),L:e.side==='L'});
+  });
+  hoverTag=document.createElement('div');hoverTag.className='tag3d';hoverTag.hidden=true;tagDiv.appendChild(hoverTag);
+}
+S.labels=function(on){showNames=on;};
+function proj(v){const p=v.clone().project(cam),w=box.clientWidth,h=box.clientHeight;return [(p.x+1)/2*w,(1-p.y)/2*h,p.z];}
+function drawTags(alpha){
+  const vis=showNames&&alpha>.05;
+  tagSvg.style.opacity=vis?alpha:0;
+  if(!vis)return;
+  tagEls.forEach(e=>{const a=proj(root.localToWorld(e.anchor.clone())),l=proj(e.lab);
+    const lx=e.L?Math.max(6,l[0]):Math.min(box.clientWidth-6,l[0]);
+    e.ln.setAttribute('x1',a[0]);e.ln.setAttribute('y1',a[1]);e.ln.setAttribute('x2',lx+(e.L?4:-4));e.ln.setAttribute('y2',l[1]-4);
+    e.dt.setAttribute('cx',a[0]);e.dt.setAttribute('cy',a[1]);e.t.setAttribute('x',lx);e.t.setAttribute('y',l[1]);
+    e.g.style.opacity=(hovered&&hovered!==e.k)?.35:1;});
+}
+
+/* ---------- muis en aanraken ---------- */
+let drag=null;
+let ray=null;
+function hit(e){ray=ray||new THREE.Raycaster();const r=R.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);
+  const h=ray.intersectObjects(pickers,false);return h.length?h[0].object.userData.k:null;}
+function events(){
+  const cv=R.domElement;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:mode==='body'?userYaw:detYaw,pitch:userPitch,moved:false};cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{
+    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
+      if(mode==='body'){userYaw=clamp(drag.yaw+dx*.01,-1.4,1.4);userPitch=clamp(drag.pitch+dy*.004,-.3,.3);}
+      else if(mode==='detail')detYaw=clamp(drag.yaw+dx*.008,-1,1);return;}
+    if(mode!=='body'){cv.style.cursor='grab';return;}
+    const k=hit(e);setHover(k);cv.style.cursor=k?'pointer':'grab';
+    if(k&&!showNames){const r=box.getBoundingClientRect();hoverTag.hidden=false;hoverTag.textContent=ORG[k].n;hoverTag.style.left=(e.clientX-r.left)+'px';hoverTag.style.top=(e.clientY-r.top-18)+'px';}
+    else hoverTag.hidden=true;});
+  cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d&&!d.moved&&mode==='body'){const k=hit(e);if(k)zoomTo(k);}});
+  cv.addEventListener('pointerleave',()=>{setHover(null);hoverTag.hidden=true;});
+}
+function setHover(k){if(k===hovered)return;hovered=k;paintGlow();}
+function paintGlow(){Object.keys(organs).forEach(k=>organs[k].forEach(m=>{const on=k===hovered||k===glowK||(glowK==='twaalf'&&(k==='galblaas'||k==='alvleesklier'));m.material.emissive.set(on?0xf4c84a:0x000000);m.material.emissiveIntensity=on?.45:0;}));}
+
+/* ---------- inzoomen ---------- */
+S.zoom=function(k){
+  if(!S.ready)return;
+  clearDetail();
+  const info=OI[k],c=info.c.clone();
+  D=DET3[k]();
+  const wr=Math.max(info.size*.6,1.0),s=wr/D.R,dist=wr/Math.tan(15*Math.PI/180)*1.12;
+  D.g.position.copy(c);D.g.scale.setScalar(s);D.s=s;D.c=c;D.dist=dist;D.k=k;scene.add(D.g);
+  CLIP[0].set(V(0,0,-1),c.z);
+  D.mats=[];D.g.traverse(o=>{if(o.material){o.material.userData.base=o.material.userData.base??o.material.opacity;D.mats.push(o.material);}});
+  D.tags=D.labels.map(l=>{const el=document.createElement('div');el.className='tag3d d';el.textContent=tx(l.t);tagDiv.appendChild(el);return {l,el};});
+  setHover(null);hoverTag.hidden=true;$('#v3hint').textContent='Sleep om te draaien';
+  detYaw=0;
+  anim={dir:1,t0:performance.now(),dur:RM?1:1400,fromPos:cam.position.clone(),fromTgt:camTgt.clone(),fromYaw:root.rotation.y,fromPitch:root.rotation.x,k};
+  mode='to';
+};
+S.unzoom=function(){
+  if(!S.ready||!D)return;
+  anim={dir:-1,t0:performance.now(),dur:RM?1:1100,fromPos:cam.position.clone(),fromTgt:camTgt.clone(),k:D.k};
+  mode='back';$('#v3hint').textContent='Sleep om te draaien · klik op een orgaan';
+};
+function clearDetail(){if(!D)return;scene.remove(D.g);D.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});D.tags.forEach(t=>t.el.remove());D=null;}
+function instantHome(){clearDetail();mode='body';anim=null;cam.position.copy(HOME.pos);camTgt.copy(HOME.tgt);setFade(1,null,0);}
+function setFade(others,k,sel){
+  ctxMats.forEach(m=>{m.opacity=m.userData.base*others;});
+  Object.keys(organs).forEach(key=>organs[key].forEach(m=>{const a=key===k?sel:others;m.material.opacity=a;m.visible=a>.01;m.material.depthWrite=a>.98;}));
+}
+function detailCamPos(t){const yaw=detYaw+(RM?0:.28*Math.sin(t*.35));return D.c.clone().add(V(Math.sin(yaw)*D.dist,D.dist*.08,Math.cos(yaw)*D.dist));}
+function setDetailAlpha(a){if(!D)return;D.mats.forEach(m=>{m.opacity=a*(m.userData.base??1)*(m.userData.lo??1);m.depthWrite=a>.98&&(m.userData.base??1)>.98;});
+  D.g.scale.setScalar(D.s*(.8+.2*a));D.alpha=a;}
+
+/* ---------- reis van een hapje in 3D ---------- */
+S.trip=function(i,k){
+  if(!S.ready)return;
+  if(i<0){if(tripBall)tripBall.visible=false;tripDrops.forEach(d=>d.m.visible=false);glowK=null;paintGlow();return;}
+  if(!tripBall){tripBall=new THREE.Mesh(blobGeo(2,.1),std('#d4ad5a',{roughness:.8}));root.add(tripBall);
+    [DUCT.gal,DUCT.panc].forEach((cv,j)=>{
+      for(let n=0;n<6;n++){const m=new THREE.Mesh(SPH(),std(j?'#e7a530':C.gall));m.scale.setScalar(.07);root.add(m);tripDrops.push({m,cv,o:n/6});}});}
+  const key=TRIP[i][0];tripBall.visible=true;tripBall.material.color.set(TRIP[i][2]).convertSRGBToLinear();tripBall.scale.setScalar(TRIP[i][3]*.045);
+  tripBall.position.copy(ROUTE[key].getPointAt(clamp(k,0,1)));tripBall.rotation.y+=.05;
+  tripDrops.forEach(d=>{d.m.visible=key==='twaalf';if(d.m.visible)d.m.position.copy(d.cv.getPointAt((k*2+d.o)%1));});
+  if(glowK!==key){glowK=key;paintGlow();}
+};
+
+/* ---------- tekenlus ---------- */
+function resize(){if(!box)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();tagSvg.setAttribute('viewBox',`0 0 ${w} ${h}`);}
+function loop(){
+  raf=requestAnimationFrame(loop);
+  if(!S.on||!$('#p-vrij').classList.contains('on')||$('#sub-lichaam').hidden||!box.clientWidth)return;
+  const now=performance.now();if(!S.paused)tAcc+=Math.min(.1,(now-(lastF||now))/1000);lastF=now;const t=tAcc;
+  if(R.domElement.width!==Math.round(box.clientWidth*R.getPixelRatio()))resize();
+  if(mode==='body'){
+    root.rotation.y+=((userYaw+(drag||RM?0:.1*Math.sin(t*.4)))-root.rotation.y)*.12;root.rotation.x+=(userPitch-root.rotation.x)*.12;
+    cam.position.lerp(HOME.pos,.1);camTgt.lerp(HOME.tgt,.1);drawTags(1);
+    if(S.jaw){const chew=glowK==='mond'||hovered==='mond';S.jaw.rotation.x=.16+(chew?.16*(1+Math.sin(t*7))/2:0);}
+  } else if(anim){
+    let p=clamp((now-anim.t0)/anim.dur,0,1);const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    if(anim.dir>0){
+      root.rotation.y=anim.fromYaw*(1-e);root.rotation.x=anim.fromPitch*(1-e);
+      cam.position.lerpVectors(anim.fromPos,D.c.clone().add(V(0,D.dist*.08,D.dist)),e);camTgt.lerpVectors(anim.fromTgt,D.c,e);
+      setFade(1-sm(p/.6),anim.k,1-sm((p-.55)/.4));setDetailAlpha(sm((p-.45)/.5));D.update(t);drawTags(1-sm(p/.3));
+      if(p>=1){anim=null;mode='detail';userYaw=0;userPitch=0;}
+    } else {
+      cam.position.lerpVectors(anim.fromPos,HOME.pos,e);camTgt.lerpVectors(anim.fromTgt,HOME.tgt,e);
+      setFade(sm((p-.3)/.6),anim.k,sm(p/.5));if(D){setDetailAlpha(1-sm(p/.45));D.update(t);}drawTags(sm((p-.6)/.4));
+      if(p>=1){anim=null;mode='body';clearDetail();setFade(1,null,0);}
+    }
+  } else if(mode==='detail'&&D){
+    cam.position.lerp(detailCamPos(t),.08);camTgt.lerp(D.c,.1);D.update(t);setDetailAlpha(1);drawTags(0);
+  }
+  cam.lookAt(camTgt);
+  if(D&&D.tags){const a=D.alpha||0;D.tags.forEach(({l,el})=>{const p=typeof l.p==='function'?l.p():l.p,q=proj(D.g.localToWorld(p.clone()));
+    const s_=tx(l.t);if(el.textContent!==s_)el.textContent=s_;el.style.left=q[0]+'px';el.style.top=q[1]+'px';el.style.opacity=a;});}
+  R.render(scene,cam);
+}
+onLevel.push(()=>{if(D&&D.tags)D.tags.forEach(({l,el})=>el.textContent=tx(l.t));});
+
+/* ================= 3D-detailmodellen (lokaal ongeveer binnen straal R, voorkant = +z) ================= */
+function flowDots(g,n,c,s){const a=[];for(let i=0;i<n;i++){const m=new THREE.Mesh(SPH(),std(c));m.scale.setScalar(s);g.add(m);a.push({m,o:i/n,r:Math.random()});}return a;}
+const DET3={
+ slokdarm(){
+  const g=new THREE.Group();let yb=0;
+  const pts=[];for(let i=0;i<=8;i++)pts.push(V(0,1.6-i*.4,0));
+  const Rf=y=>.3+.15*Math.exp(-(((y-yb)/.32)**2))-.17*Math.exp(-(((y-(yb+.55))/.17)**2));
+  const T=tube(g,pts,100,32,u=>Rf(1.6-u*3.2),C.eso,'cut',dark(C.eso,.5));
+  const bol=new THREE.Mesh(blobGeo(1.3,.12),std(C.food,{roughness:.85}));bol.scale.set(.26,.36,.26);g.add(bol);
+  const rings=[];for(let i=0;i<15;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(1,.035,8,48),cutM(dark(C.eso,.8)));m.rotation.x=Math.PI/2;m.position.y=1.5-i*.215;g.add(m);rings.push(m);}
+  return {g,R:1.75,labels:[{t:'Kringspieren knijpen samen',p:()=>V(.85,yb+.55,0)},{t:'De hap schuift omlaag',p:()=>V(-.85,yb,0)},{t:'Voor de hap ontspannen de spieren',p:()=>V(.9,yb-.55,0)}],
+   update(t){yb=1.85-((t*.38)%1)*3.7;T.upd(t);bol.position.set(0,yb,0);bol.rotation.y=t;
+    rings.forEach(r=>{const rr=Rf(r.position.y)+.012;r.scale.set(rr,rr,1);const sq=Math.exp(-(((r.position.y-(yb+.55))/.22)**2));r.material.emissive.setRGB(sq*.6,sq*.15,0);});}};
+ },
+ maag(){
+  const g=new THREE.Group();
+  const pts=[V(.15,.95),V(.5,.55),V(.55,0),V(.3,-.55),V(-.2,-.78),V(-.7,-.68),V(-1,-.45)];
+  const prof=[[0,.55],[.25,.66],[.5,.58],[.72,.4],[.88,.24],[1,.15]];
+  const pr=u=>{for(let i=1;i<prof.length;i++)if(u<=prof[i][0]){const a=prof[i-1],b=prof[i];return a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0]);}return .15;};
+  const cap=u=>Math.sqrt(Math.sin(Math.min(u/.12,1)*Math.PI/2));
+  const rf=(u,a,t)=>pr(u)*cap(u)*(1+.08*Math.sin(u*16-t*3.2)*Math.min(1,u*5));
+  const T=tube(g,pts,90,36,rf,C.stomach,'cut');
+  const Ti=tube(g,pts,90,60,(u,a,t)=>rf(u,a,t)*.93*(1+.05*Math.sin(a*11+u*9)),dark(C.stomach,.6),'inner');
+  tube(g,[V(-.5,1.6),V(-.25,1.2),V(-.02,.9)],20,16,()=>.15,C.eso,'solid');
+  tube(g,[V(-1,-.45),V(-1.3,-.27),V(-1.45,.05)],20,16,()=>.16,C.si,'solid');
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.05,10,24),std(dark(C.stomach,.75)));ring.position.copy(pts[6]);ring.lookAt(V(-1.3,-.27));g.add(ring);
+  const chunks=[];for(let i=0;i<24;i++){const m=new THREE.Mesh(blobGeo(i,.2),std(i%3?C.food:'#d77d7d',{roughness:.8}));g.add(m);chunks.push({m,u:rnd(.15,.75),a:rnd(0,6.3),f:rnd(.2,.7),s:rnd(.06,.11),v:rnd(.6,1.2)});}
+  const juice=flowDots(g,18,'#7fd1c7',.035),pep=flowDots(g,8,'#8c5bc4',.05),out=flowDots(g,5,C.food,.05);
+  const exitC=new THREE.CatmullRomCurve3([V(-1,-.45),V(-1.3,-.27),V(-1.45,.05)]);
+  return {g,R:1.8,labels:[{t:'Spierlagen kneden het voedsel',p:V(1.05,.05)},{t:'Maagsap met zoutzuur (pH 2)',p:V(-.35,.45)},{t:'{Pep} knipt eiwitten',p:V(.15,-.3)},{t:'Maagportier',p:V(-1.05,-.8)},{t:'Uit de slokdarm',p:V(-.75,1.55)}],
+   update(t){T.upd(t);Ti.upd(t);const c=(t%12)/12;
+    chunks.forEach(q=>{const u=q.u+.04*Math.sin(t*.8+q.a);q.m.position.copy(T.at(u,q.a+t*q.v,q.f,t));q.m.scale.setScalar(q.s*(1-.55*c));});
+    juice.forEach(d=>{const k=(t*.45+d.o)%1,u=.2+d.r*.5,a=d.r*40;d.m.position.copy(T.at(u,a,.95*(1-k),t));d.m.material.userData.lo=1-k;});
+    pep.forEach(d=>{d.m.position.copy(T.at(.3+.35*d.r,d.o*6.3-t*.7,.45,t));});
+    const open=Math.sin(t*1.3)>.55;ring.scale.setScalar(open?1.25:.85);
+    out.forEach(d=>{const k=(t*.6+d.o)%1;d.m.visible=open;d.m.position.copy(exitC.getPointAt(k));});}};
+ },
+ twaalf(){
+  const g=new THREE.Group();
+  const cp=[V(1.0,.85),V(.1,.95),V(-.7,.62),V(-.95,-.1),V(-.62,-.8),V(.3,-.95),V(1.0,-.62)];
+  const T=tube(g,cp,110,32,()=>.28,C.si,'cut');
+  const sto=tube(g,[V(2.0,1.35),V(1.55,1.02),V(1.02,.86)],24,24,u=>.48-.3*u,C.stomach,'solid');
+  const pyl=new THREE.Mesh(new THREE.TorusGeometry(.2,.05,10,24),std(dark(C.stomach,.75)));pyl.position.copy(cp[0]);pyl.lookAt(V(1.55,1.02));g.add(pyl);
+  /* alvleesklier in de bocht */
+  const pk=[V(-.42,-.12,-.32),V(.2,-.03,-.4),V(.9,.16,-.45),V(1.6,.42,-.45)];
+  tube(g,pk,60,24,(u,a)=>Math.sqrt(Math.sin(Math.min((1-u)/.1,1)*Math.PI/2))*(.36-.18*u)*(1+.05*Math.sin(a*4+u*9)*Math.sin(u*14)),C.panc,'solid');
+  const pd=[V(1.5,.4,-.05),V(.9,.2,-.05),V(.2,0,-.02),V(-.45,-.1,0),V(-.66,-.14,0)];
+  tube(g,pd,40,8,()=>.045,'#b8862a','solid');
+  /* galblaas en galgang */
+  const gbP=[V(-.85,1.95,.2),V(-.55,1.65,.2),V(-.25,1.32,.15)];
+  const gb=tube(g,gbP,30,20,u=>.3*Math.sqrt(Math.sin(Math.min(u/.25,1)*Math.PI/2))*(1-.55*u),C.gall,'solid');
+  const bd=[V(-.25,1.32,.15),V(-.28,1.0,.4),V(-.42,.5,.42),V(-.56,.1,.25),V(-.66,-.12,0)];
+  tube(g,bd,40,8,()=>.05,dark(C.gall,.9),'solid');
+  const hd=[V(.15,2.0,.4),V(-.1,1.5,.4),V(-.28,1.0,.4)];tube(g,hd,20,8,()=>.05,dark(C.gall,.9),'solid');
+  const bdC=new THREE.CatmullRomCurve3(bd),pdC=new THREE.CatmullRomCurve3(pd);
+  const bile=flowDots(g,14,C.gall,.06),juice=flowDots(g,14,'#e7a530',.06);
+  const chyme=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(blobGeo(i,.15),std(i%4?C.food:'#f2d64b',{roughness:.8}));g.add(m);chyme.push({m,o:i/26,a:rnd(0,6.3),f:rnd(.1,.6),fat:i%4===0});}
+  let uPap=.42,best=9;for(let i=0;i<=50;i++){const d=T.curve.getPointAt(i/50).distanceTo(V(-.66,-.12,0));if(d<best){best=d;uPap=i/50;}}
+  return {g,R:2.55,labels:[{t:'Gal uit de galblaas',p:V(-.8,.75,.45)},{t:'Van de lever',p:V(.2,2.05,.4)},{t:'Alvleessap: {amy2}, {prot}, {lip}',p:V(1.35,.05,.1)},
+     {t:'Gal en alvleessap komen erbij',p:V(-1.45,-.25,0)},{t:'Maagbrij uit de maag',p:V(1.85,1.6)},{t:'Naar de dunne darm',p:V(1.35,-.9)}],
+   update(t){const sq=1-.18*Math.max(0,Math.sin(t*1.4));gb.upd(t);
+    bile.forEach(d=>{const k=(t*.35+d.o)%1;d.m.position.copy(bdC.getPointAt(k));});
+    juice.forEach(d=>{const k=(t*.3+d.o)%1;d.m.position.copy(pdC.getPointAt(k));});
+    chyme.forEach(q=>{const u=(t*.07+q.o)%1;q.m.position.copy(T.at(u,q.a+t*.5,q.f));const after=u>uPap;
+      q.m.scale.setScalar(q.fat?(after?.04:.09):.065);q.m.material.color.set(q.fat?'#f2d64b':after?'#e6cf8e':C.food).convertSRGBToLinear();});
+    pyl.scale.setScalar(Math.sin(t*1.3)>.4?1.2:.85);}};
+ },
+ dunne(){
+  const g=new THREE.Group();
+  const pts=[];for(let i=0;i<=8;i++)pts.push(V(-1.8+i*.45,.05*Math.sin(i),0));
+  const T=tube(g,pts,80,40,(u,a,t)=>.62*(1+.03*Math.sin(u*12-t*2)),C.si,'cut',dark(C.si,.8));
+  const dir=th=>V(0,-Math.cos(th),-Math.sin(th));
+  const vil=[];for(let x=-1.6;x<=1.61;x+=.13)for(let th=.12;th<3.05;th+=.3)vil.push({x:x+rnd(-.03,.03),th});
+  const cyl=new THREE.CylinderGeometry(.045,.06,.26,8);cyl.translate(0,.13,0);
+  const im=new THREE.InstancedMesh(cyl,std('#f3b08f'),vil.length),it=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,10,8),std('#f6c2a6'),vil.length);
+  const q=new THREE.Quaternion(),M4=new THREE.Matrix4(),up=V(0,1,0);
+  vil.forEach((v,i)=>{const d=dir(v.th),base=V(v.x,0,0).addScaledVector(d,.6);q.setFromUnitVectors(up,d.clone().negate());
+    M4.compose(base,q,V(1,1,1));im.setMatrixAt(i,M4);v.tip=base.clone().addScaledVector(d,-.27);v.base=base;M4.compose(v.tip,q,V(1,1,1));it.setMatrixAt(i,M4);});
+  g.add(im);g.add(it);
+  tube(g,[V(-1.9,-.98,-.1),V(0,-.98,-.15),V(1.9,-.98,-.1)],40,14,()=>.13,C.blood,'solid');
+  const kinds=['#f2d64b','#e48a8a','#e7a530'],bott=vil.filter(v=>v.th<1.0);
+  const nut=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(i%3===0?new THREE.OctahedronGeometry(1):SPH(),std(kinds[i%3]));m.scale.setScalar(.055);g.add(m);nut.push({m,o:i/30,v:bott[Math.floor(Math.random()*bott.length)],y:rnd(-.25,.25),z:rnd(-.2,.2)});}
+  const rbc=flowDots(g,14,'#9e2a24',.06);
+  return {g,R:2.0,labels:[{t:'Darmvlokken',p:V(-1.0,.45,-.4)},{t:'Glucose, aminozuren en vetzuren',p:V(-.6,.2,.1)},{t:'Door de wand het bloed in',p:V(.9,-.62,0)},{t:'Bloedvat',p:V(1.6,-1.25,0)}],
+   update(t){
+    nut.forEach(n=>{const c=(t*.12+n.o)%1,v=n.v;let p;
+      if(c<.5){const x=v.x-1.2+c*2.4;p=V(x,n.y,n.z);n.m.material.userData.lo=1;}
+      else if(c<.7){const k=sm((c-.5)/.2),s=V(v.x,n.y,n.z);p=s.lerp(v.tip,k);}
+      else if(c<.85){p=v.tip.clone().lerp(v.base,(c-.7)/.15);}
+      else {const k=(c-.85)/.15;p=v.base.clone().lerp(V(v.x+.3,-.98,-.15),k);n.m.material.userData.lo=1-k*.8;}
+      n.m.position.copy(p);});
+    rbc.forEach(d=>{d.m.position.set(-1.9+((t*.25+d.o)%1)*3.8,-.98,-.15+.06*Math.sin(d.o*9));});}};
+ },
+ dikke(){
+  const g=new THREE.Group();
+  const pts=[];for(let i=0;i<=8;i++)pts.push(V(-1.8+i*.45,0,0));
+  tube(g,pts,120,40,u=>.66*(1+.13*Math.cos(u*2*Math.PI*6)),C.colon,'cut',dark(C.colon,.62));
+  tube(g,[V(-1.9,-1.02,-.1),V(1.9,-1.02,-.1)],30,14,()=>.13,C.blood,'solid');
+  const mass=[];for(let i=0;i<9;i++){const m=new THREE.Mesh(blobGeo(i,.22),std('#9a6a3e',{roughness:.9}));g.add(m);mass.push({m,dx:(i%3)*.16-.16,dy:Math.floor(i/3)*.14-.14,dz:rnd(-.12,.12)});}
+  const water=flowDots(g,18,C.water,.045);
+  const bac=[];for(let i=0;i<22;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.12,6),std('#4f9a5a'));g.add(m);bac.push({m,x:rnd(-1.6,1.6),th:rnd(.3,2.8),o:rnd(0,6)});}
+  return {g,R:2.0,labels:[{t:'Water gaat terug het bloed in',p:V(.2,-.75,0)},{t:'Darmbacteriën',p:V(-1.2,.45,-.3)},{t:'Ontlasting wordt dikker',p:()=>V(mass[4].m.position.x,.45,0)},{t:'Bloedvat',p:V(1.5,-1.3,0)}],
+   update(t){const c=(t*.08)%1,x0=-1.4+c*2.8;
+    mass.forEach(q=>{q.m.position.set(x0+q.dx,q.dy*(1-.4*c),q.dz);q.m.scale.setScalar(.15*(1-.35*c));q.m.material.color.lerpColors(lin('#a8784a'),lin('#4e2e16'),c);});
+    water.forEach(d=>{const k=(t*.4+d.o)%1,a=d.o*20;const start=V(x0+(d.r-.5)*.4,0,0),wall=V(start.x+.1,-.66*Math.abs(Math.cos(a))-.1,-.4*Math.abs(Math.sin(a)));
+      const p=k<.6?start.lerp(wall,k/.6):wall.lerp(V(wall.x+.2,-1.02,-.1),(k-.6)/.4);d.m.position.copy(p);d.m.material.userData.lo=k<.9?1:(1-k)*10;});
+    bac.forEach(b=>{const r=.5,th=b.th+.15*Math.sin(t*2+b.o);b.m.position.set(b.x+.05*Math.sin(t*3+b.o),-r*Math.cos(th),-r*Math.sin(th));b.m.rotation.set(t+b.o,b.o,t*1.3);});}};
+ },
+ mond(){
+  const g=new THREE.Group();
+  const upper=new THREE.Group(),lower=new THREE.Group();g.add(upper);g.add(lower);
+  const arch=(grp,y,flip)=>{const pts=[];for(let i=0;i<=12;i++){const th=Math.PI*i/12;pts.push(V(.95*Math.cos(th),y+(flip?-.12:.12),.8*Math.sin(th)-.2));}
+    tube(grp,pts,40,12,()=>.11,'#d9837a','solid');
+    for(let i=0;i<14;i++){const th=Math.PI*(i+.5)/14,front=Math.abs(th-Math.PI/2)<.6;
+      const m=new THREE.Mesh(new THREE.BoxGeometry(front?.11:.17,.2,front?.09:.16),std('#fbfaf3',{roughness:.35}));
+      m.position.set(.9*Math.cos(th),y,.75*Math.sin(th)-.2);m.rotation.y=-th+Math.PI/2;grp.add(m);}};
+  arch(upper,.14,false);arch(lower,-.14,true);
+  lower.position.set(0,0,-.6);lower.children.forEach(c=>c.position.z+=.6);
+  const tongue=new THREE.Mesh(SPH(),std('#d9706a'));tongue.scale.set(.55,.16,.6);tongue.position.set(0,-.2,.55);lower.add(tongue);
+  const glands=[[1.15,.25,-.35],[-1.15,.25,-.35],[.62,-.55,-.1],[-.62,-.55,-.1],[0,-.55,.45]].map(p=>{const m=new THREE.Mesh(blobGeo(p[0]*7,.15),std(C.gland));m.scale.set(.2,.16,.2);m.position.set(...p);g.add(m);return m;});
+  const food=[];for(let i=0;i<20;i++){const m=new THREE.Mesh(blobGeo(i,.2),std(C.food,{roughness:.85}));g.add(m);food.push({m,d:V(rnd(-1,1),rnd(-.5,.5),rnd(-1,1)).normalize()});}
+  const spit=flowDots(g,20,'#9fd0ee',.04),amy=flowDots(g,8,'#4f8fd0',.045);
+  return {g,R:1.5,labels:[{t:'Tanden kauwen het voedsel klein',p:V(1.15,-.05,.2)},{t:'Speekselklieren',p:V(-1.25,.6,-.35)},{t:'Speeksel met {amy}',p:V(.2,-.85,.5)},{t:'Tong',p:V(-.6,-.35,.6)}],
+   update(t){const open=.32*(1+Math.sin(t*5))/2;lower.rotation.x=open;
+    const c=(t%7)/7,n=c<.2?1:c<.5?6:20,s=c<.2?.24:c<.5?.12:.06;
+    food.forEach((f,i)=>{f.m.visible=i<n;const spread=c<.2?0:c<.5?.14:.26;f.m.position.set(f.d.x*spread,-.02+f.d.y*spread*.4,.3+f.d.z*spread);f.m.scale.setScalar(s*(i<n?1:0));f.m.rotation.y=t+i;});
+    spit.forEach(d=>{const k=(t*.5+d.o)%1,gp=glands[Math.floor(d.r*5)].position;d.m.position.lerpVectors(gp,V(0,0,.3),k);d.m.material.userData.lo=1-k*.5;});
+    amy.forEach(d=>{d.m.position.set(.25*Math.cos(t+d.o*6.3),.02,.3+.25*Math.sin(t+d.o*6.3));});}};
+ },
+ endel(){
+  const g=new THREE.Group();
+  const pts=[V(-1.0,1.75),V(-.55,1.25),V(-.12,.65),V(0,0),V(0,-.95)];
+  const T=tube(g,pts,80,32,u=>.46-.22*sm((u-.75)/.25),C.colon,'cut',dark(C.colon,.62));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.2,.09,12,30),std('#b06a5c'));ring.rotation.x=Math.PI/2;ring.position.set(0,-1.02,0);g.add(ring);
+  const blobs=[];for(let i=0;i<12;i++){const m=new THREE.Mesh(blobGeo(i,.2),std('#6b4225',{roughness:.9}));m.scale.setScalar(.16);g.add(m);blobs.push({m,i});}
+  const status={t:''};
+  return {g,R:2.05,labels:[{t:'Uit de dikke darm',p:V(-1.25,1.95)},{t:'Kringspier (anus)',p:V(.75,-1.05)},{get t(){return status.t;},p:V(.9,.5)}],
+   update(t){const c=(t%10)/10,open=c>.72&&c<.95;ring.scale.set(open?1.5:.7,open?1.5:.7,1);
+    status.t=c<.5?'De endeldarm vult zich':c<.72?'Vol: je voelt aandrang':'Kringspier ontspant: naar buiten';
+    blobs.forEach(b=>{const slot=.88-Math.floor(b.i/2)*.07,arr=b.i/12*.5;let u;
+      if(c<arr)u=0; else if(c<.72)u=Math.min(slot,(c-arr)*3); else u=Math.min(1.25,slot+(c-.72)*4);
+      b.m.visible=c>=arr&&u<1.2;const p=T.at(Math.min(u,1),b.i*2.1,b.i%2?.4:.05);if(u>1)p.y-=(u-1)*2;b.m.position.copy(p);});}};
+ },
+ lever(){
+  const g=new THREE.Group();
+  const sh=shapeFrom('liver-o',90),b=new THREE.Box2();sh.getPoints().forEach(p=>b.expandByPoint(p));
+  const cx=(b.min.x+b.max.x)/2,cy=(b.min.y+b.max.y)/2,sc=2.6/(b.max.x-b.min.x);
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:true,bevelThickness:.4,bevelSize:.22,bevelSegments:6,curveSegments:2});
+  geo.translate(-cx,-cy,-.25);geo.scale(sc,sc,sc);geo.computeVertexNormals();const liv=new THREE.Mesh(geo,std(C.liver,{roughness:.45}));g.add(liv);
+  const portal=[V(.6,-1.6,.6),V(.45,-1.0,.6),V(.3,-.35,.55)];tube(g,portal,30,12,()=>.1,'#7d3b5a','solid');
+  const duct=[V(-.15,-.35,.7),V(-.25,-.9,.7),V(-.4,-1.35,.7)];tube(g,duct,30,8,()=>.05,dark(C.gall,.9),'solid');
+  const gb=new THREE.Mesh(blobGeo(4,.08),std(C.gall));gb.scale.set(.2,.32,.2);gb.position.set(-.5,-1.55,.7);g.add(gb);
+  const pC=new THREE.CatmullRomCurve3(portal),dC=new THREE.CatmullRomCurve3(duct);
+  const blood=flowDots(g,10,'#9e2a24',.06),glu=flowDots(g,10,'#f2d64b',.05),bile=flowDots(g,10,C.gall,.05);
+  const store_=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(1),std('#f2d64b'));m.scale.setScalar(.045);m.position.set(.5+rnd(-.2,.2),.15+rnd(-.15,.15),.65);g.add(m);store_.push(m);}
+  return {g,R:2.05,labels:[{t:'De lever maakt gal',p:V(-.6,.3,.7)},{t:'Gal gaat naar de galblaas',p:V(-1.15,-1.15,.7)},{t:'Bloed uit de darmen',p:V(1.15,-1.35,.6)},{t:'Glucose wordt opgeslagen (glycogeen)',p:V(1.2,.45,.6)}],
+   update(t){blood.forEach(d=>d.m.position.copy(pC.getPointAt((t*.25+d.o)%1)));glu.forEach(d=>d.m.position.copy(pC.getPointAt((t*.25+d.o+.05)%1)).add(V(.08,0,.04)));
+    bile.forEach(d=>d.m.position.copy(dC.getPointAt((t*.3+d.o)%1)));const c=(t%8)/8;store_.forEach((m,i)=>m.visible=i<c*15);liv.rotation.y=.15*Math.sin(t*.4);}};
+ },
+ galblaas(){
+  const g=new THREE.Group();
+  const sp=[V(.1,1.35),V(0,.65),V(.05,-.05),V(.2,-.45)];
+  let sq=1;const S_=tube(g,sp,40,28,u=>.55*Math.sqrt(Math.sin(Math.min(u/.25,1)*Math.PI/2))*(1-.7*sm((u-.5)/.5))*(u<.8?sq:1),C.gall,'solid');
+  g.children[g.children.length-1].material.userData.base=.55;g.children[g.children.length-1].material.opacity=.55;
+  const duct=[V(.2,-.45),V(.25,-.85),V(.1,-1.1)];tube(g,duct,20,8,()=>.06,dark(C.gall,.9),'solid');
+  const duo=[V(1.9,-1.3),V(0,-1.3),V(-1.9,-1.3)];tube(g,duo,40,24,()=>.3,C.si,'cut',dark(C.si,.8));
+  const dC=new THREE.CatmullRomCurve3(duct);
+  const inside=[];for(let i=0;i<22;i++){const m=new THREE.Mesh(SPH(),std('#3f8a63'));m.scale.setScalar(.06);g.add(m);inside.push({m,p:V(rnd(-.25,.3),rnd(-.1,1.1),rnd(-.25,.25)),o:i/22});}
+  const fat=[];for(let i=0;i<10;i++){const m=new THREE.Mesh(SPH(),std('#f2d64b'));g.add(m);fat.push({m,o:i/10,y:rnd(-.1,.1),z:rnd(-.15,.15)});}
+  const st={t:''};
+  return {g,R:1.7,labels:[{t:'De galblaas bewaart gal',p:V(-.95,.8)},{get t(){return st.t;},p:V(1.2,.4)},{t:'Twaalfvingerige darm',p:V(-1.3,-1.75)}],
+   update(t){const c=(t%8)/8;sq=c>.4&&c<.7?1-.3*Math.sin((c-.4)/.3*Math.PI):1;S_.upd(t);
+    st.t=c<.4?'Er komt vet aan in de darm':c<.7?'De galblaas knijpt samen':'Gal maakt vet in kleine druppeltjes';
+    inside.forEach(q=>{if(c>.45&&c<.85&&q.o<(c-.45)/.4){const k=((c-.45)/.4-q.o)*2.5;if(k<1){q.m.position.copy(dC.getPointAt(Math.min(k,1)));}else q.m.position.set(.1-(k-1)*1.2,-1.3,0);q.m.visible=k<2.2;}
+      else {q.m.visible=true;q.m.position.set(q.p.x*sq,q.p.y,q.p.z*sq);}});
+    fat.forEach(f=>{const x=1.8-((t*.25+f.o)%1)*3.6,small=c>.7||x<.1;f.m.position.set(x,-1.3+f.y,f.z);f.m.scale.setScalar(small?.045:.11);});}};
+ },
+ alvleesklier(){
+  const g=new THREE.Group();
+  const pk=[V(-1.25,-.1),V(-.5,0),V(.3,.15),V(1.0,.3),V(1.55,.45)];
+  tube(g,pk,80,36,(u,a)=>Math.sqrt(Math.sin(Math.min((1-u)/.1,1)*Math.PI/2))*(.48-.26*u)*(1+.05*Math.sin(a*4+u*9)*Math.sin(u*14)),C.panc,'cut',dark(C.panc,.8));
+  const dp=[V(1.5,.44),V(.9,.29),V(.3,.15),V(-.5,0),V(-1.25,-.1),V(-1.72,-.15)];tube(g,dp,50,10,()=>.06,'#b8862a','solid');
+  tube(g,[V(-1.85,1.1,-.1),V(-1.95,0,-.1),V(-1.75,-1.1,-.1)],30,24,()=>.3,C.si,'solid');
+  const dC=new THREE.CatmullRomCurve3(dp);
+  const cols=['#4f8fd0','#8c5bc4','#d17a2c'],enz=[];for(let i=0;i<18;i++){const m=new THREE.Mesh(SPH(),std(cols[i%3]));m.scale.setScalar(.055);g.add(m);enz.push({m,o:i/18});}
+  const isl=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(SPH(),std('#fff6d0',{emissive:new THREE.Color('#f4c84a'),emissiveIntensity:.3}));m.scale.setScalar(.07);m.position.copy(dp[1+i%4]).add(V(rnd(-.15,.15),rnd(-.25,-.12),-.2));g.add(m);isl.push(m);}
+  return {g,R:2.35,labels:[{t:'Alvleessap: {amy2}, {prot}, {lip}',p:V(.5,.75,0)},{t:'Afvoerbuis',p:V(.9,-.15,0)},{t:'Naar de twaalfvingerige darm',p:V(-1.6,1.35,0)},{t:'Eilandjes maken insuline',p:V(.2,-.6,-.2)}],
+   update(t){enz.forEach(d=>{const k=(t*.18+d.o)%1;d.m.position.copy(dC.getPointAt(k));});isl.forEach((m,i)=>m.material.emissiveIntensity=.3+.3*Math.sin(t*2+i));}};
+ }
+};
+return S;
+})();
+</script>
+<script>
+/* ---------- start ---------- */
+setLevel(LEVEL);
+openSub(store.get('sub','lichaam'));
+onTab.push(n=>{if(n==='vrij'&&store.get('dim','2')==='3'&&!(window.V3&&V3.on))setDim('3');});
+(function(){const h=location.hash.slice(1),t=['uitleg','vrij','oefen'].includes(h)?h:store.get('tab','uitleg');openTab(['uitleg','vrij','oefen'].includes(t)?t:'uitleg');})();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
