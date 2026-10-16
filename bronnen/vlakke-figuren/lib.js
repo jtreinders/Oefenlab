@@ -110,7 +110,7 @@ function it(v){return '<i>'+v+'</i>'}
 function N(n){return fmt(Q(n))}
 
 /* ---------- niveau ---------- */
-var LKEY='vlakke-figuren-niveau', LNAME={k:'KGT',t:'vmbo-T'};
+var LKEY='vlakke-figuren-niveau', LNAME={k:'vmbo kader/TL',t:'TL'};
 function LV(){try{var v=localStorage.getItem(LKEY)||localStorage.getItem('vergelijkingen-niveau');return v==='k'?'k':'t'}catch(e){return 't'}}
 function LVset(){try{return !!localStorage.getItem(LKEY)}catch(e){return false}}
 function onLv(lv){return !lv||lv.indexOf(LV())>=0}
@@ -145,7 +145,7 @@ var ARROW='<svg viewBox="0 0 20 40" aria-hidden="true"><path class="ar" d="M17 3
 /* ---------- stap voor stap, geanimeerd ---------- */
 function Player(box,ex){
   var i=0, play=false, t=0, n=ex.lines.length;
-  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div></div><p class="pl-note" aria-live="polite"></p>'+
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div>'+
     '<div class="bar"><button type="button" class="btn primary pl-play">Afspelen</button><button type="button" class="btn pl-prev">Vorige</button>'+
     '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div>';
   var g=$('.pl',box), note=$('.pl-note',box);
@@ -157,7 +157,7 @@ function Player(box,ex){
                     :'<span class="gap"></span><span></span><span></span><span></span><span></span>';
       h+='<span></span><span class="l'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.l||L.l)+'</span><span class="e'+cls+(L.fin?' fin':'')+'">=</span><span class="r'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.r||L.r)+'</span><span></span>';
     }
-    g.innerHTML=h; note.innerHTML=ex.lines[i].note||'';
+    if(window.OefenlabUitleg)OefenlabUitleg.wissel(g,function(){g.innerHTML=h},String(i));else g.innerHTML=h; note.innerHTML=ex.lines[i].note||'';
     $('.pl-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.pl-prev',box).disabled=i===0; $('.pl-next',box).disabled=i>=n-1;
     $('.pl-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
@@ -180,7 +180,7 @@ function Player(box,ex){
 function Script(box,opt){
   /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
   var i=0, play=false, t=0, n=opt.steps.length;
-  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div></div><p class="pl-note" aria-live="polite"></p><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
     '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
   var stage=$('.sc-stage',box);
   function show(){

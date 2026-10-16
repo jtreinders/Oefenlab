@@ -386,7 +386,7 @@ function it(v){return '<i>'+v+'</i>'}
 function N(n){return fmt(Q(n))}
 
 /* ---------- niveau ---------- */
-var LKEY='vergelijkingen-niveau', LNAME={k:'KGT',t:'vmbo-T',h:'havo'};
+var LKEY='vergelijkingen-niveau', LNAME={k:'vmbo kader/TL',t:'TL',h:'havo'};
 function LV(){try{var v=localStorage.getItem(LKEY);return v==='k'||v==='t'||v==='h'?v:'t'}catch(e){return 't'}}
 function LVset(){try{return !!localStorage.getItem(LKEY)}catch(e){return false}}
 function onLv(lv){return !lv||lv.indexOf(LV())>=0}
@@ -421,7 +421,7 @@ var ARROW='<svg viewBox="0 0 20 40" aria-hidden="true"><path class="ar" d="M17 3
 /* ---------- stap voor stap, geanimeerd ---------- */
 function Player(box,ex){
   var i=0, play=false, t=0, n=ex.lines.length;
-  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div></div><p class="pl-note" aria-live="polite"></p>'+
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div>'+
     '<div class="bar"><button type="button" class="btn primary pl-play">Afspelen</button><button type="button" class="btn pl-prev">Vorige</button>'+
     '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div>';
   var g=$('.pl',box), note=$('.pl-note',box);
@@ -433,7 +433,7 @@ function Player(box,ex){
                     :'<span class="gap"></span><span></span><span></span><span></span><span></span>';
       h+='<span></span><span class="l'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.l||L.l)+'</span><span class="e'+cls+(L.fin?' fin':'')+'">=</span><span class="r'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.r||L.r)+'</span><span></span>';
     }
-    g.innerHTML=h; note.innerHTML=ex.lines[i].note||'';
+    if(window.OefenlabUitleg)OefenlabUitleg.wissel(g,function(){g.innerHTML=h},String(i));else g.innerHTML=h; note.innerHTML=ex.lines[i].note||'';
     $('.pl-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.pl-prev',box).disabled=i===0; $('.pl-next',box).disabled=i>=n-1;
     $('.pl-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
@@ -456,7 +456,7 @@ function Player(box,ex){
 function Script(box,opt){
   /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
   var i=0, play=false, t=0, n=opt.steps.length;
-  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div></div><p class="pl-note" aria-live="polite"></p><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
     '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
   var stage=$('.sc-stage',box);
   function show(){
@@ -932,7 +932,7 @@ G.l3=function(){
   return tryGen(function(){var f=pick([[1,2],[1,5],[1,4],[1,10],[3,2],[5,2],[1,20],[2,5]]),x=f[1]*ri(1,6),aq=Q(f[0],f[1]),bq=Q(ri(1,12)*pick([1,-1]),2),cq=add(mul(aq,Q(x)),bq);
     if(isZ(cq))return null;return twoStep(aq,bq,cq)});
 };
-/* x aan beide kanten, drie stappen; vanaf vmbo-T soms een kommagetal als antwoord */
+/* x aan beide kanten, drie stappen; vanaf TL soms een kommagetal als antwoord */
 G.l4=function(){
   var v=letter(), half=Math.random()<.3;
   var e=tryGen(function(){var a=ri(-4,9),c=nz(-6,8),x,b=nz(-12,15),d,dd=a-c;if(!a||Math.abs(dd)<2)return null;
@@ -1089,7 +1089,7 @@ function verhaal(opt){ /* opt: dal (dalend toegestaan), solve: 'balans'|'klem'|'
 }
 G.verhaal2=function(){return verhaal({})};
 G.verhaal3=function(){return K()?verhaal({only:['zegel','pup','haar','werk']}):(Math.random()<.5?raadsel(false):verhaal({only:['zegel','pup','haar','werk']}))};
-/* getallenraadsels (vmbo-T en havo) */
+/* getallenraadsels (TL en havo) */
 function raadsel(both){
   var v='x', a=ri(2,9), b=nz(-30,40), x=K()?ri(1,12):nz(-8,15), c, said, side, R;
   if(!both){
@@ -1107,7 +1107,7 @@ function raadsel(both){
     {kind:'num',q:'Los de vergelijking op met de balansmethode. Welk getal had '+n+' in gedachten?',pre:it(v)+' = ',ans:Q(x),hint:both?'Zorg eerst dat de '+v+' uit het rechterlid verdwijnt.':'Werk eerst het losse getal weg en deel dan door '+a+'.'}];
   return {v:v,label:'Raadsel',head:'<span class="ctx">'+n+' heeft een raadsel: ‘'+said+'’</span>',steps:steps,done:n+' had '+N(x)+' in gedachten.'};
 }
-/* twee abonnementen of tarieven: wanneer even duur? (vmbo-T en havo) */
+/* twee abonnementen of tarieven: wanneer even duur? (TL en havo) */
 G.evenduur=function(){
   return tryGen(function(){
     var x=ri(2,20)*pick([1,5,10]), a1=dec(ri(2,9)*5,100), a2=add(a1,dec(ri(1,6)*5,100)), b2=dec(ri(1,12)*25,100), b1=add(b2,mul(sub(a2,a1),Q(x)));
@@ -1175,6 +1175,7 @@ initPage({id:'p1',
   {id:'zoek',title:'Zoek de oplossing',goal:5,intro:'Schrijf de oplossing op. Controleer in je hoofd door in te vullen.',make:G.zoek}]});
 
 </script>
+<script src="../../gedeeld/uitleg-animatie.js"></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

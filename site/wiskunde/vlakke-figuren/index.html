@@ -352,8 +352,8 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
   <header><h1>Vlakke figuren</h1><p>Kies eerst je niveau. Dan krijg je opgaven die bij jou passen. Elk onderdeel heeft Oefenen, Vrij proberen en Uitleg. Je voortgang wordt op dit apparaat bewaard.</p></header>
   <section class="panel" aria-labelledby="nivh"><h2 id="nivh">Mijn niveau</h2>
     <div class="niv" id="niv" role="group" aria-label="Niveau">
-      <button type="button" data-l="k" aria-pressed="false"><b>KGT</b><span>vmbo basis, kader, gemengd</span></button>
-      <button type="button" data-l="t" aria-pressed="false"><b>vmbo-T</b><span>theoretische leerweg</span></button>
+      <button type="button" data-l="k" aria-pressed="false"><b>vmbo kader/TL</b><span>kader en theoretische leerweg</span></button>
+      <button type="button" data-l="t" aria-pressed="false"><b>TL</b><span>theoretische leerweg</span></button>
     </div>
     <p class="muted" id="nivMsg" aria-live="polite"></p>
   </section>
@@ -362,14 +362,14 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 </main>
 <script>
 var PAGES=[{"f": "namen.html", "t": "Namen van vlakke figuren", "k": "Driehoeken, vierhoeken, veelhoeken en de tekens in een tekening.", "id": "p1", "lv": "kt", "extra": false, "parts": [{"id": "tekens", "g": 4, "lv": ""}, {"id": "drie", "g": 4, "lv": ""}, {"id": "vier", "g": 5, "lv": ""}, {"id": "veel", "g": 3, "lv": ""}, {"id": "raadsel", "g": 4, "lv": ""}]}, {"f": "hoeken-driehoek.html", "t": "Hoeken in een driehoek", "k": "Hoekensom 180°, bijzondere driehoeken en de gestrekte hoek.", "id": "p2", "lv": "kt", "extra": false, "parts": [{"id": "som", "g": 4, "lv": ""}, {"id": "bijz", "g": 4, "lv": ""}, {"id": "gestrekt", "g": 3, "lv": ""}, {"id": "puzzel", "g": 3, "lv": ""}]}, {"f": "driehoeken-tekenen.html", "t": "Driehoeken tekenen", "k": "Schets maken, tekenen met koershoekmeter en passer.", "id": "p3", "lv": "kt", "extra": false, "parts": [{"id": "schets", "g": 3, "lv": ""}, {"id": "hzh", "g": 2, "lv": ""}, {"id": "zhz", "g": 2, "lv": ""}, {"id": "zzz", "g": 2, "lv": ""}, {"id": "kan", "g": 3, "lv": "t"}]}, {"f": "parallellogram-ruit.html", "t": "Parallellogram en ruit", "k": "Eigenschappen, vierde punt in een rooster en tekenen met maten.", "id": "p4", "lv": "kt", "extra": false, "parts": [{"id": "eig", "g": 4, "lv": ""}, {"id": "punt", "g": 3, "lv": ""}, {"id": "ruit", "g": 3, "lv": ""}, {"id": "maten", "g": 2, "lv": ""}]}, {"f": "vlieger-trapezium.html", "t": "Vlieger en trapezium", "k": "Eigenschappen, spiegelen en het vierde punt kiezen.", "id": "p5", "lv": "kt", "extra": false, "parts": [{"id": "eig", "g": 4, "lv": ""}, {"id": "vlieger", "g": 3, "lv": ""}, {"id": "welke", "g": 3, "lv": ""}, {"id": "trap", "g": 4, "lv": ""}]}, {"f": "hoeken-vierhoek.html", "t": "Hoeken in vierhoeken", "k": "Hoekensom 360°, eigenschappen gebruiken en veelhoeken.", "id": "p6", "lv": "kt", "extra": false, "parts": [{"id": "som", "g": 4, "lv": ""}, {"id": "eig", "g": 4, "lv": ""}, {"id": "veel", "g": 3, "lv": ""}]}, {"f": "door-elkaar.html", "t": "Alles door elkaar", "k": "Opgaven uit alle onderdelen door elkaar, plus tekenen.", "id": "p7", "lv": "kt", "extra": false, "parts": [{"id": "mix", "g": 8, "lv": ""}, {"id": "teken", "g": 2, "lv": ""}]}];
-var PKEY='vlakke-figuren-voortgang', LKEY='vlakke-figuren-niveau', LNAME={k:'KGT',t:'vmbo-T'};
+var PKEY='vlakke-figuren-voortgang', LKEY='vlakke-figuren-niveau', LNAME={k:'vmbo kader/TL',t:'TL'};
 function loadP(){try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return {}}}
 function getL(){try{var v=localStorage.getItem(LKEY);if(!v){v=localStorage.getItem('vergelijkingen-niveau');v=v?(v==='k'?'k':'t'):null}return v}catch(e){return null}}
 var L=getL();
 function draw(){
   var lv=L||'t', P=loadP(), h='', n=0;
   document.querySelectorAll('#niv button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
-  document.getElementById('nivMsg').textContent=L?'Je ziet de onderdelen voor '+LNAME[L]+'. Je kunt dit altijd veranderen.':'Je hebt nog geen niveau gekozen. Je ziet nu de onderdelen voor vmbo-T.';
+  document.getElementById('nivMsg').textContent=L?'Je ziet de onderdelen voor '+LNAME[L]+'. Je kunt dit altijd veranderen.':'Je hebt nog geen niveau gekozen. Je ziet nu de onderdelen voor TL.';
   PAGES.forEach(function(p){
     if(p.lv.indexOf(lv)<0) return; n++;
     var parts=p.parts.filter(function(q){return !q.lv||q.lv.indexOf(lv)>=0}), done=0;

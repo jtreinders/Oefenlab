@@ -186,6 +186,7 @@ svg text{font-family:var(--ol-font)}
   </section>
 </main>
 
+<script src="koershoekmeter-instrument.js"></script>
 <script>
 (function(){
 'use strict';
@@ -224,33 +225,8 @@ function makeBoard(svg,opt){
 }
 
 /* =================== de koershoekmeter =================== */
-function buildScale(g){
-  let d='';
-  for(let i=0;i<360;i++){const len=i%10===0?16:i%5===0?11:7, s=Math.sin(rad(i)), c=-Math.cos(rad(i));
-    d+=`M${f(s*R)} ${f(c*R)}L${f(s*(R-len))} ${f(c*(R-len))}`;}
-  el('path',{d,stroke:'var(--k-ink)','stroke-width':.7,fill:'none'},g);
-  for(let i=0;i<360;i+=10) el('text',{x:0,y:-(R-27),'text-anchor':'middle','font-size':9.5,fill:'var(--k-ink)',transform:`rotate(${i})`},g,i);
-  ['N','NO','O','ZO','Z','ZW','W','NW'].forEach((w,k)=>{
-    const a=k*45, s=Math.sin(rad(a)), c=-Math.cos(rad(a));
-    if(k) el('line',{x1:f(s*8),y1:f(c*8),x2:f(s*96),y2:f(c*96),stroke:'var(--k-ink)','stroke-width':.8},g);
-    el('text',{x:f(s*110),y:f(c*110+4.5),'text-anchor':'middle','font-size':k?11:14,'font-weight':k?400:700,fill:'var(--k-ink)'},g,w);
-  });
-  el('path',{d:`M0 -8V-98M0 -120V-${R-32}`,stroke:'var(--k-ink)','stroke-width':2.2},g);
-  el('path',{d:'M0 -134l-5 12h10z',fill:'var(--k-ink)'},g);
-}
 function buildMeter(b){
-  const g=el('g',{class:'meter'},b.inst);
-  const disc=el('circle',{r:R,class:'m-disc'},g);
-  buildScale(el('g',{'pointer-events':'none'},g));
-  const ring=el('circle',{r:153,class:'m-ring'},g);
-  const grip=el('circle',{cx:0,cy:184,r:12,class:'m-grip'},g);
-  el('text',{x:0,y:189,'text-anchor':'middle','font-size':14,fill:'#fff','pointer-events':'none'},g,'↻');
-  const arm=el('g',{},g);
-  el('line',{x1:0,y1:0,x2:0,y2:-184,class:'m-red','pointer-events':'none'},arm);
-  const armhit=el('line',{x1:0,y1:-14,x2:0,y2:-184,class:'m-armhit'},arm);
-  const knob=el('circle',{cx:0,cy:-184,r:10,class:'m-knob'},arm);
-  el('circle',{r:6,class:'m-hub','pointer-events':'none'},g);
-  el('circle',{r:1.2,fill:'var(--k-ink)','pointer-events':'none'},g);
+  const {g,disc,ring,grip,arm,armhit,knob}=OefenlabKoershoekmeter.maak(b.inst);
   const s={x:400,y:405,rot:0,a:0,g,onChange:null};
   s.draw=()=>{g.setAttribute('transform',`translate(${f(s.x)} ${f(s.y)}) rotate(${f(s.rot)})`);arm.setAttribute('transform',`rotate(${f(s.a)})`);if(s.onChange)s.onChange();};
   const hook=(node,kind)=>{let d=null;

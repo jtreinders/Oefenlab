@@ -33,5 +33,5 @@ def maak_site(html):
 :root{--paper:var(--ol-bg);--panel:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--pen:var(--vak);--good:var(--ol-good);--bad:var(--ol-bad);--ui:var(--ol-font);color-scheme:light}
 </style>
 </head>''')
-    html = html.replace('</body>', '<script src="../../terug.js" defer></script>\n</body>')
+    html = html.replace('</body>', '<script src="../../gedeeld/uitleg-animatie.js"></script>\n<script src="../../terug.js" defer></script>\n</body>')
     return html

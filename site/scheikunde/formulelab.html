@@ -776,7 +776,7 @@ function canToggle(){ return !(tab==='oefen'&&Q&&!Q.done&&shown!==Q); }
 /* ---------- tabbladen ---------- */
 for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitleg','uitleg']])
   $(id).onclick=()=>{ WALK.stop&&WALK.stop(); setVMode('one'); tab=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t));render();};
-function render(){ if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
+function render(){ const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 
 /* ---------- leerpad ---------- */
 const LEVELS=[
@@ -1298,7 +1298,10 @@ function wireWalk(examples){
     document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
     document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
-    document.getElementById('wstep').innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;
+    const viewer=document.querySelector('.viewer-card');
+    if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>'+st[i].h;}
+    const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;};
+    if(window.OefenlabUitleg)OefenlabUitleg.wissel(stepBox,drawStep,ex+'/'+i);else drawStep();
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
@@ -1380,5 +1383,6 @@ window.FL={Q:()=>Q,checkName,checkFormula,allItems,allSalts,MOLS,makeRound,S:()=
 </script>
 
 <script src="../terug.js" defer></script>
+<script src="../gedeeld/uitleg-animatie.js"></script>
 </body>
 </html>

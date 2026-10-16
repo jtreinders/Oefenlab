@@ -96,10 +96,12 @@ def page(p):
   </section>
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </main>
+<script src="../koershoekmeter-instrument.js"></script>
 <script>
 var SITE={NAV}, THIS='{p['id']}';
 {lib}
 </script>
+<script src="../../gedeeld/uitleg-animatie.js"></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>
@@ -111,3 +113,5 @@ open(OUT+'index.html','w').write(idx)
 # lokaal testen: gedeelde bestanden
 os.makedirs(ROOT+'gedeeld',exist_ok=True)
 print('ok',len(SITE))
+
+shutil.copy(SRC+'koershoekmeter-instrument.js',ROOT+'wiskunde/koershoekmeter-instrument.js')

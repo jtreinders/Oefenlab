@@ -36,6 +36,6 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   nav={'prev':{'href':f'../index.html#{vak}','t':'Alle onderdelen'}}
   if nxt: nav['next']={'href':f'{nxt[0]}.html','t':nxt[1]}
   site=site.replace('<script>\n','<script>\nwindow.SITE_NAV='+json.dumps(nav,ensure_ascii=False)+';\n',1)
-  site=site.replace('</body>','<script src="../terug.js" defer></script>\n</body>')
+  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n<script src="../terug.js" defer></script>\n</body>')
   (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(site)
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))
