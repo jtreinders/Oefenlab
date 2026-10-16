@@ -2,20 +2,36 @@ name: Publicatie Mijndomein
 
 on:
   workflow_dispatch:
+    inputs:
+      actie:
+        description: 'Kies uitsluitend na controle voor testpublicatie'
+        type: choice
+        required: true
+        default: vergelijken
+        options:
+          - vergelijken
+          - publiceer-leesmij
+      bevestiging:
+        description: 'Voor publicatie exact PUBLICEREN invullen'
+        type: string
+        required: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: mijndomein-handmatig
+  cancel-in-progress: false
+
 jobs:
-  vergelijking:
+  verbinding:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: SFTP configureren
+      - name: SSH configureren
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
@@ -29,13 +45,33 @@ jobs:
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/known_hosts
-
       - name: SFTP-bibliotheek installeren
         run: pip install 'paramiko==3.5.1'
-
-      - name: Vergelijk websitebestanden zonder upload
+      - name: Websitebestanden vergelijken (alleen lezen)
+        if: ${{ inputs.actie == 'vergelijken' }}
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
         run: python3 .github/scripts/sftp_dry_run.py
+      - name: Bevestiging controleren
+        if: ${{ inputs.actie == 'publiceer-leesmij' }}
+        env:
+          DEPLOY_CONFIRM: ${{ inputs.bevestiging }}
+        run: test "$DEPLOY_CONFIRM" = "PUBLICEREN"
+      - name: Alleen LEESMIJ.txt publiceren
+        if: ${{ inputs.actie == 'publiceer-leesmij' }}
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_CONFIRM: ${{ inputs.bevestiging }}
+        run: python3 .github/scripts/sftp_publish_leesmij.py
+      - name: Back-up beschikbaar maken
+        if: ${{ always() && inputs.actie == 'publiceer-leesmij' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: leesmij-backup
+          path: deploy-backup/LEESMIJ.txt
+          if-no-files-found: ignore
+          retention-days: 7
