@@ -1,0 +1,41 @@
+import pathlib, re, json
+root=pathlib.Path(__file__).parent; d=root/'src'
+OL=(root/'oefenlab.css').read_text()
+base=(root/'ref/massa.css').read_text()
+base=re.sub(r'@media \(prefers-color-scheme: dark\)\{:root:not\(\[data-theme="light"\]\)\{.*?\}\}\n','',base,flags=re.S)
+base=re.sub(r':root\[data-theme="dark"\]\{.*?\}\n','',base,flags=re.S)
+css=OL.replace('@import url("lettertypen.css");','')+'\n'+base+'\n'+(d/'extra.css').read_text()+'\n'+(d/'audit.css').read_text()+'\n'+(d/'theme.css').read_text()
+css=css.replace('#1f8a4c','#17703f')
+jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','deeltjes.js','deel3d.js']
+js='\n'.join((d/f).read_text() for f in jsfiles)
+MEDIA=(d/'ghs.js').read_text()+'\n'+(d/'fotos.js').read_text()
+STUB='const GHS={},BORD={},FOTO={};\n'
+shell=(d/'shell.html').read_text()
+APPS={ # id: (vak, titel, sub, beschrijving, volgende app in dezelfde map)
+ 'stoffenlab':('scheikunde','Stoffenlab','stoffen, mengsels &amp; reacties','Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',('scheidingslab','Scheidingslab')),
+ 'scheidingslab':('scheikunde','Scheidingslab','mengsels scheiden','Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren, met de opstelling en ingezoomd op de deeltjes.',('meetlab','Meetlab')),
+ 'meetlab':('scheikunde','Meetlab','meten, omrekenen &amp; significante cijfers','Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien, significante cijfers, volume bepalen en rekenen met massa- en volumepercentage.',('deeltjeslab','Deeltjeslab')),
+ 'deeltjeslab':('scheikunde','Deeltjeslab','atomen, ionen &amp; soorten stoffen','Het periodiek systeem, de bouw van een atoom, ionen en het verschil tussen metalen, moleculaire stoffen en zouten.',('formulelab','Formulelab')),
+ 'gaslab':('natuurkunde','Gaslab','gas, druk &amp; gaswetten','Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.',('materialenlab','Materialenlab')),
+ 'materialenlab':('natuurkunde','Materialenlab','cohesie, rek &amp; spanning','Cohesie, adhesie en capillaire werking, met relatieve rek, spanning en elasticiteitsmodulus voor havo/vwo.',None),
+}
+out=root/'out'
+for aid,(vak,t,sub,desc,nxt) in APPS.items():
+  h=shell.replace('<title>Stoffenlab</title>',f'<title>{t}</title>')
+  h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
+  h=h.replace('Stoffenlab <small>stoffen, mengsels &amp; fasen</small>',f'{t} <small>{sub}</small>')
+  h=h.replace('<body>',f'<body data-vak="{vak}">')
+  h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+js)
+  # losse versie (voorbeeld/artifact): oefenlab-stijl ingebouwd
+  solo=h.replace('/*CSS*/',css).replace('@@THREE@@','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
+  (out/'los').mkdir(parents=True,exist_ok=True); (out/'los'/f'{aid}.html').write_text(solo)
+  # siteversie
+  site=h.replace('/*CSS*/',css).replace('@@THREE@@','../gedeeld/three/three.module.min.js')
+  site=re.sub(r'<link rel="preconnect"[^>]*>\n','',site)
+  site=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="../gedeeld/oefenlab.css">',site)
+  nav={'prev':{'href':f'../index.html#{vak}','t':'Alle onderdelen'}}
+  if nxt: nav['next']={'href':f'{nxt[0]}.html','t':nxt[1]}
+  site=site.replace('<script>\n','<script>\nwindow.SITE_NAV='+json.dumps(nav,ensure_ascii=False)+';\n',1)
+  site=site.replace('</body>','<script src="../terug.js" defer></script>\n</body>')
+  (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(site)
+  print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))

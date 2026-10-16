@@ -1,0 +1,113 @@
+import json,os,re,shutil,sys
+SRC=os.path.dirname(os.path.abspath(__file__))+'/'
+ROOT=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else SRC+'out/site')+'/'
+OUT=ROOT+'wiskunde/vlakke-figuren/'
+os.makedirs(OUT,exist_ok=True)
+def rd(f): return open(SRC+f).read()
+css=rd('base.css')+rd('extra.css')+rd('fig.css')
+lib=rd('lib.js')+rd('fig.js')+rd('tools.js')+rd('shapes.js')+rd('vf1.js')+rd('vf2.js')+rd('vf3.js')+rd('vf4.js')
+def svg(inner,w=70,h=46): return f'<svg viewBox="0 0 {w} {h}" aria-hidden="true">{inner}</svg>'
+TEK='<div class="tekens">'+''.join(f'<figure>{s}<figcaption>{t}</figcaption></figure>' for s,t in [
+ (svg('<line x1="6" y1="30" x2="64" y2="30" stroke="#16233b" stroke-width="2.5"/><line x1="32" y1="22" x2="32" y2="38" stroke="#16233b" stroke-width="2"/><line x1="38" y1="22" x2="38" y2="38" stroke="#16233b" stroke-width="2"/>'),'streepjes: even lang'),
+ (svg('<path d="M10 40 H62 M10 40 V6" fill="none" stroke="#16233b" stroke-width="2.5"/><path d="M10 28 H22 V40" fill="none" stroke="#16233b" stroke-width="1.6"/>'),'rechte hoek: 90°'),
+ (svg('<line x1="6" y1="14" x2="64" y2="14" stroke="#16233b" stroke-width="2.5"/><line x1="6" y1="36" x2="64" y2="36" stroke="#16233b" stroke-width="2.5"/><path d="M30 8 L38 14 L30 20 M30 30 L38 36 L30 42" fill="none" stroke="#16233b" stroke-width="2"/>'),'pijltjes: evenwijdig'),
+ (svg('<line x1="35" y1="2" x2="35" y2="44" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 4"/>'),'stippellijn: symmetrieas')])+'</div>'
+U={}
+U['p1']='''<p>Een <b>vlakke figuur</b> is plat: je tekent hem op papier. Een figuur met alleen rechte zijden heet een <b>veelhoek</b>. Het aantal hoekpunten geeft de naam: driehoek, vierhoek, vijfhoek, zeshoek, enzovoort. Ronde figuren zijn de <b>cirkel</b> en de <b>ellips</b>.</p>
+<p>In een tekening laat je eigenschappen zien met <b>tekens</b>:</p>'''+TEK+'''
+<p><b>Driehoeken</b>: gewone, rechthoekige, gelijkbenige, gelijkzijdige en gelijkbenige rechthoekige driehoek.</p>
+<p><b>Vierhoeken</b>: vierkant, rechthoek, parallellogram, ruit, vlieger, trapezium, gelijkbenig trapezium, rechthoekig trapezium en gewone vierhoek.</p>
+<p class="regel">Kies altijd de naam die het best past. Een vierkant is ook een rechthoek, maar je noemt het een vierkant.</p>'''
+U['p2']='''<ul><li>De drie hoeken van een driehoek zijn samen <b>180°</b>. Dat heet de <b>hoekensom</b>.</li>
+<li>Een <b>gelijkbenige</b> driehoek heeft een symmetrieas. De twee hoeken bij de basis zijn even groot.</li>
+<li>In een <b>gelijkzijdige</b> driehoek zijn alle hoeken 60°.</li>
+<li>In een <b>rechthoekige</b> driehoek is één hoek 90°. De andere twee zijn samen 90°.</li>
+<li>Twee hoeken die samen een rechte lijn vormen, zijn samen 180°: een <b>gestrekte hoek</b>.</li></ul>
+<p>Zijn er bij één hoekpunt meer hoeken? Dan geef je ze een nummer: <span class="math">∠D₁</span> en <span class="math">∠D₂</span>.</p>
+<p class="regel">Reken een ontbrekende hoek uit met 180 min de hoeken die je al weet.</p>'''
+U['p3']='''<ol><li>Maak eerst een <b>schets</b>. Zet de letters en de maten erbij.</li>
+<li>Teken de zijde die je kent met de liniaal.</li>
+<li>Ken je een hoek? Gebruik de <b>koershoekmeter</b>. Zet het midden op het hoekpunt en draai de noordpijl over de zijde. Draai de rode lijn met de klok mee naar het aantal graden en teken langs de rode lijn. Kom je aan de verkeerde kant uit? Neem dan 360 min het aantal graden.</li>
+<li>Ken je alleen zijden? Gebruik de <b>passer</b>. Stel de opening in op de liniaal, zet de punt op een hoekpunt en teken een boog. Het snijpunt van de twee bogen is het derde hoekpunt.</li></ol>
+<p class="regel">Gum de bogen van de passer niet uit. Zo laat je zien hoe je getekend hebt.</p>
+<p>Een driehoek bestaat niet altijd. Zijn twee hoeken samen 180° of meer, dan snijden de benen elkaar niet.</p>'''
+U['p4']='''<p><b>Parallellogram</b></p><ul><li>De overstaande zijden zijn evenwijdig en even lang.</li><li>De overstaande hoeken zijn even groot.</li><li>De diagonalen delen elkaar middendoor.</li></ul>
+<p><b>Ruit</b>: een parallellogram met vier even lange zijden. Daarom geldt ook:</p><ul><li>De diagonalen staan loodrecht op elkaar.</li><li>De diagonalen zijn symmetrieassen en delen de hoeken middendoor.</li></ul>
+<p class="regel">Vierde punt zoeken in een rooster? Tel de hokjes van B naar C. Ga vanaf A net zo veel hokjes. Daar ligt D.</p>
+<p>Tekenen met maten? Teken twee zijden en de hoek ertussen. Het vierde punt vind je met de passer: de overstaande zijden zijn even lang.</p>'''
+U['p5']='''<p><b>Vlieger</b></p><ul><li>Eén diagonaal is een symmetrieas.</li><li>De diagonalen staan loodrecht op elkaar.</li><li>Er zijn twee paar even lange zijden die naast elkaar liggen. Twee hoeken zijn even groot.</li></ul>
+<p><b>Trapezium</b>: twee zijden zijn evenwijdig.</p><ul><li><b>Rechthoekig trapezium</b>: ook twee rechte hoeken.</li><li><b>Gelijkbenig trapezium</b>: een symmetrieas, de schuine zijden zijn even lang en de hoeken zijn twee aan twee gelijk.</li></ul>
+<p class="regel">Vierde punt van een vlieger? Spiegel het punt in de symmetrieas.</p>'''
+U['p6']='''<ul><li>De vier hoeken van een vierhoek zijn samen <b>360°</b>. Een diagonaal verdeelt de vierhoek in twee driehoeken: 2 × 180° = 360°.</li>
+<li>Gebruik eerst de eigenschappen van de figuur. In een parallellogram zijn de overstaande hoeken gelijk. In een vlieger en een gelijkbenig trapezium helpt de symmetrieas.</li>
+<li>Een veelhoek verdeel je met diagonalen vanuit één hoekpunt in driehoeken. Een vijfhoek: 3 driehoeken, dus 540°. Een zeshoek: 4 driehoeken, dus 720°.</li></ul>
+<p class="regel">Hoekensom van een veelhoek: (aantal hoekpunten − 2) × 180°.</p>'''
+J='<td class="j">✓</td>'; N='<td class="n">–</td>'
+rows=[('twee paar evenwijdige zijden','VRrP'),('minstens één paar evenwijdige zijden','VRrPGTt'),('alle zijden even lang','Vr'),('overstaande zijden even lang','VRrP'),('vier rechte hoeken','VR'),
+ ('diagonalen staan loodrecht op elkaar','Vrv'),('diagonalen delen elkaar middendoor','VRrP'),('diagonalen even lang','VRG'),('minstens één symmetrieas','VRrvG')]
+cols=[('V','vierkant'),('R','rechthoek'),('r','ruit'),('P','parallel&shy;logram'),('v','vlieger'),('G','gelijkbenig trapezium'),('T','rechthoekig trapezium'),('t','trapezium')]
+tbl='<div class="tblw"><table class="ptbl"><caption class="muted" style="text-align:left">Eigenschappen van vierhoeken</caption><tr><th scope="col">eigenschap</th>'+''.join(f'<th scope="col">{c[1]}</th>' for c in cols)+'</tr>'
+for r,k in rows: tbl+=f'<tr><th scope="row">{r}</th>'+''.join(J if c[0] in k else N for c in cols)+'</tr>'
+tbl+='</table></div>'
+U['p7']='''<p>Hoe heet een vierhoek? Stel jezelf drie vragen, in deze volgorde:</p>
+<ol><li>Hoeveel paar <b>evenwijdige zijden</b>? Twee paar: parallellogram, ruit, rechthoek of vierkant. Eén paar: een trapezium. Geen: vlieger of gewone vierhoek.</li>
+<li>Zijn er <b>rechte hoeken</b>?</li><li>Welke zijden zijn <b>even lang</b>?</li></ol>'''+tbl+'''
+<p class="regel">Hoeken: driehoek samen 180°, vierhoek samen 360°.</p>'''
+def P(id,f,t,k,lead,parts):return dict(id=id,f=f,t=t,k=k,lv='kt',lead=lead,parts=parts)
+SITE=[
+ P('p1','namen.html','Namen van vlakke figuren','Driehoeken, vierhoeken, veelhoeken en de tekens in een tekening.','Elke figuur heeft een naam. Die naam vertelt iets over de zijden en de hoeken.',[('tekens',4),('drie',4),('vier',5),('veel',3),('raadsel',4)]),
+ P('p2','hoeken-driehoek.html','Hoeken in een driehoek','Hoekensom 180°, bijzondere driehoeken en de gestrekte hoek.','De drie hoeken van een driehoek zijn samen altijd 180°.',[('som',4),('bijz',4),('gestrekt',3),('puzzel',3)]),
+ P('p3','driehoeken-tekenen.html','Driehoeken tekenen','Schets maken, tekenen met koershoekmeter en passer.','Je tekent een driehoek met een liniaal, een koershoekmeter of een passer.',[('schets',3),('hzh',2),('zhz',2),('zzz',2),('kan',3,'t')]),
+ P('p4','parallellogram-ruit.html','Parallellogram en ruit','Eigenschappen, vierde punt in een rooster en tekenen met maten.','Een parallellogram heeft twee paar evenwijdige zijden. Een ruit is een parallellogram met vier even lange zijden.',[('eig',4),('punt',3),('ruit',3),('maten',2)]),
+ P('p5','vlieger-trapezium.html','Vlieger en trapezium','Eigenschappen, spiegelen en het vierde punt kiezen.','Een vlieger heeft een diagonaal als symmetrieas. Een trapezium heeft twee evenwijdige zijden.',[('eig',4),('vlieger',3),('welke',3),('trap',4)]),
+ P('p6','hoeken-vierhoek.html','Hoeken in vierhoeken','Hoekensom 360°, eigenschappen gebruiken en veelhoeken.','De vier hoeken van een vierhoek zijn samen 360°.',[('som',4),('eig',4),('veel',3)]),
+ P('p7','door-elkaar.html','Alles door elkaar','Opgaven uit alle onderdelen door elkaar, plus tekenen.','Nu staan alle soorten opgaven door elkaar. Herken eerst wat voor figuur het is.',[('mix',8),('teken',2)]),
+]
+NAV=json.dumps([dict(id=p['id'],f=p['f'],t=p['t'],lv=p['lv']) for p in SITE],ensure_ascii=False)
+HEAD='''<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<style>
+{css}</style>
+</head>
+<body data-vak="wiskunde">
+'''
+def page(p):
+    return HEAD.format(title='Vlakke figuren · '+p['t'],css=css)+f'''<main class="wrap">
+  <nav class="top" aria-label="Navigatie"><a href="index.html">Vlakke figuren: overzicht</a><span class="nr" id="lesnr"></span></nav>
+  <header><h1>{p['t']}</h1><p>{p['lead']}</p></header>
+  <nav class="views" id="views" aria-label="Delen van dit onderdeel">
+    <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
+    <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>
+    <button type="button" data-v="uitleg" aria-pressed="false">Uitleg</button>
+  </nav>
+  <section class="view" id="v-oefen" hidden><div class="panel"><h2>Oefenen</h2><div class="tabs" id="tabs"></div><div id="stage"></div></div></section>
+  <section class="view" id="v-vrij" hidden><div class="panel"><h2>Vrij proberen</h2><div id="vrij"></div></div></section>
+  <section class="view" id="v-uitleg" hidden>
+    <div class="panel uitleg"><h2>Uitleg</h2>
+{U[p['id']]}
+    </div>
+    <div class="panel"><h2>Stap voor stap</h2><div id="player"></div></div>
+    <div id="extra"></div>
+  </section>
+  <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
+</main>
+<script>
+var SITE={NAV}, THIS='{p['id']}';
+{lib}
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
+'''
+for p in SITE: open(OUT+p['f'],'w').write(page(p))
+meta=[dict(f=p['f'],t=p['t'],k=p['k'],id=p['id'],lv=p['lv'],extra=False,parts=[dict(id=q[0],g=q[1],lv=(q[2] if len(q)>2 else '')) for q in p['parts']]) for p in SITE]
+idx=rd('index_vf.tpl').replace('/*CSS*/',css).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
+open(OUT+'index.html','w').write(idx)
+# lokaal testen: gedeelde bestanden
+os.makedirs(ROOT+'gedeeld',exist_ok=True)
+print('ok',len(SITE))

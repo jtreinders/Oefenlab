@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Schakelingenlab – gelijkstroom</title>
+<!--
+  Schakelingenlab – gelijkstroom (stap 1)
+  Eén zelfstandig HTML5-bestand, geen externe bestanden nodig.
+
+  Opbouw van de code (zoek op de kopjes "// =====" om snel te navigeren):
+    INSTELLINGEN       – natuurkundige constanten en standaardwaarden (hier kun je makkelijk dingen aanpassen)
+    HULPFUNCTIES       – getalnotatie met komma, rotatie, enz.
+    REKENHART          – knooppuntanalyse (MNA) met iteratie voor niet-lineaire onderdelen
+    ONDERDELEN         – per onderdeel: aansluitingen, natuurkunde, tekening (realistisch + schema), bewerkpaneel
+    TEKENEN            – canvas, elektronen, labels
+    BEDIENING          – slepen, verbinden, gereedschapskist, bewerkpaneel, opslaan/openen
+-->
+<style>
+  /*FONTS*/
+  :root{
+    --work:#F2F6FA; --panel:#FFFFFF; --ink:#213B5B; --muted:#6A7F96; --accent:#3478C0; --accent-soft:#EAF2FB;
+    --line:#DCE5EE; --bar:#213B5B; --danger:#C0392B; --r:10px;
+    --shadow:0 1px 2px rgba(33,59,91,.06),0 4px 14px rgba(33,59,91,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--work);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);
+    -webkit-user-select:none;user-select:none;touch-action:none;accent-color:var(--accent);font-feature-settings:"tnum" 1}
+  #cv{position:absolute;left:0;top:0;width:100%;height:calc(100% - 48px);display:block;cursor:default}
+
+  /* gereedschapskist links */
+  #toolbox{position:absolute;left:12px;top:12px;bottom:64px;width:152px;background:var(--panel);border-radius:var(--r);
+    overflow-y:auto;overflow-x:hidden;padding:8px;box-shadow:var(--shadow);z-index:3;scrollbar-width:thin;border:1px solid var(--line)}
+  .tgroup{font-size:12px;font-weight:600;color:var(--muted);margin:14px 4px 6px;line-height:1.25}
+  .tgroup:first-child{margin-top:4px}
+  .tool{display:flex;flex-direction:column;align-items:center;padding:8px 4px 7px;border-radius:var(--r);cursor:grab;margin-bottom:4px;border:1.5px solid transparent;transition:background .12s,border-color .12s}
+  .tool:hover{background:var(--accent-soft)}
+  .tool:active{cursor:grabbing;border-color:var(--accent);background:var(--accent-soft)}
+  .tool canvas{width:120px;height:60px;pointer-events:none}
+  .tool span{font-size:13px;font-weight:600;margin-top:4px;text-align:center;pointer-events:none}
+
+  /* instellingen rechts */
+  #panel{position:absolute;right:12px;top:12px;width:216px;display:flex;flex-direction:column;gap:10px;z-index:3;font-size:14px;max-height:calc(100% - 76px);overflow-y:auto}
+  .card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:10px 12px 12px}
+  .card h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+  .seg{display:flex;flex-direction:column;gap:4px}
+  .seg.row{flex-direction:row}
+  .seg label{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);cursor:pointer;font-weight:500;flex:1;justify-content:flex-start;min-height:36px}
+  .seg.row label{justify-content:center}
+  .seg label:hover{background:var(--accent-soft)}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .seg label .ic{width:16px;text-align:center}
+  .chk label::before{content:"";width:16px;height:16px;border-radius:4px;border:1.5px solid #9fb2c6;flex:none;background:#fff}
+  .chk label:has(input:checked)::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--accent)}
+  .envrow{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 2px;font-size:13.5px}
+  .envrow b{font-weight:600}
+  .card input[type=range]{width:100%;margin:4px 0 8px}
+  .hint{font-size:12px;color:var(--muted);margin-top:-4px}
+
+  /* bewerkpaneel onder */
+  #edit{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;background:var(--panel);border-radius:var(--r);border:1px solid var(--line);
+    padding:10px 14px;font-size:14px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+    max-width:calc(100% - 440px);z-index:4}
+  #edit[hidden]{display:none}
+  #edit .title{font-weight:700;color:var(--accent)}
+  #edit .ctl{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  #edit .ctl[hidden]{display:none}
+  #edit input[type=range]{width:150px}
+  #edit .val{min-width:64px;font-weight:600}
+  #edit select{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1.5px solid var(--line);color:var(--ink);background:#fff}
+  #edit .info{color:var(--muted)}
+  #edit .warn{color:var(--danger);font-weight:600}
+  button{font:inherit;font-size:13.5px;font-weight:600;padding:7px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink);min-height:34px}
+  button:hover{background:var(--accent-soft);border-color:var(--accent)}
+  button.danger{color:var(--danger)}
+  #zoom{position:absolute;left:176px;bottom:64px;display:flex;gap:8px;z-index:3}
+  #zoom button{width:40px;height:40px;font-size:20px;padding:0;border-radius:var(--r);box-shadow:var(--shadow)}
+
+  /* balk onder */
+  #bar{position:absolute;left:0;right:0;bottom:0;height:48px;background:var(--bar);color:#fff;display:flex;align-items:center;padding:0 16px;gap:8px;z-index:5}
+  #bar .name{font-size:16px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+  #bar button:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  #bar button.danger{color:#FFC2BB}
+
+  /* meettabel */
+  #meas{position:absolute;right:240px;top:12px;width:310px;background:var(--panel);border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 12px;z-index:4;font-size:13.5px}
+  #meas[hidden]{display:none}
+  #meas .mhead{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+  #meas .mhead button{border:0;padding:2px 8px;min-height:0}
+  #meas .mhint{color:var(--muted);font-size:12px;margin:2px 0 8px}
+  #meas .mtablewrap{max-height:170px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+  #meas table{border-collapse:collapse;width:100%}
+  #meas th{background:#F5F8FB;font-size:12px;font-weight:600;padding:5px;position:sticky;top:0}
+  #meas td{padding:3px 4px;text-align:center;border-top:1px solid #EEF2F6}
+  #meas td input{width:84px;font:inherit;text-align:right;border:1.5px solid var(--line);border-radius:6px;padding:3px 5px;color:var(--ink);-webkit-user-select:text;user-select:text}
+  #meas td button{border:0;padding:0 6px;color:var(--danger);background:none;min-height:0}
+  #meas .mbtns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  #meas .mbtns button{padding:6px 10px;font-size:12.5px;min-height:30px}
+  #mGraph{width:100%;height:auto;display:block}
+
+  #warnbox{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#FDF0EE;border:1.5px solid #E5A39B;color:var(--danger);
+    padding:8px 14px;border-radius:var(--r);font-size:14px;font-weight:600;z-index:4;pointer-events:none;box-shadow:var(--shadow)}
+  #toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 10px 8px 16px;border-radius:var(--r);display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500;z-index:6;box-shadow:var(--shadow)}
+  #toast[hidden]{display:none}
+  #toast button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  #toast button[hidden]{display:none}
+  #warnbox::before{content:"⚠ "}
+  #warnbox[hidden]{display:none}
+  @media (max-width:860px){ #panel{width:180px;font-size:13px} #toolbox{width:128px} .tool canvas{width:100px;height:50px} #zoom{left:150px} #edit{max-width:calc(100% - 340px)} #meas{right:200px} }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="toolbox"></div>
+<div id="panel">
+  <div class="card">
+    <h3>Stroom tonen als</h3>
+    <div class="seg">
+      <label><input type="radio" name="flow" value="e" checked><span class="ic">●</span> Elektronen</label>
+      <label><input type="radio" name="flow" value="c"><span class="ic">➜</span> Conventioneel</label>
+      <label><input type="radio" name="flow" value="0"><span class="ic">○</span> Uit</label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Weergave</h3>
+    <div class="seg row">
+      <label><input type="radio" name="view" value="real" checked> Realistisch</label>
+      <label><input type="radio" name="view" value="schema"> Schema</label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tonen en horen</h3>
+    <div class="seg chk">
+      <label><input type="checkbox" id="chkLabels" checked> Namen</label>
+      <label><input type="checkbox" id="chkValues"> Waarden</label>
+      <label><input type="checkbox" id="chkPower"> Vermogen</label>
+      <label><input type="checkbox" id="chkSound" checked> Geluid</label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Omgeving</h3>
+    <div class="envrow"><span>🌡 Temperatuur</span><b id="tVal">20 °C</b></div>
+    <input type="range" id="tEnv" min="-10" max="150" step="1" value="20">
+    <div class="envrow"><span>☀ Licht</span><b id="lVal">300 lux</b></div>
+    <input type="range" id="lEnv" min="-1" max="5" step="0.02" value="2.48">
+    <div class="hint" id="lDesc">kamerlicht</div>
+  </div>
+</div>
+<div id="meas" hidden>
+  <div class="mhead"><b>Meettabel</b><button id="mClose" title="Sluiten">✕</button></div>
+  <div class="mhint">Lees de meters af of typ zelf waarden in.</div>
+  <div class="mtablewrap"><table id="mTable"><thead><tr><th>#</th><th>U (V)</th><th>I (A)</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="mbtns"><button id="mRead">Meters aflezen</button><button id="mAdd">+ Rij</button><button id="mCopy" title="Kopiëren om in Excel te plakken">Kopieer</button><button id="mClear" class="danger">Wis</button></div>
+  <canvas id="mGraph" width="600" height="400"></canvas>
+</div>
+<div id="edit" hidden></div>
+<div id="warnbox" hidden></div>
+<div id="toast" hidden><span></span><button id="toastUndo">Ongedaan maken</button></div>
+<div id="zoom">
+  <button id="zin" title="Inzoomen">+</button>
+  <button id="zout" title="Uitzoomen">−</button>
+  <button id="zreset" title="Beeld herstellen" style="font-size:16px">⟲</button>
+</div>
+<div id="bar">
+  <div class="name">Schakelingenlab · gelijkstroom</div>
+  <button id="btnTidy" title="Onderdelen uitlijnen en draden netjes recht leggen">✨ Netjes ordenen</button>
+  <button id="btnMeas" title="Meettabel en (I,U)-diagram">Meettabel</button>
+  <button id="btnSave" title="Schakeling opslaan als bestand">Opslaan</button>
+  <button id="btnLoad" title="Schakeling openen uit bestand">Openen</button>
+  <button id="btnClear" class="danger" title="Alles wissen">Alles wissen</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+</div>
+<script>
