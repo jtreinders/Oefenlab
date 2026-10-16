@@ -13,21 +13,35 @@ jobs:
       - name: SSH configureren
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
         run: |
+          set -eu
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/known_hosts
 
-      - name: Verbinding testen
+      - name: SSH verbinding testen
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
         run: |
-          echo "Configuratie van GitHub Actions is gestart."
+          set -eu
           test -n "$SSH_HOST"
           test -n "$SSH_USER"
           test -n "$DEPLOY_PATH"
-          echo "Verbindingsgegevens zijn aanwezig."
+
+          ssh -i ~/.ssh/id_ed25519 \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            "$SSH_USER@$SSH_HOST" \
+            "ls -ld '$DEPLOY_PATH'"
+
+          echo "SSH-verbinding geslaagd."
           echo "Er zijn geen bestanden gewijzigd."
