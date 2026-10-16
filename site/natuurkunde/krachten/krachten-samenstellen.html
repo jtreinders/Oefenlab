@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oefen met krachtpijlen, meten en rekenen. Bekijk de uitleg stap voor stap.">
 <title>Krachten samenstellen</title>
-<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <style>
 /* Layout: tekenveld links als werkblad, opgavekaart rechts; onderdelen als strook erboven, opties daaronder. */
 :root{
@@ -17,22 +18,6 @@
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0e1520; --surface:#17202e; --canvas:#131b28; --tray:#1b2636;
-  --ink:#e8eef8; --muted:#9dabc0; --line:#2d3b51;
-  --kracht:#5eb2ff; --k1:#5eb2ff; --k2:#c39bff; --k3:#5fd3c0; --res:#ff9a5c;
-  --good:#62d394; --good-bg:#143326; --bad:#ff8f85; --bad-bg:#3a1c1a;
-  --staal:#7d8ba0; --hout:#a07c4c; --rood:#cf5b50; --grond:#394a61; --karton:#ad9068; --licht:#e9c84f; --pen:#9cc3ff; --mark:#ffb347;
-  --g-fill:#9db4c6; --g-ink:#e3edf5; --g-scale:#8cc4f5; --g-band:#75640c; --g-red:#ff5c8a; --g-disc:#10202e;
-  color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0e1520; --surface:#17202e; --canvas:#131b28; --tray:#1b2636;
-  --ink:#e8eef8; --muted:#9dabc0; --line:#2d3b51;
-  --kracht:#5eb2ff; --k1:#5eb2ff; --k2:#c39bff; --k3:#5fd3c0; --res:#ff9a5c;
-  --good:#62d394; --good-bg:#143326; --bad:#ff8f85; --bad-bg:#3a1c1a;
-  --staal:#7d8ba0; --hout:#a07c4c; --rood:#cf5b50; --grond:#394a61; --karton:#ad9068; --licht:#e9c84f; --pen:#9cc3ff; --mark:#ffb347;
-  --g-fill:#9db4c6; --g-ink:#e3edf5; --g-scale:#8cc4f5; --g-band:#75640c; --g-red:#ff5c8a; --g-disc:#10202e;
-  color-scheme:dark }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -164,9 +149,12 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 .vervolg a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}
 .vervolg a.verder{background:var(--ink);color:var(--surface);margin-left:auto}
 .vervolg a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Aansluiting op de gedeelde Oefenlab-stijl; diagramkleuren blijven onderscheidbaar. */
+:root{--bg:var(--ol-bg);--surface:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--good:var(--ol-good);--bad:var(--ol-bad);--good-bg:var(--ol-good-bg);--bad-bg:var(--ol-bad-bg);--body:var(--ol-font)}
+.niveau[aria-pressed="true"]{border-color:var(--vak)}
 </style>
 </head>
-<body>
+<body data-vak="natuurkunde">
 
 <div class="wrap">
   <header>
@@ -282,6 +270,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
   <nav class="vervolg" id="vervolg" aria-label="Andere onderdelen">
     <a href="krachten-tekenen.html">← Krachten tekenen</a>
     <a class="verder" href="index.html">Alle onderdelen →</a>
+  <a href="../hefbomen-katrollen.html">Hefbomen en katrollen →</a>
   </nav>
 </div>
 
@@ -935,8 +924,8 @@ $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListen
 
 /* ---------- uitleg: korte theorie per onderdeel ---------- */
 var THEORIE={
- lijn:['Krachten op één lijn','<ul><li>Werken de krachten dezelfde kant op? Dan tel je ze op.</li><li>Werken ze tegen elkaar in? Dan trek je de kleinste af van de grootste.</li><li>De resulterende kracht wijst naar de kant die het sterkst trekt of duwt.</li><li>Zijn de krachten even groot en tegengesteld? Dan is de resulterende kracht 0 N.</li></ul>'],
- kopstaart:['Kop-staartmethode','<ul><li>Verschuif een kopie van de ene kracht. Draai hem niet en maak hem niet langer of korter.</li><li>Zet de staart van de kopie op de kop (de punt) van de andere kracht.</li><li>De resulterende kracht loopt van het begin van de eerste kracht naar de kop van de kopie.</li><li>Meet de lengte en reken om met de krachtenschaal.</li></ul>'],
+ lijn:['Krachten op één lijn','<ul><li>Werken de krachten dezelfde kant op? Dan tel je ze op.</li><li>Werken ze tegen elkaar in? Dan trek je de kleinste af van de grootste.</li><li>De resulterende kracht wijst naar de kant die het sterkst trekt of duwt.</li><li>Zijn de krachten even groot en tegengesteld? Dan is de resulterende kracht 0 N.</li><li>Somkracht 0 betekent niet altijd draaievenwicht. Twee tegengestelde krachten op verschillende werklijnen kunnen samen een draaiend effect hebben. Onderzoek dit bij <a href="../hefbomen-katrollen.html">Hefboom in evenwicht</a>, onder Vrij proberen.</li></ul>'],
+ kopstaart:['Kop-staartmethode','<ul><li>Verschuif voor de vectorsom een kopie van de ene kracht. Draai hem niet en maak hem niet langer of korter. Dit is een rekenconstructie: in de echte situatie verplaats je het aangrijpingspunt niet zomaar, want het moment kan dan veranderen.</li><li>Zet de staart van de kopie op de kop (de punt) van de andere kracht.</li><li>De resulterende kracht loopt van het begin van de eerste kracht naar de kop van de kopie.</li><li>Meet de lengte en reken om met de krachtenschaal.</li></ul>'],
  para:['Parallellogrammethode','<ul><li>Beide krachten beginnen in hetzelfde punt P.</li><li>Trek door de punt van F₁ een lijn evenwijdig aan F₂.</li><li>Trek door de punt van F₂ een lijn evenwijdig aan F₁.</li><li>Zo ontstaat een parallellogram. De resulterende kracht loopt van P naar het snijpunt van de lijnen.</li></ul>'],
  ontbind:['Ontbinden','<ul><li>Bij ontbinden splits je één kracht in twee krachten, langs twee richtingen a en b.</li><li>Trek door de punt van de kracht een lijn evenwijdig aan a en een lijn evenwijdig aan b.</li><li>De twee krachten lopen van P tot waar die lijnen a en b snijden.</li><li>Samen hebben ze hetzelfde effect als de oorspronkelijke kracht.</li></ul>']
 };

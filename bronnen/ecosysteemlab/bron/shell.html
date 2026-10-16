@@ -1,0 +1,405 @@
+<style>
+/* Opzet: kop met ronde en knop, daaronder drie kolommen: bediening | voedselweb | wat er gebeurt. Smal: alles onder elkaar. */
+:root{
+  --ink:#16233b; --soft:#55647e; --line:#c9d4e5; --surface:#ffffff;
+  --paper:#f4f7f1; --paper-line:#dfe7dc; --margin:#e7a3a0;
+  --acc:#15803d; --acc-soft:#e3f3e8; --acc-ink:#0f5a2b;
+  --good:#17703f; --good-bg:#e4f3ea; --bad:#b3261e; --bad-bg:#fbe7e5; --warn:#8a5a00; --warn-bg:#fbf1da;
+  --lv-prod:#e3f1da; --lv-herb:#fbf1d3; --lv-carn:#fde6d6; --lv-top:#f6dfe6; --lv-red:#ece6dc;
+  --c-prod:#2e7d32; --c-herb:#d08a00; --c-carn:#2563a8; --c-top:#a3306f;
+  --seg-bio:#3f8f46; --seg-det:#8a6a3f; --seg-gas:#7fb3d5; --seg-nit:#7d5ba6; --seg-exp:#9aa3b2;
+  --f-title:"Kalam","Comic Neue","Segoe Print",cursive;
+  --f-body:"Atkinson Hyperlegible","Atkinson Hyperlegible Next",Verdana,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"Share Tech Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+body[data-hab="noordzee"]{ --paper:#eff4f7; --paper-line:#d9e4ec; --acc:#1d5f8a; --acc-soft:#e1edf5; --acc-ink:#134566; }
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--f-body)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}
+.title{font-family:var(--f-title);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--acc);background:var(--acc);color:#fff;font-weight:700;cursor:pointer;line-height:1.2}
+.btn:hover{filter:brightness(1.07)}
+.btn-ghost{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;line-height:1.2}
+.btn-ghost:hover{border-color:var(--acc)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2{margin:0;font-size:1.05rem;line-height:1.3;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card h2 small{font-weight:400;color:var(--soft);font-size:.82rem}
+.muted{color:var(--soft)}
+.small{font-size:.88rem;line-height:1.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- startscherm ---------- */
+#start{display:flex;flex-direction:column;gap:22px;max-width:1100px;margin:0 auto}
+.start-head{display:flex;flex-direction:column;gap:6px;padding-top:8px}
+.start-head .title{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--acc-ink)}
+.start-head p{margin:0;max-width:62ch;color:var(--soft)}
+.step-label{font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0}
+.habs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hab-card{position:relative;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.hab-card svg{display:block;width:100%;height:auto;max-width:100%}
+.hab-card .hab-txt{padding:12px 16px 14px;display:flex;flex-direction:column;gap:2px}
+.hab-card b{font-family:var(--f-title);font-size:1.6rem;line-height:1.1}
+.hab-card[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink) inset}
+.hab-card[aria-pressed="true"] .hab-txt::after{content:"\2713  gekozen";font-weight:700;font-size:.9rem;color:var(--ink)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.mode-btn{text-align:left;border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.mode-btn b{font-size:1.08rem}
+.mode-btn[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft)}
+.start-cx{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.start-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.credit{font-size:.85rem;color:var(--soft);margin:0}
+
+/* ---------- sliders ---------- */
+.slider{display:flex;flex-direction:column;gap:2px}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.95rem}
+.slider label output{font-family:var(--f-mono);font-weight:400;font-variant-numeric:tabular-nums}
+.slider input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.slider .hint{font-size:.82rem;color:var(--soft);line-height:1.35}
+
+/* ---------- spel ---------- */
+#game{display:flex;flex-direction:column;gap:14px}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
+.topbar .title{font-size:2rem;color:var(--acc-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);font-size:.85rem;font-weight:700}
+.chip.plain{background:var(--surface);border:1px solid var(--line);color:var(--soft);font-weight:400}
+.ronde{display:flex;align-items:baseline;gap:6px}
+.ronde b{font-family:var(--f-mono);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn-next{font-size:1.05rem;padding:10px 22px}
+.grid{display:grid;grid-template-columns:290px minmax(0,1fr) 370px;gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:1280px){.grid{grid-template-columns:280px minmax(0,1fr)} .col-right{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)} .col-right{display:flex}}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.ev{min-height:44px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 8px;cursor:pointer;text-align:left;font-size:.9rem;font-weight:700;line-height:1.2}
+.ev .ic{font-size:1.15rem}
+.ev[aria-pressed="true"]{border-color:var(--bad);background:var(--bad-bg)}
+.ev-desc{font-size:.88rem;line-height:1.4;margin:0;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:#5c3c00;border-left:4px solid var(--warn)}
+.active-mods{display:flex;flex-wrap:wrap;gap:6px}
+
+/* voedselweb */
+.web-box{overflow-x:auto}
+#web{display:block;width:100%;min-width:640px;height:auto}
+#web .row-lbl{font:700 16px var(--f-body);fill:var(--soft);letter-spacing:.05em;paint-order:stroke;stroke:var(--surface);stroke-width:5px}
+#web .edge{fill:none;stroke:#8c97ab;opacity:.55;transition:opacity .2s}
+#web .edge.e-prey{stroke:var(--good);opacity:1}
+#web .edge.e-pred{stroke:var(--bad);opacity:1}
+#web .edge.dim{opacity:.08}
+#web .edge.e-det{stroke:var(--seg-det);stroke-dasharray:4 5;opacity:.6}
+#web .node{cursor:pointer}
+#web .node rect.box{stroke:var(--ink);stroke-width:1.5}
+#web .node text{fill:var(--ink)}
+#web .node .nm{font:700 19px var(--f-body)}
+#web .node .pc{font:17px var(--f-mono)}
+#web .node .bar-bg{fill:#ffffff;stroke:#9aa5b8;stroke-width:1}
+#web .node .bar{fill:var(--ink)}
+#web .node .tick{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 2}
+#web .node.sel rect.box{stroke-width:4}
+#web .node.prey rect.box{stroke:var(--good);stroke-width:4}
+#web .node.pred rect.box{stroke:var(--bad);stroke-width:4}
+#web .node.dim{opacity:.35}
+#web .node.ext rect.box{fill:#eceef2;stroke:#8c97ab;stroke-dasharray:5 4}
+#web .node.ext .nm{text-decoration:line-through;fill:#5d6779}
+#web .node:focus-visible rect.box{stroke-width:4;stroke:var(--ink)}
+#web .node:focus{outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--soft);align-items:center}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.info{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.info h3{margin:0;font-size:1.15rem}
+.info p{margin:0;max-width:68ch}
+.pill-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:.85rem;cursor:pointer;min-height:32px}
+.pill.prey{border-color:var(--good);background:var(--good-bg)}
+.pill.pred{border-color:var(--bad);background:var(--bad-bg)}
+.lvl-tag{font-size:.8rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--ink)}
+
+/* logboek op schriftpapier */
+.logbook{background:repeating-linear-gradient(#fff 0 25px,#dbe5f1 25px 26px);border-left:3px double var(--margin);padding:0 10px 4px 14px;min-height:120px}
+.logbook h3{font-family:var(--f-title);font-size:1.2rem;margin:0;line-height:26px}
+.logbook ul{list-style:none;margin:0;padding:0}
+.logbook li{line-height:26px;font-size:.92rem}
+.logbook li .up{color:var(--good);font-weight:700}
+.logbook li .down{color:var(--bad);font-weight:700}
+.logbook li .ext{color:var(--bad);font-weight:700}
+.older summary{cursor:pointer;font-size:.88rem;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.older .logbook{margin-top:6px}
+
+/* grafiek */
+.chart-wrap{position:relative}
+#chart{display:block;width:100%;height:240px}
+.chart-tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.8rem;line-height:1.35;box-shadow:0 4px 14px rgba(22,35,59,.12);white-space:nowrap;z-index:2}
+.chart-tip b{font-family:var(--f-mono)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:4px 12px;border:2px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-size:.85rem}
+.seg button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);font-weight:700}
+.chart-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+
+/* piramide */
+#pyr{display:block;width:100%;height:auto}
+
+/* kringloop */
+.stack{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
+.stack span{display:block;height:100%;min-width:2px}
+.cyc-legend{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;font-size:.84rem;align-items:center}
+.cyc-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cyc-legend .v{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.balance{font-size:.84rem;padding:8px 10px;border-radius:8px;background:var(--good-bg);color:var(--good);border-left:4px solid var(--good)}
+.balance.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.flow10{display:flex;height:22px;border-radius:5px;overflow:hidden;gap:2px}
+.flow10 span{display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.gauge{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#c0392b 0 15%,#e7a33c 15% 50%,#5aa469 50% 100%)}
+.gauge .needle{position:absolute;top:-4px;width:4px;height:26px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.gauge-lbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--soft)}
+
+/* prestaties */
+.badges{display:flex;flex-direction:column;gap:6px}
+.badge{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;border:1px dashed var(--line);color:var(--soft)}
+.badge .bi{font-size:1.4rem;filter:grayscale(1);opacity:.45;text-align:center}
+.badge b{display:block;font-size:.92rem;color:var(--soft)}
+.badge span{font-size:.8rem;line-height:1.3;display:block}
+.badge.on{border:2px solid var(--warn);background:var(--warn-bg);color:#5c3c00}
+.badge.on .bi{filter:none;opacity:1}
+.badge.on b{color:var(--ink)}
+
+/* toast + uitleg */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20;max-width:min(92vw,520px)}
+.toast .ti{font-size:2rem}
+.toast b{display:block;font-size:1.05rem}
+.toast.show{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+dialog#uitleg{border:none;border-radius:14px;padding:0;max-width:min(860px,94vw);width:100%;color:var(--ink);background:var(--surface)}
+dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
+.dlg-head{position:sticky;top:0;background:var(--surface);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);z-index:1}
+.dlg-head .title{font-size:1.8rem}
+.dlg-body{padding:6px 20px 24px;display:flex;flex-direction:column;gap:6px}
+.dlg-body section{max-width:70ch}
+.dlg-body h3{margin:14px 0 4px;font-size:1.1rem}
+.dlg-body p,.dlg-body li{margin:0 0 .5em}
+.dlg-body svg{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="app-heading"><h1 class="title">Ecosysteemlab</h1><p>Ontdek hoe soorten, voedsel en leefomgeving samenhangen.</p></header>
+<nav class="app-tabs" aria-label="Onderdelen"><button type="button" data-tab="oefenen" aria-pressed="true">Oefenen</button><button type="button" data-tab="vrij" aria-pressed="false">Vrij proberen</button><button type="button" data-tab="uitleg" aria-pressed="false">Uitleg</button></nav>
+<section id="practice" aria-labelledby="practiceTitle"><h2 id="practiceTitle">Onderzoek het ecosysteem</h2><p>Kies een onderzoek. Voorspel eerst wat er gebeurt, voer de proef uit en verklaar de uitkomst.</p><div id="missions" class="missions"></div><section id="assignment" class="card" hidden></section></section>
+<div id="simHost" hidden>
+
+  <!-- ======= START ======= -->
+  <main id="start">
+    <header class="start-head">
+      <h2 class="title">Kies je ecosysteem</h2>
+      <p>Onderzoek soorten en voedselrelaties in een leefgebied. In de complexe stand volg je ook stoffen en reducenten. Verander licht, water en de invloed van de mens, laat rampen gebeuren en ontdek hoe alles in het voedselweb met elkaar samenhangt.</p>
+    </header>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="step-label">1 · Kies een leefgebied</p>
+      <div class="habs"><button class="hab-card" type="button" data-hab="weide" aria-pressed="false"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#e8efdd"/><path d="M0 84H220L280 150H0Z" fill="#a2bb78"/><path d="M220 90H400V150H280Z" fill="#a6c9c8"/><path d="M240 94V40Q260 20 271 40L252 44V70L272 88Z" fill="#81928e"/><path d="M250 85v40m8-36 18 28" stroke="#6f6958" stroke-width="3"/><g fill="#dbadbd"><circle cx="60" cy="95" r="8"/><circle cx="125" cy="115" r="8"/><circle cx="180" cy="87" r="7"/></g></svg><span class="hab-txt"><b>Weide en sloot</b><span class="muted small">Mest, bloemen, gras en slootwater. De reiger verbindt land en water. Altijd met kringlopen.</span></span></button>
+        <button class="hab-card" type="button" data-hab="bos" aria-pressed="true">
+          <svg viewBox="0 0 400 150" aria-hidden="true">
+            <rect width="400" height="150" fill="#dcefd6"/>
+            <path d="M0 118 Q100 104 200 116 T400 112 V150 H0Z" fill="#9fcb86"/>
+            <rect x="62" y="70" width="12" height="52" fill="#6b4a2b"/><circle cx="68" cy="58" r="34" fill="#3f8f46"/><circle cx="48" cy="72" r="22" fill="#2f7d32"/>
+            <rect x="300" y="64" width="14" height="58" fill="#6b4a2b"/><circle cx="307" cy="50" r="38" fill="#2f7d32"/><circle cx="335" cy="68" r="24" fill="#3f8f46"/>
+            <rect x="178" y="84" width="9" height="36" fill="#6b4a2b"/><circle cx="182" cy="74" r="24" fill="#4f9f4f"/>
+            <g fill="#8a5a2b"><path d="M226 112 l6 -22 l4 0 l2 -8 l3 8 l4 0 l6 22z"/></g>
+            <path d="M228 96 q-12 -14 -2 -24 M242 96 q12 -14 2 -24" stroke="#6b4a2b" stroke-width="3" fill="none"/>
+            <circle cx="118" cy="122" r="5" fill="#4a3d8f"/><circle cx="127" cy="125" r="5" fill="#4a3d8f"/>
+            <path d="M372 126 q8 -10 18 -2 l-4 6 z" fill="#c2410c"/>
+          </svg>
+          <span class="hab-txt"><b>Het bos</b><span class="muted small">Nederlands loofbos zoals op de Veluwe: eiken, edelherten, vossen en wolven.</span></span>
+        </button>
+        <button class="hab-card" type="button" data-hab="noordzee" aria-pressed="false">
+          <svg viewBox="0 0 400 150" aria-hidden="true">
+            <rect width="400" height="150" fill="#cfe3ef"/>
+            <path d="M0 34 Q25 26 50 34 T100 34 T150 34 T200 34 T250 34 T300 34 T350 34 T400 34 V150 H0Z" fill="#7fb3d5"/>
+            <path d="M0 122 Q120 110 230 120 T400 116 V150 H0Z" fill="#d9c79a"/>
+            <g fill="#365f7c"><path d="M80 70 q20 -12 40 0 q-20 12 -40 0z"/><path d="M120 70 l12 -8 v16z"/>
+            <path d="M150 88 q14 -9 28 0 q-14 9 -28 0z"/><path d="M178 88 l9 -6 v12z"/></g>
+            <ellipse cx="300" cy="60" rx="34" ry="13" fill="#6d7d86"/><circle cx="330" cy="55" r="9" fill="#6d7d86"/>
+            <g fill="#2f3b44"><ellipse cx="60" cy="125" rx="9" ry="4"/><ellipse cx="76" cy="128" rx="9" ry="4"/><ellipse cx="68" cy="122" rx="9" ry="4"/></g>
+            <path d="M340 120 l6 -12 l6 12 l-12 -6 l12 0z" fill="#e08a3c"/>
+            <path d="M240 122 q-4 -30 6 -50 M252 122 q4 -24 -4 -44" stroke="#5f8a3a" stroke-width="4" fill="none"/>
+          </svg>
+          <span class="hab-txt"><b>De Noordzee</b><span class="muted small">Kustzee met de Waddenzee: plankton, mosselbanken, haring, kabeljauw en zeehonden.</span></span>
+        </button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="step-label">2 · Kies een spelvorm</p>
+      <div class="modes">
+        <button class="mode-btn" type="button" data-mode="simpel" aria-pressed="true"><b>Simpel</b><span class="small muted">Alleen het voedselweb: wie eet wie, hoeveel biomassa en wat gebeurt er als iets verandert.</span></button>
+        <button class="mode-btn" type="button" data-mode="complex" aria-pressed="false"><b>Complex</b><span class="small muted">Ook de koolstof- en stikstofkringloop, met reducenten en dode resten. Er gaat geen atoom verloren.</span></button>
+      </div>
+    </div>
+    <div id="startCx" hidden style="display:flex;flex-direction:column;gap:8px">
+      <p class="step-label">3 · Beginvoorraad</p>
+      <div class="start-cx card">
+        <div class="slider"><label for="sCo2">CO₂ bij de start <output id="sCo2o">100%</output></label>
+          <input id="sCo2" type="range" min="50" max="200" step="10" value="100">
+          <span class="hint" id="sCo2h"></span></div>
+        <div class="slider"><label for="sN">Stikstof (nitraat) bij de start <output id="sNo">100%</output></label>
+          <input id="sN" type="range" min="25" max="300" step="25" value="100">
+          <span class="hint" id="sNh"></span></div>
+      </div>
+    </div>
+    <div class="start-foot">
+      <button class="btn btn-next" id="btnStart" type="button">Start het spel</button>
+      <button class="btn-ghost" type="button" data-open-uitleg>Hoe werkt het?</button>
+    </div>
+    <p class="credit">Gemaakt door Jan Tiemen Reinders · De getallen zijn modelwaarden: ze laten zien hoe een ecosysteem werkt, het zijn geen metingen.</p>
+  </main>
+
+  <!-- ======= SPEL ======= -->
+  <main id="game" hidden>
+    <header class="topbar">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 class="title">Jouw ecosysteem</h2>
+        <div class="chips"><span class="chip" id="chipHab">Het bos</span><span class="chip plain" id="chipMode">Simpel</span><span class="chip plain" id="chipAlive">15 soorten</span></div>
+      </div>
+      <div class="top-actions">
+        <div class="ronde"><span class="muted">Ronde</span><b id="rondeNr">0</b></div>
+        <button class="btn btn-next" id="btnNext" type="button">Volgende ronde ▶</button>
+        <button class="btn-ghost" type="button" data-open-uitleg>Uitleg</button>
+        <button class="btn-ghost" type="button" id="btnNew">Nieuw spel</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="col col-left">
+        <section class="card" aria-labelledby="hEnv">
+          <h2 id="hEnv">Omgeving <small>geldt vanaf de volgende ronde</small></h2>
+          <div class="slider"><label for="cZon">Zonlicht <output id="cZono">100%</output></label>
+            <input id="cZon" type="range" min="0" max="200" step="10" value="100"><span class="hint" id="cZonh"></span></div>
+          <div class="slider"><label for="cRegen"><span id="cRegenL">Neerslag</span> <output id="cRegeno">100%</output></label>
+            <input id="cRegen" type="range" min="0" max="200" step="10" value="100"><span class="hint" id="cRegenh"></span></div>
+          <div class="slider"><label for="cMens"><span id="cMensL">Houtkap en jacht</span> <output id="cMenso">0%</output></label>
+            <input id="cMens" type="range" min="0" max="100" step="10" value="0"><span class="hint" id="cMensh"></span></div>
+        </section>
+        <section class="card" id="meadowControls" hidden><h2>Maaien en oeverbeheer</h2><div class="slider"><label for="cMow">Maaibeheer <output id="cMowo">0%</output></label><input type="range" id="cMow" min="0" max="100" step="10" value="0"><span class="hint">Meer maaien voert biomassa en voedingsstoffen af, maar raakt ook pinksterbloemen. 100% is de hoogste beheerintensiteit in dit model.</span></div><label class="buffer-label"><input id="cBuffer" type="checkbox"> Onbemeste oeverstrook</label><p class="small muted">Vermindert in dit model de transportsnelheid naar de sloot met 75% bij dezelfde bodemvoorraad. De vastgehouden stikstof blijft in het land; deze verdwijnt niet.</p></section>
+        <section class="card" aria-labelledby="hEv">
+          <h2 id="hEv">Gebeurtenis <small>max. 1 per ronde</small></h2>
+          <div class="events" id="events"></div>
+          <p class="ev-desc" id="evDesc" hidden></p>
+          <div class="active-mods" id="activeMods"></div>
+        </section>
+        <section class="card" aria-labelledby="hAch">
+          <h2 id="hAch">Prestaties <small id="achCount">0 van 5</small></h2>
+          <div class="badges" id="badges"></div>
+        </section>
+      </div>
+
+      <div class="col col-mid">
+        <details id="landscape" class="card" open><summary>Leefomgeving <span class="small muted">· klik op een soort</span></summary><button type="button" id="motionToggle" class="btn-ghost" aria-pressed="true">Overgangen uitzetten</button><div id="scene"></div><p id="sceneStatus" class="small" aria-live="polite"></p><p class="small muted">Schematische weergave; aantallen en afmetingen zijn niet op schaal. De kleuren en begroeiing volgen de berekende toestand.</p></details>
+        <section class="card" aria-labelledby="hWeb">
+          <h2 id="hWeb">Voedselweb <small>klik op een soort</small></h2>
+          <div id="speciesList" class="species-list" aria-label="Kies een soort"></div><details class="web-details" open><summary>Voedselweb met pijlen</summary><div class="web-box"><svg id="web" viewBox="0 0 1000 560" role="group" aria-label="Voedselweb"></svg></div>
+          <div class="legend">
+            <span><i style="border-color:#8c97ab"></i>pijl wijst naar wie eet (de energie stroomt mee)</span>
+            <span><i style="border-color:var(--good)"></i>prooi van de gekozen soort</span>
+            <span><i style="border-color:var(--bad)"></i>vijand</span>
+            <span>dikkere pijl = sterkere voedselstroom t.o.v. normaal · balk = biomassa t.o.v. de start</span>
+          </div>
+          </details><div class="info" id="info" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-labelledby="hChart">
+          <h2 id="hChart">Verloop <small>biomassa in % van de start</small></h2>
+          <div class="seg" role="group" aria-label="Wat laat de grafiek zien">
+            <button type="button" data-chart="groep" aria-pressed="true">Per groep</button>
+            <button type="button" data-chart="soort" aria-pressed="false">Gekozen soort met prooien en vijanden</button>
+          </div>
+          <div class="chart-wrap"><canvas id="chart" aria-label="Lijngrafiek van de biomassa per ronde"></canvas><div class="chart-tip" id="chartTip" hidden></div></div>
+          <div class="chart-legend" id="chartLegend"></div><details><summary>Waarden als tabel</summary><div id="chartTable" class="table-scroll"></div></details>
+        </section>
+      </div>
+
+      <div class="col col-right">
+        <section class="card" id="meadowCard" hidden><h2>Van weide naar sloot</h2><div id="meadowStats"></div><label class="buffer-label"><input id="flowLayer" type="checkbox"> Toon stikstoftransport in de tekening</label><p class="small muted">Modelvoorraden per gezamenlijke hectare weide en sloot. Beschikbare stikstof omvat ammonium en nitraat; fosfaat is niet apart berekend.</p></section><section class="card" aria-labelledby="hLog">
+          <h2 id="hLog">Wat gebeurde er?</h2>
+          <div class="logbook" id="logNow"></div>
+          <details class="older" id="logOld" hidden><summary>Eerdere rondes</summary><div class="logbook" id="logOldBody"></div></details>
+        </section>
+        <section class="card" aria-labelledby="hEn">
+          <h2 id="hEn">Waar blijft het voedsel? <small>afgelopen ronde</small></h2>
+          <div id="flow10"></div>
+        </section>
+        <section class="card" aria-labelledby="hPyr">
+          <h2 id="hPyr">Biomassa per groep</h2>
+          <svg id="pyr" viewBox="0 0 360 230" role="img" aria-label="Biomassa per groep op een logaritmische schaal"></svg>
+          <p class="small muted" style="margin:0">Logaritmische schaal: elke streep naar rechts is 10 keer zoveel. De stippellijn is de start.</p>
+        </section>
+        <section class="card" id="cycCard" aria-labelledby="hCyc" hidden>
+          <h2 id="hCyc">Kringlopen</h2>
+          <div id="cyc"></div>
+        </section>
+        <section class="card" id="o2Card" aria-labelledby="hO2" hidden>
+          <h2 id="hO2">Zuurstof op de zeebodem <small id="o2Val"></small></h2>
+          <div class="gauge" aria-hidden="true"><div class="needle" id="o2Needle"></div></div>
+          <div class="gauge-lbl"><span>0%</span><span>dode zone &lt;15</span><span>tekort &lt;50</span><span>100%</span></div>
+          <p class="small muted" style="margin:0" id="o2Txt"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+</div><div class="toast" id="toast" role="status" hidden></div>
+
+<section id="uitleg" hidden aria-labelledby="uitlegTitel" class="explain-page card">
+  <div class="dlg-head"><h2 class="title" id="uitlegTitel">Hoe werkt het?</h2><button class="btn-ghost" type="button" id="closeUitleg">Terug naar de app</button></div>
+  <div class="dlg-body">
+    <section>
+      <h3>Het spel</h3>
+      <p>Elke ronde is één jaar. Je kunt de omgeving veranderen met de schuifjes en per ronde één gebeurtenis kiezen. Klik daarna op <b>Volgende ronde</b>. Het logboek noemt de grootste veranderingen en waarschijnlijke verklaringen op basis van het model.</p>
+      <p>In dit model verdwijnt een soort uit het gebied als er minder dan 2% van over is (bij planten 1%). Dat noemen we hier lokaal uitsterven. De drempel is een modelkeuze. Terugkeer van buitenaf wordt niet berekend; herstel kan alleen zolang de soort nog aanwezig is.</p>
+    </section>
+    <section>
+      <h3>Het voedselweb lezen</h3>
+      <p>De soorten staan in overzichtelijke groepen. Alleseters kunnen op meer dan één voedselniveau eten: onderaan de <b>producenten</b> (planten en algen), daarboven de <b>herbivoren</b> (planteneters), dan de <b>kleine carnivoren en alleseters</b> en bovenaan de <b>toppredatoren</b>. In de complexe spelvorm staan de <b>reducenten</b> eronder.</p>
+      <p>Een pijl wijst van het voedsel naar wie het eet. Zo zie je welke kant de energie op stroomt. Soms slaat een pijl een rij over: de vos eet ook bosbessen, de koolmees ook zaden van de eik.</p>
+    </section>
+    <section>
+      <h3>Waar blijft het voedsel? De 10%-regel</h3>
+      <p>Bij elke stap in een voedselketen wordt een deel van de energie doorgegeven in nieuwe biomassa. Veel energie komt vrij als warmte bij de verbranding. Ook wordt niet alles opgegeten of verteerd. De 10%-regel is een vuistregel voor energieoverdracht tussen voedselniveaus, geen vaste bovengrens.</p>
+      <p>Dit model rekent met koolstof. Van de gegeten koolstof wordt bij zoogdieren en vogels 4% nieuwe biomassa en bij de andere dieren 10%. Dit zijn vereenvoudigde modelkeuzes, geen universele percentages. De rest gaat naar CO₂ of ontlasting. Warmte is energie en heeft hier geen massa in gram.</p>
+      <p><b>Biomassa is niet hetzelfde als aantal dieren.</b> De waarden zijn kg koolstof per hectare (kg C/ha), niet het totale lichaamsgewicht. Een biomassapiramide kan in water omgekeerd zijn: weinig algenbiomassa kan door snelle groei veel consumenten onderhouden. Een energiepiramide is wel altijd rechtop.</p>
+    </section>
+    <section>
+      <h3>Verzadiging en honger</h3>
+      <p>Een roofdier kan niet onbeperkt eten. Als er veel prooi is, eet het tot het vol zit (verzadiging). De voedselopname per dier groeit dan nauwelijks verder mee. Is er weinig prooi, dan krijgt het honger. Bij ernstige honger gaan tot 2,5 keer zoveel dieren dood als normaal.</p>
+      <p>Een dier met meer soorten voedsel eet vooral wat er veel is. Wordt één prooi zeldzaam, dan schakelt het over op een andere.</p>
+    </section>
+    <section>
+      <h3>Planten en de schuifjes</h3>
+      <ul>
+        <li><b>Zonlicht</b> bepaalt hoe snel planten en algen groeien (fotosynthese). Boven 100% helpt extra licht steeds minder.</li>
+        <li><b>Neerslag</b> bepaalt in het bos hoeveel planten er maximaal kunnen groeien (de draagkracht). Bij droogte sterven ook veel slakken.</li>
+        <li><b>Zoetwaterinstroom</b> in de Noordzee: veel rivierwater maakt de zee minder zout. Zeesterren en zee-egels kunnen daar slecht tegen. In de complexe spelvorm voeren rivieren dan ook extra nitraat aan.</li>
+        <li><b>Houtkap en jacht</b> haalt hout, herten en vossen weg. <b>Visserij</b> haalt haring, kabeljauw, zandspiering en mosselen weg.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Kringlopen (complexe spelvorm)</h3>
+      <p>Planten nemen CO₂ op uit de lucht (of het water) en nitraat uit de bodem. Dieren eten de planten. Bij ademhaling komt de koolstof weer vrij als CO₂. Dode resten en ontlasting worden afgebroken door schimmels en bacteriën. Daarbij komen CO₂ en nitraat vrij, die de planten weer gebruiken.</p>
+      <p>Het model houdt een vereenvoudigde stoffenboekhouding bij: er komt geen koolstof of stikstof bij en er verdwijnt niets. Alleen wat de mens weghaalt (hout, vis), wat er van buiten bij komt (kunstmest, insecten) en stikstof die uitspoelt of als stikstofgas ontsnapt, wordt apart bijgehouden. Het blokje <b>Kringlopen</b> rekent elke ronde na dat de som klopt.</p>
+      <p>Bij te weinig actieve reducenten stapelen de dode resten zich op, kan nitraat schaars worden en neemt de plantengroei af. Te veel stikstof is ook niet goed: in dit model remt een overschot de bosbes rechtstreeks. Concurrentie met gras wordt niet afzonderlijk berekend.</p>
+    </section>
+    <section>
+      <h3>Zuurstof en de dode zone (Noordzee)</h3>
+      <p>Als er heel veel algen groeien (bijvoorbeeld door kunstmest uit de rivieren), sterven die ook massaal. Bacteriën breken ze af en verbruiken daarbij zuurstof. Op de bodem kan de zuurstof dan bijna op raken: een dode zone. Zeesterren, zee-egels en krabben gaan als eerste dood. Mosselen kunnen hun schelp sluiten en houden het langer vol.</p>
+    </section>
+    <section>
+      <h3>Weide en sloot</h3><p>Dierlijke mest bevat organisch materiaal en stikstof. Een deel van de stikstof is direct beschikbaar, de rest komt geleidelijk vrij bij afbraak. Regen verplaatst een deel van het overschot uit de bodem naar de sloot. Een onbemeste oeverstrook remt dit transport; de stoffen blijven wel in het systeem.</p><p>Meer gras kan pinksterbloemen beschaduwen. De rupsen van het oranjetipje hebben in dit model alleen pinksterbloem als waardplant. Meer algen en kroos nemen licht weg bij hoornblad. Afbraak van organisch materiaal verbruikt zuurstof in het water. De reiger kan vis, kikkers en muizen eten en verbindt zo beide voedselwebben.</p><p>Maaien en afvoeren verwijdert koolstof en stikstof. Het opent het grasdek, maar raakt ook bloeiende planten. Maaimomenten, broedseizoenen en levensstadia zijn niet afzonderlijk gemodelleerd. Regenwormen zijn afvaleters; bacteriën en schimmels zijn reducenten.</p><p>Fosfaat wordt voldoende beschikbaar verondersteld. De uitkomsten zijn een didactisch model, geen bemestingsadvies. Ook zonder ingrepen kunnen soorten en voorraden veranderen door voedselrelaties en stoftransport; het is geen exact evenwicht zoals de standaardstand van bos en Noordzee.</p></section><section><h3>Over het model</h3>
+      <p>Het spel rekent met een uitgebreid Lotka-Volterra-model: groei van planten met een draagkracht, eten volgens een Holling-type-II-respons (verzadiging), vaste omzettingspercentages en concurrentie binnen de soort. In elk jaar zitten veel kleine rekenstapjes. De standaardbegintoestand is een evenwicht: als je niets verandert, blijft alles gelijk. Met aangepaste beginvoorraden in de complexe stand kan het systeem ook zonder verdere ingreep veranderen. De getallen zijn bedacht om te laten zien hoe het werkt. Het zijn geen metingen uit een echt bos of een echte zee.</p>
+    </section>
+  </div>
+</section>
