@@ -7,10 +7,15 @@ permissions:
   contents: read
 
 jobs:
-  verbindingstest:
+  vergelijking:
     runs-on: ubuntu-latest
     steps:
-      - name: SSH configureren
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: SFTP configureren
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
@@ -25,23 +30,12 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/known_hosts
 
-      - name: SSH verbinding testen
+      - name: SFTP-bibliotheek installeren
+        run: pip install 'paramiko==3.5.1'
+
+      - name: Vergelijk websitebestanden zonder upload
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-        run: |
-          set -eu
-          test -n "$SSH_HOST"
-          test -n "$SSH_USER"
-          test -n "$DEPLOY_PATH"
-
-          ssh -i ~/.ssh/id_ed25519 \
-            -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes \
-            -o ConnectTimeout=15 \
-            "$SSH_USER@$SSH_HOST" \
-            "ls -ld '$DEPLOY_PATH'"
-
-          echo "SSH-verbinding geslaagd."
-          echo "Er zijn geen bestanden gewijzigd."
+        run: python3 .github/scripts/sftp_dry_run.py
