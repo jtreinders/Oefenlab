@@ -470,3 +470,6 @@ resize();
 buildToolbox(); if (!window.PRACTICUM) example(); fitView();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildToolbox);
 requestAnimationFrame(frame);
+
+// Alleen uitlezen voor het ruimtelijke kijkvenster; dezelfde solver blijft leidend.
+window.OefenlabRuimteData=()=>Circuit.elements.map(e=>({...e.save(),name:e.naam,value:e.value(),current:e.I,power:e.power?.(),closed:e.on??e.closed,terminals:e.terms()}));

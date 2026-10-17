@@ -583,6 +583,7 @@ window.SITE_NAV={"prev": {"href": "../index.html#natuurkunde", "t": "Alle onderd
 window.APP_ID="materialenlab";
 window.THREE_URL="../gedeeld/three/three.module.min.js";
 const GHS={},BORD={},FOTO={};
+const ruimteSpec=(model,data)=>`data-ruimte-model="${model}" data-ruimte-spec="${esc(JSON.stringify(data))}"`;
 /* ============================================================
    HULPFUNCTIES
    ============================================================ */
@@ -676,10 +677,10 @@ function clusterPts(n){ const pts=[[0,0]]; let k=0; while(pts.length<n&&k<400){ 
    groups: [{sp, n, mode:'solid'|'liquid'|'gas'|'cluster'|'drop'|'float'}]
    opties: fill (deel van de hoogte met vloeistof), temp (0..1 snelheid), settle (0..1: bezinken/ontmengen), border, tint */
 class PBox{
-  constructor(canvas,spec){ this.c=canvas; this.ctx=canvas.getContext('2d'); this.spec=Object.assign({fill:.8,temp:.5,s:9,settle:0,border:true},spec); this.parts=[]; this.t=0; this.resize(); this.build(); this.loop=this.loop.bind(this); this.running=true; requestAnimationFrame(this.loop); }
+  constructor(canvas,spec){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.spec=Object.assign({fill:.8,temp:.5,s:9,settle:0,border:true},spec); this.parts=[]; this.t=0; this.resize(); this.build(); this.loop=this.loop.bind(this); this.running=true; requestAnimationFrame(this.loop); }
   resize(){ const r=this.c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); this.W=Math.max(80,r.width); this.H=Math.max(60,r.height); this.c.width=this.W*dpr; this.c.height=this.H*dpr; this.ctx.setTransform(dpr,0,0,dpr,0,0); }
   region(mode){ const W=this.W,H=this.H,pad=this.spec.s*1.2, f=this.spec.fill; if(mode==='gas') return [pad,pad,W-pad,H-pad]; return [pad,H*(1-f)+pad*.6,W-pad,H-pad]; }
-  build(){ const S=this.spec; this.parts=[];
+  build(){ this._olRevision=(this._olRevision||0)+1; const S=this.spec; this.parts=[];
     if(S.dense&&!S._dd){ S._dd=1; const reg=this.region('liquid'), area=(reg[2]-reg[0])*(reg[3]-reg[1]); const fl=S.groups.filter(g=>g.mode!=='gas'&&g.mode!=='solid');
       const occ=fl.reduce((a,g)=>a+g.n*Math.PI*Math.pow((SP[g.sp]||SP.grijs).r*S.s*.9,2),0); const k=occ>0?Math.max(1,area*S.dense/occ):1; S.groups=S.groups.map(g=>fl.includes(g)?Object.assign({},g,{n:Math.round(g.n*k)}):g); }
     if(S.lattice){ // één rooster met verschillende soorten (bv. legering)
@@ -786,7 +787,7 @@ function burner(x,y,on=true){ return `<g><rect x="${x-10}" y="${y}" width="20" h
 const APP={
   filtreren(o={}){ const t=o.t||0, liq=o.liq||'#e8e4da', filt=o.filt||'#cfe6f7', res=o.res||'#b9a27c', N=o.nums;
     const lvl=272-48*t, xl=lvl>=200?115-(lvl-200)/70*20:115, xr=320-xl;
-    return `<svg viewBox="0 0 320 300" role="img" aria-label="filtreren">
+    return `<svg viewBox="0 0 320 300" role="img" ${ruimteSpec('filtreren',o)} aria-label="filtreren">
       <path d="M95 60 L225 60 L170 130 L170 175 L150 175 L150 130 Z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
       <path d="M103 64 L217 64 L164 128 L156 128Z" fill="#fff" stroke="#aaa" stroke-dasharray="4 3" stroke-width="2"/>
       ${t<1?`<path d="M${108+44*t} ${68+42*t} L${212-44*t} ${68+42*t} L162 ${122} L158 ${122}Z" fill="${liq}" opacity="${1-t*.5}"/>`:''}
@@ -801,7 +802,7 @@ const APP={
     const tube=(x,phase)=>`<g transform="translate(${x},0)"><path d="M0 50 L0 230 Q0 258 26 258 Q52 258 52 230 L52 50" fill="none" stroke="var(--ink)" stroke-width="3"/>
       <path d="M3 90 L3 230 Q3 255 26 255 Q49 255 49 230 L49 90Z" fill="${phase>0?'#eef4f6':liq}" opacity="${phase>0?.9:.95}"/>
       ${phase>0?`<path d="M3 ${255-26*phase} L49 ${255-26*phase} L49 230 Q49 255 26 255 Q3 255 3 230Z" fill="${sed}"/>`:`<rect x="3" y="90" width="46" height="165" fill="url(#np)" opacity=".7"/>`}</g>`;
-    return `<svg viewBox="0 0 320 290" role="img" aria-label="bezinken"><defs><pattern id="np" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#7a5a2a" opacity=".5"/></pattern></defs>
+    return `<svg viewBox="0 0 320 290" role="img" ${ruimteSpec('bezinken',o)} aria-label="bezinken"><defs><pattern id="np" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#7a5a2a" opacity=".5"/></pattern></defs>
       ${tube(40,0)}<path d="M108 150 L148 150" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="128" y="140" font-size="12" text-anchor="middle" fill="var(--ink)">wachten</text>
       ${tube(170,Math.max(.02,t))}
       ${pour?`<g transform="translate(250,40) rotate(-35)"><rect x="0" y="0" width="30" height="110" rx="12" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="2" y="70" width="26" height="38" rx="10" fill="#eef4f6"/></g>`:''}
@@ -810,34 +811,34 @@ const APP={
       ${N?numTag(240,140,N[0])+numTag(240,248,N[1]):''}
     </svg>`; },
   centrifugeren(o={}){ const t=o.t||0, ang=t*720;
-    return `<svg viewBox="0 0 320 290" role="img" aria-label="centrifuge">
+    return `<svg viewBox="0 0 320 290" role="img" ${ruimteSpec('centrifugeren',o)} aria-label="centrifuge">
       <circle cx="160" cy="150" r="110" fill="var(--wash)" stroke="var(--ink)" stroke-width="3"/>
       <g transform="rotate(${ang} 160 150)">${[0,90,180,270].map(a=>`<g transform="rotate(${a} 160 150)"><rect x="150" y="50" width="20" height="78" rx="9" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
         <rect x="152" y="60" width="16" height="62" rx="7" fill="${t>=1?'#eef4f6':'#c4a77d'}" opacity=".9"/>${t>=1?`<rect x="152" y="52" width="16" height="18" rx="7" fill="#9c7a48"/>`:''}</g>`).join('')}</g>
       <circle cx="160" cy="150" r="10" fill="var(--ink)"/>
       ${t>=1?lbl(20,280,'zware deeltjes zijn naar buiten (de bodem van de buis) geslingerd'):''}</svg>`; },
   extraheren(o={}){ const t=o.t||0;
-    return `<svg viewBox="0 0 320 290" role="img" aria-label="extraheren">
+    return `<svg viewBox="0 0 320 290" role="img" ${ruimteSpec('extraheren',o)} aria-label="extraheren">
       <path d="M70 60 L70 250 Q70 262 82 262 L238 262 Q250 262 250 250 L250 60" fill="none" stroke="var(--ink)" stroke-width="3"/>
       <rect x="73" y="90" width="174" height="169" fill="${t>0?`rgba(185,99,31,${.15+.6*t})`:'rgba(191,224,245,.6)'}"/>
       <g>${[[110,200],[150,220],[200,205],[130,240],[185,240],[220,232]].map(([x,y],i)=>`<path d="M${x} ${y} q12 -16 26 0 q-12 14 -26 0z" fill="${t>.5?'#7c5a2e':'#3f8a3a'}" stroke="var(--ink)" stroke-width="1.5" transform="rotate(${i*31} ${x+13} ${y})"/>`).join('')}</g>
       ${[...Array(Math.round(16*t))].map((_,i)=>`<circle cx="${rnd(85,235)}" cy="${rnd(100,190)}" r="3" fill="#8a3e10"/>`).join('')}
       ${o.labels?lbl(256,120,'oplosmiddel')+lbl(256,230,'blaadjes'):''}</svg>`; },
   adsorberen(o={}){ const t=o.t||0;
-    return `<svg viewBox="0 0 320 290" role="img" aria-label="adsorberen">
+    return `<svg viewBox="0 0 320 290" role="img" ${ruimteSpec('adsorberen',o)} aria-label="adsorberen">
       <path d="M70 60 L70 250 Q70 262 82 262 L238 262 Q250 262 250 250 L250 60" fill="none" stroke="var(--ink)" stroke-width="3"/>
       <rect x="73" y="90" width="174" height="169" fill="rgba(155,89,201,${.55*(1-t)+.05})"/>
       ${[...Array(14)].map((_,i)=>{const x=90+(i%7)*22, y=t>0?240-(i>6?16:0):110+Math.floor(i/7)*30; return `<circle cx="${x}" cy="${y}" r="7" fill="#2e2e2e" stroke="var(--ink)"/>${t>0?`<circle cx="${x+5}" cy="${y-5}" r="3" fill="#9b59c9"/><circle cx="${x-5}" cy="${y-3}" r="3" fill="#9b59c9"/>`:''}`;}).join('')}
       ${o.labels?lbl(256,110,'kleurstof'):''}${t>0?lbl(256,245,'kool + kleurstof'):lbl(256,130,'actieve kool')}</svg>`; },
   indampen(o={}){ const t=o.t||0, N=o.nums;
-    return `<svg viewBox="0 0 320 290" role="img" aria-label="indampen">
+    return `<svg viewBox="0 0 320 290" role="img" ${ruimteSpec('indampen',o)} aria-label="indampen">
       <path d="M80 120 Q160 190 240 120" fill="${t<1?'rgba(191,224,245,.8)':'none'}" stroke="var(--ink)" stroke-width="3"/>
       ${t>0?[...Array(Math.round(12*t))].map(()=>`<circle cx="${rnd(120,200)}" cy="${rnd(60,110)}" r="3.5" fill="#4a84d6" opacity=".7"/>`).join(''):''}
       ${t>.6?[...Array(10)].map(()=>(()=>{const x=rnd(120,195),y=rnd(140,150);return `<rect x="${x}" y="${y}" width="6" height="6" fill="#fff" stroke="var(--ink)" stroke-width="1" transform="rotate(${ri(0,45)} ${x+3} ${y+3})"/>`;})()).join(''):''}
       <line x1="90" y1="175" x2="230" y2="175" stroke="var(--ink)" stroke-width="3"/>${burner(160,200)}
       ${o.labels?lbl(250,120,'indampschaal'):''}${t>.6?lbl(205,160,'zout blijft over'):''}${t>0&&t<1?lbl(210,70,'water verdampt'):''}</svg>`; },
   destilleren(o={}){ const t=o.t||0, N=o.nums, temp=o.temp;
-    return `<svg viewBox="-20 0 360 290" role="img" aria-label="destilleren">
+    return `<svg viewBox="-20 0 360 290" role="img" ${ruimteSpec('destilleren',o)} aria-label="destilleren">
       <circle cx="80" cy="170" r="45" fill="none" stroke="var(--ink)" stroke-width="3"/>
       <path d="M38 185 A45 45 0 0 0 122 185 Z" fill="${o.liq||'rgba(216,58,58,.45)'}" opacity="${1-t*.4}"/>
       <rect x="72" y="70" width="16" height="62" fill="none" stroke="var(--ink)" stroke-width="3"/>
@@ -891,7 +892,7 @@ function cylinderSVG({cap=100,lev=60,stone=false,zoom=false,label='',w=110}={}){
     ticks+=`<line x1="${30}" x2="${30+(big?22:mid?15:9)}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--ink)" stroke-width="${big?1.6:1}"/>`;
     if(big&&v>0) ticks+=`<text x="${56}" y="${yv(v)+4}" font-size="11" fill="var(--ink)">${nl(v)}</text>`; }
   const ly=yv(lev);
-  return `<svg viewBox="0 0 ${w+20} 330" role="img" aria-label="${esc(label||'maatcilinder')}" class="cyl">
+  return `<svg viewBox="0 0 ${w+20} 330" role="img" ${ruimteSpec('maatcilinder',{cap,lev,stone})} aria-label="${esc(label||'maatcilinder')}" class="cyl">
     <rect x="22" y="${ly}" width="${w-24}" height="${y1-ly}" fill="rgba(110,170,230,.45)"/>
     <path d="M22 ${ly} Q${(w-2)/2+11} ${ly+9} ${w-2} ${ly}" fill="var(--card)" stroke="#2f6fb0" stroke-width="2"/>
     ${stone?`<path d="M${w/2-10} ${y1-4} q-16 -24 6 -40 q26 -6 30 18 q4 22 -18 22z" fill="#7d7f80" stroke="var(--ink)" stroke-width="2"/>`:''}
@@ -1003,7 +1004,7 @@ function meniscusSVG(kind){ // 'hol' (water in glas), 'bol' (kwik), 'cap' (capil
    DRAAD MET GEWICHT (rek)
    ============================================================ */
 function wireSVG({l0='',dl='',m='',stretch=.25,label=''}={}){ const top=20, L0=150, L=L0*(1+stretch);
-  return `<svg viewBox="0 0 300 300" role="img" aria-label="draad met gewicht">
+  return `<svg viewBox="0 0 300 300" role="img" ${ruimteSpec('trekdraad',{l0,dl,m,stretch})} aria-label="draad met gewicht">
    <rect x="20" y="10" width="260" height="12" fill="#8b6b3a"/>
    <line x1="90" y1="${top}" x2="90" y2="${top+L0}" stroke="#c98a4a" stroke-width="4" opacity=".45"/>
    <line x1="190" y1="${top}" x2="190" y2="${top+L}" stroke="#c98a4a" stroke-width="4"/>
@@ -1018,7 +1019,7 @@ function wireSVG({l0='',dl='',m='',stretch=.25,label=''}={}){ const top=20, L0=1
    GASCILINDER (canvas): zuiger, temperatuur, hoeveelheid gas, manometer
    ============================================================ */
 class GasBox{
-  constructor(canvas,o){ this.c=canvas; this.ctx=canvas.getContext('2d'); this.o=Object.assign({V:1,T:293,n:30,showGauge:true,pLabel:null,fixedV:false},o); this.parts=[]; this.t=0; this.resize(); this.sync(); this.loop=this.loop.bind(this); requestAnimationFrame(this.loop); }
+  constructor(canvas,o){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.o=Object.assign({V:1,T:293,n:30,showGauge:true,pLabel:null,fixedV:false},o); this.parts=[]; this.t=0; this.resize(); this.sync(); this.loop=this.loop.bind(this); requestAnimationFrame(this.loop); }
   resize(){ const r=this.c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); this.W=Math.max(120,r.width); this.H=Math.max(120,r.height); this.c.width=this.W*dpr; this.c.height=this.H*dpr; this.ctx.setTransform(dpr,0,0,dpr,0,0); }
   set(o){ Object.assign(this.o,o); this.sync(); }
   geom(){ const W=this.W,H=this.H; const x0=20,x1=W*.62,yB=H-20,yTmax=30; const yT=yB-(yB-yTmax)*Math.min(1,this.o.V); return {x0,x1,yB,yT}; }
@@ -1226,7 +1227,7 @@ function oplosSVG(s,t=1){ const st=s.opl, look=st.startsWith('lost op')?{liquid:
 /* capillaire buisjes: diameter d (mm), vloeistof water of kwik */
 function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=Math.min(150,120/d)*k, real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190;
   const c=liq==='water'?'rgba(80,140,220,.75)':'rgba(170,175,185,.95)';
-  return `<svg viewBox="0 0 260 260" role="img" aria-label="capillair buisje">
+  return `<svg viewBox="0 0 260 260" role="img" ${ruimteSpec('capillair',{d,liq})} aria-label="capillair buisje">
     <rect x="20" y="${base}" width="220" height="56" fill="${c}"/><path d="M18 140 L18 248 L242 248 L242 140" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="${130-w/2}" y="${base-h}" width="${w}" height="${Math.max(0,248-(base-h))}" fill="${c}"/>
     <path d="M${130-w/2} ${base-h} Q130 ${base-h+k*Math.min(12,w*.45)} ${130+w/2} ${base-h}" fill="var(--card)" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/>
@@ -4030,7 +4031,7 @@ let THREE_P=null;
 const loadThree=()=>THREE_P||(THREE_P=import(window.THREE_URL||'../gedeeld/three/three.module.min.js').catch(()=>null));
 const HEX=c=>parseInt(String(c).replace('#',''),16);
 function v3D(build,fallback,capt){ return {html:`<div class="v3d"><div class="v3dfb">${fallback}</div><span class="v3dtip" hidden>sleep om te draaien</span></div>`,cap:capt,after:el=>mount3D(el.querySelector('.v3d')||el,build)}; }
-async function mount3D(box,build){ const T=await loadThree(); if(!T||!box||!box.isConnected) return;
+async function mount3D(box,build){ if(box){box._olBuild=build;if(document.querySelector('script[data-ruimte-app]'))return;} const T=await loadThree(); if(!T||!box||!box.isConnected) return;
   let R; try{ R=new T.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ return; }
   const w=Math.max(240,box.clientWidth||300), h=Math.round(Math.min(380,Math.max(240,w*.78)));
   R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setSize(w,h); R.domElement.setAttribute('aria-hidden','true');
@@ -4167,6 +4168,7 @@ $('#vplay').onclick=onVplay;
 paintNiv(); render();
 window.SL={GEN,LEVELS,num,sci};
 </script>
+<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
 <script src="../terug.js" defer></script>
 </body>

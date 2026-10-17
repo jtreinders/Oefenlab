@@ -2211,6 +2211,9 @@ buildToolbox(); if (!window.PRACTICUM) example(); fitView();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildToolbox);
 requestAnimationFrame(frame);
 
+// Alleen uitlezen voor het ruimtelijke kijkvenster; dezelfde solver blijft leidend.
+window.OefenlabRuimteData=()=>Circuit.elements.map(e=>({...e.save(),name:e.naam,value:e.value(),current:e.I,power:e.power?.(),closed:e.on??e.closed,terminals:e.terms()}));
+
 // ===== NETJES ORDENEN =====
 // 1. Netlijst bepalen: welke aansluitingen van onderdelen zijn met elkaar verbonden (draden zelf tellen niet).
 // 2. Onderdelen recht zetten (veelvoud van 90°), uitlijnen in rijen/kolommen, op een raster zetten en uit elkaar schuiven.
@@ -2386,5 +2389,6 @@ $('#toastUndo').onclick = () => { if (tidyUndo) { load(JSON.parse(tidyUndo)); ti
 
 </script>
 <script src="../../terug.js" defer></script>
+<script type="module" src="../../gedeeld/ruimte-apps.js" data-ruimte-app="circuit"></script>
 </body>
 </html>

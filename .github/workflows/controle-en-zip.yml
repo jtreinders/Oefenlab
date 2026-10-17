@@ -41,6 +41,7 @@ jobs:
           trap 'kill "$SERVER_PID"' EXIT
           python3 bronnen/tests/audit-browser.py
           python3 bronnen/tests/bediening-browser.py
+          python3 bronnen/tests/ruimte-browser.py
       - name: Elke pagina openen in de browser
         run: python3 tools/browsertest.py
 

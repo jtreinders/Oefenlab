@@ -13,6 +13,7 @@ const vehicles={
  runner:{name:'Hardloper in het park',short:'Hardloper',speed:12,decel:2,mass:70,force:140,distance:10,speedRange:[1,40],massRange:[20,200],forceRange:[1,2000],decelRange:[.1,10],distanceRange:[1,200],note:'Afremmen betekent hier de loopsnelheid verminderen. De massa is die van de hardloper.'}
 };
 function applyVehicle(id){const v=vehicles[id];$('vehicle').value=id;$('vehicleTag').textContent=v.name;$('vehicleNote').textContent=v.note+' De startwaarden zijn voorbeelden voor het model.';for(const key of ['speed','mass','force','decel','distance']){const el=$(key);el.min=v[key+'Range'][0];el.max=v[key+'Range'][1];el.step='any';el.value=v[key];}for(const key of Object.keys(vehicles))$(key).setAttribute('visibility',key===id?'visible':'hidden');$('town').setAttribute('fill',id==='car'?'url(#buildings)':'url(#landscape)');$('roadRect').setAttribute('fill',id==='train'?'url(#rail)':id==='car'?'url(#road)':'url(#pathway)');}
+let scene3d={x:0,v:0,vehicle:'car'};
 let run=null,raf=0,lastResult=null,replaying=false,replayPaused=false,replayT=0,replayLast=0,attempts=[],signature='',history=[],tab='free',completed=[];
 try{const x=JSON.parse(localStorage.getItem('verkeerslab_completed')||'[]');if(Array.isArray(x))completed=x.filter(n=>Number.isInteger(n)&&n>=0&&n<7);}catch{}
 const tasks=[
@@ -35,7 +36,7 @@ function stopAnimation(){cancelAnimationFrame(raf);raf=0;}
 function cancel(message){stopAnimation();run=null;replaying=false;replayPaused=false;lock(false);$('pause').textContent='Pauze';$('brake').disabled=true;$('replay').textContent='Bekijk vertraagd (½ snelheid)';if(message){feedback(message,'hint');$('phase').textContent='Rit onderbroken';$('signal').className='signal';$('signal').textContent='Start opnieuw voor een nieuwe proef';}}
 function setTab(name){if(name===tab)return;if(run||replaying)cancel('De rit is onderbroken door het wisselen van tabblad. Start opnieuw voor een geldige proef.');tab=name;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===name;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});['practice','free','help'].forEach(n=>$('panel-'+n).hidden=n!==name);$('lab').hidden=name==='help';}
 document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>setTab(b.dataset.tab);b.onkeydown=e=>{const buttons=[...document.querySelectorAll('[data-tab]')],i=buttons.indexOf(b);let n;if(e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowLeft')n=(i+2)%3;if(e.key==='Home')n=0;if(e.key==='End')n=2;if(n!==undefined){e.preventDefault();buttons[n].click();buttons[n].focus();}};});
-function draw(x,v,signalX=null,c=null){const id=c?.vehicle||$('vehicle').value,quiet=$('quiet').checked;
+function draw(x,v,signalX=null,c=null){const id=c?.vehicle||$('vehicle').value,quiet=$('quiet').checked;scene3d={x,v,vehicle:id,stopX:c?.obstacle&&signalX!==null?signalX+c.distance:null,quiet};
 // Vaste afstandsschaal: gelijke afgelegde meters geven dezelfde beeldverplaatsing.
 const px=6,origin=quiet?0:x*px;
 $('scene').classList.toggle('quiet',quiet);$('scene').setAttribute('aria-label',vehicles[id].name+'. '+(quiet?'Stil beeld. ':'')+'Snelheid '+fmt(v*3.6)+' kilometer per uur.');
@@ -94,5 +95,5 @@ $('showgraph').onchange=()=>{$('graph').hidden=!$('showgraph').checked;$('graphw
 function interrupted(){if(run){if(run.c.human&&run.r===null){cancel('<strong>De meting is onderbroken.</strong> Je verliet het actieve venster. Deze poging telt niet mee. Start opnieuw.');$('phase').textContent='Poging onderbroken';}else if(!run.paused)pause();}else if(replaying&&!replayPaused)replay();}document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupted();});window.addEventListener('blur',interrupted);
 applyVehicle('car');syncSettings();renderAttempts();showTask();draw(0,10);
 // Pure model and read-only snapshots are also useful for future vehicle/parcours extensions.
-window.Verkeerslab={physics,getResult:()=>lastResult?JSON.parse(JSON.stringify(lastResult)):null,getState:()=>({running:!!run,paused:run?.paused||false,signal:run?.signalT!==null&&!!run,reacted:run?.r!==null&&!!run,attempts:[...attempts]})};
+window.Verkeerslab={physics,getScene:()=>({...scene3d}),getResult:()=>lastResult?JSON.parse(JSON.stringify(lastResult)):null,getState:()=>({running:!!run,paused:run?.paused||false,signal:run?.signalT!==null&&!!run,reacted:run?.r!==null&&!!run,attempts:[...attempts]})};
 })();

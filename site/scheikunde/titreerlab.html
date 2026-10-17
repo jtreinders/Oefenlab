@@ -1162,10 +1162,11 @@ function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('na
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('#meterToggle').onchange=e=>{ showMeter=e.target.checked; drawApp(); };
 setTab('oefen');
-window.TL={setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
+window.TL={getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
 
 </script>
 
 <script src="../terug.js" defer></script>
+<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="titreren"></script>
 </body>
 </html>

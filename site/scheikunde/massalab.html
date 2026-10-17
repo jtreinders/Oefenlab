@@ -706,14 +706,14 @@ class View2D{
     if(interactive) this.el.querySelectorAll('.mol').forEach(g=>g.onclick=()=>onRemove(+g.dataset.slot));
   }
   setLabels(on){this.labels=on; if(this.sc) this.el.querySelectorAll('text:not(.plus)').forEach(t=>t.style.display=on?'':'none');}
-  stopPlay(){ if(this.raf) cancelAnimationFrame(this.raf); this.raf=null; const l=this.el.querySelector('#anim'); if(l) l.innerHTML=''; this.el.querySelectorAll('#mols .mol').forEach(g=>g.style.opacity=''); }
+  stopPlay(){ this.olStart=null;if(this.raf) cancelAnimationFrame(this.raf); this.raf=null; const l=this.el.querySelector('#anim'); if(l) l.innerHTML=''; this.el.querySelectorAll('#mols .mol').forEach(g=>g.style.opacity=''); }
   play(sc,done){
     this.stopPlay(); const pairs=mapAtoms(sc), layer=this.el.querySelector('#anim'), mols=this.el.querySelector('#mols');
     if(!layer) return;
     layer.innerHTML=pairs.map(([a],i)=>`<g data-i="${i}" transform="translate(${a.p[0].toFixed(3)} ${(-a.p[1]).toFixed(3)})">${atomSVG(a.el,0,0,a.r,this.labels)}</g>`).join('');
     const gs=[...layer.children]; const R=rng(7); const lift=pairs.map(()=>(R()-.5)*3);
     const molsL=[...mols.children].filter(g=>+g.dataset.slot<Q_L()), molsR=[...mols.children].filter(g=>+g.dataset.slot>=Q_L());
-    const T=reduced?0.01:2.6; const t0=performance.now();
+    const T=reduced?0.01:2.6; const t0=performance.now();this.olStart=t0;this.olDuration=T;this.olPairs=pairs;
     molsR.forEach(g=>g.style.opacity=0);
     const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
     const step=now=>{ const t=Math.min(1,(now-t0)/1000/T);
@@ -1336,11 +1336,20 @@ for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitl
   $(id).onclick=()=>{ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); if(t!=='oefen') VK=null; render(); };
 $('#vPlay').onclick=()=>{ const it=tab==='oefen'?Q:VK; if(it&&it.type==='rx'&&view2) view2.play(buildScene(it.rx,it.rx.sol)); };
 render();
+window.OefenlabRuimteData=()=>{
+ const it=tab==='oefen'?Q:VK;if(!it)return null;
+ const item=(f,pos=[0,0,0])=>({geo:geomOf(f),pos,color:COLOR,label:uniF(f)});
+ if(it.f)return [item(it.f)];
+ if(it.type==='rx'){const data=buildScene(it.rx,it.rx.sol).mols.map(m=>item(m.f,m.pos));data.animation=view2?.raf?{start:view2.olStart,duration:view2.olDuration,pairs:view2.olPairs,color:COLOR}:null;return data;}
+ if(it.C){let x=0;return it.C.c.map(f=>{const a=item(f,[x,0,0]);x+=geomOf(f).w+2;return a;});}
+ return null;
+};
 window.ML={AM,massOf,pctOf,makeItem,Q:()=>Q,RX_OK,CANDS,MM_LIST,PCT_LIST};
 
 </script>
 
 <script src="../terug.js" defer></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
+<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="massa"></script>
 </body>
 </html>
