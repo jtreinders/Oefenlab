@@ -15,6 +15,7 @@ De 96 websitebeelden zijn WebP, maximaal 1280 pixels aan de langste zijde, met b
 - `site/afbeeldingen/bibliotheek.css`: alleen opmaak voor de nieuwe beelden en browser, met bestaande Oefenlab-variabelen.
 - `site/afbeeldingen/koppelingen.js`: koppelt expliciete afbeeldingsplekken, ook na het wisselen van een opgave of uitleg.
 - `site/afbeeldingenbibliotheek.html` en `site/afbeeldingen/browser.js`: zoeken, filters, bestandsnaam/ID, gebruik per lab en vergroot voorbeeld; buiten leerlingnavigatie. Wel bereikbaar zonder login, met noindex.
+- `bronnen/nask-startlab/src/`: dezelfde drie bronbestanden bijgewerkt en de app opnieuw gebouwd; de bron/site-overeenstemmingscontrole slaagt.
 - `site/natuurkunde/nask-startlab/`: herkenningsbeelden bij acht beschikbare materialen in uitleg, practicumbank en materiaalvragen; persoonlijk beschermingsvoorbeeld bij veiligheid. De bestaande interactieve beelden blijven staan. Herkenningsvragen krijgen geen antwoord in alt-tekst of bijschrift.
 - `site/scheikunde/stoffenlab.html`: beoordeelde stofvoorbeelden naast bestaande foto’s bij grote stofkaarten, waaronder het proefje Bekijk; suspensie en emulsie bij de juiste uitlegstappen. Stoffen zonder goedgekeurd nieuw beeld houden het bestaande beeld.
 - `site/scheikunde/deeltjeslab.html`: uitklapbare vergelijking met de zes goedgekeurde losse atoombeelden; bestaande interactieve atoommodellen behouden.
@@ -192,6 +193,8 @@ Onderstaande tabel beschrijft de daadwerkelijke koppelingen, geen lijst met alle
 
 ## Tests en oplevering
 
+- `python3 bronnen/nask-startlab/build.py --check`: alle 16 leerdoelen gedekt, 143 vragen en 500 geldige rondes; bron en gebouwde site zijn bytegelijk.
+- De bestaande `bronnen/nask-startlab/tests/browser.py`, met lokale server en Chromium: alle uitleg/activiteiten, 12 materialen in 2D/3D, brander, veiligheid, 6 meetinstrumenten, omrekenen, 5 volledige oefenrondes, hints, scores, herladen, animatiebediening en traag 3D-laden geslaagd. Ook WebGL-fallback, reduced motion en geblokkeerde opslag geslaagd; geen JavaScript-fouten, 404’s of externe verzoeken.
 - `python3 tools/controleer.py`: 71 HTML-bestanden, 32 onderdelen; alles in orde.
 - `python3 controles/afbeeldingen/controleer.py --git`: alle 96 catalogusregels, echte WebP-bestanden, statussen, bronverantwoording, paden en Git-opname in orde.
 - `node controles/afbeeldingen/selectie.test.mjs`: juiste onderwerpen, naamcorrecties, goedkeuringsgrens, URL-validatie en 2D-fallback geslaagd.

@@ -1,5 +1,6 @@
 import { $, $$, btn, player, feedback } from "./core.js";
 import { renderSVG } from "./view2d.js";
+import { toonAfbeelding } from "../../../afbeeldingen/bibliotheek.js";
 export function stage(
   host,
   initial,
@@ -19,8 +20,25 @@ export function stage(
   host.innerHTML = `<div class="stage-head"><strong>${title}</strong><div class="stage-tools"><div class="ol-seg" data-modes aria-label="Weergave" ${can3D(state) ? "" : "hidden"}>${btn("2D", 'data-mode="2d" aria-pressed="true"')}${btn("3D", 'data-mode="3d" aria-pressed="false"')}</div><div class="playback"></div></div></div><div class="scene" tabindex="0" aria-label="Interactief beeld. Gebruik de knoppen om te bedienen."></div><div class="ol-row camera" hidden>${btn("↶", 'data-camera="left" aria-label="Draai linksom"')}${btn("↷", 'data-camera="right" aria-label="Draai rechtsom"')}${btn("+", 'data-camera="in" aria-label="Zoom in"')}${btn("−", 'data-camera="out" aria-label="Zoom uit"')}${btn("Beginstand", 'data-camera="home"')}</div><p class="controls-note" data-camera-note hidden>Sleep om te draaien, of gebruik de draaiknoppen. Met focus op het beeld: pijlen, +, − en Home. De lijst naast het beeld bedient dezelfde objecten.</p><div class="stage-status" aria-live="polite"></div>`;
   const scene = $(".scene", host),
     status = $(".stage-status", host);
+  const illustratie = document.createElement("div");
+  illustratie.className = "ol-afbeelding-host";
+  illustratie.hidden = true;
+  host.append(illustratie);
+  let afbeeldingSleutel = "";
+  function herkenningsbeeld() {
+    const onderwerp = state.kind === "material"
+      ? ({ reageerbuis: "reageerbuis", knijper: "knijper" }[state.material] || state.material)
+      : null;
+    const sleutel = JSON.stringify([onderwerp, !!state.hideName]);
+    if (sleutel === afbeeldingSleutel) return;
+    afbeeldingSleutel = sleutel;
+    toonAfbeelding(illustratie, onderwerp
+      ? { onderwerp, categorie: "labmateriaal" }
+      : { id: "geen-herkenningsbeeld" }, { anoniem: !!state.hideName });
+  }
   function draw() {
     if (dead) return;
+    herkenningsbeeld();
     if (mode === "3d") view?.update(state);
     else scene.innerHTML = renderSVG(state);
   }
@@ -118,6 +136,7 @@ export function stage(
     },
     destroy() {
       dead = true;
+      toonAfbeelding(illustratie, { id: "geen-herkenningsbeeld" });
       generation++;
       clock?.destroy();
       view?.destroy();
