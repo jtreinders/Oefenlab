@@ -556,6 +556,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 
 </style>
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
+<link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -4176,6 +4177,19 @@ OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){STAP.i=0;renderUitleg();}else r
 </script>
 <script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
+<section class="wrap" aria-labelledby="atoomvoorbeelden-titel">
+<details class="card">
+<summary id="atoomvoorbeelden-titel">Vergelijk goedgekeurde stilstaande atoommodellen</summary>
+<p>Het Bohr-model toont elektronen in schillen. De Rutherford-weergave toont een ruimtelijk baanmodel. Beide zijn vereenvoudigingen. Gebruik de interactieve modellen hierboven om zelf de aantallen deeltjes te veranderen.</p>
+<label for="atoomvoorbeeld-element">Element</label>
+<select id="atoomvoorbeeld-element"><option value="waterstof">Waterstof</option><option value="helium">Helium</option><option value="lithium">Lithium</option><option value="stikstof">Stikstof</option></select>
+<label for="atoomvoorbeeld-type">Stilstaande weergave</label>
+<select id="atoomvoorbeeld-type"><option value="bohr-2d">Bohr · 2D</option><option value="rutherford-3d">Rutherford · 3D-afbeelding</option></select>
+<p id="atoomvoorbeeld-status" role="status"></p>
+<div id="atoomvoorbeeld-beeld" class="ol-afbeelding-host" hidden></div>
+</details>
+</section>
+<script type="module" src="../afbeeldingen/atoomvoorbeelden.js"></script>
 <script src="../terug.js" defer></script>
 </body>
 </html>

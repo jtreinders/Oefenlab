@@ -1,0 +1,778 @@
+{
+  "bronnen": [
+    {
+      "id": "natrium-vergelijking",
+      "bestand": "img/atoommodellen/natrium-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 0
+    },
+    {
+      "id": "neon-vergelijking",
+      "bestand": "img/atoommodellen/neon-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 1
+    },
+    {
+      "id": "zuurstof-vergelijking",
+      "bestand": "img/atoommodellen/zuurstof-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 2
+    },
+    {
+      "id": "koolstof-vergelijking",
+      "bestand": "img/atoommodellen/koolstof-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 3
+    },
+    {
+      "id": "waterstof-vergelijking",
+      "bestand": "img/atoommodellen/waterstof-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 4
+    },
+    {
+      "id": "lithium-vergelijking",
+      "bestand": "img/atoommodellen/lithium-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 5
+    },
+    {
+      "id": "stikstof-vergelijking",
+      "bestand": "img/atoommodellen/stikstof-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 6
+    },
+    {
+      "id": "helium-vergelijking",
+      "bestand": "img/atoommodellen/helium-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 7
+    },
+    {
+      "id": "vast-schuim-puimsteen-vergelijking",
+      "bestand": "img/mengsels/vast-schuim-puimsteen-vergelijking.png",
+      "categorie": "mengsels",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 8
+    },
+    {
+      "id": "rook-vergelijking",
+      "bestand": "img/mengsels/rook-vergelijking.png",
+      "categorie": "mengsels",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 9
+    },
+    {
+      "id": "oplossing-kopersulfaat-vergelijking",
+      "bestand": "img/mengsels/oplossing-kopersulfaat-vergelijking.png",
+      "categorie": "mengsels",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 10
+    },
+    {
+      "id": "atoommodellen-overzicht-vergelijking",
+      "bestand": "img/atoommodellen/atoommodellen-overzicht-vergelijking.png",
+      "categorie": "atoommodellen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 11
+    },
+    {
+      "id": "emulsie-vergelijking",
+      "bestand": "img/mengsels/emulsie-vergelijking.png",
+      "categorie": "mengsels",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 12
+    },
+    {
+      "id": "suspensie-vergelijking",
+      "bestand": "img/mengsels/suspensie-vergelijking.png",
+      "categorie": "mengsels",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 13
+    },
+    {
+      "id": "glas-vergelijking",
+      "bestand": "img/stoffen/glas-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 14
+    },
+    {
+      "id": "olijfolie-vergelijking",
+      "bestand": "img/stoffen/olijfolie-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 15
+    },
+    {
+      "id": "zout-vergelijking",
+      "bestand": "img/stoffen/zout-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 16
+    },
+    {
+      "id": "zand-vergelijking",
+      "bestand": "img/stoffen/zand-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 17
+    },
+    {
+      "id": "benzine-vergelijking",
+      "bestand": "img/stoffen/benzine-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 18
+    },
+    {
+      "id": "suiker-vergelijking",
+      "bestand": "img/stoffen/suiker-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 19
+    },
+    {
+      "id": "aluminium-vergelijking",
+      "bestand": "img/stoffen/aluminium-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 20
+    },
+    {
+      "id": "ijzer-vergelijking",
+      "bestand": "img/stoffen/ijzer-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 21
+    },
+    {
+      "id": "koper-vergelijking",
+      "bestand": "img/stoffen/koper-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 22
+    },
+    {
+      "id": "koper-kristalrooster-vergelijking",
+      "bestand": "img/stoffen/koper-kristalrooster-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 23
+    },
+    {
+      "id": "suspensie-bezinking-vergelijking",
+      "bestand": "img/mengsels/suspensie-bezinking-vergelijking.png",
+      "categorie": "mengsels",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 24
+    },
+    {
+      "id": "filtreren-lijntekening",
+      "bestand": "img/proefopstellingen/filtreren-lijntekening.png",
+      "categorie": "proefopstellingen",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 25
+    },
+    {
+      "id": "centrifugeren-vergelijking",
+      "bestand": "img/proefopstellingen/centrifugeren-vergelijking.png",
+      "categorie": "proefopstellingen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 26
+    },
+    {
+      "id": "filtreren-vergelijking-v2",
+      "bestand": "img/proefopstellingen/filtreren-vergelijking-v2.png",
+      "categorie": "proefopstellingen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 27
+    },
+    {
+      "id": "water-koken-lijntekening",
+      "bestand": "img/proefopstellingen/water-koken-lijntekening.png",
+      "categorie": "proefopstellingen",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 28
+    },
+    {
+      "id": "filtreren-vergelijking-v1",
+      "bestand": "img/proefopstellingen/filtreren-vergelijking-v1.png",
+      "categorie": "proefopstellingen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 29
+    },
+    {
+      "id": "destilleren-vergelijking",
+      "bestand": "img/proefopstellingen/destilleren-vergelijking.png",
+      "categorie": "proefopstellingen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 30
+    },
+    {
+      "id": "alcohol-vergelijking",
+      "bestand": "img/stoffen/alcohol-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 31
+    },
+    {
+      "id": "alcohol-wijn-vergelijking",
+      "bestand": "img/stoffen/alcohol-wijn-vergelijking.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 32
+    },
+    {
+      "id": "indampen-vergelijking",
+      "bestand": "img/proefopstellingen/indampen-vergelijking.png",
+      "categorie": "proefopstellingen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 33
+    },
+    {
+      "id": "indampen-lijntekening",
+      "bestand": "img/proefopstellingen/indampen-lijntekening.png",
+      "categorie": "proefopstellingen",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 34
+    },
+    {
+      "id": "rondbodemkolf-lijntekening",
+      "bestand": "img/labmateriaal/rondbodemkolf-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 35
+    },
+    {
+      "id": "water-koken-vergelijking-v2",
+      "bestand": "img/proefopstellingen/water-koken-vergelijking-v2.png",
+      "categorie": "proefopstellingen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 36
+    },
+    {
+      "id": "trechter-lijntekening",
+      "bestand": "img/labmateriaal/trechter-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 37
+    },
+    {
+      "id": "rondbodemkolf-vergelijking",
+      "bestand": "img/labmateriaal/rondbodemkolf-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 38
+    },
+    {
+      "id": "ijzer-vergelijking-v2",
+      "bestand": "img/stoffen/ijzer-vergelijking-v2.png",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 39
+    },
+    {
+      "id": "trechter-vergelijking",
+      "bestand": "img/labmateriaal/trechter-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 40
+    },
+    {
+      "id": "destilleren-lijntekening",
+      "bestand": "img/proefopstellingen/destilleren-lijntekening.png",
+      "categorie": "proefopstellingen",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 41
+    },
+    {
+      "id": "indampschaaltje-lijntekening",
+      "bestand": "img/labmateriaal/indampschaaltje-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 42
+    },
+    {
+      "id": "statief-lijntekening",
+      "bestand": "img/labmateriaal/statief-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 43
+    },
+    {
+      "id": "veiligheidsbril-lijntekening",
+      "bestand": "img/labmateriaal/veiligheidsbril-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 44
+    },
+    {
+      "id": "lucifers-lijntekening",
+      "bestand": "img/labmateriaal/lucifers-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 45
+    },
+    {
+      "id": "thermometer-lijntekening",
+      "bestand": "img/labmateriaal/thermometer-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 46
+    },
+    {
+      "id": "bekerglas-lijntekening",
+      "bestand": "img/labmateriaal/bekerglas-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 47
+    },
+    {
+      "id": "labjas-lijntekening",
+      "bestand": "img/labmateriaal/labjas-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 48
+    },
+    {
+      "id": "driepoot-met-gaasje-lijntekening-v2",
+      "bestand": "img/labmateriaal/driepoot-met-gaasje-lijntekening-v2.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 49
+    },
+    {
+      "id": "driepoot-met-gaasje-lijntekening-v1",
+      "bestand": "img/labmateriaal/driepoot-met-gaasje-lijntekening-v1.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 50
+    },
+    {
+      "id": "kroezentang-lijntekening",
+      "bestand": "img/labmateriaal/kroezentang-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 51
+    },
+    {
+      "id": "gasbrander-lijntekening",
+      "bestand": "img/labmateriaal/gasbrander-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 52
+    },
+    {
+      "id": "erlenmeyer-lijntekening",
+      "bestand": "img/labmateriaal/erlenmeyer-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 53
+    },
+    {
+      "id": "reageerbuizen-lijntekening",
+      "bestand": "img/labmateriaal/reageerbuizen-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 54
+    },
+    {
+      "id": "statief-vergelijking",
+      "bestand": "img/labmateriaal/statief-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 56
+    },
+    {
+      "id": "indampschaaltje-vergelijking",
+      "bestand": "img/labmateriaal/indampschaaltje-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 58
+    },
+    {
+      "id": "labjas-vergelijking",
+      "bestand": "img/labmateriaal/labjas-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 59
+    },
+    {
+      "id": "bekerglas-vergelijking",
+      "bestand": "img/labmateriaal/bekerglas-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 60
+    },
+    {
+      "id": "lucifers-vergelijking",
+      "bestand": "img/labmateriaal/lucifers-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 61
+    },
+    {
+      "id": "gasbrander-doorsnede-lijntekening",
+      "bestand": "img/labmateriaal/gasbrander-doorsnede-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 62
+    },
+    {
+      "id": "driepoot-met-gaasje-vergelijking",
+      "bestand": "img/labmateriaal/driepoot-met-gaasje-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 63
+    },
+    {
+      "id": "kroezentang-lijntekening-v2",
+      "bestand": "img/labmateriaal/kroezentang-lijntekening-v2.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 64
+    },
+    {
+      "id": "driepoot-lijntekening",
+      "bestand": "img/labmateriaal/driepoot-lijntekening.png",
+      "categorie": "labmateriaal",
+      "type": "lijntekening",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 65
+    },
+    {
+      "id": "reageerbuisknijper-vergelijking-v1",
+      "bestand": "img/labmateriaal/reageerbuisknijper-vergelijking-v1.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 66
+    },
+    {
+      "id": "maatcilinder-vergelijking",
+      "bestand": "img/labmateriaal/maatcilinder-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 67
+    },
+    {
+      "id": "reageerbuisknijper-vergelijking-v2",
+      "bestand": "img/labmateriaal/reageerbuisknijper-vergelijking-v2.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 68
+    },
+    {
+      "id": "reageerbuisknijper-vergelijking-v3",
+      "bestand": "img/labmateriaal/reageerbuisknijper-vergelijking-v3.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 69
+    },
+    {
+      "id": "reageerbuisknijper-los",
+      "bestand": "img/labmateriaal/reageerbuisknijper-los.jpeg",
+      "categorie": "labmateriaal",
+      "type": "afbeelding",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 70
+    },
+    {
+      "id": "gasbrander-vergelijking-gele-vlam",
+      "bestand": "img/labmateriaal/gasbrander-vergelijking-gele-vlam.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 71
+    },
+    {
+      "id": "gasbrander-vergelijking-blauwe-vlam",
+      "bestand": "img/labmateriaal/gasbrander-vergelijking-blauwe-vlam.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 72
+    },
+    {
+      "id": "gasbrander-vergelijking-oranje-vlam",
+      "bestand": "img/labmateriaal/gasbrander-vergelijking-oranje-vlam.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 73
+    },
+    {
+      "id": "reageerbuisknijper-met-reageerbuis-vergelijking",
+      "bestand": "img/labmateriaal/reageerbuisknijper-met-reageerbuis-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 74
+    },
+    {
+      "id": "erlenmeyer-vergelijking",
+      "bestand": "img/labmateriaal/erlenmeyer-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 76
+    },
+    {
+      "id": "reageerbuizen-vergelijking",
+      "bestand": "img/labmateriaal/reageerbuizen-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 78
+    },
+    {
+      "id": "thermometer-vergelijking",
+      "bestand": "img/labmateriaal/thermometer-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 79
+    },
+    {
+      "id": "kroezentang-vergelijking",
+      "bestand": "img/labmateriaal/kroezentang-vergelijking.png",
+      "categorie": "labmateriaal",
+      "type": "vergelijking",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 80
+    },
+    {
+      "id": "zuurstof-rutherford-3d-v3",
+      "bestand": "img/atoommodellen/zuurstof-rutherford-3d-v3.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 81
+    },
+    {
+      "id": "zuurstof-rutherford-3d-v2",
+      "bestand": "img/atoommodellen/zuurstof-rutherford-3d-v2.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 82
+    },
+    {
+      "id": "docent-gasbrander-aansteken",
+      "bestand": "img/veiligheid/docent-gasbrander-aansteken.png",
+      "categorie": "veiligheid",
+      "type": "afbeelding",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 83
+    },
+    {
+      "id": "stikstof-bohr-3d-v1",
+      "bestand": "img/atoommodellen/stikstof-bohr-3d-v1.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 84
+    },
+    {
+      "id": "leerling-veilig-ruiken",
+      "bestand": "img/veiligheid/leerling-veilig-ruiken.png",
+      "categorie": "veiligheid",
+      "type": "afbeelding",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 85
+    },
+    {
+      "id": "zuurstof-rutherford-3d-v1",
+      "bestand": "img/atoommodellen/zuurstof-rutherford-3d-v1.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 86
+    },
+    {
+      "id": "zuurstof-rutherford-3d-v4",
+      "bestand": "img/atoommodellen/zuurstof-rutherford-3d-v4.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 87
+    },
+    {
+      "id": "leerling-labjas-veiligheidsbril",
+      "bestand": "img/veiligheid/leerling-labjas-veiligheidsbril.png",
+      "categorie": "veiligheid",
+      "type": "afbeelding",
+      "inhoudelijke_status": "niet_gecontroleerd",
+      "origineel_index": 88
+    },
+    {
+      "id": "koolstof-bohr-3d-v1",
+      "bestand": "img/atoommodellen/koolstof-bohr-3d-v1.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 89
+    },
+    {
+      "id": "stikstof-rutherford-3d-v1",
+      "bestand": "img/atoommodellen/stikstof-rutherford-3d-v1.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 90
+    },
+    {
+      "id": "koolstof-bohr-3d-v2",
+      "bestand": "img/atoommodellen/koolstof-bohr-3d-v2.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 91
+    },
+    {
+      "id": "zuurstof-bohr-3d-v1",
+      "bestand": "img/atoommodellen/zuurstof-bohr-3d-v1.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 92
+    },
+    {
+      "id": "lithium-bohr-2d",
+      "bestand": "img/atoommodellen/lithium-bohr-2d.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 93
+    },
+    {
+      "id": "helium-bohr-2d",
+      "bestand": "img/atoommodellen/helium-bohr-2d.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 94
+    },
+    {
+      "id": "lithium-rutherford-3d",
+      "bestand": "img/atoommodellen/lithium-rutherford-3d.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 95
+    },
+    {
+      "id": "waterstof-bohr-2d",
+      "bestand": "img/atoommodellen/waterstof-bohr-2d.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 96
+    },
+    {
+      "id": "stikstof-bohr-3d-v2",
+      "bestand": "img/atoommodellen/stikstof-bohr-3d-v2.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 97
+    },
+    {
+      "id": "stikstof-bohr-3d-v3",
+      "bestand": "img/atoommodellen/stikstof-bohr-3d-v3.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 98
+    },
+    {
+      "id": "waterstof-rutherford-3d",
+      "bestand": "img/atoommodellen/waterstof-rutherford-3d.png",
+      "categorie": "atoommodellen",
+      "type": "afbeelding",
+      "inhoudelijke_status": "te_controleren",
+      "origineel_index": 99
+    }
+  ],
+  "identieke_bestanden": [],
+  "bestaande_afbeeldingen_hergebruikt": "De bestaande ingebedde stofafbeeldingen en interactieve modellen blijven behouden. Geen nieuwe kopieën hiervan.",
+  "goedgekeurd_maar_niet_als_los_bestand_aanwezig": [
+    "helium-rutherford-3d"
+  ],
+  "origineel_totaal_bytes": 142341713
+}

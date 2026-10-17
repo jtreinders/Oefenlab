@@ -1,6 +1,7 @@
 import { $, $$, btn, feedback, pick } from "./core.js";
 import { MATERIALS, SAFETY, EMERGENCY } from "./data.js";
 import { stage } from "./stage.js";
+import { toonAfbeelding } from "../../../afbeeldingen/bibliotheek.js";
 import { safetyIcon, flameName } from "./view2d.js";
 export function practicum(host, activity = "practicumbank") {
   let view;
@@ -60,6 +61,10 @@ export function practicum(host, activity = "practicumbank") {
   } else if (activity === "veiligheid") {
     controls.innerHTML = `<p>Bekijk acht situaties in het lokaal. Kies er één en beoordeel wat je ziet.</p><div class="safety-grid">${SAFETY.map((s, i) => btn(safetyIcon(s.tool) + s.name, `data-situation="${i}"`)).join("")}</div><div id="safety-question" class="stack" hidden><h3 id="safety-title"></h3><div class="ol-row">${btn("Veilig", 'data-safe="true"')}${btn("Onveilig", 'data-safe="false"')}</div></div>`;
     image.innerHTML = `<h3>Veiligheidsmiddelen in het lokaal</h3><p>Waarvoor gebruik je ze? Waarschuw bij incidenten direct de docent.</p><div class="safety-grid">${EMERGENCY.map((e) => btn(safetyIcon(e.id) + e.name, `data-emergency="${e.id}"`)).join("")}</div><div id="emergency-info" class="attention" aria-live="polite">Kies een veiligheidsmiddel.</div>`;
+    const bescherming = document.createElement("div");
+    bescherming.className = "ol-afbeelding-host";
+    image.append(bescherming);
+    toonAfbeelding(bescherming, { onderwerp: "persoonlijke-bescherming", categorie: "veiligheid" });
     let selected = 0;
     $$("[data-situation]", host).forEach(
       (b) =>

@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { selecteerAfbeelding, afbeeldingURL } from '../../site/afbeeldingen/bibliotheek.js';
+const lijst = JSON.parse(await readFile(new URL('../../site/img/catalogus/afbeeldingen.json', import.meta.url)));
+const kies = (opties) => selecteerAfbeelding(lijst, opties);
+assert.equal(kies({ onderwerp:'bekerglas', type:'lijntekening' }).id, 'bekerglas-lijntekening');
+assert.equal(kies({ onderwerp:'erlenmeyer', categorie:'labmateriaal' }).onderwerp, 'erlenmeyer');
+assert.equal(kies({ onderwerp:'borstel', categorie:'labmateriaal' }), null, 'Geen willekeurig glaswerk bij ontbrekend onderwerp');
+assert.equal(kies({ onderwerp:'helium', type:'rutherford-3d' }).id, 'helium-bohr-2d', 'Ontbrekende goedgekeurde 3D valt terug op goedgekeurde 2D');
+assert.equal(kies({ onderwerp:'helium', type:'rutherford-3d', fallback:false }), null);
+assert.equal(kies({ onderwerp:'stikstof', type:'rutherford-3d' }).id, 'stikstof-rutherford-3d-v1');
+assert.equal(kies({ onderwerp:'zuurstof', type:'rutherford-3d' }), null, 'Geen goedgekeurd los zuurstofbeeld beschikbaar');
+assert.equal(kies({ id:'zuurstof-rutherford-3d-v4' }), null);
+assert.equal(kies({ id:'zuurstof-rutherford-3d-v4', alleenGoedgekeurd:false }).status, 'afgekeurd');
+assert.equal(kies({ onderwerp:'alcohol', categorie:'stoffen' }), null, 'Gemengde alcoholvoorstelling is niet goedgekeurd');
+assert.equal(kies({ onderwerp:'glas', categorie:'stoffen' }).id, 'suspensie-vergelijking', 'Selectie op gecontroleerde inhoud, niet bronnaam');
+assert.equal(kies({ onderwerp:'kaarsvet', categorie:'stoffen' }).id, 'glas-vergelijking');
+assert.equal(kies({ onderwerp:'koper', categorie:'stoffen' }).id, 'koper-vergelijking');
+for (const pad of ['https://example.com/a.webp','../a.webp','img/../a.webp','/img/a.webp']) {
+ assert.throws(() => afbeeldingURL(pad));
+}
+const url=afbeeldingURL('img/labmateriaal/lijntekeningen/bekerglas-lijntekening.webp');
+assert.ok(url.endsWith('/site/img/labmateriaal/lijntekeningen/bekerglas-lijntekening.webp'));
+// Ieder leerlingresultaat moet goedgekeurd zijn; geen gecombineerd atoombeeld als 2D/3D.
+for (const a of lijst) {
+ const resultaat=kies({ id:a.id });
+ assert.equal(!!resultaat, a.status==='goedgekeurd');
+ if (a.categorie==='atoommodellen' && a.type==='vergelijking') assert.equal(resultaat,null);
+}
+console.log('Selectie, goedkeuringsgrens, correcties, URL-beveiliging en 2D-fallback: geslaagd.');
