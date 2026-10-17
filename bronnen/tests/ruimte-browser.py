@@ -1,7 +1,7 @@
 """Herstelregressies: echte rendering, één beeld, bronstatus en pauzeerbare animaties."""
 import argparse
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, TimeoutError as PlaywrightTimeout
 p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:8766');p.add_argument('--browser',default=None);p.add_argument('--screenshots',type=Path);args=p.parse_args()
 if args.screenshots:args.screenshots.mkdir(parents=True,exist_ok=True)
 errors=[]
@@ -18,6 +18,28 @@ with sync_playwright() as pw:
   assert page.evaluate('OefenlabRuimte.renderer.info.render.calls>0')
   assert page.evaluate('''()=>{const v=OefenlabRuimte,a=v.visual().getBoundingClientRect(),h=v.host.getBoundingClientRect();return getComputedStyle(v.visual()).visibility==='hidden'&&Math.abs(a.x-h.x)<2&&Math.abs(a.y-h.y)<2&&Math.abs(a.width-h.width)<2&&Math.abs(a.height-h.height)<2;}''')
  def pause():page.locator('[data-animatie-pauze]').click()
+ def wacht_op_teller(boven,fase,path,timeout=5000):
+  # Wacht tot de testteller boven `boven` komt; geen vaste wachttijd, want drukke pagina's vertragen timers.
+  try:page.wait_for_function('n=>window.olTestFrames>n',arg=boven,timeout=timeout)
+  except PlaywrightTimeout:raise AssertionError(f'{path}: animatie loopt niet {fase}: teller bleef op {page.evaluate("window.olTestFrames")} (moest boven {boven} komen) binnen {timeout} ms') from None
+  return page.evaluate('window.olTestFrames')
+ def klok_test(path):
+  # Gedeelde klok: loopt vóór de pauze, staat stil tijdens de pauze, loopt weer na hervatten.
+  oud=page.evaluate('()=>{const id=window.olTestId;if(id!=null)OefenlabAnimatie.clear(id);window.olTestId=null;return id??null;}')
+  if oud is not None:print(f'  eerdere testinterval {oud} opgeruimd op {path}',flush=True)
+  assert not page.evaluate('OefenlabAnimatie.paused'),f'{path}: de klok staat al op pauze voordat de test begint'
+  page.evaluate('window.olTestFrames=0;window.olTestId=OefenlabAnimatie.interval(()=>window.olTestFrames++,30)')
+  try:
+   voor=wacht_op_teller(0,'vóór de pauze',path)
+   pause();assert page.evaluate('OefenlabAnimatie.paused'),f'{path}: de pauzeknop zet de klok niet op pauze (teller {voor})'
+   n=page.evaluate('window.olTestFrames');page.wait_for_timeout(120);m=page.evaluate('window.olTestFrames')
+   assert m==n,f'{path}: teller liep door tijdens de pauze: {n} → {m} in 120 ms'
+   pause();assert not page.evaluate('OefenlabAnimatie.paused'),f'{path}: de afspeelknop hervat de klok niet (teller {m})'
+   na=wacht_op_teller(m,'na het hervatten',path)
+   page.click('[data-animatie-opnieuw]')
+  finally:
+   page.evaluate('()=>{if(window.olTestId!=null)OefenlabAnimatie.clear(window.olTestId);window.olTestId=null;}')
+  return voor,m,na
  go('')
  for width in [1280,390]:
   page.set_viewport_size({'width':width,'height':900})
@@ -85,8 +107,7 @@ with sync_playwright() as pw:
   go(path);
   if 'meetlab' in path:page.click('.dot2[data-k="5"]')
   page.wait_for_timeout(250);assert page.locator('[data-animatie-pauze]').count()==1,path
-  page.evaluate('window.olTestFrames=0;window.olTestId=OefenlabAnimatie.interval(()=>window.olTestFrames++,30)');page.wait_for_timeout(100);pause();n=page.evaluate('olTestFrames');page.wait_for_timeout(120);assert page.evaluate('olTestFrames')==n;pause();page.wait_for_timeout(80);assert page.evaluate('olTestFrames')>n
-  page.click('[data-animatie-opnieuw]');page.evaluate('OefenlabAnimatie.clear(olTestId)')
+  klok_test(path)
   shot(Path(path.split('?')[0].split('#')[0]).stem+'-bediening')
  print('PASS gedeelde klok en herstart in alle labfamilies en oorspronkelijke Straling-speler',flush=True)
  # WebGL-uitval mag het werkblad nooit verborgen achterlaten.
