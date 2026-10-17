@@ -1100,14 +1100,18 @@ function makeLens(b){
 /* stap: hoek tekenen met de koershoekmeter, net als op papier:
    meter neerleggen en draaien, rode lijn draaien, roze punt op de rode lijn zetten */
 function stepHoek(task,o){
-  /* o: {at:'A', ref:'B', a:40, name:'∠A'} */
+  /* o: {at:'A', ref:'B', a:40, name:'∠A', turn:+1|-1 (optioneel)} */
   var V0=task.B.pts[o.at],R0=task.B.pts[o.ref],cwDown=V0&&R0?dv(dirOf(V0,R0)-o.a).y<0:false;
   var tip=cwDown?' Met de klok mee kom je onder '+o.at+o.ref+' uit. Zet de rode lijn daarom op 360 − '+o.a+' = '+(360-o.a)+'°.':'';
-  return {kind:'custom', q:o.q||('Teken bij '+o.at+' een hoek van '+o.a+'°, boven '+o.at+o.ref+'. Leg de koershoekmeter neer, draai de rode lijn en sleep het roze punt op de rode lijn.'+(LVL==='k'?tip:'')),
+  return {kind:'custom', q:o.q||('Teken bij '+o.at+' een hoek van '+o.a+'°, '+(o.turn===1?'linksom vanaf ':o.turn===-1?'rechtsom vanaf ':'boven ')+o.at+o.ref+'. Leg de koershoekmeter neer, draai de rode lijn en sleep het roze punt op de rode lijn.'+(LVL==='k'?tip:'')),
     hint:'Leg het midden op '+o.at+'. Draai de koershoekmeter tot de noordpijl over '+o.at+o.ref+' ligt. Draai de rode lijn met de klok mee.'+tip,
     mount:function(box,done,fail){
       var b=tbMount(box,task), st=b.st, f=b.f, V=st.pts[o.at], Rp=st.pts[o.ref], base=dirOf(V,Rp);
-      var Rpx=Math.max(85,Math.min(130,2.3*f.sx)),Rcm=Rpx/f.sx,fr=task.fr;
+      /* Bestaande opgaven vragen boven de zijde; andere constructies kunnen
+         expliciet een getekende draairichting meegeven: turn = +1 of -1. */
+      var target=base+(o.turn===1||o.turn===-1?o.turn*o.a:(dv(base+o.a).y>0?o.a:-o.a));
+      var want=((base-target)%360+360)%360;
+      var Rpx=Math.max(90,Math.min(130,2.3*f.sx)),Rcm=Rpx/f.sx,fr=task.fr;
       var pl=Object.keys(st.pts).map(function(n){return st.pts[n]}),m=Rcm+0.35,start=null,bd=-1;
       [P(fr.x1-m,fr.y0+m),P(fr.x0+m,fr.y0+m),P(fr.x1-m,fr.y1-m),P(fr.x0+m,fr.y1-m),P((fr.x0+fr.x1)/2,fr.y1-m)].forEach(function(c){var d=Math.min.apply(null,pl.map(function(p){return dist(p,c)}));if(d>bd){bd=d;start=c}});
       var K={c:start,rho:90+ri(-20,20),dir:-1,line:ri(40,300),R:Rpx,snap:true}; st.koers=K;
@@ -1145,23 +1149,26 @@ function stepHoek(task,o){
       var help=document.createElement('p');help.className='small';help.textContent='Dezelfde koershoekmeter als in de losse app. Sleep het midden, de rand of de zwarte draaiknop. Sleep de rode knop om af te lezen. Pijltjestoetsen verplaatsen; A/D draaien de meter; Q/E draaien de rode lijn. Met de knop zet je het tekenpunt op jouw gekozen rode lijn.';box.appendChild(help);
       br.onclick=function(e){var t=e.target.closest('button');if(!t)return;
         if(t.dataset.a==='zero'){K.line=0;b.draw();return}
-        if(t.dataset.a==='point'){var th=K.rho+K.dir*K.line;st.pink=vadd(K.c,vmul(dv(th),2.6));b.draw();return}
+        if(t.dataset.a==='point'){var th=K.rho+K.dir*K.line,u=dv(th),len=2.6;
+          if(u.x>0)len=Math.min(len,(fr.x1-K.c.x)/u.x);else if(u.x<0)len=Math.min(len,(fr.x0-K.c.x)/u.x);
+          if(u.y>0)len=Math.min(len,(fr.y1-K.c.y)/u.y);else if(u.y<0)len=Math.min(len,(fr.y0-K.c.y)/u.y);
+          if(len<0.8)return fail('Verplaats het midden van de koershoekmeter verder van de rand.');
+          st.pink=vadd(K.c,vmul(u,len));b.draw();return}
         if(t.dataset.r){K.rho+= +t.dataset.r;b.draw();return}
         if(t.dataset.l){K.line=((K.line+ +t.dataset.l)%360+360)%360;b.draw();return}
         if(t.dataset.a==='lens'){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);if(on){var kp=knob(),C=f.S(K.c),q=vadd(C,vmul(unit(vsub(kp,C)),K.R-10));lens.p.x=Math.max(lens.R,Math.min(f.W-lens.R,q.x));lens.p.y=Math.max(lens.R,Math.min(f.H-lens.R,q.y));lens.put()}lens.set(on);return}
         var th=dirOf(V,st.pink), g=Math.abs(adiff(th,base));
         if(dist(V,st.pink)<0.8) return fail('Het roze punt ligt te dicht bij '+o.at+'. Sleep het verder weg, op de rode lijn.');
-        if(Math.abs(g-o.a)<=1.5&&dv(th).y>0) return fin();
+        if(dist(f.S(K.c),f.S(V))>2)return fail('Leg eerst het midden van de koershoekmeter op punt '+o.at+'.');
+        if(Math.abs(adiff(K.rho,base))>1.5)return fail('Draai de koershoekmeter tot de noordpijl precies over zijde '+o.at+o.ref+' ligt.');
+        if(Math.abs(adiff(K.line,want))>1.5)return fail('Draai de rode lijn met de klok mee tot '+fmtc(want)+'°. Gebruik het vergrootglas om precies af te lezen.');
+        if(Math.abs(adiff(th,target))<=1.5)return fin();
         var msg='Je hoek is nu '+Math.round(g)+'°. ';
-        if(Math.abs(g-o.a)<=1.5) msg+='De grootte klopt, maar je been ligt onder '+o.at+o.ref+'. Teken de hoek erboven: zet de rode lijn op 360 − '+o.a+' = '+(360-o.a)+'°.';
-        else if(dist(f.S(K.c),f.S(V))>2) msg+='Leg eerst het midden van de koershoekmeter op punt '+o.at+'.';
-        else if(Math.abs(adiff(K.rho,base))>1.5) msg+='Draai de koershoekmeter tot de noordpijl precies over zijde '+o.at+o.ref+' ligt.';
-        else { var want=cwDown?360-o.a:o.a;
-          if(Math.abs(adiff(K.line,want))>1) msg+='Draai de rode lijn met de klok mee tot '+want+'°. Gebruik het vergrootglas om precies af te lezen.';
-          else msg+='De koershoekmeter ligt goed. Sleep het roze punt precies op de rode lijn.'; }
+        if(Math.abs(g-o.a)<=1.5)msg+='De grootte klopt, maar je been ligt aan de andere kant. Volg de rode lijn op '+fmtc(want)+'°.';
+        else msg+='De koershoekmeter ligt goed. Sleep het roze punt precies op de rode lijn.';
         fail(msg);
       };
-      function fin(){var th=dv(base+o.a).y>0?base+o.a:base-o.a;delete st.koers;delete st.pink;st.rays.push({p:V,d:th,at:o.at});if(o.after)o.after(st);done(o.name||('∠'+o.at)+' = '+o.a+'° getekend')}
+      function fin(){var th=target;delete st.koers;delete st.pink;st.rays.push({p:V,d:th,at:o.at});if(o.after)o.after(st);done(o.name||('∠'+o.at)+' = '+o.a+'° getekend')}
       task._auto=fin;
     }, auto:function(){task._auto()}};
 }

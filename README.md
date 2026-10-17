@@ -41,3 +41,12 @@ Zie `AGENTS.md` voor alles. De belangrijkste punten:
 - Tabbladen heten Oefenen · Vrij proberen · Uitleg.
 - Bestaande bestanden niet hernoemen of verplaatsen: er zijn links naar gedeeld.
 - Oefentoetsen komen in het Toetslab, niet als losse tegel.
+
+### Site-ZIP met versienummer
+
+Maak lokaal het volledige Plesk-pakket met `python3 tools/maak-site-zip.py --uit /tmp/oefenlab-site.zip`.
+De ZIP bevat direct `index.html`, de vakmappen en `versie.json`; upload dus de inhoud rechtstreeks naar `httpdocs`.
+`versie.json` vermeldt de Git-commit, eventuele lokale wijzigingen en een SHA-256-controlegetal per sitebestand.
+Na uitpakken kun je `versie.json` op de website vergelijken met die uit de ZIP. Dat controleert de pakketversie;
+voor zekerheid over alle bestanden moet ook de bestandsinhoud overeenkomen met de controlegetallen.
+Het maken of downloaden van dit pakket publiceert niets. GitHub bouwt de release uitsluitend vanaf `main` na geslaagde controles.
