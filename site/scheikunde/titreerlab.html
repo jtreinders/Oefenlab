@@ -406,7 +406,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none;outline:3px solid var(--red)}}
 </style>
 
-</head>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#right" data-animatie-restart="#vnew"></script></head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -512,8 +512,8 @@ function zoomSVG(level){
 }
 
 /* ---------- titratie-object met animatie ---------- */
-function newTitration(o){ return Object.assign({cA:0.100,vA:10,cB:0.100,begin:0,vB:0,ind:null,log:[],flow:false,over:false,empty:false},o); }
-let T=null, blobT=0, blobTau=0.5, lastTick=performance.now();
+function newTitration(o){ return Object.assign({cA:0.100,vA:10,cB:0.100,begin:0,vB:0,ind:null,log:[],dropSerial:0,dropRemainder:0,flow:false,over:false,empty:false},o); }
+let T=null, blobT=0, blobTau=0.5, lastTick=window.OefenlabAnimatie.now();
 function level(){ return T.begin+T.vB; }
 function drawApp(){
   if(!T) return;
@@ -531,7 +531,8 @@ function drawApp(){
 function addVolume(dv){
   if(!T||T.locked) return;
   if(level()>=50){ T.empty=true; onEmpty(); return; }
-  dv=Math.min(dv,50-level()); const before=pHof(T,T.vB); T.vB=Math.round((T.vB+dv)*1000)/1000;
+  dv=Math.min(dv,50-level());const beforeV=T.vB; const before=pHof(T,T.vB); T.vB=Math.round((T.vB+dv)*1000)/1000;
+  T.dropRemainder+=T.vB-beforeV;const emitted=Math.floor((T.dropRemainder+1e-8)/0.05);T.dropSerial+=emitted;T.dropRemainder-=emitted*0.05;
   T.log.push([T.vB,pHof(T,T.vB)]);
   // de NaOH kleurt eerst plaatselijk; hoe dichter bij het eindpunt, hoe langer de kleur blijft
   const exA=Math.max(0,T.cA*T.vA-T.cB*T.vB), rel=exA/(T.cA*T.vA);
@@ -546,13 +547,13 @@ function dropAnim(delay=0){ const g=$('#drops'),flask=$('#flaskLiq'); if(!g||!fl
   const y1=yOf(50)+64, y2=()=>+flask.getAttribute('y');
   const d=document.createElementNS('http://www.w3.org/2000/svg','path'); d.setAttribute('class','dropl'); d.setAttribute('d','M0 -5 Q4 1 0 4 Q-4 1 0 -5 Z'); d.setAttribute('transform',`translate(150 ${y1}) scale(0)`); g.appendChild(d);
   kraanOpen=Math.max(kraanOpen,.35+delay/1000);
-  const t0=performance.now()+delay;
-  const st=t=>{ if(!g.isConnected||!flask.isConnected){d.remove();return;} const e=t-t0; if(e<0){ requestAnimationFrame(st); return; }
+  const t0=window.OefenlabAnimatie.now()+delay;
+  const st=t=>{ if(!g.isConnected||!flask.isConnected){d.remove();return;} const e=t-t0; if(e<0){ window.OefenlabAnimatie.frame(st); return; }
     if(e<160){ const k=e/160; d.setAttribute('transform',`translate(150 ${y1+k*2}) scale(${(.3+.9*k).toFixed(2)})`); }
     else { const k=Math.min(1,(e-160)/230); const y=y1+2+(y2()-y1-2)*k*k; d.setAttribute('transform',`translate(150 ${y.toFixed(1)}) scale(1.2,${(1.2+.5*k).toFixed(2)})`);
       if(k>=1){ d.remove(); ripple(); return; } }
-    requestAnimationFrame(st); };
-  requestAnimationFrame(st); }
+    window.OefenlabAnimatie.frame(st); };
+  window.OefenlabAnimatie.frame(st); }
 let rippleT=0; function ripple(){ rippleT=0.5; }
 function loop(t){ const dt=Math.min(.1,(t-lastTick)/1000); lastTick=t;
   if(T&&T.flow&&!T.locked) addVolume(2.0*dt);
@@ -564,8 +565,8 @@ function loop(t){ const dt=Math.min(.1,(t-lastTick)/1000); lastTick=t;
   if(typeof flaskBox!=='undefined'&&flaskBox) flaskBox.step(dt);
   if(typeof UBOX!=='undefined') UBOX.forEach(bx=>bx.step(dt));
   const b=$('#blob'); if(b){ if(blobT>0){ blobT-=dt; const k=Math.max(0,blobT/blobTau); b.setAttribute('r',(22+30*(1-k)).toFixed(1)); b.setAttribute('opacity',(0.9*k).toFixed(2)); } else b.setAttribute('opacity',0); }
-  requestAnimationFrame(loop); }
-requestAnimationFrame(loop);
+  window.OefenlabAnimatie.frame(loop); }
+window.OefenlabAnimatie.frame(loop);
 let showMeter=false;
 function onEmpty(){ T.flow=false; const e=$('#ctlmsg'); if(e){ e.className='fb bad'; e.innerHTML='De buret is leeg (50 mL). '+(T.mode===2?'Kies een grotere verdunning of titreer minder zuur, en begin opnieuw.':'Begin opnieuw.'); } }
 
@@ -959,17 +960,17 @@ function wireUitlegBoxes(){
   // 1 zoutzuur
   const f1=b=>{ b.P=[]; water(b,16); for(let i=0;i<6;i++) b.add('hcl'); };
   const b1=mk('bx1',f1); const c1=()=>$('#bx1c').textContent=`losse ${HL()}: ${b1.count('h')} van 6`; c1();
-  $('#bx1go').onclick=()=>{ let k=0; const go=()=>{ if(b1.release('hcl','cl')){ c1(); if(++k<6) setTimeout(go,reduced?0:250); } }; go(); };
+  $('#bx1go').onclick=()=>{ let k=0; const go=()=>{ if(b1.release('hcl','cl')){ c1(); if(++k<6) window.OefenlabAnimatie.timeout(go,reduced?0:250); } }; go(); };
   $('#bx1r').onclick=()=>{ f1(b1); c1(); };
   // 2 azijnzuur: ongeveer 1 op de 3 geeft H⁺ af (in het echt nog veel minder)
   const f2=b=>{ b.P=[]; water(b,16); for(let i=0;i<6;i++) b.add('hac'); };
   const b2=mk('bx2',f2); const c2=()=>$('#bx2c').textContent=`losse ${HL()}: ${b2.count('h')} van 6`; c2();
-  $('#bx2go').onclick=()=>{ let k=0; const go=()=>{ if(b2.release('hac','ac')){ c2(); if(++k<2) setTimeout(go,reduced?0:350); } }; if(b2.count('h')<2) go(); };
+  $('#bx2go').onclick=()=>{ let k=0; const go=()=>{ if(b2.release('hac','ac')){ c2(); if(++k<2) window.OefenlabAnimatie.timeout(go,reduced?0:350); } }; if(b2.count('h')<2) go(); };
   $('#bx2r').onclick=()=>{ f2(b2); c2(); };
   // 3 natronloog
   const f3=b=>{ b.P=[]; water(b,14); for(let i=0;i<5;i++) b.add('naoh'); };
   const b3=mk('bx3',f3);
-  $('#bx3go').onclick=()=>{ b3.P.filter(p=>p.type==='naoh').forEach((m,i)=>setTimeout(()=>{ if(m.type!=='naoh') return; m.type='oh'; const n=b3.add('na',m.x-12,m.y); n.vx=-30; m.ring=1; },reduced?0:i*220)); };
+  $('#bx3go').onclick=()=>{ b3.P.filter(p=>p.type==='naoh').forEach((m,i)=>window.OefenlabAnimatie.timeout(()=>{ if(m.type!=='naoh') return; m.type='oh'; const n=b3.add('na',m.x-12,m.y); n.vx=-30; m.ring=1; },reduced?0:i*220)); };
   $('#bx3r').onclick=()=>f3(b3);
   // 4 neutralisatie
   const f4=b=>{ b.P=[]; water(b,16); for(let i=0;i<5;i++){ b.add('cl'); b.add('h').ring=0; } };
@@ -999,7 +1000,7 @@ function walkHTML(examples,title='Stap voor stap'){
 }
 function wireWalk(examples){
   let ex=0, i=0;
-  const stop=()=>{ clearTimeout(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
+  const stop=()=>{ window.OefenlabAnimatie.clear(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
   const go=k=>{ const st=examples[ex].steps; i=Math.max(0,Math.min(st.length-1,k)); WALK.token++;
     document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
@@ -1008,16 +1009,17 @@ function wireWalk(examples){
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
-    WALK.timer=setTimeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
+    WALK.timer=window.OefenlabAnimatie.timeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
   document.getElementById('wprev').onclick=()=>{ stop(); go(i-1); };
   document.getElementById('wnext').onclick=()=>{ stop(); go(i+1); };
-  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ stop(); return; } if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
+  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
+  OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
   go(0);
 }
 /* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
-function walkSeq(tok,list,dt){ list.forEach((fn,k)=>setTimeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
+function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
 /* ============================================================
    OEFENEN: overzicht, kleur aflezen (10 vragen), titratie 1 en 2
@@ -1137,16 +1139,16 @@ function TL_WALK(){
   const ve=vEnd(), eind=0.50+ve, n=0.1*ve, c=n/10;
   return [{label:'Zo titreer je',steps:[
     {t:'1. Pipetteer het zuur',h:'<p>Met een pipet doe je precies <b>10,00 mL zoutzuur</b> in de erlenmeyer. Doe er ongeveer 20 mL water bij. Dat water verandert de hoeveelheid H⁺ niet.</p>',
-     go:tok=>{ tWalkState({vA:0,ind:null}); let v=0; const iv=setInterval(()=>{ if(tok!==WALK.token||!T){ clearInterval(iv); return; } v=Math.min(10,v+0.5); T.vA=v; drawApp(); if(v>=10){ clearInterval(iv); $('#flaskLbl').textContent='10,00 mL zoutzuur'; initFlaskBox(); } },reduced?1:60); }},
+     go:tok=>{ tWalkState({vA:0,ind:null}); let v=0; const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } v=Math.min(10,v+0.5); T.vA=v; drawApp(); if(v>=10){ window.OefenlabAnimatie.clear(iv); $('#flaskLbl').textContent='10,00 mL zoutzuur'; initFlaskBox(); } },reduced?1:60); }},
     {t:'2. Doe er een paar druppels indicator bij',h:'<p>Hier: <b>broomthymolblauw</b>. In zuur is die <b>geel</b>. Het omslagtraject (pH 6,0–7,6) ligt in de sprong rond het eindpunt.</p>',
      go:()=>{ tWalkState({}); drawCurve(); }},
     {t:'3. Lees de beginstand af',h:'<p>De buret is gevuld met natronloog (0,100 mol/L). Lees af bij de <b>onderkant van de meniscus</b>, in twee decimalen:</p><p class="wbig">0,50 mL</p>',
      go:()=>{ tWalkState({}); drawCurve(); pulseZoom(); }},
     {t:'4. Titreer eerst vlot',h:'<p>Draai de kraan open. Je verwacht ongeveer 10 mL nodig te hebben. Laat eerst ongeveer <b>9 mL</b> snel lopen en zwenk de erlenmeyer.</p><p>Elke OH⁻ pakt een H⁺: er ontstaat water. Kijk rechts in de deeltjes.</p>',dur:7,
-     go:tok=>{ tWalkState({locked:false}); T.flow=true; const iv=setInterval(()=>{ if(tok!==WALK.token||!T){ clearInterval(iv); if(T) T.flow=false; return; } drawCurve(); if(T.vB>=9){ T.flow=false; T.locked=true; clearInterval(iv); } },100); if(reduced){ T.flow=false; T.vB=9; T.locked=true; drawApp(); drawCurve(); } }},
+     go:tok=>{ tWalkState({locked:false}); T.flow=true; const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); if(T) T.flow=false; return; } drawCurve(); if(T.vB>=9){ T.flow=false; T.locked=true; window.OefenlabAnimatie.clear(iv); } },100); if(reduced){ T.flow=false; T.vB=9; T.locked=true; drawApp(); drawCurve(); } }},
     {t:'5. De laatste milliliter: druppel voor druppel',h:'<p>Nu één druppel tegelijk, en zwenken na elke druppel. Waar de druppel valt, kleurt de oplossing even blauw. Die kleur verdwijnt steeds langzamer: je bent dicht bij het eindpunt.</p>',dur:13,
      go:tok=>{ tWalkState({locked:false}); T.vB=9; T.log.push([9,pHof(T,9)]); drawApp(); drawCurve();
-       const iv=setInterval(()=>{ if(tok!==WALK.token||!T){ clearInterval(iv); return; } if(pHof(T,T.vB)>=endPH('broomthymolblauw')){ clearInterval(iv); T.locked=true; return; } addVolume(0.05); drawCurve(); },reduced?5:550); }},
+       const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } if(pHof(T,T.vB)>=endPH('broomthymolblauw')){ window.OefenlabAnimatie.clear(iv); T.locked=true; return; } addVolume(0.05); drawCurve(); },reduced?5:550); }},
     {t:'6. Eindpunt: de kleur blijft',h:'<p>Na één druppel blijft de oplossing <b>blauw</b>, ook na zwenken. Stop! Dit is het eindpunt. In de grafiek zie je de sprong: één druppel en de pH schiet omhoog.</p>',
      go:()=>{ tWalkState({}); T.vB=ve; drawApp(); drawCurve(); }},
     {t:'7. Lees de eindstand af en reken',h:`<p>Eindstand: <b>${nl(eind)} mL</b>. Verbruik = ${nl(eind)} − 0,50 = <b>${nl(ve)} mL</b>.</p>
@@ -1162,7 +1164,8 @@ function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('na
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('#meterToggle').onchange=e=>{ showMeter=e.target.checked; drawApp(); };
 setTab('oefen');
-window.TL={getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){OefenlabAnimatie.walkRestart?.();}else if(document.querySelector('#vnew'))document.querySelector('#vnew').click();else if(T){T.vB=0;T.log=[];T.dropSerial=0;T.dropRemainder=0;T.flow=false;drawApp();}};
+window.TL={scene:()=>({level:level(),volume:T.vA+WATER+T.vB,color:$('#flaskLiq')?.getAttribute('fill'),serial:T.dropSerial||0,identity:T}),getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
 
 </script>
 

@@ -309,7 +309,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .pred .choice{flex:0 0 auto;min-width:4.5em;text-align:center}
 </style>
 
-</head>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#play"></script></head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -672,14 +672,14 @@ class View2D{
     if(interactive) this.el.querySelectorAll('.mol').forEach(g=>g.onclick=()=>onRemove(+g.dataset.slot));
   }
   setLabels(on){this.labels=on; if(this.sc) this.el.querySelectorAll('text:not(.plus)').forEach(t=>t.style.display=on?'':'none');}
-  stopPlay(){ if(this.raf) cancelAnimationFrame(this.raf); this.raf=null; const l=this.el.querySelector('#anim'); if(l) l.innerHTML=''; this.el.querySelectorAll('#mols .mol').forEach(g=>g.style.opacity=''); }
+  stopPlay(){ if(this.raf) window.OefenlabAnimatie.cancelFrame(this.raf); this.raf=null; const l=this.el.querySelector('#anim'); if(l) l.innerHTML=''; this.el.querySelectorAll('#mols .mol').forEach(g=>g.style.opacity=''); }
   play(sc,done){
     this.stopPlay(); const pairs=mapAtoms(sc), layer=this.el.querySelector('#anim'), mols=this.el.querySelector('#mols');
     if(!layer) return;
     layer.innerHTML=pairs.map(([a],i)=>`<g data-i="${i}" transform="translate(${a.p[0].toFixed(3)} ${(-a.p[1]).toFixed(3)})">${atomSVG(a.el,0,0,a.r,this.labels)}</g>`).join('');
     const gs=[...layer.children]; const R=rng(7); const lift=pairs.map(()=>(R()-.5)*3);
     const molsL=[...mols.children].filter(g=>+g.dataset.slot<Q_L()), molsR=[...mols.children].filter(g=>+g.dataset.slot>=Q_L());
-    const T=reduced?0.01:2.6; const t0=performance.now();
+    const T=reduced?0.01:2.6; const t0=window.OefenlabAnimatie.now();
     molsR.forEach(g=>g.style.opacity=0);
     const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
     const step=now=>{ const t=Math.min(1,(now-t0)/1000/T);
@@ -688,8 +688,8 @@ class View2D{
       gs.forEach((g,i)=>{const [a,b]=pairs[i]; const x=a.p[0]+(b.p[0]-a.p[0])*mt, y=a.p[1]+(b.p[1]-a.p[1])*mt+Math.sin(Math.PI*mt)*lift[i];
         g.setAttribute('transform',`translate(${x.toFixed(3)} ${(-y).toFixed(3)})`); g.style.opacity=t>.88?1-(t-.88)/.12:1;});
       molsR.forEach(g=>g.style.opacity=Math.max(0,(t-.85)/.15));
-      if(t<1) this.raf=requestAnimationFrame(step); else { layer.innerHTML=''; molsL.forEach(g=>g.style.opacity=1); molsR.forEach(g=>g.style.opacity=1); this.raf=null; done&&done(); } };
-    this.raf=requestAnimationFrame(step);
+      if(t<1) this.raf=window.OefenlabAnimatie.frame(step); else { layer.innerHTML=''; molsL.forEach(g=>g.style.opacity=1); molsR.forEach(g=>g.style.opacity=1); this.raf=null; done&&done(); } };
+    this.raf=window.OefenlabAnimatie.frame(step);
   }
 }
 /* aantal beginstof-vakjes van de scène die nu getoond wordt */
@@ -724,7 +724,7 @@ class View3D{
       const r=cv.getBoundingClientRect(), v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
       const rc=new THREE.Raycaster(); rc.setFromCamera(v,this.camera); const hit=rc.intersectObjects(this.groups,true)[0];
       if(hit){ let o=hit.object; while(o&&o.userData.slot==null) o=o.parent; if(o) this.onRemove(o.userData.slot); } });
-    let last=performance.now(); const loop=t=>{this.tick(Math.min(.05,(t-last)/1000));last=t;this.raf=requestAnimationFrame(loop);}; this.raf=requestAnimationFrame(loop);
+    let last=window.OefenlabAnimatie.now(); const loop=t=>{this.tick(Math.min(.05,(t-last)/1000));last=t;this.raf=window.OefenlabAnimatie.frame(loop);}; this.raf=window.OefenlabAnimatie.frame(loop);
   }
   resize(){const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
   mat(hex){if(!this.mats[hex])this.mats[hex]=new THREE.MeshToonMaterial({color:new THREE.Color(hex),gradientMap:this.grad});return this.mats[hex];}
@@ -791,7 +791,7 @@ const Stage={mode:'2d',v2:null,v3:null,rx:null,c:null,opts:{},
   async setMode(m){
     if(m==='3d'&&!this.v3){ try{ $('#stageMsg').hidden=false; $('#stageMsg').innerHTML='<div>3D wordt geladen…</div>';
         THREE=await import('three'); ({OrbitControls}=await import('three/addons/controls/OrbitControls.js')); this.v3=new View3D($('#stage')); this.v3.setLabels(this.v2.labels); this.v3.spin=$('#vSpin').getAttribute('aria-pressed')==='true'; }
-      catch(e){ console.warn(e); $('#stageMsg').innerHTML='<div>3D kon niet laden (geen internet?). Werk verder in 2D.</div>'; setTimeout(()=>{ if(this.rx) $('#stageMsg').hidden=true; },2500); m='2d'; } }
+      catch(e){ console.warn(e); $('#stageMsg').innerHTML='<div>3D kon niet laden (geen internet?). Werk verder in 2D.</div>'; window.OefenlabAnimatie.timeout(()=>{ if(this.rx) $('#stageMsg').hidden=true; },2500); m='2d'; } }
     this.mode=m; try{localStorage.setItem('reactielab-modus',m);}catch(e){}
     this.v2.el.hidden=m!=='2d'; if(this.v3) this.v3.el.hidden=m!=='3d';
     $('#m2d').setAttribute('aria-pressed',m==='2d'); $('#m3d').setAttribute('aria-pressed',m==='3d'); $('#vSpin').hidden=m!=='3d';
@@ -1110,7 +1110,7 @@ function finish(revealed){
   q.adapt=adapt(clean);
   if(round.level==='ws'){ wsSupport=round.support; WSP[q.rx.key]=clean||WSP[q.rx.key]==='ok'?'ok':'fix'; saveJ('reactielab-werkblad',WSP); }
   if(q.type!=='count'){ left.querySelectorAll('#st-bal .stp,#chkb,#rst').forEach(b=>b.disabled=true); $('#st-bal')?.classList.add('done'); updateBalanceUI(); Stage.set(q.rx,q.c,{interactive:false}); showDone();
-    if(!revealed&&!reduced) setTimeout(()=>{ if(Q===q) Stage.play(); },400); }
+    if(!revealed&&!reduced) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) Stage.play(); },400); }
   else Stage.set(q.rx,q.c,{interactive:false,allowPlay:isBalanced(q.rx,q.c)});
   renderShelf(); renderNext();
 }
@@ -1121,12 +1121,12 @@ function renderNext(){
   if(round.level==='ws'){
     $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px">${last?'':`<button class="btn" id="next">Volgende opgave (${round.qs[round.i+1].rx.num}) →</button>`}<button class="btn ${last?'':'sec'}" id="back">Terug naar het werkblad</button></div>`;
     if(!last) $('#next').onclick=()=>{ round.i++; startQuestion(); };
-    $('#back').onclick=()=>{ Q=null; round=null; renderOefen(); setTimeout(()=>$('#wscard')?.scrollIntoView({behavior:'smooth'}),50); };
-    setTimeout(()=>($('#next')||$('#back'))?.focus({preventScroll:true}),30); return;
+    $('#back').onclick=()=>{ Q=null; round=null; renderOefen(); window.OefenlabAnimatie.timeout(()=>$('#wscard')?.scrollIntoView({behavior:'smooth'}),50); };
+    window.OefenlabAnimatie.timeout(()=>($('#next')||$('#back'))?.focus({preventScroll:true}),30); return;
   }
   $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
-  setTimeout(()=>$('#next')?.focus({preventScroll:true}),30);
+  window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
 }
 function renderSummary(){
   renderShelf();
@@ -1194,7 +1194,7 @@ function predictThenPlay(){
   $('#vpred').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ const v=+b.dataset.v, good=v===n;
     $('#vpred').querySelectorAll('.choice').forEach(x=>{ x.disabled=true; if(+x.dataset.v===n) x.classList.add('ok'); }); if(!good) b.classList.add('no');
     const f=$('#vpfb'); f.className='fb '+(good?'good':'bad'); f.innerHTML=(good?'<b>Goed voorspeld!</b> ':'<b>Kijk goed.</b> ')+`Er zijn er na de reactie ook ${n}. Er verdwijnen geen atomen en er komen er geen bij: ze worden alleen anders gegroepeerd.`;
-    $('#vpskip').hidden=true; setTimeout(run,reduced?0:600); });
+    $('#vpskip').hidden=true; window.OefenlabAnimatie.timeout(run,reduced?0:600); });
   $('#vpskip').onclick=run;
   $('#vpred').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
 }
@@ -1226,7 +1226,7 @@ function renderUitleg(){
     <p style="margin:0"><button class="see" data-see="CH4 + 2 O2 -> CO2 + 2 H2O">Bekijk de verbranding van methaan</button> · <button class="see" data-see="6 CO2 + 6 H2O -> C6H12O6 + 6 O2">Bekijk fotosynthese</button></p></section></div>`;
   wireWalk(RL_WALK());
   left.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{ WALK.stop&&WALK.stop(); const rx=RX.find(r=>r.key===b.dataset.see); Stage.set(rx,rx.sol,{interactive:false}); setCaption(`<div><span class="f">${eqHTML(rx,rx.sol)}</span></div>`);
-    if(matchMedia('(max-width:880px)').matches) document.querySelector('.viewer-card').scrollIntoView({behavior:'smooth'}); setTimeout(()=>Stage.play(),500); });
+    if(matchMedia('(max-width:880px)').matches) document.querySelector('.viewer-card').scrollIntoView({behavior:'smooth'}); window.OefenlabAnimatie.timeout(()=>Stage.play(),500); });
 }
 
 
@@ -1243,7 +1243,7 @@ function walkHTML(examples,title='Stap voor stap'){
 }
 function wireWalk(examples){
   let ex=0, i=0;
-  const stop=()=>{ clearTimeout(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
+  const stop=()=>{ window.OefenlabAnimatie.clear(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
   const go=k=>{ const st=examples[ex].steps; i=Math.max(0,Math.min(st.length-1,k)); WALK.token++;
     document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
@@ -1255,16 +1255,17 @@ function wireWalk(examples){
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
-    WALK.timer=setTimeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
+    WALK.timer=window.OefenlabAnimatie.timeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
   document.getElementById('wprev').onclick=()=>{ stop(); go(i-1); };
   document.getElementById('wnext').onclick=()=>{ stop(); go(i+1); };
-  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ stop(); return; } if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
+  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
+  OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
   go(0);
 }
 /* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
-function walkSeq(tok,list,dt){ list.forEach((fn,k)=>setTimeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
+function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
 /* ---------- stap-voor-stap-voorbeelden Reactielab ---------- */
 function wTable(rx,c,hi){ const L=sideCount(rx,c,'L'),R=sideCount(rx,c,'R');
@@ -1284,7 +1285,7 @@ function RL_WALK(){
     s(A,[1,2,1,2],'5. O als laatste: zet een 2 vóór O₂','<p>Na de pijl nu 2 + 2 = 4 O. Vóór de pijl 2. Pak nog een molecuul zuurstof: 2 O<sub>2</sub> heeft 4 O.</p>','O',1,'Er komt een zuurstofmolecuul bij.'),
     s(A,[1,2,1,2],'6. Controleer','<p>Tel opnieuw: alles is gelijk. De getallen zijn zo klein mogelijk. Een 1 schrijf je niet op.</p>',null,-1,'Kloppend!'),
     {t:'7. Kijk wat er gebeurt',h:'<p>De moleculen vallen uit elkaar. De atomen vormen nieuwe moleculen. Er verdwijnt geen enkel atoom.</p>'+wEq(A,[1,2,1,2]),dur:6,
-     go:tok=>{ wShow(A,[1,2,1,2],'De atomen worden alleen anders gegroepeerd.'); setTimeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },400); }},
+     go:tok=>{ wShow(A,[1,2,1,2],'De atomen worden alleen anders gegroepeerd.'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },400); }},
   ]},
   {label:'Aluminium + zuurstof', steps:[
     s(B,[1,1,1],'1. Formules en tellen','<p>Aluminium + zuurstof → aluminiumoxide. Al en O kloppen allebei nog niet.</p>',null,-1,'Nog zonder getallen.'),
@@ -1292,7 +1293,7 @@ function RL_WALK(){
     s(B,[2,3,2],'3. Dan O: 2 tegen 3','<p>O<sub>2</sub> geeft O per 2, Al<sub>2</sub>O<sub>3</sub> per 3. Zoek het kleinste getal dat in allebei past: <b>6</b>.</p><p>3 O<sub>2</sub> = 6 O en 2 Al<sub>2</sub>O<sub>3</sub> = 6 O.</p>','O',1,'O: 6 en 6.',{dur:7}),
     s(B,[4,3,2],'4. Al klopt nu niet meer','<p>Door de 2 vóór Al<sub>2</sub>O<sub>3</sub> staan er na de pijl 4 Al. Zet een 4 vóór Al.</p><p class="small">Dat gebeurt vaak: als je één getal verandert, moet je opnieuw tellen.</p>','Al',0,'Al: 4 en 4.'),
     {t:'5. Controleer en kijk',h:wEq(B,[4,3,2])+'<p>Alles klopt: 4 Al en 6 O aan beide kanten.</p>'+wTable(B,[4,3,2]),dur:6,
-     go:tok=>{ wShow(B,[4,3,2],'Kloppend!'); setTimeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }},
+     go:tok=>{ wShow(B,[4,3,2],'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }},
   ]},
   ];
 }
@@ -1316,6 +1317,7 @@ Stage.init();
 render();
 let startMode='2d'; try{ if(localStorage.getItem('reactielab-modus')==='3d') startMode='3d'; }catch(e){}
 Stage.setMode(startMode);
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{Stage.play(()=>updatePlayBtn());}};
 window.RL={predictThenPlay,draw:()=>draw(),RX,SUB,geomOf,isBalanced,gcdAll,parseSmiles,parseFormula,Q:()=>Q,nextTip,formOptions,changeCoef};
 
 </script>

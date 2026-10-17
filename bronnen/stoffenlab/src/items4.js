@@ -113,7 +113,7 @@ GEN.vw=(sup,niv)=>{
   const k=pick(Object.keys(VLAM)), L=VLAM[k], q=pick([['lucht','Hoe staat de luchttoevoer?'],['gebruik','Waarvoor gebruik je deze vlam?']]);
   return {key:'v'+k+q[0],label:`Brander: ${L.n}`,prompt:`<div class="ask">Je ziet een</div><div class="big">${L.n}</div><div class="kind">${L.eig}</div>`,
     steps:[ch(q[1],Object.values(VLAM).map(x=>({v:x[q[0]]})),L[q[0]],{wide:1,hint:'Meer lucht = een hetere vlam.',why:`${cap1(L.n)}: ${L.lucht}, voor ${L.gebruik}.`})],
-    view:Q=>({html:'<div class="svgwrap wa"></div>',cap:cap(L.n),after:el=>{ const box=el.querySelector('.wa'); const lv={geel:0,blauw:.5,ruis:1}[k]; const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(lv,performance.now()/1000); if(!reduced) setTimeout(()=>requestAnimationFrame(tick),90); }; tick(); }})};
+    view:Q=>({html:'<div class="svgwrap wa"></div>',cap:cap(L.n),after:el=>{ const box=el.querySelector('.wa'); const lv={geel:0,blauw:.5,ruis:1}[k]; const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(lv,window.OefenlabAnimatie.now()/1000); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); }; tick(); }})};
 };
 function veiligSVG(){ return `<svg viewBox="0 0 200 160" width="220" role="img" aria-label="veiligheidsbril"><path d="M20 70 Q20 50 50 50 L150 50 Q180 50 180 70 Q180 100 150 100 Q120 100 112 80 L88 80 Q80 100 50 100 Q20 100 20 70Z" fill="#cfe6f7" stroke="var(--ink)" stroke-width="4"/><path d="M20 66 L4 60 M180 66 L196 60" stroke="var(--ink)" stroke-width="4"/><text x="100" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">bril op, haren vast</text></svg>`; }
 

@@ -555,6 +555,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 #view .symrow,#view .glasgrid{padding-right:46px}
 
 </style>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -677,7 +678,7 @@ function clusterPts(n){ const pts=[[0,0]]; let k=0; while(pts.length<n&&k<400){ 
    groups: [{sp, n, mode:'solid'|'liquid'|'gas'|'cluster'|'drop'|'float'}]
    opties: fill (deel van de hoogte met vloeistof), temp (0..1 snelheid), settle (0..1: bezinken/ontmengen), border, tint */
 class PBox{
-  constructor(canvas,spec){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.spec=Object.assign({fill:.8,temp:.5,s:9,settle:0,border:true},spec); this.parts=[]; this.t=0; this.resize(); this.build(); this.loop=this.loop.bind(this); this.running=true; requestAnimationFrame(this.loop); }
+  constructor(canvas,spec){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.spec=Object.assign({fill:.8,temp:.5,s:9,settle:0,border:true},spec); this.parts=[]; this.t=0; this.resize(); this.build(); this.loop=this.loop.bind(this); this.running=true; window.OefenlabAnimatie.frame(this.loop); }
   resize(){ const r=this.c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); this.W=Math.max(80,r.width); this.H=Math.max(60,r.height); this.c.width=this.W*dpr; this.c.height=this.H*dpr; this.ctx.setTransform(dpr,0,0,dpr,0,0); }
   region(mode){ const W=this.W,H=this.H,pad=this.spec.s*1.2, f=this.spec.fill; if(mode==='gas') return [pad,pad,W-pad,H-pad]; return [pad,H*(1-f)+pad*.6,W-pad,H-pad]; }
   build(){ this._olRevision=(this._olRevision||0)+1; const S=this.spec; this.parts=[];
@@ -724,7 +725,7 @@ class PBox{
     if(S.fill>0&&S.groups.some(g=>g.mode!=='gas'&&g.mode!=='solid')){ ctx.fillStyle=S.tint||(isDark()?'rgba(90,140,200,.16)':'rgba(140,190,236,.22)'); ctx.fillRect(0,H*(1-S.fill),W,H*S.fill); }
     for(const p of this.parts) drawSp(ctx,p,S.s,ink);
     if(S.border){ ctx.strokeStyle=cssv('--line')||'#ccc'; ctx.lineWidth=2; ctx.strokeRect(1,1,W-2,H-2); } }
-  loop(){ if(!this.c.isConnected){ this.running=false; return; } if(!reduced||this.t<2) this.step(); this.draw(); requestAnimationFrame(this.loop); }
+  loop(){ if(!this.c.isConnected){ this.running=false; return; } if(!reduced||this.t<2) this.step(); this.draw(); window.OefenlabAnimatie.frame(this.loop); }
 }
 
 /* ============================================================
@@ -1019,7 +1020,7 @@ function wireSVG({l0='',dl='',m='',stretch=.25,label=''}={}){ const top=20, L0=1
    GASCILINDER (canvas): zuiger, temperatuur, hoeveelheid gas, manometer
    ============================================================ */
 class GasBox{
-  constructor(canvas,o){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.o=Object.assign({V:1,T:293,n:30,showGauge:true,pLabel:null,fixedV:false},o); this.parts=[]; this.t=0; this.resize(); this.sync(); this.loop=this.loop.bind(this); requestAnimationFrame(this.loop); }
+  constructor(canvas,o){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.o=Object.assign({V:1,T:293,n:30,showGauge:true,pLabel:null,fixedV:false},o); this.parts=[]; this.t=0; this.resize(); this.sync(); this.loop=this.loop.bind(this); window.OefenlabAnimatie.frame(this.loop); }
   resize(){ const r=this.c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); this.W=Math.max(120,r.width); this.H=Math.max(120,r.height); this.c.width=this.W*dpr; this.c.height=this.H*dpr; this.ctx.setTransform(dpr,0,0,dpr,0,0); }
   set(o){ Object.assign(this.o,o); this.sync(); }
   geom(){ const W=this.W,H=this.H; const x0=20,x1=W*.62,yB=H-20,yTmax=30; const yT=yB-(yB-yTmax)*Math.min(1,this.o.V); return {x0,x1,yB,yT}; }
@@ -1046,7 +1047,7 @@ class GasBox{
       ctx.fillStyle=ink; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.fillText('druk',gx,gy+R+16); if(this.o.pLabel) ctx.fillText(this.o.pLabel,gx,gy+R+32);
       ctx.beginPath(); ctx.moveTo(g.x1,gy); ctx.lineTo(gx-R,gy); ctx.stroke(); }
   }
-  loop(){ if(!this.c.isConnected) return; this.draw(); this.t++; requestAnimationFrame(this.loop); }
+  loop(){ if(!this.c.isConnected) return; this.draw(); this.t++; window.OefenlabAnimatie.frame(this.loop); }
 }
 
 /* ============================================================
@@ -1296,7 +1297,7 @@ const vBeaker=(look,zoom,cap,zo={})=>({html:`<div class="duo"><div class="bk">${
   after:el=>{ if(zoom) new PBox(el.querySelector('.zoom'),Object.assign({fill:.96,s:6.5,border:false,dense:.17},zo,{groups:zoom})); }});
 const vSVG=(svg,cap,cls='')=>({html:`<div class="svgwrap ${cls}">${svg}</div>`,cap});
 /* animeer: fn(t) geeft html voor t van 0 naar 1 */
-function animate(box,dur,fn,done){ if(reduced){ box.innerHTML=fn(1); done&&done(); return; } const t0=performance.now(); const tick=now=>{ if(!box.isConnected) return; const t=Math.min(1,(now-t0)/dur); box.innerHTML=fn(t); if(t<1) requestAnimationFrame(tick); else done&&done(); }; requestAnimationFrame(tick); }
+function animate(box,dur,fn,done){ if(reduced){ box.innerHTML=fn(1); done&&done(); return; } const t0=window.OefenlabAnimatie.now(); const tick=now=>{ if(!box.isConnected) return; const t=Math.min(1,(now-t0)/dur); box.innerHTML=fn(t); if(t<1) window.OefenlabAnimatie.frame(tick); else done&&done(); }; window.OefenlabAnimatie.frame(tick); }
 const cap=(t,small)=>`<div class="hand">${t}</div>${small?`<div class="small">${small}</div>`:''}`;
 const yn=[{v:'ja',h:'ja'},{v:'nee',h:'nee'}];
 const GEN={};
@@ -1853,7 +1854,7 @@ GEN.gasv=(sup,niv)=>{
   return {key:'g'+s.q,label:s.q.split('.')[0],prompt:`<div class="ask">Voorspel: wat gebeurt er met de druk?</div><div class="big" style="font-size:1.4rem">${esc(s.q)}</div>`,
     steps:[ch('De druk wordt …',[{v:'hoger'},{v:'lager'},{v:'gelijk'}],s.r,{predict:1,why:''}),ch('Waarom?',shuffle(rOpts).map(x=>({v:x})),s.rd,{wide:1,hint:'Druk ontstaat doordat gasdeeltjes tegen de wand botsen.',why:'Druk ontstaat door botsingen van de deeltjes tegen de wand. Meer en hardere botsingen = hogere druk.'})],
     view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap(Q.st.tested?(s.r==='hoger'?'De druk is hoger geworden.':'De druk is lager geworden.'):'Kijk naar de wijzer van de drukmeter.'),
-      after:el=>{ const g=new GasBox(el.querySelector('canvas'),Object.assign({},base,{fixedV:!(s.to.V||s.from&&s.from.V)})); if(Q.st.tested){ let k=0; const tgt=end, st0=Object.assign({},base); const tick=()=>{ if(!el.isConnected) return; k=Math.min(1,k+.02); g.set({V:st0.V+(tgt.V-st0.V)*k,T:st0.T+(tgt.T-st0.T)*k,n:st0.n+(tgt.n-st0.n)*k}); if(k<1) requestAnimationFrame(tick); }; setTimeout(()=>requestAnimationFrame(tick),300); } }})};
+      after:el=>{ const g=new GasBox(el.querySelector('canvas'),Object.assign({},base,{fixedV:!(s.to.V||s.from&&s.from.V)})); if(Q.st.tested){ let k=0; const tgt=end, st0=Object.assign({},base); const tick=()=>{ if(!el.isConnected) return; k=Math.min(1,k+.02); g.set({V:st0.V+(tgt.V-st0.V)*k,T:st0.T+(tgt.T-st0.T)*k,n:st0.n+(tgt.n-st0.n)*k}); if(k<1) window.OefenlabAnimatie.frame(tick); }; window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),300); } }})};
 };
 
 /* ============================================================
@@ -1937,16 +1938,16 @@ GEN.gas=(sup,niv)=>{
     const steps=[]; if(sup!=='none') steps.push(nf('Reken de temperaturen om naar kelvin',[Kf('b','T<sub>b</sub> =',tb),Kf('e','T<sub>e</sub> =',te)],{hint:'T = t + 273',why:`T_b = ${tb+273} K, T_e = ${te+273} K`}));
     steps.push(nf('Bereken de druk aan het eind',[sciF('p','p<sub>e</sub> =',pe,'Pa',{aria:'druk',msg:x=>nearRel(x,pb*te/tb,.02)?'Reken met kelvin, niet met °C!':null})],{hint:`V en n blijven gelijk: p / T = constant, dus p_e = p_b · T_e / T_b. ${sciTip}`,why:`p_e = ${sci(pb,2)} · ${nl(Te,2)} / ${nl(Tb,2)} = ${sci(pe,2)} Pa`}));
     return {key:'pt'+tb+te+pb,label:'p / T = constant',prompt:`<div class="ask">Een gesloten gasfles ${te>tb?'wordt verwarmd':'koelt af'} van ${tb} °C naar ${te} °C. De druk was ${sciHTML(pb)} Pa.</div><div class="big">druk aan het eind?</div>`,steps,
-      view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('V = constant en n = constant → p / T = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{T:Tb,fixedV:true,pLabel:sci(pb,2)+' Pa'}); if(Q.done) setTimeout(()=>g.set({T:Te,pLabel:sci(pe,2)+' Pa'}),500); }})}; }
+      view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('V = constant en n = constant → p / T = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{T:Tb,fixedV:true,pLabel:sci(pb,2)+' Pa'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({T:Te,pLabel:sci(pe,2)+' Pa'}),500); }})}; }
   if(v==='pV'){ const Vb=pick([2.0,5.0,8.0])*1e2, pb=pick([1.0,1.2]), pe=pick([0.45,0.6,0.8,2.0,2.5]), Ve=pb*Vb/pe;
     return {key:'pv'+Vb+pb+pe,label:'p · V = constant',prompt:`<div class="ask">Een ballon met ${sciHTML(Vb)} cm³ lucht staat onder een stolp. De druk gaat van ${nl(pb)} atm naar ${nl(pe)} atm. De temperatuur blijft gelijk.</div><div class="big">volume aan het eind?</div>`,
       steps:[...(sup==='full'?[ch('Wat blijft constant?',[{v:'p · V'},{v:'p / V'},{v:'V / p'}],'p · V',{why:'Bij gelijke T en n is p · V constant: halveer je de druk, dan verdubbelt het volume.'})]:[]),
         nf('Bereken het volume',[{id:'V',pre:'V<sub>e</sub> =',want:Ve,rel:.02,unit:'cm³',w:'8em',aria:'volume',msg:x=>nearRel(x,Vb*pe/pb,.02)?'Andersom: bij een lagere druk wordt het volume groter.':null}],{hint:'p_b · V_b = p_e · V_e. De eenheid van p maakt niet uit, als hij maar aan beide kanten hetzelfde is.',why:`V_e = ${nl(pb)} · ${nl(Vb)} / ${nl(pe)} = ${sci(Ve,2)} cm³`})],
-      view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('T en n constant → p · V = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{V:Math.min(1,.5*Vb/Math.max(Vb,Ve)*2),pLabel:nl(pb)+' atm'}); if(Q.done) setTimeout(()=>g.set({V:Math.min(1,Ve/Math.max(Vb,Ve)),pLabel:nl(pe)+' atm'}),500); }})}; }
+      view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('T en n constant → p · V = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{V:Math.min(1,.5*Vb/Math.max(Vb,Ve)*2),pLabel:nl(pb)+' atm'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({V:Math.min(1,Ve/Math.max(Vb,Ve)),pLabel:nl(pe)+' atm'}),500); }})}; }
   const nb=pick([0.20,0.40,0.50]), ne=pick([1.0,1.2,1.5]), pb=1.0e5, pe=pb*ne/nb;
   return {key:'pn'+nb+ne,label:'p / n = constant',prompt:`<div class="ask">In een autoband zit ${nl(nb)} mol lucht bij ${sciHTML(pb)} Pa. Je pompt bij tot ${nl(ne)} mol. Volume en temperatuur blijven gelijk.</div><div class="big">druk aan het eind?</div>`,
     steps:[nf('Bereken de druk',[sciF('p','p<sub>e</sub> =',pe,'Pa',{aria:'druk'})],{hint:`p / n = constant, dus p_e = p_b · n_e / n_b. ${sciTip}`,why:`p_e = ${sci(pb,2)} · ${nl(ne)} / ${nl(nb)} = ${sci(pe,2)} Pa`})],
-    view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('V en T constant → p / n = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{n:20,fixedV:true,pLabel:sci(pb,2)+' Pa'}); if(Q.done) setTimeout(()=>g.set({n:20*ne/nb,pLabel:sci(pe,2)+' Pa'}),500); }})};
+    view:Q=>({html:'<canvas class="gcan"></canvas>',cap:cap('V en T constant → p / n = constant'),after:el=>{ const g=new GasBox(el.querySelector('canvas'),{n:20,fixedV:true,pLabel:sci(pb,2)+' Pa'}); if(Q.done) window.OefenlabAnimatie.timeout(()=>g.set({n:20*ne/nb,pLabel:sci(pe,2)+' Pa'}),500); }})};
 };
 GEN.pv=(sup,niv)=>{
   const v=pick(['n','n','p','V','R']);
@@ -2089,9 +2090,9 @@ function renderQuestion(){
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
-function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) requestAnimationFrame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
+function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
 const stepDone=i=>i<Q.si||Q.done;
-function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
+function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&window.OefenlabAnimatie.timeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
 function revealBtn(wrap,fn){ if(Q.mist>=3&&!wrap.querySelector('.reveal')){ const b=document.createElement('button'); b.className='link reveal'; b.type='button'; b.textContent='Toon het antwoord'; b.onclick=fn; wrap.querySelector('.actions').appendChild(b);} }
 function stepHead(n,s,done){ return `<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>${s.title}</span></h3>${s.hint&&!done?hint(s.hint):''}`; }
 function renderStep(i){ const s=Q.steps[i], wrap=$('#wrap-'+i); ({choice:stChoice,num:stNum,rows:stRows})[s.t](s,i,wrap); }
@@ -2135,7 +2136,7 @@ function stNum(s,i,wrap){
     if(msg){ Q.mist++; fbSet(fb,'bad',msg); revealBtn(wrap,()=>{ Q.revealed=true; s.fields.forEach(f=>{const el=$(`#f-${i}-${f.id}`); el.value=f.show??fmtAns(f); el.disabled=true; el.classList.remove('no');}); wrap.querySelector('.chk')?.remove(); const m='Zo moet het: '+(s.why||''); Q.st['fb'+i]=m; fbSet(fb,'bad',m); advance(); }); return; }
     ins.forEach(x=>x.disabled=true); wrap.querySelector('.chk').remove(); Q.st['fb'+i]=good(); fbSet(fb,'good',good()); s.onOk&&s.onOk(); advance();
   };
-  if(!done&&i===Q.si) setTimeout(()=>ins[0]&&ins[0].focus({preventScroll:true}),80);
+  if(!done&&i===Q.si) window.OefenlabAnimatie.timeout(()=>ins[0]&&ins[0].focus({preventScroll:true}),80);
 }
 function fmtAns(f){ if(f.show!=null) return f.show; const w=f.want; if(NIV==='havo'&&(Math.abs(w)>=1e5||(Math.abs(w)<1e-3&&w!==0))) return sci(w,3); return String(+w.toPrecision(6)).replace('.',','); }
 /* ---------- rijen: per regel een keuze (labels, sorteren) ---------- */
@@ -2170,7 +2171,7 @@ function renderNext(){
            :Q.adapt==='down'?`<div class="fb bad">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${Q.extra?`<div class="card extra">${Q.extra}</div>`:''}${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende opgave →'}</button></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
-  setTimeout(()=>$('#next')?.focus({preventScroll:true}),30);
+  window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
 }
 function renderSummary(){
   const R=round.results, clean=R.filter(r=>r.clean).length, rev=R.filter(r=>r.revealed).length, fix=R.length-clean-rev, L=LEVELS.find(l=>l.id===round.level);
@@ -2369,7 +2370,7 @@ function labFase(ui){
   const pathFor=pts=>{ const W=360,H=270,ml=46,mr=14,mt=24,mb=40, Ts=M.map(p=>p[1]), Tmin=Math.min(...Ts),Tmax=Math.max(...Ts), step=(Tmax-Tmin)>400?100:(Tmax-Tmin)>150?50:(Tmax-Tmin)>80?20:10, lo=Math.floor(Tmin/step)*step, hi=Math.ceil(Tmax/step)*step;
     const X=v=>ml+v/tmax*(W-ml-mr), Y=v=>H-mb-(v-lo)/(hi-lo)*(H-mt-mb); return `<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="#2f6fb0" stroke-width="3.5" stroke-linejoin="round"/>`; };
   function upd(){ const [ph,T,f]=phase(); if($('#fcurve')) $('#fcurve').innerHTML=fullCurve(); if(box){ box.setPhase(ph,f); box.set({temp:Math.min(1,Math.max(.1,(T-t0)/(tEnd-t0)))}); } if($('#fstate')) $('#fstate').innerHTML=`<b>${nl(T,0)} °C</b> · ${label[ph]}`; }
-  const loop=()=>{ if(!playing||!$('#fcurve')) return; t=Math.min(tmax,t+tmax/600); upd(); if(t>=tmax){ playing=false; return; } requestAnimationFrame(loop); };
+  const loop=()=>{ if(!playing||!$('#fcurve')) return; t=Math.min(tmax,t+tmax/600); upd(); if(t>=tmax){ playing=false; return; } window.OefenlabAnimatie.frame(loop); };
   $('#fplay').onclick=()=>{ if(t>=tmax) t=0; if(!playing){ playing=true; loop(); } };
   $('#fpause').onclick=()=>{ playing=false; };
   $('#freset').onclick=()=>{ playing=false; t=0; upd(); };
@@ -2564,7 +2565,7 @@ function labVeilig(ui){
     const show=()=>{ const K=KAART[vwSt.k]; showView({html:kaartHTML(K),cls:'scrollview',cap:cap('Lees de kaart: welke gevaren, en wat doe je bij een ongeluk?')}); $('#vwfb').innerHTML=`<b>${cap1(K.n)}</b> is ${K.sym.map(x=>SYM[x].n).join(' en ')}. ${K.sym.map(x=>SYM[x].b).join(' ')}`; };
     $('#vwk').onchange=e=>{ vwSt.k=+e.target.value; show(); }; show(); return; }
   sub.innerHTML=`<div class="sliders"><label>Luchttoevoer: <b id="vwl"></b><input type="range" id="vwli" min="0" max="1" step="0.01" value="${vwSt.l}"></label></div><div class="fb good" id="vwfb"></div>`;
-  let raf=null; showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{ const box=el.querySelector('.wa'); const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(vwSt.l,performance.now()/1000); if(!reduced) setTimeout(()=>requestAnimationFrame(tick),90); }; tick(); }});
+  let raf=null; showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{ const box=el.querySelector('.wa'); const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(vwSt.l,window.OefenlabAnimatie.now()/1000); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); }; tick(); }});
   const upd=()=>{ const k=vlamSoort(vwSt.l), V=VLAM[k]; $('#vwl').textContent=vwSt.l<.25?'dicht':vwSt.l<.75?'half open':'helemaal open'; $('#vwfb').innerHTML=`<b>${cap1(V.n)}</b>: ${V.eig}. Gebruik: ${V.gebruik}.`; };
   $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); }; upd();
 }
@@ -2669,9 +2670,9 @@ function phaseView(mp,bp,a,b,{pure=true,capt='',dur=3500,sp='water'}={}){
     const Ts=M.map(q=>q[1]), lo0=Math.min(...Ts), hi0=Math.max(...Ts), stp=(hi0-lo0)>400?100:(hi0-lo0)>150?50:(hi0-lo0)>80?20:10, lo=Math.floor(lo0/stp)*stp, hi=Math.ceil(hi0/stp)*stp;
     const curveMark=(t,T)=>`<circle cx="${cx(t)}" cy="${cy(T)}" r="7" fill="var(--red)" stroke="var(--card)" stroke-width="2"/><text x="${cx(t)}" y="${cy(T)-12}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red)">${nl(T,0)} °C</text>`;
     const cx=t=>(46+t/tm*(360-46-14)).toFixed(1), cy=T=>(270-40-(T-lo)/(hi-lo)*(270-24-40)).toFixed(1);
-    if(reduced){ draw(B); return; } const t0=performance.now(); const tick=now=>{ if(!el.isConnected) return; const k=Math.min(1,(now-t0)/dur); draw(lerp(A,B,k)); if(k<1) requestAnimationFrame(tick); }; draw(A); setTimeout(()=>requestAnimationFrame(tick),300); }}; }
+    if(reduced){ draw(B); return; } const t0=window.OefenlabAnimatie.now(); const tick=now=>{ if(!el.isConnected) return; const k=Math.min(1,(now-t0)/dur); draw(lerp(A,B,k)); if(k<1) window.OefenlabAnimatie.frame(tick); }; draw(A); window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),300); }}; }
 function gasStep(from,to,capt){ return {html:'<canvas class="gcan"></canvas>',cap:capt,after:el=>{ const g=new GasBox(el.querySelector('canvas'),Object.assign({V:1,T:293,n:30,fixedV:!(from.V||(to&&to.V))},from)); if(!to) return; let k=0; const st=Object.assign({V:1,T:293,n:30},from), en=Object.assign({},st,to);
-  const tick=()=>{ if(!el.isConnected) return; k=Math.min(1,k+.012); const e=easeIO(k); g.set({V:lerp(st.V,en.V,e),T:lerp(st.T,en.T,e),n:lerp(st.n,en.n,e)}); if(k<1) requestAnimationFrame(tick); }; setTimeout(()=>requestAnimationFrame(tick),600); }}; }
+  const tick=()=>{ if(!el.isConnected) return; k=Math.min(1,k+.012); const e=easeIO(k); g.set({V:lerp(st.V,en.V,e),T:lerp(st.T,en.T,e),n:lerp(st.n,en.n,e)}); if(k<1) window.OefenlabAnimatie.frame(tick); }; window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),600); }}; }
 
 
 /* ============================================================
@@ -2692,7 +2693,7 @@ function vTrans(name,capt){
     const go=f=>{ if(name==='smelten') box.setPhase('smelt',f); else if(name==='stollen') box.setPhase('smelt',1-f); else if(name==='verdampen') box.setPhase('kook',f); else if(name==='condenseren') box.setPhase('kook',1-f); else if(name==='sublimeren') box.setPhase('sublim',f); else box.setPhase('sublim',1-f);
       box.set({temp:name==='smelten'||name==='verdampen'||name==='sublimeren'?.2+.6*f:.8-.6*f}); };
     box.setPhase(from[0],from[1]); go(0);
-    if(reduced){ go(1); return; } const t0=performance.now()+700, dur=3200; const tick=now=>{ if(!el.isConnected) return; const k=clamp01((now-t0)/dur); go(k); if(k<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }}; }
+    if(reduced){ go(1); return; } const t0=window.OefenlabAnimatie.now()+700, dur=3200; const tick=now=>{ if(!el.isConnected) return; const k=clamp01((now-t0)/dur); go(k); if(k<1) window.OefenlabAnimatie.frame(tick); }; window.OefenlabAnimatie.frame(tick); }}; }
 const smallTable=(head,rows)=>`<table class="ctab"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 function buildWalks(){
@@ -3013,7 +3014,7 @@ GEN.vw=(sup,niv)=>{
   const k=pick(Object.keys(VLAM)), L=VLAM[k], q=pick([['lucht','Hoe staat de luchttoevoer?'],['gebruik','Waarvoor gebruik je deze vlam?']]);
   return {key:'v'+k+q[0],label:`Brander: ${L.n}`,prompt:`<div class="ask">Je ziet een</div><div class="big">${L.n}</div><div class="kind">${L.eig}</div>`,
     steps:[ch(q[1],Object.values(VLAM).map(x=>({v:x[q[0]]})),L[q[0]],{wide:1,hint:'Meer lucht = een hetere vlam.',why:`${cap1(L.n)}: ${L.lucht}, voor ${L.gebruik}.`})],
-    view:Q=>({html:'<div class="svgwrap wa"></div>',cap:cap(L.n),after:el=>{ const box=el.querySelector('.wa'); const lv={geel:0,blauw:.5,ruis:1}[k]; const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(lv,performance.now()/1000); if(!reduced) setTimeout(()=>requestAnimationFrame(tick),90); }; tick(); }})};
+    view:Q=>({html:'<div class="svgwrap wa"></div>',cap:cap(L.n),after:el=>{ const box=el.querySelector('.wa'); const lv={geel:0,blauw:.5,ruis:1}[k]; const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(lv,window.OefenlabAnimatie.now()/1000); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); }; tick(); }})};
 };
 function veiligSVG(){ return `<svg viewBox="0 0 200 160" width="220" role="img" aria-label="veiligheidsbril"><path d="M20 70 Q20 50 50 50 L150 50 Q180 50 180 70 Q180 100 150 100 Q120 100 112 80 L88 80 Q80 100 50 100 Q20 100 20 70Z" fill="#cfe6f7" stroke="var(--ink)" stroke-width="4"/><path d="M20 66 L4 60 M180 66 L196 60" stroke="var(--ink)" stroke-width="4"/><text x="100" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">bril op, haren vast</text></svg>`; }
 
@@ -3245,7 +3246,7 @@ function renderVerken(){ vplay(null);
 
 /* ---------- UITLEG: stap voor stap + samenvatting ---------- */
 let STAP=Object.assign({i:0},loadJ(APPID+'-stap',{})), STAP_PLAY=false, STAP_END=false, stapTimer=null;
-function stopStap(){ STAP_PLAY=false; clearTimeout(stapTimer); }
+function stopStap(){ STAP_PLAY=false; window.OefenlabAnimatie.clear(stapTimer); }
 const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
  replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg>'};
 /* de knop in het beeld: afspelen, pauze, opnieuw */
@@ -3274,13 +3275,17 @@ function renderUitleg(){
   const v=s.v(); const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
-  clearTimeout(stapTimer);
-  if(STAP_PLAY){ if(!last){ vplay('pause'); stapTimer=setTimeout(()=>{ if(tab!=='uitleg'){ stopStap(); return; } STAP.i++; renderUitleg(); },Math.max(5500,3000+s.p.length*45)); }
-    else { stapTimer=setTimeout(()=>{ STAP_PLAY=false; vplay('replay'); },Math.max(4000,2000+s.p.length*40)); vplay('pause'); } }
+  window.OefenlabAnimatie.clear(stapTimer);
+  if(STAP_PLAY){ if(!last){ vplay('pause'); stapTimer=window.OefenlabAnimatie.timeout(()=>{ if(tab!=='uitleg'){ stopStap(); return; } STAP.i++; renderUitleg(); },Math.max(5500,3000+s.p.length*45)); }
+    else { stapTimer=window.OefenlabAnimatie.timeout(()=>{ STAP_PLAY=false; vplay('replay'); },Math.max(4000,2000+s.p.length*40)); vplay('pause'); } }
   else vplay(last?'replay':'play');
 }
-function onVplay(){ const st=$('#vplay').dataset.state; if(st==='pause'){ stopStap(); vplay(STAP.i>=(buildWalks()[CUR]||[]).length-1?'replay':'play'); return; }
-  if(st==='replay') STAP.i=0; STAP_PLAY=true; renderUitleg(); }
+function onVplay(){
+  if(OefenlabAnimatie.paused){OefenlabAnimatie.pause(false);vplay(STAP_PLAY?'pause':'play');return;}
+  const st=$('#vplay').dataset.state;
+  if(st==='pause'){OefenlabAnimatie.pause(true);vplay('play');return;}
+  if(st==='replay')STAP.i=0;STAP_PLAY=true;renderUitleg();
+}
 document.addEventListener('keydown',e=>{ if(tab!=='uitleg'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if(e.key==='ArrowRight'){ const b=$('#snext'); if(b&&!b.disabled){ b.click(); $('#snext')?.focus(); } } if(e.key==='ArrowLeft'){ const b=$('#sprev'); if(b&&!b.disabled){ b.click(); $('#sprev')?.focus(); } } });
 /* rechtstreeks openen vanuit een ander lab of het Toetslab: ?onderdeel=fa&tab=uitleg */
@@ -4043,11 +4048,11 @@ async function mount3D(box,build){ if(box){box._olBuild=build;if(document.queryS
   cv.addEventListener('pointerdown',e=>{ drag=[e.clientX,e.clientY]; cv.setPointerCapture(e.pointerId); if(tip) tip.hidden=true; });
   cv.addEventListener('pointermove',e=>{ if(!drag) return; B.g.rotation.y+=(e.clientX-drag[0])*.01; B.g.rotation.x=Math.max(-1.4,Math.min(1.4,B.g.rotation.x+(e.clientY-drag[1])*.01)); drag=[e.clientX,e.clientY]; idle=0; });
   const up=()=>{ drag=null; }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-  const t0=performance.now(); let last=t0;
+  const t0=window.OefenlabAnimatie.now(); let last=t0;
   const loop=now=>{ if(!box.isConnected){ R.dispose(); return; } const dt=Math.min(.05,(now-last)/1000); last=now; idle+=dt;
     if(B.tick&&!reduced) B.tick((now-t0)/1000,dt); if(!drag&&!reduced&&idle>.6&&B.spin!==0) B.g.rotation.y+=dt*(B.spin||.35);
-    R.render(scene,cam); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop); }
+    R.render(scene,cam); window.OefenlabAnimatie.frame(loop); };
+  window.OefenlabAnimatie.frame(loop); }
 /* bouwstenen */
 const GEO={}; const sphereG=(T,r)=>GEO['s'+r]||(GEO['s'+r]=new T.SphereGeometry(r,24,16));
 const ball3=(T,r,col,o={})=>new T.Mesh(sphereG(T,r),new T.MeshStandardMaterial({color:HEX(col),roughness:.42,metalness:o.metal?.35:.05,transparent:!!o.op,opacity:o.op||1}));
@@ -4167,8 +4172,8 @@ buildWalks=function(){ const W=_bwDeel3();
 $('#vplay').onclick=onVplay;
 paintNiv(); render();
 window.SL={GEN,LEVELS,num,sci};
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){STAP.i=0;renderUitleg();}else render();};
 </script>
-<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
 <script src="../terug.js" defer></script>
 </body>

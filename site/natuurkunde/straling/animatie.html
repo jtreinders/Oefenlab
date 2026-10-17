@@ -21,7 +21,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 #stage{position:absolute;left:0;top:0;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #laden{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:16px system-ui,sans-serif;color:#666}
 </style>
-</head>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage"></script></head>
 <body>
 <canvas id="stage" width="1000" height="640" aria-label="Animatie Straling"></canvas>
 <div id="laden">Laden…</div>
@@ -736,10 +736,10 @@ window.STRALING_IMAGES={"38": "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBw
           if (!(fn instanceof AS2Function)) { thisObj = fn; fn = this.getMember(fn, args[1]); ms = args[2]; rest = args.slice(3); }
           if (!(fn instanceof AS2Function)) return undefined;
           const id = this.nextInterval++;
-          const h = setInterval(() => { this.callAS(fn, rest, thisObj || fn.clip); this.runQueue(); this.dirty = true; }, Math.max(10, Number(ms) || 10));
+          const h = window.OefenlabAnimatie.interval(() => { this.callAS(fn, rest, thisObj || fn.clip); this.runQueue(); this.dirty = true; }, Math.max(10, Number(ms) || 10));
           this.intervals.set(id, h); return id;
         }
-        case 'clearInterval': { const h = this.intervals.get(args[0]); if (h) { clearInterval(h); this.intervals.delete(args[0]); } return; }
+        case 'clearInterval': { const h = this.intervals.get(args[0]); if (h) { window.OefenlabAnimatie.clear(h); this.intervals.delete(args[0]); } return; }
         case 'Number': return Number(args[0]);
         case 'String': return this.toStr(args[0]);
         case 'parseInt': return parseInt(args[0], args[1]);
@@ -947,7 +947,7 @@ window.STRALING_IMAGES={"38": "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBw
           case 'initObject': { const k = this.toNum(pop()); const o = {}; for (let i = 0; i < k; i++) { const v = pop(), n = pop(); o[n] = v; } st.push(o); break; }
           case 'initArray': { const k = this.toNum(pop()); const a = []; for (let i = 0; i < k; i++) a.push(pop()); st.push(a); break; }
           case 'newObject': { const n = pop(), k = this.toNum(pop()); const args = []; for (let i = 0; i < k; i++) args.push(pop()); st.push(n === 'Array' ? args : {}); break; }
-          case 'getTime': st.push(Math.floor(performance.now())); break;
+          case 'getTime': st.push(Math.floor(window.OefenlabAnimatie.now())); break;
           case 'randomNumber': st.push(Math.floor(Math.random() * this.toNum(pop()))); break;
           case 'trace': pop(); break;
           case 'delete': { const n = pop(), o = pop(); if (o && typeof o === 'object' && !(o instanceof DObj)) delete o[n]; else if (o && o.vars) delete o.vars[n]; st.push(true); break; }
@@ -1283,7 +1283,7 @@ window.STRALING_IMAGES={"38": "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBw
       if (this.running) return;
       this.running = true;
       const step = 1000 / this.fps;
-      let last = performance.now(), acc = step; // eerste frame direct
+      let last = window.OefenlabAnimatie.now(), acc = step; // eerste frame direct
       const loop = (now) => {
         if (!this.running) return;
         acc += Math.min(250, now - last); last = now;
@@ -1291,9 +1291,9 @@ window.STRALING_IMAGES={"38": "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBw
         while (acc >= step && n < 4) { this.tick(); acc -= step; n++; }
         if (acc >= step) acc = 0;
         if (this.dirty) this.render();
-        requestAnimationFrame(loop);
+        window.OefenlabAnimatie.frame(loop);
       };
-      requestAnimationFrame(loop);
+      window.OefenlabAnimatie.frame(loop);
     }
     stop() { this.running = false; }
   }
@@ -1318,6 +1318,7 @@ window.STRALING_IMAGES={"38": "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBw
     var cv=document.getElementById('stage');
     var p=new StralingPlayer(cv,data,{images:images});
     window.speler=p;
+    OefenlabAnimatie.restart=()=>{p.gotoFrame(p.root,1);p.runQueue();p.dirty=true;p.render();};
     function fit(){
       var W=window.innerWidth,H=window.innerHeight,w,h;
       if(p.allowScale){ var s=Math.min(W/data.w,H/data.h); w=data.w*s; h=data.h*s; }
@@ -1333,6 +1334,5 @@ window.STRALING_IMAGES={"38": "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBw
 })();
 </script>
 <script src="../../terug.js" data-plek="linksonder" defer></script>
-<script type="module" src="../../gedeeld/ruimte-apps.js" data-ruimte-app="straling"></script>
 </body>
 </html>
