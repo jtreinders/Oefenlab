@@ -259,6 +259,15 @@ window.ONDERDELEN = [
   /* ================= Scheikunde ================= */
   {
     vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Stoffenonderzoekslab",
+    soort: "Leerpad",
+    niveau: "1/2 vmbo-KGT",
+    tekst: "Onderzoek eigenschappen van stoffen, maak en scheid mengsels, meet massa en volume en ontdek waarom voorwerpen zinken, zweven of drijven.",
+    plaatje: "img/stoffenonderzoekslab.jpg",
+    bestand: "natuurkunde/stoffenonderzoekslab/index.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
     titel: "Stoffenlab",
     soort: "Leerpad",
     niveau: "3 vmbo",
@@ -399,3 +408,4 @@ window.ONDERDELEN = [
   }
   */
 ];
+
