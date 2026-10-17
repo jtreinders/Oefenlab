@@ -1,5 +1,21 @@
 # Overdracht: Stoffenonderzoekslab
 
+## Herstel hostinginitialisatie — 17 oktober 2026
+
+Actuele basis: main `042e111`. De openbare HTTP-respons voor `app.mjs` had status
+200 maar geen Content-Type; dezelfde hosting leverde NaSk `js/app.js` wel als
+`application/javascript`. Module-scripts vereisen een JavaScript MIME-type.
+Een lokale Python-server verbergt dit probleem doordat die `.mjs` goed aanbiedt.
+Lokaal slaagde de bestaande browsertest vóór de wijziging (226 schermen/vragen).
+
+De bouw publiceert daarom extra `.js`-modules met overeenkomstige imports. Oude
+`.mjs`-bestanden blijven bestaan. `start.js` vangt import-/initialisatiefouten op
+en toont een Nederlandse foutmelding met herlaadknop. Het leerpad en de bediening
+verschijnen pas na geslaagde initialisatie. Leerdoelen, simulaties en opslag zijn
+behouden. `tests/loading.cjs` controleert verkeerde MIME-types, 2D/3D en uitval van
+zowel de hoofdmodule als een afhankelijkheid. Publicatie naar de website is niet
+uitgevoerd; de openbare hosting is alleen gelezen.
+
 ## Nieuwe functionaliteit
 
 Een zelfstandig leerpad voor vmbo-KGT leerjaar 1/2, naast de bestaande labs voor hogere leerjaren. Vier inhoudelijke modules en Alles door elkaar. De kaart staat bij Scheikunde → Stoffen en mengsels. De bestanden staan volgens de bouwopdracht in `site/natuurkunde/stoffenonderzoekslab/`; `data-vak="scheikunde"` bepaalt de vakkleur. De bestaande teruglink wordt binnen deze app naar Scheikunde gericht.
