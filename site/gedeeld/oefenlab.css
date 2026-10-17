@@ -79,6 +79,11 @@ img,svg{max-width:100%}
 
 /* invoer */
 .ol-input{min-height:44px;font:700 1.25rem var(--ol-mono);padding:6px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink)}
+.ol-hoofdkeuze{display:block;padding:12px;border-left:4px solid var(--vak);background:var(--vak-soft);font-weight:700;border-radius:8px}
+.ol-hoofdkeuze select{display:block;width:100%;min-height:44px;margin-top:8px;border:2px solid var(--vak);border-radius:8px;padding:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit}
+.ol-keuzekaarten{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 16px}
+.ol-keuzekaarten>button{flex:1 1 160px;white-space:normal;overflow-wrap:anywhere}
+.ol-keuzekaarten>button[aria-pressed="true"]{background:var(--vak-soft);border-color:var(--vak);box-shadow:inset 0 -3px var(--vak)}
 .ol-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .ol-check input{width:22px;height:22px;accent-color:var(--vak)}
 

@@ -224,3 +224,23 @@ Alle zes labs zijn af en staan in `site/`. Getest met Playwright en Chromium; de
 ## 9. Opnieuw bouwen
 
 Zie `bronnen/stoffenlab/BOUWEN.md`.
+
+## Kwaliteitsronde 17 oktober 2026 – kooktraject
+
+In `bronnen/stoffenlab/src/verken.js` toonde de mengselstand van labFase dezelfde
+26 identieke deeltjes als de zuivere stof. Nu toont de zuivere stof 26 deeltjes
+van één soort en het modelmengsel 22 van de hoofdstof plus vier van een tweede
+modelstof. De tekst benoemt die vereenvoudiging en maakt duidelijk dat de
+trajectgrafiek geen meetcurve van een specifiek water-ethanolmengsel is.
+Tijdens verwarmen veranderen alleen fase, ordening en beweging: soorten en
+hoeveelheden blijven behouden. De canvasinitialisatie start met eindige
+vloeistofsnelheden voordat de beginfase wordt ingesteld.
+
+De gedeelde bron staat ingebouwd in zes gepubliceerde labs; uitsluitend het
+betreffende bronblok is daarin bijgewerkt, met behoud van latere
+beeldbibliotheek- en 3D-koppelingen. De bestaande bouwgenerator bevat die
+latere koppelingen nog niet volledig: een blinde volledige herbouw zou ze
+overschrijven. Die reeds bestaande brondrift vraagt een afzonderlijke
+bouwcontrole; er is geen brede regeneratie als schijnoplossing uitgevoerd.
+`bronnen/tests/kooktraject-browser.py` controleert in Chromium zes
+samenstellingen maal vijf fasen, soort-/aantalbehoud en eindige posities.

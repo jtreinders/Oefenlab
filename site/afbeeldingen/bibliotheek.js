@@ -4,6 +4,8 @@ const catalogusURL = new URL('img/catalogus/afbeeldingen.json', site);
 let geladen;
 const norm = (s) => String(s ?? '').trim().toLocaleLowerCase('nl');
 const weergaven = { 'bohr-2d': '2D', 'rutherford-3d': '3D-render' };
+// Gebruikersgoedkeuring geldt uitsluitend voor deze vier 3D-atoomsoorten.
+const toegestane3DAtomen = new Set(['waterstof', 'helium', 'lithium', 'stikstof']);
 
 export function laadCatalogus() {
   if (!geladen) geladen = fetch(catalogusURL).then((r) => {
@@ -31,7 +33,8 @@ export function selecteerAfbeelding(lijst, opties = {}) {
     (!categorie || a.categorie === categorie) && (!zoekType || a.type === (weergaven[zoekType] || zoekType)) &&
     // Atomair 3D en 2D blijven verschillende weergaven, ook met een generiek type.
     (!(zoekType in weergaven) || a.weergave === zoekType) &&
-    (!alleenGoedgekeurd || a.status === 'goedgekeurd');
+    (!alleenGoedgekeurd || (a.status === 'goedgekeurd' &&
+      (a.categorie !== 'atoommodellen' || a.type !== '3D-render' || toegestane3DAtomen.has(norm(a.onderwerp)))));
   const vind = (t) => lijst.filter((a) => passend(a, t)).sort((a,b) => (b.voorkeur || 0) - (a.voorkeur || 0) || a.id.localeCompare(b.id, 'nl'))[0];
   let gevonden = vind(type);
   if (!gevonden && fallback && !id && (type === 'rutherford-3d' || (type === '3D-render' && categorie === 'atoommodellen'))) {

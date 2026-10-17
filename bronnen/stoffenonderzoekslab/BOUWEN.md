@@ -12,6 +12,13 @@ python bronnen/stoffenonderzoekslab/build.py
 
 Het script kopieert de bronbestanden naar `site/natuurkunde/stoffenonderzoekslab/` en neemt drie bestaande GHS-pictogrammen uit `bronnen/stoffenlab/src/ghs.js` over. Er zijn geen externe bouwpakketten nodig. Upload de gepubliceerde map en de gewijzigde `site/onderdelen.js` en `site/img/stoffenonderzoekslab.jpg`. Bouwen gebeurt niet op de webserver.
 
+De `.mjs`-bronnen worden ook als `.js` gepubliceerd, met aangepaste onderlinge imports.
+De app start via `start.js`, dat laadfouten opvangt. Dit is nodig omdat de openbare
+Plesk-hosting op 17 oktober 2026 `.mjs` zonder JavaScript Content-Type leverde.
+De bestaande `.mjs`-URL's blijven behouden; nieuwe runtimeverzoeken gebruiken `.js`.
+Publiceer alle gegenereerde bestanden samen. Test `tests/loading.cjs` naast de
+bestaande tests: die simuleert de verkeerde MIME-map en ontbrekende modules.
+
 ## Bronstructuur
 
 - `engine.mjs`: toestand, dichtheden, eenheden, onderdompeling, uitzetting en filtratie.

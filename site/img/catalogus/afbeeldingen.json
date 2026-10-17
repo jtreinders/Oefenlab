@@ -30,7 +30,10 @@
     "zoektermen": [
       "alcohol-vergelijking",
       "alcohol"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Alcohol vergelijking."
   },
   {
     "id": "alcohol-wijn-vergelijking",
@@ -63,7 +66,10 @@
     "zoektermen": [
       "alcohol-wijn-vergelijking",
       "verwarmen"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Alcohol wijn vergelijking."
   },
   {
     "id": "aluminium-vergelijking",
@@ -98,7 +104,10 @@
     "zoektermen": [
       "aluminium-vergelijking",
       "aluminium"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Aluminium en toepassingen zoals folie en een blikje. Een blikje kan een legering zijn; dit beeld bewijst geen zuiverheid."
   },
   {
     "id": "atoommodellen-overzicht-vergelijking",
@@ -132,7 +141,10 @@
     "zoektermen": [
       "atoommodellen-overzicht-vergelijking",
       "atoommodellen-overzicht"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: atoommodellen-overzicht. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "bekerglas-lijntekening",
@@ -167,7 +179,10 @@
     "zoektermen": [
       "bekerglas-lijntekening",
       "bekerglas"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van bekerglas."
   },
   {
     "id": "bekerglas-vergelijking",
@@ -200,7 +215,10 @@
     "zoektermen": [
       "bekerglas-vergelijking",
       "bekerglas"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van bekerglas."
   },
   {
     "id": "benzine-vergelijking",
@@ -235,7 +253,10 @@
     "zoektermen": [
       "benzine-vergelijking",
       "benzine"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Een gele vloeistof, een jerrycan en een benzinepistool. Benzine is een brandbaar mengsel. Alleen een herkenningsbeeld, geen practicum."
   },
   {
     "id": "centrifugeren-vergelijking",
@@ -269,7 +290,10 @@
     "zoektermen": [
       "centrifugeren-vergelijking",
       "centrifugeren"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van centrifugeren."
   },
   {
     "id": "destilleren-lijntekening",
@@ -303,7 +327,10 @@
     "zoektermen": [
       "destilleren-lijntekening",
       "destilleren"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van destilleren."
   },
   {
     "id": "destilleren-vergelijking",
@@ -337,7 +364,10 @@
     "zoektermen": [
       "destilleren-vergelijking",
       "destilleren"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van destilleren."
   },
   {
     "id": "docent-gasbrander-aansteken",
@@ -370,7 +400,10 @@
     "zoektermen": [
       "docent-gasbrander-aansteken",
       "docent-gasbrander-aansteken"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Docent gasbrander aansteken."
   },
   {
     "id": "driepoot-lijntekening",
@@ -403,7 +436,10 @@
     "zoektermen": [
       "driepoot-lijntekening",
       "driepoot"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van driepoot."
   },
   {
     "id": "driepoot-met-gaasje-lijntekening-v1",
@@ -436,7 +472,10 @@
     "zoektermen": [
       "driepoot-met-gaasje-lijntekening-v1",
       "driepoot-met-gaasje"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van driepoot-met-gaasje."
   },
   {
     "id": "driepoot-met-gaasje-lijntekening-v2",
@@ -469,7 +508,10 @@
     "zoektermen": [
       "driepoot-met-gaasje-lijntekening-v2",
       "driepoot-met-gaasje"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van driepoot-met-gaasje."
   },
   {
     "id": "driepoot-met-gaasje-vergelijking",
@@ -502,7 +544,10 @@
     "zoektermen": [
       "driepoot-met-gaasje-vergelijking",
       "driepoot-met-gaasje"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van driepoot-met-gaasje."
   },
   {
     "id": "emulsie-vergelijking",
@@ -538,7 +583,10 @@
     "zoektermen": [
       "emulsie-vergelijking",
       "emulsie"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Een troebele emulsie en een ontmengd mengsel van olie en water. Na staan kunnen twee vloeistoflagen ontstaan. Alleen het troebele linkerdeel is de emulsie."
   },
   {
     "id": "erlenmeyer-lijntekening",
@@ -573,7 +621,10 @@
     "zoektermen": [
       "erlenmeyer-lijntekening",
       "erlenmeyer"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van erlenmeyer."
   },
   {
     "id": "erlenmeyer-vergelijking",
@@ -606,7 +657,10 @@
     "zoektermen": [
       "erlenmeyer-vergelijking",
       "erlenmeyer"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van erlenmeyer."
   },
   {
     "id": "filtreren-lijntekening",
@@ -642,7 +696,10 @@
     "zoektermen": [
       "filtreren-lijntekening",
       "filtreren"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van filtreren. Schematische opstelling. Voer een proef alleen uit onder begeleiding volgens het practicumvoorschrift."
   },
   {
     "id": "filtreren-vergelijking-v1",
@@ -676,7 +733,10 @@
     "zoektermen": [
       "filtreren-vergelijking-v1",
       "filtreren"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van filtreren."
   },
   {
     "id": "filtreren-vergelijking-v2",
@@ -710,7 +770,10 @@
     "zoektermen": [
       "filtreren-vergelijking-v2",
       "filtreren"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van filtreren."
   },
   {
     "id": "gasbrander-doorsnede-lijntekening",
@@ -743,7 +806,10 @@
     "zoektermen": [
       "gasbrander-doorsnede-lijntekening",
       "gasbrander-doorsnede"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van gasbrander-doorsnede."
   },
   {
     "id": "gasbrander-lijntekening",
@@ -778,7 +844,10 @@
     "zoektermen": [
       "gasbrander-lijntekening",
       "brander"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van brander."
   },
   {
     "id": "gasbrander-vergelijking-blauwe-vlam",
@@ -811,7 +880,10 @@
     "zoektermen": [
       "gasbrander-vergelijking-blauwe-vlam",
       "brander"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van brander."
   },
   {
     "id": "gasbrander-vergelijking-gele-vlam",
@@ -844,7 +916,10 @@
     "zoektermen": [
       "gasbrander-vergelijking-gele-vlam",
       "brander"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van brander."
   },
   {
     "id": "gasbrander-vergelijking-oranje-vlam",
@@ -877,7 +952,10 @@
     "zoektermen": [
       "gasbrander-vergelijking-oranje-vlam",
       "brander"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van brander."
   },
   {
     "id": "glas-vergelijking",
@@ -912,7 +990,10 @@
     "zoektermen": [
       "glas-vergelijking",
       "kaarsvet"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Witte stukken kaarsvet en een brandende kaars. Bronnaam glas was onjuist. Herclassificeerd als kaarsvet; geen glas."
   },
   {
     "id": "helium-bohr-2d",
@@ -948,7 +1029,10 @@
     "zoektermen": [
       "helium-bohr-2d",
       "helium"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Bohr-model in 2D van helium. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "helium-vergelijking",
@@ -982,7 +1066,10 @@
     "zoektermen": [
       "helium-vergelijking",
       "neon"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: helium. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "ijzer-vergelijking",
@@ -1015,7 +1102,10 @@
     "zoektermen": [
       "ijzer-vergelijking",
       "ijzer"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Ijzer vergelijking."
   },
   {
     "id": "ijzer-vergelijking-v2",
@@ -1050,7 +1140,10 @@
     "zoektermen": [
       "ijzer-vergelijking-v2",
       "ijzer"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "IJzererts, spijkers en een aambeeld. Erts bevat ijzerverbindingen; spijkers en aambeeld zijn doorgaans staal. Geen voorstelling van uitsluitend zuiver ijzer."
   },
   {
     "id": "indampen-lijntekening",
@@ -1086,7 +1179,10 @@
     "zoektermen": [
       "indampen-lijntekening",
       "indampen"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van indampen. Schematische opstelling. Voer een proef alleen uit onder begeleiding volgens het practicumvoorschrift."
   },
   {
     "id": "indampen-vergelijking",
@@ -1120,7 +1216,10 @@
     "zoektermen": [
       "indampen-vergelijking",
       "indampen"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van indampen."
   },
   {
     "id": "indampschaaltje-lijntekening",
@@ -1153,7 +1252,10 @@
     "zoektermen": [
       "indampschaaltje-lijntekening",
       "indampschaaltje"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van indampschaaltje."
   },
   {
     "id": "indampschaaltje-vergelijking",
@@ -1186,7 +1288,10 @@
     "zoektermen": [
       "indampschaaltje-vergelijking",
       "indampschaaltje"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van indampschaaltje."
   },
   {
     "id": "koolstof-bohr-3d-v1",
@@ -1220,7 +1325,10 @@
     "zoektermen": [
       "koolstof-bohr-3d-v1",
       "koolstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van koolstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "koolstof-bohr-3d-v2",
@@ -1254,7 +1362,10 @@
     "zoektermen": [
       "koolstof-bohr-3d-v2",
       "koolstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van koolstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "koolstof-vergelijking",
@@ -1288,7 +1399,10 @@
     "zoektermen": [
       "koolstof-vergelijking",
       "water-koken"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: koolstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "koper-kristalrooster-vergelijking",
@@ -1321,7 +1435,10 @@
     "zoektermen": [
       "koper-kristalrooster-vergelijking",
       "koper-kristalrooster"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Koper kristalrooster vergelijking."
   },
   {
     "id": "koper-vergelijking",
@@ -1356,7 +1473,10 @@
     "zoektermen": [
       "koper-vergelijking",
       "koper"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Koper, koperdraad, een koperen buis en een munt. De munt is geen zuiver koper. Het beeld toont koper en toepassingen, niet alleen zuivere stof."
   },
   {
     "id": "kroezentang-lijntekening",
@@ -1389,7 +1509,10 @@
     "zoektermen": [
       "kroezentang-lijntekening",
       "kroezentang"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van kroezentang."
   },
   {
     "id": "kroezentang-lijntekening-v2",
@@ -1422,7 +1545,10 @@
     "zoektermen": [
       "kroezentang-lijntekening-v2",
       "kroezentang"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van kroezentang."
   },
   {
     "id": "kroezentang-vergelijking",
@@ -1455,7 +1581,10 @@
     "zoektermen": [
       "kroezentang-vergelijking",
       "kroezentang"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van kroezentang."
   },
   {
     "id": "labjas-lijntekening",
@@ -1488,7 +1617,10 @@
     "zoektermen": [
       "labjas-lijntekening",
       "labjas"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van labjas."
   },
   {
     "id": "labjas-vergelijking",
@@ -1521,7 +1653,10 @@
     "zoektermen": [
       "labjas-vergelijking",
       "labjas"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van labjas."
   },
   {
     "id": "leerling-labjas-veiligheidsbril",
@@ -1556,7 +1691,10 @@
     "zoektermen": [
       "leerling-labjas-veiligheidsbril",
       "persoonlijke-bescherming"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Een leerling met gesloten labjas, veiligheidsbril en samengebonden haar. Herkenningsvoorbeeld van persoonlijke bescherming. Volg ook de aanwijzingen van je docent."
   },
   {
     "id": "leerling-veilig-ruiken",
@@ -1589,7 +1727,10 @@
     "zoektermen": [
       "leerling-veilig-ruiken",
       "leerling-veilig-ruiken"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Leerling veilig ruiken."
   },
   {
     "id": "lithium-bohr-2d",
@@ -1625,7 +1766,10 @@
     "zoektermen": [
       "lithium-bohr-2d",
       "lithium"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Bohr-model in 2D van lithium. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "lithium-rutherford-3d",
@@ -1661,7 +1805,10 @@
     "zoektermen": [
       "lithium-rutherford-3d",
       "lithium"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van lithium. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "lithium-vergelijking",
@@ -1695,7 +1842,10 @@
     "zoektermen": [
       "lithium-vergelijking",
       "lithium"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: lithium. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "lucifers-lijntekening",
@@ -1728,7 +1878,10 @@
     "zoektermen": [
       "lucifers-lijntekening",
       "lucifers"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van lucifers."
   },
   {
     "id": "lucifers-vergelijking",
@@ -1761,7 +1914,10 @@
     "zoektermen": [
       "lucifers-vergelijking",
       "lucifers"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van lucifers."
   },
   {
     "id": "maatcilinder-vergelijking",
@@ -1796,7 +1952,10 @@
     "zoektermen": [
       "maatcilinder-vergelijking",
       "maatcilinder"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van maatcilinder."
   },
   {
     "id": "natrium-vergelijking",
@@ -1830,7 +1989,10 @@
     "zoektermen": [
       "natrium-vergelijking",
       "natrium"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: natrium. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "neon-vergelijking",
@@ -1864,7 +2026,10 @@
     "zoektermen": [
       "neon-vergelijking",
       "koolstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: neon. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "olijfolie-vergelijking",
@@ -1900,7 +2065,10 @@
       "olijfolie-vergelijking",
       "olijfolie",
       "olie"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Voorbeeld van een olie: Gele olijfolie, een fles en olijven. Olijfolie is een mengsel."
   },
   {
     "id": "oplossing-kopersulfaat-vergelijking",
@@ -1934,7 +2102,10 @@
     "zoektermen": [
       "oplossing-kopersulfaat-vergelijking",
       "oplossing-kopersulfaat"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van oplossing kopersulfaat."
   },
   {
     "id": "reageerbuisknijper-los",
@@ -1969,7 +2140,10 @@
     "zoektermen": [
       "reageerbuisknijper-los",
       "knijper"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Een losse houten reageerbuisknijper."
   },
   {
     "id": "reageerbuisknijper-met-reageerbuis-vergelijking",
@@ -2002,7 +2176,10 @@
     "zoektermen": [
       "reageerbuisknijper-met-reageerbuis-vergelijking",
       "reageerbuisknijper-met-reageerbuis"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van reageerbuisknijper-met-reageerbuis."
   },
   {
     "id": "reageerbuisknijper-vergelijking-v1",
@@ -2035,7 +2212,10 @@
     "zoektermen": [
       "reageerbuisknijper-vergelijking-v1",
       "knijper"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van knijper."
   },
   {
     "id": "reageerbuisknijper-vergelijking-v2",
@@ -2068,7 +2248,10 @@
     "zoektermen": [
       "reageerbuisknijper-vergelijking-v2",
       "knijper"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van knijper."
   },
   {
     "id": "reageerbuisknijper-vergelijking-v3",
@@ -2101,7 +2284,10 @@
     "zoektermen": [
       "reageerbuisknijper-vergelijking-v3",
       "knijper"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van knijper."
   },
   {
     "id": "reageerbuizen-lijntekening",
@@ -2136,7 +2322,10 @@
     "zoektermen": [
       "reageerbuizen-lijntekening",
       "reageerbuis"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van reageerbuis."
   },
   {
     "id": "reageerbuizen-vergelijking",
@@ -2169,7 +2358,10 @@
     "zoektermen": [
       "reageerbuizen-vergelijking",
       "reageerbuis"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van reageerbuis."
   },
   {
     "id": "rondbodemkolf-lijntekening",
@@ -2204,7 +2396,10 @@
     "zoektermen": [
       "rondbodemkolf-lijntekening",
       "kookkolf"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van kookkolf."
   },
   {
     "id": "rondbodemkolf-vergelijking",
@@ -2237,7 +2432,10 @@
     "zoektermen": [
       "rondbodemkolf-vergelijking",
       "kookkolf"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van kookkolf."
   },
   {
     "id": "rook-vergelijking",
@@ -2271,7 +2469,10 @@
     "zoektermen": [
       "rook-vergelijking",
       "rook"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van rook."
   },
   {
     "id": "statief-lijntekening",
@@ -2306,7 +2507,10 @@
     "zoektermen": [
       "statief-lijntekening",
       "statief"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van statief."
   },
   {
     "id": "statief-vergelijking",
@@ -2339,7 +2543,10 @@
     "zoektermen": [
       "statief-vergelijking",
       "statief"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van statief."
   },
   {
     "id": "stikstof-bohr-3d-v1",
@@ -2373,7 +2580,10 @@
     "zoektermen": [
       "stikstof-bohr-3d-v1",
       "stikstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van stikstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "stikstof-bohr-3d-v2",
@@ -2407,7 +2617,10 @@
     "zoektermen": [
       "stikstof-bohr-3d-v2",
       "stikstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van stikstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "stikstof-bohr-3d-v3",
@@ -2441,7 +2654,10 @@
     "zoektermen": [
       "stikstof-bohr-3d-v3",
       "stikstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van stikstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "stikstof-rutherford-3d-v1",
@@ -2477,7 +2693,10 @@
     "zoektermen": [
       "stikstof-rutherford-3d-v1",
       "stikstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van stikstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "stikstof-vergelijking",
@@ -2511,7 +2730,10 @@
     "zoektermen": [
       "stikstof-vergelijking",
       "stikstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: stikstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "suiker-vergelijking",
@@ -2546,7 +2768,10 @@
     "zoektermen": [
       "suiker-vergelijking",
       "suiker"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Suikerkristallen, suikerklontjes en een suikerstrooier. Alleen gebruiken als herkenningsvoorbeeld; kleur bewijst geen stofidentiteit."
   },
   {
     "id": "suspensie-bezinking-vergelijking",
@@ -2582,7 +2807,10 @@
     "zoektermen": [
       "suspensie-bezinking-vergelijking",
       "suspensie"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Een troebele suspensie en dezelfde soort mengsel na bezinken. Links zweven vaste deeltjes in vloeistof; rechts ligt bezinksel op de bodem. Geen exacte tijdschaal."
   },
   {
     "id": "suspensie-vergelijking",
@@ -2617,7 +2845,10 @@
     "zoektermen": [
       "suspensie-vergelijking",
       "glas"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Glasscherven, een drinkglas en een knikker. Bronnaam suspensie was onjuist. Herclassificeerd als glas; geen suspensie."
   },
   {
     "id": "thermometer-lijntekening",
@@ -2650,7 +2881,10 @@
     "zoektermen": [
       "thermometer-lijntekening",
       "thermometer"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van thermometer."
   },
   {
     "id": "thermometer-vergelijking",
@@ -2683,7 +2917,10 @@
     "zoektermen": [
       "thermometer-vergelijking",
       "thermometer"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van thermometer."
   },
   {
     "id": "trechter-lijntekening",
@@ -2716,7 +2953,10 @@
     "zoektermen": [
       "trechter-lijntekening",
       "trechter"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van trechter."
   },
   {
     "id": "trechter-vergelijking",
@@ -2749,7 +2989,10 @@
     "zoektermen": [
       "trechter-vergelijking",
       "trechter"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenningsillustratie van trechter."
   },
   {
     "id": "vast-schuim-puimsteen-vergelijking",
@@ -2783,7 +3026,10 @@
     "zoektermen": [
       "vast-schuim-puimsteen-vergelijking",
       "vast-schuim-puimsteen"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van vast schuim puimsteen."
   },
   {
     "id": "veiligheidsbril-lijntekening",
@@ -2816,7 +3062,10 @@
     "zoektermen": [
       "veiligheidsbril-lijntekening",
       "veiligheidsbril"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Lijntekening van veiligheidsbril."
   },
   {
     "id": "water-koken-lijntekening",
@@ -2850,7 +3099,10 @@
     "zoektermen": [
       "water-koken-lijntekening",
       "water-koken"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van water koken. Schematische opstelling. Voer een proef alleen uit onder begeleiding volgens het practicumvoorschrift."
   },
   {
     "id": "water-koken-vergelijking-v2",
@@ -2884,7 +3136,10 @@
     "zoektermen": [
       "water-koken-vergelijking-v2",
       "water-koken"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Illustratie van water koken."
   },
   {
     "id": "waterstof-bohr-2d",
@@ -2920,7 +3175,10 @@
     "zoektermen": [
       "waterstof-bohr-2d",
       "waterstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Bohr-model in 2D van waterstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "waterstof-rutherford-3d",
@@ -2956,7 +3214,10 @@
     "zoektermen": [
       "waterstof-rutherford-3d",
       "waterstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van waterstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "waterstof-vergelijking",
@@ -2990,7 +3251,10 @@
     "zoektermen": [
       "waterstof-vergelijking",
       "waterstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: waterstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "zand-vergelijking",
@@ -3025,7 +3289,10 @@
     "zoektermen": [
       "zand-vergelijking",
       "zand"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Zand en een zandloper. Zand is meestal een mengsel van mineralen, geen zuivere stof."
   },
   {
     "id": "zout-vergelijking",
@@ -3061,7 +3328,10 @@
       "zout-vergelijking",
       "zout",
       "keukenzout"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Zoutkristallen en een zoutstrooier. Alleen gebruiken als herkenningsvoorbeeld; niet proeven in het lab."
   },
   {
     "id": "zuurstof-bohr-3d-v1",
@@ -3095,7 +3365,10 @@
     "zoektermen": [
       "zuurstof-bohr-3d-v1",
       "zuurstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "zuurstof-rutherford-3d-v1",
@@ -3129,7 +3402,10 @@
     "zoektermen": [
       "zuurstof-rutherford-3d-v1",
       "zuurstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "zuurstof-rutherford-3d-v2",
@@ -3163,7 +3439,10 @@
     "zoektermen": [
       "zuurstof-rutherford-3d-v2",
       "zuurstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "zuurstof-rutherford-3d-v3",
@@ -3197,7 +3476,10 @@
     "zoektermen": [
       "zuurstof-rutherford-3d-v3",
       "zuurstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "zuurstof-rutherford-3d-v4",
@@ -3231,7 +3513,10 @@
     "zoektermen": [
       "zuurstof-rutherford-3d-v4",
       "zuurstof"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Statische 3D-weergave van zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   },
   {
     "id": "zuurstof-vergelijking",
@@ -3265,6 +3550,9 @@
     "zoektermen": [
       "zuurstof-vergelijking",
       "helium"
-    ]
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   }
 ]

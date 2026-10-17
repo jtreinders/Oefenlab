@@ -2355,12 +2355,14 @@ let fSt={s:'water',pure:true};
 function labFase(ui){
   const [mp,bp,sp]=FSTOF[fSt.s];
   ui.innerHTML=`<div><div class="small">Stof</div>${segHTML('fstof',Object.keys(FSTOF).map(k=>[k,k]),fSt.s)}</div>
-   <label class="chk"><input type="checkbox" id="fmix" ${fSt.pure?'':'checked'}> maak er een mengsel van (met een beetje andere stof)</label>
+   <label class="chk"><input type="checkbox" id="fmix" ${fSt.pure?'':'checked'}> maak er een modelmengsel van (met een beetje andere stof)</label>
+   <p class="small">Sterk vergroot en vereenvoudigd. ${fSt.pure?`Alle deeltjes stellen ${fSt.s} voor. De molecuulsoort blijft bij verwarmen gelijk.`:`Je ziet ${fSt.s} en een andere modelstof. De gekleurde bolletjes stellen de andere stof voor, geen atomen van ${fSt.s}. De grafiek is een voorbeeld van een traject, geen meetcurve van een bepaald mengsel.`}</p>
    <div class="actions"><button class="btn" id="fplay">▶ Verwarm</button><button class="btn sec" id="fpause">Pauze</button><button class="link" id="freset">Opnieuw</button></div>
    <div id="fcurve" class="svgwrap"></div><div class="fb good" id="fstate"></div>`;
   const t0=fSt.s==='alcohol'?-130:mp-25, tEnd=bp+40, M=heatModel({mp,bp,t0,tEnd,pure:fSt.pure,rate:(bp-t0)>200?25:12}); const tmax=M[M.length-1][0];
   let t=0, playing=false, box=null, last=null;
-  showView({html:'<canvas class="pcan"></canvas>',cap:cap(`${fSt.s}: smeltpunt ${mp} °C, kookpunt ${bp} °C${fSt.pure?'':' (als zuivere stof)'}`),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:0,s:fSt.s==='water'?10:11,groups:[{sp,n:26,mode:'solid'}],temp:.2,tint:'rgba(0,0,0,0)'}); upd(); }});
+  const groups=fSt.pure?[{sp,n:26,mode:'liquid'}]:[{sp,n:22,mode:'liquid'},{sp:sp==='grijs'?'kleur':'grijs',n:4,mode:'liquid'}];
+  showView({html:'<canvas class="pcan"></canvas>',cap:cap(`${fSt.s}: smeltpunt ${mp} °C, kookpunt ${bp} °C${fSt.pure?'':' (waarden van de zuivere stof; modelmengsel met twee deeltjessoorten)'}`),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:.55,s:fSt.s==='water'?10:11,groups,temp:.2,tint:'rgba(0,0,0,0)'}); upd(); }});
   const label={vast:'vast',smelt:'smelten (vast + vloeibaar)',vloeibaar:'vloeibaar',kook:'koken (vloeibaar + gas)',gas:'gas'};
   function phase(){ for(let i=1;i<M.length;i++){ const [a,A]=M[i-1],[b,B]=M[i]; if(t<=b){ const T=A+(B-A)*(t-a)/(b-a||1), f=(t-a)/(b-a||1);
       if(fSt.pure&&A===B) return [A===mp?'smelt':'kook',T,f]; if(!fSt.pure&&i===2&&B-A<=8) return ['smelt',T,f]; if(!fSt.pure&&i===4&&B-A<=16) return ['kook',T,f];

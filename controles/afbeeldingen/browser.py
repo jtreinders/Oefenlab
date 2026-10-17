@@ -67,12 +67,14 @@ async def main():
    await page.locator('[data-mode="2d"]').click()
    assert await page.locator('.scene svg').count()>0
    await page.locator('#tab-vrij').click()
-   await page.locator('#activity-select').select_option('practicumbank')
+   label=await page.locator('#activity-select option[value="practicumbank"]').inner_text()
+   await page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
    await page.locator('[data-material="bekerglas"]').click()
    await page.wait_for_selector('[data-afbeelding-id="bekerglas-lijntekening"]')
    await page.locator('[data-material="borstel"]').click()
    await page.wait_for_function("!document.querySelector('.ol-afbeelding-host img')")
-   await page.locator('#activity-select').select_option('veiligheid')
+   label=await page.locator('#activity-select option[value="veiligheid"]').inner_text()
+   await page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
    await page.wait_for_selector('[data-afbeelding-id="leerling-labjas-veiligheidsbril"]')
    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
    # Stoffen herkennen: de oude foto's bestaan naast de gecorrigeerde vergelijking.

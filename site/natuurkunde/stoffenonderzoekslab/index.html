@@ -13,7 +13,9 @@
 <a class="skip" href="#content">Direct naar de activiteit</a>
 <main class="wrap ol-wrap">
  <header class="ol-head"><div><p class="eyebrow">Onderzoeken · meten · verklaren</p><h1 class="ol-title">Stoffenonderzoekslab</h1><p class="ol-lead">Ontdek wat stoffen bijzonder maakt. Voorspel, doe een proef en leg uit wat je ziet.</p></div><span class="badge">Leerjaar 1 / 2 · vmbo-KGT</span></header>
- <div class="layout">
+ <p id="loadStatus" class="ol-card" role="status">Het leerpad wordt geladen…</p>
+ <noscript><p class="ol-card">Zet JavaScript aan om het leerpad en de proeven te gebruiken.</p></noscript>
+ <div class="layout" id="lab" hidden>
   <aside class="ol-card"><h2 class="ol-h2">Jouw leerpad</h2><nav id="modules" aria-label="Modules"></nav><div id="progress"></div><details><summary>Je voortgang</summary><div id="goals"></div><p>Voortgang blijft op dit apparaat. Een ✓ betekent: zelfstandig een oefenvraag goed beantwoord.</p></details></aside>
   <section class="workspace" id="content" tabindex="-1"><h2 id="heading" class="ol-h2"></h2>
    <div class="ol-tabs" role="tablist" aria-label="Werkwijze" id="tabs"></div>
@@ -32,7 +34,7 @@
  </div>
  <footer class="ol-card"><div class="ol-row"><a href="../../scheikunde/scheidingslab.html">Verder in het Scheidingslab</a><a href="../../scheikunde/meetlab.html">Verder in het Meetlab</a><a href="../../scheikunde/massalab.html">Verder in het Massalab</a></div><p>Eigen uitleg, opgaven en modellen. Vereenvoudigde modellen helpen je begrijpen wat er gebeurt.</p></footer>
 </main>
-<script type="module" src="app.mjs"></script>
+<script src="start.js" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

@@ -28,3 +28,7 @@ for (const a of lijst) {
  if (a.categorie==='atoommodellen' && a.type==='vergelijking') assert.equal(resultaat,null);
 }
 console.log('Selectie, goedkeuringsgrens, correcties, URL-beveiliging en 2D-fallback: geslaagd.');
+
+// Een foutief verhoogde status mag de expliciete docentgrens niet omzeilen.
+const foutief = lijst.map(a => a.onderwerp === 'zuurstof' ? {...a, status:'goedgekeurd'} : a);
+assert.equal(selecteerAfbeelding(foutief,{onderwerp:'zuurstof',type:'rutherford-3d',fallback:false}),null);
