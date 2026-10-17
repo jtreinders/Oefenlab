@@ -1,4 +1,4 @@
-// three.js r160, MIT; zie ../../LICENSE. Alleen de lokale import is aangepast.
+// three.js r160, MIT; zie ../../LICENSE. De import is lokaal gemaakt; één commentaarregel heeft genormaliseerde inspringing.
 import {
 	Box2,
 	BufferGeometry,
@@ -2272,7 +2272,7 @@ class SVGLoader extends Loader {
 			let maxX = - BIGNUMBER;
 			let minX = BIGNUMBER;
 
-	      	//points.forEach(p => p.y *= -1);
+		//points.forEach(p => p.y *= -1);
 
 			for ( let i = 0; i < points.length; i ++ ) {
 

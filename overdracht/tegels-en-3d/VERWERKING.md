@@ -51,7 +51,7 @@ Waar een onderwerp zelf een vlak schema is (krachtvectoren, lichtpuzzels, eenhed
 - `site/gedeeld/ruimte-*.js` en `ruimte.css` zijn de canonieke bron van de nieuwe lokale viewer en modellen.
 - Druk, Hefbomen, Verkeerslab, de zes verwante labs en Schakelingenlab zijn vanuit de gewijzigde bronnen opnieuw gebouwd.
 - Massalab, Titreerlab, de krachtentekenapps, Reflections en Straling hebben canonieke HTML; de uitbreiding staat daarin als lokale moduleverwijzing en, waar nodig, een kleine uitleesfunctie.
-- `SVGLoader.js` is toegevoegd uit three.js r160: `https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/jsm/loaders/SVGLoader.js`. MIT-licentie staat in `site/gedeeld/three/LICENSE`. Alleen de import is lokaal gemaakt. OrbitControls gebruikt voortaan dezelfde relatieve lokale import, zodat ook apps zonder eigen importmap werken.
+- `SVGLoader.js` is toegevoegd uit three.js r160: `https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/jsm/loaders/SVGLoader.js`. MIT-licentie staat in `site/gedeeld/three/LICENSE`. De import is lokaal gemaakt en één commentaarregel heeft genormaliseerde inspringing. OrbitControls gebruikt voortaan dezelfde relatieve lokale import, zodat ook apps zonder eigen importmap werken.
 - Er zijn geen nieuwe externe bronnen, trackers, accounts of leerlinggegevens toegevoegd. De camera en 3D-keuze worden niet op een server opgeslagen.
 
 ## Controles
