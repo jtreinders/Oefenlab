@@ -1,9 +1,9 @@
 """Controleer alle uitlegvragen, herkansen en lokale voortgang in Chromium."""
-import argparse
+import argparse, shutil
 from playwright.sync_api import sync_playwright, expect
 p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:8765');args=p.parse_args()
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+ b=pw.chromium.launch(executable_path=shutil.which('chromium'))
  page=b.new_page(viewport={'width':390,'height':850});errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(args.url+'/natuurkunde/nask-startlab/')

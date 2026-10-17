@@ -143,3 +143,24 @@ Tests zijn uitgevoerd in headless Chromium 154 op Linux met software-WebGL (Swif
 Zie `bronnen/nask-startlab/BOUWEN.md`. Werk in de bronmap en bouw de sitekopie opnieuw. Voeg bij nieuwe leerdoelen de drie soorten dekking toe; laat de build niet slagen door de dekkingseisen te verlagen.
 
 Behoud de methode-onafhankelijke leerlingtaal, alle zestien doelen, volledige 2D-toegang, lokale dependencies, lichte vormgeving, vaste Oefenlab-tabnamen en feedback met symbolen. Faseveranderingen mogen nooit als nieuwe stoffen worden getoond. Pauzevlam mag nooit als verwarmingsvlam worden aangeleerd. Veilig ruiken vereist docenttoestemming en proeven wordt nooit als veilige handeling gesimuleerd. Hints mogen niet alsnog zelfstandig goed tellen. Geen nieuw hoofdvak NaSk en geen wijzigingen aan andere labs zonder opdracht.
+
+## Kwaliteitsronde 17 oktober 2026
+
+Alle zestien uitlegstappen hebben nu een eigen controlevraag met inhoudelijke
+feedback, herkansen en afzonderlijke lokale voortgang. Alleen een goed antwoord
+telt. Dit vervangt de 143 bestaande oefenvragen niet. Zie
+`nask-startlab-leerdoelenmatrix.md`; de volledige Nova MAX-bronnen ontbreken.
+De nieuwe browserproef `tests/uitlegcontroles.py` controleert alle zestien vragen,
+leeg/fout/goed, herladen, focus, mobiel en geblokkeerde opslag.
+
+Hoofdactiviteiten gebruiken de opt-in component `gedeeld/hoofdkeuze.js`:
+keuzekaarten tot zes opties, anders een opvallende native keuzelijst.
+Secundaire instellingen behouden hun bediening. De bestaande browserproeven
+kiezen nu de zichtbare kaarten, inclusief de afbeeldingskoppelingstest.
+
+Op uitdrukkelijk verzoek is `site/img/nask-startlab.jpg` vervangen door een
+AI-gegenereerde illustratie op basis van de bestaande apptegel: bekerglas,
+brander en maatcilinder. Formaat 480 × 240; geen externe runtimebron. Dit is
+oriëntatiebeeld voor de startpagina, geen nauwkeurige aflees- of
+veiligheidsinstructie. `tests/kaart.py` schrijft screenshotkandidaten voortaan
+naar work/ en overschrijft het gekozen beeld niet meer.
