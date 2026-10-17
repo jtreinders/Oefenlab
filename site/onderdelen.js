@@ -35,6 +35,7 @@ window.VAKKEN = [
     { id: "rekenen",        naam: "Rekenen",        icoon: "rekenmachine" }
   ]},
   { id: "natuurkunde", naam: "Natuurkunde", kleur: "#c2410c", onderwerpen: [
+    { id: "basis", naam: "NaSk basis", icoon: "kolf" },
     { id: "elektriciteit", naam: "Elektriciteit", icoon: "bliksem" },
     { id: "beweging",      naam: "Beweging",      icoon: "pijl" },
     { id: "krachten",      naam: "Krachten",      icoon: "pijl" },
@@ -133,6 +134,14 @@ window.ONDERDELEN = [
   },
 
   /* ================= Natuurkunde ================= */
+  {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "NaSk Startlab",
+    soort: "Leerpad",
+    tekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",
+    plaatje: "img/nask-startlab.jpg",
+    bestand: "natuurkunde/nask-startlab/index.html"
+  },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Schakelingenlab",

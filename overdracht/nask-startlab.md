@@ -1,0 +1,145 @@
+# Overdracht NaSk Startlab
+
+## Doel, doelgroep en versie
+
+Eerste complete versie, 17 oktober 2026. Zelfstandig leerpad voor vmbo-KGT leerjaar 1/2 over natuurkunde en scheikunde, onderzoeken, practicumveiligheid en meten. Alle teksten, voorbeelden, vragen, vectorbeelden en modellen zijn voor deze app geschreven. Er is geen boekhoofdstuk aangeleverd; de inhoud volgt de expliciete leerdoelen en randvoorwaarden uit de bouwopdracht. De leerlinginterface noemt geen methode, uitgever of hoofdstuk.
+
+De opdracht noemt 15 leerdoelen, maar specificeert **16 unieke ID's**: 3 + 4 + 4 + 5. Alle 16 zijn geïmplementeerd. Dit verschil mag niet worden opgelost door een doel weg te laten.
+
+Gebouwd vanaf de actuele `origin/main` op branch `feature/nask-startlab`. De tijdens onboarding bestaande checkout was ouder; die is niet als bouwbasis gebruikt.
+
+## Bestanden en architectuur
+
+- `bronnen/nask-startlab/src/index.html`: toegankelijke hoofdpagina met lokale stylesheets en importmap.
+- `src/css/app.css`: uitsluitend aanvullende appvormgeving; overschrijft de gedeelde ontwerpvariabelen niet.
+- `src/js/learning-goals.js`: centrale leerdoelen, uitlegstappen, modules en activiteitverwijzingen.
+- `src/js/data.js`: materialen, veranderingen, zintuigen, veiligheidsmiddelen, instrumenten en omrekenfactoren.
+- `src/js/questions.js`: 143 vraagvarianten, rondeverdeling en antwoordcontrole met decimale komma.
+- `src/js/core.js`: veilige lokale opslag, feedback, knoppen en pauzeerbare animatieklok.
+- `src/js/app.js`: navigatie en levensduur van de actieve werkvorm.
+- `src/js/oefenen.js`: oefenrondes, aanwijzen/koppelen/volgorde/getalinvoer, adaptieve hints en rapportage.
+- `src/js/uitleg.js`: korte uitlegstappen met bijpassende beelden en directe koppeling naar activiteiten.
+- `src/js/veranderlab.js`: classificeren, stof/materiaal en vijf veranderingen.
+- `src/js/onderzoekslab.js`: zintuigen, nooit proeven, veilig ruiken en twee complete virtuele onderzoeken.
+- `src/js/practicum.js`: twaalf materialen, toepassingen, brander en veiligheidsmodus.
+- `src/js/meten.js`: zes instrumenten, beweegbare liniaal, stopwatchbediening en omrekentrainer.
+- `src/js/view2d.js`: eigen SVG-vormen, schalen, stroompaden en modellen.
+- `src/js/view3d.js`: procedurele Three.js-modellen, camera en objectselectie. Alleen geladen na kiezen van 3D.
+- `src/js/stage.js`: gedeelde 2D/3D-omschakeling, bediening en automatische foutterugval.
+- `.github/workflows/nask-startlab.yml`: eigen CI-controle voor dekking, bron/site-overeenstemming en browsergedrag.
+- `build.py`, `tests/dekking.mjs`, `tests/browser.py`, `tests/kaart.py`, `BOUWEN.md`: bouw- en controlehulpmiddelen.
+- `site/natuurkunde/nask-startlab/`: gebouwde kopie van `src/`, zonder runtimebouwstap.
+- `site/img/nask-startlab.jpg`: eigen screenshot, 480 × 240.
+- `site/onderdelen.js`: alleen nieuw onderwerp `basis` / `NaSk basis` binnen Natuurkunde en één nieuwe kaart. Bestaande kaarten blijven intact.
+
+Geen framework, npm-runtimepakketten, serverkant, leerlingaccounts, cookies of externe verzoeken. `package.json` verklaart alleen het ES-moduleformaat voor de Node-tests en heeft geen dependencies.
+
+## Leerdoeldekking
+
+Elke uitlegstap, vraag en activiteit heeft een `goals`-verwijzing. De automatische test controleert de exacte lijst, geldige verwijzingen, uitleg, activiteit, minstens drie verschillende vraagvarianten, unieke vraag-ID's, getalcontrole en 500 rondeverdelingen. Uitlegstappen hebben ID `u-<leerdoel>`; vragen `<leerdoel>-<variant>`.
+
+| Doel | Inhoud / uitlegstap | Activiteit | Vraagvarianten |
+|---|---|---|---|
+| 1.1.1 | Levende en niet-levende natuur / u-1.1.1 | classificeren | 7 |
+| 1.1.2 | Stof en materiaal / u-1.1.2 | materialen | 6 |
+| 1.1.3 | Veranderen: dezelfde stof of andere stoffen? / u-1.1.3 | veranderlab | 5 |
+| 1.2.1 | Waarnemen met vijf zintuigen / u-1.2.1 | zintuigen | 5 |
+| 1.2.2 | Voorzichtig ruiken / u-1.2.2 | ruiken | 3 |
+| 1.2.3 | Nooit proeven / u-1.2.3 | proeven | 3 |
+| 1.2.4 | Van vraag naar conclusie / u-1.2.4 | onderzoek | 4 |
+| 1.3.1 | Practicummateriaal herkennen / u-1.3.1 | practicumbank | 12 |
+| 1.3.2 | Het juiste gereedschap kiezen / u-1.3.2 | toepassingen | 12 |
+| 1.3.3 | Veilig werken en hulp inschakelen / u-1.3.3 | veiligheid | 14 |
+| 1.3.4 | Hoe werkt een gasbrander? / u-1.3.4 | brander | 6 |
+| 1.4.1 | Een meetapparaat kiezen / u-1.4.1 | instrumenten | 6 |
+| 1.4.2 | Analoog en digitaal / u-1.4.2 | analoog | 4 |
+| 1.4.3 | Grootheid, meetwaarde en eenheid / u-1.4.3 | grootheden | 6 |
+| 1.4.4 | Meetinstrumenten aflezen / u-1.4.4 | aflezen | 20 |
+| 1.4.5 | Eenheden omrekenen / u-1.4.5 | omrekenen | 30 |
+
+## Bediening en didactiek
+
+**Oefenen · Vrij proberen · Uitleg**, in die volgorde. De eerste keer opent het lab bij Uitleg. Daarna onthoudt het de laatste werkvorm en module. Iedere module heeft een korte uitleg, eigen interactieve activiteiten en een ronde van zes vragen. Ieder doel van die module zit in de ronde. Geslaagd bij vijf zelfstandig goede antwoorden. Alles door elkaar heeft tien vragen met alle vier modules vertegenwoordigd; geslaagd bij acht zelfstandig goed. Eén gemengde ronde kan niet alle zestien doelen tegelijk bevatten; volgende rondes variëren.
+
+De vraagvolgorde en afleestaken wisselen. De bank bevat 143 varianten. Vraagtypen: meerkeuze/classificatie/scenario, aanwijzen tussen vier voorwerpen in 2D of 3D, koppelen, sleepvolgorde met toetsenbordknoppen en getalinvoer/aflezen. Bij aanwijzen zijn genummerde vormbeschrijvingen het toegankelijke alternatief voor klikken op een model.
+
+Een eerste poging begint zonder hint. Na één fout volgt inhoudelijke hulp; na een tweede fout concrete uitleg. De leerling geeft daarna zelf opnieuw het antwoord. Handmatig gevraagde hints, fouten en opnieuw proberen sluiten een zelfstandig punt uit. Een lege invoer kost geen punt. Afronding toont de score, zelfstandig behaalde doelen, aandachtspunten, een link naar bijpassende uitleg en de voortgang per module.
+
+Uitleg en veilig ruiken: Vorige, Volgende, klikbare stapnummers, Speel alles af en afspelen/pauze/opnieuw. Animaties starten uitsluitend op verzoek. Stilstaande stappen blijven beschikbaar, ook met `prefers-reduced-motion`. Bij de brander en stofveranderingen zijn begin- en eindbeeld apart te kiezen.
+
+De practicumbank toont maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, knijper, borstel, rek, statief, klem, voet en brander. Bij aanwijsvragen werkt selecteren via knoppen, SVG-beeldklikken en in 3D via raycasting. De toepassingsopdracht kiest een handeling; de leerling kiest materiaal. De veiligheidsmodus heeft acht beoordeelbare situaties en zes aanklikbare veiligheidsmiddelen.
+
+De brander vraagt een voorspelling voordat de schuifknoppen worden vrijgegeven. Gas en lucht veranderen direct het model, de grootte, de soort en de uitleg van de vlam. De geeloranje pauzevlam is niet bedoeld voor verwarmen; de stille blauwe vlam voor rustig verwarmen en de ruisende blauwe vlam voor sterk verwarmen. Gas dicht geeft geen vlam. Het model toont mengen in de schoorsteen, een gaskraan en luchtschijf, met zichtbare stroompaden en optionele transparantie. Geen echte aansteekinstructie en geen geluid.
+
+Onderzoeken: de lijnillusie vereist een vraag en voorspelling, geeft een verplaatsbare liniaal, meet twee gelijke lijnen van 8 cm en vraagt een conclusie. De temperatuurproef laat de invloed van gewenning zien met twee virtuele handen en één bad met dezelfde temperatuur. Beide zijn simulaties; geen thuisinstructie voor warmwaterproeven.
+
+De meettafel geeft nieuwe meetwaarden, afleesfeedback, grootheid en eenheid. De liniaal kan met slepen, een schuifknop of de uitlijnknop worden verplaatst. Analoge en digitale stopwatch gebruiken een pauzeerbare klok; dezelfde tijd kan tegelijk in cijfers en met wijzer worden getoond. De thermometer, weegschaal en maatcilinder geven nieuwe afleesopdrachten. De omrekentrainer behandelt beide richtingen van mm/cm, cm/m, m/km, g/kg en mL/L. Groepen, factoren en verschuiving van de komma maken duidelijk dat de hoeveelheid gelijk blijft.
+
+## 2D, 3D en prestaties
+
+Three.js r160 en OrbitControls komen uit de bestaande `site/gedeeld/three/` (MIT). Er zijn geen nieuwe gedeelde dependencies toegevoegd of bestaande gedeelde bestanden gewijzigd.
+
+2D is de standaard en bevat alle leerstof. 3D gebruikt hetzelfde toestandsobject: dezelfde stofverandering, hetzelfde materiaal, dezelfde vlaminstellingen en dezelfde meetwaarde. Water is in beide beelden een vereenvoudigd waterdeeltjesmodel; ijs, water en waterdamp blijven water. Waterdamp is zelf onzichtbaar, wat in de interface staat.
+
+Procedurele geometrie voor alle twaalf materialen, de maatcilinder, brander, waterfaseveranderingen, meerkeuzeobjecten en werkbank. Gewone afleesschalen en digitale displays blijven bewust in 2D. Transparant glas, contrasterende vloeistof en eenvoudige vormen. Geen gedownloade 3D-assets. Draaien en zoomen kan met de muis, knoppen en pijlen/+/-/Home op het beeld. De materiaalkeuze blijft via een lijst bereikbaar.
+
+Een WebGL- of importfout schakelt terug naar 2D met een begrijpelijke melding. Ook contextverlies wordt afgehandeld. De camera tekent alleen op verandering; er draait geen permanente 3D-renderlus. De gezamenlijke animatieklok is begrensd op ongeveer 20 beeldupdates per seconde, pauzeert bij een verborgen browsertab en wordt opgeruimd bij wisselen van module of werkvorm. Wisselen naar 2D verwijdert het WebGL-canvas en ruimt geometrie, materialen, textures, controls en resize-observer op. Pixelratio maximaal 1,5.
+
+### Overgenomen 3D-aanbevelingen uit de aanvullende opdracht
+
+De aanvullende tekst gaat over herstel van andere apps. Die herstelopdracht is niet uitgevoerd; alleen de ontwerpaanbevelingen zijn toegepast op Startlab. De bestaande Formulelab-viewer is als referentie bestudeerd voor ruimtelijke geometrie, rustige verlichting en camerabediening. Er is geen vlakke SVG-textuur als 3D-model gebruikt.
+
+| Onderdeel Startlab | Keuze | Didactische reden |
+|---|---|---|
+| Practicummateriaal en aanwijsvragen | 3D behouden en verbeterd | Vorm, opening, bolle bodem, steun en klem zijn vanuit meerdere richtingen herkenbaar. |
+| Gasbrander | 3D behouden en verbeterd | Mengen in de schoorsteen, gas- en luchttoevoer en een transparante doorsnede verduidelijken de werking. |
+| Water bevriezen, smelten en verdampen | 3D behouden | Een ruimtelijke rangschikking laat vaste, vloeibare en gasvormige toestanden van dezelfde waterdeeltjes zien. |
+| Hout verbranden en ijzer roesten | Alleen 2D | Een verkleurd blok in 3D voegt geen inzicht in het ontstaan van andere stoffen toe. |
+| Maatcilinder | 2D + 3D | Volume, gebogen vloeistofoppervlak en ooghoogte hebben ruimtelijke betekenis. De 2D-schaal blijft volledig beschikbaar. |
+| Liniaal, stopwatch, thermometer en digitale weegschaal | Alleen 2D | Een gedraaid display of schaal maakt aflezen lastiger en voegt geen leerinhoud toe. |
+| Classificeren, stof/materiaal, zintuigen, lijnillusie en temperatuurgevoel | Alleen 2D | De leerdoelen gaan over indeling, waarnemen, meten en redeneren; perspectief is hier overbodig. |
+
+Beide modi delen exact één `.scene`-kader met stabiele afmetingen; de schakelaar en animatiebediening staan bovenin dat kader. Instellingen en simulatiestand blijven behouden. Ruimtelijke scènes hebben een rustige ondergrond, dieptewerking en zachte schaduwen. De algemene meetinstrument-3D is verwijderd; de maatcilinder heeft een eigen gebogen meniscus. Geen wijzigingen aan Reflections, het bestaande Meetlab, Druk, Titreerlab, hun gedeelde code of andere kaarten.
+
+## Opslag en privacy
+
+Alleen niet-persoonlijke voortgang op dit apparaat, zonder verzending:
+
+- `nask-startlab-tab`: laatste hoofdtab.
+- `nask-startlab-module`: laatste module.
+- `nask-startlab-progress`: rondes, beste/laatste score, totaal en geslaagd per module.
+- `nask-startlab-goals`: aantallen pogingen en zelfstandig goede antwoorden per leerdoel, plus de laatste uitkomst.
+
+Iedere opslag- en leestoegang zit in `try/catch`. Geblokkeerde opslag blokkeert de app niet; na een ronde volgt een melding dat bewaren niet lukte. Geen namen of vrije leerlingteksten worden opgeslagen. Wissen van browsergegevens wist de voortgang. Voortgang wordt na afgeronde rondes bewaard; een onafgemaakte ronde start bij verlaten opnieuw.
+
+## Bronnen en rechten
+
+Teksten en opdrachten: eigen formuleringen op basis van de door JT gegeven leerdoelen. Alle SVG's en procedurele 3D-modellen: eigen werk voor deze app. De tegel komt rechtstreeks uit de app via `tests/kaart.py`. Geen afbeeldingen, boekteksten of opdrachten uit een lesmethode overgenomen. Geen externe 3D- of stockassets. Three.js: bestaande MIT-licentie in de gedeelde map. Atkinson Hyperlegible en Kalam: bestaande lokale lettertypen met SIL OFL. De veiligheidsicoontjes zijn eigen schematische onderwijsillustraties, geen vervanging voor echte gecertificeerde lokaalbebording.
+
+## Tests en beperkingen
+
+| Controle | Status | Resultaat |
+|---|---|---|
+| Leerdoeldekking en rondes | Geslaagd | Alle 16 doelen, 143 varianten; 500 rondeverdelingen; Nederlandse getalweergave behoudt kleine waarden zoals 0,0025. |
+| Bron/site-overeenstemming | Geslaagd | `build.py --check`: identieke bestanden en exacte bestandslijst. |
+| Algemene afsprakencontrole | Geslaagd | 70 HTML-bestanden; 32 onderdelen; geen fouten. |
+| Eigen browserregressies | Geslaagd | Alle uitlegstappen en activiteiten op 1280 × 900 en 390 × 800; alle beschikbare 2D/3D-schakelaars, stabiel gedeeld kader en camerabediening. |
+| Practicum, onderzoeken en meten | Geslaagd | Twaalf materiaalmodellen, twee volledige onderzoeken, ruikstappen, drie vlammen/gas dicht, acht veiligheidssituaties, zes veiligheidsmiddelen, zes instrumenten en tien omrekenrichtingen. |
+| Oefenen en hulp | Geslaagd | Volledige A/B/C/D/E-rondes (34 vragen), alle vijf technische vraagtypen, aanwijzen in SVG met 3D-alternatief, score en hints; extra ronde met hulp en complete ronde zonder opslag. |
+| Opslag en foutterugval | Geslaagd | Voortgang blijft na herladen; geblokkeerde localStorage en ontbrekend WebGL blijven bruikbaar. |
+| Animatie | Geslaagd | Start, pauze, herstart en opnieuw afspelen na herstart; omschakelen tijdens afspelen en vertraagde 3D-import zonder dubbel beeld. |
+| Netwerk en fouten | Geslaagd | Geen JavaScript-fouten, ontbrekende bestanden of externe verzoeken tijdens de appcontroles. |
+| Bestaande audit- en bedieningsregressies | Geslaagd | Ongewijzigde bestaande browser- en controleregeltests slagen. |
+| Hele site in browser | Geslaagd | 55 pagina’s op desktop- en telefoonbreedte; twee al bekende scrollwaarschuwingen in Schakelingenlab/practicum, geen fouten. |
+| GitHub Actions | Niet gecontroleerd | Workflow toegevoegd en YAML gecontroleerd; geen claim over een externe CI-run. |
+| Echte leerlingapparaten en schermlezer | Niet gecontroleerd | Geen fysieke apparaten, handmatige schermlezertest of klassikale evaluatie beschikbaar. |
+
+Schermafbeeldingen staan in `overdracht/nask-startlab-beelden/`. De sitekaart is rechtstreeks uit de eigen 3D-werkbank gemaakt. De website is niet gepubliceerd en de branch wordt niet automatisch gemerged.
+
+Tests zijn uitgevoerd in headless Chromium 154 op Linux met software-WebGL (SwiftShader), met Playwright 1.47.0 en Python 3.12. Dit is dezelfde Playwright-versie als CI, met een nieuwere aanwezige systeembrowser. Echte telefoons, Chromebooks, touchhardware, digiborden, schermlezers en lessen met leerlingen zijn niet getest. Toetsenbordbediening is wel programmatisch gecontroleerd. De modellen zijn onderwijsmodellen, geen nauwkeurige technische tekeningen. Er wordt geen echte veiligheidstraining of docentbegeleiding vervangen.
+
+## Bouwen en ontwerpkeuzes behouden
+
+Zie `bronnen/nask-startlab/BOUWEN.md`. Werk in de bronmap en bouw de sitekopie opnieuw. Voeg bij nieuwe leerdoelen de drie soorten dekking toe; laat de build niet slagen door de dekkingseisen te verlagen.
+
+Behoud de methode-onafhankelijke leerlingtaal, alle zestien doelen, volledige 2D-toegang, lokale dependencies, lichte vormgeving, vaste Oefenlab-tabnamen en feedback met symbolen. Faseveranderingen mogen nooit als nieuwe stoffen worden getoond. Pauzevlam mag nooit als verwarmingsvlam worden aangeleerd. Veilig ruiken vereist docenttoestemming en proeven wordt nooit als veilige handeling gesimuleerd. Hints mogen niet alsnog zelfstandig goed tellen. Geen nieuw hoofdvak NaSk en geen wijzigingen aan andere labs zonder opdracht.

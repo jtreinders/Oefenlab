@@ -1,0 +1,271 @@
+import { $, $$, btn, shuffle, feedback, load, save, esc } from "./core.js";
+import { makeRound, correct } from "./questions.js";
+import { LEARNING_GOALS, MODULES } from "./learning-goals.js";
+import { stage } from "./stage.js";
+import { MATERIALS } from "./data.js";
+export function exercise(host, module, onProgress) {
+  let questions = [],
+    index = 0,
+    results = [],
+    attempts = 0,
+    help = false,
+    done = false,
+    selected = null,
+    order = [],
+    visual = null;
+  function start() {
+    questions = makeRound(module);
+    index = 0;
+    results = [];
+    renderQuestion();
+  }
+  function label(q, opt) {
+    if (!q.labels) return opt;
+    if (Array.isArray(q.labels[0]))
+      return q.labels.find((x) => x[0] === opt)?.[1] || opt;
+    const k = q.options.indexOf(opt);
+    return q.labels[k] || opt;
+  }
+  function renderQuestion() {
+    visual?.destroy();
+    attempts = 0;
+    help = false;
+    done = false;
+    selected = null;
+    const q = questions[index];
+    host.dataset.question = q.id;
+    order = q.type === "order" ? shuffle(q.answer) : [];
+    if (
+      q.type === "order" &&
+      JSON.stringify(order) === JSON.stringify(q.answer)
+    )
+      order.reverse();
+    host.innerHTML = `<div class="workspace"><section class="ol-card"><div class="ol-row"><span class="badge">${MODULES[module]}</span><span>Vraag ${index + 1} van ${questions.length}</span></div><h2 id="question-title" tabindex="-1">${esc(q.prompt)}</h2><div id="answer" class="choices"></div><div class="ol-row">${btn("Controleer", 'id="check"', true)}${btn("Hint", 'id="hint"')}${btn("Opnieuw", 'id="retry"')}${btn("Volgende", 'id="next" disabled')}</div><div id="question-feedback" class="feedback" aria-live="polite"></div><p class="ol-muted" id="round-score">${results.filter((x) => x.independent).length} zelfstandig goed · ${index} afgerond</p></section><aside class="stack"><div class="stage" id="question-image"></div><p class="attention">Eerst zelf proberen. Na een fout krijg je een hint. Een antwoord na hulp telt mee als geoefend, maar niet als zelfstandig goed.</p></aside></div>`;
+    const answer = $("#answer", host),
+      fb = $("#question-feedback", host);
+    if (q.type === "number")
+      answer.innerHTML = `<label>Antwoord in ${esc(q.unit)}<input id="numeric" class="ol-input" type="text" inputmode="decimal" autocomplete="off"></label>`;
+    else if (q.type === "match")
+      answer.innerHTML = q.rows
+        .map(
+          (row, i) =>
+            `<label class="match-row">${esc(row)}<select data-match="${i}"><option value="">Kies…</option>${shuffle(
+              q.options,
+            )
+              .map((x) => `<option>${esc(x)}</option>`)
+              .join("")}</select></label>`,
+        )
+        .join("");
+    else if (q.type === "order") renderOrder();
+    else {
+      answer.innerHTML = q.options
+        .map(
+          (opt) =>
+            `<button type="button" class="choice" aria-pressed="false" data-answer="${esc(opt)}">${esc(label(q, opt))}</button>`,
+        )
+        .join("");
+      $$("[data-answer]", answer).forEach(
+        (b) =>
+          (b.onclick = () => {
+            if (done) return;
+            selected = b.dataset.answer;
+            $$("[data-answer]", answer).forEach((x) =>
+              x.setAttribute("aria-pressed", String(x === b)),
+            );
+          }),
+      );
+    }
+    if (q.visual) {
+      visual = stage($("#question-image", host), q.visual, {
+        title:
+          q.type === "identify" ? "Herken het materiaal" : "Kijk en lees af",
+        onPick: (id) => {
+          if (q.type === "identify" && !done) {
+            selected = id;
+            $$("[data-answer]", answer).forEach((b) =>
+              b.setAttribute("aria-pressed", String(b.dataset.answer === id)),
+            );
+            fb.textContent = "Voorwerp geselecteerd. Controleer nu je keuze.";
+          }
+        },
+      });
+    } else {
+      $("#question-image", host).innerHTML =
+        `<h3>Zelf onderzoeken</h3><p>Gebruik wat je hebt ontdekt in het lab. Denk aan het verschil tussen wat je ziet en wat je kunt meten.</p><p class="ol-muted">Je kunt na deze ronde gericht verder oefenen met de leerdoelen die nog lastig zijn.</p>`;
+    }
+    function renderOrder(focusIndex) {
+      answer.innerHTML =
+        "<p>Zet de eerste handeling bovenaan. Sleep de regels of gebruik de pijlen.</p>" +
+        order
+          .map(
+            (x, i) =>
+              `<div class="order-row" draggable="true" data-order="${i}"><span>${i + 1}. ${esc(x)}</span>${btn("↑", `data-up="${i}" aria-label="Stap ${i + 1} omhoog" ${i === 0 ? "disabled" : ""}`)}${btn("↓", `data-down="${i}" aria-label="Stap ${i + 1} omlaag" ${i === order.length - 1 ? "disabled" : ""}`)}</div>`,
+          )
+          .join("");
+      const move = (i, j) => {
+        if (done) return;
+        [order[i], order[j]] = [order[j], order[i]];
+        renderOrder(j);
+      };
+      $$("[data-up]", answer).forEach(
+        (b) => (b.onclick = () => move(+b.dataset.up, +b.dataset.up - 1)),
+      );
+      $$("[data-down]", answer).forEach(
+        (b) => (b.onclick = () => move(+b.dataset.down, +b.dataset.down + 1)),
+      );
+      let drag;
+      $$("[data-order]", answer).forEach((row) => {
+        row.ondragstart = () => (drag = +row.dataset.order);
+        row.ondragover = (e) => e.preventDefault();
+        row.ondrop = (e) => {
+          e.preventDefault();
+          if (Number.isInteger(drag)) move(drag, +row.dataset.order);
+        };
+      });
+      if (focusIndex !== undefined)
+        $(
+          `[data-order="${focusIndex}"] button:not(:disabled)`,
+          answer,
+        )?.focus();
+    }
+    const getValue = () =>
+      q.type === "number"
+        ? $("#numeric", host).value
+        : q.type === "order"
+          ? order
+          : q.type === "match"
+            ? $$("[data-match]", host).map((x) => x.value)
+            : selected;
+    function hint(stronger = false) {
+      help = true;
+      feedback(
+        fb,
+        "hint",
+        stronger ? `${q.why} Geef nu zelf het antwoord.` : q.hint,
+      );
+    }
+    $("#hint", host).onclick = () => hint(attempts >= 1);
+    $("#retry", host).onclick = () => {
+      if (done) return;
+      help = true;
+      if (q.type === "number") $("#numeric", host).value = "";
+      selected = null;
+      $$("[data-answer]", host).forEach((x) =>
+        x.setAttribute("aria-pressed", "false"),
+      );
+      feedback(
+        fb,
+        "hint",
+        "Probeer opnieuw. Je eerdere poging blijft meetellen; dit antwoord is nu met hulp.",
+      );
+    };
+    $("#check", host).onclick = () => {
+      if (done) return;
+      const value = getValue();
+      if (
+        value === null ||
+        value === "" ||
+        (Array.isArray(value) && value.some((x) => !x))
+      ) {
+        feedback(fb, "hint", "Vul eerst je antwoord in.");
+        return;
+      }
+      if (correct(q, value)) {
+        done = true;
+        const independent = attempts === 0 && !help;
+        results.push({ goals: q.goals, module: q.module, independent });
+        feedback(
+          fb,
+          "goed",
+          q.why +
+            (independent ? " Zelfstandig goed." : " Goed geoefend met hulp."),
+        );
+        $("#next", host).disabled = false;
+        $("#check", host).disabled = true;
+        $("#hint", host).disabled = true;
+        $("#retry", host).disabled = true;
+        $$("input,select,[data-answer],[data-up],[data-down]", answer).forEach(
+          (x) => (x.disabled = true),
+        );
+        $("#next", host).focus();
+      } else {
+        attempts++;
+        help = true;
+        feedback(
+          fb,
+          "fout",
+          attempts === 1
+            ? `Denk nog eens na. ${q.hint}`
+            : `${q.why} Gebruik dit en geef zelf opnieuw antwoord.`,
+        );
+      }
+    };
+    $("#next", host).onclick = () => {
+      index++;
+      if (index < questions.length) renderQuestion();
+      else finish();
+    };
+    $("#numeric", host)?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("#check", host).click();
+    });
+    $("#question-title", host).focus();
+  }
+  function finish() {
+    visual?.destroy();
+    const good = results.filter((x) => x.independent).length,
+      pass = good >= (module === "E" ? 8 : 5),
+      progress = load("progress", {});
+    const prior = progress[module] || {};
+    progress[module] = {
+      rounds: (prior.rounds || 0) + 1,
+      best: Math.max(prior.best || 0, good),
+      passed: !!prior.passed || pass,
+      last: good,
+      total: questions.length,
+    };
+    const goals = load("goals", {});
+    for (const result of results)
+      for (const g of result.goals) {
+        const p = goals[g] || { total: 0, independent: 0 };
+        goals[g] = {
+          total: p.total + 1,
+          independent: p.independent + (result.independent ? 1 : 0),
+          last: result.independent,
+        };
+      }
+    const persisted = save("progress", progress) && save("goals", goals);
+    const attention = [
+      ...new Set(results.filter((x) => !x.independent).flatMap((x) => x.goals)),
+    ];
+    host.innerHTML = `<section class="ol-card"><h2>Ronde afgerond</h2><p class="readout">${good} van ${questions.length} zelfstandig goed</p><p>${pass ? "✓ Geslaagd. Je kunt dit zelfstandig." : `Verder oefenen helpt. Voor deze ronde heb je ${module === "E" ? 8 : 5} zelfstandig goede antwoorden nodig.`}</p><h3>Dit beheers je in deze ronde</h3><ul>${[...new Set(results.filter((x) => x.independent).flatMap((x) => x.goals))].map((g) => `<li>${LEARNING_GOALS[g].title}</li>`).join("") || "<li>Nog geen doel zelfstandig behaald in deze ronde.</li>"}</ul><h3>Hier kun je verder mee oefenen</h3><ul>${attention.map((g) => `<li>${MODULES[LEARNING_GOALS[g].module]}: ${LEARNING_GOALS[g].title} ${btn("Bekijk uitleg", `data-explain="${g}"`)}</li>`).join("") || "<li>Alle vragen van deze ronde zelfstandig goed. Probeer een nieuwe ronde.</li>"}</ul><h3>Voortgang per module</h3><ul>${Object.entries(
+      MODULES,
+    )
+      .filter(([m]) => m !== "E")
+      .map(
+        ([m, title]) =>
+          `<li>${title}: ${progress[m]?.passed ? "geslaagd" : progress[m] ? `${progress[m].best}/6 als beste score` : "nog geen ronde afgerond"}</li>`,
+      )
+      .join(
+        "",
+      )}</ul>${persisted ? "" : '<p class="attention">Opslaan is niet beschikbaar. Je kunt blijven oefenen; deze voortgang verdwijnt na herladen.</p>'}<div>${btn("Nieuwe ronde", 'id="new-round"', true)}</div></section>`;
+    $("#new-round", host).onclick = start;
+    $$("[data-explain]", host).forEach(
+      (b) =>
+        (b.onclick = () =>
+          host.dispatchEvent(
+            new CustomEvent("explain-goal", {
+              bubbles: true,
+              detail: b.dataset.explain,
+            }),
+          )),
+    );
+    onProgress();
+  }
+  host.innerHTML = `<section class="ol-card"><h2>${MODULES[module]}</h2><p>${module === "E" ? "Tien vragen uit alle vier modules. Geslaagd bij acht zelfstandig goed." : "Zes vragen. Geslaagd bij vijf zelfstandig goed."} Je begint zonder hulp. Na een fout krijg je uitleg en probeer je het zelf opnieuw.</p><p>Bekijk eerst de uitleg of probeer het lab. Start daarna een ronde om te zien wat je al weet.</p><div>${btn("Start oefenronde", 'id="start-round"', true)}</div></section>`;
+  $("#start-round", host).onclick = start;
+  return {
+    destroy() {
+      visual?.destroy();
+    },
+  };
+}
