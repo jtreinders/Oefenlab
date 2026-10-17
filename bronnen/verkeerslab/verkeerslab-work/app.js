@@ -7,8 +7,8 @@ const physics={
  timeAt(v,a,r,x){const sr=v*r;if(x<=sr)return x/v;return r+(v-Math.sqrt(Math.max(0,v*v-2*a*(x-sr))))/a;}
 };
 const vehicles={
- car:{name:'Auto in de stad',short:'Auto',speed:36,decel:5,mass:1000,force:5000,distance:30,speedRange:[5,100],massRange:[500,3000],forceRange:[100,30000],decelRange:[.1,10],distanceRange:[5,1000],note:'Stadsrit. De massa is de totale massa van de auto met inzittenden.'},
- train:{name:'Trein op het spoor',short:'Trein',speed:90,decel:1,mass:100000,force:100000,distance:500,speedRange:[5,200],massRange:[10000,1000000],forceRange:[1000,2000000],decelRange:[.1,3],distanceRange:[10,5000],note:'Spoorrit. Een lage vertraging geeft een lange remweg. De schaal past zich aan de proef aan.'},
+ car:{name:'Auto',short:'Auto',speed:36,decel:5,mass:1000,force:5000,distance:30,speedRange:[5,300],massRange:[500,3000],forceRange:[100,30000],decelRange:[.1,10],distanceRange:[5,1000],note:'De massa is de totale massa van de auto met inzittenden.'},
+ train:{name:'Trein op het spoor',short:'Trein',speed:90,decel:1,mass:100000,force:100000,distance:500,speedRange:[5,300],massRange:[10000,1000000],forceRange:[1000,2000000],decelRange:[.1,3],distanceRange:[10,5000],note:'Spoorrit. Een lage vertraging geeft een lange remweg. De omgeving houdt bij elke snelheid dezelfde afstandsschaal.'},
  bike:{name:'Fietser op het fietspad',short:'Fietser',speed:18,decel:2.5,mass:85,force:212.5,distance:15,speedRange:[3,60],massRange:[30,250],forceRange:[1,3000],decelRange:[.1,10],distanceRange:[1,500],note:'De massa is van de fietser én de fiets samen.'},
  runner:{name:'Hardloper in het park',short:'Hardloper',speed:12,decel:2,mass:70,force:140,distance:10,speedRange:[1,40],massRange:[20,200],forceRange:[1,2000],decelRange:[.1,10],distanceRange:[1,200],note:'Afremmen betekent hier de loopsnelheid verminderen. De massa is die van de hardloper.'}
 };
@@ -36,8 +36,8 @@ function cancel(message){stopAnimation();run=null;replaying=false;replayPaused=f
 function setTab(name){if(name===tab)return;if(run||replaying)cancel('De rit is onderbroken door het wisselen van tabblad. Start opnieuw voor een geldige proef.');tab=name;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===name;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});['practice','free','help'].forEach(n=>$('panel-'+n).hidden=n!==name);$('lab').hidden=name==='help';}
 document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>setTab(b.dataset.tab);b.onkeydown=e=>{const buttons=[...document.querySelectorAll('[data-tab]')],i=buttons.indexOf(b);let n;if(e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowLeft')n=(i+2)%3;if(e.key==='Home')n=0;if(e.key==='End')n=2;if(n!==undefined){e.preventDefault();buttons[n].click();buttons[n].focus();}};});
 function draw(x,v,signalX=null,c=null){const id=c?.vehicle||$('vehicle').value,quiet=$('quiet').checked;
-const speed=c?.v||(Number($('speed').value)||vehicles[id].speed)/3.6,rawAcc=c?.a||($('model').value==='force'?Number($('force').value)/Number($('mass').value):Number($('decel').value)),acc=Number.isFinite(rawAcc)&&rawAcc>0?rawAcc:vehicles[id].decel;v=Number.isFinite(v)?v:0;
-const assumedR=c?(c.human?1:c.r):1,space=Math.max(20,speed*assumedR+speed*speed/(2*Math.max(.01,acc)),c?.obstacle?c.distance:0),px=Math.min(8,600/space),origin=quiet?0:x*px;
+// Vaste afstandsschaal: gelijke afgelegde meters geven dezelfde beeldverplaatsing.
+const px=6,origin=quiet?0:x*px;
 $('scene').classList.toggle('quiet',quiet);$('scene').setAttribute('aria-label',vehicles[id].name+'. '+(quiet?'Stil beeld. ':'')+'Snelheid '+fmt(v*3.6)+' kilometer per uur.');
 for(const key of Object.keys(vehicles))$(key).setAttribute('visibility',key===id?'visible':'hidden');
 $('buildings').setAttribute('patternTransform','translate('+(-origin*.45%380)+' 0)');$('landscape').setAttribute('patternTransform','translate('+(-origin*.45%380)+' 0)');for(const key of ['road','rail','pathway'])$(key).setAttribute('patternTransform','translate('+(-origin%120)+' 0)');
@@ -51,7 +51,7 @@ $('crossingPerson').setAttribute('visibility',id==='car'?'inherit':'hidden');$('
 if(c?.obstacle&&signalX!==null){const target=170+(signalX+c.distance-x)*px;$('crossing').setAttribute('transform','translate('+(quiet?710:target)+' 0)');}
 const scaleMeters=px>=6?10:px>=1.5?50:px>=.5?100:px>=.15?500:1000;const len=scaleMeters*px;
 $('scaleLine').setAttribute('d','M30 285H'+(30+len)+'m-'+len+'-5v10m'+len+'-10v10');$('scaleLabel').setAttribute('x',40+len);$('scaleLabel').textContent=fmt(scaleMeters,0)+' m';
-$('sceneNote').textContent=quiet?'Rustig beeld: de omgeving staat stil. Bekijk afstanden in het overzicht na de proef.':'Het figuur is vergroot. De driehoek onder het figuur markeert het vaste meetpunt; afstanden volgen het model. Schaal: '+fmt(scaleMeters,0)+' m per schaalbalk.';
+$('sceneNote').textContent=quiet?'Rustig beeld: de omgeving staat stil. Bekijk afstanden in het overzicht na de proef.':'De omgeving beweegt met 6 beeldpunten per afgelegde meter: sneller rijden geeft sneller beeld, remmen vertraagt het beeld. Het figuur is vergroot. Stopgrens en schaalbalk gebruiken dezelfde afstandsschaal: '+fmt(scaleMeters,0)+' m per schaalbalk.';
 }
 
 function reset(){cancel();lastResult=null;$('results').hidden=true;$('scrubbox').hidden=true;$('signal').className='signal';$('signal').textContent='Wacht op het STOP-signaal';$('phase').textContent='Klaar voor vertrek';draw(0,(Number($('speed').value)||36)/3.6);feedback('Klik op Start rit. Wacht daarna op STOP.');}

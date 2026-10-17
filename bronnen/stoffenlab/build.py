@@ -30,12 +30,15 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   solo=h.replace('/*CSS*/',css).replace('@@THREE@@','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
   (out/'los').mkdir(parents=True,exist_ok=True); (out/'los'/f'{aid}.html').write_text(solo)
   # siteversie
-  site=h.replace('/*CSS*/',css).replace('@@THREE@@','../gedeeld/three/three.module.min.js')
+  site_css=base+'\n'+(d/'extra.css').read_text()+'\n'+(d/'audit.css').read_text()+'\n'+(d/'theme.css').read_text()
+  # Alleen de oude algemene bodymaat vervalt; illustraties behouden hun eigen maten.
+  site_css=re.sub(r'(body\{[^}]*?)font-size:16px;', r'\1', site_css, count=1)
+  site=h.replace('/*CSS*/',site_css).replace('@@THREE@@','../gedeeld/three/three.module.min.js')
   site=re.sub(r'<link rel="preconnect"[^>]*>\n','',site)
   site=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="../gedeeld/oefenlab.css">',site)
   nav={'prev':{'href':f'../index.html#{vak}','t':'Alle onderdelen'}}
   if nxt: nav['next']={'href':f'{nxt[0]}.html','t':nxt[1]}
   site=site.replace('<script>\n','<script>\nwindow.SITE_NAV='+json.dumps(nav,ensure_ascii=False)+';\n',1)
-  site=site.replace('</body>','<script src="../terug.js" defer></script>\n</body>')
+  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n<script src="../terug.js" defer></script>\n</body>')
   (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(site)
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))

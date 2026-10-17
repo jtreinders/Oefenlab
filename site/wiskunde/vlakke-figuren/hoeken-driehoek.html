@@ -373,6 +373,7 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
   </section>
   <nav class="bottom" id="nav" aria-label="Vorige en volgende onderdeel"></nav>
 </main>
+<script src="../koershoekmeter-instrument.js"></script>
 <script>
 var SITE=[{"id": "p1", "f": "namen.html", "t": "Namen van vlakke figuren", "lv": "kt"}, {"id": "p2", "f": "hoeken-driehoek.html", "t": "Hoeken in een driehoek", "lv": "kt"}, {"id": "p3", "f": "driehoeken-tekenen.html", "t": "Driehoeken tekenen", "lv": "kt"}, {"id": "p4", "f": "parallellogram-ruit.html", "t": "Parallellogram en ruit", "lv": "kt"}, {"id": "p5", "f": "vlieger-trapezium.html", "t": "Vlieger en trapezium", "lv": "kt"}, {"id": "p6", "f": "hoeken-vierhoek.html", "t": "Hoeken in vierhoeken", "lv": "kt"}, {"id": "p7", "f": "door-elkaar.html", "t": "Alles door elkaar", "lv": "kt"}], THIS='p2';
 'use strict';
@@ -487,7 +488,7 @@ function it(v){return '<i>'+v+'</i>'}
 function N(n){return fmt(Q(n))}
 
 /* ---------- niveau ---------- */
-var LKEY='vlakke-figuren-niveau', LNAME={k:'KGT',t:'vmbo-T'};
+var LKEY='vlakke-figuren-niveau', LNAME={k:'vmbo kader/TL',t:'TL'};
 function LV(){try{var v=localStorage.getItem(LKEY)||localStorage.getItem('vergelijkingen-niveau');return v==='k'?'k':'t'}catch(e){return 't'}}
 function LVset(){try{return !!localStorage.getItem(LKEY)}catch(e){return false}}
 function onLv(lv){return !lv||lv.indexOf(LV())>=0}
@@ -522,7 +523,7 @@ var ARROW='<svg viewBox="0 0 20 40" aria-hidden="true"><path class="ar" d="M17 3
 /* ---------- stap voor stap, geanimeerd ---------- */
 function Player(box,ex){
   var i=0, play=false, t=0, n=ex.lines.length;
-  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div></div><p class="pl-note" aria-live="polite"></p>'+
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="pl-scroll"><div class="pl"></div></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div>'+
     '<div class="bar"><button type="button" class="btn primary pl-play">Afspelen</button><button type="button" class="btn pl-prev">Vorige</button>'+
     '<button type="button" class="btn pl-next">Volgende stap</button><button type="button" class="btn pl-again">Opnieuw</button><span class="muted pl-count"></span></div>';
   var g=$('.pl',box), note=$('.pl-note',box);
@@ -534,7 +535,7 @@ function Player(box,ex){
                     :'<span class="gap"></span><span></span><span></span><span></span><span></span>';
       h+='<span></span><span class="l'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.l||L.l)+'</span><span class="e'+cls+(L.fin?' fin':'')+'">=</span><span class="r'+cls+(L.fin?' fin':'')+'">'+(mk&&mk.r||L.r)+'</span><span></span>';
     }
-    g.innerHTML=h; note.innerHTML=ex.lines[i].note||'';
+    if(window.OefenlabUitleg)OefenlabUitleg.wissel(g,function(){g.innerHTML=h},String(i));else g.innerHTML=h; note.innerHTML=ex.lines[i].note||'';
     $('.pl-count',box).textContent='Stap '+(i+1)+' van '+n;
     $('.pl-prev',box).disabled=i===0; $('.pl-next',box).disabled=i>=n-1;
     $('.pl-play',box).textContent=play?'Pauzeer':(i>=n-1?'Opnieuw afspelen':'Afspelen');
@@ -557,7 +558,7 @@ function Player(box,ex){
 function Script(box,opt){
   /* opt.setup(stage), opt.steps=[{t:'tekst', run:function(stage){}}] */
   var i=0, play=false, t=0, n=opt.steps.length;
-  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div></div><p class="pl-note" aria-live="polite"></p><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
+  box.innerHTML='<div class="abox"><button type="button" class="ovl"></button><div class="sc-stage"></div><p class="pl-note ol-uitleg-notitie" aria-live="polite"></p></div><div class="bar"><button type="button" class="btn primary sc-play">Afspelen</button>'+
     '<button type="button" class="btn sc-next">Volgende stap</button><button type="button" class="btn sc-again">Opnieuw</button><span class="muted sc-count"></span></div>';
   var stage=$('.sc-stage',box);
   function show(){
@@ -1021,25 +1022,12 @@ function drawRuler(b,R){
 }
 /* koershoekmeter, zoals in de app Koershoekmeter: schaal met de klok mee, noordpijl op 0, rode lijn met knop, zwarte draaiknop */
 function drawKoers(b,K){
-  var f=b.f, C=f.S(K.c), R=K.R, k=R/170, g=svgEl('g',{'class':'koers'},f.T);
-  function at(w,r){var a=-w*Math.PI/180;return P(C.x+Math.cos(a)*r,C.y+Math.sin(a)*r)}
-  function sdeg(w){return -w+90}
-  svgEl('circle',{cx:C.x,cy:C.y,r:R,'class':'k-body'},g);
-  var d='';for(var i=0;i<360;i++){var w=K.rho+K.dir*i,l=(i%10===0?16:i%5===0?11:7)*k,p1=at(w,R),p2=at(w,R-l);d+='M'+p1.x.toFixed(1)+' '+p1.y.toFixed(1)+'L'+p2.x.toFixed(1)+' '+p2.y.toFixed(1)}
-  svgEl('path',{d:d,'class':'k-t'},g);
-  var stepL=R<80?30:10;for(i=0;i<360;i+=stepL){var q=at(K.rho+K.dir*i,R-27*k),t=svgEl('text',{x:q.x.toFixed(1),y:q.y.toFixed(1),'class':'k-n','dominant-baseline':'middle',transform:'rotate('+sdeg(K.rho+K.dir*i).toFixed(1)+' '+q.x.toFixed(1)+' '+q.y.toFixed(1)+')'},g);t.textContent=i}
-  var n1=at(K.rho,8*k),n2=at(K.rho,98*k),n3=at(K.rho,120*k),n4=at(K.rho,138*k),tip=at(K.rho,134*k),bl=at(K.rho-3,122*k),br=at(K.rho+3,122*k);
-  svgEl('path',{d:'M'+n1.x+' '+n1.y+'L'+n2.x+' '+n2.y+'M'+n3.x+' '+n3.y+'L'+n4.x+' '+n4.y,'class':'k-north'},g);
-  svgEl('path',{d:'M'+tip.x+' '+tip.y+'L'+bl.x+' '+bl.y+'L'+br.x+' '+br.y+'Z','class':'k-northh'},g);
-  var nl=at(K.rho,110*k),tn=svgEl('text',{x:nl.x.toFixed(1),y:nl.y.toFixed(1),'class':'k-N','dominant-baseline':'middle',transform:'rotate('+sdeg(K.rho).toFixed(1)+' '+nl.x.toFixed(1)+' '+nl.y.toFixed(1)+')'},g);tn.textContent='N';
-  var gp=at(K.rho+180,R+14);svgEl('circle',{cx:gp.x,cy:gp.y,r:12,'class':'k-grip'},g);var gt=svgEl('text',{x:gp.x,y:gp.y+5,'class':'k-gript'},g);gt.textContent='↻';
-  var rl=at(K.rho+K.dir*K.line,R+14);
-  svgEl('line',{x1:C.x,y1:C.y,x2:rl.x,y2:rl.y,'class':'k-red'},g);
-  svgEl('circle',{cx:rl.x,cy:rl.y,r:10,'class':'k-knob'},g);
-  svgEl('circle',{cx:C.x,cy:C.y,r:6,'class':'k-hub'},g);svgEl('circle',{cx:C.x,cy:C.y,r:1.4,'class':'k-dot'},g);
-  if(K.read||R<100){var tp=at(K.rho+K.dir*K.line,R+36);var t2=svgEl('text',{x:tp.x,y:tp.y+6,'class':'readout red'},g);t2.textContent=Math.round(K.line)+'°'}
+  var C=b.f.S(K.c), meter=OefenlabKoershoekmeter.maak(b.f.T);
+  meter.g.setAttribute('transform','translate('+C.x+' '+C.y+') scale('+(K.R/170)+') rotate('+(90-K.rho)+')');
+  meter.arm.setAttribute('transform','rotate('+(-K.dir*K.line)+')');
+  if(K.read){var t=svgEl('text',{x:C.x,y:C.y+K.R+38,'class':'readout red','text-anchor':'middle'},b.f.T);t.textContent=Math.round(K.line)+'°'}
 }
-function gripPos(b,K){var r=-(K.rho+180)*Math.PI/180,C=b.f.S(K.c);return P(C.x+Math.cos(r)*(K.R+14),C.y+Math.sin(r)*(K.R+14))}
+function gripPos(b,K){var r=-(K.rho+180)*Math.PI/180,C=b.f.S(K.c);return P(C.x+Math.cos(r)*(K.R*184/170),C.y+Math.sin(r)*(K.R*184/170))}
 /* passer: punt op c, potlood op afstand r in richting phi. Zonder c staat hij op de liniaal onderaan. */
 function drawPasser(b,Pa){
   var f=b.f, g=svgEl('g',{'class':'passer'},f.T), fr=f.o;
@@ -1116,17 +1104,21 @@ function makeLens(b){
 /* stap: hoek tekenen met de koershoekmeter, net als op papier:
    meter neerleggen en draaien, rode lijn draaien, roze punt op de rode lijn zetten */
 function stepHoek(task,o){
-  /* o: {at:'A', ref:'B', a:40, name:'∠A'} */
+  /* o: {at:'A', ref:'B', a:40, name:'∠A', turn:+1|-1 (optioneel)} */
   var V0=task.B.pts[o.at],R0=task.B.pts[o.ref],cwDown=V0&&R0?dv(dirOf(V0,R0)-o.a).y<0:false;
   var tip=cwDown?' Met de klok mee kom je onder '+o.at+o.ref+' uit. Zet de rode lijn daarom op 360 − '+o.a+' = '+(360-o.a)+'°.':'';
-  return {kind:'custom', q:o.q||('Teken bij '+o.at+' een hoek van '+o.a+'°, boven '+o.at+o.ref+'. Leg de koershoekmeter neer, draai de rode lijn en sleep het roze punt op de rode lijn.'+(LVL==='k'?tip:'')),
+  return {kind:'custom', q:o.q||('Teken bij '+o.at+' een hoek van '+o.a+'°, '+(o.turn===1?'linksom vanaf ':o.turn===-1?'rechtsom vanaf ':'boven ')+o.at+o.ref+'. Leg de koershoekmeter neer, draai de rode lijn en sleep het roze punt op de rode lijn.'+(LVL==='k'?tip:'')),
     hint:'Leg het midden op '+o.at+'. Draai de koershoekmeter tot de noordpijl over '+o.at+o.ref+' ligt. Draai de rode lijn met de klok mee.'+tip,
     mount:function(box,done,fail){
       var b=tbMount(box,task), st=b.st, f=b.f, V=st.pts[o.at], Rp=st.pts[o.ref], base=dirOf(V,Rp);
-      var Rpx=Math.max(85,Math.min(130,2.3*f.sx)),Rcm=Rpx/f.sx,fr=task.fr;
+      /* Bestaande opgaven vragen boven de zijde; andere constructies kunnen
+         expliciet een getekende draairichting meegeven: turn = +1 of -1. */
+      var target=base+(o.turn===1||o.turn===-1?o.turn*o.a:(dv(base+o.a).y>0?o.a:-o.a));
+      var want=((base-target)%360+360)%360;
+      var Rpx=Math.max(90,Math.min(130,2.3*f.sx)),Rcm=Rpx/f.sx,fr=task.fr;
       var pl=Object.keys(st.pts).map(function(n){return st.pts[n]}),m=Rcm+0.35,start=null,bd=-1;
       [P(fr.x1-m,fr.y0+m),P(fr.x0+m,fr.y0+m),P(fr.x1-m,fr.y1-m),P(fr.x0+m,fr.y1-m),P((fr.x0+fr.x1)/2,fr.y1-m)].forEach(function(c){var d=Math.min.apply(null,pl.map(function(p){return dist(p,c)}));if(d>bd){bd=d;start=c}});
-      var K={c:start,rho:90+ri(-20,20),dir:-1,line:ri(40,300),R:Rpx}; st.koers=K;
+      var K={c:start,rho:90+ri(-20,20),dir:-1,line:ri(40,300),R:Rpx,snap:true}; st.koers=K;
       /* roze punt: boven de lijn, op een andere plek dan het antwoord */
       var pd=base+(dv(base+90).y>0?90:-90)+pick([-1,1])*ri(25,45);if(dv(pd).y<0.2)pd=base+(dv(base+90).y>0?90:-90);
       var pink=vadd(V,vmul(dv(pd),2.6)); pink=P(Math.max(fr.x0+0.3,Math.min(fr.x1-0.3,pink.x)),Math.max(fr.y0+0.3,Math.min(fr.y1-0.3,pink.y)));
@@ -1134,8 +1126,8 @@ function stepHoek(task,o){
       var lens=makeLens(b); b.draw();
       f.svg.setAttribute('tabindex','0');f.svg.setAttribute('role','application');
       f.svg.setAttribute('aria-label','Tekenblad met koershoekmeter. Sleep het midden om te verplaatsen, de rand of de zwarte knop om te draaien en de rode knop om de rode lijn te draaien. Pijltjestoetsen verplaatsen de koershoekmeter.');
-      function snap(){var best=null,bd=16;Object.keys(st.pts).forEach(function(n){var d=dist(f.S(st.pts[n]),f.S(K.c));if(d<bd){bd=d;best=n}});if(best)K.c=st.pts[best]}
-      function knob(){var C=f.S(K.c),r=-(K.rho+K.dir*K.line)*Math.PI/180;return P(C.x+Math.cos(r)*(K.R+14),C.y+Math.sin(r)*(K.R+14))}
+      function snap(){if(!K.snap)return;var best=null,bd=16;Object.keys(st.pts).forEach(function(n){var d=dist(f.S(st.pts[n]),f.S(K.c));if(d<bd){bd=d;best=n}});if(best)K.c=st.pts[best]}
+      function knob(){var C=f.S(K.c),r=-(K.rho+K.dir*K.line)*Math.PI/180;return P(C.x+Math.cos(r)*(K.R*184/170),C.y+Math.sin(r)*(K.R*184/170))}
       var last=0, lo=null;
       bindDrag(b,[
         {test:function(s){return lens.on&&dist(s,P(lens.p.x,lens.p.y))<lens.R}, start:function(s){lo=P(lens.p.x-s.x,lens.p.y-s.y)},
@@ -1146,29 +1138,41 @@ function stepHoek(task,o){
         {test:function(s){var d=dist(s,f.S(K.c));return d<K.R+8||dist(s,gripPos(b,K))<22}, start:function(s,w){last=dirDeg(vsub(w,K.c))},
          move:function(s,w){var a=dirDeg(vsub(w,K.c));K.rho+=adiff(a,last);last=a}}
       ]);
-      f.svg.addEventListener('keydown',function(e){var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!k||e.target!==f.svg)return;e.preventDefault();
+      f.svg.addEventListener('keydown',function(e){var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(e.target!==f.svg)return;var turn={a:.5,d:-.5,q:-.5,e:.5}[e.key.toLowerCase()];if(turn){e.preventDefault();if(e.key.toLowerCase()==='a'||e.key.toLowerCase()==='d')K.rho+=turn;else K.line=(K.line+turn+360)%360;b.draw();return}if(!k)return;e.preventDefault();
         var mm=(e.shiftKey?10:1)/f.sx;K.c=P(K.c.x+k[0]*mm,K.c.y+k[1]*mm);snap();b.draw()});
       var br=bar(box,'<button type="button" class="btn primary" data-a="ok">Controleer</button>'+
         '<span class="grp">Koershoekmeter <button type="button" class="btn" data-r="0.5" aria-label="Koershoekmeter een halve graad linksom">↺</button><button type="button" class="btn" data-r="-0.5" aria-label="Koershoekmeter een halve graad rechtsom">↻</button></span>'+
         '<span class="grp">Rode lijn <button type="button" class="btn" data-l="-0.5" aria-label="Rode lijn een halve graad linksom">↺</button><button type="button" class="btn" data-l="0.5" aria-label="Rode lijn een halve graad rechtsom">↻</button></span>'+
-        '<button type="button" class="btn" data-a="lens" aria-pressed="false">Vergrootglas</button>');
+        '<button type="button" class="btn" data-a="zero">Beginstand rode lijn</button>'+
+        '<button type="button" class="btn" data-a="point">Zet tekenpunt op rode lijn</button>'+
+        '<button type="button" class="btn" data-a="lens" aria-pressed="false">Vergrootglas</button>'+
+        '<label>Grootte koershoekmeter <input type="range" data-meter-size min="90" max="170" value="'+K.R+'" aria-label="Grootte koershoekmeter"></label>'+
+        '<label><input type="checkbox" data-meter-snap checked> Midden vastklikken</label>');
+      br.querySelector('[data-meter-size]').oninput=function(e){K.R=+e.target.value;b.draw()};
+      br.querySelector('[data-meter-snap]').onchange=function(e){K.snap=e.target.checked};
+      var help=document.createElement('p');help.className='small';help.textContent='Dezelfde koershoekmeter als in de losse app. Sleep het midden, de rand of de zwarte draaiknop. Sleep de rode knop om af te lezen. Pijltjestoetsen verplaatsen; A/D draaien de meter; Q/E draaien de rode lijn. Met de knop zet je het tekenpunt op jouw gekozen rode lijn.';box.appendChild(help);
       br.onclick=function(e){var t=e.target.closest('button');if(!t)return;
+        if(t.dataset.a==='zero'){K.line=0;b.draw();return}
+        if(t.dataset.a==='point'){var th=K.rho+K.dir*K.line,u=dv(th),len=2.6;
+          if(u.x>0)len=Math.min(len,(fr.x1-K.c.x)/u.x);else if(u.x<0)len=Math.min(len,(fr.x0-K.c.x)/u.x);
+          if(u.y>0)len=Math.min(len,(fr.y1-K.c.y)/u.y);else if(u.y<0)len=Math.min(len,(fr.y0-K.c.y)/u.y);
+          if(len<0.8)return fail('Verplaats het midden van de koershoekmeter verder van de rand.');
+          st.pink=vadd(K.c,vmul(u,len));b.draw();return}
         if(t.dataset.r){K.rho+= +t.dataset.r;b.draw();return}
         if(t.dataset.l){K.line=((K.line+ +t.dataset.l)%360+360)%360;b.draw();return}
         if(t.dataset.a==='lens'){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);if(on){var kp=knob(),C=f.S(K.c),q=vadd(C,vmul(unit(vsub(kp,C)),K.R-10));lens.p.x=Math.max(lens.R,Math.min(f.W-lens.R,q.x));lens.p.y=Math.max(lens.R,Math.min(f.H-lens.R,q.y));lens.put()}lens.set(on);return}
         var th=dirOf(V,st.pink), g=Math.abs(adiff(th,base));
         if(dist(V,st.pink)<0.8) return fail('Het roze punt ligt te dicht bij '+o.at+'. Sleep het verder weg, op de rode lijn.');
-        if(Math.abs(g-o.a)<=1.5&&dv(th).y>0) return fin();
+        if(dist(f.S(K.c),f.S(V))>2)return fail('Leg eerst het midden van de koershoekmeter op punt '+o.at+'.');
+        if(Math.abs(adiff(K.rho,base))>1.5)return fail('Draai de koershoekmeter tot de noordpijl precies over zijde '+o.at+o.ref+' ligt.');
+        if(Math.abs(adiff(K.line,want))>1.5)return fail('Draai de rode lijn met de klok mee tot '+fmtc(want)+'°. Gebruik het vergrootglas om precies af te lezen.');
+        if(Math.abs(adiff(th,target))<=1.5)return fin();
         var msg='Je hoek is nu '+Math.round(g)+'°. ';
-        if(Math.abs(g-o.a)<=1.5) msg+='De grootte klopt, maar je been ligt onder '+o.at+o.ref+'. Teken de hoek erboven: zet de rode lijn op 360 − '+o.a+' = '+(360-o.a)+'°.';
-        else if(dist(f.S(K.c),f.S(V))>2) msg+='Leg eerst het midden van de koershoekmeter op punt '+o.at+'.';
-        else if(Math.abs(adiff(K.rho,base))>1.5) msg+='Draai de koershoekmeter tot de noordpijl precies over zijde '+o.at+o.ref+' ligt.';
-        else { var want=cwDown?360-o.a:o.a;
-          if(Math.abs(adiff(K.line,want))>1) msg+='Draai de rode lijn met de klok mee tot '+want+'°. Gebruik het vergrootglas om precies af te lezen.';
-          else msg+='De koershoekmeter ligt goed. Sleep het roze punt precies op de rode lijn.'; }
+        if(Math.abs(g-o.a)<=1.5)msg+='De grootte klopt, maar je been ligt aan de andere kant. Volg de rode lijn op '+fmtc(want)+'°.';
+        else msg+='De koershoekmeter ligt goed. Sleep het roze punt precies op de rode lijn.';
         fail(msg);
       };
-      function fin(){var th=dv(base+o.a).y>0?base+o.a:base-o.a;delete st.koers;delete st.pink;st.rays.push({p:V,d:th,at:o.at});if(o.after)o.after(st);done(o.name||('∠'+o.at)+' = '+o.a+'° getekend')}
+      function fin(){var th=target;delete st.koers;delete st.pink;st.rays.push({p:V,d:th,at:o.at});if(o.after)o.after(st);done(o.name||('∠'+o.at)+' = '+o.a+'° getekend')}
       task._auto=fin;
     }, auto:function(){task._auto()}};
 }
@@ -1976,6 +1980,7 @@ var PDEF={
 initPage(PDEF[THIS]);
 
 </script>
+<script src="../../gedeeld/uitleg-animatie.js"></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

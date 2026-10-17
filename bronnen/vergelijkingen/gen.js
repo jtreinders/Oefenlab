@@ -49,7 +49,7 @@ G.l3=function(){
   return tryGen(function(){var f=pick([[1,2],[1,5],[1,4],[1,10],[3,2],[5,2],[1,20],[2,5]]),x=f[1]*ri(1,6),aq=Q(f[0],f[1]),bq=Q(ri(1,12)*pick([1,-1]),2),cq=add(mul(aq,Q(x)),bq);
     if(isZ(cq))return null;return twoStep(aq,bq,cq)});
 };
-/* x aan beide kanten, drie stappen; vanaf vmbo-T soms een kommagetal als antwoord */
+/* x aan beide kanten, drie stappen; vanaf TL soms een kommagetal als antwoord */
 G.l4=function(){
   var v=letter(), half=Math.random()<.3;
   var e=tryGen(function(){var a=ri(-4,9),c=nz(-6,8),x,b=nz(-12,15),d,dd=a-c;if(!a||Math.abs(dd)<2)return null;
@@ -206,7 +206,7 @@ function verhaal(opt){ /* opt: dal (dalend toegestaan), solve: 'balans'|'klem'|'
 }
 G.verhaal2=function(){return verhaal({})};
 G.verhaal3=function(){return K()?verhaal({only:['zegel','pup','haar','werk']}):(Math.random()<.5?raadsel(false):verhaal({only:['zegel','pup','haar','werk']}))};
-/* getallenraadsels (vmbo-T en havo) */
+/* getallenraadsels (TL en havo) */
 function raadsel(both){
   var v='x', a=ri(2,9), b=nz(-30,40), x=K()?ri(1,12):nz(-8,15), c, said, side, R;
   if(!both){
@@ -224,7 +224,7 @@ function raadsel(both){
     {kind:'num',q:'Los de vergelijking op met de balansmethode. Welk getal had '+n+' in gedachten?',pre:it(v)+' = ',ans:Q(x),hint:both?'Zorg eerst dat de '+v+' uit het rechterlid verdwijnt.':'Werk eerst het losse getal weg en deel dan door '+a+'.'}];
   return {v:v,label:'Raadsel',head:'<span class="ctx">'+n+' heeft een raadsel: ‘'+said+'’</span>',steps:steps,done:n+' had '+N(x)+' in gedachten.'};
 }
-/* twee abonnementen of tarieven: wanneer even duur? (vmbo-T en havo) */
+/* twee abonnementen of tarieven: wanneer even duur? (TL en havo) */
 G.evenduur=function(){
   return tryGen(function(){
     var x=ri(2,20)*pick([1,5,10]), a1=dec(ri(2,9)*5,100), a2=add(a1,dec(ri(1,6)*5,100)), b2=dec(ri(1,12)*25,100), b1=add(b2,mul(sub(a2,a1),Q(x)));

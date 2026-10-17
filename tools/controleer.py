@@ -12,8 +12,26 @@ ROOT = os.path.normpath(ROOT)
 
 # Bestanden die bewust afwijken (zie AGENTS.md, "Bekende uitzonderingen").
 GEEN_TERUG = re.compile(r'^(wiskunde/vergelijkingen/\d-|natuurkunde/straling/index\.html$)')  # lessen in het leerpad; vraagpagina heeft eigen link
-EIGEN_OPMAAK = {                                                # nog niet op oefenlab.css
-    'index.html', 'natuurkunde/straling/index.html', 'natuurkunde/straling/animatie.html',
+# Vastgelegde bestaande afwijkingen; nieuwe pagina’s erven geen mapuitzondering.
+EIGEN_OPMAAK = {
+    'aardrijkskunde/boerenlab-groningen.html',
+    'aardrijkskunde/boerenlab-sahel.html',
+    'biologie/spijsvertering/spijsverteringslab.html',
+    'engels/engelse-literatuur.html',
+    'index.html',
+    'natuurkunde/krachten/index.html',
+    'natuurkunde/reflections-en.html',
+    'natuurkunde/reflections-kleur-en.html',
+    'natuurkunde/reflections-kleur.html',
+    'natuurkunde/reflections.html',
+    'natuurkunde/schakelingenlab/practicum.html',
+    'natuurkunde/schakelingenlab/schakelingenlab.html',
+    'natuurkunde/straling/animatie.html',
+    'natuurkunde/straling/index.html',
+    'scheikunde/formulelab.html',
+    'scheikunde/massalab.html',
+    'scheikunde/reactielab.html',
+    'scheikunde/titreerlab.html',
 }
 # Externe links die geen geladen bron zijn (gewone <a href> naar een andere site mag).
 EXTERN_TOEGESTAAN = re.compile(r'^https?://(www\.)?(w3\.org|wes\.casio\.com|input-entertainment\.de)')
@@ -64,9 +82,9 @@ for rel in alle_html:
         fout(rel, 'pad begint met / (gebruik relatieve paden, zoals ../gedeeld/...)')
 
     # gedeelde opmaak en terug-link
-    if rel not in EIGEN_OPMAAK and not rel.startswith(('natuurkunde/reflections', 'natuurkunde/schakelingenlab/', 'aardrijkskunde/', 'biologie/spijsvertering/', 'engels/', 'wiskunde/vergelijkingen/', 'natuurkunde/krachten/', 'scheikunde/formulelab', 'scheikunde/massalab', 'scheikunde/reactielab', 'scheikunde/titreerlab', 'wiskunde/rekenmachine')):
+    if rel not in EIGEN_OPMAAK:
         if up + 'gedeeld/oefenlab.css' not in s:
-            let_op(rel, f'gebruikt {up}gedeeld/oefenlab.css niet')
+            fout(rel, f'mist gedeelde opmaak: {up}gedeeld/oefenlab.css')
     if rel != 'index.html' and not GEEN_TERUG.search(rel):
         if not re.search(r'<script src="' + re.escape(up) + r'terug\.js"', s):
             fout(rel, f'mist <script src="{up}terug.js" defer></script> vlak boven </body>')
@@ -92,7 +110,7 @@ try:
     for o in data['o']:
         naam = o.get('titel', '?')
         if o.get('vak') not in vakken: fout('onderdelen.js', f'{naam}: onbekend vak "{o.get("vak")}"')
-        elif o.get('onderwerp') not in vakken[o['vak']]: let_op('onderdelen.js', f'{naam}: onderwerp "{o.get("onderwerp")}" staat niet bij het vak (komt onder Overig)')
+        elif o.get('onderwerp') not in vakken[o['vak']]: fout('onderdelen.js', f'{naam}: onderwerp "{o.get("onderwerp")}" staat niet bij het vak (komt onder Overig)')
         for b in [o.get('bestand'), o.get('plaatje')] + [v.get('bestand') for v in o.get('varianten', [])]:
             if b and not os.path.exists(os.path.join(ROOT, b.split('?')[0].split('#')[0])):
                 fout('onderdelen.js', f'{naam}: bestand bestaat niet: {b}')
@@ -102,6 +120,19 @@ except FileNotFoundError:
 except subprocess.CalledProcessError as e:
     fout('onderdelen.js', 'kan niet gelezen worden (komma of aanhalingsteken vergeten?): ' + e.stderr.strip().splitlines()[-1][:200])
 
+if '--rapport' in sys.argv:
+    from pathlib import Path
+    rapport = Path(sys.argv[sys.argv.index('--rapport')+1])
+    rapport.parent.mkdir(parents=True, exist_ok=True)
+    rapport.write_text(json.dumps({
+        'reikwijdte': 'Bestandsstructuur, lokale bronnen en navigatie; geen inhoudelijke acceptatietest.',
+        'paginas': [{'bestand': rel,
+                    'bekende_eigen_opmaak': rel in EIGEN_OPMAAK,
+                    'fouten': [f for f in fouten if f.startswith(rel+':')],
+                    'waarschuwingen': [w for w in waarschuwingen if w.startswith(rel+':')]}
+                   for rel in alle_html],
+        'fouten': fouten, 'waarschuwingen': waarschuwingen
+    }, ensure_ascii=False, indent=2)+'\n')
 print(f'{len(alle_html)} html-bestanden gecontroleerd')
 for w in waarschuwingen: print('LET OP  ' + w)
 for f in fouten: print('FOUT    ' + f)

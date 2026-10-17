@@ -85,7 +85,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Vergelijkingen oplossen",
     soort: "Leerpad",
-    tekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies KGT, vmbo-T of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
+    tekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies vmbo kader/TL, TL of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
     plaatje: "img/vergelijkingen.jpg",
     bestand: "wiskunde/vergelijkingen/index.html",
     varianten: [

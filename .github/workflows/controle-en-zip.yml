@@ -21,22 +21,37 @@ jobs:
         with:
           node-version: '20'
       - name: Afspraken controleren
-        run: python3 tools/controleer.py
+        run: python3 tools/controleer.py --rapport controlerapport.json
+      - name: Controlerapport bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: controlerapport
+          path: controlerapport.json
+      - name: Controleregels testen
+        run: python3 bronnen/tests/audit-controles.py
       - name: Browser installeren
         run: |
           pip install playwright==1.47.0
           python3 -m playwright install --with-deps chromium
+      - name: Bedienings- en auditregressies
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory site >/tmp/oefenlab-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          python3 bronnen/tests/audit-browser.py
+          python3 bronnen/tests/bediening-browser.py
       - name: Elke pagina openen in de browser
         run: python3 tools/browsertest.py
 
   zip:
     needs: controle
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Zip maken van site/
-        run: cd site && zip -qr -X ../oefenlab-site.zip .
+        run: python3 tools/maak-site-zip.py
       - name: Zip klaarzetten bij Releases
         env:
           GH_TOKEN: ${{ github.token }}

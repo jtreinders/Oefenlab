@@ -69,7 +69,8 @@ function renderUitleg(){
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
   const v=s.v(); const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
-  showView(Object.assign({},v,{cap:board+(v.cap||'')}));
+  const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
+  if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   clearTimeout(stapTimer);
   if(STAP_PLAY){ if(!last){ vplay('pause'); stapTimer=setTimeout(()=>{ if(tab!=='uitleg'){ stopStap(); return; } STAP.i++; renderUitleg(); },Math.max(5500,3000+s.p.length*45)); }
     else { stapTimer=setTimeout(()=>{ STAP_PLAY=false; vplay('replay'); },Math.max(4000,2000+s.p.length*40)); vplay('pause'); } }

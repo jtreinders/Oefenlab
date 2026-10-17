@@ -13,3 +13,15 @@ test('Reduced motion skips interpolation and blocked storage works',()=>{const a
 test('Progress reload and lesson steps for every topic',()=>{const a=app();a.api.mode('practice');a.click('solution');const seed=JSON.parse(a.w.localStorage.getItem('hefbomen_progress'));a.close();const b=app({seed});assert.match(b.$('progress').textContent,/1 afgerond/);for(let i=0;i<6;i++){b.api.select(i);for(let j=0;j<3;j++)b.click('nextExplain');assert.match(b.$('explainStep').textContent,/4\/4/);assert.equal(b.errs.length,0);b.click('restartExplain');assert.match(b.$('explainStep').textContent,/1\/4/);}b.close();});
 console.log(count+' testgroepen geslaagd');
 module.exports={app};
+
+test('Pull force starts exactly at the free rope end for all four pulley arrangements',()=>{
+ const a=app();a.api.select(5);a.api.mode('free');
+ for(const kind of ['fixed','loose','two','four'])for(const pull of [0,.5,1]){
+  a.set('kind',kind,'change');a.set('pull',pull);
+  const drawing=a.$('drawing'),hand=[...drawing.querySelectorAll('circle')].find(n=>n.getAttribute('r')==='7');
+  const force=[...drawing.querySelectorAll('line')].find(n=>n.getAttribute('marker-end')==='url(#arrow)');
+  assert(hand&&force);near(+force.getAttribute('x1'),+hand.getAttribute('cx'));near(+force.getAttribute('y1'),+hand.getAttribute('cy'));
+  const delta=+force.getAttribute('y2')-+force.getAttribute('y1');assert.equal(Math.sign(delta),kind==='loose'?-1:1);
+ }
+ assert(a.$('scene').closest('.ol-uitleg-frame').contains(a.$('explainStep')));a.close();
+});

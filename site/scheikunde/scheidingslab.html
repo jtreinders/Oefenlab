@@ -8,37 +8,19 @@
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <style>
 
-:root{
-  --ol-ink:#16233b;--ol-soft:#55647e;--ol-surface:#ffffff;--ol-bg:#f3f6fb;--ol-line:#c9d4e5;--ol-good:#17703f;--ol-bad:#b3261e;--ol-hint:#8a5a00;
-  --ol-good-bg:#e4f3ea;--ol-bad-bg:#fbe7e5;--ol-hint-bg:#fbf1da;--vak:#1d4fd8;--vak-soft:#e3eafc;
-  --ol-font:"Atkinson Hyperlegible","Atkinson Hyperlegible Next",Verdana,"Segoe UI",system-ui,sans-serif;
-  --ol-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;color-scheme:light;
-}
-body[data-vak="wiskunde"]{--vak:#1d4fd8;--vak-soft:#e3eafc}
-body[data-vak="natuurkunde"]{--vak:#c2410c;--vak-soft:#fbe9df}
-body[data-vak="scheikunde"]{--vak:#6d28d9;--vak-soft:#eee6fb}
-body[data-vak="biologie"]{--vak:#15803d;--vak-soft:#e3f3e8}
-body[data-vak="aardrijkskunde"]{--vak:#7a5a12;--vak-soft:#f4ecd9}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--ol-bg);color:var(--ol-ink);font:17px/1.5 var(--ol-font)}
-:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-
 /* Layout: werkblad links (vraag + stappen), 3D-deeltjesvenster rechts (sticky); op telefoon gestapeld */
 :root{
   --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
-  --green:#17703f; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
+  --green:#1f8a4c; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
   --cat:#8cc4ec; --cat-ink:#164d73; --an:#a9da8e; --an-ink:#2b5f1c;
-  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#c3303a; --badwash:#fbe5e4;
+  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#1f8a4c; --bad:#c3303a; --badwash:#fbe5e4;
   --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
   --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:14px;
 }
 html,body{height:100%}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5}
 *{box-sizing:border-box}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
@@ -591,8 +573,8 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Afbeelding">
       <button class="vplay" id="vplay" type="button" hidden></button>
-      <div id="view"></div>
-      <div class="caption" id="caption"></div>
+      <div class="ol-uitleg-frame"><div id="view"></div>
+      <div class="caption" id="caption"></div></div>
     </aside>
   </div>
 </div>
@@ -3289,7 +3271,8 @@ function renderUitleg(){
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
   const v=s.v(); const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
-  showView(Object.assign({},v,{cap:board+(v.cap||'')}));
+  const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
+  if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   clearTimeout(stapTimer);
   if(STAP_PLAY){ if(!last){ vplay('pause'); stapTimer=setTimeout(()=>{ if(tab!=='uitleg'){ stopStap(); return; } STAP.i++; renderUitleg(); },Math.max(5500,3000+s.p.length*45)); }
     else { stapTimer=setTimeout(()=>{ STAP_PLAY=false; vplay('replay'); },Math.max(4000,2000+s.p.length*40)); vplay('pause'); } }
@@ -4184,6 +4167,7 @@ $('#vplay').onclick=onVplay;
 paintNiv(); render();
 window.SL={GEN,LEVELS,num,sci};
 </script>
+<script src="../gedeeld/uitleg-animatie.js"></script>
 <script src="../terug.js" defer></script>
 </body>
 </html>
