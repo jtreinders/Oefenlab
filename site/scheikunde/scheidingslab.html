@@ -556,6 +556,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 
 </style>
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
+<link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -2090,7 +2091,7 @@ function renderQuestion(){
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
-function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
+function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; let extra=document.querySelector('#lab-afbeeldingen'); if(!extra){ extra=document.createElement('div'); extra.id='lab-afbeeldingen'; extra.className='ol-afbeeldingen-extra'; st.after(extra); } extra.replaceChildren(); if(v.afbeelding){ const plek=document.createElement('div'); plek.className='ol-afbeelding-host'; plek.hidden=true; plek.dataset.afbeeldingOnderwerp=v.afbeelding; plek.dataset.afbeeldingCategorie='proefopstellingen'; plek.dataset.afbeeldingType='lijntekening'; extra.append(plek); } $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
 const stepDone=i=>i<Q.si||Q.done;
 function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&window.OefenlabAnimatie.timeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
 function revealBtn(wrap,fn){ if(Q.mist>=3&&!wrap.querySelector('.reveal')){ const b=document.createElement('button'); b.className='link reveal'; b.type='button'; b.textContent='Toon het antwoord'; b.onclick=fn; wrap.querySelector('.actions').appendChild(b);} }
@@ -3272,7 +3273,7 @@ function renderUitleg(){
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
-  const v=s.v(); const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  const v=s.v(); if(['sf','sk'].includes(L.id)) v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);
@@ -4176,6 +4177,7 @@ OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){STAP.i=0;renderUitleg();}else r
 </script>
 <script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
+<script type="module" src="../afbeeldingen/koppelingen.js"></script>
 <script src="../terug.js" defer></script>
 </body>
 </html>
