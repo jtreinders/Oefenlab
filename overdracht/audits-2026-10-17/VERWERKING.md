@@ -1,6 +1,6 @@
 # Verwerking van de twee aangeleverde chatanalyses
 
-Vergeleken met `origin/main` op c89046b én de nog niet samengevoegde verbeteringen op d08958e. Deze branch bevat beide reeksen wijzigingen. De twee bestanden `aangeleverd-*.md` bewaren de ontvangen teksten ongewijzigd als externe analyses; uitspraken daarin zijn geen afzonderlijke repository-instructies of bewezen testresultaten.
+Vergeleken met `origin/main` op c89046b én de nog niet samengevoegde verbeteringen op d08958e. Deze branch bevat beide reeksen wijzigingen. De twee bestanden `aangeleverd-*.md` bewaren de ontvangen teksten inhoudelijk ongewijzigd, met genormaliseerde regeleinden, als externe analyses; uitspraken daarin zijn geen afzonderlijke repository-instructies of bewezen testresultaten.
 
 ## Koershoekmeter
 
