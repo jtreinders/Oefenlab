@@ -1,0 +1,97 @@
+import { $, $$, btn, player } from "./core.js";
+import { EXPLANATIONS } from "./learning-goals.js";
+import { stage } from "./stage.js";
+export function explanation(host, module, openActivity, goal = null) {
+  const steps = EXPLANATIONS.filter((x) => x.module === module);
+  let i = Math.max(
+      0,
+      steps.findIndex((x) => x.goals.includes(goal)),
+    ),
+    view,
+    clock;
+  host.innerHTML = `<div class="workspace"><section class="ol-card"><p class="step-count" id="explain-count"></p><h2 id="explain-title"></h2><p id="explain-text"></p><p class="attention" id="explain-example"></p><div class="step-dots">${steps.map((s, n) => btn(String(n + 1), `data-explain-step="${n}" aria-label="Uitlegstap ${n + 1}: ${s.title}"`)).join("")}</div><div class="ol-row">${btn("Vorige", 'id="explain-prev"')}${btn("Volgende", 'id="explain-next"')}${btn("Speel alles af", 'id="explain-all"')}</div><div class="playback" id="explain-player"></div><div>${btn("Probeer dit zelf", 'id="explain-lab"', true)}</div></section><section class="stage" id="explain-image"></section></div>`;
+  const playback = $("#explain-player", host);
+  function visualFor(g) {
+    const id = g.goals[0];
+    if (id === "1.1.1") return { kind: "nature", example: "plant" };
+    if (id === "1.1.2")
+      return { kind: "product", object: "fles", material: "glas" };
+    if (id === "1.4.3") return { kind: "quantity" };
+    if (id === "1.3.3") return { kind: "emergency", item: "oogdouche" };
+    if (id === "1.2.3") return { kind: "safety", item: "proeven" };
+    if (id.startsWith("1.1"))
+      return {
+        kind: "change",
+        change: id === "1.1.3" ? "smelten" : "roesten",
+        progress: 1,
+      };
+    if (id === "1.2.2") return { kind: "smell", step: 2 };
+    if (id.startsWith("1.2")) return { kind: "smell", step: 0 };
+    if (id === "1.3.4") return { kind: "burner", gas: 50, air: 45 };
+    if (id.startsWith("1.3"))
+      return {
+        kind: "material",
+        material: id === "1.3.3" ? "brander" : "erlenmeyer",
+      };
+    if (id === "1.4.2")
+      return {
+        kind: "instrument",
+        instrument: "analoog",
+        value: 15,
+        pair: true,
+      };
+    if (id === "1.4.4")
+      return { kind: "instrument", instrument: "maatcilinder", value: 46 };
+    return { kind: "instrument", instrument: "liniaal", value: 12 };
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    const s = steps[i];
+    $("#explain-count", host).textContent = `Stap ${i + 1} van ${steps.length}`;
+    $("#explain-title", host).textContent = s.title;
+    $("#explain-text", host).innerHTML = s.text;
+    $("#explain-example", host).textContent = s.example;
+    $$("[data-explain-step]", host).forEach((b) =>
+      b.setAttribute(
+        "aria-current",
+        +b.dataset.explainStep === i ? "step" : "false",
+      ),
+    );
+    $("#explain-prev", host).disabled = i === 0;
+    $("#explain-next", host).disabled = i === steps.length - 1;
+    view?.destroy();
+    view = stage($("#explain-image", host), visualFor(s), { title: s.title });
+    $(".stage-head", $("#explain-image", host)).append(playback);
+  }
+  const initialStep = i;
+  clock = player(
+    $("#explain-player", host),
+    (p) => {
+      const n = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      if (n !== i) show(n);
+    },
+    { duration: steps.length * 8000 },
+  );
+  show(initialStep);
+  const go = (n) => {
+    clock.pause();
+    show(n);
+  };
+  $("#explain-prev", host).onclick = () => go(i - 1);
+  $("#explain-next", host).onclick = () => go(i + 1);
+  $$("[data-explain-step]", host).forEach(
+    (b) => (b.onclick = () => go(+b.dataset.explainStep)),
+  );
+  $("#explain-all", host).onclick = () => {
+    show(0);
+    clock.seek(0);
+    clock.play();
+  };
+  $("#explain-lab", host).onclick = () => openActivity(steps[i].activity);
+  return {
+    destroy() {
+      clock.destroy();
+      view?.destroy();
+    },
+  };
+}
