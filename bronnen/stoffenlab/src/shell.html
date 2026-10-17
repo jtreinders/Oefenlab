@@ -11,6 +11,7 @@
 <style>
 /*CSS*/
 </style>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
 </head>
 <body>
 <div class="wrap">
@@ -39,6 +40,7 @@
 $('#vplay').onclick=onVplay;
 paintNiv(); render();
 window.SL={GEN,LEVELS,num,sci};
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){STAP.i=0;renderUitleg();}else render();};
 </script>
 </body>
 </html>

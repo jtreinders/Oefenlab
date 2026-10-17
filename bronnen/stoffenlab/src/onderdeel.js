@@ -42,7 +42,7 @@ function renderVerken(){ vplay(null);
 
 /* ---------- UITLEG: stap voor stap + samenvatting ---------- */
 let STAP=Object.assign({i:0},loadJ(APPID+'-stap',{})), STAP_PLAY=false, STAP_END=false, stapTimer=null;
-function stopStap(){ STAP_PLAY=false; clearTimeout(stapTimer); }
+function stopStap(){ STAP_PLAY=false; window.OefenlabAnimatie.clear(stapTimer); }
 const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
  replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg>'};
 /* de knop in het beeld: afspelen, pauze, opnieuw */
@@ -71,13 +71,17 @@ function renderUitleg(){
   const v=s.v(); const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
-  clearTimeout(stapTimer);
-  if(STAP_PLAY){ if(!last){ vplay('pause'); stapTimer=setTimeout(()=>{ if(tab!=='uitleg'){ stopStap(); return; } STAP.i++; renderUitleg(); },Math.max(5500,3000+s.p.length*45)); }
-    else { stapTimer=setTimeout(()=>{ STAP_PLAY=false; vplay('replay'); },Math.max(4000,2000+s.p.length*40)); vplay('pause'); } }
+  window.OefenlabAnimatie.clear(stapTimer);
+  if(STAP_PLAY){ if(!last){ vplay('pause'); stapTimer=window.OefenlabAnimatie.timeout(()=>{ if(tab!=='uitleg'){ stopStap(); return; } STAP.i++; renderUitleg(); },Math.max(5500,3000+s.p.length*45)); }
+    else { stapTimer=window.OefenlabAnimatie.timeout(()=>{ STAP_PLAY=false; vplay('replay'); },Math.max(4000,2000+s.p.length*40)); vplay('pause'); } }
   else vplay(last?'replay':'play');
 }
-function onVplay(){ const st=$('#vplay').dataset.state; if(st==='pause'){ stopStap(); vplay(STAP.i>=(buildWalks()[CUR]||[]).length-1?'replay':'play'); return; }
-  if(st==='replay') STAP.i=0; STAP_PLAY=true; renderUitleg(); }
+function onVplay(){
+  if(OefenlabAnimatie.paused){OefenlabAnimatie.pause(false);vplay(STAP_PLAY?'pause':'play');return;}
+  const st=$('#vplay').dataset.state;
+  if(st==='pause'){OefenlabAnimatie.pause(true);vplay('play');return;}
+  if(st==='replay')STAP.i=0;STAP_PLAY=true;renderUitleg();
+}
 document.addEventListener('keydown',e=>{ if(tab!=='uitleg'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if(e.key==='ArrowRight'){ const b=$('#snext'); if(b&&!b.disabled){ b.click(); $('#snext')?.focus(); } } if(e.key==='ArrowLeft'){ const b=$('#sprev'); if(b&&!b.disabled){ b.click(); $('#sprev')?.focus(); } } });
 /* rechtstreeks openen vanuit een ander lab of het Toetslab: ?onderdeel=fa&tab=uitleg */

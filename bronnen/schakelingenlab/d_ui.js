@@ -453,7 +453,7 @@ function fitView() {
 }
 
 // --- hoofdlus ---
-let lastT = performance.now();
+let lastT = OefenlabAnimatie.now();
 function frame(t) {
   const dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000)); lastT = t;
   solveCircuit(dt);
@@ -463,13 +463,13 @@ function frame(t) {
   refreshEdit();
   const wmsg = Circuit.elements.map(e => e.warn()).find(s => s);
   const wb = $('#warnbox'); wb.hidden = !wmsg; if (wmsg) wb.textContent = wmsg;
-  requestAnimationFrame(frame);
+  OefenlabAnimatie.frame(frame);
 }
 window.addEventListener('resize', resize);
 resize();
 buildToolbox(); if (!window.PRACTICUM) example(); fitView();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildToolbox);
-requestAnimationFrame(frame);
+OefenlabAnimatie.frame(frame);
 
-// Alleen uitlezen voor het ruimtelijke kijkvenster; dezelfde solver blijft leidend.
-window.OefenlabRuimteData=()=>Circuit.elements.map(e=>({...e.save(),name:e.naam,value:e.value(),current:e.I,power:e.power?.(),closed:e.on??e.closed,terminals:e.terms()}));
+
+OefenlabAnimatie.restart=()=>{for(const e of Circuit.elements)e.ph=e.ph.map(()=>0);draw();};

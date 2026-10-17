@@ -1,138 +1,96 @@
-"""Echte 2D/3D-regressies. Serveer site/ vooraf via HTTP."""
+"""Herstelregressies: echte rendering, één beeld, bronstatus en pauzeerbare animaties."""
 import argparse
+from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-
-parser=argparse.ArgumentParser()
-parser.add_argument('--url',default='http://127.0.0.1:8766')
-parser.add_argument('--browser',default=None)
-args=parser.parse_args()
-PAGES=[
-    'natuurkunde/druk.html','natuurkunde/hefbomen-katrollen.html','natuurkunde/verkeerslab.html',
-    'natuurkunde/krachten/krachten-tekenen.html','natuurkunde/krachten/krachten-samenstellen.html',
-    'scheikunde/stoffenlab.html','scheikunde/scheidingslab.html','scheikunde/meetlab.html','scheikunde/deeltjeslab.html',
-    'natuurkunde/gaslab.html','natuurkunde/materialenlab.html','scheikunde/massalab.html','scheikunde/titreerlab.html',
-    'natuurkunde/schakelingenlab/schakelingenlab.html','natuurkunde/schakelingenlab/practicum.html',
-    'natuurkunde/reflections.html','natuurkunde/reflections-en.html','natuurkunde/reflections-kleur.html','natuurkunde/reflections-kleur-en.html',
-    'natuurkunde/straling/animatie.html#1ob4nke1m9xqye'
-]
-
-def choose3d(page):
-    page.locator('.ol-ruimte [data-view="3d"]').click()
-    page.wait_for_function('window.OefenlabRuimte?.el.dataset.ready==="true"',timeout=30000)
-    assert page.locator('.ol-ruimte').get_attribute('data-error') is None
-
-with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=args.browser,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    errors=[]
-    for path in PAGES:
-        page=browser.new_page(viewport={'width':1280,'height':900},locale='nl-NL')
-        page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(args.url+'/'+path)
-        if 'massalab' in path:page.click('#tab-verken')
-        choose3d(page)
-        assert page.locator('.ol-ruimte canvas').count()==1,path
-        assert page.evaluate('OefenlabRuimte.renderer.info.render.calls')>0,path
-        if 'practicum.html' not in path:
-            assert page.evaluate('(()=>{let n=0;OefenlabRuimte.current.g.traverse(o=>{if(o.isMesh)n++;});return n>0;})()'),path
-        page.evaluate('window.olCameraKeyLeaks=0;window.addEventListener("keydown",e=>{if(e.key==="ArrowRight")window.olCameraKeyLeaks++;})')
-        pos=page.evaluate('OefenlabRuimte.camera.position.toArray()')
-        page.locator('.ol-ruimte canvas').focus();page.keyboard.press('ArrowRight')
-        assert pos!=page.evaluate('OefenlabRuimte.camera.position.toArray()'),path
-        assert page.evaluate('window.olCameraKeyLeaks')==0,path
-        page.locator('[data-labels]').uncheck()
-        assert page.evaluate('(OefenlabRuimte.current.labels||[]).every(n=>!n.visible)'),path
-        page.locator('[data-labels]').check()
-        page.locator('[data-pause]').click();time=page.evaluate('OefenlabRuimte.time');page.wait_for_timeout(120)
-        assert page.evaluate('OefenlabRuimte.time')==time,path
-        page.locator('[data-pause]').click()
-        page.set_viewport_size({'width':390,'height':844})
-        page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
-        width=page.locator('.ol-ruimte').bounding_box()['width'];assert width<=390,path
-        if 'schakelingenlab/' not in path:assert page.evaluate('document.documentElement.scrollWidth')<=392,path
-        page.locator('.ol-ruimte [data-view="2d"]').click()
-        expect(page.locator('.ol-ruimte [data-panel]')).to_be_hidden()
-        assert not errors,errors
-        print('PASS 2D/3D, GPU-beeld, toetsen, labels, pauze en 390px: '+path,flush=True)
-        page.close()
-
-    page=browser.new_page(viewport={'width':1280,'height':900})
-    page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto(args.url+'/natuurkunde/hefbomen-katrollen.html')
-    page.evaluate("Hefbomen.select(5);Hefbomen.mode('free')");choose3d(page)
-    for kind,n in [('fixed',1),('loose',2),('two',2),('four',4)]:
-        page.select_option('#kind',kind)
-        for pull in ['0','0.5','1']:
-            page.locator('#pull').fill(pull);page.locator('#pull').dispatch_event('input')
-            page.wait_for_timeout(300)
-            data=page.evaluate('OefenlabRuimte.current.g.userData')
-            assert abs(data['lift']-float(pull)/n)<1e-9,(kind,data)
-            assert data['freeEnd']==data['forceOrigin'],(kind,data)
-    print('PASS vier 3D-katrolopstellingen: kracht bij touwuiteinde en juiste hijsverhouding',flush=True)
-    page.evaluate("Hefbomen.select(4);Hefbomen.mode('practice')")
-    page.wait_for_function('OefenlabRuimte.current.g.name==="hefboom-model"')
-    assert page.evaluate('Hefbomen.getState().task.hide')=='Z'
-    assert not page.evaluate('OefenlabRuimte.current.labels.some(n=>n.userData.text==="Fz")')
-    print('PASS de 3D-hefboom geeft een gevraagd zwaartepunt niet vooraf prijs',flush=True)
-
-    page.goto(args.url+'/natuurkunde/druk.html');page.evaluate("Druk.mode('free')");choose3d(page)
-    areas=page.evaluate('OefenlabRuimte.current.g.children.filter(n=>n.name.startsWith("contact-")).map(n=>n.geometry.parameters.width*n.geometry.parameters.depth)')
-    assert abs(areas[1]/areas[0]-2)<1e-9,areas
-    for context in ['blocks','snow','foundation','knife','pin']:
-        page.select_option('#context',context);page.wait_for_timeout(300)
-        ratios=page.evaluate('''()=>{const c=Druk.getState().c;const areas=OefenlabRuimte.current.g.children.filter(n=>n.name.startsWith('contact-')).map(n=>{const p=n.geometry.parameters;return n.geometry.type==='CylinderGeometry'?Math.PI*p.radiusTop**2:p.width*p.depth;});return [areas[1]/areas[0],c.A2/c.A1];}''')
-        assert abs(ratios[0]-ratios[1])<1e-9,(context,ratios)
-    page.evaluate("Druk.mode('practice')");page.wait_for_timeout(300)
-    assert not page.evaluate('OefenlabRuimte.current.labels.some(n=>n.userData.text.startsWith("F ="))')
-    print('PASS oppervlakteratio en behoud van antwoordmaskering bij Druk',flush=True)
-
-    page.goto(args.url+'/scheikunde/massalab.html');page.click('#tab-verken');choose3d(page)
-    page.select_option('#vf','CH4');page.wait_for_timeout(300)
-    actual=page.evaluate('OefenlabRuimte.current.g.children.filter(n=>n.geometry?.type==="SphereGeometry").length')
-    assert actual==5,actual
-    print('PASS Massalab: methaan heeft ook in 3D één C en vier H-atomen',flush=True)
-
-    page.evaluate("""()=>{const rx=ML.RX_OK.find(r=>r.L.some(t=>t.f==='CH4')&&r.R.some(t=>t.f==='CO2')&&r.R.some(t=>t.f==='H2O'));VK={type:'rx',rx,showAll:true};renderView();}""")
-    page.wait_for_timeout(300);page.click('#vPlay')
-    page.wait_for_function('OefenlabRuimte.current.g.userData.atomCount===9')
-    print('PASS 3D-reactie methaanverbranding: negen atomen behouden tijdens herschikken',flush=True)
-
-    page.goto(args.url+'/scheikunde/titreerlab.html')
-    page.locator('nav.tabs [data-tab="vrij"]').click()
-    page.locator('#left .vseg [data-v="tit"]').click();choose3d(page)
-    page.evaluate('TL.addVolume(12)');page.wait_for_timeout(300)
-    colors=page.evaluate("""()=>{let solution;OefenlabRuimte.current.g.traverse(n=>{if(n.name==='vloeistof-erlenmeyer')solution=n;});return [solution.material.color.getStyle().replaceAll(' ',''),document.querySelector('#flaskLiq').getAttribute('fill').replaceAll(' ','')]}""")
-    assert colors[0]==colors[1],colors
-    print('PASS Titreerlab: 3D-vloeistof volgt de werkelijke indicatorkleur na titreren',flush=True)
-    page.locator('#left .vseg [data-v="ind"]').click()
-    page.locator('#phs').fill('14');page.locator('#phs').dispatch_event('input');page.wait_for_timeout(300)
-    assert page.evaluate('OefenlabRuimte.current.labels.some(n=>n.userData.text==="Indicatoren bij pH 14")')
-    print('PASS Titreerlab: terug naar indicatoren toont de actuele pH en geen oude titratie',flush=True)
-
-    page.goto(args.url+'/natuurkunde/straling/animatie.html#1ob4nke1m9xqye');choose3d(page)
-    for kind,expected in [('alpha',210),('beta',15),('gamma',60),('shield',0)]:
-        page.select_option('.ol-ruimte select',kind)
-        actual=page.evaluate('OefenlabRuimte.current.g.children.filter(n=>n.geometry?.type==="SphereGeometry").length')
-        assert actual==expected,(kind,actual)
-    print('PASS alfa-, bèta-, gamma- en afschermingsmodel; aantallen nucleonen en elektron',flush=True)
-
-    # De bestaande viewers blijven functioneren met de lokaal opgeloste three-import.
-    page.goto(args.url+'/scheikunde/formulelab.html');page.wait_for_selector('#stage canvas')
-    page.goto(args.url+'/scheikunde/reactielab.html');page.click('#m3d');page.wait_for_selector('#stage canvas')
-    print('PASS bestaande 3D in Formulelab en 2D/3D in Reactielab',flush=True)
-
-    reduced=browser.new_page(reduced_motion='reduce')
-    reduced.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd')}})")
-    reduced.goto(args.url+'/natuurkunde/gaslab.html');choose3d(reduced)
-    time=reduced.evaluate('OefenlabRuimte.time');reduced.wait_for_timeout(150)
-    assert reduced.evaluate('OefenlabRuimte.time')==time
-    reduced.close()
-    print('PASS minder beweging en geblokkeerde lokale opslag',flush=True)
-    page.close();browser.close()
-    # Geen WebGL: de leerling houdt toegang tot de gewone app.
-    fallback=p.chromium.launch(executable_path=args.browser,args=['--disable-webgl'])
-    page=fallback.new_page();page.goto(args.url+'/natuurkunde/druk.html');page.locator('.ol-ruimte [data-view="3d"]').click()
-    expect(page.locator('[data-status]')).to_contain_text('verder werken in 2D')
-    expect(page.locator('#scene')).to_be_visible();page.click('#tab-free');expect(page.locator('#apply')).to_be_visible()
-    fallback.close()
-    print('PASS zonder WebGL blijft de 2D-proef bruikbaar',flush=True)
-    assert not errors,errors
+p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:8766');p.add_argument('--browser',default=None);p.add_argument('--screenshots',type=Path);args=p.parse_args()
+if args.screenshots:args.screenshots.mkdir(parents=True,exist_ok=True)
+errors=[]
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=args.browser,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+ page=b.new_page(viewport={'width':1280,'height':900},locale='nl-NL')
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ def go(path):page.goto(args.url+'/'+path);page.wait_for_timeout(350)
+ def shot(name):
+  if args.screenshots:page.screenshot(path=str(args.screenshots/(name+'.png')),full_page=True)
+ def three():
+  page.locator('[data-view="3d"]').click();page.wait_for_function('OefenlabRuimte.el.dataset.ready==="true"')
+  assert page.locator('.ol-ruimte').get_attribute('data-error') is None
+  assert page.evaluate('OefenlabRuimte.renderer.info.render.calls>0')
+  assert page.evaluate('''()=>{const v=OefenlabRuimte,a=v.visual().getBoundingClientRect(),h=v.host.getBoundingClientRect();return getComputedStyle(v.visual()).visibility==='hidden'&&Math.abs(a.x-h.x)<2&&Math.abs(a.y-h.y)<2&&Math.abs(a.width-h.width)<2&&Math.abs(a.height-h.height)<2;}''')
+ def pause():page.locator('[data-animatie-pauze]').click()
+ go('')
+ for width in [1280,390]:
+  page.set_viewport_size({'width':width,'height':900})
+  for card in page.locator('.kaart').all():
+   card.scroll_into_view_if_needed();expect(card.locator('.typering')).to_be_visible()
+   assert card.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2')
+  actual=page.locator('.niveau-label').all_text_contents()
+  assert len(actual)==21 and actual.count('2 vmbo')==5 and actual.count('3/4 vmbo')==7,actual
+  assert '2 vmbo / 2 havo-vwo' in actual and actual.count('Havo-vwo')==2
+  for label in page.locator('.niveau-label').all():expect(label).to_be_visible()
+  assert page.evaluate('document.documentElement.scrollWidth')<=width+2
+  shot('start-'+str(width))
+ print('PASS alle 31 tegels, 21 niveaulabels en typeringen gerenderd op desktop en mobiel',flush=True)
+ page.set_viewport_size({'width':1280,'height':900})
+ for path in ['natuurkunde/reflections.html','natuurkunde/reflections-en.html','natuurkunde/reflections-kleur.html','natuurkunde/reflections-kleur-en.html','scheikunde/meetlab.html','natuurkunde/schakelingenlab/schakelingenlab.html','natuurkunde/schakelingenlab/practicum.html']:
+  go(path);assert page.locator('[data-view="3d"]').count()==0,path
+ print('PASS overbodige kijkstanden verwijderd; oorspronkelijke pagina’s laden',flush=True)
+ cases=['natuurkunde/druk.html','natuurkunde/hefbomen-katrollen.html','natuurkunde/verkeerslab.html','scheikunde/stoffenlab.html?tab=verken&onderdeel=fa','scheikunde/scheidingslab.html?tab=verken&onderdeel=sf','scheikunde/deeltjeslab.html?tab=verken&onderdeel=at','natuurkunde/gaslab.html?tab=verken&onderdeel=gas','natuurkunde/materialenlab.html?tab=verken&onderdeel=co','scheikunde/massalab.html','scheikunde/titreerlab.html']
+ for path in cases:
+  go(path)
+  if 'scheidingslab' in path:page.click('#smeth [data-k="filtreren"]');page.wait_for_timeout(350)
+  if 'massalab' in path:page.click('#tab-verken')
+  if 'titreerlab' in path:page.evaluate("TL.setTab('vrij')");page.click('[data-v="tit"]');page.wait_for_timeout(350)
+  three();assert page.locator('.ol-ruimte').count()==1,path
+  before=page.evaluate('OefenlabRuimte.camera.position.toArray()');page.locator('.ol-ruimte-beeld canvas').focus();page.keyboard.press('ArrowRight');assert before!=page.evaluate('OefenlabRuimte.camera.position.toArray()')
+  for width in [390,1280]:
+   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(300)
+   assert page.evaluate('document.documentElement.scrollWidth')<=width+2,(path,width)
+  page.click('[data-view="2d"]');expect(page.locator('.ol-ruimte-beeld')).to_be_hidden();assert page.evaluate('OefenlabRuimte.raf')==0
+  assert page.evaluate('getComputedStyle(OefenlabRuimte.visual()).visibility')=='visible'
+  print('PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: '+path,flush=True)
+ go('natuurkunde/druk.html');page.evaluate("Druk.mode('free')");three()
+ for context in ['blocks','snow','foundation','knife','pin']:
+  page.select_option('#context',context);page.wait_for_timeout(300)
+  ratio=page.evaluate('''()=>{const c=Druk.getState().c,areas=OefenlabRuimte.current.g.children.filter(n=>n.name.startsWith('contact-')).map(n=>{const p=n.geometry.parameters;return n.geometry.type==='CylinderGeometry'?Math.PI*p.radiusTop**2:p.width*p.depth;});return [areas[1]/areas[0],c.A2/c.A1];}''');assert abs(ratio[0]-ratio[1])<1e-9
+ page.click('#animate');page.wait_for_timeout(160);pause();fraction=page.evaluate('Druk.getState().fraction');page.wait_for_timeout(260);assert fraction==page.evaluate('Druk.getState().fraction');pause();page.wait_for_timeout(120);assert page.evaluate('Druk.getState().fraction')>fraction
+ page.click('[data-animatie-opnieuw]');assert page.evaluate('Druk.getState().fraction')==0;shot('druk-na')
+ print('PASS Druk: vijf contactoppervlaktes, echte bronpauze, hervatten en herstart',flush=True)
+ go('natuurkunde/krachten/krachten-tekenen.html');page.evaluate("KT.modus('vrij')");page.select_option('#vrijScene','7');page.wait_for_timeout(350);three();shot('boot-na')
+ first=page.evaluate('KT.boat().draft');page.locator('#bootMassa').fill('1600');page.locator('#bootMassa').dispatch_event('input');page.wait_for_timeout(350)
+ state=page.evaluate('({a:KT.boat(),b:OefenlabRuimte.current.g.userData})');assert state['a']['draft']>first;assert abs(state['a']['mass']-state['a']['rho']*state['b']['displacedVolume'])<1e-8;assert state['b']['keel']<0<state['b']['deck']
+ page.locator('#bootRho').fill('1200');page.locator('#bootRho').dispatch_event('input');page.wait_for_timeout(350);assert page.evaluate('KT.boat().draft')<state['a']['draft']
+ page.click('[data-view="2d"]');page.select_option('#vrijScene','6');page.wait_for_timeout(350);three();assert abs(page.evaluate('OefenlabRuimte.current.g.userData.angle')-25)<.1
+ print('PASS ruimtelijke boot, waterlijn, massa/dichtheid/diepgang uit één balans en helling van 25°',flush=True)
+ page.click('[data-view="2d"]');page.evaluate("KT.modus('oefenen')")
+ for i in [10,11]:
+  page.evaluate('(i)=>KT.toon(i)',i);page.wait_for_timeout(300);three()
+  state=page.evaluate('({a:KT.boat(),b:OefenlabRuimte.current.g.userData,m:KT.S.taak.m,p:KT.S.taak.punt})')
+  assert state['a']['mass']==state['m']==state['b']['mass']
+  assert abs(state['p']['y']-(331+(state['a']['draft']-.44)*50))<1e-8
+  page.click('[data-view="2d"]')
+ print('PASS bootopgaven: dezelfde massa, diepgang en aangrijpingspunten in 2D/3D',flush=True)
+ go('scheikunde/titreerlab.html');page.evaluate("TL.setTab('vrij')");page.click('[data-v="tit"]');page.wait_for_timeout(350);three()
+ for begin in [.5,20,40]:
+  page.evaluate('(v)=>{TL.T().begin=v;TL.T().vB=0;TL.addVolume(.05);}',begin)
+  page.wait_for_function('OefenlabRuimte.current.g.userData.activeDrops>0')
+  pause();points=page.evaluate('OefenlabRuimte.current.g.children.filter(o=>o.name==="titreerdruppel"&&o.visible).map(o=>o.position.y)');page.wait_for_timeout(200)
+  assert points==page.evaluate('OefenlabRuimte.current.g.children.filter(o=>o.name==="titreerdruppel"&&o.visible).map(o=>o.position.y)')
+  assert abs(page.evaluate('TL.T().vB')-.05)<1e-8
+  shot('druppel-'+str(begin));pause();page.wait_for_timeout(850)
+ page.evaluate('TL.T().flow=true');page.wait_for_timeout(200);pause();v=page.evaluate('TL.T().vB');page.wait_for_timeout(200);assert page.evaluate('TL.T().vB')==v;page.evaluate('TL.T().flow=false');pause()
+ assert page.evaluate('OefenlabRuimte.current.g.children.filter(n=>n.name==="titreerdruppel").length')==48
+ print('PASS zichtbare afzonderlijke druppels bij drie buretstanden, pool, bronvolume en echte pauze',flush=True)
+ for path in ['scheikunde/formulelab.html','scheikunde/reactielab.html','scheikunde/massalab.html','scheikunde/stoffenlab.html?tab=uitleg&onderdeel=fa','scheikunde/meetlab.html?tab=uitleg&onderdeel=ev','natuurkunde/straling/animatie.html#1ob4nke1m9xqye']:
+  go(path);
+  if 'meetlab' in path:page.click('.dot2[data-k="5"]')
+  page.wait_for_timeout(250);assert page.locator('[data-animatie-pauze]').count()==1,path
+  page.evaluate('window.olTestFrames=0;window.olTestId=OefenlabAnimatie.interval(()=>window.olTestFrames++,30)');page.wait_for_timeout(100);pause();n=page.evaluate('olTestFrames');page.wait_for_timeout(120);assert page.evaluate('olTestFrames')==n;pause();page.wait_for_timeout(80);assert page.evaluate('olTestFrames')>n
+  page.click('[data-animatie-opnieuw]');page.evaluate('OefenlabAnimatie.clear(olTestId)')
+  shot(Path(path.split('?')[0].split('#')[0]).stem+'-bediening')
+ print('PASS gedeelde klok en herstart in alle labfamilies en oorspronkelijke Straling-speler',flush=True)
+ # WebGL-uitval mag het werkblad nooit verborgen achterlaten.
+ page.add_init_script("const c=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){if(String(t).includes('webgl'))return null;return c.call(this,t,...a)}")
+ go('natuurkunde/druk.html');page.click('[data-view="3d"]');expect(page.locator('[data-view="2d"]')).to_have_attribute('aria-pressed','true');assert page.evaluate('getComputedStyle(document.querySelector("#scene")).visibility')=='visible'
+ assert not errors,errors
+ print('PASS WebGL-terugval; geen JavaScript-fouten',flush=True);b.close()

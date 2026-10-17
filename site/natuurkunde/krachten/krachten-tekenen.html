@@ -140,7 +140,7 @@ details .theorie{padding-top:4px}
 :root{--bg:var(--ol-bg);--surface:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--good:var(--ol-good);--bad:var(--ol-bad);--good-bg:var(--ol-good-bg);--bad-bg:var(--ol-bad-bg);--body:var(--ol-font)}
 .niveau[aria-pressed="true"]{border-color:var(--vak)}
 </style>
-</head>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script></head>
 <body data-vak="natuurkunde">
 
 <div class="wrap">
@@ -329,8 +329,12 @@ function sHelling(al){
   '<line class="touw" x1="'+h.P.x+'" y1="'+h.P.y+'" x2="'+r1(h.P.x+h.u[0]*70)+'" y2="'+r1(h.P.y+h.u[1]*70)+'"/>'+
   '<text class="scenetekst" x="'+r1(420+78*Math.cos(a/2))+'" y="'+r1(485-78*Math.sin(a/2))+'">'+al+'°</text>';
 }
-function sBoot(){
-  return '<rect class="f-rood rand" x="570" y="262" width="60" height="38"/><path class="f-hout rand" d="M500,300 L700,300 L672,362 L528,362 Z"/>'+
+var BOOT={mass:420,rho:1000};
+function bootState(mass){if(mass===undefined)mass=S&&S.modus!=='vrij'&&S.taak?.scene.includes('f-water')?S.taak.m:BOOT.mass;var depth=1.24,width=1.56,effectiveLength=3.44,volume=mass/BOOT.rho,draft=Math.sqrt(2*volume*depth/(width*effectiveLength));return {mass:mass,rho:BOOT.rho,volume:volume,draft:draft,depth:depth};}
+function sBoot(mass){
+  var dy=(bootState(mass).draft-.44)*50;
+
+  return '<g transform="translate(0 '+dy+')"><rect class="f-rood rand" x="570" y="262" width="60" height="38"/><path class="f-hout rand" d="M500,300 L700,300 L672,362 L528,362 Z"/></g>'+
   '<rect class="f-water" x="400" y="340" width="500" height="240"/><path class="lijn" d="M400,340 q12,-7 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0"/>';
 }
 
@@ -370,6 +374,7 @@ function maak(i){
   d.F=Math.round(d.mm*d.schaal*100)/1000;
   d.m=Math.round(d.F*100)/1000;
   d.mStr=d.m<1?nl(d.m*1000)+' g':nl(d.m)+' kg';
+  if(d.scene.includes('f-water')){d.scene=sBoot(d.m);d.punt.y=331+(bootState(d.m).draft-.44)*50;}
   d.tekst=d.intro(d.soort==='gegeven'?nl(d.F)+' N':d.mStr);
   return d;
 }
@@ -512,7 +517,7 @@ function zetGeo(){
   $('bediening').textContent=(L.meet?'':'Pijl verplaatsen: sleep de lijn. Draaien en langer of korter maken: sleep de pijlpunt. ')+(metGeo()?'Geodriehoek: sleep het midden om hem te verplaatsen en sleep een van de drie punten om hem te draaien. Hij draait om de nul.':'');
 }
 function demoKlaarzetten(){
-  clearTimeout(S.wacht);S.afgespeeld=false;zetAfspeelKnop();
+  window.OefenlabAnimatie.clear(S.wacht);S.afgespeeld=false;zetAfspeelKnop();
   $('doevoor').hidden=false;$('doevoor').disabled=false;$('doevoor').className=S.modus==='uitleg'?'knop':'knop stil';
   $('doevoor').textContent=S.modus==='uitleg'?'Stap voor stap':'Doe voor';
 }
@@ -626,8 +631,8 @@ function toonUitwerking(){
 /* ---------- stap voor stap (Doe voor en Uitleg) ---------- */
 function anim(ms,fn,klaar){
   var g=GEN,t0=null;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)ms=0;
-  function f(ts){if(g!==GEN)return;if(t0===null)t0=ts;var k=ms?Math.min(1,(ts-t0)/ms):1,e=k<0.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;fn(e);if(k<1)requestAnimationFrame(f);else klaar()}
-  requestAnimationFrame(f);
+  function f(ts){if(g!==GEN)return;if(t0===null)t0=ts;var k=ms?Math.min(1,(ts-t0)/ms):1,e=k<0.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;fn(e);if(k<1)window.OefenlabAnimatie.frame(f);else klaar()}
+  window.OefenlabAnimatie.frame(f);
 }
 /* ---------- voordoen: ondertitel, handgeschreven notities en oplichtende markering ---------- */
 var MINDER=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches),NOTA={regel:0};
@@ -640,11 +645,11 @@ function schrijf(tekst,kl,pos){
   var t,i=0,g=GEN;
   if(pos)t=svgEl('text',{'class':'hand',x:r1(pos.x),y:r1(pos.y)},$('notities'));
   else{var kb=$('kladblok');kb.hidden=false;t=document.createElement('div');kb.appendChild(t)}
-  if(MINDER){t.textContent=tekst;setTimeout(function(){if(g===GEN)kl()},150);return}
-  (function volg(){if(g!==GEN)return;i++;t.textContent=tekst.slice(0,i);if(i<tekst.length)setTimeout(volg,38);else setTimeout(function(){if(g===GEN)kl()},250)})();
+  if(MINDER){t.textContent=tekst;window.OefenlabAnimatie.timeout(function(){if(g===GEN)kl()},150);return}
+  (function volg(){if(g!==GEN)return;i++;t.textContent=tekst.slice(0,i);if(i<tekst.length)window.OefenlabAnimatie.timeout(volg,38);else window.OefenlabAnimatie.timeout(function(){if(g===GEN)kl()},250)})();
 }
 function na(){var f=[].slice.call(arguments);return function(kl){var i=0,g=GEN;(function volg(){if(g!==GEN)return;if(i>=f.length){kl();return}f[i++](volg)})()}}
-function wacht(ms){return function(kl){var g=GEN;setTimeout(function(){if(g===GEN)kl()},MINDER?Math.min(ms,150):ms)}}
+function wacht(ms){return function(kl){var g=GEN;window.OefenlabAnimatie.timeout(function(){if(g===GEN)kl()},MINDER?Math.min(ms,150):ms)}}
 function doe(fn){return function(kl){fn();kl()}}
 function schrijfF(t,pos){return function(kl){schrijf(t,kl,pos)}}
 
@@ -702,11 +707,11 @@ function volgendeStap(){
       if(S.modus==='uitleg'){p.textContent='✓ Klaar. Kies Ander voorbeeld, of ga naar Oefenen.';$('doevoor').textContent='Stap voor stap';S.afgespeeld=true}
       else{p.textContent='✓ Klaar. Probeer de volgende opgave zelf.';S.gemaakt++}
       $('feedback').appendChild(p);sluitAf();zetAfspeelKnop();camNaar(volleBox(),1200);
-    } else{$('doevoor').textContent='Volgende stap ('+(d.i+1)+' van '+d.st.length+')';if(d.auto)S.wacht=setTimeout(function(){if(S.demo===d&&d.auto)volgendeStap()},wachttijd(s.tekst))}
+    } else{$('doevoor').textContent='Volgende stap ('+(d.i+1)+' van '+d.st.length+')';if(d.auto)S.wacht=window.OefenlabAnimatie.timeout(function(){if(S.demo===d&&d.auto)volgendeStap()},wachttijd(s.tekst))}
   });
 }
 function doeVoor(auto){
-  if(S.demo){clearTimeout(S.wacht);volgendeStap();return}
+  if(S.demo){window.OefenlabAnimatie.clear(S.wacht);volgendeStap();return}
   if(S.klaar&&S.modus!=='uitleg')return;
   if(!metGeo())S.geoAan=true;
   if(S.modus==='uitleg')$('samenvatting').open=false;
@@ -743,6 +748,7 @@ function maakVoorbeeld(eerste){
   var d=eerste?OPGAVEN[0]():OPGAVEN[Math.floor(Math.random()*OPGAVEN.length)]();
   d.mm=eerste?30:kies(d.maxL>=5?[20,25,30,35,40]:[20,25,30,35]);d.schaal=eerste?0.2:kies(d.schalen);
   d.F=Math.round(d.mm*d.schaal*100)/1000;d.m=Math.round(d.F*100)/1000;d.mStr=d.m<1?nl(d.m*1000)+' g':nl(d.m)+' kg';
+  if(d.scene.includes('f-water')){d.scene=sBoot(d.m);d.punt.y=331+(bootState(d.m).draft-.44)*50;}
   d.tekst=d.intro(d.soort==='gegeven'?nl(d.F)+' N':d.mStr);return d;
 }
 function zetModus(m,metHash){
@@ -771,7 +777,9 @@ function zetAfspeelKnop(){var b=$('afspelen'),o=$('speelknop'),st=S.demo?(S.demo
   o.innerHTML=ICOON[st];o.setAttribute('aria-label',st==='pauze'?'Pauzeer de uitleg':(st==='replay'?'Speel de uitleg opnieuw af':'Speel de uitleg af'));o.title=o.getAttribute('aria-label');
   o.hidden=!(S.modus==='uitleg'||S.demo)}
 function speelPauze(){
-  if(S.demo){S.demo.auto=!S.demo.auto;clearTimeout(S.wacht);if(S.demo.auto&&!S.demo.bezig)volgendeStap();zetAfspeelKnop();return}
+  if(S.demo&&S.demo.bezig){OefenlabAnimatie.pause(!OefenlabAnimatie.paused);return;}
+  OefenlabAnimatie.pause(false);
+  if(S.demo){S.demo.auto=!S.demo.auto;window.OefenlabAnimatie.clear(S.wacht);if(S.demo.auto&&!S.demo.bezig)volgendeStap();zetAfspeelKnop();return}
   doeVoor(true);
 }
 $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListener('click',speelPauze);
@@ -793,7 +801,15 @@ function kiesNiveau(n,metHash){
 var h=location.hash||'',m=/^#niveau([1-5])$/.exec(h);
 kiesNiveau(m?+m[1]:1,false);
 zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
-window.KT={S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus};
+var bootBediening=document.createElement('div');bootBediening.id='bootBediening';bootBediening.hidden=true;
+bootBediening.innerHTML='<label>Massa boot (kg) <input id="bootMassa" type="range" min="100" max="2500" step="20" value="420"></label><label>Dichtheid vloeistof (kg/m³) <input id="bootRho" type="range" min="800" max="1200" step="20" value="1000"></label><output id="bootMeting"></output><p class="tip">De massa bepaalt de diepgang. De losse pijl is jouw tekening: zet die zelf op de boot.</p>';
+$('blokVrij').appendChild(bootBediening);
+function bootChange(){BOOT.mass=+$('bootMassa').value;BOOT.rho=+$('bootRho').value;var b=bootState();$('bootMeting').textContent=nl(b.mass)+' kg · '+nl(b.rho)+' kg/m³ · diepgang '+nl(b.draft,2)+' m · verplaatst '+nl(b.volume,2)+' m³';if(S.modus==='vrij'&&+$('vrijScene').value===7){S.taak.scene=sBoot();$('scene').innerHTML=S.taak.scene;}}
+['bootMassa','bootRho'].forEach(function(id){$(id).addEventListener('input',bootChange)});
+function bootControls(){bootBediening.hidden=!(S.modus==='vrij'&&+$('vrijScene').value===7);}
+$('vrijScene').addEventListener('change',bootControls);document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',bootControls)});bootChange();
+OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
+window.KT={boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus};
 })();
 </script>
 <script src="../../terug.js" defer></script>

@@ -19,11 +19,11 @@ async function mount3D(box,build){ if(box){box._olBuild=build;if(document.queryS
   cv.addEventListener('pointerdown',e=>{ drag=[e.clientX,e.clientY]; cv.setPointerCapture(e.pointerId); if(tip) tip.hidden=true; });
   cv.addEventListener('pointermove',e=>{ if(!drag) return; B.g.rotation.y+=(e.clientX-drag[0])*.01; B.g.rotation.x=Math.max(-1.4,Math.min(1.4,B.g.rotation.x+(e.clientY-drag[1])*.01)); drag=[e.clientX,e.clientY]; idle=0; });
   const up=()=>{ drag=null; }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-  const t0=performance.now(); let last=t0;
+  const t0=window.OefenlabAnimatie.now(); let last=t0;
   const loop=now=>{ if(!box.isConnected){ R.dispose(); return; } const dt=Math.min(.05,(now-last)/1000); last=now; idle+=dt;
     if(B.tick&&!reduced) B.tick((now-t0)/1000,dt); if(!drag&&!reduced&&idle>.6&&B.spin!==0) B.g.rotation.y+=dt*(B.spin||.35);
-    R.render(scene,cam); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop); }
+    R.render(scene,cam); window.OefenlabAnimatie.frame(loop); };
+  window.OefenlabAnimatie.frame(loop); }
 /* bouwstenen */
 const GEO={}; const sphereG=(T,r)=>GEO['s'+r]||(GEO['s'+r]=new T.SphereGeometry(r,24,16));
 const ball3=(T,r,col,o={})=>new T.Mesh(sphereG(T,r),new T.MeshStandardMaterial({color:HEX(col),roughness:.42,metalness:o.metal?.35:.05,transparent:!!o.op,opacity:o.op||1}));

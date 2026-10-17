@@ -222,7 +222,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .free .seg button[aria-pressed="true"]{background:var(--green);color:#fff}
 </style>
 
-</head>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#wprev"></script></head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -573,10 +573,10 @@ class Viewer{
     this.particles=[]; this.labels=[]; this.showLabels=true; this.token=0;
     this.tmp=new THREE.Vector3(); this.tmp2=new THREE.Vector3();
     new ResizeObserver(()=>this.resize()).observe(host); this.resize();
-    this.last=performance.now(); this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.last=window.OefenlabAnimatie.now(); this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(this.reduced) this.controls.autoRotate=false;
-    const loop=t=>{this.tick(Math.min(0.05,(t-this.last)/1000));this.last=t;requestAnimationFrame(loop);};
-    requestAnimationFrame(loop);
+    const loop=t=>{this.tick(Math.min(0.05,(t-this.last)/1000));this.last=t;window.OefenlabAnimatie.frame(loop);};
+    window.OefenlabAnimatie.frame(loop);
   }
   resize(){const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
   mat(color,opts){const k=color+(opts?JSON.stringify(opts):'');if(!this.mats[k])this.mats[k]=new THREE.MeshToonMaterial(Object.assign({color,gradientMap:this.grad},opts||{}));return this.mats[k];}
@@ -670,7 +670,7 @@ class Viewer{
   arrangeMolecule(m){
     const geo=molGeom(m), used=new Set(), tok=this.token;
     geo.atoms.forEach(a=>{const p=this.particles.find((p,i)=>p.kind===a.el&&!used.has(p)); if(p){used.add(p);p.target.set(...a.p);}});
-    setTimeout(()=>{ if(tok!==this.token) return; const g=new THREE.Group(); geo.bonds.forEach(([i,j])=>this.stick(g,geo.atoms[i].p,geo.atoms[j].p)); this.bondG=g; this.root.add(g); },this.reduced?0:650);
+    window.OefenlabAnimatie.timeout(()=>{ if(tok!==this.token) return; const g=new THREE.Group(); geo.bonds.forEach(([i,j])=>this.stick(g,geo.atoms[i].p,geo.atoms[j].p)); this.bondG=g; this.root.add(g); },this.reduced?0:650);
   }
   arrangeSalt(c,a,nc,na){
     const pos=this.unitLayout(c,a,nc,na); const usedC=this.particles.filter(p=>p.kind===c.id), usedA=this.particles.filter(p=>p.kind===a.id);
@@ -1099,7 +1099,7 @@ function renderAnswer(n){
   const fb=(c,m)=>{const e=$('#fb3');e.className='fb '+c;e.innerHTML=m;};
   if(q.done){ inp.disabled=true; wrap.querySelectorAll('button').forEach(b=>b.disabled=true);
     fb(q.revealed?'bad':'good',q.revealed?revealMsg():'<b>Goed!</b> '+doneMsg()); return; }
-  if(!('ontouchstart' in window)) setTimeout(()=>inp.focus({preventScroll:true}),50);
+  if(!('ontouchstart' in window)) window.OefenlabAnimatie.timeout(()=>inp.focus({preventScroll:true}),50);
   $('#f3').onsubmit=e=>{ e.preventDefault();
     const r=f?checkFormula(q,inp.value):checkName(q,inp.value);
     if(r.ok){ fb('good','<b>Goed!</b> '+doneMsg()); finish(false); }
@@ -1138,7 +1138,7 @@ function renderNext(){
            :Q.adapt==='down'?`<div class="fb bad">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende vraag →'}</button><span class="small">Tip: draai de stof rechts en kies “Stof (veel deeltjes)”.</span></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderSummary(); } else { round.i++; startQuestion(); } };
-  setTimeout(()=>$('#next').focus({preventScroll:true}),30);
+  window.OefenlabAnimatie.timeout(()=>$('#next').focus({preventScroll:true}),30);
 }
 function renderSummary(){
   const R=round.results, clean=R.filter(r=>r.clean).length, rev=R.filter(r=>r.revealed).length, fix=R.length-clean-rev;
@@ -1293,7 +1293,7 @@ function walkHTML(examples,title='Stap voor stap'){
 }
 function wireWalk(examples){
   let ex=0, i=0;
-  const stop=()=>{ clearTimeout(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
+  const stop=()=>{ window.OefenlabAnimatie.clear(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
   const go=k=>{ const st=examples[ex].steps; i=Math.max(0,Math.min(st.length-1,k)); WALK.token++;
     document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
@@ -1305,16 +1305,17 @@ function wireWalk(examples){
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
-    WALK.timer=setTimeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
+    WALK.timer=window.OefenlabAnimatie.timeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
   document.getElementById('wprev').onclick=()=>{ stop(); go(i-1); };
   document.getElementById('wnext').onclick=()=>{ stop(); go(i+1); };
-  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ stop(); return; } if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
+  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
+  OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
   go(0);
 }
 /* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
-function walkSeq(tok,list,dt){ list.forEach((fn,k)=>setTimeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
+function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
 /* ---------- stap-voor-stap-voorbeelden Formulelab ---------- */
 function wtBuild(list,isIon){ if(!viewer) return; viewer.clear(); stage(null); list.forEach(k=>viewer.addBuild(k,isIon)); }
@@ -1333,9 +1334,9 @@ function FL_WALK(){
      go:tok=>{ setVMode('one'); wtBuild([]); const seq=['Al','SO4','SO4','Al','SO4']; let t=0, txt=[];
        walkSeq(tok,seq.map(k=>()=>{ wtAdd(k,true); t+=ION[k].q; txt.push(ionHTML(ION[k])); const e=document.getElementById('wtally'); if(e) e.innerHTML=`${txt.join(' + ')} → lading ${chg(t)}${t===0?' ✓':''}`; cap(`<div class="hand">Totale lading: <b>${chg(t)}</b></div>`); }),1100); }},
     {t:'4. De kleinste verhouding', h:`<p>2 × ${ionHTML(Al)} = 6+ en 3 × ${ionHTML(SO4)} = 6−. Samen is de lading 0.</p><p>Kleiner kan niet. Dit is geen molecuul: de formule geeft alleen de verhouding van de ionen.</p>`,
-     go:tok=>{ setVMode('one'); wtBuild(['Al','Al','SO4','SO4','SO4'],true); setTimeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(Al,SO4,2,3); },500); cap('<div class="hand">2 : 3</div>'); }},
+     go:tok=>{ setVMode('one'); wtBuild(['Al','Al','SO4','SO4','SO4'],true); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(Al,SO4,2,3); },500); cap('<div class="hand">2 : 3</div>'); }},
     {t:'5. Schrijf de formule', h:`<p>Eerst het positieve ion, dan het negatieve. Het aantal schrijf je klein áchter het ion.</p><p>SO<sub>4</sub> komt 3 keer voor. Daarom zet je het tussen haakjes:</p><p class="wbig">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></p>`,
-     go:tok=>{ setVMode('one'); wtBuild(['Al','Al','SO4','SO4','SO4'],true); setTimeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(Al,SO4,2,3); },300); cap('<div><span class="f">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span> · aluminiumsulfaat</div>'); }},
+     go:tok=>{ setVMode('one'); wtBuild(['Al','Al','SO4','SO4','SO4'],true); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(Al,SO4,2,3); },300); cap('<div><span class="f">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span> · aluminiumsulfaat</div>'); }},
     {t:'6. In het echt: een rooster', h:'<p>Een korrel aluminiumsulfaat bestaat uit heel veel ionen in een rooster. Overal is de verhouding 2 : 3.</p>',
      go:()=>{ setVMode('many'); show(itemFrom('salt:Al|SO4')); }},
   ]},
@@ -1346,7 +1347,7 @@ function FL_WALK(){
      go:tok=>{ setVMode('one'); wtBuild([]); const seq=['N','N','O','O','O','O']; const c={N:0,O:0};
        walkSeq(tok,seq.map(k=>()=>{ wtAdd(k,false); c[k]++; const e=document.getElementById('wtally'); if(e) e.textContent=`${c.N} × N en ${c.O} × O`; }),800); }},
     {t:'3. De atomen zitten aan elkaar', h:'<p>De atomen vormen samen één molecuul N<sub>2</sub>O<sub>4</sub>.</p>',
-     go:tok=>{ setVMode('one'); wtBuild(['N','N','O','O','O','O'],false); setTimeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeMolecule(N2O4); },400); }},
+     go:tok=>{ setVMode('one'); wtBuild(['N','N','O','O','O','O'],false); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeMolecule(N2O4); },400); }},
     {t:'4. Voorvoegsels', h:'<p>mono = 1 · di = 2 · tri = 3 · tetra = 4 · penta = 5</p><p>2 stikstof → <b>di</b>stikstof. 4 zuurstof → <b>tetra</b>…</p>',
      go:()=>{ cap('<div class="hand">di = 2, tetra = 4</div>'); }},
     {t:'5. Het laatste atoom krijgt -ide', h:'<p>Het laatste atoom krijgt de <b>-ide</b>-naam: zuurstof wordt <b>oxide</b>.</p>',
@@ -1364,7 +1365,7 @@ function FL_WALK(){
     {t:'3. Maak de lading 0', h:'<p>De twee ijzerionen moeten samen <b>6+</b> zijn. 6+ verdeeld over 2 ionen: elk ijzerion is <b>3+</b>.</p>',
      go:tok=>{ setVMode('one'); wtBuild(['O','O','O'],true); walkSeq(tok,[()=>{},()=>wtAdd('Fe3',true),()=>wtAdd('Fe3',true)],700); cap(`<div class="hand">2 × ${ionHTML(Fe3)} = 6+ en 3 × ${ionHTML(O)} = 6−</div>`); }},
     {t:'4. De lading in de naam', h:'<p>Lading 3+ schrijf je als Romeins cijfer: <b>(III)</b>.</p><p class="wbig">ijzer(III)oxide</p>',
-     go:tok=>{ setVMode('one'); wtBuild(['Fe3','Fe3','O','O','O'],true); setTimeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(Fe3,O,2,3); },400); cap('<div><span class="f">Fe<sub>2</sub>O<sub>3</sub></span> · ijzer(III)oxide</div>'); }},
+     go:tok=>{ setVMode('one'); wtBuild(['Fe3','Fe3','O','O','O'],true); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(Fe3,O,2,3); },400); cap('<div><span class="f">Fe<sub>2</sub>O<sub>3</sub></span> · ijzer(III)oxide</div>'); }},
   ]},
   ];
 }
@@ -1373,12 +1374,13 @@ function FL_WALK(){
 render();
 (async()=>{
   try{ THREE=await import('three'); ({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));
-    if(document.fonts&&document.fonts.load) await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible"'),new Promise(r=>setTimeout(r,1500))]);
+    if(document.fonts&&document.fonts.load) await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible"'),new Promise(r=>window.OefenlabAnimatie.timeout(r,1500))]);
     viewer=new Viewer($('#stage'));
     restoreAfterLoad();
   }catch(e){ console.warn(e); stage('De 3D-weergave kon niet laden (geen internet?). Oefenen werkt gewoon.'); }
 })();
 function restoreAfterLoad(){ if(tab==='oefen'&&Q) restoreViewer(); else if(tab==='uitleg'){ const b=document.querySelector('#wdots button.on'); b&&b.click(); } else if(tab==='verken'&&Object.keys(FREE.counts).length){ renderFree(); } else if(shown) show(shown); }
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{restoreAfterLoad();}};
 window.FL={Q:()=>Q,checkName,checkFormula,allItems,allSalts,MOLS,makeRound,S:()=>S,saltFormula,ION};
 </script>
 

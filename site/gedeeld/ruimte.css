@@ -10,6 +10,12 @@
 .ol-ruimte .ol-ruimte-info{margin:8px 0;max-width:68ch;font-size:15px;line-height:1.5;color:var(--ol-soft,#55647e)}
 .ol-ruimte label{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px}.ol-ruimte input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--vak,#c2410c)}
 .ol-ruimte select{font:inherit;min-height:44px;max-width:100%;background:#fff;color:#16233b;border:2px solid #c9d4e5;border-radius:8px}
-.ol-ruimte-zwevend{position:fixed;z-index:90;right:12px;bottom:54px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 80px);overflow:auto;margin:0;box-shadow:0 6px 30px #16233b33}
-.ol-ruimte-zwevend[data-mode="2d"]{width:auto;max-width:calc(100vw - 24px);padding:6px 10px}.ol-ruimte-zwevend[data-mode="2d"] .ol-ruimte-balk strong{display:none}
-@media(max-width:600px){.ol-ruimte-beeld{height:300px}.ol-ruimte{padding:8px}.ol-ruimte-zwevend{right:6px;bottom:54px;max-width:calc(100vw - 12px)}.ol-ruimte-balk{gap:5px}.ol-ruimte button{padding:6px 9px}}
+@media(max-width:600px){.ol-ruimte-balk{gap:5px}.ol-ruimte button{padding:6px 9px}}
+/* Eén bronbeeld met een 3D-laag op exact dezelfde plaats. De bronomvang en invoer blijven behouden. */
+.ol-ruimte{margin:0;padding:0;border:0;background:transparent;position:relative}
+.ol-ruimte-keuze{justify-content:flex-end;padding:4px 0}
+.ol-ruimte-content{position:relative;min-width:0}
+.ol-ruimte [data-ruimte-hidden]{visibility:hidden!important;pointer-events:none!important}
+.ol-ruimte-beeld{position:absolute!important;margin:0!important;border:1px solid var(--ol-line,#c9d4e5);border-radius:8px;z-index:2;min-width:0}
+.ol-ruimte [data-panel]{padding:6px 0}
+.ol-ruimte [data-panel] .ol-ruimte-info{font-size:14px;margin:5px 0}

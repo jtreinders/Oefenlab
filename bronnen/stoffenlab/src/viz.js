@@ -92,7 +92,7 @@ function clusterPts(n){ const pts=[[0,0]]; let k=0; while(pts.length<n&&k<400){ 
    groups: [{sp, n, mode:'solid'|'liquid'|'gas'|'cluster'|'drop'|'float'}]
    opties: fill (deel van de hoogte met vloeistof), temp (0..1 snelheid), settle (0..1: bezinken/ontmengen), border, tint */
 class PBox{
-  constructor(canvas,spec){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.spec=Object.assign({fill:.8,temp:.5,s:9,settle:0,border:true},spec); this.parts=[]; this.t=0; this.resize(); this.build(); this.loop=this.loop.bind(this); this.running=true; requestAnimationFrame(this.loop); }
+  constructor(canvas,spec){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.spec=Object.assign({fill:.8,temp:.5,s:9,settle:0,border:true},spec); this.parts=[]; this.t=0; this.resize(); this.build(); this.loop=this.loop.bind(this); this.running=true; window.OefenlabAnimatie.frame(this.loop); }
   resize(){ const r=this.c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); this.W=Math.max(80,r.width); this.H=Math.max(60,r.height); this.c.width=this.W*dpr; this.c.height=this.H*dpr; this.ctx.setTransform(dpr,0,0,dpr,0,0); }
   region(mode){ const W=this.W,H=this.H,pad=this.spec.s*1.2, f=this.spec.fill; if(mode==='gas') return [pad,pad,W-pad,H-pad]; return [pad,H*(1-f)+pad*.6,W-pad,H-pad]; }
   build(){ this._olRevision=(this._olRevision||0)+1; const S=this.spec; this.parts=[];
@@ -139,7 +139,7 @@ class PBox{
     if(S.fill>0&&S.groups.some(g=>g.mode!=='gas'&&g.mode!=='solid')){ ctx.fillStyle=S.tint||(isDark()?'rgba(90,140,200,.16)':'rgba(140,190,236,.22)'); ctx.fillRect(0,H*(1-S.fill),W,H*S.fill); }
     for(const p of this.parts) drawSp(ctx,p,S.s,ink);
     if(S.border){ ctx.strokeStyle=cssv('--line')||'#ccc'; ctx.lineWidth=2; ctx.strokeRect(1,1,W-2,H-2); } }
-  loop(){ if(!this.c.isConnected){ this.running=false; return; } if(!reduced||this.t<2) this.step(); this.draw(); requestAnimationFrame(this.loop); }
+  loop(){ if(!this.c.isConnected){ this.running=false; return; } if(!reduced||this.t<2) this.step(); this.draw(); window.OefenlabAnimatie.frame(this.loop); }
 }
 
 /* ============================================================
@@ -434,7 +434,7 @@ function wireSVG({l0='',dl='',m='',stretch=.25,label=''}={}){ const top=20, L0=1
    GASCILINDER (canvas): zuiger, temperatuur, hoeveelheid gas, manometer
    ============================================================ */
 class GasBox{
-  constructor(canvas,o){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.o=Object.assign({V:1,T:293,n:30,showGauge:true,pLabel:null,fixedV:false},o); this.parts=[]; this.t=0; this.resize(); this.sync(); this.loop=this.loop.bind(this); requestAnimationFrame(this.loop); }
+  constructor(canvas,o){ this.c=canvas;canvas._olBox=this;canvas.dataset.olId='box-'+(window.OefenlabBoxId=(window.OefenlabBoxId||0)+1); this.ctx=canvas.getContext('2d'); this.o=Object.assign({V:1,T:293,n:30,showGauge:true,pLabel:null,fixedV:false},o); this.parts=[]; this.t=0; this.resize(); this.sync(); this.loop=this.loop.bind(this); window.OefenlabAnimatie.frame(this.loop); }
   resize(){ const r=this.c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); this.W=Math.max(120,r.width); this.H=Math.max(120,r.height); this.c.width=this.W*dpr; this.c.height=this.H*dpr; this.ctx.setTransform(dpr,0,0,dpr,0,0); }
   set(o){ Object.assign(this.o,o); this.sync(); }
   geom(){ const W=this.W,H=this.H; const x0=20,x1=W*.62,yB=H-20,yTmax=30; const yT=yB-(yB-yTmax)*Math.min(1,this.o.V); return {x0,x1,yB,yT}; }
@@ -461,7 +461,7 @@ class GasBox{
       ctx.fillStyle=ink; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.fillText('druk',gx,gy+R+16); if(this.o.pLabel) ctx.fillText(this.o.pLabel,gx,gy+R+32);
       ctx.beginPath(); ctx.moveTo(g.x1,gy); ctx.lineTo(gx-R,gy); ctx.stroke(); }
   }
-  loop(){ if(!this.c.isConnected) return; this.draw(); this.t++; requestAnimationFrame(this.loop); }
+  loop(){ if(!this.c.isConnected) return; this.draw(); this.t++; window.OefenlabAnimatie.frame(this.loop); }
 }
 
 /* ============================================================

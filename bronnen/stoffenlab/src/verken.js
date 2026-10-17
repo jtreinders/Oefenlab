@@ -114,7 +114,7 @@ function labFase(ui){
   const pathFor=pts=>{ const W=360,H=270,ml=46,mr=14,mt=24,mb=40, Ts=M.map(p=>p[1]), Tmin=Math.min(...Ts),Tmax=Math.max(...Ts), step=(Tmax-Tmin)>400?100:(Tmax-Tmin)>150?50:(Tmax-Tmin)>80?20:10, lo=Math.floor(Tmin/step)*step, hi=Math.ceil(Tmax/step)*step;
     const X=v=>ml+v/tmax*(W-ml-mr), Y=v=>H-mb-(v-lo)/(hi-lo)*(H-mt-mb); return `<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="#2f6fb0" stroke-width="3.5" stroke-linejoin="round"/>`; };
   function upd(){ const [ph,T,f]=phase(); if($('#fcurve')) $('#fcurve').innerHTML=fullCurve(); if(box){ box.setPhase(ph,f); box.set({temp:Math.min(1,Math.max(.1,(T-t0)/(tEnd-t0)))}); } if($('#fstate')) $('#fstate').innerHTML=`<b>${nl(T,0)} °C</b> · ${label[ph]}`; }
-  const loop=()=>{ if(!playing||!$('#fcurve')) return; t=Math.min(tmax,t+tmax/600); upd(); if(t>=tmax){ playing=false; return; } requestAnimationFrame(loop); };
+  const loop=()=>{ if(!playing||!$('#fcurve')) return; t=Math.min(tmax,t+tmax/600); upd(); if(t>=tmax){ playing=false; return; } window.OefenlabAnimatie.frame(loop); };
   $('#fplay').onclick=()=>{ if(t>=tmax) t=0; if(!playing){ playing=true; loop(); } };
   $('#fpause').onclick=()=>{ playing=false; };
   $('#freset').onclick=()=>{ playing=false; t=0; upd(); };
@@ -309,7 +309,7 @@ function labVeilig(ui){
     const show=()=>{ const K=KAART[vwSt.k]; showView({html:kaartHTML(K),cls:'scrollview',cap:cap('Lees de kaart: welke gevaren, en wat doe je bij een ongeluk?')}); $('#vwfb').innerHTML=`<b>${cap1(K.n)}</b> is ${K.sym.map(x=>SYM[x].n).join(' en ')}. ${K.sym.map(x=>SYM[x].b).join(' ')}`; };
     $('#vwk').onchange=e=>{ vwSt.k=+e.target.value; show(); }; show(); return; }
   sub.innerHTML=`<div class="sliders"><label>Luchttoevoer: <b id="vwl"></b><input type="range" id="vwli" min="0" max="1" step="0.01" value="${vwSt.l}"></label></div><div class="fb good" id="vwfb"></div>`;
-  let raf=null; showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{ const box=el.querySelector('.wa'); const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(vwSt.l,performance.now()/1000); if(!reduced) setTimeout(()=>requestAnimationFrame(tick),90); }; tick(); }});
+  let raf=null; showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{ const box=el.querySelector('.wa'); const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(vwSt.l,window.OefenlabAnimatie.now()/1000); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); }; tick(); }});
   const upd=()=>{ const k=vlamSoort(vwSt.l), V=VLAM[k]; $('#vwl').textContent=vwSt.l<.25?'dicht':vwSt.l<.75?'half open':'helemaal open'; $('#vwfb').innerHTML=`<b>${cap1(V.n)}</b>: ${V.eig}. Gebruik: ${V.gebruik}.`; };
   $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); }; upd();
 }

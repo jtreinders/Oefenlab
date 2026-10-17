@@ -353,7 +353,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){.hbar.grow .hseg,.wpb span{transition:none}}
 </style>
 
-</head>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#mview" data-animatie-restart="#vPlay"></script></head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -706,14 +706,14 @@ class View2D{
     if(interactive) this.el.querySelectorAll('.mol').forEach(g=>g.onclick=()=>onRemove(+g.dataset.slot));
   }
   setLabels(on){this.labels=on; if(this.sc) this.el.querySelectorAll('text:not(.plus)').forEach(t=>t.style.display=on?'':'none');}
-  stopPlay(){ this.olStart=null;if(this.raf) cancelAnimationFrame(this.raf); this.raf=null; const l=this.el.querySelector('#anim'); if(l) l.innerHTML=''; this.el.querySelectorAll('#mols .mol').forEach(g=>g.style.opacity=''); }
+  stopPlay(){ this.olStart=null;if(this.raf) window.OefenlabAnimatie.cancelFrame(this.raf); this.raf=null; const l=this.el.querySelector('#anim'); if(l) l.innerHTML=''; this.el.querySelectorAll('#mols .mol').forEach(g=>g.style.opacity=''); }
   play(sc,done){
     this.stopPlay(); const pairs=mapAtoms(sc), layer=this.el.querySelector('#anim'), mols=this.el.querySelector('#mols');
     if(!layer) return;
     layer.innerHTML=pairs.map(([a],i)=>`<g data-i="${i}" transform="translate(${a.p[0].toFixed(3)} ${(-a.p[1]).toFixed(3)})">${atomSVG(a.el,0,0,a.r,this.labels)}</g>`).join('');
     const gs=[...layer.children]; const R=rng(7); const lift=pairs.map(()=>(R()-.5)*3);
     const molsL=[...mols.children].filter(g=>+g.dataset.slot<Q_L()), molsR=[...mols.children].filter(g=>+g.dataset.slot>=Q_L());
-    const T=reduced?0.01:2.6; const t0=performance.now();this.olStart=t0;this.olDuration=T;this.olPairs=pairs;
+    const T=reduced?0.01:2.6; const t0=window.OefenlabAnimatie.now();this.olStart=t0;this.olDuration=T;this.olPairs=pairs;
     molsR.forEach(g=>g.style.opacity=0);
     const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
     const step=now=>{ const t=Math.min(1,(now-t0)/1000/T);
@@ -722,8 +722,8 @@ class View2D{
       gs.forEach((g,i)=>{const [a,b]=pairs[i]; const x=a.p[0]+(b.p[0]-a.p[0])*mt, y=a.p[1]+(b.p[1]-a.p[1])*mt+Math.sin(Math.PI*mt)*lift[i];
         g.setAttribute('transform',`translate(${x.toFixed(3)} ${(-y).toFixed(3)})`); g.style.opacity=t>.88?1-(t-.88)/.12:1;});
       molsR.forEach(g=>g.style.opacity=Math.max(0,(t-.85)/.15));
-      if(t<1) this.raf=requestAnimationFrame(step); else { layer.innerHTML=''; molsL.forEach(g=>g.style.opacity=1); molsR.forEach(g=>g.style.opacity=1); this.raf=null; done&&done(); } };
-    this.raf=requestAnimationFrame(step);
+      if(t<1) this.raf=window.OefenlabAnimatie.frame(step); else { layer.innerHTML=''; molsL.forEach(g=>g.style.opacity=1); molsR.forEach(g=>g.style.opacity=1); this.raf=null; done&&done(); } };
+    this.raf=window.OefenlabAnimatie.frame(step);
   }
 }
 /* aantal beginstof-vakjes van de scène die nu getoond wordt */
@@ -1113,7 +1113,7 @@ function stCands(n,sel){
     ${givenPct?'<p class="small" style="margin:0">Deze percentages heb je bij onderdeel 4 leren uitrekenen.</p>':hint(`Per formule: massa van de formule-eenheid (Binas), massa van het ${EL_NAME[C.m]} erin (aantal × ${nl(AM[C.m])}), en dan deel / totaal × 100%.`)}
     <div class="tbl"><table class="ctab mtab"><thead><tr><th>formule</th>${cols==='all'?'<th>massa (u)</th><th>massa '+C.m+' (u)</th>':''}<th>massa% ${C.m}</th></tr></thead><tbody>${C.c.map(row).join('')}</tbody></table></div>
     ${givenPct?'':`<div class="actions"><button class="btn chk" type="button">Controleer</button></div>`}<div class="fb" id="fb-cand"></div></section>`;
-  if(givenPct){ if(!done) setTimeout(()=>{ if(Q===q&&!isDone('cands')){ Q.stepOk.cands=true; Q.si++; renderView(); renderStep(Q.si);} },0); return; }
+  if(givenPct){ if(!done) window.OefenlabAnimatie.timeout(()=>{ if(Q===q&&!isDone('cands')){ Q.stepOk.cands=true; Q.si++; renderView(); renderStep(Q.si);} },0); return; }
   if(done){ fbSet('#fb-cand','good','<b>Klopt!</b>'); return; }
   wireInputs(sel);
   $(sel+' .chk').onclick=()=>{ let msg=null; const set=m=>{if(!msg)msg=m;};
@@ -1154,7 +1154,7 @@ function finish(revealed){
   const q=Q; q.done=true; const clean=!q.revealed&&q.mist===0;
   round.results.push({q,clean,revealed:q.revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean); renderView(); renderNext();
-  if(q.type==='rx'&&!reduced&&view2) setTimeout(()=>{ if(Q===q) view2.play(buildScene(q.rx,q.rx.sol)); },400);
+  if(q.type==='rx'&&!reduced&&view2) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) view2.play(buildScene(q.rx,q.rx.sol)); },400);
 }
 function renderNext(){
   const last=round.i===round.qs.length-1;
@@ -1162,7 +1162,7 @@ function renderNext(){
            :Q.adapt==='down'?`<div class="fb bad">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende opgave →'}</button></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
-  setTimeout(()=>$('#next')?.focus({preventScroll:true}),30);
+  window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
 }
 function qLabel(q){ if(q.type==='mm') return `massa ${fmt(q.f)}`; if(q.type==='pct') return `massa% ${q.e} in ${fmt(q.f)}`; if(q.type==='rx') return `massa% ${fmt(slots(q.rx)[q.ti].f)} in ${eqHTML(q.rx,q.rx.sol)}`; return `${nl(q.given)}% ${q.C.m} → ${fmt(q.target)}`; }
 function renderSummary(){
@@ -1246,7 +1246,7 @@ function walkHTML(examples,title='Stap voor stap'){
 }
 function wireWalk(examples){
   let ex=0, i=0;
-  const stop=()=>{ clearTimeout(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
+  const stop=()=>{ window.OefenlabAnimatie.clear(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
   const go=k=>{ const st=examples[ex].steps; i=Math.max(0,Math.min(st.length-1,k)); WALK.token++;
     document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
@@ -1258,16 +1258,17 @@ function wireWalk(examples){
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
     try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
   const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
-    WALK.timer=setTimeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
+    WALK.timer=window.OefenlabAnimatie.timeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
   document.getElementById('wprev').onclick=()=>{ stop(); go(i-1); };
   document.getElementById('wnext').onclick=()=>{ stop(); go(i+1); };
-  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ stop(); return; } if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
+  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
+  OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
   go(0);
 }
 /* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
-function walkSeq(tok,list,dt){ list.forEach((fn,k)=>setTimeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
+function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
 /* ---------- stap-voor-stap-voorbeelden Massalab ---------- */
 /* staaf die stukje voor stukje groeit */
@@ -1277,7 +1278,7 @@ function growBar(container,groups,opt={}){
   const segs=[...bar.querySelectorAll('.hseg')], target=segs.map(s=>s.style.flexBasis||s.style.flex.split(' ').pop());
   if(reduced) return bar;
   segs.forEach((s,k)=>{ s.style.flex='0 0 0%'; s.style.transitionDelay=(k*0.18)+'s'; });
-  requestAnimationFrame(()=>requestAnimationFrame(()=>segs.forEach((s,k)=>{ s.style.flex='0 0 '+target[k]; })));
+  window.OefenlabAnimatie.frame(()=>window.OefenlabAnimatie.frame(()=>segs.forEach((s,k)=>{ s.style.flex='0 0 '+target[k]; })));
   return bar;
 }
 function wtMassView(f,e,stage){
@@ -1297,7 +1298,7 @@ function wtCandView(C,given,shownUpTo,win){
   bars.innerHTML=`<div class="barlbl">Massapercentage ${EL_NAME[C.m]} (${C.m}) · rode streep = gemeten ${nl(given)}%</div><div class="pbars">${C.c.map((f,k)=>`<div class="wpbrow ${win===f?'win':''}"><b>${fmt(f)}</b><div class="wpb"><span data-w="${k<shownUpTo?pctOf(f,C.m).toFixed(2):0}" style="background:${COLOR[C.m]}"></span><i style="left:${given}%"></i></div><b>${k<shownUpTo?nl(pctOf(f,C.m))+'%':'?'}</b></div>`).join('')}</div>`;
   const sp=[...bars.querySelectorAll('.wpb span')];
   sp.forEach((s,k)=>{ if(k<shownUpTo-1||reduced) s.style.transition='none', s.style.width=s.dataset.w+'%'; });
-  requestAnimationFrame(()=>requestAnimationFrame(()=>sp.forEach(s=>s.style.width=s.dataset.w+'%')));
+  window.OefenlabAnimatie.frame(()=>window.OefenlabAnimatie.frame(()=>sp.forEach(s=>s.style.width=s.dataset.w+'%')));
   cap.innerHTML=`<div class="small">Welke formule hoort bij ${nl(given)}% ${EL_NAME[C.m]}?</div>`;
 }
 function ML_WALK(){
@@ -1325,7 +1326,7 @@ function ML_WALK(){
     {t:'2. Massa vóór de pijl',h:`<p class="wmass">CH<sub>4</sub>: 16,0 u · 2 O<sub>2</sub>: 2 × 32,0 = 64,0 u<br>samen <b>${nl(tot('L'))} u</b></p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
     {t:'3. Massa na de pijl',h:`<p class="wmass">CO<sub>2</sub>: 44,0 u · 2 H<sub>2</sub>O: 2 × 18,0 = 36,0 u<br>samen <b>${nl(tot('R'))} u</b></p><p>Beide staven rechts zijn even lang.</p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
     {t:'4. Waarom is dat zo?',h:'<p>Bij een reactie verdwijnen er geen atomen en komen er geen bij. Ze worden alleen anders gegroepeerd. Daarom blijft de massa gelijk: de <b>wet van behoud van massa</b>.</p>',dur:6,
-     go:tok=>{ VK={type:'rx',rx,showAll:true}; renderView(); setTimeout(()=>{ if(tok===WALK.token&&view2) view2.play(buildScene(rx,rx.sol)); },500); }},
+     go:tok=>{ VK={type:'rx',rx,showAll:true}; renderView(); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&view2) view2.play(buildScene(rx,rx.sol)); },500); }},
   ]},
   ];
 }
@@ -1344,6 +1345,7 @@ window.OefenlabRuimteData=()=>{
  if(it.C){let x=0;return it.C.c.map(f=>{const a=item(f,[x,0,0]);x+=geomOf(f).w+2;return a;});}
  return null;
 };
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{if(view2){view2.stop?.();renderView();$('#vPlay').click();}}};
 window.ML={AM,massOf,pctOf,makeItem,Q:()=>Q,RX_OK,CANDS,MM_LIST,PCT_LIST};
 
 </script>

@@ -153,7 +153,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 :root{--bg:var(--ol-bg);--surface:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--good:var(--ol-good);--bad:var(--ol-bad);--good-bg:var(--ol-good-bg);--bad-bg:var(--ol-bad-bg);--body:var(--ol-font)}
 .niveau[aria-pressed="true"]{border-color:var(--vak)}
 </style>
-</head>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script></head>
 <body data-vak="natuurkunde">
 
 <div class="wrap">
@@ -683,7 +683,7 @@ function toon(){
   $('invoer').innerHTML=h;$('invoer').hidden=!h;
   [].forEach.call($('invoer').querySelectorAll('input'),function(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter')controleer()})});
   [].forEach.call($('invoer').querySelectorAll('#richting button'),function(b){b.addEventListener('click',function(){if(S.klaar)return;S.richting=b.dataset.v;[].forEach.call($('richting').children,function(c){c.setAttribute('aria-pressed',String(c===b))})})});
-  clearTimeout(S.wacht);S.afgespeeld=false;zetAfspeelKnop();
+  window.OefenlabAnimatie.clear(S.wacht);S.afgespeeld=false;zetAfspeelKnop();
   $('feedback').innerHTML='';$('toon').hidden=true;$('doevoor').hidden=false;$('doevoor').disabled=false;$('doevoor').textContent=S.modus==='uitleg'?'Stap voor stap':'Doe voor';$('doevoor').className=S.modus==='uitleg'?'knop':'knop stil';
   $('controleer').disabled=false;$('controleer').className='knop hoofd';$('volgende').className='knop';
   maakSchat();zichtbaarheid();
@@ -778,8 +778,8 @@ function toonUitwerking(){
 /* ---------- doe voor: de opgave stap voor stap oplossen ---------- */
 function anim(ms,fn,klaar){
   var g=GEN,t0=null;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)ms=0;
-  function f(ts){if(g!==GEN)return;if(t0===null)t0=ts;var k=ms?Math.min(1,(ts-t0)/ms):1,e=k<0.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;fn(e);if(k<1)requestAnimationFrame(f);else klaar()}
-  requestAnimationFrame(f);
+  function f(ts){if(g!==GEN)return;if(t0===null)t0=ts;var k=ms?Math.min(1,(ts-t0)/ms):1,e=k<0.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;fn(e);if(k<1)window.OefenlabAnimatie.frame(f);else klaar()}
+  window.OefenlabAnimatie.frame(f);
 }
 /* ---------- voordoen: ondertitel, handgeschreven notities en oplichtende markering ---------- */
 var MINDER=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches),NOTA={regel:0};
@@ -792,11 +792,11 @@ function schrijf(tekst,kl,pos){
   var t,i=0,g=GEN;
   if(pos)t=svgEl('text',{'class':'hand',x:r1(pos.x),y:r1(pos.y)},$('notities'));
   else{var kb=$('kladblok');kb.hidden=false;t=document.createElement('div');kb.appendChild(t)}
-  if(MINDER){t.textContent=tekst;setTimeout(function(){if(g===GEN)kl()},150);return}
-  (function volg(){if(g!==GEN)return;i++;t.textContent=tekst.slice(0,i);if(i<tekst.length)setTimeout(volg,38);else setTimeout(function(){if(g===GEN)kl()},250)})();
+  if(MINDER){t.textContent=tekst;window.OefenlabAnimatie.timeout(function(){if(g===GEN)kl()},150);return}
+  (function volg(){if(g!==GEN)return;i++;t.textContent=tekst.slice(0,i);if(i<tekst.length)window.OefenlabAnimatie.timeout(volg,38);else window.OefenlabAnimatie.timeout(function(){if(g===GEN)kl()},250)})();
 }
 function na(){var f=[].slice.call(arguments);return function(kl){var i=0,g=GEN;(function volg(){if(g!==GEN)return;if(i>=f.length){kl();return}f[i++](volg)})()}}
-function wacht(ms){return function(kl){var g=GEN;setTimeout(function(){if(g===GEN)kl()},MINDER?Math.min(ms,150):ms)}}
+function wacht(ms){return function(kl){var g=GEN;window.OefenlabAnimatie.timeout(function(){if(g===GEN)kl()},MINDER?Math.min(ms,150):ms)}}
 function doe(fn){return function(kl){fn();kl()}}
 function schrijfF(t,pos){return function(kl){schrijf(t,kl,pos)}}
 
@@ -891,11 +891,11 @@ function volgendeStap(){
   s.doe(function(){
     d.bezig=false;d.i++;$('doevoor').disabled=false;
     if(d.i>=d.st.length){S.demo=null;wisMarkering();var p=document.createElement('p');p.className='melding goed';if(S.modus==='uitleg'){p.textContent='✓ Klaar. Kies Ander voorbeeld, of ga naar Oefenen.';$('doevoor').textContent='Stap voor stap';S.afgespeeld=true}else{S.gemaakt++;p.textContent='✓ Klaar. Probeer de volgende opgave zelf.'}$('feedback').appendChild(p);sluitAf();zetAfspeelKnop();camNaar(volleBox(),1200)}
-    else{$('doevoor').textContent='Volgende stap ('+(d.i+1)+' van '+d.st.length+')';if(d.auto)S.wacht=setTimeout(function(){if(S.demo===d&&d.auto)volgendeStap()},wachttijd(s.tekst))}
+    else{$('doevoor').textContent='Volgende stap ('+(d.i+1)+' van '+d.st.length+')';if(d.auto)S.wacht=window.OefenlabAnimatie.timeout(function(){if(S.demo===d&&d.auto)volgendeStap()},wachttijd(s.tekst))}
   });
 }
 function doeVoor(auto){
-  if(S.demo){clearTimeout(S.wacht);volgendeStap();return}
+  if(S.demo){window.OefenlabAnimatie.clear(S.wacht);volgendeStap();return}
   if(S.klaar&&S.modus!=='uitleg')return;
   if(tweeD())S.geoAan=true;
   if(S.modus==='uitleg')$('samenvatting').open=false;
@@ -915,7 +915,9 @@ function zetAfspeelKnop(){var b=$('afspelen'),o=$('speelknop'),st=S.demo?(S.demo
   o.innerHTML=ICOON[st];o.setAttribute('aria-label',st==='pauze'?'Pauzeer de uitleg':(st==='replay'?'Speel de uitleg opnieuw af':'Speel de uitleg af'));o.title=o.getAttribute('aria-label');
   o.hidden=!(S.modus==='uitleg'||S.demo)}
 function speelPauze(){
-  if(S.demo){S.demo.auto=!S.demo.auto;clearTimeout(S.wacht);if(S.demo.auto&&!S.demo.bezig)volgendeStap();zetAfspeelKnop();return}
+  if(S.demo&&S.demo.bezig){OefenlabAnimatie.pause(!OefenlabAnimatie.paused);return;}
+  OefenlabAnimatie.pause(false);
+  if(S.demo){S.demo.auto=!S.demo.auto;window.OefenlabAnimatie.clear(S.wacht);if(S.demo.auto&&!S.demo.bezig)volgendeStap();zetAfspeelKnop();return}
   doeVoor(true);
 }
 $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListener('click',speelPauze);
@@ -1062,9 +1064,9 @@ var hs=(location.hash||'').slice(1),start=document.getElementById(hs);
 kiesSec(start&&start.dataset&&start.dataset.s?start.dataset.s:'lijn',false);
 if(hs==='vrij'||hs==='uitleg')zetModus(hs,false);
 window.KS={S:S,G:G,get R(){return R},get L(){return L},get K(){return K},set K(v){K=v;tekenKloon()},lijn:function(a,b){L.push({x1:a.x,y1:a.y,x2:b.x,y2:b.y,el:el('line',{'class':'werklijn',x1:a.x,y1:a.y,x2:b.x,y2:b.y},$('lijnen'))})},controleer:controleer,nieuw:nieuw,modus:zetModus,klopt:function(){var t=S.taak;if(S.sec==='lijn')return S.sub==='reken'?(invoerGoed()&&S.richting===t.richting):(afst(R[0],t.O)<=6&&afst(R[0].tip(),t.doel[0])<=2);return (S.sec==='kopstaart'?kloonGoed():t.lijnen.every(lijnGoed))&&pijlenGoed()&&invoerGoed()},tekenGeo:tekenGeo};
+OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
 })();
 </script>
 <script src="../../terug.js" defer></script>
-<script type="module" src="../../gedeeld/ruimte-apps.js" data-ruimte-app="kracht"></script>
 </body>
 </html>

@@ -116,9 +116,9 @@ function renderQuestion(){
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
-function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) requestAnimationFrame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
+function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
 const stepDone=i=>i<Q.si||Q.done;
-function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
+function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&window.OefenlabAnimatie.timeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
 function revealBtn(wrap,fn){ if(Q.mist>=3&&!wrap.querySelector('.reveal')){ const b=document.createElement('button'); b.className='link reveal'; b.type='button'; b.textContent='Toon het antwoord'; b.onclick=fn; wrap.querySelector('.actions').appendChild(b);} }
 function stepHead(n,s,done){ return `<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>${s.title}</span></h3>${s.hint&&!done?hint(s.hint):''}`; }
 function renderStep(i){ const s=Q.steps[i], wrap=$('#wrap-'+i); ({choice:stChoice,num:stNum,rows:stRows})[s.t](s,i,wrap); }
@@ -162,7 +162,7 @@ function stNum(s,i,wrap){
     if(msg){ Q.mist++; fbSet(fb,'bad',msg); revealBtn(wrap,()=>{ Q.revealed=true; s.fields.forEach(f=>{const el=$(`#f-${i}-${f.id}`); el.value=f.show??fmtAns(f); el.disabled=true; el.classList.remove('no');}); wrap.querySelector('.chk')?.remove(); const m='Zo moet het: '+(s.why||''); Q.st['fb'+i]=m; fbSet(fb,'bad',m); advance(); }); return; }
     ins.forEach(x=>x.disabled=true); wrap.querySelector('.chk').remove(); Q.st['fb'+i]=good(); fbSet(fb,'good',good()); s.onOk&&s.onOk(); advance();
   };
-  if(!done&&i===Q.si) setTimeout(()=>ins[0]&&ins[0].focus({preventScroll:true}),80);
+  if(!done&&i===Q.si) window.OefenlabAnimatie.timeout(()=>ins[0]&&ins[0].focus({preventScroll:true}),80);
 }
 function fmtAns(f){ if(f.show!=null) return f.show; const w=f.want; if(NIV==='havo'&&(Math.abs(w)>=1e5||(Math.abs(w)<1e-3&&w!==0))) return sci(w,3); return String(+w.toPrecision(6)).replace('.',','); }
 /* ---------- rijen: per regel een keuze (labels, sorteren) ---------- */
@@ -197,7 +197,7 @@ function renderNext(){
            :Q.adapt==='down'?`<div class="fb bad">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${Q.extra?`<div class="card extra">${Q.extra}</div>`:''}${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende opgave →'}</button></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
-  setTimeout(()=>$('#next')?.focus({preventScroll:true}),30);
+  window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
 }
 function renderSummary(){
   const R=round.results, clean=R.filter(r=>r.clean).length, rev=R.filter(r=>r.revealed).length, fix=R.length-clean-rev, L=LEVELS.find(l=>l.id===round.level);

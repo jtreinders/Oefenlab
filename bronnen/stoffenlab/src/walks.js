@@ -16,7 +16,7 @@ function vTrans(name,capt){
     const go=f=>{ if(name==='smelten') box.setPhase('smelt',f); else if(name==='stollen') box.setPhase('smelt',1-f); else if(name==='verdampen') box.setPhase('kook',f); else if(name==='condenseren') box.setPhase('kook',1-f); else if(name==='sublimeren') box.setPhase('sublim',f); else box.setPhase('sublim',1-f);
       box.set({temp:name==='smelten'||name==='verdampen'||name==='sublimeren'?.2+.6*f:.8-.6*f}); };
     box.setPhase(from[0],from[1]); go(0);
-    if(reduced){ go(1); return; } const t0=performance.now()+700, dur=3200; const tick=now=>{ if(!el.isConnected) return; const k=clamp01((now-t0)/dur); go(k); if(k<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }}; }
+    if(reduced){ go(1); return; } const t0=window.OefenlabAnimatie.now()+700, dur=3200; const tick=now=>{ if(!el.isConnected) return; const k=clamp01((now-t0)/dur); go(k); if(k<1) window.OefenlabAnimatie.frame(tick); }; window.OefenlabAnimatie.frame(tick); }}; }
 const smallTable=(head,rows)=>`<table class="ctab"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 function buildWalks(){

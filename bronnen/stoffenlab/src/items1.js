@@ -9,7 +9,7 @@ const vBeaker=(look,zoom,cap,zo={})=>({html:`<div class="duo"><div class="bk">${
   after:el=>{ if(zoom) new PBox(el.querySelector('.zoom'),Object.assign({fill:.96,s:6.5,border:false,dense:.17},zo,{groups:zoom})); }});
 const vSVG=(svg,cap,cls='')=>({html:`<div class="svgwrap ${cls}">${svg}</div>`,cap});
 /* animeer: fn(t) geeft html voor t van 0 naar 1 */
-function animate(box,dur,fn,done){ if(reduced){ box.innerHTML=fn(1); done&&done(); return; } const t0=performance.now(); const tick=now=>{ if(!box.isConnected) return; const t=Math.min(1,(now-t0)/dur); box.innerHTML=fn(t); if(t<1) requestAnimationFrame(tick); else done&&done(); }; requestAnimationFrame(tick); }
+function animate(box,dur,fn,done){ if(reduced){ box.innerHTML=fn(1); done&&done(); return; } const t0=window.OefenlabAnimatie.now(); const tick=now=>{ if(!box.isConnected) return; const t=Math.min(1,(now-t0)/dur); box.innerHTML=fn(t); if(t<1) window.OefenlabAnimatie.frame(tick); else done&&done(); }; window.OefenlabAnimatie.frame(tick); }
 const cap=(t,small)=>`<div class="hand">${t}</div>${small?`<div class="small">${small}</div>`:''}`;
 const yn=[{v:'ja',h:'ja'},{v:'nee',h:'nee'}];
 const GEN={};
