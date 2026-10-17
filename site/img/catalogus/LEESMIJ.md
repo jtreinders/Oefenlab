@@ -43,6 +43,13 @@ Dit gebruikt dezelfde centrale module. De koppeling reageert ook op nieuw gerend
 
 ## Metadata en bronnen
 
+`didactisch_gebruik` maakt de beschreven toepassing expliciet. `licentie` is
+`null` en `licentiestatus` is `niet_vastgelegd` wanneer de aangeleverde registratie
+geen licentiebewijs bevat. Een inhoudelijke goedkeuring is geen bewijs van rechten.
+Er zijn geen licenties verzonnen of goedkeuringsstatussen verhoogd. De centrale
+leerlingselectie blokkeert daarnaast 3D-atoombeelden buiten waterstof, helium,
+lithium en stikstof, ook als een catalogusregel per ongeluk goedgekeurd wordt.
+
 Ieder record bevat onderwerp, categorie, Nederlands WebP-pad, type, beschrijving, bijschrift, mogelijke labs, werkelijk gekoppelde labs, niveau, status, grondslag van de goedkeuring en opmerkingen. `voorkeur` bepaalt welk vrijgegeven beeld bij een algemeen onderwerp wordt gekozen. `weergave` onderscheidt `bohr-2d`, `bohr-3d` en `rutherford-3d`. `zoektermen` bevat onder andere bestaande labnamen zoals `keukenzout` en `olie`.
 
 De bron-ID blijft gelijk wanneer een foutieve naam wordt gecorrigeerd. Zo is `glas-vergelijking` de bron-ID van kaarsvet, maar zijn onderwerp en nieuw bestandspad correct. `bronbestand` en `bron_sha256` verwijzen naar het oorspronkelijke bestand in de aangeleverde ZIP. De oorspronkelijke PNG/JPEG-bestanden blijven in die bronpakketten; alleen de kleinere WebP-versies gaan mee in de website. Er zijn geen bronnen verwijderd of identieke bestanden samengevoegd: geen van de 96 bronnen was byte-identiek.

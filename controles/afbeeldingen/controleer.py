@@ -13,7 +13,8 @@ fouten = []
 ids, paden, bronnen = set(), set(), set()
 vereist = {'id', 'onderwerp', 'categorie', 'bestandsnaam', 'pad', 'type', 'beschrijving',
            'geschikte_labs', 'gebruikt_in', 'onderwijsniveau', 'status', 'opmerkingen',
-           'breedte', 'hoogte', 'bronbestand', 'bron_sha256', 'goedkeuring'}
+           'breedte', 'hoogte', 'bronbestand', 'bron_sha256', 'goedkeuring',
+           'licentie', 'licentiestatus', 'didactisch_gebruik'}
 goedgekeurde_3d = {'waterstof-rutherford-3d', 'lithium-rutherford-3d', 'stikstof-rutherford-3d-v1'}
 labs = {'nask-startlab': 'natuurkunde/nask-startlab/index.html', 'stoffenlab': 'scheikunde/stoffenlab.html',
         'deeltjeslab': 'scheikunde/deeltjeslab.html', 'formulelab': 'scheikunde/formulelab.html',
