@@ -542,12 +542,12 @@ function addVolume(dv){
 }
 /* een druppel groeit aan de punt, valt, en geeft een kringetje in de erlenmeyer */
 let kraanOpen=0, streamT=0;
-function dropAnim(delay=0){ const g=$('#drops'); if(!g||reduced) return;
-  const y1=yOf(50)+64, y2=()=>+$('#flaskLiq').getAttribute('y');
+function dropAnim(delay=0){ const g=$('#drops'),flask=$('#flaskLiq'); if(!g||!flask||reduced) return;
+  const y1=yOf(50)+64, y2=()=>+flask.getAttribute('y');
   const d=document.createElementNS('http://www.w3.org/2000/svg','path'); d.setAttribute('class','dropl'); d.setAttribute('d','M0 -5 Q4 1 0 4 Q-4 1 0 -5 Z'); d.setAttribute('transform',`translate(150 ${y1}) scale(0)`); g.appendChild(d);
   kraanOpen=Math.max(kraanOpen,.35+delay/1000);
   const t0=performance.now()+delay;
-  const st=t=>{ const e=t-t0; if(e<0){ requestAnimationFrame(st); return; }
+  const st=t=>{ if(!g.isConnected||!flask.isConnected){d.remove();return;} const e=t-t0; if(e<0){ requestAnimationFrame(st); return; }
     if(e<160){ const k=e/160; d.setAttribute('transform',`translate(150 ${y1+k*2}) scale(${(.3+.9*k).toFixed(2)})`); }
     else { const k=Math.min(1,(e-160)/230); const y=y1+2+(y2()-y1-2)*k*k; d.setAttribute('transform',`translate(150 ${y.toFixed(1)}) scale(1.2,${(1.2+.5*k).toFixed(2)})`);
       if(k>=1){ d.remove(); ripple(); return; } }
@@ -1162,10 +1162,11 @@ function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('na
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('#meterToggle').onchange=e=>{ showMeter=e.target.checked; drawApp(); };
 setTab('oefen');
-window.TL={setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
+window.TL={getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
 
 </script>
 
 <script src="../terug.js" defer></script>
+<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="titreren"></script>
 </body>
 </html>

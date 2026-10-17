@@ -150,7 +150,7 @@ function oplosSVG(s,t=1){ const st=s.opl, look=st.startsWith('lost op')?{liquid:
 /* capillaire buisjes: diameter d (mm), vloeistof water of kwik */
 function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=Math.min(150,120/d)*k, real=3/d*Math.abs(k), w=Math.max(6,d*9), base=190;
   const c=liq==='water'?'rgba(80,140,220,.75)':'rgba(170,175,185,.95)';
-  return `<svg viewBox="0 0 260 260" role="img" aria-label="capillair buisje">
+  return `<svg viewBox="0 0 260 260" role="img" ${ruimteSpec('capillair',{d,liq})} aria-label="capillair buisje">
     <rect x="20" y="${base}" width="220" height="56" fill="${c}"/><path d="M18 140 L18 248 L242 248 L242 140" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="${130-w/2}" y="${base-h}" width="${w}" height="${Math.max(0,248-(base-h))}" fill="${c}"/>
     <path d="M${130-w/2} ${base-h} Q130 ${base-h+k*Math.min(12,w*.45)} ${130+w/2} ${base-h}" fill="var(--card)" stroke="${liq==='water'?'#2f6fb0':'#777'}" stroke-width="1.5"/>

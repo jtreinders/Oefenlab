@@ -69,6 +69,7 @@ window.VAKKEN = [
 
    vak, onderwerp   de id's uit de lijst hierboven
    titel, tekst     wat de leerling op de kaart leest
+   niveau           (mag weg) leerjaar/niveau op de kaart, bijvoorbeeld 3vmbo
    soort            klein label op de kaart, bijvoorbeeld:
                     Leerpad, Oefenen, Simulatie, Spel, Animatie, Hulpmiddel
    plaatje          (mag weg) uitsnede uit de app, in de map img/, liggend 2:1
@@ -85,6 +86,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Vergelijkingen oplossen",
     soort: "Leerpad",
+    niveau: "2vmbo",
     tekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies vmbo kader/TL, TL of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
     plaatje: "img/vergelijkingen.jpg",
     bestand: "wiskunde/vergelijkingen/index.html",
@@ -97,6 +99,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Geodriehoek",
     soort: "Oefenen",
+    niveau: "2vmbo",
     tekst: "Meet hoeken met de geodriehoek. Kies eerst of de hoek scherp of stomp is.",
     plaatje: "img/geodriehoek.jpg",
     bestand: "wiskunde/geodriehoek.html"
@@ -105,6 +108,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Koershoekmeter",
     soort: "Oefenen",
+    niveau: "2vmbo",
     tekst: "Meet hoeken en koershoeken op een zeekaart en zet zelf een koers uit.",
     plaatje: "img/koershoekmeter.jpg",
     bestand: "wiskunde/koershoekmeter.html"
@@ -113,6 +117,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "figuren",
     titel: "Vlakke figuren",
     soort: "Leerpad",
+    niveau: "2vmbo",
     tekst: "Zes onderdelen en een herhaling: namen van figuren, hoeken in driehoeken en vierhoeken, driehoeken tekenen, parallellogram, ruit, vlieger en trapezium.",
     plaatje: "img/vlakke-figuren.jpg",
     bestand: "wiskunde/vlakke-figuren/index.html"
@@ -121,6 +126,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "rekenen",
     titel: "Rekenmachinehelpdesk fx-82NL+",
     soort: "Hulpmiddel",
+    niveau: "2vmbo",
     tekst: "Vind uitleg over je Casio fx-82NL+. Bekijk de knopstappen en oefen met dertig veelgebruikte handelingen.",
     plaatje: "img/rekenmachine.jpg",
     bestand: "wiskunde/rekenmachine.html"
@@ -155,6 +161,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten tekenen",
     soort: "Oefenen",
+    niveau: "3/4vmbo",
     tekst: "Teken een kracht als pijl: kies het aangrijpingspunt, de richting en de juiste lengte. Ook met de geodriehoek.",
     plaatje: "img/krachten-tekenen.jpg",
     bestand: "natuurkunde/krachten/krachten-tekenen.html"
@@ -163,6 +170,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten samenstellen",
     soort: "Oefenen",
+    niveau: "3/4vmbo",
     tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart en parallellogram.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
@@ -171,6 +179,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Hefbomen en katrollen",
     soort: "Oefenen",
+    niveau: "3/4vmbo",
     tekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
@@ -179,6 +188,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Druk",
     soort: "Oefenen",
+    niveau: "3/4vmbo",
     tekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
     plaatje: "img/druk.jpg",
     bestand: "natuurkunde/druk.html"
@@ -211,6 +221,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "straling",
     titel: "Animatie Straling",
     soort: "Animatie",
+    niveau: "4vmbo",
     tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je beantwoordt eerst een vraag om ze te openen.",
     plaatje: "img/straling.jpg",
     bestand: "natuurkunde/straling/index.html",
@@ -221,6 +232,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Gaslab",
     soort: "Leerpad",
+    niveau: "HV",
     tekst: "Gas en druk in het deeltjesmodel. Voor havo/vwo ook de gaswetten en de algemene gaswet.",
     plaatje: "img/gaslab.jpg",
     bestand: "natuurkunde/gaslab.html"
@@ -229,6 +241,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Materialenlab",
     soort: "Leerpad",
+    niveau: "HV",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
     bestand: "natuurkunde/materialenlab.html"
@@ -239,6 +252,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Stoffenlab",
     soort: "Leerpad",
+    niveau: "3vmbo",
     tekst: "Stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties. Met een leerpad voor vmbo en havo/vwo.",
     plaatje: "img/stoffenlab.jpg",
     bestand: "scheikunde/stoffenlab.html"
@@ -247,6 +261,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Scheidingslab",
     soort: "Leerpad",
+    niveau: "3vmbo",
     tekst: "Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.",
     plaatje: "img/scheidingslab.jpg",
     bestand: "scheikunde/scheidingslab.html"
@@ -255,6 +270,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Deeltjeslab",
     soort: "Leerpad",
+    niveau: "4vmbo",
     tekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan. Is een stof een metaal, een moleculaire stof of een zout?",
     plaatje: "img/deeltjeslab.jpg",
     bestand: "scheikunde/deeltjeslab.html"
@@ -263,6 +279,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "formules",
     titel: "Formulelab",
     soort: "Oefenen",
+    niveau: "4vmbo",
     tekst: "Oefen de formules en namen van zouten en moleculaire stoffen, van enkelvoudige tot samengestelde ionen.",
     plaatje: "img/formulelab.jpg",
     bestand: "scheikunde/formulelab.html"
@@ -271,6 +288,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Reactielab",
     soort: "Oefenen",
+    niveau: "3vmbo",
     tekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen, met steeds minder hulp.",
     plaatje: "img/reactielab.jpg",
     bestand: "scheikunde/reactielab.html"
@@ -279,6 +297,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Meetlab",
     soort: "Leerpad",
+    niveau: "3/4vmbo",
     tekst: "Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien en wetenschappelijke notatie, significante cijfers, volume bepalen en rekenen met percentages en een verhoudingstabel.",
     plaatje: "img/meetlab.jpg",
     bestand: "scheikunde/meetlab.html"
@@ -287,6 +306,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Massalab",
     soort: "Oefenen",
+    niveau: "3/4vmbo",
     tekst: "Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.",
     plaatje: "img/massalab.jpg",
     bestand: "scheikunde/massalab.html"
@@ -295,6 +315,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Titreerlab",
     soort: "Simulatie",
+    niveau: "3/4vmbo",
     tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.",
     plaatje: "img/titreerlab.jpg",
     bestand: "scheikunde/titreerlab.html"
@@ -322,6 +343,7 @@ window.ONDERDELEN = [
     vak: "biologie", onderwerp: "spijsvertering",
     titel: "Spijsverteringslab",
     soort: "Simulatie",
+    niveau: "2vmbo/2HV",
     tekst: "Volg je eten door het spijsverteringskanaal. Bekijk de organen in 2D of in een 3D-lichaam en oefen wat elk orgaan doet.",
     plaatje: "img/spijsvertering.jpg",
     bestand: "biologie/spijsvertering/spijsverteringslab.html"

@@ -207,7 +207,7 @@
     a.href = o.bestand;
     h.appendChild(a);
     k.appendChild(h);
-    var s = el('span', 'soort', o.soort || '');
+    var s = el('span', 'soort', [o.soort, o.niveau].filter(Boolean).join(' · '));
     if (o.slot) s.appendChild(el('span', 'slot', 'met vraag'));
     k.appendChild(s);
     if (o.tekst) k.appendChild(el('p', '', o.tekst));

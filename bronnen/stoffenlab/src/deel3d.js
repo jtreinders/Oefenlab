@@ -7,7 +7,7 @@ let THREE_P=null;
 const loadThree=()=>THREE_P||(THREE_P=import(window.THREE_URL||'../gedeeld/three/three.module.min.js').catch(()=>null));
 const HEX=c=>parseInt(String(c).replace('#',''),16);
 function v3D(build,fallback,capt){ return {html:`<div class="v3d"><div class="v3dfb">${fallback}</div><span class="v3dtip" hidden>sleep om te draaien</span></div>`,cap:capt,after:el=>mount3D(el.querySelector('.v3d')||el,build)}; }
-async function mount3D(box,build){ const T=await loadThree(); if(!T||!box||!box.isConnected) return;
+async function mount3D(box,build){ if(box){box._olBuild=build;if(document.querySelector('script[data-ruimte-app]'))return;} const T=await loadThree(); if(!T||!box||!box.isConnected) return;
   let R; try{ R=new T.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ return; }
   const w=Math.max(240,box.clientWidth||300), h=Math.round(Math.min(380,Math.max(240,w*.78)));
   R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setSize(w,h); R.domElement.setAttribute('aria-hidden','true');
