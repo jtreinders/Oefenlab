@@ -1,0 +1,39 @@
+# Stoffenonderzoekslab bouwen
+
+Dit is een zelfstandige aanvulling voor vmbo-KGT leerjaar 1/2. Er wordt niets in bestaande labs gewijzigd.
+
+## Bouwen
+
+Voer vanuit de repository uit:
+
+```sh
+python bronnen/stoffenonderzoekslab/build.py
+```
+
+Het script kopieert de bronbestanden naar `site/natuurkunde/stoffenonderzoekslab/` en neemt drie bestaande GHS-pictogrammen uit `bronnen/stoffenlab/src/ghs.js` over. Er zijn geen externe bouwpakketten nodig. Upload de gepubliceerde map en de gewijzigde `site/onderdelen.js` en `site/img/stoffenonderzoekslab.jpg`. Bouwen gebeurt niet op de webserver.
+
+## Bronstructuur
+
+- `engine.mjs`: toestand, dichtheden, eenheden, onderdompeling, uitzetting en filtratie.
+- `data.mjs`: oorspronkelijke leerdoelcodes, uitleg, controlevragen en variabele opgaven.
+- `app.mjs`: leerpad, experimenten, feedback, opslag en afspeelbediening.
+- `view2d.mjs`: eigen SVG-tekeningen.
+- `view3d.mjs`: 3D-opstellingen met de bestaande lokale Three.js r160 en OrbitControls.
+- `index.html`, `style.css`: shell en aanvullende opmaak bij de gedeelde Oefenlab-stijl.
+- `tests/`: model-, browser- en animatietests.
+- `DEKKING.md`: dekking van 18 leerdoelen en zeven practicathema’s.
+
+## Testen
+
+```sh
+node bronnen/stoffenonderzoekslab/tests/model.mjs
+python -m http.server 8765 --directory site
+# In een tweede terminal, met Playwright beschikbaar:
+node bronnen/stoffenonderzoekslab/tests/browser.cjs
+node bronnen/stoffenonderzoekslab/tests/animation.cjs
+python tools/controleer.py
+```
+
+Browsertests gebruiken standaard Chromium van Playwright. Optioneel: `BROWSER_PATH` (executable), `LAB_URL` (serveradres), `SHOTS_DIR` (schermafbeeldingen). Bij gebundelde Node-pakketten kan `NODE_PATH` nodig zijn. Browsertests gebruiken software-WebGL; er worden geen accounts of gebruikersbrowserprofielen gebruikt.
+
+`browser.cjs` test beide resoluties, alle modules/tabs/experimenten, alle 18 leerdoelen in volledige oefenrondes, fysieke meetgegevens, blokkeren van opslag, WebGL-fallback en externe/ontbrekende runtimeverzoeken. De voorspelbare toevalsstroom is alleen een testinstelling. `animation.cjs` controleert echte beweging zonder de instelling voor minder beweging.
