@@ -3,17 +3,17 @@ const nf=n=>new Intl.NumberFormat('nl-NL',{maximumFractionDigits:2}).format(n);
 
 export function pressureModel(state){
   const m=new Model(),{c,context='blocks',fraction=0}=state;
-  const unit=3/Math.sqrt(Math.max(c.A1,c.A2));
+  const unit=(context==='pin'?.5:3)/Math.sqrt(Math.max(c.A1,c.A2));
   for(let n=1;n<=2;n++){
     const x=n===1?-2.5:2.5,A=c['A'+n],F=c['F'+n],width=Math.sqrt(A)*unit,p=F/(A/10000),dip=fraction*.35*p/(p+20000),surface=-dip;
-    m.box([4.2,.28,4.2],context==='snow'?'#e3edf5':'#d4c3a6',[x,-.5,0]);
+    m.box([4.2,.28,4.2],context==='snow'?'#e3edf5':'#d4c3a6',[x,-.14,0]);
     const begin=m.g.children.length;
-    const contact=m.box([width,.07,width],'#1d4fd8',[x,surface,0]);contact.name='contact-'+n;
+    const contact=context==='pin'?m.mesh(new T.CylinderGeometry(width/Math.sqrt(Math.PI),width/Math.sqrt(Math.PI),.07,48),'#1d4fd8',[x,surface,0]):m.box([width,.07,width],'#1d4fd8',[x,surface,0]);contact.name='contact-'+n;
     if(context==='foundation'){m.box([width,.3,width],'#a3b5ca',[x,surface+.2,0]);m.box([Math.min(1.2,width),1.3,Math.min(1.2,width)],'#c98166',[x,surface+1,0]);}
     else if(context==='pin'){
       const r=width/Math.sqrt(Math.PI);m.mesh(new T.CylinderGeometry(.35,r,.9,32),'#a3b5ca',[x,surface+.5,0]);m.rod([x,surface+.95,0],[x,surface+1.5,0],.17,'#a3b5ca');m.box([.9,.13,.9],'#a3b5ca',[x,surface+1.55,0]);
     }else if(context==='knife'){
-      const shape=new T.Shape();shape.moveTo(-width/2,0);shape.lineTo(width/2,0);shape.lineTo(.6,1.3);shape.lineTo(-.6,1.3);shape.closePath();const blade=m.mesh(new T.ExtrudeGeometry(shape,{depth:width,bevelEnabled:false}),'#b1bfd0',[x,surface,-width/2]);blade.name='snijvlak';
+      const shape=new T.Shape();shape.moveTo(-width/2,0);shape.lineTo(width/2,0);shape.lineTo(1.8,1.3);shape.lineTo(-1.8,1.3);shape.closePath();const blade=m.mesh(new T.ExtrudeGeometry(shape,{depth:width,bevelEnabled:false}),'#b1bfd0',[x,surface,-width/2]);blade.name='snijvlak';
     }else m.box([width,context==='snow'?.25:1.2,width],'#a8c1e3',[x,surface+(context==='snow'?.18:.64),0]);
     const top=context==='snow'?.45:1.8;
     if(F>0)m.arrow([x,top+1.2,0],[x,top,0],'#c2410c',.065);

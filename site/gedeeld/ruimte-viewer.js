@@ -26,27 +26,32 @@ export function svgModel(svgs,profile='schema'){
   for(const svg of svgs.slice(0,4)){
     const visible=n=>{for(let p=n;p&&p!==svg.parentElement;p=p.parentElement){const st=getComputedStyle(p);if(st.display==='none'||st.visibility==='hidden'||Number(st.opacity)===0)return false;}return true;};
     const clone=svg.cloneNode(true),original=[svg,...svg.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')];
-    original.forEach((n,i)=>{const c=copies[i],s=getComputedStyle(n);if(!visible(n)||n.closest('defs,clipPath,mask,pattern')){if(!n.closest('defs'))c.setAttribute('display','none');}
+    original.forEach((n,i)=>{const c=copies[i],s=getComputedStyle(n);for(const a of [...c.attributes])if(a.name.includes(':')&&!/^(xml|xmlns|xlink):/.test(a.name))c.removeAttribute(a.name);if(!visible(n)||n.closest('defs,clipPath,mask,pattern')){if(!n.closest('defs'))c.setAttribute('display','none');}
       for(const k of ['fill','fill-opacity','stroke','stroke-width','stroke-opacity','opacity','font-size','font-weight','text-anchor'])c.setAttribute(k,s.getPropertyValue(k));c.removeAttribute('class');c.removeAttribute('style');});
     // Verwijder verborgen takken voordat SVGLoader de geometrie uitleest.
     clone.querySelectorAll('[display="none"]').forEach(n=>n.remove());
     const box=svg.viewBox.baseVal,w=box.width||600,h=box.height||400,sc=8/Math.max(w,h),g=new T.Group();g.position.x=offset;offset+=8.8;
-    const parsed=loader.parse(new XMLSerializer().serializeToString(clone));let order=0;
+    // SVG2 gebruikt href; de lokale r160-loader verwacht de xlink-variant.
+    clone.setAttributeNS('http://www.w3.org/2000/xmlns/','xmlns:xlink','http://www.w3.org/1999/xlink');
+    clone.querySelectorAll('use').forEach(n=>{const href=n.getAttribute('href')||n.getAttribute('xlink:href');if(href)n.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',href);});
+    const xml=new XMLSerializer().serializeToString(clone);if(new DOMParser().parseFromString(xml,'image/svg+xml').querySelector('parsererror'))throw Error('Ongeldige SVG voor 3D');
+    const parsed=loader.parse(xml);let order=0;
     for(const path of parsed.paths){const style=path.userData.style,node=path.userData.node,opacity=Number(style.opacity??1);if(opacity<=0)continue;
-      const z=(order++)*.025,fill=style.fill,stroke=style.stroke;
+      const z=(order++)*.025,fill=style.fill,stroke=style.stroke,depth=profile==='mechanics'?30:profile==='optics'?20:7;
       let color=path.color.getHex();
       if(String(fill).startsWith('url')){const id=String(fill).match(/#([^)'" ]+)/)?.[1],stop=id&&svg.querySelector('[id="'+CSS.escape(id)+'"] stop');color=stop?getComputedStyle(stop).stopColor:'#a9bfd3';}
       if(fill&&fill!=='none'){
         for(const shape of SVGLoader.createShapes(path)){
-          let geo=new T.ExtrudeGeometry(shape,{depth:profile==='mechanics'?30:profile==='optics'?20:7,bevelEnabled:false,curveSegments:12});
+          let geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:12});
           let m;if(node.nodeName==='circle'&&profile==='mechanics'){geo.computeBoundingBox();const center=geo.boundingBox.getCenter(new T.Vector3()),size=geo.boundingBox.getSize(new T.Vector3());geo.dispose();geo=new T.CylinderGeometry(size.x/2,size.x/2,30,40);m=new T.Mesh(geo,model.mat(color));m.rotation.x=Math.PI/2;m.position.set(center.x,center.y,z+15);
           }else if(node.nodeName==='circle'&&profile==='particles'){
             geo.computeBoundingBox();const center=geo.boundingBox.getCenter(new T.Vector3()),size=geo.boundingBox.getSize(new T.Vector3());geo.dispose();geo=new T.SphereGeometry(Math.max(size.x,size.y)/2,24,16);m=new T.Mesh(geo,model.mat(path.color.getHex(),{transparent:opacity<1,opacity}));m.position.set(center.x,center.y,z+size.x*.15);
-          }else{m=new T.Mesh(geo,model.mat(color,{side:T.DoubleSide,transparent:opacity<1,opacity:opacity*Number(style.fillOpacity??1)}));m.position.z=z;}
-          g.add(m);
+          }else{m=new T.Mesh(geo,model.mat(color,{side:T.DoubleSide,transparent:opacity*Number(style.fillOpacity??1)<1,opacity:opacity*Number(style.fillOpacity??1),polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-order}));m.position.z=z;}
+          m.renderOrder=order;g.add(m);
         }
       }
-      if(stroke&&stroke!=='none'&&!String(stroke).startsWith('url'))for(const sub of path.subPaths){const points=sub.getPoints(12);if(points.length<2)continue;const geometry=SVGLoader.pointsToStroke(points,style);if(geometry){const m=new T.Mesh(geometry,model.mat(stroke,{side:T.DoubleSide,transparent:opacity<1,opacity}));m.position.z=z+8;g.add(m);}}
+      let strokeColor=stroke;if(String(stroke).startsWith('url')){const id=String(stroke).match(/#([^)'" ]+)/)?.[1],stop=id&&svg.querySelector('[id="'+CSS.escape(id)+'"] stop');strokeColor=stop?getComputedStyle(stop).stopColor:'#647b92';}
+      if(stroke&&stroke!=='none')for(const sub of path.subPaths){const points=sub.getPoints(12);if(points.length<2)continue;const geometry=SVGLoader.pointsToStroke(points,style);if(geometry){const m=new T.Mesh(geometry,model.mat(strokeColor,{side:T.DoubleSide,transparent:opacity*Number(style.strokeOpacity??1)<1,opacity:opacity*Number(style.strokeOpacity??1)}));m.position.z=z+depth+8;m.renderOrder=order;g.add(m);}}
     }
     g.scale.set(sc,-sc,sc);g.position.x-=w*sc/2+box.x*sc;g.position.y=(h/2+box.y)*sc;model.g.add(g);
     for(const node of svg.querySelectorAll('text')){if(!node.textContent.trim()||!visible(node)||node.closest('[hidden]'))continue;const st=getComputedStyle(node);if(st.display==='none')continue;let x=Number(node.getAttribute('x')||0),y=Number(node.getAttribute('y')||0);try{const m=svg.getCTM().inverse().multiply(node.getCTM()),p=new DOMPoint(x,y).matrixTransform(m);x=p.x;y=p.y;}catch{}if(x<box.x||x>box.x+w||y<box.y||y>box.y+h)continue;model.label(node.textContent,[g.position.x+x*sc,g.position.y-y*sc,.6],Math.min(.45,Math.max(.3,parseFloat(st.fontSize)*sc*2)));}
@@ -64,6 +69,7 @@ export class RuimteViewer {
     this.config=config;this.mode='2d';this.paused=false;this.reduced=matchMedia('(prefers-reduced-motion: reduce)');this.lastKey=null;this.current=null;this.time=0;this.last=0;
     this.el=document.createElement('section');this.el.className='ol-ruimte'+(config.floating?' ol-ruimte-zwevend':'');this.el.dataset.mode='2d';this.el.setAttribute('aria-label','2D- en 3D-weergave');
     this.el.innerHTML='<div class="ol-ruimte-balk"><strong>Weergave</strong><button type="button" data-view="2d" aria-pressed="true">2D</button><button type="button" data-view="3d" aria-pressed="false">3D</button></div><div data-panel hidden><p class="ol-ruimte-info" data-description></p><div class="ol-ruimte-beeld"></div><div class="ol-ruimte-balk"><button type="button" data-camera="left" aria-label="Draai 3D-beeld linksom">↶</button><button type="button" data-camera="right" aria-label="Draai 3D-beeld rechtsom">↷</button><button type="button" data-camera="in" aria-label="Zoom in op het 3D-beeld">+</button><button type="button" data-camera="out" aria-label="Zoom uit op het 3D-beeld">−</button><button type="button" data-camera="home">Beginstand</button><button type="button" data-pause aria-pressed="false">Pauzeer 3D-beeld</button><label><input type="checkbox" data-labels checked> Labels</label></div><p class="ol-ruimte-info">Sleep om rond te kijken. Knijp of gebruik + en − om te zoomen. Met focus op het beeld: pijltjestoetsen, +, − en Home. De proef en de invoer blijven in het 2D-werkblad bedienbaar.</p><p class="ol-ruimte-info" role="status" data-status></p></div>';
+    for(const type of ['keydown','keyup'])this.el.addEventListener(type,e=>{if(config.keepSpace&&e.code==='Space'&&e.target===this.renderer?.domElement)return;e.stopPropagation();});
     config.anchor.insertAdjacentElement(config.placement||'afterend',this.el);
     this.panel=this.el.querySelector('[data-panel]');this.host=this.el.querySelector('.ol-ruimte-beeld');this.status=this.el.querySelector('[data-status]');this.el.querySelector('[data-description]').textContent=config.description;
     this.el.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>this.setMode(b.dataset.view));

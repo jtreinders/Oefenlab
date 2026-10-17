@@ -50,7 +50,7 @@ export function apparatusModel(list){
       m.ball(.75,'#b5d9ec',[-2,0,0],glass);m.mesh(new T.CylinderGeometry(.21,.21,1,32,1,true),'#b5d9ec',[-2,.9,0],glass);
       m.ball(.6,s.liq||'#d79595',[-2,-.15,0],{transparent:true,opacity:.7});
       m.rod([-1.9,1.25,0],[2.1,-.25,0],.09,'#b5d9ec',glass);m.rod([-.7,.8,0],[1.65,-.08,0],.26,'#82badb',glass);
-      m.arrow([1.4,-.1,.35],[-.5,.65,.35],'#1d4fd8',.035);m.label('koelwater',[.7,1.4,0],.32);
+      if(s.labels){m.arrow([1.4,-.1,.35],[-.5,.65,.35],'#1d4fd8',.035);m.label('koelwater',[.7,1.4,0],.32);}
       beaker(2.1,-1.3,.05+t*.45,'#b8dbee');burner(-2,-1.8);m.rod([-2,1.1,0],[-2,2.1,0],.045,'#c2410c');
       if(s.temp!=null)m.label(nf(s.temp)+' °C',[-2,2.5,0],.32);if(s.labels){m.label('residu',[-3,-.7,0],.3);m.label('destillaat',[2.2,-2.4,0],.3);}
     }else if(kind==='extraheren'||kind==='adsorberen'){

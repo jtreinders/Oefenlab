@@ -12,7 +12,7 @@ if(app){
   if(anchor){
     const title=document.title.split('·')[0].trim();
     const descriptions={
-      druk:'Bekijk de contactvlakken van boven en van opzij. In 3D volgen beide vierkante contactvlakken dezelfde oppervlakteschaal. De pijl en indrukking blijven schematisch. De oorspronkelijke opgave bepaalt welke gegevens zichtbaar zijn.',
+      druk:'Bekijk de contactvlakken van boven en van opzij. Beide contactvlakken volgen dezelfde oppervlakteschaal. Bij een punt is het contactvlak rond. De pijl en indrukking blijven schematisch. De oorspronkelijke opgave bepaalt welke gegevens zichtbaar zijn.',
       hefbomen:'Ruimtelijk aanzicht van de actuele hefboom of katrolopstelling. Krachten en werklijnen blijven in hetzelfde vlak. Gebruik de bediening van de proef om de opstelling te veranderen.',
       kracht:'Bekijk je actuele krachtentekening vanuit een andere hoek. De krachten blijven in het vlak van de oorspronkelijke opgave: 3D voegt geen krachtcomponent toe. Teken en meet in het 2D-werkblad.',
       verkeer:'Het voertuig en de weg volgen de afstand uit dezelfde rit. Wegmarkeringen liggen steeds 10 m uit elkaar. De weergave verandert geen snelheid, reactieafstand of remweg.',
@@ -27,7 +27,7 @@ if(app){
     const visibleSvgs=()=>app==='stoffen'?[...anchor.querySelectorAll('svg')].filter(n=>!n.closest('[hidden]')):[anchor];
     const read=()=>{
       if(app==='druk'){const original=window.Druk.getState(),state={c:original.c,mode:original.mode,fraction:original.fraction,context:$('#context').value};return {key:JSON.stringify([state.c,state.mode,state.context]),build:()=>pressureModel(state)};}
-      if(app==='hefbomen'){const state=window.Hefbomen.getState();if(state.topic!==3){const c={...state.c};delete c.pull;return {key:JSON.stringify([state.topic,state.mode,state.step,state.solved,c]),build:()=>state.topic===5?pulleyModel(()=>window.Hefbomen.getState()):leverModel(()=>window.Hefbomen.getState(),window.Hefbomen.model.arm)};}}
+      if(app==='hefbomen'){const state=window.Hefbomen.getState();if(state.topic!==3){const c={...state.c};delete c.pull;return {key:JSON.stringify([state.topic,state.mode,state.step,state.solved,c,state.task?.hide]),build:()=>state.topic===5?pulleyModel(()=>window.Hefbomen.getState()):leverModel(()=>window.Hefbomen.getState(),window.Hefbomen.model.arm)};}}
       if(app==='verkeer'){const s=window.Verkeerslab.getScene();return {key:s.vehicle,build:()=>trafficModel(()=>window.Verkeerslab.getScene()),note:(s.v*3.6).toLocaleString('nl-NL',{maximumFractionDigits:1})+' km/u · '+s.x.toLocaleString('nl-NL',{maximumFractionDigits:1})+' m'};}
       if(app==='massa'){
         const data=window.OefenlabRuimteData?.();if(!data?.length)return null;return {key:JSON.stringify(data)+(data.animation?.start||''),build:()=>data.animation?reactionModel(data.animation,()=>performance.now()):moleculeModel(data)};
@@ -55,7 +55,7 @@ if(app){
     const placement=app==='stoffen'?'beforebegin':app==='titreren'?'afterend':'afterend';
     if(app==='titreren'){const column=document.createElement('div');column.style.minWidth='0';anchor.before(column);column.append(anchor);anchor.style.position='static';}
     const viewerAnchor=['druk','hefbomen','stoffen'].includes(app)?anchor.closest('.ol-uitleg-frame'):anchor;
-    const viewer=new RuimteViewer({anchor:viewerAnchor,title,description:descriptions[app],floating,placement,read});
+    const viewer=new RuimteViewer({anchor:viewerAnchor,title,description:descriptions[app],floating,placement,read,keepSpace:app==='verkeer'});
     if(['massa','titreren'].includes(app))viewer.el.style.setProperty('--vak','#6d28d9');
     if(app==='stoffen'){const label=document.createElement('label');label.textContent='Opstelling ';beeldSelect=document.createElement('select');beeldSelect.setAttribute('aria-label','Kies een opstelling uit de huidige tekening');label.append(beeldSelect);label.hidden=true;viewer.panel.prepend(label);beeldSelect.onchange=()=>{beeld=Number(beeldSelect.value);viewer.update(true);};}
     if(app==='straling'){

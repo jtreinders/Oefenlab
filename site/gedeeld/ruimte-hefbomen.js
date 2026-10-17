@@ -1,7 +1,7 @@
 import {T,Model} from './ruimte-viewer.js';
 
 export function leverModel(read,arm){
-  const state=read(),{c,topic}=state,m=new Model(),lever=new T.Group();m.g.add(lever);
+  const state=read(),{c,topic}=state,m=new Model(),lever=new T.Group();m.g.name='hefboom-model';m.g.add(lever);
   const add=o=>{m.g.remove(o);lever.add(o);return o;};
   add(m.box([3,.09,.36],'#bd9865',[1.5-c.pivot,0,0]));
   const support=new T.Shape();support.moveTo(-.18,-.38);support.lineTo(.18,-.38);support.lineTo(0,-.05);support.closePath();m.mesh(new T.ExtrudeGeometry(support,{depth:.5,bevelEnabled:false}),'#9bafc3',[c.pivot-1.5,0,-.25]);
@@ -12,7 +12,7 @@ export function leverModel(read,arm){
     if(state.mode!=='explain'||state.step>=1)add(m.rod([c.point-c.pivot-1.5*Math.cos(a),-1.5*Math.sin(a),0],[c.point-c.pivot+1.5*Math.cos(a),1.5*Math.sin(a),0],.008,'#8d99a7'));
     if(state.mode==='free'||state.solved||state.mode==='explain'&&state.step>=2){const foot=arm(c.pivot,c.point,c.angle);add(m.rod([0,0,.05],[foot.x-c.pivot,foot.y,.05],.016,'#1d4fd8'));add(m.label('loodrechte arm',[(foot.x-c.pivot)/2,foot.y/2+.2,.1],.2));}
   }else{
-    force(c.left,0,-.6,'#c2410c','F₁');force(c.right,0,c.couple?.6:-.6,'#1d4fd8','F₂');if(topic===4&&c.mass>0)force(1.5,0,-.8,'#55647e','Fz');
+    force(c.left,0,-.6,'#c2410c','F₁');force(c.right,0,c.couple?.6:-.6,'#1d4fd8','F₂');if(topic===4&&c.mass>0&&(state.task?.hide!=='Z'||state.mode==='free'||state.solved||state.mode==='explain'&&state.step>=3))force(1.5,0,-.8,'#55647e','Fz');
   }
   const sync=()=>{const s=read();lever.position.x=s.c.pivot-1.5;lever.rotation.z=-(s.tilt||0)*Math.PI/180;};sync();m.sync=sync;return m;
 }

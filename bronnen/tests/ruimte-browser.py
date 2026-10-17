@@ -32,9 +32,13 @@ with sync_playwright() as p:
         choose3d(page)
         assert page.locator('.ol-ruimte canvas').count()==1,path
         assert page.evaluate('OefenlabRuimte.renderer.info.render.calls')>0,path
+        if 'practicum.html' not in path:
+            assert page.evaluate('(()=>{let n=0;OefenlabRuimte.current.g.traverse(o=>{if(o.isMesh)n++;});return n>0;})()'),path
+        page.evaluate('window.olCameraKeyLeaks=0;window.addEventListener("keydown",e=>{if(e.key==="ArrowRight")window.olCameraKeyLeaks++;})')
         pos=page.evaluate('OefenlabRuimte.camera.position.toArray()')
         page.locator('.ol-ruimte canvas').focus();page.keyboard.press('ArrowRight')
         assert pos!=page.evaluate('OefenlabRuimte.camera.position.toArray()'),path
+        assert page.evaluate('window.olCameraKeyLeaks')==0,path
         page.locator('[data-labels]').uncheck()
         assert page.evaluate('(OefenlabRuimte.current.labels||[]).every(n=>!n.visible)'),path
         page.locator('[data-labels]').check()
@@ -42,14 +46,17 @@ with sync_playwright() as p:
         assert page.evaluate('OefenlabRuimte.time')==time,path
         page.locator('[data-pause]').click()
         page.set_viewport_size({'width':390,'height':844})
+        page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
         width=page.locator('.ol-ruimte').bounding_box()['width'];assert width<=390,path
         if 'schakelingenlab/' not in path:assert page.evaluate('document.documentElement.scrollWidth')<=392,path
         page.locator('.ol-ruimte [data-view="2d"]').click()
         expect(page.locator('.ol-ruimte [data-panel]')).to_be_hidden()
+        assert not errors,errors
         print('PASS 2D/3D, GPU-beeld, toetsen, labels, pauze en 390px: '+path,flush=True)
         page.close()
 
     page=browser.new_page(viewport={'width':1280,'height':900})
+    page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(args.url+'/natuurkunde/hefbomen-katrollen.html')
     page.evaluate("Hefbomen.select(5);Hefbomen.mode('free')");choose3d(page)
     for kind,n in [('fixed',1),('loose',2),('two',2),('four',4)]:
@@ -61,10 +68,19 @@ with sync_playwright() as p:
             assert abs(data['lift']-float(pull)/n)<1e-9,(kind,data)
             assert data['freeEnd']==data['forceOrigin'],(kind,data)
     print('PASS vier 3D-katrolopstellingen: kracht bij touwuiteinde en juiste hijsverhouding',flush=True)
+    page.evaluate("Hefbomen.select(4);Hefbomen.mode('practice')")
+    page.wait_for_function('OefenlabRuimte.current.g.name==="hefboom-model"')
+    assert page.evaluate('Hefbomen.getState().task.hide')=='Z'
+    assert not page.evaluate('OefenlabRuimte.current.labels.some(n=>n.userData.text==="Fz")')
+    print('PASS de 3D-hefboom geeft een gevraagd zwaartepunt niet vooraf prijs',flush=True)
 
     page.goto(args.url+'/natuurkunde/druk.html');page.evaluate("Druk.mode('free')");choose3d(page)
     areas=page.evaluate('OefenlabRuimte.current.g.children.filter(n=>n.name.startsWith("contact-")).map(n=>n.geometry.parameters.width*n.geometry.parameters.depth)')
     assert abs(areas[1]/areas[0]-2)<1e-9,areas
+    for context in ['blocks','snow','foundation','knife','pin']:
+        page.select_option('#context',context);page.wait_for_timeout(300)
+        ratios=page.evaluate('''()=>{const c=Druk.getState().c;const areas=OefenlabRuimte.current.g.children.filter(n=>n.name.startsWith('contact-')).map(n=>{const p=n.geometry.parameters;return n.geometry.type==='CylinderGeometry'?Math.PI*p.radiusTop**2:p.width*p.depth;});return [areas[1]/areas[0],c.A2/c.A1];}''')
+        assert abs(ratios[0]-ratios[1])<1e-9,(context,ratios)
     page.evaluate("Druk.mode('practice')");page.wait_for_timeout(300)
     assert not page.evaluate('OefenlabRuimte.current.labels.some(n=>n.userData.text.startsWith("F ="))')
     print('PASS oppervlakteratio en behoud van antwoordmaskering bij Druk',flush=True)
