@@ -18,7 +18,8 @@ def check_width(page):
 def goto_lab(page,m,activity):
     page.locator('[data-tab="vrij"]').click()
     page.locator(f'[data-module="{m}"]').click()
-    page.select_option('#activity-select',activity)
+    label=page.locator(f'#activity-select option[value="{activity}"]').inner_text()
+    page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
 
 def three(page):
     assert page.locator('.scene').count()==1

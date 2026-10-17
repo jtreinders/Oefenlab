@@ -9,7 +9,14 @@ const shots=process.env.SHOTS_DIR||path.resolve('work/stoffenonderzoekslab-beeld
  const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});const page=await context.newPage();page.setDefaultTimeout(15000);
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push(r.url());});page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8765')&&!r.url().startsWith('data:'))external.push(r.url());});
  await page.goto(base);await page.locator('#activity h3').waitFor();
- const click=id=>page.locator('#'+id).click();const fill=(id,value)=>page.locator('#'+id).fill(String(value));const select=(id,value)=>page.locator('#'+id).selectOption(String(value));
+ const click=id=>page.locator('#'+id).click();const fill=(id,value)=>page.locator('#'+id).fill(String(value));const select=async(id,value)=>{
+  const field=page.locator('#'+id);
+  if(id==='mode'&&!await field.isVisible()){
+   const label=await field.locator(`option[value="${value}"]`).innerText();
+   return page.getByRole('group',{name:'Experiment kiezen',exact:true}).getByRole('button',{name:label,exact:true}).click();
+  }
+  return field.selectOption(String(value));
+ };
  const mod=async i=>{await page.locator(`[data-module="${i}"]`).click();};
  const tab=async t=>page.getByRole('tab',{name:t,exact:true}).click();
  const feedback=async id=>{assert.match(await page.locator('#'+id).innerText(),/✓/);};

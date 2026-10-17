@@ -2,13 +2,14 @@ import {initial,substances,materials,mixtures,measurements,objectVolume,filtrati
 import {modules,lessons,safety,round} from './data.mjs';
 import {svg,cylinderSVG} from './view2d.mjs';
 import {GHS} from './ghs.mjs';
+import {hoofdkeuzes} from '../../gedeeld/hoofdkeuze.js';
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='stoffenonderzoekslab_v1';let progress={},mi=0,tab='Uitleg',step=0,s=initial(),dim=2,view=null,viewLoading=false,quiz=null,qi=0,helped=false,done=false,correct=0,hints=0,auto=false,timer=null,last=0,visible=true;
 try{const data=JSON.parse(localStorage.getItem(key)||'{}');if(data.progress&&typeof data.progress==='object')progress=data.progress;if(Number.isInteger(data.mi)&&data.mi>=0&&data.mi<5)mi=data.mi;if(['Oefenen','Vrij proberen','Uitleg'].includes(data.tab))tab=data.tab;}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({progress,mi,tab}));}catch{}};
 const record=(goal,kind,independent=false)=>{const g=progress[goal]||{tries:0,correct:0,independent:0,experiments:0,checks:0};g[kind]=(g[kind]||0)+1;if(independent)g.independent=(g.independent||0)+1;progress[goal]=g;save();renderProgress();};
 const btn=(id,label,primary=false,disabled=false)=>`<button id="${id}" class="${primary?'ol-btn':'ol-btn-ghost'}" ${disabled?'disabled':''}>${label}</button>`;
-const select=(id,label,opts,value)=>`<label class="field">${label}<select id="${id}">${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${String(v)===String(value)?'selected':''}>${esc(t)}</option>`;}).join('')}</select></label>`;
+const select=(id,label,opts,value)=>`<label class="field">${id==='mode'?'Stap 1 – Kies een experiment':label}<select id="${id}" ${id==='mode'?'data-hoofdkeuze="kaarten" data-keuzelabel="Experiment kiezen"':''}>${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${String(v)===String(value)?'selected':''}>${esc(t)}</option>`;}).join('')}</select></label>`;
 const range=(key,label,min,max,step=1)=>`<label>${label}: <output id="${key}Out">${fmt(s[key])}</output><input id="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${s[key]}"></label>`;
 const input=(id,label,unit='')=>`<label class="field">${label}${unit?' ('+unit+')':''}<input id="${id}" type="text" inputmode="decimal" autocomplete="off"></label>`;
 const feedback=(id,kind,title,text)=>{const node=$(id);if(node)node.innerHTML=`<div class="ol-feedback is-${kind}"><span class="ol-fb-icon">${kind==='goed'?'✓':kind==='fout'?'✗':'!'}</span><p><strong>${esc(title)}</strong> ${esc(text)}</p></div>`;};
@@ -19,7 +20,7 @@ function render(){stop();$('#heading').textContent=modules[mi].name;$('#modules'
  $('#tabs').innerHTML=['Oefenen','Vrij proberen','Uitleg'].map((x,i)=>`<button class="ol-tab" role="tab" aria-controls="activity" id="tab${i}" aria-selected="${tab===x}" tabindex="${tab===x?0:-1}">${x}</button>`).join('');
  $('#tabs').querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>{tab=b.textContent;save();render();$('#tab'+i).focus();};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;$('#tab'+next).click();}};});
  $('#activity').setAttribute('aria-labelledby','tab'+['Oefenen','Vrij proberen','Uitleg'].indexOf(tab));
- if(tab==='Oefenen')renderQuiz();else if(tab==='Uitleg')renderLesson();else renderLab();renderProgress();draw();}
+ if(tab==='Oefenen')renderQuiz();else if(tab==='Uitleg')renderLesson();else renderLab();hoofdkeuzes($('#activity'));renderProgress();draw();}
 function currentGoals(){return mi===4?Object.keys(lessons):modules[mi].goals;}
 function renderLesson(){const gs=currentGoals(),goal=gs[step%gs.length],L=lessons[goal];s={...initial(),mode:L.mode};
  if(s.mode==='filter'){s.mix='thee';s.filter=true;s.poured=true;s.extracted=true;s.stage=1;}
@@ -87,7 +88,7 @@ function renderLab(){labCredit=false;const modes=mi===4?modules.slice(0,4).flatM
  const options={mix:['Kies…','oplossing','suspensie'],filter:['Kies…','water','water met opgeloste suiker','water met opgeloste zout','water met opgeloste kleur-, geur- en smaakstoffen'],solvent:['Kies…','Alcohol is een oplosmiddel voor bepaalde geurstoffen','Alcohol maakt alle stoffen onbrandbaar'],compare:['Kies…',s.material,s.compare,'Beide evenveel'],tank:['Kies…','Kleinere dichtheid: drijft','Gelijke dichtheid: zweeft','Grotere dichtheid: zinkt'],heat:['Kies…','Neemt af: massa gelijk, volume groter','Neemt toe: massa groter','Blijft altijd gelijk']}[mode];
  $('#activity').innerHTML=select('mode','Kies je experiment',modes,s.mode)+`<h3>${modes.find(x=>x[0]===mode)[1]}</h3><p><b>Doel:</b> ${goal}</p><p>${instruction}</p>`+body+(noNumeric?'':`<details id="notebook"><summary>Voorspelling en onderzoeksnotities</summary><label>Mijn verwachting<textarea id="predictionNote" rows="2"></textarea></label><label>Mijn waarneming<textarea id="observationNote" rows="2"></textarea></label></details>${options?select('conclusion',question,options,'Kies…'):input('conclusion',question)}<div class="ol-row">${btn('labCheck','Controleer',true)}${btn('labHint','Hint')}</div><div id="labFeedback" role="status"></div>`);
  $('#mode').onchange=e=>{stop();const next=e.target.value;s=initial();s.mode=next;if(next==='filter')s.mix='zand';if(next==='tank')s.material='kurk';renderLab();draw();};
- wireLab();draw();
+ wireLab();hoofdkeuzes($('#activity'));draw();
 }
 function wireLab(){
  const bind=(id,event,fn)=>{const node=$('#'+id);if(node)node[event]=fn;};
