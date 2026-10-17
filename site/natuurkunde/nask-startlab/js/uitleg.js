@@ -1,4 +1,5 @@
-import { $, $$, btn, player } from "./core.js";
+import { $, $$, btn, player, feedback, load, save } from "./core.js";
+import { CHECKS } from "./uitlegcontroles.js";
 import { EXPLANATIONS } from "./learning-goals.js";
 import { stage } from "./stage.js";
 export function explanation(host, module, openActivity, goal = null) {
@@ -51,6 +52,27 @@ export function explanation(host, module, openActivity, goal = null) {
     $("#explain-title", host).textContent = s.title;
     $("#explain-text", host).innerHTML = s.text;
     $("#explain-example", host).textContent = s.example;
+    let checkHost = $("#explain-check", host);
+    if (!checkHost) {
+      checkHost = document.createElement('section');
+      checkHost.id = 'explain-check';
+      $("#explain-example", host).after(checkHost);
+    }
+    const code = s.goals[0], [question, options, answer, why] = CHECKS[code];
+    const completed = load('explanation-checks', {});
+    const count = () => steps.filter(x => completed[x.goals[0]] === true).length;
+    checkHost.innerHTML = `<p id="explain-check-progress">${count()} van ${steps.length} uitlegcontroles goed</p><fieldset><legend>${question}</legend>${options.map((text, n) => `<label class="choice"><input type="radio" name="explain-answer" value="${n}"> ${text}</label>`).join('')}</fieldset>${btn('Controleer', 'id="explain-check-button"', true)}<div id="explain-check-feedback" role="status"></div>`;
+    $("#explain-check-button", host).onclick = () => {
+      const selected = $("input[name=explain-answer]:checked", host);
+      const target = $("#explain-check-feedback", host);
+      if (!selected) return feedback(target, 'hint', 'Kies eerst een antwoord. Lees het voorbeeld nog eens.');
+      const ok = +selected.value === answer;
+      feedback(target, ok ? 'goed' : 'fout', why + (ok ? ' Ga verder of probeer dit zelf.' : ' Lees de uitleg en probeer opnieuw.'));
+      if (ok) {
+        completed[code] = true; save('explanation-checks', completed);
+        $("#explain-check-progress", host).textContent = `${count()} van ${steps.length} uitlegcontroles goed`;
+      }
+    };
     $$("[data-explain-step]", host).forEach((b) =>
       b.setAttribute(
         "aria-current",
