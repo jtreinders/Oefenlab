@@ -122,6 +122,62 @@ export function instrumentBody(id, value, { offset = 0, pair = false } = {}) {
   }
   return body;
 }
+// Uitlegtekeningen (stap 1.1.1, 1.2.1, 1.2.4)
+const SKIN = "#ead2b8", LINE = "#c9d4e5", SOFT = "#55647e";
+function vakkenBody() {
+  const cols = [
+    { x: 10, head: "Biologie", cap: "Een plant groeit", pic: (c) => `<path d="M${c - 32} 215h64l-9 45h-46Z" fill="#c2410c"/><path d="M${c} 215v-80" stroke="#15803d" stroke-width="5" fill="none"/><path d="M${c} 175q-55 2-48-42 44-4 48 42m0-20q55 2 48-42-44-4-48 42" fill="#74a379" stroke="#15803d" stroke-width="4"/>` },
+    { x: 205, head: "Natuurkunde", cap: "Licht: regenboog", pic: (c) => ["#b3261e", "#df9619", "#15803d", "#1d4fd8"].map((col, k) => `<path d="M${c - 72 + k * 13} 245a${72 - k * 13} ${72 - k * 13} 0 0 1 ${2 * (72 - k * 13)} 0" fill="none" stroke="${col}" stroke-width="12"/>`).join("") + `<circle cx="${c + 58}" cy="140" r="16" fill="#e7c557" stroke="${ink}" stroke-width="2"/>` },
+    { x: 400, head: "Scheikunde", cap: "IJzer roest", pic: (c) => `<rect x="${c - 66}" y="166" width="10" height="60" rx="3" fill="#99aaba" stroke="${ink}" stroke-width="3"/><path d="M${c - 56} 188H${c + 44}L${c + 72} 196L${c + 44} 204H${c - 56}Z" fill="#99aaba" stroke="${ink}" stroke-width="3"/>` + [[-35, 195, 6], [-12, 199, 7], [10, 193, 6], [32, 198, 5], [-62, 180, 4], [-60, 212, 5]].map(([dx, y, r]) => `<circle cx="${c + dx}" cy="${y}" r="${r}" fill="#a74924"/>`).join("") },
+  ];
+  let b = `<rect x="10" y="12" width="185" height="30" rx="6" fill="#e3f3e8"/><text x="102" y="33" font-size="17" text-anchor="middle">levende natuur</text><rect x="205" y="12" width="385" height="30" rx="6" fill="#fbe9df"/><text x="397" y="33" font-size="17" text-anchor="middle">niet-levende natuur = NaSk</text>`;
+  for (const k of cols) {
+    const c = k.x + 92;
+    b += `<rect x="${k.x}" y="52" width="${k.x === 10 ? 185 : 185}" height="296" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><text x="${c}" y="88" font-size="22" font-weight="700" text-anchor="middle">${k.head}</text>${k.pic(c)}<text x="${c}" y="312" font-size="18" text-anchor="middle">${k.cap}</text>`;
+  }
+  return b;
+}
+function zintuigenBody() {
+  const marks = {
+    ja: { s: "✓", f: "#e4f3ea", c: "#17703f" },
+    let: { s: "!", f: "#fbf1da", c: "#8a5a00" },
+    nee: { s: "✗", f: "#fbe7e5", c: "#b3261e" },
+  };
+  const icons = {
+    zien: (c) => `<path d="M${c - 44} 130Q${c} 88 ${c + 44} 130Q${c} 172 ${c - 44} 130Z" fill="#fff"/><circle cx="${c}" cy="130" r="18" fill="#1d4fd8"/><circle cx="${c}" cy="130" r="7" fill="${ink}"/>`,
+    horen: (c) => `<path d="M${c - 22} 112q8-32 40-26 28 8 22 40-4 18-20 28-10 8-10 22 0 20-20 18-14-2-14-16" fill="${SKIN}"/><path d="M${c - 6} 120q4-16 20-12 14 6 6 24-6 10-14 12" fill="none"/>`,
+    ruiken: (c) => `<path d="M${c - 12} 88q4 34 30 66 6 10-4 14-14 4-30 0" fill="${SKIN}"/><path d="M${c - 2} 160q6 4 12 0" fill="none"/>`,
+    voelen: (c) => `<rect x="${c - 26}" y="126" width="52" height="46" rx="14" fill="${SKIN}"/>${[-26, -13, 0, 13].map((dx, k) => `<rect x="${c + dx}" y="${96 - (k === 1 || k === 2 ? 6 : 0)}" width="13" height="46" rx="6" fill="${SKIN}"/>`).join("")}<rect x="${c + 22}" y="128" width="12" height="34" rx="6" fill="${SKIN}" transform="rotate(-40 ${c + 28} 150)"/>`,
+    proeven: (c) => `<path d="M${c - 40} 118Q${c} 104 ${c + 40} 118Q${c} 174 ${c - 40} 118Z" fill="#7a2f2f"/><path d="M${c - 22} 128Q${c} 124 ${c + 22} 128Q${c + 24} 166 ${c} 168Q${c - 24} 166 ${c - 22} 128Z" fill="#e58f9a"/><path d="M${c} 132v24" fill="none"/>`,
+  };
+  const list = [
+    ["zien", "ogen", "ja"], ["horen", "oren", "ja"], ["ruiken", "neus", "let"],
+    ["voelen", "huid", "let"], ["proeven", "tong", "nee"],
+  ];
+  let b = `<text x="300" y="34" font-size="20" font-weight="700" text-anchor="middle">Welk zintuig mag je gebruiken in het practicum?</text>`;
+  list.forEach(([w, organ, m], i) => {
+    const c = 60 + i * 120, mk = marks[m];
+    b += `<rect x="${c - 55}" y="52" width="110" height="250" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><g stroke="${ink}" stroke-width="3">${icons[w](c)}</g><circle cx="${c}" cy="212" r="19" fill="${mk.f}" stroke="${mk.c}" stroke-width="3"/><text x="${c}" y="220" font-size="22" font-weight="700" text-anchor="middle" fill="${mk.c}">${mk.s}</text><text x="${c}" y="262" font-size="20" font-weight="700" text-anchor="middle">${w}</text><text x="${c}" y="287" font-size="17" text-anchor="middle" fill="${SOFT}">${organ}</text>`;
+  });
+  b += `<g font-size="17" text-anchor="middle"><text x="300" y="332">✓ mag · ! alleen als de docent zegt dat het veilig is · ✗ nooit</text></g>`;
+  return b;
+}
+function onderzoekBody() {
+  const steps = [
+    ["Vraag", "Welke auto", "rolt verder?"], ["Voorspelling", "Ik denk:", "auto A"], ["Werkwijze", "Elke auto van", "dezelfde helling"],
+    ["Meten", "Meet hoe ver", "elke auto rolt"], ["Resultaten", "A: 60 cm", "B: 45 cm"], ["Conclusie", "In deze proef", "rolt A verder"],
+  ];
+  let b = "";
+  steps.forEach(([w, ex1, ex2], i) => {
+    const row = i < 3 ? 0 : 1, col = row ? 2 - (i - 3) : i;
+    const x = 15 + col * 195, y = 25 + row * 170;
+    b += `<rect x="${x}" y="${y}" width="180" height="130" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><circle cx="${x + 26}" cy="${y + 28}" r="16" fill="#fbe9df" stroke="#c2410c" stroke-width="2"/><text x="${x + 26}" y="${y + 34}" font-size="18" font-weight="700" text-anchor="middle">${i + 1}</text><text x="${x + 50}" y="${y + 35}" font-size="20" font-weight="700">${w}</text><text x="${x + 90}" y="${y + 80}" font-size="19" text-anchor="middle" fill="${SOFT}">${ex1}</text><text x="${x + 90}" y="${y + 106}" font-size="19" text-anchor="middle" fill="${SOFT}">${ex2}</text>`;
+  });
+  const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${ink}" stroke-width="3" marker-end="url(#pijl)"/>`;
+  b += `<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="${ink}"/></marker></defs>`;
+  b += arr(196, 90, 208, 90) + arr(391, 90, 403, 90) + arr(495, 156, 495, 192) + arr(403, 260, 391, 260) + arr(208, 260, 196, 260);
+  return b;
+}
 export function renderSVG(state) {
   let body = "",
     label = "";
@@ -136,6 +192,15 @@ export function renderSVG(state) {
         .join(""),
       "Kies een van vier practicummaterialen",
     ).replace('role="img"', 'role="group"');
+  } else if (state.kind === "vakken") {
+    body = vakkenBody();
+    label = "Biologie gaat over levende natuur, zoals een plant. Natuurkunde en scheikunde (NaSk) gaan over niet-levende natuur, zoals licht in een regenboog en roestend ijzer.";
+  } else if (state.kind === "zintuigen") {
+    body = zintuigenBody();
+    label = "Vijf zintuigen. Zien met je ogen en horen met je oren mag. Ruiken met je neus en voelen met je huid alleen als de docent zegt dat het veilig is. Proeven met je tong nooit.";
+  } else if (state.kind === "onderzoek") {
+    body = onderzoekBody();
+    label = "Zes stappen van onderzoek: vraag, voorspelling, werkwijze, meten, resultaten, conclusie.";
   } else if (state.kind === "nature") {
     const name = state.example || "plant";
     const pictures = {

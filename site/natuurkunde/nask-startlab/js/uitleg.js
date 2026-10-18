@@ -17,7 +17,7 @@ export function explanation(host, module, openActivity, goal = null) {
   const playback = $("#explain-player", host);
   function visualFor(g) {
     const id = g.goals[0];
-    if (id === "1.1.1") return { kind: "nature", example: "plant" };
+    if (id === "1.1.1") return { kind: "vakken" };
     if (id === "1.1.2")
       return { kind: "product", object: "fles", material: "glas" };
     if (id === "1.4.3") return { kind: "quantity" };
@@ -29,6 +29,8 @@ export function explanation(host, module, openActivity, goal = null) {
         change: id === "1.1.3" ? "smelten" : "roesten",
         progress: 1,
       };
+    if (id === "1.2.1") return { kind: "zintuigen" };
+    if (id === "1.2.4") return { kind: "onderzoek" };
     if (id === "1.2.2") return { kind: "smell", step: 2 };
     if (id.startsWith("1.2")) return { kind: "smell", step: 0 };
     if (id === "1.3.4") return { kind: "burner", gas: 50, air: 45 };
