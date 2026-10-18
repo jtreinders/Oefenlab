@@ -74,3 +74,20 @@ python3 tools/browsertest.py
 ```
 
 De laatste twee controles hebben Playwright, Chromium en toestemming voor een lokale webserver nodig. `CHROMIUM` kan voor de gerichte browserproef een ander browserpad aangeven. Alle bestanden onder `site/` kunnen zonder aanvullende handmatige configuratie naar de bestaande hosting.
+
+## Vijf goedgekeurde herkenningsbeelden — issue #17
+
+Op 18 oktober 2026 zijn vijf originele WebP-bestanden toegevoegd uit
+`oefenlab-integratie-afbeeldingen-deel1.zip`. De bestanden zijn byte-identiek aan
+het tweede aangeleverde pakket `oefenlab-afbeeldingen-goedgekeurd-deel1.zip`.
+`overdracht/afbeeldingen-goedgekeurd-deel1.json` bewaart de aangeleverde paden,
+afmetingen en SHA256-controlesommen. Deze vijf originelen blijven op hun
+manifestafmetingen, ook boven 1280 pixels; de controle verifieert hun exacte hashes.
+
+De vrijgave geldt voor herkenning. De gasbrander toont vier standen (derde en
+vierde blauw), zonder aansteekinstructie of informatie over geluid. Het onderzoek,
+de rolmaat en de liniaal mogen niet voor exacte meetopgaven worden gebruikt.
+De liniaal is de goedgekeurde versie zonder potlood. De beelden zijn beschikbaar
+via de centrale selectie en beheerbrowser; er zijn geen nieuwe labkoppelingen
+gelegd (`gebruikt_in` blijft leeg). De rechtenstatus blijft `niet_vastgelegd`,
+omdat de aangeleverde metadata geen licentiebewijs bevat.

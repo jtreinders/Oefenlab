@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Controleer de centrale catalogus zonder extra pakketten: python3 controles/afbeeldingen/controleer.py."""
+import hashlib
 import json
 import re
 import subprocess
@@ -11,6 +12,7 @@ SITE = ROOT / 'site'
 catalogus = json.loads((SITE / 'img/catalogus/afbeeldingen.json').read_text())
 fouten = []
 ids, paden, bronnen = set(), set(), set()
+manifest = {a['pad']: a for a in json.loads((ROOT / 'overdracht/afbeeldingen-goedgekeurd-deel1.json').read_text())}
 vereist = {'id', 'onderwerp', 'categorie', 'bestandsnaam', 'pad', 'type', 'beschrijving',
            'geschikte_labs', 'gebruikt_in', 'onderwijsniveau', 'status', 'opmerkingen',
            'breedte', 'hoogte', 'bronbestand', 'bron_sha256', 'goedkeuring',
@@ -39,7 +41,12 @@ for a in catalogus:
     if a['type'] not in {'foto', 'lijntekening', 'vergelijking', '2D', '3D-render'}: fout('ongeldig type')
     if a['status'] == 'goedgekeurd' and not a['goedkeuring']: fout('goedkeuring niet onderbouwd')
     if not a['beschrijving'] or not a['onderwijsniveau']: fout('beschrijving/niveau ontbreekt')
-    if min(a['breedte'], a['hoogte']) <= 0 or max(a['breedte'], a['hoogte']) > 1280: fout('ongeldige afmetingen')
+    if pad in manifest:
+        m = manifest[pad]
+        if hashlib.sha256(data).hexdigest() != m['sha256']: fout('SHA256 wijkt af van goedgekeurd bestand')
+        if (a['breedte'], a['hoogte']) != (m['breedte'], m['hoogte']): fout('afmetingen wijken af van manifest')
+        if a['bron_sha256'] != m['sha256']: fout('bronhash wijkt af van manifest')
+    elif min(a['breedte'], a['hoogte']) <= 0 or max(a['breedte'], a['hoogte']) > 1280: fout('ongeldige afmetingen')
     if a['status'] != 'goedgekeurd' and a['gebruikt_in']: fout('ongecontroleerd/afgekeurd beeld is leerlinggericht gekoppeld')
     if a['categorie'] == 'atoommodellen' and a['type'] == '3D-render' and a['status'] == 'goedgekeurd' and naam not in goedgekeurde_3d:
         fout('3D-atoommodel buiten expliciete goedkeuring')
@@ -51,7 +58,7 @@ inventaris = json.loads((Path(__file__).parent / 'inventaris.json').read_text())
 if {a['bronbestand'] for a in catalogus} != {a['bestand'] for a in inventaris['bronnen']}:
     fouten.append('Niet iedere aangeleverde bron is verantwoord in de catalogus.')
 if len(catalogus) != len(inventaris['bronnen']): fouten.append('Aantal catalogusregels verschilt van het bronoverzicht.')
-bestanden = {str(p.relative_to(SITE)) for mapnaam in ['labmateriaal','stoffen','mengsels','atoommodellen','proefopstellingen','veiligheid'] for p in (SITE/'img'/mapnaam).rglob('*.webp')}
+bestanden = {str(p.relative_to(SITE)) for mapnaam in ['labmateriaal','stoffen','mengsels','atoommodellen','proefopstellingen','veiligheid','dagelijks-leven','meten','onderzoeken'] for p in (SITE/'img'/mapnaam).rglob('*.webp')}
 if bestanden != paden: fouten.append('WebP-bestanden en cataloguspaden verschillen.')
 for lab, pad in labs.items():
     if any(lab in a['gebruikt_in'] for a in catalogus):

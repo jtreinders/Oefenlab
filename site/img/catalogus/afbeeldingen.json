@@ -663,6 +663,40 @@
     "didactisch_gebruik": "Herkenningsillustratie van erlenmeyer."
   },
   {
+    "id": "fietsband-oppompen",
+    "onderwerp": "luchtdruk",
+    "categorie": "dagelijks-leven",
+    "bestandsnaam": "fietsband-oppompen.webp",
+    "pad": "img/dagelijks-leven/fotos/fietsband-oppompen.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een fietsband wordt met een fietspomp opgepompt.",
+    "bijschrift": "Herkenning van luchtdruk.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring voor deze vijf bestanden in GitHub-issue #17; uitsluitend voor beschreven herkenningsgebruik.",
+    "opmerkingen": "Herkenning van luchtdruk.",
+    "voorkeur": 10,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/dagelijks-leven/fotos/fietsband-oppompen.webp",
+    "bron_sha256": "b094cf51c622f272d7c04d83102451e47117df4abf401856a2c16b52425457b8",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "luchtdruk",
+      "fietsband-oppompen"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van luchtdruk."
+  },
+  {
     "id": "filtreren-lijntekening",
     "onderwerp": "filtreren",
     "categorie": "proefopstellingen",
@@ -956,6 +990,40 @@
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
     "didactisch_gebruik": "Herkenningsillustratie van brander."
+  },
+  {
+    "id": "gasbrander-vlamstanden",
+    "onderwerp": "gasbrander",
+    "categorie": "veiligheid",
+    "bestandsnaam": "gasbrander-vlamstanden.webp",
+    "pad": "img/veiligheid/fotos/gasbrander-vlamstanden.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Vier vlamstanden van een gasbrander; de derde en vierde vlam zijn blauw.",
+    "bijschrift": "Herkenning van vier vlamstanden; geen aansteekinstructie. Geluid is niet zichtbaar.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring voor deze vijf bestanden in GitHub-issue #17; uitsluitend voor beschreven herkenningsgebruik.",
+    "opmerkingen": "Herkenning van vier vlamstanden; geen aansteekinstructie. Geluid is niet zichtbaar.",
+    "voorkeur": 10,
+    "breedte": 1774,
+    "hoogte": 887,
+    "bronbestand": "img/veiligheid/fotos/gasbrander-vlamstanden.webp",
+    "bron_sha256": "59c5fab547e8f156eae61ca8064a962a9bc564b0c98a4351b49b12d13d07254c",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "gasbrander",
+      "gasbrander-vlamstanden"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van vier vlamstanden; geen aansteekinstructie. Geluid is niet zichtbaar."
   },
   {
     "id": "glas-vergelijking",
@@ -1697,6 +1765,40 @@
     "didactisch_gebruik": "Een leerling met gesloten labjas, veiligheidsbril en samengebonden haar. Herkenningsvoorbeeld van persoonlijke bescherming. Volg ook de aanwijzingen van je docent."
   },
   {
+    "id": "leerling-natuurkundig-onderzoek",
+    "onderwerp": "onderzoeken",
+    "categorie": "onderzoeken",
+    "bestandsnaam": "leerling-natuurkundig-onderzoek.webp",
+    "pad": "img/onderzoeken/fotos/leerling-natuurkundig-onderzoek.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een leerling voert natuurkundig onderzoek uit.",
+    "bijschrift": "Herkenning van onderzoek; niet gebruiken voor meetopgaven.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring voor deze vijf bestanden in GitHub-issue #17; uitsluitend voor beschreven herkenningsgebruik.",
+    "opmerkingen": "Herkenning van onderzoek; niet gebruiken voor meetopgaven.",
+    "voorkeur": 10,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/onderzoeken/fotos/leerling-natuurkundig-onderzoek.webp",
+    "bron_sha256": "a671aa5f355848da43dd78fa5c377e59b67317fe1c337feee83dc424fd6605ba",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "onderzoeken",
+      "leerling-natuurkundig-onderzoek"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van onderzoek; niet gebruiken voor meetopgaven."
+  },
+  {
     "id": "leerling-veilig-ruiken",
     "onderwerp": "leerling-veilig-ruiken",
     "categorie": "veiligheid",
@@ -1731,6 +1833,40 @@
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
     "didactisch_gebruik": "Leerling veilig ruiken."
+  },
+  {
+    "id": "liniaal-schaalverdeling-foto",
+    "onderwerp": "liniaal",
+    "categorie": "meten",
+    "bestandsnaam": "liniaal-schaalverdeling.webp",
+    "pad": "img/meten/fotos/liniaal-schaalverdeling.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een liniaal met schaalverdeling, zonder potlood.",
+    "bijschrift": "Herkenning van een liniaal; de schaal is niet geschikt voor exacte metingen.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring voor deze vijf bestanden in GitHub-issue #17; uitsluitend voor beschreven herkenningsgebruik.",
+    "opmerkingen": "Herkenning van een liniaal; de schaal is niet geschikt voor exacte metingen.",
+    "voorkeur": 10,
+    "breedte": 1774,
+    "hoogte": 887,
+    "bronbestand": "img/meten/fotos/liniaal-schaalverdeling.webp",
+    "bron_sha256": "7b1f00de6e6188b893a6e8295f79f161f710ac7996953270b7e802577c323d27",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "liniaal",
+      "liniaal-schaalverdeling-foto"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van een liniaal; de schaal is niet geschikt voor exacte metingen."
   },
   {
     "id": "lithium-bohr-2d",
@@ -2362,6 +2498,40 @@
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
     "didactisch_gebruik": "Herkenningsillustratie van reageerbuis."
+  },
+  {
+    "id": "rolmaat-foto",
+    "onderwerp": "rolmaat",
+    "categorie": "meten",
+    "bestandsnaam": "rolmaat.webp",
+    "pad": "img/meten/fotos/rolmaat.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een rolmaat met uitgetrokken meetlint.",
+    "bijschrift": "Herkenning van een rolmaat; de schaal is niet geschikt voor exacte metingen.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring voor deze vijf bestanden in GitHub-issue #17; uitsluitend voor beschreven herkenningsgebruik.",
+    "opmerkingen": "Herkenning van een rolmaat; de schaal is niet geschikt voor exacte metingen.",
+    "voorkeur": 10,
+    "breedte": 2161,
+    "hoogte": 728,
+    "bronbestand": "img/meten/fotos/rolmaat.webp",
+    "bron_sha256": "1da8e098101ca354962f24c63fc0ac646f95e94790d72c1755ef49c17c0b8ee1",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "rolmaat",
+      "rolmaat-foto"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van een rolmaat; de schaal is niet geschikt voor exacte metingen."
   },
   {
     "id": "rondbodemkolf-lijntekening",
