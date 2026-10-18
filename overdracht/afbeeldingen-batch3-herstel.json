@@ -1,0 +1,28 @@
+{
+  "batch": 3,
+  "scope": "Uitsluitend de twee door gebruiker visueel goedgekeurde herstelbeelden, geen bulkgoedkeuring.",
+  "afbeeldingen": [
+    {
+      "id": "aggregatietoestanden-water",
+      "pad": "img/stoffen/fotos/aggregatietoestanden-water.webp",
+      "bronbestand": "a_wide_educational_infographic_poster_in_dutch_wit.png",
+      "bron_sha256": "4c394d9cb65cd01ad4c0bc2e36641a55cbee6299a6fe5fd829a8800b52a0aecd",
+      "sha256": "d8378d74d5d1e9a619a28463840a68ff112d16c5a3707a37f2dc18822e29d8b8",
+      "breedte": 1536,
+      "hoogte": 1024,
+      "beschrijving": "Drie aggregatietoestanden van H2O; onzichtbare waterdamp dichtbij de tuit, zichtbare condensdruppeltjes verderop.",
+      "status_gewenst": "goedgekeurd_na_visuele_controle_van_exact_deze_bestanden"
+    },
+    {
+      "id": "scheidingsmethoden-overzicht",
+      "pad": "img/scheidingsmethoden/fotos/scheidingsmethoden-overzicht.webp",
+      "bronbestand": "a_clean_educational_infographic_poster_in_dutch_sh.png",
+      "bron_sha256": "4d2222e06744513fd1b4caee2aa077f6bd3a80123fca6379a5da351c0b1ca2d0",
+      "sha256": "6111f0f65a1b5ba3f7cacc3a19a33cac8e7636f144360f585be439a92ffe48f2",
+      "breedte": 1536,
+      "hoogte": 1024,
+      "beschrijving": "Zes methoden: filtreren, bezinken en afgieten, destilleren, indampen, extraheren en magnetische scheiding; geen decanteren of zeven.",
+      "status_gewenst": "goedgekeurd_na_visuele_controle_van_exact_deze_bestanden"
+    }
+  ]
+}

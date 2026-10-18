@@ -15,6 +15,9 @@ ids, paden, bronnen = set(), set(), set()
 manifest = {a['pad']: a for a in json.loads((ROOT / 'overdracht/afbeeldingen-goedgekeurd-deel1.json').read_text())}
 deel2 = json.loads((ROOT / 'overdracht/afbeeldingen-goedgekeurd-deel2.json').read_text())
 manifest.update({a['pad']: a for a in deel2['afbeeldingen']})
+herstel = json.loads((ROOT / 'overdracht/afbeeldingen-batch3-herstel.json').read_text())
+# De herstelbatch vervangt voor deze twee paden expliciet het historische deel-2-manifest.
+manifest.update({a['pad']: a for a in herstel['afbeeldingen']})
 vereist = {'id', 'onderwerp', 'categorie', 'bestandsnaam', 'pad', 'type', 'beschrijving',
            'geschikte_labs', 'gebruikt_in', 'onderwijsniveau', 'status', 'opmerkingen',
            'breedte', 'hoogte', 'bronbestand', 'bron_sha256', 'goedkeuring',
@@ -47,7 +50,7 @@ for a in catalogus:
         m = manifest[pad]
         if hashlib.sha256(data).hexdigest() != m['sha256']: fout('SHA256 wijkt af van goedgekeurd bestand')
         if (a['breedte'], a['hoogte']) != (m['breedte'], m['hoogte']): fout('afmetingen wijken af van manifest')
-        if a['bron_sha256'] != m['sha256']: fout('bronhash wijkt af van manifest')
+        if a['bron_sha256'] != m.get('bron_sha256', m['sha256']): fout('bronhash wijkt af van manifest')
     elif min(a['breedte'], a['hoogte']) <= 0 or max(a['breedte'], a['hoogte']) > 1280: fout('ongeldige afmetingen')
     if a['status'] != 'goedgekeurd' and a['gebruikt_in']: fout('ongecontroleerd/afgekeurd beeld is leerlinggericht gekoppeld')
     if a['categorie'] == 'atoommodellen' and a['type'] == '3D-render' and a['status'] == 'goedgekeurd' and naam not in goedgekeurde_3d:

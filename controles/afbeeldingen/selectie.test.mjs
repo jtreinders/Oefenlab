@@ -67,9 +67,21 @@ for (const [id,onderwerp,categorie] of deel2) {
  }
 }
 assert.equal(kies({onderwerp:'veiligheidsbril'}).id,'veiligheidsbril-lijntekening');
-for (const id of ['aggregatietoestanden-water','scheidingsmethoden-overzicht']) {
- assert.equal(kies({id}),null,'Afwijkend beeld niet vrijgegeven voor de genoemde inhoud');
- assert.equal(kies({id,alleenGoedgekeurd:false}).status,'controle_nodig');
- assert.equal(kies({id,alleenGoedgekeurd:false}).goedkeuring,null);
+// Issue #21: alleen de exacte herstelbytes mogen deze twee IDs vrijgeven.
+const { createHash } = await import('node:crypto');
+const herstel=JSON.parse(await readFile(new URL('../../overdracht/afbeeldingen-batch3-herstel.json',import.meta.url)));
+const historisch=JSON.parse(await readFile(new URL('../../overdracht/afbeeldingen-goedgekeurd-deel2.json',import.meta.url)));
+for (const m of herstel.afbeeldingen) {
+ const a=kies({id:m.id});
+ assert.equal(a.status,'goedgekeurd');
+ assert.equal(kies({onderwerp:a.onderwerp,categorie:a.categorie,type:a.type}).id,m.id);
+ assert.deepEqual(a.gebruikt_in,[]);
+ const bytes=await readFile(new URL('../../site/'+a.pad,import.meta.url));
+ const hash=createHash('sha256').update(bytes).digest('hex');
+ assert.equal(hash,m.sha256);
+ assert.notEqual(hash,historisch.afbeeldingen.find(x=>x.id===m.id).sha256);
+ for (const status of ['controle_nodig','afgekeurd']) {
+  assert.equal(selecteerAfbeelding(lijst.map(x=>x.id===m.id?{...x,status}:x),{id:m.id}),null);
+ }
 }
-console.log('Issue #19: vijf herkenningsbeelden, bestaande brilvoorkeur en uitsluiting afwijkende inhoud geslaagd.');
+console.log('Issue #19/#21: vijf herkenningsbeelden, brilvoorkeur en uitsluitend exacte herstelversies geslaagd.');

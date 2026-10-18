@@ -34,6 +34,10 @@ async def main():
    nieuw=json.loads((ROOT/'overdracht/afbeeldingen-goedgekeurd-deel1.json').read_text())
    deel2=json.loads((ROOT/'overdracht/afbeeldingen-goedgekeurd-deel2.json').read_text())
    nieuw += [m for m in deel2['afbeeldingen'] if any(a['pad']==m['pad'] for a in CAT)]
+   herstel=json.loads((ROOT/'overdracht/afbeeldingen-batch3-herstel.json').read_text())
+   actueel={m['pad']:m for m in nieuw}
+   actueel.update({m['pad']:m for m in herstel['afbeeldingen']})
+   nieuw=list(actueel.values())
    for m in nieuw:
     a=next(a for a in CAT if a['pad']==m['pad'])
     await page.locator('#zoek').fill(a['id'])
@@ -47,7 +51,7 @@ async def main():
      const m=await import('./afbeeldingen/bibliotheek.js');
      const host=document.createElement('div');document.body.append(host);
      const opties=a.status==='goedgekeurd'
-      ? {onderwerp:a.onderwerp,categorie:a.categorie,type:'foto'}
+      ? {onderwerp:a.onderwerp,categorie:a.categorie,type:a.type}
       : {id:a.id,alleenGoedgekeurd:false};
      const r=await m.toonAfbeelding(host,opties);
      if(!r){const blocked=host.hidden&&!host.querySelector('img');host.remove();return {blocked};}
