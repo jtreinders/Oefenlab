@@ -11,7 +11,7 @@ parser.add_argument('--url',default='http://127.0.0.1:8770')
 parser.add_argument('--browser',default=shutil.which('chromium'))
 args=parser.parse_args()
 URL=args.url+'/natuurkunde/nask-startlab/index.html'
-OUT=Path(tempfile.mkdtemp(prefix='nask-startlab-tests-'))
+OUT=Path(tempfile.gettempdir())/'nask-startlab-tests';OUT.mkdir(exist_ok=True)
 
 def check_width(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),page.locator('#content').inner_text()[:200]
