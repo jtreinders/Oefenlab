@@ -297,3 +297,84 @@ wijziging aan de bekende inhoudelijke fout in de goedgekeurde waterplaat. Het
 catalogusveld gebruikt_in is niet aangepast: de afbeeldingenbank valt buiten deze
 opdracht; de tabel hierboven beschrijft de daadwerkelijk aangebrachte koppelingen.
 Niets samengevoegd of gepubliceerd.
+
+
+## Ronde 2 — Onderzoeken 1.2 (18 oktober 2026, ter controle)
+
+Goedgekeurde scope B01–B06, uitgevoerd op `feature/nask-startlab-12-onderzoeken`
+vanaf actuele main `113a38c66f67db538bd690574c5f7a87e7c44150`. A01–A04 is via
+PR #24 al samengevoegd; geen afzonderlijke samenvoegvolgorde of rebase nodig
+zolang main niet verder verandert. De opdracht en de ontwikkelafspraken verlenen
+geen toestemming voor samenvoegen of publiceren: daarvoor blijft apart akkoord nodig.
+
+- **B01:** acht uitlegblokken voor de vier bestaande doelen. Vijf zintuigen,
+  waarneming/conclusie, grenzen aan gevoel, instrumentgebruik, toestemming en
+  geschiktheid, nooit proeven, zes onderzoeksstappen en conclusies uit gegevens.
+- **B02:** dezelfde lijnillusie, nu met horizontaal en verticaal verschuifbare
+  liniaal, ook via toetsenbord. Nul ligt binnen de rand. 35 SVG-eenheden/cm,
+  280 eenheden/lijn en 0,1-cm-streepjes. Leerling voert beide waarden zelf in.
+  Uitlijning en gekozen rij worden gecontroleerd, tolerantie ±0,15 cm per lijn.
+  Het juiste getal verschijnt pas na twee vastgelegde eigen metingen én een
+  correcte conclusie. Resultaten en voorspelling worden vergeleken.
+- **B03:** onderzoeksvraag vóór voorspelling; voorspelling vergrendeld vóór de
+  virtuele handbewegingen. Handen apart of samen verplaatsen, thermometer lezen,
+  eigen meetwaarde vastleggen, tabel en conclusie. Een andere watertemperatuur
+  start een nieuwe proef en wist verouderde gegevens. Gevoel en meting blijven
+  bij alle instellingen van 22–28 °C consistent. Modelbeperking en waarschuwing
+  tegen zelfstandig experimenteren met heet water blijven zichtbaar.
+- **B04:** bestaande ruikanimatie en bediening behouden. Vier ruiksituaties en
+  vier nooit-proevenscenario's met veilige keuze en uitleg. Onbekende potjes
+  blijven dicht; wuiven maakt schadelijke damp niet veilig.
+- **B05:** achttien nieuwe vraagvarianten, totaal 174 (B: 33). Doelen 1.2.1 t/m
+  1.2.4 hebben nu respectievelijk 10, 6, 6 en 11 vragen. Herkennen, toepassen,
+  koppelen, volgorde, getalinvoer en onderzoeksgegevens interpreteren. B behoudt
+  zes vragen/ronde en vijf zelfstandige punten als scoregrens. Rondescore en
+  zelfstandig bewijs staan apart. Nieuwe sleutel `research-evidence-v1` onder
+  de bestaande appprefix bewaart unieke zelfstandig goede vraag-ID's per doel.
+  Minimaal twee verschillende vragen en een zelfstandig goede laatste poging
+  zijn nodig voor voldoende oefenbewijs. Hulp telt niet als zelfstandig. Oude
+  scores/opsleutels worden behouden; oude doelstatistiek wordt niet als nieuw
+  bewijs geïnterpreteerd. Ook gemengde rondes rapporteren het B-bewijs expliciet.
+- **B06:** centrale API, expliciete IDs en bijschriften met de gebruiksgrenzen.
+  Geen nieuwe afbeelding gemaakt en geen meetvisualisatie door een foto vervangen.
+
+### Aanvullende beeldgoedkeuring tijdens deze opdracht
+
+De eigenaar verduidelijkte: alle foto's zijn goedgekeurd. Op de expliciete vraag
+of ook `leerling-veilig-ruiken` als kritisch te beoordelen situatie moest worden
+gebruikt, antwoordde de eigenaar: **“Ja, als kritisch te beoordelen situatie.”**
+De eerdere uitsluiting is daarmee voor dit beperkte doel vervangen. Alleen dit
+relevante catalogusrecord is aangepast: status goedgekeurd, met vastgelegde
+gebruikersgoedkeuring en verplichte kritische beschrijving/bijschrift. De foto
+is geen veilig voorbeeld en wordt uitsluitend in de vierde ruiksituatie getoond.
+Alle overige 107 catalogusrecords en de centrale selectielogica zijn behouden.
+
+| Afbeeldings-ID | Gebruik en beperking |
+|---|---|
+| `leerling-natuurkundig-onderzoek` | Introductie/onderzoeksstappen; herkenning, geen afleestaak |
+| `leerling-labjas-veiligheidsbril` | Persoonlijke bescherming herkennen; geen toestemming om te ruiken |
+| `practicumwerkplek-veilig` | Practicumomgeving; geen volledige veiligheids- of uitvoeringsinstructie |
+| `leerling-veilig-ruiken` | Aanvullend goedgekeurde kritische beoordeling van de te kleine afstand |
+
+### Bestanden en controle
+
+Nieuwe bronmodules: `onderzoek-model.js`, `onderzoek-lessen.js`,
+`onderzoek-proeven.js`, `onderzoek-situaties.js` en `onderzoek-vragen.js`.
+`onderzoekslab.js` koppelt ze aan de bestaande activiteitkaarten. Kleine,
+noodzakelijke B-integraties in `uitleg.js`, `oefenen.js`, `questions.js`,
+`learning-goals.js`, `data.js`, `view2d.js`, `app.js` en `css/app.css`.
+Bron en `site/natuurkunde/nask-startlab/` zijn met de bestaande build gelijk.
+Nieuwe tests `onderzoeken.mjs` en `onderzoeken-browser.py` draaien mee vanuit
+de bestaande dekking- en browseringangen. De enige wijziging buiten Startlab,
+naast overdracht, is het expliciet aanvullend goedgekeurde catalogusrecord.
+
+Alle A/C/D-leerdoelen, vraagobjecten en rondeverdelingen zijn bij vaste toevalsbron
+exact met de basis vergeleken. Nieuw-vak-, practicum-, meten-, stage-, 3D- en
+veranderlabmodules en de referentielabs zijn niet gewijzigd.
+
+Zie [testresultaten en beperkingen](nask-startlab-12-tests.md) en
+[18 screenshots op desktop, tablet en telefoon](nask-startlab-beelden/ronde2/LEESMIJ.md).
+De automatische controles en browserroutes slagen; geen claim op volledige
+methodevalidatie zonder de ontbrekende NOVA Max-bron, fysieke apparaten,
+schermlezer of klassikale proef. Werkpunten B01–B06: **Ter controle**.
+Niet automatisch samenvoegen of publiceren. Onderdeel 1.3 is niet uitgebreid.

@@ -3,6 +3,7 @@ import argparse
 import json
 import time
 import shutil
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 parser=argparse.ArgumentParser()
@@ -10,7 +11,7 @@ parser.add_argument('--url',default='http://127.0.0.1:8770')
 parser.add_argument('--browser',default=shutil.which('chromium'))
 args=parser.parse_args()
 URL=args.url+'/natuurkunde/nask-startlab/index.html'
-OUT=Path('/tmp/nask-startlab-tests');OUT.mkdir(exist_ok=True)
+OUT=Path(tempfile.gettempdir())/'nask-startlab-tests';OUT.mkdir(exist_ok=True)
 
 def check_width(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),page.locator('#content').inner_text()[:200]
@@ -82,8 +83,9 @@ with sync_playwright() as p:
     page.locator('#smell-prev').click();page.locator('#smell-next').click()
     goto_lab(page,'B','onderzoek')
     page.select_option('#research-question','length');page.select_option('#line-prediction',label='Onderste');page.locator('#predict-lines').click()
-    page.locator('#ruler-y').fill('200');page.locator('#measure-both').click();page.select_option('#line-conclusion','same');page.locator('#conclude-lines').click();expect(page.locator('#research-feedback')).to_contain_text('Goed')
-    page.locator('[data-investigation="temperature"]').click();page.select_option('#temp-prediction',index=1);page.locator('#move-hands').click();page.locator('#measure-temp').click();page.select_option('#temp-conclusion','measure');page.locator('#conclude-temp').click();expect(page.locator('#research-feedback')).to_contain_text('Goed')
+    page.locator('#ruler-x').fill('160');page.locator('#ruler-y').fill('114');page.locator('#line-reading').fill('8');page.locator('#measure-line').click()
+    page.select_option('#line-row','1');page.locator('#ruler-y').fill('224');page.locator('#line-reading').fill('8');page.locator('#measure-line').click();page.select_option('#line-conclusion','same');page.locator('#conclude-lines').click();expect(page.locator('#research-feedback')).to_contain_text('Goed')
+    page.locator('[data-investigation="temperature"]').click();page.select_option('#temp-prediction',index=1);page.locator('#start-temp').click();page.locator('#move-hands').click();page.locator('#measure-temp').click();page.locator('#temp-reading').fill('25');page.locator('#save-temp').click();page.select_option('#temp-conclusion','measure');page.locator('#conclude-temp').click();expect(page.locator('#research-feedback')).to_contain_text('Goed')
     print('PASS veilig ruiken en beide complete onderzoeken met voorspelling, meting en conclusie')
     goto_lab(page,'C','practicumbank')
     materials=page.evaluate("async()=> (await import('./js/data.js')).MATERIALS")
@@ -197,4 +199,6 @@ with sync_playwright() as p:
 
 # Gerichte ronde-1-controles en screenshots horen bij dezelfde browserregressies.
 import subprocess, sys
-subprocess.run([sys.executable, str(Path(__file__).with_name('nieuw-vak-browser.py')), '--url', args.url], check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name('nieuw-vak-browser.py')), '--url', args.url, '--out', str(OUT/'ronde1')], check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name('onderzoeken-browser.py')), '--url', args.url, '--out', str(OUT/'ronde2'), *(['--browser', args.browser] if args.browser else [])], check=True)
+

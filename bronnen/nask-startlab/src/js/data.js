@@ -120,8 +120,8 @@ export const SENSES = [
   ["Thuis smaakt je appel zuur.", "proeven"],
 ];
 export const SMELL = [
-  "Vraag toestemming en zet de fles op afstand.",
-  "Haal de dop van de fles.",
+  "Alleen bij een geschikte stof en proef: vraag expliciete toestemming; houd afstand.",
+  "Volg de voorbereiding van de docent; houd je gezicht weg van de opening.",
   "Wuif voorzichtig een beetje damp naar je neus.",
   "Neem slechts een klein beetje lucht waar; adem niet diep in.",
 ];
@@ -284,3 +284,4 @@ export const SHAPE_DESCRIPTIONS = {
   voet: "Zware basis met een gat voor een staaf",
   brander: "Toestel met schoorsteen, luchtschijf en gaskraan",
 };
+

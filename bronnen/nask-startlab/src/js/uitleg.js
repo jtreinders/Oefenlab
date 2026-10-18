@@ -1,3 +1,4 @@
+import { LESSONS12 } from './onderzoek-lessen.js';
 import { LESSONS11 } from './nieuw-vak.js';
 import { photo11 } from './afbeelding11.js';
 import { $, $$, btn, player, feedback, load, save } from "./core.js";
@@ -60,9 +61,9 @@ export function explanation(host, module, openActivity, goal = null) {
       $('#explain-example',host).after(detailHost);
     }
     detailHost.replaceChildren();
-    for(const lesson of LESSONS11[s.goals[0]] || []) {
-      const section=document.createElement('section');section.className='lesson11 stack';
-      section.innerHTML=`<h3>${lesson.title}</h3><p>${lesson.text}</p><p class="attention">${lesson.example}</p><p><b>Denkvraag:</b> ${lesson.think}</p><details><summary>Vergelijk je gedachte</summary><p>${lesson.reason}</p></details>`;
+    for(const lesson of LESSONS11[s.goals[0]] || LESSONS12[s.goals[0]] || []) {
+      const section=document.createElement('section');section.className=(module==='B'?'lesson12':'lesson11')+' stack';
+      section.innerHTML=`<h3>${lesson.title}</h3>${module==='B'?`<div>${lesson.text}</div>`:`<p>${lesson.text}</p>`}<p class="attention">${lesson.example}</p><p><b>Denkvraag:</b> ${lesson.think}</p><details><summary>Vergelijk je gedachte</summary><p>${lesson.reason}</p></details>`;
       if(lesson.image) {
         const image=document.createElement('div');image.className='ol-afbeelding-host';image.hidden=true;
         section.querySelector('h3').after(image);photo11(image,lesson.image);
@@ -136,3 +137,4 @@ export function explanation(host, module, openActivity, goal = null) {
     },
   };
 }
+

@@ -426,3 +426,23 @@ fieldset {
 .lesson11 summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 700; }
 .lesson11 details p { padding-block: 8px; }
 #goal-report11 li { margin-block: 12px; }
+
+
+/* Onderdeel 1.2: onderzoeksstappen, eigen metingen en leesbare mobiele gegevens. */
+.lesson12 { margin-block: 18px; padding-block: 14px; border-top: 1px solid var(--ol-line); }
+.lesson12 summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 700; }
+.lesson12 details p { padding-block: 8px; }
+.research-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.research-steps li { padding: 6px 9px; border: 1px solid var(--ol-line); border-radius: 6px; font-size: .9rem; }
+.research-steps [aria-current="step"] { border-color: var(--vak); background: var(--vak-soft); font-weight: 700; }
+#research-controls input[type="text"] { width: 100%; box-sizing: border-box; }
+#research-image:has(.research-scene) { align-self: start; position: sticky; top: 12px; }
+.research-scene { aspect-ratio: 600 / 360; }
+#temp-table table { font-size: .9rem; }
+#temp-table th, #temp-table td { padding: 5px; overflow-wrap: anywhere; }
+#goal-report12 li { margin-block: 12px; }
+@media (max-width: 800px) {
+  #research-image:has(.research-scene) { position: sticky; top: 0; z-index: 2; }
+  .workspace:has(.research-scene) > #research-image { grid-row: 1; }
+  #research-image:has(.research-scene) > p { display: none; }
+}

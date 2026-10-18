@@ -214,10 +214,11 @@ export function renderSVG(state) {
     label = c.name;
   } else if (state.kind === "smell") {
     const step = state.step || 0;
-    body = `<g transform="translate(80 60)">${materialShape("erlenmeyer")}</g><circle cx="470" cy="115" r="44" fill="#ead2b8" stroke="${ink}"/><path d="m440 120-22 10 22 7" fill="none" stroke="${ink}" stroke-width="3"/><rect x="181" y="${step === 0 ? 80 : 50}" width="40" height="14" fill="#55647e"/>${step >= 2 ? '<path d="M260 170q70-60 130-35m-15-12 15 12-18 8" fill="none" stroke="#1d4fd8" stroke-width="5"/>' : ""}<text x="300" y="320" text-anchor="middle" font-size="20">${["Fles op afstand · toestemming gevraagd", "Dop eraf · neus blijft op afstand", "Wuif een beetje damp naar je neus", "Een kleine hoeveelheid lucht, niet diep inademen"][step]}</text>`;
+    body = `<g transform="translate(80 60)">${materialShape("erlenmeyer")}</g><circle cx="470" cy="115" r="44" fill="#ead2b8" stroke="${ink}"/><path d="m440 120-22 10 22 7" fill="none" stroke="${ink}" stroke-width="3"/><rect x="181" y="${step === 0 ? 80 : 50}" width="40" height="14" fill="#55647e"/>${step >= 2 ? '<path d="M260 170q70-60 130-35m-15-12 15 12-18 8" fill="none" stroke="#1d4fd8" stroke-width="5"/>' : ""}<text x="300" y="320" text-anchor="middle" font-size="20">${["Geschikte proef · toestemming · afstand", "Voorbereiding docent · gezicht op afstand", "Wuif een beetje damp naar je neus", "Een kleine hoeveelheid lucht, niet diep inademen"][step]}</text>`;
     label = "Veilig ruiken, stap " + (step + 1);
   } else if (state.kind === "safety" || state.kind === "emergency") {
     return safetyIcon(state.item);
   }
   return svg(body, label);
 }
+

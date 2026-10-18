@@ -64,3 +64,5 @@ console.log(
 
 // De goedgekeurde ronde-1-uitbreiding blijft onderdeel van de bestaande bouwcontrole.
 await import('./nieuw-vak.mjs');
+await import('./onderzoeken.mjs');
+

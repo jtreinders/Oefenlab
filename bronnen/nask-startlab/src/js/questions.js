@@ -1,3 +1,4 @@
+import { addResearchQuestions } from './onderzoek-vragen.js';
 import {
   MATERIALS,
   SENSES,
@@ -119,7 +120,7 @@ for (const prompt of [
     prompt,
     SMELL,
     null,
-    "Houd de fles op afstand, haal de dop eraf, wuif en neem maar weinig lucht waar. Steek je neus nooit boven de fles.",
+    "Alleen na expliciete toestemming bij een geschikte stof en proef: houd afstand, volg de voorbereiding van de docent en wuif voorzichtig. Ruik niet rechtstreeks of diep. Wuiven maakt schadelijke damp niet veilig.",
   );
 for (const [p, a, opts, w] of [
   [
@@ -401,11 +402,20 @@ for (const [from, to, factor] of CONVERSIONS)
       `${fmt(value)} ${from} ${factor >= 1 ? "×" : "÷"} ${fmt(factor >= 1 ? factor : 1 / factor)} = ${fmt(value * factor)} ${to}. De hoeveelheid verandert niet.`,
       { unit: to },
     );
+addResearchQuestions(add, mc);
 for(const q of QUESTIONS.filter(q=>q.module==='A')) {
  if(q.hint===LEARNING_GOALS[q.goals[0]].text)q.hint={
   '1.1.1':'Lees precies welk verschijnsel wordt onderzocht: leven, licht/geluid/elektriciteit, of andere stoffen.',
   '1.1.2':'Zoek het verschil tussen het voorwerp, het materiaal en de eigenschap die nodig is.',
   '1.1.3':'Ga na of alleen vorm of toestand verandert, of dat andere stoffen ontstaan.',
+ }[q.goals[0]];
+}
+for (const q of QUESTIONS.filter(q=>q.module==='B')) {
+ if(q.hint===LEARNING_GOALS[q.goals[0]].text)q.hint={
+  '1.2.1':'Wat neem je direct waar? Welk zintuig hoort daarbij? Een verklaring is een volgende stap.',
+  '1.2.2':'Controleer eerst toestemming en geschiktheid. Denk daarna aan afstand en houding.',
+  '1.2.3':'Bewijzen uiterlijk en verpakking dat een stof eetbaar is?',
+  '1.2.4':'Zoek de vraag, verwachting, gegevens en het antwoord op basis van de gegevens.',
  }[q.goals[0]];
 }
 export function makeRound(module) {
@@ -451,3 +461,4 @@ export function correct(q, value) {
   }
   return JSON.stringify(value) === JSON.stringify(q.answer);
 }
+

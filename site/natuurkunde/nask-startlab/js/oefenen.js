@@ -1,3 +1,4 @@
+import { report12, evidence12, secure12 } from './onderzoek-model.js';
 import { report11 } from './nieuw-vak.js';
 import { photo11 } from './afbeelding11.js';
 import { $, $$, btn, shuffle, feedback, load, save, esc } from "./core.js";
@@ -97,7 +98,7 @@ export function exercise(host, module, onProgress) {
     }
     // In 1.1 verschijnt een verklarend model pas na het beantwoorden.
     if(q.module==='A' && q.visual)$('#question-image',host).hidden=true;
-    if(q.module==='A' && q.image) {
+    if((q.module==='A' || q.module==='B') && q.image) {
       const image=document.createElement('div');image.className='ol-afbeelding-host';image.hidden=true;
       $('#question-image',host).before(image);photo11(image,q.image,true);
     }
@@ -182,7 +183,7 @@ export function exercise(host, module, onProgress) {
         done = true;
         if(q.module==='A' && q.visual)$("#question-image",host).hidden=false;
         const independent = attempts === 0 && !help;
-        results.push({ goals: q.goals, module: q.module, independent });
+        results.push({ goals: q.goals, module: q.module, independent, ...(q.module==='B'?{id:q.id}:{}) });
         feedback(
           fb,
           "goed",
@@ -242,19 +243,32 @@ export function exercise(host, module, onProgress) {
           last: result.independent,
         };
       }
-    const persisted = save("progress", progress) && save("goals", goals);
+    // Oude doelstatistieken hebben geen vraag-ID of bewijs zonder hulp: niet omzetten.
+    const evidence = load('research-evidence-v1', {});
+    for(const result of results.filter(r=>r.module==='B')) {
+      for(const goal of result.goals) {
+        evidence[goal]=evidence12(evidence[goal], result);
+      }
+    }
+    const evidenceSaved=results.some(r=>r.module==='B') ? save('research-evidence-v1',evidence) : true;
+    const researchReport=(module==='B'||module==='E') ? `<h3>Onderzoeken: bewijs per leerdoel</h3><ul id="goal-report12">${report12(results).map(r=>{
+      const e=evidence[r.goal]||{ids:[],last:false};
+      const secure=secure12(e);
+      return `<li data-goal-report="${r.goal}"><strong>${r.goal}: ${LEARNING_GOALS[r.goal].title}</strong> — deze ronde ${r.independent}/${r.total} zelfstandig; ${e.ids.length} verschillende vragen zelfstandig goed sinds deze versie. ${secure?'Voldoende oefenbewijs: minstens twee verschillende vragen zelfstandig en de laatste poging zelfstandig goed.':'Nog onvoldoende zelfstandig bewijs; oefen dit doel verder.'} ${btn('Bekijk uitleg',`data-explain="${r.goal}"`)}</li>`;
+    }).join('')}</ul><p class="ol-muted">Goed na een hint, fout of herkansing telt als geoefend. Een rondescore is geen beheersing van alle doelen. Vrij proberen en uitleg leveren geen zelfstandige punten op.</p>` : '';
+    const persisted = save("progress", progress) && save("goals", goals) && evidenceSaved;
     const attention = [
       ...new Set(results.filter((x) => !x.independent).flatMap((x) => x.goals)),
     ];
     const coverage=report11(results);
     const coverageHTML=module==='A'?`<h3>Per leerdoel in deze ronde</h3><ul id="goal-report11">${coverage.map(r=>`<li data-goal-report="${r.goal}"><strong>${r.goal}: ${LEARNING_GOALS[r.goal].title}</strong> — ${r.independent} van ${r.total} zelfstandig goed. ${r.secure?'Alle vragen over dit doel zelfstandig goed.':'Oefen dit doel nog eens; een goede totaalscore is niet genoeg voor dit doel.'} ${btn('Bekijk uitleg',`data-explain="${r.goal}"`)}</li>`).join('')}</ul>`:'';
-    host.innerHTML = `<section class="ol-card"><h2>Ronde afgerond</h2><p class="readout">${good} van ${questions.length} zelfstandig goed</p><p>${pass ? (module==='A'?"✓ Geslaagd voor de rondescore. Controleer hieronder ieder leerdoel afzonderlijk.":"✓ Geslaagd. Je kunt dit zelfstandig.") : `Verder oefenen helpt. Voor deze ronde heb je ${module === "E" ? 8 : 5} zelfstandig goede antwoorden nodig.`}</p>${coverageHTML}<h3>${module==='A'?'Zelfstandig goede antwoorden in deze ronde':'Dit beheers je in deze ronde'}</h3><ul>${[...new Set(results.filter((x) => x.independent).flatMap((x) => x.goals))].map((g) => `<li>${LEARNING_GOALS[g].title}</li>`).join("") || "<li>Nog geen doel zelfstandig behaald in deze ronde.</li>"}</ul><h3>Hier kun je verder mee oefenen</h3><ul>${attention.map((g) => `<li>${MODULES[LEARNING_GOALS[g].module]}: ${LEARNING_GOALS[g].title} ${btn("Bekijk uitleg", `data-explain="${g}"`)}</li>`).join("") || "<li>Alle vragen van deze ronde zelfstandig goed. Probeer een nieuwe ronde.</li>"}</ul><h3>Voortgang per module</h3><ul>${Object.entries(
+    host.innerHTML = `<section class="ol-card"><h2>Ronde afgerond</h2><p class="readout">${good} van ${questions.length} zelfstandig goed</p><p>${pass ? ((module==='A'||module==='B'||module==='E')?"✓ Geslaagd voor de rondescore. Controleer hieronder ieder leerdoel afzonderlijk.":"✓ Geslaagd. Je kunt dit zelfstandig.") : `Verder oefenen helpt. Voor deze ronde heb je ${module === "E" ? 8 : 5} zelfstandig goede antwoorden nodig.`}</p>${coverageHTML}${researchReport}<h3>${(module==='A'||module==='B'||module==='E')?'Zelfstandig goede antwoorden in deze ronde':'Dit beheers je in deze ronde'}</h3><ul>${[...new Set(results.filter((x) => x.independent).flatMap((x) => x.goals))].map((g) => `<li>${LEARNING_GOALS[g].title}</li>`).join("") || "<li>Nog geen doel zelfstandig behaald in deze ronde.</li>"}</ul><h3>Hier kun je verder mee oefenen</h3><ul>${attention.map((g) => `<li>${MODULES[LEARNING_GOALS[g].module]}: ${LEARNING_GOALS[g].title} ${btn("Bekijk uitleg", `data-explain="${g}"`)}</li>`).join("") || "<li>Alle vragen van deze ronde zelfstandig goed. Probeer een nieuwe ronde.</li>"}</ul><h3>Voortgang per module</h3><ul>${Object.entries(
       MODULES,
     )
       .filter(([m]) => m !== "E")
       .map(
         ([m, title]) =>
-          `<li>${title}: ${progress[m]?.passed ? (m==='A'?"rondescore behaald":"geslaagd") : progress[m] ? `${progress[m].best}/6 als beste score` : "nog geen ronde afgerond"}</li>`,
+          `<li>${title}: ${progress[m]?.passed ? ((m==='A'||m==='B')?"rondescore behaald":"geslaagd") : progress[m] ? `${progress[m].best}/6 als beste score` : "nog geen ronde afgerond"}</li>`,
       )
       .join(
         "",
@@ -280,3 +294,4 @@ export function exercise(host, module, onProgress) {
     },
   };
 }
+
