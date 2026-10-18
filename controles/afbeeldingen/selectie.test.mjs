@@ -32,3 +32,19 @@ console.log('Selectie, goedkeuringsgrens, correcties, URL-beveiliging en 2D-fall
 // Een foutief verhoogde status mag de expliciete docentgrens niet omzeilen.
 const foutief = lijst.map(a => a.onderwerp === 'zuurstof' ? {...a, status:'goedgekeurd'} : a);
 assert.equal(selecteerAfbeelding(foutief,{onderwerp:'zuurstof',type:'rutherford-3d',fallback:false}),null);
+
+// Issue #17: de vijf herkenningsbeelden zijn op ID én onderwerp selecteerbaar.
+const nieuw = [
+ ['gasbrander-vlamstanden','gasbrander','veiligheid'],
+ ['fietsband-oppompen','luchtdruk','dagelijks-leven'],
+ ['leerling-natuurkundig-onderzoek','onderzoeken','onderzoeken'],
+ ['rolmaat-foto','rolmaat','meten'],
+ ['liniaal-schaalverdeling-foto','liniaal','meten'],
+];
+for (const [id, onderwerp, categorie] of nieuw) {
+ assert.equal(kies({id}).status, 'goedgekeurd');
+ assert.equal(kies({onderwerp,categorie,type:'foto'}).id, id);
+ const geblokkeerd=lijst.map(a=>a.id===id?{...a,status:'controle_nodig'}:a);
+ assert.equal(selecteerAfbeelding(geblokkeerd,{id}),null);
+}
+console.log('Issue #17: vijf herkenningsbeelden en hun goedkeuringsgrens geslaagd.');

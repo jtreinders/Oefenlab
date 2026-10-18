@@ -767,6 +767,51 @@
       "type": "afbeelding",
       "inhoudelijke_status": "te_controleren",
       "origineel_index": 99
+    },
+    {
+      "id": "gasbrander-vlamstanden",
+      "bestand": "img/veiligheid/fotos/gasbrander-vlamstanden.webp",
+      "categorie": "veiligheid",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-integratie-afbeeldingen-deel1.zip",
+      "sha256": "59c5fab547e8f156eae61ca8064a962a9bc564b0c98a4351b49b12d13d07254c"
+    },
+    {
+      "id": "fietsband-oppompen",
+      "bestand": "img/dagelijks-leven/fotos/fietsband-oppompen.webp",
+      "categorie": "dagelijks-leven",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-integratie-afbeeldingen-deel1.zip",
+      "sha256": "b094cf51c622f272d7c04d83102451e47117df4abf401856a2c16b52425457b8"
+    },
+    {
+      "id": "leerling-natuurkundig-onderzoek",
+      "bestand": "img/onderzoeken/fotos/leerling-natuurkundig-onderzoek.webp",
+      "categorie": "onderzoeken",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-integratie-afbeeldingen-deel1.zip",
+      "sha256": "a671aa5f355848da43dd78fa5c377e59b67317fe1c337feee83dc424fd6605ba"
+    },
+    {
+      "id": "rolmaat-foto",
+      "bestand": "img/meten/fotos/rolmaat.webp",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-integratie-afbeeldingen-deel1.zip",
+      "sha256": "1da8e098101ca354962f24c63fc0ac646f95e94790d72c1755ef49c17c0b8ee1"
+    },
+    {
+      "id": "liniaal-schaalverdeling-foto",
+      "bestand": "img/meten/fotos/liniaal-schaalverdeling.webp",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-integratie-afbeeldingen-deel1.zip",
+      "sha256": "7b1f00de6e6188b893a6e8295f79f161f710ac7996953270b7e802577c323d27"
     }
   ],
   "identieke_bestanden": [],

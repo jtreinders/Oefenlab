@@ -29,8 +29,27 @@ async def main():
     page.on('request',lambda r:fouten.append('Externe aanvraag: '+r.url) if not r.url.startswith((BASE,'data:','blob:','about:')) else None)
    page=await context.new_page();bewaak(page)
    await page.goto(BASE+'afbeeldingenbibliotheek.html')
-   await page.wait_for_function("document.querySelector('#melding').textContent==='96 van 96 afbeeldingen'")
-   assert await page.locator('.afbeelding-kaart').count()==96
+   await page.wait_for_function(f"document.querySelector('#melding').textContent==='{len(CAT)} van {len(CAT)} afbeeldingen'")
+   assert await page.locator('.afbeelding-kaart').count()==len(CAT)
+   nieuw=json.loads((ROOT/'overdracht/afbeeldingen-goedgekeurd-deel1.json').read_text())
+   for m in nieuw:
+    a=next(a for a in CAT if a['pad']==m['pad'])
+    await page.locator('#zoek').fill(a['id'])
+    assert await page.locator('.afbeelding-kaart').count()==1
+    await page.locator('.afbeelding-kaart button').click()
+    await page.locator('#voorbeeld-img').evaluate('(i)=>i.decode()')
+    assert await page.locator('#voorbeeld-img').evaluate('(i)=>i.naturalWidth')==m['breedte']
+    await page.keyboard.press('Escape')
+    resultaat=await page.evaluate("""async (a)=>{
+     const m=await import('./afbeeldingen/bibliotheek.js');
+     const host=document.createElement('div');document.body.append(host);
+     const r=await m.toonAfbeelding(host,{onderwerp:a.onderwerp,categorie:a.categorie,type:'foto'});
+     const img=host.querySelector('img');await img.decode();
+     const resultaat={id:r.id,width:img.naturalWidth,height:img.naturalHeight,hidden:host.hidden};
+     host.remove();return resultaat;
+    }""",a)
+    assert resultaat==dict(id=a['id'],width=m['breedte'],height=m['hoogte'],hidden=False),resultaat
+   print(f'{width}px: vijf nieuwe beelden gefilterd, vergroot, geselecteerd en gedecodeerd.',flush=True)
    await page.locator('#zoek').fill('kaarsvet')
    assert await page.locator('.afbeelding-kaart').count()==1
    await page.locator('.afbeelding-kaart button').click()
@@ -48,7 +67,7 @@ async def main():
     r=await context.request.get(BASE+a['pad']);assert r.status==200,a['pad'];assert r.headers['content-type']=='image/webp'
    decode=await page.evaluate('''async () => { const m=await import('./afbeeldingen/bibliotheek.js');const a=await m.laadCatalogus();
     for(const r of a){ const i=new Image();i.src=r.url;await i.decode();if(i.naturalWidth!==r.breedte||i.naturalHeight!==r.hoogte)throw Error(r.id); }return a.length; }''')
-   assert decode==96
+   assert decode==len(CAT)
    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
    race = await page.evaluate("""async () => { const m=await import('./afbeeldingen/bibliotheek.js');const host=document.createElement('div');document.body.append(host);
     await Promise.all([m.toonAfbeelding(host,{onderwerp:'erlenmeyer',categorie:'labmateriaal'}),m.toonAfbeelding(host,{onderwerp:'bekerglas',categorie:'labmateriaal'})]);
@@ -128,7 +147,7 @@ async def main():
    await page.wait_for_selector('[data-afbeelding-id="indampen-lijntekening"]')
    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
    assert not fouten, fouten
-   rapport.append(f'{width}px: browserfilters, dialoog/toetsenbord, alle 96 URL’s en beeldmaten, vier labs, 3D-bediening en 2D-fallback geslaagd; geen JS-fouten, externe aanvragen of horizontale scroll.')
+   rapport.append(f'{width}px: browserfilters, dialoog/toetsenbord, alle {len(CAT)} URL’s en beeldmaten, vier labs, 3D-bediening en 2D-fallback geslaagd; geen JS-fouten, externe aanvragen of horizontale scroll.')
    print(rapport[-1],flush=True)
    await context.close()
   # Catalogus onbereikbaar: bestaande les blijft bruikbaar; geen fout naar de console.
