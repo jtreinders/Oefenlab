@@ -1843,8 +1843,8 @@
     "pad": "img/veiligheid/fotos/leerling-veilig-ruiken.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Leerling veilig ruiken.",
-    "bijschrift": "Leerling veilig ruiken.",
+    "beschrijving": "Een leerling met een reageerbuis dicht bij het gezicht. Beoordeel deze houding kritisch.",
+    "bijschrift": "Kritische beoordeling: de buis is te dicht bij het gezicht. Dit is geen voorbeeld van veilig ruiken. Alleen bij een geschikte proef en na expliciete toestemming houd je afstand en volg je de docent.",
     "geschikte_labs": [
       "nask-startlab"
     ],
@@ -1854,9 +1854,9 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Wuifbeweging zichtbaar, maar buis dicht bij het gezicht. Veilige afstand en toestemming niet vast te stellen; niet tonen als veiligheidsinstructie.",
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring in opdracht 1.2 op 18 oktober 2026: uitsluitend als kritisch te beoordelen situatie, niet als voorbeeld van veilig ruiken.",
+    "opmerkingen": "Aanvullend goedgekeurd voor kritische beoordeling door de eigenaar. De afgebeelde houding blijft onvoldoende betrouwbaar voor een veiligheidsinstructie.",
     "voorkeur": 0,
     "breedte": 1280,
     "hoogte": 853,
@@ -1869,7 +1869,7 @@
     ],
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
-    "didactisch_gebruik": "Leerling veilig ruiken."
+    "didactisch_gebruik": "Uitsluitend kritisch beoordelen van de onveilige afstand tot het gezicht; nooit als veilige uitvoeringsinstructie."
   },
   {
     "id": "liniaal-schaalverdeling-foto",
@@ -3976,3 +3976,4 @@
     "didactisch_gebruik": "Vergelijking van atoommodellen, bronlabel: zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging."
   }
 ]
+

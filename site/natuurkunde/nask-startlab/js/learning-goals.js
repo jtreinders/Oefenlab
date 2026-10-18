@@ -43,7 +43,7 @@ export const LEARNING_GOALS = {
     module: "B",
     title: "Voorzichtig ruiken",
     activity: "ruiken",
-    text: "Ruik alleen als de docent zegt dat het mag. Zet de <b>fles op afstand</b>, haal de dop eraf en <b>wuif</b> voorzichtig wat damp naar je neus. Neem maar een klein beetje lucht waar.",
+    text: "Ruik alleen na <b>expliciete toestemming</b> van de docent en alleen als de stof en proef daarvoor geschikt zijn. Houd je gezicht weg van de opening en het vat op afstand. Wuif alleen dan voorzichtig een beetje damp naar je neus. Onderzoek onbekende of mogelijk schadelijke dampen nooit door te ruiken.",
     example:
       "Houd je neus nooit boven de fles en adem niet diep in. Ook wuiven maakt een gevaarlijke stof niet veilig.",
   },
@@ -59,9 +59,9 @@ export const LEARNING_GOALS = {
     module: "B",
     title: "Van vraag naar conclusie",
     activity: "onderzoek",
-    text: "Een <b>onderzoeksvraag</b> zegt wat je wilt weten. Daarna voorspel je, doe je waarnemingen en <b>metingen</b>. Je <b>conclusie</b> geeft met die resultaten antwoord op de vraag.",
+    text: "Onderzoeken doe je in zes stappen: <b>onderzoeksvraag, voorspelling, werkwijze, waarnemen en meten, resultaten, conclusie</b>. Je conclusie geeft met de verzamelde resultaten antwoord op je onderzoeksvraag. Een voorspelling schrijf je vóór de proef op.",
     example:
-      "Vraag: zijn de lijnen even lang? Meting: beide 8 cm. Conclusie: de lijnen zijn even lang, ook als ze anders lijken.",
+      "Vraag: welke speelgoedauto rolt verder? Meting: auto A rolt 60 cm en auto B 45 cm. Conclusie: in deze proef rolt auto A verder.",
   },
   "1.3.1": {
     module: "C",
@@ -159,3 +159,4 @@ export const ACTIVITIES = [
   { id: "aflezen", module: "D", goals: ["1.4.4"] },
   { id: "omrekenen", module: "D", goals: ["1.4.5"] },
 ];
+
