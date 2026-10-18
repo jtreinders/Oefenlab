@@ -32,24 +32,34 @@ async def main():
    await page.wait_for_function(f"document.querySelector('#melding').textContent==='{len(CAT)} van {len(CAT)} afbeeldingen'")
    assert await page.locator('.afbeelding-kaart').count()==len(CAT)
    nieuw=json.loads((ROOT/'overdracht/afbeeldingen-goedgekeurd-deel1.json').read_text())
+   deel2=json.loads((ROOT/'overdracht/afbeeldingen-goedgekeurd-deel2.json').read_text())
+   nieuw += [m for m in deel2['afbeeldingen'] if any(a['pad']==m['pad'] for a in CAT)]
    for m in nieuw:
     a=next(a for a in CAT if a['pad']==m['pad'])
     await page.locator('#zoek').fill(a['id'])
-    assert await page.locator('.afbeelding-kaart').count()==1
-    await page.locator('.afbeelding-kaart button').click()
+    knop=page.get_by_role('button',name='Vergroot: '+a['id'],exact=True)
+    assert await knop.count()==1
+    await knop.click()
     await page.locator('#voorbeeld-img').evaluate('(i)=>i.decode()')
     assert await page.locator('#voorbeeld-img').evaluate('(i)=>i.naturalWidth')==m['breedte']
     await page.keyboard.press('Escape')
     resultaat=await page.evaluate("""async (a)=>{
      const m=await import('./afbeeldingen/bibliotheek.js');
      const host=document.createElement('div');document.body.append(host);
-     const r=await m.toonAfbeelding(host,{onderwerp:a.onderwerp,categorie:a.categorie,type:'foto'});
+     const opties=a.status==='goedgekeurd'
+      ? {onderwerp:a.onderwerp,categorie:a.categorie,type:'foto'}
+      : {id:a.id,alleenGoedgekeurd:false};
+     const r=await m.toonAfbeelding(host,opties);
+     if(!r){const blocked=host.hidden&&!host.querySelector('img');host.remove();return {blocked};}
      const img=host.querySelector('img');await img.decode();
      const resultaat={id:r.id,width:img.naturalWidth,height:img.naturalHeight,hidden:host.hidden};
      host.remove();return resultaat;
     }""",a)
-    assert resultaat==dict(id=a['id'],width=m['breedte'],height=m['hoogte'],hidden=False),resultaat
-   print(f'{width}px: vijf nieuwe beelden gefilterd, vergroot, geselecteerd en gedecodeerd.',flush=True)
+    if a['status']=='goedgekeurd':
+     assert resultaat==dict(id=a['id'],width=m['breedte'],height=m['hoogte'],hidden=False),resultaat
+    else:
+     assert resultaat=={'blocked':True},resultaat
+   print(f'{width}px: {len(nieuw)} aangeleverde beelden gefilterd en vergroot; selectie of goedkeuringsblokkade gecontroleerd.',flush=True)
    await page.locator('#zoek').fill('kaarsvet')
    assert await page.locator('.afbeelding-kaart').count()==1
    await page.locator('.afbeelding-kaart button').click()

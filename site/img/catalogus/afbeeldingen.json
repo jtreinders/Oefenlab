@@ -1,5 +1,38 @@
 [
   {
+    "id": "aggregatietoestanden-water",
+    "onderwerp": "watertemperatuur",
+    "categorie": "stoffen",
+    "bestandsnaam": "aggregatietoestanden-water.webp",
+    "pad": "img/stoffen/fotos/aggregatietoestanden-water.webp",
+    "type": "vergelijking",
+    "weergave": null,
+    "beschrijving": "Drie bekerglazen met de labels warm water (ongeveer 60 °C), lauw water (ongeveer 25 °C) en koud water (ongeveer 5 °C), rechts met ijs.",
+    "bijschrift": "Niet vrijgegeven voor leerlinggebruik. Naam en manifest wijken af van het beeld: dit is geen eenduidig overzicht van vast, vloeibaar en gasvormig water. Zichtbare nevel is geen zichtbare waterdamp. Niet gebruiken voor aggregatietoestanden, exacte temperaturen, metingen of deeltjesmodellen.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Op uitdrukkelijk verzoek van eigenaar bewaard als controle_nodig na visuele controle voor issue #19. Naam en manifest wijken af van het beeld: dit is geen eenduidig overzicht van vast, vloeibaar en gasvormig water. Zichtbare nevel is geen zichtbare waterdamp. Niet gebruiken voor aggregatietoestanden, exacte temperaturen, metingen of deeltjesmodellen.",
+    "voorkeur": 0,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/stoffen/fotos/aggregatietoestanden-water.webp",
+    "bron_sha256": "f8d4fafbb5e4eccfc454f2550e567ae96f9a2b14bc0063d861cf93c353b34ac6",
+    "bronstatus": "te_controleren",
+    "zoektermen": [
+      "warm water",
+      "lauw water",
+      "koud water"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Niet vrijgegeven voor leerlinggebruik. Naam en manifest wijken af van het beeld: dit is geen eenduidig overzicht van vast, vloeibaar en gasvormig water. Zichtbare nevel is geen zichtbare waterdamp. Niet gebruiken voor aggregatietoestanden, exacte temperaturen, metingen of deeltjesmodellen."
+  },
+  {
     "id": "alcohol-vergelijking",
     "onderwerp": "alcohol",
     "categorie": "stoffen",
@@ -2094,6 +2127,43 @@
     "didactisch_gebruik": "Herkenningsillustratie van maatcilinder."
   },
   {
+    "id": "materialen-overzicht",
+    "onderwerp": "materialen",
+    "categorie": "materialen",
+    "bestandsnaam": "materialen-overzicht.webp",
+    "pad": "img/materialen/fotos/materialen-overzicht.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Voorwerpen van hout, glas, metaal en kunststof, met labels.",
+    "bijschrift": "Herkenning van materialen; geen stofzuiverheidsbewijs. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring in issue #19 en deel 2; visueel gecontroleerd, uitsluitend herkenningsgebruik met beperkingen.",
+    "opmerkingen": "Herkenning van materialen; geen stofzuiverheidsbewijs. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "voorkeur": 0,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/materialen/fotos/materialen-overzicht.webp",
+    "bron_sha256": "916a885d21d924bb4c64037d3d878e149a5bcf0ef9ccd15fa5f909991aa026db",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "materialen",
+      "hout",
+      "glas",
+      "metaal",
+      "kunststof"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van materialen; geen stofzuiverheidsbewijs. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie."
+  },
+  {
     "id": "natrium-vergelijking",
     "onderwerp": "natrium",
     "categorie": "atoommodellen",
@@ -2207,6 +2277,41 @@
     "didactisch_gebruik": "Voorbeeld van een olie: Gele olijfolie, een fles en olijven. Olijfolie is een mengsel."
   },
   {
+    "id": "oordopjes-en-luidspreker",
+    "onderwerp": "geluidsbronnen",
+    "categorie": "dagelijks-leven",
+    "bestandsnaam": "oordopjes-en-luidspreker.webp",
+    "pad": "img/dagelijks-leven/fotos/oordopjes-en-luidspreker.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Draadloze oordopjes met een bewaardoosje naast een luidspreker.",
+    "bijschrift": "Herkenning van geluidsbronnen. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring in issue #19 en deel 2; visueel gecontroleerd, uitsluitend herkenningsgebruik met beperkingen.",
+    "opmerkingen": "Herkenning van geluidsbronnen. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "voorkeur": 0,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/dagelijks-leven/fotos/oordopjes-en-luidspreker.webp",
+    "bron_sha256": "85c9f66dcdd48898c138ff84fdc02a45d55afeba6a75b876e112f6cd1a998369",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "oordopjes",
+      "luidspreker",
+      "geluidsbronnen"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van geluidsbronnen. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie."
+  },
+  {
     "id": "oplossing-kopersulfaat-vergelijking",
     "onderwerp": "oplossing-kopersulfaat",
     "categorie": "mengsels",
@@ -2242,6 +2347,40 @@
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
     "didactisch_gebruik": "Illustratie van oplossing kopersulfaat. Vloeistof lijkt kleurloos; niet als representatieve kleurweergave van een kopersulfaatoplossing presenteren."
+  },
+  {
+    "id": "practicumwerkplek-veilig",
+    "onderwerp": "practicumwerkplek",
+    "categorie": "veiligheid",
+    "bestandsnaam": "practicumwerkplek-veilig.webp",
+    "pad": "img/veiligheid/fotos/practicumwerkplek-veilig.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een practicumtafel met glaswerk, labjas, veiligheidsbril en een gasbrander zonder vlam.",
+    "bijschrift": "Algemene practicumomgeving; geen volledige veiligheidsinstructie. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring in issue #19 en deel 2; visueel gecontroleerd, uitsluitend herkenningsgebruik met beperkingen.",
+    "opmerkingen": "Algemene practicumomgeving; geen volledige veiligheidsinstructie. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "voorkeur": 0,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/veiligheid/fotos/practicumwerkplek-veilig.webp",
+    "bron_sha256": "8ef5286b406f6d9b40ffd5a713f7ea10b1fb0d163c3d23685975f9321d9aa60e",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "practicumwerkplek",
+      "practicumomgeving"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Algemene practicumomgeving; geen volledige veiligheidsinstructie. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie."
   },
   {
     "id": "reageerbuisknijper-los",
@@ -2643,6 +2782,73 @@
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
     "didactisch_gebruik": "Illustratie van rook."
+  },
+  {
+    "id": "scheidingsmethoden-overzicht",
+    "onderwerp": "nask-overzicht",
+    "categorie": "onderzoeken",
+    "bestandsnaam": "scheidingsmethoden-overzicht.webp",
+    "pad": "img/scheidingsmethoden/fotos/scheidingsmethoden-overzicht.webp",
+    "type": "vergelijking",
+    "weergave": null,
+    "beschrijving": "Een collage van NaSk-onderwerpen, onderzoek, practicum en meetinstrumenten.",
+    "bijschrift": "Niet vrijgegeven voor leerlinggebruik. Naam en manifest wijken af van het beeld: de collage toont geen overzicht van scheidingsmethoden. De collage bevat ook veiligheidshandelingen, vlamstanden en meetvoorbeelden; geen uitvoerings-, veiligheids- of meetinstructie aan ontlenen.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Op uitdrukkelijk verzoek van eigenaar bewaard als controle_nodig na visuele controle voor issue #19. Naam en manifest wijken af van het beeld: de collage toont geen overzicht van scheidingsmethoden. De collage bevat ook veiligheidshandelingen, vlamstanden en meetvoorbeelden; geen uitvoerings-, veiligheids- of meetinstructie aan ontlenen.",
+    "voorkeur": 0,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/scheidingsmethoden/fotos/scheidingsmethoden-overzicht.webp",
+    "bron_sha256": "2b90a1e3d5d95d1d3e7e953dd8d7ccca7aca67d5a1c3ccce7b3308a1ccfbc046",
+    "bronstatus": "te_controleren",
+    "zoektermen": [
+      "nask-overzicht",
+      "collage"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Niet vrijgegeven voor leerlinggebruik. Naam en manifest wijken af van het beeld: de collage toont geen overzicht van scheidingsmethoden. De collage bevat ook veiligheidshandelingen, vlamstanden en meetvoorbeelden; geen uitvoerings-, veiligheids- of meetinstructie aan ontlenen."
+  },
+  {
+    "id": "smartphone-bellen",
+    "onderwerp": "telefoneren",
+    "categorie": "dagelijks-leven",
+    "bestandsnaam": "smartphone-bellen.webp",
+    "pad": "img/dagelijks-leven/fotos/smartphone-bellen.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een persoon houdt een smartphone bij het oor.",
+    "bijschrift": "Herkenning van telefoneren; geen instructie. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring in issue #19 en deel 2; visueel gecontroleerd, uitsluitend herkenningsgebruik met beperkingen.",
+    "opmerkingen": "Herkenning van telefoneren; geen instructie. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "voorkeur": 0,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/dagelijks-leven/fotos/smartphone-bellen.webp",
+    "bron_sha256": "295b59f88e8bddedc866de9d0f7ab710cc88ebbfb81e675fc19f0b2a6c968656",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "smartphone",
+      "bellen",
+      "telefoneren"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van telefoneren; geen instructie. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie."
   },
   {
     "id": "statief-lijntekening",
@@ -3200,6 +3406,40 @@
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
     "didactisch_gebruik": "Illustratie van vast schuim puimsteen."
+  },
+  {
+    "id": "veiligheidsbril",
+    "onderwerp": "veiligheidsbril",
+    "categorie": "veiligheid",
+    "bestandsnaam": "veiligheidsbril.webp",
+    "pad": "img/veiligheid/fotos/veiligheidsbril.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een losse veiligheidsbril met doorzichtige glazen en zijbescherming.",
+    "bijschrift": "Herkenning van beschermingsmiddel. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "geschikte_labs": [
+      "nask-startlab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring in issue #19 en deel 2; visueel gecontroleerd, uitsluitend herkenningsgebruik met beperkingen.",
+    "opmerkingen": "Herkenning van beschermingsmiddel. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
+    "voorkeur": 0,
+    "breedte": 1536,
+    "hoogte": 1024,
+    "bronbestand": "img/veiligheid/fotos/veiligheidsbril.webp",
+    "bron_sha256": "46501526a4a1461ef2560ea39de394f08ee4349a0eb45da0cbe91d4154040555",
+    "bronstatus": "gecontroleerd",
+    "zoektermen": [
+      "veiligheidsbril",
+      "beschermingsmiddel"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkenning van beschermingsmiddel. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie."
   },
   {
     "id": "veiligheidsbril-lijntekening",

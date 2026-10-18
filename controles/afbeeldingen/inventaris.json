@@ -812,6 +812,69 @@
       "inhoudelijke_status": "goedgekeurd",
       "bronpakket": "oefenlab-integratie-afbeeldingen-deel1.zip",
       "sha256": "7b1f00de6e6188b893a6e8295f79f161f710ac7996953270b7e802577c323d27"
+    },
+    {
+      "id": "smartphone-bellen",
+      "bestand": "img/dagelijks-leven/fotos/smartphone-bellen.webp",
+      "categorie": "dagelijks-leven",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
+      "sha256": "295b59f88e8bddedc866de9d0f7ab710cc88ebbfb81e675fc19f0b2a6c968656"
+    },
+    {
+      "id": "oordopjes-en-luidspreker",
+      "bestand": "img/dagelijks-leven/fotos/oordopjes-en-luidspreker.webp",
+      "categorie": "dagelijks-leven",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
+      "sha256": "85c9f66dcdd48898c138ff84fdc02a45d55afeba6a75b876e112f6cd1a998369"
+    },
+    {
+      "id": "veiligheidsbril",
+      "bestand": "img/veiligheid/fotos/veiligheidsbril.webp",
+      "categorie": "veiligheid",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
+      "sha256": "46501526a4a1461ef2560ea39de394f08ee4349a0eb45da0cbe91d4154040555"
+    },
+    {
+      "id": "materialen-overzicht",
+      "bestand": "img/materialen/fotos/materialen-overzicht.webp",
+      "categorie": "materialen",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
+      "sha256": "916a885d21d924bb4c64037d3d878e149a5bcf0ef9ccd15fa5f909991aa026db"
+    },
+    {
+      "id": "practicumwerkplek-veilig",
+      "bestand": "img/veiligheid/fotos/practicumwerkplek-veilig.webp",
+      "categorie": "veiligheid",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
+      "sha256": "8ef5286b406f6d9b40ffd5a713f7ea10b1fb0d163c3d23685975f9321d9aa60e"
+    },
+    {
+      "id": "aggregatietoestanden-water",
+      "bestand": "img/stoffen/fotos/aggregatietoestanden-water.webp",
+      "categorie": "stoffen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
+      "sha256": "f8d4fafbb5e4eccfc454f2550e567ae96f9a2b14bc0063d861cf93c353b34ac6"
+    },
+    {
+      "id": "scheidingsmethoden-overzicht",
+      "bestand": "img/scheidingsmethoden/fotos/scheidingsmethoden-overzicht.webp",
+      "categorie": "onderzoeken",
+      "type": "vergelijking",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
+      "sha256": "2b90a1e3d5d95d1d3e7e953dd8d7ccca7aca67d5a1c3ccce7b3308a1ccfbc046"
     }
   ],
   "identieke_bestanden": [],

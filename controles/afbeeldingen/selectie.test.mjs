@@ -48,3 +48,28 @@ for (const [id, onderwerp, categorie] of nieuw) {
  assert.equal(selecteerAfbeelding(geblokkeerd,{id}),null);
 }
 console.log('Issue #17: vijf herkenningsbeelden en hun goedkeuringsgrens geslaagd.');
+
+// Deel 2: precieze selectie, bestaande voorkeurskeuze en geen onjuiste vrijgave.
+const deel2 = [
+ ['smartphone-bellen','telefoneren','dagelijks-leven'],
+ ['oordopjes-en-luidspreker','geluidsbronnen','dagelijks-leven'],
+ ['veiligheidsbril','veiligheidsbril','veiligheid'],
+ ['materialen-overzicht','materialen','materialen'],
+ ['practicumwerkplek-veilig','practicumwerkplek','veiligheid'],
+];
+for (const [id,onderwerp,categorie] of deel2) {
+ assert.equal(kies({id}).status,'goedgekeurd');
+ assert.equal(kies({onderwerp,categorie,type:'foto'}).id,id);
+ assert.deepEqual(kies({id}).gebruikt_in,[]);
+ for (const status of ['controle_nodig','afgekeurd']) {
+  const gewijzigd=lijst.map(a=>a.id===id?{...a,status}:a);
+  assert.equal(selecteerAfbeelding(gewijzigd,{id}),null);
+ }
+}
+assert.equal(kies({onderwerp:'veiligheidsbril'}).id,'veiligheidsbril-lijntekening');
+for (const id of ['aggregatietoestanden-water','scheidingsmethoden-overzicht']) {
+ assert.equal(kies({id}),null,'Afwijkend beeld niet vrijgegeven voor de genoemde inhoud');
+ assert.equal(kies({id,alleenGoedgekeurd:false}).status,'controle_nodig');
+ assert.equal(kies({id,alleenGoedgekeurd:false}).goedkeuring,null);
+}
+console.log('Issue #19: vijf herkenningsbeelden, bestaande brilvoorkeur en uitsluiting afwijkende inhoud geslaagd.');
