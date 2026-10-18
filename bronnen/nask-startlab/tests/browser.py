@@ -20,6 +20,7 @@ def goto_lab(page,m,activity):
     page.locator(f'[data-module="{m}"]').click()
     label=page.locator(f'#activity-select option[value="{activity}"]').inner_text()
     page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
+    if activity=='veranderlab':page.locator('[data-predict="same"]').click();page.locator('[data-pause]').click()
 
 def three(page):
     assert page.locator('.scene').count()==1
@@ -67,7 +68,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1280,'height':900})
     goto_lab(page,'A','veranderlab')
     for change in ['bevriezen','smelten','verdampen','verbranden','roesten']:
-        page.select_option('#change',change);page.locator('[data-frame="1"]').click()
+        page.select_option('#change',change);page.locator('[data-predict="same"]').click();page.locator('[data-pause]').click();page.locator('[data-frame="1"]').click()
         if change in ['bevriezen','smelten','verdampen']:three(page)
         else:expect(page.locator('[data-mode="3d"]')).not_to_be_visible()
     page.locator('[aria-label="Animatie afspelen"]').click();page.wait_for_timeout(200)
@@ -193,3 +194,7 @@ with sync_playwright() as p:
     assert not external,external
     print('PASS WebGL-fallback, reduced motion, geblokkeerde opslag; geen JS-fouten, 404’s of externe verzoeken')
     browser.close()
+
+# Gerichte ronde-1-controles en screenshots horen bij dezelfde browserregressies.
+import subprocess, sys
+subprocess.run([sys.executable, str(Path(__file__).with_name('nieuw-vak-browser.py')), '--url', args.url], check=True)

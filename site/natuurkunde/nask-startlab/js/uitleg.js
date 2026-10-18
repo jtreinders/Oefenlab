@@ -1,3 +1,5 @@
+import { LESSONS11 } from './nieuw-vak.js';
+import { photo11 } from './afbeelding11.js';
 import { $, $$, btn, player, feedback, load, save } from "./core.js";
 import { CHECKS } from "./uitlegcontroles.js";
 import { EXPLANATIONS } from "./learning-goals.js";
@@ -52,11 +54,28 @@ export function explanation(host, module, openActivity, goal = null) {
     $("#explain-title", host).textContent = s.title;
     $("#explain-text", host).innerHTML = s.text;
     $("#explain-example", host).textContent = s.example;
+    let detailHost = $('#explain-details',host);
+    if (!detailHost) {
+      detailHost=document.createElement('div');detailHost.id='explain-details';
+      $('#explain-example',host).after(detailHost);
+    }
+    detailHost.replaceChildren();
+    for(const lesson of LESSONS11[s.goals[0]] || []) {
+      const section=document.createElement('section');section.className='lesson11 stack';
+      section.innerHTML=`<h3>${lesson.title}</h3><p>${lesson.text}</p><p class="attention">${lesson.example}</p><p><b>Denkvraag:</b> ${lesson.think}</p><details><summary>Vergelijk je gedachte</summary><p>${lesson.reason}</p></details>`;
+      if(lesson.image) {
+        const image=document.createElement('div');image.className='ol-afbeelding-host';image.hidden=true;
+        section.querySelector('h3').after(image);photo11(image,lesson.image);
+      }
+      const tryButton=document.createElement('button');tryButton.type='button';tryButton.className='ol-btn-ghost';
+      tryButton.textContent='Probeer dit in de activiteit';tryButton.onclick=()=>openActivity(s.activity);
+      section.append(tryButton);detailHost.append(section);
+    }
     let checkHost = $("#explain-check", host);
     if (!checkHost) {
       checkHost = document.createElement('section');
       checkHost.id = 'explain-check';
-      $("#explain-example", host).after(checkHost);
+      detailHost.after(checkHost);
     }
     const code = s.goals[0], [question, options, answer, why] = CHECKS[code];
     const completed = load('explanation-checks', {});

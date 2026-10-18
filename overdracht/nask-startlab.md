@@ -164,3 +164,136 @@ brander en maatcilinder. Formaat 480 × 240; geen externe runtimebron. Dit is
 oriëntatiebeeld voor de startpagina, geen nauwkeurige aflees- of
 veiligheidsinstructie. `tests/kaart.py` schrijft screenshotkandidaten voortaan
 naar work/ en overschrijft het gekozen beeld niet meer.
+
+## Verbeteringsronde 1 — onderdeel 1.1 Een nieuw vak
+
+Status: Ter controle; geen merge of publicatie zonder afzonderlijke toestemming.
+Basis: actuele main `ca63d05`, inclusief samengevoegde PR #22 met de herstelbeelden.
+Scope: uitsluitend de vier expliciet goedgekeurde werkpunten A01–A04 voor vmbo-KGT
+leerjaar 1. De geplakte opdracht is als gebruikersopdracht gelezen. De leerdoelen
+hieronder volgen die opdracht; de volledige NOVA Max-brontekst is niet aangeleverd.
+
+### A01 — uitleg
+
+De drie bestaande doelcodes, introducties, controlevragen en modelweergaven zijn
+behouden. Binnen deze doelen zijn acht aanvullende uitlegblokken toegevoegd:
+herkenbaar voorbeeld, begrippen, denkvraag, uitklapbare gedachtevergelijking en
+rechtstreekse knop naar dezelfde bestaande activiteit. De controlevraag volgt
+na deze extra uitleg. Geen nieuwe hoofdtab of concurrerende activiteitnavigatie.
+
+- 1.1.1: levensverschijnselen; licht, geluid, elektriciteit en luchtdruk; stoffen
+  en andere stoffen; dezelfde telefoon vanuit natuurkunde of biologie bekijken.
+- 1.1.2: voorwerp, stof en materiaal; materialen kunnen mengsels zijn; verschillende
+  onderdelen/materialen in één voorwerp; materiaalkeuze op basis van eigenschappen.
+- 1.1.3: smelten, bevriezen, verdampen, roesten en verbranden; waarneming versus
+  schematisch model; onzichtbare waterdamp versus zichtbare vloeibare nevel.
+
+### A02 — exact gekoppelde afbeeldingen
+
+| Catalogus-ID | Plaats en toepassing |
+| --- | --- |
+| fietsband-oppompen | Uitleg 1.1.1/luchtdruk, classificeren en toepassingsvraag over luchtdruk |
+| oordopjes-en-luidspreker | Uitleg 1.1.1/geluid, classificeren en geluidsvraag |
+| smartphone-bellen | Uitleg 1.1.1/onderzoeksvraag, classificeren vanuit twee vakken en twee toepassingsvragen |
+| materialen-overzicht | Uitleg 1.1.2, materiaalactiviteit en drie redeneervragen |
+| aggregatietoestanden-water | Uitleg 1.1.3: toestanden en model versus waarneming; niet vóór een verander-voorspelling |
+
+Alleen expliciete IDs via `afbeelding11.js`, dat de bestaande centrale
+`toonAfbeelding` gebruikt. Goedkeuringsfilter, asynchrone aanvraagbewaking en
+foutterugval blijven centraal afgedwongen. Vraagfoto's hebben geen bijschrift
+of antwoordverradende alt-tekst; de tekst beschrijft de situatie ook zonder foto.
+Bij uitleg blijft het inhoudelijke catalogusbijschrift zichtbaar. Geen wijziging
+van de catalogus of algemene afbeeldingenbank.
+
+De waterplaat bevat een bekende dichtheidsfout bij ijs. Het begeleidende blok en
+het verplichte bijschrift benoemen dat ijs minder dicht is dan vloeibaar water.
+De afbeelding wordt niet voor exacte deeltjesafstanden, dichtheden of metingen
+gebruikt; de oorspronkelijke goedgekeurde bytes zijn niet bewerkt.
+
+### A03 — oefenen en beheersing
+
+Alle 143 bestaande vraag-IDs blijven behouden. Dertien nieuwe 1.1-vragen zijn
+toegevoegd: foto-/toepassingsvragen, twee koppelopdrachten en verklaringen bij
+misvattingen over materialen, nieuwe stoffen, deeltjesmodellen en waterdamp.
+Totaal 156 varianten; onderdeel 1.1 heeft 31 vragen (12/10/9 per leerdoel).
+De eerste fout geeft een gerichte denkaanwijzing; verdere hulp en zelfstandige
+punten volgen de bestaande werkwijze. Verklarende veranderbeelden verschijnen
+bij deze vragen pas na het goede antwoord.
+
+Een A-ronde bevat precies twee vragen per leerdoel. De bestaande grens van vijf
+zelfstandig goede antwoorden blijft de rondescore bepalen; dit is geen claim dat
+alle doelen worden beheerst. Het resultaat toont afzonderlijk 0/2, 1/2 of 2/2 per
+doel, met uitlegknoppen en oefenadvies. Ook bij 5/6 blijft het onvolledig behaalde
+doel zichtbaar. De modulekaart noemt daarom 'Rondescore behaald'. Opslagsleutels
+en structuren van progress/goals/explanation-checks blijven intact. Eerdere scores
+worden niet gewist, omgerekend of als nieuwe beheersing geregistreerd.
+
+### A04 — drie bestaande activiteiten
+
+- Welke natuur onderzoek je?: tien precieze onderzoekssituaties, foto's zonder
+  vaklabel en inhoudelijke verklaring na de keuze. Dezelfde telefoon kan een
+  biologie- of natuurkundevraag ondersteunen. De volledige vraag staat ook buiten
+  de keuzelijst, zodat afgekorte opties op mobiel geen informatie wegnemen.
+- Van stof naar voorwerp: zes toepassingen/onderdelen en zes materiaalkeuzes.
+  Meerdere verdedigbare materialen worden geaccepteerd met eigenschappen als
+  reden. Bodem/handvat en draadkern/isolatie worden afzonderlijk behandeld.
+  Het SVG-bijschrift benoemt de keuze voor het onderdeel, niet de hele pan.
+- NaSk-veranderlab: vijf veranderingen, begin/eindbeeld, afspelen/pauze/herstart
+  en bestaande water-2D/3D blijven behouden. Eerst een voorspelling, daarna pas
+  het verklarende beeld en de bediening. Wisselen van verandering vraagt opnieuw
+  een voorspelling. De modellen blijven uitdrukkelijk schematisch.
+
+### Bestanden en regressieafbakening
+
+Primair gewijzigd in `bronnen/nask-startlab/src/`: uitleg, oefenen, vragenbank,
+module-A-activiteit, aanvullende opmaak, activiteitnamen en het onderdeelbijschrift
+in de bestaande product-SVG. Nieuwe modules: `nieuw-vak.js` (lesblokken, situaties,
+materiaalkeuzes en doelrapportage) en `afbeelding11.js` (beperkte weergaveadapter).
+De sitekopie is uitsluitend met de bestaande build opnieuw gegenereerd.
+
+De 16 leerdoeldefinities en alle vragen van B/C/D zijn met main vergeleken en
+inhoudelijk exact gelijk (vaste toevalsbron voor dezelfde willekeurige opties).
+Onderzoekslab, practicum, meten, stage, view3d, data, uitlegcontrolevragen en alle
+referentielabs zijn ongewijzigd. De afbeeldingenbank en gedeelde hoofdkeuze zijn
+ongewijzigd. Alleen de bestaande hoofdkeuzekaarten krijgen duidelijkere namen
+voor de drie A-activiteiten.
+
+Nieuwe tests `tests/nieuw-vak.mjs` en `tests/nieuw-vak-browser.py` draaien mee via
+de bestaande dekking- en browseringangen, dus ook in de bestaande CI. De eerdere
+veranderlab-tests doen nu eerst de vereiste voorspelling; geen bestaande controle
+op de vijf veranderingen, camera, animatie of andere onderdelen is verwijderd.
+Screenshots staan in `overdracht/nask-startlab-beelden/ronde1/` (desktop/mobiel).
+
+### Testresultaten ronde 1
+
+- Bouw, bron/site-overeenstemming en leerdoeldekking: geslaagd. Alle 16 doelen,
+  156 vragen en de bestaande 500 rondeverdelingen; aanvullend 500 A-rondes met
+  exact twee vragen per doel. Geen dekkingseis verlaagd.
+- Bestaande Startlab-browserregressies: geslaagd voor alle uitleg/activiteiten,
+  vijf veranderingen, animatie/camera, 2D/3D, twee onderzoeken, practicum, meten,
+  34 oefenvragen, hints, herladen, geblokkeerde opslag en WebGL-terugval.
+- Nieuwe browserregressies: geslaagd op 1280 en 390 px. Vijf foto's daadwerkelijk
+  in uitleg geladen en na scrollen gedecodeerd; iedere nieuwe fotovraag getest.
+  Geen antwoordverradende bijschriften/alt-teksten. Telefoonvraag vanuit twee vakken,
+  materiaalalternatieven, voorspelling vóór uitkomst, 2D/3D en 5/6 met apart doeladvies
+  gecontroleerd. Bestaande opslag blijft na herladen behouden.
+- Ontbrekende foto's, catalogusstatus controle_nodig en geblokkeerde opslag:
+  activiteiten blijven bruikbaar; niet-goedgekeurde beelden blijven verborgen.
+- Alle zestien bestaande uitlegcontrolevragen: leeg/fout/goed, herkansen, opslag,
+  mobiel en zichtbare toetsenbordfocus geslaagd.
+- Centrale catalogus- en selectietests: 108 records/beelden, geslaagd; atoomgrenzen
+  en herstelhashes ongewijzigd.
+- Algemene afsprakencontrole: 72 HTML-bestanden in orde.
+- Algemene browsertest: 57 pagina's op desktop/mobiel in orde. Alleen de twee
+  bekende scrollwaarschuwingen voor Schakelingenlab/practicum (615/567 px op 390 px).
+- `git diff --check`: geslaagd. Twaalf definitieve screenshots vastgelegd
+  en opgenomen bij de overdracht; representatieve desktop- en mobiele voorbeelden
+  zijn opnieuw bekeken na het corrigeren van het onderdeelbijschrift.
+
+Getest met aanwezige systeem-Chromium en Playwright in de ingerichte testomgeving.
+Geen fysieke leerlingapparaten, schermlezer of klassikale proef beschikbaar. Geen
+claim op volledige methodevalidatie zonder de ontbrekende NOVA Max-bron. Geen
+wijziging aan de bekende inhoudelijke fout in de goedgekeurde waterplaat. Het
+catalogusveld gebruikt_in is niet aangepast: de afbeeldingenbank valt buiten deze
+opdracht; de tabel hierboven beschrijft de daadwerkelijk aangebrachte koppelingen.
+Niets samengevoegd of gepubliceerd.

@@ -420,3 +420,9 @@ fieldset {
 .scene:has([data-pick]) {
   aspect-ratio: 1.65;
 }
+
+/* Uitlegblokken uitsluitend voor onderdeel 1.1. */
+.lesson11 { margin-block: 18px; padding-block: 14px; border-top: 1px solid var(--ol-line); }
+.lesson11 summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 700; }
+.lesson11 details p { padding-block: 8px; }
+#goal-report11 li { margin-block: 12px; }
