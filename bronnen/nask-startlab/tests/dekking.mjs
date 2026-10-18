@@ -61,3 +61,6 @@ assert.equal(CONVERSIONS.length, 10);
 console.log(
   `PASS: alle ${expected.length} leerdoelen met uitleg, activiteit en ≥3 vraagvarianten; ${QUESTIONS.length} vragen; 500 geldige rondes.`,
 );
+
+// De goedgekeurde ronde-1-uitbreiding blijft onderdeel van de bestaande bouwcontrole.
+await import('./nieuw-vak.mjs');

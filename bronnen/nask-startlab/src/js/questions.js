@@ -80,6 +80,26 @@ for (const c of CHANGES)
     c.explain,
     { visual: { kind: "change", change: c.id, progress: 1 } },
   );
+// Aanvullingen alleen voor 1.1; bestaande vraag-IDs blijven stabiel.
+for(const [prompt,answer,why,image] of [
+ ['Je onderzoekt de luchtdruk in de fietsband op de foto. Welk vak staat centraal?','Natuurkunde','De vraag gaat over luchtdruk, niet over de fietser.','fietsband-oppompen'],
+ ['Je onderzoekt hoe de luidspreker op de foto geluid maakt. Welk vak staat centraal?','Natuurkunde','Geluid en trillingen horen bij natuurkunde.','oordopjes-en-luidspreker'],
+ ['Bij deze beller onderzoek je hoe de oren werken. Welk vak staat centraal?','Biologie','Het oor is een orgaan van een levend mens.','smartphone-bellen'],
+ ['Bij dezelfde beller onderzoek je het elektrische signaal in de telefoon. Welk vak staat centraal?','Natuurkunde','Het beschreven verschijnsel is elektriciteit, niet het gehoor.','smartphone-bellen'],
+]) mc('1.1.1',prompt,answer,['Biologie','Natuurkunde','Scheikunde'],why,{image,hint:'Lees precies wat wordt onderzocht. Een mens op de foto maakt niet elke vraag een vraag over levende natuur.'});
+add('1.1.1','match','Koppel elke onderzoeksvraag aan het vak dat centraal staat.',['Biologie','Natuurkunde','Scheikunde'],['Biologie','Natuurkunde','Scheikunde'],'Ademen is een levensverschijnsel; geluid is natuurkunde; bij roesten ontstaan andere stoffen.',{rows:['Hoe werken longen?','Hoe ontstaat geluid uit een bel?','Welke stoffen ontstaan bij roesten?'],hint:'Zoek per regel naar leven, een natuurkundig verschijnsel of het ontstaan van andere stoffen.'});
+for(const [prompt,answer,options,why,hint] of [
+ ['Een pan heeft een metalen bodem en een kunststof handvat. Welke verklaring past?','Onderdelen hebben verschillende functies',['Elk voorwerp moet uit één materiaal bestaan','Onderdelen hebben verschillende functies','De pan is geen voorwerp meer'],'De bodem moet warmte doorgeven; een geschikt handvat moet warmte juist minder goed geleiden.','Kijk apart naar de taak van de bodem en het handvat.'],
+ ['Een fles en een drinkglas zijn allebei van glas. Wat klopt?','Eén materiaal kan in verschillende voorwerpen zitten',['Eén materiaal kan in verschillende voorwerpen zitten','Elk materiaal hoort bij één voorwerp','Een fles is altijd van kunststof'],'Het materiaal glas kan voor verschillende vormen en functies worden gebruikt.','Vergelijk het materiaal met de vorm en functie van het voorwerp.'],
+ ['Wat kun je uit de materialenfoto afleiden?','Je herkent materialen, maar bewijst geen stofzuiverheid',['Alle voorwerpen bestaan uit zuivere stoffen','Je herkent materialen, maar bewijst geen stofzuiverheid','Kunststof is een voorwerp'],'De foto toont voorbeelden van materialen, geen analyse van hun samenstelling.','Denk aan wat een foto wel en niet kan aantonen.'],
+]) mc('1.1.2',prompt,answer,options,why,{hint,image:'materialen-overzicht'});
+add('1.1.2','match','Koppel de woorden aan hun betekenis.',['voorwerp','materiaal','eigenschap'],['voorwerp','materiaal','eigenschap'],'Een lepel is een voorwerp, het gebruikte staal een materiaal, en sterkte is een eigenschap.',{rows:['Lepel met een vorm en functie','Staal waaruit de lepel is gemaakt','Hoe sterk het staal is'],hint:'Maak onderscheid tussen het ding, waarvan het gemaakt is en wat dat materiaal kan.'});
+for(const [prompt,answer,options,why,hint] of [
+ ['Een leerling zegt: de witte wolk bij een ketel is gasvormig water. Welke reactie klopt?','De zichtbare wolk bestaat uit vloeibare druppeltjes',['Gasvormig water is wit','De zichtbare wolk bestaat uit vloeibare druppeltjes','Er is een nieuwe stof ontstaan'],'Waterdamp is onzichtbaar. Kleine gecondenseerde waterdruppeltjes vormen de witte nevel.','Vraag je af wat je echt kunt zien en welke toestand kleine druppeltjes hebben.'],
+ ['Een bolletjesmodel van verdampend water wordt getoond. Wat stellen de bolletjes voor?','Sterk vergrote, schematische waterdeeltjes',['Zichtbare druppels op ware grootte','Sterk vergrote, schematische waterdeeltjes','Andere stoffen die bij verdampen ontstaan'],'Een model maakt onzichtbare deeltjes voorstelbaar. Het is geen foto op ware grootte.','Vergelijk wat je met je ogen kunt waarnemen met wat een model voorstelt.'],
+ ['Een stuk hout breekt in tweeën. Welke verklaring klopt?','Het blijft hout; alleen de vorm verandert',['Er ontstaat altijd een andere stof','Het blijft hout; alleen de vorm verandert','Alleen een kleur bepaalt het soort verandering'],'Bij breken verandert de vorm. Bij verbranden ontstaan juist andere stoffen.','Is er alleen een andere vorm, of is het materiaal een andere stof geworden?'],
+ ['Een nat shirt droogt. Wat gebeurt er met het water?','Het verdampt en blijft water',['Het verdampt en blijft water','Het verdwijnt als stof','Het wordt een nieuwe stof'],'Bij verdampen gaat vloeibaar water over in onzichtbare waterdamp; de stof blijft water.','Bedenk het verschil tussen een stof die verandert en een toestand die verandert.'],
+]) mc('1.1.3',prompt,answer,options,why,{hint});
 for (const [sentence, sense] of SENSES)
   mc(
     "1.2.1",
@@ -381,10 +401,20 @@ for (const [from, to, factor] of CONVERSIONS)
       `${fmt(value)} ${from} ${factor >= 1 ? "×" : "÷"} ${fmt(factor >= 1 ? factor : 1 / factor)} = ${fmt(value * factor)} ${to}. De hoeveelheid verandert niet.`,
       { unit: to },
     );
+for(const q of QUESTIONS.filter(q=>q.module==='A')) {
+ if(q.hint===LEARNING_GOALS[q.goals[0]].text)q.hint={
+  '1.1.1':'Lees precies welk verschijnsel wordt onderzocht: leven, licht/geluid/elektriciteit, of andere stoffen.',
+  '1.1.2':'Zoek het verschil tussen het voorwerp, het materiaal en de eigenschap die nodig is.',
+  '1.1.3':'Ga na of alleen vorm of toestand verandert, of dat andere stoffen ontstaan.',
+ }[q.goals[0]];
+}
 export function makeRound(module) {
   const goals = Object.keys(LEARNING_GOALS).filter(
     (g) => module === "E" || LEARNING_GOALS[g].module === module,
   );
+  // In 1.1 precies twee vragen per doel; een totaalscore kan geen doel overslaan.
+  if(module==='A')return shuffle(goals.flatMap(g=>shuffle(QUESTIONS.filter(q=>q.goals.includes(g))).slice(0,2)))
+   .map(q=>({...q,options:q.options?[...q.options]:null}));
   // Elke moduleronde raakt ieder bijbehorend doel; gemengde ronde raakt alle vier modules.
   let chosen =
     module === "E"

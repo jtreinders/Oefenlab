@@ -36,7 +36,7 @@ function navigation() {
     .filter(([m]) => tab === "oefen" || m !== "E")
     .map(
       ([m, title]) =>
-        `<button type="button" class="module" data-module="${m}" aria-pressed="${module === m}"><strong>${m}. ${title}</strong><small>${progress[m]?.passed ? "✓ Geslaagd" : progress[m] ? `Beste: ${progress[m].best}/${progress[m].total} zelfstandig` : "Nog geen ronde afgerond"}</small><progress value="${progress[m]?.best || 0}" max="${m === "E" ? 10 : 6}" aria-label="Voortgang ${title}"></progress></button>`,
+        `<button type="button" class="module" data-module="${m}" aria-pressed="${module === m}"><strong>${m}. ${title}</strong><small>${progress[m]?.passed ? (m==='A'?"✓ Rondescore behaald":"✓ Geslaagd") : progress[m] ? `Beste: ${progress[m].best}/${progress[m].total} zelfstandig` : "Nog geen ronde afgerond"}</small><progress value="${progress[m]?.best || 0}" max="${m === "E" ? 10 : 6}" aria-label="Voortgang ${title}"></progress></button>`,
     )
     .join("");
   $$("[data-module]").forEach(
@@ -74,6 +74,7 @@ function render() {
       names = Object.fromEntries(
         Object.values(LEARNING_GOALS).map((g) => [g.activity, g.title]),
       );
+    if(module==='A')Object.assign(names,{classificeren:'Welke natuur onderzoek je?',materialen:'Van stof naar voorwerp',veranderlab:'NaSk-veranderlab'});
     if (!activities.some((a) => a.id === activity))
       activity =
         module === "A"

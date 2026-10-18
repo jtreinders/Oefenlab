@@ -1,3 +1,5 @@
+import { report11 } from './nieuw-vak.js';
+import { photo11 } from './afbeelding11.js';
 import { $, $$, btn, shuffle, feedback, load, save, esc } from "./core.js";
 import { makeRound, correct } from "./questions.js";
 import { LEARNING_GOALS, MODULES } from "./learning-goals.js";
@@ -93,6 +95,12 @@ export function exercise(host, module, onProgress) {
       $("#question-image", host).innerHTML =
         `<h3>Zelf onderzoeken</h3><p>Gebruik wat je hebt ontdekt in het lab. Denk aan het verschil tussen wat je ziet en wat je kunt meten.</p><p class="ol-muted">Je kunt na deze ronde gericht verder oefenen met de leerdoelen die nog lastig zijn.</p>`;
     }
+    // In 1.1 verschijnt een verklarend model pas na het beantwoorden.
+    if(q.module==='A' && q.visual)$('#question-image',host).hidden=true;
+    if(q.module==='A' && q.image) {
+      const image=document.createElement('div');image.className='ol-afbeelding-host';image.hidden=true;
+      $('#question-image',host).before(image);photo11(image,q.image,true);
+    }
     function renderOrder(focusIndex) {
       answer.innerHTML =
         "<p>Zet de eerste handeling bovenaan. Sleep de regels of gebruik de pijlen.</p>" +
@@ -172,6 +180,7 @@ export function exercise(host, module, onProgress) {
       }
       if (correct(q, value)) {
         done = true;
+        if(q.module==='A' && q.visual)$("#question-image",host).hidden=false;
         const independent = attempts === 0 && !help;
         results.push({ goals: q.goals, module: q.module, independent });
         feedback(
@@ -237,13 +246,15 @@ export function exercise(host, module, onProgress) {
     const attention = [
       ...new Set(results.filter((x) => !x.independent).flatMap((x) => x.goals)),
     ];
-    host.innerHTML = `<section class="ol-card"><h2>Ronde afgerond</h2><p class="readout">${good} van ${questions.length} zelfstandig goed</p><p>${pass ? "✓ Geslaagd. Je kunt dit zelfstandig." : `Verder oefenen helpt. Voor deze ronde heb je ${module === "E" ? 8 : 5} zelfstandig goede antwoorden nodig.`}</p><h3>Dit beheers je in deze ronde</h3><ul>${[...new Set(results.filter((x) => x.independent).flatMap((x) => x.goals))].map((g) => `<li>${LEARNING_GOALS[g].title}</li>`).join("") || "<li>Nog geen doel zelfstandig behaald in deze ronde.</li>"}</ul><h3>Hier kun je verder mee oefenen</h3><ul>${attention.map((g) => `<li>${MODULES[LEARNING_GOALS[g].module]}: ${LEARNING_GOALS[g].title} ${btn("Bekijk uitleg", `data-explain="${g}"`)}</li>`).join("") || "<li>Alle vragen van deze ronde zelfstandig goed. Probeer een nieuwe ronde.</li>"}</ul><h3>Voortgang per module</h3><ul>${Object.entries(
+    const coverage=report11(results);
+    const coverageHTML=module==='A'?`<h3>Per leerdoel in deze ronde</h3><ul id="goal-report11">${coverage.map(r=>`<li data-goal-report="${r.goal}"><strong>${r.goal}: ${LEARNING_GOALS[r.goal].title}</strong> — ${r.independent} van ${r.total} zelfstandig goed. ${r.secure?'Alle vragen over dit doel zelfstandig goed.':'Oefen dit doel nog eens; een goede totaalscore is niet genoeg voor dit doel.'} ${btn('Bekijk uitleg',`data-explain="${r.goal}"`)}</li>`).join('')}</ul>`:'';
+    host.innerHTML = `<section class="ol-card"><h2>Ronde afgerond</h2><p class="readout">${good} van ${questions.length} zelfstandig goed</p><p>${pass ? (module==='A'?"✓ Geslaagd voor de rondescore. Controleer hieronder ieder leerdoel afzonderlijk.":"✓ Geslaagd. Je kunt dit zelfstandig.") : `Verder oefenen helpt. Voor deze ronde heb je ${module === "E" ? 8 : 5} zelfstandig goede antwoorden nodig.`}</p>${coverageHTML}<h3>${module==='A'?'Zelfstandig goede antwoorden in deze ronde':'Dit beheers je in deze ronde'}</h3><ul>${[...new Set(results.filter((x) => x.independent).flatMap((x) => x.goals))].map((g) => `<li>${LEARNING_GOALS[g].title}</li>`).join("") || "<li>Nog geen doel zelfstandig behaald in deze ronde.</li>"}</ul><h3>Hier kun je verder mee oefenen</h3><ul>${attention.map((g) => `<li>${MODULES[LEARNING_GOALS[g].module]}: ${LEARNING_GOALS[g].title} ${btn("Bekijk uitleg", `data-explain="${g}"`)}</li>`).join("") || "<li>Alle vragen van deze ronde zelfstandig goed. Probeer een nieuwe ronde.</li>"}</ul><h3>Voortgang per module</h3><ul>${Object.entries(
       MODULES,
     )
       .filter(([m]) => m !== "E")
       .map(
         ([m, title]) =>
-          `<li>${title}: ${progress[m]?.passed ? "geslaagd" : progress[m] ? `${progress[m].best}/6 als beste score` : "nog geen ronde afgerond"}</li>`,
+          `<li>${title}: ${progress[m]?.passed ? (m==='A'?"rondescore behaald":"geslaagd") : progress[m] ? `${progress[m].best}/6 als beste score` : "nog geen ronde afgerond"}</li>`,
       )
       .join(
         "",
@@ -261,7 +272,7 @@ export function exercise(host, module, onProgress) {
     );
     onProgress();
   }
-  host.innerHTML = `<section class="ol-card"><h2>${MODULES[module]}</h2><p>${module === "E" ? "Tien vragen uit alle vier modules. Geslaagd bij acht zelfstandig goed." : "Zes vragen. Geslaagd bij vijf zelfstandig goed."} Je begint zonder hulp. Na een fout krijg je uitleg en probeer je het zelf opnieuw.</p><p>Bekijk eerst de uitleg of probeer het lab. Start daarna een ronde om te zien wat je al weet.</p><div>${btn("Start oefenronde", 'id="start-round"', true)}</div></section>`;
+  host.innerHTML = `<section class="ol-card"><h2>${MODULES[module]}</h2><p>${module === "E" ? "Tien vragen uit alle vier modules. Geslaagd bij acht zelfstandig goed." : (module==='A'?"Zes vragen: twee per leerdoel. De rondescore is behaald bij vijf zelfstandig goed. Bekijk daarna ook welke leerdoelen nog oefening vragen.":"Zes vragen. Geslaagd bij vijf zelfstandig goed.")} Je begint zonder hulp. Na een fout krijg je uitleg en probeer je het zelf opnieuw.</p><p>Bekijk eerst de uitleg of probeer het lab. Start daarna een ronde om te zien wat je al weet.</p><div>${btn("Start oefenronde", 'id="start-round"', true)}</div></section>`;
   $("#start-round", host).onclick = start;
   return {
     destroy() {

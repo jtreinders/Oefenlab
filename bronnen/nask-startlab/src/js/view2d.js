@@ -163,7 +163,7 @@ export function renderSVG(state) {
           : o === "draad"
             ? '<path d="M130 200q70-130 150 0t170 0" fill="none" stroke="#c2410c" stroke-width="20"/>'
             : `<g transform="translate(180 25)">${materialShape("erlenmeyer")}</g>`;
-    body += `<text x="300" y="340" font-size="22" text-anchor="middle">${esc(o)}: gemaakt van ${esc(state.material || "glas")}</text>`;
+    body += `<text x="300" y="340" font-size="22" text-anchor="middle">${state.part ? `Keuze voor ${esc(state.part)}: ${esc(state.material)}` : `${esc(o)}: gemaakt van ${esc(state.material || "glas")}`}</text>`;
     label = "Voorwerp en materiaal";
   } else if (state.kind === "quantity") {
     body =
