@@ -860,21 +860,27 @@
     },
     {
       "id": "aggregatietoestanden-water",
-      "bestand": "img/stoffen/fotos/aggregatietoestanden-water.webp",
+      "bestand": "a_wide_educational_infographic_poster_in_dutch_wit.png",
       "categorie": "stoffen",
       "type": "vergelijking",
-      "inhoudelijke_status": "te_controleren",
-      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
-      "sha256": "f8d4fafbb5e4eccfc454f2550e567ae96f9a2b14bc0063d861cf93c353b34ac6"
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-afbeeldingen-batch3-herstel.zip",
+      "sha256": "4c394d9cb65cd01ad4c0bc2e36641a55cbee6299a6fe5fd829a8800b52a0aecd",
+      "webp_sha256": "d8378d74d5d1e9a619a28463840a68ff112d16c5a3707a37f2dc18822e29d8b8",
+      "vervangen_bronbestand": "img/stoffen/fotos/aggregatietoestanden-water.webp",
+      "vervangen_sha256": "f8d4fafbb5e4eccfc454f2550e567ae96f9a2b14bc0063d861cf93c353b34ac6"
     },
     {
       "id": "scheidingsmethoden-overzicht",
-      "bestand": "img/scheidingsmethoden/fotos/scheidingsmethoden-overzicht.webp",
-      "categorie": "onderzoeken",
+      "bestand": "a_clean_educational_infographic_poster_in_dutch_sh.png",
+      "categorie": "scheidingsmethoden",
       "type": "vergelijking",
-      "inhoudelijke_status": "te_controleren",
-      "bronpakket": "oefenlab-afbeeldingen-goedgekeurd-deel2.zip",
-      "sha256": "2b90a1e3d5d95d1d3e7e953dd8d7ccca7aca67d5a1c3ccce7b3308a1ccfbc046"
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "oefenlab-afbeeldingen-batch3-herstel.zip",
+      "sha256": "4d2222e06744513fd1b4caee2aa077f6bd3a80123fca6379a5da351c0b1ca2d0",
+      "webp_sha256": "6111f0f65a1b5ba3f7cacc3a19a33cac8e7636f144360f585be439a92ffe48f2",
+      "vervangen_bronbestand": "img/scheidingsmethoden/fotos/scheidingsmethoden-overzicht.webp",
+      "vervangen_sha256": "2b90a1e3d5d95d1d3e7e953dd8d7ccca7aca67d5a1c3ccce7b3308a1ccfbc046"
     }
   ],
   "identieke_bestanden": [],

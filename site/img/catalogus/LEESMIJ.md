@@ -101,7 +101,8 @@ veiligheidsbril, materialen-overzicht en practicumwerkplek-veilig. Bijschriften
 vermelden de beperkingen. Materialen herkennen is geen bewijs van stofzuiverheid;
 de practicumfoto is geen volledige veiligheidsinstructie.
 
-Twee bestanden zijn op verzoek van de eigenaar bewaard als `controle_nodig`:
+Bij verwerking van deel 2 zijn twee bestanden op verzoek van de eigenaar bewaard
+als `controle_nodig` (inmiddels vervangen door herstelbatch 3, zie hieronder):
 - `aggregatietoestanden-water`: toont warm, lauw en koud water; geen eenduidig
   overzicht van vast, vloeibaar en gasvormig water. Geen nauwkeurig deeltjesmodel.
 - `scheidingsmethoden-overzicht`: toont een brede NaSk-collage, geen overzicht
@@ -110,7 +111,32 @@ Twee bestanden zijn op verzoek van de eigenaar bewaard als `controle_nodig`:
 De bron-ID's en bestandspaden zijn behouden voor traceerbaarheid; beschrijvingen
 benoemen de werkelijke inhoud. Het originele manifest bevat de aanvankelijke
 gebruikersgoedkeuring en is bronmateriaal; de actuele catalogusstatus is leidend.
-Beide afwijkende beelden hebben geen goedkeuring of geschikte/gekoppelde labs.
-De beheerbrowser toont ze voor controle; de leerlingselectie sluit ze uit.
+De toenmalige afwijkende beelden kregen geen goedkeuring of geschikte/gekoppelde
+labs en werden uitgesloten van leerlingselectie.
 Voor alle zeven blijft `gebruikt_in` leeg en de licentiestatus `niet_vastgelegd`.
 De exacte manifesthashes en afmetingen worden gecontroleerd, zoals bij deel 1.
+
+## Herstelbatch 3 — issue #21
+
+De twee verkeerde deel-2-bestanden zijn op dezelfde paden vervangen door de exact
+visueel goedgekeurde WebP-versies uit `oefenlab-afbeeldingen-batch3-herstel.zip`.
+Alleen de twee bijbehorende records zijn van `controle_nodig` naar `goedgekeurd`
+gegaan. Er zijn geen nieuwe labkoppelingen; alle overige records zijn ongewijzigd.
+De oude bestanden staan uitsluitend in Git-historie, zonder selecteerbaar record.
+
+`overdracht/afbeeldingen-batch3-herstel.json` bewaart het originele herstelmanifest.
+Bij controle heeft dit manifest voor deze twee paden voorrang op het historische
+deel-2-manifest. De WebP-hash wordt aan de daadwerkelijke bytes getoetst.
+`bronbestand` en `bron_sha256` zijn de aangeleverde oorspronkelijke PNG-registratie;
+die PNG's zitten niet in de herstel-ZIP en konden niet zelfstandig worden geverifieerd.
+De broninventaris bewaart daarnaast de actuele WebP-hash en de vervangen registratie.
+
+De waterplaat onderscheidt vast, vloeibaar en gasvormig H₂O, met onzichtbare
+damp bij de tuit en gecondenseerde vloeibare druppeltjes verderop. De modellen
+zijn schematisch, niet voor exacte dichtheden of afstanden. De dichtheidstekst
+in de plaat is voor ijs niet correct: ijs is minder dicht dan vloeibaar water.
+Deze beperking staat expliciet in het bijschrift; geen beeldbewerking uitgevoerd.
+
+Het scheidingsoverzicht bevat precies filtreren, bezinken en afgieten,
+destilleren, indampen, extraheren en magnetische scheiding. Het is bedoeld
+voor herkennen van methoden; niet als uitvoerings- of veiligheidsinstructie.
