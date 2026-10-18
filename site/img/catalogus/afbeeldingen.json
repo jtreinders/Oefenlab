@@ -267,7 +267,7 @@
     "type": "vergelijking",
     "weergave": null,
     "beschrijving": "Illustratie van centrifugeren.",
-    "bijschrift": "Illustratie van centrifugeren.",
+    "bijschrift": "Illustratie van centrifugeren. Schematische weergave met open deksel om rotor te tonen; niet als veilige werkwijze tonen.",
     "geschikte_labs": [
       "nask-startlab",
       "scheidingslab"
@@ -278,10 +278,10 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Centrifuge met open deksel en ogenschijnlijk bewegende rotor. Niet tonen als veilige werkwijze.",
-    "voorkeur": 0,
+    "status": "goedgekeurd",
+    "goedkeuring": "Goedgekeurd door gebruiker op 2026-10-18; illustratief gebruik. De centrifuge mag uitsluitend met gesloten deksel draaien.",
+    "opmerkingen": "Schematische weergave met open deksel om rotor te tonen; niet als veilige werkwijze tonen.",
+    "voorkeur": 10,
     "breedte": 1280,
     "hoogte": 640,
     "bronbestand": "img/proefopstellingen/centrifugeren-vergelijking.png",
@@ -293,7 +293,7 @@
     ],
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
-    "didactisch_gebruik": "Illustratie van centrifugeren."
+    "didactisch_gebruik": "Illustratie van centrifugeren. Schematische weergave met open deksel om rotor te tonen; niet als veilige werkwijze tonen."
   },
   {
     "id": "destilleren-lijntekening",
@@ -304,7 +304,7 @@
     "type": "lijntekening",
     "weergave": null,
     "beschrijving": "Illustratie van destilleren.",
-    "bijschrift": "Illustratie van destilleren.",
+    "bijschrift": "Illustratie van destilleren. Controle van koelwateraansluitingen en open verbindingen blijft nodig voor practicumgebruik.",
     "geschikte_labs": [
       "nask-startlab",
       "scheidingslab"
@@ -315,10 +315,10 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Koelwateraansluitingen, labels en open drukverbinding controleren voordat dit als practicumopstelling kan worden gebruikt.",
-    "voorkeur": 0,
+    "status": "goedgekeurd",
+    "goedkeuring": "Goedgekeurd door gebruiker op 2026-10-18; illustratief gebruik, geen technische bouwinstructie.",
+    "opmerkingen": "Controle van koelwateraansluitingen en open verbindingen blijft nodig voor practicumgebruik.",
+    "voorkeur": 10,
     "breedte": 1280,
     "hoogte": 853,
     "bronbestand": "img/proefopstellingen/destilleren-lijntekening.png",
@@ -330,7 +330,7 @@
     ],
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
-    "didactisch_gebruik": "Illustratie van destilleren."
+    "didactisch_gebruik": "Illustratie van destilleren. Controle van koelwateraansluitingen en open verbindingen blijft nodig voor practicumgebruik."
   },
   {
     "id": "destilleren-vergelijking",
@@ -341,7 +341,7 @@
     "type": "vergelijking",
     "weergave": null,
     "beschrijving": "Illustratie van destilleren.",
-    "bijschrift": "Illustratie van destilleren.",
+    "bijschrift": "Illustratie van destilleren. Controle van koelwateraansluitingen en open verbindingen blijft nodig voor practicumgebruik.",
     "geschikte_labs": [
       "nask-startlab",
       "scheidingslab"
@@ -352,10 +352,10 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Koelwateraansluitingen, labels en open drukverbinding controleren voordat dit als practicumopstelling kan worden gebruikt.",
-    "voorkeur": 0,
+    "status": "goedgekeurd",
+    "goedkeuring": "Goedgekeurd door gebruiker op 2026-10-18; illustratief gebruik, geen technische bouwinstructie.",
+    "opmerkingen": "Controle van koelwateraansluitingen en open verbindingen blijft nodig voor practicumgebruik.",
+    "voorkeur": 10,
     "breedte": 1280,
     "hoogte": 640,
     "bronbestand": "img/proefopstellingen/destilleren-vergelijking.png",
@@ -367,7 +367,7 @@
     ],
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
-    "didactisch_gebruik": "Illustratie van destilleren."
+    "didactisch_gebruik": "Illustratie van destilleren. Controle van koelwateraansluitingen en open verbindingen blijft nodig voor practicumgebruik."
   },
   {
     "id": "docent-gasbrander-aansteken",
@@ -2079,7 +2079,7 @@
     "type": "vergelijking",
     "weergave": null,
     "beschrijving": "Illustratie van oplossing kopersulfaat.",
-    "bijschrift": "Illustratie van oplossing kopersulfaat.",
+    "bijschrift": "Illustratie van oplossing kopersulfaat. Vloeistof lijkt kleurloos; niet als representatieve kleurweergave van een kopersulfaatoplossing presenteren.",
     "geschikte_labs": [
       "stoffenlab",
       "scheidingslab"
@@ -2090,10 +2090,10 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "De beker rechts lijkt helder/kleurloos naast blauwe kristallen. Niet automatisch als opgeloste kopersulfaatvoorstelling gebruiken.",
-    "voorkeur": 0,
+    "status": "goedgekeurd",
+    "goedkeuring": "Goedgekeurd door gebruiker op 2026-10-18; uitsluitend met toelichting.",
+    "opmerkingen": "Vloeistof lijkt kleurloos; niet als representatieve kleurweergave van een kopersulfaatoplossing presenteren.",
+    "voorkeur": 10,
     "breedte": 1280,
     "hoogte": 640,
     "bronbestand": "img/mengsels/oplossing-kopersulfaat-vergelijking.png",
@@ -2105,7 +2105,7 @@
     ],
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
-    "didactisch_gebruik": "Illustratie van oplossing kopersulfaat."
+    "didactisch_gebruik": "Illustratie van oplossing kopersulfaat. Vloeistof lijkt kleurloos; niet als representatieve kleurweergave van een kopersulfaatoplossing presenteren."
   },
   {
     "id": "reageerbuisknijper-los",
