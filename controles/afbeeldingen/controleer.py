@@ -13,6 +13,8 @@ catalogus = json.loads((SITE / 'img/catalogus/afbeeldingen.json').read_text())
 fouten = []
 ids, paden, bronnen = set(), set(), set()
 manifest = {a['pad']: a for a in json.loads((ROOT / 'overdracht/afbeeldingen-goedgekeurd-deel1.json').read_text())}
+deel2 = json.loads((ROOT / 'overdracht/afbeeldingen-goedgekeurd-deel2.json').read_text())
+manifest.update({a['pad']: a for a in deel2['afbeeldingen']})
 vereist = {'id', 'onderwerp', 'categorie', 'bestandsnaam', 'pad', 'type', 'beschrijving',
            'geschikte_labs', 'gebruikt_in', 'onderwijsniveau', 'status', 'opmerkingen',
            'breedte', 'hoogte', 'bronbestand', 'bron_sha256', 'goedkeuring',
@@ -58,7 +60,7 @@ inventaris = json.loads((Path(__file__).parent / 'inventaris.json').read_text())
 if {a['bronbestand'] for a in catalogus} != {a['bestand'] for a in inventaris['bronnen']}:
     fouten.append('Niet iedere aangeleverde bron is verantwoord in de catalogus.')
 if len(catalogus) != len(inventaris['bronnen']): fouten.append('Aantal catalogusregels verschilt van het bronoverzicht.')
-bestanden = {str(p.relative_to(SITE)) for mapnaam in ['labmateriaal','stoffen','mengsels','atoommodellen','proefopstellingen','veiligheid','dagelijks-leven','meten','onderzoeken'] for p in (SITE/'img'/mapnaam).rglob('*.webp')}
+bestanden = {str(p.relative_to(SITE)) for mapnaam in ['labmateriaal','stoffen','mengsels','atoommodellen','proefopstellingen','veiligheid','dagelijks-leven','meten','onderzoeken','materialen','scheidingsmethoden'] for p in (SITE/'img'/mapnaam).rglob('*.webp')}
 if bestanden != paden: fouten.append('WebP-bestanden en cataloguspaden verschillen.')
 for lab, pad in labs.items():
     if any(lab in a['gebruikt_in'] for a in catalogus):

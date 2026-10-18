@@ -91,3 +91,26 @@ De liniaal is de goedgekeurde versie zonder potlood. De beelden zijn beschikbaar
 via de centrale selectie en beheerbrowser; er zijn geen nieuwe labkoppelingen
 gelegd (`gebruikt_in` blijft leeg). De rechtenstatus blijft `niet_vastgelegd`,
 omdat de aangeleverde metadata geen licentiebewijs bevat.
+
+## Deel 2 — issue #19
+
+De zeven originele WebP-bestanden en hun ongewijzigde manifest staan nu in de
+bank en `overdracht/afbeeldingen-goedgekeurd-deel2.json`. Vijf beelden zijn alleen
+voor herkenning goedgekeurd: smartphone-bellen, oordopjes-en-luidspreker,
+veiligheidsbril, materialen-overzicht en practicumwerkplek-veilig. Bijschriften
+vermelden de beperkingen. Materialen herkennen is geen bewijs van stofzuiverheid;
+de practicumfoto is geen volledige veiligheidsinstructie.
+
+Twee bestanden zijn op verzoek van de eigenaar bewaard als `controle_nodig`:
+- `aggregatietoestanden-water`: toont warm, lauw en koud water; geen eenduidig
+  overzicht van vast, vloeibaar en gasvormig water. Geen nauwkeurig deeltjesmodel.
+- `scheidingsmethoden-overzicht`: toont een brede NaSk-collage, geen overzicht
+  van scheidingsmethoden; geen instructies aan de collage ontlenen.
+
+De bron-ID's en bestandspaden zijn behouden voor traceerbaarheid; beschrijvingen
+benoemen de werkelijke inhoud. Het originele manifest bevat de aanvankelijke
+gebruikersgoedkeuring en is bronmateriaal; de actuele catalogusstatus is leidend.
+Beide afwijkende beelden hebben geen goedkeuring of geschikte/gekoppelde labs.
+De beheerbrowser toont ze voor controle; de leerlingselectie sluit ze uit.
+Voor alle zeven blijft `gebruikt_in` leeg en de licentiestatus `niet_vastgelegd`.
+De exacte manifesthashes en afmetingen worden gecontroleerd, zoals bij deel 1.
