@@ -446,3 +446,20 @@ fieldset {
   .workspace:has(.research-scene) > #research-image { grid-row: 1; }
   #research-image:has(.research-scene) > p { display: none; }
 }
+
+/* Alleen Practicum 1.3. */
+.stage13 .scene { aspect-ratio:1.65; }
+.lesson13 { margin-block:18px; padding-block:14px; border-top:1px solid var(--ol-line); }
+.lesson13 summary { min-height:44px; padding-block:10px; cursor:pointer; font-weight:700; }
+.lesson13 .ol-afbeelding { max-width:360px; }
+.practicum13 #safety-scene svg { width:110px; height:110px; }
+.practicum13 details summary { min-height:44px; cursor:pointer; padding-block:10px; }
+.practicum13 #practicum-image { align-self:start; }
+.practicum13 #practicum-image .ol-afbeelding img { max-height:220px; object-fit:contain; }
+.practicum13 #practicum-image:has(.scene) { position:sticky; top:12px; }
+.practicum13 .scene:has([data-pick]) { aspect-ratio:1.65; }
+#goal-report13 li { margin-block:12px; }
+@media(max-width:800px) {
+ .practicum13 #practicum-image:has(.scene) { position:static; }
+ .practicum13:has(#burner-step-title) #practicum-image { grid-row:1; }
+}

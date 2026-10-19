@@ -1,3 +1,4 @@
+import { addPracticumQuestions, preparePracticumQuestions } from './practicum-vragen.js';
 import { addResearchQuestions } from './onderzoek-vragen.js';
 import {
   MATERIALS,
@@ -418,6 +419,8 @@ for (const q of QUESTIONS.filter(q=>q.module==='B')) {
   '1.2.4':'Zoek de vraag, verwachting, gegevens en het antwoord op basis van de gegevens.',
  }[q.goals[0]];
 }
+addPracticumQuestions(add,mc);
+preparePracticumQuestions(QUESTIONS);
 export function makeRound(module) {
   const goals = Object.keys(LEARNING_GOALS).filter(
     (g) => module === "E" || LEARNING_GOALS[g].module === module,

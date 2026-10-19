@@ -1,6 +1,7 @@
 import { $, $$, btn, player, feedback } from "./core.js";
 import { renderSVG } from "./view2d.js";
 import { toonAfbeelding } from "../../../afbeeldingen/bibliotheek.js";
+import { SHAPE_DESCRIPTIONS } from './data.js';
 export function stage(
   host,
   initial,
@@ -17,6 +18,7 @@ export function stage(
       ["bevriezen", "smelten", "verdampen"].includes(s.change)) ||
     (s.kind === "instrument" && s.instrument === "maatcilinder");
   host.dataset.mode = "2d";
+  host.classList.toggle('stage13',!!state.practicum13);
   host.innerHTML = `<div class="stage-head"><strong>${title}</strong><div class="stage-tools"><div class="ol-seg" data-modes aria-label="Weergave" ${can3D(state) ? "" : "hidden"}>${btn("2D", 'data-mode="2d" aria-pressed="true"')}${btn("3D", 'data-mode="3d" aria-pressed="false"')}</div><div class="playback"></div></div></div><div class="scene" tabindex="0" aria-label="Interactief beeld. Gebruik de knoppen om te bedienen."></div><div class="ol-row camera" hidden>${btn("↶", 'data-camera="left" aria-label="Draai linksom"')}${btn("↷", 'data-camera="right" aria-label="Draai rechtsom"')}${btn("+", 'data-camera="in" aria-label="Zoom in"')}${btn("−", 'data-camera="out" aria-label="Zoom uit"')}${btn("Beginstand", 'data-camera="home"')}</div><p class="controls-note" data-camera-note hidden>Sleep om te draaien, of gebruik de draaiknoppen. Met focus op het beeld: pijlen, +, − en Home. De lijst naast het beeld bedient dezelfde objecten.</p><div class="stage-status" aria-live="polite"></div>`;
   const scene = $(".scene", host),
     status = $(".stage-status", host);
@@ -26,18 +28,20 @@ export function stage(
   host.append(illustratie);
   let afbeeldingSleutel = "";
   function herkenningsbeeld() {
+    if(state.practicum13 && state.kind==='material')scene.before(illustratie);
     const onderwerp = state.kind === "material"
       ? ({ reageerbuis: "reageerbuis", knijper: "knijper" }[state.material] || state.material)
       : null;
-    const sleutel = JSON.stringify([onderwerp, !!state.hideName]);
+    const sleutel = JSON.stringify([onderwerp, !!state.hideName, !!state.practicum13, state.imageId13]);
     if (sleutel === afbeeldingSleutel) return;
     afbeeldingSleutel = sleutel;
-    toonAfbeelding(illustratie, onderwerp
+    toonAfbeelding(illustratie, state.practicum13 ? {id:state.imageId13 || "geen-herkenningsbeeld"} : onderwerp
       ? { onderwerp, categorie: "labmateriaal" }
       : { id: "geen-herkenningsbeeld" }, { anoniem: !!state.hideName });
   }
   function draw() {
     if (dead) return;
+    if(state.practicum13)scene.setAttribute('aria-label',state.kind==='material'&&state.hideName?`Vorm: ${SHAPE_DESCRIPTIONS[state.material]}. Gebruik de naamkeuze naast het model.`:'Interactief beeld. Gebruik de knoppen om te bedienen.');
     herkenningsbeeld();
     if (mode === "3d") view?.update(state);
     else scene.innerHTML = renderSVG(state);
@@ -122,6 +126,7 @@ export function stage(
   return {
     update(patch) {
       state = { ...state, ...patch };
+      host.classList.toggle('stage13',!!state.practicum13);
       $("[data-modes]", host).hidden = !can3D(state);
       if (!can3D(state) && mode === "3d") setMode("2d");
       else draw();

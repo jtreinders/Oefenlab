@@ -90,10 +90,13 @@ with sync_playwright() as p:
     goto_lab(page,'C','practicumbank')
     materials=page.evaluate("async()=> (await import('./js/data.js')).MATERIALS")
     for m in materials:
-        page.locator(f'[data-material="{m["id"]}"]').click();page.select_option('#name-material',m['id']);page.locator('#check-name').click();expect(page.locator('#practicum-feedback')).to_contain_text('Goed');three(page)
+        page.locator(f'[data-material="{m["id"]}"]').click();expect(page.locator('#material-name')).to_contain_text('Gasbrander' if m['id']=='brander' else m['name']);three(page)
+    page.locator('#bank-test').click()
+    for m in materials:
+        page.select_option('#name-material',m['id']);page.locator('#check-name').click();expect(page.locator('#practicum-feedback')).to_contain_text('Goed');page.locator('#bank-next').click()
     page.screenshot(path=str(OUT/'practicumbank.png'),full_page=True)
     goto_lab(page,'C','brander')
-    page.select_option('#burner-prediction','air');page.locator('#burner-unlock').click()
+    page.locator('[data-burner-step="2"]').click();page.select_option('#burner-prediction','air');page.locator('#burner-unlock').click()
     for air,name in [(0,'Geeloranje'),(45,'Stille'),(100,'Ruisende')]:
         page.locator('#air').fill(str(air));expect(page.locator('#flame-name')).to_contain_text(name)
     page.locator('#gas').fill('0');expect(page.locator('#flame-name')).to_have_text('Geen vlam')
@@ -101,9 +104,10 @@ with sync_playwright() as p:
     expect(page.locator('#gas')).to_have_value('80');expect(page.locator('#air')).to_have_value('100');expect(page.locator('#flame-name')).to_contain_text('Ruisende')
     page.locator('[data-mode="3d"]').click();expect(page.locator('.stage-status')).to_contain_text('3D gereed');page.screenshot(path=str(OUT/'brander.png'),full_page=True)
     goto_lab(page,'C','veiligheid')
-    safety=page.evaluate("async()=> (await import('./js/data.js')).SAFETY")
+    safety=page.evaluate("async()=> (await import('./js/practicum-data.js')).SAFETY13")
     for n,s in enumerate(safety):
-        page.locator(f'[data-situation="{n}"]').click();page.locator('[data-safe="'+str(s['safe']).lower()+'"]').click();expect(page.locator('#practicum-feedback')).to_contain_text('Goed')
+        page.locator(f'[data-situation="{n}"]').click();page.select_option('#safety-risk',label=s['risk']);page.locator('[data-safe="'+str(s['safe']).lower()+'"]').click();page.select_option('#safety-action',label=s['actions'][0]);page.locator('#check-safety').click();expect(page.locator('#practicum-feedback')).to_contain_text('Goed')
+    page.get_by_text('Verken de zes middelen',exact=True).click()
     for id in ['brandblusser','branddeken','oogdouche','nooddouche','nooduitgang','noodstop']:
         page.locator(f'[data-emergency="{id}"]').click();expect(page.locator('#emergency-info')).not_to_be_empty()
     print('PASS twaalf materialen in 2D/3D, drie vlammen, gas dicht en acht veiligheidsscenario’s/zes middelen')
@@ -145,7 +149,8 @@ with sync_playwright() as p:
         page.locator('#check').click();expect(page.locator('#question-feedback')).to_contain_text('Goed');page.locator('#next').click()
     types=set()
     page.evaluate('window.__nativeRandom=Math.random;Math.random=()=>0.9999')
-    for module in 'ABCDE':
+    for round_index,module in enumerate('CABCDE'):
+        page.evaluate('Math.random=()=>'+('0' if round_index==0 else '0.9999'))
         page.locator('[data-tab="oefen"]').click();page.locator(f'[data-module="{module}"]').click();page.locator('#start-round').click()
         for n in range(10 if module=='E' else 6):
             q=by_id[page.locator('#content').get_attribute('data-question')];types.add(q['type']);answer_question(q)
@@ -157,7 +162,7 @@ with sync_playwright() as p:
     page.locator('[data-module="A"]').click();page.locator('#start-round').click();page.locator('#hint').click()
     for n in range(6):answer_question(by_id[page.locator('#content').get_attribute('data-question')])
     expect(page.locator('#content')).to_contain_text('5 van 6 zelfstandig goed')
-    print('PASS vijf volledige rondes (34 vragen), scores, hints en voortgang na herladen')
+    print('PASS zes volledige rondes (40 vragen), scores, hints en voortgang na herladen')
     # Fout → sterkere hint → zelfstandig antwoord blijft leerlingactie.
     page.locator('#new-round').click()
     q=by_id[page.locator('#content').get_attribute('data-question')]
@@ -202,3 +207,5 @@ import subprocess, sys
 subprocess.run([sys.executable, str(Path(__file__).with_name('nieuw-vak-browser.py')), '--url', args.url, '--out', str(OUT/'ronde1')], check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('onderzoeken-browser.py')), '--url', args.url, '--out', str(OUT/'ronde2'), *(['--browser', args.browser] if args.browser else [])], check=True)
 
+
+subprocess.run([sys.executable,str(Path(__file__).with_name('practicum-browser.py')),'--url',args.url,'--out',str(OUT/'ronde3'), *(['--browser',args.browser] if args.browser else [])],check=True)
