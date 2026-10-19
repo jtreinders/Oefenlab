@@ -1,0 +1,15 @@
+const {app}=require('../hefbomen-work/test.cjs'),assert=require('node:assert/strict');
+const a=app();a.api.select(2);a.api.mode('free');
+assert.equal(a.api.getState().c.weights.length,2);
+a.set('newMass',5,'change');a.click('addWeight');assert.equal(a.api.getState().c.weights.length,3);
+a.set('weight-3',1);assert.equal(a.api.getState().c.weights[2].x,1);
+assert.match(a.$('live').textContent,/Linksom/);
+a.set('labMode','predict','change');a.click('animate');assert.equal(a.api.getState().motion.running,false);
+a.set('prediction','linksom','change');a.click('animate');assert.equal(a.api.getState().c.revealed,true);assert.equal(a.api.getState().motion.running,true);
+a.click('resetMotion');a.set('labMode','calculate','change');a.set('labAnswer','100');a.click('labCheck');assert.match(a.$('labResult').textContent,/Goed/);
+a.$('drawing').querySelector('[data-remove]')?.click();
+a.$('controls').querySelector('[data-remove="3"]').click();assert.equal(a.api.getState().c.weights.length,2);
+a.api.select(4);assert(Math.abs(a.api.model.balance(a.api.getState().c).net)<1e-8);
+a.click('workshopToggle');assert.equal(a.api.getState().c.workshop,false);assert(a.$('couple')===null);assert(a.$('F1'));
+a.api.select(2);a.click('workshopToggle');assert(a.$('couple'));a.click('couple');assert.equal(a.api.getState().c.couple,true);
+a.close();console.log('PASS hefboomwerkplaats: meerdere gewichten, verwijderen, voorspellen, rekenen, balkmassa en oude krachtproef');
