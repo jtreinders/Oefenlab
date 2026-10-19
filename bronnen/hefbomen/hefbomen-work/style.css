@@ -2,3 +2,4 @@ p{max-width:68ch;margin:0 0 12px}header p{margin:0}.eyebrow{font-weight:700;colo
 
 .drawingViewport{max-width:100%;overflow-x:auto}.drawingViewport #scene{min-width:720px;display:block}.mobileNote{display:none}#geo{touch-action:none}@media(max-width:750px){.mobileNote{display:block}}
 .lab-drag{touch-action:none;cursor:grab}.lab-drag:active{cursor:grabbing}.lab-drag:focus-visible{outline:3px solid var(--ol-ink);outline-offset:4px}#weightList fieldset{border:1px solid var(--ol-line);border-radius:8px;margin:10px 0;padding:10px;min-width:0}#weightList legend{font-weight:700}#weightMoments{font-size:.9rem}.stage svg:has(.lab-drag){touch-action:pan-y}#labCalculation{display:grid;gap:8px}
+#pulleyCompare{overflow-x:auto}#pulleyCompare table{width:100%;border-collapse:collapse}#pulleyCompare th,#pulleyCompare td{padding:6px;text-align:left;border-bottom:1px solid var(--ol-line)}details>label,details>select{display:block;margin-block:8px}
