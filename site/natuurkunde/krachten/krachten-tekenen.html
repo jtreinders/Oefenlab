@@ -161,7 +161,7 @@ details .theorie{padding-top:4px}
 <div class="wrap">
   <header>
     <h1>Krachten tekenen</h1>
-    <p class="lead">Een kracht teken je als een pijl. De pijl begint op het aangrijpingspunt: de plek waar de kracht werkt. De punt wijst de richting aan. Hoe langer de pijl, hoe groter de kracht.</p>
+    <p class="lead">Een kracht teken je als een pijl. De pijl begint op het aangrijpingspunt: de plek waar de kracht werkt. De werklijn geeft de richting aan. De punt geeft de zin aan: waarheen de kracht wijst. Hoe langer de pijl, hoe groter de kracht.</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Onderdeel van de app">
@@ -248,13 +248,14 @@ details .theorie{padding-top:4px}
         <details id="samenvatting" open><summary>Samenvatting</summary><div class="theorie">
         <ul>
           <li>De pijl begint op het <b>aangrijpingspunt</b>: de plek waar de kracht werkt.</li>
-          <li>De punt van de pijl wijst de <b>richting</b> aan.</li>
+          <li>De werklijn geeft de <b>richting</b> aan, bijvoorbeeld verticaal. De pijlpunt geeft de <b>zin</b> aan, bijvoorbeeld omlaag.</li>
           <li>De <b>lengte</b> laat zien hoe groot de kracht is. De krachtenschaal zegt hoeveel newton 1 cm is.</li>
         </ul>
         <h3>Waar begint de pijl?</h3>
         <ul>
           <li>Zwaartekracht: in het zwaartepunt Z. Bij een rechte balk met gelijkmatige massaverdeling ligt Z in het midden. Bij andere voorwerpen hoeft dat niet zo te zijn.</li>
           <li>Trekkracht of spankracht: waar het touw of snoer vastzit.</li>
+          <li>Opwaartse kracht: in het drukkingspunt D, het midden van de verplaatste vloeistof. Dat hoeft niet het zwaartepunt van het voorwerp te zijn.</li>
           <li>Normaalkracht: in deze symmetrische situaties midden op het contactvlak. In andere situaties kan de plaats van de resulterende normaalkracht anders zijn.</li>
         </ul>
         <h3>Van kracht naar moment</h3><p>Een kracht kan ook een draaiend effect hebben. Daarvoor is de afstand van het draaipunt tot de werklijn van belang. Oefen het verlengen van de werklijn en het tekenen van de loodrechte arm in <a href="../hefbomen-katrollen.html">Hefbomen en katrollen</a>.</p><h3>Rekenen</h3>
@@ -399,21 +400,94 @@ var OPGAVEN=[
    intro:function(w){return 'Een blok wordt een helling van '+al+'° op getrokken met een kracht van '+w+'.'},kracht:'trekkracht op het blok',puntHint:'De trekkracht grijpt aan op de plek waar het touw aan het blok vastzit.',richting:'langs de helling omhoog'}},
  function(){return{scene:sBoot(),punt:{x:600,y:331},label:'Z',hoek:270,schalen:[500,1000,2000],maxL:5,soort:'zwaarte',
    intro:function(w){return 'Een boot van '+w+' drijft op het water.'},kracht:'zwaartekracht op de boot',puntHint:ZW+'de boot.',richting:'recht omlaag'}},
- function(){return{scene:sBoot(),punt:{x:600,y:331},label:'Z',hoek:90,schalen:[500,1000,2000],maxL:4.5,soort:'even',obj:'De boot',kort:'opwaartse kracht',
-   intro:function(w){return 'Een boot van '+w+' drijft stil op het water.'},kracht:'opwaartse kracht van het water op de boot',puntHint:'Teken de opwaartse kracht vanuit het midden van de boot.',richting:'recht omhoog'}}
+ function(){return{scene:sBoot(),punt:{x:600,y:340+bootState().draft*50/3},label:'D',hoek:90,schalen:[500,1000,2000],maxL:4.5,soort:'even',obj:'De boot',kort:'opwaartse kracht',
+   intro:function(w){return 'Een boot van '+w+' drijft stil op het water.'},kracht:'opwaartse kracht van het water op de boot',puntHint:'De opwaartse kracht grijpt aan in het drukkingspunt D: het midden van het verplaatste watervolume. Bij deze symmetrische romp met driehoekige doorsnede ligt D op de middenlijn, onder de waterlijn. D is niet automatisch het zwaartepunt Z.',richting:'recht omhoog'}}
 ];
 
-function maak(i){
-  var d=OPGAVEN[i](),Ls=[],l;
-  for(l=15;l<=d.maxL*10;l+=(lvl().meet?1:5))Ls.push(l);
-  d.mm=kies(Ls); d.schaal=kies(d.schalen);
-  d.F=Math.round(d.mm*d.schaal*100)/1000;
-  d.m=Math.round(d.F*100)/1000;
+/* Aanvullende contexten: eigen SVG-schema's, dezelfde modelschaal (32 eenheden/cm). */
+function sBoek(){return '<path class="f-hout rand" d="M440 390H760V404H440Z M465 404H477V530H465Z M723 404H735V530H723Z"/><rect class="f-rood rand" x="535" y="354" width="130" height="36" rx="3"/><path class="f-canvas rand" d="M542 363H665V382H542Z"/><path class="dun" d="M548 369H658 M548 376H658"/>'}
+function sPot(){return '<path class="lijn" d="M480 90H720 M600 90V270"/><path class="f-hout rand" d="M552 300H648L634 372H566Z"/><ellipse class="f-karton rand" cx="600" cy="300" rx="48" ry="10"/><path class="touw" d="M552 300L600 270L648 300"/><path class="lijn" d="M590 300Q574 276 580 248 M582 275Q555 260 557 246 M580 262Q607 242 615 256"/>'}
+function sWagen(){return '<path class="lijn" d="M420 440H800 M650 300H680V408H500 M520 408L500 330H650Z"/><path class="dun" d="M526 351H650 M531 373H650 M550 330V408 M585 330V408 M620 330V408"/><circle class="f-ink" cx="530" cy="426" r="14"/><circle class="f-ink" cx="650" cy="426" r="14"/><path class="f-karton rand" d="M680 290H710V310H680Z"/>'}
+function sSleepauto(al){var a=rad(al);return '<path class="lijn" d="M400 440H840"/><path class="f-rood rand" d="M445 400V355H485L505 315H590L620 355H655V400Z"/><path class="f-staal rand" d="M500 350L513 326H582L600 350Z"/><circle class="f-ink" cx="485" cy="405" r="25"/><circle class="f-ink" cx="610" cy="405" r="25"/><circle class="lijn" cx="660" cy="370" r="5"/><path class="touw" d="M660 370L'+r1(660+150*Math.cos(a))+' '+r1(370-150*Math.sin(a))+'"/>'}
+function sKist(){return '<path class="lijn" d="M420 400H800"/><rect class="f-hout rand" x="540" y="310" width="120" height="90"/><path class="dun" d="M540 310L660 400 M660 310L540 400"/>'}
+function sBal(){return '<rect x="420" y="190" width="380" height="350" style="fill:var(--water)"/><path class="lijn" d="M420 190H800 M420 190V540H800V190"/><circle class="f-canvas rand" cx="600" cy="330" r="55"/><circle class="f-staal rand" cx="578" cy="348" r="9"/><text class="scenetekst" x="680" y="365">zware kern</text>'}
+function sPara(){return '<path class="f-rood rand" d="M480 235A120 95 0 0 1 720 235Z"/><path class="dun" d="M540 235Q535 130 600 140Q665 130 660 235 M480 235L585 310 M720 235L615 310 M540 235L585 310 M660 235L615 310"/><circle class="f-karton rand" cx="600" cy="312" r="13"/><path class="f-staal rand" d="M585 327H615V365H585Z"/><path class="lijn" d="M585 338L566 315 M615 338L634 315 M590 365L583 405 M610 365L617 405"/>'}
+function sLiftmens(){return '<path class="f-staal rand" d="M495 150H705V410H495Z"/><rect class="f-canvas rand" x="505" y="160" width="190" height="240"/><circle class="f-karton rand" cx="600" cy="245" r="18"/><path class="f-rood rand" d="M582 265H618V330H582Z"/><path class="lijn" d="M582 276L570 325 M618 276L630 325 M590 330V400H580 M610 330V400H620"/>'}
+
+function nieuwBasis(context,scene,punt,label,hoek,schalen,maxL,soort,kracht,hint,intro){
+  return {context:context,scene:scene,punt:punt,label:label,hoek:hoek,schalen:schalen,maxL:maxL,soort:soort,kracht:kracht,puntHint:hint,intro:intro};
+}
+[false,true].forEach(function(steun){OPGAVEN.push(function(){
+  var d=nieuwBasis('boek',sBoek(),{x:600,y:steun?390:372},steun?'P':'Z',steun?90:270,[1,2,5],4,steun?'even':'zwaarte',steun?'normaalkracht van de tafel op het boek':'zwaartekracht op het boek',steun?'Het boek ligt vlak en symmetrisch. Teken de resulterende normaalkracht midden op het contactvlak met de tafel.':ZW+'dit gelijkmatige boek.',function(w){return 'Een gelijkmatig boek van '+w+' ligt plat en stil op een horizontale tafel. Alleen de zwaartekracht en de normaalkracht werken op het boek.'});
+  d.obj='Het boek';d.kort='normaalkracht';return d;
+})});
+[false,true].forEach(function(touw){OPGAVEN.push(function(){
+  var d=nieuwBasis('bloempot',sPot(),{x:600,y:touw?270:336},touw?'P':'Z',touw?90:270,[2,5,10],5,touw?'even':'zwaarte',touw?'spankracht van het verticale touw op de bloempot':'zwaartekracht op de bloempot',touw?'Het verticale touw trekt bij het bovenste bevestigingspunt van het ophangsysteem. We rekenen het lichte ophangsysteem bij de pot.':'De massa zit in de gevulde pot. In ons symmetrische model ligt het zwaartepunt midden in de gevulde pot.',function(w){return 'Een bloempot met inhoud van '+w+' hangt stil aan één verticaal touw. Het lichte ophangsysteem hoort bij de pot. Alleen zwaartekracht en spankracht werken op dit geheel.'});
+  d.obj='De bloempot met het ophangsysteem';d.kort='spankracht';return d;
+})});
+OPGAVEN.push(function(){var links=kies([false,true]),d=nieuwBasis('winkelwagen',sWagen(),{x:680,y:300},'P',180,[10,20,50],5,'gegeven','duwkracht van de hand op de winkelwagen','De hand duwt op het handvat, bij het contact met de hand.',function(w){return 'Een hand duwt horizontaal naar '+(links?'rechts':'links')+' tegen het handvat van een winkelwagen. De duwkracht is '+w+'.'});if(links)spiegel(d);return d});
+OPGAVEN.push(function(){var al=kies([0,15,25,35]),links=kies([false,true]),d=nieuwBasis('sleepauto',sSleepauto(al),{x:660,y:370},'P',al,[50,100,200],5,'gegeven','trekkracht van de sleepkabel op de auto','De kabel trekt aan het sleepoog waar hij aan de auto vastzit. De kracht werkt langs de kabel.',function(w){return 'Een auto wordt met een sleepkabel naar '+(links?'links':'rechts')+' getrokken. De kabel maakt een hoek van '+al+'° met de horizontaal. De trekkracht in de kabel is '+w+'.'});if(links)spiegel(d);return d});
+OPGAVEN.push(function(){var links=kies([false,true]),d=nieuwBasis('remmende-kist',sKist(),{x:600,y:400},'P',180,[5,10,20],5,'gegeven','wrijvingskracht van de vloer op de kist','De kist schuift over de vloer. De resulterende wrijvingskracht begint in dit symmetrische model midden op het contactvlak en werkt tegen het schuiven in.',function(w){return 'Een kist schuift naar '+(links?'links':'rechts')+' over een horizontale vloer. De remmende wrijvingskracht is '+w+'. Teken alleen deze kracht.'});if(links)spiegel(d);return d});
+[false,true].forEach(function(op){OPGAVEN.push(function(){
+  return nieuwBasis('verzwaarde-bal',sBal(),{x:op?600:578,y:op?330:348},op?'D':'Z',op?90:270,[1,2,5],4,op?'gegeven':'zwaarte',op?'opwaartse kracht van het water op de bal':'zwaartekracht op de bal',op?'De bal is helemaal onder water. D is het midden van het verplaatste watervolume: het geometrische midden van de bol. De zware kern ligt ergens anders.':'De buitenwand is heel licht. Vrijwel alle massa zit in de kleine zware kern. Het zwaartepunt ligt daarom bij het midden van die kern.',function(w){return op?'Een verzwaarde bol is helemaal onder water. De opwaartse kracht is '+w+'. De zware kern verschuift het zwaartepunt, maar niet het midden van de verplaatste vloeistof.':'Een verzwaarde bol van '+w+' is helemaal onder water. De buitenwand heeft een verwaarloosbare massa. Vrijwel alle massa zit in de kleine kern.'});
+})});
+[false,true].forEach(function(lucht){OPGAVEN.push(function(){
+  var d=nieuwBasis('parachutist',sPara(),{x:600,y:lucht?235:345},lucht?'A':'Z',lucht?90:270,[200,250,300],4.5,lucht?'even':'zwaarte',lucht?'luchtweerstand op de parachutist met parachute':'zwaartekracht op de parachutist met parachute',lucht?'De luchtweerstand is verdeeld over het doek. In dit symmetrische model tekenen we de resulterende luchtweerstand midden op het doek, op de lange onderrand.':'De massa van de parachute is hier verwaarloosbaar. Het zwaartepunt van het geheel ligt in dit model midden bij de romp van de parachutist.',function(w){return 'Een parachutist met parachute van samen '+w+' daalt recht omlaag met constante snelheid. Er is geen wind. Alleen zwaartekracht en verticale luchtweerstand tellen mee. De parachute zelf is heel licht.'});
+  d.obj='De parachutist met parachute';d.kort='luchtweerstand';d.evenReden='daalt met constante snelheid';d.massMin=50;d.massMax=120;return d;
+})});
+[false,true].forEach(function(steun){OPGAVEN.push(function(){
+  var d=nieuwBasis('liftpassagier',sLiftmens(),{x:600,y:steun?400:330},steun?'P':'Z',steun?90:270,[100,200,250],4,steun?'even':'zwaarte',steun?'normaalkracht van de liftvloer op de passagier':'zwaartekracht op de liftpassagier',steun?'De passagier staat symmetrisch op twee voeten. We tekenen de resulterende normaalkracht midden tussen de twee contactplekken op de liftvloer.':'In dit vereenvoudigde lichaamsmodel ligt het zwaartepunt op de middenlijn bij de heupen.',function(w){return 'Een passagier van '+w+' staat recht en symmetrisch in een stilstaande lift. Alleen zwaartekracht en de normaalkracht van de vloer werken op de passagier.'});
+  d.obj='De passagier';d.kort='normaalkracht';d.massMin=40;d.massMax=100;return d;
+})});
+function spiegel(d){d.scene='<g transform="translate(1200 0) scale(-1 1)">'+d.scene+'</g>';d.punt.x=1200-d.punt.x;d.hoek=norm(180-d.hoek)}
+
+/* Metadata heeft geen willekeur nodig: de selectie verandert geen opgavegetallen. */
+var BANK=[
+ ['krachtmeter','zwaarte','v'],['krachtmeter','haak','v'],['doos','zwaarte','v'],['doos','normaal','v'],['lamp','zwaarte','v'],['lamp','span','v'],['kar','trek','h'],['slee','trek','s'],['helling','zwaarte','v'],['helling','trek','s'],['boot','zwaarte','v'],['boot','opwaarts','v'],
+ ['boek','zwaarte','v'],['boek','normaal','v'],['bloempot','zwaarte','v'],['bloempot','span','v'],['winkelwagen','duw','h'],['sleepauto','trek','s'],['remmende-kist','wrijving','h'],['verzwaarde-bal','zwaarte','v'],['verzwaarde-bal','opwaarts','v'],['parachutist','zwaarte','v'],['parachutist','lucht','v'],['liftpassagier','zwaarte','v'],['liftpassagier','normaal','v']
+];
+var vorigeGetallen={};
+function richtingEnZin(d){
+  var h=norm(d.hoek),as=h%180;
+  var richting=as===0?'horizontaal':as===90?'verticaal':'schuin, '+nl(Math.min(as,180-as))+'° met de horizontaal; de werklijn loopt '+(as<90?'van linksonder naar rechtsboven':'van linksboven naar rechtsonder');
+  var zin=h===0?'naar rechts':h===90?'omhoog':h===180?'naar links':h===270?'omlaag':h<90?'naar rechts en omhoog':h<180?'naar links en omhoog':h<270?'naar links en omlaag':'naar rechts en omlaag';
+  return {richting:richting,zin:zin};
+}
+function vulOpgave(d,i,mm,schaal){
+  d.id=i;d.context=BANK[i][0];d.familie=BANK[i][1];
+  d.mm=mm;d.schaal=schaal;d.F=Math.round(mm*schaal*100000)/1000000;d.m=d.F/10;
   d.mStr=d.m<1?nl(d.m*1000)+' g':nl(d.m)+' kg';
-  if(d.scene.includes('f-water')){d.scene=sBoot(d.m);d.punt.y=331+(bootState(d.m).draft-.44)*50;}
+  if(d.context==='boot'){
+    d.scene=sBoot(d.m);
+    if(d.familie==='opwaarts'){
+      d.punt.y=340+bootState(d.m).draft*50/3;d.label='D';
+    }else d.punt.y=331+(bootState(d.m).draft-.44)*50;
+  }
+  var rz=richtingEnZin(d);d.richting=rz.zin;d.werklijn=rz.richting;
   d.tekst=d.intro(d.soort==='gegeven'?nl(d.F)+' N':d.mStr);
   return d;
 }
+function pastPijl(d,mm){
+  var a=rad(d.hoek),x=d.punt.x+Math.cos(a)*mm*U/10,y=d.punt.y-Math.sin(a)*mm*U/10;
+  return x>=324&&x<=876&&y>=86&&y<=556;
+}
+function maak(i){
+  var d=OPGAVEN[i](),keuzes=[];
+  d.schalen.forEach(function(s){for(var mm=15;mm<=d.maxL*10;mm++){
+    var m=mm*s/100;
+    if((d.massMin==null||m>=d.massMin)&&(d.massMax==null||m<=d.massMax)){
+      var q=vulOpgave(Object.assign({},d,{punt:Object.assign({},d.punt)}),i,mm,s);
+      if(pastPijl(q,mm))keuzes.push({mm:mm,schaal:s});
+    }
+  }});
+  var oud=vorigeGetallen[i];
+  var nieuw=keuzes.filter(function(k){return !oud||k.mm!==oud.mm&&Math.abs(k.mm*k.schaal-oud.mm*oud.schaal)>1e-8});
+  var k=kies(nieuw.length?nieuw:keuzes);
+  if(!k)throw new Error('Geen passende opgave voor situatie '+i);
+  vorigeGetallen[i]=k;
+  return vulOpgave(d,i,k.mm,k.schaal);
+}
+
 function decimalen(schaal){var st=schaal/10;return st>=1?0:(st>=0.1?1:2)}
 
 /* ---------- toestand ---------- */
@@ -424,7 +498,17 @@ function lvl(){if(S.modus==='vrij')return{getal:S.vrijGetal,geo:false,punt:false
 function metGeo(){return lvl().geo||S.geoAan}
 function x0(){return metGeo()?-140:300}
 
-function schud(){var a=OPGAVEN.map(function(_,i){return i}),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+function schud(){
+  var over=BANK.map(function(_,i){return i}),uit=[],vorig=S.taak&&S.taak.id;
+  while(over.length){
+    var best=Infinity,kandidaten=[];
+    over.forEach(function(i){var a=BANK[i],b=vorig==null?null:BANK[vorig],straf=b?(a[0]===b[0]?100:0)+(a[1]===b[1]?4:0)+(a[2]===b[2]?2:0):0;
+      if(straf<best){best=straf;kandidaten=[i]}else if(straf===best)kandidaten.push(i);
+    });
+    var i=kies(kandidaten);uit.push(i);over.splice(over.indexOf(i),1);vorig=i;
+  }
+  return uit;
+}
 
 /* ---------- geodriehoek ---------- */
 /* Dezelfde geodriehoek als in "Geodriehoek oefenen": nul midden op de lange kant, punt naar beneden. 250 eenheden = 8 cm, geschaald naar 32 per cm. */
@@ -656,21 +740,21 @@ function berekening(){
   if(t.soort==='gegeven')r.push('De kracht is '+F+'.');
   else{
     r.push((t.soort==='even'?'Zwaartekracht: ':'')+'F = m × g = '+nl(t.m)+' kg × 10 N/kg = '+F+'.');
-    if(t.soort==='even')r.push(t.obj+' beweegt niet, dus de '+t.kort+' is even groot: '+F+'.');
+    if(t.soort==='even')r.push(t.obj+' '+(t.evenReden||'beweegt niet')+'. De twee verticale krachten zijn in evenwicht, dus de '+t.kort+' is even groot: '+F+'.');
   }
   return r;
 }
 function uitwerking(){
   var t=S.taak,r=berekening(),F=nl(t.F)+' N';
   r.push('Lengte van de pijl: '+F+' ÷ '+nl(t.schaal)+' N per cm = '+nl(t.mm/10,1)+' cm.');
-  r.push('Richting: '+t.richting+'.');
-  if(!lvl().punt)r.push(t.puntHint);
+  r.push('Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.');
+  r.push(t.puntHint);
   return '<ul class="uitleg"><li>'+r.join('</li><li>')+'</li></ul>';
 }
 function sluitAf(){S.klaar=true;$('controleer').disabled=true;$('controleer').className='knop';$('volgende').className='knop hoofd';$('toon').hidden=true;$('doevoor').hidden=S.modus!=='uitleg';tekenPunt();tekenPijl();score()}
 
-function getal(id){return parseFloat($(id).value.replace(',','.').trim())}
-function uitwerkingMeet(){var t=S.taak;return '<ul class="uitleg"><li>De pijl is '+nl(t.mm/10,1)+' cm lang.</li><li>Kracht: '+nl(t.mm/10,1)+' cm × '+nl(t.schaal)+' N per cm = '+nl(t.F)+' N.</li></ul>'}
+function getal(id){var s=$(id).value.replace(',','.').trim(),n=Number(s);return s!==''&&Number.isFinite(n)?n:NaN}
+function uitwerkingMeet(){var t=S.taak;return '<ul class="uitleg"><li>De pijl is '+nl(t.mm/10,1)+' cm lang.</li><li>Kracht: '+nl(t.mm/10,1)+' cm × '+nl(t.schaal)+' N per cm = '+nl(t.F)+' N.</li><li>Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.</li><li>'+t.puntHint+'</li></ul>'}
 function chips(c){return '<div class="chips">'+c.map(function(x){return '<span class="chip'+(x[1]?' ok':'')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+'</span>'}).join('')+'</div>'}
 function controleerMeet(){
   var t=S.taak,fb=$('feedback'),l=getal('inLengte'),f=getal('inKracht');
@@ -697,7 +781,7 @@ function controleer(){
   var okP=Math.hypot(P.x-t.punt.x,P.y-t.punt.y)<=(L.punt?6:14);
   var okR=hoekverschil(P.hoek,t.hoek)<=4;
   var okL=Math.abs(P.mm-t.mm)<=(L.geo?1:0);
-  var c=chips([['Aangrijpingspunt',okP],['Richting',okR],['Grootte',okL]]);
+  var c=chips([['Aangrijpingspunt',okP],['Richting en zin',okR],['Grootte',okL]]);
   if(okP&&okR&&okL){
     if(S.pogingen===1)S.goed++; S.gemaakt++;
     fb.innerHTML=c+'<p class="melding goed">'+(S.pogingen===1?'✓ Goed, in één keer!':'✓ Goed!')+'</p>'+uitwerking();
@@ -705,7 +789,7 @@ function controleer(){
   }
   var tips=[],twee=S.pogingen>1;
   if(!okP)tips.push(L.punt?'Zet het begin van de pijl precies op '+t.label+'.':(twee?t.puntHint:'Het aangrijpingspunt klopt nog niet. Op welke plek werkt deze kracht op het voorwerp?'));
-  if(!okR)tips.push(twee?'De '+(t.kort||t.kracht.split(' op ')[0])+' wijst '+t.richting+'.':'De richting klopt nog niet.');
+  if(!okR)tips.push(twee?'De '+(t.kort||t.kracht.split(' op ')[0])+' heeft als richting '+t.werklijn+' en als zin '+t.richting+'.':'De richting of de zin klopt nog niet. Controleer de werklijn én waarheen de pijlpunt wijst.');
   if(!okL){
     if(L.geo)tips.push(twee?'De pijl is te '+(P.mm>t.mm?'lang':'kort')+'. Reken: kracht ÷ '+nl(t.schaal)+' N per cm = lengte in cm.':'De lengte klopt nog niet. Reken uit hoe lang de pijl moet zijn en meet opnieuw.');
     else tips.push('De pijl is nu '+nl(P.mm/10*t.schaal,decimalen(t.schaal))+' N. '+(t.soort==='gegeven'?'Hoe groot moet de kracht zijn?':'Reken eerst uit hoe groot de kracht is.'));
@@ -794,11 +878,11 @@ function bouwStappen(){
   if(t.soort==='gegeven')stap('De kracht is gegeven: '+F+'.',schrijfF('F = '+F+' (gegeven)'));
   else{
     stap('Reken de zwaartekracht uit. F = m × g = '+nl(t.m)+' kg × 10 N/kg = '+F+'.',na(schrijfF('Fz = m × g'),schrijfF('Fz = '+nl(t.m)+' kg × 10 N/kg'),schrijfF('Fz = '+F)));
-    if(t.soort==='even')stap(t.obj+' beweegt niet. Dan is de '+t.kort+' even groot als de zwaartekracht: '+F+'.',schrijfF(t.kort+' = Fz = '+F));
+    if(t.soort==='even')stap(t.obj+' '+(t.evenReden||'beweegt niet')+'. De twee verticale krachten zijn in evenwicht. De '+t.kort+' is even groot als de zwaartekracht: '+F+'.',schrijfF(t.kort+' = Fz = '+F));
   }
   stap('Reken uit hoe lang de pijl wordt: '+F+' ÷ '+nl(t.schaal)+' N per cm = '+cm+' cm.',na(schrijfF('lengte = '+F+' ÷ '+nl(t.schaal)+' N/cm'),schrijfF('lengte = '+cm+' cm')));
   stap('Zet het begin van de pijl op het aangrijpingspunt '+t.label+'.',na(mk(p,14),stapNaar(p)));
-  stap('Draai de pijl. De kracht wijst '+t.richting+'.',na(stapDraai(t.hoek),mk(tip,12)));
+  stap('Draai de pijl. Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.',na(stapDraai(t.hoek),mk(tip,12)));
   stap('Leg de geodriehoek langs de pijl, met de nul op '+t.label+'.',na(mk(p,14),stapGeo(p,norm(-t.hoek))));
   stap('Maak de pijl '+cm+' cm lang. Lees de lengte af op de geodriehoek'+(L.getal?'. Het getal bij de pijl wordt '+F+'.':'.'),na(stapLengte(t.mm),mk(tip,14)));
   return st;
@@ -837,7 +921,7 @@ $('vrijSchaal').innerHTML=SCHALEN.map(function(v){return '<option value="'+v+'"'
 function richtingWoord(h){var k=Math.round(h);if(k===0||k===360)return 'naar rechts';if(k===90)return 'omhoog';if(k===180)return 'naar links';if(k===270)return 'omlaag';return k+'° (schuin)'}
 function vrijMeting(){
   if(!S.taak)return;var s=S.taak.schaal;
-  $('vrijMeting').innerHTML='<div><dt>Lengte van de pijl</dt><dd>'+nl(P.mm/10,1)+' cm</dd></div><div><dt>Kracht</dt><dd>'+nl(P.mm/10*s,decimalen(s))+' N</dd></div><div><dt>Richting</dt><dd>'+richtingWoord(P.hoek)+'</dd></div><div><dt>Rekensom</dt><dd>'+nl(P.mm/10,1)+' cm × '+nl(s)+' N per cm</dd></div>';
+  $('vrijMeting').innerHTML='<div><dt>Lengte van de pijl</dt><dd>'+nl(P.mm/10,1)+' cm</dd></div><div><dt>Kracht</dt><dd>'+nl(P.mm/10*s,decimalen(s))+' N</dd></div><div><dt>Richting en zin</dt><dd>'+richtingWoord(P.hoek)+'</dd></div><div><dt>Rekensom</dt><dd>'+nl(P.mm/10,1)+' cm × '+nl(s)+' N per cm</dd></div>';
 }
 function toonVrij(){
   GEN++;S.demo=null;S.klaar=false;wisNotities();zetAfspeelKnop();
@@ -852,11 +936,7 @@ $('vrijGetal').addEventListener('change',function(){S.vrijGetal=this.checked;tek
 
 /* ---------- tabbladen ---------- */
 function maakVoorbeeld(eerste){
-  var d=eerste?OPGAVEN[0]():OPGAVEN[Math.floor(Math.random()*OPGAVEN.length)]();
-  d.mm=eerste?30:kies(d.maxL>=5?[20,25,30,35,40]:[20,25,30,35]);d.schaal=eerste?0.2:kies(d.schalen);
-  d.F=Math.round(d.mm*d.schaal*100)/1000;d.m=Math.round(d.F*100)/1000;d.mStr=d.m<1?nl(d.m*1000)+' g':nl(d.m)+' kg';
-  if(d.scene.includes('f-water')){d.scene=sBoot(d.m);d.punt.y=331+(bootState(d.m).draft-.44)*50;}
-  d.tekst=d.intro(d.soort==='gegeven'?nl(d.F)+' N':d.mStr);return d;
+  return eerste?vulOpgave(OPGAVEN[0](),0,30,0.2):maak(Math.floor(Math.random()*OPGAVEN.length));
 }
 function zetModus(m,metHash){
   afbreken();
@@ -924,7 +1004,7 @@ function bootChange(){BOOT.mass=+$('bootMassa').value;BOOT.rho=+$('bootRho').val
 function bootControls(){bootBediening.hidden=!(S.modus==='vrij'&&+$('vrijScene').value===7);}
 $('vrijScene').addEventListener('change',bootControls);document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',bootControls)});bootChange();
 OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
-window.KT={boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus};
+window.KT={bank:BANK,maak:maak,boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus};
 })();
 </script>
 <script src="../../terug.js" defer></script>
