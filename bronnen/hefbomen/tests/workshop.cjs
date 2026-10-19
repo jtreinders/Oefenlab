@@ -12,4 +12,5 @@ a.$('controls').querySelector('[data-remove="3"]').click();assert.equal(a.api.ge
 a.api.select(4);assert(Math.abs(a.api.model.balance(a.api.getState().c).net)<1e-8);
 a.click('workshopToggle');assert.equal(a.api.getState().c.workshop,false);assert(a.$('couple')===null);assert(a.$('F1'));
 a.api.select(2);a.click('workshopToggle');assert(a.$('couple'));a.click('couple');assert.equal(a.api.getState().c.couple,true);
+a.api.mode('free');a.api.select(2);for(let i=0;i<6;i++)a.click('addWeight');for(const w of a.api.getState().c.weights)a.set('weight-'+w.id,1.5);assert.equal(a.$('drawing').querySelectorAll('[data-weight]').length,8);assert(Number(a.$('scene').getAttribute('viewBox').split(' ')[3])>600);
 a.close();console.log('PASS hefboomwerkplaats: meerdere gewichten, verwijderen, voorspellen, rekenen, balkmassa en oude krachtproef');

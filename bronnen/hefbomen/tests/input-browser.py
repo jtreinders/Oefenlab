@@ -30,5 +30,14 @@ with sync_playwright() as p:
  distance=page.evaluate('OefenlabRuimte.camera.position.distanceTo(OefenlabRuimte.controls.target)');touch(cdp,'touchStart',[(1,x-30,y),(2,x+30,y)])
  for i in range(1,7):touch(cdp,'touchMove',[(1,x-30-i*5,y),(2,x+30+i*5,y)])
  touch(cdp,'touchEnd',[]);assert abs(distance-page.evaluate('OefenlabRuimte.camera.position.distanceTo(OefenlabRuimte.controls.target)'))>.01
- page.locator('[data-view="2d"]').click();assert not errors,errors;ctx.close();b.close()
+ page.locator('[data-view="2d"]').click()
+ page.select_option('#kind','six');page.locator('[data-view="3d"]').click();page.wait_for_function('OefenlabRuimte.current.g.userData.n===6');page.screenshot(path='/tmp/hefbomen-zes-3d.png',full_page=True)
+ page.locator('[data-view="2d"]').click();free(4)
+ for i in range(6):page.click('#addWeight')
+ page.evaluate('document.querySelectorAll("[id^=weight-]").forEach(el=>{el.value=1.5;el.dispatchEvent(new Event("input",{bubbles:true}))})')
+ assert page.locator('[data-weight]').count()==8
+ assert page.locator('#drawing').evaluate('(el)=>{const rect=el.getBBox(),v=document.querySelector("#scene").viewBox.baseVal;return rect.y+rect.height<=v.height}')
+ page.screenshot(path='/tmp/hefbomen-acht-gewichten.png',full_page=True)
+ page.locator('[data-view="3d"]').click();page.wait_for_function('OefenlabRuimte.current.g.name==="hefboom-model"');assert not page.locator('.ol-ruimte').get_attribute('data-error')
+ assert not errors,errors;ctx.close();b.close()
 print('PASS browseremulatie: pen verplaatst gewicht en D; touchcancel ruimt op; geodriehoek slepen; 3D draaien en pinch-zoom. Geen fysieke touch-/pentest.')
