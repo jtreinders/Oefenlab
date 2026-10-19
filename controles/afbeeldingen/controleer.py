@@ -18,6 +18,10 @@ manifest.update({a['pad']: a for a in deel2['afbeeldingen']})
 herstel = json.loads((ROOT / 'overdracht/afbeeldingen-batch3-herstel.json').read_text())
 # De herstelbatch vervangt voor deze twee paden expliciet het historische deel-2-manifest.
 manifest.update({a['pad']: a for a in herstel['afbeeldingen']})
+voorbereiding = json.loads((ROOT / 'overdracht/afbeeldingen-vanaf-plant-manifest.json').read_text())
+# Alleen integriteitsgegevens overnemen; voorbereidingsstatus is geen vrijgave.
+manifest.update({'img/' + a['pad']: {**a, 'sha256': a['webp_sha256']}
+                 for a in voorbereiding['bestanden']})
 vereist = {'id', 'onderwerp', 'categorie', 'bestandsnaam', 'pad', 'type', 'beschrijving',
            'geschikte_labs', 'gebruikt_in', 'onderwijsniveau', 'status', 'opmerkingen',
            'breedte', 'hoogte', 'bronbestand', 'bron_sha256', 'goedkeuring',
@@ -48,7 +52,7 @@ for a in catalogus:
     if not a['beschrijving'] or not a['onderwijsniveau']: fout('beschrijving/niveau ontbreekt')
     if pad in manifest:
         m = manifest[pad]
-        if hashlib.sha256(data).hexdigest() != m['sha256']: fout('SHA256 wijkt af van goedgekeurd bestand')
+        if hashlib.sha256(data).hexdigest() != m['sha256']: fout('SHA256 wijkt af van vastgelegd bestand')
         if (a['breedte'], a['hoogte']) != (m['breedte'], m['hoogte']): fout('afmetingen wijken af van manifest')
         if a['bron_sha256'] != m.get('bron_sha256', m['sha256']): fout('bronhash wijkt af van manifest')
     elif min(a['breedte'], a['hoogte']) <= 0 or max(a['breedte'], a['hoogte']) > 1280: fout('ongeldige afmetingen')
@@ -63,7 +67,7 @@ inventaris = json.loads((Path(__file__).parent / 'inventaris.json').read_text())
 if {a['bronbestand'] for a in catalogus} != {a['bestand'] for a in inventaris['bronnen']}:
     fouten.append('Niet iedere aangeleverde bron is verantwoord in de catalogus.')
 if len(catalogus) != len(inventaris['bronnen']): fouten.append('Aantal catalogusregels verschilt van het bronoverzicht.')
-bestanden = {str(p.relative_to(SITE)) for mapnaam in ['labmateriaal','stoffen','mengsels','atoommodellen','proefopstellingen','veiligheid','dagelijks-leven','meten','onderzoeken','materialen','scheidingsmethoden'] for p in (SITE/'img'/mapnaam).rglob('*.webp')}
+bestanden = {str(p.relative_to(SITE)) for mapnaam in ['labmateriaal','stoffen','mengsels','atoommodellen','proefopstellingen','veiligheid','dagelijks-leven','meten','onderzoeken','materialen','scheidingsmethoden','verschijnselen','zintuigen','hefbomen','katrollen'] for p in (SITE/'img'/mapnaam).rglob('*.webp')}
 if bestanden != paden: fouten.append('WebP-bestanden en cataloguspaden verschillen.')
 for lab, pad in labs.items():
     if any(lab in a['gebruikt_in'] for a in catalogus):

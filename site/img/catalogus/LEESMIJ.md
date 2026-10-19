@@ -140,3 +140,28 @@ Deze beperking staat expliciet in het bijschrift; geen beeldbewerking uitgevoerd
 Het scheidingsoverzicht bevat precies filtreren, bezinken en afgieten,
 destilleren, indampen, extraheren en magnetische scheiding. Het is bedoeld
 voor herkennen van methoden; niet als uitvoerings- of veiligheidsinstructie.
+
+
+## Voorbereidingsbatch vanaf plant — 19 oktober 2026
+
+32 nieuwe WebP-bestanden staan onder `img/verschijnselen/`, `img/zintuigen/`,
+`img/hefbomen/` en `img/katrollen/`. De originele bytes en afmetingen zijn
+behouden. `overdracht/afbeeldingen-vanaf-plant-manifest.json` bewaart het originele
+manifest; de controle verifieert de WebP-hashes en afmetingen eraan.
+
+Alle 32 staan op `controle_nodig`: de bronstatus `goedgekeurd_voor_voorbereiding`
+is geen definitieve leerlingvrijgave. `geschikte_labs` en `gebruikt_in` zijn leeg.
+De beelden kunnen in de beheerbrowser worden beoordeeld; de leerlingselectie
+blijft ze blokkeren. De bestaande 108 records en alle bestaande goedkeuringsgrenzen
+zijn behouden. Het controleverslag per beeld staat in
+`overdracht/afbeeldingen-vanaf-plant.md` en het bijbehorende JSON-bestand.
+
+Bij `katrol-bouwtakel` volgt de beschrijving de feitelijke emmer aan één vaste
+katrol, in plaats van de onjuiste manifestomschrijving met een betonblok en een
+losse katrol. Overige mechanische beelden vragen beoordeling van draaipunten,
+contactkrachten, touwroutes en bevestigingen voordat er uitleg of berekeningen
+op worden gebaseerd. Ooranatomie vraagt eveneens inhoudelijke controle.
+
+De oorspronkelijke PNG-bronhashes en AI-/licentieclaim zijn als aangeleverde
+herkomstinformatie geregistreerd; ontbrekende PNG's en rechten zijn niet
+onafhankelijk geverifieerd. Er is geen licentie verzonnen of extra vrijgave gedaan.
