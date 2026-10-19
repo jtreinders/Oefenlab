@@ -5,7 +5,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
 TARGET=ROOT/'site/natuurkunde/stoffenonderzoekslab'
 TARGET.mkdir(parents=True,exist_ok=True)
-for name in ['index.html','style.css','engine.mjs','data.mjs','app.mjs','view2d.mjs','view3d.mjs']:
+for name in ['index.html','style.css','engine.mjs','data.mjs','app.mjs','view2d.mjs','view3d.mjs','research.mjs','research-ui.mjs']:
     shutil.copyfile(HERE/name,TARGET/name)
     # Bewaar bestaande URL's. De app gebruikt daarnaast .js: de Plesk-hosting
     # levert .mjs zonder JavaScript Content-Type, wat module-imports blokkeert.

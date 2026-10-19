@@ -83,3 +83,10 @@ GHS-vlam, doodskop en uitroepteken: exact de bestaande repo-PNG’s, afkomstig u
 Zie `bronnen/stoffenonderzoekslab/tests/` en het testrapport naast deze overdracht. De modeltest controleert 909 onderdompelposities, alle omrekenrelaties, volume, dichtheid, constante massa, filtratie en alle leerdoelconfiguraties. De browsertest doorloopt alle modules/tabs, alle experimentkeuzes en 2D/3D in 1280×900 en 390×800, volledige rondes voor alle 18 doelen, alle kernproeven, opslag en fallback. De animatietest gebruikt echte beweging en controleert pauze/hervatten en behoud van toestand.
 
 Niet getest op een fysiek digibord, een echte telefoon/Chromebook of met een schermlezer; 3D is met software-WebGL getest. De bron geeft schematische, controleerbare modellen, geen laboratoriumprecisie voor bezinksnelheid, stroming of chemische risico’s. De geteste gegevens zijn de aangeleverde leerdoelen en de repo-bronnen; de complete Nova/Binas-boeken zijn niet meegeleverd.
+
+
+## Versie 1.1 — 19 oktober 2026
+
+Onderzoekscyclus, bewaard onderzoeksblad, experimentkaarten, meerdere meetregels en drie opdrachten met niveauverschil toegevoegd binnen de bestaande proeven. De 18 leerdoelen en bestaande modellen, oefeningen, score en 2D/3D-bediening blijven behouden. Bron en publicatie worden samen gebouwd. Volledige uitwerking, bestandsverantwoording, opslagversie en grenzen: [stoffenonderzoekslab-v1-1.md](stoffenonderzoekslab-v1-1.md).
+
+Deze aanvulling vervangt voor v1.1 de oudere opmerking dat vrije tekst en lopende proefinstellingen niet worden opgeslagen. De bestaande voortgang blijft onder dezelfde sleutel behouden. Alleen de actieve onderzoeksmomentopname wordt lokaal bewaard. Een nieuwe proef of ander experiment krijgt een leeg onderzoeksblad.

@@ -31,7 +31,7 @@ const shots=process.env.SHOTS_DIR||path.resolve('work/stoffenonderzoekslab-beeld
    await tab('Uitleg');
    const steps=await page.locator('#activity>.pill').innerText();const n=Number(steps.match(/van (\d+)/)[1]);
    for(let j=0;j<n;j++){
-    await page.locator('input[name="lesson"]').first().check();await click('checkLesson');
+    const answer=await page.evaluate(async ({moduleIndex,stepIndex})=>{const {modules,lessons}=await import('./data.mjs');const goals=moduleIndex===4?Object.keys(lessons):modules[moduleIndex].goals;return lessons[goals[stepIndex]].answer;},{moduleIndex:i,stepIndex:j});await page.getByRole('radio',{name:answer,exact:true}).check();await click('checkLesson');await feedback('lessonFeedback');
     if(j<n-1)await click('nextLesson');states++;
    }
    await click('restartLesson');await click('autoLesson');await click('pauseLesson');
@@ -52,7 +52,7 @@ const shots=process.env.SHOTS_DIR||path.resolve('work/stoffenonderzoekslab-beeld
   await select('mode','filter');await select('mix',mix);await select('filterPrediction',pred);if(mix==='thee')await click('extract');await click('placeFilter');await click('pour');await click('filterStart');await select('conclusion',answer);await click('labCheck');await feedback('labFeedback');await page.locator('#particle').check();
  }
  await shot('03-mengen-en-filtreren');
- await select('mode','solvent');await click('dissolve');await click('evaporate');await select('conclusion','Alcohol is een oplosmiddel voor bepaalde geurstoffen');await click('labCheck');await feedback('labFeedback');
+ await select('mode','solvent');await select('solventPrediction','Alcohol verdampt; minder vluchtige geurstof blijft deels achter');await click('dissolve');await click('evaporate');await select('conclusion','Alcohol is een oplosmiddel voor bepaalde geurstoffen');await click('labCheck');await feedback('labFeedback');
  await mod(2);await tab('Vrij proberen');await select('mode','scale');await click('weigh');await click('tare');await select('load','glas met vloeistof');await click('weigh');await fill('conclusion','40');await click('labCheck');await feedback('labFeedback');assert.match(await page.locator('#measurements').innerText(),/40 g/);
  await select('mode','cylinder');for(const max of [100,200,500]){await select('max',max);await select('eye',0);await fill('conclusion','40');await click('labCheck');await feedback('labFeedback');}await select('eye',1);await click('labCheck');assert.match(await page.locator('#labFeedback').innerText(),/ooghoogte/);
  await select('mode','box');await fill('conclusion',24);await click('labCheck');await feedback('labFeedback');await page.locator('#cubes').check();await click('play');
@@ -80,7 +80,7 @@ const shots=process.env.SHOTS_DIR||path.resolve('work/stoffenonderzoekslab-beeld
   assert.match(await page.locator('#activity h3').innerText(),/Ronde gehaald/);
  }
  assert.equal(goals.size,18,'Alle leerdoelen in oefenrondes doorlopen');
- const before=await page.locator('#progress').innerText();await page.reload();assert.equal(await page.locator('#progress').innerText(),before);
+ const before=await page.locator('#progress').innerText();await page.reload();await page.locator('#activity h3').waitFor();assert.equal(await page.locator('#progress').innerText(),before);
  assert.match(await page.locator('main>a').getAttribute('href'),/#scheikunde$/);
  await page.setViewportSize({width:390,height:800});await mod(2);await tab('Vrij proberen');await select('mode','immersion');await noOverflow();await shot('06-mobiel');
  // Hint- en foutpad: een fout of hint mag later geen zelfstandige score krijgen.
