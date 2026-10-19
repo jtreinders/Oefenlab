@@ -1,21 +1,49 @@
-# hefbomen — originele bronnen
+# Hefbomen en katrollen — bouwbronnen en controles
 
-De volledige laatste leerlingpagina staat in ../../site/natuurkunde/hefbomen-katrollen.html. Python 3, geen extra Python-pakketten nodig. Vanuit deze map:
+De bestaande statische leerlingpagina is `site/natuurkunde/hefbomen-katrollen.html`.
+Alleen deze app, haar eigen 3D-adapter en overdracht zijn gewijzigd.
 
-```sh
-mkdir -p hefbomen-deliverables/natuurkunde
-python3 hefbomen-work/build.py
-```
+## Bouwen
 
-Uitvoer: hefbomen-deliverables/natuurkunde/hefbomen-katrollen.html binnen deze bronnenmap. Bouwbron: shell.html + style.css + app.js. Deze samenvoeging is bij overdracht byte-identiek gecontroleerd aan de geleverde pagina. Het originele build-script is niet aangepast aan de nieuwe repositorystructuur.
-
-De overige scripts in hefbomen-work zijn oorspronkelijke ontwikkel-/testhulpmiddelen; voer patch-/uitbreidingsscripts niet opnieuw blind op de al bijgewerkte bronnen uit. Tests gebruiken jsdom (in de oude omgeving 30.1.2), SVG-renderhulpmiddelen tevens sharp. Testpaden verwachten de oude werkmapstructuur. Vanuit deze map is die voor de hoofdtest na bouwen als volgt te maken:
+Vanaf de repositoryroot, met Python 3:
 
 ```sh
-npm install --prefix ecology-test-deps jsdom@30.1.2
-node hefbomen-work/test.cjs
+python3 bronnen/hefbomen/hefbomen-work/build.py
+python3 bronnen/hefbomen/hefbomen-work/build.py --check
 ```
 
-Geen node_modules of browserinstallaties meegeleverd. Testresultaten en browserbeperkingen staan in ../../overdracht/hefbomen.md en de oorspronkelijke wijzigingenlijst.
+De build voegt `shell.html`, `style.css`, `model.js` en `app.js` samen op de
+bestaande site-locatie. Er is geen bouwstap op de webserver. `--check` controleert
+bytegelijkheid en schrijft niets. De historische bestanden `*-syntax.js`,
+`update-old.py`, `render.cjs` en `krachten-review/` zijn geen actuele bouwinvoer;
+voer de oude patchscripts niet opnieuw uit.
 
-De twee oudere krachtenapps zijn eveneens volledig geleverd onder site/. Hun oorspronkelijke HTML-input staat onder krachten-review/krachten/. update-old.py bevat de gerichte omzetting. Wie die opnieuw wil uitvoeren moet eerst hefbomen-deliverables/natuurkunde/krachten aanmaken en vanuit deze bronnenmap `python3 hefbomen-work/update-old.py` uitvoeren. Voor integratie gebruik je rechtstreeks de reeds opgeleverde pagina's; geen noodzaak om historische patches opnieuw toe te passen.
+## Geautomatiseerde controles
+
+```sh
+node bronnen/hefbomen/tests/model.cjs
+node bronnen/hefbomen/hefbomen-work/test.cjs
+node bronnen/hefbomen/tests/workshop.cjs
+node bronnen/hefbomen/tests/pulley.cjs
+node bronnen/hefbomen/tests/learning.cjs
+python3 bronnen/hefbomen/tests/browser.py
+python3 bronnen/hefbomen/tests/input-browser.py
+python3 tools/controleer.py
+python3 tools/browsertest.py
+```
+
+De DOM-tests gebruiken de bestaande jsdom-testafhankelijkheid (30.1.2), geen
+runtimeafhankelijkheid van de site. Installeer die desgewenst buiten de repository
+en zet `NODE_PATH` naar die `node_modules`. In de gebruikte omgeving:
+`NODE_PATH=/workspace/oefenlab-test-deps/node_modules`.
+
+De browsertests gebruiken de bestaande Python/Playwright-infrastructuur en een
+lokale Chromium. `browser.py --browser /pad/naar/chromium` kiest een andere
+uitvoerbare browser; `--url http://127.0.0.1:8000` gebruikt een bestaande server.
+Zonder URL start de gerichte test zelf een tijdelijke lokale server. De aanvullende
+invoertest gebruikt `/usr/bin/chromium`. Hiervoor moet de omgeving lokale
+netwerkverbindingen en browserprocessen toestaan.
+
+Zie `NATUURKUNDIGE-CONTROLE.md` voor de audit en `AFBEELDINGEN-GEWENST.md` voor
+ontbrekende praktijkfoto’s. Uitkomsten en beperkingen staan in
+`overdracht/hefbomen.md`. Browseremulatie vervangt geen fysieke touch- of pentest.

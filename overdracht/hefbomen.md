@@ -154,3 +154,127 @@ Voor de kaart in `natuurkunde/krachten/index.html` is de link `../hefbomen-katro
 De wijzigingen aan de twee bestaande apps zijn gebaseerd op de bijgevoegde zip. Als Claude inmiddels nieuwere versies heeft, neem dan de gerichte inhouds- en integratiewijzigingen over in die versies; overschrijf geen later werk blind.
 
 Niet gewijzigd: algemene startpagina, onderdelen.js, terug.js, gedeeld/, bestaand krachtenoverzicht, doorverwijspagina’s, Verkeerslab en andere apps.
+
+---
+
+## Hefbomen en katrollen 2.0 — 19 oktober 2026
+
+**Status: ter controle.** Opdracht van de eigenaar voor dit lab uitgevoerd op
+`codex/hefbomen-katrollen-verbetering`. Niet samengevoegd of gepubliceerd.
+De onderstaande sectie is leidend voor deze uitbreiding; de eerdere overdracht
+blijft staan als geschiedenis.
+
+### Afbakening en actuele basis
+
+De voorbereiding gebruikte GitHub main `9a8ac66`; alle verplichte bestanden,
+relevante bronnen, tests en 3D-koppelingen zijn gelezen en met blobhashes
+gecontroleerd. Tijdens het werk kwam PR #28 voor Stoffenonderzoekslab erbij.
+De werkbranch is vervolgens zonder conflicten op main `ae17f1c` gebaseerd.
+De verplichte hefboombestanden waren daarin ongewijzigd. De referentielabs en
+alle overige labs zijn ongewijzigd ten opzichte van die main.
+
+Alleen de leerlingpagina, de eigen bronnen/tests, deze overdracht en de
+appspecifieke adapter `site/gedeeld/ruimte-hefbomen.js` zijn aangepast.
+`ruimte-apps.js`, `ruimte-viewer.js`, `animatie-bediening.js`, de gedeelde
+vormgeving en centrale beeldcatalogus blijven ongewijzigd.
+
+### Natuurkundige audit
+
+Geen bewezen fout gevonden in de oorspronkelijke arm-, moment-, evenwichts- en
+katrolberekeningen. Die modellen zijn behouden. Een voorlopige verdenking bij de
+losse katrol is na berekening verworpen: ook daar blijft de totale touwlengte
+constant. Details: `bronnen/hefbomen/NATUURKUNDIGE-CONTROLE.md`.
+
+`model.js` bevat voortaan de gezamenlijke berekeningen en de touwgeometrie.
+De 2D-tekening en 3D-adapter gebruiken dezelfde geometrie en simulatietoestand.
+Het aantal dragende delen komt overeen met de werkelijk getekende verbindingen.
+Tests controleren de totale touwlengte inclusief omloopbogen tijdens hijsen.
+
+### Werkplaatsen
+
+- Bij Evenwicht en De balk weegt mee: maximaal acht gewichten, massa kiezen,
+  plaatsen, verplaatsen en verwijderen; D verschuiven; balkmassa meenemen.
+  Ook meerdere gewichten op dezelfde plaats blijven zichtbaar. De schaal en
+  het tekenveld passen zich zo nodig aan de stapel aan.
+- Onderzoeken toont kracht, arm en moment per gewicht en beide totale momenten.
+  Voorspellen vereist eerst linksom/rechtsom/evenwicht; daarna verschijnt de
+  vergelijking. Meten en rekenen vraagt het moment van het eerste gewicht;
+  diens arm en moment blijven in het overzicht eerst verborgen.
+- De eerdere proef met afzonderlijke krachten blijft beschikbaar door
+  ‘Werkplaats met gewichten’ uit te schakelen. Het krachtenkoppel blijft behouden.
+- Katrollen: vaste, losse, één vaste + één losse, drie, vier en zes dragende
+  touwdelen. Het vrije touweinde is sleepbaar; massa, trekkracht, getrokken
+  touwlengte, hijshoogte en arbeid volgen hetzelfde model.
+- Bouwmodus: gecontroleerde blokken met één, twee of drie losse schijven,
+  een vast bovenblok en een passende touwbevestiging. Ongeldige combinaties
+  geven uitleg en veranderen de werkende opstelling niet. Dit is een begeleide
+  bouwmodus met geldige verbindingen, geen willekeurige touwtekenaar.
+- De vergelijkingstabel toont bij dezelfde last de kracht en touwlengte voor
+  0,1 m hijsen. Markering maakt de dragende touwdelen telbaar.
+
+### Uitleg en oefenen
+
+De oorspronkelijke vier geanimeerde uitlegbeelden zijn behouden. Elk onderwerp
+kreeg aanvullend herkennen, een onderzoeksopdracht, een rekenaanpak en een
+interactieve begripscontrole als vijfde didactische stap.
+
+Alle 28 oorspronkelijke varianten blijven aanwezig. Twee extra varianten per
+onderwerp brengen het totaal op **40**. De knop ‘Extra context of verdieping’
+gaat direct naar de aanvullende opgaven. Voorbeelden: een wip met ongelijke
+massa’s, een kruiwagen, een langere steeksleutel, foutieve redeneringen over
+momenten, en takels met drie of zes dragende delen. Hints, uitwerkingen,
+zelfstandige scores en de opslag onder `hefbomen_progress` blijven behouden.
+
+De centrale afbeeldingenbibliotheek bevat geen passende beelden voor de
+gevraagde praktijkvoorbeelden. Er zijn geen vervangende praktijktekeningen of
+ongecontroleerde foto’s toegevoegd. De inventarisatie van dertien gewenste
+foto’s, met bestandsnamen en didactische koppelingen, staat in
+`bronnen/hefbomen/AFBEELDINGEN-GEWENST.md`.
+
+### Invoer en animatie
+
+Pointer Events ondersteunen muis, touch en pen. Het actieve werkplaatsvlak
+voorkomt browserscrollen tijdens het slepen. Op kleine schermen blijft het
+bestaande horizontaal verschuifbare tekenvenster beschikbaar; de pagina zelf
+loopt niet horizontaal over. Sliders, knoppen en toetsen bieden alternatieven:
+pijltjes verplaatsen gewichten en D, Delete verwijdert een gewicht, Enter plaatst
+een massablok, en het touwhandvat ondersteunt pijltjes/Home/End. De geodriehoek
+behoudt de bestaande toetsen en heeft ook afhandeling voor afgebroken capture.
+
+Start, lokale pauze/hervatten, beginstand en één stap zijn beschikbaar. Dezelfde
+bestaande gedeelde klok stuurt de beweging aan; de globale pauzeknop blijft
+werken. Onderwerpwisselingen breken lopende bewegingen af. Verminderde beweging
+slaat interpolatie over. Kantelen blijft uitsluitend de begindraairichting,
+geen volledige bewegingsberekening. Katrollen zijn ideaal en massaloos;
+g = 10 N/kg, gelijke spanning in hetzelfde touw, langzaam hijsen.
+
+### Uitgevoerde controles
+
+- Modelregressies: loodrechte projectie, momenttekens, evenwicht, balkgewicht,
+  meerdere gewichten, zes touwvoeringen, constant touw, krachten, richtingen,
+  behoud van arbeid en geldige/ongeldige bouwcombinaties: geslaagd.
+- DOM-regressies: oorspronkelijke 28 en alle 40 oefenvarianten, armconstructies,
+  hints, uitwerkingen, eenmalige score, voortgang, geodriehoek,
+  voorspellen/rekenen en werkplaatsen: geslaagd.
+- Chromium/Playwright op 390, 768, 1280 en 1920 px: alle onderwerpen en tabs,
+  geen pagina-overloop; muis of touch-emulatie; toetsenbord; zes daadwerkelijk
+  gerenderde 3D-takels met dezelfde touwsegmenten als 2D; camera; lokale en
+  globale pauze/hervatten; bouwvalidatie; onderwerpwissel en geodriehoek:
+  geslaagd. Geen JavaScript-fouten, 404 of externe verzoeken in deze tests.
+- Aanvullende browseremulatie: pen verplaatst gewicht en D; touchcancel ruimt
+  de sleepactie op; geodriehoek slepen; 3D draaien en pinch-zoom: geslaagd.
+- Verminderde beweging, voortgang na herladen en geblokkeerde localStorage:
+  geslaagd.
+- Bouwcontrole `build.py --check`, JavaScript-syntax, `git diff --check` en
+  `python3 tools/controleer.py`: geslaagd.
+
+De bestaande brede `tools/browsertest.py` is ook uitgevoerd: **57 pagina’s in
+orde**. Alleen de twee reeds bekende waarschuwingen voor horizontale overloop
+van Schakelingenlab op 390 px blijven staan. Die apps zijn niet aangepast.
+Playwright gebruikte de geïnstalleerde `/usr/bin/chromium` via een tijdelijke
+launch-instelling; het gedeelde testscript is ongewijzigd.
+
+**Beperkingen:** geen fysieke smartphone-, tablet- of pentest; geen afzonderlijke
+schermlezerproef en geen Safari/Firefox-proef. Emulatie is geen bewijs van werking
+op een fysiek touchscreen. Controleer die apparaten vóór publicatie. De gewenste
+praktijkfoto’s zijn nog niet beschikbaar.
