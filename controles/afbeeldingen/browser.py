@@ -38,6 +38,8 @@ async def main():
    actueel={m['pad']:m for m in nieuw}
    actueel.update({m['pad']:m for m in herstel['afbeeldingen']})
    nieuw=list(actueel.values())
+   voorbereiding=json.loads((ROOT/'overdracht/afbeeldingen-vanaf-plant-manifest.json').read_text())
+   nieuw += [{**m,'pad':'img/'+m['pad']} for m in voorbereiding['bestanden']]
    for m in nieuw:
     a=next(a for a in CAT if a['pad']==m['pad'])
     await page.locator('#zoek').fill(a['id'])
@@ -103,7 +105,8 @@ async def main():
    label=await page.locator('#activity-select option[value="practicumbank"]').inner_text()
    await page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
    await page.locator('[data-material="bekerglas"]').click()
-   await page.wait_for_selector('[data-afbeelding-id="bekerglas-lijntekening"]')
+   # Actuele main kiest in practicumbank expliciet de vergelijking (MATERIAL13).
+   await page.wait_for_selector('[data-afbeelding-id="bekerglas-vergelijking"]')
    await page.locator('[data-material="borstel"]').click()
    await page.wait_for_function("!document.querySelector('.ol-afbeelding-host img')")
    label=await page.locator('#activity-select option[value="veiligheid"]').inner_text()

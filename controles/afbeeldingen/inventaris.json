@@ -881,6 +881,326 @@
       "webp_sha256": "6111f0f65a1b5ba3f7cacc3a19a33cac8e7636f144360f585be439a92ffe48f2",
       "vervangen_bronbestand": "img/scheidingsmethoden/fotos/scheidingsmethoden-overzicht.webp",
       "vervangen_sha256": "2b90a1e3d5d95d1d3e7e953dd8d7ccca7aca67d5a1c3ccce7b3308a1ccfbc046"
+    },
+    {
+      "id": "plant-groeit-naar-licht",
+      "bestand": "kamerplant_naar_het_zonlicht.png",
+      "categorie": "verschijnselen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "1b75524e5d7b350282f3e925c0c44fe605910c11ac9c9875d339354267cd9bac",
+      "webp_sha256": "9559ab7d1258cedc7cb5a464df1fd7e5af9ff1f9e42dc39add71aa03d3b99e4c"
+    },
+    {
+      "id": "hond-ademhaling",
+      "bestand": "gouden_labrador_aan_het_water.png",
+      "categorie": "verschijnselen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "4f450ec94eee8649aaf7131dc382340f6742ac3a09dcec4015cc5340fb05d99c",
+      "webp_sha256": "f7bc711ea1fd26eeea09410704292f0e4242d8520b88f00fa5c4b5c6826e5718"
+    },
+    {
+      "id": "regenboog-lichtbreking",
+      "bestand": "regenboog_boven_het_groene_rivierenlandschap.png",
+      "categorie": "verschijnselen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "11ba3107ee1691450f6d555d44b997563547d34639e1c3a1c2c4067bc71ba1a4",
+      "webp_sha256": "23443050294a618c4cdfbb83cb8fe1ae3aaa796ecfbb649660aab5cf0b701bdb"
+    },
+    {
+      "id": "oor-geluid-waarnemen",
+      "bestand": "wide_clean_realistic_educational_illustrative_co.png",
+      "categorie": "verschijnselen",
+      "type": "vergelijking",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "911d98a9b8ce74d8e8f86f4e1093f029057cecb74021554ebdc72e113de22028",
+      "webp_sha256": "149d87b5278bc381ef1e50264add5bfbe40f23006b69e4fb5dd369f401954e5f"
+    },
+    {
+      "id": "roestende-fietsketting",
+      "bestand": "close_up_detailed_realistic_photograph_of_a_rust.png",
+      "categorie": "verschijnselen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "1e0a5fd57a8f7f0406028cdf41675e206366d555391a8b1625fb894636038e3b",
+      "webp_sha256": "8df0eff8ba055e593b9ce51d78dd401308848967e1ea71227be65d51551c148d"
+    },
+    {
+      "id": "brandende-lamp-stroomkring",
+      "bestand": "a_close_up_realistic_high_resolution_indoor_stil.png",
+      "categorie": "verschijnselen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "91f7bea1bd23964a710a6841d1070ab1947c22eeb8fdf8829c98d19ab8ca5318",
+      "webp_sha256": "c411151c19aa1d533e7252ff6487d4bd34fe83c63bd01d5c9011c73fc9479af6"
+    },
+    {
+      "id": "blauwe-vloeistof",
+      "bestand": "a_clean_high_resolution_close_up_straight_on_st.png",
+      "categorie": "zintuigen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "90102f96deb5f49e0ac0f84726e710cc568c5ad8f8a29b94601dc0f7d872f0d5",
+      "webp_sha256": "decd79e23c0f0ab1e379a192531c985aae984375f645a9a43cffa166a56b39e8"
+    },
+    {
+      "id": "bel-rinkelt",
+      "bestand": "a_clean_high_resolution_close_up_realistic_phot.png",
+      "categorie": "zintuigen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "2d1850282ce04e8e40acb9aed4ca6717589c94863786a9e1a440dccb783419f7",
+      "webp_sha256": "12578585c026bb2895f0fb2fe9503be691651d27f6321912dd49303ae6bd949f"
+    },
+    {
+      "id": "gemaaid-gras-ruiken",
+      "bestand": "wide_low_angle_outdoor_scene_of_a_freshly_mowed_l.png",
+      "categorie": "zintuigen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "60677a5d3a83c41890fa0c62a5cb7c1ce45a4e0a68180fea6c478113efd74fb8",
+      "webp_sha256": "4d4caae5305c2cba00a72e16d668b13480f05c914b511f406921e4c30f9e8cc5"
+    },
+    {
+      "id": "zachte-trui-voelen",
+      "bestand": "close_up_shallow_depth_of_field_cozy_indoor_scen.png",
+      "categorie": "zintuigen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "c98ef69c9996aeef49b00f1283698b8fdf69058501b7e616c42916d700cf98ce",
+      "webp_sha256": "67cca021afbfee22f51267386533da2525ea718838507453853deef9e8c3e67c"
+    },
+    {
+      "id": "zure-appel-proeven",
+      "bestand": "zuur_gezicht_met_gebeten_groene_appel.png",
+      "categorie": "zintuigen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "de50444f4e9f6cbdbaada12b487fed8ba2f32b797d2c327ef2b2a4b3b444d7f6",
+      "webp_sha256": "150485e5aa966cf7793c193ffb821dd2355c34d7e16c3a7ae835a9176b3c044c"
+    },
+    {
+      "id": "auto-uitlaatgas",
+      "bestand": "a_crisp_realistic_high_resolution_outdoor_landsc.png",
+      "categorie": "verschijnselen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "f5c2675c6c97ead9b119788aa390792c15609966d3bfdfbf02da08bd70cff3bd",
+      "webp_sha256": "878deb730fe02078643bac5838a4a7b9eb0acd200032131440048aa277832948"
+    },
+    {
+      "id": "hefboom-wipwap",
+      "bestand": "outdoor_playground_scene_with_a_wide_clear_dayli.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "ba4f42ac5fdba534f00036027446ee811f40196e8c8b66ee3a67e9500270eb24",
+      "webp_sha256": "a2b7b77b53f51456d5646844a9cf7ca3bffa78ba82e906fbb2e30c67033353e3"
+    },
+    {
+      "id": "hefboom-schaar",
+      "bestand": "a_close_up_well_lit_realistic_photo_with_shallow.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "97f6221aec5fc3577bd3e04b8220510cbbb0c08147ed4deb6ebd761f547512c9",
+      "webp_sha256": "18510c67b374c1281e45e72bdffe0f300d71e7cafa03a7328d5d47aa5ee01caa"
+    },
+    {
+      "id": "hefboom-tang",
+      "bestand": "a_clean_high_resolution_close_up_studio_workbenc.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "bdd830a39d15432c900f97212adab063c72c549f2b41ec734eef74787dcb0a18",
+      "webp_sha256": "456bbcdc4306a91bad17c7d0886f69ab8add22dfb0f865dc10163458eedc97a7"
+    },
+    {
+      "id": "hefboom-koevoet",
+      "bestand": "a_close_up_realistic_high_resolution_outdoor_con.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "499ba6162bef929f4d8cdc3bf18f8107d5631f9e304857eb8382212e91e5ada2",
+      "webp_sha256": "2f64d9035d66a5e8a8ec39ad81a5c8aa4d43b332efaaecb8573e03d8ce6e40ae"
+    },
+    {
+      "id": "hefboom-hamer-spijker-uittrekken",
+      "bestand": "close_up_realistic_outdoor_worksite_carpentry_sce.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "591634df2af56fbffda81804213b6d6a079631998fef8b8bde5aacc6df3cb19d",
+      "webp_sha256": "c71a521874b700850a5475dfa08b33eb74205a9873b2b00d97247a8f83302c3e"
+    },
+    {
+      "id": "hefboom-kruiwagen",
+      "bestand": "a_close_up_well_lit_outdoor_garage_like_scene_of.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "7524ab467e8f5c12efedbbc4c1bdd3c68474bc7b63c07993751c263b543c8fab",
+      "webp_sha256": "a371dc41ea4dfe3161d8a67672bc04c03fddbc88d10549b69ceac3aff70c6142"
+    },
+    {
+      "id": "hefboom-notenkraker",
+      "bestand": "a_close_up_well_lit_realistic_photo_of_a_nutcrac.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "a5af6a016ad5ab68fe53b4280f7d66382a83051fdd2bb473fd607fbd3d611223",
+      "webp_sha256": "1ab1544861d8bccdfecfe2fececc7d34ab29aedd29a9fd448b73a18e07f2fb2b"
+    },
+    {
+      "id": "hefboom-pincet",
+      "bestand": "a_sharp_close_up_realistic_macro_style_photograp.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "9dbb70755ded5191ab72366d72e453bfb6a70c20241b2f5e451f787c34c6b8f8",
+      "webp_sha256": "90733cd28787aabefa4ecb092ba5f5130b935bf4c918a1fe5a1eadb601cd9a94"
+    },
+    {
+      "id": "hefboom-onderarm-halter",
+      "bestand": "a_crisp_realistic_high_resolution_gym_fitness_cl.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "69f4577777b8612dc1ba5bbf9e50965825f8563ea0b38d93638a8db9ae0e7e1a",
+      "webp_sha256": "a4fc7666feeeeca00a6e6687732884cab46c7ab30836c4e5676bb45461b1bbf2"
+    },
+    {
+      "id": "hefboom-bezem",
+      "bestand": "wide_realistic_outdoor_scene_a_person_sweeping_a.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "24ffad6980249ed13df21a103810e82d045ec4cbf509f7da2f1cfa1f602fbe66",
+      "webp_sha256": "9940a6fd934f5b44918607452eb82ce36afbe7235558fa6881cbac1321bf0fb9"
+    },
+    {
+      "id": "hefboom-flessenopener",
+      "bestand": "a_close_up_realistic_high_resolution_kitchen_sce.png",
+      "categorie": "hefbomen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "5de6d3879c62f15ae20eba716a5d543a7b188dc73de515fac966f16cb529303a",
+      "webp_sha256": "d84616b4457abbdff4090575a1c8d9239355c87c89bb761975ac5efa009ec346"
+    },
+    {
+      "id": "katrol-vlaggenmast",
+      "bestand": "wide_daylight_outdoor_photograph_with_a_clear_blu.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "ea3c3736ef72233230387cf8ecf92ae94a9b092c2ed230f25c8a01ba4dd53bbe",
+      "webp_sha256": "3c8fd26eb12ae48654d43cffa08cab8755f230d9770d0a102e6f454daae045e5"
+    },
+    {
+      "id": "katrol-waterput",
+      "bestand": "a_crisp_well_lit_outdoor_scene_of_a_rustic_stone.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "f4a8f96823f3828df6b479365eb30dffec4759239d6b3276a47d8bed7b48e21c",
+      "webp_sha256": "1c42da7c182e3f90ea7f5b5396af3b89e71b9dafd96bf23e017624881443c7ee"
+    },
+    {
+      "id": "katrol-blok-en-takel",
+      "bestand": "a_clean_realistic_high_resolution_educational_in.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "70f7e308590a7aeb0a297a6e803e6524099619b42729869529a2140fcdee2013",
+      "webp_sha256": "0907bdd2b9ae029415e54a7f968ec66445bc46038d9a7151eb995fecf1b10d15"
+    },
+    {
+      "id": "katrol-blok-en-takel-variant",
+      "bestand": "a_clean_well_lit_outdoor_industrial_close_up_scen.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "cc5da9cba3ab58a03d2be4e0014e1620076f39c6fa3de9f37b6a07439779049b",
+      "webp_sha256": "ec607be2e31b0e86663bbe17cc906043bddf3345d39c761546cf46ba65134e4b"
+    },
+    {
+      "id": "katrol-bouwtakel",
+      "bestand": "wide_realistic_outdoor_construction_scene_under_a.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "eb387619739aebca5131cf392717367f2f11465912ad3d7f00f065d9d493f04c",
+      "webp_sha256": "50411ac50e22c4b7bb4c726626161af538011b614f82b5815510210bb9120f98"
+    },
+    {
+      "id": "katrol-fitness-kabelmachine",
+      "bestand": "indoor_gym_scene_with_a_realistic_high_resolution.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "f4ca856baa3172806f6ae70e869a518c446df2bde4fa13c973ad1c9b55c35eb9",
+      "webp_sha256": "015f870d23e345e81bee4867060707e47ebc703ef9cc84625602c91f7b0df4f3"
+    },
+    {
+      "id": "katrol-waslijn",
+      "bestand": "outdoor_backyard_garden_scene_in_bright_daylight.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "d8da0beabe5d95ceaae39f524778466c20def21c4b96e2fb08ba104d85657964",
+      "webp_sha256": "43d069edc036039000f7f8bf5930e7d113e2b513bb738ac05333cc9ca4d8f9c5"
+    },
+    {
+      "id": "katrol-kraan-hijsblok",
+      "bestand": "wide_outdoor_construction_scene_under_a_clear_blue.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "733d21320812f7cc4d46c2cc36745836efd2b197037be688c0ef428482cd2b12",
+      "webp_sha256": "f8a7e6acaa632cbd569b6980a4c99ac3530f20923493d93f90cca727169fd847"
+    },
+    {
+      "id": "katrol-zeilboot",
+      "bestand": "a_crisp_high_resolution_photorealistic_close_up.png",
+      "categorie": "katrollen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
+      "sha256": "6299a9f0f751c87f27c84c2e928b2c685d07b60a8770f0f14cad6bf17319eeb8",
+      "webp_sha256": "a71f5ad74fa71921261d90e5ed956fb1092639caa2829fe3f94e5f8d631d4fca"
     }
   ],
   "identieke_bestanden": [],

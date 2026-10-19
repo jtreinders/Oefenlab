@@ -85,3 +85,29 @@ for (const m of herstel.afbeeldingen) {
  }
 }
 console.log('Issue #19/#21: vijf herkenningsbeelden, brilvoorkeur en uitsluitend exacte herstelversies geslaagd.');
+
+// Voorbereidingsbatch: geen impliciete vrijgave of labkoppeling; exacte bytes bewaren.
+const voorbereiding=JSON.parse(await readFile(new URL('../../overdracht/afbeeldingen-vanaf-plant-manifest.json',import.meta.url)));
+assert.equal(voorbereiding.aantal,32);
+assert.equal(voorbereiding.bestanden.length,32);
+const batchHashes=new Set();
+for(const m of voorbereiding.bestanden){
+ const id=m.bestandsnaam.replace(/\.webp$/,'');
+ const a=lijst.find(x=>x.id===id);
+ assert.ok(a,id);
+ assert.equal(a.pad,'img/'+m.pad);
+ assert.equal(a.status,'controle_nodig');
+ assert.equal(a.goedkeuring,null);
+ assert.equal(a.bronstatus,m.status);
+ assert.equal(a.bron_sha256,m.bron_sha256);
+ assert.deepEqual(a.gebruikt_in,[]);
+ assert.deepEqual(a.geschikte_labs,[]);
+ assert.equal(kies({id}),null);
+ assert.equal(kies({onderwerp:a.onderwerp,categorie:a.categorie}),null);
+ assert.equal(kies({id,alleenGoedgekeurd:false}).id,id);
+ const hash=createHash('sha256').update(await readFile(new URL('../../site/'+a.pad,import.meta.url))).digest('hex');
+ assert.equal(hash,m.webp_sha256);
+ assert.ok(!batchHashes.has(hash),'Dubbel WebP in batch');batchHashes.add(hash);
+ assert.equal(lijst.filter(x=>x.bron_sha256===m.bron_sha256).length,1,'Dubbele bronregistratie');
+}
+console.log('Vanaf plant: 32 unieke exacte bestanden, voorbereidingsstatus en blokkade leerlingselectie geslaagd.');
