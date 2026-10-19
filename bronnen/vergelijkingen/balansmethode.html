@@ -396,7 +396,7 @@ function fmt(a){
   if(d===1) return s+n;
   while(t%2===0)t/=2; while(t%5===0)t/=5;
   if(t!==1) return s+n+'/'+d;
-  var k=0,p=1; while((n*p)%d!==0){p*=10;k++}
+  var twos=0,fives=0,t=d; while(t%2===0){t/=2;twos++} while(t%5===0){t/=5;fives++} var k=Math.max(twos,fives);
   return s+(n/d).toFixed(k).replace('.',',');
 }
 function unmix(s){return String(s).replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g,function(_,w,n,d){return (+w*+d+ +n)+'/'+d})}
@@ -407,11 +407,12 @@ function parseNum(str){
   var m=/^([+-]?)(\d+)(?:\.(\d+))?(?:\/(\d+))?$/.exec(s); if(!m) return null;
   var dec=m[3]||'', n=parseInt(m[2]+dec,10), d=Math.pow(10,dec.length);
   if(m[4]){ if(+m[4]===0) return null; d*=+m[4]; }
+  if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d<=0) return null;
   return Q(m[1]==='-'?-n:n,d);
 }
 /* "4x + 3", "-x-19", "0,05x" -> {x,k} */
 function parseSide(str){
-  var s=unmix(str).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[·*]/g,'').replace(/X/g,'x');
+  var s=unmix(str).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/X/g,'x').replace(/(\d)[·*](?=x)/g,'$1');
   if(!s) return null;
   var re=/([+-]?)(\d+(?:\.\d+)?(?:\/\d+)?)?(x?)/y, pos=0, x=Q(0), k=Q(0), first=true;
   while(pos<s.length){
@@ -504,7 +505,7 @@ var S={mode:'balans',level:3,score:0,sym:'−',self:true,lock:false,ang:0,custom
 function zero(){return {L:{x:0,k:0},R:{x:0,k:0}}}
 function reset(){
   S.cur=clone(S.start); S.lines=[{L:clone(S.start.L),R:clone(S.start.R),op:null}];
-  S.hist=[]; S.pend=zero(); S.tray=zero(); S.fill=null; S.solved=null; S.hint=0; S.counted=false;
+  S.hist=[]; S.pend=zero(); S.tray=zero(); S.fill=null; S.solved=null; S.hint=0; S.counted=false; S.shown=false;
   S.check={v:'',ok:null}; S.endKey=''; S.xval=num(solve(S.start)); S.est=null; S.estDone=!(S.view==='oefen'&&S.mode==='balans'&&S.level<=2&&!S.custom); if(!S.estDone)$('#estIn').value=''; S.maxH=0; S.balloons=S.start.L.k.n<0||S.start.R.k.n<0;
   say('','');
   render(); $('#amt').value='';
@@ -531,7 +532,7 @@ function checkSolved(){
   var c=S.cur,v=null;
   if(isOne(c.L.x)&&isZ(c.L.k)&&isZ(c.R.x)) v=c.R.k;
   else if(isOne(c.R.x)&&isZ(c.R.k)&&isZ(c.L.x)) v=c.L.k;
-  if(v){ S.solved={val:v}; if(!S.counted&&S.view==='oefen'){S.counted=true;S.score++;if(S.embed&&parent!==window)parent.postMessage({lv:'solved',key:S.mode.charAt(0)+S.level,custom:S.custom},'*')} }
+  if(v){ S.solved={val:v}; if(!S.counted&&!S.shown&&S.view==='oefen'){S.counted=true;S.score++;if(S.embed&&parent!==window)parent.postMessage({lv:'solved',key:S.mode.charAt(0)+S.level,custom:S.custom},'*')} }
 }
 function commit(label,e,meta){
   S.cur=clone(e); S.lines.push({L:e.L,R:e.R,op:label,meta:meta||null}); S.fill=null; S.hint=0;
@@ -773,7 +774,7 @@ function checkFill(){
   say('bad',okL?'De linkerkant klopt. Reken de rechterkant nog eens na.':okR?'De rechterkant klopt. Reken de linkerkant nog eens na.':'Dit klopt nog niet. Doe links én rechts precies: '+F.label+'.');
   render();
 }
-function showFill(){var F=S.fill;if(!F)return;var bf=F.before;commit(F.label,F.exp);say('info','Dit is de regel. Reken hem zelf nog even na.');afterStep(bf);render()}
+function showFill(){var F=S.fill;if(!F)return;S.shown=true;var bf=F.before;commit(F.label,F.exp);say('info','Dit is de regel. Reken hem zelf nog even na.');afterStep(bf);render()}
 function cancelFill(){ if(S.fill) undo(); }
 
 /* ---------- hints ---------- */

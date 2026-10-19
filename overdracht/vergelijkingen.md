@@ -178,3 +178,7 @@ Overdracht vanuit het Claude-project "Ombouwen tot HTML5". Dit project stopt. He
 - **Soort:** Leerpad
 - **Voor de leerling:** "Leer vergelijkingen oplossen: met grafieken, door inklemmen en met de balansmethode. Kies eerst je niveau en oefen stap voor stap."
 - **Losse tegel (optioneel):** Balansmethode oefenen. Soort: Oefenen. Tekst: "Los vergelijkingen op met een balans: doe links en rechts steeds hetzelfde."
+
+## Betrouwbaarheidscontrole fase 1 (19 oktober 2026)
+
+Status: **Ter controle**, niet gemergd. Zie [het fase-1-rapport](vergelijkingen-fase1.md) voor generatorinventaris, reproduceerbare tests, bewezen fouten, minimale reparaties en resterende risico’s. Testcommando’s staan in `bronnen/vergelijkingen/tests/FASE1-LEESMIJ.md`. Fase 2 is niet gestart.

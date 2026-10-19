@@ -114,7 +114,7 @@ function plotStep(o){ /* o: q, gopt (Graph opties), series:[{name,cls,xs,f(x)->n
 function klemStep(o){ /* o: v, side {x,k}, target Q, ans Q, q */
   var box,done,fail,tries=[],v=o.v;
   var inc=o.side.x.n>0;
-  function verdict(val){var r=evalSide(o.side,val), c=num(r)-num(o.target);return {r:r,w:Math.abs(c)<1e-9?'klopt':c>0?'te veel':'te weinig'}}
+  function verdict(val){var r=evalSide(o.side,val), c=num(r)-num(o.target);return {r:r,w:eq(r,o.target)?'klopt':c>0?'te veel':'te weinig'}}
   function interval(){var lo=-Infinity,hi=Infinity;tries.forEach(function(t){var small=(t.w==='te weinig')===inc; if(t.w==='klopt')return; if(small)lo=Math.max(lo,num(t.x));else hi=Math.min(hi,num(t.x))});return [lo,hi]}
   function draw(){
     var h='<table class="tbl klem"><tr><th>'+it(v)+'</th><th>uitkomst</th><th></th></tr>';

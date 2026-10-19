@@ -20,7 +20,7 @@ function fmt(a){
   var s=a.n<0?'−':'', n=Math.abs(a.n), d=a.d;
   if(d===1) return s+n;
   if(!exact(a)) return s+n+'/'+d;
-  var k=0,p=1; while((n*p)%d!==0){p*=10;k++}
+  var twos=0,fives=0,t=d; while(t%2===0){t/=2;twos++} while(t%5===0){t/=5;fives++} var k=Math.max(twos,fives);
   return s+(n/d).toFixed(k).replace('.',',');
 }
 function frH(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'}
@@ -33,6 +33,7 @@ function parseNum(str){
   var m=/^([+-]?)(\d+)(?:\.(\d+))?(?:\/(\d+))?$/.exec(norm(str)); if(!m) return null;
   var dec=m[3]||'', n=parseInt(m[2]+dec,10), d=Math.pow(10,dec.length);
   if(m[4]){ if(+m[4]===0) return null; d*=+m[4]; }
+  if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d<=0) return null;
   return Q(m[1]==='-'?-n:n,d);
 }
 function simplified(str){
@@ -359,6 +360,7 @@ function drawTask(focus){
 }
 function fb(type,html){var f=$('#fb');if(!f)return;f.className='fb '+(html?'msg '+type:'');f.innerHTML=html||''}
 function stepDone(s,answerHtml){
+  if(!ST||ST.t.steps[ST.i]!==s) return;
   ST.done.push({q:s.q,a:answerHtml}); ST.i++; ST.tries=0;
   if(ST.i>=ST.t.steps.length&&!ST.shown){bump(PG.id,CUR.id);drawTabs()}
   drawTask(true);
