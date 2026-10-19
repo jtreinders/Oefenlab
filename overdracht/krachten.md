@@ -519,3 +519,14 @@ vooral de verdeelde normaalkracht en luchtweerstand hebben een afgesproken
 modelplaats. Er zijn geen overige grotere technische of didactische
 problemen automatisch opgelost. Krachten optellen en de einduitdaging blijven
 buiten deze PR.
+
+### Vervolg: handvatten zonder tekst
+
+PR #31 is gemerged in main `b4b9ed6`. Op aanvullend verzoek van de eigenaar
+zijn de zichtbare teksten ‘begin’ en ‘punt’ uit de handvatten verwijderd.
+De vormen, aanraakvlakken, verbindingslijnen, toegankelijke namen en bediening
+blijven behouden. De instructie verwijst naar het vierkante en ronde handvat.
+
+Werkbranch: `codex/krachten-tekenen-handvatten`; status: ter controle.
+`tools/controleer.py`, `git diff --check` en de bestaande fase-1-browsertests
+op desktop en vier touchformaten zijn geslaagd. Geen fysieke touchtest.
