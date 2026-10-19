@@ -20,7 +20,9 @@ function genPair(){
     if(X<=tS) return null;
     var sg=c.inc?1:-1, fA=function(t){return b1+sg*a1*t}, fB=function(t){return b2+sg*a2*t};
     var ys=[fA(0),fA(X),fB(0),fB(X)]; if(Math.min.apply(null,ys)<0) return null;
-    var nm=pick(DUO), q; do{q=ri(1,X)}while(Math.abs(q-tS)<.6);
+    var choices=[]; for(var qi=1;qi<=X;qi++) if(Math.abs(qi-tS)>=.6) choices.push(qi);
+    if(!choices.length) return null;
+    var nm=pick(DUO), q=pick(choices);
     var m=Math.round(X/2); if(m===Math.round(tS)) m=Math.max(1,m-1);
     return {c:c,nm:nm,a1:sg*a1,a2:sg*a2,b1:b1,b2:b2,tS:tS,yS:fA(tS),X:X,q:q,fA:fA,fB:fB,xs:[0,m,X],rg:rangeFor(ys,1.06)};
   });
