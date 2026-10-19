@@ -40,7 +40,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4v
 
 .werk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
 .veldkader{min-width:0;display:flex;flex-direction:column;gap:8px}
-#veld{display:block;width:100%;height:auto;max-height:min(80vh,660px);background:var(--canvas);border:1px solid var(--line);border-radius:10px;user-select:none;-webkit-user-select:none}
+#veld{display:block;width:100%;height:auto;min-width:600px;max-height:660px;background:var(--canvas);border:1px solid var(--line);border-radius:10px;user-select:none;-webkit-user-select:none}
 .bediening{margin:0;font-size:1rem;color:var(--muted);max-width:68ch}
 
 .paneel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
@@ -114,7 +114,7 @@ details .theorie{padding-top:4px}
 #gMove{cursor:grab}
 #lensHit{touch-action:none;cursor:move}
 #gScale text{font-family:var(--body)}
-@media (min-width:901px){ .veldkader{position:sticky;top:8px} }
+
 @media (max-width:900px){ .werk{grid-template-columns:minmax(0,1fr)} .niveaus{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:440px){ .niveau span{display:none} .tab{padding:8px 12px} }
 
@@ -127,7 +127,22 @@ details .theorie{padding-top:4px}
 @keyframes puls{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.35}}
 @media (prefers-reduced-motion: reduce){.markeer-ring,.ondertitel.in{animation:none}}
 
-.beeld{position:relative}
+.tekenvenster{max-width:100%;overflow-x:auto;border-radius:10px}
+.tekenvenster:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.beeld{position:relative;min-width:600px}
+.beeld.met-geo,#beeld.met-geo #veld{min-width:1040px}
+.mobieltip{margin:0;color:var(--muted);font-size:1rem}
+.fijn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.fijn .knoppen{margin-block:8px}
+.fijn button{min-width:48px;touch-action:manipulation}
+.fijn label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.handvat{touch-action:none;cursor:grab;fill:var(--surface);stroke:var(--kracht);stroke-width:2}
+.handvat:focus-visible,#geo:focus-visible #gBody,#lensHit:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.grijplijn{stroke:var(--kracht);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.grijptekst{font:700 12px var(--body);fill:var(--kracht);text-anchor:middle;pointer-events:none}
+#bootBediening label{display:block}
+#bootBediening input{display:block;width:100%;min-height:44px}
+
 .speelknop{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .speelknop svg{width:24px;height:24px;fill:currentColor}
 .speelknop:hover{border-color:var(--ink)}
@@ -165,6 +180,8 @@ details .theorie{padding-top:4px}
 
   <main class="werk">
     <div class="veldkader">
+      <p class="mobieltip" id="werkTip">Schuif het tekenvenster opzij als niet alles past. Buiten de handvatten kun je scrollen. Gebruik de fijnregeling om te meten zonder je vinger voor de tekening.</p>
+      <div class="tekenvenster" id="tekenvenster" tabindex="0" role="region" aria-label="Verschuifbaar tekenvenster" aria-describedby="werkTip">
       <div class="beeld" id="beeld">
       <svg id="veld" viewBox="300 0 600 580" role="group" aria-label="Tekenveld">
         <g id="alles">
@@ -173,7 +190,7 @@ details .theorie{padding-top:4px}
         <g id="scene"></g>
         <g id="punten"></g>
         <g id="oplossing"></g>
-        <g id="geo" hidden><g transform="scale(1.024)">
+        <g id="geo" tabindex="0" role="group" aria-label="Geodriehoek. Pijltjestoetsen verplaatsen; A en D draaien één graad." hidden><g transform="scale(1.024)">
           <polygon id="gBody" class="g-body" points="-250,0 250,0 0,250"/>
           <path id="gMove" d="M-177 0A177 177 0 0 0 177 0Z" fill="#000" fill-opacity="0"/>
           <g id="gScale" pointer-events="none"></g>
@@ -190,20 +207,39 @@ details .theorie{padding-top:4px}
           <circle id="pFocusKop" class="p-focus" r="17" hidden/>
           <line id="pHit" class="p-hit" tabindex="0" role="button" aria-label="Pijl verplaatsen. Gebruik de pijltjestoetsen."/>
           <circle id="pKopHit" class="p-hit p-hitkop" r="15" tabindex="0" role="button" aria-label="Pijlpunt: draaien met links en rechts, langer of korter met omhoog en omlaag."/>
+          <g id="grijpers">
+            <line id="beginLijn" class="grijplijn"/><line id="puntLijn" class="grijplijn"/>
+            <rect id="beginGrip" class="handvat" width="44" height="44" rx="8" tabindex="0" role="button" aria-label="Begin: aangrijpingspunt verplaatsen met pijltjestoetsen."/>
+            <circle id="puntGrip" class="handvat" r="22" tabindex="0" role="button" aria-label="Punt: links en rechts draaien; omhoog en omlaag verlengen of verkorten."/>
+            <text id="beginTekst" class="grijptekst">begin</text><text id="puntTekst" class="grijptekst">punt</text>
+          </g>
         </g>
         </g>
         <g id="lens" hidden>
           <clipPath id="lensClip"><circle r="92"/></clipPath>
           <g clip-path="url(#lensClip)" pointer-events="none"><circle r="92" style="fill:var(--canvas)"/><use id="lensUse" href="#alles"/></g>
           <circle r="92" fill="none" style="stroke:var(--ink)" stroke-width="4"/><circle r="94.5" fill="none" style="stroke:var(--surface)" stroke-width="1.5"/>
-          <circle id="lensHit" r="94" fill="#000" fill-opacity="0"/>
+          <circle id="lensHit" tabindex="0" role="group" aria-label="Vergrootglas. Verplaats met de pijltjestoetsen." r="94" fill="#000" fill-opacity="0"/>
         </g>
       </svg>
       <div class="kladblok" id="kladblok" aria-hidden="true" hidden></div>
       <button type="button" class="speelknop" id="speelknop" hidden></button>
       </div>
+      </div>
       <p class="ondertitel" id="ondertitel" aria-live="polite" hidden></p>
       <div class="onderveld"><p class="bediening" id="bediening"></p><div class="knoppen"><button class="knop stil klein" id="geoknop" aria-pressed="false">Geodriehoek tonen</button><button class="knop stil klein" id="lensknop" aria-pressed="false">Vergrootglas</button></div></div>
+      <details class="fijn" open>
+        <summary>Nauwkeurig bijstellen</summary>
+        <label for="fijnDoel">Onderdeel <select id="fijnDoel"><option value="pijl">Krachtpijl</option><option value="geo">Geodriehoek</option><option value="lens">Vergrootglas</option></select></label>
+        <p class="bediening">Verplaatsen: één klein stapje. Draaien: 1°. Pijllengte: 1 mm op de getekende schaal. Meet zelf welke stand nodig is.</p>
+        <div class="knoppen" role="group" aria-label="Aangrijpingspunt of hulpmiddel verplaatsen">
+          <button class="knop klein" data-fijn="links" aria-label="Verplaats naar links">←</button><button class="knop klein" data-fijn="rechts" aria-label="Verplaats naar rechts">→</button><button class="knop klein" data-fijn="omhoog" aria-label="Verplaats omhoog">↑</button><button class="knop klein" data-fijn="omlaag" aria-label="Verplaats omlaag">↓</button>
+        </div>
+        <div class="knoppen" role="group" aria-label="Richting en lengte bijstellen">
+          <button class="knop klein" data-fijn="linksom">1° linksom</button><button class="knop klein" data-fijn="rechtsom">1° rechtsom</button><button class="knop klein" data-fijn="korter">1 mm korter</button><button class="knop klein" data-fijn="langer">1 mm langer</button>
+        </div>
+        <p class="bediening" id="fijnStatus" role="status"></p>
+      </details>
     </div>
 
     <aside class="paneel">
@@ -383,7 +419,7 @@ function decimalen(schaal){var st=schaal/10;return st>=1?0:(st>=0.1?1:2)}
 /* ---------- toestand ---------- */
 var S={modus:'oefenen',vrijGetal:true,toonPunt:false,demo:null,voorbeeldGehad:false,geoAan:false,niveau:1,volgorde:[],pos:0,nr:1,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0};
 var P={x:0,y:0,hoek:0,mm:30};
-var G={x:126,y:316,r:0},lensZet=function(){},GEN=0;
+var G={x:126,y:316,r:0},lensZet=function(){},lensStap=function(){},GEN=0;
 function lvl(){if(S.modus==='vrij')return{getal:S.vrijGetal,geo:false,punt:false,vrij:true};if(S.modus==='uitleg')return{getal:true,geo:true,punt:true,uitleg:true};return NIVEAUS[S.niveau]}
 function metGeo(){return lvl().geo||S.geoAan}
 function x0(){return metGeo()?-140:300}
@@ -443,24 +479,62 @@ function tekenPijl(){
     w.textContent=nl(P.mm/10*S.taak.schaal,decimalen(S.taak.schaal))+' N';
   } else w.textContent='';
   $('pRing').style.display=(S.klaar||lvl().meet||S.demo)?'none':'';
+  var vb=svg.viewBox.baseVal;
+  function grip(id,tekst,lijn,x,y,tx,ty){
+    x=Math.max(vb.x+24,Math.min(vb.x+vb.width-24,x));y=Math.max(vb.y+24,Math.min(vb.y+vb.height-24,y));
+    if(id==='puntGrip'){var b=$('beginGrip'),bx=+b.getAttribute('x')+22,by=+b.getAttribute('y')+22;if(Math.hypot(x-bx,y-by)<54)y=by<vb.y+vb.height/2?by+54:by-54;}
+    set($(id),id==='beginGrip'?{x:r1(x-22),y:r1(y-22)}:{cx:r1(x),cy:r1(y)});
+    set($(tekst),{x:r1(x),y:r1(y+4)});set($(lijn),{x1:r1(tx),y1:r1(ty),x2:r1(x),y2:r1(y)});
+  }
+  grip('beginGrip','beginTekst','beginLijn',P.x-v.dy*48,P.y+v.dx*48,P.x,P.y);
+  grip('puntGrip','puntTekst','puntLijn',v.tx+v.dy*48,v.ty-v.dx*48,v.tx,v.ty);
+  $('grijpers').toggleAttribute('hidden',pijlVast());
+  ['pHit','pKopHit'].forEach(function(id){$(id).setAttribute('tabindex',pijlVast()?'-1':'0');$(id).setAttribute('aria-disabled',String(pijlVast()))});
+  fijnBeschikbaar();
   if(S.modus==='vrij')vrijMeting();
 }
-function parkeer(){P.x=x0()+34;P.y=32;P.hoek=0;P.mm=30;if(lvl().meet&&S.taak){P.x=S.taak.punt.x;P.y=S.taak.punt.y;P.hoek=S.taak.hoek;P.mm=S.taak.mm}G.x=126;G.y=316;G.r=0;tekenGeo();tekenPijl()}
+function parkeer(){afbreken();P.x=x0()+34;P.y=32;P.hoek=0;P.mm=30;if(lvl().meet&&S.taak){P.x=S.taak.punt.x;P.y=S.taak.punt.y;P.hoek=S.taak.hoek;P.mm=S.taak.mm}G.x=126;G.y=316;G.r=0;tekenGeo();tekenPijl();
+  var venster=$('tekenvenster');venster.scrollLeft=0;
+  if(lvl().meet){var v=pijlvorm(P.x,P.y,P.hoek,P.mm),vb=svg.viewBox.baseVal,a=svg.getScreenCTM().a;venster.scrollLeft=((P.x+v.tx)/2-vb.x)*a-venster.clientWidth/2;}
+}
 
 /* ---------- slepen ---------- */
 function pt(e){var p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return{x:p.x,y:p.y}}
 function pijlVast(){return S.klaar||lvl().meet||!!S.demo}
+var stopSleep=null;
+/* Sommige mobiele browsers passen touch-action op losse SVG-vormen niet toe.
+   Blokkeer hun standaardgebaar alleen bij de sleepbare onderdelen. */
+svg.addEventListener('touchstart',function(e){
+  if(stopSleep||e.target.closest('#geo,#lensHit')||!pijlVast()&&e.target.closest('.handvat,.p-hit'))e.preventDefault();
+},{passive:false});
 function sleep(el,start,isPijl){
   el.addEventListener('pointerdown',function(e){
-    if(isPijl&&pijlVast())return;
+    if(e.button!==0||!e.isPrimary||stopSleep||isPijl&&pijlVast())return;
     e.preventDefault();
     var move=start(pt(e));if(!move)return;
-    try{el.setPointerCapture(e.pointerId)}catch(x){}
-    function mv(ev){move(pt(ev))}
-    function up(){el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)}
-    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+    el.focus({preventScroll:true});
+    var bewogen=false;
+    function mv(ev){
+      if(ev.pointerId!==e.pointerId)return;
+      if(!bewogen&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<3)return;
+      bewogen=true;ev.preventDefault();move(pt(ev));
+    }
+    function up(ev){
+      if(ev&&ev.pointerId!==e.pointerId)return;
+      if(ev&&ev.type==='pointerup'&&bewogen)move(pt(ev));
+      el.removeEventListener('pointermove',mv);
+      ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){el.removeEventListener(t,up)});
+      stopSleep=null;
+      if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);
+    }
+    stopSleep=up;
+    el.addEventListener('pointermove',mv);
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){el.addEventListener(t,up)});
+    try{el.setPointerCapture(e.pointerId)}catch(x){up()}
   });
 }
+function afbreken(){if(stopSleep)stopSleep()}
+window.addEventListener('blur',afbreken);
 function grens(){P.x=Math.max(x0()+6,Math.min(894,P.x));P.y=Math.max(6,Math.min(574,P.y))}
 function verplaats(x,y,klik){
   P.x=x;P.y=y;grens();
@@ -472,8 +546,10 @@ function richt(hoek,mm){
   var k=Math.round(hoek/90)*90; if(Math.abs(hoek-k)<2.5)hoek=k%360;
   P.hoek=hoek;P.mm=Math.max(5,Math.min(70,Math.round(mm)));tekenPijl();
 }
-sleep($('pHit'),function(p){var ox=P.x-p.x,oy=P.y-p.y;return function(q){verplaats(q.x+ox,q.y+oy,true)}},true);
-sleep($('pKopHit'),function(){return function(q){var vx=q.x-P.x,vy=q.y-P.y;richt(Math.atan2(-vy,vx)*180/Math.PI,Math.hypot(vx,vy)/U*10)}},true);
+function sleepBegin(p){var ox=P.x-p.x,oy=P.y-p.y;return function(q){verplaats(q.x+ox,q.y+oy,true)}}
+function sleepPunt(p){var v=pijlvorm(P.x,P.y,P.hoek,P.mm),ox=v.tx-p.x,oy=v.ty-p.y;return function(q){var vx=q.x+ox-P.x,vy=q.y+oy-P.y;richt(Math.atan2(-vy,vx)*180/Math.PI,Math.hypot(vx,vy)/U*10)}}
+['pHit','beginGrip'].forEach(function(id){sleep($(id),sleepBegin,true)});
+['pKopHit','puntGrip'].forEach(function(id){sleep($(id),sleepPunt,true)});
 sleep($('gMove'),function(p){var ox=G.x-p.x,oy=G.y-p.y;return function(q){
   G.x=Math.max(x0()+10,Math.min(890,q.x+ox));G.y=Math.max(10,Math.min(570,q.y+oy));
   if(Math.hypot(G.x-P.x,G.y-P.y)<7){G.x=P.x;G.y=P.y}
@@ -484,23 +560,49 @@ sleep($('gBody'),function(p){var off=Math.atan2(p.y-G.y,p.x-G.x)*180/Math.PI-G.r
   for(i=0;i<kand.length;i++)if(Math.abs(r-kand[i])<2){r=kand[i]%360;break}
   G.r=r;tekenGeo()}});
 
-$('pHit').addEventListener('keydown',function(e){
+function toetsBegin(e){
   if(pijlVast())return;var s=e.shiftKey?8:1,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
   if(d){e.preventDefault();verplaats(P.x+d[0],P.y+d[1],false)}
-});
-$('pKopHit').addEventListener('keydown',function(e){
+}
+['pHit','beginGrip'].forEach(function(id){$(id).addEventListener('keydown',toetsBegin)});
+function toetsPunt(e){
   if(pijlVast())return;var s=e.shiftKey?5:1;
   if(e.key==='ArrowLeft'){e.preventDefault();P.hoek=(P.hoek+s)%360;tekenPijl()}
   else if(e.key==='ArrowRight'){e.preventDefault();P.hoek=(P.hoek-s+360)%360;tekenPijl()}
   else if(e.key==='ArrowUp'){e.preventDefault();P.mm=Math.min(70,P.mm+s);tekenPijl()}
   else if(e.key==='ArrowDown'){e.preventDefault();P.mm=Math.max(5,P.mm-s);tekenPijl()}
-});
+}
+['pKopHit','puntGrip'].forEach(function(id){$(id).addEventListener('keydown',toetsPunt)});
 /* duidelijke focusring (3 px) rond de pijl of de pijlpunt bij bediening met het toetsenbord */
 [['pHit','pFocus'],['pKopHit','pFocusKop']].forEach(function(p){
   var h=$(p[0]),f=$(p[1]);
   h.addEventListener('focus',function(){var zichtbaar=true;try{zichtbaar=h.matches(':focus-visible')}catch(e){}f.toggleAttribute('hidden',!zichtbaar)});
   h.addEventListener('blur',function(){f.setAttribute('hidden','')});
 });
+
+/* Fijnregeling verandert alleen de eigen tekening of het gekozen hulpmiddel. */
+function stapRichting(key,s){return {ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[key]}
+function geoStap(dx,dy,dr){G.x=Math.max(x0()+10,Math.min(890,G.x+dx));G.y=Math.max(10,Math.min(570,G.y+dy));G.r=norm(G.r+dr);tekenGeo()}
+$('geo').addEventListener('keydown',function(e){
+  var d=stapRichting(e.key,e.shiftKey?8:1),k=e.key.toLowerCase();
+  if(d){e.preventDefault();geoStap(d[0],d[1],0)}
+  else if(k==='a'||k==='d'){e.preventDefault();geoStap(0,0,k==='a'?-1:1)}
+});
+function fijnBeschikbaar(){
+  var doel=$('fijnDoel').value,vast=doel==='pijl'?pijlVast():doel==='geo'?!metGeo():$('lens').hasAttribute('hidden');
+  document.querySelectorAll('[data-fijn]').forEach(function(b){var a=b.dataset.fijn;b.disabled=vast||(doel!=='pijl'&&(a==='korter'||a==='langer'))||(doel==='lens'&&(a==='linksom'||a==='rechtsom'))});
+  $('fijnStatus').textContent=vast?(doel==='pijl'?'Deze pijl staat vast.':doel==='geo'?'Toon eerst de geodriehoek.':'Toon eerst het vergrootglas.'):'';
+}
+$('fijnDoel').addEventListener('change',fijnBeschikbaar);
+document.querySelectorAll('[data-fijn]').forEach(function(b){b.addEventListener('click',function(){
+  if(b.disabled)return;var doel=$('fijnDoel').value,a=b.dataset.fijn,d={links:[-1,0],rechts:[1,0],omhoog:[0,-1],omlaag:[0,1]}[a],dr=a==='linksom'?1:-1;
+  if(doel==='pijl'){
+    if(pijlVast())return;
+    if(d)verplaats(P.x+d[0],P.y+d[1],false);
+    else{if(a==='korter'||a==='langer')P.mm=Math.max(5,Math.min(70,P.mm+(a==='langer'?1:-1)));else P.hoek=norm(P.hoek+dr);tekenPijl()}
+  }else if(doel==='geo'){if(metGeo())geoStap(d?d[0]:0,d?d[1]:0,d?0:-dr)}
+  else if(d&&!$('lens').hasAttribute('hidden'))lensStap(d[0],d[1]);
+})});
 
 /* ---------- opgave tonen ---------- */
 function tekenPunt(){
@@ -510,11 +612,14 @@ function tekenPunt(){
 }
 function zetGeo(){
   var L=lvl(),k=$('geoknop');
+  afbreken();
+  $('beeld').classList.toggle('met-geo',metGeo());
   zetVB(volleBox());
+  fijnBeschikbaar();
   $('geo').toggleAttribute('hidden',!metGeo());lensZet();
   k.hidden=L.geo;k.setAttribute('aria-pressed',String(S.geoAan));k.textContent=S.geoAan?'Geodriehoek verbergen':'Geodriehoek tonen';
   $('traytekst').setAttribute('x',x0()+(L.meet?24:170));
-  $('bediening').textContent=(L.meet?'':'Pijl verplaatsen: sleep de lijn. Draaien en langer of korter maken: sleep de pijlpunt. ')+(metGeo()?'Geodriehoek: sleep het midden om hem te verplaatsen en sleep een van de drie punten om hem te draaien. Hij draait om de nul.':'');
+  $('bediening').textContent=(L.meet?'':'Aangrijpingspunt verplaatsen: sleep de lijn of het vierkante handvat ‘begin’. Richting en lengte aanpassen: sleep de pijlpunt of het ronde handvat ‘punt’. ')+(metGeo()?'Geodriehoek: sleep het midden om te verplaatsen en een hoekpunt om te draaien om de nul. Toetsen: pijltjes verplaatsen, A/D draaien. Gebruik ook de fijnregeling.':'');
 }
 function demoKlaarzetten(){
   window.OefenlabAnimatie.clear(S.wacht);S.afgespeeld=false;zetAfspeelKnop();
@@ -624,7 +729,9 @@ function toonUitwerking(){
   function put(){var vb=svg.viewBox.baseVal;Q.x=Math.max(vb.x,Math.min(vb.x+vb.width,Q.x));Q.y=Math.max(0,Math.min(vb.height,Q.y));
     lens.setAttribute('transform','translate('+r1(Q.x)+' '+r1(Q.y)+')');use.setAttribute('transform','scale('+KL+') translate('+r1(-Q.x)+' '+r1(-Q.y)+')')}
   sleep(hit,function(p){var ox=Q.x-p.x,oy=Q.y-p.y;return function(q){Q.x=q.x+ox;Q.y=q.y+oy;put()}});
-  btn.addEventListener('click',function(){var aan=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(aan));lens.toggleAttribute('hidden',!aan);put()});
+  btn.addEventListener('click',function(){var aan=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(aan));lens.toggleAttribute('hidden',!aan);put();fijnBeschikbaar()});
+  lensStap=function(dx,dy){Q.x+=dx;Q.y+=dy;put()};
+  hit.addEventListener('keydown',function(e){var d=stapRichting(e.key,e.shiftKey?8:1);if(d){e.preventDefault();lensStap(d[0],d[1])}});
   lensZet=put;put();
 })();
 
@@ -752,8 +859,9 @@ function maakVoorbeeld(eerste){
   d.tekst=d.intro(d.soort==='gegeven'?nl(d.F)+' N':d.mStr);return d;
 }
 function zetModus(m,metHash){
+  afbreken();
   S.modus=m;GEN++;S.demo=null;
-  [].forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',String(b.dataset.m===m))});
+  [].forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',String(b.dataset.m===m));b.tabIndex=b.dataset.m===m?0:-1});
   var oef=m==='oefenen',uit=m==='uitleg',vrij=m==='vrij';
   $('niveaus').hidden=!oef;$('blokUitleg').hidden=!uit;$('blokVrij').hidden=!vrij;
   ['kop','tekst','opdracht','gegevens','knoppen','feedback'].forEach(function(id){$(id).hidden=vrij});
@@ -765,6 +873,12 @@ function zetModus(m,metHash){
   else toonVrij();
 }
 [].forEach.call(document.querySelectorAll('.tab'),function(b){b.addEventListener('click',function(){zetModus(b.dataset.m,true)})});
+document.querySelector('.tabs').addEventListener('keydown',function(e){
+  var tabs=Array.from(document.querySelectorAll('.tab')),i=tabs.indexOf(document.activeElement),n;
+  if(i<0)return;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;
+  e.preventDefault();tabs[n].click();tabs[n].focus();
+});
 
 $('controleer').addEventListener('click',controleer);
 $('toon').addEventListener('click',toonUitwerking);
@@ -791,6 +905,7 @@ $('geoknop').addEventListener('click',function(){S.geoAan=!S.geoAan;zetGeo();if(
 $('opnieuw').addEventListener('click',function(){if(S.klaar){S.taak=maak(S.volgorde[S.pos]);toonOpgave()}else{parkeer();$('feedback').innerHTML=''}});
 $('volgende').addEventListener('click',function(){S.pos++;S.nr++;nieuweOpgave()});
 function kiesNiveau(n,metHash){
+  afbreken();
   S.niveau=n;
   [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
   if(metHash){try{history.replaceState(null,'','#niveau'+n)}catch(e){}}
