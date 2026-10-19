@@ -203,3 +203,139 @@ Getest met Playwright in Chromium, op 1250–1366 × 800–950 en op 390 px (tel
 Wil je de twee apps toch als losse tegels:
 - **Krachten tekenen** (natuurkunde/krachten/krachten-tekenen.html): "Teken een kracht als pijl: waar hij begint, welke kant hij op wijst en hoe lang hij is."
 - **Krachten samenstellen** (natuurkunde/krachten/krachten-samenstellen.html): "Tel krachten op met de kop-staartmethode of de parallellogrammethode, en ontbind een kracht in twee krachten."
+
+---
+
+## Krachten tekenen — touchbediening fase 1, 19 oktober 2026
+
+**Status: ter controle.** Werkkaart: de pull request van
+`codex/krachten-tekenen-touch`. Uitsluitend de expliciet opgedragen fase 1;
+niet samengevoegd of gepubliceerd. Deze sectie is leidend voor deze app;
+de oorspronkelijke overdracht hierboven blijft als geschiedenis staan.
+
+### Actuele basis en afbakening
+
+Gebaseerd op GitHub main `421b4c72f912b24d38eb0e2c071197e471e5c904`,
+inclusief de inmiddels samengevoegde verbeteringen aan Hefbomen en katrollen.
+De actuele bestanden zijn via de GitHub-koppeling gelezen en daarna met Git
+opgehaald. Er zijn geen losse ZIP-versies als werkbasis gebruikt.
+
+De opdracht van de eigenaar geeft expliciet scopeakkoord voor touchbediening,
+fijnregeling, mobiel werkvlak en toetsenbordbediening. De onderstaande concrete
+werkpunten vallen daarbinnen. Er zijn geen optionele uitbreidingen uitgevoerd.
+De leerlingpagina is de actuele bron; de historische `krachten-review/` en
+`*-syntax.js` in de hefboombronnen zijn geen bouwinvoer en blijven ongewijzigd.
+
+Gewijzigd:
+
+- `site/natuurkunde/krachten/krachten-tekenen.html`: uitsluitend bediening,
+  toegankelijkheid en schermindeling; geen nieuwe runtime-afhankelijkheden.
+- `bronnen/krachten/tests/browser.py`: gerichte browser- en regressietests.
+- `overdracht/krachten.md`: dit overdrachts- en testverslag.
+
+Hefbomen en katrollen, referentielabs, gedeelde componenten, routes en links
+zijn niet gewijzigd. De nieuwe opgavengenerator, krachten optellen en
+einduitdaging vallen buiten deze fase.
+
+### Bevindingen, oorzaken en uitgevoerde werkpunten
+
+| Onderdeel | Voor de wijziging / oorzaak | Na de wijziging |
+|---|---|---|
+| Aangrijpingspunt | Alleen de pijllijn vastpakken; vinger bedekt de constructie. Bij korte pijlen liggen lijn en pijlpunt dicht bij elkaar. | Extra vierkant handvat **begin**, naast het echte beginpunt. Het verplaatst de pijl zonder hoek of lengte te wijzigen. De lijn blijft sleepbaar. |
+| Richting en lengte | Slepen gebruikt direct de vingerpositie als pijlpunt; vastpakken naast het exacte punt kan een sprong geven. | Extra rond handvat **punt** naast de pijlpunt. De afstand tussen vinger en pijlpunt blijft tijdens de sleepactie behouden, ook bij de bestaande muisbediening. |
+| Handvatten | Geen herkenbare, afzonderlijke bedieningsvlakken naast de constructie. | Handvatten van minimaal 44 schermpixels bij het normale werkvlak, met tekst, verschillende vorm, verbindingslijntjes en toegankelijke namen. Ook bij een heel korte pijl blijven de extra handvatten uit elkaar. |
+| Fijnregeling | Pijl alleen met toetsen nauwkeurig te verschuiven; geen bruikbaar alternatief met tabletknoppen. | Knoppen voor verplaatsen met één modeleeneenheid, draaien met 1° en pijllengte met 1 mm op de modelschaal. Keuze tussen pijl, geodriehoek en vergrootglas. Geen aflezen van de juiste oplossing, geen nieuwe numerieke antwoordhulp op meetniveaus. |
+| Sleepcyclus | Geen controle op actieve pointer, primaire aanraking of muisknop; verloren capture werd niet opgeruimd. | Eén primaire pointer tegelijk, pointercapture, afronden/afbreken bij up, cancel, verloren capture, vensterfocusverlies en wisselen van opgave/niveau/modus. Kleine tikbewegingen veranderen de stand niet. De eindpositie van een voltooide sleepactie wordt verwerkt. |
+| Touchscroll | In Chromium-touch-emulatie kon een browsergebaar een SVG-sleepactie afbreken, ondanks `touch-action` op de vorm. | Gerichte, niet-passieve `touchstart`-fallback op sleepbare onderdelen en tijdens een actieve sleepactie. De achtergrond en pagina houden hun normale scrollgebaren. |
+| Geodriehoek | Verplaatsen en draaien alleen met slepen; te klein op telefoon. | Bestaande geodriehoek en cm/mm/gradenverdeling behouden. Pijltjestoetsen verplaatsen, A/D draaien, plus fijnregelknoppen. Zichtbare focus. Bestaand vastklikken bij slepen behouden. |
+| Vergrootglas | Alleen versleepbaar, geen toetsenbordalternatief. | Slepen, pijltjestoetsen en fijnregelknoppen. De bestaande vergroting van 2,2× blijft gelijk. |
+| Mobiel werkvlak | Het hele vlak, inclusief geodriehoek, kromp tot telefoonbreedte; millimeterstreepjes werden erg klein. | Intern horizontaal verschuifbaar venster: minimaal 600 px zonder en 1040 px met geodriehoek. Geen horizontale overloop van de pagina. Nieuwe opgaven tonen de losse pijl weer; niveau 5 centreert de te meten pijl. |
+| Indeling en focus | Vastgezet werkpaneel wordt met extra bediening te hoog; tabs missen standaard pijltjestoetsbediening. | Werkpaneel scrolt mee met de pagina. Knoppen en opdrachten staan buiten het verschuifbare venster. Focusbaar venster, duidelijke instructies, tabs met links/rechts/Home/End. |
+
+De aanpak uit Hefbomen is gericht gebruikt voor het verschuifbare werkvenster,
+keyboardalternatieven en pointerafhandeling. De meetdriehoek uit dat lab is niet
+overgenomen: die meet modelmeters en past niet bij deze bestaande centimeterschaal.
+
+### Behoud en risicoafbakening
+
+De vijf niveau-instellingen, alle twaalf bestaande situatiegeneratoren, de
+krachtenschalen, tekeningen, bootberekening en beoordelingsfuncties zijn
+tekstueel vergeleken met de basisversie en ongewijzigd. Ook de inhoudelijke
+uitlegstappen zijn ongewijzigd. De instelbare waterdichtheid zat al correct in
+de bootberekening; er is geen natuurkundige reparatie uitgevoerd.
+
+De fijnregeling gebruikt alleen de eigen pijl of het gekozen hulpmiddel. Ze
+zet niets automatisch op het juiste punt, de juiste hoek of de juiste lengte.
+Bestaand vastklikken bij slepen blijft behouden; fijnregelstappen klikken niet
+vast. Een afgeronde opgave, demonstratie en de vaste pijl van niveau 5 blijven
+geblokkeerd voor pijlwijzigingen.
+
+### Reproduceerbare controles
+
+De gerichte test start zelf een tijdelijke lokale HTTP-server. Benodigd:
+Python met Playwright en een lokale Chromium op `/usr/bin/chromium`.
+In de gebruikte omgeving:
+
+```sh
+/workspace/.oefenlab-venv/bin/python bronnen/krachten/tests/browser.py
+python3 tools/controleer.py
+python3 tools/browsertest.py
+```
+
+Voor `tools/browsertest.py` is alleen tijdens het uitvoeren, via een tijdelijk
+script buiten de repository, de Chromium-launch naar `/usr/bin/chromium`
+verwezen. Het gedeelde testscript is niet aangepast. Geen testpakketten of
+browserbestanden zijn toegevoegd aan de site.
+
+### Definitieve testresultaten
+
+- **Chromium/Playwright: geslaagd** op desktop 1280×900 (muis en toetsenbord),
+  tablet 768×1024 en 1024×768 (touch-emulatie), telefoon 390×844 en 844×390
+  (touch-emulatie). Touchgebaren gaan via de browserinvoer, inclusief echte
+  hit-testing en pointercapture; niet uitsluitend via nagebootste DOM-events.
+- Op alle vijf formaten: aangrijpingspunt verplaatsen zonder hoek/lengte te
+  wijzigen; pijlpunt draaien en verlengen zonder het beginpunt te verschuiven;
+  vastpakken naast de pijlpunt zonder sprong; onafhankelijke fijnregelstappen;
+  toetsen voor pijl/geodriehoek/vergrootglas; geodriehoek slepen/draaien;
+  vergrootglas slepen; blokkering van de vaste niveau-5-pijl en vrijgeven op
+  niveau 1; geen horizontale pagina-overloop.
+- Op alle touchformaten: horizontaal verschuiven over leeg tekenvlak,
+  verticaal paginaschuiven buiten handvatten, geen paginaschuiven tijdens
+  pijlverplaatsing, touchcancel en daarna opnieuw slepen. Massa en dichtheid
+  van de boot met aanraking op de bestaande schuifregelaars aangepast.
+- Desktopregressie: alle **12 situaties × 5 niveaus = 60 opgaven** met
+  geldige antwoorden geaccepteerd; op niveaus 1–4 ieder apart verkeerde
+  positie, richting en lengte afgewezen; op niveau 5 verkeerde invoer
+  afgewezen. Opnieuw controleren telt niet dubbel. Opnieuw proberen,
+  hintteksten na controleren, uitgewerkte oplossing en niveauwisselingen
+  functioneren.
+- Alle acht vrije tekeningen geopend. Bootmassa en waterdichtheid veranderen
+  de bestaande volume-/diepganguitkomsten. De bestaande 3D-boot opent,
+  volgt dezelfde waterdichtheid en kan draaien; terug naar 2D werkt.
+- De bestaande stap-voor-stapuitleg doorlopen tot het einde; ander voorbeeld
+  werkt. Toetsenbordtabs ondersteunen links/rechts/Home en niveauknoppen
+  ondersteunen spatie. Verloren capture en niveauwissel tijdens muisslepen
+  beëindigen de oude sleepactie.
+- Geen JavaScript-fouten, ontbrekende bestanden of externe verzoeken in de
+  gerichte browserproeven. De bestaande gedeelde teruglink blijft beschikbaar.
+- `python3 tools/controleer.py`: **Alles in orde**, 72 HTML-bestanden.
+- Brede `tools/browsertest.py`: **57 pagina’s in orde**. De twee al bekende
+  waarschuwingen voor horizontale overloop in Schakelingenlab blijven staan;
+  die bestanden zijn niet gewijzigd.
+- JavaScript-syntax en `git diff --check`: geslaagd. Bronvergelijking bevestigt
+  behoud van niveau-instellingen, situatiegeneratoren, natuurkundige
+  berekeningen, beoordeling en inhoudelijke demonstratiestappen.
+
+### Beperkingen en resterende aandachtspunten
+
+Geen fysiek touchscreen, iPad, smartphone of Chromebook beschikbaar; alle
+touchcontroles hierboven zijn browseremulatie. Safari/iPadOS, Firefox en een
+schermlezer zijn niet afzonderlijk getest. Controle op die echte apparaten
+blijft nodig voor publicatie; emulatie bewijst hun werking niet.
+
+Het werkvlak vereist op een smal scherm bewust horizontaal verschuiven. De
+schaal is een modelschaal, geen fysieke schermcentimeter. Het bestaande
+vergrootglas bedekt zijn meetgebied en onderschept aanraking daar; de nieuwe
+fijnregelknoppen bieden bediening terwijl je door het glas kijkt. De vergroting
+kan ook worden verplaatst of verborgen. Er zijn geen grotere didactische of
+natuurkundige problemen binnen deze fase gerepareerd.
