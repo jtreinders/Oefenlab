@@ -34,7 +34,7 @@ with sync_playwright() as p:
  page.select_option('#kind','six');page.locator('[data-view="3d"]').click();page.wait_for_function('OefenlabRuimte.current.g.userData.n===6');page.screenshot(path='/tmp/hefbomen-zes-3d.png',full_page=True)
  page.locator('[data-view="2d"]').click();free(4)
  for i in range(6):page.click('#addWeight')
- page.evaluate('document.querySelectorAll("[id^=weight-]").forEach(el=>{el.value=1.5;el.dispatchEvent(new Event("input",{bubbles:true}))})')
+ page.evaluate('document.querySelectorAll("input[id^=weight-]").forEach(el=>{el.value=1.5;el.dispatchEvent(new Event("input",{bubbles:true}))})')
  assert page.locator('[data-weight]').count()==8
  assert page.locator('#drawing').evaluate('(el)=>{const rect=el.getBBox(),v=document.querySelector("#scene").viewBox.baseVal;return rect.y+rect.height<=v.height}')
  page.screenshot(path='/tmp/hefbomen-acht-gewichten.png',full_page=True)

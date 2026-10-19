@@ -240,7 +240,7 @@ function wireWorkshop(){
  $('prediction').value=c.prediction||'';$('prediction').onchange=()=>{c.prediction=$('prediction').value;};
  $('addWeight').onclick=()=>{if(c.weights.length>=8){feedback('Er passen maximaal acht gewichten. Verwijder eerst een gewicht.','hint');return;}invalidate();c.weights.push({id:++c.weightSerial,mass:Number($('newMass').value),x:1.5});buildControls();render();};
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{invalidate();c.weights=c.weights.filter(w=>w.id!==Number(b.dataset.remove));buildControls();render();});
- document.querySelectorAll('[id^="weight-"]').forEach(el=>el.oninput=()=>{invalidate();const w=c.weights.find(w=>w.id===Number(el.id.slice(7)));w.x=Number(el.value);$(el.id+'Out').textContent=num(w.x,2)+' m';render();});
+ document.querySelectorAll('input[id^="weight-"]').forEach(el=>el.oninput=()=>{invalidate();const w=c.weights.find(w=>w.id===Number(el.id.slice(7)));w.x=Number(el.value);$(el.id+'Out').textContent=num(w.x,2)+' m';render();});
  $('labCheck').onclick=()=>{const w=c.weights[0];if(!w){$('labResult').textContent='Plaats eerst een gewicht.';return;}const answer=$('labAnswer').value.trim(),M=w.mass*10*Math.abs(w.x-c.pivot);$('labResult').textContent=answer&&Number.isFinite(parse(answer))&&Math.abs(parse(answer)-M)<.035?'✓ Goed: '+num(w.mass*10)+' N × '+num(Math.abs(w.x-c.pivot),2)+' m = '+num(M,2)+' N·m.':'✗ Probeer opnieuw: bepaal F = m × 10 en meet de loodrechte arm vanaf D.';};
 }
 function renderWorkshop(){
