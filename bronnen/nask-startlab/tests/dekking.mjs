@@ -66,3 +66,5 @@ console.log(
 await import('./nieuw-vak.mjs');
 await import('./onderzoeken.mjs');
 
+
+await import('./practicum.mjs');

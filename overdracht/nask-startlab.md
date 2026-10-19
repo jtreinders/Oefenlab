@@ -378,3 +378,33 @@ De automatische controles en browserroutes slagen; geen claim op volledige
 methodevalidatie zonder de ontbrekende NOVA Max-bron, fysieke apparaten,
 schermlezer of klassikale proef. Werkpunten B01–B06: **Ter controle**.
 Niet automatisch samenvoegen of publiceren. Onderdeel 1.3 is niet uitgebreid.
+## Ronde 3 — Practicum 1.3: C01–C07 ter controle
+
+De verbeteringen aan 1.1 en 1.2 zijn samengevoegd via PR #24 en #25. Voor deze
+ronde is begonnen op main `94dda49` en aangesloten op de intussen samengevoegde
+PR #26, main `b8015177bc587900c8f7c674b0181fe54b0c610c`.
+
+C01–C07 zijn uitgevoerd op `feature/nask-startlab-13-practicum`: uitgebreidere
+uitleg van alle vier doelen, verkennen versus naamloos testen, correcte 2D/3D-
+objectselectie, dertien materiaaltoepassingen en een kleine combinatieopdracht,
+elf veiligheidssituaties en zes incidentvoorzieningen, een vijfstaps branderpad,
+47 nieuwe vragen en bewijs per doel uit verschillende zelfstandige opdrachten.
+De bestaande modellen, gas/luchtregelingen, animaties en doorsnede blijven werken.
+De centrale catalogus, goedkeuringen en algemene beeldselectie zijn ongewijzigd.
+
+PR #26 bleek alleen twee sitebestanden te wijzigen. De bestaande A/B-
+uitlegtekeningen en routering zijn daarom exact naar de overeenkomstige bron
+gekopieerd; de nieuwe C-functies zijn daarop gebouwd. Dit voorkomt dat een
+bouwstap de nieuwste main-tekeningen verwijdert. De inhoud van die tekeningen
+is niet aangepast. A/B/D-vraagobjecten en rondeverdelingen zijn bij vaste
+randombron vergeleken; beschermde modules en doeldefinities zijn behouden.
+
+Zie [volledige overdracht, beeldinventaris en tests](nask-startlab-13-practicum.md)
+en [18 desktop- en telefoonscreenshots](nask-startlab-beelden/ronde3/LEESMIJ.md).
+Alle bestaande vraag-ID's blijven aanwezig (221 varianten, waarvan 91 voor C).
+Voor voldoende C-oefenbewijs zijn twee verschillende zelfstandig goede vragen
+uit twee opdrachtsoorten en een zelfstandig goede laatste poging nodig.
+Oude voortgang blijft behouden en wordt niet stilzwijgend nieuw bewijs.
+
+**Status C01–C07: Ter controle. Niet automatisch samenvoegen of publiceren.**
+Deze ronde geeft geen toestemming om 1.4 Meten te wijzigen.

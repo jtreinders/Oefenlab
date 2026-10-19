@@ -1,3 +1,4 @@
+import { evidence13, secure13 } from './practicum-data.js';
 import { report12, evidence12, secure12 } from './onderzoek-model.js';
 import { report11 } from './nieuw-vak.js';
 import { photo11 } from './afbeelding11.js';
@@ -97,7 +98,7 @@ export function exercise(host, module, onProgress) {
         `<h3>Zelf onderzoeken</h3><p>Gebruik wat je hebt ontdekt in het lab. Denk aan het verschil tussen wat je ziet en wat je kunt meten.</p><p class="ol-muted">Je kunt na deze ronde gericht verder oefenen met de leerdoelen die nog lastig zijn.</p>`;
     }
     // In 1.1 verschijnt een verklarend model pas na het beantwoorden.
-    if(q.module==='A' && q.visual)$('#question-image',host).hidden=true;
+    if((q.module==='A' || q.module==='C'&&q.defer13) && q.visual)$('#question-image',host).hidden=true;
     if((q.module==='A' || q.module==='B') && q.image) {
       const image=document.createElement('div');image.className='ol-afbeelding-host';image.hidden=true;
       $('#question-image',host).before(image);photo11(image,q.image,true);
@@ -179,11 +180,12 @@ export function exercise(host, module, onProgress) {
         feedback(fb, "hint", "Vul eerst je antwoord in.");
         return;
       }
+      if(q.module==='C' && q.visual && q.defer13)$('#question-image',host).hidden=false;
       if (correct(q, value)) {
         done = true;
         if(q.module==='A' && q.visual)$("#question-image",host).hidden=false;
         const independent = attempts === 0 && !help;
-        results.push({ goals: q.goals, module: q.module, independent, ...(q.module==='B'?{id:q.id}:{}) });
+        results.push({ goals: q.goals, module: q.module, independent, ...(['B','C'].includes(q.module)?{id:q.id}:{}), ...(q.module==='C'?{kind:q.kind13}:{}) });
         feedback(
           fb,
           "goed",
@@ -256,19 +258,26 @@ export function exercise(host, module, onProgress) {
       const secure=secure12(e);
       return `<li data-goal-report="${r.goal}"><strong>${r.goal}: ${LEARNING_GOALS[r.goal].title}</strong> — deze ronde ${r.independent}/${r.total} zelfstandig; ${e.ids.length} verschillende vragen zelfstandig goed sinds deze versie. ${secure?'Voldoende oefenbewijs: minstens twee verschillende vragen zelfstandig en de laatste poging zelfstandig goed.':'Nog onvoldoende zelfstandig bewijs; oefen dit doel verder.'} ${btn('Bekijk uitleg',`data-explain="${r.goal}"`)}</li>`;
     }).join('')}</ul><p class="ol-muted">Goed na een hint, fout of herkansing telt als geoefend. Een rondescore is geen beheersing van alle doelen. Vrij proberen en uitleg leveren geen zelfstandige punten op.</p>` : '';
-    const persisted = save("progress", progress) && save("goals", goals) && evidenceSaved;
+    const practiceEvidence=load('practicum-evidence-v1',{});
+    for(const result of results.filter(r=>r.module==='C'))for(const g of result.goals)practiceEvidence[g]=evidence13(practiceEvidence[g],result);
+    const practiceSaved=results.some(r=>r.module==='C')?save('practicum-evidence-v1',practiceEvidence):true;
+    const practiceReport=(module==='C'||module==='E')?`<h3>Practicum: bewijs per leerdoel</h3><ul id="goal-report13">${['1.3.1','1.3.2','1.3.3','1.3.4'].map(g=>{
+      const e=practiceEvidence[g]||{ids:[],kinds:[],last:false},round=results.filter(r=>r.goals.includes(g));
+      return `<li data-goal-report="${g}"><strong>${g}: ${LEARNING_GOALS[g].title}</strong> — deze ronde ${round.filter(r=>r.independent).length}/${round.length} zelfstandig; ${e.ids.length} verschillende vragen en ${e.kinds.length} soorten opdrachten zelfstandig goed. ${secure13(e)?'Voldoende oefenbewijs voor dit doel.':'Nog onvoldoende zelfstandig bewijs; oefen verschillende opdrachten voor dit doel.'} ${btn('Bekijk uitleg',`data-explain="${g}"`)}</li>`;
+    }).join('')}</ul><p>Bewijs vraagt minstens twee verschillende zelfstandige antwoorden uit twee soorten opdrachten en een zelfstandig goede laatste poging. Na hulp telt het als geoefend. Een rondescore bewijst niet dat ieder doel wordt beheerst.</p>`:'';
+    const persisted = save("progress", progress) && save("goals", goals) && evidenceSaved && practiceSaved;
     const attention = [
       ...new Set(results.filter((x) => !x.independent).flatMap((x) => x.goals)),
     ];
     const coverage=report11(results);
     const coverageHTML=module==='A'?`<h3>Per leerdoel in deze ronde</h3><ul id="goal-report11">${coverage.map(r=>`<li data-goal-report="${r.goal}"><strong>${r.goal}: ${LEARNING_GOALS[r.goal].title}</strong> — ${r.independent} van ${r.total} zelfstandig goed. ${r.secure?'Alle vragen over dit doel zelfstandig goed.':'Oefen dit doel nog eens; een goede totaalscore is niet genoeg voor dit doel.'} ${btn('Bekijk uitleg',`data-explain="${r.goal}"`)}</li>`).join('')}</ul>`:'';
-    host.innerHTML = `<section class="ol-card"><h2>Ronde afgerond</h2><p class="readout">${good} van ${questions.length} zelfstandig goed</p><p>${pass ? ((module==='A'||module==='B'||module==='E')?"✓ Geslaagd voor de rondescore. Controleer hieronder ieder leerdoel afzonderlijk.":"✓ Geslaagd. Je kunt dit zelfstandig.") : `Verder oefenen helpt. Voor deze ronde heb je ${module === "E" ? 8 : 5} zelfstandig goede antwoorden nodig.`}</p>${coverageHTML}${researchReport}<h3>${(module==='A'||module==='B'||module==='E')?'Zelfstandig goede antwoorden in deze ronde':'Dit beheers je in deze ronde'}</h3><ul>${[...new Set(results.filter((x) => x.independent).flatMap((x) => x.goals))].map((g) => `<li>${LEARNING_GOALS[g].title}</li>`).join("") || "<li>Nog geen doel zelfstandig behaald in deze ronde.</li>"}</ul><h3>Hier kun je verder mee oefenen</h3><ul>${attention.map((g) => `<li>${MODULES[LEARNING_GOALS[g].module]}: ${LEARNING_GOALS[g].title} ${btn("Bekijk uitleg", `data-explain="${g}"`)}</li>`).join("") || "<li>Alle vragen van deze ronde zelfstandig goed. Probeer een nieuwe ronde.</li>"}</ul><h3>Voortgang per module</h3><ul>${Object.entries(
+    host.innerHTML = `<section class="ol-card"><h2>Ronde afgerond</h2><p class="readout">${good} van ${questions.length} zelfstandig goed</p><p>${pass ? ((module==='A'||module==='B'||module==='C'||module==='E')?"✓ Geslaagd voor de rondescore. Controleer hieronder ieder leerdoel afzonderlijk.":"✓ Geslaagd. Je kunt dit zelfstandig.") : `Verder oefenen helpt. Voor deze ronde heb je ${module === "E" ? 8 : 5} zelfstandig goede antwoorden nodig.`}</p>${coverageHTML}${researchReport}${practiceReport}<h3>${(module==='A'||module==='B'||module==='C'||module==='E')?'Zelfstandig goede antwoorden in deze ronde':'Dit beheers je in deze ronde'}</h3><ul>${[...new Set(results.filter((x) => x.independent).flatMap((x) => x.goals))].map((g) => `<li>${LEARNING_GOALS[g].title}</li>`).join("") || "<li>Nog geen doel zelfstandig behaald in deze ronde.</li>"}</ul><h3>Hier kun je verder mee oefenen</h3><ul>${attention.map((g) => `<li>${MODULES[LEARNING_GOALS[g].module]}: ${LEARNING_GOALS[g].title} ${btn("Bekijk uitleg", `data-explain="${g}"`)}</li>`).join("") || "<li>Alle vragen van deze ronde zelfstandig goed. Probeer een nieuwe ronde.</li>"}</ul><h3>Voortgang per module</h3><ul>${Object.entries(
       MODULES,
     )
       .filter(([m]) => m !== "E")
       .map(
         ([m, title]) =>
-          `<li>${title}: ${progress[m]?.passed ? ((m==='A'||m==='B')?"rondescore behaald":"geslaagd") : progress[m] ? `${progress[m].best}/6 als beste score` : "nog geen ronde afgerond"}</li>`,
+          `<li>${title}: ${progress[m]?.passed ? ((m==='A'||m==='B'||m==='C')?"rondescore behaald":"geslaagd") : progress[m] ? `${progress[m].best}/6 als beste score` : "nog geen ronde afgerond"}</li>`,
       )
       .join(
         "",

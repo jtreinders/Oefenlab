@@ -236,14 +236,25 @@ export function renderSVG(state) {
     label = "Lengte is de grootheid, 24 de meetwaarde en cm de eenheid.";
   } else if (state.kind === "bench") {
     body = `<g transform="translate(5 45) scale(.95)">${materialShape("bekerglas")}</g><g transform="translate(210 30)">${materialShape("brander")}</g><g transform="translate(415 40) scale(.9)">${materialShape("maatcilinder")}</g>`;
+    if(state.practicum13) {
+      body=[['bekerglas','translate(5 45) scale(.95)'],['brander','translate(210 30)'],['maatcilinder','translate(415 40) scale(.9)']].map(([id,t])=>`<g data-pick="${id}" tabindex="0" role="button" aria-label="${MATERIALS.find(m=>m.id===id).name}"><g transform="${t}">${materialShape(id)}</g></g>`).join('');
+      return svg(body,'Kies een voorwerp op de werkbank').replace('role="img"','role="group"');
+    }
     label = "Practicumbank met bekerglas, brander en maatcilinder";
   } else if (state.kind === "material") {
     const m = MATERIALS.find((x) => x.id === state.material) || MATERIALS[0];
     body = `<g transform="translate(180 28) scale(1.1)">${materialShape(m.id)}</g>${state.hideName ? "" : `<text x="300" y="340" font-size="23" text-anchor="middle">${m.name}</text>`}`;
-    label = state.hideName ? "Practicummateriaal" : m.name;
+    label = state.hideName ? (state.practicum13 ? `Vorm: ${SHAPE_DESCRIPTIONS[m.id]}` : "Practicummateriaal") : m.name;
   } else if (state.kind === "burner") {
     body = `<g transform="translate(140 55)">${burnerShape(state.gas, state.air, state.progress || 0)}</g><g font-size="18"><text x="340" y="85">Schoorsteen: mengen</text><text x="340" y="115">van gas en lucht</text><text x="325" y="230" fill="#1d4fd8">← lucht (zuurstof)</text><text x="335" y="278">Gaskraan</text><text x="60" y="245">Luchtschijf</text><text x="340" y="310">Gas →</text></g>`;
-    label = `Brander: gas ${state.gas} procent, lucht ${state.air} procent. ${flameName(state.gas, state.air)}`;
+    if(state.practicum13 && state.hideName) {
+      body=`<g transform="translate(140 55)">${burnerShape(state.gas,state.air,state.progress||0)}</g>`;
+    }
+    if(state.practicum13 && state.parts13) {
+      body += [['gas',365,265,300,272],['air',180,230,260,228],['openings',365,200,248,209],['chimney',365,130,260,140],['feed',410,310,325,285]].map(([id,x,y,px,py],i)=>`<path d="M${x} ${y}L${px} ${py}" stroke="#c2410c" stroke-width="2"/><g data-pick="${id}" tabindex="0" role="button" aria-label="Onderdeel ${i+1}"><circle cx="${x}" cy="${y}" r="18" fill="white" stroke="#c2410c" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18">${i+1}</text></g>`).join('');
+      return svg(body,'Wijs een onderdeel aan. De nummers horen bij de keuzeknoppen.').replace('role="img"','role="group"');
+    }
+    label = state.practicum13 && state.hideName ? 'Virtuele brander zonder verklarende labels' : `Brander: gas ${state.gas} procent, lucht ${state.air} procent. ${flameName(state.gas, state.air)}`;
   } else if (state.kind === "instrument") {
     body = instrumentBody(state.instrument, state.value, state);
     label = "Meetinstrument met schaal en eenheid";
