@@ -29,7 +29,7 @@ gevraagde kracht op hetzelfde voorwerp is een afzonderlijke bankvariant.
 | Verzwaarde bal: zwaartekracht (19) | Z bij de kleine zware kern, buitenwand massaloos benaderd; verticaal, omlaag | m × 10; geen evenwicht verondersteld |
 | Verzwaarde bal: opwaartse kracht (20) | D in het geometrische midden van de volledig ondergedompelde bol; verticaal, omhoog | Gegeven N; geen gelijkstelling met Fz. D verschilt van het zwaartepunt bij de kern |
 | Parachutist: zwaartekracht (21) | Z bij romp van de parachutist, lichte parachute; verticaal, omlaag | Totale massa × 10 |
-| Parachutist: luchtweerstand (22) | A op de symmetrieas van het doek, als expliciete modelplaats van de verdeelde luchtkracht; verticaal, omhoog | Rechte daling met constante snelheid, geen wind; alleen twee verticale krachten; Flucht = Fz |
+| Parachutist: luchtweerstand (22) | A bovenaan het doek op de symmetrieas, als expliciete modelplaats van de verdeelde luchtkracht; verticaal, omhoog | Rechte daling met constante snelheid, geen wind; alleen twee verticale krachten; Flucht = Fz |
 | Liftpassagier: zwaartekracht (23) | Z bij de heupen volgens het lichaamsmodel; verticaal, omlaag | Massa passagier × 10 |
 | Liftpassagier: normaalkracht (24) | P midden tussen de twee voetcontacten op de vloer; verticaal, omhoog | Stilstaande lift; alleen Fz en FN op de passagier; FN = Fz |
 
