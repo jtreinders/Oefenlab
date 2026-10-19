@@ -3,7 +3,7 @@
 Uitgangspunt: GitHub main `9a8ac6657ba92052997606ef1802caa6121d72e9`.
 Alle verplichte bestanden zijn via de GitHub-koppeling opgehaald; hun blobhashes
 komen overeen met de lokale bestanden. De lokale checkout mist alleen PR #27,
-met wijzigingen aan NaSk Startlab. De gewone Git-proxy is niet bereikbaar.
+met wijzigingen aan NaSk Startlab. De eerste Git-ophaalpoging was geblokkeerd door de netwerksandbox. Met netwerktoegang voor het commando werkt Git inmiddels wel.
 De werkbranch op GitHub is rechtstreeks vanaf de actuele main gemaakt.
 
 ## Correct bevonden en behouden
@@ -39,3 +39,10 @@ F × s = mg × h en afwijzen van ongeldige bouwcombinaties.
 Kantelen blijft een indicatie van de begindraairichting, geen berekende
 rotatiedynamica. Katrollen blijven ideaal, massaloos en wrijvingsloos;
 de kracht geldt bij langzaam hijsen met constante snelheid.
+
+## Controle tegen recentere main
+
+Tijdens het werk verscheen main `ae17f1c` (PR #28, Stoffenonderzoekslab).
+De verplichte hefboombestanden, ontwikkelafspraken, catalogus en gedeelde
+ondersteuningsbestanden zijn daarin ongewijzigd. De werkbranch wordt vóór
+oplevering op deze main gebaseerd; de wijzigingen aan de andere labs blijven behouden.
