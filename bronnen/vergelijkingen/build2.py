@@ -12,7 +12,7 @@ ns={}; exec(src.replace("css=open('fonts.css').read()","css=''").replace("lib=op
 OLD={p['p']:p for p in ns['PAGES']}
 M='−'
 css=open('fonts.css').read()+open('base.css').read()+open('extra.css').read()
-lib=open('lib.js').read()+open('graph.js').read()+open('gen.js').read(); bal=open('balpage.js').read()
+lib=open('lib.js').read()+open('graph.js').read()+open('klemproces.js').read()+open('gen.js').read(); bal=open('balpage.js').read()
 def P(id,f,t,k,lv,lead,uitleg,parts,extra=False,js=None):
     return dict(id=id,f=f,t=t,k=k,lv=lv,lead=lead,uitleg=uitleg,parts=parts,extra=extra,js=js or id)
 o=OLD
@@ -27,7 +27,9 @@ u2+='<p>De letter hoeft geen <i>x</i> te zijn. In 5<i>a</i> + 4 = 34 werkt het p
 ukl='''<p>Bij een formule hoort soms een vraag als: <i>hoeveel uur heeft Dave gewerkt?</i> Dan maak je eerst een <b>vergelijking</b>. Vervang in de formule de grootheid door het getal dat je weet.</p>
 <p><b>Inklemmen</b> is uitproberen. Je vult steeds een ander getal in, tot de vergelijking klopt.</p>
 <ul><li>Komt er <b>te veel</b> uit? Probeer dan een getal aan de andere kant.</li><li>Heb je een getal met <b>te veel</b> en een met <b>te weinig</b>? Dan ligt de oplossing ertussen: je hebt hem <b>ingeklemd</b>.</li><li>Schrijf al je berekeningen op, met te veel, te weinig of klopt erachter.</li></ul>
-<p class="regel">Met een grafiek kun je eerst schatten. Begin met inklemmen bij je schatting.</p>'''
+<p class="regel">Met een grafiek kun je eerst schatten. Begin met inklemmen bij je schatting.</p>
+<p>Bij <b>Stap voor stap inklemmen</b> beoordeel je elke uitkomst. Zoek eerst een ondergrens en een bovengrens voor de oplossing. Kies daarna minstens twee nieuwe proefwaarden binnen het interval. Zo maak je het interval kleiner. Controleer tenslotte de exacte oplossing.</p>
+<p>Bij een <b>dalende formule</b> werkt de richting andersom: een te hoge uitkomst betekent dat je proefwaarde te klein is. Probeer dan een grotere waarde.</p>'''
 ugr='''<p>Je kunt twee formules vergelijken door hun grafieken te tekenen.</p>
 <ol><li>Maak bij elke formule een tabel.</li><li>Teken de grafieken en zet de namen erbij.</li><li>Bekijk het <b>snijpunt</b>. Daar zijn de twee formules gelijk.</li></ol>
 <p class="regel">De tijd lees je af op de horizontale as, de uitkomst op de verticale as.</p>
@@ -46,7 +48,7 @@ uli='''<div data-lv="k"><p>Is een grafiek een rechte lijn, dan kun je er een for
 SITE=[
  P('p1','1-oplossing.html','Wat is een vergelijking?',o['p1']['k'],'kth',o['p1']['lead'],o['p1']['uitleg'],[('klopt',4),('bedek',4),('zoek',5)]),
  P('pg','grafieken.html','Oplossen met grafieken','Tabellen en grafieken tekenen, het snijpunt aflezen.','kt','Twee formules vergelijken? Teken de grafieken en zoek het snijpunt.',ugr,[('lezen',3),('teken',2),('zelf',2),('kaart',3),('bereken',3,'th')]),
- P('pk','inklemmen.html','Inklemmen','Vergelijking maken bij een verhaal en oplossen door uitproberen.','kth','Inklemmen is slim uitproberen: steeds een ander getal invullen tot het klopt.',ukl,[('verg',4),('klem',3),('graf',3),('kaal',3),('mix',4)]),
+ P('pk','inklemmen.html','Inklemmen','Vergelijking maken bij een verhaal en oplossen door uitproberen.','kth','Inklemmen is slim uitproberen: steeds een ander getal invullen tot het klopt.',ukl,[('verg',4),('klem',3),('proces',3),('graf',3),('kaal',3),('mix',4)]),
  P('p2','2-balans.html','De balansmethode',o['p2']['k'],'kth',o['p2']['lead'],u2,[('b1',3),('b2',3),('b3',3),('n1',3),('verhaal',4),('mix',4)]),
  P('p3','3-minnen.html','Minnen en kommagetallen','Min-getallen weghalen en kommagetallen voor de letter.','kth',o['p3']['lead'],o['p3']['uitleg'].replace('<li><b>Een min voor de','<li data-lv="th"><b>Een min voor de').replace('<li><b>'+M+'<i>x</i> betekent','<li data-lv="th"><b>'+M+'<i>x</i> betekent'),[('b5',3),('n2',3),('n3',3),('verhaal',4),('mix',4)]),
  P('p4','4-beide-kanten.html','x aan beide kanten','Linkerlid en rechterlid, drie vaste stappen, raadsels.','th',o['p4']['lead'],u4,[('b4',3),('n4',3),('verhaal',4),('mix',4)]),

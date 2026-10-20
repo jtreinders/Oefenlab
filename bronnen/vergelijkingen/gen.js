@@ -241,6 +241,12 @@ G.verhaal4=function(){var r=Math.random();return r<.4?raadsel(true):r<.7?G.evend
 /* ---------- inklemmen ---------- */
 G.klemverg=function(){var t=verhaal({dal:true});t.steps=[t.steps[0]];t.done='Goed. Deze vergelijking los je in het volgende onderdeel op.';return t};
 G.klem=function(){return verhaal({dal:true,solve:'klem'})};
+G.klemProces=function(){
+  var t=verhaal({dal:true});
+  t.process={side:{x:t.a,k:t.b},target:t.y,ans:t.x};
+  t.steps=[t.steps[0],processKlemStep({v:t.v,side:t.process.side,target:t.y,ans:t.x})];
+  return t;
+};
 G.klemkaal=function(){
   var v=letter(), dal=Math.random()<.4, a=dal?dec(-ri(12,60),10):dec(ri(12,70),10), b=dal?Q(ri(60,200)):dec(ri(5,150),10), x=Q(ri(3,40)), y=add(b,mul(a,x));
   if(y.n<=0) return G.klemkaal();
