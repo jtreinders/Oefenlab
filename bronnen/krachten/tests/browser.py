@@ -103,20 +103,21 @@ with sync_playwright() as w:
         p.goto(URL);p.wait_for_function('window.KT && window.OefenlabRuimte');p.evaluate('document.fonts.ready');p.wait_for_timeout(400)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,'overflow')
         prepare(p)
+        assert p.locator('#grijpers,#beginGrip,#puntGrip,#pRing').count()==0
         # Actual browser hit testing, pointercapture and touch gestures, no synthetic move handlers.
-        start=center(p,'#beginGrip');before=state(p);scroll=p.evaluate('scrollY')
+        start=center(p,'#pHit');before=state(p);scroll=p.evaluate('scrollY')
         gesture(p,start,{'x':start['x']+30,'y':start['y']+20},touch)
         after=state(p);assert after['x']>before['x']+20 and after['y']>before['y']+10,(width,'begin',before,after)
         assert after['mm']==before['mm'] and after['hoek']==before['hoek']
         assert p.evaluate('scrollY')==scroll
-        start=center(p,'#puntGrip');before=state(p)
+        start=center(p,'#pKopHit');before=state(p)
         gesture(p,start,{'x':start['x']+40,'y':start['y']-25},touch)
         after=state(p);assert after['mm']>before['mm'] and after['hoek']!=before['hoek'],(width,'punt',before,after)
         assert after['x']==before['x'] and after['y']==before['y']
         if touch:
-            start=center(p,'#beginGrip')
+            start=center(p,'#pHit')
             gesture(p,start,{'x':start['x']+15,'y':start['y']-10},True,cancel=True)
-            before=state(p);start=center(p,'#beginGrip')
+            before=state(p);start=center(p,'#pHit')
             gesture(p,start,{'x':start['x']+20,'y':start['y']},True)
             assert state(p)['x']>before['x']+5,(width,'restart after cancel')
         # Off-centre grab without movement must not jump.
@@ -126,10 +127,10 @@ with sync_playwright() as w:
         before=state(p);p.locator('[data-fijn="langer"]').click();p.locator('[data-fijn="linksom"]').click();p.locator('[data-fijn="rechts"]').click()
         after=state(p);assert after['mm']==before['mm']+1 and after['hoek']==(before['hoek']+1)%360 and after['x']==before['x']+1
         # Keyboard movement and tip control, focus visible.
-        prepare(p);p.locator('#beginGrip').focus();p.keyboard.press('ArrowRight');assert state(p)['x']==601
-        p.locator('#puntGrip').focus();p.keyboard.press('ArrowUp');assert state(p)['mm']==31
+        prepare(p);p.locator('#pHit').focus();p.keyboard.press('ArrowRight');assert state(p)['x']==601
+        p.locator('#pKopHit').focus();p.keyboard.press('ArrowUp');assert state(p)['mm']==31
         p.keyboard.press('ArrowLeft');assert state(p)['hoek']==1
-        assert p.locator('#puntGrip').evaluate('el=>el.matches(":focus-visible")')
+        assert p.locator('#pKopHit').evaluate('el=>el.matches(":focus-visible")')
         p.locator('#geoknop').click();assert p.locator('#veld').bounding_box()['width']>=1040
         p.locator('#fijnDoel').select_option('geo')
         p.locator('[data-fijn="rechtsom"]').click();assert p.evaluate('KT.G.r')==1
@@ -161,7 +162,7 @@ with sync_playwright() as w:
             gesture(p,start,{'x':start['x'],'y':start['y']-100},True)
             assert p.evaluate('scrollY')>y,(width,'page scroll')
         p.locator('#niveau5').click();p.locator('#fijnDoel').select_option('pijl');assert p.locator('[data-fijn="langer"]').is_disabled()
-        assert p.locator('#grijpers').is_hidden()
+        assert p.locator('#pKopHit').get_attribute('aria-disabled')=='true'
         p.locator('#niveau1').click();p.locator('#fijnDoel').select_option('pijl')
         assert p.locator('[data-fijn="langer"]').is_enabled()
         if touch:
@@ -175,10 +176,10 @@ with sync_playwright() as w:
             p.locator('#tab-oefenen').click()
         if width==1280:
             # Losing capture and switching level during a drag both release the old operation.
-            prepare(p);start=center(p,'#beginGrip');p.mouse.move(**start);p.mouse.down()
-            p.locator('#beginGrip').evaluate('el=>{for(let id=1;id<10;id++)if(el.hasPointerCapture(id))el.releasePointerCapture(id)}')
+            prepare(p);start=center(p,'#pHit');p.mouse.move(**start);p.mouse.down()
+            p.locator('#pHit').evaluate('el=>{for(let id=1;id<10;id++)if(el.hasPointerCapture(id))el.releasePointerCapture(id)}')
             before=state(p);p.mouse.move(start['x']+40,start['y']+20);p.mouse.up();assert state(p)==before
-            start=center(p,'#beginGrip');p.mouse.move(**start);p.mouse.down();p.locator('#niveau3').dispatch_event('click')
+            start=center(p,'#pHit');p.mouse.move(**start);p.mouse.down();p.locator('#niveau3').dispatch_event('click')
             before=state(p);p.mouse.move(start['x']+40,start['y']+20);p.mouse.up();assert state(p)==before
             # Tabs support the standard keyboard order and Enter/Space still activate buttons.
             p.locator('#tab-oefenen').focus();p.keyboard.press('ArrowRight');assert p.locator('#tab-vrij').get_attribute('aria-selected')=='true'
