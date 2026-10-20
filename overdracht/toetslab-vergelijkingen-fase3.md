@@ -2,7 +2,8 @@
 
 Datum: 20 oktober 2026. Status: **ter controle**, nog geen releasegoedkeuring.
 De eigenaar antwoordde expliciet: “Ja, start fase 3”. Werkbranch:
-`codex/toetslab-vergelijkingen`, basis actuele GitHub-main `f93de79`
+`codex/toetslab-vergelijkingen`, [PR #38](https://github.com/jtreinders/Oefenlab/pull/38),
+basis actuele GitHub-main `f93de79`
 (inclusief PR #35 en gemergede fase 2, PR #36). Deze fase voegt uitsluitend
 vergelijkingen toe aan het bestaande Toetslab. Krachten (fase 4) is niet gestart.
 
@@ -146,10 +147,23 @@ schermlezer of handmatige docent-/leerlingacceptatie getest.
 
 Tijdens de uitvoering is PR #37 voor de zelfstandige vergelijkingenapp gemergd.
 De nieuwe actuele main `7e179f8` en de wijzigingen aan graph.js, pg.js, pl.js,
-lib.js en de fase-2-overdracht zijn opnieuw gelezen. Deze Toetslab-branch wordt
-op die main gezet; er zijn geen overlappende wijzigingen. De nieuwe lesapp biedt
+lib.js en de fase-2-overdracht zijn opnieuw gelezen. Deze Toetslab-branch is
+zonder conflicten op die main gezet; er zijn geen overlappende wijzigingen. De nieuwe lesapp biedt
 nu ook zelfstandig tekenen. Het Toetslab houdt de hierboven beschreven compacte
 toetsvariant (twee punten en hun rechte), met onafhankelijke beoordeling van de
 hele zichtbare lijn. Die controle gebruikt dezelfde meetkundige redenering als
 de recent gemergde lesapp: bij twee rechten ligt de grootste verticale afwijking
 aan een van beide uiteinden. Geen gekoppelde lesvoortgang of runtime-imports.
+
+
+## Definitieve brede sitecontrole
+
+Na het bijwerken naar `7e179f8` en de laatste lijncontrole is
+`tools/browsertest.py` opnieuw ongewijzigd uitgevoerd. Een tijdelijke
+launch-wrapper koos het geïnstalleerde `/usr/bin/chromium`.
+**57 pagina’s in orde**; uitsluitend de twee reeds bekende breedtewaarschuwingen
+voor Schakelingenlab: practicum 567 px en schakelingenlab 615 px bij 390 px
+schermbreedte. Die bestanden zijn niet gewijzigd. De gerichte fase-3-browserrun
+op deze definitieve code is eveneens op alle vier breedtes geslaagd.
+Repositorycontrole en diffcontrole zijn geslaagd. [PR #38](https://github.com/jtreinders/Oefenlab/pull/38)
+is open voor beoordeling; niets samengevoegd of gepubliceerd.

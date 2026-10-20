@@ -12,6 +12,7 @@ Nieuw: 40 parametrische TL-vraagfamilies voor leerjaar 2–4 binnen dezelfde
 Toetslab-motor. Exacte antwoorden, equivalente balansroutes, tabellen,
 grafieken via twee leerlingpunten, snijpunten, inklemmen en contextvragen.
 Zie [`toetslab-vergelijkingen-fase3.md`](toetslab-vergelijkingen-fase3.md).
+Ter controle: [PR #38](https://github.com/jtreinders/Oefenlab/pull/38).
 Fase 4 (krachten) wacht op afzonderlijke opdracht.
 
 ## Eerdere aanvulling: vlakke figuren, fase 2 — 20 oktober 2026
