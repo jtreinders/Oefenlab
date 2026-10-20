@@ -1,0 +1,53 @@
+import {parse,equal,reducedNotation} from './rational.mjs';
+const numeric=(raw,value)=>equal(parse(raw),parse(value));
+const finite=p=>p&&typeof p.x==='number'&&typeof p.y==='number'&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+export function matchPoints(actual,expected,tolerance){
+ if(!Array.isArray(actual)||actual.length!==expected.length||!actual.every(finite))return false;
+ function assign(i,used){if(i===expected.length)return true;return actual.some((p,j)=>!used.has(j)&&Math.abs(p.x-expected[i].x)<=tolerance&&Math.abs(p.y-expected[i].y)<=tolerance&&assign(i+1,new Set([...used,j])));}
+ return assign(0,new Set());
+}
+function scaleValid(s,points){return !!s&&['xMin','xMax','yMin','yMax','xStep','yStep'].every(k=>typeof s[k]==='number'&&Number.isFinite(s[k]))&&s.xStep>0&&s.yStep>0&&s.xMax>s.xMin&&s.yMax>s.yMin&&(s.xMax-s.xMin)/s.xStep<=60&&(s.yMax-s.yMin)/s.yStep<=60&&points.every(p=>p.x>=s.xMin&&p.x<=s.xMax&&p.y>=s.yMin&&p.y<=s.yMax);}
+export function check(q,raw){
+ const a=q.answer,tol=q.rules.geometricTolerance;let numericCorrect=false,notationCorrect=true,components={};
+ if(a.kind==='number'){numericCorrect=numeric(raw,a.value);notationCorrect=!numericCorrect||parse(raw).d===1n||!Number.isInteger(Number(a.value));}
+ else if(a.kind==='fraction'){
+  numericCorrect=numeric(raw,a.value);
+  if(a.simplified)notationCorrect=reducedNotation(raw);
+  if(a.denominator){const m=/^[+-]?\d+\s*\/\s*(\d+)$/.exec(String(raw).trim());notationCorrect=!!m&&Number(m[1])===a.denominator;}
+ }
+ else if(a.kind==='remainder'){const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(String(raw).trim());numericCorrect=!!m&&Number(m[1])===a.quotient&&Number(m[2])===a.remainder&&Number(m[2])<a.divisor;notationCorrect=!!m;}
+ else if(a.kind==='choice')numericCorrect=String(raw).trim()===a.value;
+ else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));}
+ else if(a.kind==='table')numericCorrect=Array.isArray(raw)&&raw.length===a.values.length&&raw.every((v,i)=>numeric(v,a.values[i]));
+ else if(a.kind==='coordinates')numericCorrect=matchPoints(raw,a.points,tol);
+ else if(a.kind==='graph'){
+  const input=raw&&typeof raw==='object'?raw:{};
+  components.values=Array.isArray(input.values)&&input.values.length===a.values.length&&input.values.every((v,i)=>numeric(v,a.values[i]));
+  components.scale=scaleValid(input.scale,a.points);
+  components.points=matchPoints(input.points,a.points,tol);
+  const line=input.line;
+  components.line=Array.isArray(line)&&line.length===2&&line.every(finite)&&Math.abs(line[1].x-line[0].x)>=1;
+  if(components.line){
+   const slope=(line[1].y-line[0].y)/(line[1].x-line[0].x),intercept=line[0].y-slope*line[0].x;
+   // Hele bedoelde x-interval; een bijna-goed lokaal lijntje is onvoldoende.
+   components.line=[0,3].every(x=>Math.abs(slope*x+intercept-(a.m*x+a.b))<=tol)&&components.scale&&line.every(p=>p.x>=input.scale.xMin&&p.x<=input.scale.xMax&&p.y>=input.scale.yMin&&p.y<=input.scale.yMax);
+  }
+  numericCorrect=Object.values(components).every(Boolean);
+ }
+ const correct=numericCorrect&&notationCorrect;
+ let candidate=null;
+ if(!correct)for(const p of q.patterns||[])if(numeric(raw,p.value)){candidate=p.code;break;}
+ if(a.kind==='graph'&&!components.scale)candidate='scale-reading';
+ return {correct,numericCorrect,notationCorrect,components,candidate,
+  feedback:correct?'✓ Goed. Je kunt verder.':numericCorrect&&!notationCorrect?'! Je waarde klopt. Let op de gevraagde breuknotatie.':a.kind==='graph'?`! Kijk nog eens naar: ${Object.entries(components).filter(([,ok])=>!ok).map(([k])=>({values:'tabelwaarden',scale:'schaalverdeling',points:'punten',line:'rechte lijn'}[k])).join(', ')}.`:'! Nog niet helemaal. Gebruik de hint of probeer een andere aanpak.'};
+}
+export const patterns={
+ 'multiply-add':'Misschien tel je de twee getallen op. Controleer met gelijke groepjes.',
+ 'table-neighbour':'Misschien gebruik je een naburige tafeluitkomst. Controleer één groep meer of minder.',
+ 'operation-confusion':'Misschien verwissel je delen en vermenigvuldigen. Welke bewerking zoekt één groep?',
+ 'remainder-rounding':'Misschien rond je het aantal groepjes af. Tel alleen volle groepjes en bepaal de rest.',
+ 'order-confusion':'Controleer welke bewerking eerst komt.',
+ 'numerator-denominator-add':'Misschien tel je ook de noemers op. Houd gelijke delen even groot.',
+ 'common-denominator':'Controleer of je bij een nieuwe noemer ook de teller hebt aangepast.',
+ 'scale-reading':'Controleer de getallen op de assen en de stapgrootte.'
+};

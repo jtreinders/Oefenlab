@@ -1,0 +1,29 @@
+name: Rekenlab proefversie
+on:
+  pull_request:
+  push:
+    branches: [feature/rekenengine-prototype]
+permissions:
+  contents: read
+jobs:
+  rekenlab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rekenen, adaptiviteit en sessies
+        run: node --test bronnen/rekenlab/tests/model.test.mjs
+      - name: Browser klaarzetten
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rekenlab" --no-audit --no-fund playwright@1.47.0
+          node "$RUNNER_TEMP/rekenlab/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Drie modules en bediening testen
+        env:
+          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
+          PYTHON: python3
+        run: node bronnen/rekenlab/tests/browser.cjs
