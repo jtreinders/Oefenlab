@@ -87,9 +87,11 @@ with sync_playwright() as pw:
  page.click('[data-view="2d"]');page.evaluate("KT.modus('oefenen')")
  for i in [10,11]:
   page.evaluate('(i)=>KT.toon(i)',i);page.wait_for_timeout(300);three()
-  state=page.evaluate('({a:KT.boat(),b:OefenlabRuimte.current.g.userData,m:KT.S.taak.m,p:KT.S.taak.punt})')
+  state=page.evaluate('({a:KT.boat(),b:OefenlabRuimte.current.g.userData,m:KT.S.taak.m,p:KT.S.taak.punt,f:KT.S.taak.familie})')
   assert state['a']['mass']==state['m']==state['b']['mass']
-  assert abs(state['p']['y']-(331+(state['a']['draft']-.44)*50))<1e-8
+  # Zwaartekracht grijpt aan in het zwaartepunt van de boot; de opwaartse kracht in het midden van het verplaatste water.
+  verwacht=340+state['a']['draft']*50/3 if state['f']=='opwaarts' else 331+(state['a']['draft']-.44)*50
+  assert abs(state['p']['y']-verwacht)<1e-8,(i,state['f'],state['p'],verwacht)
   page.click('[data-view="2d"]')
  print('PASS bootopgaven: dezelfde massa, diepgang en aangrijpingspunten in 2D/3D',flush=True)
  go('scheikunde/titreerlab.html');page.evaluate("TL.setTab('vrij')");page.click('[data-v="tit"]');page.wait_for_timeout(350);three()
