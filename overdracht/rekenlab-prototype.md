@@ -19,6 +19,8 @@ Recente Claude-wijzigingen en PR's onderzocht: open PR #43 (`presentatielab-verg
 - Tien eerste antwoorden per sessie, hints en verbeteringen, verschil tussen afgebroken/afgerond, lokale opslag en JSON-export.
 - Interne antwoordmodellen blijven buiten de UI-gegevens. De gedeelde corrector en beslisregels draaien in een module-worker. Een statische worker biedt geen bescherming tegen broninspectie; dit is oefensoftware.
 
+De actuele voorlopige beheersing kan bij onvoldoende recent bewijs weer vervallen; het historische eerste-beheersingsfeit blijft bestaan en wordt niet opnieuw uitgegeven bij opnieuw leren. Op tier 5 wordt verdere succesvolle oefening als consolidatie vastgelegd, zonder een niet-bestaande zesde stap te beloven.
+
 Alle architectuur, tierkenmerken, beslisdrempels, generatoruitbreiding, meetmarges, resultaatinterface en beperkingen staan in [bronnen/rekenlab/LEESMIJ.md](../bronnen/rekenlab/LEESMIJ.md). Het voorgestelde contract staat in [resultaat.schema.json](../bronnen/rekenlab/resultaat.schema.json). Er is geen automatische bezorging naar Rekenhuis en geen spel- of muntberekening.
 
 ## Demonstreren
@@ -50,3 +52,9 @@ De lokale werkmap bevat een via de GitHub-connector verkregen selectie van de ac
 Geen 35 generatorfamilies, 157-doelenbank, 348 leerjaardoelen, boek-/leerjaarselectie, beveiligde toetsing, accounts, duurzaam gevalideerde beheersing, fysieke-apparatenproef of werkende Rekenhuis-ontvanger. De gekozen vaardigheden en tiers zijn een prototype; laat een docent ze kalibreren. Voor schermlezers, Safari/Firefox en echte tablets is nog een afzonderlijke praktijkproef nodig. Conceptinvoer/tekening wordt niet tussentijds opgeslagen; eerdere antwoorden en de actieve opgave wel.
 
 Vervolgadvies: eerst proeflessen met deze drie modules; daarna vaardigheids-ID's/voorwaardennetwerk valideren, het voorgestelde resultaatcontract met de Rekenhuis-ontwikkelaar afspreken en pas dan meer families toevoegen. De catalogustegel hoort bij die afstemming met de lopende Presentatielab-wijziging. Release blijft een afzonderlijk besluit van de eigenaar.
+
+## Eindcontrole na PR #45
+
+PR #45 is tijdens de eindcontrole buiten deze chat samengevoegd en de ontwikkelbranch is verwijderd. Er is vanuit deze uitvoering geen merge of publicatie uitgevoerd. Twee in de eindcontrole gevonden correcties staan daarom op `fix/rekenlab-beheersing-en-tierplafond`, gebaseerd op de daarna actuele main `aa1163b81e81f5a3e5985cdb1716385076bda438`. De vijf betrokken bestanden zijn opnieuw gelezen en waren inhoudelijk gelijk aan de oorspronkelijke PR; geen gelijktijdige bronwijzigingen overschreven.
+
+De correcties onderscheiden consolidatie op tier 5 van een echte promotie en beoordelen actuele beheersing opnieuw bij veranderende prestaties. Nieuwe regressies controleren het tierplafond en verliezen/herwinnen van beheersing met behoud van precies hetzelfde historische eerste-beheersingsfeit. De acht modeltestgroepen met 20.000 generatorgevallen slagen ook na deze correcties. Demo-uitvoer en instructies zijn bijgewerkt; geen wijziging aan UI, generatoren, andere labs of het Rekenhuis-contract.

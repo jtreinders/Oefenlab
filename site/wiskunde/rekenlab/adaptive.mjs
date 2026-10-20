@@ -12,10 +12,11 @@ export function record(learner,q,result,helped,now,config=defaults){
  s.lastPractice=now;s.streak=result.correct&&!helped&&q.tier>=s.tier?s.streak+1:0;s.errors=!result.correct?s.errors+1:0;
  const recent=s.history.slice(-4),repeats=result.candidate?recent.filter(h=>h.candidate===result.candidate).length:0;
  let decision='continue';
- if(s.streak>=config.promoteStreak){s.tier=Math.min(5,s.tier+1);s.streak=0;decision='promote';if(reviewDue)s.reviewPassedAt=now;}
+ if(s.streak>=config.promoteStreak){decision=s.tier<5?'promote':'consolidate';s.tier=Math.min(5,s.tier+1);s.streak=0;if(reviewDue)s.reviewPassedAt=now;}
  if(s.errors>=config.errorStreak){s.tier=Math.max(1,s.tier-1);s.errors=0;decision='support';}
  let firstMastery=null;
- if(mastery(s,config)){
+ const qualifies=mastery(s,config);if(s.mastered&&!qualifies)s.mastered=false;
+ if(qualifies){
   if(!s.mastered)s.masteredAt=now;s.mastered=true;
   if(!learner.firstMastery[q.skillId]){firstMastery={eventId:`mastery:${q.skillId}:${q.questionId}`,skillId:q.skillId,at:now};learner.firstMastery[q.skillId]=firstMastery;}
  }

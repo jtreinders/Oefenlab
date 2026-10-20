@@ -74,6 +74,8 @@ Tiers zijn **per vaardigheid** en geen leerjaren of vergelijkbare scores tussen 
 - Na zeven dagen volgt herhaling met voorrang. Een fout bij herhaling wist het eerste-beheersingsfeit niet. Drie zelfstandige juiste antwoorden op doel-tier vernieuwen de herhalingsdatum. Dit is een eerste herhalingssignaal, geen gevalideerde maat voor duurzame beheersing.
 - Extra ondersteuning kiest één tier lager indien mogelijk. De leerling vraagt de inhoudelijke hint zelf op; het openen van die modus alleen is geen hintgebruik. De lesmodus oefent de gekozen vaardigheden; vrij adaptief verdeelt de opgaven over de selectie. Beide gebruiken dezelfde regels. Vrij proberen registreert geen antwoorden.
 
+De actuele voorlopige beheersing wordt na elk eerste antwoord opnieuw beoordeeld; bij onvoldoende recent bewijs vervalt die status. Het historische eerste-beheersingsfeit blijft behouden, ook na opnieuw leren. Aan het plafond van tier 5 heet de beslissing `consolidate`; de interface belooft dan geen zesde stap.
+
 Alle experimentele getallen staan in `defaults` en kunnen ook via `new Practice(learner, session, config)` worden vervangen. Geen terugreactie vanuit spelresultaten.
 
 ## Interactieve constructie
