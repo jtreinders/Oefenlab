@@ -14,6 +14,7 @@ with sync_playwright() as pw:
  def open_page(width,touch=False,**opts):
   ctx=b.new_context(viewport={'width':width,'height':1000},has_touch=touch,locale='nl-NL',**opts);page=ctx.new_page()
   page.on('pageerror',lambda e:errors.append(str(e)))
+  page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
   page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
   page.on('request',lambda r:external.append(r.url) if not r.url.startswith((args.url,'data:','blob:','about:')) else None)
   page.goto(args.url+'/natuurkunde/hefbomen-katrollen.html');page.wait_for_function('window.Hefbomen && window.OefenlabRuimte');return ctx,page
@@ -60,6 +61,17 @@ with sync_playwright() as pw:
   fill(page,'#pull',0);page.click('#animate');page.wait_for_function('Hefbomen.getState().c.pull>.02');page.click('#pauseMotion');value=state(page)['c']['pull'];page.wait_for_timeout(150);assert state(page)['c']['pull']==value;page.click('#pauseMotion');page.wait_for_function('(v)=>Hefbomen.getState().c.pull>v',arg=value)
   page.locator('[data-animatie-pauze]').click();value=state(page)['c']['pull'];page.wait_for_timeout(150);assert state(page)['c']['pull']==value;page.locator('[data-animatie-pauze]').click();page.wait_for_function('(v)=>Hefbomen.getState().c.pull>v',arg=value)
   page.evaluate('Hefbomen.select(0)');assert not state(page)['motion']['running'];page.click('#geoToggle');assert page.locator('#geo').is_visible();page.locator('#geo').focus();old=page.locator('#geo').get_attribute('transform');page.keyboard.press('ArrowRight');assert old!=page.locator('#geo').get_attribute('transform')
+  # New assessed interaction, numerical alternative and preserved state across views.
+  page.evaluate('Hefbomen.select(2);Hefbomen.mode("practice")')
+  page.select_option('#level','independent')
+  for _ in range(6):page.click('#newTask')
+  page.click('#check');assert not state(page)['solved']
+  field=page.locator('[data-numeric="practiceValue"]');field.fill(str(state(page)['task']['answer']));field.press('Tab')
+  page.locator('[data-view="3d"]').click();page.wait_for_function('OefenlabRuimte.el.dataset.ready==="true"')
+  page.locator('[data-view="2d"]').click();page.click('#check');assert state(page)['solved']
+  assert state(page)['stats']['2']['corrected']==1
+  page.reload();assert state(page)['stats']['2']['corrected']==1
+  assert page.evaluate('document.documentElement.scrollWidth')<=width+2
   page.screenshot(path=f'/tmp/hefbomen-{width}.png',full_page=True)
   print(f'PASS {width}px: '+('touch-emulatie' if touch else 'muis')+', toetsenbord, zes 3D-takels, camera, pauze/hervatten, bouwvalidatie en geodriehoek',flush=True);ctx.close()
  ctx,page=open_page(1280,reduced_motion='reduce');free(page,5);page.click('#animate');assert state(page)['c']['pull']==1 and not state(page)['motion']['running']

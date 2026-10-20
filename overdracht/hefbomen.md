@@ -278,3 +278,191 @@ launch-instelling; het gedeelde testscript is ongewijzigd.
 schermlezerproef en geen Safari/Firefox-proef. Emulatie is geen bewijs van werking
 op een fysiek touchscreen. Controleer die apparaten vóór publicatie. De gewenste
 praktijkfoto’s zijn nog niet beschikbaar.
+
+---
+
+## Opdracht 2 — modelcontrole, bediening en oefenen, 20 oktober 2026
+
+**Status: ter controle.** Basis GitHub-main `b97b671`; eigen branch
+`codex/hefbomen-katrollen-verbeteren`. Geen merge of publicatie uitgevoerd.
+Deze sectie is leidend voor de aanvullende ronde; historische testresultaten
+hierboven blijven herkenbaar als resultaten van de vorige ronde.
+
+### Bevindingen: fouten en verbeterwensen
+
+Bevestigde fouten/beperkingen in de uitgangsversie:
+
+- Een fout antwoord zette `usedHelp` op waar. Daardoor kreeg zelfstandig
+  verbeteren ten onrechte geen zelfstandige score. Een foutpoging wordt nu
+  apart geregistreerd; alleen getoonde hulp telt als hulp.
+- De universele tolerantie 0,035 accepteerde bijvoorbeeld 2,01 touwdelen.
+  Telantwoorden zijn nu exact; reken- en meetantwoorden hebben eigen grenzen.
+- Sleepacties werden al op pointercancel/lostpointercapture beëindigd, maar
+  misten expliciete beëindiging bij vensterfocusverlies en onderwerpnavigatie.
+  Dit wordt nu voor gewicht, D, touwhandvat en geodriehoek afgehandeld.
+  Een tweede pointer kan een actieve gewicht-/touwsleepactie niet overnemen;
+  armconstructie accepteert uitsluitend de primaire aanwijzer.
+- De strengere consolecontrole vond een ontbrekend automatisch favicon-verzoek.
+  Een expliciete lege data-icoonverwijzing voorkomt dat verzoek voor deze app.
+
+Onderzochte vermoedens die **geen bevestigde fout** bleken:
+
+- `model.arm().momentSign`, render-readout en updateMotion hadden dezelfde
+  tekenafspraak. De parameters p en a moeten als draaipunt en aangrijpingspunt
+  worden gelezen. Geen teken omgedraaid; wel de dubbele momentformule vervangen
+  door een gezamenlijke modelfunctie en onafhankelijk getest.
+- De zes touwroutes, aantallen dragende delen en kracht-/afstandverhoudingen
+  zijn correct bevonden, inclusief de touwbevestiging bij drie dragende delen.
+
+Gerichte verbeterwensen uitgevoerd: numerieke alternatieven voor sliders,
+interactief beoordeeld evenwicht, gerichte feedback, meer oefenvariatie,
+moeilijkheidslabels en uitschakelbare hulplijnen/momentuitkomsten bij Vrij proberen.
+
+### Natuurkundige conventie en behoud
+
+Model: x rechts, y omhoog; linksom positief, rechtsom negatief.
+Onafhankelijk moment: `r_x F_y − r_y F_x`. Een kracht door D geeft nulmoment.
+De arm is de loodrechte afstand tot de werklijn, niet de balklengte of automatisch
+D–A. SVG gebruikt y omlaag en dus een tegengesteld rotatieteken; 3D gebruikt weer
+y omhoog. `model.torque()` verbindt arm, richting, readout en beweging.
+
+Alle oorspronkelijke 40 varianten, uitlegstappen, werkplaatsen, 2D/3D,
+animeren/pauzeren/hervatten/resetten, bouwmodus en opslag blijven beschikbaar.
+Geen externe runtime-afhankelijkheden toegevoegd. Andere apps zijn ongewijzigd.
+
+### Oefenen en feedback
+
+48 varianten, waarvan acht aanvullingen:
+
+1. Draaipunt herkennen aan de letter D.
+2. Nulmoment bij een werklijn door D berekenen.
+3. Moment berekenen bij een schuine kracht met gegeven loodrechte arm.
+4. Moment bij een loodrechte kracht met gevarieerde kracht en arm.
+5. Zelf F₂ instellen voor evenwicht.
+6. Zelf het aangrijpingspunt van F₂ verschuiven voor evenwicht.
+7. Arbeid van de trekkracht berekenen met arbeidsbehoud; massa, hijshoogte en
+   takeltype variëren over de oefencycli.
+8. Voorspellen hoe de trekkracht verandert bij verdubbelde lastmassa.
+
+Basis/Toepassen/Verdieping staat boven iedere opdracht. Bestaande opdrachten
+voor onbekende kracht/arm, meerdere krachten, balkmassa, vergelijken van takels
+en hijs-/touwafstand blijven staan. De interactieve opgaven tonen voor controle
+geen momentuitkomst; de oplossing stelt de juiste toestand in en blokkeert
+verder wijzigen van die afgeronde opgave.
+
+Foutfeedback richt zich op loodrechte arm, draairichting, balkmassa, dragende
+stukken, afstandsverhouding of eenheid, zonder meteen het getal te onthullen.
+Hints en uitwerkingen blijven aparte knoppen.
+
+Voortgang kent nu vier categorieën: `direct`, `corrected`, `hint`, `solution`.
+Direct en zelfstandig verbeterd tellen allebei als zelfstandig; hulpniveau Met
+hulp toont al een hint en telt daarom als hulpgebruik. Iedere opgave telt
+hoogstens eenmaal. Bestaande `done`/`own`-scores blijven behouden; historische
+opgaven kunnen achteraf niet betrouwbaar over de vier nieuwe categorieën worden
+verdeeld. Alleen de bestaande lokale opslag wordt gebruikt.
+
+### Antwoordtoleranties
+
+| Antwoordsoort | Grens |
+|---|---|
+| Aantal touwdelen | Exact; geen fractionele marge |
+| Berekening | Afronden op 2 decimalen; ±0,005 met 1e-9 rekenruis |
+| Arm meten | Bestaande ±0,035 m |
+| Arm tekenen | Bestaande 0,07 m per eindpunt |
+| Interactief evenwicht | Netto moment < 1e-8 N·m, exact bereikbaar op rooster |
+| Conceptuele keuze | Exacte aangeboden keuze |
+
+Komma en punt worden geaccepteerd. Eenheid mag wegblijven wanneer die al bij
+het invoerveld staat; een expliciete verkeerde eenheid wordt afgewezen.
+Er is geen stilzwijgende omzetting van cm naar m of kg naar N. Moment accepteert
+N·m, Nm en N*m. De rekencontrole in de werkplaats gebruikt dezelfde antwoordparser.
+
+### Bediening
+
+- Muis/touch/pen blijven via Pointer Events werken. Aanwijs-offset en het
+  oorspronkelijke instelrooster blijven behouden; er is geen tweede sleepsysteem.
+- Gewicht en D: slepen of pijltjes; Shift geeft grotere stappen. Delete/Backspace
+  verwijdert een gewicht; Enter/spatie plaatst een aangeboden massablok.
+- Touw: slepen in de getoonde trekrichting; pijltjes, Home en End blijven werken.
+- Geodriehoek: slepen/pijltjes; A/D draaien; bestaande hoekslider blijft aanwezig.
+- Arm tekenen: twee primaire aanwijzingen of bestaande eindpuntvelden.
+- Bij sliders staat een numeriek alternatief met komma-ondersteuning. Het volgt
+  de bestaande minimum-/maximumwaarden en roosterstappen; ongeldige waarden
+  geven een invoermelding. Tabs behouden pijltjes, Home en End.
+- Navigatie, pointercancel, captureverlies, focusverlies en verborgen document
+  ruimen sleepacties op. De bestaande animatiepauze bij verborgen document blijft.
+- ‘Toon hulplijnen en momenten’ schakelt hulp bij Vrij proberen uit, inclusief
+  de 3D-armconstructie. De instelling blijft bij wisselen van kijkstand behouden.
+- Op telefoon blijft het aparte tekenvenster horizontaal verschuifbaar wanneer
+  er geen sleepbediening actief is. De pagina zelf loopt niet horizontaal over.
+
+### Gewijzigde bestanden
+
+- `bronnen/hefbomen/hefbomen-work/model.js`: gezamenlijke momentfunctie,
+  antwoordparser en parametrische aanvullende oefeningen.
+- `bronnen/hefbomen/hefbomen-work/app.js`: hulpregistratie, bankvoorbereiding,
+  interactieve opdrachten, numerieke alternatieven en pointerlevenscyclus.
+- `bronnen/hefbomen/hefbomen-work/shell.html`: velden/hulpschakelaar,
+  tekenafspraak en voorkomen favicon-verzoek.
+- `site/natuurkunde/hefbomen-katrollen.html`: opnieuw gebouwde leerlingpagina.
+- `site/gedeeld/ruimte-hefbomen.js`: uitsluitend de eigen 3D-adapter; de
+  hulpschakelaar geldt ook voor de ruimtelijke armconstructie.
+- `bronnen/hefbomen/tests/audit.cjs`, `assessment.cjs`: onafhankelijke model- en
+  bankcontrole en regressies voor alle 48 varianten en voortgangscategorieën.
+- `bronnen/hefbomen/tests/browser.py`, `input-browser.py`: aanvullende
+  browsercontroles voor interactief oefenen, console, multitouch en focusverlies.
+- Eigen README, natuurkundige audit en deze overdracht: reproduceerbare controles
+  en resultaten. Gedeelde sitecode en tools zijn verder ongewijzigd.
+
+### Testresultaten en beperkingen
+
+Zie de afrondende testregistratie hieronder. De modellen blijven ideaal:
+katrollen zonder massa/wrijving, g = 10 N/kg, langzaam hijsen. Kantelen toont
+uitsluitend de begindraairichting; er is geen nieuwe rotatiedynamica toegevoegd.
+
+Geen fysieke telefoon, tablet, Chromebook, digibord of penhardware getest.
+Geen Safari/iOS, Firefox of afzonderlijke schermlezerproef. Touch- en pentests
+zijn Chromium-emulatie. De bestaande praktijkfoto-wensen blijven open. De
+herkenningsvragen hebben bewust een beperkte bank; 10.020 tests betekenen geen
+10.020 unieke vragen. Er zijn 394 verschillende configuraties in deze steekproef.
+
+### Afrondende testregistratie — 20 oktober 2026
+
+Alle onderstaande controles zijn in deze ronde uitgevoerd en geslaagd:
+
+- `node bronnen/hefbomen/tests/audit.cjs`: onafhankelijk kruisproduct,
+  momentensommen/balkmassa, alle zes echte touwroutes, dragende delen uit
+  bewegende bevestigingen, constante touwlengte, arbeidsbehoud, grenzen,
+  eenheden en afronding; **10.020 opgaven, 48 varianten, 394 configuraties**.
+- `NODE_PATH=/workspace/oefenlab-test-deps/node_modules node
+  bronnen/hefbomen/tests/assessment.cjs`: alle **48 varianten** in de gebouwde
+  HTML, beide interactieve opdrachten, correcte oplossingstoestand, vier
+  scorecategorieën, herladen, exacte telling, komma/eenheid, numerieke invoer,
+  uitschakelen hulp en animatierichting aan beide zijden van D.
+- Bestaande `model.cjs`, `hefbomen-work/test.cjs`, `learning.cjs`, `pulley.cjs`
+  en `workshop.cjs`: oorspronkelijke 28 en 40 oefeningen, begripscontroles,
+  constructies, geodriehoek, gewichten, balkmassa, bouwen en animatieregressies.
+- `python3 bronnen/hefbomen/tests/browser.py`: Chromium **154.0.8037.57**,
+  **390, 768, 1280 en 1920 px**. Muis/touch-emulatie/toetsenbord, alle onderwerpen
+  en tabs, zes daadwerkelijk gerenderde 3D-katrollen, behoud van toestand bij
+  kijkstandwissel, camera, lokale/globale pauze/hervatten/resetten, interactieve
+  opgave met numerieke invoer, zelfstandig verbeteren en voortgang na herladen.
+  Ook verminderde beweging en geblokkeerde opslag. Geen pagina-overloop,
+  JavaScript-/consolefouten, ontbrekende bestanden of externe verzoeken.
+- `python3 bronnen/hefbomen/tests/input-browser.py`: pen-emulatie voor gewicht/D,
+  touchcancel, tweede aanraking, focusverlies, onderwerpnavigatie met capture,
+  geen scroll tijdens slepen, geodriehoek, 3D-draaien/pinch en gestapelde gewichten.
+- `python3 tools/browsertest.py`: **57 pagina’s in orde**; uitsluitend de twee
+  reeds bekende waarschuwingen voor pagina-overloop op 390 px in
+  `schakelingenlab.html` en `practicum.html`. Deze andere apps zijn ongewijzigd.
+  Het ongewijzigde script is via een tijdelijke launcher uitgevoerd met
+  `/usr/bin/chromium`, omdat het standaard Playwright-browserpad hier ontbreekt.
+- `python3 tools/controleer.py`: **72 HTML-bestanden, alles in orde**.
+- `python3 bronnen/hefbomen/hefbomen-work/build.py --check`, `git diff --check`:
+  geslaagd. Bouwbron en leerlingpagina zijn bytegelijk volgens de buildcontrole.
+- Visuele controle van de interactieve opgave op 390 px: bestaande stijl,
+  leesbare bediening, numeriek alternatief en apart verschuifbaar tekenvenster.
+
+De browsertests gebruiken een lokale HTTP-server en softwarematige WebGL.
+Geen nieuwe afhankelijkheden of wijzigingen aan de algemene testtools nodig.
+GitHub-main is vlak voor oplevering opnieuw opgehaald en bleef `b97b671`.
