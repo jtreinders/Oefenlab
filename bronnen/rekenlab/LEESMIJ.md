@@ -10,6 +10,7 @@ Vanuit de repositoryroot, met Python 3 en Node 20 of hoger:
 python -m http.server 8000 --directory site
 # Open http://localhost:8000/wiskunde/rekenlab/
 node --test bronnen/rekenlab/tests/model.test.mjs
+node --test bronnen/rekenlab/tests/g1-regressions.test.mjs
 node bronnen/rekenlab/demo.mjs
 ```
 
@@ -27,7 +28,7 @@ python tools/browsertest.py
 
 Op Windows kan `REKENLAB_BROWSER` het pad naar een al geïnstalleerde Chromium/Edge-browser aangeven. `NODE_PATH` wijst dan naar de beschikbare node_modules-map; `PYTHON` kan de Python-executable aanwijzen. De browserproef start en stopt zelf zijn HTTP-server op poort 8098. Geen vaste browserwachttijden; wachten op zichtbare staat en servergereedheid. `REKENLAB_QUICK=1` draait alleen de gerichte bedieningsregressies en vervangt geen volledige run.
 
-`.github/workflows/rekenlab.yml` draait model- en browserproeven. De bestaande workflow blijft de algemene repositorycontrole uitvoeren. Geen wijzigingen aan bestaande workflows of tools.
+`.github/workflows/rekenlab.yml` draait model- en browserproeven. `model.test.mjs` importeert ook de G1-regressies; de afzonderlijke opdracht hierboven is voor gericht herhalen. De bestaande workflow blijft de algemene repositorycontrole uitvoeren. Geen wijzigingen aan bestaande workflows of tools.
 
 ## Architectuur
 
@@ -68,15 +69,23 @@ Tiers zijn **per vaardigheid** en geen leerjaren of vergelijkbare scores tussen 
 
 - Begin per vaardigheid op tier 1; elke vaardigheid houdt een eigen geschiedenis bij.
 - Drie opeenvolgende juiste eerste antwoorden zonder inhoudelijke hint op de actuele of hogere tier verhogen maximaal één tier. Antwoorden op een lagere tier verhogen de doel-tier niet. Een hint verbreekt de zelfstandige reeks.
-- Eén fout verlaagt niets. Drie opeenvolgende foute eerste antwoorden verlagen maximaal één tier en starten zo mogelijk een relevante voorvaardigheid. Na twee zelfstandige juiste antwoorden daarop volgt de oorspronkelijke vaardigheid. De terugkeer kan een volgende sessie beslaan; de route wordt opgeslagen.
+- Eén fout verlaagt niets. Drie opeenvolgende foute eerste antwoorden verlagen maximaal één tier en starten zo mogelijk een voorvaardigheid. Na twee zelfstandige juiste antwoorden daarop volgt een hercheck op het eigen actuele niveau van de oorspronkelijke vaardigheid. Ook na maximaal vier voorvaardigheidsvragen volgt die hercheck: dit begrenst de hulproute, maar is geen bewijs dat de voorkennis beheerst is. Bij een aangepaste `prerequisiteSuccesses` boven vier groeit de limiet mee. Een hulproute start geen recursieve keten van steeds verdere voorvaardigheden. Na de hercheck volgen eerst twee gewone opgaven voor dat oorspronkelijke doel voordat een nieuwe hulproute kan starten. Andere geselecteerde doelen kunnen tussendoor aan bod komen.
 - Een kandidaat-foutpatroon wordt pas na minstens twee overeenkomsten in de laatste vier pogingen als **vermoeden** teruggekoppeld. Een diagnostische vervolgvraag is een nieuwe, onafhankelijk meetellende opgave op de voorvaardigheid; geen zekere diagnose uit één toevallige uitkomst. Waar geen voorvaardigheid beschikbaar is, volgt nieuwe variatie met hintmogelijkheid.
-- Voorlopig beheerst: tier minstens 3; minimaal 12 relevante recente antwoorden binnen maximaal 20; relevant betekent tier minstens actuele tier min één. Minstens 85% juist, minstens 70% juist én zonder hint, minstens twee zelfstandig juiste varianten. Vergelijking gebeurt met gehele kruismultiplicatie, zonder percentage-afronding: bij 12 pogingen zijn minstens 11 juiste nodig. Deze iets strengere interpretatie van zelfstandigheid voorkomt dat zelfstandige fouten meetellen als beheersingsbewijs.
+- Voorlopig beheerst: tier minstens 3; minimaal 12 relevante recente antwoorden binnen maximaal 20; relevant betekent op of boven de actuele vaardigheidstier. Lagere ondersteuningsopgaven vormen geen bewijs voor beheersing van een hoger doel. Minstens 85% juist, minstens 70% juist én zonder hint, minstens twee zelfstandig juiste varianten. Vergelijking gebeurt met gehele kruismultiplicatie, zonder percentage-afronding: bij 12 pogingen zijn minstens 11 juiste nodig. Deze iets strengere interpretatie van zelfstandigheid voorkomt dat zelfstandige fouten meetellen als beheersingsbewijs.
 - Na zeven dagen volgt herhaling met voorrang. Een fout bij herhaling wist het eerste-beheersingsfeit niet. Drie zelfstandige juiste antwoorden op doel-tier vernieuwen de herhalingsdatum. Dit is een eerste herhalingssignaal, geen gevalideerde maat voor duurzame beheersing.
-- Extra ondersteuning kiest één tier lager indien mogelijk. De leerling vraagt de inhoudelijke hint zelf op; het openen van die modus alleen is geen hintgebruik. De lesmodus oefent de gekozen vaardigheden; vrij adaptief verdeelt de opgaven over de selectie. Beide gebruiken dezelfde regels. Vrij proberen registreert geen antwoorden.
+- Extra ondersteuning begint één tier lager indien mogelijk. Na twee zelfstandige successen of maximaal vier lagere opgaven volgt een zelfstandige hercheck op de actuele doel-tier. Bij succes blijft die hercheck actief, zodat de bestaande reeks van drie zelfstandige successen promotie kan bewijzen; bij een fout of hint volgt opnieuw lagere ondersteuning. Na een tierwisseling begint de ondersteuning voor die nieuwe tier opnieuw. De leerling vraagt de inhoudelijke hint zelf op; het openen van die modus alleen is geen hintgebruik. Een voorvaardigheid wordt op haar eigen niveau getoetst; een hercheck van het oorspronkelijke doel ook. Vrij proberen registreert geen antwoorden.
+- Lesmodus, ondersteuning en vrij adaptief verdelen oefentijd over de geselecteerde doelen met dezelfde planner. Iedere vraag telt voor precies één gekozen doel; een voorvaardigheidsvraag gebruikt de oefenbeurt van het oorspronkelijke doel. De score is het aantal ingediende antwoorden sinds de laatste beurt, plus een begrensde voorsprong voor verschuldigde herhaling (het aantal geselecteerde doelen) en voor een gereedstaande terugkeer (één). De hoogste score krijgt de volgende beurt; bij gelijke score beslist de selectievolgorde. Zo weegt didactische noodzaak mee zonder onbeperkte voorrang. Bij meer dan tien geselecteerde doelen past niet ieder doel in één reeks; de verdeling loopt daarom door over reeksen en afgebroken sessies.
+- Variantkeuze gebruikt een eigen cyclische teller per vaardigheid. De maximaal honderd bewaarde antwoorden zijn geen teller. Een niet-beantwoorde, afgebroken opgave verbruikt geen variant of oefenbeurt.
 
 De actuele voorlopige beheersing wordt na elk eerste antwoord opnieuw beoordeeld; bij onvoldoende recent bewijs vervalt die status. Het historische eerste-beheersingsfeit blijft behouden, ook na opnieuw leren. Aan het plafond van tier 5 heet de beslissing `consolidate`; de interface belooft dan geen zesde stap.
 
-Alle experimentele getallen staan in `defaults` en kunnen ook via `new Practice(learner, session, config)` worden vervangen. Geen terugreactie vanuit spelresultaten.
+De bestaande beheersingsdrempels staan in `defaults` en kunnen ook via `new Practice(learner, session, config)` worden vervangen. Geen terugreactie vanuit spelresultaten.
+
+G1 voegt daarnaast een begrenzing van vier hulpvragen (minimaal `prerequisiteSuccesses`), twee gewone doelvragen na een hercheck en de hierboven beschreven planningsvoorsprong toe in `session.mjs`. Dit zijn voorlopige routeringskeuzes, geen didactisch gevalideerde beheersingsnormen. Zij veranderen de bestaande drempels voor promotie of het historische eerste-beheersingsfeit niet.
+
+De lokale opslag blijft schema 1. `learner.planner` bewaart beurt/wachttijd, afzonderlijke hulproutes, lagere ondersteuning en pauzes per oorspronkelijk doel; `skill.nextVariant` bewaart de variantcyclus. Oude `supportRoute`/`returnTo`-velden worden bij herstel overgenomen. Een oude actieve opgave zonder de nieuwe routevelden blijft beantwoordbaar en behoudt haar vooraf vastgelegde moeilijkheidsrelatie. Bestaande historische antwoorden en eerste-beheersingsfeiten blijven bewaard. De strengere uitsluiting van lager-tier-bewijs wordt pas bij de volgende antwoordverwerking toegepast; een actuele status kan dan vervallen bij onvoldoende bewijs op het doel-niveau.
+
+G1 kalibreert geen inhoudelijke foutpatronen, kiest geen gerichte tafelkennis en definieert geen inhoudsvariatie buiten de bestaande variantlabels (G2). De oude herhalingsstreak en de identiteit van actieve exports blijven voor G3. Het resultaatcontract 1.0 en de Rekenhuis-interface zijn ongewijzigd; de planner wordt niet meegeëxporteerd.
 
 ## Interactieve constructie
 
