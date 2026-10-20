@@ -37,6 +37,7 @@ initPage({id:'pk',
  parts:[
   {id:'verg',title:'Welke vergelijking?',goal:4,intro:'Lees het verhaal. Vervang de grootheid in de formule door het getal.',make:G.klemverg},
   {id:'klem',title:'Inklemmen',goal:3,intro:'Maak de vergelijking en klem de oplossing in. De tabel houdt je pogingen bij.',make:G.klem},
+  {id:'proces',title:'Stap voor stap inklemmen',goal:3,intro:'Beoordeel elke uitkomst. Zoek twee grenzen en maak het interval minstens twee keer kleiner. Een juiste gok alleen rondt deze procesoefening niet af.',make:G.klemProces},
   {id:'graf',title:'Schatten met een grafiek',goal:3,intro:'Schat eerst met de grafiek. Begin met inklemmen bij je schatting.',make:G.klemgraf},
   {id:'kaal',title:'Vergelijkingen',goal:3,intro:'Los op met inklemmen.',make:G.klemkaal},
   mixPart(['zoek','bedek','klem','klemkaal'])]});

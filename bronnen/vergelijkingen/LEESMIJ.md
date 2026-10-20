@@ -52,3 +52,7 @@ historische Playwright-tests en bevatten nog paden uit de oude werkmap.
 ## Zelf tekenen (fase 2)
 
 `graph.js` bevat naast de begeleide stappen ook `ownTableStep`, `drawLineStep`, `checkDrawnLine` en `drawResultAfter`. `pg.js` en `pl.js` bieden daarvoor het aparte onderdeel `zelf`. Bestaande onderdelen en voortgangs-ID’s blijven behouden. Testcommando’s en benodigdheden staan in `tests/FASE2-LEESMIJ.md`; bevindingen in `overdracht/vergelijkingen-fase2.md`.
+
+## Stap voor stap inklemmen (fase 3)
+
+`klemproces.js` voegt een afzonderlijk exact procesmodel (`makeKlemProcess`) en een invoerstap (`processKlemStep`) toe. `pk.js` biedt het onderdeel `proces` op K/T/H. De bestaande vrije inklemstappen blijven intact. `build2.py` neemt de bron mee vóór `gen.js`. Alleen het nieuwe proces gebruikt BigInt voor exacte tussenproducten; gedeelde breukenfuncties zijn niet verplaatst of aangepast. Testcommando’s: `tests/FASE3-LEESMIJ.md`. Rapport en scope: `overdracht/vergelijkingen-fase3.md`.
