@@ -1,0 +1,47 @@
+Presentaties voor het Presentatielab
+====================================
+
+Elke presentatie is één .js-bestand in deze map, en staat in de lijst in
+presentatielab/index.html (<script src="dias/....dias.js"></script>).
+Eén presentatie per onderwerp. Gebruik dezelfde leerdoelen als de vragenbank
+van dat onderwerp in het Toetslab (zelfde id's en teksten).
+
+PRESENTATIELAB.add({
+  id:'kort-id', vak:'wiskunde|natuurkunde|scheikunde|biologie|aardrijkskunde|engels',
+  titel:'Onderwerp', jaren:[2,3], omschrijving:'Eén zin.',
+  niveaus:[['k','vmbo kader/TL'],['t','TL'],['h','havo']],   (mag weg)
+  toets:'id-van-de-toetslab-bank',                            (mag weg: link op de laatste dia)
+  leerdoelen:[ {id:'x', t:'Je kunt …', lab:['../map/app.html','Oefen in: …']} ],
+  dias:[ … ]
+});
+
+Het Presentatielab maakt zelf: een begindia met alle leerdoelen, vóór elk leerdoel
+een dia met dat leerdoel, en een slotdia met de labs en de oefentoets.
+De dia's komen per leerdoel bij elkaar, in de volgorde van de leerdoelen.
+
+Elke dia:
+  ld       het leerdoel (verplicht)
+  lv       (mag weg) alleen voor deze niveaus, bijvoorbeeld 'th' of 'h'
+  titel    de kop (html mag, zoals <i>x</i>)
+  tekst    een alinea
+  regel    een regel in een gekleurd blok
+  punten   ['…','…']  een opsomming
+  som      [['vergelijking','bewerking','uitleg'], …]  regels onder elkaar,
+           de bewerking (zoals − 4 of : 3) staat ernaast in de vakkleur
+  tabel    {liggend:true, rijen:[['x',0,1,2],['y',3,5,7]]}  of
+           {kop:['a','b'], rijen:[[1,2],[3,4]]}
+  na       een alinea onder de rest
+  vraag    ['de vraag','het antwoord']  het antwoord komt na een klik of →
+  grafiek  {x:[0,12], y:[0,100], dx:2, dy:10, xnaam:'…', ynaam:'…', alt:'wat je ziet',
+            lijnen:[{naam:'A', punten:[[0,20],[12,80]], stippen:true, label:[x,y]}],
+            punt:[10,70,'snijpunt']}
+           de eerste lijn is doorgetrokken in de vakkleur, de tweede gestreept
+  live     {src:'../map/app.html#…&embed=1', titel:'…', h:560, open:'link zonder embed', breed:true}
+           een lab dat echt werkt op de dia. Alleen labs met een kale weergave (embed=1),
+           zoals wiskunde/vergelijkingen/balansmethode.html.
+  lab      ['../map/app.html','Oefen dit in: …']  link onder de dia
+  stap:true   punten, som-regels of tabelrijen komen één voor één (→ of Volgende)
+
+Paden zijn gezien vanuit presentatielab/index.html, dus beginnen met ../
+Controleer na het toevoegen of elke link werkt: tools/controleer.py ziet paden in
+.js-bestanden niet.

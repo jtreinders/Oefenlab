@@ -60,6 +60,9 @@ window.VAKKEN = [
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
   ]},
+  { id: "presentatielab", naam: "Presentaties", kleur: "#16233b", onderwerpen: [
+    { id: "presentaties", naam: "Alle vakken", icoon: "boek" }
+  ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "literatuur", naam: "Literatuur (vwo 6)", icoon: "boek" }
   ]}
@@ -382,6 +385,16 @@ window.ONDERDELEN = [
     tekst: "Maak een oefentoets per onderwerp. Kies je vak, leerjaar en niveau. Na het nakijken zie je per leerdoel wat je nog moet oefenen.",
     plaatje: "img/toetslab.jpg",
     bestand: "toetslab/toetslab.html"
+  },
+
+  /* ================= Presentaties (alle vakken) ================= */
+  {
+    vak: "presentatielab", onderwerp: "presentaties",
+    titel: "Presentatielab",
+    soort: "Presentatie",
+    tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
+    plaatje: "img/presentatielab.jpg",
+    bestand: "presentatielab/index.html"
   },
   /* ================= Engels (tijdelijk) ================= */
   {
