@@ -118,6 +118,20 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 .adv .eerder{font-weight:400;font-style:italic}
 .adv .ol-btn-ghost{color:var(--ol-ink)}
 .profiel summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+/* Krachtenbank: uitsluitend lokale schema's en invoer. */
+.fy-plot,.fy-schema,.fy-meter{display:block;width:100%;height:auto;max-width:520px;margin-inline:auto}
+.fy-schema{max-height:440px}.fy-meter{max-height:260px}
+.fy-plot text,.fy-schema text,.fy-meter text{font:20px var(--ol-font);fill:var(--ol-ink)}
+.fy-grid{stroke:var(--ol-line);stroke-width:1}.fy-lijn,.fy-dun,.fy-touw,.fy-veer{fill:none;stroke:var(--ol-ink);stroke-width:2}.fy-dun{stroke-width:1.5}.fy-touw{stroke:var(--vak);stroke-width:4}.fy-veer{stroke-dasharray:5 3}
+.fy-last{fill:var(--vak-soft);stroke:var(--ol-ink);stroke-width:2}.fy-vast{fill:var(--ol-line);stroke:var(--ol-ink);stroke-width:2}.fy-ink{fill:var(--ol-ink)}.fy-water{fill:var(--ol-bg);stroke:var(--ol-line);stroke-width:2}
+.fy-kracht path,.fy-gegeven path,.fy-model path{fill:none;stroke-width:3}.fy-kracht path,.fy-kracht polygon{stroke:var(--vak);fill:var(--vak)}.fy-gegeven path,.fy-gegeven polygon{stroke:var(--ol-ink);fill:var(--ol-ink)}.fy-model path,.fy-model polygon{stroke:var(--ol-good);fill:var(--ol-good)}
+.fy-leerlingpunt{fill:var(--vak)}.fy-modelpunt{fill:var(--ol-good)}
+.fy-invoer{display:block;max-width:22em;margin-block:8px}.fy-invoer input{display:block;width:100%;min-width:0}
+.fy-coords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fy-coords fieldset{min-width:0;border:1px solid var(--ol-line);border-radius:8px;padding:8px}
+.fy-tools{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}.fy-tools [aria-pressed=true]{border-color:var(--vak);background:var(--vak-soft)}
+.fy-zoom select{min-height:44px;font:inherit;border:2px solid var(--ol-line);border-radius:8px;padding:4px 8px;background:#fff;color:var(--ol-ink)}
+.fy-pan{overflow:auto;max-width:100%;border:1px solid var(--ol-line);border-radius:8px;margin-block:10px}.fy-pan .fy-plot{max-width:none;margin:0;touch-action:pan-x pan-y}
+.fy-grip{fill:#fff;fill-opacity:.85;stroke:var(--vak);stroke-width:2;vector-effect:non-scaling-stroke;touch-action:none;cursor:grab}.fy-grip:focus{outline:3px solid var(--ol-ink);outline-offset:3px}.fy-leider{stroke:var(--ol-soft);stroke-dasharray:4 3;fill:none;pointer-events:none}
 
 </style>
 </head>
@@ -200,7 +214,7 @@ function setVak(v){ document.body.dataset.vak=v||''; }
 /* ---------- vragen kiezen ---------- */
 const forNiv=(q,niv)=>!q.niv||!niv||q.niv.includes(niv);
 const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
-const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen'];
+const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen','fysica-getal','fysica-velden','kracht-vector','kracht-punt','kracht-pijl'];
 const isReken=q=>q.type==='bereken'||q.reken===true;
 const forSoort=(q,soort)=>!soort||soort==='alle'||q.type==='bereken'||(soort==='open'?OPENTYPES.includes(q.type):!OPENTYPES.includes(q.type));
 function pickQuestions(bank,{niv,lds,n,soort,filter,jaar,moeilijkheid}){
@@ -220,7 +234,7 @@ function pickQuestions(bank,{niv,lds,n,soort,filter,jaar,moeilijkheid}){
 const maxP=q=>q.p||1;
 
 /* ============================================================ STARTSCHERM */
-function renderHome(){ CUR=null; setVak(SEL.vak);
+function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=null; setVak(SEL.vak);
   const B=TOETSLAB.banken, vakken=[...new Set(B.map(b=>b.vak))], jaren=[...new Set(B.flatMap(b=>b.jaren||[]))].sort(), nivs=NIVEAUS.filter(([k])=>B.some(b=>(b.niveaus||[]).includes(k)));
   const match=B.filter(b=>(!SEL.vak||b.vak===SEL.vak)&&(!SEL.jaar||(b.jaren||[]).includes(SEL.jaar))&&(!SEL.niv||(b.niveaus||[]).includes(SEL.niv)));
   const seg=(id,opts,cur)=>`<div class="ol-seg" id="${id}" role="group">${opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('')}</div>`;
@@ -240,7 +254,7 @@ function renderHome(){ CUR=null; setVak(SEL.vak);
 }
 
 /* ============================================================ TOETSPAGINA (instellen) */
-function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
+function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
   const pref=loadJ('toetslab-pref-'+id,{}); const niv=pref.niv&&b.niveaus.includes(pref.niv)?pref.niv:(SEL.niv&&b.niveaus.includes(SEL.niv)?SEL.niv:b.niveaus[0]);
   const st={niv,mode:pref.mode||'oefen',n:pref.n||15,soort:pref.soort||'alle',lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
   if(b.generatief){
@@ -263,7 +277,7 @@ function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) ret
       <fieldset class="ldset"><legend class="ol-label">Wat wil je oefenen?</legend>
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
         ${lds.map(l=>`<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${st.lds.includes(l.id)?'checked':''}><span>${esc(l.t)}</span></label>`).join('')}</fieldset>
-      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder '+(b.id==='vergelijkingen'?'rekenvragen':'berekenvragen met drie stappen')+' beschikbaar.':''}</p>`:''}
+      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder '+(['vergelijkingen','krachten'].includes(b.id)?'rekenvragen':'berekenvragen met drie stappen')+' beschikbaar.':''}</p>`:''}
       <div class="ol-row"><button class="ol-btn" type="button" id="go" ${avail?'':'disabled'}>Start</button><span class="ol-muted">${avail} vragen beschikbaar op dit niveau.</span></div><p id="startmelding" role="status"></p></section>
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
@@ -294,7 +308,7 @@ function prepare(q){ const Q=Object.assign({},q);
   if(q.type==='volgorde'){ let o; do{ o=shuffle(q.items.map((_,i)=>i)); } while(o.every((v,i)=>v===i)&&q.items.length>1); Q._ord=o; }
   return Q; }
 
-function renderQ(){ const C=CUR, q=C.qs[C.i], n=C.qs.length, toets=C.st.mode==='toets', L=C.b.leerdoelen.find(l=>l.id===q.ld);
+function renderQ(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const C=CUR, index=C.i, q=C.qs[index], n=C.qs.length, toets=C.st.mode==='toets', L=C.b.leerdoelen.find(l=>l.id===q.ld);
   const done=C.res[C.i]!=null&&!toets;
   view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="stop">← Stoppen</button><span class="ol-muted">${esc(C.b.titel)}${C.st.titel?' · gericht oefenen':''} · vraag ${C.i+1} van ${n}</span></nav>
    <div class="voortgang" aria-hidden="true">${C.qs.map((_,k)=>`<i class="${k===C.i?'nu':''} ${C.res[k]!=null&&!toets?(C.res[k].pt>=maxP(C.qs[k])?'goed':C.res[k].pt>0?'half':'fout'):(C.ans[k]!=null?'gedaan':'')}"></i>`).join('')}</div>
@@ -303,7 +317,7 @@ function renderQ(){ const C=CUR, q=C.qs[C.i], n=C.qs.length, toets=C.st.mode==='
     <div id="inv"></div><div id="fb"></div>
     <div class="ol-row knoppen" id="knoppen"></div></section>`;
   $('#stop').onclick=()=>{ if(confirm2()) renderToets(C.b.id); };
-  RENDER[q.type](q,$('#inv'),C.ans[C.i],v=>{ C.ans[C.i]=v; },done);
+  RENDER[q.type](q,$('#inv'),C.ans[C.i],v=>{ C.ans[index]=v; },done);
   const K=$('#knoppen'), last=C.i===n-1;
   if(toets){
     K.innerHTML=`${C.i>0?'<button class="ol-btn-ghost" type="button" id="prev">← Vorige</button>':''}<button class="ol-btn" type="button" id="next">${last?'Inleveren':'Volgende →'}</button>`;
@@ -551,7 +565,7 @@ function renderAnalyse(){ const C=CUR,b=C.b, box=$('#analyse'); if(!box) return;
   if(!C.savedA){ C.savedA=true; const H=loadJ('toetslab-hist-'+b.id,[]), last=H[H.length-1]; if(last&&C.saved){ last.rt=Object.fromEntries(Object.entries(A.rt).map(([k,g])=>[k,[g.p,g.mx]])); last.va=Object.fromEntries(Object.entries(A.va).map(([k,g])=>[k,[g.p,g.mx]])); last.tg=Object.fromEntries(Object.entries(A.tagN).map(([k,x])=>[k,x.length])); saveJ('toetslab-hist-'+b.id,H); } } }
 
 /* ============================================================ RESULTAAT */
-function finish(){ const C=CUR; C.done=true;
+function finish(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const C=CUR; C.done=true;
   C.qs.forEach((q,k)=>{ if(C.res[k]==null&&q.type!=='open') C.res[k]=score(q,C.ans[k]); });
   renderResult(); }
 function totals(){ const C=CUR; let pt=0,mx=0; const per={};
@@ -1205,8 +1219,366 @@ setup('inklemmen',(q,el,v,set,done)=>{
 },A.beoordeelInklemmen,q=>{const v=A.voorbeeldInterval(q);return `Bijvoorbeeld [${E(fmt(v.onder))}; ${E(fmt(v.boven))}]. De uitkomsten aan beide grenzen moeten de oplossing insluiten.`;},(q,v)=>`[${E(v?.onder||'…')}; ${E(v?.boven||'…')}]. Proefwaarden: ${(v?.proeven||[]).map(E).join('; ')}`);
 })();
 
+/* Lokale reken-/tekenmodellen; geen lesbesturing importeren. Model-cm zoals
+   Krachten tekenen: 32 SVG-eenheden per cm, geen fysieke schermcentimeters. */
+(()=>{
+'use strict';
+const A=window.ToetslabAlgebra,K={esc:A.esc,toeval:A.toeval},E=K.esc;
+K.n=x=>{const s=String(x??'').trim().replace(/[−–]/g,'-').replace(',','.');
+ if(s.length<=60&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,2})?$/i.test(s)){const n=Number(s);return Number.isFinite(n)&&Math.abs(n)<1e12?n:NaN;}
+ const q=A.number(s);return q?A.value(q):NaN;
+};
+K.f=x=>Number.isFinite(x)?String(Math.round(x*1e6)/1e6).replace('-', '−').replace('.',','):'?';
+K.rad=x=>x*Math.PI/180;K.hoek=v=>(Math.atan2(v[1],v[0])*180/Math.PI+360)%360;
+K.som=vs=>vs.reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]);
+K.len=v=>Math.hypot(...v);K.afstand=(a,b)=>K.len(a.map((x,i)=>x-b[i]));
+K.unit=u=>String(u).toLowerCase().replace(/\s/g,'').replace(/²/g,'2').replace(/[·×*]/g,'').replace(/newton/g,'n').replace(/pascal/g,'pa');
+const units={n:['F',1],kn:['F',1000],kg:['m',1],g:['m',.001],m:['l',1],cm:['l',.01],mm:['l',.001],m2:['A',1],cm2:['A',.0001],mm2:['A',.000001],pa:['p',1],kpa:['p',1000],'n/m2':['p',1],'n/cm2':['p',10000],nm:['M',1],ncm:['M',.01],'n/m':['C',1],'n/cm':['C',100],j:['W',1]};
+K.unitDef=u=>units[K.unit(u)];
+K.lees=(raw,unit)=>{
+  if(typeof raw!=='string'&&typeof raw!=='number')return NaN;
+  let s=String(raw).trim();if(s.length>180)return NaN;
+  const wanted=units[K.unit(unit)];if(!wanted)return NaN;
+  const direct=K.n(s);if(Number.isFinite(direct)&&Math.abs(direct)<1e12)return direct;
+  // Splits alleen de eenheid, niet de / in een numerieke breuk.
+  const m=/^(.*?)([a-zA-Z]+(?:(?:\s*[·×*]\s*|\s+)[a-zA-Z]+|\s*\/\s*[a-zA-Z]+)?[²2]?)$/.exec(s);
+  let factor=1;
+  if(m){const u=units[K.unit(m[2])];if(!u||(u[0]!==wanted[0]&&!(wanted[0]==='W'&&u[0]==='M')))return NaN;s=m[1].trim();factor=u[1]/wanted[1];}
+  const n=K.n(s);return Number.isFinite(n)&&Math.abs(n)<1e12?n*factor:NaN;
+};
+K.inVeld=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<=12&&p[1]>=0&&p[1]<=10;
+K.zone=(p,z)=>!!z&&K.inVeld(p)&&(z.soort==='rechthoek'?Math.abs(p[0]-z.x)<=z.rx+1e-9&&Math.abs(p[1]-z.y)<=z.ry+1e-9:Math.hypot(p[0]-z.x,p[1]-z.y)<=z.r+1e-9);
+K.doelpijl=(punt,vector,schaal)=>({begin:punt.slice(),eind:punt.map((x,i)=>x+vector[i]/schaal)});
+// Herwerking van HefbomenModel.pulleyGeometry: één doorlopend ideaal touw.
+K.katrol=(n)=>{
+  if(![1,2,3,4,6].includes(n))throw Error('Ongeldige touwvoering');
+  const y=270,wielen=[],delen=[];let anker,vrij,lastX,pad='';
+  const deel=(a,b)=>{delen.push({a,b});pad+=(pad?'L':'M')+a.join(' ')+'L'+b.join(' ');};
+  const wiel=(x,cy,bewegend)=>{wielen.push({x,y:cy,bewegend});pad+='A30 30 0 0 '+(bewegend?0:1)+' '+(x+30)+' '+cy;};
+  if(n===1){lastX=320;anker={x:320,y,bewegend:true};vrij={x:380,y:180};deel([320,y],[320,100]);wiel(350,100,false);deel([380,100],[380,180]);}
+  else if(n===2){lastX=350;anker={x:320,y:55,bewegend:false};vrij={x:380,y:170};deel([320,55],[320,y]);wiel(350,y,true);deel([380,y],[380,170]);}
+  else{const odd=n%2===1,start=400-n*30;anker={x:start,y:odd?y+40:55,bewegend:odd};vrij={x:start+n*60,y:180};let prev=[anker.x,anker.y];for(let i=0;i<n;i++){const moving=odd?i%2===1:i%2===0,cy=moving?y:100,x=start+30+i*60;deel(prev,[x-30,cy]);wiel(x,cy,moving);prev=[x+30,cy];}deel(prev,[vrij.x,vrij.y]);const xs=wielen.filter(w=>w.bewegend).map(w=>w.x);if(odd)xs.push(start);lastX=(Math.min(...xs)+Math.max(...xs))/2;}
+  return {wielen,delen,anker,vrij,lastX,pad};
+};
+K.katrolFig=(g,label='last')=>{
+  const xs=g.delen.flatMap(d=>[d.a[0],d.b[0]]),lo=Math.min(...xs)-70,hi=Math.max(...xs)+70;
+  let s=`<svg class="fy-schema" viewBox="${lo} 15 ${hi-lo} 420" role="img" aria-label="Ideale takel. Eén doorlopend touw, grijze katrollen vast aan het plafond en witte katrollen aan de last. Vrij touwuiteinde rechts." xmlns="http://www.w3.org/2000/svg"><path d="M${lo+10} 40H${hi-10}" class="fy-lijn"/>`;
+  for(const w of g.wielen){s+=`<circle cx="${w.x}" cy="${w.y}" r="30" class="${w.bewegend?'fy-last':'fy-vast'}"/><circle cx="${w.x}" cy="${w.y}" r="4" class="fy-ink"/><path d="M${w.x} ${w.y}V${w.bewegend?320:40}" class="fy-dun"/>`;}
+  if(g.anker.bewegend)s+=`<path d="M${g.anker.x} ${g.anker.y}V320" class="fy-dun"/>`;else s+=`<path d="M${g.anker.x} 40V${g.anker.y}" class="fy-dun"/>`;
+  const moving=g.wielen.filter(w=>w.bewegend).map(w=>w.x);if(g.anker.bewegend)moving.push(g.anker.x);
+  s+=`<path d="${g.pad}" class="fy-touw"/><circle cx="${g.anker.x}" cy="${g.anker.y}" r="5" class="fy-ink"/>`;
+  if(moving.length)s+=`<path d="M${Math.min(...moving)} 320H${Math.max(...moving)}M${g.lastX} 320V350" class="fy-lijn"/>`;
+  s+=`<rect x="${g.lastX-35}" y="350" width="70" height="45" class="fy-last"/><text x="${g.lastX}" y="420" text-anchor="middle">${E(label)}</text><text x="${g.vrij.x}" y="${g.vrij.y+30}" text-anchor="middle">trek</text></svg>`;
+  return 'svg:'+s;
+};
+K.meterFig=(bereik,tikken,aanwijzer)=>{
+  let s='<svg class="fy-meter" viewBox="0 0 440 200" role="img" aria-label="Krachtmeter met schaal in newton. Lees de driehoekige aanwijzer af." xmlns="http://www.w3.org/2000/svg"><rect x="25" y="30" width="390" height="130" rx="10" class="fy-last"/>';
+  for(let i=0;i<=tikken;i++){const x=45+350*i/tikken;s+=`<path d="M${x} 70V${i%5===0?108:92}" class="fy-lijn"/>`;if(i%5===0)s+=`<text x="${x}" y="58" text-anchor="middle">${K.f(bereik*i/tikken)}</text>`;}
+  const x=45+350*aanwijzer/tikken;return 'svg:'+s+`<path d="M${x-9} 140L${x} 114L${x+9} 140Z" class="fy-ink"/><text x="220" y="190" text-anchor="middle">kracht in N</text></svg>`;
+};
+const X=x=>48+x*32,Y=y=>360-y*32;K.project={X,Y,x:x=>(x-48)/32,y:y=>(360-y)/32};
+function arrow(a,b,cls='fy-kracht',label=''){
+  const x=X(a[0]),y=Y(a[1]),u=X(b[0]),v=Y(b[1]),d=Math.hypot(u-x,v-y);if(d<1e-8)return '';
+  const dx=(u-x)/d,dy=(v-y)/d,size=Math.min(12,d*.4),bx=u-dx*size,by=v-dy*size;
+  return `<g class="${cls}"><path d="M${x} ${y}L${u} ${v}"/><polygon points="${u},${v} ${bx-dy*size*.45},${by+dx*size*.45} ${bx+dy*size*.45},${by-dx*size*.45}"/></g>${label?`<text x="${Math.min(402,Math.max(60,(x+u)/2+12))}" y="${Math.max(25,(y+v)/2-10)}">${E(label)}</text>`:''}`;
+}
+K.pijlSVG=arrow;
+K.plot=(q,{antwoord=null,model=false,rooster=true}={})=>{
+  let s='<svg class="fy-plot" viewBox="0 0 480 400" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Werkvlak in modelcentimeters. Horizontaal x naar rechts, verticaal y omhoog. De rastermaat is geen fysieke schermcentimeter."><title>Werkvlak met modelcentimeters</title>';
+  if(rooster){for(let i=0;i<=24;i++)s+=`<path d="M${X(i/2)} ${Y(0)}V${Y(10)}" class="fy-grid"/>`;for(let i=0;i<=20;i++)s+=`<path d="M${X(0)} ${Y(i/2)}H${X(12)}" class="fy-grid"/>`;for(let i=0;i<=12;i+=2)s+=`<text x="${X(i)}" y="383" text-anchor="middle">${i}</text>`;for(let i=0;i<=10;i+=2)s+=`<text x="38" y="${Y(i)+6}" text-anchor="end">${i}</text>`;s+='<text x="48" y="20">y (cm) ↑</text><text x="432" y="392" text-anchor="end">x (cm) →</text>';}
+  const z=q.scenario||{},cx=z.cx??6,cy=z.cy??5,w=z.w??3,h=z.h??2;
+  if(['doos','lamp','veer'].includes(z.soort)){
+    s+=`<rect x="${X(cx-w/2)}" y="${Y(cy+h/2)}" width="${w*32}" height="${h*32}" class="fy-last"/>`;
+    if(z.soort==='doos')s+=`<path d="M${X(cx-w/2-1)} ${Y(cy-h/2)}H${X(cx+w/2+1)}" class="fy-lijn"/>`;
+    else s+=`<path d="M${X(cx)} ${Y(cy+h/2)}V${Y(9)}M${X(cx-2)} ${Y(9)}H${X(cx+2)}" class="${z.soort==='veer'?'fy-veer':'fy-lijn'}"/>`;
+  }else if(z.soort==='bal'){
+    s+=`<rect x="${X(2)}" y="${Y(8)}" width="256" height="224" class="fy-water"/><circle cx="${X(cx)}" cy="${Y(cy)}" r="${w*16}" class="fy-last"/><circle cx="${X(z.kern[0])}" cy="${Y(z.kern[1])}" r="8" class="fy-ink"/><text x="${X(6.8)}" y="${Y(3.5)}">zware kern</text>`;
+  }else if(z.soort==='ring')s+=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="10" class="fy-last"/>`;
+  if(q.puntZichtbaar){const p=q.puntZichtbaar;s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" class="fy-ink"/><text x="${X(p[0])+10}" y="${Y(p[1])-10}">P</text>`;}
+  (q.gegevenPijlen||[]).forEach((p,i)=>{s+=arrow(p.begin,p.eind,'fy-gegeven',p.label||'F'+(i+1));});
+  if(antwoord){if(antwoord.begin&&antwoord.eind)s+=arrow(antwoord.begin,antwoord.eind,model?'fy-model':'fy-kracht');else if(antwoord.punt)s+=`<circle cx="${X(antwoord.punt[0])}" cy="${Y(antwoord.punt[1])}" r="6" class="${model?'fy-modelpunt':'fy-leerlingpunt'}"/>`;}
+  return 'svg:'+s+'</svg>';
+};
+window.ToetslabKrachten=K;
+})();
+
+/* Eigen Toetslab-families, naar de bestaande krachten-/hefboom-/drukmodellen.
+   Antwoorden worden in 09 onafhankelijk uit krachten en afmetingen afgeleid. */
+(()=>{
+'use strict';
+const K=window.ToetslabKrachten,F=K.f,E=K.esc;
+const scalar=(q,a,eenheid,bron,extra={})=>Object.assign({q,a,eenheid,bron,tol:Math.max(1e-8,Math.abs(a)*.001),model:`${F(a)} ${eenheid}`,uitleg:`Antwoord: ${F(a)} ${eenheid}.`,hint:'Kies de passende formule. Controleer de eenheden.'},extra);
+const mc=(q,opts,code,bron,extra={})=>Object.assign({q,opts:opts.map(o=>o[1]),keuzes:opts.map(o=>o[0]),a:opts.findIndex(o=>o[0]===code),bron,model:opts.find(o=>o[0]===code)[1],uitleg:opts.find(o=>o[0]===code)[1]},extra);
+const opties=(good,bad)=>[[good,good],...bad.map(s=>[s,s])];
+const arrow=(q,punt,vector,schaal,bron,extra={})=>Object.assign({q,a:K.doelpijl(punt,vector,schaal),schaal,bron,puntMarge:.2,hoekMarge:4,lengteMarge:.1,zone:{soort:'cirkel',x:punt[0],y:punt[1],r:.2},model:`Pijl vanuit (${F(punt[0])}; ${F(punt[1])}) met componenten (${F(vector[0])}; ${F(vector[1])}) N. Lengte ${F(K.len(vector)/schaal)} model-cm.`,uitleg:'Het begin hoort bij het aangrijpingspunt. De zin volgt de kracht. Lengte = kracht / krachtenschaal.',hint:'Werkvlak: x naar rechts, y omhoog. De pijl is geen fysieke schermliniaal.'},extra);
+const vector=(q,vs,bron)=>({q,a:K.som(vs),bron,eenheid:'N',model:`(${F(K.som(vs)[0])}; ${F(K.som(vs)[1])}) N`,uitleg:'Tel per richting de krachten met hun teken op. Rechts en omhoog zijn positief.',hint:'Tel de horizontale en verticale componenten afzonderlijk op.'});
+const fields=(q,velden,bron,extra={})=>Object.assign({q,velden,a:velden.map(v=>v.a),bron,model:velden.map(v=>`${v.label}: ${F(v.a)} ${v.eenheid}`).join('; '),uitleg:'Werk in volgorde; gebruik de totale contactoppervlakte en de gegeven ideale modellen.'},extra);
+function body(r,soort='doos'){return {soort,cx:r.int(10,14)/2,cy:r.int(soort==='lamp'?6:8,soort==='lamp'?10:12)/2,w:r.int(4,8)/2,h:2};}
+function point(q,scenario,punt,bron){return {q,scenario,a:{punt},bron,zone:{soort:'cirkel',x:punt[0],y:punt[1],r:.2},model:`(${F(punt[0])}; ${F(punt[1])}) model-cm. Marge: 0,2 model-cm rondom dit punt.`,uitleg:'Bij een gelijkmatige doos ligt Z in het midden. Normaalkracht grijpt in dit symmetrische model midden op het contactvlak aan. Opwaartse kracht grijpt in het midden van het verplaatste water aan.'};}
+K.maak=(id,seed)=>{
+ const r=K.toeval(seed),m=r.int(2,31),g=10,scale=r.kies([2,5,10,20]),mm=r.int(15,35),len=mm/10,force=len*scale,objects=['doos','krat','kist','blok','bak'],obj=r.kies(objects);let q;
+ switch(id){
+ case 'b01':{const mode=r.int(0,2),effect=['De vorm verandert.','De snelheid verandert.','De bewegingsrichting verandert.'][mode],events=[`Een spons wordt met ${m} N ingedrukt.`,`Een kar krijgt een grotere snelheid door een kracht van ${m} N.`,`Een bal gaat door een zijwaartse kracht van ${m} N een andere kant op.`];return mc(events[mode]+' Welk effect van de kracht wordt beschreven?',opties(effect,['De massa verandert.','De kracht maakt massa aan.','Er kan geen verandering optreden.']),effect,{soort:'effect',mode});}
+ case 'b02':{
+   const contact=r.kies(['tafel','touw','veer','hand','water']),namen={tafel:'normaalkracht',touw:'spankracht',veer:'veerkracht',hand:'spierkracht',water:'opwaartse kracht'},steun={tafel:'een horizontale tafel',touw:'een strak touw',veer:'een uitgerekte veer',hand:'de spieren van een hand',water:'het water waarin het drijft'};
+   return mc(`Een ${contact==='water'?'holle kunststof bak':obj} van ${m} kg wordt ondersteund door ${steun[contact]}. Hoe heet de kracht van deze ondersteuning op het voorwerp?`,[['normaal','normaalkracht'],['span','spankracht'],['veer','veerkracht'],['spier','spierkracht'],['opwaarts','opwaartse kracht'],['zwaarte','zwaartekracht']],{tafel:'normaal',touw:'span',veer:'veer',hand:'spier',water:'opwaarts'}[contact],{soort:'contact',contact},{uitleg:`De ondersteuning oefent ${namen[contact]} op het voorwerp uit. Dit is niet de zwaartekracht van de aarde.`});}
+ case 'b03':{const air=r.int(0,1)===1;return mc(`Een ${air?'parachutist daalt':'kist schuift naar rechts'}. De ${air?'lucht':'vloer'} oefent een remmende kracht van ${m*10} N uit. Welke kracht is dit?`,[['lucht','luchtweerstand'],['wrijving','schuifwrijving'],['normaal','normaalkracht'],['span','spankracht']],air?'lucht':'wrijving',{soort:'weerstand',air});}
+ case 'b04':{const electric=r.int(0,1)===1;return mc(`${electric?'Twee elektrisch geladen kunststof bolletjes':'Twee magneten'} oefenen zonder contact een kracht van ${F(m/10)} N op elkaar uit. Welke krachtsoort hoort hierbij?`,[['elektrisch','elektrische kracht'],['magnetisch','magnetische kracht'],['zwaarte','zwaartekracht'],['spier','spierkracht']],electric?'elektrisch':'magnetisch',{soort:'veldkracht',electric});}
+ case 'b05':return mc(`Een ${obj} heeft massa ${m} kg. Welke uitspraak over massa en zwaartekracht is juist? Neem g = 10 N/kg.`,[['juist',`De massa is ${m} kg; de zwaartekracht is ${m*10} N.`],['wissel',`De massa is ${m*10} N; de zwaartekracht is ${m} kg.`],['gelijk',`Massa en zwaartekracht zijn beide ${m} N.`],['plaats','Massa wordt uitgedrukt in pascal.']],'juist',{soort:'massa',m,g});
+ case 'b06':return mc(`Een ${obj} van ${m} kg ligt stil op een horizontale tafel. Alleen zwaartekracht en normaalkracht werken op het voorwerp. Welke uitspraak is juist?`,[['evenwicht','Deze twee krachten werken op hetzelfde voorwerp en heffen elkaar op.'],['reactie','Deze twee krachten zijn een actie-reactiepaar.'],['nul','Er werken geen krachten.'],['massa','De normaalkracht heeft de eenheid kg.']],'evenwicht',{soort:'zelfde-voorwerp',m,g},{uitleg:'Een actie-reactiepaar werkt op twee verschillende voorwerpen. Hier werken beide krachten op hetzelfde voorwerp.'});
+ case 'm01':{const bereik=r.kies([2,5,10,20,50,100]),tikken=20,index=r.int(2,18);return scalar('Lees de krachtmeter af in N.',bereik*index/tikken,'N',{soort:'meter',bereik,tikken,index},{fig:K.meterFig(bereik,tikken,index),tol:bereik/tikken*.1,uitleg:'Lees eerst de waarde per klein streepje af. De driehoek wijst de gemeten kracht aan.'});}
+ case 'm02':{const stap=r.kies([.1,.2,.5,1]),zero=r.int(1,4)*stap,F=r.int(5,30)*stap;return scalar(`Een krachtmeter wijst zonder belasting ${Fnum(zero)} N aan. Met een last wijst hij ${Fnum(F+zero)} N aan. Corrigeer de nulafwijking. Welke kracht oefent de last uit?`,F,'N',{soort:'nulcorrectie',zero,aanwijzing:F+zero},{uitleg:'Trek de aanwijzing zonder belasting af van de belaste aanwijzing.'});}
+ case 'm03':{const F=r.int(1,90),ranges=[5,10,50,100],range=ranges.find(x=>x>=F);return mc(`Je verwacht een kracht van ${F} N. Welke krachtmeter heeft het kleinste bereik waarin die kracht past?`,ranges.map(n=>[String(n),`0 tot ${n} N`]),String(range),{soort:'bereik',F,ranges});}
+ case 'm04':{const bereik=r.int(2,40),tikken=20;return scalar('Hoeveel N stelt één klein schaaldeel van deze krachtmeter voor?',bereik/tikken,'N',{soort:'schaaldeel',bereik,tikken,index:10},{fig:K.meterFig(bereik,tikken,10)});}
+ case 'p01':case 'p02':{const z=body(r),p=[z.cx,z.cy-(id==='p02'?z.h/2:0)];return point(`Wijs ${id==='p01'?'het zwaartepunt aan van deze gelijkmatige doos':'het aangrijpingspunt aan van de resulterende normaalkracht van de tafel op de doos'}. De doos staat stil en symmetrisch op de horizontale tafel. Je mag ook coördinaten invullen.`,z,p,{soort:id==='p01'?'punt-zwaarte':'punt-normaal',scenario:z});}
+ case 'p03':{const z=body(r),p=[z.cx,z.cy];return arrow(`Teken de zwaartekracht op de gelijkmatige doos van ${Fnum(force/10)} kg. g = 10 N/kg. Krachtenschaal: 1 model-cm ≙ ${scale} N.`,p,[0,-force],scale,{soort:'zwaartepijl',m:force/10,g,scenario:z},{scenario:z});}
+ case 'p04':{const z=body(r,'lamp'),p=[z.cx,z.cy+z.h/2];return arrow(`De lamp van ${Fnum(force/10)} kg hangt stil aan één verticaal snoer. Alleen zwaartekracht en spankracht werken. Teken de spankracht van het snoer op de lamp. g = 10 N/kg; 1 model-cm ≙ ${scale} N.`,p,[0,force],scale,{soort:'spanpijl',m:force/10,g,scenario:z},{scenario:z});}
+ case 'p05':{const z=body(r,'bal');z.w=3;z.kern=[z.cx-r.kies([.5,1]),z.cy-.5];const op=r.int(0,1)===1,p=op?[z.cx,z.cy]:z.kern.slice();return point(`De bol is volledig onder water. De buitenwand is massaloos; vrijwel alle massa zit in de kleine kern. Wijs het aangrijpingspunt aan van de ${op?'opwaartse kracht van het water':'zwaartekracht'}.`,z,p,{soort:'punt-bal',op,scenario:z});}
+ case 'p06':{const angle=r.kies([0,45,90,135,180,225,270,315]),v=[force*Math.cos(K.rad(angle)),force*Math.sin(K.rad(angle))],line=angle%180,code=String(angle),ps=K.doelpijl([6,5],v,scale);return mc(`De pijl is ${Fnum(len)} model-cm lang. Welke combinatie van richting (werklijn) en zin hoort bij deze pijl? Een hoek meet je vanaf rechts, tegen de klok in.`,[angle,(angle+180)%360,(angle+90)%360,(angle+270)%360].map(a=>[String(a),`Werklijn ${a%180}°; zin naar ${a}°.`]),code,{soort:'pijlkenmerk',v},{fig:K.plot({gegevenPijlen:[ps]}),uitleg:`De werklijn maakt ${line}° met de positieve horizontaal. De pijlpunt bepaalt de zin, hier ${angle}°.`});}
+ case 's01':return scalar(`Een krachtpijl is ${Fnum(len)} model-cm lang. De schaal is 1 model-cm ≙ ${scale} N. Hoe groot is de kracht?`,force,'N',{soort:'schaalkracht',lengte:len,schaal:scale});
+ case 's02':return scalar(`Teken later een kracht van ${Fnum(force)} N bij 1 model-cm ≙ ${scale} N. Bereken eerst de benodigde pijllengte.`,len,'cm',{soort:'schaallengte',F:force,schaal:scale});
+ case 's03':{const ps=K.doelpijl([3,5],[force,0],scale);return scalar(`Meet de pijl met het getekende modelrooster. 1 model-cm ≙ ${scale} N. Hoe groot is de kracht? Gebruik geen fysieke schermcentimeters.`,force,'N',{soort:'meetpijl',begin:ps.begin,eind:ps.eind,schaal:scale},{fig:K.plot({gegevenPijlen:[ps]}),tol:scale*.1});}
+ case 's04':{const angle=r.kies([0,30,45,90,135,180,270]),v=[force*Math.cos(K.rad(angle)),force*Math.sin(K.rad(angle))],p=[6,5];return arrow(`Teken vanuit P een kracht van ${Fnum(force)} N onder ${angle}° vanaf rechts, tegen de klok in. 1 model-cm ≙ ${scale} N.`,p,v,scale,{soort:'gegevenpijl',F:force,angle,punt:p},{puntZichtbaar:p});}
+ case 'r01':{const f1=r.int(10,60),f2=r.int(10,60);return scalar(`Twee krachten werken op dezelfde kar langs dezelfde horizontale lijn naar rechts: ${f1} N en ${f2} N. Bereken de grootte van de resultante.`,f1+f2,'N',{soort:'somgrootte',krachten:[[f1,0],[f2,0]]});}
+ case 'r02':{const left=r.int(1,30)*10,right=r.int(1,30)*10,res=right-left,code=res===0?'nul':res>0?'rechts':'links';return mc(`Op dezelfde kist werkt langs dezelfde horizontale lijn ${left} N naar links en ${right} N naar rechts. Welke beschrijving van de resultante is juist?`,[['rechts',`${Math.abs(res)} N naar rechts.`],['links',`${Math.abs(res)} N naar links.`],['nul','0 N; een nulresultante heeft geen richting.'],['som',`${left+right} N naar rechts.`]],code,{soort:'resultant-zin',krachten:[[-left,0],[right,0]]});}
+ case 'r03':{const k=r.int(1,15),v=[3*k*r.kies([-1,1]),4*k*r.kies([-1,1])],scale=2*k,p=K.doelpijl([6,5],v,scale);return Object.assign(vector(`Ontbind de getekende kracht van ${5*k} N in een horizontale en een verticale component. De schaal is 1 model-cm ≙ ${scale} N. Rechts en omhoog zijn positief. Lees de componenten af op het modelrooster.`,[v],{soort:'ontbinden',begin:p.begin,eind:p.eind,schaal:scale}),{fig:K.plot({gegevenPijlen:[Object.assign(p,{label:`F = ${5*k} N`})]})});}
+ case 'r07':{const k=r.int(1,15),sx=r.kies([-1,1]),sy=r.kies([-1,1]),vs=[[3*k*sx,0],[0,4*k*sy]];return vector(`Op één ring werken (${vs[0][0]}; 0) N en (0; ${vs[1][1]}) N. Geef de horizontale en verticale component van de derde kracht die de ring in evenwicht houdt. Rechts en omhoog zijn positief.`,vs.map(v=>v.map(x=>-x)),{soort:'compensatie',krachten:vs});}
+ case 'r04':case 'r05':case 'c03':{const k=r.int(2,31),bal=id==='c03',vs=id==='r05'?[[2*k,k],[-k,2*k]]:[[3*k,0],[0,4*k]],res=K.som(vs).map(x=>bal?-x:x),p=[6,5],schaal=k*2;return arrow(`${bal?'Een ring moet in evenwicht blijven. Teken de compenserende derde kracht':'Stel de twee gegeven krachten samen. Teken de resultante'}${id==='r05'?' als vrije vector; je mag de pijl verschuiven':''}. De krachten zijn (${vs[0].join('; ')}) N en (${vs[1].join('; ')}) N; rechts en omhoog positief. 1 model-cm ≙ ${schaal} N.`,p,res,schaal,{soort:bal?'balanspijl':'sompijl',krachten:vs,punt:p},{vrij:id==='r05',scenario:{soort:'ring',cx:6,cy:5},gegevenPijlen:vs.map((v,i)=>Object.assign(K.doelpijl(p,v,schaal),{label:`F${i+1} (${Fnum(K.len(v))} N)`}))});}
+ case 'r06':return mc(`Een kar beweegt met constante snelheid naar rechts. De aandrijving is ${m*10} N en de totale weerstand is ${m*10} N. Welke uitspraak klopt?`,[['constant','De resultante is nul; de kar kan met constante snelheid bewegen.'],['stil','De resultante is nul, dus de kar moet stilstaan.'],['dubbel',`De resultante is ${m*20} N.`],['reactie','Dit is een actie-reactiepaar op twee voorwerpen.']],'constant',{soort:'constant',F:m*10});
+ case 'r08':return mc(`Op een balk werkt ${m*10} N naar rechts boven het midden en ${m*10} N naar links onder het midden. De werklijnen verschillen. Is alleen de somkracht nul voldoende voor volledig evenwicht?`,[['nee','Nee, de krachten kunnen samen een draaiend effect hebben.'],['ja','Ja, somkracht nul garandeert ook draaievenwicht.'],['versnellen','Nee, de somkracht is naar rechts.'],['massa','Ja, als de massa maar in kg gegeven is.']],'nee',{soort:'koppel',F:m*10});
+ case 'z01':{const grams=r.int(1,150)*20;return scalar(`Een voorwerp heeft massa ${grams} g. Bereken de zwaartekracht. g = 10 N/kg.`,grams/100,'N',{soort:'zwaarte',massa:grams,massaEenheid:'g',g});}
+ case 'z02':return scalar(`Op aarde werkt ${m*10} N zwaartekracht op een voorwerp. g = 10 N/kg. Bereken zijn massa.`,m,'kg',{soort:'massa-uit-kracht',F:m*10,g});
+ case 'z03':{const gg=r.kies([1.6,2,4,5,8]);return mc(`Een voorwerp van ${m} kg gaat van de aarde (g = 10 N/kg) naar een plaats met g = ${Fnum(gg)} N/kg. Wat verandert?`,[['juist',`De massa blijft ${m} kg; de zwaartekracht wordt ${Fnum(m*gg)} N.`],['massa',`De massa wordt ${Fnum(m*gg)} kg.`],['gelijk','De zwaartekracht blijft op elke plaats gelijk.'],['nul','Buiten de aarde bestaat geen zwaartekracht.']],'juist',{soort:'plaats',m,g:gg});}
+ case 'z04':{const C=r.int(1,12)/2,u=r.int(1,16)/2;return scalar(`Een veer heeft C = ${Fnum(C)} N/cm. De uitrekking is ${Fnum(u)} cm, binnen het lineaire gebied. Bereken de veerkracht.`,C*u,'N',{soort:'veer',C,u,l0:0,l1:u},{uitleg:'Fv = C · u. Gebruik de uitrekking, niet de totale veerlengte.'});}
+ case 'z05':{const C=r.int(1,10),l0=r.int(5,15),u=r.int(1,12)/2;return scalar(`Een veer is onbelast ${l0} cm en belast ${Fnum(l0+u)} cm lang. C = ${C} N/cm. De veer blijft in het lineaire gebied. Bereken de veerkracht.`,C*u,'N',{soort:'veer-lengte',C,l0,l1:l0+u},{uitleg:'Bereken eerst u = belaste lengte − onbelaste lengte. Daarna Fv = C · u.'});}
+ case 'z06':{const C=r.int(1,30)*10,u=r.int(1,5)/100;return scalar(`Een veer volgt de wet van Hooke. In de tabel staan uitrekking en kracht: 0 m → 0 N; ${Fnum(u)} m → ${Fnum(C*u)} N; ${Fnum(2*u)} m → ${Fnum(2*C*u)} N. Bereken C in N/m.`,C,'N/m',{soort:'veerconstante',punten:[[0,0],[u,C*u],[2*u,2*C*u]]});}
+ case 'h01':case 'h02':case 'h03':{const F0=r.int(2,30)*5,arm=r.int(1,20)/10,M=F0*arm,which={h01:['moment',M,'N·m'],h02:['kracht',F0,'N'],h03:['arm',arm,'m']}[id];return scalar(`Een kracht werkt loodrecht op een hefboom. ${id==='h01'?`F = ${F0} N en arm = ${Fnum(arm)} m`:id==='h02'?`M = ${Fnum(M)} N·m en arm = ${Fnum(arm)} m`:`M = ${Fnum(M)} N·m en F = ${F0} N`}. Bereken de ${which[0]}.`,which[1],which[2],{soort:which[0],F:F0,arm,M});}
+ case 'h04':{const x=r.int(2,15)/10,Fx=r.int(1,8)*10,Fy=r.int(1,20)*5;return scalar(`D is (0; 0) m. Een kracht (${Fx}; ${Fy}) N grijpt aan op P = (${Fnum(x)}; 0) m. Rechts en omhoog zijn positief. Bereken de grootte van het moment om D.`,x*Fy,'N·m',{soort:'kruisproduct',p:[x,0],F:[Fx,Fy]},{uitleg:'M = rx · Fy − ry · Fx. Alleen de loodrechte component veroorzaakt hier een moment.'});}
+ case 'h05':{const x=r.kies([-1,1])*r.int(1,15)/10,Fy=r.kies([-1,1])*r.int(1,20)*5,code=x*Fy>0?'linksom':'rechtsom';return mc(`Een kracht van ${Math.abs(Fy)} N werkt ${Fy>0?'omhoog':'omlaag'} op ${Fnum(Math.abs(x))} m ${x>0?'rechts':'links'} van draaipunt D. Welke draairichting veroorzaakt de kracht?`,[['linksom','linksom'],['rechtsom','rechtsom'],['geen','geen moment']],code,{soort:'draairichting',p:[x,0],F:[0,Fy]});}
+ case 'h06':{const arm1=r.int(2,10)/10,arm2=r.int(2,10)/10,F2=r.int(2,20)*10,F1=F2*arm2/arm1;return scalar(`Een massaloze horizontale hefboom is in evenwicht. Links werkt een onbekende kracht omlaag met arm ${Fnum(arm1)} m. Rechts werkt ${F2} N omlaag met arm ${Fnum(arm2)} m. Bereken de linker kracht. Geef minstens twee decimalen als het antwoord niet eindig is.`,F1,'N',{soort:'hefboom',arm1,arm2,F2},{tol:.01,uitleg:'In evenwicht: Flinks · llinks = Frechts · lrechts.'});}
+ case 'h07':{const massa=r.int(1,15),last=r.int(1,20)*10,pivot=1,loadX=3,Z=1.5,left=0,Fleft=last*2+massa*10*.5;return scalar(`Een gelijkmatige balk van 3 m heeft massa ${massa} kg. D ligt 1 m van links. Aan het rechteruiteinde werkt ${last} N omlaag. Aan het linkeruiteinde werkt een onbekende kracht omlaag. Bereken deze kracht voor draaievenwicht. g = 10 N/kg.`,Fleft,'N',{soort:'balkgewicht',massa,g,pivot,loadX,Z,left,last},{uitleg:'Het balkgewicht grijpt op 1,5 m aan. Ook dat moment telt mee. Controleer linksom en rechtsom apart.'});}
+ case 'h08':return mc(`Een kracht van ${m*10} N werkt op een steeksleutel. De werklijn loopt precies door draaipunt D. Hoe groot is het moment om D?`,[['nul','0 N·m'],['kracht',`${m*10} N·m`],['massa',`${m} kg`]],'nul',{soort:'door-draaipunt',F:m*10});
+ case 'k01':case 'k02':case 'k03':case 'k04':case 'k05':case 'k06':{
+   const n=r.kies([1,2,3,4,6]),mass=n*r.int(1,20),height=r.int(1,20)/10,trek=mass*10/n,geom=K.katrol(n),bron={soort:id,m:mass,g,n,hoogte:height,geom},ideal='De takel is ideaal: massaloze katrollen en touw, geen wrijving, overal dezelfde touwspanning. De last wordt met constante snelheid gehesen. ',fig=K.katrolFig(geom);
+   if(id==='k01')return mc(ideal+`De last heeft massa ${mass} kg. Hoeveel touwdelen dragen het bewegende geheel in deze tekening? Tel geen niet-dragende vrije stukken mee.`,[1,2,3,4,6].map(x=>[String(x),String(x)]),String(n),bron,{fig});
+   if(id==='k02')return scalar(ideal+`De massa van de last is ${mass} kg. g = 10 N/kg. Bepaal uit de touwvoering de benodigde trekkracht.`,trek,'N',bron,{fig});
+   if(id==='k03')return scalar(ideal+`Je hijst de last ${Fnum(height)} m omhoog. Hoeveel meter touw moet je aan het vrije uiteinde verplaatsen?`,n*height,'m',bron,{fig});
+   if(id==='k04')return scalar(ideal+`Je verplaatst ${Fnum(n*height)} m touw aan het vrije uiteinde. Hoeveel meter stijgt de last?`,height,'m',Object.assign(bron,{touw:n*height}),{fig});
+   if(id==='k05')return scalar(ideal+`Een last van ${mass} kg stijgt ${Fnum(height)} m. Bereken de arbeid die je aan het vrije touwuiteinde verricht. g = 10 N/kg.`,mass*10*height,'J',bron,{fig,uitleg:'Krachtwinst kost touwlengte. Ftrek · stouw = m · g · h; de ideale takel bespaart geen arbeid.'});
+   return mc(ideal+`Vergelijk bij dezelfde last van ${mass} kg en dezelfde hijshoogte deze opstelling met alleen een vaste katrol. Welke uitspraak klopt?`,[['juist',n===1?'Een vaste katrol verandert de trekrichting; hij geeft geen krachtwinst.':`Deze opstelling vraagt ${n} keer minder trekkracht en ${n} keer meer touwverplaatsing.`],['arbeid','Deze opstelling bespaart arbeid zonder extra touwverplaatsing.'],['nul','De massa van de last wordt nul.'],['delen','Alle zichtbare verticale touwstukken dragen altijd de last.']],'juist',bron,{fig});}
+ case 'd01':{const mass=r.int(40,90),perFoot=r.int(10,25)*10;return scalar(`Een leerling van ${mass} kg staat stil op twee voeten. Iedere voet raakt de vloer over ${perFoot} cm². Alleen de zwaartekracht en de steun van de vloer tellen mee. g = 10 N/kg. Bereken de gemiddelde druk op de vloer in Pa.`,mass*10/(2*perFoot/10000),'Pa',{soort:'druk-voeten',m:mass,g,oppervlakPerVoet:perFoot,aantal:2},{tol:.1,uitleg:'F = m · g. Tel de twee contactoppervlakken op en reken cm² om naar m². Dan p = F/A.'});}
+ case 'd02':{const pressure=r.int(1,40)*1000,area=r.int(1,20)/100;return scalar(`De gemiddelde druk is ${pressure} Pa op een contactoppervlakte van ${Fnum(area)} m². Bereken de kracht loodrecht op dat vlak.`,pressure*area,'N',{soort:'drukkracht',pressure,area});}
+ case 'd03':{const pressure=r.int(1,20)*1000,area=r.int(1,20)/100,force=pressure*area;return scalar(`Een kracht van ${Fnum(force)} N veroorzaakt gemiddeld ${pressure} Pa druk. Bereken de totale contactoppervlakte in cm².`,area*10000,'cm²',{soort:'drukoppervlak',pressure,force});}
+ case 'd04':{const p=r.int(1,100)/10;return scalar(`Reken ${Fnum(p)} N/cm² om naar Pa.`,p*10000,'Pa',{soort:'drukconversie',p},{uitleg:'1 m² = 10.000 cm². Daarom is 1 N/cm² = 10.000 Pa.'});}
+ case 'd05':{const factor=r.kies([2,3,4,5]),force=r.int(1,20)*100,area=r.int(1,20)*100;return mc(`Een voertuig oefent ${force} N uit op totaal ${area} cm². Sneeuwplaten vergroten het totale contactoppervlak ${factor} keer; de kracht blijft gelijk. Wat gebeurt er met de gemiddelde druk?`,[['kleiner',`De druk wordt ${factor} keer zo klein.`],['groter',`De druk wordt ${factor} keer zo groot.`],['gelijk','De druk blijft gelijk.'],['nul','De druk wordt altijd nul.']],'kleiner',{soort:'druk-verhouding',factor,force,area});}
+ case 'c01':{const n=r.kies([1,2,3,4,6]),mass=n*r.int(2,15),area=r.int(2,20)*100,geom=K.katrol(n);return fields(`Een last van ${mass} kg ligt eerst stil op de grond met contactoppervlak ${area} cm². Daarna hijst een ideale takel de last met constante snelheid. g = 10 N/kg. Bepaal achtereenvolgens de zwaartekracht, de trekkracht bij hijsen en de druk op de grond vóór het hijsen. De takel is massaloos en wrijvingsloos.`,[{label:'Zwaartekracht',eenheid:'N',a:mass*10},{label:'Trekkracht',eenheid:'N',a:mass*10/n},{label:'Druk vóór hijsen',eenheid:'Pa',a:mass*10/(area/10000),tol:.1}],{soort:'combi-takel',m:mass,g,area,geom},{fig:K.katrolFig(geom)});}
+ case 'c02':{const force=r.int(2,20)*2,arm=r.int(2,10)/10,C=r.int(2,10),u=force/C;return fields(`Een krachtmeter met ideale lineaire veer trekt loodrecht aan een hefboom. Het gemeten moment is ${Fnum(force*arm)} N·m en de arm is ${Fnum(arm)} m. De veerconstante is ${C} N/cm. Bereken de kracht en de uitrekking van de veer. Geef minstens twee decimalen als dat nodig is.`,[{label:'Kracht',eenheid:'N',a:force},{label:'Uitrekking',eenheid:'cm',a:u,tol:.01}],{soort:'combi-hefboom',M:force*arm,arm,C});}
+ default:throw Error('Onbekende krachtenfamilie '+id);
+ }
+};
+function Fnum(x){return F(x);}
+})();
+
+/* Herleid uit modelgegevens: componenten, kruisproduct, touwgeometrie en SI.
+   Geen toegang tot seed of de door de generator gekozen uitkomst. */
+(()=>{
+'use strict';
+const K=window.ToetslabKrachten,near=(a,b,t=1e-7)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t+1e-10;
+K.near=near;
+K.dragend=g=>{
+ const nodes=g.wielen.filter(w=>w.bewegend).flatMap(w=>[[w.x-30,w.y],[w.x+30,w.y]]);
+ if(g.anker.bewegend)nodes.push([g.anker.x,g.anker.y]);
+ const moving=p=>nodes.some(n=>near(n[0],p[0])&&near(n[1],p[1]));
+ // Verticale verbinding met precies één punt van het bewegend geheel.
+ return g.delen.filter(d=>near(d.a[0],d.b[0])&&moving(d.a)!==moving(d.b)&&Math.min(d.a[1],d.b[1])<270).length;
+};
+const sum=vs=>[vs.reduce((s,v)=>s+v[0],0),vs.reduce((s,v)=>s+v[1],0)],moment=(p,F)=>p[0]*F[1]-p[1]*F[0];
+function center(z,kind){return kind==='punt-normaal'?[z.cx,z.cy-z.h/2]:[z.cx,z.cy];}
+K.verwacht=q=>{
+ const b=q.bron,n=b.geom?K.dragend(b.geom):null;
+ switch(b.soort){
+ case 'effect':return ['De vorm verandert.','De snelheid verandert.','De bewegingsrichting verandert.'][b.mode];
+ case 'contact':return {tafel:'normaal',touw:'span',veer:'veer',hand:'spier',water:'opwaarts'}[b.contact];
+ case 'weerstand':return b.air?'lucht':'wrijving';
+ case 'veldkracht':return b.electric?'elektrisch':'magnetisch';
+ case 'massa':case 'plaats':case 'k06':return 'juist';
+ case 'zelfde-voorwerp':return 'evenwicht';
+ case 'meter':return b.bereik/(b.tikken/b.index);
+ case 'schaaldeel':return b.bereik/b.tikken;
+ case 'nulcorrectie':return b.aanwijzing-b.zero;
+ case 'bereik':return String(Math.min(...b.ranges.filter(n=>n>=b.F)));
+ case 'punt-zwaarte':case 'punt-normaal':return {punt:center(b.scenario,b.soort)};
+ case 'punt-bal':return {punt:b.op?[b.scenario.cx,b.scenario.cy]:b.scenario.kern.slice()};
+ case 'zwaartepijl':return {punt:center(b.scenario,'punt-zwaarte'),v:[0,-b.m*b.g]};
+ case 'spanpijl':return {punt:[b.scenario.cx,b.scenario.cy+b.scenario.h/2],v:[0,b.m*b.g]};
+ case 'pijlkenmerk':return String(Math.round(K.hoek(b.v)));
+ case 'schaalkracht':return b.lengte*b.schaal;
+ case 'schaallengte':return b.F/b.schaal;
+ case 'meetpijl':return Math.sqrt((b.eind[0]-b.begin[0])**2+(b.eind[1]-b.begin[1])**2)*b.schaal;
+ case 'gegevenpijl':return {punt:b.punt,v:[b.F*Math.cos(b.angle*Math.PI/180),b.F*Math.sin(b.angle*Math.PI/180)]};
+ case 'somgrootte':return Math.hypot(...sum(b.krachten));
+ case 'resultant-zin':{const x=sum(b.krachten)[0];return x===0?'nul':x>0?'rechts':'links';}
+ case 'vector':return sum(b.krachten);
+ case 'ontbinden':return b.eind.map((x,i)=>(x-b.begin[i])*b.schaal);
+ case 'compensatie':return sum(b.krachten).map(x=>-x);
+ case 'sompijl':return {punt:b.punt,v:sum(b.krachten)};
+ case 'balanspijl':return {punt:b.punt,v:sum(b.krachten).map(x=>-x)};
+ case 'constant':return 'constant';
+ case 'koppel':return 'nee';
+ case 'zwaarte':return (b.massaEenheid==='g'?b.massa/1000:b.massa)*b.g;
+ case 'massa-uit-kracht':return b.F/b.g;
+ case 'veer':case 'veer-lengte':return b.C*(b.l1-b.l0);
+ case 'veerconstante':{const p=b.punten;return (p[2][1]-p[0][1])/(p[2][0]-p[0][0]);}
+ case 'moment':return b.F*b.arm;
+ case 'kracht':return b.M/b.arm;
+ case 'arm':return b.M/b.F;
+ case 'kruisproduct':return Math.abs(moment(b.p,b.F));
+ case 'draairichting':return moment(b.p,b.F)>0?'linksom':'rechtsom';
+ case 'hefboom':return Math.abs(moment([b.arm2,0],[0,-b.F2]))/b.arm1;
+ case 'balkgewicht':{const cw=moment([b.loadX-b.pivot,0],[0,-b.last])+moment([b.Z-b.pivot,0],[0,-b.massa*b.g]);return -cw/(b.pivot-b.left);}
+ case 'door-draaipunt':return 'nul';
+ case 'k01':return String(n);
+ case 'k02':return b.m*b.g/n;
+ case 'k03':return b.hoogte*n;
+ case 'k04':return b.touw/n;
+ case 'k05':{const tension=b.m*b.g/n,afstand=b.hoogte*n;return tension*afstand;}
+ case 'druk-voeten':return (b.m*b.g)/(b.oppervlakPerVoet*b.aantal/10000);
+ case 'drukkracht':return b.pressure*b.area;
+ case 'drukoppervlak':return b.force/b.pressure*10000;
+ case 'drukconversie':return b.p/(.01*.01);
+ case 'druk-verhouding':return 'kleiner';
+ case 'combi-takel':return [b.m*b.g,b.m*b.g/n,b.m*b.g/(b.area/10000)];
+ case 'combi-hefboom':return [b.M/b.arm,b.M/b.arm/b.C];
+ default:throw Error('Onbekend natuurkundig model');
+ }
+};
+function readPoint(v){return v&&Array.isArray(v)&&v.length===2?v.map(x=>K.lees(x,'cm')):null;}
+K.leesPunt=readPoint;
+K.controleer=q=>{
+ try{
+  const b=q.bron,a=K.verwacht(q);if(!b||!q.model||!q.uitleg)return false;
+  if(b.scenario&&JSON.stringify(b.scenario)!==JSON.stringify(q.scenario))return false;
+  if(b.soort==='veerconstante'&&(!Array.isArray(b.punten)||b.punten.length!==3||!near(b.punten[0][0],0)||!near(b.punten[0][1],0)||b.punten.some((p,i)=>!p.every(Number.isFinite)||(i&&p[0]<=b.punten[i-1][0])||!near(p[1],a*p[0]))))return false;
+  if(b.soort==='meetpijl'&&q.fig!==K.plot({gegevenPijlen:[{begin:b.begin,eind:b.eind}]}))return false;
+  if(b.soort==='ontbinden'&&q.fig!==K.plot({gegevenPijlen:[{begin:b.begin,eind:b.eind,label:`F = ${K.f(Math.hypot(...a))} N`}]}))return false;
+  if(['sompijl','balanspijl'].includes(b.soort)&&(!Array.isArray(q.gegevenPijlen)||q.gegevenPijlen.length!==b.krachten.length||q.gegevenPijlen.some((p,i)=>!p.begin.every((x,j)=>near(x,b.punt[j]))||!p.eind.every((x,j)=>near((x-p.begin[j])*q.schaal,b.krachten[i][j]))||p.label!==`F${i+1} (${K.f(Math.hypot(...b.krachten[i]))} N)`)))return false;
+  const expectedUnits={meter:'N',schaaldeel:'N',nulcorrectie:'N',schaalkracht:'N',schaallengte:'cm',meetpijl:'N',somgrootte:'N',zwaarte:'N','massa-uit-kracht':'kg',veer:'N','veer-lengte':'N',veerconstante:'N/m',moment:'N·m',kracht:'N',arm:'m',kruisproduct:'N·m',hefboom:'N',balkgewicht:'N',k02:'N',k03:'m',k04:'m',k05:'J','druk-voeten':'Pa',drukkracht:'N',drukoppervlak:'cm²',drukconversie:'Pa'};
+  if(q.type==='fysica-getal'&&q.eenheid!==expectedUnits[b.soort])return false;
+  if(q.zone&&(q.zone.soort!=='cirkel'||!near(q.zone.r,.2)||!near(q.zone.x,(a.punt||[])[0])||!near(q.zone.y,(a.punt||[])[1])))return false;
+  if(b.geom){const n=K.dragend(b.geom);if(![1,2,3,4,6].includes(n)||!near(n,b.n??n))return false;
+   if(b.geom.delen.some(d=>!d.a.concat(d.b).every(Number.isFinite))||q.fig!==K.katrolFig(b.geom))return false;
+   // Steunspanning en arbeid geven dezelfde krachtwinst.
+   if(!near((b.m*b.g/n)*(n*(b.hoogte??1)),b.m*b.g*(b.hoogte??1)))return false;
+  }
+  if(q.fig&&(typeof q.fig!=='string'||!q.fig.includes('role="img"')||/NaN|Infinity|undefined/.test(q.fig)))return false;
+  if(['meter','schaaldeel'].includes(b.soort)&&q.fig!==K.meterFig(b.bereik,b.tikken,b.index))return false;
+  if(q.type==='mc')return q.keuzes.length===q.opts.length&&new Set(q.opts).size===q.opts.length&&q.keuzes[q.a]===a;
+  if(q.type==='fysica-getal')return near(q.a,a)&&q.a>=0&&!!K.unitDef(q.eenheid)&&Number.isFinite(q.tol)&&q.tol>=0;
+  if(q.type==='fysica-velden')return q.a.length===a.length&&q.velden.length===a.length&&q.velden.every((v,i)=>v.eenheid===(b.soort==='combi-takel'?['N','N','Pa']:['N','cm'])[i])&&q.a.every((x,i)=>near(x,a[i])&&near(q.velden[i].a,a[i]));
+  if(q.type==='kracht-vector')return q.a.length===2&&q.a.every((x,i)=>near(x,a[i]));
+  if(q.type==='kracht-punt')return K.inVeld(q.a.punt)&&q.a.punt.every((x,i)=>near(x,a.punt[i]))&&K.zone(a.punt,q.zone);
+  if(q.type==='kracht-pijl'){
+   const d=q.a.eind.map((x,i)=>(x-q.a.begin[i])*q.schaal);
+   return K.inVeld(q.a.begin)&&K.inVeld(q.a.eind)&&K.len(a.v)>1e-6&&q.schaal>0&&q.a.begin.every((x,i)=>near(x,a.punt[i]))&&d.every((x,i)=>near(x,a.v[i]))&&K.zone(a.punt,q.zone);
+  }
+  return false;
+ }catch(e){return false;}
+};
+const result=parts=>({pt:parts.reduce((s,p)=>s+(p[1]?p[2]:0),0),criteria:parts.map(([naam,goed,punten])=>({naam,goed,punten})),msg:parts.filter(p=>!p[1]).map(p=>p[0]).join(' ')});
+K.goedGetal=(q,v)=>{const n=K.lees(v,q.eenheid);return near(n,q.a,q.tol??Math.max(1e-8,Math.abs(q.a)*.001));};
+K.scoreGetal=(q,v)=>result([['Controleer de waarde en de eenheid.',K.goedGetal(q,v),q.p]]);
+K.scoreVelden=(q,v)=>result(q.velden.map((f,i)=>[`Controleer ${f.label.toLowerCase()} en de eenheid.`,K.goedGetal(f,v?.waarden?.[i]),1]));
+K.scoreVector=(q,v)=>result([0,1].map(i=>[`Controleer de ${i?'verticale':'horizontale'} component, inclusief het teken.`,near(K.lees(v?.componenten?.[i],'N'),q.a[i],1e-6),1]));
+K.scorePunt=(q,v)=>result([['Wijs het natuurkundig juiste aangrijpingspunt aan, of vul de coördinaten in.',K.zone(readPoint(v?.punt),q.zone),q.p]]);
+K.scorePijl=(q,v)=>{
+ const a=readPoint(v?.begin),b=readPoint(v?.eind),valid=K.inVeld(a)&&K.inVeld(b),d=valid?b.map((x,i)=>x-a[i]):null,len=d?K.len(d):NaN,doel=q.a.eind.map((x,i)=>x-q.a.begin[i]),targetLen=K.len(doel);
+ const nonzero=valid&&len>1e-6,angle=nonzero?Math.acos(Math.max(-1,Math.min(1,(d[0]*doel[0]+d[1]*doel[1])/(len*targetLen))))*180/Math.PI:NaN;
+ return result([[q.vrij?'Plaats een niet-lege pijl volledig binnen het werkvlak.':'Controleer het aangrijpingspunt van de kracht.',valid&&!!nonzero&&(q.vrij||K.zone(a,q.zone)),1],['Controleer richting én zin; de pijlpunt moet de juiste kant op wijzen.',nonzero&&angle<=q.hoekMarge+1e-8,1],['Controleer de pijllengte met de krachtenschaal.',nonzero&&Math.abs(len-targetLen)<=q.lengteMarge+1e-8,1]]);
+};
+})();
+
+/* Grote losse handvatten en fijnregeling naar de actuele Krachten tekenen-app.
+   Alleen leerlingstaat bewaren; geen snap naar of correctie met het model. */
+(()=>{
+'use strict';
+const K=window.ToetslabKrachten,E=K.esc,$=s=>document.querySelector(s),copy=v=>v==null?null:JSON.parse(JSON.stringify(v));
+const inp=(id,label,value,done)=>`<label class="fy-invoer">${E(label)}<input id="${id}" class="ol-input" value="${E(value??'')}" maxlength="180" inputmode="text" autocomplete="off" spellcheck="false" ${done?'disabled':''}></label>`;
+function setup(type,render,score,good,show){RENDER[type]=render;SCORE[type]=score;TOETSLAB.vraagtypen[type]={goed:good,antwoord:show};}
+setup('fysica-getal',(q,el,v,set,done)=>{
+ el.innerHTML=inp('fy-getal',`Antwoord (${q.eenheid})`,v,done)+'<p class="ol-muted small">Komma, punt en breuken mogen. Je mag ook een gelijkwaardige eenheid typen. Gebruik geen duizendtalscheiding.</p>';
+ const read=()=>$('#fy-getal').value.trim()||null;COLLECT['fysica-getal']=read;$('#fy-getal').oninput=()=>set(read());$('#fy-getal').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();($('#chk')||$('#next'))?.click();}};
+},K.scoreGetal,q=>E(q.model),(q,v)=>E(v));
+setup('fysica-velden',(q,el,v,set,done)=>{
+ el.innerHTML=q.velden.map((f,i)=>inp('fy-veld'+i,`${f.label} (${f.eenheid})`,v?.waarden?.[i],done)).join('');
+ const read=()=>{const waarden=q.velden.map((_,i)=>$('#fy-veld'+i).value);return waarden.some(x=>x.trim())?{waarden}:null;};COLLECT['fysica-velden']=read;el.querySelectorAll('input').forEach(e=>e.oninput=()=>set(read()));
+},K.scoreVelden,q=>E(q.model),(q,v)=>q.velden.map((f,i)=>E(f.label)+': '+E(v?.waarden?.[i]||'…')).join('; '));
+setup('kracht-vector',(q,el,v,set,done)=>{
+ el.innerHTML='<p>Rechts en omhoog zijn positief. Links en omlaag zijn negatief. Een nulvector is (0; 0); die heeft geen richting.</p>'+['Horizontale component (N)','Verticale component (N)'].map((f,i)=>inp('fy-component'+i,f,v?.componenten?.[i],done)).join('');
+ const read=()=>{const componenten=[0,1].map(i=>$('#fy-component'+i).value);return componenten.some(x=>x.trim())?{componenten}:null;};COLLECT['kracht-vector']=read;el.querySelectorAll('input').forEach(e=>e.oninput=()=>set(read()));
+},K.scoreVector,q=>E(q.model),(q,v)=>'('+[0,1].map(i=>E(v?.componenten?.[i]||'…')).join('; ')+') N');
+function interactive(pijl){return (q,el,v,set,done)=>{
+ const ids=pijl?['begin','eind']:['punt'],history=[];let mode=ids[0],active=null,zoom=1;
+ let state=Object.fromEntries(ids.map(id=>[id,[String(v?.[id]?.[0]??''),String(v?.[id]?.[1]??'')]]));
+ const read=()=>ids.some(id=>state[id].some(s=>String(s).trim()))?copy(state):null;
+ const parsed=()=>{const ps=ids.map(id=>K.leesPunt(state[id]));return ps.every(K.inVeld)?Object.fromEntries(ids.map((id,i)=>[id,ps[i]])):null;};
+ const fallback=()=>pijl?{begin:[2,8],eind:[4,8]}:{punt:[2,8]};
+ const snapshot=()=>{history.push(read());if(history.length>40)history.shift();};
+ el.innerHTML=`<p id="fy-tip" class="ol-muted small">${pijl?'Kies begin of pijlpunt en tik in het werkvlak. Sleep het vierkante beginhandvat om de hele pijl te verplaatsen. Sleep het ronde handvat om te draaien en langer of korter te maken.':'Tik op het aangrijpingspunt of verplaats het ronde handvat.'} Je kunt ook alle coördinaten invullen. Het halve rooster en de cijfers zijn model-cm; een schermcentimeter kan afwijken.</p><p class="ol-muted small">${pijl?(q.vrij?'De vrije vector mag je verschuiven. ':'Het begin mag maximaal 0,2 model-cm van het modelpunt liggen. ')+'Marge voor de richting én zin: 4°. Voor de lengte: 0,1 model-cm.':'Je mag maximaal 0,2 model-cm van het modelpunt afwijken.'}</p><label class="fy-zoom">Werkvlak <select id="fy-zoom"><option value="1">Normaal</option><option value="1.5">Vergroot 150%</option><option value="2">Vergroot 200%</option></select></label><div class="fy-pan" id="fy-pan">${K.plot(q).slice(4).replace('</svg>','<g id="fy-mark"></g><g id="fy-grips"><path id="fy-leider0" class="fy-leider"/><path id="fy-leider1" class="fy-leider"/><rect id="fy-begin" class="fy-grip"/><circle id="fy-punt" class="fy-grip"/></g></svg>')}</div><div class="fy-tools">${ids.map(id=>`<button type="button" class="ol-btn-ghost" data-fy-mode="${id}" aria-pressed="${mode===id}" ${done?'disabled':''}>${id==='begin'?'Begin kiezen':pijl?'Pijlpunt kiezen':'Punt kiezen'}</button>`).join('')}</div><div class="fy-coords">${ids.map(id=>`<fieldset><legend>${id==='begin'?'Begin':pijl?'Pijlpunt':'Punt'}</legend>${[0,1].map(i=>inp('fy-'+id+i,(i?'y':'x')+' (cm)',state[id][i],done)).join('')}</fieldset>`).join('')}</div>${pijl?'<p class="ol-muted small" id="fy-keytip">Toetsenbord: beginhandvat met pijltjes verplaatsen. Rond handvat: links/rechts draait 1°, omhoog/omlaag verandert lengte 0,1 cm. Shift maakt de stap vijf keer groter.</p><div class="fy-tools">'+[['draai-l','Draai +1°'],['draai-r','Draai −1°'],['langer','Lengte +0,1 cm'],['korter','Lengte −0,1 cm']].map(([id,t])=>`<button type="button" class="ol-btn-ghost" data-fy-fijn="${id}" ${done?'disabled':''}>${t}</button>`).join('')+'</div>':'<p class="ol-muted small">Op het handvat verplaatsen de pijltjes het punt met 0,1 cm; met Shift met 0,5 cm.</p>'}<div class="fy-tools"><button id="fy-undo" type="button" class="ol-btn-ghost" ${done?'disabled':''}>Ongedaan maken</button><button id="fy-reset" type="button" class="ol-btn-ghost" ${done?'disabled':''}>Wis ${pijl?'pijl':'punt'}</button></div><p id="fy-status" role="status" class="ol-muted small"></p>`;
+ const svg=el.querySelector('.fy-plot'),pan=$('#fy-pan'),grips=$('#fy-grips'),begin=$('#fy-begin'),tip=$('#fy-punt');
+ const changeMode=id=>{mode=id;el.querySelectorAll('[data-fy-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fyMode===id));};
+ const round=x=>Math.round(x*1e6)/1e6,limit=x=>Math.max(0,x);
+ const fields=()=>{for(const id of ids)for(let i=0;i<2;i++)$('#fy-'+id+i).value=state[id][i];};
+ const publish=p=>{state=Object.fromEntries(ids.map(id=>[id,p[id].map(x=>String(round(x)).replace('.',','))]));fields();set(read());draw();};
+ const pos=ev=>{const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());return [K.project.x(p.x),K.project.y(p.y)];};
+ const clamp=p=>[Math.max(0,Math.min(12,p[0])),Math.max(0,Math.min(10,p[1]))];
+ function draw(){
+   const p=parsed(),show=p||fallback();$('#fy-mark').innerHTML=p?(pijl?K.pijlSVG(p.begin,p.eind):`<circle cx="${K.project.X(p.punt[0])}" cy="${K.project.Y(p.punt[1])}" r="6" class="fy-leerlingpunt"/>`):'';
+   const sc=svg.getBoundingClientRect().width/480||1,r=22/sc,margin=24/sc;
+   const anchors=pijl?[show.begin,show.eind]:[show.punt],nodes=pijl?[begin,tip]:[tip];
+   begin.style.display=pijl?'':'none';$('#fy-leider1').style.display=pijl?'':'none';
+   const points=anchors.map((p,i)=>{const other=pijl?(i?show.begin:show.eind):[p[0]+1,p[1]],dx=other[0]-p[0],dy=other[1]-p[1],len=Math.hypot(dx,dy)||1,off=48/sc;return [Math.max(margin,Math.min(480-margin,K.project.X(p[0])+dy/len*off)),Math.max(margin,Math.min(400-margin,K.project.Y(p[1])+dx/len*off))];});
+   if(points.length===2&&Math.hypot(points[0][0]-points[1][0],points[0][1]-points[1][1])*sc<50)points[1][1]=Math.max(margin,Math.min(400-margin,points[0][1]+55/sc));
+   nodes.forEach((node,i)=>{const [x,y]=points[i],a=anchors[i];if(node===begin){node.setAttribute('x',x-r);node.setAttribute('y',y-r);node.setAttribute('width',r*2);node.setAttribute('height',r*2);}else{node.setAttribute('cx',x);node.setAttribute('cy',y);node.setAttribute('r',r);}const leader=$('#fy-leider'+i);leader.setAttribute('d',`M${K.project.X(a[0])} ${K.project.Y(a[1])}L${x} ${y}`);});
+   grips.style.display=done?'none':'';
+   $('#fy-undo').disabled=done||!history.length;
+   if(p){const txt=pijl?`Jouw pijl: lengte ${K.f(K.afstand(p.begin,p.eind))} cm; kracht ${K.f(K.afstand(p.begin,p.eind)*q.schaal)} N; hoek ${K.f(K.hoek(p.eind.map((x,i)=>x-p.begin[i])))}°.`:`Jouw punt: (${K.f(p.punt[0])}; ${K.f(p.punt[1])}) cm.`;$('#fy-status').textContent=txt;}else $('#fy-status').textContent=read()?'Vul geldige coördinaten binnen het werkvlak in.':'Nog geen antwoord. De handvatten staan op een vaste parkeerplek.';
+ }
+ function translate(p,delta){if(!pijl){p.punt=clamp(p.punt.map((x,i)=>x+delta[i]));return p;}const min=[0,1].map(i=>Math.min(p.begin[i],p.eind[i])),max=[0,1].map(i=>Math.max(p.begin[i],p.eind[i]));delta=delta.map((d,i)=>Math.max(-min[i],Math.min((i?10:12)-max[i],d)));for(const id of ids)p[id]=p[id].map((x,i)=>x+delta[i]);return p;}
+ function fine(action,large=false){const p=parsed()||fallback(),d=p.eind.map((x,i)=>x-p.begin[i]),a=K.hoek(d),l=K.len(d),step=large?5:1;let angle=a,length=l;
+   if(action==='draai-l')angle+=step;if(action==='draai-r')angle-=step;if(action==='langer')length+=.1*step;if(action==='korter')length=Math.max(.1,length-.1*step);
+   p.eind=[p.begin[0]+length*Math.cos(K.rad(angle)),p.begin[1]+length*Math.sin(K.rad(angle))];if(!K.inVeld(p.eind)){ $('#fy-status').textContent='Deze stap zou buiten het werkvlak vallen. Verplaats eerst het begin.';return;}snapshot();publish(p);
+ }
+ function stop(){if(!active)return;const {node,id,move,up}=active;active=null;node.removeEventListener('pointermove',move);for(const t of ['pointerup','pointercancel','lostpointercapture'])node.removeEventListener(t,up);if(node.hasPointerCapture(id))node.releasePointerCapture(id);}
+ const cleanup=()=>{stop();window.removeEventListener('blur',stop);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',hidden);if(TOETSLAB.ruimInvoerOp===cleanup)TOETSLAB.ruimInvoerOp=null;};
+ const resize=()=>{svg.style.width=pan.clientWidth*zoom+'px';draw();},hidden=()=>{if(document.hidden)stop();};
+ if(!done){
+  for(const [node,id] of (pijl?[[begin,'begin'],[tip,'eind']]:[[tip,'punt']])){
+   node.setAttribute('tabindex','0');node.setAttribute('role','button');node.setAttribute('aria-label',id==='begin'?'Verplaats begin en hele pijl':pijl?'Draai en verleng de pijl':'Verplaats het aangrijpingspunt');node.setAttribute('aria-describedby',pijl?'fy-tip fy-keytip':'fy-tip');
+   node.onpointerdown=ev=>{if(ev.button!==0||!ev.isPrimary||active)return;ev.preventDefault();node.focus({preventScroll:true});const start=pos(ev),original=parsed()||fallback();let moved=false;
+    const move=e=>{if(e.pointerId!==ev.pointerId)return;if(!moved&&Math.hypot(e.clientX-ev.clientX,e.clientY-ev.clientY)<3)return;if(!moved){snapshot();moved=true;}e.preventDefault();const at=pos(e),p=copy(original),delta=at.map((x,i)=>x-start[i]);if(id==='begin'||!pijl)publish(translate(p,delta));else {p.eind=clamp(original.eind.map((x,i)=>x+delta[i]));publish(p);}};
+    const up=e=>{if(e&&e.pointerId!==ev.pointerId)return;if(e?.type==='pointerup')move(e);stop();};active={node,id:ev.pointerId,move,up};node.addEventListener('pointermove',move);for(const t of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(t,up);try{node.setPointerCapture(ev.pointerId)}catch(e){stop();}
+   };
+   node.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(pijl&&id==='eind'){fine({ArrowLeft:'draai-l',ArrowRight:'draai-r',ArrowUp:'langer',ArrowDown:'korter'}[e.key],e.shiftKey);return;}const step=e.shiftKey?.5:.1,delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,step],ArrowDown:[0,-step]}[e.key];snapshot();publish(translate(parsed()||fallback(),delta));};
+  }
+  svg.onclick=ev=>{if(ev.target.closest('#fy-grips'))return;const at=clamp(pos(ev)).map(x=>Math.round(x*10)/10),p=parsed()||fallback();snapshot();if(!pijl)p.punt=at;else if(mode==='begin'){translate(p,at.map((x,i)=>x-p.begin[i]));changeMode('eind');}else p.eind=at;publish(p);};
+  svg.addEventListener('touchstart',e=>{if(e.target.closest('.fy-grip'))e.preventDefault();},{passive:false});
+  el.querySelectorAll('input').forEach(input=>input.oninput=()=>{snapshot();for(const id of ids)for(let i=0;i<2;i++)state[id][i]=$('#fy-'+id+i).value;set(read());draw();});
+  el.querySelectorAll('[data-fy-mode]').forEach(b=>b.onclick=()=>changeMode(b.dataset.fyMode));el.querySelectorAll('[data-fy-fijn]').forEach(b=>b.onclick=()=>fine(b.dataset.fyFijn));
+  $('#fy-undo').onclick=()=>{stop();if(!history.length)return;const old=history.pop();state=Object.fromEntries(ids.map(id=>[id,old?.[id]?.slice()||['','']]));fields();set(read());draw();};
+  $('#fy-reset').onclick=()=>{stop();snapshot();state=Object.fromEntries(ids.map(id=>[id,['','']]));changeMode(ids[0]);fields();set(null);draw();};
+  window.addEventListener('blur',stop);document.addEventListener('visibilitychange',hidden);
+ }
+ $('#fy-zoom').onchange=ev=>{stop();zoom=Number(ev.target.value);resize();};window.addEventListener('resize',resize);TOETSLAB.ruimInvoerOp=cleanup;
+ COLLECT[pijl?'kracht-pijl':'kracht-punt']=read;resize();
+};}
+const show=(q,v)=>{const a=v?.begin?{begin:K.leesPunt(v.begin),eind:K.leesPunt(v.eind)}:{punt:K.leesPunt(v?.punt)};const valid=a.begin?K.inVeld(a.begin)&&K.inVeld(a.eind):K.inVeld(a.punt);return E(v?Object.entries(v).map(([k,p])=>k+': ('+p.join('; ')+')').join('; '):'Niet ingevuld')+(valid?K.plot(q,{antwoord:a}).slice(4):'');};
+setup('kracht-punt',interactive(false),K.scorePunt,q=>E(q.model)+K.plot(q,{antwoord:q.a,model:true}).slice(4),show);
+setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoord:q.a,model:true}).slice(4),show);
+})();
+
 </script>
 <script src="banken/_beelden.js"></script>
+<script src="banken/krachten.vragen.js"></script>
 <script src="banken/stoffen-en-deeltjes.vragen.js"></script>
 <script src="banken/stoffen-en-mengsels.vragen.js"></script>
 <script src="banken/vergelijkingen.vragen.js"></script>
