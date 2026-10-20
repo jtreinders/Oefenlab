@@ -48,3 +48,7 @@ Installeer daarvoor jsdom 30.1.2 buiten de checkout. De overige testscripts zijn
 historische Playwright-tests en bevatten nog paden uit de oude werkmap.
 
 **Controle van de geïntegreerde build (16-10-2026):** alle twaalf HTML-bestanden zijn byte voor byte gelijk aan die in `site/wiskunde/vergelijkingen/`.
+
+## Zelf tekenen (fase 2)
+
+`graph.js` bevat naast de begeleide stappen ook `ownTableStep`, `drawLineStep`, `checkDrawnLine` en `drawResultAfter`. `pg.js` en `pl.js` bieden daarvoor het aparte onderdeel `zelf`. Bestaande onderdelen en voortgangs-ID’s blijven behouden. Testcommando’s en benodigdheden staan in `tests/FASE2-LEESMIJ.md`; bevindingen in `overdracht/vergelijkingen-fase2.md`.

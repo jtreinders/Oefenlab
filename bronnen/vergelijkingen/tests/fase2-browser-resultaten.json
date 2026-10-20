@@ -1,0 +1,90 @@
+{
+  "runs": [
+    {
+      "device": "mouse",
+      "level": "k",
+      "page": "grafieken.html",
+      "series": 2,
+      "passed": true
+    },
+    {
+      "device": "mouse",
+      "level": "t",
+      "page": "grafieken.html",
+      "series": 2,
+      "passed": true
+    },
+    {
+      "device": "mouse",
+      "level": "t",
+      "page": "lijnen.html",
+      "series": 1,
+      "passed": true
+    },
+    {
+      "device": "mouse",
+      "level": "h",
+      "page": "lijnen.html",
+      "series": 1,
+      "passed": true
+    },
+    {
+      "device": "keyboard",
+      "level": "k",
+      "page": "grafieken.html",
+      "series": 2,
+      "passed": true
+    },
+    {
+      "device": "keyboard",
+      "level": "t",
+      "page": "grafieken.html",
+      "series": 2,
+      "passed": true
+    },
+    {
+      "device": "keyboard",
+      "level": "t",
+      "page": "lijnen.html",
+      "series": 1,
+      "passed": true
+    },
+    {
+      "device": "keyboard",
+      "level": "h",
+      "page": "lijnen.html",
+      "series": 1,
+      "passed": true
+    },
+    {
+      "device": "touch",
+      "level": "k",
+      "page": "grafieken.html",
+      "series": 2,
+      "passed": true
+    },
+    {
+      "device": "touch",
+      "level": "t",
+      "page": "grafieken.html",
+      "series": 2,
+      "passed": true
+    },
+    {
+      "device": "touch",
+      "level": "t",
+      "page": "lijnen.html",
+      "series": 1,
+      "passed": true
+    },
+    {
+      "device": "touch",
+      "level": "h",
+      "page": "lijnen.html",
+      "series": 1,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "realDevices": false
+}

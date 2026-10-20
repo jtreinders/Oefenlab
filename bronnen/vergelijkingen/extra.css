@@ -66,3 +66,12 @@
 .in > .gbox,.in > .pl-who,.in > .bar{flex-basis:100%}
 .klem-in .btn{font-family:var(--ui); font-size:1rem}
 .gr .gt,.gr .gst,.gr .gn{paint-order:stroke; stroke:var(--panel); stroke-width:5px; stroke-linejoin:round}
+/* Zelf tekenen: dezelfde grafiekstijl, met een toetsenbordroute naast klikken/tikken. */
+.own-table input{width:100%;min-width:0;max-width:8rem;min-height:44px}
+.draw-who{font-weight:700;margin:0}
+.draw-table,.draw-status{margin:.3em 0}
+.in .draw-coordinates{align-items:flex-end;flex-wrap:wrap;font-size:1rem}
+.draw-coordinates label{display:flex;flex-direction:column;gap:4px;max-width:10rem;flex:1 1 7rem}
+.in .draw-coordinates input[type=text]{flex:0 0 auto;width:100%;min-width:0;height:46px;min-height:44px}
+.gr .gd.draw-anchor{fill:var(--panel);stroke:var(--ink);stroke-width:3}
+.in > .draw-who,.in > .draw-table,.in > .draw-status,.in > .draw-coordinates,.in > .tblw{flex-basis:100%}
