@@ -22,6 +22,15 @@ Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens 
 3. Plesk bij Mijndomein → **Bestanden** → map `httpdocs` → zip uploaden → **Bestanden uitpakken**.
 4. Ga naar jtreinders.nl en ververs met Ctrl+F5.
 
+### Of: automatisch publiceren vanuit GitHub
+
+- Zeg in Claude: **"publiceer de site"**. Claude start dan de publicatie en meldt het resultaat.
+- Zelf: **Actions** → **Publicatie Mijndomein** → **Run workflow**.
+  - `proefrun-site`: laat alleen zien wat er zou veranderen. Er wordt niets geüpload.
+  - `publiceer-site` met bevestiging `PUBLICEREN`: zet nieuwe en gewijzigde bestanden online.
+- Er wordt nooit iets verwijderd. Overschreven bestanden staan 7 dagen als reservekopie bij de run (`reservekopie-site`).
+- Een merge publiceert niet vanzelf. Publiceren gebeurt alleen als jij daar opdracht voor geeft.
+
 ## Zo werk je eraan
 
 - Elke wijziging komt binnen als een **pull request**: een voorstel met precies de gewijzigde bestanden en een uitleg.
