@@ -54,6 +54,22 @@ body{font-size:17px}
 .getal{display:inline-flex;align-items:center;gap:8px}.getal input{width:9em}
 .meetfig{width:100%;max-width:440px;height:auto}
 .meetfig text{font:20px var(--ol-font);fill:var(--ol-ink);paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.alg-eq{display:block;font-weight:700;margin-block:6px;overflow-wrap:anywhere}
+#alg-puntkeuze{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;color:var(--ol-ink)}
+.alg-input{display:block;width:100%;max-width:18em;min-width:0}
+.alg-stappen{width:100%;min-height:120px;font:inherit;line-height:1.6}
+.alg-punten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:12px}
+.alg-punten fieldset{min-width:0;border:1px solid var(--ol-line);border-radius:8px;padding:8px}
+.alg-punten label{display:block;margin-block:5px}
+.alg-table{width:100%;table-layout:fixed;border-collapse:collapse;margin-block:12px;font-size:1rem}
+.alg-table th,.alg-table td{border:1px solid var(--ol-line);padding:6px;text-align:center;overflow-wrap:anywhere}
+.alg-table caption{text-align:left;font-weight:700;margin-block:4px}
+.alg-table input{width:100%;min-width:0;padding:6px;box-sizing:border-box}
+.alg-plot{display:block;width:100%;max-width:480px;height:auto;touch-action:auto}
+.alg-plot text{font:20px var(--ol-font);fill:var(--ol-ink)}
+.alg-plot:focus{outline:3px solid var(--vak);outline-offset:3px}
+.alg-grid{stroke:var(--ol-line);stroke-width:1}.alg-axis{stroke:var(--ol-ink);stroke-width:2;fill:none}
+.alg-proeven{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
 .woordin{width:min(100%,22em);font-family:var(--ol-font);font-weight:700}
 textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height:1.5}
 .volg{margin:0;padding-left:1.6em;display:grid;gap:6px}
@@ -129,6 +145,7 @@ const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biolog
 const NIVEAUS=[['vmbo-bk','vmbo basis'],['vmbo-kgt','vmbo kader/TL'],['vmbo-gt','TL'],['havo','havo/vwo']];
 const NIVNAAM=Object.fromEntries(NIVEAUS);
 const TOETSLAB={banken:[],add(b){ this.banken.push(b); }};
+TOETSLAB.vraagtypen={};
 window.TOETSLAB=TOETSLAB;
 
 /* Optioneel generatiecontract. Oude vaste vragen blijven ongewijzigd.
@@ -183,14 +200,15 @@ function setVak(v){ document.body.dataset.vak=v||''; }
 /* ---------- vragen kiezen ---------- */
 const forNiv=(q,niv)=>!q.niv||!niv||q.niv.includes(niv);
 const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
-const OPENTYPES=['open','getal','woord'];
+const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen'];
+const isReken=q=>q.type==='bereken'||q.reken===true;
 const forSoort=(q,soort)=>!soort||soort==='alle'||q.type==='bereken'||(soort==='open'?OPENTYPES.includes(q.type):!OPENTYPES.includes(q.type));
 function pickQuestions(bank,{niv,lds,n,soort,filter,jaar,moeilijkheid}){
   const pool=bank.vragen.filter(q=>forKeuze(q,{niv,jaar,moeilijkheid})&&lds.includes(q.ld)&&forSoort(q,soort)&&matchFilter(q,filter));
   const by={}; shuffle(pool).forEach(q=>(by[q.ld]=by[q.ld]||[]).push(q));
   const out=[], order=shuffle(Object.keys(by)); let k=0;
   // elke toets bevat berekeningen: minstens 20% (en minstens 2) als ze er zijn
-  const want=Math.min(n,pool.length), reken=shuffle(pool.filter(q=>q.type==='bereken')), minR=Math.min(reken.length,Math.max(2,Math.round(want*.2)));
+  const want=Math.min(n,pool.length), reken=shuffle(pool.filter(isReken)), minR=Math.min(reken.length,Math.max(2,Math.round(want*.2)));
   for(const q of reken.slice(0,minR)){ out.push(q); by[q.ld].splice(by[q.ld].indexOf(q),1); }
   while(out.length<want&&k<1000){ const L=by[order[k%order.length]]; if(L&&L.length) out.push(L.shift()); k++; }
   // volgorde van de leerdoelen aanhouden, zoals in een echte toets
@@ -233,7 +251,7 @@ function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) ret
   const H=loadJ('toetslab-hist-'+id,[]);
   const draw=()=>{ const lds=b.leerdoelen.filter(l=>b.vragen.some(q=>q.ld===l.id&&forKeuze(q,st)&&forSoort(q,st.soort)));
     const pool=b.vragen.filter(q=>forKeuze(q,st)&&st.lds.includes(q.ld)&&forSoort(q,st.soort)),avail=pool.length;
-    const gewenst=st.n||avail, reken=pool.filter(q=>q.type==='bereken').length;
+    const gewenst=st.n||avail, reken=pool.filter(isReken).length;
     view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="home">← Alle toetsen</button></nav>
     <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
       <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${NIVNAAM[n]||n}</button>`).join('')}</div></div>
@@ -245,7 +263,7 @@ function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) ret
       <fieldset class="ldset"><legend class="ol-label">Wat wil je oefenen?</legend>
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
         ${lds.map(l=>`<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${st.lds.includes(l.id)?'checked':''}><span>${esc(l.t)}</span></label>`).join('')}</fieldset>
-      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder berekenvragen met drie stappen beschikbaar.':''}</p>`:''}
+      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder '+(b.id==='vergelijkingen'?'rekenvragen':'berekenvragen met drie stappen')+' beschikbaar.':''}</p>`:''}
       <div class="ol-row"><button class="ol-btn" type="button" id="go" ${avail?'':'disabled'}>Start</button><span class="ol-muted">${avail} vragen beschikbaar op dit niveau.</span></div><p id="startmelding" role="status"></p></section>
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
@@ -443,13 +461,13 @@ SCORE.bereken=(q,v)=>{ const st=v||{}; const F=formuleGoed(q,st.f||[]);
 const berekTekst=q=>{ const F=q.formule[0]; return `${F.join(' ')} → ${F.map(t=>t in q.vars?fmtN(q.vars[t]):t).join(' ')} = ${fmtN(q.a)} ${q.eenheid||''}`; };
 
 function score(q,v){ if(v==null) return {pt:0,skip:true}; return SCORE[q.type](q,v); }
-function goodAnswer(q){ switch(q.type){
+function goodAnswer(q){ if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].goed(q); switch(q.type){
   case 'bereken': return berekTekst(q);
   case 'mc': return q.opts[q.a]; case 'mm': return q.a.map(i=>q.opts[i]).join(' en ');
   case 'jo': return q.rij.map(r=>`${r[0]}: ${r[1]?'juist':'onjuist'}`).join(' · ');
   case 'getal': return `${nl(q.a,q.dec??2)} ${q.eenheid||''}`; case 'woord': return q.a[0];
   case 'koppel': return q.paren.map(p=>`${p[0]} → ${p[1]}`).join(' · '); case 'volgorde': return q.items.join(' → '); case 'open': return q.model; } return ''; }
-function showAnswer(q,v){ if(v==null) return '<i>niet ingevuld</i>'; switch(q.type){
+function showAnswer(q,v){ if(v==null) return '<i>niet ingevuld</i>'; if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].antwoord(q,v); switch(q.type){
   case 'bereken': return `${(v.f||[]).map(t=>t||'…').join(' ')} → ${q.formule[0].map(t=>t in q.vars?(v.in&&v.in[t]||'…'):t).join(' ')} = ${esc(v.a||'…')} ${esc(v.e||'')}`;
   case 'mc': return q.opts[v]; case 'mm': return v.map(i=>q.opts[i]).join(' en ');
   case 'jo': return q.rij.map((r,k)=>`${r[0]}: ${v[k]||'—'}`).join(' · '); case 'getal': return q.maatinvoer?`${esc(v)}${q.eenheid?' (gevraagd in '+esc(q.eenheid)+')':''}`:`${esc(v)} ${q.eenheid||''}`; case 'woord': return esc(v);
@@ -846,10 +864,352 @@ M.formuleGoed=(q,tokens)=>{
 };
 })();
 
+/* Gerichte herwerking van de rationale/lineaire aanpak uit de actuele
+   vergelijkingen/lib.js (inclusief PR #35). Geen globals of lesbediening
+   importeren. BigInt voorkomt verlies van exacte breuken en onveilige integers. */
+(()=>{
+'use strict';
+const A={},gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a||1n;};
+function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(!d)throw Error('Delen door nul');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);n/=g;d/=g;if(String(n).length>60||String(d).length>60)throw Error('Getal te groot');return {n,d};}
+const add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),neg=a=>Q(-a.n,a.d),sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),div=(a,b)=>Q(a.n*b.d,a.d*b.n),eq=(a,b)=>a.n===b.n&&a.d===b.d;
+const zero=a=>a.n===0n,one=Q(1),nil=Q(0),key=a=>a.d===1n?String(a.n):`${a.n}/${a.d}`;
+function decimal(s){const m=/^(\d*)(?:\.(\d+))?$/.exec(s);if(!m||!(m[1]||m[2])||(m[1]||'').length+(m[2]||'').length>12)throw Error('Gebruik een kleiner getal');return Q((m[1]||'0')+(m[2]||''),10n**BigInt((m[2]||'').length));}
+function expression(raw,variable='x'){
+  try{
+    if(!/^[a-z]$/.test(variable)||typeof raw!=='string'||raw.length>160)return null;
+    // Gemengde breuken: het minteken geldt voor het hele gemengde getal.
+    let s=raw.replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/:/g,'/').replace(/,/g,'.')
+      .replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g,'($1+$2/$3)');
+    const tokens=[],re=/\s*(\d+(?:\.\d+)?|\.\d+|[a-zA-Z]|[()+*/-])/y;let pos=0;
+    while(pos<s.length){if(!s.slice(pos).trim())break;re.lastIndex=pos;const m=re.exec(s);if(!m)return null;tokens.push(m[1]);pos=re.lastIndex;if(tokens.length>100)return null;}
+    let at=0,depth=0;
+    const lin=(a,b,ast)=>({a,b,ast});
+    function factor(){if(++depth>16)throw Error('Te veel haakjes');let r;const t=tokens[at++];
+      if(t==='+'||t==='-'){const f=factor();r=t==='+'?f:lin(neg(f.a),neg(f.b),{op:'neg',arg:f.ast});}
+      else if(t==='('){r=sum();if(tokens[at++]!==')')throw Error('Haakje ontbreekt');}
+      else if(t?.toLowerCase()===variable)r=lin(one,nil,{op:'var'});
+      else{const q=decimal(t||'');r=lin(nil,q,{op:'num',value:key(q)});}
+      depth--;return r;
+    }
+    function product(){let a=factor();while(at<tokens.length){const op=tokens[at];if(!['*','/','('].includes(op)&&op?.toLowerCase()!==variable)break;
+      const implicit=op==='('||op.toLowerCase()===variable;if(!implicit)at++;const b=factor();
+      if(op==='/'){if(!zero(b.a)||zero(b.b))throw Error('Alleen delen door een niet-nul constante');a=lin(div(a.a,b.b),div(a.b,b.b),{op:'div',left:a.ast,right:b.ast});}
+      else{if(!zero(a.a)&&!zero(b.a))throw Error('Alleen lineaire uitdrukkingen');a=lin(add(mul(a.a,b.b),mul(a.b,b.a)),mul(a.b,b.b),{op:'mul',left:a.ast,right:b.ast});}
+    }return a;}
+    function sum(){let a=product();while(['+','-'].includes(tokens[at])){const op=tokens[at++],b=product();a=lin(op==='+'?add(a.a,b.a):sub(a.a,b.a),op==='+'?add(a.b,b.b):sub(a.b,b.b),{op:op==='+'?'add':'sub',left:a.ast,right:b.ast});}return a;}
+    const r=sum();return at===tokens.length?r:null;
+  }catch(e){return null;}
+}
+function number(raw){const r=expression(String(raw??''),'x');return r&&zero(r.a)&&!/[a-z]/i.test(String(raw))?r.b:null;}
+function equation(s,v='x'){if(typeof s!=='string'||s.length>320||s.split('=').length!==2)return null;const [l,r]=s.split('=').map(x=>expression(x,v));return l&&r?{l,r}:null;}
+function solve(e){if(!e)return null;const a=sub(e.l.a,e.r.a),b=sub(e.r.b,e.l.b);return zero(a)?{kind:zero(b)?'all':'none'}:{kind:'one',value:div(b,a)};}
+function equivalent(a,b){const x=solve(a),y=solve(b);return !!x&&!!y&&x.kind===y.kind&&(x.kind!=='one'||eq(x.value,y.value));}
+function sameSides(a,b){const same=(x,y)=>eq(x.a,y.a)&&eq(x.b,y.b);return !!a&&!!b&&((same(a.l,b.l)&&same(a.r,b.r))||(same(a.l,b.r)&&same(a.r,b.l)));}
+function evalAST(t,x,depth=0){if(depth>32)throw Error('Boom te diep');switch(t.op){case 'num':{const z=number(t.value);if(!z)throw Error('Ongeldige constante');return z;}case 'var':return x;case 'neg':return neg(evalAST(t.arg,x,depth+1));default:{const a=evalAST(t.left,x,depth+1),b=evalAST(t.right,x,depth+1);if(t.op==='add')return add(a,b);if(t.op==='sub')return sub(a,b);if(t.op==='mul')return mul(a,b);if(t.op==='div')return div(a,b);throw Error('Onbekende bewerking');}}}
+function fmt(a){if(!a)return '?';if(a.d===1n)return String(a.n).replace('-','−');let d=a.d,k=0;while(d%2n===0n){d/=2n;k++;}let f=0;while(d%5n===0n){d/=5n;f++;}if(d!==1n||Math.max(k,f)>10)return key(a).replace('-','−');const places=Math.max(k,f),p=10n**BigInt(places),abs=a.n<0n?-a.n:a.n,scaled=abs*p/a.d,whole=scaled/p,tail=String(scaled%p).padStart(places,'0');return (a.n<0n?'−':'')+whole+(places?','+tail:'');}
+function lin(a,b,v='x'){a=typeof a==='object'?a:number(a);b=typeof b==='object'?b:number(b);let s=zero(a)?'':(eq(a,one)?v:eq(a,neg(one))?'−'+v:fmt(a)+v);if(!zero(b)||!s)s+=(s?(b.n<0n?' − ':' + '):b.n<0n?'−':'')+fmt(b.n<0n?neg(b):b);return s;}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function answer(q,v){
+  let raw=String(v??'').trim(),factor=1;
+  if(q.variabele&&/^[a-z]$/.test(q.variabele))raw=raw.replace(new RegExp('^'+q.variabele+'\\s*=\\s*','i'),'');
+  if(q.eenheid){
+    const units=[q.eenheid,...(q.eenheidAliassen||[]),...Object.keys(q.eenheidConversies||{})].sort((a,b)=>b.length-a.length),u=units.find(u=>raw.toLowerCase().endsWith(u.toLowerCase())||(u==='€'&&raw.startsWith('€')));
+    if(u){raw=u==='€'&&raw.startsWith('€')?raw.slice(1).trim():raw.slice(0,-u.length).trim();factor=q.eenheidConversies?.[u]??1;}
+  }
+  const parsed=number(raw);return parsed?mul(parsed,Q(factor)):null;
+}
+Object.assign(A,{Q,add,sub,mul,div,neg,eq,zero,key,number,expression,equation,solve,equivalent,sameSides,evalAST,fmt,lin,esc,answer,value:a=>Number(a.n)/Number(a.d)});
+A.toeval=seed=>{let s=seed>>>0;return{int(a,b){s=(Math.imul(s,1664525)+1013904223)>>>0;return a+Math.floor(s/4294967296*(b-a+1));},kies(a){return a[this.int(0,a.length-1)]}};};
+window.ToetslabAlgebra=A;
+})();
+
+/* Seedvarianten van de huidige l2/l3/l4/haakjes/context-aanpak uit gen.js,
+   genPair uit pg.js en genAB/tableStep/plotStep/klemStep. Gegevens los van DOM
+   en lesvoortgang; geen recursieve toevalslussen of automatische oplossing. */
+(()=>{
+'use strict';
+const A=window.ToetslabAlgebra,N=x=>A.fmt(A.number(String(x))),K=x=>A.key(typeof x==='object'?x:A.number(String(x)));
+const lin=(a,b,v)=>A.lin(String(a),String(b),v),times=(a,x,b=0)=>A.add(A.mul(A.number(String(a)),A.number(String(x))),A.number(String(b)));
+const equationData=(eq,x,v)=>{const e=A.equation(eq,v);if(!e)throw Error('Onleesbare modelvergelijking');return {variabele:v,vergelijking:eq,a:K(x),bron:{left:e.l.ast,right:e.r.ast},model:`${v} = ${N(K(x))}. Controleer door invullen in beide leden.`,hint:'Doe aan beide kanten dezelfde bewerking. Controleer de oplossing door invullen.'};};
+function exact(eq,x,v,context=''){const d=equationData(eq,x,v);d.q=`${context?context+' ':''}Los exact op: <span class="alg-eq">${A.esc(eq)}</span> Geef ${v}. Een breuk mag je als 7/3 typen.`;d.uitleg=d.model;return d;}
+function steps(eq,x,v,models,extra={}){const d=equationData(eq,x,v);return Object.assign(d,{q:`Los op: <span class="alg-eq">${A.esc(eq)}</span> Laat met één of meer andere equivalente vergelijkingen zien hoe je oplost. Een eindvergelijking mag ook. Geef daarna ${v}.`,stappenModel:models,uitleg:models.map(A.esc).join(' → ')+'. Geldige andere routes mogen ook.'},extra);}
+function mc(d,opts,a=0){return Object.assign(d,{opts,a});}
+function lineData(a,b,v){const expr=lin(a,b,v),f=A.expression(expr,v);return {variabele:v,expressie:expr,bron:{expr:f.ast},coefficienten:[K(a),K(b)]};}
+function table(a,b,v,xs){const d=lineData(a,b,v);return Object.assign(d,{xs:xs.map(String),a:xs.map(x=>K(times(a,x,b))),q:`Vul de tabel in bij <span class="alg-eq">y = ${A.esc(d.expressie)}</span> Geef exacte getallen; breuken en decimalen mogen.`,model:'Vul iedere waarde voor '+v+' in de formule in.',uitleg:'Vermenigvuldig eerst met het getal voor de letter en tel daarna het losse getal erbij.',hint:'Vervang de letter door het getal boven het vakje.'});}
+function graph(a,b,v,extra={}){const d=lineData(a,b,v);return Object.assign(d,{grenzen:{x0:-6,x1:6,y0:-12,y1:12,xstap:2,ystap:4},a:[["0",K(b)],["2",K(times(a,2,b))]],tolerantieY:.2,q:`Teken de grafiek van <span class="alg-eq">y = ${A.esc(d.expressie)}</span> Plaats twee punten met verschillende horizontale waarden. De rechte lijn wordt door jouw punten getrokken. Je mag ook coördinaten invullen.`,model:`Bijvoorbeeld de punten (0; ${N(b)}) en (2; ${N(K(times(a,2,b)))}).`,hint:'Maak eerst een kleine tabel. Twee punten met verschillende horizontale waarden bepalen een rechte lijn.',uitleg:'Ook andere punten op dezelfde lijn zijn goed.'},extra);}
+function intersect(a,b,c,d,x,v,extra={}){
+  const y=times(a,x,b),left=lin(a,b,v),right=lin(c,d,v),eq=left+' = '+right,data=equationData(eq,x,v);
+  return Object.assign(data,{formules:[left,right],a:[K(x),K(y)],grenzen:{x0:-6,x1:6,y0:-15,y1:15,xstap:2,ystap:5},q:`Bepaal het snijpunt van <span class="alg-eq">y = ${A.esc(left)}</span> en <span class="alg-eq">y = ${A.esc(right)}</span> Geef beide coördinaten (${v}; y).`,model:`(${N(x)}; ${N(K(y))}). Vul de horizontale coördinaat in beide formules in.`,hint:'Bij het snijpunt leveren beide formules dezelfde uitkomst.',uitleg:`De horizontale coördinaat volgt uit ${A.esc(eq)}. De verticale coördinaat is ${N(K(y))}.`},extra);
+}
+A.maak=(id,seed)=>{
+  const r=A.toeval(seed),v=r.kies(['x','t','p','n']),a=r.int(2,8),b=r.kies([-12,-9,-6,-3,2,4,7,11]),x=r.kies([-6,-4,-2,-1,1,2,3,5,7,9]),c=r.int(1,a-1),rhs=K(times(a,x,b));
+  let q,eq,opts;
+  switch(id){
+    case 'e01':{
+      const good=r.int(0,1)===1,probe=good?x:x+r.kies([-2,-1,1,2]);eq=lin(a,b,v)+' = '+N(rhs);q=equationData(eq,x,v);
+      return mc(Object.assign(q,{q:`Is ${v} = ${probe} een oplossing van <span class="alg-eq">${A.esc(eq)}</span>?`,proefwaarde:String(probe),uitleg:'Een oplossing maakt het linkerlid en het rechterlid gelijk.'}),['Ja','Nee'],good?0:1);}
+    case 'e02':return exact(lin(a,Math.abs(b),v)+' = '+N(K(times(a,x,Math.abs(b)))),x,v);
+    case 'e03':return exact(lin(-a,b,v)+' = '+N(K(times(-a,x,b))),x,v);
+    case 'e04':{
+      const factor=r.kies([.2,.5,1.5,2.5]),sol=r.int(-8,8)/2;return exact(lin(factor,b,v)+' = '+N(K(times(factor,sol,b))),sol,v);}
+    case 'e05':{
+      const sol=r.kies(['1/2','3/2','5/2','7/3','-2/3','-5/4']),target=K(times(a,sol,b));return exact(lin(a,b,v)+' = '+N(target),sol,v);}
+    case 'b01':eq=lin(a,b,v)+' = '+lin(c,(a-c)*x+b,v);return steps(eq,x,v,[lin(a-c,0,v)+' = '+((a-c)*x),v+' = '+x]);
+    case 'b02':return exact(lin(-a,b,v)+' = '+lin(c,(-a-c)*x+b,v),x,v);
+    case 'b03':{
+      const sol=r.kies(['1/2','3/2','-3/2','4/3','-5/3']),d=K(times(a-c,sol,b));return exact(lin(a,b,v)+' = '+lin(c,d,v),sol,v);}
+    case 'b04':{
+      const same=r.int(0,1)===1,d=same?b:b+r.int(1,5);eq=lin(a,b,v)+' = '+lin(a,d,v);const e=A.equation(eq,v);
+      return mc({variabele:v,vergelijking:eq,bron:{left:e.l.ast,right:e.r.ast},q:`Hoeveel oplossingen heeft <span class="alg-eq">${A.esc(eq)}</span>?`,uitleg:same?'Beide leden zijn voor iedere waarde gelijk.':'Na aftrekken van de lettertermen blijven twee verschillende getallen over.'},['Geen oplossing','Precies één oplossing','Iedere waarde is een oplossing'],same?2:0);}
+    case 'b05':
+      eq=lin(a,b,v)+' = '+lin(c,(a-c)*x+b,v);q=equationData(eq,x,v);q.q=`Welke waarde lost <span class="alg-eq">${A.esc(eq)}</span> op?`;return mc(q,[N(x),N(x+1),N(x-1),N(x+2)]);
+    case 'h01':{
+      const plus=r.int(1,8);return exact(`${a}(${v} + ${plus}) = ${a*(x+plus)}`,x,v);}
+    case 'h02':return exact(`−${a}(${lin(2,b,v)}) + ${c} = ${-a*(2*x+b)+c}`,x,v);
+    case 'h03':return exact(`(${lin(a,b,v)})/${c+1} = ${N(K(A.div(times(a,x,b),A.Q(c+1))))}`,x,v);
+    case 'h04':{
+      const sol=r.kies(['1/2','3/2','-1/2','5/3']),n=r.int(2,6),d=r.kies([2,3,4,5,6].filter(d=>a*d!==c*n)),R=A.div(times(a,sol,b),A.Q(n)),rightConst=A.sub(R,A.div(times(c,sol),A.Q(d)));
+      return exact(`(${lin(a,b,v)})/${n} = (${lin(c,0,v)})/${d} + (${N(K(rightConst))})`,sol,v);}
+    case 'h05':{
+      const k=r.int(2,5),coef=k*a-c,d=coef*x+k*b;eq=`${k}(${lin(a,b,v)}) = ${lin(c,d,v)}`;
+      return steps(eq,x,v,[lin(k*a,k*b,v)+' = '+lin(c,d,v),lin(coef,0,v)+' = '+coef*x,v+' = '+x]);}
+    case 'h06':{
+      const k=r.int(2,5),b=r.int(1,9),expression=`${k}(${v} + ${b})`,e=A.expression(expression,v);return mc({variabele:v,expressie:expression,bron:{expr:e.ast},q:`Sam werkt de haakjes weg in <span class="alg-eq">${expression}</span> Welke uitwerking is juist?`,uitleg:'Vermenigvuldig zowel de letterterm als het losse getal met de factor buiten de haakjes.'},[lin(k,k*b,v),lin(k,b,v),lin(1,k*b,v),lin(k,-k*b,v)]);}
+    case 's01':{
+      const b=r.int(2,12);eq=lin(a,b,v)+' = '+N(K(times(a,x,b)));q=equationData(eq,x,v);return mc(Object.assign(q,{q:`Welke bewerking doe je aan beide kanten van <span class="alg-eq">${eq}</span> om het losse getal ${b} weg te werken?`,bewerking:{getal:b},uitleg:`Trek aan beide kanten ${b} af. De gelijkheid blijft behouden.`}),[`Trek ${b} af.`,`Tel ${b} op.`,`Vermenigvuldig met ${a}.`,`Deel door ${a}.`]);}
+    case 's02':eq=lin(a,b,v)+' = '+N(rhs);return steps(eq,x,v,[lin(a,0,v)+' = '+a*x,v+' = '+x]);
+    case 's03':eq=lin(a,b,v)+' = '+lin(c,(a-c)*x+b,v);return steps(eq,x,v,[lin(a-c,b,v)+' = '+((a-c)*x+b),lin(a-c,0,v)+' = '+((a-c)*x),v+' = '+x]);
+    case 's04':{
+      eq=lin(a,b,v)+' = '+N(rhs);q=equationData(eq,x,v);const good=lin(a,0,v)+' = '+a*x,wrong=lin(a,0,v)+' = '+N(K(A.add(A.number(rhs),A.Q(b))));
+      opts=[...new Set([good,wrong,lin(a,0,v)+' = '+a*(x+1),lin(a,0,v)+' = '+a*(x-1)])];if(opts.length<4)opts.push(v+' = '+(x+3));
+      return mc(Object.assign(q,{q:`Een leerling verandert <span class="alg-eq">${eq}</span> in <span class="alg-eq">${wrong}</span> Dat is fout. Welke regel herstelt deze stap?`,uitleg:'Het losse getal moet aan beide kanten worden afgetrokken, niet alleen links.'}),opts);}
+    case 's05':{
+      eq=lin(a,b,v)+' = '+N(rhs);const first=lin(a,0,v)+' = '+a*x;
+      return steps(eq,x,v,[first,v+' = '+x],{eersteModel:first,q:`Los op: <span class="alg-eq">${eq}</span> Procespunt: werk in je eerste regel het losse getal ${N(b)} weg door aan beide kanten ${b>0?b+' af te trekken':Math.abs(b)+' op te tellen'}. Een andere geldige route blijft wiskundig correct; het aparte procespunt krijg je voor de gevraagde eerste bewerking. Geef daarna ${v}.`});}
+    case 's06':{
+      eq=lin(a,b,v)+' = '+N(rhs);q=equationData(eq,x,v);return Object.assign(q,{q:'Zet deze drie gegeven vergelijkingen in de volgorde: start, losse getal wegwerken, eindantwoord. Andere oplossingsroutes worden hier niet gevraagd.',items:[eq,lin(a,0,v)+' = '+a*x,v+' = '+x],uitleg:'Eerst werk je het losse getal weg. Daarna deel je door het getal voor de letter.'});}
+    case 't01':return table(r.int(1,5),b,v,[-2,-1,0,2]);
+    case 't02':return table(r.kies([-.5,.5,1.5,2.5]),b,v,[-4,-2,1,3]);
+    case 't03':{
+      const d=table(-r.int(1,4),r.int(15,25),'t',[0,1,2,3]);d.q=`Een tank wordt gelijkmatig geleegd. De inhoud in liter is <span class="alg-eq">I = ${d.expressie}</span>, met t in minuten. Vul de inhoud in de tabel in.`;d.labelY='I (liter)';return d;}
+    case 't04':{
+      const d=table(r.int(1,5),b,v,[-2,0,1,3]),bad=r.int(0,3),vals=d.a.slice();vals[bad]=K(A.add(A.number(vals[bad]),A.Q(r.int(1,4))));
+      return mc(Object.assign(d,{q:`In deze tabel bij <span class="alg-eq">y = ${d.expressie}</span> staat precies één fout. Welke kolom moet worden hersteld?`,gegevenTabel:vals,ctx:`<table class="alg-table"><caption>Controleer de ingevulde waarden</caption><tr><th>${v}</th>${d.xs.map(x=>`<td>${N(x)}</td>`).join('')}</tr><tr><th>y</th>${vals.map(y=>`<td>${N(y)}</td>`).join('')}</tr></table>`,uitleg:'Vul iedere horizontale waarde in de formule in en vergelijk de uitkomsten.'}),d.xs.map(x=>`De kolom bij ${v} = ${N(x)}`),bad);}
+    case 'g01':return graph(r.kies([-3,-2,-1,.5,1,2,3]),r.int(-4,4),v);
+    case 'g02':return graph(0,r.int(-12,12)/2,v);
+    case 'g03':{
+      const a=r.int(1,3),b=r.int(1,8);return graph(a,b,'t',{grenzen:{x0:0,x1:6,y0:0,y1:24,xstap:1,ystap:4},domein:[0,6],labelY:'kosten (€)',q:`Een rit kost € ${b} plus € ${a} per minuut. Teken de grafiek <span class="alg-eq">K = ${lin(a,b,'t')}</span>, met t in minuten. Kies twee punten in het zichtbare venster. Vul coördinaten in of plaats de punten in het rooster.`});}
+    case 'g04':return graph(r.kies([-.5,-1,-2]),r.int(-4,6),v);
+    case 'p01':{
+      const aa=r.kies([-2,-1,1,2]),cc=aa+r.kies([1,2]),xx=r.int(-2,2),bb=r.int(-3,3),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,v);}
+    case 'p02':{
+      const aa=r.int(3,6),cc=aa-r.int(1,2),xx=r.int(2,6),bb=r.int(1,8),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,'n',{eenheid:'maanden',q:`Twee abonnementen hebben totale kosten <span class="alg-eq">K = ${lin(aa,bb,'n')}</span> en <span class="alg-eq">K = ${lin(cc,dd,'n')}</span>, in euro, met n in maanden. Bij welk punt zijn de kosten gelijk? Geef (maanden; euro).`});}
+    case 'p03':{
+      const aa=r.kies([-2,-1,1,2]),cc=aa+r.kies([1,2]),xx=r.int(-4,4)/2,bb=r.int(-3,3),dd=(aa-cc)*xx+bb,d=intersect(aa,bb,cc,dd,xx,v,{aflezen:true,tol:.15});
+      d.fig=A.plot(d.grenzen,{lijnen:[[aa,bb],[cc,dd]]});d.q='Lees het snijpunt van de twee getekende lijnen af. Geef beide coördinaten.';return d;}
+    case 'p04':{
+      const same=r.int(0,1)===1,d=same?b:b+r.int(1,6),left=lin(a,b,v),right=lin(a,d,v),parsed=A.equation(left+' = '+right,v);
+      return mc({variabele:v,vergelijking:left+' = '+right,formules:[left,right],bron:{left:parsed.l.ast,right:parsed.r.ast},q:`Hoeveel snijpunten hebben <span class="alg-eq">y = ${left}</span> en <span class="alg-eq">y = ${right}</span>?`,uitleg:same?'De formules zijn gelijk: de lijnen vallen op elkaar.':'Gelijke helling, verschillende begingetallen: de lijnen zijn evenwijdig.'},['Geen snijpunt','Eén snijpunt','Oneindig veel snijpunten'],same?2:0);}
+    case 'k01':case 'k02':case 'k03':{
+      const aa=(id==='k02'?-1:1)*r.int(2,7),xx=r.kies(['1/3','2/3','4/3','5/3','7/3','8/3']),bb=r.int(-5,8),cc=K(times(aa,xx,bb)),eq=lin(aa,bb,v)+' = '+N(cc),d=equationData(eq,xx,v);
+      return Object.assign(d,{breedte:id==='k03'?'1/100':'1/10',q:`Klem de oplossing van <span class="alg-eq">${eq}</span> in. Bereken minstens twee verschillende proefwaarden met de knop. Geef daarna een onder- en bovengrens; het interval mag hoogstens ${id==='k03'?'0,01':'0,1'} breed zijn. Een exacte treffer mag als beide grenzen, mits je ook een andere proefwaarde hebt berekend.`,uitleg:'Kijk naar de uitkomsten van beide leden. Aan weerszijden van de oplossing wisselt het teken van links − rechts; dit werkt ook bij dalende formules.',hint:'Probeer waarden aan beide kanten van de oplossing. Maak het interval steeds smaller.'});}
+    case 'c01':{
+      const a=r.int(2,9),b=r.int(1,12),n=r.int(2,15),target=a*n+b;eq=lin(a,b,'n')+' = '+target;return steps(eq,n,'n',[lin(a,0,'n')+' = '+a*n,'n = '+n],{eenheid:'maanden',eenheidAliassen:['maand'],eenheidConversies:{maanden:1,maand:1,jaar:12,jaren:12},q:`Een abonnement kost € ${b} bij aanvang en € ${a} per maand. Na n maanden is totaal € ${target} betaald. Los <span class="alg-eq">${eq}</span> op. Laat een equivalente regel zien en geef het aantal maanden.`});}
+    case 'c02':{
+      const rate=r.int(2,6),minutes=r.int(2,12),start=r.int(90,150),target=start-rate*minutes;return Object.assign(exact(`${lin(-rate,start,'t')} = ${target}`,minutes,'t',`Een tank bevat ${start} liter en verliest ${rate} liter per minuut. Na hoeveel minuten bevat de tank nog ${target} liter?`),{eenheid:'minuten',eenheidAliassen:['minuut','min'],eenheidConversies:{minuten:1,minuut:1,min:1,uur:60,uren:60,h:60}});}
+    case 'c03':{
+      const n=r.int(2,9),aa=r.int(3,8),cc=aa-1,bb=r.int(1,12),dd=bb+n;eq=lin(aa,bb,'n')+' = '+lin(cc,dd,'n');q=equationData(eq,n,'n');
+      return mc(Object.assign(q,{q:`Twee abonnementen hebben totale kosten K = ${lin(aa,bb,'n')} en K = ${lin(cc,dd,'n')}, in euro. n is het aantal maanden. De vergelijking van de totale kosten heeft oplossing n = ${n}. Wat betekent dit?`,uitleg:'De oplossing vertelt wanneer de totale kosten gelijk zijn, niet wat de maandprijs is.'}),[`Na ${n} maanden zijn de totale kosten gelijk.`,`De maandprijs is € ${n}.`,`Ieder abonnement kost in totaal € ${n}.`,`Het prijsverschil groeit iedere maand met € ${n}.`]);}
+    default:throw Error('Onbekende algebra-template '+id);
+  }
+};
+})();
+
+/* Onafhankelijke AST-evaluatie tegenover gekozen oplossingen/normalisatie.
+   Generatorantwoorden worden niet teruggevoerd als enig bewijs. */
+(()=>{
+'use strict';
+const A=window.ToetslabAlgebra,Q=A.Q,zero=Q(0),one=Q(1),two=Q(2),cmp=(a,b)=>a.n*b.d<b.n*a.d?-1:a.n*b.d>b.n*a.d?1:0;
+A.cmp=cmp;
+const calc=(tree,x)=>A.evalAST(tree,x),same=A.eq;
+function checkExpr(text,v,tree){const p=A.expression(text,v);return !!p&&[zero,one,two].every(x=>same(calc(tree,x),A.add(A.mul(p.a,x),p.b)));}
+function rawSolve(bron){const l0=calc(bron.left,zero),r0=calc(bron.right,zero),slope=A.sub(A.sub(calc(bron.left,one),l0),A.sub(calc(bron.right,one),r0));return A.zero(slope)?{kind:same(l0,r0)?'all':'none'}:{kind:'one',value:A.div(A.sub(r0,l0),slope)};}
+function validBounds(g){return g&&['x0','x1','y0','y1','xstap','ystap'].every(k=>Number.isFinite(g[k]))&&g.x1>g.x0&&g.y1>g.y0&&g.xstap>0&&g.ystap>0&&g.x1-g.x0<100&&g.y1-g.y0<200;}
+A.controleer=q=>{
+  try{
+    if(!/^[a-z]$/.test(q.variabele)||!q.bron)return false;
+    const v=q.variabele,id=q.id.slice(3);
+    if(q.expressie){
+      if(!checkExpr(q.expressie,v,q.bron.expr))return false;
+      if(id==='h06'){
+        const good=q.opts.map(text=>{const e=A.expression(text,v);return e&&[zero,one,two].every(x=>same(A.add(A.mul(e.a,x),e.b),calc(q.bron.expr,x)));});
+        return good.filter(Boolean).length===1&&good[q.a]===true;
+      }
+      const origin=calc(q.bron.expr,zero),slope=A.sub(calc(q.bron.expr,one),origin);
+      if(!same(A.number(q.coefficienten[0]),slope)||!same(A.number(q.coefficienten[1]),origin))return false;
+      if(id==='t04'){
+        const bad=q.xs.map((x,i)=>!same(A.number(q.gegevenTabel[i]),calc(q.bron.expr,A.number(x))));return bad.filter(Boolean).length===1&&bad[q.a]===true;
+      }
+      if(q.type==='tabel')return q.a.length===q.xs.length&&q.xs.length===4&&q.xs.every((x,i)=>same(A.number(q.a[i]),calc(q.bron.expr,A.number(x))));
+      if(q.type==='grafiek')return validBounds(q.grenzen)&&q.a.length===2&&q.a[0][0]!==q.a[1][0]&&q.a.every(([x,y])=>same(A.number(y),calc(q.bron.expr,A.number(x)))&&A.value(A.number(x))>=q.grenzen.x0&&A.value(A.number(x))<=q.grenzen.x1&&A.value(A.number(y))>=q.grenzen.y0&&A.value(A.number(y))<=q.grenzen.y1);
+      return false;
+    }
+    const e=A.equation(q.vergelijking,v);
+    if(!e||!checkExpr(q.vergelijking.split('=')[0],v,q.bron.left)||!checkExpr(q.vergelijking.split('=')[1],v,q.bron.right))return false;
+    const solved=rawSolve(q.bron),normal=A.solve(e);
+    if(solved.kind!==normal.kind||(solved.kind==='one'&&!same(solved.value,normal.value)))return false;
+    if(id==='b04'||id==='p04')return (solved.kind==='none'&&q.a===0)||(solved.kind==='all'&&q.a===2);
+    if(solved.kind!=='one')return false;
+    if(q.type==='mc'){
+      if(id==='e01'){const x=A.number(q.proefwaarde),good=same(calc(q.bron.left,x),calc(q.bron.right,x));return q.opts[q.a]===(good?'Ja':'Nee');}
+      if(id==='b05')return q.opts.filter(x=>same(A.number(x),solved.value)).length===1&&same(A.number(q.opts[q.a]),solved.value);
+      if(id==='s01')return q.a===0&&q.bewerking.getal===Number(e.l.b.n)/Number(e.l.b.d)&&q.opts[0]===`Trek ${q.bewerking.getal} af.`;
+      if(id==='s04'){const good=q.opts.map(t=>A.equivalent(A.equation(t,v),e));return good.filter(Boolean).length===1&&good[q.a]===true;}
+      if(id==='c03')return q.a===0&&q.opts[0]===`Na ${A.fmt(solved.value)} maanden zijn de totale kosten gelijk.`;
+      return false;
+    }
+    if(q.type==='puntpaar')return Array.isArray(q.a)&&same(A.number(q.a[0]),solved.value)&&same(A.number(q.a[1]),calc(q.bron.left,solved.value))&&q.formules[0]+' = '+q.formules[1]===q.vergelijking&&(!q.aflezen||validBounds(q.grenzen));
+    if(!same(A.number(q.a),solved.value)||!same(calc(q.bron.left,solved.value),calc(q.bron.right,solved.value)))return false;
+    if(q.type==='vergelijking-stappen')return q.stappenModel.length>0&&q.stappenModel.every(t=>A.equivalent(e,A.equation(t,v)))&&(!q.eersteModel||A.equivalent(e,A.equation(q.eersteModel,v)));
+    if(q.type==='volgorde')return q.items.length===3&&q.items[0]===q.vergelijking&&q.items.every(t=>A.equivalent(e,A.equation(t,v)));
+    if(q.type==='inklemmen')return cmp(A.number(q.breedte),zero)>0&&cmp(A.number(q.breedte),A.number('1/10'))<=0;
+    return q.type==='getal-exact';
+  }catch(e){return false;}
+};
+const result=parts=>({pt:parts.filter(p=>p[1]).reduce((s,p)=>s+p[2],0),criteria:parts.map(([naam,goed,punten])=>({naam,goed,punten})),msg:parts.filter(p=>!p[1]).map(p=>p[0]).join(' ')});
+const within=(a,b,tol)=>{if(!a||!b)return false;const diff=A.sub(a,b);return cmp(diff.n<0n?A.neg(diff):diff,A.number(String(tol)))<=0;};
+A.beoordeelExact=(q,v)=>result([['Geef de exacte oplossing; een gelijkwaardige breuk mag.',!!A.answer(q,v)&&same(A.answer(q,v),A.number(q.a)),q.p]]);
+A.beoordeelStappen=(q,v)=>{
+  v=v&&typeof v==='object'?v:{};const raw=String(v.stappen||''),lines=raw.split(/\n|;/).map(s=>s.trim()).filter(Boolean),e=A.equation(q.vergelijking,q.variabele);
+  const regels=raw.length<=2000&&lines.length>0&&lines.length<=12&&lines.every(s=>A.equivalent(A.equation(s,q.variabele),e))&&lines.some(s=>s.replace(/\s/g,'')!==q.vergelijking.replace(/\s/g,''));
+  const answer=A.answer(q,v.antwoord),last=!!answer&&same(answer,A.number(q.a)),parts=[['Laat een andere, equivalente vergelijking zien. Alle ingevulde regels moeten kloppen.',regels,q.eersteModel?1:2]];
+  if(q.eersteModel)parts.push(['Je route kan wiskundig kloppen; het aparte procespunt vraagt de aangegeven eerste bewerking.',regels&&A.sameSides(A.equation(lines[0],q.variabele),A.equation(q.eersteModel,q.variabele)),1]);
+  parts.push(['De eindoplossing klopt nog niet.',last,1]);return result(parts);
+};
+A.beoordeelTabel=(q,v)=>{const cells=Array.isArray(v?.cellen)?v.cellen:[];return result(q.xs.map((x,i)=>{const n=A.number(cells[i]);return [`Controleer de waarde bij ${q.variabele} = ${A.fmt(A.number(x))}.`,!!n&&same(n,calc(q.bron.expr,A.number(x))),q.p/q.xs.length];}));};
+function point(q,p){const x=A.number(p?.x),y=A.number(p?.y);if(!x||!y)return null;const xx=A.value(x),yy=A.value(y),g=q.grenzen;if(xx<g.x0||xx>g.x1||yy<g.y0||yy>g.y1||(q.domein&&(xx<q.domein[0]||xx>q.domein[1])))return null;return {x,y};}
+A.beoordeelGrafiek=(q,v)=>{
+  const p=(Array.isArray(v?.punten)?v.punten:[]).slice(0,2).map(p=>point(q,p));
+  const good=p.map(p=>!!p&&within(p.y,calc(q.bron.expr,p.x),q.tolerantieY)),different=!!p[0]&&!!p[1]&&!same(p[0].x,p[1].x);
+  // Ook de hele zichtbare rechte controleren: twee bijna samenvallende
+  // punten binnen de puntmarge kunnen samen toch een verkeerde helling geven.
+  let lijn=false;
+  if(different&&good[0]&&good[1]){
+    const a=A.number(q.coefficienten[0]),b=A.number(q.coefficienten[1]),g=q.grenzen;
+    let lo=A.Q(g.x0),hi=A.Q(g.x1);
+    if(!A.zero(a)){const ys=[A.div(A.sub(A.Q(g.y0),b),a),A.div(A.sub(A.Q(g.y1),b),a)].sort(cmp);if(cmp(ys[0],lo)>0)lo=ys[0];if(cmp(ys[1],hi)<0)hi=ys[1];}
+    const slope=A.div(A.sub(p[1].y,p[0].y),A.sub(p[1].x,p[0].x));
+    const at=x=>A.add(p[0].y,A.mul(slope,A.sub(x,p[0].x)));
+    lijn=cmp(lo,hi)<0&&[lo,hi].every(x=>within(at(x),calc(q.bron.expr,x),q.tolerantieY));
+  }
+  return result([['Het eerste punt ligt nog niet op de gevraagde lijn.',!!good[0],1],['Het tweede punt moet op de lijn liggen en een andere horizontale waarde hebben.',!!good[1]&&different,1],['De hele zichtbare lijn moet bij de formule passen. Kies zo nodig punten verder uit elkaar.',lijn,1]]);
+};
+A.beoordeelPuntpaar=(q,v)=>{
+  const x=A.answer(q,v?.x),y=A.answer({eenheid:q.eenheid?'euro':'',eenheidAliassen:['€']},v?.y),expected=q.a.map(A.number);
+  return result([['Controleer de horizontale coördinaat.',q.aflezen?within(x,expected[0],q.tol):!!x&&same(x,expected[0]),1],['Controleer de verticale coördinaat.',q.aflezen?within(y,expected[1],q.tol):!!y&&same(y,expected[1]),1]]);
+};
+A.beoordeelInklemmen=(q,v)=>{
+  const lo=A.number(v?.onder),hi=A.number(v?.boven),proeven=Array.isArray(v?.proeven)?v.proeven.slice(0,20).map(A.number).filter(Boolean):[],distinct=new Set(proeven.map(A.key));
+  const f=x=>A.sub(calc(q.bron.left,x),calc(q.bron.right,x));
+  const ordered=!!lo&&!!hi&&cmp(lo,hi)<=0,straddle=ordered&&f(lo).n*f(hi).n<=0n,width=ordered&&cmp(A.sub(hi,lo),A.number(q.breedte))<=0;
+  const bewijs=ordered&&distinct.size>=2&&proeven.some(x=>same(x,lo))&&proeven.some(x=>same(x,hi));
+  return result([['De grenzen moeten in de juiste volgorde aan weerszijden van de oplossing liggen, of beide exact op de oplossing.',straddle,1],['Maak het geldige interval klein genoeg.',straddle&&width,1],['Bereken beide grenzen met de proefknop. Bij een exacte treffer is ook een andere proefwaarde nodig.',bewijs,1]]);
+};
+A.proef=(q,s)=>{const x=A.number(s);if(!x)return null;return {x:A.fmt(x),links:A.fmt(calc(q.bron.left,x)),rechts:A.fmt(calc(q.bron.right,x))};};
+A.voorbeeldInterval=q=>{
+  const x=A.number(q.a),w=A.number(q.breedte),ratio=A.div(x,w);let k=ratio.n/ratio.d;if(ratio.n<0n&&ratio.n%ratio.d)k--;
+  const lo=A.mul(Q(k),w);return {onder:A.key(lo),boven:A.key(A.add(lo,w)),proeven:[A.key(lo),A.key(A.add(lo,w))]};
+};
+})();
+
+/* Eigen Toetslab-renderers voor gegevens die in de lesapp custom stappen waren.
+   De preview bevat alleen de werkelijke leerlingpunten; nooit correcties/snap
+   naar het model. Het halve rooster en coördinaatinvoer zijn gelijkwaardig. */
+(()=>{
+'use strict';
+const A=window.ToetslabAlgebra,E=A.esc,$=s=>document.querySelector(s),num=s=>A.number(String(s??'')),fmt=s=>A.fmt(num(s));
+const dims={W:440,H:330,ml:48,mr:22,mt:22,mb:46};
+function projection(g){const {W,H,ml,mr,mt,mb}=dims;return {X:x=>ml+(x-g.x0)/(g.x1-g.x0)*(W-ml-mr),Y:y=>H-mb-(y-g.y0)/(g.y1-g.y0)*(H-mt-mb),ix:x=>g.x0+(x-ml)/(W-ml-mr)*(g.x1-g.x0),iy:y=>g.y0+(H-mb-y)/(H-mt-mb)*(g.y1-g.y0)};}
+function clipped(g,a,b){if(!Number.isFinite(a)||!Number.isFinite(b))return null;let lo=g.x0,hi=g.x1;if(a===0){if(b<g.y0||b>g.y1)return null;}else{const t=[(g.y0-b)/a,(g.y1-b)/a].sort((x,y)=>x-y);lo=Math.max(lo,t[0]);hi=Math.min(hi,t[1]);}return hi>lo?[[lo,a*lo+b],[hi,a*hi+b]]:null;}
+A.plot=(g,{lijnen=[],punten=[],cursor=null,labelX='x',labelY='y'}={})=>{
+  const {W,H,ml,mr,mt,mb}=dims,{X,Y}=projection(g),axesX=g.y0<=0&&g.y1>=0?Y(0):H-mb,axesY=g.x0<=0&&g.x1>=0?X(0):ml;
+  let s=`<svg class="alg-plot" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Assenstelsel. Horizontaal ${E(labelX)} van ${g.x0} tot ${g.x1}; verticaal ${E(labelY)} van ${g.y0} tot ${g.y1}."><title>Assenstelsel bij de opdracht</title>`;
+  for(let x=Math.ceil(g.x0/g.xstap)*g.xstap;x<=g.x1+1e-9;x+=g.xstap)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${mt}" y2="${H-mb}" class="alg-grid"/><text x="${X(x)}" y="${H-mb+22}" text-anchor="middle">${E(fmt(x))}</text>`;
+  for(let y=Math.ceil(g.y0/g.ystap)*g.ystap;y<=g.y1+1e-9;y+=g.ystap)s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(y)}" y2="${Y(y)}" class="alg-grid"/><text x="${ml-8}" y="${Y(y)+5}" text-anchor="end">${E(fmt(y))}</text>`;
+  s+=`<path d="M${ml} ${axesX}H${W-mr}M${axesY} ${mt}V${H-mb}" class="alg-axis"/><text x="${W-mr}" y="${H-10}" text-anchor="end">${E(labelX)} →</text><text x="${ml}" y="21">↑ ${E(labelY)}</text>`;
+  lijnen.forEach(([a,b],i)=>{const c=clipped(g,a,b);if(c)s+=`<path d="M${X(c[0][0])} ${Y(c[0][1])}L${X(c[1][0])} ${Y(c[1][1])}" fill="none" stroke="${i?'var(--ol-ink)':'var(--vak)'}" stroke-width="3" ${i?'stroke-dasharray="8 4"':''}/>`;});
+  punten.forEach((p,i)=>{if(p&&p.every(Number.isFinite)&&p[0]>=g.x0&&p[0]<=g.x1&&p[1]>=g.y0&&p[1]<=g.y1)s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="var(--vak)"/><text x="${Math.min(W-mr-18,X(p[0])+10)}" y="${Math.max(mt+16,Y(p[1])-10)}">P${i+1}</text>`;});
+  if(cursor)s+=`<path d="M${X(cursor.x)-7} ${Y(cursor.y)}h14M${X(cursor.x)} ${Y(cursor.y)-7}v14" stroke="var(--ol-ink)" stroke-width="2"/>`;
+  return 'svg:'+s+'</svg>';
+};
+const inp=(id,label,value,done)=>`<label>${E(label)}<input class="ol-input alg-input" id="${id}" value="${E(value??'')}" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" ${done?'disabled':''}></label>`;
+function setup(type,render,score,good,show){RENDER[type]=render;SCORE[type]=score;TOETSLAB.vraagtypen[type]={goed:good,antwoord:show};}
+setup('getal-exact',(q,el,v,set,done)=>{
+  el.innerHTML=inp('alg-antwoord',`${q.variabele} =${q.eenheid?' ('+q.eenheid+')':''}`,v,done)+'<p class="ol-muted small">Geef een exact antwoord. Een breuk, zoals 7/3 of 2 1/3, mag ook. Komma en punt mogen allebei.</p>';
+  const read=()=>$('#alg-antwoord').value.trim()||null;COLLECT['getal-exact']=read;$('#alg-antwoord').oninput=()=>set(read());
+  $('#alg-antwoord').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();($('#chk')||$('#next'))?.click();}};
+},A.beoordeelExact,q=>`${E(q.variabele)} = ${E(fmt(q.a))} ${E(q.eenheid||'')}`,(q,v)=>E(v));
+setup('vergelijking-stappen',(q,el,v,set,done)=>{
+  v=v&&typeof v==='object'?v:{};
+  el.innerHTML=`<label for="alg-stappen">Jouw vergelijkingen, één per regel</label><textarea id="alg-stappen" class="ol-input alg-stappen" rows="4" maxlength="2000" spellcheck="false" ${done?'disabled':''}>${E(v.stappen||'')}</textarea><p class="ol-muted small">Gebruik =, haakjes en eventueel * of /. Bijvoorbeeld 3(x + 2) = 21. Geldige andere routes mogen.</p>`+inp('alg-eind',`${q.variabele} =${q.eenheid?' ('+q.eenheid+')':''}`,v.antwoord,done);
+  const read=()=>{const stappen=$('#alg-stappen').value,antwoord=$('#alg-eind').value;return stappen.trim()||antwoord.trim()?{stappen,antwoord}:null;};
+  COLLECT['vergelijking-stappen']=read;for(const id of ['#alg-stappen','#alg-eind'])$(id).oninput=()=>set(read());
+},A.beoordeelStappen,q=>q.stappenModel.map(E).join(' → '),(q,v)=>`${E(v?.stappen||'Geen regels')}<br>${E(q.variabele)} = ${E(v?.antwoord||'…')}`);
+setup('tabel',(q,el,v,set,done)=>{
+  const values=Array.isArray(v?.cellen)?v.cellen:[];
+  el.innerHTML=`<table class="alg-table"><caption>Tabel bij de formule</caption><tr><th scope="row">${E(q.variabele)}</th>${q.xs.map(x=>`<th scope="col">${E(fmt(x))}</th>`).join('')}</tr><tr><th scope="row">${E(q.labelY||'y')}</th>${q.xs.map((x,i)=>`<td><input class="ol-input" data-cel="${i}" aria-label="${E(q.labelY||'y')} bij ${E(q.variabele)} = ${E(fmt(x))}" value="${E(values[i]||'')}" maxlength="160" inputmode="text" autocomplete="off" ${done?'disabled':''}></td>`).join('')}</tr></table><p class="ol-muted small">Vul alle open cellen in. Gelijkwaardige breuken of decimalen zijn goed.</p>`;
+  const read=()=>{const cellen=[...el.querySelectorAll('[data-cel]')].map(e=>e.value);return cellen.some(x=>x.trim())?{cellen}:null;};COLLECT.tabel=read;
+  el.querySelectorAll('[data-cel]').forEach(e=>e.oninput=()=>set(read()));
+},A.beoordeelTabel,q=>q.xs.map((x,i)=>`${E(fmt(x))} → ${E(fmt(q.a[i]))}`).join('; '),(q,v)=>q.xs.map((x,i)=>`${E(fmt(x))} → ${E(v?.cellen?.[i]||'…')}`).join('; '));
+function graphPoints(v){return [0,1].map(i=>{const p=v?.punten?.[i],x=num(p?.x),y=num(p?.y);return x&&y?[A.value(x),A.value(y)]:null;});}
+function studentLine(ps){if(!ps[0]||!ps[1]||ps[0][0]===ps[1][0])return [];const a=(ps[1][1]-ps[0][1])/(ps[1][0]-ps[0][0]);return [[a,ps[0][1]-a*ps[0][0]]];}
+setup('grafiek',(q,el,v,set,done)=>{
+  const points=[0,1].map(i=>({x:v?.punten?.[i]?.x??'',y:v?.punten?.[i]?.y??''}));let active=0,cursor={x:Math.max(0,q.grenzen.x0),y:Math.max(0,q.grenzen.y0)};
+  el.innerHTML=`<p id="alg-plot-tip" class="ol-muted small">Tik op het halve rooster of vul coördinaten in. Toetsenbord op het rooster: pijltjes verplaatsen het kruisje met 0,5; Enter of spatie plaatst het gekozen punt.</p><div id="alg-plotvak"></div><label>Punt kiezen <select id="alg-puntkeuze" ${done?'disabled':''}><option value="0">Punt 1</option><option value="1">Punt 2</option></select></label><div class="alg-punten">${points.map((p,i)=>`<fieldset><legend>Punt ${i+1}</legend>${inp('alg-x'+i,q.variabele,p.x,done)}${inp('alg-y'+i,q.labelY||'y',p.y,done)}</fieldset>`).join('')}</div><button type="button" class="ol-btn-ghost" id="alg-wis" ${done?'disabled':''}>Wis de punten</button><p id="alg-plot-status" role="status" class="ol-muted small"></p>`;
+  const read=()=>{const punten=[0,1].map(i=>({x:$('#alg-x'+i).value,y:$('#alg-y'+i).value}));return punten.some(p=>p.x.trim()||p.y.trim())?{punten}:null;};COLLECT.grafiek=read;
+  const draw=(focus=false)=>{
+    const p=graphPoints(read());$('#alg-plotvak').innerHTML=A.plot(q.grenzen,{punten:p,lijnen:studentLine(p),cursor:done?null:cursor,labelX:q.variabele,labelY:q.labelY||'y'}).slice(4);
+    const svg=$('#alg-plotvak svg');
+    if(done)return;
+    svg.tabIndex=0;svg.setAttribute('role','group');svg.setAttribute('aria-describedby','alg-plot-tip');
+    const place=()=>{
+      $('#alg-x'+active).value=String(cursor.x).replace('.',',');$('#alg-y'+active).value=String(cursor.y).replace('.',',');set(read());
+      $('#alg-plot-status').textContent=`Punt ${active+1} geplaatst op (${N(cursor.x)}; ${N(cursor.y)}).`;
+      active=1-active;$('#alg-puntkeuze').value=String(active);draw(true);
+    };
+    svg.onclick=ev=>{const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse()),g=projection(q.grenzen);
+      cursor={x:Math.max(q.grenzen.x0,Math.min(q.grenzen.x1,Math.round(g.ix(p.x)*2)/2)),y:Math.max(q.grenzen.y0,Math.min(q.grenzen.y1,Math.round(g.iy(p.y)*2)/2))};place();};
+    svg.onkeydown=ev=>{
+      if(['Enter',' '].includes(ev.key)){ev.preventDefault();place();return;}
+      const d={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,.5],ArrowDown:[0,-.5]}[ev.key];if(!d)return;ev.preventDefault();cursor={x:Math.max(q.grenzen.x0,Math.min(q.grenzen.x1,cursor.x+d[0])),y:Math.max(q.grenzen.y0,Math.min(q.grenzen.y1,cursor.y+d[1]))};draw(true);
+    };
+    if(focus)svg.focus({preventScroll:true});
+  };
+  const N=x=>A.fmt(A.number(String(x)));
+  $('#alg-puntkeuze').onchange=ev=>active=Number(ev.target.value);
+  for(let i=0;i<2;i++)for(const k of ['x','y'])$('#alg-'+k+i).oninput=()=>{set(read());$('#alg-plot-status').textContent='Coördinaten bijgewerkt.';draw();};
+  $('#alg-wis').onclick=()=>{for(let i=0;i<2;i++)for(const k of ['x','y'])$('#alg-'+k+i).value='';active=0;cursor={x:Math.max(0,q.grenzen.x0),y:Math.max(0,q.grenzen.y0)};$('#alg-puntkeuze').value='0';$('#alg-plot-status').textContent='Punten gewist.';set(null);draw();$('#alg-x0').focus();};
+  draw();
+},A.beoordeelGrafiek,q=>`${E(q.model)}<br>${A.plot(q.grenzen,{lijnen:[q.coefficienten.map(x=>A.value(num(x)))],punten:q.a.map(p=>p.map(x=>A.value(num(x)))),labelX:q.variabele,labelY:q.labelY||'y'}).slice(4)}`,(q,v)=>{const p=graphPoints(v);return `${(v?.punten||[]).slice(0,2).map((p,i)=>`P${i+1}: (${E(p.x)}; ${E(p.y)})`).join('; ')}${A.plot(q.grenzen,{punten:p,lijnen:studentLine(p),labelX:q.variabele,labelY:q.labelY||'y'}).slice(4)}`;});
+setup('puntpaar',(q,el,v,set,done)=>{
+  el.innerHTML=`<div class="alg-punten">${inp('alg-snij-x',q.variabele+(q.eenheid?' (maanden)':''),v?.x,done)}${inp('alg-snij-y',q.eenheid?'kosten (euro)':'y',v?.y,done)}</div>`;
+  const read=()=>{const x=$('#alg-snij-x').value,y=$('#alg-snij-y').value;return x.trim()||y.trim()?{x,y}:null;};COLLECT.puntpaar=read;for(const s of ['#alg-snij-x','#alg-snij-y'])$(s).oninput=()=>set(read());
+},A.beoordeelPuntpaar,q=>`(${E(fmt(q.a[0]))}; ${E(fmt(q.a[1]))})`,(q,v)=>`(${E(v?.x||'…')}; ${E(v?.y||'…')})`);
+setup('inklemmen',(q,el,v,set,done)=>{
+  let proeven=Array.isArray(v?.proeven)?v.proeven.slice(0,20):[];
+  el.innerHTML=`<div class="alg-proeven">${inp('alg-proef',`Probeer ${q.variabele} =`,'',done)}<button type="button" class="ol-btn-ghost" id="alg-voeg" ${done?'disabled':''}>Bereken proefwaarde</button></div><p id="alg-proef-status" role="status"></p><div id="alg-proeftabel"></div><div class="alg-punten">${inp('alg-onder','Ondergrens',v?.onder,done)}${inp('alg-boven','Bovengrens',v?.boven,done)}</div>`;
+  const read=()=>{const onder=$('#alg-onder').value,boven=$('#alg-boven').value;return onder.trim()||boven.trim()||proeven.length?{onder,boven,proeven:proeven.slice()}:null;};COLLECT.inklemmen=read;
+  const table=()=>{$('#alg-proeftabel').innerHTML=proeven.length?`<table class="alg-table"><caption>Jouw berekende proefwaarden</caption><tr><th scope="col">${E(q.variabele)}</th><th scope="col">Linkerlid</th><th scope="col">Rechterlid</th></tr>${proeven.map(s=>A.proef(q,s)).filter(Boolean).map(r=>`<tr><td>${E(r.x)}</td><td>${E(r.links)}</td><td>${E(r.rechts)}</td></tr>`).join('')}</table>`:'';};
+  const add=()=>{const input=$('#alg-proef').value,p=A.proef(q,input);if(!p){$('#alg-proef-status').textContent='Vul een geldig getal of een breuk in.';return;}if(proeven.length>=20){$('#alg-proef-status').textContent='Er staan al twintig proefwaarden. Gebruik de bestaande tabel of begin een nieuwe toets.';return;}proeven.push(A.key(num(input)));set(read());table();$('#alg-proef-status').textContent='Proefwaarde toegevoegd. De tabel toont alleen jouw ingevulde waarden.';$('#alg-proef').value='';$('#alg-proef').focus();};
+  $('#alg-voeg').onclick=add;$('#alg-proef').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();add();}};for(const s of ['#alg-onder','#alg-boven'])$(s).oninput=()=>set(read());table();
+},A.beoordeelInklemmen,q=>{const v=A.voorbeeldInterval(q);return `Bijvoorbeeld [${E(fmt(v.onder))}; ${E(fmt(v.boven))}]. De uitkomsten aan beide grenzen moeten de oplossing insluiten.`;},(q,v)=>`[${E(v?.onder||'…')}; ${E(v?.boven||'…')}]. Proefwaarden: ${(v?.proeven||[]).map(E).join('; ')}`);
+})();
+
 </script>
 <script src="banken/_beelden.js"></script>
 <script src="banken/stoffen-en-deeltjes.vragen.js"></script>
 <script src="banken/stoffen-en-mengsels.vragen.js"></script>
+<script src="banken/vergelijkingen.vragen.js"></script>
 <script src="banken/vlakke-figuren.vragen.js"></script>
 <script src="banken/voeding-en-vertering.vragen.js"></script>
 <script src="../terug.js" defer></script>

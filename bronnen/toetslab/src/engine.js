@@ -16,6 +16,7 @@ const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biolog
 const NIVEAUS=[['vmbo-bk','vmbo basis'],['vmbo-kgt','vmbo kader/TL'],['vmbo-gt','TL'],['havo','havo/vwo']];
 const NIVNAAM=Object.fromEntries(NIVEAUS);
 const TOETSLAB={banken:[],add(b){ this.banken.push(b); }};
+TOETSLAB.vraagtypen={};
 window.TOETSLAB=TOETSLAB;
 
 /* Optioneel generatiecontract. Oude vaste vragen blijven ongewijzigd.
@@ -70,14 +71,15 @@ function setVak(v){ document.body.dataset.vak=v||''; }
 /* ---------- vragen kiezen ---------- */
 const forNiv=(q,niv)=>!q.niv||!niv||q.niv.includes(niv);
 const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
-const OPENTYPES=['open','getal','woord'];
+const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen'];
+const isReken=q=>q.type==='bereken'||q.reken===true;
 const forSoort=(q,soort)=>!soort||soort==='alle'||q.type==='bereken'||(soort==='open'?OPENTYPES.includes(q.type):!OPENTYPES.includes(q.type));
 function pickQuestions(bank,{niv,lds,n,soort,filter,jaar,moeilijkheid}){
   const pool=bank.vragen.filter(q=>forKeuze(q,{niv,jaar,moeilijkheid})&&lds.includes(q.ld)&&forSoort(q,soort)&&matchFilter(q,filter));
   const by={}; shuffle(pool).forEach(q=>(by[q.ld]=by[q.ld]||[]).push(q));
   const out=[], order=shuffle(Object.keys(by)); let k=0;
   // elke toets bevat berekeningen: minstens 20% (en minstens 2) als ze er zijn
-  const want=Math.min(n,pool.length), reken=shuffle(pool.filter(q=>q.type==='bereken')), minR=Math.min(reken.length,Math.max(2,Math.round(want*.2)));
+  const want=Math.min(n,pool.length), reken=shuffle(pool.filter(isReken)), minR=Math.min(reken.length,Math.max(2,Math.round(want*.2)));
   for(const q of reken.slice(0,minR)){ out.push(q); by[q.ld].splice(by[q.ld].indexOf(q),1); }
   while(out.length<want&&k<1000){ const L=by[order[k%order.length]]; if(L&&L.length) out.push(L.shift()); k++; }
   // volgorde van de leerdoelen aanhouden, zoals in een echte toets
@@ -120,7 +122,7 @@ function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) ret
   const H=loadJ('toetslab-hist-'+id,[]);
   const draw=()=>{ const lds=b.leerdoelen.filter(l=>b.vragen.some(q=>q.ld===l.id&&forKeuze(q,st)&&forSoort(q,st.soort)));
     const pool=b.vragen.filter(q=>forKeuze(q,st)&&st.lds.includes(q.ld)&&forSoort(q,st.soort)),avail=pool.length;
-    const gewenst=st.n||avail, reken=pool.filter(q=>q.type==='bereken').length;
+    const gewenst=st.n||avail, reken=pool.filter(isReken).length;
     view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="home">← Alle toetsen</button></nav>
     <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
       <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${NIVNAAM[n]||n}</button>`).join('')}</div></div>
@@ -132,7 +134,7 @@ function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) ret
       <fieldset class="ldset"><legend class="ol-label">Wat wil je oefenen?</legend>
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
         ${lds.map(l=>`<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${st.lds.includes(l.id)?'checked':''}><span>${esc(l.t)}</span></label>`).join('')}</fieldset>
-      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder berekenvragen met drie stappen beschikbaar.':''}</p>`:''}
+      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder '+(b.id==='vergelijkingen'?'rekenvragen':'berekenvragen met drie stappen')+' beschikbaar.':''}</p>`:''}
       <div class="ol-row"><button class="ol-btn" type="button" id="go" ${avail?'':'disabled'}>Start</button><span class="ol-muted">${avail} vragen beschikbaar op dit niveau.</span></div><p id="startmelding" role="status"></p></section>
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
@@ -330,13 +332,13 @@ SCORE.bereken=(q,v)=>{ const st=v||{}; const F=formuleGoed(q,st.f||[]);
 const berekTekst=q=>{ const F=q.formule[0]; return `${F.join(' ')} → ${F.map(t=>t in q.vars?fmtN(q.vars[t]):t).join(' ')} = ${fmtN(q.a)} ${q.eenheid||''}`; };
 
 function score(q,v){ if(v==null) return {pt:0,skip:true}; return SCORE[q.type](q,v); }
-function goodAnswer(q){ switch(q.type){
+function goodAnswer(q){ if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].goed(q); switch(q.type){
   case 'bereken': return berekTekst(q);
   case 'mc': return q.opts[q.a]; case 'mm': return q.a.map(i=>q.opts[i]).join(' en ');
   case 'jo': return q.rij.map(r=>`${r[0]}: ${r[1]?'juist':'onjuist'}`).join(' · ');
   case 'getal': return `${nl(q.a,q.dec??2)} ${q.eenheid||''}`; case 'woord': return q.a[0];
   case 'koppel': return q.paren.map(p=>`${p[0]} → ${p[1]}`).join(' · '); case 'volgorde': return q.items.join(' → '); case 'open': return q.model; } return ''; }
-function showAnswer(q,v){ if(v==null) return '<i>niet ingevuld</i>'; switch(q.type){
+function showAnswer(q,v){ if(v==null) return '<i>niet ingevuld</i>'; if(TOETSLAB.vraagtypen[q.type])return TOETSLAB.vraagtypen[q.type].antwoord(q,v); switch(q.type){
   case 'bereken': return `${(v.f||[]).map(t=>t||'…').join(' ')} → ${q.formule[0].map(t=>t in q.vars?(v.in&&v.in[t]||'…'):t).join(' ')} = ${esc(v.a||'…')} ${esc(v.e||'')}`;
   case 'mc': return q.opts[v]; case 'mm': return v.map(i=>q.opts[i]).join(' en ');
   case 'jo': return q.rij.map((r,k)=>`${r[0]}: ${v[k]||'—'}`).join(' · '); case 'getal': return q.maatinvoer?`${esc(v)}${q.eenheid?' (gevraagd in '+esc(q.eenheid)+')':''}`:`${esc(v)} ${q.eenheid||''}`; case 'woord': return esc(v);

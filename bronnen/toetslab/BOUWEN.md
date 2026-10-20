@@ -1,6 +1,30 @@
 # Zo bouw je het Toetslab opnieuw
 
-Nodig: Python 3. Voor de tests ook Node met Playwright en Chromium.
+Nodig: Python 3 en Node. De browsertests gebruiken Python Playwright en Chromium.
+
+## Vergelijkingen — fase 3 (20 oktober 2026)
+
+De bank `vergelijkingen.vragen.js` bevat 40 TL-families. Helpers `03`–`06`
+in `src/modellen/` verzorgen exacte breuken, generatie, onafhankelijke
+modelcontrole en zes nieuwe invoertypen. De bestaande app hoeft geen npm,
+server of externe scripts te installeren.
+
+```sh
+python3 bronnen/toetslab/build.py
+node bronnen/toetslab/tests/vergelijkingen.cjs
+python3 bronnen/toetslab/tests/vergelijkingen-browser.py --browser /usr/bin/chromium
+```
+
+Kopieer ook hier de gewijzigde bouwuitvoer naar `site/toetslab/` vóór de
+browsertest. Draai daarnaast de regressiecommando's voor vlakke figuren
+hieronder, `python3 tools/controleer.py` en `python3 tools/browsertest.py`.
+De nieuwe Node-test heeft een eigen breuken- en tekstorakel dat geen
+productierekenfuncties gebruikt voor de juistheid van gegenereerde antwoorden.
+De nieuwe browsertest controleert alle 40 families op vier breedtes en echte
+invoer, inclusief grafiekpunten via touch/muis/toetsenbord en uitgestelde
+feedback. Schermafbeeldingen en JSON komen in `/tmp/toetslab-vergelijkingen/`.
+Zie `overdracht/toetslab-vergelijkingen-fase3.md` voor de beoordelingsrubrics
+en beperkingen.
 
 ## Vlakke figuren — fase 2 (20 oktober 2026)
 

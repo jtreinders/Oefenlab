@@ -119,3 +119,22 @@ Regels: foutsoort bij minstens 2 vragen; soort vraag (RTTI, bron, uitleggen, rek
 en minstens 25 procentpunt slechter dan de rest. Bij bronvragen kijkt de app of dezelfde onderwerpen zonder bron
 wel goed gaan (dan ligt het aan het lezen, anders aan de leerstof). Elk advies heeft een knop "Oefen 5 vragen hierover".
 Bij het bouwen (build.py) zie je per bank hoeveel vragen een RTTI-label en foutsoort hebben.
+
+VERGELIJKINGEN (fase 3)
+Bank: vergelijkingen.vragen.js, 40 gegenereerde families, TL leerjaar 2–4.
+Zes extra invoertypen via modellen/03–06; behoud het generatiecontract:
+  getal-exact: a als canonieke breuktekst; exacte waarde, geen impliciet afronden.
+  vergelijking-stappen: equivalente vergelijkingen plus eindantwoord; p:3.
+    Alleen eersteModel vraagt een aparte voorgeschreven bewerking (1 procespunt).
+  tabel: xs, a als lijsten exacte getallen; 1 punt per juiste cel (p:4).
+  grafiek: twee werkelijke leerlingpunten; p:3, tolerantieY:0.2 roostereenheid.
+    Een halfrooster helpt bij plaatsen; geen automatisch corrigeren naar de oplossing.
+  puntpaar: horizontale en verticale coördinaat; p:2. Alleen aflezen heeft marge.
+  inklemmen: onder/boven en berekende proeven; p:3 voor insluiten, breedte, bewijs.
+Nieuwe typen zijn open vragen. Meerkeuze en volgorde blijven bestaande typen.
+reken:true laat de minimumreserve ook algebraïsche rekenvragen meetellen.
+Oude banken blijven hun type:'bereken'-reserve gebruiken. Bij alleen gesloten
+vragen telt alleen gesloten rekenwerk mee; er worden geen tekenvragen tussengezet.
+Geen eval of willekeurige algebra-code toestaan; de parser verwerkt uitsluitend
+begrensde lineaire uitdrukkingen. Antwoorden en opgavegegevens zijn JSON-veilig.
+De volledige rubrics en testcommando's staan in de fase-3-overdracht en BOUWEN.md.

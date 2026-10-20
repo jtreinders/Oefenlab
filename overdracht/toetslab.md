@@ -1,8 +1,23 @@
 # Overdracht: Toetslab
 
-## Actuele aanvulling: vlakke figuren, fase 2 — 20 oktober 2026
+## Actuele aanvulling: vergelijkingen, fase 3 — 20 oktober 2026
 
-**Status: ter controle; nog niet samengevoegd of gepubliceerd.** De eigenaar
+**Status: ter controle; fase 3 nog niet samengevoegd of gepubliceerd.**
+De eigenaar heeft expliciet fase 3 goedgekeurd. Werkbranch:
+`codex/toetslab-vergelijkingen`, gestart op actuele GitHub-main `f93de79`
+(inclusief de gemergde fase 2, PR #36, en de verbeterde vergelijkingenapp, PR #35).
+Voor oplevering bijgewerkt naar `7e179f8`, inclusief de nieuw gemergde PR #37.
+
+Nieuw: 40 parametrische TL-vraagfamilies voor leerjaar 2–4 binnen dezelfde
+Toetslab-motor. Exacte antwoorden, equivalente balansroutes, tabellen,
+grafieken via twee leerlingpunten, snijpunten, inklemmen en contextvragen.
+Zie [`toetslab-vergelijkingen-fase3.md`](toetslab-vergelijkingen-fase3.md).
+Ter controle: [PR #38](https://github.com/jtreinders/Oefenlab/pull/38).
+Fase 4 (krachten) wacht op afzonderlijke opdracht.
+
+## Eerdere aanvulling: vlakke figuren, fase 2 — 20 oktober 2026
+
+**Status: samengevoegd via PR #36.** De eigenaar
 heeft na het fase-1-rapport expliciet opdracht gegeven fase 2 uit te voeren.
 De werkbranch is `codex/toetslab-vlakke-figuren`, gestart op GitHub-main
 `b4b9ed6` (inclusief PR #31 en het gemergede fase-1-rapport, PR #32).
