@@ -585,3 +585,10 @@ aanraakvlakken zijn 44 px breed; toetsenbediening, focusmarkering en
 fijnregeling blijven. De bedieningsinstructie en de bestaande regressietest
 zijn hierop aangepast. De test controleert nu ook dat de losse handvatten
 en ring daadwerkelijk ontbreken.
+
+Pull request: https://github.com/jtreinders/Oefenlab/pull/41 — open voor
+beoordeling, niet gemerged. Laatste bijgewerkte main: `5011ac8` (wijzigingen
+in Vergelijkingen, geen overlap met deze app). `tools/controleer.py` slaagt;
+sitebrede Chromium-controle op main `d72dc21` plus deze fase: 57 pagina's in
+orde, alleen de twee bekende Schakelingenlab-overloopwaarschuwingen.
+De gerichte pijl-/touchtests en fase-3-tests slagen op alle vijf formaten.
