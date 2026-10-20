@@ -69,7 +69,10 @@ in beeld geplaatst, ook op een liggende telefoon. Nieuwe opgaven centreren
 het werkgebied en parkeren de leerlingpijl bovenin het zichtbare deel.
 De geodriehoek blijft in het horizontaal verschuifbare werkgebied beschikbaar.
 
-Bestaande aanraakvlakken, fijnregeling, geodriehoek, vergrootglas, score,
+Op aanvullend verzoek zijn de losse cirkel-/vierkanthandvatten en de
+gestippelde pijlpuntcirkel verwijderd. De pijl wordt rechtstreeks bediend
+via onzichtbare aanraakvlakken; toetsen en focusmarkering blijven.
+Fijnregeling, geodriehoek, vergrootglas, score,
 uitleg en vrije modus blijven behouden. De bootsimulatie en waterdichtheid
 zijn inhoudelijk niet gewijzigd. Demonstraties gebruiken de bestaande gedeelde
 animatieklok en pauzebediening. Geen einduitdaging toegevoegd.

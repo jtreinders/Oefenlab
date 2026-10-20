@@ -574,3 +574,14 @@ uitleg, vrije modus en bootsimulatie, geslaagd.
 Geen test op fysieke touchapparaten en geen afzonderlijke Safari-, Firefox-
 of schermlezerproef. Voortgang blijft zoals voorheen sessiegebonden.
 Horizontaal verschuiven van het werkgebied blijft nodig op smalle schermen.
+
+### Aanvullend verzoek: alleen de pijl zichtbaar
+
+De eigenaar wil de oorspronkelijke pijl terug zonder vierkant, cirkel of
+verbindingslijntjes. De losse handvatten en de gestippelde ring bij de
+pijlpunt zijn verwijderd. Verplaatsen gebeurt rechtstreeks aan de pijl;
+draaien en verlengen rechtstreeks aan de pijlpunt. De onzichtbare
+aanraakvlakken zijn 44 px breed; toetsenbediening, focusmarkering en
+fijnregeling blijven. De bedieningsinstructie en de bestaande regressietest
+zijn hierop aangepast. De test controleert nu ook dat de losse handvatten
+en ring daadwerkelijk ontbreken.
