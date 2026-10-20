@@ -49,6 +49,7 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .som-bew{font-weight:700;color:var(--vak);white-space:nowrap;min-width:3.5em}
 .som-uit{color:var(--ol-soft);font-size:.78em}
 @media (max-width:640px){.som-rij{grid-template-columns:auto 1fr}.som-uit{grid-column:1/-1}}
+.dia-body.twee .som-rij{grid-template-columns:auto 1fr}.dia-body.twee .som-uit{grid-column:1/-1;margin-top:-.2em}
 .dtabel{border-collapse:collapse;font-variant-numeric:tabular-nums;max-width:100%}
 .dtabel th,.dtabel td{border:1px solid var(--ol-line);padding:.2em .7em;text-align:center}
 .dtabel th{background:var(--vak-soft)}
@@ -60,6 +61,16 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 .grafiek{width:100%;height:auto;max-height:62vh;display:block}
 .grafiek text{font-family:var(--ol-font)}
 .live{display:grid;gap:.4em}
+.figuur{width:100%;height:auto;max-height:58vh;display:block}
+.figuur.breed{max-height:34vh;margin:0 auto}
+.figuur text{font-family:var(--ol-font);font-size:22px;font-weight:700;fill:var(--ol-ink)}
+.figuur .vlak{fill:var(--vak-soft);stroke:var(--vak);stroke-width:3;stroke-linejoin:round}
+.figuur .lijn{fill:none;stroke:var(--ol-ink);stroke-width:2}
+.figuur .dik{fill:none;stroke:var(--vak);stroke-width:3}
+.figuur .stip{fill:none;stroke:var(--ol-ink);stroke-width:2;stroke-dasharray:9 7}
+.figuur .teken{fill:none;stroke:var(--ol-ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.figuur .weg{fill:var(--ol-surface);stroke:var(--ol-ink);stroke-width:2;stroke-dasharray:6 5}
+.figuur .klein{font-size:18px;font-weight:400}
 .live iframe{width:100%;height:520px;border:1px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);display:block}
 .live a,.dia-lab a{font-size:17px}
 .dia-lab{margin:1em 0 0;font-size:17px}
@@ -97,6 +108,7 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 window.PRESENTATIELAB = { reeksen: [], add: function (r) { this.reeksen.push(r); } };
 </script>
 <script src="dias/vergelijkingen.dias.js"></script>
+<script src="dias/vlakke-figuren.dias.js"></script>
 <script>
 (function () {
 'use strict';
@@ -237,8 +249,28 @@ function tabel(t, stap) {
   if (t.liggend) return `<div class="tabelwrap"><table class="dtabel"><tbody>${t.rijen.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${nl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   return `<div class="tabelwrap"><table class="dtabel"><thead><tr>${t.kop.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${t.rijen.map(r => `<tr${stap.attr()}>${r.map(c => `<td>${nl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
+function figuur(f) {
+  return `<svg class="figuur${f.breed ? ' breed' : ''}" viewBox="${f.viewBox}" role="img" aria-label="${esc(f.alt || '')}">${f.svg}</svg>`;
+}
+/* Een lab zonder kale weergave (embed=1): verberg vanuit hier de kop, tabbladen en navigatie.
+   Dat kan omdat het lab van dezelfde site komt. Lukt het niet, dan zie je gewoon het hele lab. */
+function kaalMaken(f) {
+  try {
+    const d = f.contentDocument;
+    if (!d || !d.head) return;
+    const st = d.createElement('style');
+    st.textContent = f.dataset.kaal + '{display:none!important}html,body{background:none!important}body{margin:0!important;padding:0!important}body>.wrap,body>main{padding:4px!important;margin:0!important;max-width:none!important}';
+    d.head.appendChild(st);
+    const hoog = () => { const w = d.querySelector('body>.wrap,body>main') || d.body; f.style.height = Math.max(240, Math.ceil(w.getBoundingClientRect().height) + 12) + 'px'; };
+    hoog();
+    /* het lab mag de focus en de dia niet meenemen: de pijltjes blijven voor de presentatie */
+    if (document.activeElement === f) $('#dia').focus({ preventScroll: true });
+    $('#diawrap').scrollTop = 0;
+    if (window.ResizeObserver) new ResizeObserver(hoog).observe(d.querySelector('body>.wrap,body>main') || d.body);
+  } catch (e) { /* ander domein of geblokkeerd: dan blijft het lab zoals het is */ }
+}
 function liveBlok(l) {
-  return `<div class="live"><iframe title="${esc(l.titel || 'Lab')}" src="${esc(l.src)}" style="height:${l.h || 520}px"></iframe>
+  return `<div class="live"><iframe title="${esc(l.titel || 'Lab')}" src="${esc(l.src)}" style="height:${l.h || 520}px"${l.kaal ? ` data-kaal="${esc(l.kaal)}"` : ''}></iframe>
     ${l.open ? `<a href="${esc(l.open)}">Open dit los in het lab</a>` : ''}</div>`;
 }
 function maakDia(r, d) {
@@ -273,8 +305,8 @@ function maakDia(r, d) {
       <div data-s="${n}" class="antwoord"><div class="ol-feedback is-goed"><span class="ol-fb-icon" aria-hidden="true">✓</span><p><b>Antwoord:</b> ${d.vraag[1]}</p></div></div>
       <button class="ol-btn-ghost" type="button" id="antw">Toon het antwoord</button></div>`);
   }
-  const beeld = d.grafiek ? grafiek(d.grafiek) : d.live ? liveBlok(d.live) : '';
-  const twee = beeld && !(d.live && d.live.breed);
+  const beeld = d.grafiek ? grafiek(d.grafiek) : d.figuur ? figuur(d.figuur) : d.live ? liveBlok(d.live) : '';
+  const twee = beeld && !((d.live && d.live.breed) || (d.figuur && d.figuur.breed));
   return `<p class="dia-ld">${esc(L ? L.t : '')}</p><h2>${d.titel}</h2>
     <div class="dia-body${twee ? ' twee' : ''}${d.live ? ' met-lab' : ''}"><div>${tekst.join('')}</div>${beeld ? `<div>${beeld}</div>` : ''}</div>
     ${d.lab ? `<p class="dia-lab"><a href="${esc(d.lab[0])}">${esc(d.lab[1])}</a></p>` : ''}`;
@@ -314,6 +346,7 @@ function toon() {
   $('#balk').style.width = (P.dias.length > 1 ? P.i / (P.dias.length - 1) * 100 : 100) + '%';
   $('#vorige').disabled = P.i === 0 && P.s === 0;
   if ($('#antw')) $('#antw').onclick = () => { const max = aantalStappen(d); P.s = P.s >= max ? max - 1 : max; onthul(); };
+  $$('.live iframe[data-kaal]', $('#dia')).forEach(f => f.addEventListener('load', () => kaalMaken(f)));
   onthul();
   history.replaceState(null, '', '#' + P.r.id + '/' + (P.i + 1));
   bewaar('plek_' + P.r.id, { n: P.i + 1, sleutel: sleutel(P.k) });

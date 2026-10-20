@@ -39,6 +39,12 @@ Elke dia:
   live     {src:'../map/app.html#…&embed=1', titel:'…', h:560, open:'link zonder embed', breed:true}
            een lab dat echt werkt op de dia. Alleen labs met een kale weergave (embed=1),
            zoals wiskunde/vergelijkingen/balansmethode.html.
+           Heeft het lab geen kale weergave? Zet dan kaal:'selectors' erbij. Het Presentatielab
+           verbergt die delen dan vanaf de dia, zonder het lab te veranderen. Voor de lessen
+           van een leerpad (zoals wiskunde/vlakke-figuren/) is dat 'nav.top,header,#views,#nav,.view>.panel>h2'.
+  figuur   {viewBox:'0 0 400 300', svg:'<polygon class="vlak" …/>', alt:'wat je ziet'}
+           een eigen tekening. Klassen: vlak, lijn, dik, stip, teken, weg, klein.
+           Tekenhulpjes (streepjes, pijltjes, rechte hoek, hoekboog) staan in vlakke-figuren.dias.js.
   lab      ['../map/app.html','Oefen dit in: …']  link onder de dia
   stap:true   punten, som-regels of tabelrijen komen één voor één (→ of Volgende)
 
