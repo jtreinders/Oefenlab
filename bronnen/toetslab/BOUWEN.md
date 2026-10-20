@@ -2,6 +2,46 @@
 
 Nodig: Python 3. Voor de tests ook Node met Playwright en Chromium.
 
+## Vlakke figuren — fase 2 (20 oktober 2026)
+
+De siteversie bevat nu ook `vlakke-figuren.vragen.js`. Deze bank heeft 36
+parametrische families. Het bouwscript neemt de afgeschermde helpers uit
+`src/modellen/` op vóór de banken, zowel in de siteversie als de losse versie.
+Er worden geen scripts vanaf internet geladen door de siteversie.
+
+Vanaf de repositoryroot:
+
+```sh
+python3 bronnen/toetslab/build.py
+node bronnen/toetslab/tests/vlakke-figuren.cjs
+python3 bronnen/toetslab/tests/vlakke-figuren-browser.py --browser /usr/bin/chromium
+python3 tools/controleer.py
+```
+
+Kopieer de gewijzigde uitvoer uit `bronnen/toetslab/out/site/toetslab/` naar
+`site/toetslab/`. Controleer bytegelijkheid; commit de `out/`-werkmap niet.
+De browsertest start zelf een tijdelijke HTTP-server voor de echte siteversie.
+Met `--url http://127.0.0.1:8000` gebruikt hij een bestaande server. Schermafbeeldingen
+en een JSON-testverslag staan standaard buiten de repo, in
+`/tmp/toetslab-vlakke-figuren/`; `--artifacts` kiest een andere map.
+
+De Node-test heeft geen npm-afhankelijkheden. Voor de vergelijking van oude
+scorefuncties gebruikt hij de motor uit basiscommit `b4b9ed6`. Die commit moet in
+de lokale Git-geschiedenis aanwezig zijn. Als Node geen subprocessen mag starten:
+
+```sh
+git show b4b9ed6:bronnen/toetslab/src/engine.js > /tmp/toetslab-basis-engine.js
+TOETSLAB_BASIS_ENGINE=/tmp/toetslab-basis-engine.js node bronnen/toetslab/tests/vlakke-figuren.cjs
+```
+
+De oorspronkelijke `tl*.js`-scripts hieronder behouden hun historische paden.
+De nieuwe browsercontrole doorloopt ook alle oude banken op ieder niveau,
+naast de nieuwe filters, antwoordbewaring, figuren en eenheden.
+
+Zie `overdracht/toetslab-vlakke-figuren-fase2.md` voor inhoud, meetmarges,
+uitkomsten en beperkingen. De losse build behoudt zijn bestaande
+Google-Fonts-link; gebruik voor de externe-verzoekencontrole de siteversie.
+
 ## Wat er in de map staat
 
 | Bestand of map | Inhoud |

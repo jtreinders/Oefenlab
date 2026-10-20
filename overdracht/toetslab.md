@@ -1,5 +1,24 @@
 # Overdracht: Toetslab
 
+## Actuele aanvulling: vlakke figuren, fase 2 — 20 oktober 2026
+
+**Status: ter controle; nog niet samengevoegd of gepubliceerd.** De eigenaar
+heeft na het fase-1-rapport expliciet opdracht gegeven fase 2 uit te voeren.
+De werkbranch is `codex/toetslab-vlakke-figuren`, gestart op GitHub-main
+`b4b9ed6` (inclusief PR #31 en het gemergede fase-1-rapport, PR #32).
+
+Nieuw binnen de bestaande app: een TL-bank Vlakke figuren voor leerjaar 2–4,
+36 gegenereerde vraagfamilies met lokale SVG, leerjaar/moeilijkheidsfilters,
+vaste opgavegegevens per poging, onafhankelijke coördinatencontroles,
+meetkundige formule-equivalentie en passende maat-/eenhedencontrole.
+De drie oude banken en hun score-/opslagsleutels blijven behouden.
+
+Volledig wijzigings-, bouw- en testverslag:
+[`toetslab-vlakke-figuren-fase2.md`](toetslab-vlakke-figuren-fase2.md).
+De informatie hieronder beschrijft de oorspronkelijke banken en blijft als
+historische en inhoudelijke overdracht staan. De aparte uitbreidingen voor
+vergelijkingen en krachten zijn in deze fase niet uitgevoerd.
+
 Deze overdracht hoort bij `overdracht-toetslab.zip`. Het Toetslab is in dezelfde chat gemaakt als de Stoffenlab-familie, maar het is een aparte app.
 
 ## 1. Wat het is en voor wie

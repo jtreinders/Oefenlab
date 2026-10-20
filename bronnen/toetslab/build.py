@@ -3,6 +3,8 @@ root=pathlib.Path(__file__).parent; d=root/'src'
 OL=(root/'oefenlab-full.css').read_text()
 css=OL+'\n'+(d/'style.css').read_text()
 eng=(d/'engine.js').read_text()
+# Eigen, afgeschermde modellen vóór de banken; geen extra runtimeverzoeken.
+eng+='\n'+ '\n'.join(p.read_text() for p in sorted((d/'modellen').glob('*.js')))
 banks=['_beelden.js']+sorted(p.name for p in (d/'banken').glob('*.vragen.js'))
 shell=(d/'shell.html').read_text()
 out=root/'out'; (out/'site/toetslab/banken').mkdir(parents=True,exist_ok=True)
@@ -24,6 +26,8 @@ print(len(solo),banks)
 # controle: labels voor de feedback
 for b in banks[1:]:
     t=(d/'banken'/b).read_text(); n=len(re.findall(r"type:'",t)); r=re.findall(r"rtti:'(R|T1|T2|I)'",t)
+    spec=re.findall(r"^\s*\['[^']+','[^']+','[^']+',\d+,\d+,'(R|T1|T2|I)'",t,re.M)
+    if spec: n=len(spec); r=spec
     mc=len(re.findall(r"type:'mc'",t)); mct=len(re.findall(r"type:'mc'[^\n]*ftag:|ftag:[^\n]*type:'mc'",t))
     print(f"{b}: {n} vragen; RTTI ingevuld bij {len(r)} (R {r.count('R')}, T1 {r.count('T1')}, T2 {r.count('T2')}, I {r.count('I')}); meerkeuze met foutsoort {mct}/{mc}")
     if len(r)<n: print('  LET OP: vragen zonder rtti krijgen een automatisch label')

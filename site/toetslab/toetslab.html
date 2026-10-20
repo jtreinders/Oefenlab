@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toetslab</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="Oefentoetsen per onderwerp, met nakijken en een overzicht per leerdoel. Alles blijft in je eigen browser.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <style>
@@ -51,6 +52,8 @@ body{font-size:17px}
 .rij>span{flex:1 1 260px;max-width:60ch}
 .rij select{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;color:var(--ol-ink);max-width:100%}
 .getal{display:inline-flex;align-items:center;gap:8px}.getal input{width:9em}
+.meetfig{width:100%;max-width:440px;height:auto}
+.meetfig text{font:20px var(--ol-font);fill:var(--ol-ink);paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
 .woordin{width:min(100%,22em);font-family:var(--ol-font);font-weight:700}
 textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height:1.5}
 .volg{margin:0;padding-left:1.6em;display:grid;gap:6px}
@@ -128,6 +131,29 @@ const NIVNAAM=Object.fromEntries(NIVEAUS);
 const TOETSLAB={banken:[],add(b){ this.banken.push(b); }};
 window.TOETSLAB=TOETSLAB;
 
+/* Optioneel generatiecontract. Oude vaste vragen blijven ongewijzigd.
+   Elke poging krijgt een eigen, serialiseerbare momentopname; figuren zijn vast. */
+function genereerVraag(template,seed){
+  if(!template.genereer) return template;
+  const fouten=[];
+  for(let poging=0;poging<4;poging++){
+    const s=poging===3?0:(seed+poging)>>>0;
+    try {
+      const data=JSON.parse(JSON.stringify(template.genereer(s)));
+      const q=Object.assign({},template,data,{id:template.id,ld:template.ld,type:template.type,p:template.p,
+        niv:template.niv.slice(),jaren:template.jaren.slice(),moeilijkheid:template.moeilijkheid,
+        rtti:template.rtti,vaard:template.vaard,ftag:template.ftag,
+        templateId:template.id,seed:s,generatorVersie:template.generatorVersie,generatiePogingen:poging+1,reserve:poging===3});
+      delete q.genereer; delete q.valideer;
+      if(!template.valideer(q)) throw Error('Onafhankelijke controle mislukt');
+      if(poging) console.warn('Toetslab: hergeneratie',template.id,fouten);
+      return q;
+    } catch(e){ fouten.push(e.message); }
+  }
+  throw Error('Er kon geen geldige opgave worden gemaakt: '+template.id);
+}
+TOETSLAB.genereer=genereerVraag;
+
 /* ---------- figuren die vragen kunnen gebruiken: fig:'ghs:corrosief', 'deeltjes:...', 'kromme:...', 'svg:<svg…>' ---------- */
 const FIGS={};
 function figHTML(f){ if(!f) return ''; if(typeof f==='function') return f(); const [k,...r]=f.split(':'); const a=r.join(':');
@@ -156,10 +182,11 @@ function setVak(v){ document.body.dataset.vak=v||''; }
 
 /* ---------- vragen kiezen ---------- */
 const forNiv=(q,niv)=>!q.niv||!niv||q.niv.includes(niv);
+const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
 const OPENTYPES=['open','getal','woord'];
 const forSoort=(q,soort)=>!soort||soort==='alle'||q.type==='bereken'||(soort==='open'?OPENTYPES.includes(q.type):!OPENTYPES.includes(q.type));
-function pickQuestions(bank,{niv,lds,n,soort,filter}){
-  const pool=bank.vragen.filter(q=>forNiv(q,niv)&&lds.includes(q.ld)&&forSoort(q,soort)&&matchFilter(q,filter));
+function pickQuestions(bank,{niv,lds,n,soort,filter,jaar,moeilijkheid}){
+  const pool=bank.vragen.filter(q=>forKeuze(q,{niv,jaar,moeilijkheid})&&lds.includes(q.ld)&&forSoort(q,soort)&&matchFilter(q,filter));
   const by={}; shuffle(pool).forEach(q=>(by[q.ld]=by[q.ld]||[]).push(q));
   const out=[], order=shuffle(Object.keys(by)); let k=0;
   // elke toets bevat berekeningen: minstens 20% (en minstens 2) als ze er zijn
@@ -198,23 +225,33 @@ function renderHome(){ CUR=null; setVak(SEL.vak);
 function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
   const pref=loadJ('toetslab-pref-'+id,{}); const niv=pref.niv&&b.niveaus.includes(pref.niv)?pref.niv:(SEL.niv&&b.niveaus.includes(SEL.niv)?SEL.niv:b.niveaus[0]);
   const st={niv,mode:pref.mode||'oefen',n:pref.n||15,soort:pref.soort||'alle',lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
+  if(b.generatief){
+    st.n=[0,10,15,25].includes(pref.n)?pref.n:15;
+    st.jaar=b.jaren.includes(SEL.jaar)?SEL.jaar:(b.jaren.includes(pref.jaar)?pref.jaar:0);
+    st.moeilijkheid=[1,2,3].includes(pref.moeilijkheid)?pref.moeilijkheid:0;
+  }
   const H=loadJ('toetslab-hist-'+id,[]);
-  const draw=()=>{ const lds=b.leerdoelen.filter(l=>b.vragen.some(q=>q.ld===l.id&&forNiv(q,st.niv)&&forSoort(q,st.soort)));
-    const avail=b.vragen.filter(q=>forNiv(q,st.niv)&&st.lds.includes(q.ld)&&forSoort(q,st.soort)).length;
+  const draw=()=>{ const lds=b.leerdoelen.filter(l=>b.vragen.some(q=>q.ld===l.id&&forKeuze(q,st)&&forSoort(q,st.soort)));
+    const pool=b.vragen.filter(q=>forKeuze(q,st)&&st.lds.includes(q.ld)&&forSoort(q,st.soort)),avail=pool.length;
+    const gewenst=st.n||avail, reken=pool.filter(q=>q.type==='bereken').length;
     view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="home">← Alle toetsen</button></nav>
     <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
       <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${NIVNAAM[n]||n}</button>`).join('')}</div></div>
+      ${b.generatief?`<div><span class="ol-label">Leerjaar</span><div class="ol-seg" id="tjaar">${[[0,'alle'],...b.jaren.map(j=>[j,j])].map(([j,t])=>`<button type="button" data-v="${j}" aria-pressed="${j===st.jaar}">${t}</button>`).join('')}</div></div>
+      <div><span class="ol-label">Moeilijkheid</span><div class="ol-seg" id="tmoeilijk">${[[0,'gemengd'],[1,'1 · basis'],[2,'2 · oefenen'],[3,'3 · uitdaging']].map(([m,t])=>`<button type="button" data-v="${m}" aria-pressed="${m===st.moeilijkheid}">${t}</button>`).join('')}</div></div>`:''}
       <div><span class="ol-label">Soort</span><div class="ol-seg" id="tmode"><button type="button" data-v="oefen" aria-pressed="${st.mode==='oefen'}">Oefentoets: na elke vraag nakijken</button><button type="button" data-v="toets" aria-pressed="${st.mode==='toets'}">Toets: alles aan het eind nakijken</button></div></div>
       <div><span class="ol-label">Vragen</span><div class="ol-seg" id="tsoort"><button type="button" data-v="alle" aria-pressed="${st.soort==='alle'}">open en gesloten</button><button type="button" data-v="gesloten" aria-pressed="${st.soort==='gesloten'}">alleen gesloten (kiezen)</button><button type="button" data-v="open" aria-pressed="${st.soort==='open'}">alleen open (schrijven en rekenen)</button></div></div>
       <div><span class="ol-label">Aantal vragen</span><div class="ol-seg" id="tn">${[10,15,25,0].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.n}">${n||'alle ('+avail+')'}</button>`).join('')}</div></div>
       <fieldset class="ldset"><legend class="ol-label">Wat wil je oefenen?</legend>
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
         ${lds.map(l=>`<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${st.lds.includes(l.id)?'checked':''}><span>${esc(l.t)}</span></label>`).join('')}</fieldset>
-      <div class="ol-row"><button class="ol-btn" type="button" id="go" ${avail?'':'disabled'}>Start</button><span class="ol-muted">${avail} vragen beschikbaar op dit niveau.</span></div></section>
+      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder berekenvragen met drie stappen beschikbaar.':''}</p>`:''}
+      <div class="ol-row"><button class="ol-btn" type="button" id="go" ${avail?'':'disabled'}>Start</button><span class="ol-muted">${avail} vragen beschikbaar op dit niveau.</span></div><p id="startmelding" role="status"></p></section>
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
     const seg=(id,key,cast)=>view.querySelectorAll('#'+id+' button').forEach(x=>x.onclick=()=>{ st[key]=cast(x.dataset.v); if(key==='niv') st.lds=b.leerdoelen.map(l=>l.id); draw(); });
     seg('tniv','niv',String); seg('tmode','mode',String); seg('tn','n',Number); seg('tsoort','soort',String);
+    if(b.generatief){ seg('tjaar','jaar',Number); seg('tmoeilijk','moeilijkheid',Number); }
     view.querySelectorAll('[data-ld]').forEach(c=>c.onchange=()=>{ st.lds=[...view.querySelectorAll('[data-ld]:checked')].map(x=>x.dataset.ld); draw(); });
     $('#ldall').onclick=()=>{ st.lds=b.leerdoelen.map(l=>l.id); draw(); }; $('#ldnone').onclick=()=>{ st.lds=[]; draw(); };
     if($('#wis')) $('#wis').onclick=()=>{ saveJ('toetslab-hist-'+id,[]); renderToets(id); };
@@ -224,8 +261,12 @@ function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) ret
 
 /* ============================================================ VRAGEN MAKEN */
 function startToets(b,st){
-  const qs=pickQuestions(b,{niv:st.niv,lds:st.lds,n:st.n||9999,soort:st.soort,filter:st.filter});
-  CUR={b,st,qs:qs.map(q=>prepare(q)),i:0,ans:{},res:{},done:false,tegels:st.soort==='gesloten'};
+  const qs=pickQuestions(b,{...st,n:st.n||9999});
+  if(!qs.length){ renderToets(b.id); return; }
+  let instanties;
+  try { instanties=qs.map(q=>prepare(q.genereer?genereerVraag(q,Math.floor(Math.random()*4294967296)):q)); }
+  catch(e){ console.error(e); renderToets(b.id); $('#startmelding').textContent='Deze toets kon niet worden gestart. Probeer het opnieuw of kies andere onderwerpen.'; return; }
+  CUR={b,st,qs:instanties,i:0,ans:{},res:{},done:false,tegels:st.soort==='gesloten'};
   renderQ();
 }
 /* door elkaar zetten van keuzes, maar onthouden wat goed is */
@@ -239,7 +280,7 @@ function renderQ(){ const C=CUR, q=C.qs[C.i], n=C.qs.length, toets=C.st.mode==='
   const done=C.res[C.i]!=null&&!toets;
   view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="stop">← Stoppen</button><span class="ol-muted">${esc(C.b.titel)}${C.st.titel?' · gericht oefenen':''} · vraag ${C.i+1} van ${n}</span></nav>
    <div class="voortgang" aria-hidden="true">${C.qs.map((_,k)=>`<i class="${k===C.i?'nu':''} ${C.res[k]!=null&&!toets?(C.res[k].pt>=maxP(C.qs[k])?'goed':C.res[k].pt>0?'half':'fout'):(C.ans[k]!=null?'gedaan':'')}"></i>`).join('')}</div>
-   <section class="ol-card vraag"><div class="qhead"><span class="ol-muted small">${esc(L?L.t:'')}</span><span class="punten">${maxP(q)} ${maxP(q)===1?'punt':'punten'}</span></div>
+   <section class="ol-card vraag"><div class="qhead"><span class="ol-muted small">${esc(L?L.t:'')}${q.templateId?` · moeilijkheid ${q.moeilijkheid} · ${q.rtti}`:''}</span><span class="punten">${maxP(q)} ${maxP(q)===1?'punt':'punten'}</span></div>
     ${q.ctx?`<div class="ctx">${q.ctx}</div>`:''}${q.fig?`<div class="figwrap">${figHTML(q.fig)}</div>`:''}<div class="q">${q.q}</div>
     <div id="inv"></div><div id="fb"></div>
     <div class="ol-row knoppen" id="knoppen"></div></section>`;
@@ -284,10 +325,24 @@ RENDER.jo=(q,el,v,set,done)=>{ const A=v||{}; el.innerHTML=`<div class="rijen">$
   if(done) el.querySelectorAll('[data-o]').forEach(b=>{ const r=q.rij[b.dataset.k], good=(r[1]?'juist':'onjuist')===b.dataset.o; if(good) b.classList.add('ok'); else if(A[b.dataset.k]===b.dataset.o) b.classList.add('no'); }); };
 SCORE.jo=(q,v)=>{ const A=v||{}; const g=q.rij.filter((r,k)=>A[k]===(r[1]?'juist':'onjuist')).length; return {pt:Math.round(g/q.rij.length*maxP(q)*2)/2}; };
 /* getal: a, tol (absoluut) of rel, eenheid, fouten: [[waarde, melding]] */
-RENDER.getal=(q,el,v,set,done)=>{ el.innerHTML=`<label class="getal"><input class="ol-input" id="gin" inputmode="decimal" autocomplete="off" value="${esc(v??'')}" ${done?'disabled':''} aria-label="antwoord"> <span>${q.eenheid||''}</span></label>`;
+RENDER.getal=(q,el,v,set,done)=>{ el.innerHTML=`<label class="getal"><input class="ol-input" id="gin" inputmode="${q.maatinvoer?'text':'decimal'}" autocomplete="off" value="${esc(v??'')}" ${done?'disabled':''} aria-label="antwoord${q.eenheid?' in '+esc(q.eenheid):''}"> <span>${q.eenheid||''}</span></label>${q.maatinvoer?`<p class="ol-muted small">Gebruik een komma of punt voor decimalen, zonder duizendtalscheiding. ${q.eenheid?'Een gelijkwaardige maat met eenheid mag ook.':'Een breuk zoals 1/2 mag ook.'}</p>`:''}`;
   const i=$('#gin'); i.oninput=()=>set(i.value.trim()?i.value:null); i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); ($('#chk')||$('#next'))?.click(); } }; if(!done) setTimeout(()=>i.focus({preventScroll:true}),60); };
 COLLECT.getal=()=>{ const i=$('#gin'); return i&&i.value.trim()?i.value:null; };
-SCORE.getal=(q,v)=>{ const x=num(v); const tol=q.tol!=null?q.tol:Math.abs(q.a)*(q.rel||.02)+1e-9; const ok=Number.isFinite(x)&&Math.abs(x-q.a)<=tol;
+/* Alleen nieuwe vragen kiezen deze strikte maatparser; oude antwoorden houden
+   hun bestaande interpretatie. Eenheden zijn een expliciete dimensietabel. */
+function maatGetal(q,v){
+  if(!q.maatinvoer) return num(v);
+  const s=String(v??'').trim().replace(/[−–]/g,'-');
+  if(s.length>120) return NaN;
+  const m=/^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?:\s*\/\s*(\d+))?\s*([a-zA-Z°²³0-9^]*)$/.exec(s);
+  if(!m) return NaN;
+  let x=Number(m[1].replace(',','.'));
+  if(m[2]){ if(Number(m[2])===0) return NaN; x/=Number(m[2]); }
+  if(m[3]){ const u=m[3].replace(/\^?2/g,'²').replace(/\^?3/g,'³');
+    if(!Object.hasOwn(q.eenheidConversies||{},u)) return NaN; x*=q.eenheidConversies[u]; }
+  return Number.isFinite(x)?x:NaN;
+}
+SCORE.getal=(q,v)=>{ const x=maatGetal(q,v); const tol=q.tol!=null?q.tol:Math.abs(q.a)*(q.rel||.02)+1e-9; const ok=Number.isFinite(x)&&Math.abs(x-q.a)<=tol;
   let msg=''; if(!ok&&Number.isFinite(x)&&q.fouten) for(const [w,m] of q.fouten) if(Math.abs(x-w)<=Math.max(tol,Math.abs(w)*.02)){ msg=m; break; } if(!Number.isFinite(x)) msg='Dat is geen getal.';
   return {pt:ok?maxP(q):0,msg}; };
 /* woord: a = [goede antwoorden]; kleine typfouten mogen */
@@ -331,7 +386,7 @@ RENDER.bereken=(q,el,v,set,done)=>{
   const F=q.formule[0], slots=F.filter(t=>t in q.vars), save=()=>set(Object.assign({},st,{f:st.f.slice(),in:Object.assign({},st.in)}));
   if(!q._tf) q._tf=shuffle([...new Set(F.concat(q.extra||[]))]);
   if(!q._tn) q._tn=shuffle([...new Set(Object.values(q.vars).concat(q.afl||[]))].map(fmtN));
-  if(!q._ta){ const c=[q.a,...(q.fouten||[]).map(f=>f[0]),q.a*10,q.a/10,q.a*100].map(x=>+(+x).toPrecision(3)); q._ta=shuffle([...new Set(c)].slice(0,4)).map(fmtN); }
+  if(!q._ta){ const c=[q.a,...(q.fouten||[]).map(f=>f[0]),q.a*10,q.a/10,q.a*100].map(x=>q.templateId?+(+x).toFixed(q.dec??6):+(+x).toPrecision(3)); q._ta=shuffle([...new Set(c)].slice(0,4)).map(fmtN); }
   const R=done?score(q,st):null;
   const draw=()=>{ const r=done?R.parts:null;
     const fSlots=F.map((_,k)=>`<button type="button" class="slot ${st.f[k]?'vol':''}" data-fs="${k}" ${done?'disabled':''} aria-label="plek ${k+1} van de formule">${st.f[k]?esc(st.f[k]):'&nbsp;'}</button>`).join('');
@@ -357,7 +412,9 @@ RENDER.bereken=(q,el,v,set,done)=>{
     el.querySelectorAll('[data-nt]').forEach(b=>{ b.onclick=()=>putN(q._tn[b.dataset.nt]); b.ondragstart=e=>e.dataTransfer.setData('text/plain','n:'+b.dataset.nt); });
     el.querySelectorAll('[data-is]').forEach(b=>{ b.onclick=()=>{ delete st.in[b.dataset.is]; save(); draw(); };
       b.ondragover=e=>e.preventDefault(); b.ondrop=e=>{ e.preventDefault(); const d=e.dataTransfer.getData('text/plain'); if(d.startsWith('n:')){ st.in[b.dataset.is]=q._tn[d.slice(2)]; save(); draw(); } }; });
-    el.querySelectorAll('[data-iv]').forEach(i=>i.oninput=()=>{ st.in[i.dataset.iv]=i.value; save(); });
+    el.querySelectorAll('[data-iv]').forEach(i=>i.oninput=()=>{ st.in[i.dataset.iv]=i.value;
+      if(q.templateId) el.querySelectorAll('[data-iv]').forEach(other=>{if(other!==i&&other.dataset.iv===i.dataset.iv)other.value=i.value;});
+      save(); });
     el.querySelectorAll('[data-ba]').forEach(b=>b.onclick=()=>{ st.a=b.dataset.ba; save(); draw(); });
     const ba=el.querySelector('#ba'); if(ba) ba.oninput=()=>{ st.a=ba.value; save(); };
     el.querySelector('#be').onchange=e=>{ st.e=e.target.value; save(); };
@@ -371,12 +428,14 @@ function zijKey(t){ if(!t.length||t.length%2===0) return null;
   if(!keer&&!plus) return 'X|'+t.join(' ');
   const items=t.filter((_,k)=>k%2===0).map((x,k)=>(k===0?(keer?'×':'+'):ops[k-1])+x); return items.sort().join('|'); }
 function formuleKey(t){ t=Array.from(t||[]); const i=t.indexOf('='); if(i<0||t.indexOf('=',i+1)>=0||t.some(x=>x==null)) return null; const L=zijKey(t.slice(0,i)), R=zijKey(t.slice(i+1)); return L&&R?[L,R]:null; }
-function formuleGoed(q,f){ const s=formuleKey(f); if(!s) return false;
+function formuleGoed(q,f){ if(q.templateId&&q.geometrie) return window.ToetslabMeetkunde.formuleGoed(q,f);
+  const s=formuleKey(f); if(!s) return false;
   return q.formule.some(g=>{ const k=formuleKey(g); return k&&((s[0]===k[0]&&s[1]===k[1])||(s[0]===k[1]&&s[1]===k[0])); }); }
 SCORE.bereken=(q,v)=>{ const st=v||{}; const F=formuleGoed(q,st.f||[]);
-  const near=(x,w)=>Number.isFinite(x)&&Math.abs(x-w)<=Math.abs(w)*.011+1e-9;
+  const near=(x,w)=>Number.isFinite(x)&&Math.abs(x-w)<=(q.templateId?1e-9:Math.abs(w)*.011+1e-9);
   const I=Object.entries(q.vars).every(([k,w])=>near(num(st.in&&st.in[k]),w));
-  const x=num(st.a), tol=q.tol!=null?q.tol:Math.abs(q.a)*(q.rel||.02)+1e-9, getalGoed=Number.isFinite(x)&&Math.abs(x-q.a)<=tol, A=getalGoed&&(!q.eenheid||st.e===q.eenheid);
+  const factor=q.templateId?q.eenheidConversies?.[st.e]:undefined;
+  const x=num(st.a)*(factor??1), tol=q.tol!=null?q.tol:Math.abs(q.a)*(q.rel||.02)+1e-9, getalGoed=Number.isFinite(x)&&Math.abs(x-q.a)<=tol, A=getalGoed&&(!q.eenheid||st.e===q.eenheid||Number.isFinite(factor));
   const W=berekDelen(q), pt=Math.round(((F?W[0]:0)+(I?W[1]:0)+(A?W[2]:0))*2)/2;
   const msg=[]; let atag=null; if(!F) msg.push('De formule klopt niet.'); if(!I) msg.push('De ingevulde getallen kloppen niet.');
   if(!A){ if(getalGoed){ msg.push('De eenheid klopt niet.'); atag='eenheid'; } else { let m='De uitkomst klopt niet.'; atag='rekenen'; if(Number.isFinite(x)&&q.fouten) for(const f of q.fouten) if(Math.abs(x-f[0])<=Math.max(tol,Math.abs(f[0])*.02)){ m=f[1]; if(f[2]) atag=f[2]; break; } msg.push(m); } }
@@ -393,7 +452,7 @@ function goodAnswer(q){ switch(q.type){
 function showAnswer(q,v){ if(v==null) return '<i>niet ingevuld</i>'; switch(q.type){
   case 'bereken': return `${(v.f||[]).map(t=>t||'…').join(' ')} → ${q.formule[0].map(t=>t in q.vars?(v.in&&v.in[t]||'…'):t).join(' ')} = ${esc(v.a||'…')} ${esc(v.e||'')}`;
   case 'mc': return q.opts[v]; case 'mm': return v.map(i=>q.opts[i]).join(' en ');
-  case 'jo': return q.rij.map((r,k)=>`${r[0]}: ${v[k]||'—'}`).join(' · '); case 'getal': return `${esc(v)} ${q.eenheid||''}`; case 'woord': return esc(v);
+  case 'jo': return q.rij.map((r,k)=>`${r[0]}: ${v[k]||'—'}`).join(' · '); case 'getal': return q.maatinvoer?`${esc(v)}${q.eenheid?' (gevraagd in '+esc(q.eenheid)+')':''}`:`${esc(v)} ${q.eenheid||''}`; case 'woord': return esc(v);
   case 'koppel': return q.paren.map((p,k)=>`${p[0]} → ${v[k]||'—'}`).join(' · '); case 'volgorde': return v.map(i=>q.items[i]).join(' → '); case 'open': return esc(v); } return ''; }
 
 /* ============================================================ ANALYSE: feedback op basis van je fouten
@@ -462,7 +521,7 @@ const matchFilter=(q,f)=>!f||(f.rtti?rttiOf(q)===f.rtti:f.vaard?vaardOf(q)===f.v
 function renderAnalyse(){ const C=CUR,b=C.b, box=$('#analyse'); if(!box) return;
   const T=totals(); if(T.openLeft){ box.innerHTML='<h3 class="ol-h2">Wat kun je verbeteren?</h3><p class="ol-muted">Kijk eerst de open vragen na. Daarna krijg je hier advies.</p>'; return; }
   const A=analyse(), adv=adviezen(A), tot=pct(T.pt,T.mx);
-  const kansen=adv.map(a=>({a,n:C.b.vragen.filter(q=>forNiv(q,C.st.niv)&&matchFilter(q,a.filter)).length}));
+  const kansen=adv.map(a=>({a,n:C.b.vragen.filter(q=>forKeuze(q,C.st)&&matchFilter(q,a.filter)).length}));
   const balk=(g,naam)=>{ const p=pct(g.p,g.mx)*100, cls=p>=80?'goed':p>=55?'half':'fout'; return `<div class="ldrij"><div><span>${naam}</span><span class="ol-muted small">${nl(g.p)} van ${g.mx} · ${g.n} ${g.n===1?'vraag':'vragen'}</span></div><div class="balk ${cls}"><i style="width:${p}%"></i></div></div>`; };
   box.innerHTML=`<h3 class="ol-h2">Wat kun je verbeteren?</h3>
    ${adv.length?`<div class="advies">${kansen.map(({a,n},i)=>`<div class="ol-feedback is-hint adv"><span class="ol-fb-icon">${i+1}</span><div><p><b>${esc(a.kop)}.</b>${a.eerder?' <span class="eerder">Dit zag je ook bij een vorige toets.</span>':''}</p>${a.waar?`<p class="small">Vooral bij: ${esc(a.waar)}</p>`:''}<p>${esc(a.tip)}</p>${n>=3?`<p><button class="ol-btn-ghost" type="button" data-oefen="${i}">Oefen 5 vragen hierover</button></p>`:''}</div></div>`).join('')}</div>`
@@ -470,7 +529,7 @@ function renderAnalyse(){ const C=CUR,b=C.b, box=$('#analyse'); if(!box) return;
    <details class="profiel"><summary>Per soort vraag</summary><div class="perld">${['R','T1','T2','I'].filter(k=>A.rt[k]).map(k=>balk(A.rt[k],RTTI[k])).join('')}</div>
      <div class="perld" style="margin-top:10px">${Object.keys(VAARD).filter(k=>A.va[k]).map(k=>balk(A.va[k],VAARD[k])).join('')}</div>
      <p class="ol-muted small">Advies krijg je pas als iets bij meerdere vragen misgaat. Eén fout zegt nog niet zoveel.</p></details>`;
-  box.querySelectorAll('[data-oefen]').forEach(x=>x.onclick=()=>{ const a=adv[+x.dataset.oefen]; startToets(b,{niv:C.st.niv,mode:'oefen',n:5,soort:'alle',lds:b.leerdoelen.map(l=>l.id),filter:a.filter,titel:a.kop}); });
+  box.querySelectorAll('[data-oefen]').forEach(x=>x.onclick=()=>{ const a=adv[+x.dataset.oefen]; startToets(b,{niv:C.st.niv,jaar:C.st.jaar,moeilijkheid:C.st.moeilijkheid,mode:'oefen',n:5,soort:'alle',lds:b.leerdoelen.map(l=>l.id),filter:a.filter,titel:a.kop}); });
   if(!C.savedA){ C.savedA=true; const H=loadJ('toetslab-hist-'+b.id,[]), last=H[H.length-1]; if(last&&C.saved){ last.rt=Object.fromEntries(Object.entries(A.rt).map(([k,g])=>[k,[g.p,g.mx]])); last.va=Object.fromEntries(Object.entries(A.va).map(([k,g])=>[k,[g.p,g.mx]])); last.tg=Object.fromEntries(Object.entries(A.tagN).map(([k,x])=>[k,x.length])); saveJ('toetslab-hist-'+b.id,H); } } }
 
 /* ============================================================ RESULTAAT */
@@ -507,10 +566,291 @@ function updateTotal(){ const C=CUR,b=C.b, T=totals(), pct=T.mx?T.pt/T.mx*100:0,
 /* ============================================================ OPSTARTEN */
 window.addEventListener('DOMContentLoaded',()=>{ const id=new URLSearchParams(location.search).get('toets'); if(id&&TOETSLAB.banken.some(b=>b.id===id)) renderToets(id); else renderHome(); });
 
+/* Toetslab-meetkunde, v1. Alleen data en SVG; geen oefenappstaat.
+   Punttransformaties en hoekconstructies zijn gericht aangepast uit
+   bronnen/vlakke-figuren/fig.js en vf1.js. De oefenapps blijven ongewijzigd. */
+(()=>{
+'use strict';
+const M={versie:1},n=x=>Number(x.toFixed(4)).toLocaleString('nl-NL',{maximumFractionDigits:4});
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+M.toeval=seed=>{let s=seed>>>0;return {int(a,b){s=(Math.imul(s,1664525)+1013904223)>>>0;return a+Math.floor(s/4294967296*(b-a+1));},kies(a){return a[this.int(0,a.length-1)];}};};
+const rect=(b,h)=>[[0,0],[b,0],[b,h],[0,h]];
+const lvorm=(b,h,u,v)=>[[0,0],[b,0],[b,h-v],[b-u,h-v],[b-u,h],[0,h]];
+const tri=(a,b,l)=>{const r=Math.PI/180,x=l*Math.tan(b*r)/(Math.tan(a*r)+Math.tan(b*r));return [[0,0],[l,0],[x,x*Math.tan(a*r)]];};
+const draai=(ps,a)=>ps.map(([x,y])=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]);
+const vorm=(id,r)=>{
+  const b=r.int(5,12),h=r.int(2,4),s=r.int(2,4);
+  switch(id){
+    case 'vierkant':return {punten:rect(b,b),tekst:'vier gelijke zijden en vier rechte hoeken'};
+    case 'rechthoek':return {punten:rect(b,h),tekst:'vier rechte hoeken; de lange zijde is langer dan de korte zijde'};
+    case 'ruit':return {punten:[[0,0],[b,0],[b+b*.6,b*.8],[b*.6,b*.8]],tekst:'vier gelijke zijden, zonder rechte hoeken'};
+    case 'parallellogram':return {punten:[[0,0],[b,0],[b+1,h],[1,h]],tekst:'twee paar evenwijdige zijden; niet alle zijden zijn even lang en geen hoek is recht'};
+    case 'vlieger':return {punten:[[0,0],[s,2],[0,6],[-s,2]],tekst:'twee paar even lange aangrenzende zijden, geen evenwijdige zijden'};
+    case 'gelijkbenig trapezium':return {punten:[[0,0],[b,0],[b-1,h],[1,h]],tekst:'precies één paar evenwijdige zijden en twee even lange schuine zijden'};
+    case 'rechthoekig trapezium':return {punten:[[0,0],[b,0],[b-1,h],[0,h]],tekst:'precies één paar evenwijdige zijden en twee rechte hoeken'};
+    case 'gelijkzijdige driehoek':return {punten:[[0,0],[b,0],[b/2,b*Math.sqrt(3)/2]],tekst:'drie even lange zijden'};
+    case 'gelijkbenige driehoek':return {punten:[[0,0],[b,0],[b/2,b]],tekst:'precies twee even lange zijden; geen rechte hoek'};
+    case 'rechthoekige driehoek':return {punten:[[0,0],[b,0],[0,h]],tekst:'één rechte hoek en drie verschillende zijden'};
+    default:throw Error('Onbekende vorm');
+  }
+};
+/* De tekening en haar tekstalternatief bevatten uitsluitend opdrachtgegevens.
+   Geen namen, verborgen maten of modelantwoorden in SVG-title/labels. */
+M.svg=(g)=>{
+  const ps=g.punten,W=440,H=310,pad=55,all=ps.concat(g.binnen||[],(g.lijnen||[]).flat()),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const scale=Math.min((W-2*pad)/(maxx-minx||1),(H-2*pad)/(maxy-miny||1));
+  const X=x=>W/2+(x-(minx+maxx)/2)*scale,Y=y=>H/2-(y-(miny+maxy)/2)*scale;
+  const poly=p=>p.map(([x,y])=>`${X(x).toFixed(2)},${Y(y).toFixed(2)}`).join(' ');
+  const cx=ps.reduce((s,p)=>s+p[0],0)/ps.length,cy=ps.reduce((s,p)=>s+p[1],0)/ps.length;
+  const txt=(x,y,t)=>`<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle" dominant-baseline="middle">${e(t)}</text>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="qfig meetfig" role="img" aria-label="${e(g.beschrijving||'Figuur bij de opdracht. Gebruik de maten in de vraag.')}" xmlns="http://www.w3.org/2000/svg"><title>${e(g.beschrijving||'Figuur bij de opdracht')}</title>`;
+  s+=`<polygon points="${poly(ps)}" fill="var(--vak-soft)" stroke="var(--vak)" stroke-width="2.5"/>`;
+  if(g.binnen)s+=`<polygon points="${poly(g.binnen)}" fill="white" stroke="var(--vak)" stroke-width="2"/>`;
+  for(const [a,b] of [...(g.lijnen||[]),...(g.hoogte?[g.hoogte]:[])])s+=`<path d="M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}" stroke="var(--ol-ink)" stroke-dasharray="5 4" fill="none"/>`;
+  ps.forEach((p,i)=>{const dx=p[0]-cx,dy=p[1]-cy,d=Math.hypot(dx,dy)||1;
+    s+=txt(X(p[0])+dx/d*19,Y(p[1])-dy/d*19,(g.letters||'ABCDEF')[i]||'');});
+  (g.labels||[]).forEach(l=>{
+    if(l.zijde!=null){const a=ps[l.zijde],b=ps[(l.zijde+1)%ps.length],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
+      s+=txt(X((a[0]+b[0])/2)+dy/d*23,Y((a[1]+b[1])/2)+dx/d*23,l.tekst);
+    }else s+=txt(X(l.x),Y(l.y),l.tekst);
+  });
+  if(g.recht!=null){const i=g.recht,a=ps[i],b=ps[(i+1)%ps.length],c=ps[(i+ps.length-1)%ps.length],d=Math.hypot(b[0]-a[0],b[1]-a[1]),f=Math.hypot(c[0]-a[0],c[1]-a[1]);
+    const u=[(b[0]-a[0])/d*12,-(b[1]-a[1])/d*12],v=[(c[0]-a[0])/f*12,-(c[1]-a[1])/f*12],x=X(a[0]),y=Y(a[1]);
+    s+=`<path d="M${x+u[0]} ${y+u[1]}l${v[0]} ${v[1]}l${-u[0]} ${-u[1]}" fill="none" stroke="var(--ol-ink)" stroke-width="2"/>`;}
+  return 'svg:'+s+'</svg>';
+};
+const labels=(g,items)=>{g.labels=items.map(([zijde,tekst])=>({zijde,tekst}));return g;};
+const schema=(punten,extra={})=>({punten,...extra});
+const defaults=(g,q,controle)=>({q,geometrie:g,controle,fig:M.svg(g),hint:'Schrijf de gegevens op. Kies de eigenschap of formule die je nodig hebt.'});
+const getal=(d,a,u,p=1,dec=0)=>Object.assign(d,{a,p,eenheid:u,dec,tol:dec?0.005000001:1e-7,maatinvoer:true,
+  eenheidConversies:u==='cm'?{cm:1,mm:.1,m:100}:u==='m'?{m:1,cm:.01,mm:.001}:u==='cm²'?{'cm²':1,'mm²':.01,'m²':10000}:u==='m²'?{'m²':1,'cm²':.0001,'mm²':.000001}:u==='°'?{'°':1}:{}});
+const keuze=(d,opts,a)=>Object.assign(d,{opts,a,p:1,uitleg:opts[a]+'.'});
+const bereken=(d,a,u,formule,vars,doel,dec=0)=>Object.assign(d,{a,eenheid:u,eenheden:u==='cm²'?['cm²','cm','m²']:['cm','cm²','m'],eenheidConversies:getal({},a,u).eenheidConversies,formule:[formule],vars,doel,p:3,dec,tol:dec?.005000001:1e-7,extra:['+','−',':','×'],uitleg:`De uitkomst is ${n(a)} ${u}.`});
+M.maak=(id,seed)=>{
+  const r=M.toeval(seed),b=r.int(6,14),h=r.int(3,5),u=r.int(2,4),v=r.int(1,2),a=r.int(3,7)*10;
+  let g,d,x;
+  switch(id){
+    case 'v01':case 'v02':{
+      const namen=id==='v01'?['vierkant','rechthoek','ruit','parallellogram','vlieger','gelijkbenig trapezium','rechthoekig trapezium']:['gelijkzijdige driehoek','gelijkbenige driehoek','rechthoekige driehoek'];
+      const naam=r.kies(namen),s=vorm(naam,r);g=schema(draai(s.punten,r.int(0,23)*Math.PI/12),{beschrijving:'Figuur met '+s.tekst+'.'});
+      return keuze(defaults(g,`De figuur heeft ${s.tekst}. Kies de meest specifieke naam.`,{soort:'naam'}),namen,namen.indexOf(naam));}
+    case 'v03':
+      g=schema(rect(b,b),{beschrijving:'Vierkant ABCD.'});d=defaults(g,'Welke drie eigenschappen heeft ieder vierkant?',{soort:'vierkant-eigenschappen'});
+      return Object.assign(d,{opts:['Vier rechte hoeken','Vier even lange zijden','Twee paar evenwijdige zijden','Precies één paar evenwijdige zijden','Geen symmetrieassen'],a:[0,1,2],p:3,uitleg:'Een vierkant heeft vier rechte hoeken, vier gelijke zijden en twee paar evenwijdige zijden.'});
+    case 'v04':
+      g=schema(vorm('parallellogram',r).punten);d=defaults(g,'Beoordeel deze uitspraken over ieder parallellogram.',{soort:'parallellogram-eigenschappen'});
+      return Object.assign(d,{rij:[['Overstaande zijden zijn evenwijdig.',true],['Alle zijden zijn altijd even lang.',false],['Overstaande hoeken zijn even groot.',true]],p:3,uitleg:'Overstaande zijden zijn evenwijdig en even lang. Overstaande hoeken zijn gelijk. Alle zijden even lang is geen eis.'});
+    case 'v05':
+      g=schema(vorm(r.kies(['gelijkbenig trapezium','rechthoekig trapezium']),r).punten);
+      return keuze(defaults(g,'Dit trapezium heeft precies één paar evenwijdige zijden. Hoeveel zijden vormen samen dat paar?',{soort:'parallel-zijden'}),['1 zijde','2 zijden','3 zijden','4 zijden'],1);
+    case 'v06':
+      g=schema([[0,0],[b,0],[0,h]],{recht:0,beschrijving:'Driehoek ABC met een klein vierkantje bij hoek A.'});
+      return keuze(defaults(g,'Wat betekent het kleine vierkantje bij hoek A?',{soort:'rechte-hoek',hoek:0}),['De hoek is 45°','De hoek is 90°','De hoek is 180°','De twee zijden zijn even lang'],1);
+    case 'h01':{
+      const bb=r.int(3,7)*10,c=180-a-bb;g=schema(tri(a,bb,b),{beschrijving:`Driehoek ABC. Hoek A is ${a}°, hoek B is ${bb}°.`});
+      d=getal(defaults(g,`In driehoek ABC is ∠A = ${a}° en ∠B = ${bb}°. Bereken ∠C.`,{soort:'hoek',hoek:2}),c,'°');d.uitleg=`De hoekensom is 180°: 180 − ${a} − ${bb} = ${c}°.`;return d;}
+    case 'h02':{
+      const top=r.int(3,12)*10,c=(180-top)/2;g=schema(tri(c,c,b),{beschrijving:`Gelijkbenige driehoek ABC, AC = BC. Tophoek C is ${top}°.`});
+      d=getal(defaults(g,`AC = BC en ∠C = ${top}°. Bereken basishoek A.`,{soort:'hoek',hoek:0}),c,'°');d.uitleg=`De twee basishoeken zijn gelijk: (180 − ${top}) : 2 = ${c}°.`;return d;}
+    case 'h03':{
+      const aa=r.kies([45,60,70,75]),hh=Math.tan(aa*Math.PI/180)*2;g=schema([[0,0],[b+2,0],[b,hh],[2,hh]]);
+      d=getal(defaults(g,`In vierhoek ABCD is ∠A = ${aa}°, ∠B = ${aa}° en ∠C = ${180-aa}°. Bereken ∠D.`,{soort:'hoek',hoek:3}),180-aa,'°');d.uitleg=`Vier hoeken samen zijn 360°: ∠D = ${180-aa}°.`;return d;}
+    case 'h04':
+      g=schema([[0,0],[b,0],[b+h*Math.cos(a*Math.PI/180),h*Math.sin(a*Math.PI/180)],[h*Math.cos(a*Math.PI/180),h*Math.sin(a*Math.PI/180)]]);
+      d=getal(defaults(g,`ABCD is een parallellogram en ∠A = ${a}°. Bereken de aangrenzende hoek B.`,{soort:'hoek',hoek:1}),180-a,'°');d.uitleg=`Aangrenzende hoeken zijn samen 180°: ∠B = ${180-a}°.`;return d;
+    case 'h05':
+      g=schema(tri(a,50,b),{lijnen:[[[0,0],[-b*.4,0]]]});d=getal(defaults(g,`∠BAC = ${a}°. Zijde BA is gestippeld verlengd voorbij A. Hoe groot is de buitenhoek tussen dat verlengde en AC?`,{soort:'buitenhoek',hoek:0}),180-a,'°');d.uitleg=`Een gestrekte hoek is 180°: 180 − ${a} = ${180-a}°.`;return d;
+    case 'h06':
+      g=schema(vorm('parallellogram',r).punten);return keuze(defaults(g,'ABCD is een parallellogram. Welke uitspraak geldt altijd voor de evenwijdige lijnen door AB en DC?',{soort:'evenwijdig'}),['Ze snijden elkaar onder 90°.','Ze snijden elkaar als je ze ver genoeg verlengt.','Ze snijden elkaar nooit.','Ze zijn altijd even lang.'],2);
+    case 'h07':{
+      const naam=r.kies(['vierkant','rechthoek','vlieger','gelijkbenig trapezium','gelijkzijdige driehoek']),s=vorm(naam,r),aantal={'vierkant':4,'rechthoek':2,'vlieger':1,'gelijkbenig trapezium':1,'gelijkzijdige driehoek':3}[naam];
+      g=schema(draai(s.punten,r.int(0,23)*Math.PI/12),{beschrijving:`De figuur heeft ${s.tekst}.`});
+      return keuze(defaults(g,`De figuur heeft ${s.tekst}. Hoeveel symmetrieassen heeft deze figuur?`,{soort:'symmetrie'}),['0','1','2','3','4'],aantal);}
+    case 'h08':
+      g=schema(vorm('parallellogram',r).punten);d=defaults(g,'Noor zegt: “Elk parallellogram heeft een symmetrieas, want de overstaande zijden zijn evenwijdig.” Leg met deze figuur uit waarom dat niet klopt.',{soort:'symmetrie-uitleg'});
+      return Object.assign(d,{model:'Evenwijdige zijden garanderen geen lijnsymmetrie. Dit schuine parallellogram heeft geen spiegelas: bij vouwen vallen de twee helften niet samen.',punten:[['Evenwijdigheid garandeert geen lijnsymmetrie.',1],['Dit parallellogram heeft geen spiegelas; de helften vallen bij spiegelen niet samen.',1]],p:2,uitleg:'Een rechthoek of ruit is een bijzonder parallellogram. Daaruit volgt niet dat ieder parallellogram een spiegelas heeft.'});
+    case 'o01':
+      g=labels(schema(rect(b,h)),[[0,`${b} cm`],[1,`${h} cm`]]);return bereken(defaults(g,`De rechthoek is ${b} cm lang en ${h} cm breed. Bereken de omtrek.`,{soort:'omtrek'}),2*b+2*h,'cm',['O','=','2','×','l','+','2','×','b'],{l:b,b:h},'O');
+    case 'o02':{
+      const k=r.int(1,5),[a,b,c]=r.kies([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]).map(x=>x*k);
+      g=labels(schema([[0,0],[a,0],[0,b]],{recht:0}),[[0,`${a} cm`],[1,`${c} cm`],[2,`${b} cm`]]);
+      return bereken(defaults(g,`De zijden van driehoek ABC zijn ${a}, ${c} en ${b} cm. Bereken de omtrek.`,{soort:'omtrek'}),a+b+c,'cm',['O','=','a','+','b','+','c'],{a,b:c,c:b},'O');}
+    case 'o03':
+      g=labels(schema(rect(b,h)),[[0,`${b} cm`],[1,`${h} cm`]]);return bereken(defaults(g,`Een rechthoek is ${b} cm lang en ${h} cm breed. Bereken de oppervlakte.`,{soort:'oppervlakte'}),b*h,'cm²',['A','=','l','×','b'],{l:b,b:h},'A');
+    case 'o04':
+      g=labels(schema([[0,0],[b,0],[u,h]],{hoogte:[[u,0],[u,h]]}),[[0,`${b} cm`]]);
+      return bereken(defaults(g,`Driehoek ABC heeft basis AB = ${b} cm en loodrechte hoogte ${h} cm. Bereken de oppervlakte.`,{soort:'oppervlakte'}),b*h/2,'cm²',['A','=','b','×','h',':','2'],{b,h},'A',1);
+    case 'o05':
+      g=labels(schema([[0,0],[b,0],[b+u,h],[u,h]],{hoogte:[[u,0],[u,h]]}),[[0,`${b} cm`]]);
+      return bereken(defaults(g,`Het parallellogram heeft basis ${b} cm en loodrechte hoogte ${h} cm. Bereken de oppervlakte.`,{soort:'oppervlakte'}),b*h,'cm²',['A','=','b','×','h'],{b,h},'A');
+    case 'o06':
+      g=labels(schema([[0,0],[b,0],[b-1,h],[u,h]],{hoogte:[[u,0],[u,h]]}),[[0,`${b} cm`],[2,`${b-1-u} cm`]]);
+      d=getal(defaults(g,`De evenwijdige zijden van het trapezium zijn ${b} en ${b-1-u} cm. De loodrechte hoogte is ${h} cm. Bereken de oppervlakte.`,{soort:'oppervlakte'}),(2*b-1-u)*h/2,'cm²',2,1);d.uitleg=`Gemiddelde van de evenwijdige zijden × hoogte: (${b} + ${b-1-u}) : 2 × ${h} = ${n(d.a)} cm².`;return d;
+    case 'o07':{
+      const u=r.int(2,8),h=r.int(3,12);
+      g=schema([[0,0],[u,h/3],[0,h],[-u,h/3]],{lijnen:[[[0,0],[0,h]],[[-u,h/3],[u,h/3]]]});
+      d=getal(defaults(g,`Een vlieger heeft loodrechte diagonalen van ${2*u} cm en ${h} cm. Bereken de oppervlakte.`,{soort:'oppervlakte'}),u*h,'cm²',2);d.uitleg=`A = d₁ × d₂ : 2 = ${2*u} × ${h} : 2 = ${d.a} cm².`;return d;}
+    case 'o08':{
+      const radius=r.int(4,24)/2;g=schema(rect(radius*2,radius*2),{cirkel:{r:radius}});
+      d=bereken({q:`Een cirkel heeft straal ${n(radius)} cm. Bereken de oppervlakte. Gebruik π ≈ 3,14 en rond af op twee decimalen.`,geometrie:g,controle:{soort:'cirkel'},hint:'Oppervlakte = π × straal × straal.',fig:'svg:'+`<svg class="qfig meetfig" viewBox="0 0 440 310" role="img" aria-label="Cirkel met straal ${n(radius)} centimeter." xmlns="http://www.w3.org/2000/svg"><circle cx="220" cy="155" r="105" fill="var(--vak-soft)" stroke="var(--vak)" stroke-width="2.5"/><path d="M220 155H325" stroke="var(--ol-ink)"/><text x="250" y="140">${n(radius)} cm</text></svg>`},Math.round(3.14*radius*radius*100)/100,'cm²',['A','=','π','×','r','×','r'],{'π':3.14,r:radius},'A',2);return d;}
+    case 's01':case 's02':case 'm04':
+      g=schema(lvorm(b,h+v,u,v));
+      if(id==='m04'){
+        g=labels(g,[[0,`${b} cm`],[2,`${u} cm`],[4,'? cm']]);d=getal(defaults(g,`De L-vorm komt uit een rechthoek van ${b} cm breed en ${h+v} cm hoog. Rechtsboven ontbreekt een rechthoek van ${u} cm breed en ${v} cm hoog. Hoe lang is de bovenste horizontale zijde EF?`,{soort:'zijde',zijde:4}),b-u,'cm',2);d.uitleg=`De breedten samen zijn ${b} cm: EF = ${b} − ${u} = ${b-u} cm.`;return d;
+      }
+      d=getal(defaults(g,`Uit een rechthoek van ${b} cm breed en ${h+v} cm hoog is rechtsboven een rechthoek van ${u} cm breed en ${v} cm hoog weggehaald. Bereken de ${id==='s01'?'oppervlakte':'omtrek'} van de L-vorm.`,{soort:id==='s01'?'oppervlakte':'omtrek'}),id==='s01'?b*(h+v)-u*v:2*(b+h+v),id==='s01'?'cm²':'cm',2);
+      d.uitleg=id==='s01'?`Buitenrechthoek − uitsparing: ${b} × ${h+v} − ${u} × ${v} = ${d.a} cm².`:`Volg de zes zijden van de buitenrand. Samen: 2 × (${b} + ${h+v}) = ${d.a} cm. De randen van de uitsparing vervangen even lange buitenstukken.`;return d;
+    case 's03':
+      g=schema([[0,0],[b,0],[b,h],[b/2,h+v],[0,h]]);
+      d=getal(defaults(g,`Een gevel bestaat uit een rechthoek van ${b} m breed en ${h} m hoog met daarop een driehoek. Het driehoekige dakdeel is ${v} m hoog. Bereken de totale oppervlakte.`,{soort:'oppervlakte'}),b*h+b*v/2,'m²',2,1);d.uitleg=`Rechthoek + driehoek: ${b} × ${h} + ${b} × ${v} : 2 = ${n(d.a)} m².`;return d;
+    case 's04':
+      g=schema(rect(b+2,h+2),{binnen:[[1,1],[b+1,1],[b+1,h+1],[1,h+1]]});
+      d=getal(defaults(g,`Een rechthoekige lijst is buitenwerks ${b+2} bij ${h+2} cm. De opening is ${b} bij ${h} cm. Bereken de oppervlakte van alleen de lijst.`,{soort:'oppervlakte'}),(b+2)*(h+2)-b*h,'cm²',2);d.uitleg=`Buitenoppervlakte − opening = ${(b+2)*(h+2)} − ${b*h} = ${d.a} cm².`;return d;
+    case 's05':
+      g=schema(lvorm(b,h+v,u,v));x=2*(b+h+v);d=defaults(g,`Uit een rechthoek van ${b} bij ${h+v} cm is rechtsboven een rechthoek van ${u} bij ${v} cm weggehaald. Milan zegt: “De oppervlakte is kleiner, dus de omtrek ook.” Leg uit waarom de omtrek hier gelijk blijft en bereken die omtrek.`,{soort:'omtrek-uitleg'});
+      return Object.assign(d,{model:`De twee weggehaalde buitenstukken zijn even lang als de twee nieuwe randen van de uitsparing. De oppervlakte daalt, maar de omtrek blijft 2 × (${b} + ${h+v}) = ${x} cm.`,punten:[['De nieuwe randen vervangen samen even lange buitenstukken; kleinere oppervlakte betekent hier geen kleinere omtrek.',1],[`De omtrek is ${x} cm.`,1]],p:2});
+    case 'm01':
+      g=labels(schema(rect(b,h)),[[0,'? cm'],[1,`${h} cm`]]);d=getal(defaults(g,`Een rechthoek heeft omtrek ${2*(b+h)} cm en breedte ${h} cm. Bereken de lengte AB.`,{soort:'zijde',zijde:0}),b,'cm',2);d.uitleg=`Lengte = omtrek : 2 − breedte = ${2*(b+h)} : 2 − ${h} = ${b} cm.`;return d;
+    case 'm02':
+      g=labels(schema([[0,0],[b,0],[b+u,h],[u,h]],{hoogte:[[u,0],[u,h]]}),[[0,`${b} cm`]]);d=getal(defaults(g,`Het parallellogram heeft oppervlakte ${b*h} cm² en basis ${b} cm. Bereken de loodrechte hoogte.`,{soort:'hoogte'}),h,'cm',2);d.uitleg=`Hoogte = oppervlakte : basis = ${b*h} : ${b} = ${h} cm.`;return d;
+    case 'm03':
+      g=labels(schema([[0,0],[b,0],[u,h]],{hoogte:[[u,0],[u,h]]}),[[0,'? cm']]);d=getal(defaults(g,`Een driehoek heeft oppervlakte ${n(b*h/2)} cm² en loodrechte hoogte ${h} cm. Bereken basis AB.`,{soort:'zijde',zijde:0}),b,'cm',2);d.uitleg=`Basis = 2 × oppervlakte : hoogte = ${b*h} : ${h} = ${b} cm.`;return d;
+    case 'm05':
+      g=schema(rect(b,h));d=getal(defaults(g,`Een rechthoekig schoolplein heeft oppervlakte ${b*h} m². De breedte is ${h} m. Langs één lange zijde komt een hek. Hoeveel meter hek is nodig?`,{soort:'zijde',zijde:0}),b,'m',2);d.uitleg=`Lengte = ${b*h} : ${h} = ${b} m. Er komt alleen langs één lange zijde een hek.`;return d;
+    case 'k01':{
+      const schaal=r.kies([50,100,200,500]),tekening=r.int(2,12);g=labels(schema(rect(tekening,h)),[[0,`${tekening} cm`]]);
+      d=getal(defaults(g,`Op een plattegrond met schaal 1 : ${schaal} is AB ${tekening} cm. Hoe lang is AB in werkelijkheid? Geef je antwoord in meter.`,{soort:'schaallengte',schaal}),tekening*schaal/100,'m',2,2);d.uitleg=`Werkelijk: ${tekening} × ${schaal} = ${tekening*schaal} cm = ${n(d.a)} m.`;return d;}
+    case 'k02':{
+      const k=r.kies([.5,1.5,2,2.5,3]);g=labels(schema(rect(b,h)),[[0,`${b} cm`]]);d=getal(defaults(g,`Zijde AB is eerst ${b} cm en na vergroten of verkleinen ${n(b*k)} cm. Wat is de vermenigvuldigingsfactor van oud naar nieuw?`,{soort:'factor',nieuw:b*k}),k,'',2,2);d.uitleg=`Factor = nieuw : oud = ${n(b*k)} : ${b} = ${n(k)}.`;return d;}
+    case 'k03':{
+      const k=r.int(2,5);g=schema(rect(b,h));return keuze(defaults(g,`Alle lengtes van deze rechthoek worden ${k} keer zo groot. Wat gebeurt er met de omtrek en de oppervlakte?`,{soort:'schaalverband',k}),[`Omtrek × ${k}; oppervlakte × ${k}`,`Omtrek × ${k}; oppervlakte × ${k*k}`,`Omtrek × ${k*k}; oppervlakte × ${k}`,`Omtrek en oppervlakte blijven gelijk.`],1);}
+    case 'k04':{
+      const k=r.kies([2,3,4,5]);g=schema(rect(b,h));d=getal(defaults(g,`Bij gelijkvormig vergroten wordt de oppervlakte van deze rechthoek ${k*k} keer zo groot. Hoeveel keer zo groot wordt elke lengte?`,{soort:'lengtefactor',oppervlaktefactor:k*k}),k,'',2);d.uitleg=`De lengtefactor is ${k}, want ${k} × ${k} = ${k*k}.`;return d;}
+    default:throw Error('Onbekende template '+id);
+  }
+};
+window.ToetslabMeetkunde=M;
+})();
+
+/* Onafhankelijk van de generator: antwoorden afleiden uit coördinaten.
+   Hoek- en spiegelascontrole gericht hergebruikt uit vlakke-figuren/fig.js.
+   Geen toegang tot de toevalsgenerator, gekozen vormnaam of verwachte uitkomst. */
+(()=>{
+'use strict';
+const M=window.ToetslabMeetkunde,sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0],len=a=>Math.hypot(...a),dist=(a,b)=>len(sub(a,b));
+const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-6;
+const sides=p=>p.map((v,i)=>sub(p[(i+1)%p.length],v));
+const parallel=(a,b)=>Math.abs(cross(a,b))<1e-7*len(a)*len(b);
+function area(p){let s=0;for(let i=0;i<p.length;i++)s+=cross(p[i],p[(i+1)%p.length]);return Math.abs(s)/2;}
+function angle(p,i){const u=sub(p[(i+p.length-1)%p.length],p[i]),v=sub(p[(i+1)%p.length],p[i]);return Math.acos(Math.max(-1,Math.min(1,dot(u,v)/(len(u)*len(v)))))*180/Math.PI;}
+function naam(p){
+  const s=sides(p),l=s.map(len),a=p.map((_,i)=>angle(p,i)),eq=(a,b)=>near(a,b);
+  if(p.length===3){
+    const gelijkbenig=eq(l[0],l[1])||eq(l[1],l[2])||eq(l[2],l[0]);
+    if(eq(l[0],l[1])&&eq(l[1],l[2]))return 'gelijkzijdige driehoek';
+    if(a.some(x=>eq(x,90)))return gelijkbenig?'gelijkbenige rechthoekige driehoek':'rechthoekige driehoek';
+    return gelijkbenig?'gelijkbenige driehoek':'gewone driehoek';
+  }
+  const par=parallel(s[0],s[2])&&parallel(s[1],s[3]),recht=a.every(x=>eq(x,90)),gelijk=l.every(x=>eq(x,l[0]));
+  if(par)return recht?(gelijk?'vierkant':'rechthoek'):(gelijk?'ruit':'parallellogram');
+  if(parallel(s[0],s[2])||parallel(s[1],s[3])){
+    const legs=parallel(s[0],s[2])?[1,3]:[0,2];
+    return a.some(x=>eq(x,90))?'rechthoekig trapezium':eq(l[legs[0]],l[legs[1]])?'gelijkbenig trapezium':'trapezium';
+  }
+  return (eq(l[0],l[1])&&eq(l[2],l[3]))||(eq(l[1],l[2])&&eq(l[3],l[0]))?'vlieger':'gewone vierhoek';
+}
+function spiegelassen(p){
+  const c=[p.reduce((s,v)=>s+v[0],0)/p.length,p.reduce((s,v)=>s+v[1],0)/p.length],dirs=[];
+  const cand=p.flatMap((a,i)=>[a,[(a[0]+p[(i+1)%p.length][0])/2,(a[1]+p[(i+1)%p.length][1])/2]]);
+  for(const a of cand){const v=sub(a,c),l=len(v);if(l<1e-7)continue;const d=v.map(x=>x/l);
+    if(dirs.some(u=>Math.abs(cross(u,d))<1e-7))continue;
+    if(p.every(a=>{const v=sub(a,c),t=dot(v,d),b=[c[0]+2*t*d[0]-v[0],c[1]+2*t*d[1]-v[1]];return p.some(a=>dist(a,b)<1e-6);}))dirs.push(d);
+  }
+  return dirs.length;
+}
+function geldig(p){
+  if(!Array.isArray(p)||p.length<3||p.some(v=>!Array.isArray(v)||v.length!==2||v.some(x=>!Number.isFinite(x)||Math.abs(x)>10000))||area(p)<1e-6||sides(p).some(v=>len(v)<1e-6))return false;
+  for(let i=0;i<p.length;i++)for(let j=i+2;j<p.length;j++){
+    if(i===0&&j===p.length-1)continue;
+    const a=p[i],b=p[(i+1)%p.length],c=p[j],d=p[(j+1)%p.length];
+    if(cross(sub(b,a),sub(c,a))*cross(sub(b,a),sub(d,a))<0&&cross(sub(d,c),sub(a,c))*cross(sub(d,c),sub(b,c))<0)return false;
+  }
+  return true;
+}
+M.controleer=q=>{
+  const g=q.geometrie,p=g?.punten,c=q.controle;
+  if(!c||!geldig(p)||typeof q.fig!=='string'||!/role="img"/.test(q.fig)||/NaN|Infinity|undefined/.test(q.fig))return false;
+  if(g.binnen&&(!geldig(g.binnen)||g.binnen.some(v=>v[0]<=p[0][0]||v[0]>=p[1][0]||v[1]<=p[0][1]||v[1]>=p[2][1])))return false;
+  if(g.hoogte){const [a,b]=g.hoogte,base=sub(p[1],p[0]);if(!near(dot(sub(b,a),base),0)||!near(cross(sub(a,p[0]),base),0))return false;}
+  for(const l of g.labels||[]){if(l.zijde!=null&&!l.tekst.includes('?')){const x=Number(l.tekst.split(' ')[0].replace(',','.'));if(!near(x,dist(p[l.zijde],p[(l.zijde+1)%p.length])))return false;}}
+  let expected;
+  switch(c.soort){
+    case 'naam':return q.opts[q.a]===naam(p);
+    case 'vierkant-eigenschappen':return naam(p)==='vierkant'&&JSON.stringify(q.a)==='[0,1,2]';
+    case 'parallellogram-eigenschappen':return naam(p)==='parallellogram'&&q.rij.every((r,i)=>r[1]===[true,false,true][i]);
+    case 'parallel-zijden':return q.opts[q.a]==='2 zijden'&&parallel(sides(p)[0],sides(p)[2]);
+    case 'rechte-hoek':return near(angle(p,c.hoek),90)&&q.opts[q.a]==='De hoek is 90°';
+    case 'evenwijdig':return parallel(sides(p)[0],sides(p)[2])&&q.a===2;
+    case 'symmetrie':return Number(q.opts[q.a])===spiegelassen(p);
+    case 'symmetrie-uitleg':return spiegelassen(p)===0&&q.type==='open'&&q.model.includes('geen spiegelas')&&q.punten.reduce((s,x)=>s+x[1],0)===q.p;
+    case 'hoek':expected=angle(p,c.hoek);break;
+    case 'buitenhoek':expected=180-angle(p,c.hoek);break;
+    case 'omtrek':case 'omtrek-uitleg':expected=sides(p).reduce((s,x)=>s+len(x),0);break;
+    case 'oppervlakte':expected=area(p)-(g.binnen?area(g.binnen):0);break;
+    case 'zijde':expected=len(sides(p)[c.zijde]);break;
+    case 'hoogte':expected=Math.abs(cross(sub(p[3],p[0]),sub(p[1],p[0])))/dist(p[1],p[0]);break;
+    case 'cirkel':if(!near(dist(p[0],p[1]),2*g.cirkel.r))return false;expected=Math.round(314*g.cirkel.r**2)/100;break;
+    case 'schaallengte':expected=dist(p[0],p[1])*c.schaal/100;break;
+    case 'factor':expected=c.nieuw/dist(p[0],p[1]);break;
+    case 'schaalverband':return q.opts[q.a]===`Omtrek × ${c.k}; oppervlakte × ${c.k**2}`;
+    case 'lengtefactor':expected=Math.sqrt(c.oppervlaktefactor);break;
+    default:return false;
+  }
+  if(c.soort==='omtrek-uitleg')return q.type==='open'&&q.model.includes(`= ${Math.round(expected)} cm`)&&q.punten[1][0].includes(`${Math.round(expected)} cm`)&&q.punten.reduce((s,x)=>s+x[1],0)===q.p;
+  if(!near(q.a,expected)||!(q.tol>=0&&q.tol<=.00500001))return false;
+  // De ingevulde formulegegevens moeten ook bij de zichtbare geometrie horen.
+  if(q.type==='bereken'){
+    const v=q.vars;
+    const canon=c.soort==='cirkel'?['A','=','π','×','r','×','r']:
+      q.doel==='O'?(p.length===4?['O','=','2','×','l','+','2','×','b']:['O','=','a','+','b','+','c']):
+      v.l!=null?['A','=','l','×','b']:p.length===3?['A','=','b','×','h',':','2']:['A','=','b','×','h'];
+    if(!q.formule?.length||!q.formule.every(f=>M.formuleGoed({...q,formule:[canon]},f)))return false;
+    if(c.soort==='cirkel')return near(v.r,g.cirkel.r)&&v['π']===3.14;
+    if(q.doel==='O'&&p.length===4)return near(v.l,dist(p[0],p[1]))&&near(v.b,dist(p[1],p[2]));
+    if(q.doel==='O')return ['a','b','c'].every((k,i)=>near(v[k],len(sides(p)[i])));
+    if(v.l!=null)return near(v.l,dist(p[0],p[1]))&&near(v.b,dist(p[1],p[2]));
+    const hoogte=2*area(p)/dist(p[0],p[1])/(p.length===4?2:1);
+    return near(v.b,dist(p[0],p[1]))&&near(v.h,hoogte);
+  }
+  return true;
+};
+/* Exacte veeltermnormalisatie voor de formuletegels van deze bank.
+   Dit accepteert verwisselde factoren/termen en omgedraaide leden. Deling kan
+   alleen door een niet-nul constante; dit is geen algemene algebra-parser. */
+M.formuleGoed=(q,tokens)=>{
+  const constant=x=>new Map([['',x]]),clean=p=>new Map([...p].filter(([,v])=>Math.abs(v)>1e-12));
+  const plus=(a,b,k=1)=>{const c=new Map(a);for(const [s,v] of b)c.set(s,(c.get(s)||0)+v*k);return clean(c);};
+  const keer=(a,b)=>{const c=new Map();for(const [s,v] of a)for(const [t,w] of b){const key=[...s.split('|'),...t.split('|')].filter(Boolean).sort().join('|');c.set(key,(c.get(key)||0)+v*w);}return clean(c);};
+  const parse=t=>{let i=0;
+    const factor=()=>{const x=t[i++];if(x==='('){const a=sum();if(t[i++]!==')')throw Error();return a;}if(x==='−')return keer(constant(-1),factor());if(/^\d+(?:[.,]\d+)?$/.test(x||''))return constant(Number(x.replace(',','.')));if(x===q.doel||Object.hasOwn(q.vars,x))return new Map([[x,1]]);throw Error();};
+    const product=()=>{let a=factor();while(['×',':'].includes(t[i])){const op=t[i++],b=factor();if(op==='×')a=keer(a,b);else{if(b.size!==1||!b.has('')||b.get('')===0)throw Error();a=keer(a,constant(1/b.get('')));}}return a;};
+    const sum=()=>{let a=product();while(['+','−'].includes(t[i])){const op=t[i++];a=plus(a,product(),op==='+'?1:-1);}return a;};
+    const a=sum();if(i!==t.length)throw Error();return a;
+  };
+  const key=t=>{const at=t.indexOf('=');if(at<1||at!==t.lastIndexOf('='))throw Error();return plus(parse(t.slice(0,at)),parse(t.slice(at+1)),-1);};
+  try{
+    if(!Array.isArray(tokens)||tokens.length>40||tokens.some(t=>typeof t!=='string'))return false;
+    const a=key(tokens);return q.formule.some(f=>{const b=key(f);if(a.size!==b.size)return false;return [1,-1].some(sign=>[...a].every(([k,v])=>Math.abs(v-sign*(b.get(k)??Infinity))<1e-9));});
+  }catch(e){return false;}
+};
+})();
+
 </script>
 <script src="banken/_beelden.js"></script>
 <script src="banken/stoffen-en-deeltjes.vragen.js"></script>
 <script src="banken/stoffen-en-mengsels.vragen.js"></script>
+<script src="banken/vlakke-figuren.vragen.js"></script>
 <script src="banken/voeding-en-vertering.vragen.js"></script>
 <script src="../terug.js" defer></script>
 </body>

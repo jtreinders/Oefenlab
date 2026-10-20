@@ -42,6 +42,8 @@ body{font-size:17px}
 .rij>span{flex:1 1 260px;max-width:60ch}
 .rij select{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;color:var(--ol-ink);max-width:100%}
 .getal{display:inline-flex;align-items:center;gap:8px}.getal input{width:9em}
+.meetfig{width:100%;max-width:440px;height:auto}
+.meetfig text{font:20px var(--ol-font);fill:var(--ol-ink);paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
 .woordin{width:min(100%,22em);font-family:var(--ol-font);font-weight:700}
 textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height:1.5}
 .volg{margin:0;padding-left:1.6em;display:grid;gap:6px}

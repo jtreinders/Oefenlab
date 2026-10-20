@@ -1,5 +1,48 @@
 Vragenbanken voor het Toetslab
 ==============================
+Uitbreiding Vlakke figuren, 20 oktober 2026
+------------------------------------------
+Een parametrische bank zet generatief:true. Alleen zulke banken tonen filters
+voor leerjaar en moeilijkheid. De oude banken houden hun bestaande gedrag.
+Per nieuwe template: id, ld, type, p, niv, jaren:[2,3,4], moeilijkheid:1|2|3,
+rtti:'R'|'T1'|'T2'|'I', vaard, ftag, generatorVersie, genereer(seed), valideer(q).
+
+genereer(seed) levert uitsluitend serialiseerbare opgavegegevens (vraagtekst,
+vaste SVG, geometrie, antwoordmodel). valideer(q) controleert onafhankelijk van
+de generator. TOETSLAB.genereer(template,seed) maakt een eigen momentopname,
+bewaart templateId/seed/generatorVersie/generatiePogingen/reserve en controleert
+die vóór gebruik. Maximaal drie gewone pogingen, daarna een gecontroleerd
+reservevoorbeeld met seed 0. Geen geldige opgave: toetsstart met uitleg afbreken.
+De tests vereisen dat alle gewone opgaven in één poging geldig zijn.
+Weergave en nakijken trekken nooit opnieuw willekeurige gegevens.
+
+De 36 families staan in vlakke-figuren.vragen.js. De modelhelpers zitten in de
+gebouwde motor en zijn afgeschermd onder window.ToetslabMeetkunde. Elke familie
+levert bestaande vraagtypen; er is geen afzonderlijk toetssysteem toegevoegd.
+
+Nieuwe getalvragen kunnen maatinvoer:true zetten, met eenheidConversies als
+dimensietabel: bij een antwoord in cm bijvoorbeeld {cm:1,mm:0.1,m:100}.
+Deze invoer accepteert komma/punt, gewone/Unicode-min, positieve breuknoemers
+(1/2), en een gelijkwaardige maat met eenheid. Geen duizendtalscheiding.
+cm², cm2 en cm^2 zijn gelijkwaardig. Onbekende/verkeerd-dimensionale eenheden
+en deling door nul worden afgewezen. tol is altijd expliciet in de doeleenheid.
+Oude getalvragen gebruiken hun bestaande parser en tolerantie.
+
+Bij nieuwe meetkundige berekenvragen controleert de motor verwisselde factoren,
+termen en omgedraaide leden met veeltermnormalisatie. Deling is begrensd tot
+niet-nul constante getallen. Dit is geen algemene vergelijkingenparser.
+Ingevulde gegevens moeten exact kloppen (afrondingsruis maximaal 1e-9).
+Het eindantwoord accepteert de gekozen gelijkwaardige eenheid via dezelfde
+dimensietabel. De oude berekenvragen behouden hun bestaande controle.
+
+Voor de nieuwe bank: maten/hoeken die exact zijn krijgen tol:1e-7; oppervlakte
+en schaalvragen met decimalen maximaal 0.005000001. Cirkelvragen noemen expliciet
+π ≈ 3,14 en afronden op twee decimalen. De factorvragen gebruiken getal zonder
+eenheid. Formules en verklaringen staan in uitleg/model; open vragen blijven
+zelfbeoordeling met expliciete criteria.
+
+De oorspronkelijke documentatie hieronder blijft gelden.
+
 Elke bank is één .js-bestand in deze map, en staat in de lijst in toetslab.html
 (<script src="banken/....js"></script>, ná de motor).
 
