@@ -182,3 +182,7 @@ Overdracht vanuit het Claude-project "Ombouwen tot HTML5". Dit project stopt. He
 ## Betrouwbaarheidscontrole fase 1 (19 oktober 2026)
 
 Status: **Ter controle**, niet gemergd. Zie [het fase-1-rapport](vergelijkingen-fase1.md) voor generatorinventaris, reproduceerbare tests, bewezen fouten, minimale reparaties en resterende risico’s. Testcommando’s staan in `bronnen/vergelijkingen/tests/FASE1-LEESMIJ.md`. Fase 2 is niet gestart.
+
+## Zelf tekenen — fase 2 (20 oktober 2026)
+
+Nieuwe oefening **Zelf tekenen** bij Grafieken (K/T) en Formules en lijnen (T/H): eigen tabelwaarden kiezen, punten plaatsen en zelf de lijn bepalen. De begeleide oefeningen blijven staan. Zie [de fase-2-overdracht](vergelijkingen-fase2.md) voor gedrag, testresultaten, tolerantie en beperkingen. Status: **Ter controle**, afzonderlijke branch, niet gemergd. Reproduceerbare commando’s: `bronnen/vergelijkingen/tests/FASE2-LEESMIJ.md`.

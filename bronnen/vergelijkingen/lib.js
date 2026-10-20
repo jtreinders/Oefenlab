@@ -374,6 +374,7 @@ function wrong(s,msg){
   var b=$('#showAns'); if(b) b.onclick=function(){ST.shown=true;stepDone(s,stepAnswer(s))};
 }
 function stepAnswer(s){
+  if(s.reveal) return s.reveal();
   if(s.show) return s.show;
   var v=ST.t.v||'x';
   if(s.kind==='num') return (s.pre||'')+fmtH(s.ans);

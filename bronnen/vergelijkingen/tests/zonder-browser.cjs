@@ -93,7 +93,7 @@ for (const level of ['k','t','h']) {
       assert.equal(d.querySelector('#v-'+view).hidden, false);
     }
     if (file==='lijnen.html') {
-      const allowed={k:['grafiek','tabel','stijg'],t:['teken','punt','missend'],h:['teken','punt','missend','rc','opstellen','even']};
+      const allowed={k:['grafiek','tabel','stijg'],t:['teken','zelf','punt','missend'],h:['teken','zelf','punt','missend','rc','opstellen','even']};
       assert.deepEqual(parts,allowed[level]);
     }
     const saved = w.localStorage.getItem('vergelijkingen-voortgang');

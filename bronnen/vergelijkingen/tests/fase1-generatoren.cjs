@@ -61,4 +61,4 @@ for(const mode of ['balans','notatie'])for(let level=1;level<=5;level++){
  for(let i=0;i<N;i++)try{const e=b.gen(mode,level),a=val(e.L.x)-val(e.R.x),k=val(e.R.k)-val(e.L.k);assert(a!==0);const x=k/a;near(val(b.solve(e)),x);near(val(e.L.x)*x+val(e.L.k),val(e.R.x)*x+val(e.R.k));if(mode==='balans'){assert(Number.isInteger(x)&&x>0);assert(b.fitsBalance(e))}if(mode==='notatie'&&level===5)assert(!Number.isInteger(x));row.passed++}catch(e){row.failed++;if(row.exceptions.length<3)row.exceptions.push(e.message)}row.ms=Math.round(performance.now()-start);results.push(row);console.log(JSON.stringify(row));
 }
 const report={seed,casesPerGenerator:N,note:'Generatorcontroles; antwoord-UI en browser apart getest. Niveaus cyclisch k/t/h; balans apart per niveau.',results};
-fs.writeFileSync(path.join(__dirname,'fase1-resultaten.json'),JSON.stringify(report,null,2)+'\n');if(results.some(r=>r.failed))process.exitCode=1;
+fs.writeFileSync(path.join(__dirname,process.env.RESULT_FILE||'fase1-resultaten.json'),JSON.stringify(report,null,2)+'\n');if(results.some(r=>r.failed))process.exitCode=1;

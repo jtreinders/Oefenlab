@@ -31,6 +31,7 @@ ukl='''<p>Bij een formule hoort soms een vraag als: <i>hoeveel uur heeft Dave ge
 ugr='''<p>Je kunt twee formules vergelijken door hun grafieken te tekenen.</p>
 <ol><li>Maak bij elke formule een tabel.</li><li>Teken de grafieken en zet de namen erbij.</li><li>Bekijk het <b>snijpunt</b>. Daar zijn de twee formules gelijk.</li></ol>
 <p class="regel">De tijd lees je af op de horizontale as, de uitkomst op de verticale as.</p>
+<p>Bij <b>Zelf tekenen</b> kies je zelf twee tabelwaarden. Plaats eerst de punten. Kies daarna twee posities om de rechte lijn te tekenen en klik op Controleer.</p>
 <p>Wie is ergens het meest? Kijk welke grafiek daar het hoogst ligt.</p>'''
 uli='''<div data-lv="k"><p>Is een grafiek een rechte lijn, dan kun je er een formule bij maken. Gebruik dit schema:</p>
 <p class="math">wat bij de verticale as staat = begingetal + stijggetal · letter</p>
@@ -38,12 +39,13 @@ uli='''<div data-lv="k"><p>Is een grafiek een rechte lijn, dan kun je er een for
 <p>Onder de formule schrijf je wat de letter betekent. Bij een tabel met regelmaat werkt het net zo: het begingetal staat onder de 0.</p></div>
 <div data-lv="th"><p>De formule <span class="math"><i>y</i> = <i>ax</i> + <i>b</i></span> is een <b>lineaire formule</b>. De grafiek is een rechte lijn.</p>
 <ul><li>Voor een rechte lijn heb je twee punten nodig. Maak een tabel met twee <i>x</i>-waarden.</li>
+<li>Bij <b>Zelf tekenen</b> kies je de tabelwaarden en teken je de lijn zelf. Je kunt klikken, tikken of coördinaten invoeren.</li>
 <li>Ligt een punt op de grafiek? Vul de <i>x</i> in. Komt de <i>y</i> van het punt eruit? Dan ligt het erop.</li></ul></div>
 <div data-lv="h"><ul><li><i>b</i> is de hoogte waar de lijn de <i>y</i>-as snijdt.</li><li><i>a</i> is de <b>richtingscoëfficiënt</b>: ga je 1 naar rechts, dan ga je <i>a</i> omhoog.</li>
 <li>Lijnen met dezelfde <i>a</i> zijn evenwijdig.</li><li>Lijn door twee punten: <i>a</i> = verschil in <i>y</i> : verschil in <i>x</i>. Vul daarna een punt in om <i>b</i> te vinden.</li></ul></div>'''
 SITE=[
  P('p1','1-oplossing.html','Wat is een vergelijking?',o['p1']['k'],'kth',o['p1']['lead'],o['p1']['uitleg'],[('klopt',4),('bedek',4),('zoek',5)]),
- P('pg','grafieken.html','Oplossen met grafieken','Tabellen en grafieken tekenen, het snijpunt aflezen.','kt','Twee formules vergelijken? Teken de grafieken en zoek het snijpunt.',ugr,[('lezen',3),('teken',2),('kaart',3),('bereken',3,'th')]),
+ P('pg','grafieken.html','Oplossen met grafieken','Tabellen en grafieken tekenen, het snijpunt aflezen.','kt','Twee formules vergelijken? Teken de grafieken en zoek het snijpunt.',ugr,[('lezen',3),('teken',2),('zelf',2),('kaart',3),('bereken',3,'th')]),
  P('pk','inklemmen.html','Inklemmen','Vergelijking maken bij een verhaal en oplossen door uitproberen.','kth','Inklemmen is slim uitproberen: steeds een ander getal invullen tot het klopt.',ukl,[('verg',4),('klem',3),('graf',3),('kaal',3),('mix',4)]),
  P('p2','2-balans.html','De balansmethode',o['p2']['k'],'kth',o['p2']['lead'],u2,[('b1',3),('b2',3),('b3',3),('n1',3),('verhaal',4),('mix',4)]),
  P('p3','3-minnen.html','Minnen en kommagetallen','Min-getallen weghalen en kommagetallen voor de letter.','kth',o['p3']['lead'],o['p3']['uitleg'].replace('<li><b>Een min voor de','<li data-lv="th"><b>Een min voor de').replace('<li><b>'+M+'<i>x</i> betekent','<li data-lv="th"><b>'+M+'<i>x</i> betekent'),[('b5',3),('n2',3),('n3',3),('verhaal',4),('mix',4)]),
@@ -51,7 +53,7 @@ SITE=[
  P('p5','5-overbrengen.html','Termen overbrengen',o['p5']['k'],'th',o['p5']['lead'],o['p5']['uitleg'],[('teken',5),('over',4),('mix',4)],extra=True),
  P('p6','6-haakjes.html','Vergelijkingen met haakjes',o['p6']['k'],'h',o['p6']['lead'],u6,[('weg',5),('som',3),('min',3),('mix',4)]),
  P('pl','lijnen.html','Formules en lijnen','Formule bij een grafiek of tabel; lineaire formules.','kth','Bij een rechte lijn hoort een formule. Je leest hem af uit de grafiek of de tabel.',uli,
-   [('grafiek',4,'k'),('tabel',4,'k'),('stijg',3,'k'),('teken',3,'th'),('punt',4,'th'),('missend',3,'th'),('rc',3,'h'),('opstellen',3,'h'),('even',3,'h')]),
+   [('grafiek',4,'k'),('tabel',4,'k'),('stijg',3,'k'),('teken',3,'th'),('zelf',3,'th'),('punt',4,'th'),('missend',3,'th'),('rc',3,'h'),('opstellen',3,'h'),('even',3,'h')]),
  P('p7','7-door-elkaar.html','Alles door elkaar','Sommen uit alle onderdelen door elkaar. Kies zelf de aanpak.','kth',o['p7']['lead'],o['p7']['uitleg'],[('mix',8)]),
 ]
 NAV=json.dumps([dict(id=p['id'],f=p['f'],t=p['t'],lv=p['lv']) for p in SITE],ensure_ascii=False)

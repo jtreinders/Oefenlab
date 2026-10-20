@@ -93,6 +93,17 @@ G.lEven=function(){
   opts.sort(function(){return Math.random()-.5});
   return {label:'Evenwijdig',head:'<span class="ctx">'+names.join('<br>')+'</span>',steps:[{kind:'mc',q:'Van welke twee formules zijn de grafieken evenwijdig?',opts:opts}],done:good+' hebben allebei richtingscoëfficiënt '+N(a)+'.'};
 };
+/* Zelf tekenen gebruikt dezelfde getallen en hetzelfde niveau als begeleid tekenen. */
+G.lZelf=function(){
+  var p=genAB(false),gopt={x0:-5,x1:5,y0:-10,y1:10,xs:1,ys:2,xl:'x',yl:'y'},table={},xs=[];
+  for(var x=-4;x<=4;x++)if(Math.abs(p.a*x+p.b)<=10)xs.push(x);
+  var autoXs=[xs[0],xs[xs.length-1]],f=function(x){return add(mul(Q(Math.round(p.a*2),2),x),Q(p.b))};
+  var series=[{name:fy(p.a,p.b).replace(/<[^>]+>/g,''),cls:'s1',a:p.a,b:p.b,table:table,autoPoints:autoXs.map(function(x){return [x,p.a*x+p.b]})}];
+  var drawing={gopt:gopt,series:series};
+  return {label:'Zelf tekenen',head:'Maak zelf een tabel en teken de grafiek van '+fy(p.a,p.b)+'.<div class="gbox draw-result" hidden></div>',drawing:drawing,after:drawResultAfter(drawing),steps:[
+    ownTableStep({q:'Kies zelf twee horizontale waarden en maak de tabel.',head:it('x'),lab:it('y'),bounds:gopt,f:f,state:table,autoXs:autoXs}),
+    drawLineStep({q:'Plaats je tabelpunten en teken daarna zelf de rechte lijn.',gopt:gopt,series:series,result:drawing})],done:'Je hebt zelf een tabel gemaakt, punten geplaatst en de rechte lijn getekend.'};
+};
 initPage({id:'pl',
  player:function(box){
    var Gr;
@@ -132,6 +143,7 @@ initPage({id:'pl',
   {id:'tabel',title:'Formule bij een tabel',goal:4,lv:'k',intro:'Maak de formule bij de tabel.',make:G.lTabel},
   {id:'stijg',title:'Stijggetal berekenen',goal:3,lv:'k',intro:'Bereken het stijg- of daalgetal uit twee punten en maak de formule.',make:G.lStijg},
   {id:'teken',title:'Grafiek tekenen',goal:3,lv:'th',intro:'Teken de grafiek van een lineaire formule met een tabel van twee punten.',make:G.lTeken},
+  {id:'zelf',title:'Zelf tekenen',goal:3,lv:'th',intro:'Kies zelf tabelwaarden. Plaats je punten en teken de rechte lijn. Controleer elke stap.',make:G.lZelf},
   {id:'punt',title:'Ligt het punt erop?',goal:4,lv:'th',intro:'Controleer met een berekening of een punt op de grafiek ligt.',make:G.lPunt},
   {id:'missend',title:'Ontbrekend getal',goal:3,lv:'th',intro:'Het punt ligt op de grafiek. Bereken het ontbrekende getal.',make:G.lMissend},
   {id:'rc',title:'Richtingscoëfficiënt',goal:3,lv:'h',intro:'Lees het snijpunt met de y-as en de richtingscoëfficiënt af.',make:G.lRc},

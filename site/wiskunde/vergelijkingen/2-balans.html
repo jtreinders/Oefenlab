@@ -242,6 +242,15 @@ u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0
 .in > .gbox,.in > .pl-who,.in > .bar{flex-basis:100%}
 .klem-in .btn{font-family:var(--ui); font-size:1rem}
 .gr .gt,.gr .gst,.gr .gn{paint-order:stroke; stroke:var(--panel); stroke-width:5px; stroke-linejoin:round}
+/* Zelf tekenen: dezelfde grafiekstijl, met een toetsenbordroute naast klikken/tikken. */
+.own-table input{width:100%;min-width:0;max-width:8rem;min-height:44px}
+.draw-who{font-weight:700;margin:0}
+.draw-table,.draw-status{margin:.3em 0}
+.in .draw-coordinates{align-items:flex-end;flex-wrap:wrap;font-size:1rem}
+.draw-coordinates label{display:flex;flex-direction:column;gap:4px;max-width:10rem;flex:1 1 7rem}
+.in .draw-coordinates input[type=text]{flex:0 0 auto;width:100%;min-width:0;height:46px;min-height:44px}
+.gr .gd.draw-anchor{fill:var(--panel);stroke:var(--ink);stroke-width:3}
+.in > .draw-who,.in > .draw-table,.in > .draw-status,.in > .draw-coordinates,.in > .tblw{flex-basis:100%}
 </style>
 <meta name="description" content="Oefen stap voor stap met de balansmethode.">
 <style>
@@ -651,6 +660,7 @@ function wrong(s,msg){
   var b=$('#showAns'); if(b) b.onclick=function(){ST.shown=true;stepDone(s,stepAnswer(s))};
 }
 function stepAnswer(s){
+  if(s.reveal) return s.reveal();
   if(s.show) return s.show;
   var v=ST.t.v||'x';
   if(s.kind==='num') return (s.pre||'')+fmtH(s.ans);
@@ -788,9 +798,11 @@ function Graph(box,o){
   };
   g.clear=function(){L.innerHTML='';P.innerHTML=''};
   g.clearPts=function(){P.innerHTML=''};
-  g.onPick=function(cb){
+  g.onPick=function(cb,padding){
     var hit=$('.gr-hit',box);
-    hit.addEventListener('click',function(ev){var r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*W,py=(ev.clientY-r.top)/r.height*H;cb(iX(px),iY(py))});
+    padding=Math.max(0,Math.min(12,padding||0));
+    if(padding){hit.setAttribute('x',ml-padding);hit.setAttribute('y',mt-padding);hit.setAttribute('width',W-ml-mr+2*padding);hit.setAttribute('height',H-mt-mb+2*padding)}
+    hit.addEventListener('click',function(ev){var r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*W,py=(ev.clientY-r.top)/r.height*H;var x=iX(px),y=iY(py);if(padding){x=Math.max(o.x0,Math.min(o.x1,x));y=Math.max(o.y0,Math.min(o.y1,y))}cb(x,y)});
   };
   g.o=o; g.X=X; g.Y=Y; g.W=W; g.H=H;
   return g;
@@ -884,6 +896,122 @@ function klemStep(o){ /* o: v, side {x,k}, target Q, ans Q, q */
     auto:function(){$('input',box).value=fmt(o.ans).replace('−','-');$('button',box).click()}
   };
 }
+
+/* ---------- zelfstandig een tabel en een rechte lijn maken ---------- */
+function ownTableStep(o){
+  var box;
+  return {kind:'custom',q:o.q,reveal:function(){o.state.rows=o.autoXs.map(function(x){return {x:Q(x),y:o.f(Q(x))}});return '<span class="muted">Voorbeeldtabel: '+o.state.rows.map(function(p){return '('+fmt(p.x)+'; '+fmt(p.y)+')'}).join(' en ')+'</span>'},hint:'Kies twee verschillende waarden op de horizontale as. Vul elke waarde in de formule in.',show:'<span class="muted">Kies twee waarden en reken de bijbehorende uitkomsten uit.</span>',
+    mount:function(b,done,fail){
+      box=b;
+      box.innerHTML='<p>Kies twee verschillende waarden tussen '+nfmt(o.bounds.x0)+' en '+nfmt(o.bounds.x1)+'. Zorg dat de uitkomsten tussen '+nfmt(o.bounds.y0)+' en '+nfmt(o.bounds.y1)+' liggen.</p><div class="tblw"><table class="tbl own-table"><tr><th scope="row">'+o.head+'</th><td><input type="text" inputmode="text" data-row="0" data-axis="x" aria-label="Eerste horizontale waarde"></td><td><input type="text" inputmode="text" data-row="1" data-axis="x" aria-label="Tweede horizontale waarde"></td></tr><tr><th scope="row">'+o.lab+'</th><td><input type="text" inputmode="text" data-row="0" data-axis="y" aria-label="Eerste uitkomst"></td><td><input type="text" inputmode="text" data-row="1" data-axis="y" aria-label="Tweede uitkomst"></td></tr></table></div><button type="button" class="btn primary own-check">Controleer</button>';
+      function check(){
+        var rows=[];
+        for(var i=0;i<2;i++){
+          var x=parseNum($('[data-row="'+i+'"][data-axis="x"]',box).value),y=parseNum($('[data-row="'+i+'"][data-axis="y"]',box).value);
+          if(!x||!y)return fb('info','Vul in elk vakje een geldig getal in. Een breuk mag ook.');
+          if(num(x)<o.bounds.x0||num(x)>o.bounds.x1||num(y)<o.bounds.y0||num(y)>o.bounds.y1)return fail('Dit punt past niet in het assenstelsel. Kies waarden binnen de genoemde grenzen.');
+          if(!eq(y,o.f(x)))return fail('De '+(i===0?'eerste':'tweede')+' uitkomst klopt nog niet. Vul je horizontale waarde in de formule in.');
+          rows.push({x:x,y:y});
+        }
+        if(eq(rows[0].x,rows[1].x))return fail('Kies twee verschillende horizontale waarden. Met twee keer hetzelfde punt kun je de lijn niet bepalen.');
+        o.state.rows=rows;
+        done('<span class="muted">tabel klopt: '+rows.map(function(p){return '('+fmt(p.x)+'; '+fmt(p.y)+')'}).join(' en ')+'</span>');
+      }
+      $('.own-check',box).onclick=check;
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+      $('input',box).focus();
+    },
+    auto:function(){o.autoXs.forEach(function(x,i){$('[data-row="'+i+'"][data-axis="x"]',box).value=String(x);$('[data-row="'+i+'"][data-axis="y"]',box).value=fmt(o.f(Q(x)))});$('.own-check',box).click()}
+  };
+}
+/* Vergelijk over het hele zichtbare doelstuk, niet alleen bij de gekozen ankerpunten.
+   De tolerantie is 2,5% van de verticale as (ongeveer 5-8 SVG-pixels). */
+function checkDrawnLine(bounds,a,b,points){
+  if(!bounds||!Array.isArray(points)||points.length!==2||!points.every(function(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)})||!Number.isFinite(a)||!Number.isFinite(b))return {ok:false,reason:'Kies eerst twee punten voor je lijn.'};
+  var xr=bounds.x1-bounds.x0,yr=bounds.y1-bounds.y0,p=points[0],q=points[1];
+  if(!(xr>0&&yr>0)||!p.concat(q).every(Number.isFinite))return {ok:false,reason:'Deze lijn kan ik niet lezen. Kies de punten opnieuw.'};
+  if([p,q].some(function(t){return t[0]<bounds.x0||t[0]>bounds.x1||t[1]<bounds.y0||t[1]>bounds.y1}))return {ok:false,reason:'Kies beide lijnpunten binnen het assenstelsel.'};
+  if(Math.abs(q[0]-p[0])<xr*.08)return {ok:false,reason:'Kies de lijnpunten verder uit elkaar in horizontale richting.'};
+  var lo=bounds.x0,hi=bounds.x1;
+  if(a!==0){var u=(bounds.y0-b)/a,v=(bounds.y1-b)/a;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v))}
+  else if(b<bounds.y0||b>bounds.y1)return {ok:false,reason:'De bedoelde lijn ligt buiten het assenstelsel.'};
+  if(hi<=lo)return {ok:false,reason:'De bedoelde lijn ligt buiten het assenstelsel.'};
+  var slope=(q[1]-p[1])/(q[0]-p[0]),offset=p[1]-slope*p[0],tol=yr*.025;
+  var ok=[lo,hi].every(function(x){return Math.abs(slope*x+offset-(a*x+b))<=tol+1e-10});
+  return {ok:ok,reason:ok?'':'De lijn past nog niet bij de formule. Laat hem door je twee gecontroleerde tabelpunten lopen.'};
+}
+function drawLineStep(o){
+  var box,G,done,fail,si=0,phase='points',points=[],anchors=[],finished=[],locked=false;
+  function series(){return o.series[si]}
+  function rows(){return series().table.rows||[]}
+  function render(){
+    G.clear();
+    finished.forEach(function(s){G.line(s.a,s.b,s.cls,false,s.name);s.points.forEach(function(p){G.dot(p[0],p[1],s.cls)})});
+    var s=series();
+    points.forEach(function(p){G.dot(p[0],p[1],s.cls)});
+    anchors.forEach(function(p){G.dot(p[0],p[1],'draw-anchor')});
+    if(anchors.length===2&&anchors[0][0]!==anchors[1][0]){var a=(anchors[1][1]-anchors[0][1])/(anchors[1][0]-anchors[0][0]);G.line(a,anchors[0][1]-a*anchors[0][0],s.cls,false,s.name)}
+    $('.draw-who',box).textContent=s.name+' · '+(phase==='points'?'Plaats je twee tabelpunten.':'Teken de lijn: kies twee posities op de lijn.');
+    $('.draw-table',box).textContent=rows().map(function(p){return '('+fmt(p.x)+'; '+fmt(p.y)+')'}).join(' en ');
+    $('.draw-status',box).textContent=phase==='points'?points.length+' van 2 punten geplaatst.':anchors.length+' van 2 lijnpunten gekozen.';
+    $('.draw-back',box).hidden=phase==='points';
+    $('.draw-add',box).textContent=phase==='points'?'Punt plaatsen':'Lijnpunt kiezen';
+  }
+  function place(x,y){
+    if(locked)return;
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<o.gopt.x0||x>o.gopt.x1||y<o.gopt.y0||y>o.gopt.y1){fb('info','Kies een punt binnen het assenstelsel.');return}
+    var list=phase==='points'?points:anchors;
+    if(list.length>=2){fb('info','Neem eerst een punt terug of klik op Controleer.');return}
+    list.push([x,y]);fb('','');render();
+  }
+  function check(){
+    if(locked)return;
+    var s=series();
+    if(phase==='points'){
+      if(points.length!==2)return fb('info','Plaats eerst twee tabelpunten.');
+      if(points[0][0]===points[1][0]&&points[0][1]===points[1][1])return fail('Je hebt hetzelfde punt twee keer geplaatst. Plaats beide verschillende tabelpunten.');
+      var tolx=(o.gopt.x1-o.gopt.x0)*.025,toly=(o.gopt.y1-o.gopt.y0)*.025,rr=rows();
+      function matches(p,q){return Math.abs(q[0]-num(p.x))<=tolx&&Math.abs(q[1]-num(p.y))<=toly}
+      var good=rr.length===2&&((matches(rr[0],points[0])&&matches(rr[1],points[1]))||(matches(rr[0],points[1])&&matches(rr[1],points[0])));
+      if(!good)return fail('De punten passen nog niet bij je tabel. Controleer bij elk punt de horizontale waarde en de hoogte.');
+      phase='line';anchors=[];render();fb('ok','✓ De punten kloppen. Kies nu twee posities om zelf de rechte lijn te tekenen.');return;
+    }
+    var result=checkDrawnLine(o.gopt,s.a,s.b,anchors);
+    if(!result.ok)return fail(result.reason);
+    var a=(anchors[1][1]-anchors[0][1])/(anchors[1][0]-anchors[0][0]),b=anchors[0][1]-a*anchors[0][0];
+    if(points.some(function(p){return Math.abs(a*p[0]+b-p[1])>(o.gopt.y1-o.gopt.y0)*.025+1e-10}))return fail('Laat de lijn ook door je geplaatste punten lopen.');
+    finished.push({a:a,b:b,cls:s.cls,name:s.name,points:points.slice()});
+    if(si+1===o.series.length){locked=true;if(o.result)o.result.lines=finished;done('<span class="muted">zelf getekende '+(finished.length===1?'grafiek':'grafieken')+' gecontroleerd</span>');return}
+    si++;phase='points';points=[];anchors=[];render();fb('ok','✓ De eerste lijn klopt. Ga verder met de volgende tabel.');
+  }
+  return {kind:'custom',q:o.q,reveal:function(){if(o.result)o.result.lines=o.series.map(function(s){return {a:s.a,b:s.b,cls:s.cls,name:s.name,points:(s.table.rows||[]).map(function(p){return [num(p.x),num(p.y)]})}});return '<span class="muted">Voorbeeld: trek de rechte lijn door de tabelpunten.</span>'},hint:'Plaats eerst de tabelpunten. Kies daarna twee posities om de lijn te tekenen en klik op Controleer.',show:'<span class="muted">Een rechte lijn loopt door de twee gecontroleerde tabelpunten.</span>',
+    mount:function(b,d,f){
+      box=b;done=d;fail=f;
+      box.innerHTML='<p class="draw-who"></p><p class="draw-table math"></p><p>Tik of klik in de grafiek. Je kunt ook hieronder de coördinaten invullen.</p><div class="gbox"></div><p class="draw-status" role="status"></p><div class="row draw-coordinates"><label>Horizontaal <input type="text" inputmode="text" class="draw-x" aria-label="Horizontale coördinaat"></label><label>Verticaal <input type="text" inputmode="text" class="draw-y" aria-label="Verticale coördinaat"></label><button type="button" class="btn draw-add">Punt plaatsen</button></div><div class="bar"><button type="button" class="btn primary draw-check">Controleer</button><button type="button" class="btn draw-undo">Punt terug</button><button type="button" class="btn draw-reset">Opnieuw</button><button type="button" class="btn draw-back" hidden>Punten aanpassen</button></div>';
+      G=Graph($('.gbox',box),o.gopt);G.onPick(place,8);
+      function add(){var x=parseNum($('.draw-x',box).value),y=parseNum($('.draw-y',box).value);if(!x||!y)return fb('info','Vul twee geldige coördinaten in. Een breuk mag ook.');place(num(x),num(y))}
+      $('.draw-add',box).onclick=add;
+      $('.draw-check',box).onclick=check;
+      $('.draw-undo',box).onclick=function(){if(locked)return;(phase==='points'?points:anchors).pop();render();fb('','')};
+      $('.draw-reset',box).onclick=function(){if(locked)return;phase='points';points=[];anchors=[];render();fb('','')};
+      $('.draw-back',box).onclick=function(){if(locked)return;phase='points';anchors=[];render();fb('','')};
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('.draw-x,.draw-y')){e.preventDefault();add()}});
+      render();
+    },
+    auto:function(){
+      if(locked)return;
+      function supply(p){$('.draw-x',box).value=fmt(p.x);$('.draw-y',box).value=fmt(p.y);$('.draw-add',box).click()}
+      while(!locked){var rr=rows();if(phase==='points'){points=[];rr.forEach(supply);$('.draw-check',box).click()}
+        anchors=[];rr.forEach(supply);
+        /* Zeer dicht gekozen tabelpunten mogen goed zijn; teken dan met de ruime testankers. */
+        if(!checkDrawnLine(o.gopt,series().a,series().b,anchors).ok){anchors=[];series().autoPoints.forEach(function(p){place(p[0],p[1])})}
+        $('.draw-check',box).click();if(phase==='line'&&!locked)return;
+      }
+    }
+  };
+}
+
+function drawResultAfter(state){return function(){var box=$('.som .draw-result');if(!box||!state.lines)return;box.hidden=false;var g=Graph(box,state.gopt);state.lines.forEach(function(s){g.line(s.a,s.b,s.cls,false,s.name);s.points.forEach(function(p){g.dot(p[0],p[1],s.cls)})})}}
 /* ---------- sommen per les (houden rekening met het niveau LVL) ---------- */
 function T(c,x){return {c:Q(c),x:x}}
 var G={};

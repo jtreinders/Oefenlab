@@ -81,6 +81,15 @@ G.gBereken=function(){
       done:'S = ('+N(x)+'; '+N(y)+'). Controleer: in de grafiek ligt het snijpunt ook daar.'};
   });
 };
+G.gZelf=function(){
+  var p=genPair(),bounds=gopt(p),tables=[{},{}],series=[
+    {name:p.nm[0],cls:'s1',a:p.a1,b:p.b1,table:tables[0],autoPoints:[[0,p.b1],[p.X,p.fA(p.X)]]},
+    {name:p.nm[1],cls:'s2',a:p.a2,b:p.b2,table:tables[1],autoPoints:[[0,p.b2],[p.X,p.fB(p.X)]]}];
+  var drawing={gopt:bounds,series:series};
+  var steps=series.map(function(s,i){return ownTableStep({q:'Maak zelf een tabel voor '+p.nm[i]+'.',head:it('t'),lab:p.c.g,bounds:bounds,state:tables[i],autoXs:[0,p.X],f:function(x){return add(mul(Q(s.a),x),Q(s.b))}})});
+  steps.push(drawLineStep({q:'Plaats de tabelpunten en teken beide grafieken zelf.',gopt:bounds,series:series,result:drawing}));
+  return {label:'Zelf tekenen',head:headPair(p)+'<div class="gbox draw-result" hidden></div>',gp:p,drawing:drawing,after:drawResultAfter(drawing),steps:steps.concat(readSteps(p)),done:'Je hebt beide grafieken zelf getekend. Het snijpunt is ('+nfmt(p.tS)+'; '+nfmt(p.yS)+').'};
+};
 var GRAF_EX={a1:2.5,b1:7.5,a2:5,b2:2.5};
 initPage({id:'pg',
  player:function(box){
@@ -126,5 +135,6 @@ initPage({id:'pg',
  parts:[
   {id:'lezen',title:'Snijpunt aflezen',goal:3,intro:'Lees in de grafiek af waar de twee grafieken elkaar snijden.',make:G.gLezen},
   {id:'teken',title:'Tabellen en grafieken',goal:2,intro:'Vul de tabellen in, teken de grafieken en zoek het snijpunt.',make:G.gTeken},
+  {id:'zelf',title:'Zelf tekenen',goal:2,intro:'Kies zelf tabelwaarden. Plaats de punten, teken beide lijnen en lees het snijpunt af.',make:G.gZelf},
   {id:'kaart',title:'Wanneer voordeliger?',goal:3,intro:'Vanaf wanneer is een seizoenkaart goedkoper dan losse kaartjes?',make:G.gKaart},
   {id:'bereken',title:'Snijpunt berekenen',goal:3,lv:'th',intro:'Bij het snijpunt zijn de formules gelijk. Bereken het snijpunt met de balansmethode.',make:G.gBereken}]});
