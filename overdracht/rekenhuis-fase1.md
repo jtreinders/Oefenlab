@@ -8,7 +8,7 @@ Werkkaart: **Ter controle**. Branch `feature/rekenhuis-fase1`, basis `c6e17e7` o
 
 De nieuwe rekensite staat in `site/wiskunde/rekenlab/`, met drie proefmodules en tien eerste antwoorden per sessie. Gelezen: `session.mjs`, generator-/UI-contracten, `bronnen/rekenlab/LEESMIJ.md`, `resultaat.schema.json` en `overdracht/rekenlab-prototype.md`. `Practice.summary()` levert contract 1.0 met `sessionId`, `eventId`, status, resultaten en stabiele eerste-beheersingsfeiten. De moeilijkheidsrelatie wordt daar vóór het antwoord vastgesteld. Er is een JSON-export, maar geen automatische bezorging of ontvangstbevestiging.
 
-Vóór bestaande bestanden te wijzigen is in de chat de situatie en onderstaande structuur beschreven. Alle bestaande labs, tools, gedeelde opmaak en rekenbestanden blijven ongewijzigd. Alleen één nieuw blok in `site/onderdelen.js` en het bijbehorende eigen kaartbeeld zijn toegevoegd volgens de nieuwe-app-uitzondering in AGENTS.md. De expliciete opdracht is akkoord voor deze nieuwe module; de releasegoedkeuring blijft open.
+Vóór bestaande bestanden te wijzigen is in de chat de situatie en onderstaande structuur beschreven. Alle bestaande labs, tools, gedeelde opmaak en rekenbestanden blijven ongewijzigd. Alleen één nieuw blok in `site/onderdelen.js` en het bijbehorende eigen kaartbeeld zijn toegevoegd volgens de nieuwe-app-uitzondering in AGENTS.md. De expliciete opdracht is akkoord voor deze nieuwe module; de releasegoedkeuring blijft open. Bij de eindfetch is ook `fix/rekenlab-g1-engine-stabiliteit` verschenen; deze wees toen nog exact naar dezelfde main-commit en bevatte geen afzonderlijke wijzigingen. Beide ontwikkelafspraken zijn opnieuw volledig gelezen en ongewijzigd.
 
 ## Bestanden en architectuur
 
@@ -87,6 +87,7 @@ Voor de eigen browserproef is Playwright alleen als ontwikkelhulpmiddel nodig (n
 - Geblokkeerde localStorage: spelen en exporteren blijven werken. Een wijziging in een tweede tabblad blokkeert overschrijven uit het eerste.
 - `python tools/controleer.py`: **35 onderdelen in 8 vakken, 75 HTML-bestanden, Alles in orde**. `git diff --cached --check`: geen whitespacefouten.
 - Algemene `tools/browsertest.py`: gestart met tijdelijk geïnstalleerde Python-Playwright en de bestaande Edge-browser. Het controlescript blijft ongewijzigd; een lokale runner stelt uitsluitend het browserpad in. Einduitslag volgt na afloop van de volledige run.
+- GitHub-workflow **Rekenhuis fase 1** slaagt op de eerste codecommit: zowel modeltests als de volledige Chromium-browserproef. De algemene workflow vond eerst een vaste telling van bestaande niveau-etiketten in `ruimte-browser.py`; de optionele niveauvermelding van de nieuwe tegel is daarom in de gewone omschrijving gezet. De bestaande test en bestaande etiketten zijn niet gewijzigd.
 
 Niet getest: fysieke touchapparaten, Safari/Firefox, afzonderlijke schermlezerproef, leerlingklassentest en definitieve spelbalans. GitHub-CI staat los van deze lokale resultaten.
 
