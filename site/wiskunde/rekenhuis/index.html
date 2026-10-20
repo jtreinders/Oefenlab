@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenhuis · Bouw jouw kamer</title>
+<meta name="description" content="Verdien testmunten met rekenreeksen en richt je eigen isometrische kamer in.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-vak="wiskunde">
+<main class="ol-wrap wrap">
+ <header class="ol-head"><div><p class="eyebrow">OEFENLAB · PROTOTYPE 1.0</p><h1 class="ol-title">Rekenhuis</h1><p class="ol-lead">Reken, verzamel en maak er jouw plek van.</p></div><div class="wallet"><strong id="coins">25</strong> munten <span id="earned">0 verdiend</span></div></header>
+ <section class="ol-card intro"><h2 class="ol-h2">Zo bouw je jouw kamer</h2><p>Simuleer tien sommen. Koop een voorwerp en kies het in je inventaris. Tik daarna op een vloertegel. Bijvoorbeeld: tien goede antwoorden op passend niveau leveren <span id="example-coins"></span> munten op.</p><p class="ol-muted">Lokaal profiel zonder naam. Je begint met <span id="start-coins"></span> munten en één gratis ×2-booster. Dit is een testomgeving; de rekenapp is nog niet automatisch gekoppeld.</p></section>
+ <p id="feedback" class="notice" role="status" aria-live="polite">Kies een voorwerp in de winkel om te beginnen.</p>
+ <div class="layout">
+  <section class="ol-card room-card" aria-labelledby="room-title"><div class="ol-head"><h2 id="room-title" class="ol-h2">Jouw eerste kamer</h2><span class="ol-muted">6 × 6 tegels · begane grond</span></div>
+   <svg id="world" viewBox="0 0 600 420" role="group" aria-label="Isometrische kamer, kies een vloertegel" aria-describedby="world-help"></svg>
+   <p id="world-help" class="ol-muted">Tik of klik op een tegel. Met het toetsenbord: Tab naar de vloer, pijltjes om een tegel te kiezen en Enter om te plaatsen. Een geplaatst voorwerp kies je via de inventaris. Gebruik voor meer precisie de vakjes hieronder.</p>
+   <form id="coordinates" class="ol-row"><label for="tile-x">Kolom</label><input id="tile-x" class="ol-input" type="number" min="1" max="6" value="1" required><label for="tile-y">Rij</label><input id="tile-y" class="ol-input" type="number" min="1" max="6" value="1" required><button class="ol-btn-ghost">Plaats op tegel</button></form>
+   <p id="selection">Geen voorwerp gekozen.</p>
+   <div class="ol-row"><button id="rotate" class="ol-btn-ghost" disabled>Draai 90°</button><button id="store" class="ol-btn-ghost" disabled>Opbergen</button><button id="cancel" class="ol-btn-ghost" disabled>Keuze wissen</button></div>
+  </section>
+  <aside class="ol-card" aria-labelledby="sim-title"><h2 id="sim-title" class="ol-h2">Test een oefenreeks</h2>
+   <form id="simulate"><label for="correct">Aantal goede antwoorden (0–10)</label><input id="correct" class="ol-input" type="number" min="0" max="10" step="1" value="10" required>
+    <label for="relation">Moeilijkheid van de tien sommen</label><select id="relation" class="ol-input"><option value="below">Onder beheersingsniveau</option><option value="appropriate" selected>Passend niveau</option><option value="above">Boven beheersingsniveau</option></select>
+    <label class="ol-check"><input type="checkbox" id="mastery">Testvaardigheid voor het eerst beheerst</label><button class="ol-btn" type="submit">Simuleer 10 sommen</button>
+   </form><button id="repeat" class="ol-btn-ghost" disabled>Dien dezelfde sessie opnieuw in</button>
+   <p id="receipt">Nog geen reeks ontvangen.</p><h3 class="ol-h2">Boosters</h3><p id="booster-status"></p><div id="boosters" class="ol-row"></div>
+   <details><summary>Muntregels en boosters</summary><div id="rules"></div><p>Een geschikte reeks is afgerond en bevat minstens één opgave op passend of hoger niveau. Ook met een fout antwoord telt deze reeks mee voor de duur. Afgebroken reeksen krijgen geen booster. Hintgebruik verandert de voorlopige muntbedragen niet.</p></details>
+  </aside>
+ </div>
+ <section class="ol-card"><h2 class="ol-h2">Winkel <span class="ol-muted">· proefcollectie</span></h2><div id="shop" class="products"></div></section>
+ <section class="ol-card"><h2 class="ol-h2">Jouw inventaris</h2><p class="ol-muted">Kies een voorwerp om het te plaatsen of te verplaatsen. Alles wat je koopt blijft van jou.</p><div id="inventory" class="products"></div></section>
+ <section class="ol-card"><h2 class="ol-h2">Bewaren en meenemen</h2><p id="storage-status" role="status"></p><div class="ol-row"><button id="export" class="ol-btn-ghost">Exporteer voortgang</button><label for="import">Importeer voortgang (vervangt dit spel)</label><input id="import" type="file" accept=".json,application/json"></div><details><summary>Rekenlab-resultaat ontvangen</summary><p>Importeer het resultaat-JSON van een afgeronde of afgebroken Rekenlab-reeks. Dit vervangt je spel niet. Dezelfde sessie kan maar één keer munten geven.</p><label for="result-import">Kies een resultaatbestand</label><input id="result-import" type="file" accept=".json,application/json"></details></section>
+</main>
+<script type="module" src="app.mjs"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -85,6 +85,13 @@ window.VAKKEN = [
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
 
+  {
+    vak: "wiskunde", onderwerp: "rekenen",
+    titel: "Rekenhuis", soort: "Spel", niveau: "Groep 5 t/m 8 · prototype",
+    tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
+    plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
+  },
+
   /* ================= Wiskunde ================= */
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
