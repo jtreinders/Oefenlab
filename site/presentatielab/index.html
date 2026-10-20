@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentatielab</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Presentaties per onderwerp voor het digibord: alle leerdoelen dia voor dia, met de labs live erin.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<style>
+:root{--vak-scheikunde:#6d28d9;--vak-natuurkunde:#c2410c;--vak-biologie:#15803d;--vak-wiskunde:#1d4fd8;--vak-aardrijkskunde:#7a5a12;--vak-engels:#be185d}
+.logo{font-family:"Kalam",var(--ol-font);font-weight:700}
+.small{font-size:.9rem}
+#app{display:grid;gap:16px;min-width:0}
+.linkbtn{background:none;border:0;padding:6px 2px;min-height:44px;font:inherit;font-weight:700;color:var(--ol-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.kaarten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.reekskaart{border-top:5px solid var(--kv,var(--vak))}
+.tk-vak{font-size:.85rem;font-weight:700;color:var(--kv,var(--vak))}
+.ldset{border:0;padding:0;margin:0;display:grid;gap:2px}
+.ldset .ol-check{align-items:flex-start;min-height:40px}.ldset .ol-check input{margin-top:3px;flex:none}
+.tips{margin:0;padding-left:1.2em;display:grid;gap:4px;max-width:68ch}
+kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--ol-bg)}
+
+/* ---------- presentatie ---------- */
+.deck{position:relative;background:var(--ol-surface);border:1px solid var(--ol-line);border-radius:10px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);min-height:480px;overflow:hidden}
+.deck:fullscreen{border:0;border-radius:0;height:100vh;min-height:0}
+.deck::backdrop{background:var(--ol-surface)}
+.deck-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:8px 16px;font-size:.95rem;color:var(--ol-soft)}
+.deck-top b{color:var(--ol-ink)}
+.deck-top .waar{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.balk{height:5px;background:var(--ol-line)}.balk i{display:block;height:100%;background:var(--vak);width:0}
+.dia-wrap{overflow:auto;min-height:0;padding:clamp(16px,3vw,48px) clamp(16px,4vw,64px)}
+.dia{font-size:clamp(18px,.95rem + .95vw,34px);line-height:1.45;max-width:1500px;margin:0 auto}
+.dia-ld{margin:0 0 .3em;font-size:.6em;font-weight:700;color:var(--vak)}
+.dia h2{margin:0 0 .6em;font-size:1.55em;line-height:1.15;text-wrap:balance;max-width:24em}
+.dia p{margin:0 0 .6em;max-width:34em}
+.dia-body{display:grid;gap:1em;min-width:0}
+.dia-body>div{min-width:0;display:grid;gap:.7em;align-content:start}
+@media (min-width:900px){.dia-body.twee{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5em;align-items:start}.dia-body.twee.met-lab{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}}
+.dia ul.punten{margin:0;padding-left:1.1em;display:grid;gap:.45em;max-width:34em}
+.regel{background:var(--vak-soft);border-left:6px solid var(--vak);padding:.45em .8em;border-radius:8px;font-weight:700;max-width:34em}
+.verborgen{visibility:hidden}
+.antwoord.verborgen{display:none}
+.dia a{color:var(--vak);font-weight:700}
+.som{display:grid;gap:.35em}
+.som-rij{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:.1em 1em;align-items:baseline}
+.som-eq{font-weight:700;font-size:1.12em;white-space:nowrap}
+.som-bew{font-weight:700;color:var(--vak);white-space:nowrap;min-width:3.5em}
+.som-uit{color:var(--ol-soft);font-size:.78em}
+@media (max-width:640px){.som-rij{grid-template-columns:auto 1fr}.som-uit{grid-column:1/-1}}
+.dtabel{border-collapse:collapse;font-variant-numeric:tabular-nums;max-width:100%}
+.dtabel th,.dtabel td{border:1px solid var(--ol-line);padding:.2em .7em;text-align:center}
+.dtabel th{background:var(--vak-soft)}
+.tabelwrap{overflow-x:auto}
+.vraagbox{border:2px solid var(--vak);border-radius:10px;padding:.7em 1em;display:grid;gap:.6em;max-width:34em}
+.vraag-q{margin:0;font-weight:700}
+.vraagbox .ol-feedback{font-size:.9em}
+.vraagbox .ol-btn-ghost{justify-self:start;font-size:17px}
+.grafiek{width:100%;height:auto;max-height:62vh;display:block}
+.grafiek text{font-family:var(--ol-font)}
+.live{display:grid;gap:.4em}
+.live iframe{width:100%;height:520px;border:1px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);display:block}
+.live a,.dia-lab a{font-size:17px}
+.dia-lab{margin:1em 0 0;font-size:17px}
+.dia-sectie{min-height:100%;display:grid;align-content:center;gap:.5em}
+.dia-sectie .groot{font-size:1.9em;line-height:1.15;margin:0;max-width:20em;text-wrap:balance}
+.dia-start h2{font-size:2em}
+.dia ol.doelen{margin:0;padding-left:1.4em;display:grid;gap:.3em;max-width:34em;font-size:.85em}
+.deck-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--ol-line)}
+.teller{font-weight:700;font-variant-numeric:tabular-nums;min-width:5.5em}
+.overzicht{position:absolute;inset:0;z-index:5;background:var(--ol-surface);overflow:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.ov-kop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ov-lijst{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:900px}
+.ov-lijst button{width:100%;text-align:left;min-height:44px;padding:6px 12px;border:2px solid transparent;border-radius:8px;background:none;font:inherit;color:var(--ol-ink);cursor:pointer;display:flex;gap:10px}
+.ov-lijst button:hover{border-color:var(--ol-line)}
+.ov-lijst button[aria-current="true"]{background:var(--vak-soft);border-color:var(--vak);font-weight:700}
+.ov-lijst .nr{color:var(--ol-soft);font-variant-numeric:tabular-nums;min-width:2.2em}
+.ov-lijst .is-doel button{font-weight:700;margin-top:6px}
+@media (max-width:640px){
+  .deck{height:auto;min-height:0}
+  .deck-bar .ol-btn,.deck-bar .ol-btn-ghost{padding:8px 12px}
+  .alleen-groot{display:none}
+}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap ol-wrap">
+  <header class="ol-head"><div><h1 class="ol-title logo">Presentatielab</h1><p class="ol-lead">Presentaties per onderwerp, voor het digibord en om thuis door te klikken. Alle leerdoelen komen dia voor dia voorbij.</p></div></header>
+  <main id="app"></main>
+</div>
+<p id="status" class="ol-sr" role="status" aria-live="polite"></p>
+
+<script>
+/* Elke presentatie staat in een eigen bestand in dias/ en meldt zich hier aan.
+   Hoe zo'n bestand eruitziet, staat in dias/LEESMIJ.txt. */
+window.PRESENTATIELAB = { reeksen: [], add: function (r) { this.reeksen.push(r); } };
+</script>
+<script src="dias/vergelijkingen.dias.js"></script>
+<script>
+(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nl = v => typeof v === 'number' ? v.toLocaleString('nl-NL') : v;
+const VAKNAAM = { wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels' };
+const R = window.PRESENTATIELAB.reeksen;
+const app = $('#app');
+
+/* ---------- opslag: alleen in deze browser ---------- */
+function lees(k, d) { try { const v = localStorage.getItem('presentatielab_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function bewaar(k, v) { try { localStorage.setItem('presentatielab_' + k, JSON.stringify(v)); } catch (e) { /* geblokkeerd: dan onthouden we niets */ } }
+
+/* ---------- controle van de dia-bestanden ---------- */
+R.forEach(r => {
+  const ids = new Set((r.leerdoelen || []).map(l => l.id));
+  (r.dias || []).forEach((d, i) => { if (!ids.has(d.ld)) console.warn('Presentatielab: dia ' + (i + 1) + ' van "' + r.id + '" heeft een onbekend leerdoel: ' + d.ld); });
+});
+
+let SEL = { vak: lees('vak', '') };
+let P = null;                 // de presentatie die nu loopt
+const zetVak = v => { document.body.dataset.vak = VAKNAAM[v] ? v : 'wiskunde'; };
+const reeks = id => R.find(r => r.id === id);
+const meld = t => { $('#status').textContent = t; };
+
+/* ---------- startscherm ---------- */
+function home() {
+  P = null; zetVak(SEL.vak);
+  history.replaceState(null, '', location.pathname + location.search);
+  const vakken = [...new Set(R.map(r => r.vak))];
+  const lijst = R.filter(r => !SEL.vak || r.vak === SEL.vak);
+  app.innerHTML = `<section class="ol-card"><h2 class="ol-h2">Kies een presentatie</h2>
+    <div><span class="ol-label" id="lvak">Vak</span><div class="ol-seg" role="group" aria-labelledby="lvak" id="fvak">${[['', 'alle'], ...vakken.map(v => [v, VAKNAAM[v] || v])].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === SEL.vak}">${t}</button>`).join('')}</div></div></section>
+    <div class="kaarten">${lijst.map(r => {
+      const n = bouwDias(r, standaardKeuze(r)).length;
+      return `<article class="ol-card reekskaart" style="--kv:var(--vak-${r.vak})"><div class="tk-vak">${VAKNAAM[r.vak] || r.vak}${r.jaren ? ' · leerjaar ' + r.jaren.join(' en ') : ''}</div>
+        <h3 class="ol-h2">${esc(r.titel)}</h3><p class="ol-muted" style="margin:0">${esc(r.omschrijving || '')}</p>
+        <p class="ol-muted small" style="margin:0">${r.leerdoelen.length} leerdoelen · ${n} dia's</p>
+        <div class="ol-row"><button class="ol-btn" type="button" data-open="${r.id}">Open</button></div></article>`;
+    }).join('') || '<p class="ol-muted">Nog geen presentaties voor dit vak.</p>'}</div>
+    <section class="ol-card"><h2 class="ol-h2">Zo bedien je een presentatie</h2>
+      <ul class="tips"><li><kbd>→</kbd> of <kbd>PageDown</kbd>: volgende stap of dia. Een presenter-afstandsbediening werkt ook.</li>
+      <li><kbd>←</kbd> of <kbd>PageUp</kbd>: terug.</li><li><kbd>F</kbd>: volledig scherm aan of uit.</li><li><kbd>O</kbd>: overzicht van alle dia's.</li>
+      <li>Werk je in een lab op een dia? Klik daarna naast het lab, dan werken de pijltjes weer.</li></ul>
+      <p class="ol-muted small" style="margin:0">Je keuzes en de dia waar je was, blijven alleen in deze browser. Er wordt niets opgestuurd.</p></section>`;
+  $$('#fvak button').forEach(b => b.onclick = () => { SEL.vak = b.dataset.v; bewaar('vak', SEL.vak); home(); });
+  $$('[data-open]').forEach(b => b.onclick = () => keuze(b.dataset.open));
+}
+
+/* ---------- keuzescherm van één presentatie ---------- */
+function standaardKeuze(r) { return { niv: r.niveaus ? r.niveaus[0][0] : '', lds: r.leerdoelen.map(l => l.id) }; }
+function keuzeVan(r) {
+  const k = lees('keuze_' + r.id, null), s = standaardKeuze(r);
+  if (!k) return s;
+  const ids = new Set(s.lds);
+  return { niv: r.niveaus && r.niveaus.some(n => n[0] === k.niv) ? k.niv : s.niv, lds: (k.lds || []).filter(id => ids.has(id)) };
+}
+function keuze(id) {
+  const r = reeks(id); if (!r) return home();
+  P = null; zetVak(r.vak);
+  history.replaceState(null, '', '#' + id);
+  const k = keuzeVan(r);
+  const plek = lees('plek_' + id, null);
+  const teken = () => {
+    const n = bouwDias(r, k).length, verder = plek && plek.sleutel === sleutel(k) && plek.n > 1 && plek.n <= n;
+    app.innerHTML = `<nav class="crumbs"><button class="linkbtn" type="button" id="terug">← Alle presentaties</button></nav>
+      <section class="ol-card"><div class="tk-vak">${VAKNAAM[r.vak] || r.vak}${r.jaren ? ' · leerjaar ' + r.jaren.join(' en ') : ''}</div>
+      <h2 class="ol-title" style="font-size:1.6rem">${esc(r.titel)}</h2><p class="ol-muted" style="margin:0;max-width:68ch">${esc(r.omschrijving || '')}</p>
+      ${r.niveaus ? `<div><span class="ol-label" id="lniv">Niveau</span><div class="ol-seg" role="group" aria-labelledby="lniv" id="kniv">${r.niveaus.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === k.niv}">${esc(t)}</button>`).join('')}</div></div>` : ''}
+      <fieldset class="ldset"><legend class="ol-label">Welke leerdoelen wil je laten zien?</legend>
+        <div class="ol-row"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
+        ${r.leerdoelen.map((l, i) => { const leeg = !r.dias.some(d => d.ld === l.id && (!d.lv || !k.niv || d.lv.indexOf(k.niv) >= 0));
+          return `<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${k.lds.includes(l.id) ? 'checked' : ''}><span>${i + 1}. ${esc(l.t)}${leeg ? ' <i class="ol-muted">(geen dia\'s op dit niveau)</i>' : ''}</span></label>`; }).join('')}</fieldset>
+      <div class="ol-row"><button class="ol-btn" type="button" id="start" ${n > 2 ? '' : 'disabled'}>Start de presentatie</button>
+        ${verder ? `<button class="ol-btn-ghost" type="button" id="verder">Verder bij dia ${plek.n}</button>` : ''}
+        <span class="ol-muted">${n > 2 ? n + " dia's" : 'Kies minstens één leerdoel.'}</span></div></section>`;
+    $('#terug').onclick = home;
+    $$('#kniv button').forEach(b => b.onclick = () => { k.niv = b.dataset.v; bewaar('keuze_' + id, k); teken(); $('#kniv [aria-pressed="true"]').focus(); });
+    $$('[data-ld]').forEach(c => c.onchange = () => { k.lds = $$('[data-ld]').filter(x => x.checked).map(x => x.dataset.ld); bewaar('keuze_' + id, k); teken(); $(`[data-ld="${c.dataset.ld}"]`).focus(); });
+    $('#ldall').onclick = () => { k.lds = r.leerdoelen.map(l => l.id); bewaar('keuze_' + id, k); teken(); $('#ldall').focus(); };
+    $('#ldnone').onclick = () => { k.lds = []; bewaar('keuze_' + id, k); teken(); $('#ldnone').focus(); };
+    $('#start').onclick = () => start(r, k, 0);
+    if (verder) $('#verder').onclick = () => start(r, k, plek.n - 1);
+  };
+  teken();
+}
+const sleutel = k => k.niv + '|' + k.lds.join(',');
+
+/* ---------- de dia's van een presentatie op een rij zetten ---------- */
+function bouwDias(r, k) {
+  const past = d => k.lds.includes(d.ld) && (!d.lv || !k.niv || d.lv.indexOf(k.niv) >= 0);
+  const dias = [{ soort: 'start' }];
+  let nr = 0;
+  const gekozen = r.leerdoelen.filter(l => k.lds.includes(l.id) && r.dias.some(d => d.ld === l.id && past(d)));
+  gekozen.forEach(l => {
+    nr++;
+    dias.push({ soort: 'doel', ld: l.id, nr: nr, van: gekozen.length });
+    r.dias.filter(d => d.ld === l.id && past(d)).forEach(d => dias.push(d));
+  });
+  if (nr) dias.push({ soort: 'einde' });
+  return dias;
+}
+function aantalStappen(d) {
+  let n = 0;
+  if (d.stap) {
+    if (d.punten) n += d.punten.length - 1;
+    if (d.som) n += d.som.length - 1;
+    if (d.tabel && !d.tabel.liggend) n += d.tabel.rijen.length - 1;
+  }
+  if (d.vraag) n += 1;
+  return Math.max(0, n);
+}
+
+/* ---------- onderdelen van een dia ---------- */
+function grafiek(g) {
+  const W = 600, H = 440, L = 74, Rr = 24, T = 24, B = 64, pw = W - L - Rr, ph = H - T - B;
+  const [x0, x1] = g.x, [y0, y1] = g.y;
+  const X = v => L + (v - x0) / (x1 - x0) * pw, Y = v => T + ph - (v - y0) / (y1 - y0) * ph;
+  let s = `<svg class="grafiek" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.alt || '')}">`;
+  for (let v = x0; v <= x1 + 1e-9; v += g.dx) s += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T + ph}" style="stroke:var(--ol-line);stroke-width:1"/><text x="${X(v)}" y="${T + ph + 24}" text-anchor="middle" font-size="19" style="fill:var(--ol-ink)">${nl(v)}</text>`;
+  for (let v = y0; v <= y1 + 1e-9; v += g.dy) s += `<line x1="${L}" y1="${Y(v)}" x2="${L + pw}" y2="${Y(v)}" style="stroke:var(--ol-line);stroke-width:1"/><text x="${L - 10}" y="${Y(v) + 6}" text-anchor="end" font-size="19" style="fill:var(--ol-ink)">${nl(v)}</text>`;
+  s += `<line x1="${L}" y1="${T + ph}" x2="${L + pw}" y2="${T + ph}" style="stroke:var(--ol-ink);stroke-width:2"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T + ph}" style="stroke:var(--ol-ink);stroke-width:2"/>`;
+  s += `<text x="${L + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ol-ink)">${esc(g.xnaam || '')}</text>`;
+  s += `<text transform="translate(20 ${T + ph / 2}) rotate(-90)" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ol-ink)">${esc(g.ynaam || '')}</text>`;
+  (g.lijnen || []).forEach((l, i) => {
+    const kleur = i === 0 ? 'var(--vak)' : 'var(--ol-ink)', streep = i === 0 ? '' : 'stroke-dasharray:12 8;';
+    s += `<polyline points="${l.punten.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" style="fill:none;stroke:${kleur};stroke-width:4;${streep}"/>`;
+    if (l.stippen) l.punten.forEach(p => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" style="fill:${kleur}"/>`; });
+    const e = l.label || l.punten[l.punten.length - 1];
+    if (l.naam) s += `<text x="${X(e[0]) - 8}" y="${Y(e[1]) - 12}" text-anchor="end" font-size="22" font-weight="700" style="fill:${kleur}">${esc(l.naam)}</text>`;
+  });
+  if (g.punt) s += `<circle cx="${X(g.punt[0])}" cy="${Y(g.punt[1])}" r="9" style="fill:var(--ol-surface);stroke:var(--ol-ink);stroke-width:4"/><text x="${X(g.punt[0]) + 14}" y="${Y(g.punt[1]) + 30}" font-size="20" font-weight="700" style="fill:var(--ol-ink)">${esc(g.punt[2] || '')}</text>`;
+  return s + '</svg>';
+}
+function tabel(t, stap) {
+  if (t.liggend) return `<div class="tabelwrap"><table class="dtabel"><tbody>${t.rijen.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${nl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tabelwrap"><table class="dtabel"><thead><tr>${t.kop.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${t.rijen.map(r => `<tr${stap.attr()}>${r.map(c => `<td>${nl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function liveBlok(l) {
+  return `<div class="live"><iframe title="${esc(l.titel || 'Lab')}" src="${esc(l.src)}" style="height:${l.h || 520}px"></iframe>
+    ${l.open ? `<a href="${esc(l.open)}">Open dit los in het lab</a>` : ''}</div>`;
+}
+function maakDia(r, d) {
+  const L = r.leerdoelen.find(l => l.id === d.ld);
+  if (d.soort === 'start') {
+    const lds = r.leerdoelen.filter(l => P.dias.some(x => x.soort === 'doel' && x.ld === l.id));
+    return `<div class="dia-sectie dia-start"><p class="dia-ld">Presentatie · ${VAKNAAM[r.vak] || r.vak}${P.nivNaam ? ' · ' + esc(P.nivNaam) : ''}</p><h2>${esc(r.titel)}</h2>
+      <p>Na deze les kun je:</p><ol class="doelen">${lds.map(l => `<li>${esc(l.t.replace(/^Je kunt /, ''))}</li>`).join('')}</ol></div>`;
+  }
+  if (d.soort === 'doel') {
+    return `<div class="dia-sectie"><p class="dia-ld">Leerdoel ${d.nr} van ${d.van}</p><p class="groot">${esc(L.t)}</p></div>`;
+  }
+  if (d.soort === 'einde') {
+    const labs = [], gezien = new Set();
+    r.leerdoelen.forEach(l => { if (l.lab && P.dias.some(x => x.soort === 'doel' && x.ld === l.id) && !gezien.has(l.lab[0])) { gezien.add(l.lab[0]); labs.push(l.lab); } });
+    return `<div class="dia-sectie"><p class="dia-ld">Klaar</p><h2>Ga zelf oefenen</h2>
+      <ul class="punten">${labs.map(l => `<li><a href="${esc(l[0])}">${esc(l[1])}</a></li>`).join('')}
+      ${r.toets ? `<li><a href="../toetslab/toetslab.html?toets=${encodeURIComponent(r.toets)}">Maak de oefentoets in het Toetslab</a></li>` : ''}</ul></div>`;
+  }
+  let s = 0;
+  const stap = { attr: () => d.stap ? ` data-s="${s++}"` : '' };
+  const tekst = [];
+  if (d.tekst) tekst.push(`<p>${d.tekst}</p>`);
+  if (d.regel) tekst.push(`<p class="regel">${d.regel}</p>`);
+  if (d.punten) tekst.push(`<ul class="punten">${d.punten.map(p => `<li${stap.attr()}>${p}</li>`).join('')}</ul>`);
+  if (d.som) tekst.push(`<div class="som">${d.som.map(r => `<div class="som-rij"${stap.attr()}><span class="som-eq">${r[0]}</span><span class="som-bew">${r[1] || ''}</span><span class="som-uit">${r[2] || ''}</span></div>`).join('')}</div>`);
+  if (d.tabel) tekst.push(tabel(d.tabel, stap));
+  if (d.na) tekst.push(`<p${d.stap && s ? ` data-s="${s - 1}"` : ''}>${d.na}</p>`);
+  if (d.vraag) {
+    const n = Math.max(s, 1);
+    tekst.push(`<div class="vraagbox"><p class="vraag-q">${d.vraag[0]}</p>
+      <div data-s="${n}" class="antwoord"><div class="ol-feedback is-goed"><span class="ol-fb-icon" aria-hidden="true">✓</span><p><b>Antwoord:</b> ${d.vraag[1]}</p></div></div>
+      <button class="ol-btn-ghost" type="button" id="antw">Toon het antwoord</button></div>`);
+  }
+  const beeld = d.grafiek ? grafiek(d.grafiek) : d.live ? liveBlok(d.live) : '';
+  const twee = beeld && !(d.live && d.live.breed);
+  return `<p class="dia-ld">${esc(L ? L.t : '')}</p><h2>${d.titel}</h2>
+    <div class="dia-body${twee ? ' twee' : ''}${d.live ? ' met-lab' : ''}"><div>${tekst.join('')}</div>${beeld ? `<div>${beeld}</div>` : ''}</div>
+    ${d.lab ? `<p class="dia-lab"><a href="${esc(d.lab[0])}">${esc(d.lab[1])}</a></p>` : ''}`;
+}
+
+/* ---------- presentatie ---------- */
+function start(r, k, n) {
+  const dias = bouwDias(r, k);
+  const niv = r.niveaus ? r.niveaus.find(x => x[0] === k.niv) : null;
+  P = { r: r, k: k, dias: dias, i: Math.min(Math.max(0, n), dias.length - 1), s: 0, nivNaam: niv ? niv[1] : '' };
+  zetVak(r.vak);
+  app.innerHTML = `<section class="deck" id="deck" aria-label="Presentatie ${esc(r.titel)}">
+    <div class="deck-top"><span class="waar"><b>${esc(r.titel)}</b> <span id="waar"></span></span><span>${esc(P.nivNaam)}</span></div>
+    <div class="balk" aria-hidden="true"><i id="balk"></i></div>
+    <div class="dia-wrap" id="diawrap"><article class="dia" id="dia" tabindex="-1"></article></div>
+    <div class="deck-bar"><div class="ol-row"><button class="ol-btn-ghost" type="button" id="vorige">← Vorige</button><button class="ol-btn" type="button" id="volgende">Volgende →</button><span class="teller" id="teller"></span></div>
+      <div class="ol-row"><button class="ol-btn-ghost" type="button" id="ov" aria-expanded="false">Overzicht</button>
+      ${document.fullscreenEnabled ? '<button class="ol-btn-ghost alleen-groot" type="button" id="vol">Volledig scherm</button>' : ''}
+      <button class="linkbtn" type="button" id="stop">Stoppen</button></div></div>
+    <div class="overzicht" id="overzicht" hidden></div></section>`;
+  $('#vorige').onclick = vorige;
+  $('#volgende').onclick = volgende;
+  $('#stop').onclick = stoppen;
+  $('#ov').onclick = () => overzicht(!$('#ov').matches('[aria-expanded="true"]'));
+  if ($('#vol')) $('#vol').onclick = volScherm;
+  toon();
+  $('#deck').scrollIntoView({ block: 'start' });
+}
+function toon() {
+  const d = P.dias[P.i];
+  $('#dia').innerHTML = maakDia(P.r, d);
+  $('#diawrap').scrollTop = 0;
+  const L = P.r.leerdoelen.find(l => l.id === d.ld);
+  const doel = d.soort === 'doel' ? d : P.dias.slice(0, P.i + 1).reverse().find(x => x.soort === 'doel');
+  $('#waar').textContent = L && doel ? '· leerdoel ' + doel.nr + ' van ' + doel.van : '';
+  $('#teller').textContent = 'Dia ' + (P.i + 1) + ' / ' + P.dias.length;
+  $('#balk').style.width = (P.dias.length > 1 ? P.i / (P.dias.length - 1) * 100 : 100) + '%';
+  $('#vorige').disabled = P.i === 0 && P.s === 0;
+  if ($('#antw')) $('#antw').onclick = () => { const max = aantalStappen(d); P.s = P.s >= max ? max - 1 : max; onthul(); };
+  onthul();
+  history.replaceState(null, '', '#' + P.r.id + '/' + (P.i + 1));
+  bewaar('plek_' + P.r.id, { n: P.i + 1, sleutel: sleutel(P.k) });
+  const kop = $('#dia h2') || $('#dia .groot');
+  meld('Dia ' + (P.i + 1) + ' van ' + P.dias.length + (kop ? ': ' + kop.textContent : ''));
+}
+function onthul() {
+  const d = P.dias[P.i], max = aantalStappen(d);
+  $$('[data-s]', $('#dia')).forEach(e => e.classList.toggle('verborgen', +e.dataset.s > P.s));
+  const a = $('#antw');
+  if (a) { const zicht = P.s >= max; a.textContent = zicht ? 'Verberg het antwoord' : 'Toon het antwoord'; a.setAttribute('aria-expanded', String(zicht)); }
+  $('#volgende').disabled = P.i === P.dias.length - 1 && P.s >= max;
+  $('#vorige').disabled = P.i === 0 && P.s === 0;
+}
+function volgende() {
+  if (P.s < aantalStappen(P.dias[P.i])) { P.s++; onthul(); return; }
+  if (P.i < P.dias.length - 1) { P.i++; P.s = 0; toon(); }
+}
+function vorige() {
+  if (P.s > 0) { P.s--; onthul(); return; }
+  if (P.i > 0) { P.i--; P.s = aantalStappen(P.dias[P.i]); toon(); }
+}
+function naar(n) { P.i = n; P.s = 0; toon(); }
+function stoppen() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  keuze(P.r.id);
+}
+function volScherm() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if ($('#deck')) $('#deck').requestFullscreen().catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => { const b = $('#vol'); if (b) b.textContent = document.fullscreenElement ? 'Verlaat volledig scherm' : 'Volledig scherm'; });
+function overzicht(open) {
+  const o = $('#overzicht'), knop = $('#ov');
+  if (!open) { o.hidden = true; knop.setAttribute('aria-expanded', 'false'); knop.focus(); return; }
+  o.innerHTML = `<div class="ov-kop"><h2 class="ol-h2">Alle dia's</h2><button class="ol-btn-ghost" type="button" id="ovdicht">Sluiten</button></div>
+    <ol class="ov-lijst">${P.dias.map((d, i) => {
+      const L = P.r.leerdoelen.find(l => l.id === d.ld);
+      const t = d.soort === 'start' ? 'Begin: ' + P.r.titel : d.soort === 'einde' ? 'Ga zelf oefenen' : d.soort === 'doel' ? 'Leerdoel ' + d.nr + ': ' + L.t : d.titel.replace(/<[^>]+>/g, '');
+      return `<li class="${d.soort === 'doel' ? 'is-doel' : ''}"><button type="button" data-n="${i}" aria-current="${i === P.i}"><span class="nr">${i + 1}</span><span>${esc(t)}</span></button></li>`;
+    }).join('')}</ol>`;
+  o.hidden = false; knop.setAttribute('aria-expanded', 'true');
+  $('#ovdicht').onclick = () => overzicht(false);
+  $$('[data-n]', o).forEach(b => b.onclick = () => { overzicht(false); naar(+b.dataset.n); $('#dia').focus(); });
+  const nu = $('[aria-current="true"]', o); nu.scrollIntoView({ block: 'center' }); nu.focus();
+}
+
+/* ---------- toetsenbord ---------- */
+document.addEventListener('keydown', e => {
+  if (!P || !$('#deck') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target, invoer = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName), knop = /^(BUTTON|A)$/.test(t.tagName);
+  if (invoer) return;
+  const ovOpen = !$('#overzicht').hidden;
+  if (e.key === 'Escape' && ovOpen) { e.preventDefault(); overzicht(false); return; }
+  if (ovOpen) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !knop)) { e.preventDefault(); volgende(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); vorige(); }
+  else if (e.key === 'Home') { e.preventDefault(); naar(0); }
+  else if (e.key === 'End') { e.preventDefault(); naar(P.dias.length - 1); }
+  else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenEnabled) { e.preventDefault(); volScherm(); } }
+  else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); overzicht(true); }
+});
+
+/* ---------- een lab op een dia meldt zijn hoogte ---------- */
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.lv !== 'h') return;
+  $$('.live iframe').forEach(f => { if (f.contentWindow === e.source) f.style.height = Math.max(240, d.h + 4) + 'px'; });
+});
+
+/* ---------- beginnen: #reeks of #reeks/diaNummer ---------- */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)).split('/');
+  const r0 = reeks(h[0]);
+  if (r0 && h[1]) start(r0, keuzeVan(r0), (parseInt(h[1], 10) || 1) - 1);
+  else if (r0) keuze(r0.id);
+  else home();
+}
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>
