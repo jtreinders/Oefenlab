@@ -1,8 +1,23 @@
 # Overdracht: Toetslab
 
-## Actuele aanvulling: vergelijkingen, fase 3 — 20 oktober 2026
+## Actuele aanvulling: krachten, fase 4 — 20 oktober 2026
 
-**Status: ter controle; fase 3 nog niet samengevoegd of gepubliceerd.**
+**Status: ter controle; fase 4 nog niet samengevoegd of gepubliceerd.**
+Expliciete opdracht: “Start fase 4”. Werkbranch `codex/toetslab-krachten`,
+vanaf actuele GitHub-main `16226f2`, inclusief de door de eigenaar gemergde
+fase 3 (PR #38).
+
+Nieuw: 56 parametrische TL-vraagfamilies over krachtbegrip, meten, pijlen en
+schalen, resultanten en ontbinden, zwaartekracht en veren, momenten, takels,
+druk en gecombineerde toepassingen. Punt- en pijlvragen werken met muis,
+touch, pen en toetsenbord; coördinateninvoer is gelijkwaardig.
+Zie [`toetslab-krachten-fase4.md`](toetslab-krachten-fase4.md) voor inhoud,
+beoordeling, marges, hergebruik en testresultaten.
+Ter controle: [PR #39](https://github.com/jtreinders/Oefenlab/pull/39).
+
+## Eerdere aanvulling: vergelijkingen, fase 3 — 20 oktober 2026
+
+**Status: samengevoegd via PR #38.**
 De eigenaar heeft expliciet fase 3 goedgekeurd. Werkbranch:
 `codex/toetslab-vergelijkingen`, gestart op actuele GitHub-main `f93de79`
 (inclusief de gemergde fase 2, PR #36, en de verbeterde vergelijkingenapp, PR #35).
@@ -12,8 +27,7 @@ Nieuw: 40 parametrische TL-vraagfamilies voor leerjaar 2–4 binnen dezelfde
 Toetslab-motor. Exacte antwoorden, equivalente balansroutes, tabellen,
 grafieken via twee leerlingpunten, snijpunten, inklemmen en contextvragen.
 Zie [`toetslab-vergelijkingen-fase3.md`](toetslab-vergelijkingen-fase3.md).
-Ter controle: [PR #38](https://github.com/jtreinders/Oefenlab/pull/38).
-Fase 4 (krachten) wacht op afzonderlijke opdracht.
+Samengevoegd: [PR #38](https://github.com/jtreinders/Oefenlab/pull/38).
 
 ## Eerdere aanvulling: vlakke figuren, fase 2 — 20 oktober 2026
 

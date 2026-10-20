@@ -108,3 +108,17 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 .adv .eerder{font-weight:400;font-style:italic}
 .adv .ol-btn-ghost{color:var(--ol-ink)}
 .profiel summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+/* Krachtenbank: uitsluitend lokale schema's en invoer. */
+.fy-plot,.fy-schema,.fy-meter{display:block;width:100%;height:auto;max-width:520px;margin-inline:auto}
+.fy-schema{max-height:440px}.fy-meter{max-height:260px}
+.fy-plot text,.fy-schema text,.fy-meter text{font:20px var(--ol-font);fill:var(--ol-ink)}
+.fy-grid{stroke:var(--ol-line);stroke-width:1}.fy-lijn,.fy-dun,.fy-touw,.fy-veer{fill:none;stroke:var(--ol-ink);stroke-width:2}.fy-dun{stroke-width:1.5}.fy-touw{stroke:var(--vak);stroke-width:4}.fy-veer{stroke-dasharray:5 3}
+.fy-last{fill:var(--vak-soft);stroke:var(--ol-ink);stroke-width:2}.fy-vast{fill:var(--ol-line);stroke:var(--ol-ink);stroke-width:2}.fy-ink{fill:var(--ol-ink)}.fy-water{fill:var(--ol-bg);stroke:var(--ol-line);stroke-width:2}
+.fy-kracht path,.fy-gegeven path,.fy-model path{fill:none;stroke-width:3}.fy-kracht path,.fy-kracht polygon{stroke:var(--vak);fill:var(--vak)}.fy-gegeven path,.fy-gegeven polygon{stroke:var(--ol-ink);fill:var(--ol-ink)}.fy-model path,.fy-model polygon{stroke:var(--ol-good);fill:var(--ol-good)}
+.fy-leerlingpunt{fill:var(--vak)}.fy-modelpunt{fill:var(--ol-good)}
+.fy-invoer{display:block;max-width:22em;margin-block:8px}.fy-invoer input{display:block;width:100%;min-width:0}
+.fy-coords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fy-coords fieldset{min-width:0;border:1px solid var(--ol-line);border-radius:8px;padding:8px}
+.fy-tools{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}.fy-tools [aria-pressed=true]{border-color:var(--vak);background:var(--vak-soft)}
+.fy-zoom select{min-height:44px;font:inherit;border:2px solid var(--ol-line);border-radius:8px;padding:4px 8px;background:#fff;color:var(--ol-ink)}
+.fy-pan{overflow:auto;max-width:100%;border:1px solid var(--ol-line);border-radius:8px;margin-block:10px}.fy-pan .fy-plot{max-width:none;margin:0;touch-action:pan-x pan-y}
+.fy-grip{fill:#fff;fill-opacity:.85;stroke:var(--vak);stroke-width:2;vector-effect:non-scaling-stroke;touch-action:none;cursor:grab}.fy-grip:focus{outline:3px solid var(--ol-ink);outline-offset:3px}.fy-leider{stroke:var(--ol-soft);stroke-dasharray:4 3;fill:none;pointer-events:none}

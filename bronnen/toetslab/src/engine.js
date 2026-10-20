@@ -71,7 +71,7 @@ function setVak(v){ document.body.dataset.vak=v||''; }
 /* ---------- vragen kiezen ---------- */
 const forNiv=(q,niv)=>!q.niv||!niv||q.niv.includes(niv);
 const forKeuze=(q,st)=>forNiv(q,st.niv)&&(!q.jaren||!st.jaar||q.jaren.includes(st.jaar))&&(!st.moeilijkheid||!q.moeilijkheid||q.moeilijkheid===st.moeilijkheid);
-const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen'];
+const OPENTYPES=['open','getal','woord','getal-exact','vergelijking-stappen','tabel','grafiek','puntpaar','inklemmen','fysica-getal','fysica-velden','kracht-vector','kracht-punt','kracht-pijl'];
 const isReken=q=>q.type==='bereken'||q.reken===true;
 const forSoort=(q,soort)=>!soort||soort==='alle'||q.type==='bereken'||(soort==='open'?OPENTYPES.includes(q.type):!OPENTYPES.includes(q.type));
 function pickQuestions(bank,{niv,lds,n,soort,filter,jaar,moeilijkheid}){
@@ -91,7 +91,7 @@ function pickQuestions(bank,{niv,lds,n,soort,filter,jaar,moeilijkheid}){
 const maxP=q=>q.p||1;
 
 /* ============================================================ STARTSCHERM */
-function renderHome(){ CUR=null; setVak(SEL.vak);
+function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=null; setVak(SEL.vak);
   const B=TOETSLAB.banken, vakken=[...new Set(B.map(b=>b.vak))], jaren=[...new Set(B.flatMap(b=>b.jaren||[]))].sort(), nivs=NIVEAUS.filter(([k])=>B.some(b=>(b.niveaus||[]).includes(k)));
   const match=B.filter(b=>(!SEL.vak||b.vak===SEL.vak)&&(!SEL.jaar||(b.jaren||[]).includes(SEL.jaar))&&(!SEL.niv||(b.niveaus||[]).includes(SEL.niv)));
   const seg=(id,opts,cur)=>`<div class="ol-seg" id="${id}" role="group">${opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('')}</div>`;
@@ -111,7 +111,7 @@ function renderHome(){ CUR=null; setVak(SEL.vak);
 }
 
 /* ============================================================ TOETSPAGINA (instellen) */
-function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
+function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
   const pref=loadJ('toetslab-pref-'+id,{}); const niv=pref.niv&&b.niveaus.includes(pref.niv)?pref.niv:(SEL.niv&&b.niveaus.includes(SEL.niv)?SEL.niv:b.niveaus[0]);
   const st={niv,mode:pref.mode||'oefen',n:pref.n||15,soort:pref.soort||'alle',lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
   if(b.generatief){
@@ -134,7 +134,7 @@ function renderToets(id){ const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) ret
       <fieldset class="ldset"><legend class="ol-label">Wat wil je oefenen?</legend>
         <div class="ol-row" style="margin-bottom:6px"><button class="linkbtn" type="button" id="ldall">alles aan</button><button class="linkbtn" type="button" id="ldnone">alles uit</button></div>
         ${lds.map(l=>`<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${st.lds.includes(l.id)?'checked':''}><span>${esc(l.t)}</span></label>`).join('')}</fieldset>
-      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder '+(b.id==='vergelijkingen'?'rekenvragen':'berekenvragen met drie stappen')+' beschikbaar.':''}</p>`:''}
+      ${b.generatief?`<p class="ol-muted small">${avail} vraagtypen beschikbaar; bij een nieuwe toets krijgen de opgaven nieuwe gegevens.${reken<Math.min(Math.min(gewenst,avail),Math.max(2,Math.round(Math.min(gewenst,avail)*.2)))?' Met deze filters zijn minder '+(['vergelijkingen','krachten'].includes(b.id)?'rekenvragen':'berekenvragen met drie stappen')+' beschikbaar.':''}</p>`:''}
       <div class="ol-row"><button class="ol-btn" type="button" id="go" ${avail?'':'disabled'}>Start</button><span class="ol-muted">${avail} vragen beschikbaar op dit niveau.</span></div><p id="startmelding" role="status"></p></section>
     ${H.length?`<section class="ol-card"><h3 class="ol-h2">Eerdere pogingen</h3><div class="hist">${H.slice(-8).map(h=>`<div title="${esc(h.datum)}"><i style="height:${Math.max(4,h.pct)}%"></i><span>${nl(h.cijfer)}</span></div>`).join('')}</div><button class="linkbtn" type="button" id="wis">Wis mijn scores van deze toets</button></section>`:''}`;
     $('#home').onclick=renderHome;
@@ -165,7 +165,7 @@ function prepare(q){ const Q=Object.assign({},q);
   if(q.type==='volgorde'){ let o; do{ o=shuffle(q.items.map((_,i)=>i)); } while(o.every((v,i)=>v===i)&&q.items.length>1); Q._ord=o; }
   return Q; }
 
-function renderQ(){ const C=CUR, q=C.qs[C.i], n=C.qs.length, toets=C.st.mode==='toets', L=C.b.leerdoelen.find(l=>l.id===q.ld);
+function renderQ(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const C=CUR, index=C.i, q=C.qs[index], n=C.qs.length, toets=C.st.mode==='toets', L=C.b.leerdoelen.find(l=>l.id===q.ld);
   const done=C.res[C.i]!=null&&!toets;
   view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="stop">← Stoppen</button><span class="ol-muted">${esc(C.b.titel)}${C.st.titel?' · gericht oefenen':''} · vraag ${C.i+1} van ${n}</span></nav>
    <div class="voortgang" aria-hidden="true">${C.qs.map((_,k)=>`<i class="${k===C.i?'nu':''} ${C.res[k]!=null&&!toets?(C.res[k].pt>=maxP(C.qs[k])?'goed':C.res[k].pt>0?'half':'fout'):(C.ans[k]!=null?'gedaan':'')}"></i>`).join('')}</div>
@@ -174,7 +174,7 @@ function renderQ(){ const C=CUR, q=C.qs[C.i], n=C.qs.length, toets=C.st.mode==='
     <div id="inv"></div><div id="fb"></div>
     <div class="ol-row knoppen" id="knoppen"></div></section>`;
   $('#stop').onclick=()=>{ if(confirm2()) renderToets(C.b.id); };
-  RENDER[q.type](q,$('#inv'),C.ans[C.i],v=>{ C.ans[C.i]=v; },done);
+  RENDER[q.type](q,$('#inv'),C.ans[C.i],v=>{ C.ans[index]=v; },done);
   const K=$('#knoppen'), last=C.i===n-1;
   if(toets){
     K.innerHTML=`${C.i>0?'<button class="ol-btn-ghost" type="button" id="prev">← Vorige</button>':''}<button class="ol-btn" type="button" id="next">${last?'Inleveren':'Volgende →'}</button>`;
@@ -422,7 +422,7 @@ function renderAnalyse(){ const C=CUR,b=C.b, box=$('#analyse'); if(!box) return;
   if(!C.savedA){ C.savedA=true; const H=loadJ('toetslab-hist-'+b.id,[]), last=H[H.length-1]; if(last&&C.saved){ last.rt=Object.fromEntries(Object.entries(A.rt).map(([k,g])=>[k,[g.p,g.mx]])); last.va=Object.fromEntries(Object.entries(A.va).map(([k,g])=>[k,[g.p,g.mx]])); last.tg=Object.fromEntries(Object.entries(A.tagN).map(([k,x])=>[k,x.length])); saveJ('toetslab-hist-'+b.id,H); } } }
 
 /* ============================================================ RESULTAAT */
-function finish(){ const C=CUR; C.done=true;
+function finish(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const C=CUR; C.done=true;
   C.qs.forEach((q,k)=>{ if(C.res[k]==null&&q.type!=='open') C.res[k]=score(q,C.ans[k]); });
   renderResult(); }
 function totals(){ const C=CUR; let pt=0,mx=0; const per={};

@@ -2,6 +2,33 @@
 
 Nodig: Python 3 en Node. De browsertests gebruiken Python Playwright en Chromium.
 
+## Krachten — fase 4 (20 oktober 2026)
+
+`krachten.vragen.js` bevat 56 TL-families. Helpers `07`–`10` in `src/modellen/`
+verzorgen fysica, SVG, generatie, onafhankelijke modelcontrole en vijf
+invoertypen. De losse en de sitebuild nemen ze automatisch mee, na de
+bestaande algebrahelpers. Geen nieuwe runtime-afhankelijkheden.
+
+```sh
+python3 bronnen/toetslab/build.py
+node bronnen/toetslab/tests/krachten.cjs
+python3 bronnen/toetslab/tests/krachten-browser.py --browser /usr/bin/chromium
+```
+
+Kopieer de gewijzigde bouwuitvoer naar `site/toetslab/` vóór de browsertest.
+De Node-test gebruikt een eigen tekst-/SVG-orakel; bij takels wordt de
+verandering van touwlengte uit het getekende pad gebruikt voor virtuele arbeid.
+De browsercontrole start zelf HTTP en test alle 56 families op vier breedtes,
+plus echte muis-, touch- en pen-events, capture/cancel, toetsenbord, zoom,
+terugnavigatie, toetsmodus en geblokkeerde opslag. Screenshot- en JSON-uitvoer:
+`/tmp/toetslab-krachten/` (aanpasbaar met `--artifacts`). Touch en pen zijn
+Chromium-emulatie, geen fysieke-apparaattest.
+
+Draai ook beide eerdere Node-/browserregressies hieronder en de algemene
+repository- en sitebrowsercontrole. De bestaande tests hoeven niet te worden
+aangepast. Details en interpretatie van model-cm: zie
+`overdracht/toetslab-krachten-fase4.md`.
+
 ## Vergelijkingen — fase 3 (20 oktober 2026)
 
 De bank `vergelijkingen.vragen.js` bevat 40 TL-families. Helpers `03`–`06`

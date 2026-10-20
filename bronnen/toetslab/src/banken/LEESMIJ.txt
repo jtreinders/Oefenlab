@@ -138,3 +138,28 @@ vragen telt alleen gesloten rekenwerk mee; er worden geen tekenvragen tussengeze
 Geen eval of willekeurige algebra-code toestaan; de parser verwerkt uitsluitend
 begrensde lineaire uitdrukkingen. Antwoorden en opgavegegevens zijn JSON-veilig.
 De volledige rubrics en testcommando's staan in de fase-3-overdracht en BOUWEN.md.
+
+KRACHTEN (fase 4)
+Bank: krachten.vragen.js, 56 families, TL leerjaar 2–4; jaar/moeilijkheid/RTTI/punten.
+Modellen 07–10 gebruiken de bestaande RENDER/SCORE/COLLECT en vraagtypen-registers.
+  fysica-getal: a numeriek, eenheid, tol absoluut; komma/punt/breuk/exponent en
+    passende equivalente eenheid toegestaan. Oude getal/bereken-routes blijven gelijk.
+  fysica-velden: velden:[{label,eenheid,a,tol?}], a als waardenlijst; p=veldentelling.
+    Leerlingstaat {waarden:[tekst,...]}; elk veld één punt.
+  kracht-vector: a:[Fx,Fy] in N; leerlingstaat {componenten:[tekst,tekst]}; p:2.
+  kracht-punt: a:{punt:[x,y]}, zone:{soort:'cirkel',x,y,r:.2}; p:1.
+  kracht-pijl: a:{begin:[x,y],eind:[x,y]}, schaal in N/model-cm; p:3.
+    Zone voor beginpunt: straal 0,2 model-cm. Richting én zin: 4 graden.
+    Lengtemarge: 0,1 model-cm. Bij vrij:true mag de vector verschoven worden.
+    Alle ingevulde punten moeten in het werkvlak 0≤x≤12, 0≤y≤10 liggen.
+    Coördinaten zijn model-cm, geen fysieke schermcentimeters. Tekenantwoorden
+    worden niet naar de oplossing gesnapt. Grote handvatten veranderen de marge niet.
+Numerieke invoer zonder eenheid gebruikt de eenheid van het gelabelde veld.
+Andere eenheden moeten dezelfde grootheid aanduiden; onder meer kN/N, g/kg,
+m/cm/mm, m²/cm²/mm², Pa/kPa/N per cm², N·m/Ncm en N/m/N per cm.
+Arbeid in J accepteert ook N·m. Een nulresultante heeft geen richting; genereer
+haar niet als pijl waarvan richting beoordeeld moet worden, maar als begrip/vector.
+Elke instantie bewaart brongegevens voor onafhankelijke controle; het antwoord
+is geen eigen bewijs. Bij takels staat de touwgeometrie centraal, niet een los n.
+De optionele TOETSLAB.ruimInvoerOp-hook ruimt actieve pointer/listenerstaat op bij
+navigeren, nakijken, stoppen en resultaat. Oude renderers gebruiken deze hook niet.
