@@ -1,0 +1,81 @@
+import {skills,modules} from './skills.mjs';
+import {parse} from './rational.mjs';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'}),calls=new Map();
+let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
+function rpc(method,...args){return new Promise((resolve,reject)=>{const id=++callId;calls.set(id,{resolve,reject});worker.postMessage({id,method,args});});}
+worker.onmessage=({data})=>{const call=calls.get(data.id);if(!call)return;calls.delete(data.id);if(data.error){call.reject(Error(data.error));return;}snapshot=data.snapshot;save();call.resolve(data.value);};
+worker.onerror=()=>{$('storage').textContent='De rekenkern kan niet starten. Open deze app via een lokale webserver of de website.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
+function save(){try{localStorage.setItem('rekenlab_v1',JSON.stringify(snapshot));$('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';}catch{$('storage').textContent='Opslaan is hier geblokkeerd. Je kunt wel oefenen zolang deze pagina open blijft.';}}
+function notice(message,kind='info'){$('feedback').hidden=false;$('feedback').className=`ol-feedback is-${kind}`;$('feedback').textContent=message;}
+async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){notice('! '+e.message,'hint');}finally{busy=false;}}
+function options(){const mod=$('module').value;$('skill').innerHTML='<option value="all">Alle vaardigheden in deze keuze</option>'+Object.values(skills).filter(s=>mod==='all'||s.module===mod).map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');}
+$('module').addEventListener('change',options);options();
+function selected(){return $('skill').value==='all'?Object.values(skills).filter(s=>$('module').value==='all'||s.module===$('module').value).map(s=>s.id):[$('skill').value];}
+for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
+ tab=button.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===button)));
+ $('explain').hidden=tab!=='explain';$('setup').hidden=tab==='explain'||!!q;$('exercise').hidden=tab==='explain'||!q;$('result').hidden=tab==='explain'||!!q||!lastSummary;
+ if(!q)$('start').textContent=tab==='free'?'Probeer een losse opgave':'Start tien opgaven';
+};
+$('start').onclick=()=>action(async()=>{
+ free=tab==='free';lastSummary=null;$('result').hidden=true;
+ q=free?await rpc('preview',{skillId:selected()[0],tier:1,seed:crypto.getRandomValues(new Uint32Array(1))[0]}):await rpc('start',{skillIds:selected(),mode:$('mode').value,seed:crypto.getRandomValues(new Uint32Array(1))[0]});render();
+});
+function table(xs,ys,editable){return `<div class="table-wrap"><table><caption>Tabel met x en y</caption><tbody><tr><th scope="row">x</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th scope="row">y</th>${ys.map((y,i)=>`<td>${editable||y===null?`<label><span class="ol-sr">y bij x = ${xs[i]}</span><input class="ol-input table-value" inputmode="decimal" data-index="${i}" autocomplete="off"></label>`:esc(y)}</td>`).join('')}</tr></tbody></table></div>`;}
+function render(){
+ answered=false;graph=null;$('setup').hidden=true;$('exercise').hidden=false;$('feedback').hidden=true;$('next').hidden=true;$('check').textContent='Controleer';$('visual').innerHTML='';$('inputs').innerHTML='';
+ $('progress').textContent=free?'Vrij proberen · telt niet mee':`Opgave ${(snapshot.session?.results.length||0)+1} van 10`;
+ $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
+ $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;
+ const p=q.presentation,d=q.data||{};
+ if(['table-read','table-fill','table-input','graph'].includes(p))$('visual').innerHTML=table(d.xs,d.ys,p==='table-input'||p==='graph');
+ if(p==='strip')$('visual').innerHTML=`<div class="strip" role="img" aria-label="${d.n} van ${d.d} gelijke delen gekleurd">${Array.from({length:d.d},(_,i)=>`<span class="${i<d.n?'filled':''}"></span>`).join('')}</div>`;
+ if(p==='numberline')$('visual').innerHTML=`<svg viewBox="0 0 600 110" role="img" aria-label="Getallenlijn van 0 tot 1 met ${d.d} gelijke stappen, gekleurd tot stap ${d.n}"><line x1="30" y1="45" x2="570" y2="45" stroke="var(--ol-ink)"/><line x1="30" y1="45" x2="${30+540*d.n/d.d}" y2="45" stroke="var(--vak)" stroke-width="8"/>${Array.from({length:d.d+1},(_,i)=>`<line x1="${30+540*i/d.d}" x2="${30+540*i/d.d}" y1="35" y2="55" stroke="var(--ol-ink)"/>`).join('')}<text x="25" y="90">0</text><text x="565" y="90">1</text></svg>`;
+ if(['points','graph','graph-read'].includes(p))setupGraph(p,d);
+ if(!['points','graph','table-input','table-fill'].includes(p))$('inputs').innerHTML='<label class="answer">Jouw antwoord<input id="answer" class="ol-input" autocomplete="off" spellcheck="false"></label>';
+ if(!free&&snapshot.session?.mode==='support')notice('! Je oefent een stap rustiger. Gebruik Hint als je hulp nodig hebt.','hint');
+ $('prompt').focus();
+}
+function setupGraph(p,d){
+ graph={points:[],line:[],target:'points',scale:{...d.bounds,xStep:1,yStep:Math.max(1,Math.ceil((d.bounds.yMax-d.bounds.yMin)/10))}};
+ $('visual').insertAdjacentHTML('beforeend','<div id="graph-box"></div>');
+ if(p==='graph-read'){graph.points=d.shown;draw(true);return;}
+ const scale=p==='graph'?`<details open><summary>Schaalverdeling kiezen</summary><p>De getallen zijn aswaarden. De stap is de waarde tussen twee roosterlijnen.</p><div class="scale">${[['xMin','x begin'],['xMax','x einde'],['xStep','x stap'],['yMin','y begin'],['yMax','y einde'],['yStep','y stap']].map(([key,label])=>`<label>${label}<input id="scale-${key}" class="ol-input" value="${graph.scale[key]}" inputmode="decimal"></label>`).join('')}</div><button id="apply-scale" type="button" class="ol-btn-ghost">Pas schaal toe</button></details>`:'';
+ $('inputs').innerHTML=scale+`<p class="note">Tik in het rooster of vul x en y in. ${p==='graph'?'Plaats eerst punten. Kies daarna Lijnpunten. Twee lijnpunten bepalen jouw lijn.':''}</p><div class="ol-row"><button id="point-mode" type="button" class="ol-btn-ghost" aria-pressed="true">Punten</button>${p==='graph'?'<button id="line-mode" type="button" class="ol-btn-ghost" aria-pressed="false">Lijnpunten</button>':''}</div><div class="graph-controls"><label>x<input id="coord-x" class="ol-input" inputmode="decimal"></label><label>y<input id="coord-y" class="ol-input" inputmode="decimal"></label><button id="add-point" type="button" class="ol-btn-ghost">Plaats</button><button id="undo" type="button" class="ol-btn-ghost">Neem laatste terug</button></div><p id="placed" aria-live="polite"></p>`;
+ $('point-mode').onclick=()=>setTarget('points');if($('line-mode'))$('line-mode').onclick=()=>setTarget('line');
+ $('add-point').onclick=()=>{const x=toNumber($('coord-x').value),y=toNumber($('coord-y').value);if(x===null||y===null){notice('! Vul een geldig getal in bij x en y.','hint');return;}place({x,y});};
+ $('undo').onclick=()=>{graph[graph.target].pop();draw();};
+ if($('apply-scale'))$('apply-scale').onclick=()=>{try{readScale();draw();}catch(e){notice('! '+e.message,'hint');}};
+ draw();
+}
+function toNumber(raw){const p=parse(raw);if(!p)return null;const n=Number(p.n)/Number(p.d);return Number.isFinite(n)?n:null;}
+function setTarget(target){graph.target=target;$('point-mode').setAttribute('aria-pressed',String(target==='points'));$('line-mode')?.setAttribute('aria-pressed',String(target==='line'));draw();}
+function readScale(){if(!$('scale-xMin'))return;const s=Object.fromEntries(Object.keys(graph.scale).map(k=>[k,toNumber($('scale-'+k).value)]));if(Object.values(s).some(v=>v===null)||s.xMax<=s.xMin||s.yMax<=s.yMin||s.xStep<=0||s.yStep<=0||(s.xMax-s.xMin)/s.xStep>60||(s.yMax-s.yMin)/s.yStep>60)throw Error('Kies oplopende asgrenzen en een positieve stap, met maximaal 60 roosterlijnen per as.');graph.scale=s;}
+function place(point){const s=graph.scale;if(point.x<s.xMin||point.x>s.xMax||point.y<s.yMin||point.y>s.yMax){notice('! Dit punt valt buiten je assenstelsel. Pas de schaal aan of kies een ander punt.','hint');return;}const list=graph[graph.target],limit=graph.target==='line'?2:q.presentation==='points'?q.data.wanted.length:4;if(list.length>=limit){notice('! Neem eerst een punt terug om het te veranderen.','hint');return;}list.push(point);draw();}
+function draw(readonly=false){
+ const s=graph.scale,X=x=>54+(x-s.xMin)/(s.xMax-s.xMin)*510,Y=y=>340-(y-s.yMin)/(s.yMax-s.yMin)*310;
+ let svg='<svg id="plot" class="graph" viewBox="0 0 600 390" role="img" aria-label="Assenstelsel. Gebruik de invoervelden om punten met het toetsenbord te plaatsen."><defs><clipPath id="plot-clip"><rect x="54" y="30" width="510" height="310"/></clipPath></defs>';
+ for(let x=s.xMin,i=0;x<=s.xMax+1e-8&&i<=60;x+=s.xStep,i++)svg+=`<line class="grid" x1="${X(x)}" y1="30" x2="${X(x)}" y2="340"/><text x="${X(x)}" y="365" text-anchor="middle">${Math.round(x*1000)/1000}</text>`;
+ for(let y=s.yMin,i=0;y<=s.yMax+1e-8&&i<=60;y+=s.yStep,i++)svg+=`<line class="grid" x1="54" y1="${Y(y)}" x2="564" y2="${Y(y)}"/><text x="45" y="${Y(y)+4}" text-anchor="end">${Math.round(y*1000)/1000}</text>`;
+ svg+='<text x="580" y="365">x</text><text x="22" y="22">y</text>';
+ if(s.xMin<=0&&s.xMax>=0)svg+=`<line class="axis" x1="${X(0)}" x2="${X(0)}" y1="30" y2="340"/>`;
+ if(s.yMin<=0&&s.yMax>=0)svg+=`<line class="axis" y1="${Y(0)}" y2="${Y(0)}" x1="54" x2="564"/>`;
+ const line=readonly?[graph.points[0],graph.points.at(-1)]:graph.line;
+ if(line.length===2&&line[1].x!==line[0].x){const m=(line[1].y-line[0].y)/(line[1].x-line[0].x),b=line[0].y-m*line[0].x;svg+=`<line clip-path="url(#plot-clip)" class="line" x1="54" y1="${Y(m*s.xMin+b)}" x2="564" y2="${Y(m*s.xMax+b)}"/>`;}
+ for(const point of [...graph.points,...graph.line])svg+=`<circle class="point" cx="${X(point.x)}" cy="${Y(point.y)}" r="5"/>`;
+ svg+='</svg>';$('graph-box').innerHTML=svg;
+ if($('placed'))$('placed').textContent='Punten: '+graph.points.map(p=>`(${p.x}; ${p.y})`).join(', ')+' · Lijnpunten: '+graph.line.map(p=>`(${p.x}; ${p.y})`).join(', ');
+ if(!readonly)$('plot').onpointerdown=e=>{const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());if(local.x<51||local.x>567||local.y<27||local.y>343)return;const px=Math.min(564,Math.max(54,local.x)),py=Math.min(340,Math.max(30,local.y));place({x:Math.round((s.xMin+(px-54)/510*(s.xMax-s.xMin))*10)/10,y:Math.round((s.yMin+(340-py)/310*(s.yMax-s.yMin))*10)/10});};
+}
+function answer(){const vals=[...document.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
+$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{const result=free?await rpc('checkPreview',q,answer()):answered?await rpc('retry',q,answer()):await rpc('submit',q.questionId,answer());answered=true;notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbetering';$('next').hidden=false;});};
+$('hint').onclick=()=>action(async()=>{const hint=free||answered?q.hint:await rpc('hint');notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
+$('reset').onclick=()=>{if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input,.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
+$('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
+$('abort').onclick=()=>action(async()=>{if(free){q=null;$('exercise').hidden=true;$('setup').hidden=false;}else showResults(await rpc('abort'));});
+function showResults(summary){q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
+ const ids=[...new Set(summary.results.map(r=>r.skillId))];$('result-skills').innerHTML=ids.map(id=>{const rows=summary.results.filter(r=>r.skillId===id),state=snapshot.learner.skills[id];return `<p><strong>${esc(skills[id].label)}</strong>: ${rows.filter(r=>r.correct).length}/${rows.length} goed · stap ${state.tier}/5 · ${state.mastered?'voorlopig beheerst':'nog oefenen'}.</p>`;}).join('');$('result-list').innerHTML=summary.results.map(r=>`<li>${esc(skills[r.skillId].label)}: ${r.correct?'✓ goed':'! verder oefenen'}${r.helped?' (met hulp)':''} · stap ${r.tier} · ${esc(r.variant)}</li>`).join('');}
+$('again').onclick=()=>{lastSummary=null;$('result').hidden=true;$('setup').hidden=false;};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(lastSummary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekenlab-resultaten.json';a.click();URL.revokeObjectURL(url);};
+let saved=null;try{saved=JSON.parse(localStorage.getItem('rekenlab_v1'));}catch{}
+try{const restored=await rpc('restore',saved);if(restored.summary?.status==='active'){q=restored.question||await rpc('next');render();}else if(restored.summary)showResults(restored.summary);}catch{try{await rpc('restore',null);}catch{}$('storage').textContent='Eerdere voortgang kon niet worden geladen. Je kunt een nieuwe reeks starten.';}

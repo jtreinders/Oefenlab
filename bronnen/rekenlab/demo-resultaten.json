@@ -1,0 +1,1346 @@
+{
+  "purpose": "Reproduceerbare technische demonstratie; antwoorden komen uit het interne model, geen leerlingproef.",
+  "modules": [
+    {
+      "module": "A",
+      "contractVersion": "1.0",
+      "sessionId": "demo-A",
+      "eventId": "demo-A:completed",
+      "status": "completed",
+      "completedTen": true,
+      "allTenCorrect": true,
+      "results": [
+        {
+          "eventId": "demo-A:answer:demo-A:q1",
+          "questionId": "demo-A:q1",
+          "skillId": "a.mul",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 2674696781,
+          "tier": 1,
+          "variant": "direct",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 10,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1000
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q2",
+          "questionId": "demo-A:q2",
+          "skillId": "a.divide",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 1034165246,
+          "tier": 1,
+          "variant": "direct",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 9,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1001
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q3",
+          "questionId": "demo-A:q3",
+          "skillId": "a.missing",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 3688601007,
+          "tier": 1,
+          "variant": "left",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 8,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1002
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q4",
+          "questionId": "demo-A:q4",
+          "skillId": "a.remainder",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 2048069472,
+          "tier": 1,
+          "variant": "direct",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 8,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1003
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q5",
+          "questionId": "demo-A:q5",
+          "skillId": "a.context",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 407537937,
+          "tier": 1,
+          "variant": "multiply",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 7,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1004
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q6",
+          "questionId": "demo-A:q6",
+          "skillId": "a.order",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 3061973698,
+          "tier": 1,
+          "variant": "product-first",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 6,
+            "steps": 2,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1005
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q7",
+          "questionId": "demo-A:q7",
+          "skillId": "a.mul",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 1421442163,
+          "tier": 1,
+          "variant": "context",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 5,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1006
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q8",
+          "questionId": "demo-A:q8",
+          "skillId": "a.divide",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 4075877924,
+          "tier": 1,
+          "variant": "inverse",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 5,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1007
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q9",
+          "questionId": "demo-A:q9",
+          "skillId": "a.missing",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 2435346389,
+          "tier": 1,
+          "variant": "right",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 5,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1008
+        },
+        {
+          "eventId": "demo-A:answer:demo-A:q10",
+          "questionId": "demo-A:q10",
+          "skillId": "a.remainder",
+          "generatorId": "prototype.A",
+          "generatorVersion": "1.0.0",
+          "seed": 794814854,
+          "tier": 1,
+          "variant": "context",
+          "features": {
+            "tables": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "maxFactor": 5,
+            "steps": 1,
+            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1009
+        }
+      ],
+      "firstMasteredSkills": [],
+      "events": [
+        {
+          "eventId": "demo-A:completed",
+          "type": "session.completed"
+        }
+      ]
+    },
+    {
+      "module": "B",
+      "contractVersion": "1.0",
+      "sessionId": "demo-B",
+      "eventId": "demo-B:completed",
+      "status": "completed",
+      "completedTen": true,
+      "allTenCorrect": true,
+      "results": [
+        {
+          "eventId": "demo-B:answer:demo-B:q1",
+          "questionId": "demo-B:q1",
+          "skillId": "b.recognize",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 2674696781,
+          "tier": 1,
+          "variant": "strip",
+          "features": {
+            "denominator": 4,
+            "representations": "strip",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1000
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q2",
+          "questionId": "demo-B:q2",
+          "skillId": "b.equivalent",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 1034165246,
+          "tier": 1,
+          "variant": "expand",
+          "features": {
+            "denominator": 4,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1001
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q3",
+          "questionId": "demo-B:q3",
+          "skillId": "b.simplify",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 3688601007,
+          "tier": 1,
+          "variant": "proper",
+          "features": {
+            "denominator": 4,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1002
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q4",
+          "questionId": "demo-B:q4",
+          "skillId": "b.compare",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 2048069472,
+          "tier": 1,
+          "variant": "same",
+          "features": {
+            "denominator": 4,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1003
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q5",
+          "questionId": "demo-B:q5",
+          "skillId": "b.order",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 407537937,
+          "tier": 1,
+          "variant": "ascending",
+          "features": {
+            "denominator": 4,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1004
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q6",
+          "questionId": "demo-B:q6",
+          "skillId": "b.add",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 3061973698,
+          "tier": 1,
+          "variant": "same",
+          "features": {
+            "denominator": 4,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1005
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q7",
+          "questionId": "demo-B:q7",
+          "skillId": "b.subtract",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 1421442163,
+          "tier": 1,
+          "variant": "same",
+          "features": {
+            "denominator": 4,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1006
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q8",
+          "questionId": "demo-B:q8",
+          "skillId": "b.quantity",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 4075877924,
+          "tier": 1,
+          "variant": "direct",
+          "features": {
+            "denominator": 5,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1007
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q9",
+          "questionId": "demo-B:q9",
+          "skillId": "b.recognize",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 2435346389,
+          "tier": 1,
+          "variant": "numberline",
+          "features": {
+            "denominator": 5,
+            "representations": "numberline",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1008
+        },
+        {
+          "eventId": "demo-B:answer:demo-B:q10",
+          "questionId": "demo-B:q10",
+          "skillId": "b.equivalent",
+          "generatorId": "prototype.B",
+          "generatorVersion": "1.0.0",
+          "seed": 794814854,
+          "tier": 1,
+          "variant": "missing",
+          "features": {
+            "denominator": 5,
+            "representations": "symbolic",
+            "unlikeDenominators": false,
+            "tierBasis": "noemers, gelijknamigheid en representatie"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1009
+        }
+      ],
+      "firstMasteredSkills": [],
+      "events": [
+        {
+          "eventId": "demo-B:completed",
+          "type": "session.completed"
+        }
+      ]
+    },
+    {
+      "module": "C",
+      "contractVersion": "1.0",
+      "sessionId": "demo-C",
+      "eventId": "demo-C:completed",
+      "status": "completed",
+      "completedTen": true,
+      "allTenCorrect": true,
+      "results": [
+        {
+          "eventId": "demo-C:answer:demo-C:q1",
+          "questionId": "demo-C:q1",
+          "skillId": "c.read",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 2674696781,
+          "tier": 1,
+          "variant": "row",
+          "features": {
+            "slope": 1,
+            "intercept": 2,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1000
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q2",
+          "questionId": "demo-C:q2",
+          "skillId": "c.fill",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 1034165246,
+          "tier": 1,
+          "variant": "next",
+          "features": {
+            "slope": 1,
+            "intercept": 2,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1001
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q3",
+          "questionId": "demo-C:q3",
+          "skillId": "c.point",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 3688601007,
+          "tier": 1,
+          "variant": "one",
+          "features": {
+            "slope": 2,
+            "intercept": 2,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1002
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q4",
+          "questionId": "demo-C:q4",
+          "skillId": "c.formula",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 2048069472,
+          "tier": 1,
+          "variant": "positive",
+          "features": {
+            "slope": 2,
+            "intercept": 2,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1003
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q5",
+          "questionId": "demo-C:q5",
+          "skillId": "c.graph",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 407537937,
+          "tier": 1,
+          "variant": "positive",
+          "features": {
+            "slope": 2,
+            "intercept": 1,
+            "negative": false,
+            "steps": 4,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {
+            "values": true,
+            "scale": true,
+            "points": true,
+            "line": true
+          },
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1004
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q6",
+          "questionId": "demo-C:q6",
+          "skillId": "c.interpret",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 3061973698,
+          "tier": 1,
+          "variant": "value",
+          "features": {
+            "slope": 2,
+            "intercept": 1,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1005
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q7",
+          "questionId": "demo-C:q7",
+          "skillId": "c.read",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 1421442163,
+          "tier": 1,
+          "variant": "context",
+          "features": {
+            "slope": 2,
+            "intercept": 1,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1006
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q8",
+          "questionId": "demo-C:q8",
+          "skillId": "c.fill",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 4075877924,
+          "tier": 1,
+          "variant": "gap",
+          "features": {
+            "slope": 2,
+            "intercept": 0,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1007
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q9",
+          "questionId": "demo-C:q9",
+          "skillId": "c.point",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 2435346389,
+          "tier": 1,
+          "variant": "two",
+          "features": {
+            "slope": 2,
+            "intercept": 0,
+            "negative": false,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1008
+        },
+        {
+          "eventId": "demo-C:answer:demo-C:q10",
+          "questionId": "demo-C:q10",
+          "skillId": "c.formula",
+          "generatorId": "prototype.C",
+          "generatorVersion": "1.0.0",
+          "seed": 794814854,
+          "tier": 1,
+          "variant": "negative",
+          "features": {
+            "slope": -2,
+            "intercept": 0,
+            "negative": true,
+            "steps": 1,
+            "tierBasis": "helling, negatieve waarden en constructiestappen"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {},
+          "candidate": null,
+          "feedback": "✓ Goed. Je kunt verder.",
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1009
+        }
+      ],
+      "firstMasteredSkills": [],
+      "events": [
+        {
+          "eventId": "demo-C:completed",
+          "type": "session.completed"
+        }
+      ]
+    }
+  ],
+  "adaptation": [
+    {
+      "questionId": "demo-adaptive-0:q1",
+      "tierBefore": 1,
+      "tierAfter": 1,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q2",
+      "tierBefore": 1,
+      "tierAfter": 1,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q3",
+      "tierBefore": 1,
+      "tierAfter": 2,
+      "decision": "promote",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q4",
+      "tierBefore": 2,
+      "tierAfter": 2,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q5",
+      "tierBefore": 2,
+      "tierAfter": 2,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q6",
+      "tierBefore": 2,
+      "tierAfter": 3,
+      "decision": "promote",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q7",
+      "tierBefore": 3,
+      "tierAfter": 3,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q8",
+      "tierBefore": 3,
+      "tierAfter": 3,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q9",
+      "tierBefore": 3,
+      "tierAfter": 4,
+      "decision": "promote",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-0:q10",
+      "tierBefore": 4,
+      "tierAfter": 4,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q1",
+      "tierBefore": 4,
+      "tierAfter": 4,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q2",
+      "tierBefore": 4,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q3",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q4",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q5",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q6",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q7",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q8",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q9",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-1:q10",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": false,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q1",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": true,
+      "firstMastery": "mastery:a.mul:demo-adaptive-2:q1"
+    },
+    {
+      "questionId": "demo-adaptive-2:q2",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q3",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q4",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q5",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q6",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q7",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q8",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q9",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-2:q10",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q1",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q2",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q3",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q4",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q5",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q6",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q7",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q8",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q9",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "promote",
+      "mastered": true,
+      "firstMastery": null
+    },
+    {
+      "questionId": "demo-adaptive-3:q10",
+      "tierBefore": 5,
+      "tierAfter": 5,
+      "decision": "continue",
+      "mastered": true,
+      "firstMastery": null
+    }
+  ]
+}
