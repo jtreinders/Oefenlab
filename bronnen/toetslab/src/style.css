@@ -44,6 +44,22 @@ body{font-size:17px}
 .getal{display:inline-flex;align-items:center;gap:8px}.getal input{width:9em}
 .meetfig{width:100%;max-width:440px;height:auto}
 .meetfig text{font:20px var(--ol-font);fill:var(--ol-ink);paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.alg-eq{display:block;font-weight:700;margin-block:6px;overflow-wrap:anywhere}
+#alg-puntkeuze{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;color:var(--ol-ink)}
+.alg-input{display:block;width:100%;max-width:18em;min-width:0}
+.alg-stappen{width:100%;min-height:120px;font:inherit;line-height:1.6}
+.alg-punten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:12px}
+.alg-punten fieldset{min-width:0;border:1px solid var(--ol-line);border-radius:8px;padding:8px}
+.alg-punten label{display:block;margin-block:5px}
+.alg-table{width:100%;table-layout:fixed;border-collapse:collapse;margin-block:12px;font-size:1rem}
+.alg-table th,.alg-table td{border:1px solid var(--ol-line);padding:6px;text-align:center;overflow-wrap:anywhere}
+.alg-table caption{text-align:left;font-weight:700;margin-block:4px}
+.alg-table input{width:100%;min-width:0;padding:6px;box-sizing:border-box}
+.alg-plot{display:block;width:100%;max-width:480px;height:auto;touch-action:auto}
+.alg-plot text{font:20px var(--ol-font);fill:var(--ol-ink)}
+.alg-plot:focus{outline:3px solid var(--vak);outline-offset:3px}
+.alg-grid{stroke:var(--ol-line);stroke-width:1}.alg-axis{stroke:var(--ol-ink);stroke-width:2;fill:none}
+.alg-proeven{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
 .woordin{width:min(100%,22em);font-family:var(--ol-font);font-weight:700}
 textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height:1.5}
 .volg{margin:0;padding-left:1.6em;display:grid;gap:6px}

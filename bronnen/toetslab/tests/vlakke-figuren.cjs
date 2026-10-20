@@ -7,7 +7,8 @@ function context(engine){
   const warnings=[];const c=vm.createContext({window:{addEventListener(){}},document:{querySelector(){return {}}},localStorage:{getItem(){return null}},console:{warn(...x){warnings.push(x)},error(...x){throw Error(x.join(' '))}}});
   vm.runInContext(engine||fs.readFileSync(path.join(src,'engine.js'),'utf8'),c);
   if(!engine)for(const f of fs.readdirSync(path.join(src,'modellen')).sort())vm.runInContext(fs.readFileSync(path.join(src,'modellen',f),'utf8'),c);
-  for(const f of fs.readdirSync(path.join(src,'banken')).filter(f=>f.endsWith('.js')&&(!engine||f!=='vlakke-figuren.vragen.js')))vm.runInContext(fs.readFileSync(path.join(src,'banken',f),'utf8'),c);
+  const oudeBanken=['_beelden.js','stoffen-en-deeltjes.vragen.js','stoffen-en-mengsels.vragen.js','voeding-en-vertering.vragen.js'];
+  for(const f of fs.readdirSync(path.join(src,'banken')).filter(f=>f.endsWith('.js')&&(!engine||oudeBanken.includes(f))))vm.runInContext(fs.readFileSync(path.join(src,'banken',f),'utf8'),c);
   return {c,warnings};
 }
 const {c,warnings}=context(),run=s=>vm.runInContext(s,c),bank=run('TOETSLAB.banken.find(b=>b.id==="vlakke-figuren")');
