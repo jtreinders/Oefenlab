@@ -30,7 +30,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4v
 .tab{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:var(--muted);cursor:pointer;margin-bottom:-2px}
 .tab[aria-selected="true"]{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:0 2px 0 var(--surface)}
 
-.niveaus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.niveaus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .niveau{font:inherit;color:inherit;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;min-height:44px}
 .niveau b{font-family:var(--display);font-size:1.5rem;line-height:1;grid-row:span 2;color:var(--muted)}
 .niveau strong{font-size:1rem;line-height:1.2}
@@ -153,6 +153,15 @@ details .theorie{padding-top:4px}
 /* Aansluiting op de gedeelde Oefenlab-stijl; diagramkleuren blijven onderscheidbaar. */
 :root{--bg:var(--ol-bg);--surface:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--good:var(--ol-good);--bad:var(--ol-bad);--good-bg:var(--ol-good-bg);--bad-bg:var(--ol-bad-bg);--body:var(--ol-font)}
 .niveau[aria-pressed="true"]{border-color:var(--vak)}
+.som-label{font:700 16px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--canvas);stroke-width:4px;pointer-events:none}
+.som-lijn{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 4;pointer-events:none}
+#somHulp,#somCursor{pointer-events:none}
+#somVang{touch-action:none;cursor:crosshair;outline:none}
+#somVang:focus-visible{stroke:var(--ink);stroke-width:3}
+#somTools{display:flex;flex-direction:column;gap:10px}
+#somTools label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
+#somKracht{font:inherit;width:7em;max-width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:6px 8px}
+#somNul{width:22px;height:22px}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script></head>
 <body data-vak="natuurkunde">
@@ -175,6 +184,7 @@ details .theorie{padding-top:4px}
     <button class="niveau" id="niveau3" data-n="3" aria-pressed="false"><b>3</b><strong>Zelf het aangrijpingspunt</strong><span>Het punt staat niet in de tekening.</span></button>
     <button class="niveau" id="niveau4" data-n="4" aria-pressed="false"><b>4</b><strong>Alles zelf</strong><span>Meten en zelf het punt kiezen.</span></button>
     <button class="niveau" id="niveau5" data-n="5" aria-pressed="false"><b>5</b><strong>Pijl meten</strong><span>Meet een pijl en bereken de kracht.</span></button>
+    <button class="niveau" id="niveau6" data-n="6" aria-pressed="false"><b>6</b><strong>Krachten optellen</strong><span>Op één lijn en met een parallellogram.</span></button>
   </nav>
 
   <main class="werk">
@@ -187,6 +197,7 @@ details .theorie{padding-top:4px}
         <rect class="tray" x="-600" y="0" width="2100" height="62"/>
         <text class="traytekst" id="traytekst" x="470" y="38">Sleep de pijl naar de tekening</text>
         <g id="scene"></g>
+        <g id="somHulp"></g>
         <g id="punten"></g>
         <g id="oplossing"></g>
         <g id="geo" tabindex="0" role="group" aria-label="Geodriehoek. Pijltjestoetsen verplaatsen; A en D draaien één graad." hidden><g transform="scale(1.024)">
@@ -219,6 +230,8 @@ details .theorie{padding-top:4px}
           <circle r="92" fill="none" style="stroke:var(--ink)" stroke-width="4"/><circle r="94.5" fill="none" style="stroke:var(--surface)" stroke-width="1.5"/>
           <circle id="lensHit" tabindex="0" role="group" aria-label="Vergrootglas. Verplaats met de pijltjestoetsen." r="94" fill="#000" fill-opacity="0"/>
         </g>
+        <rect id="somVang" x="300" y="80" width="600" height="490" fill="transparent" tabindex="0" role="group" aria-label="Hulplijn tekenen. Pijltjes verplaatsen het tekenpunt; Shift vergroot de stap. Enter kiest een punt. Escape stopt." hidden/>
+        <g id="somCursor" aria-hidden="true"></g>
       </svg>
       <div class="kladblok" id="kladblok" aria-hidden="true" hidden></div>
       <button type="button" class="speelknop" id="speelknop" hidden></button>
@@ -275,6 +288,19 @@ details .theorie{padding-top:4px}
         <dl class="gegevens" id="vrijMeting"></dl>
       </div>
 
+      <section id="somTools" aria-label="Krachten optellen" hidden>
+        <h2>Krachten optellen</h2>
+        <label for="somSoort">Oefenvorm <select id="somSoort"><option value="mix">Afwisselend</option><option value="lijn">Op één lijn</option><option value="schuin">Schuine krachten</option></select></label>
+        <p id="somUitleg"></p>
+        <div id="somConstructie">
+          <p class="tip">Kies Hulplijn tekenen. Sleep een lijn, of tik het begin- en eindpunt aan. Met toetsen: pijltjes bewegen het tekenpunt en Enter kiest een punt. Escape stopt. Er wordt niets automatisch evenwijdig gezet.</p>
+          <div class="knoppen"><button class="knop klein" id="somLijn" aria-pressed="false">Hulplijn tekenen</button><button class="knop stil klein" id="somWis">Laatste lijn wissen</button></div>
+          <p class="tip" id="somStatus" role="status"></p>
+        </div>
+        <label for="somKracht">Grootte van de resultante <input id="somKracht" type="text" inputmode="decimal" autocomplete="off"> N</label>
+        <label for="somNul"><input id="somNul" type="checkbox">Geen resultantepijl (0 N)</label>
+        <p class="tip">Meet bij schuine krachten de diagonaal. Reken om met de schaal en rond de kracht af op 0,1 N. Bij krachten op één lijn kun je precies rekenen.</p>
+      </section>
       <div class="paneelkop" id="kop"><h2 id="opgavekop">Opgave 1</h2><span class="score" id="score">Goed: 0 van 0</span></div>
       <p id="tekst"></p>
       <p id="opdracht"></p>
@@ -303,12 +329,15 @@ details .theorie{padding-top:4px}
   </nav>
 </div>
 
+<script src="krachten-optellen.js"></script>
 <script>
 (function(){
 "use strict";
 var U=32, GH=192;
 var $=function(id){return document.getElementById(id)};
-var svg=$('veld');
+var svg=$('veld'),Optellen=window.KrachtenOptellen,somUI=null;
+function somNul(){return !!(S.taak&&S.taak.som&&S.modus!=='vrij'&&$('somNul').checked)}
+function maakSom(){var t=Optellen.make(S.somNr++||0,$('somSoort').value);var rz=richtingEnZin(t);t.richting=rz.zin;t.werklijn=rz.richting;return t}
 function nl(x,d){return (d==null?String(Math.round(x*1000)/1000):x.toFixed(d)).replace('.',',')}
 function rad(d){return d*Math.PI/180}
 function kies(a){return a[Math.floor(Math.random()*a.length)]}
@@ -316,7 +345,7 @@ function r1(x){return Math.round(x*10)/10}
 function norm(a){return ((a%360)+360)%360}
 function hoekverschil(a,b){return Math.abs(((a-b)%360+540)%360-180)}
 
-var NIVEAUS={1:{getal:true,geo:false,punt:true},2:{getal:false,geo:true,punt:true},3:{getal:true,geo:false,punt:false},4:{getal:false,geo:true,punt:false},5:{getal:false,geo:true,punt:true,meet:true}};
+var NIVEAUS={1:{getal:true,geo:false,punt:true},2:{getal:false,geo:true,punt:true},3:{getal:true,geo:false,punt:false},4:{getal:false,geo:true,punt:false},5:{getal:false,geo:true,punt:true,meet:true},6:{getal:false,geo:true,punt:true,som:true}};
 
 /* ---------- tekeningen ---------- */
 function sKrachtmeter(){
@@ -489,7 +518,7 @@ function maak(i){
 function decimalen(schaal){var st=schaal/10;return st>=1?0:(st>=0.1?1:2)}
 
 /* ---------- toestand ---------- */
-var S={modus:'oefenen',vrijGetal:true,toonPunt:false,demo:null,voorbeeldGehad:false,geoAan:false,niveau:1,volgorde:[],pos:0,nr:1,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0};
+var S={somNr:0,basisTaak:null,modus:'oefenen',vrijGetal:true,toonPunt:false,demo:null,voorbeeldGehad:false,geoAan:false,niveau:1,volgorde:[],pos:0,nr:1,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0};
 var P={x:0,y:0,hoek:0,mm:30};
 var G={x:126,y:316,r:0},lensZet=function(){},lensStap=function(){},GEN=0;
 function lvl(){if(S.modus==='vrij')return{getal:S.vrijGetal,geo:false,punt:false,vrij:true};if(S.modus==='uitleg')return{getal:true,geo:true,punt:true,uitleg:true};return NIVEAUS[S.niveau]}
@@ -543,6 +572,8 @@ function pijlvorm(x,y,hoek,mm){
 }
 
 function tekenPijl(){
+  $('pijl').toggleAttribute('hidden',somNul());
+  if(somUI)somUI.refresh();
   var v=pijlvorm(P.x,P.y,P.hoek,P.mm);
   set($('pLijn'),{x1:r1(P.x),y1:r1(P.y),x2:r1(v.bx),y2:r1(v.by)});
   $('pKop').setAttribute('points',v.kop);
@@ -577,12 +608,13 @@ function tekenPijl(){
 }
 function parkeer(){afbreken();P.x=x0()+34;P.y=32;P.hoek=0;P.mm=30;if(lvl().meet&&S.taak){P.x=S.taak.punt.x;P.y=S.taak.punt.y;P.hoek=S.taak.hoek;P.mm=S.taak.mm}G.x=126;G.y=316;G.r=0;tekenGeo();tekenPijl();
   var venster=$('tekenvenster');venster.scrollLeft=0;
+  if(S.taak&&S.taak.som){var vbSom=svg.viewBox.baseVal,aSom=svg.getScreenCTM().a;venster.scrollLeft=(S.taak.punt.x-vbSom.x)*aSom-venster.clientWidth/2;P.x=vbSom.x+venster.scrollLeft/aSom+34;tekenPijl();}
   if(lvl().meet){var v=pijlvorm(P.x,P.y,P.hoek,P.mm),vb=svg.viewBox.baseVal,a=svg.getScreenCTM().a;venster.scrollLeft=((P.x+v.tx)/2-vb.x)*a-venster.clientWidth/2;}
 }
 
 /* ---------- slepen ---------- */
 function pt(e){var p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return{x:p.x,y:p.y}}
-function pijlVast(){return S.klaar||lvl().meet||!!S.demo}
+function pijlVast(){return S.klaar||lvl().meet||!!S.demo||somNul()}
 var stopSleep=null;
 /* Sommige mobiele browsers passen touch-action op losse SVG-vormen niet toe.
    Blokkeer hun standaardgebaar alleen bij de sleepbare onderdelen. */
@@ -711,6 +743,7 @@ function demoKlaarzetten(){
 function toonOpgave(){
   var t=S.taak,L=lvl();
   GEN++;S.demo=null;S.toonPunt=false;wisNotities();
+  if(somUI)somUI.reset();
   zetGeo();
   $('traytekst').textContent=L.meet?'Meet de pijl met de geodriehoek':'Sleep de pijl naar de tekening';
   $('scene').innerHTML=t.scene;$('oplossing').innerHTML='';
@@ -720,9 +753,10 @@ function toonOpgave(){
   $('tekst').textContent=L.meet?'In de tekening is de '+t.kracht+' getekend.':t.tekst;
   $('opdracht').textContent=L.meet?'Meet de pijl en bereken hoe groot de kracht is.':'Teken de '+t.kracht+(L.punt?' vanuit '+t.label+'.':'. Kies zelf het aangrijpingspunt.');
   var g='<div><dt>Krachtenschaal</dt><dd>1,0 cm ≙ '+nl(t.schaal)+' N</dd></div>';
-  if(t.soort!=='gegeven'&&!L.meet)g+='<div><dt>Zwaartekracht</dt><dd>g = 10 N/kg</dd></div>';
+  if(t.soort!=='gegeven'&&t.soort!=='som'&&!L.meet)g+='<div><dt>Zwaartekracht</dt><dd>g = 10 N/kg</dd></div>';
   $('gegevens').innerHTML=g;
   $('tip').textContent=L.meet?'Leg de geodriehoek langs de pijl, met de nul op het begin van de pijl. Lees de lengte af bij de pijlpunt.':L.geo?'Reken eerst uit hoe lang de pijl moet worden. Meet de lengte daarna met de geodriehoek.':'Het getal bij de pijl verandert mee als je de pijl langer of korter maakt.';
+  if(t.som){$('opdracht').textContent='Bereken de resultante en teken die op schaal vanuit P. '+(t.som.schuin?'Teken eerst de twee hulplijnen.':'Bij 0 N kies je Geen resultantepijl.');$('gegevens').innerHTML+='<div><dt>F₁</dt><dd>'+nl(t.som.vectors[0].F)+' N</dd></div><div><dt>F₂</dt><dd>'+nl(t.som.vectors[1].F)+' N</dd></div>'; }
   $('invoer').hidden=!L.meet;$('inLengte').value='';$('inKracht').value='';
   $('feedback').innerHTML='';$('toon').hidden=true;demoKlaarzetten();
   $('controleer').disabled=false;$('controleer').className='knop hoofd';$('volgende').className='knop';
@@ -730,6 +764,7 @@ function toonOpgave(){
 }
 function score(){$('score').textContent='Goed: '+S.goed+' van '+S.gemaakt}
 function nieuweOpgave(){
+  if(S.niveau===6){S.taak=maakSom();toonOpgave();return;}
   if(S.pos>=S.volgorde.length){S.volgorde=schud();S.pos=0}
   S.taak=maak(S.volgorde[S.pos]);toonOpgave();
 }
@@ -743,6 +778,7 @@ function berekening(){
   return r;
 }
 function uitwerking(){
+  if(S.taak.som)return '<ul class="uitleg"><li>'+Optellen.explanation(S.taak).concat([S.taak.puntHint]).join('</li><li>')+'</li></ul>';
   var t=S.taak,r=berekening(),F=nl(t.F)+' N';
   r.push('Lengte van de pijl: '+F+' ÷ '+nl(t.schaal)+' N per cm = '+nl(t.mm/10,1)+' cm.');
   r.push('Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.');
@@ -772,6 +808,7 @@ function controleerMeet(){
 }
 function controleer(){
   if(S.klaar||S.demo||S.modus!=='oefenen')return;
+  if(S.taak.som){controleerSom();return;}
   if(lvl().meet){controleerMeet();return}
   var t=S.taak,L=lvl(),fb=$('feedback');
   if(P.y<64){fb.innerHTML='<p class="melding">Sleep de pijl eerst naar de tekening.</p>';return}
@@ -795,8 +832,24 @@ function controleer(){
   fb.innerHTML=c+'<p class="melding"><b>✗ Nog niet goed.</b></p>'+tips.map(function(x){return '<p class="melding">'+x+'</p>'}).join('');
   $('toon').hidden=false;
 }
+function controleerSom(){
+  var t=S.taak,checks=Optellen.assess(t,P,getal('somKracht'),$('somNul').checked),fb=$('feedback');
+  if(!Number.isFinite(getal('somKracht'))){fb.innerHTML='<p class="melding">Vul de grootte van de resultante in.</p>';return;}
+  S.pogingen++;
+  if(checks.every(function(c){return c[1]})){
+    if(S.pogingen===1)S.goed++;S.gemaakt++;
+    fb.innerHTML=chips(t.som.schuin?checks:checks.slice(1))+'<p class="melding goed">✓ Goed!</p>'+uitwerking();sluitAf();return;
+  }
+  var tips=[];
+  if(!checks[0][1])tips.push('De hulplijnen kloppen nog niet. Teken door elke pijlpunt een lijn evenwijdig aan de andere kracht. Beide lijnen moeten doorlopen tot het snijpunt.');
+  if(!checks[1][1])tips.push(t.som.schuin?'Meet de diagonaal en reken: lengte × krachtenschaal.':'Tel krachten met dezelfde zin op. Trek tegengestelde krachten van elkaar af.');
+  if(!checks[2][1])tips.push('Controleer de pijl vanuit P: werklijn, zin en lengte. Bij 0 N hoort geen pijl; kies dan Geen resultantepijl.');
+  fb.innerHTML=chips(t.som.schuin?checks:checks.slice(1))+'<p class="melding"><b>✗ Nog niet goed.</b></p>'+tips.map(function(x){return '<p class="melding">'+x+'</p>'}).join('');$('toon').hidden=false;
+}
 function toonUitwerking(){
-  if(S.klaar||S.demo)return;var t=S.taak,v=pijlvorm(t.punt.x,t.punt.y,t.hoek,t.mm);
+  if(S.klaar||S.demo)return;var t=S.taak;
+  if(t.som){somUI.reveal();if(!t.som.result.zero){var q=pijlvorm(t.punt.x,t.punt.y,t.hoek,t.mm);$('oplossing').innerHTML='<line class="opl" x1="'+t.punt.x+'" y1="'+t.punt.y+'" x2="'+q.bx+'" y2="'+q.by+'"/><polygon class="oplkop" points="'+q.kop+'"/>'; }S.gemaakt++;$('feedback').innerHTML=uitwerking();sluitAf();return;}
+  var v=pijlvorm(t.punt.x,t.punt.y,t.hoek,t.mm);
   if(lvl().meet){G.x=t.punt.x;G.y=t.punt.y;G.r=norm(-t.hoek);tekenGeo();S.gemaakt++;
     $('feedback').innerHTML='<p class="melding">De geodriehoek ligt nu goed langs de pijl.</p>'+uitwerkingMeet();sluitAf();return}
   $('oplossing').innerHTML='<line class="opl" x1="'+t.punt.x+'" y1="'+t.punt.y+'" x2="'+r1(v.bx)+'" y2="'+r1(v.by)+'"/><polygon class="oplkop" points="'+v.kop+'"/>';
@@ -861,6 +914,7 @@ function stapNaar(q){return function(kl){var a={x:P.x,y:P.y};anim(1100,function(
 function stapDraai(h){return function(kl){var a=P.hoek,d=((h-a)%360+540)%360-180;anim(1000,function(e){P.hoek=norm(a+d*e);tekenPijl()},function(){P.hoek=norm(h);tekenPijl();kl()})}}
 function stapLengte(mm){return function(kl){var a=P.mm;anim(1500,function(e){P.mm=a+(mm-a)*e;tekenPijl()},function(){P.mm=mm;tekenPijl();kl()})}}
 function bouwStappen(){
+  if(S.taak.som)return bouwSomStappen();
   var t=S.taak,L=lvl(),st=[],F=nl(t.F)+' N',cm=nl(t.mm/10,1),p=t.punt,a=rad(t.hoek),tip={x:p.x+Math.cos(a)*t.mm/10*U,y:p.y-Math.sin(a)*t.mm/10*U};
   function stap(x,doe){st.push({tekst:x,doe:doe||function(k){k()}})}
   function mk(q,r){return doe(function(){markeer(q.x,q.y,r)})}
@@ -883,6 +937,21 @@ function bouwStappen(){
   stap('Draai de pijl. Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.',na(stapDraai(t.hoek),mk(tip,12)));
   stap('Leg de geodriehoek langs de pijl, met de nul op '+t.label+'.',na(mk(p,14),stapGeo(p,norm(-t.hoek))));
   stap('Maak de pijl '+cm+' cm lang. Lees de lengte af op de geodriehoek'+(L.getal?'. Het getal bij de pijl wordt '+F+'.':'.'),na(stapLengte(t.mm),mk(tip,14)));
+  return st;
+}
+function bouwSomStappen(){
+  var t=S.taak,st=[];
+  function stap(tekst,actie){st.push({tekst:tekst,doe:actie||function(k){k()}})}
+  stap('Zoek de twee gegeven krachten. Beide werken in P.',na(zoom([t.punt].concat(t.som.vectors.map(function(v){return v.tip})),90),doe(function(){markeer(t.punt.x,t.punt.y,16)})));
+  if(t.som.schuin){
+    [0,1].forEach(function(i){stap('Trek door de punt van F'+(i+1)+' een lijn evenwijdig aan F'+(2-i)+'.',function(kl){anim(900,function(e){somUI.demoLine(i,e)},kl)})});
+    stap('De resultante loopt van P naar het snijpunt van de hulplijnen. Meet deze diagonaal met de geodriehoek.');
+  }else stap(Optellen.explanation(t)[1],schrijfF(Optellen.explanation(t)[1]));
+  if(t.som.result.zero){stap('De resultante is 0 N. Je tekent geen pijl. Er is geen zin.',doe(function(){$('somNul').checked=true;$('somKracht').value='0';tekenPijl()}));return st;}
+  stap('Begin de resultante in P.',stapNaar(t.punt));
+  stap('Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.',stapDraai(t.hoek));
+  stap('Leg de geodriehoek met de nul op P langs de resultante.',stapGeo(t.punt,norm(-t.hoek)));
+  stap('De resultante is ongeveer '+nl(t.mm/10,1)+' cm lang. Reken om met de krachtenschaal.',na(stapLengte(t.mm),schrijfF('Fres ≈ '+nl(t.F,1)+' N'),doe(function(){$('somKracht').value=nl(t.F,t.som.schuin?1:2)})));
   return st;
 }
 function volgendeStap(){
@@ -923,6 +992,7 @@ function vrijMeting(){
 }
 function toonVrij(){
   GEN++;S.demo=null;S.klaar=false;wisNotities();zetAfspeelKnop();
+  if(somUI)somUI.reset();
   S.taak={scene:VRIJ[+$('vrijScene').value][1](),schaal:+$('vrijSchaal').value,punt:null};
   zetGeo();$('traytekst').textContent='Sleep de pijl naar de tekening';
   $('scene').innerHTML=S.taak.scene;$('oplossing').innerHTML='';$('punten').innerHTML='';
@@ -934,6 +1004,7 @@ $('vrijGetal').addEventListener('change',function(){S.vrijGetal=this.checked;tek
 
 /* ---------- tabbladen ---------- */
 function maakVoorbeeld(eerste){
+  if(S.niveau===6)return maakSom();
   return eerste?vulOpgave(OPGAVEN[0](),0,30,0.2):maak(Math.floor(Math.random()*OPGAVEN.length));
 }
 function zetModus(m,metHash){
@@ -980,18 +1051,23 @@ $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListen
 $('ander').addEventListener('click',function(){S.taak=maakVoorbeeld(false);toonOpgave()});
 $('geoknop').addEventListener('click',function(){S.geoAan=!S.geoAan;zetGeo();if(P.y<64)parkeer();else{grens();tekenPijl()}});
 ['inLengte','inKracht'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')controleer()})});
-$('opnieuw').addEventListener('click',function(){if(S.klaar){S.taak=maak(S.volgorde[S.pos]);toonOpgave()}else{parkeer();$('feedback').innerHTML=''}});
-$('volgende').addEventListener('click',function(){S.pos++;S.nr++;nieuweOpgave()});
+$('opnieuw').addEventListener('click',function(){if(S.klaar){S.taak=S.niveau===6?maakSom():maak(S.volgorde[S.pos]);toonOpgave()}else{if(somUI)somUI.reset();parkeer();$('feedback').innerHTML=''}});
+$('volgende').addEventListener('click',function(){if(S.niveau!==6)S.pos++;S.nr++;nieuweOpgave()});
 function kiesNiveau(n,metHash){
   afbreken();
   S.niveau=n;
   [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
   if(metHash){try{history.replaceState(null,'','#niveau'+n)}catch(e){}}
-  if(S.taak&&S.modus==='oefenen')toonOpgave();
+  if(S.taak&&S.modus==='oefenen'){
+    if(n===6&&!S.taak.som){S.basisTaak=S.taak;nieuweOpgave()}
+    else if(n!==6&&S.taak.som){if(S.basisTaak){S.taak=S.basisTaak;toonOpgave()}else nieuweOpgave()}
+    else toonOpgave();
+  }
 }
 [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.addEventListener('click',function(){kiesNiveau(+b.dataset.n,true)})});
 
-var h=location.hash||'',m=/^#niveau([1-5])$/.exec(h);
+somUI=Optellen.mount({task:function(){return S.taak},mode:function(){return S.modus},locked:function(){return S.klaar||!!S.demo||S.modus==='vrij'},sync:tekenPijl,stopDrag:afbreken,check:controleer,newTask:function(){GEN++;S.demo=null;S.somNr=0;S.taak=maakSom();toonOpgave()}});
+var h=location.hash||'',m=/^#niveau([1-6])$/.exec(h);
 kiesNiveau(m?+m[1]:1,false);
 zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
 var bootBediening=document.createElement('div');bootBediening.id='bootBediening';bootBediening.hidden=true;
@@ -1002,7 +1078,7 @@ function bootChange(){BOOT.mass=+$('bootMassa').value;BOOT.rho=+$('bootRho').val
 function bootControls(){bootBediening.hidden=!(S.modus==='vrij'&&+$('vrijScene').value===7);}
 $('vrijScene').addEventListener('change',bootControls);document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',bootControls)});bootChange();
 OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
-window.KT={bank:BANK,maak:maak,boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus};
+window.KT={optellen:Optellen,nieuweSom:function(){S.taak=maakSom();toonOpgave()},bank:BANK,maak:maak,boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus};
 })();
 </script>
 <script src="../../terug.js" defer></script>

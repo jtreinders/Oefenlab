@@ -530,3 +530,47 @@ blijven behouden. De instructie verwijst naar het vierkante en ronde handvat.
 Werkbranch: `codex/krachten-tekenen-handvatten`; status: ter controle.
 `tools/controleer.py`, `git diff --check` en de bestaande fase-1-browsertests
 op desktop en vier touchformaten zijn geslaagd. Geen fysieke touchtest.
+
+## Fase 3 — Krachten optellen (20 oktober 2026)
+
+Status: **Ter controle**. Branch: `codex/krachten-tekenen-optellen`.
+De eigenaar heeft zowel krachten op één lijn als schuine krachten met een
+tekenconstructie opgedragen. Geen einduitdaging in deze fase.
+Fase 1 (#30), fase 2 (#31) en handvatten zonder zichtbare tekst (#34) waren
+al gemerged. Gestart op main `3910102`; bij afronding bijgewerkt met de actuele
+main. Andere labs en gedeelde componenten zijn niet aangepast.
+
+### Wat er is toegevoegd
+
+- Zesde niveau naast de bestaande vijf: krachten optellen op één lijn en
+  met een parallellogram. Acht opgavevormen, meerdere oriëntaties,
+  willekeurige getallen en vijf krachtenschalen.
+- Twee krachten in hetzelfde punt P; expliciet alleen hun resultante.
+  Geen onbedoelde conclusies over evenwicht of draaieffecten.
+- Eigen hulplijnen met muis, twee tikken, touchslepen of toetsenbord.
+  De corrector beoordeelt beide lijnen, het krachtgetal en de resultantepijl.
+- Expliciete keuze voor geen pijl bij 0 N, inclusief correcte nulcontrole.
+- Gerichte feedback, uitwerkingen en acht stapsgewijze demonstraties met
+  de bestaande animatieklok. Geen automatische constructie tijdens oefenen.
+- Op smalle schermen staat de nieuwe opgave gecentreerd. Bij constructie
+  komt P in beeld; normale verticale scrolling blijft buiten de tekenactie.
+
+### Bestanden en validatie
+
+`site/natuurkunde/krachten/krachten-optellen.js` bevat het onafhankelijke
+opgavenmodel, de corrector en de hulplijnbediening; het HTML-bestand koppelt
+dit aan de bestaande bediening. Geen bouwstap of externe afhankelijkheid.
+`bronnen/krachten/OPTELLEN-CONTROLE.md` beschrijft de natuurkundige keuzes,
+toleranties, meetgrenzen, toetsen en reproduceerbare tests.
+
+Nieuwe modeltest: 3.000 opgaven, 27.000 afwijzingscontroles, geslaagd.
+Nieuwe browsertest: desktop plus vier touchformaten, staand en liggend,
+inclusief toetsen, nulresultante, constructie, annuleren, score en alle
+acht demonstraties, geslaagd. Bestaande fase-2-generatortest: 1.000 opgaven,
+3.800 correcte en 7.000 verkeerde antwoorden, geslaagd. Bestaande fase-1-
+browsertests: alle vijf schermformaten, geodriehoek, vergrootglas, fijnregeling,
+uitleg, vrije modus en bootsimulatie, geslaagd.
+
+Geen test op fysieke touchapparaten en geen afzonderlijke Safari-, Firefox-
+of schermlezerproef. Voortgang blijft zoals voorheen sessiegebonden.
+Horizontaal verschuiven van het werkgebied blijft nodig op smalle schermen.

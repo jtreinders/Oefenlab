@@ -31,7 +31,7 @@ with sync_playwright() as w:
       const assert=(b,msg)=>{if(!b)throw Error(msg)},near=(a,b)=>Math.abs(a-b)<1e-8;
       const S=KT.S,P=KT.P,el=id=>document.getElementById(id);
       let count=0,rejected=0,accepted=0,nonWhole=0;const seen=new Set(),orient=new Set(),scales={},signatures={};
-      assert(KT.bank.length===25,'25 varianten');assert(el('niveaus').children.length===5,'vijf niveaus');
+      assert(KT.bank.length===25,'25 varianten');assert(Array.from(el('niveaus').children).slice(0,5).map(b=>b.dataset.n).join(',')==='1,2,3,4,5','bestaande vijf niveaus');
       function check(t,level,mutate,expected){
         S.klaar=false;S.demo=null;S.pogingen=0;
         Object.assign(P,{x:t.punt.x,y:t.punt.y,hoek:t.hoek,mm:t.mm});
