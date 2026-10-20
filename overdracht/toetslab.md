@@ -13,6 +13,7 @@ druk en gecombineerde toepassingen. Punt- en pijlvragen werken met muis,
 touch, pen en toetsenbord; coördinateninvoer is gelijkwaardig.
 Zie [`toetslab-krachten-fase4.md`](toetslab-krachten-fase4.md) voor inhoud,
 beoordeling, marges, hergebruik en testresultaten.
+Ter controle: [PR #39](https://github.com/jtreinders/Oefenlab/pull/39).
 
 ## Eerdere aanvulling: vergelijkingen, fase 3 — 20 oktober 2026
 

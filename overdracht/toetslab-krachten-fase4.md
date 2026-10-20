@@ -4,6 +4,7 @@
 Opdracht van de eigenaar: “Start fase 4”, vervolgens “Ga verder”.
 Branch: `codex/toetslab-krachten`, vanaf actuele GitHub-main
 `16226f29fe64c8fca201430d4b16ca53a19151f5` (gemergde fase 3, PR #38).
+Ter controle: [PR #39](https://github.com/jtreinders/Oefenlab/pull/39).
 Geen merge of publicatie uitgevoerd.
 
 ## Inhoud en leerlijn
@@ -226,3 +227,15 @@ kop-staart-/parallellogramhulplijnbeoordeling, rotatiedynamica, materiaaleigensc
 PDF/export of vervanging van bestaande afbeeldingen toegevoegd. De bestaande
 lesapps bieden de uitgebreide constructie-oefeningen. Deze fase wijzigt alleen
 Toetslab; release vereist afzonderlijke expliciete goedkeuring van de eigenaar.
+
+
+## Oplevering
+
+De definitieve sitebuild is na de aangescherpte veertabel-/figuurcontrole nogmaals
+via de volledige krachtenbrowsertest gecontroleerd: alle vier breedtes en de
+extra touch-/pen-/cancel-/focus-/vraagwisselcontroles geslaagd. Een voorafgaande
+extra startpoging bleef bij het aanvragen van lokale servertoegang hangen;
+die poging telt niet mee als testresultaat. De daaropvolgende volledige run is
+wel geslaagd. Branch en code staan in PR #39; overdracht en testuitslag zijn
+bijgewerkt. Werkkaart: **Ter controle**. Alleen de eigenaar kan na afzonderlijk
+releaseakkoord laten samenvoegen/publiceren.
