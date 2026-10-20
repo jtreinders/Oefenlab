@@ -135,3 +135,11 @@ De volledige grote corpusproef hieronder test 10.000 gevallen per rij. Dit zijn 
 | balans:notatie:3 | 10000 | 10000 | 0 | 0 |
 | balans:notatie:4 | 10000 | 10000 | 0 | 0 |
 | balans:notatie:5 | 10000 | 10000 | 0 | 0 |
+
+## Pullrequest en automatische GitHub-controles
+
+Oplevering: [PR #40 — Vergelijkingen fase 3: stap voor stap inklemmen](https://github.com/jtreinders/Oefenlab/pull/40), open ter beoordeling. De branch staat op actuele main `d72dc21`; de vergelijking bevat precies de 27 hierboven afgebakende bestanden en geen wijzigingen aan andere labs. De lokale branch is gelijkgemaakt aan de GitHub-commit met SHA-gecontroleerde Git-objecten via de connector, omdat de shell-token niet werkte.
+
+GitHub-run op implementatiecommit `75bd18a`: **regressies geslaagd**, maar de algemene job **controle mislukt**. Exacte melding: `bronnen/tests/ruimte-browser.py:92`, vergelijking van het aangrijpingspunt met de diepgang bij een bootopgave in `site/natuurkunde/krachten/krachten-tekenen.html`. De eerdere ruimtelijke bootcontroles en andere controles in die job slagen. [Mislukte job en log](https://github.com/jtreinders/Oefenlab/actions/runs/39418793979/job/118614293640).
+
+Deze Krachten-pagina, de bijbehorende bron en de ruimtelijke browsertest zijn niet veranderd door deze PR. De oorzaak binnen Krachten is in deze opdracht niet verder vastgesteld; er wordt dus geen willekeurige of reeds bewezen bekende storing geclaimd. **De algemene CI is hiermee een expliciete blokkade voor een volledig groene repositorycontrole.** Die valt buiten de afgebakende Vergelijkingen-opdracht en is niet stilzwijgend gerepareerd of uitgezet. De gerichte Vergelijkingen-resultaten hierboven blijven geldig. Geen merge of publicatie uitgevoerd.
