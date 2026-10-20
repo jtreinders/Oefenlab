@@ -78,3 +78,7 @@ Voor oplevering opnieuw opgehaald: `main` ging van `3910102` naar `f93de79` door
 ## Algemene sitecontrole
 
 `tools/browsertest.py` is ongewijzigd uitgevoerd via een tijdelijke launch-wrapper die het aanwezige `/usr/bin/chromium` kiest: **57 pagina’s in orde**, met alleen de twee bekende breedtewaarschuwingen in Schakelingenlab (567 en 615 px op een scherm van 390 px). Die bestanden zijn niet aangepast. Deze algemene controle liep vóór de laatste correctie aan de puntkoppeling; de nieuwe tekenstap is daarna opnieuw volledig getest in de twaalf gerichte browsercombinaties en de DOM-regressie.
+
+## Vervolg: fase 3
+
+De afzonderlijk gevraagde volgende fase voegt procescontrole bij inklemmen toe. Zie [vergelijkingen-fase3.md](vergelijkingen-fase3.md). Zelf tekenen en de bestaande grafiekbeoordeling blijven behouden; de fase-2-controles zijn als regressie opnieuw uitgevoerd.

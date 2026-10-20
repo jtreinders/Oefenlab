@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const root=path.resolve(__dirname,'..'),N=Number(process.env.CASES||10000),seed=0x19761983;
 let state=seed;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/2**32};
 const c={window:{},localStorage:{getItem:()=>null},Math:math,console};vm.createContext(c);
-for(const file of ['lib.js','graph.js','gen.js','pg.js','pl.js']){let s=fs.readFileSync(path.join(root,file),'utf8');if(['pg.js','pl.js'].includes(file))s=s.slice(0,s.indexOf('initPage('));vm.runInContext(s,c)}
+for(const file of ['lib.js','graph.js','klemproces.js','gen.js','pg.js','pl.js']){let s=fs.readFileSync(path.join(root,file),'utf8');if(['pg.js','pl.js'].includes(file))s=s.slice(0,s.indexOf('initPage('));vm.runInContext(s,c)}
 const captures=[];
 for(const key of ['tableStep','plotStep','klemStep','genPair','genLine','genAB']){const original=c[key];c[key]=function(...args){const out=original(...args);captures.push({key,args,out});return out}}
 const val=q=>{assert(q&&Number.isSafeInteger(q.n)&&Number.isSafeInteger(q.d)&&q.d>0);return q.n/q.d};
