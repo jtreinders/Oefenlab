@@ -61,12 +61,14 @@ function response(learner,id,ok,helped=false,at=1000,candidate=null){const s=ski
 test('adaptiviteit: stabiel, per vaardigheid, hints, herhaling en drempels',()=>{
  const learner=newLearner();response(learner,'a.mul',false);assert.equal(learner.skills['a.mul'].tier,1);
  for(let i=0;i<40;i++)response(learner,'a.mul',true,false,1000+i);assert.equal(learner.skills['a.mul'].tier,5);assert.equal(learner.skills['a.mul'].mastered,true);assert.equal(Object.keys(learner.firstMastery).length,1);
+ const ceiling=newLearner();skillState(ceiling,'a.mul').tier=5;response(ceiling,'a.mul',true);response(ceiling,'a.mul',true);assert.equal(response(ceiling,'a.mul',true).decision,'consolidate');
  assert.equal(skillState(learner,'b.add').tier,1);assert.equal(skillState(learner,'b.add').mastered,false);
  const hint=newLearner();for(let i=0;i<40;i++)response(hint,'a.mul',true,true);assert.equal(hint.skills['a.mul'].tier,1);assert.equal(hint.skills['a.mul'].mastered,false);
  const mixed=newLearner();for(let i=0;i<40;i++)response(mixed,'b.add',i%2===0);assert.equal(mixed.skills['b.add'].tier,1);
  const s=learner.skills['a.mul'],before=s.tier;response(learner,'a.mul',false);assert.equal(s.tier,before);response(learner,'a.mul',false);response(learner,'a.mul',false);assert.equal(s.tier,before-1);
- const reviewAt=1000+8*86400000;assert.equal(due(s,reviewAt),true);response(learner,'a.mul',false,false,reviewAt);assert.equal(due(s,reviewAt),true);for(let i=0;i<3;i++)response(learner,'a.mul',true,false,reviewAt);assert.equal(due(s,reviewAt),false);
+ const reviewer=newLearner();for(let i=0;i<40;i++)response(reviewer,'a.mul',true,false,1000);const rs=reviewer.skills['a.mul'];const reviewAt=1000+8*86400000;assert.equal(due(rs,reviewAt),true);response(reviewer,'a.mul',false,false,reviewAt);assert.equal(due(rs,reviewAt),true);for(let i=0;i<3;i++)response(reviewer,'a.mul',true,false,reviewAt);assert.equal(due(rs,reviewAt),false);
  const sample={tier:3,history:Array.from({length:12},(_,i)=>({tier:3,correct:i!==0,helped:false,variant:i%2?'direct':'context'}))};assert.equal(mastery(sample),true);sample.history[1].correct=false;assert.equal(mastery(sample),false);assert.equal(mastery({...sample,history:sample.history.slice(0,10)}),false);
+ const fading=newLearner();for(let i=0;i<40;i++)response(fading,'a.mul',true);const first=fading.firstMastery['a.mul'].eventId;for(let i=0;i<12;i++)response(fading,'a.mul',false);assert.equal(fading.skills['a.mul'].mastered,false);for(let i=0;i<40;i++)response(fading,'a.mul',true);assert.equal(fading.skills['a.mul'].mastered,true);assert.equal(fading.firstMastery['a.mul'].eventId,first);
 });
 test('sessie: tien antwoorden, gemengd, afbreken, hints, export en idempotentie',()=>{
  const p=new Practice();p.start({skillIds:['a.mul','b.add','c.graph'],sessionId:'mixed',seed:9});const seen=new Set();
