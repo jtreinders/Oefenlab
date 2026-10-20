@@ -18,8 +18,10 @@ async function main(){
  async function context(width,touch=false,blocked=false){const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:touch});const pg=await ctx.newPage();pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});if(blocked)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});});return {ctx,pg};}
  async function fixture(pg,id,tier=1,variant=skills[id].variants[0]){
   const p=new Practice();p.start({skillIds:[id],sessionId:'browser-'+id+'-'+tier,seed:42});p.session.pending.tier=tier;p.session.pending.variant=variant;p.internal=null;
-  await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});return generate(p.session.pending);
+  await load(pg,p);return generate(p.session.pending);
  }
+ async function load(pg,p){await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
+ async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
   if(a.kind==='table'||a.kind==='graph'){for(let i=0;i<a.values.length;i++)await pg.locator('.table-value').nth(i).fill(a.values[i]);}
@@ -44,6 +46,42 @@ async function main(){
  {const {ctx,pg}=await context(1280);const q=await fixture(pg,'a.mul');await pg.locator('#hint').click();await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);let saved=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));assert.equal(saved.session.results.length,1);assert.equal(saved.session.results[0].correct,false);assert.equal(saved.session.results[0].helped,true);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();await pg.locator('#abort').click();await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/afgebroken/);await ctx.close();}
  {const {ctx,pg}=await context(390,false,true);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#storage').innerText(),/geblokkeerd/);await pg.locator('#abort').click();await pg.locator('#again').click();await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#progress').innerText(),/telt niet mee/);await ctx.close();}
  {const {ctx,pg}=await context(1280);await fixture(pg,'a.mul');for(let i=0;i<10;i++){const pending=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.pending);await fill(pg,generate(pending));await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/Reeks afgerond: 10 van 10/);await ctx.close();}
- assert.deepEqual(failures,[]);console.log(`PASS: ${count} vaardigheid/niveau/schermcombinaties; grafiek met muis, touch en toetsen; hints, verbeteren, herladen, afbreken, vrije modus, tien opgaven afronden en geblokkeerde opslag. Geen consolefouten, 404 of externe verzoeken.`);
+ // G1: een echte worker hervat een hulproute, bewaart zelfstandige successen
+ // en keert ook na afbreken terug naar de oorspronkelijke vaardigheid.
+ {const {ctx,pg}=await context(1280),p=new Practice();
+  p.start({skillIds:['b.add'],sessionId:'browser-g1-route'});
+  for(let i=0;i<3;i++){const q=p.next();p.submit(q.questionId,'onjuist');}p.next();
+  const original=structuredClone(p.learner.skills['b.add']);await load(pg,p);
+  await fill(pg,generate((await saved(pg)).session.pending));await pg.reload();
+  await pg.locator('#progress').filter({hasText:'Opgave 5 van 10'}).waitFor();
+  assert.equal((await saved(pg)).session.pending.skillId,'b.equivalent');
+  await fill(pg,generate((await saved(pg)).session.pending));await pg.locator('#next').click();
+  await pg.locator('#level').filter({hasText:'Breuken optellen'}).waitFor();
+  const returned=await saved(pg);assert.equal(returned.session.pending.skillId,'b.add');assert.deepEqual(returned.learner.skills['b.add'],original);
+  await pg.locator('#abort').click();await pg.locator('#again').click();await pg.locator('#module').selectOption('B');await pg.locator('#skill').selectOption('b.add');await pg.locator('#start').click();
+  await pg.locator('#prompt').waitFor({state:'visible'});assert.equal((await saved(pg)).session.pending.skillId,'b.add');await ctx.close();
+ }
+ // G1: twee gemengde reeksen van tien via de UI, met herladen en JSON-export.
+ {const {ctx,pg}=await context(390);let p=new Practice();
+  p.learner.skills['a.mul']={tier:5,streak:0,errors:0,history:[],mastered:false,lastPractice:null,reviewPassedAt:null};
+  for(let session=0;session<2;session++){
+   p.start({skillIds:['a.mul','b.add'],sessionId:'browser-g1-mixed-'+session,seed:42});await load(pg,p);
+   for(let i=0;i<10;i++){
+    const q=generate((await saved(pg)).session.pending);
+    if(q.skillId==='a.mul')await fill(pg,q);
+    else{await pg.locator('#answer').fill('onjuist');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});}
+    if(i===4){await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 6 van 10'}).waitFor();}
+    else{await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}
+   }
+   await pg.locator('#result').waitFor({state:'visible'});const state=await saved(pg),rows=state.session.results;
+   assert.equal(rows.length,10);assert.ok(rows.some(r=>r.skillId==='a.mul'));assert.ok(rows.some(r=>r.skillId==='b.add'));
+   assert.equal(state.learner.skills['a.mul'].tier,5);assert.equal(state.learner.skills['b.add'].mastered,false);
+   const download=pg.waitForEvent('download');await pg.locator('#export').click();const stream=await(await download).createReadStream();let data='';for await(const chunk of stream)data+=chunk;
+   const result=JSON.parse(data);assert.deepEqual(Object.keys(result).sort(),['contractVersion','sessionId','eventId','status','completedTen','allTenCorrect','results','firstMasteredSkills','events'].sort());
+   assert.equal(result.contractVersion,'1.0');assert.equal(result.completedTen,true);assert.equal(result.allTenCorrect,false);assert.deepEqual(result.results,rows);
+   p=new Practice(state.learner,state.session);
+  }await ctx.close();
+ }
+ assert.deepEqual(failures,[]);console.log(`PASS: ${count} vaardigheid/niveau/schermcombinaties; grafiek met muis, touch en toetsen; hints, verbeteren, herladen, afbreken, vrije modus, tien opgaven afronden en geblokkeerde opslag. G1: hulproute hervatten/terugkeer/afbreken, twee gemengde reeksen en resultaat-export. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
