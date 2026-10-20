@@ -47,7 +47,7 @@ with sync_playwright() as pw:
    card.scroll_into_view_if_needed();expect(card.locator('.typering')).to_be_visible()
    assert card.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2')
   actual=page.locator('.niveau-label').all_text_contents()
-  assert len(actual)==21 and actual.count('2 vmbo')==5 and actual.count('3/4 vmbo')==7,actual
+  assert len(actual)==22 and actual.count('2 vmbo')==5 and actual.count('3/4 vmbo')==7 and actual.count('Voorkennis')==1,actual
   assert '2 vmbo / 2 havo-vwo' in actual and actual.count('Havo-vwo')==2
   for label in page.locator('.niveau-label').all():expect(label).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth')<=width+2

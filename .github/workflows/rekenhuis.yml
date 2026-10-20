@@ -1,0 +1,26 @@
+name: Rekenhuis fase 1
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  rekenhuis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Munten, boosters, wereld en opslag
+        run: node --test bronnen/rekenhuis/tests/model.test.mjs
+      - name: Browser klaarzetten
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rekenhuis" --no-audit --no-fund playwright@1.47.0
+          node "$RUNNER_TEMP/rekenhuis/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Muis, touch, toetsenbord en herstel
+        env:
+          NODE_PATH: ${{ runner.temp }}/rekenhuis/node_modules
+          PYTHON: python3
+        run: node bronnen/rekenhuis/tests/browser.cjs
