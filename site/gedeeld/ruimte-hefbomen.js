@@ -10,7 +10,7 @@ export function leverModel(read,arm){
   if(topic<2){
     const a=c.angle*Math.PI/180;force(c.point,.65*Math.cos(a),.65*Math.sin(a),'#c2410c','F');add(m.ball(.045,'#c2410c',[c.point-c.pivot,0,0]));
     if(state.mode!=='explain'||state.step>=1)add(m.rod([c.point-c.pivot-1.5*Math.cos(a),-1.5*Math.sin(a),0],[c.point-c.pivot+1.5*Math.cos(a),1.5*Math.sin(a),0],.008,'#8d99a7'));
-    if(state.mode==='free'||state.solved||state.mode==='explain'&&state.step>=2){const foot=arm(c.pivot,c.point,c.angle);add(m.rod([0,0,.05],[foot.x-c.pivot,foot.y,.05],.016,'#1d4fd8'));add(m.label('loodrechte arm',[(foot.x-c.pivot)/2,foot.y/2+.2,.1],.2));}
+    if(state.mode==='free'&&c.guides!==false||state.solved||state.mode==='explain'&&state.step>=2){const foot=arm(c.pivot,c.point,c.angle);add(m.rod([0,0,.05],[foot.x-c.pivot,foot.y,.05],.016,'#1d4fd8'));add(m.label('loodrechte arm',[(foot.x-c.pivot)/2,foot.y/2+.2,.1],.2));}
   }else if(state.mode==='free'&&c.workshop&&(topic===2||topic===4)){
     const balance=window.Hefbomen.model.balance(c);
     c.weights.forEach((w,i)=>{const stacked=c.weights.slice(0,i).filter(a=>Math.abs(a.x-w.x)<.2).length;add(m.box([.22,.22,.25],'#d1e3d5',[w.x-c.pivot,-.25-stacked*.24,0]));force(w.x,0,-.65,'#c2410c',balance.items[i].F+' N');});

@@ -39,5 +39,21 @@ with sync_playwright() as p:
  assert page.locator('#drawing').evaluate('(el)=>{const rect=el.getBBox(),v=document.querySelector("#scene").viewBox.baseVal;return rect.y+rect.height<=v.height}')
  page.screenshot(path='/tmp/hefbomen-acht-gewichten.png',full_page=True)
  page.locator('[data-view="3d"]').click();page.wait_for_function('OefenlabRuimte.current.g.name==="hefboom-model"');assert not page.locator('.ol-ruimte').get_attribute('data-error')
+ # Lifecycle cancellation: blur, navigation and secondary touch; drag does not scroll.
+ free(2);a=xy(200,277);z=xy(250,277)
+ scroll=page.evaluate('window.scrollY');touch(cdp,'touchStart',[(1,*a)]);touch(cdp,'touchMove',[(1,*z)])
+ assert page.evaluate('window.scrollY')==scroll
+ before=page.evaluate('Hefbomen.getState().c.weights[0].x')
+ touch(cdp,'touchStart',[(1,*z),(2,*xy(500,270))])
+ assert page.evaluate('Hefbomen.getState().c.weights[0].x')==before
+ page.evaluate('window.dispatchEvent(new Event("blur"))')
+ touch(cdp,'touchMove',[(1,*xy(300,277)),(2,*xy(520,270))]);touch(cdp,'touchEnd',[])
+ assert page.evaluate('Hefbomen.getState().c.weights[0].x')==before
+ # Navigating with capture must leave the next scene unchanged.
+ touch(cdp,'touchStart',[(1,*xy(200+200*(before-.5),277))]);free(5);touch(cdp,'touchMove',[(1,*xy(500,300))]);touch(cdp,'touchEnd',[])
+ assert page.evaluate('Hefbomen.getState().c.pull')==0
+ g=page.evaluate('Hefbomen.model.pulleyGeometry("two",0)');a=xy(g['free']['x'],g['free']['y'])
+ touch(cdp,'touchStart',[(1,*a)]);page.evaluate('window.dispatchEvent(new Event("blur"))');touch(cdp,'touchMove',[(1,a[0],a[1]+40)]);touch(cdp,'touchEnd',[])
+ assert page.evaluate('Hefbomen.getState().c.pull')==0
  assert not errors,errors;ctx.close();b.close()
 print('PASS browseremulatie: pen verplaatst gewicht en D; touchcancel ruimt op; geodriehoek slepen; 3D draaien en pinch-zoom. Geen fysieke touch-/pentest.')

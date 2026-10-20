@@ -21,6 +21,8 @@ voer de oude patchscripts niet opnieuw uit.
 ## Geautomatiseerde controles
 
 ```sh
+node bronnen/hefbomen/tests/audit.cjs
+node bronnen/hefbomen/tests/assessment.cjs
 node bronnen/hefbomen/tests/model.cjs
 node bronnen/hefbomen/hefbomen-work/test.cjs
 node bronnen/hefbomen/tests/workshop.cjs
@@ -47,3 +49,9 @@ netwerkverbindingen en browserprocessen toestaan.
 Zie `NATUURKUNDIGE-CONTROLE.md` voor de audit en `AFBEELDINGEN-GEWENST.md` voor
 ontbrekende praktijkfoto’s. Uitkomsten en beperkingen staan in
 `overdracht/hefbomen.md`. Browseremulatie vervangt geen fysieke touch- of pentest.
+
+Opdracht 2 (20 oktober 2026): 48 oefenvarianten, afzonderlijke hulp-/foutregistratie,
+opgavespecifieke toleranties en numerieke invoeralternatieven. `audit.cjs`
+controleert 10.020 opgaven uit de actuele bankvoorbereiding zonder DOM, met
+onafhankelijk afgeleide antwoorden; `assessment.cjs` doorloopt alle 48 varianten
+in de echte leerlingpagina en controleert registratie, invoer en animatietekens.

@@ -5,6 +5,33 @@ const g=10,rad=a=>a*Math.PI/180;
 const kinds={fixed:{name:'Vaste katrol',n:1},loose:{name:'Losse katrol',n:2},two:{name:'Eén vaste + één losse katrol',n:2},three:{name:'Takel met drie dragende touwdelen',n:3},four:{name:'Twee vaste + twee losse katrollen',n:4},six:{name:'Takel met zes dragende touwdelen',n:6}};
 const model={g,kinds,
  arm(p,a,angle){const ux=Math.cos(rad(angle)),uy=Math.sin(rad(angle)),d=p-a;return {x:a+d*ux*ux,y:d*ux*uy,l:Math.abs(d*uy),momentSign:Math.abs(d*uy)<1e-9?0:Math.sign((a-p)*uy)};},
+ // Cartesian coordinates: x right, y up; counterclockwise positive.
+ torque(p,a,F,angle){const arm=this.arm(p,a,angle);return F*arm.l*arm.momentSign;},
+ // Parameterized extensions; the original exercise bank remains available.
+ exercise(topic,index){
+  const cycle=Math.floor(index/(topic===5?12:topic===3||topic===4?6:8)),v=index%(topic===5?12:topic===3||topic===4?6:8),mass=10+5*(cycle%9),arm=.5+.25*(cycle%5);
+  if(topic===0&&v===6)return {question:'Welke letter wijst het draaipunt aan?',answer:'D',unit:'',hint:'Zoek de steun waar de balk om kan draaien.',solution:'D is het draaipunt.',choices:['A','D'],difficulty:'Basis'};
+  if(topic===2&&v>=6){const F=mass*10,target=v===6?F*2:2;
+   return {question:v===6?'Stel F₂ in totdat de hefboom in evenwicht is.':'Verschuif het aangrijpingspunt van F₂ totdat de hefboom in evenwicht is.',answer:target,unit:v===6?'N':'m',hint:'Vergelijk F₁ × l₁ en F₂ × l₂. Verander alleen de aangeboden instelling.',solution:'De twee tegengestelde momenten zijn gelijk.',interactive:v===6?'F2':'right',difficulty:'Toepassen',config:{pivot:1.5,left:.5,right:v===6?2:2.5,F1:F,F2:v===6?50:F*2,mass:0}};
+  }
+  if(topic===5&&v>=10){const n=[1,2,3,4,6][cycle%5],kind={1:'fixed',2:'two',3:'three',4:'four',6:'six'}[n],height=.1+.05*(cycle%7);
+   return v===10?{question:'De last stijgt '+height.toFixed(2).replace('.',',')+' m. Bereken de arbeid van de trekkracht in joule.',answer:mass*10*height,unit:'J',hint:'Bij ideale katrollen geldt Ftrek × s = Flast × h.',solution:'Arbeid = Flast × h = '+mass*10+' × '+height.toFixed(2)+' J.',difficulty:'Verdieping',config:{kind,load:mass}}:
+   {question:'De massa van de last verdubbelt. De opstelling blijft gelijk. Wat gebeurt er met de trekkracht?',answer:'verdubbelt',unit:'',choices:['halveert','blijft gelijk','verdubbelt'],hint:'Het aantal dragende touwdelen blijft gelijk.',solution:'Ftrek = Flast / n. Bij gelijk n verdubbelt de trekkracht.',difficulty:'Basis',config:{kind,load:mass}};
+  }
+  if(topic<2&&v>=6){const angle=topic===0?0:v===6?-30:-90,F=mass*10,factor=topic===0?0:v===6?.5:1;
+   return {question:topic===0?'De kracht werkt door D. Bereken het moment.':'Bereken het moment van deze kracht. De loodrechte arm is gegeven.',answer:F*arm*factor,unit:'N·m',given:'Afstand D–A = '+arm+' m. Loodrechte arm = '+(arm*factor)+' m.',hint:'Gebruik de loodrechte arm, niet de afstand langs de balk.',solution:'M = F × loodrechte arm.',difficulty:'Verdieping',config:{pivot:1,point:1+arm,angle,F}};
+  }
+  return null;
+ },
+ answer(raw,task){
+  const match=String(raw).trim().match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(.*?)$/);
+  if(!match)return {ok:false,reason:'number'};
+  const value=Number(match[1].replace(',','.')),unit=match[2].replace(/\s/g,'').replace('⋅','·');
+  const allowed=task.unit==='N·m'?['N·m','Nm','N*m']: [task.unit];
+  if(unit&&!allowed.includes(unit))return {ok:false,reason:'unit'};
+  const tolerance=task.exact?0:task.tolerance??(task.construct?.035:.005000001);
+  return {ok:Math.abs(value-task.answer)<=tolerance,reason:'value'};
+ },
  moment(F,l){return F*l;},
  balance(c){const forces=c.weights?c.weights.map(w=>({x:w.x,F:w.mass*g})): [{x:c.left,F:c.F1},{x:c.right,F:c.F2}];forces.push({x:1.5,F:c.mass*g});let ccw=0,cw=0;const items=forces.map(i=>{const l=Math.abs(i.x-c.pivot),moment=-(i.x-c.pivot)*i.F;if(moment>0)ccw+=moment;else cw-=moment;return {...i,l,moment};});return {ccw,cw,net:ccw-cw,items};},
  pulley(n,m,s){if(!Number.isInteger(n)||n<1||!Number.isFinite(m)||m<0||!Number.isFinite(s))throw Error('Ongeldige katrolgegevens');return {force:m*g/n,height:s/n,load:m*g};},
