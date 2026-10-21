@@ -24,3 +24,9 @@ node bronnen/rekenhuis/visueel/capture-example.cjs
 Optioneel: `REKENHUIS_BROWSER` (lokaal Chromium/Edge-pad), `REKENHUIS_URL` (app-URL, standaard poort 8099), `REKENHUIS_VISUAL_SCREENSHOTS` (uitvoermap). De capture gebruikt alleen geïsoleerde browsercontexten en de bestaande gekochte testwereld; persoonlijke browseropslag wordt niet aangeraakt.
 
 Een losse, valide beoordelingssave met precies één kamer/tuin is `voorbeeld-tuin.json`, gemaakt met `node bronnen/rekenhuis/visueel/example.mjs --export`. Gebruik een apart privévenster voor import; deze vervangt daar het spel. De fixture bevat geen leerlinggegevens en gebruikt uitsluitend bestaande koop-/plaats-/beloningsfuncties.
+
+## Vooronderzoek 4C
+
+`node bronnen/rekenhuis/visueel/analyse-boom.cjs` leest de acht bestaande boomaanzichten (fase 4 en 4B). Met lokale ontwikkelpakketten `sharp` en `playwright` maakt het script verliesloze rasterexports in het geheugen, meet de bytes en schrijft een JSON-nulmeting en tabletscreenshot naar `overdracht/rekenhuis-4c-vooronderzoek/`. Alle aanzichten staan op dezelfde schaal en hetzelfde vloeranker. Optioneel `NODE_PATH` en `REKENHUIS_BROWSER`; geen nieuwe runtime-afhankelijkheden.
+
+Dit is **geen fase-4C-boom of renderbenchmark**. De aparte boomreferentie van de opdrachtgever ontbreekt nog. Zie [vooronderzoek en openstaand werk](../../../overdracht/REKENHUIS-4C-VOORONDERZOEK.md). Na ontvangst volgen de illustratie, drieversievergelijking en prestatieproeven van de daadwerkelijk nieuwe boom. De bestaande conceptfoto wordt niet vervangen.
