@@ -55,3 +55,14 @@ test('opslag, export/import, dubbele resultaten na herstel en beschadiging',()=>
  for(const alter of [s=>s.coins++,s=>s.schemaVersion=2,s=>s.inventory[0].catalogId='missing',s=>s.inventory[0].placement.x=6,s=>s.receipts.push(s.receipts[0]),s=>s.boosters.active={type:'unknown',remaining:1}]){const bad=structuredClone(s);alter(bad);assert.throws(()=>importGame(JSON.stringify(bad)));}
  const blocked={getItem(){throw Error();},setItem(){throw Error();}};assert.equal(load(blocked).writable,false);assert.equal(save(blocked,s),false);value='broken';assert.equal(load(storage).writable,false);assert.equal(value,'broken');
 });
+test('actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets',()=>{
+ const s=newGame();buy(s,'triple');activate(s,'triple');const restored=importGame(exportGame(s));assert.deepEqual(restored.boosters,s.boosters);
+ const below=simulate({relation:'below'});reward(restored,below);const snapshot=exportGame(restored);assert.throws(()=>reward(restored,below));assert.equal(exportGame(restored),snapshot);
+ const receipt=reward(restored,simulate({mastery:true}));assert.equal(receipt.total,90);assert.equal(restored.boosters.active,null);validateGame(restored);
+});
+test('plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata',()=>{
+ const original=catalog.find(i=>i.id==='desk'),index=catalog.indexOf(original),s=newGame();buy(s,'desk','desk');buy(s,'plant','plant');
+ function exercise(){const copy=structuredClone(s);place(copy,'desk','room-1',1,1,1);assert.throws(()=>place(copy,'plant','room-1',1,2));place(copy,'plant','room-1',4,4);validateGame(copy);return exportGame(copy);}
+ const before=exercise();
+ try{catalog[index]={...original,color:'#17703f',height:150,assetVersion:2,visual:{views:['a.svg','b.webp','c.svg','d.webp'],anchor:{x:80,y:120},animation:{frames:['a.webp','b.webp'],frameMs:160}}};assert.equal(exercise(),before);}finally{catalog[index]=original;}
+});
