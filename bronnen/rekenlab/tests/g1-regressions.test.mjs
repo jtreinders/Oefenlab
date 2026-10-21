@@ -12,7 +12,7 @@ let serial=0;
 function play(p,n,{ids=['a.mul'],mode='adaptive',respond=()=>({correct:true}),at=1000}={}){
  const rows=[];
  for(let i=0;i<n;i++){
-  if(p.session?.status!=='active')p.start({skillIds:ids,mode,seed:Math.imul(++serial,2654435761)>>>0,sessionId:`g1-${serial}`});
+  if(p.session?.status!=='active')p.start({skillIds:ids,mode,seed:Math.imul(++serial,2654435761)>>>0,sessionId:`g1-${serial}`,now:at});
   const q=generate(p.next(at)),choice=respond(q,i,p);
   if(choice.hint)p.hint();
   const row=p.submit(q.questionId,choice.correct?answer(q):'onjuist',at);
@@ -176,7 +176,7 @@ test('G1: tien één-opgave-afbrekingen beginnen niet telkens bij dezelfde vaard
 test('G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakelijke herhaling',()=>{
  // Alleen deze planner-stresstest stelt consolidatie uit, zodat de due-bonus
  // 240 antwoorden lang actief blijft. Dit is geen nieuwe productdrempel.
- const p=new Practice(undefined,null,{promoteStreak:100000}),ids=Object.keys(skills),owners=[];
+ const p=new Practice(undefined,null,{promoteStreak:100000,reviewSuccesses:100000}),ids=Object.keys(skills),owners=[];
  const s=skillState(p.learner,'a.mul');s.mastered=true;s.masteredAt=1000;s.tier=5;
  // Geldige reeds bestaande beheersing heeft altijd een historisch eerste feit.
  p.learner.firstMastery['a.mul']={eventId:'g1-existing-first',skillId:'a.mul',at:1000};

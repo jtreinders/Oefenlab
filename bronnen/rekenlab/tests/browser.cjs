@@ -20,7 +20,11 @@ async function main(){
   const p=new Practice();p.start({skillIds:[id],sessionId:'browser-'+id+'-'+tier,seed});p.session.pending.tier=tier;p.session.pending.variant=variant;p.session.pending.seed=seed;p.internal=null;
   await load(pg,p);return generate(p.session.pending);
  }
- async function load(pg,p){await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
+ async function load(pg,p){await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
+  // Herstel kan nog next() uitvoeren nadat de eerste snapshot is opgeslagen.
+  // Injecteer de fixture pas nadat ook die oorspronkelijke UI-route klaar is.
+  await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});
+  await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
@@ -34,7 +38,7 @@ async function main(){
    for(const point of points)await place(point);
    if(a.kind==='graph'){await pg.locator('#line-mode').click();for(const point of [a.points[0],a.points.at(-1)])await place(point);}
   }
-  await pg.locator('#check').press('Enter');await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor({state:'visible'});const feedback=await pg.locator('#feedback').innerText();assert.match(feedback,/✓ Goed/);
+  await pg.locator('#check').press('Enter');try{await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor({state:'visible'});}catch(error){throw Error(JSON.stringify({skill:q.skillId,tier:q.tier,variant:q.variant,feedback:await pg.locator('#feedback').innerText(),pending:(await saved(pg))?.session?.pending})+' '+error.message);}const feedback=await pg.locator('#feedback').innerText();assert.match(feedback,/✓ Goed/);
  }
  for(const width of (process.env.REKENLAB_QUICK?[1280]:[390,768,1280])){const {ctx,pg}=await context(width);for(const id of (process.env.REKENLAB_QUICK?[]:Object.keys(skills)))for(const tier of (width===1280?[1,2,3,4,5]:[1,5]))for(const variant of (width===1280?skills[id].variants:[skills[id].variants[tier===1?0:1]])){
    const q=await fixture(pg,id,tier,variant);await pg.locator('#reset').click();await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`${id} ${width}: overloop`);count++;
@@ -112,6 +116,32 @@ async function main(){
   for(const snap of old.snapshots){const p=new Practice(structuredClone(snap.learner),structuredClone(snap.session)),q=generate(p.session.pending);await load(pg,p);await fill(pg,q);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();const state=await saved(pg);assert.equal(state.session.pending.generatorVersion,'1.0.0');assert.equal(state.session.results[0].correct,true);assert.equal(state.session.results[0].seed,q.seed);}
   await ctx.close();
  }
- assert.deepEqual(failures,[]);console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. Geen consolefouten, 404 of externe verzoeken.`);
+ // G3: herhaling door de echte UI/worker, met onderbreken en eerste-feitbehoud.
+ {const {ctx,pg}=await context(390),p=new Practice(),old=Date.now()-8*86400000;let serial=0;
+  for(let i=0;i<41;i++){if(p.session?.status!=='active')p.start({skillIds:['a.mul'],sessionId:'browser-g3-warm-'+serial,seed:1234+serial++,now:old});const q=generate(p.next(old));p.submit(q.questionId,q.answer.value,old);}
+  assert.equal(p.learner.skills['a.mul'].mastered,true);const ledger=structuredClone(p.learner.firstMastery);p.abort();p.start({skillIds:['a.mul'],sessionId:'browser-g3-review',seed:812});await load(pg,p);
+  await fill(pg,generate((await saved(pg)).session.pending));let state=await saved(pg);assert.equal(state.learner.skills['a.mul'].review.consecutive,1);assert.equal(state.learner.skills['a.mul'].reviewPassedAt,null);
+  await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
+  await pg.locator('#answer').fill('onjuist');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});const q=generate((await saved(pg)).session.results.at(-1));await fill(pg,q);
+  state=await saved(pg);assert.equal(state.learner.skills['a.mul'].review.failures,1);assert.equal(state.learner.skills['a.mul'].review.consecutive,0);assert.equal(state.session.improvements.length,1);assert.equal(state.session.results[1].correct,false);
+  await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 3 van 10'}).waitFor();state=await saved(pg);assert.equal(state.session.improvements.length,1);assert.deepEqual(state.learner.firstMastery,ledger);await pg.locator('#abort').click();await ctx.close();
+ }
+ // G3: actieve voortgang uit een afzonderlijke echte module-worker krijgt een
+ // andere identiteit na een antwoord; dezelfde export blijft exact gelijk.
+ {const {ctx,pg}=await context(1280),p=new Practice();p.start({skillIds:['a.mul'],sessionId:'browser-g3-active'});await load(pg,p);const q=generate(p.session.pending);
+  const exports=await pg.evaluate(async({snapshot,answer})=>{const w=new Worker(new URL('./worker.mjs',location.href),{type:'module'});let id=0;
+   async function rpc(method,...args){return new Promise((resolve,reject)=>{w.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);w.postMessage({id:++id,method,args});});}
+   try{const r=await rpc('restore',snapshot),before=r.value.summary;await rpc('submit',snapshot.session.pending.questionId,answer);const after=(await rpc('summary')).value,repeated=(await rpc('summary')).value;return {before,after,repeated};}finally{w.terminate();}
+  },{snapshot:p.snapshot(),answer:q.answer.value});assert.notEqual(exports.before.eventId,exports.after.eventId);assert.deepEqual(exports.after,exports.repeated);await ctx.close();
+ }
+ // G3: een defecte sessie en onleesbare JSON krijgen een herstelkopie; de
+ // geldige historische leerlingregistratie overleeft het wegvallen van de reeks.
+ {const {ctx,pg}=await context(1280),p=new Practice();p.learner.firstMastery['a.mul']={skillId:'a.mul',eventId:'browser-old-first',at:1000};p.start({skillIds:['a.mul'],sessionId:'browser-g3-corrupt'});const snap=p.snapshot();snap.session.pending.generatorVersion='onbekend';
+  await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),snap);await pg.reload();await pg.locator('#storage').filter({hasText:/historische feiten/}).waitFor();
+  let state=await saved(pg);assert.deepEqual(state.learner.firstMastery,p.learner.firstMastery);assert.equal(state.session,null);assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_recovery_v1'))),snap);
+  await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved(pg)).learner.firstMastery,p.learner.firstMastery);
+  await pg.evaluate(()=>localStorage.setItem('rekenlab_v1','{kapot'));await pg.reload();await pg.locator('#storage').filter({hasText:/beschadigd/}).waitFor();assert.equal(await pg.evaluate(()=>localStorage.getItem('rekenlab_recovery_v1')),'{kapot');await ctx.close();
+ }
+ assert.deepEqual(failures,[]);console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
