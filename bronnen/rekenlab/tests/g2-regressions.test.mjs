@@ -12,7 +12,7 @@ import {oracle,f,compare,expression} from './oracle-v2.mjs';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/v1-compat.json',import.meta.url)));
 const restored=p=>{const s=JSON.parse(JSON.stringify(p.snapshot()));return new Practice(s.learner,s.session);};
 let serial=0;
-function play(p,n,{ids=['a.mul'],respond=()=>true}={}){const rows=[];for(let i=0;i<n;i++){if(p.session?.status!=='active')p.start({skillIds:ids,seed:Math.imul(++serial,2654435761)>>>0,sessionId:'g2-'+serial});const q=generate(p.next(1000));rows.push(p.submit(q.questionId,respond(q,i,p)?oracle(q):'onjuist',1000));}return rows;}
+function play(p,n,{ids=['a.mul'],respond=()=>true}={}){const rows=[];for(let i=0;i<n;i++){if(p.session?.status!=='active')p.start({skillIds:ids,seed:Math.imul(++serial,2654435761)>>>0,sessionId:'g2-'+serial,now:1000});const q=generate(p.next(1000));rows.push(p.submit(q.questionId,respond(q,i,p)?oracle(q):'onjuist',1000));}return rows;}
 
 test('G2: 43.000 nieuwe opgaven, onafhankelijk orakel, alle tiers/varianten en gespreide seeds',()=>{
  let count=0;const kinds=new Set(),structures=new Map();

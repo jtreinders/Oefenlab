@@ -1,10 +1,18 @@
 import {skills,defaults,legacyVariants,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
-import {newLearner,skillState,record,relation,due,focusedTable} from './adaptive.mjs';
+import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
+import {reviewDefaults} from './review.mjs';
+const validId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
 export class Practice {
  constructor(learner=newLearner(),session=null,config={}){
-  this.learner=learner;this.session=session;this.config={...defaults,...config};this.internal=null;
+  this.learner=learner;this.session=session;this.config={...defaults,...reviewDefaults,...config};
+  for(const key of ['reviewSuccesses','reviewMinContents','reviewMinStructures'])if(!Number.isInteger(this.config[key])||this.config[key]<1)throw Error('Ongeldige herhalingsconfiguratie');
+  if(!Number.isFinite(this.config.reviewAfterDays)||this.config.reviewAfterDays<=0||!this.config.reviewIntervals||Object.entries(this.config.reviewIntervals).some(([id,days])=>!Object.hasOwn(skills,id)||!Number.isFinite(days)||days<=0))throw Error('Ongeldig herhalingsinterval');this.internal=null;
+  learner.sessionIds??=[];
+  for(const state of Object.values(learner.skills))for(const h of state.history||[]){const old=/^(.*):q\d+$/.exec(h.questionId||'')?.[1];if(old&&!learner.sessionIds.includes(old))learner.sessionIds.push(old);}
+  if(session&&!learner.sessionIds.includes(session.sessionId))learner.sessionIds.push(session.sessionId);
+  for(const [id,state] of Object.entries(learner.skills))state.skillId=id;
   if(session){session.generatorVersion??=session.pending?.generatorVersion||session.results?.at(-1)?.generatorVersion||'1.0.0';if(session.pending)session.pending.generatorVersion??=session.generatorVersion;}
   // Alleen planningsgegevens; nooit bewijs van een andere vaardigheid overnemen.
   const planner=learner.planner??={turn:0,last:{},routes:{},scaffolds:{},cooldowns:{}};
@@ -14,13 +22,17 @@ export class Practice {
   delete learner.supportRoute;delete learner.returnTo;
   if(session)delete session.returnTo;
  }
- start({skillIds,mode='adaptive',seed=1,sessionId=crypto.randomUUID()}){
-  if(!skillIds?.length||skillIds.some(id=>!skills[id])||!['lesson','support','adaptive'].includes(mode))throw Error('Ongeldige sessiekeuze');
+ start({skillIds,mode='adaptive',seed=1,sessionId=crypto.randomUUID(),now=Date.now()}){
+  if(!Number.isFinite(now)||!Number.isInteger(seed))throw Error('Ongeldige sessieparameters');
+  if(!Array.isArray(skillIds)||!skillIds.length||skillIds.some(id=>!Object.hasOwn(skills,id))||!['lesson','support','adaptive'].includes(mode))throw Error('Ongeldige sessiekeuze');
+  if(!validId(sessionId)||this.learner.sessionIds.includes(sessionId))throw Error('Ongeldig of al gebruikt sessie-ID');
   if(this.session?.status==='active')this.abort();
-  this.session={schema:1,sessionId,generatorVersion,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support:null};this.internal=null;return this.next();
+  this.learner.sessionIds.push(sessionId);
+  this.session={schema:1,sessionId,identityVersion:2,improvements:[],generatorVersion,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support:null};this.internal=null;return this.next(now);
  }
  question(){const p=this.session?.pending;if(!p)return null;this.internal??=generate(p);return publicQuestion(this.internal);}
  next(now=Date.now()){
+  if(!Number.isFinite(now))throw Error('Ongeldig tijdstip');
   const s=this.session;if(!s||s.status!=='active')return null;if(s.pending)return this.question();
   if(s.results.length>=10)throw Error('Tien antwoorden bereikt');
   const planner=this.learner.planner;
@@ -35,7 +47,7 @@ export class Practice {
   const ownerSkillId=chosen[0].id,route=planner.routes[ownerSkillId];
   const diagnostic=route?.phase==='practice',id=diagnostic?route.prerequisite:ownerSkillId;
   s.support=route||null;
-  const state=skillState(this.learner,id);let tier=state.tier;
+  const state=skillState(this.learner,id);state.skillId=id;const review=beginReview(state,now,this.config);let tier=state.tier;
   if(s.mode==='support'&&!route){
    let scaffold=planner.scaffolds[id];
    if(!scaffold||scaffold.tier!==state.tier)scaffold=planner.scaffolds[id]={tier:state.tier,correct:0,attempts:0,check:false};
@@ -47,15 +59,16 @@ export class Practice {
   const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:skills[id].variants,last=state.history.at(-1);
   const variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   const seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
-  s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,...(focus?{focusTable:focus.table}:{})};
+  s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,issuedAt:now,reviewId:review?.id??null,...(focus?{focusTable:focus.table}:{})};
   this.internal=null;return this.question();
  }
  hint(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return this.question().hint;}
  submit(questionId,answer,now=Date.now()){
+  if(!Number.isFinite(now))throw Error('Ongeldig tijdstip');
   const s=this.session;if(!s)throw Error('Geen sessie');const previous=s.results.find(x=>x.questionId===questionId);if(previous)return structuredClone(previous);
   if(s.status!=='active'||s.pending?.questionId!==questionId)throw Error('Deze opgave is niet actief');
   const q=this.internal??generate(s.pending),p=s.pending,result=check(q,answer);
-  const adaptation=record(this.learner,q,result,p.helped,now,this.config);
+  const adaptation=record(this.learner,q,result,p.helped,now,this.config,{issuedAt:p.issuedAt,reviewId:p.reviewId});
   const entry={eventId:`${s.sessionId}:answer:${questionId}`,questionId,skillId:q.skillId,generatorId:q.generatorId,generatorVersion:q.generatorVersion,seed:q.seed,tier:q.tier,variant:q.variant,features:q.features,difficultyRelation:p.difficultyRelation,helped:p.helped,...result,adaptation,at:now};
   s.results.push(entry);
   if(adaptation.firstMastery)s.events.push(adaptation.firstMastery);
@@ -89,8 +102,16 @@ export class Practice {
   if(s.results.length===10){s.status='completed';s.events.push({eventId:`${s.sessionId}:completed`,type:'session.completed'});}
   return structuredClone(entry);
  }
- retry(question,answer){return check(generate(question),answer);}
+ retry(question,answer,now=Date.now(),attemptId=crypto.randomUUID()){
+  const s=this.session,row=s?.results.find(r=>r.questionId===question.questionId);
+  if(!row||!validId(attemptId)||!Number.isFinite(now))throw Error('Ongeldige verbeterpoging');
+  s.improvements??=[];const previous=s.improvements.find(r=>r.attemptId===attemptId);
+  if(previous){if(previous.questionId!==row.questionId)throw Error('Verbeterpoging hoort bij een andere vraag');return structuredClone(previous.result);}
+  const result=check(generate(row),answer);
+  s.improvements.push({eventId:`${s.sessionId}:improvement:${s.improvements.length+1}`,attemptId,questionId:row.questionId,skillId:row.skillId,at:now,result:structuredClone(result)});
+  return result;
+ }
  abort(){if(this.session?.status==='active'){this.session.status='aborted';this.session.pending=null;this.internal=null;}return this.summary();}
- summary(){const s=this.session;if(!s)return null;return {contractVersion:'1.0',sessionId:s.sessionId,eventId:`${s.sessionId}:${s.status}`,status:s.status,completedTen:s.status==='completed'&&s.results.length===10,allTenCorrect:s.status==='completed'&&s.results.length===10&&s.results.every(r=>r.correct),results:structuredClone(s.results),firstMasteredSkills:structuredClone(s.events.filter(e=>e.skillId)),events:structuredClone(s.events)};}
+ summary(){const s=this.session;if(!s)return null;return {contractVersion:'1.0',sessionId:s.sessionId,eventId:s.status==='active'?`${s.sessionId}:result:active:${s.results.length}`:`${s.sessionId}:${s.identityVersion===2?'result:':''}${s.status}`,status:s.status,completedTen:s.status==='completed'&&s.results.length===10,allTenCorrect:s.status==='completed'&&s.results.length===10&&s.results.every(r=>r.correct),results:structuredClone(s.results),firstMasteredSkills:structuredClone(s.events.filter(e=>e.skillId)),events:structuredClone(s.events)};}
  snapshot(){return structuredClone({schema:1,learner:this.learner,session:this.session});}
 }

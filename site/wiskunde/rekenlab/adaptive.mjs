@@ -1,7 +1,9 @@
 import {skills,defaults,legacyVariants} from './skills.mjs';
+import {reviewDefaults,reviewDue,beginReview,recordReview} from './review.mjs';
+export {beginReview};
 export function newLearner(){return {schema:1,skills:{},firstMastery:{}};}
-export function skillState(learner,id){if(!skills[id])throw Error('Onbekende vaardigheid');return learner.skills[id]??=( {tier:1,streak:0,errors:0,history:[],mastered:false,lastPractice:null,reviewPassedAt:null} );}
-export function due(state,now,config=defaults){return state.mastered&&now-(state.reviewPassedAt??state.masteredAt??state.lastPractice)>=config.reviewAfterDays*86400000;}
+export function skillState(learner,id){if(!Object.hasOwn(skills,id))throw Error('Onbekende vaardigheid');return learner.skills[id]??=( {tier:1,streak:0,errors:0,history:[],skillId:id,mastered:false,lastPractice:null,reviewPassedAt:null} );}
+export function due(state,now,config=defaults){return reviewDue(state,now,{...reviewDefaults,...config});}
 export function mastery(state,config=defaults){
  const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window),n=recent.length;
  const numeric=state.tier>=3&&n>=config.minAnswers&&recent.filter(h=>h.correct).length*100>=config.correctPercent*n&&recent.filter(h=>h.correct&&!h.helped).length*100>=config.independentPercent*n&&new Set(recent.filter(h=>h.correct&&!h.helped).map(h=>h.variant)).size>=config.minVariants;
@@ -30,8 +32,11 @@ function tableRecord(s,q,result,helped,config){
  else{e.successes=0;e.facts=[];}
  e.facts=e.facts.slice(-config.tableReviewFacts);
 }
-export function record(learner,q,result,helped,now,config=defaults){
- const s=skillState(learner,q.skillId),reviewDue=due(s,now,config);
+export function record(learner,q,result,helped,now,config=defaults,issued=null){
+ config={...reviewDefaults,...config};
+ const s=skillState(learner,q.skillId);s.skillId=q.skillId;
+ const review=beginReview(s,now,config);
+ issued??={issuedAt:now,reviewId:review?.id};
  const calibrated=q.generatorVersion==='2.0.0';
  // Ook een nieuw verwerkt oud antwoord mag geen nieuwe claim zonder dekking
  // opleveren. Alleen een reeds bestaand historisch feit krijgt de overgang.
@@ -43,15 +48,16 @@ export function record(learner,q,result,helped,now,config=defaults){
  s.lastPractice=now;s.streak=result.correct&&!helped&&q.tier>=s.tier?s.streak+1:0;s.errors=!result.correct?s.errors+1:0;
  const recent=s.history.slice(-4),repeats=result.candidate?recent.filter(h=>h.candidate===result.candidate).length:0;
  let decision='continue';
- if(s.streak>=config.promoteStreak){decision=s.tier<5?'promote':'consolidate';s.tier=Math.min(5,s.tier+1);s.streak=0;if(reviewDue)s.reviewPassedAt=now;}
+ if(s.streak>=config.promoteStreak){decision=s.tier<5?'promote':'consolidate';s.tier=Math.min(5,s.tier+1);s.streak=0;}
  if(s.errors>=config.errorStreak){s.tier=Math.max(1,s.tier-1);s.errors=0;decision='support';}
  let firstMastery=null;
  if(s.history.filter(h=>h.tier>=s.tier&&h.generatorVersion==='2.0.0').length>=config.minAnswers)s.legacyBridge=false;
  const qualifies=mastery(s,config);if(s.mastered&&!qualifies)s.mastered=false;
  if(qualifies){
   if(!s.mastered)s.masteredAt=now;s.mastered=true;
-  if(!learner.firstMastery[q.skillId]){firstMastery={eventId:`mastery:${q.skillId}:${q.questionId}`,skillId:q.skillId,at:now};learner.firstMastery[q.skillId]=firstMastery;}
+  if(!learner.firstMastery[q.skillId]&&!s.firstMasteryUnknown){firstMastery={eventId:`mastery:${q.skillId}:${q.questionId}`,skillId:q.skillId,at:now};learner.firstMastery[q.skillId]=firstMastery;}
  }
- return {decision,diagnostic:repeats>=2?result.candidate:null,firstMastery};
+ const reviewResult=recordReview(s,q,result,helped,now,config,issued);
+ return {decision,diagnostic:repeats>=2?result.candidate:null,firstMastery,...(reviewResult?{review:reviewResult}:{})};
 }
 export function relation(tier,current){return tier<current?'below':tier>current?'above':'appropriate';}

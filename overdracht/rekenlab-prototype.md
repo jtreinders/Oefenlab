@@ -1,6 +1,6 @@
 # Rekenlab – drie adaptieve proefmodules
 
-Werkkaart: **Ter controle — G2**. Actuele branch: `feature/rekenlab-g2-kalibratie`. G1 is gemergd via PR #50. De eigenaar heeft daarna G2 expliciet uitgebreid en goedgekeurd voor alle twintig bestaande vaardigheden: didactische kalibratie, inhoudelijke variatie en foutdiagnose, inclusief compatibiliteit. G3 is niet uitgevoerd. De eerdere overdracht hieronder blijft als historie bewaard. Geen merge, publicatie, sitebrede refactor of wijziging aan Rekenhuis vanuit deze uitvoering.
+Werkkaart: **Ter controle — G3**. Actuele branch: `feature/rekenlab-g3-herhaling-resultaten`. G1/PR #50 en G2/PR #54 zijn gemergd; de G3-uitvoering is pas daarna begonnen. De eerdere G1/G2-tekst hieronder blijft historie. Geen merge, publicatie, sitebrede refactor of wijziging aan Rekenhuis vanuit deze uitvoering.
 
 ## Onderzoek en scope
 
@@ -142,3 +142,16 @@ G3 is niet uitgevoerd: de bekende oude herhalingsstreak en actieve exportidentit
 ### Eindintegratie op actuele main
 
 Pullrequest: [Rekenlab G2 #54](https://github.com/jtreinders/Oefenlab/pull/54). Tijdens oplevering werden Rekenhuis #52 en Presentatielab #53 door de eigenaar samengevoegd. Main `6b44bdf` is zonder conflicten opgenomen; geen Rekenlab-bron overlapte. Op die basis slagen opnieuw 47/47 Rekenlab-groepen, 19/19 huidige Rekenhuis-modelgroepen, `controleer.py` en `audit-controles.py`. De 295 gerichte browsercombinaties gebruiken dezelfde ongewijzigde Rekenlab-bronnen. De eerste vier GitHub-workflows op G2-commit `205a52b` waren alle groen. De bijgewerkte branch wordt opnieuw door GitHub gecontroleerd; definitieve uitslagen staan bij de PR. Geen merge of publicatie uitgevoerd.
+
+
+## G3 — herhaling en betrouwbare resultaatregistratie
+
+Basis: actuele main `c54c934`, met gemergde PR #54 en de recente Rekenhuis-/Bloedsomlooplab-wijzigingen. Die andere apps blijven ongemoeid. Vooronderzoek en startvoorwaarde zijn gecontroleerd; de eerder gereproduceerde oude herhalingsstreak en actieve exportidentiteit waren nog aanwezig. De volledige regels, compatibiliteit, tests, beperkingen en het klassentestadvies staan in [G3-herhaling en resultaten](../bronnen/rekenlab/g3-herhaling-resultaten.md).
+
+- `review.mjs` en `adaptive.mjs`: eigen controle met bewijsstart, referentietier, gedeeltelijk verloop, configureerbare intervallen/dekking en behoud van historisch eerste feit. Oude promotiesuccessen tellen niet opnieuw mee. Verlies/herwinnen en lagere/hogere tiers worden afzonderlijk verwerkt.
+- `session.mjs`: behoud van de G1-planner en G2-features; nieuwe uitgiftemetadata, gecontroleerde sessie-identiteit en een apart lokaal verbeterlog. Eerste antwoorden en vooraf bepaalde moeilijkheidsrelatie blijven onveranderd. Actieve uitvoer krijgt bij gewijzigde inhoud een andere ID. Definitieve nieuwe resultaat-ID en voltooiingsmarker zijn onderscheiden; oude definitieve IDs blijven gelijk.
+- `recovery.mjs`, `worker.mjs`, `app.mjs`: validatie/herstel per onderdeel en waar mogelijk een herstelkopie. Een defecte sessie wist geen geldige historische registratie. Geen nieuwe invoercomponent, account of infrastructuur.
+- Contract 1.0 en het JSON-schema blijven behouden. De actuele Rekenhuis-validator accepteert afgeronde/afgebroken resultaten en weigert actieve voortgang; positieve/negatieve tests beschermen dit. Verbeteringen leveren geen nieuwe eerste-antwoorden of beloningsgegevens.
+- 70/70 Rekenlab-modelgroepen, inclusief alle G1/G2-regressies en 23 G3-groepen; 28/28 huidige Rekenhuis-modelgroepen als leesbare compatibiliteitscontrole. De bestaande generatorreeksen tellen 63.000 parametersets; geen nieuwe families. `controleer.py` (76 HTML, 36 onderdelen) en de controleregel-audit slagen. De algemene browsercontrole heeft 61 pagina’s in orde met twee bekende Schakelingenlab-waarschuwingen. De gerichte browsermatrix heeft 295 combinaties en G3-workerproeven; een volledige herhaling is geslaagd. De eerste feedback-time-out, aangescherpte fixture-synchronisatie en definitieve GitHub-uitslag worden in de G3-beschrijving/PR vermeld.
+
+De tijd in bestaande G1/G2-testhulpen is bij sessiestart expliciet gemaakt. De G1-stresstest stelt ook de nieuwe herhalingsdrempel uit, zodat dezelfde blijvende-voorrangsconditie getest wordt; geen verwachtingen verzwakt. De demo gebruikt dezelfde expliciete klok en is opnieuw gegenereerd. De drempels zijn experimenteel, geen officiële onderwijsnormen. Opslag wissen/rollback en gelijktijdige tabbladen blijven grenzen van dit lokale prototype. Geen automatische merge of publicatie; na de ene G3-PR volgt beoordeling door de eigenaar.
