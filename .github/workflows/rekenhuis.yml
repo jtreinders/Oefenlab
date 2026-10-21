@@ -1,4 +1,4 @@
-name: Rekenhuis fase 1 tot en met 3
+name: Rekenhuis fase 1 tot en met 4
 on: [pull_request]
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Munten, boosters, huis, verdiepingen en migratie
+      - name: Munten, boosters, huis, landgoed, bouwfasen en migratie
         run: node --test bronnen/rekenhuis/tests/model.test.mjs
       - name: Browser klaarzetten
         run: |

@@ -1,10 +1,12 @@
+import {outdoorCatalog,outdoorProjects} from './estate-config.mjs';
 // Voorlopige spelbalans; evalueren tijdens de klassentest.
 export const rules = Object.freeze({startCoins:25, answers:{below:1,appropriate:2,above:3},
   completed:5,perfect:5,mastery:20,boostedRelations:['appropriate','above'],
   boosters:{double:{name:'×2-booster',multiplier:2,series:1,price:12},triple:{name:'×3-booster',multiplier:3,series:1,price:24}}});
 export const styles = ['cozy-nature','scandinavisch','industrieel','modern','klassiek','bohemian','landelijk','retro','japandi','hardcore-gaming','neon-cyber'];
 export const collections = {'cozy-nature':'Cozy & Nature','hardcore-gaming':'Hardcore Gaming'};
-export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur'};
+export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur',garden:'Tuin & buiten',play:'Buitenspelen','outdoor-water':'Water in de tuin'};
+export const catalogCollections={...collections,garden:'Tuin & buiten'};
 const item=(id,name,price,width,depth,category,asset,height,layer='furniture')=>({id,name,price,width,depth,category,asset,height,layer});
 // De zes fase-1-ID's, prijzen en voetafdrukken blijven identiek.
 const cozy=[
@@ -32,11 +34,12 @@ const gaming=[
  item('gaming-wall-art','E-sports-wanddecoratie',10,2,1,'decor','gaming-wall-art',115,'wall')
 ];
 export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.map(i=>({...i,style:'hardcore-gaming'}))].map(i=>Object.freeze({
- ...i,kind:'furniture',rotations:i.layer==='wall'?[0,3]:[0,1,2,3],variants:['standaard'],assetVersion:2,
+ ...i,kind:'furniture',locations:['indoor'],rotations:i.layer==='wall'?[0,3]:[0,1,2,3],variants:['standaard'],assetVersion:2,
  visual:{views:[0,1,2,3].map(r=>`assets/${i.asset}-${r}.svg`),size:{width:320,height:320},anchor:{x:160,y:180},
  animation:i.category==='lighting'?{kind:'light',duration:1200}:null}
 }));
-export const product = id => catalog.find(item=>item.id===id);
+catalog.push(...outdoorCatalog);
+export const product = id => catalog.find(item=>item.id===id)??outdoorProjects.find(item=>item.id===id);
 // Bouwprijzen en technische grenzen staan los van de beloningsberekening.
 export const building = Object.freeze({small:{name:'Kleine kamer',price:800,width:4,depth:4},large:{name:'Grote kamer',price:1500,width:6,depth:8},floor:{name:'Extra verdieping',price:2000,width:6,depth:6}});
 export const houseRules = Object.freeze({maxFloors:8,maxRoomsPerFloor:12,maxCoordinate:64,levelEvery:800});

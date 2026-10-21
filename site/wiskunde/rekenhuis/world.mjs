@@ -6,7 +6,7 @@ export function doorCells(world,roomId){
 export function footprint(item,rotation) {return rotation%2?[item.depth,item.width]:[item.width,item.depth];}
 export function fits(state,instance,roomId,x,y,rotation) {
  const room=state.world.rooms.find(r=>r.id===roomId),item=product(instance.catalogId);
- if(!room||!item||![x,y,rotation].every(Number.isInteger)||!(item.rotations??[0,1,2,3]).includes(rotation))return false;
+ if(!room||!item||!item.locations.includes('indoor')||![x,y,rotation].every(Number.isInteger)||!(item.rotations??[0,1,2,3]).includes(rotation))return false;
  const [w,d]=footprint(item,rotation);
  if(x<0||y<0||x+w>room.width||y+d>room.depth)return false;
  if(item.layer==='wall' && (rotation%2===0?y!==0:x!==0))return false;

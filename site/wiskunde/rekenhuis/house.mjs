@@ -1,5 +1,6 @@
 import {building,houseRules,collections,floorFinishes,wallFinishes} from './config.mjs';
 import {fits,doorCells} from './world.mjs';
+import {houseBlocked,OUTSIDE} from './estate.mjs';
 export {doorCells} from './world.mjs';
 export const defaultFinish=style=>({style,floorFinish:style==='hardcore-gaming'?'dark':'oak',wallFinish:style==='hardcore-gaming'?'charcoal':'cream'});
 export const startWorld=()=>({plots:[{id:'plot-1'}],floors:[{id:'floor-1',plotId:'plot-1',level:0,name:'Begane grond'}],rooms:[{id:'room-1',floorId:'floor-1',name:'Startkamer',x:0,y:0,width:6,depth:6,...defaultFinish('cozy-nature')}],doors:[],stairs:[]});
@@ -34,6 +35,7 @@ export function planBuild(state,type,{projectId,anchorId,direction='east',connec
  if(world.rooms.filter(r=>r.floorId===anchor.floorId).length>=houseRules.maxRoomsPerFloor)throw Error('Deze verdieping heeft het maximale aantal kamers.');
  const room={id:roomId,floorId:anchor.floorId,name:spec.name+' '+(world.rooms.length+1),x:anchor.x+(direction==='east'?anchor.width:direction==='west'?-spec.width:0),y:anchor.y+(direction==='south'?anchor.depth:direction==='north'?-spec.depth:0),width:spec.width,depth:spec.depth,...defaultFinish(anchor.style)};
  if(Math.abs(room.x)>houseRules.maxCoordinate||Math.abs(room.y)>houseRules.maxCoordinate||world.rooms.some(r=>r.floorId===room.floorId&&overlaps(r,room)))throw Error('Daar overlappen kamers of ligt de uitbreiding te ver weg. Kies een andere richting.');
+ if(state.estate&&world.floors.find(f=>f.id===room.floorId).level===0&&houseBlocked(state,room))throw Error('Maak buiten ruimte vrij voordat je het huis hier uitbreidt.');
  const edge=sharedEdge(anchor,room),width=connection==='passage'?2:1,candidates=[];
  for(let at=edge.start;at+width<=edge.end;at++)candidates.push(at);
  candidates.sort((a,b)=>Math.abs(a+width/2-(edge.start+edge.end)/2)-Math.abs(b+width/2-(edge.start+edge.end)/2));
@@ -42,7 +44,7 @@ export function planBuild(state,type,{projectId,anchorId,direction='east',connec
   const future={...state,world:{...world,rooms:[...world.rooms,room],doors:[...world.doors,door]}};
   const cells=doorCells(future.world,anchor.id);
   if(new Set(cells.map(p=>p.x+','+p.y)).size!==cells.length)continue;
-  if(state.inventory.every(i=>!i.placement||fits(future,i,i.placement.roomId,i.placement.x,i.placement.y,i.placement.rotation)))return {room,door};
+  if(state.inventory.every(i=>!i.placement||i.placement.roomId===OUTSIDE||fits(future,i,i.placement.roomId,i.placement.x,i.placement.y,i.placement.rotation)))return {room,door};
  }
  throw Error('Maak bij de aansluitende wand ruimte vrij voor een deur of doorgang.');
 }

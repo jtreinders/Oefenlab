@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import './phase2.test.mjs';
 import './phase3.test.mjs';
+import './phase4.test.mjs';
 import assert from 'node:assert/strict';
 import {newGame,validateGame,load,save,exportGame,importGame} from '../../../site/wiskunde/rekenhuis/storage.mjs';
 import {simulate} from '../../../site/wiskunde/rekenhuis/results.mjs';
@@ -19,7 +20,7 @@ test('99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3',()=>{
  }
 });
 test('alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand',()=>{
- for(const item of catalog)for(const rotation of item.rotations){
+ for(const item of catalog.filter(i=>i.locations.includes('indoor')))for(const rotation of item.rotations){
   const s=newGame(),id=buy(s,item.id);place(s,id,'room-1',0,0,rotation);validateGame(s);
   const w=rotation%2?item.depth:item.width,d=rotation%2?item.width:item.depth;
   const x=item.layer==='wall'&&rotation%2?0:6-w,y=item.layer==='wall'&&rotation%2===0?0:6-d;
