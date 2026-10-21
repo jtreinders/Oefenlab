@@ -15,12 +15,12 @@ async function main(){
  browser=await chromium.launch(process.env.REKENHUIS_BROWSER?{executablePath:process.env.REKENHUIS_BROWSER}:{});
  const state=pg=>pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));
  async function feedback(pg,pattern){await pg.locator('#feedback').filter({hasText:pattern}).waitFor();}
- async function page(width,{touch=false,blocked=false,own=true,fixture=null,reduced=false}={}){
+ async function page(width,{touch=false,blocked=false,own=true,fixture=null,reduced=false,trial=false}={}){
   const context=await browser.newContext({viewport:{width,height:1000},hasTouch:touch,acceptDownloads:true,reducedMotion:reduced?'reduce':'no-preference'});
   if(blocked)await context.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}});});
   if(fixture)await context.addInitScript(value=>{if(!localStorage.getItem('rekenhuis_v1'))localStorage.setItem('rekenhuis_v1',JSON.stringify(value));},fixture);
   const pg=await context.newPage();lastPg=pg;pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url());});pg.on('requestfailed',r=>failures.push('laden mislukt '+r.url()+' '+r.failure()?.errorText));pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))failures.push('extern '+r.url());});
-  await pg.goto(base+'/wiskunde/rekenhuis/');await pg.locator('#room-mode').waitFor();await pg.waitForFunction(()=>document.querySelectorAll('#world .tile').length>0||document.querySelectorAll('[data-house-room]').length>0);await pg.waitForLoadState('networkidle');
+  await pg.goto(base+'/wiskunde/rekenhuis/'+(trial?'?ontwerpproef=1':''));await pg.locator('#room-mode').waitFor();await pg.waitForFunction(()=>document.querySelectorAll('#world .tile').length>0||document.querySelectorAll('[data-house-room]').length>0);await pg.waitForLoadState('networkidle');
   if(own)await pg.locator('#room-mode').selectOption('own');return {context,pg};
  }
  async function panel(pg,type){const button=pg.locator('#open-'+type);if(await button.getAttribute('aria-expanded')!=='true')await button.click();}
@@ -63,6 +63,7 @@ async function main(){
  {const {context,pg}=await page(1280);const timing=await pg.evaluate(async()=>{const {newGame}=await import('./storage.mjs'),{renderScene}=await import('./renderer.mjs');const s=newGame();s.inventory=Array.from({length:36},(_,i)=>({id:'perf-'+i,catalogId:i%2?'chair':'gaming-chair',placement:{roomId:'room-1',x:i%6,y:Math.floor(i/6),rotation:i%4}}));const start=performance.now();for(let i=0;i<10;i++)renderScene(document.querySelector('#world'),s,{style:'cozy-nature',camera:{x:0,y:0,zoom:1}});return performance.now()-start;});assert.ok(timing<2000,'36 meubels × 10 renders te traag: '+timing);console.log('36 geplaatste meubels × 10 renders: '+Math.round(timing)+' ms');await context.close();}
  await require('./browser-phase3.cjs')({page,state,buy,choose,coordinates,feedback,drag});
  await require('./browser-phase4.cjs')({page,state,buy,choose,coordinates,feedback,drag});
+ await require('./browser-visual-quality.cjs')({page,state,buy,choose,coordinates,feedback,drag});
  if(process.env.REKENHUIS_SCREENSHOT_DIR){const dir=process.env.REKENHUIS_SCREENSHOT_DIR;fs.mkdirSync(dir,{recursive:true});const {context,pg}=await page(1440,{own:false});for(const [style,name]of [['cozy-nature','cozy-nature'],['hardcore-gaming','hardcore-gaming']]){await pg.locator('#room-mode').selectOption(style);await pg.waitForLoadState('networkidle');await pg.waitForTimeout(500);await pg.locator('.studio').screenshot({path:path.join(dir,name+'.png')});}await pg.locator('#open-shop').click();await pg.waitForLoadState('networkidle');await pg.waitForTimeout(500);await pg.locator('.studio').screenshot({path:path.join(dir,'winkel.png')});await pg.setViewportSize({width:390,height:1000});await pg.screenshot({path:path.join(dir,'telefoon.png'),fullPage:true});await context.close();}
  assert.deepEqual(failures,[]);console.log('Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.');
 }
