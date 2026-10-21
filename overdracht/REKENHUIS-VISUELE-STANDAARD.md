@@ -1,4 +1,4 @@
-# Rekenhuis — visuele standaard en kwaliteitsaudit (fase 4B)
+# Rekenhuis — visuele standaard en kwaliteitsaudit (fase 4B, aanvulling 4C)
 
 Datum: 21 oktober 2026. Werkkaart: **Ter controle**. Branch: `feature/rekenhuis-visual-quality`, doel: `main`. De referentie is door de opdrachtgever goedgekeurd; de uitwerking van deze standaard en de beperkte proef worden met deze PR ter beoordeling aangeboden. Geen toestemming voor een volledige grafische vervanging, fase 5 of grote nieuwe gebieden.
 
@@ -185,3 +185,41 @@ De algemene browsercontrole gebruikt de lokaal geïnstalleerde Edge via een runn
 Geen bestaande assets overschreven. Geen gedeelde sitebestanden, referentielabs, andere apps of algemene controlegereedschappen gewijzigd. Visuele scores zijn gebaseerd op menselijke beoordeling van de screenshots; tests kunnen niet aantonen dat de illustraties het referentiebeeld evenaren.
 
 Nog te beoordelen: voorgesteld palet, materiaal-/schaduwrichting, herkenbaarheid op fysieke tablets en de gewenste volgende groep grafische assets. Safari/Firefox, schermlezers en klassengebruik blijven aanvullende controles. De volledige grafische vervanging en toekomstige grote gebieden wachten op expliciete goedkeuring van deze standaard.
+
+## 10. Goedgekeurde aanvulling fase 4C — detailniveau en kleurvariatie
+
+Vastgelegd op 21 oktober 2026 op uitdrukkelijk verzoek van de opdrachtgever. **De onderstaande ontwerpwensen zijn goedgekeurd. De nieuwe voorbeeldboom is nog niet opgeleverd of goedgekeurd.** Fase 4B is inmiddels samengevoegd via PR #62; de basis voor dit vooronderzoek is GitHub-main `1e2587503ce6ac4b49c5a67ed4b64d704a481d71`. Bij deze controle staan er geen open PR's. De historische audit en resultaten van 4B hierboven blijven als nulmeting behouden.
+
+De kleurkracht van 4B is een duidelijke verbetering. Het belangrijkste resterende verschil met het oorspronkelijke concept is **de hoeveelheid werkelijk getekend detail per object**. Een filter, vergroting of extra kleurverloop is geen voldoende verbetering.
+
+### Verplichte illustratie-eisen
+
+1. Gebruik meer kleurnuances per object. Een boomkruin bestaat niet uit slechts drie groentinten. Gebruik bijvoorbeeld **8–15 onderling afgestemde groentinten**, verdeeld over licht, halfschaduw, diepe schaduw en bladvariatie. Dit zijn bewust gekozen materiaal- en lichtkleuren; duizenden geïnterpoleerde pixels uit één verloop bewijzen geen rijker ontwerp.
+2. Gebruik meerdere bruintinten voor stammen, vertakkingen, bast, lichte houtkanten en donkere groeven. Laat de bast de richting van stam en takken volgen.
+3. Bouw de kruin op uit veel afzonderlijke, overlappende bladgroepen met **organische, gevarieerde silhouetten**. Vermijd grote uniforme cirkels. Wissel omvang, richting, dichtheid en openingen af. Takken blijven door enkele openingen herkenbaar.
+4. Teken schaduwen als onderdeel van de illustratie: tussen bladeren, onder takken, aan de donkere zijde en op de grond. Combineer contactschaduw, eigen schaduw en slagschaduw volgens de bestaande lichtbron linksboven. Een losse ellipse onder de stam is onvoldoende.
+5. Verhoog waar nodig de bronresolutie én de daadwerkelijke hoeveelheid getekende details. Onderzoek hoogwaardige rasterillustraties naast complexere SVG's. Kies het formaat op zichtbare kwaliteit en gemeten kosten, niet op bestandsextensie of een hoog getal voor de bronresolutie.
+6. Behoud de bestaande 2:1-projectie, logische afmetingen en **vier echte kwartslagaanzichten**. Zelfde boom, vertakking en volume in alle vier; geen vlakke afbeelding draaien. Het vloeranker en de aansluiting op het raster blijven gelijk.
+7. Behoud scherpe weergave op desktop en tablet zonder onnodig zware bestanden of trage rendering. Beoordeel winkelbeeld, werkzone en uitgezoomd perceel; test meerdere bomen samen.
+
+### Afgebakende eerste demonstratie
+
+Maak uitsluitend **één nieuwe zeer gedetailleerde boom**, met de vier vereiste aanzichten, als kwaliteitsreferentie. Gebruik zowel de afzonderlijk door de opdrachtgever aangeleverde boomafbeelding als het oorspronkelijke Rekenhuis-concept voor kleurvariatie, details en schaduw. Vervang een ontbrekende referentie niet door een willekeurig internetbeeld.
+
+De oorspronkelijke conceptfoto is beschikbaar en blijft ongewijzigd. De afzonderlijke boomafbeelding is bij het vooronderzoek **niet aangetroffen**, noch in de bijlagen van deze chat, noch in `bronnen/rekenhuis/`. De opdrachtgever is verzocht het bestand toe te voegen. Leg daarna het originele bestand, herkomst en SHA-256 naast de bestaande conceptregistratie vast. Tot die tijd is de illustratiefase niet gereed om op beide vereiste referenties te beoordelen.
+
+Vergelijk **fase 4 / fase 4B / fase 4C op dezelfde schaal**, bij gelijk vloeranker, camera, rotatie en zoom. Toon de boom afzonderlijk én daadwerkelijk geplaatst in dezelfde isometrische tuin. Verander niet per versie de uitsnede om een grotere boom indrukwekkender te laten lijken. Lever desktop- en tabletscreenshots; toon ook de vier rotaties en een grotere groep bomen. De nulmeting van de twee bestaande bomen staat in [het 4C-vooronderzoek](REKENHUIS-4C-VOORONDERZOEK.md).
+
+Acceptatie vraagt een zichtbaar rijkere kleur, vorm, materiaal en schaduw. Vergelijk expliciet bladranden, volume-opbouw, kroonopeningen, vertakking, bast en schaduwlagen. Een groter bronbestand, hoger aantal elementen of kleuren is op zichzelf geen bewijs van goede illustratie. Herkenbaarheid met leerlingen en op een fysiek tablet blijft een afzonderlijke beoordeling; browseremulatie is geen klassentest.
+
+### Formaatkeuze, schaal en toetsing
+
+De bestaande boom is `garden-tree`, prijs 80, voetafdruk 2 × 2, hoogte 160 en rotaties 0–3. Buitenbeelden gebruiken 1024 × 768 en anker `(512,240)`. Die bronmaat is vooral transparante ruimte rond een veel kleinere getekende boom. Alleen exporteren op 2048 × 1536 voegt aan de huidige simpele vormen geen details toe. SVG heeft geen vaste pixelresolutie voor zijn vectorpaden; raster vraagt voldoende pixels voor de afgesproken maximale gebruiksschaal en schermdichtheid.
+
+Onderzoeksrichting: teken organische bladgroepen, bast en schaduw in een bewerkbare bron. Vergelijk daarvan een zelfstandig SVG met een transparante, verliesloze PNG/WebP-export. Bij een schilderachtige rasterbron: bewaar de originele hoge resolutie en maak passende lokale spelvarianten. Bij SVG: beperk filters, vermijd scripts/externe verwijzingen en meet de kosten van complexe paden. Beide kunnen via de bestaande afbeeldingsmetadata worden geladen; de plaatsingslogica hoeft geen boomvorm of bestandsformaat te kennen. SVG kan ook als afbeelding in een SVG-`image` worden gebruikt; PNG/WebP zijn rasteropties met transparantie ([MDN-formaatgids](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types), [SVG als afbeelding](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). Er is nog geen definitief productieformaat gekozen voor de nieuwe boom.
+
+Meet voor de **daadwerkelijke 4C-boom**: bytes per aanzicht en totaal; gedecodeerd rastergeheugen; laden/decoderen; eerste weergave; framekosten tijdens verschuiven en zoomen met bijvoorbeeld 1, 16 en 32 geplaatste bomen. Noteer browser, viewport, DPR, apparaat, meetmethode, opwarming, herhalingen en mediaan/p95. Meet met bestaande plaatsingsregels, vier afwisselende rotaties en gelijke scène; scheid cold-load en warm-render. Gebruik geen gemiddelde FPS van een stilstaand scherm als bewijs. Leg resultaten van bestaande bomen vast als nulmeting, niet als prestaties van de ontbrekende nieuwe illustratie.
+
+Controleer ongewijzigde muntregels, boosters, aankopen, selecteren/plaatsen/draaien/verplaatsen/opbergen, touch/muis/toetsenbord, overlapdetectie, opslag en export/import. Geen nieuwe object-ID, prijs, hitbox of opslagschemaversie voor een illustratieproef.
+
+**Goedkeuringsgrens:** pas na expliciete goedkeuring van deze voorbeeldboom dezelfde grafische werkwijze toepassen op struiken, bloemen, gras, gebouwen, meubels en andere objecten. Geen volledige grafische vervanging, nieuwe gebieden, dierentuin of economische wijzigingen in 4C. Lever de uiteindelijke demonstratie met screenshots, prestatiegegevens en een PR op; niet automatisch mergen of publiceren.
