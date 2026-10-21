@@ -42,8 +42,11 @@ Elke dia:
            Heeft het lab geen kale weergave? Zet dan kaal:'selectors' erbij. Het Presentatielab
            verbergt die delen dan vanaf de dia, zonder het lab te veranderen. Voor de lessen
            van een leerpad (zoals wiskunde/vlakke-figuren/) is dat 'nav.top,header,#views,#nav,.view>.panel>h2'.
+           klik:'selector' klikt na het laden één keer op een knop in het lab, bijvoorbeeld een subtabblad.
+           (Het lab kan die keuze onthouden in de browser, net als wanneer een leerling erop klikt.)
   figuur   {viewBox:'0 0 400 300', svg:'<polygon class="vlak" …/>', alt:'wat je ziet'}
            een eigen tekening. Klassen: vlak, lijn, dik, stip, teken, weg, klein.
+           breed:true zet de tekening onder de tekst; groot:true maakt de tekeningkolom breder.
            Tekenhulpjes (streepjes, pijltjes, rechte hoek, hoekboog) staan in vlakke-figuren.dias.js.
   lab      ['../map/app.html','Oefen dit in: …']  link onder de dia
   stap:true   punten, som-regels of tabelrijen komen één voor één (→ of Volgende)
