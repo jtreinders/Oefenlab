@@ -1,0 +1,1774 @@
+{
+  "schemaVersion": 4,
+  "profile": {
+    "id": "visual-quality-review"
+  },
+  "coins": 1000,
+  "startCoins": 25,
+  "earnedCoins": 3200,
+  "spentCoins": 2225,
+  "boosters": {
+    "stock": {
+      "double": 1,
+      "triple": 0
+    },
+    "active": null
+  },
+  "inventory": [
+    {
+      "id": "review-0",
+      "catalogId": "chair",
+      "placement": {
+        "roomId": "room-1",
+        "x": 1,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-1",
+      "catalogId": "desk",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 3,
+        "rotation": 1
+      }
+    },
+    {
+      "id": "review-2",
+      "catalogId": "plant",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-3",
+      "catalogId": "bed",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-4",
+      "catalogId": "cabinet",
+      "placement": {
+        "roomId": "room-1",
+        "x": 3,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-5",
+      "catalogId": "lamp",
+      "placement": {
+        "roomId": "room-1",
+        "x": 5,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-6",
+      "catalogId": "sofa",
+      "placement": {
+        "roomId": "room-1",
+        "x": 3,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-7",
+      "catalogId": "rug",
+      "placement": {
+        "roomId": "room-1",
+        "x": 2,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-8",
+      "catalogId": "side-table",
+      "placement": {
+        "roomId": "room-1",
+        "x": 5,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-9",
+      "catalogId": "wall-art",
+      "placement": {
+        "roomId": "room-1",
+        "x": 1,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-10",
+      "catalogId": "garden-tree",
+      "placement": {
+        "roomId": "outdoors",
+        "x": -3,
+        "y": -3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-11",
+      "catalogId": "garden-tree",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 10,
+        "y": -3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-12",
+      "catalogId": "garden-tree",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 13,
+        "y": 10,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-13",
+      "catalogId": "garden-tree",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 0,
+        "y": 12,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-14",
+      "catalogId": "garden-shrub",
+      "placement": {
+        "roomId": "outdoors",
+        "x": -3,
+        "y": 13,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-15",
+      "catalogId": "garden-shrub",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 6,
+        "y": 12,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-16",
+      "catalogId": "garden-flowers",
+      "placement": {
+        "roomId": "outdoors",
+        "x": -3,
+        "y": 9,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-17",
+      "catalogId": "garden-flowers",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 4,
+        "y": 10,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-18",
+      "catalogId": "garden-flowers",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 11,
+        "y": 13,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-19",
+      "catalogId": "garden-bench",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 8,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-20",
+      "catalogId": "garden-bench",
+      "placement": {
+        "roomId": "outdoors",
+        "x": -3,
+        "y": 6,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-21",
+      "catalogId": "garden-pond",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 10,
+        "y": 6,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-22",
+      "catalogId": "garden-shed",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 10,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-23",
+      "catalogId": "garden-vegetables",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 10,
+        "y": 10,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-24",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": -1,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-25",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-26",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 1,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-27",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-28",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-29",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-30",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-31",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 6,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-32",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 7,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-33",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 8,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-34",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 9,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-35",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 10,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-36",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 11,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-37",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 12,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-38",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 13,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-39",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-40",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 7,
+        "y": 15,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-41",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": -2,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-42",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": -1,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-43",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 0,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-44",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 1,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-45",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 2,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-46",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 3,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-47",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 4,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-48",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 5,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-49",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 6,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-50",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 8,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-51",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 9,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-52",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 10,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-53",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 11,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-54",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 12,
+        "y": 14,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "review-55",
+      "catalogId": "garden-path",
+      "placement": {
+        "roomId": "outdoors",
+        "x": 13,
+        "y": 14,
+        "rotation": 0
+      }
+    }
+  ],
+  "world": {
+    "plots": [
+      {
+        "id": "plot-1"
+      }
+    ],
+    "floors": [
+      {
+        "id": "floor-1",
+        "plotId": "plot-1",
+        "level": 0,
+        "name": "Begane grond"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-1",
+        "floorId": "floor-1",
+        "name": "Startkamer",
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "depth": 6,
+        "style": "cozy-nature",
+        "floorFinish": "oak",
+        "wallFinish": "cream"
+      }
+    ],
+    "doors": [],
+    "stairs": []
+  },
+  "construction": {
+    "receipts": []
+  },
+  "estate": {
+    "parcels": [
+      {
+        "id": "garden-1",
+        "x": -4,
+        "y": -4,
+        "width": 24,
+        "depth": 24,
+        "kind": "garden",
+        "name": "Tuin bij het huis"
+      }
+    ],
+    "projects": [],
+    "receipts": []
+  },
+  "receipts": [
+    {
+      "sessionId": "f4333f68-2bcf-4270-95d3-3cde77753b86",
+      "eventId": "f4333f68-2bcf-4270-95d3-3cde77753b86:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "91fec38b-bb90-477f-bbff-9fea5062fb09",
+      "eventId": "91fec38b-bb90-477f-bbff-9fea5062fb09:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1465f08b-7a0f-4212-a982-d0f9dcbb0187",
+      "eventId": "1465f08b-7a0f-4212-a982-d0f9dcbb0187:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "524fd23c-ca33-48d3-bf7e-69bb9225f025",
+      "eventId": "524fd23c-ca33-48d3-bf7e-69bb9225f025:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "28034a1e-7fc2-4e92-a399-0a47cef0f7a0",
+      "eventId": "28034a1e-7fc2-4e92-a399-0a47cef0f7a0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f5df9193-91fc-45cd-915c-b0660c5ead19",
+      "eventId": "f5df9193-91fc-45cd-915c-b0660c5ead19:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "434652e7-3620-48f6-bd42-9e682210b9a5",
+      "eventId": "434652e7-3620-48f6-bd42-9e682210b9a5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "54d2e1bb-a054-487e-b56c-0167f14ae8ef",
+      "eventId": "54d2e1bb-a054-487e-b56c-0167f14ae8ef:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5238303d-7f31-4bac-9ca7-909a2cb831ba",
+      "eventId": "5238303d-7f31-4bac-9ca7-909a2cb831ba:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2c1551f0-7c3d-4408-9323-f7b5bc91841b",
+      "eventId": "2c1551f0-7c3d-4408-9323-f7b5bc91841b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1b9098ae-2e1d-4dd3-aeca-f7a0eb8c0e9e",
+      "eventId": "1b9098ae-2e1d-4dd3-aeca-f7a0eb8c0e9e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1bbf0a2a-b2f6-4300-8e38-3e3e7a3820f5",
+      "eventId": "1bbf0a2a-b2f6-4300-8e38-3e3e7a3820f5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "56e13b1c-2332-49dc-90b5-1f2438569793",
+      "eventId": "56e13b1c-2332-49dc-90b5-1f2438569793:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e673d911-6eef-4b63-8fd4-04387b3cfd11",
+      "eventId": "e673d911-6eef-4b63-8fd4-04387b3cfd11:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c95caa8d-0e3f-4465-85d5-018d6ddf1724",
+      "eventId": "c95caa8d-0e3f-4465-85d5-018d6ddf1724:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c3a97d12-4769-4877-a8cb-b081bf6e41de",
+      "eventId": "c3a97d12-4769-4877-a8cb-b081bf6e41de:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "111d66d3-1bde-4b0c-82ab-b0e78e9a5525",
+      "eventId": "111d66d3-1bde-4b0c-82ab-b0e78e9a5525:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dff27f96-ce72-4895-8629-5cc31fdac310",
+      "eventId": "dff27f96-ce72-4895-8629-5cc31fdac310:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3e32f45e-f71e-4669-b935-3285ee2ba8ea",
+      "eventId": "3e32f45e-f71e-4669-b935-3285ee2ba8ea:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a42bb18e-9d60-4afd-8dca-0d1126e399e3",
+      "eventId": "a42bb18e-9d60-4afd-8dca-0d1126e399e3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b1bdb3c9-7d0a-4f8d-95a3-c8d14225ea5e",
+      "eventId": "b1bdb3c9-7d0a-4f8d-95a3-c8d14225ea5e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4af0e784-419d-49d9-8b67-574580a5c146",
+      "eventId": "4af0e784-419d-49d9-8b67-574580a5c146:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fed146ce-c7e4-45f2-90a2-386ced6a0066",
+      "eventId": "fed146ce-c7e4-45f2-90a2-386ced6a0066:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ec340777-25b1-4895-9490-c328a6c329b9",
+      "eventId": "ec340777-25b1-4895-9490-c328a6c329b9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6c9c37fc-597c-44ec-a0fd-2b122e84621b",
+      "eventId": "6c9c37fc-597c-44ec-a0fd-2b122e84621b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3a20f35c-3915-44ed-9afa-d41201180223",
+      "eventId": "3a20f35c-3915-44ed-9afa-d41201180223:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dd38c57a-2543-4ab8-aff7-6b5b1206592f",
+      "eventId": "dd38c57a-2543-4ab8-aff7-6b5b1206592f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4e56e73d-5b70-46b1-af30-76b23ef8edb6",
+      "eventId": "4e56e73d-5b70-46b1-af30-76b23ef8edb6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1bb23a15-d364-4b24-9ad8-b9b5fe7faad5",
+      "eventId": "1bb23a15-d364-4b24-9ad8-b9b5fe7faad5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6b0d9c09-6027-4182-ba1a-946dfd36107d",
+      "eventId": "6b0d9c09-6027-4182-ba1a-946dfd36107d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b372ba05-c421-482f-a105-7ba1aeabe1e2",
+      "eventId": "b372ba05-c421-482f-a105-7ba1aeabe1e2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d3467978-6632-499e-b248-a0fda23e3c81",
+      "eventId": "d3467978-6632-499e-b248-a0fda23e3c81:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "24123526-2e6a-477e-b359-1aee7b6fcdac",
+      "eventId": "24123526-2e6a-477e-b359-1aee7b6fcdac:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e7488205-c61e-43d2-b1d4-c31da66c1f83",
+      "eventId": "e7488205-c61e-43d2-b1d4-c31da66c1f83:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b5c626cf-0b7e-4f56-be45-5ccb5244d3ed",
+      "eventId": "b5c626cf-0b7e-4f56-be45-5ccb5244d3ed:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a7ae63b0-c811-4fab-85e3-4970ded9dae6",
+      "eventId": "a7ae63b0-c811-4fab-85e3-4970ded9dae6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3463bab7-f964-4d96-b99f-a15db16f533c",
+      "eventId": "3463bab7-f964-4d96-b99f-a15db16f533c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c6371afa-dbb9-4da4-88eb-098ee88c7d31",
+      "eventId": "c6371afa-dbb9-4da4-88eb-098ee88c7d31:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6ec8a92c-ee96-4fcf-94a5-7a7a376b575f",
+      "eventId": "6ec8a92c-ee96-4fcf-94a5-7a7a376b575f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3874421b-774a-43d4-88dc-576717d67565",
+      "eventId": "3874421b-774a-43d4-88dc-576717d67565:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d937925d-6973-4d61-8034-9f40d93d0d8b",
+      "eventId": "d937925d-6973-4d61-8034-9f40d93d0d8b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "be12fd99-23bd-4c8b-93c7-10dd73579782",
+      "eventId": "be12fd99-23bd-4c8b-93c7-10dd73579782:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b6322782-2dd0-4d98-8f19-5eae9939e8dc",
+      "eventId": "b6322782-2dd0-4d98-8f19-5eae9939e8dc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d8c16771-a7c7-472e-bbdc-186ad032e630",
+      "eventId": "d8c16771-a7c7-472e-bbdc-186ad032e630:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d6c7082b-d5ef-4866-9aa6-4cecea227934",
+      "eventId": "d6c7082b-d5ef-4866-9aa6-4cecea227934:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "90e40cdd-138d-4d3b-a18f-2be318d4eb82",
+      "eventId": "90e40cdd-138d-4d3b-a18f-2be318d4eb82:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b1d72eff-abdf-4c2f-b443-87a487c4eb9f",
+      "eventId": "b1d72eff-abdf-4c2f-b443-87a487c4eb9f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7b5ace27-75f0-4fc4-9a0e-dd32e551b5d6",
+      "eventId": "7b5ace27-75f0-4fc4-9a0e-dd32e551b5d6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "be0b167a-5099-454c-a435-92d38d8c210b",
+      "eventId": "be0b167a-5099-454c-a435-92d38d8c210b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "087ee80f-cef5-4253-94c8-6b7d8d26909b",
+      "eventId": "087ee80f-cef5-4253-94c8-6b7d8d26909b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "41720513-1989-43b7-86ad-8b8195f159d7",
+      "eventId": "41720513-1989-43b7-86ad-8b8195f159d7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ed50af9b-967d-4663-a538-61d1c56f1d4a",
+      "eventId": "ed50af9b-967d-4663-a538-61d1c56f1d4a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8bfd1a01-c6ed-4da9-9be9-e30989c1217c",
+      "eventId": "8bfd1a01-c6ed-4da9-9be9-e30989c1217c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dbef0e61-843a-43e7-bd6f-0b420be3f86e",
+      "eventId": "dbef0e61-843a-43e7-bd6f-0b420be3f86e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dd7f4ce1-2eb6-4e4d-b104-3f818366355e",
+      "eventId": "dd7f4ce1-2eb6-4e4d-b104-3f818366355e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c7f5f8f3-4f27-4ebb-af90-299b8464aa93",
+      "eventId": "c7f5f8f3-4f27-4ebb-af90-299b8464aa93:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6ea0cab2-aceb-4a46-8996-6b0a39c21761",
+      "eventId": "6ea0cab2-aceb-4a46-8996-6b0a39c21761:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4413d98e-4db2-48b8-b530-44dec5d6264d",
+      "eventId": "4413d98e-4db2-48b8-b530-44dec5d6264d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "44303cd1-88f9-44ed-b74d-a3358e2dbc22",
+      "eventId": "44303cd1-88f9-44ed-b74d-a3358e2dbc22:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0ae76c51-0084-42e3-9605-9da502736137",
+      "eventId": "0ae76c51-0084-42e3-9605-9da502736137:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a3565ca0-4be2-439f-99ed-53058d382318",
+      "eventId": "a3565ca0-4be2-439f-99ed-53058d382318:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a5201c51-04d0-4972-bdf7-03584114fcd1",
+      "eventId": "a5201c51-04d0-4972-bdf7-03584114fcd1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "81802a9b-d817-4613-89b9-f8dab966386c",
+      "eventId": "81802a9b-d817-4613-89b9-f8dab966386c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9ecada83-f81b-40c6-8f29-f52007221ddc",
+      "eventId": "9ecada83-f81b-40c6-8f29-f52007221ddc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "473f97a2-07cf-4412-b2c8-89af78b9eabb",
+      "eventId": "473f97a2-07cf-4412-b2c8-89af78b9eabb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "58659bd6-a987-4805-8067-3b5e07b6a13f",
+      "eventId": "58659bd6-a987-4805-8067-3b5e07b6a13f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "63f08403-24d5-4a91-965e-d5efc1a8565f",
+      "eventId": "63f08403-24d5-4a91-965e-d5efc1a8565f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e1faa108-0b41-4626-9189-c19dfa046332",
+      "eventId": "e1faa108-0b41-4626-9189-c19dfa046332:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c63a0d4f-5309-45ed-bc71-f0b8c914d06b",
+      "eventId": "c63a0d4f-5309-45ed-bc71-f0b8c914d06b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a92d6080-ca54-48df-a1fe-81ec4dc869f0",
+      "eventId": "a92d6080-ca54-48df-a1fe-81ec4dc869f0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a21fbc10-c48a-4079-bf62-916421c26b8d",
+      "eventId": "a21fbc10-c48a-4079-bf62-916421c26b8d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "379733d0-cc4c-49c0-a74e-6028da6d885d",
+      "eventId": "379733d0-cc4c-49c0-a74e-6028da6d885d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "af32341c-3451-4601-8415-c452b59f71cd",
+      "eventId": "af32341c-3451-4601-8415-c452b59f71cd:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "bf8627f6-1b43-4f59-98a0-ae8e797e5569",
+      "eventId": "bf8627f6-1b43-4f59-98a0-ae8e797e5569:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7829ae52-fe15-4d33-b663-d4875039c1d7",
+      "eventId": "7829ae52-fe15-4d33-b663-d4875039c1d7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "36e35288-2bba-45d7-bf61-1083cb042816",
+      "eventId": "36e35288-2bba-45d7-bf61-1083cb042816:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e2dc373a-adb1-4693-8171-520153e5fd54",
+      "eventId": "e2dc373a-adb1-4693-8171-520153e5fd54:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "818cde78-a475-4248-9082-8b95e1ec2787",
+      "eventId": "818cde78-a475-4248-9082-8b95e1ec2787:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c1531680-0bd4-4c1b-ad96-b7157fc29d5e",
+      "eventId": "c1531680-0bd4-4c1b-ad96-b7157fc29d5e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "34ae8a0d-4be0-44cb-8b06-b9e3151b2dbc",
+      "eventId": "34ae8a0d-4be0-44cb-8b06-b9e3151b2dbc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    }
+  ],
+  "mastered": [],
+  "design": {
+    "mode": "own",
+    "style": "cozy-nature",
+    "paused": false,
+    "examples": {
+      "cozy-nature": [
+        {
+          "id": "example:cozy-nature:chair",
+          "catalogId": "chair",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:desk",
+          "catalogId": "desk",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 3,
+            "rotation": 1
+          }
+        },
+        {
+          "id": "example:cozy-nature:plant",
+          "catalogId": "plant",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 5,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:bed",
+          "catalogId": "bed",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:cabinet",
+          "catalogId": "cabinet",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:lamp",
+          "catalogId": "lamp",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:sofa",
+          "catalogId": "sofa",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:rug",
+          "catalogId": "rug",
+          "placement": {
+            "roomId": "room-1",
+            "x": 2,
+            "y": 2,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:side-table",
+          "catalogId": "side-table",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:wall-art",
+          "catalogId": "wall-art",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:gaming-desk",
+          "catalogId": "gaming-desk",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-chair",
+          "catalogId": "gaming-chair",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-pc",
+          "catalogId": "gaming-pc",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-monitors",
+          "catalogId": "gaming-monitors",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-headset",
+          "catalogId": "gaming-headset",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-cabinet",
+          "catalogId": "gaming-cabinet",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-led",
+          "catalogId": "gaming-led",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-rig",
+          "catalogId": "gaming-rig",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-sofa",
+          "catalogId": "gaming-sofa",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-wall-art",
+          "catalogId": "gaming-wall-art",
+          "placement": null
+        }
+      ],
+      "hardcore-gaming": [
+        {
+          "id": "example:hardcore-gaming:chair",
+          "catalogId": "chair",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:desk",
+          "catalogId": "desk",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:plant",
+          "catalogId": "plant",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:bed",
+          "catalogId": "bed",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:cabinet",
+          "catalogId": "cabinet",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:lamp",
+          "catalogId": "lamp",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:sofa",
+          "catalogId": "sofa",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:rug",
+          "catalogId": "rug",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:side-table",
+          "catalogId": "side-table",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:wall-art",
+          "catalogId": "wall-art",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-desk",
+          "catalogId": "gaming-desk",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-chair",
+          "catalogId": "gaming-chair",
+          "placement": {
+            "roomId": "room-1",
+            "x": 2,
+            "y": 1,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-pc",
+          "catalogId": "gaming-pc",
+          "placement": {
+            "roomId": "room-1",
+            "x": 4,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-monitors",
+          "catalogId": "gaming-monitors",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 1,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-headset",
+          "catalogId": "gaming-headset",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-cabinet",
+          "catalogId": "gaming-cabinet",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 2,
+            "rotation": 1
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-led",
+          "catalogId": "gaming-led",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-rig",
+          "catalogId": "gaming-rig",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 2,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-sofa",
+          "catalogId": "gaming-sofa",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-wall-art",
+          "catalogId": "gaming-wall-art",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 0,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "cameras": {
+      "own": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "cozy-nature": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "hardcore-gaming": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "house": {
+      "floorId": "floor-1",
+      "roomId": "room-1",
+      "view": "room"
+    },
+    "estate": {
+      "view": "estate",
+      "zoneId": "garden-1",
+      "focus": "zone",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  }
+}

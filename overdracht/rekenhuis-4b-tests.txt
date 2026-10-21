@@ -1,0 +1,247 @@
+Rekenhuis fase 4B - lokale testuitvoer, 21 oktober 2026
+Basis GitHub-main: 88f3d64. Branch: feature/rekenhuis-visual-quality.
+Node 24 / Python 3.13 / geinstalleerde Edge (Chromium), Playwright uitsluitend als ontwikkelhulpmiddel.
+Geen wijziging in economie, modellen, opslag of bestaande assets.
+
+
+=== Modelproeven 116/116 ===
+✔ fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek (12.9233ms)
+✔ twintig binnencatalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s (32.0612ms)
+✔ beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde (4.5802ms)
+✔ vloerkleed, meubels en wandlagen: mengen mag, botsingen binnen een laag niet (1.1604ms)
+✔ renderer tekent achterste meubels vóór voorste meubels en gronddecoratie onder meubels (1.6396ms)
+✔ isometrische omrekening en begrensde camera zijn onafhankelijk van afbeeldingen (1.5261ms)
+✔ beschadigde ontwerpkeuze of camera wordt vóór import afgewezen (2.2119ms)
+✔ bouwprijzen, eenmalige betaling en startmunten buiten het bouwlevel (22.1287ms)
+✔ vier bouwrichtingen sluiten aan; kamerbotsingen worden voor betaling geweigerd (94.0106ms)
+✔ deuren en brede doorgangen houden een vrije tegel aan beide kanten (38.2141ms)
+✔ meubels en afwerkingen blijven per kamer; opbergen laat kamerwissel toe (11.243ms)
+✔ verdiepingen worden éénmaal gekocht en hebben kamers en trapverbindingen (22.9707ms)
+✔ fase-1- en fase-2-bestanden behouden munten, boosters, meubels, voorbeelden en camera’s (6.6158ms)
+✔ voorbeelden blijven 6×6 en onafhankelijk van betaalde kamers en doorgangen (10.6715ms)
+✔ huisimport weigert losse kamers, overlap, foute deuren, trappen en bouwbonnen (45.7371ms)
+✔ overzichtgrenzen en cameraruimte groeien met het huis; andere verdiepingen blijven apart (16.3564ms)
+✔ zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten (49.237ms)
+✔ buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen (49.5238ms)
+✔ voetafdrukken, huiszone en kavelgrenzen worden onafhankelijk van afbeeldingen bewaakt (55.3716ms)
+✔ tuinpaden mogen onder gewone tuinmeubels, nooit onder een bouwproject (32.5418ms)
+✔ buitenkavel kopen: vier richtingen, prijs, aansluiten, dubbel plan en onvoldoende saldo (195.1662ms)
+✔ grote projecten passen alleen op sportgrond en mogen niet over de perceelrand steken (277.4757ms)
+✔ ieder project heeft zichtbare betaalde fasen en een afzonderlijke voortgang, zonder dubbele betaling (363.4248ms)
+✔ afgewezen fase zonder saldo of met oud actienummer wijzigt geen project (111.5519ms)
+✔ project verplaatsen en draaien bewaart de bouwfase en reserveert de volledige eindmaat (36.2502ms)
+✔ huisuitbreiding en tuin houden wederzijds ruimte vrij zonder bestaande functies te blokkeren (44.0911ms)
+✔ fase 1, 2 en 3 migreren verliesvrij; bovenverdieping, bouwlevel en boosters blijven behouden (20.4293ms)
+✔ beschadigde kavels, locaties, fasen, betalingen en camera worden vóór import geweigerd (97.7417ms)
+✔ wereldkader en camera groeien mee; dieptevolgorde en grondlagen blijven geometrisch (29.9655ms)
+✔ 72 proefassets behouden bronmaat, vloeranker en oorspronkelijke geometrie; alle verwijzingen zijn lokaal (55.6934ms)
+✔ proef beperkt zich tot Cozy-startkamer en eerste tuin; de spelstaat verandert niet (1.3181ms)
+✔ voorgestelde tekst-/knopcombinaties halen minimaal 4,5:1 contrast (0.6744ms)
+✔ het originele, door de opdrachtgever aangeleverde referentiebestand is ongewijzigd vastgelegd (3.5935ms)
+✔ los beoordelingsbestand bevat één valide kamer en tuin, zonder nieuwe gebieden of proefopslagvelden (5.9211ms)
+✔ 99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3 (25.4008ms)
+✔ alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand (25.6075ms)
+✔ startmunten tellen niet als verdiend; niveaus en bonussen (0.7629ms)
+✔ ×2 en ×3 vermenigvuldigen uitsluitend passende/hogere goede antwoorden (1.6786ms)
+✔ gemengde reeks, hint, dubbele sessie en eerste beheersing (1.2395ms)
+✔ afgebroken en ongeldige resultaten; misvormde invoer wijzigt niets (3.3486ms)
+✔ echte Practice.summary zonder wijzigingen aan rekengenerator (11.6716ms)
+✔ aankopen, saldo, onbekende producten en unieke inventaris (0.7264ms)
+✔ plaatsen, bezetting, rand, draaien, verplaatsen en opbergen (0.8065ms)
+✔ opslag, export/import, dubbele resultaten na herstel en beschadiging (8.3882ms)
+✔ actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets (1.738ms)
+✔ plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata (3.3412ms)
+G2 matrix: 43000 unieke parametersets; nogmaals gegenereerd voor reproduceerbaarheid.
+✔ 20.000 opgaven: onafhankelijk orakel, alle tiers/varianten, herhaalbaarheid en antwoordvormen (1366.0148ms)
+✔ exacte rationale invoer, equivalente breuken en notatie zijn afzonderlijk (0.7065ms)
+✔ grafiek: waarden, schaal, unieke punten en hele lijn apart beoordelen (1.7986ms)
+✔ adaptiviteit: stabiel, per vaardigheid, hints, herhaling en drempels (28.1574ms)
+✔ sessie: tien antwoorden, gemengd, afbreken, hints, export en idempotentie (8.715ms)
+✔ voorvaardigheid en terugkeer; vermoeden pas na herhaling; herstel pending (2.6533ms)
+✔ eerste beheersing komt over sessies en herhaalde verwerking slechts één keer (12.0401ms)
+✔ versiegrens, relatie bij uitgifte en ondersteuning over een sessiegrens (3.2475ms)
+✔ G1: 1.200 zelfstandige successen houden variatie en beheersing, ook na hervatten (249.4208ms)
+✔ G1: oude historie van honderd antwoorden kiest na migratie de volgende variant (1.4873ms)
+✔ G1: ondersteuningsmodus bouwt via zelfstandige herchecks op tot tier 5 (31.7315ms)
+✔ G1: hints bewijzen geen voorkennis of geslaagde zelfstandige hercheck (5.1725ms)
+✔ G1: lagere tiers leveren geen doel-tier-beheersing of promotie (1.2194ms)
+✔ G1: voorvaardigheid keert na twee zelfstandige successen terug op eigen niveau (2.4189ms)
+✔ G1: blijvend falende voorvaardigheid is begrensd en veroorzaakt geen recursieve keten (23.5517ms)
+✔ G1: hints op voorvaardigheid tellen niet als succes; na begrensde hulp toch hercheck (1.5199ms)
+✔ G1: routes en hercheck over reeksgrens, afbreken, selectie wisselen en hervatten (5.7599ms)
+✔ G1: oude opgeslagen hulproute en terugkeermarkering blijven bruikbaar (1.4519ms)
+✔ G1: twee verschillende hulproutes overschrijven elkaar niet (3.2191ms)
+✔ G1: afgebroken lagere-tier-opgave verbruikt geen succes of hercheck (1.059ms)
+✔ G1: sterke tafels en blijvend zwakke breuken krijgen beide opgaven in iedere reeks (58.4858ms)
+✔ G1: herhaling krijgt voorrang zonder de overige geselecteerde vaardigheden te verdringen (21.9328ms)
+✔ G1: tien één-opgave-afbrekingen beginnen niet telkens bij dezelfde vaardigheid (4.8426ms)
+✔ G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakelijke herhaling (65.4961ms)
+✔ G2: 43.000 nieuwe opgaven, onafhankelijk orakel, alle tiers/varianten en gespreide seeds (4815.1683ms)
+✔ G2: 20.000 oude opgaven zijn exact gelijk aan de vóór G2 vastgelegde SHA-256 (175.4173ms)
+✔ G2: oude actieve opgaven behouden versie en oude sessie blijft versie 1 (1.3564ms)
+✔ G2 H: ook het afronden van een oude sessie verleent geen nieuwe claim zonder inhoudsdekking (0.9741ms)
+✔ G2: bestaande beheersing heeft een begrensde overgang, eerste feit blijft gelijk (10.7138ms)
+✔ G2: overgang is geen permanente vrijstelling voor vrijwel identiek nieuw bewijs (2.287ms)
+✔ G2: tafeltiers zijn cumulatief; hogere tiers registreren toepassen/splitsen (11.6787ms)
+✔ G2: tierdescriptoren begrenzen voorkennis en veranderen meer dan getalgrootte (39.8991ms)
+✔ G2: ongebruikte of cosmetische gegevens maken geen nieuwe inhoudssleutel (22.7122ms)
+✔ G2: volgordepatronen zijn onjuist en slaan op de zichtbare som (119.8267ms)
+✔ G2: onbekende factor diagnosticeert geen som van de verborgen en bekende factor (0.2352ms)
+✔ G2: rest nul, volle groepjes, losse rest en extra busje worden onderscheiden (9.4131ms)
+✔ G2: herkenbare breukfouten zijn vermoedens, met taakgebonden vervolg (2.4804ms)
+✔ G2: 1/2 + 1/4 = 2/6 leidt pas na een tweede verwante fout tot een vermoeden (1.567ms)
+✔ G2: additie wisselt operandvolgorde en equivalente antwoorden blijven geldig (11.5584ms)
+✔ G2: andere notatie is niet automatisch een vermoeden van onvolledig vereenvoudigen (0.2371ms)
+✔ G2: negatieve/decimale coördinaten en constructie over het echte x-interval (2.1883ms)
+✔ G2 H: één tafelfeit in twee presentaties bewijst geen beheersing (4.2242ms)
+✔ G2 H: inhoudsbeleid geldt per vaardigheid en is configureerbaar (2.0887ms)
+✔ G2 D: tafel-7-hiaten blijven gericht bereikbaar, zonder andere doelen te verdringen (43.0959ms)
+✔ G2 D: gerichte basisherhaling vervangt geen G1-voorvaardigheidshercheck op eigen niveau (0.5091ms)
+✔ G2: iedere vaardigheid kan met echt gevarieerde opgaven beheersing aantonen (4.229ms)
+✔ G2: uitvoer blijft door de bestaande ongewijzigde Rekenhuis-validator geaccepteerd (1.6763ms)
+✔ G3: oude streak twee plus één nieuw antwoord vernieuwt geen herhaling (5.9911ms)
+✔ G3: vóór/op/na interval en per-vaardigheidsinterval zijn exact configureerbaar (16.0874ms)
+✔ G3: nieuwe gevarieerde herhaling sluit af en start volgende interval bij bewijsdatum (4.3484ms)
+✔ G3: gedeeltelijk resultaat, fout en hint blijven bewaard na sessiegrens en herstel (7.3842ms)
+✔ G3: verlies, tierverlaging en herwinnen behouden herhaling en historisch eerste feit (9.0735ms)
+✔ G3: lagere ondersteuning kan geen hogere herhalingscontrole afronden (5.6922ms)
+✔ G3: hogere tier vraagt nieuw bewijs, promotie en controle zijn losgekoppeld (4.8685ms)
+✔ G3: vóór de controle uitgegeven opgave telt niet als nieuw herhalingsbewijs (4.3752ms)
+✔ G3: één vrijwel identiek feit blijft onvoldoende herhalingsbewijs (5.0128ms)
+✔ G3: gemengde reeksen, afbreken en herstel blijven eerlijk bij mislukte herhaling (38.3978ms)
+✔ G3: actieve export-ID volgt inhoud; herhalen, herstel en verbeteringen veranderen haar niet (2.7155ms)
+✔ G3: definitieve resultaat-ID verschilt van voltooiingsmarker en blijft stabiel (2.2812ms)
+✔ G3: dubbele indiening na herladen verandert bewijs of gebeurtenissen niet (4.7218ms)
+✔ G3: ID-hergebruik, ongeldige parameters en vreemde verbeterpogingen worden afgewezen (0.7849ms)
+✔ G3: beschadigde sessie verwijdert geen geldige historie of eerste feiten (4.0031ms)
+✔ G3: ongeldige vaardigheid/planner/review wordt afzonderlijk geïsoleerd (5.2495ms)
+✔ G3: herstel benut aanwezige eerste gebeurtenis en verzint ontbrekend historisch feit niet (9.6818ms)
+✔ G3: bestaande G1/G2-sessies en definitieve oude IDs blijven bruikbaar (4.3964ms)
+✔ G3: contract 1.0, afgebroken reeksen en semantische tegenvoorbeelden (3.7337ms)
+✔ G3: verschillende controle-eisen en meerdere herhalingscycli blijven gescheiden (4.7707ms)
+✔ G3: ongeldige versies en tegenstrijdige feiten beschadigen de bestaande ledger niet (4.3769ms)
+✔ G3: onbekende en geërfde skillnamen worden niet als geldige vaardigheid behandeld (8.6492ms)
+✔ G3: geldige oude hulproutes migreren; defecte oude routes wissen geen historie (4.9234ms)
+ℹ tests 116
+ℹ suites 0
+ℹ pass 116
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7672.3622
+
+=== Volledige Rekenhuis-browser fase 1-4B, inclusief contrastrijke toetsenbordfocus ===
+Touchknoppen: elke tik koopt precies één voorwerp
+390px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+768px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+1280px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+390px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+768px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+1280px: echt muis-slepen, ongeldige drop, draaien, camera en opbergen in orde
+Stijlfilters, twee collecties combineren en herstel zonder munt-/objectverlies in orde
+Werkelijke fase-1-JSON via localStorage: alles behouden, ook actieve ×3-booster
+Gelijke meubels houden eigen toetsenbordfocus
+Geblokkeerde opslag: spelen en exporteren
+Gelijktijdig tabblad overschrijft geen voortgang
+Verlichting, pauze en reduced motion
+36 geplaatste meubels × 10 renders: 38 ms
+Fase 3: onvoldoende munten blokkeert bouwen
+Fase 3 390px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 768px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 1280px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase-2-JSON: opslagmigratie en echte bestandsimport behouden meubels, actief ×3 en bewerkte voorbeelden
+Breed huis: touchcamera kan verder dan de oude kamergrens en bewaart/herstelt de positie
+Fase 3 prestatie: 12 kamers, 24 meubels × 10 renders: 46 ms
+Fase 4: nieuw profiel, 25 munten, 16 tuinartikelen en onvoldoende saldo
+Fase 4 390px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 768px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 1280px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, muis, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 3: bestandsimport behoudt huis, verdieping, meubels, munten en boosters; huis selecteren vanuit tuin
+Fase 4 prestatie: 168 artikelen, zes projecten, vier kamers en twee kavels × 10 renders: 119 ms
+4B 390px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 768px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 1280px: proefassets, muis-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B begrenzing: één tuin, één Cozy-startkamer; andere kamers, Hardcore Gaming en sportbeelden ongewijzigd
+Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
+
+=== Losse beoordelingssave via echte import ===
+Losse beoordelingssave: echte bestandsimport, één tuin/kamer, tien proefmeubels, terugkeer en identieke inventaris; geen consolefouten.
+
+=== Repository-afspraken ===
+onderdelen.js: 36 onderdelen in 8 vakken
+76 html-bestanden gecontroleerd
+Alles in orde.
+
+=== Audit-controles ===
+PASS nieuwe stijluitzondering en onbekend onderwerp worden afgekeurd
+
+=== Algemene browsercontrole ===
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 565 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 613 px (horizontaal scrollen)
+61 pagina's in orde, 2 punt(en) om op te letten.
+
+=== Scopecontrole ===
+Geen diff ten opzichte van 88f3d64 voor config, estate-config, rewards, boosters, storage, world, house en estate.
