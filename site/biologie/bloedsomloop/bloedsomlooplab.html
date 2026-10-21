@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloedsomlooplab</title>
+<meta name="description" content="Volg je bloed door hart en bloedvaten, ontdek waar bloed uit bestaat, hoe stoffen bij je cellen komen en hoe je afweer werkt. Met oefenrondes per onderwerp.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<script type="importmap">{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}</script>
+<style>
+:root{--rijk:#c0262d;--arm:#1d56b3;--rijk-bg:#fbe4e2;--arm-bg:#e1eafa;--grijs:#8a94a6}
+.titel{font-family:"Kalam",var(--ol-font);font-weight:700;font-size:2.3rem}
+h2,h3{margin:0;line-height:1.3}
+.ol-head{align-items:center}
+.ol-tabs{margin-left:0}
+#niveau{margin-left:auto}
+#niveau>button{min-width:60px}
+.wrap>a:first-child{align-self:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips>button{min-height:44px;padding:6px 14px;border:2px solid var(--ol-line);border-radius:999px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.chips>button[aria-pressed="true"]{background:var(--vak-soft);border-color:var(--vak);font-weight:700}
+.chips>button:hover{border-color:var(--vak)}
+.chips .nr{font-variant-numeric:tabular-nums;color:var(--ol-soft);margin-right:4px;font-weight:400}
+.ld{margin:0;padding:10px 14px 10px 36px;background:var(--vak-soft);border-radius:8px;max-width:68ch}
+.ld li{margin:2px 0}
+.ld-kop{font-weight:700;margin:0 0 2px -22px;list-style:none}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media (max-width:860px){.twee{grid-template-columns:minmax(0,1fr)}}
+.figuur{position:relative;background:#fbfcfe;border:1px solid var(--ol-line);border-radius:10px;padding:8px;min-width:0}
+.figuur svg{display:block;width:100%;height:auto}
+.figuur svg.plaat{max-height:min(80vh,780px)}
+.figuur .speel{position:absolute;top:8px;right:8px;z-index:2}
+.speel{width:44px;height:44px;border-radius:50%;border:2px solid var(--ol-line);background:var(--ol-surface);color:var(--ol-ink);font:700 1rem var(--ol-font);cursor:pointer;display:grid;place-items:center}
+.speel:hover{border-color:var(--vak)}
+.stapnr{color:var(--ol-soft);font-size:.95rem;margin:0}
+.staptekst p{margin:0 0 .7em;max-width:68ch}
+.staptekst ul{margin:0 0 .7em;padding-left:1.3em;max-width:68ch}
+.staptekst li{margin:2px 0}
+.bolletjes{display:flex;flex-wrap:wrap;gap:4px}
+.bolletjes button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ol-line);background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.bolletjes button[aria-current="step"]{background:var(--vak);border-color:var(--vak);color:#fff;font-weight:700}
+.kader{border-left:4px solid var(--vak);background:var(--vak-soft);padding:8px 12px;border-radius:6px;max-width:68ch}
+.let-op{border-left:4px solid var(--ol-hint);background:var(--ol-hint-bg);padding:8px 12px;border-radius:6px;max-width:68ch}
+.tabel{border-collapse:collapse;max-width:100%}
+.tabel th,.tabel td{border:1px solid var(--ol-line);padding:6px 10px;text-align:left;vertical-align:top}
+.tabel th{background:var(--vak-soft)}
+.tabelwrap{overflow-x:auto;max-width:100%}
+.rijk{color:var(--rijk);font-weight:700}.arm{color:var(--arm);font-weight:700}
+.wvan{white-space:nowrap}
+footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
+
+/* ---------- plaat ---------- */
+.plaat{font-family:var(--ol-font)}
+.plaat text{fill:var(--ol-ink);font-size:14px}
+.plaat .pl-klein{font-size:12px}
+.plaat .pl-onaam{font-weight:700;font-size:14px}
+.pl-box{fill:#fff;stroke:#b8c3d6;stroke-width:1.5}
+.pl-net{fill:none;stroke-width:2.5;opacity:.9}.pl-net.dun{stroke-width:1.5}
+.plaat:not(.met-nummers) .pl-nummers{display:none}
+.plaat.met-nummers .pl-namen{display:none}
+.pl-kort{font-weight:700;font-size:15px!important}
+.pl-kamer{fill:#fff;stroke:none}
+.pl-hartrand{fill:none;stroke:#7c2430;stroke-width:4;pointer-events:none}
+.pl-hartlijn{fill:none;stroke:#7c2430;stroke-width:2;pointer-events:none}
+.pl-hartlijn.dik{stroke-width:5}
+.pl-hartlijn.wand{stroke-width:9}
+.pl-brug{fill:none;stroke:#fbfcfe;stroke-width:17;stroke-linejoin:round;pointer-events:none}
+.pl-lijn{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.pl-vat[data-o2="rijk"] .pl-lijn{stroke:var(--rijk)}
+.pl-vat[data-o2="arm"] .pl-lijn{stroke:var(--arm)}
+.pl-hit{fill:none;stroke:transparent;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.pl-pijl{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pl-kleinkader{fill:none;stroke:var(--ol-line);stroke-width:1.5;stroke-dasharray:6 5}
+.pl-kader-t{fill:var(--ol-soft)!important}
+.pl-hartdeel[data-o2="rijk"] .pl-kamer{fill:var(--rijk-bg)}
+.pl-hartdeel[data-o2="arm"] .pl-kamer{fill:var(--arm-bg)}
+.plaat.zonder-namen .pl-lbl{display:none}
+.plaat.grijs .pl-lijn{stroke:var(--grijs)!important}
+.plaat.grijs .pl-kamer{fill:#fff!important}
+.plaat.grijs .pl-net{stroke:var(--grijs)}
+.plaat.grijs .pl-vat.kleur-rijk .pl-lijn{stroke:var(--rijk)!important}
+.plaat.grijs .pl-vat.kleur-arm .pl-lijn{stroke:var(--arm)!important}
+.plaat.klik .pl-deel{cursor:pointer}
+.plaat.klik .pl-deel:hover .pl-lijn,.plaat.klik .pl-deel:hover .pl-box,.plaat.klik .pl-deel:hover .pl-kamer{filter:brightness(1.12)}
+.pl-deel:focus{outline:none}
+.pl-deel:focus-visible .pl-hit{stroke:rgba(22,35,59,.25)}
+.pl-deel:focus-visible .pl-box,.pl-deel:focus-visible .pl-kamer{stroke:var(--ol-ink);stroke-width:4}
+.plaat.dim .pl-deel{opacity:.25}
+.plaat.dim .pl-deel.aan{opacity:1}
+.pl-deel.gekozen .pl-box,.pl-deel.gekozen .pl-kamer{stroke:var(--ol-ink);stroke-width:6}
+.pl-deel.gekozen .pl-hit{stroke:rgba(22,35,59,.22)}
+.pl-deel.goed .pl-hit{stroke:rgba(23,112,63,.35)}
+.pl-deel.goed .pl-box,.pl-deel.goed .pl-kamer{stroke:var(--ol-good);stroke-width:5}
+.pl-deel.fout .pl-hit{stroke:rgba(179,38,30,.3)}
+.pl-deel.fout .pl-box,.pl-deel.fout .pl-kamer{stroke:var(--ol-bad);stroke-width:5}
+.pl-cel{stroke:#fff;stroke-width:1.5}
+.pl-nr circle{fill:#fff;stroke:var(--ol-ink);stroke-width:2}
+.pl-nr text{font-weight:700;font-size:15px}
+.plaat .pl-volgt .pl-hit{stroke:rgba(21,128,61,.28)}
+
+/* ---------- tekeningen algemeen ---------- */
+.tk{font-family:var(--ol-font)}
+.tk text{fill:var(--ol-ink);font-size:15px}
+.tk .k{font-size:13px}
+.tk .vet{font-weight:700}
+.tk .zacht{fill:var(--ol-soft)}
+.tk .lijn{fill:none;stroke:var(--ol-ink);stroke-width:1.5}
+.tk .wijs{fill:none;stroke:var(--ol-ink);stroke-width:1.2}
+.tk .wit{fill:#fff}
+
+/* ---------- vrij proberen ---------- */
+.vrij-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.vrij-grid{grid-template-columns:minmax(0,1fr)}}
+.paneel{position:sticky;top:12px}
+@media (max-width:900px){.paneel{position:static}}
+.info h3{font-size:1.2rem}
+.info .soort{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.9rem;font-weight:700;border:2px solid currentColor;margin-right:6px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}
+.info dt{color:var(--ol-soft)}
+.info dd{margin:0}
+#stage3d{position:relative;height:min(70vh,640px);min-height:320px;border-radius:8px;overflow:hidden;background:#f6f8fc;touch-action:none}
+#stage3d canvas{display:block;width:100%!important;height:100%!important}
+#stage3d .melding{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--ol-soft)}
+.lbl3d{position:absolute;transform:translate(-50%,-120%);background:#fff;border:1.5px solid var(--ol-ink);border-radius:6px;padding:1px 6px;font-size:13px;white-space:nowrap;pointer-events:none}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.95rem;color:var(--ol-soft)}
+.legenda span::before{content:"";display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.legenda .l-rijk{color:var(--rijk)}.legenda .l-arm{color:var(--arm)}
+.knoplijst{display:flex;flex-wrap:wrap;gap:6px}
+.knoplijst button{min-height:40px}
+.meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meter input[type=range]{width:min(320px,100%);accent-color:var(--vak);min-height:44px}
+.groot-getal{font:700 1.6rem var(--ol-mono);font-variant-numeric:tabular-nums}
+.route{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.95rem}
+.route span{padding:2px 8px;border-radius:6px;background:var(--ol-bg);border:1px solid var(--ol-line)}
+.route span.r{border-color:var(--rijk)}.route span.a{border-color:var(--arm)}
+
+/* ---------- oefenen ---------- */
+.vraagkaart{gap:16px}
+.vraag{font-size:1.15rem;font-weight:700;margin:0;max-width:68ch}
+.opties{display:flex;flex-direction:column;gap:8px;max-width:640px}
+.opties button{text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.opties button[aria-pressed="true"]{border-color:var(--vak);background:var(--vak-soft);font-weight:700}
+.opties button.goed{border-color:var(--ol-good);background:var(--ol-good-bg)}
+.opties button.fout{border-color:var(--ol-bad);background:var(--ol-bad-bg)}
+.opties button:disabled{cursor:default;opacity:1}
+.volg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:640px}
+.volg li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.volg li .t{flex:1}
+.volg li .n{font:700 1rem var(--ol-mono);color:var(--ol-soft);min-width:1.6em}
+.volg li.goed{border-color:var(--ol-good);background:var(--ol-good-bg)}
+.volg li.fout{border-color:var(--ol-bad);background:var(--ol-bad-bg)}
+.volg button{min-width:44px;min-height:44px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;font:700 1rem var(--ol-font);color:var(--ol-ink);cursor:pointer}
+.voortgang{display:flex;gap:4px;flex-wrap:wrap}
+.voortgang i{width:22px;height:10px;border-radius:5px;background:var(--ol-line)}
+.voortgang i.g{background:var(--ol-good)}.voortgang i.f{background:var(--ol-bad)}.voortgang i.n{outline:2px solid var(--ol-ink)}
+.vraagfig{max-width:560px}
+.vraagfig.smal{max-width:420px}
+.beste{color:var(--ol-soft);font-size:.95rem}
+.ol-feedback{max-width:68ch}
+</style>
+</head>
+<body data-vak="biologie">
+<main class="ol-wrap wrap">
+  <header class="ol-head">
+    <div>
+      <h1 class="ol-title titel">Bloedsomlooplab</h1>
+      <p class="ol-lead">Volg je bloed door je hart en bloedvaten. Ontdek waar bloed uit bestaat, hoe stoffen bij je cellen komen en hoe je lichaam zich verdedigt.</p>
+    </div>
+    <div class="ol-seg" id="niveau" role="group" aria-label="Niveau">
+      <button data-niv="bb" aria-pressed="false">BB</button>
+      <button data-niv="k" aria-pressed="false">Kader</button>
+      <button data-niv="tl" aria-pressed="true">TL</button>
+    </div>
+    <div class="ol-tabs" role="tablist" aria-label="Onderdelen">
+      <button class="ol-tab" role="tab" id="tab-oefenen" aria-controls="p-oefenen" aria-selected="false">Oefenen</button>
+      <button class="ol-tab" role="tab" id="tab-vrij" aria-controls="p-vrij" aria-selected="false">Vrij proberen</button>
+      <button class="ol-tab" role="tab" id="tab-uitleg" aria-controls="p-uitleg" aria-selected="false">Uitleg</button>
+    </div>
+  </header>
+
+  <!-- ================= UITLEG ================= -->
+  <section id="p-uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
+    <div class="ol-card">
+      <div class="chips" id="u-onderwerpen" role="group" aria-label="Kies een onderwerp"></div>
+      <ul class="ld" id="u-ld"></ul>
+      <div class="twee">
+        <div class="ol-text staptekst" style="display:flex;flex-direction:column;gap:10px">
+          <p class="stapnr" id="u-stapnr"></p>
+          <h2 class="ol-h2" id="u-titel" tabindex="-1"></h2>
+          <div id="u-tekst"></div>
+          <div class="ol-row">
+            <button class="ol-btn-ghost" id="u-vorige">← Vorige</button>
+            <button class="ol-btn" id="u-volgende">Volgende →</button>
+          </div>
+          <div class="bolletjes" id="u-bol" role="group" aria-label="Ga naar stap"></div>
+        </div>
+        <div class="figuur" id="u-fig"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VRIJ PROBEREN ================= -->
+  <section id="p-vrij" role="tabpanel" aria-labelledby="tab-vrij" hidden>
+    <div class="chips" id="v-delen" role="group" aria-label="Kies wat je wilt proberen">
+      <button data-deel="kaart" aria-pressed="true">Bloedsomloop</button>
+      <button data-deel="hart" aria-pressed="false">Hart</button>
+      <button data-deel="bloed" aria-pressed="false">Bloed</button>
+      <button data-deel="afweer" aria-pressed="false">Afweer</button>
+    </div>
+
+    <!-- Bloedsomloop -->
+    <div class="vrij-grid" id="v-kaart" style="margin-top:14px">
+      <div class="ol-card">
+        <div class="ol-row" style="justify-content:space-between">
+          <div class="ol-seg" role="group" aria-label="Weergave">
+            <button id="k-2d" aria-pressed="true">2D-schema</button>
+            <button id="k-3d" aria-pressed="false">3D-lichaam</button>
+          </div>
+          <button class="speel" id="k-speel" aria-label="Pauze">❚❚</button>
+        </div>
+        <div id="k-2dwrap"><div class="figuur" id="k-plaat"></div></div>
+        <div id="k-3dwrap" hidden>
+          <div id="stage3d"><div class="melding">3D-lichaam laden…</div></div>
+          <p class="ol-muted" style="margin:6px 0 0;font-size:.95rem">Sleep om te draaien, scroll of knijp om in te zoomen. Met het toetsenbord: pijltjes draaien, + en − zoomen.</p>
+        </div>
+        <div class="legenda"><span class="l-rijk">zuurstofrijk bloed</span><span class="l-arm">zuurstofarm bloed</span></div>
+      </div>
+      <div class="paneel" style="display:flex;flex-direction:column;gap:14px">
+        <div class="ol-card">
+          <div class="ol-seg" role="group" aria-label="Wat wil je doen?" id="k-modus">
+            <button data-m="bekijk" aria-pressed="true">Bekijken</button>
+            <button data-m="stuur" aria-pressed="false">Stuur een bloedcel</button>
+            <button data-m="kleur" aria-pressed="false">Zelf kleuren</button>
+          </div>
+          <div id="k-bekijk">
+            <div class="ol-row">
+              <label class="ol-check"><input type="checkbox" id="k-namen" checked> Namen tonen</label>
+            </div>
+            <p class="ol-label" style="margin:4px 0 0">Laat het bloed stromen door:</p>
+            <div class="knoplijst" id="k-stroom">
+              <button class="ol-btn-ghost" data-s="alles" aria-pressed="true">alles</button>
+              <button class="ol-btn-ghost" data-s="klein" aria-pressed="false">kleine bloedsomloop</button>
+              <button class="ol-btn-ghost" data-s="groot" aria-pressed="false">grote bloedsomloop</button>
+            </div>
+            <div class="info" id="k-info" aria-live="polite"><p class="ol-muted" style="margin:0">Klik op een bloedvat, een orgaan of een deel van het hart. Of gebruik Tab en Enter.</p></div>
+          </div>
+          <div id="k-stuur" hidden>
+            <p style="margin:0">Jij bent een rode bloedcel. Kies steeds waar je heen gaat. Lukt het om een hele ronde te maken, langs de longen én langs een orgaan?</p>
+            <p class="ol-label" style="margin:0" id="k-waar" aria-live="polite"></p>
+            <div class="knoplijst" id="k-keuzes" role="group" aria-label="Waar ga je heen?"></div>
+            <div class="route" id="k-route" aria-label="Jouw route"></div>
+            <div id="k-stuurfb" aria-live="polite"></div>
+            <div class="ol-row"><button class="ol-btn-ghost" id="k-opnieuw">Opnieuw</button></div>
+          </div>
+          <div id="k-kleur" hidden>
+            <p style="margin:0">Alle bloedvaten zijn grijs. Klik op een bloedvat: één keer is rood (zuurstofrijk), nog een keer is blauw (zuurstofarm).</p>
+            <div class="ol-row">
+              <button class="ol-btn" id="k-kcontrole">Controleer</button>
+              <button class="ol-btn-ghost" id="k-khint">Hint</button>
+              <button class="ol-btn-ghost" id="k-kopnieuw">Opnieuw</button>
+            </div>
+            <div id="k-kfb" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hart -->
+    <div class="vrij-grid" id="v-hart" style="margin-top:14px" hidden>
+      <div class="ol-card">
+        <div class="figuur" id="h-fig"></div>
+        <div class="figuur" id="h-krans" style="max-width:420px;align-self:center;width:100%"></div>
+      </div>
+      <div class="paneel" style="display:flex;flex-direction:column;gap:14px">
+        <div class="ol-card">
+          <h2 class="ol-h2">Een hartslag van dichtbij</h2>
+          <div class="ol-row">
+            <button class="ol-btn" id="h-speel">Pauze</button>
+            <button class="ol-btn-ghost" id="h-stap">Volgende fase</button>
+            <label class="ol-check"><input type="checkbox" id="h-namen" checked> Namen tonen</label>
+          </div>
+          <p class="ol-label" style="margin:0" id="h-fase" aria-live="polite"></p>
+          <div id="h-fasetekst"></div>
+        </div>
+        <div class="ol-card">
+          <h2 class="ol-h2">Rust of inspanning?</h2>
+          <div class="meter">
+            <label for="h-bpm">Hartslag</label>
+            <input type="range" id="h-bpm" min="40" max="190" step="5" value="70">
+            <span class="groot-getal" id="h-bpmw">70</span><span>slagen per minuut</span>
+          </div>
+          <p style="margin:0" id="h-pomp"></p>
+          <div class="ol-row">
+            <button class="ol-btn-ghost" data-bpm="70">rust</button>
+            <button class="ol-btn-ghost" data-bpm="150">10 kniebuigingen</button>
+            <button class="ol-btn-ghost" data-bpm="45">slapen</button>
+          </div>
+        </div>
+        <div class="ol-card">
+          <h2 class="ol-h2">Kransslagader</h2>
+          <label class="ol-check"><input type="checkbox" id="h-verkalk"> Laat een kransslagader nauwer worden (aderverkalking)</label>
+          <div id="h-verkalktekst" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloed -->
+    <div class="vrij-grid" id="v-bloed" style="margin-top:14px" hidden>
+      <div class="ol-card">
+        <div class="ol-seg" role="group" aria-label="Wat bekijk je?" id="b-modus">
+          <button data-b="micro" aria-pressed="true">Onder de microscoop</button>
+          <button data-b="buis" aria-pressed="false">In een buisje</button>
+          <button data-b="wond" aria-pressed="false">Een wondje</button>
+        </div>
+        <div class="figuur" id="b-fig"></div>
+      </div>
+      <div class="paneel">
+        <div class="ol-card info" id="b-info" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Afweer -->
+    <div class="vrij-grid" id="v-afweer" style="margin-top:14px" hidden>
+      <div class="ol-card">
+        <div class="figuur" id="a-fig"></div>
+        <div>
+          <p class="ol-label" style="margin:0 0 4px">Hoe ziek ben je? <span id="a-ziekw" class="ol-muted"></span></p>
+          <div style="height:18px;border:2px solid var(--ol-line);border-radius:9px;overflow:hidden;background:#fff" aria-hidden="true"><div id="a-balk" style="height:100%;width:0;background:var(--ol-bad)"></div></div>
+        </div>
+      </div>
+      <div class="paneel" style="display:flex;flex-direction:column;gap:14px">
+        <div class="ol-card">
+          <h2 class="ol-h2">Speel met de tijd</h2>
+          <p style="margin:0">Kies wat er gebeurt. De grafiek laat zien hoeveel antistoffen er in het bloed zitten. De balk laat zien of je ziek wordt.</p>
+          <div class="ol-row">
+            <button class="ol-btn" id="a-ziek">Besmetting met mazelenvirus</button>
+            <button class="ol-btn-ghost" id="a-prik">Vaccinatie (prik)</button>
+            <button class="ol-btn-ghost" id="a-wacht">Een maand verder</button>
+            <button class="ol-btn-ghost" id="a-opnieuw">Opnieuw</button>
+          </div>
+          <div id="a-fb" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OEFENEN ================= -->
+  <section id="p-oefenen" role="tabpanel" aria-labelledby="tab-oefenen" hidden>
+    <div class="ol-card">
+      <div>
+        <p class="ol-label" style="margin:0 0 6px">Waar wil je mee oefenen?</p>
+        <div class="chips" id="o-kies" role="group" aria-label="Kies een onderwerp"></div>
+      </div>
+      <div class="ol-row" style="justify-content:space-between">
+        <div class="voortgang" id="o-voortgang" aria-hidden="true"></div>
+        <div class="ol-score">
+          <div><b id="o-goed">0</b><span>goed</span></div>
+          <div><b id="o-nr">1/10</b><span>vraag</span></div>
+        </div>
+      </div>
+      <p class="beste" id="o-beste"></p>
+    </div>
+    <div class="ol-card vraagkaart" id="o-kaart" style="margin-top:14px"></div>
+  </section>
+
+  <footer>Bloedsomlooplab · gemaakt door Jan Tiemen Reinders · leerdoelen naar Vivo Biologie 2 kgt, hoofdstuk 8 Hart en bloedvaten · alle tekeningen eigen werk · 3D-torso: hetzelfde model als het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
+</main>
+<script src="bloedsomloop-plaat.js"></script>
+<script src="bloedsomloop-tekeningen.js"></script>
+<script src="bloedsomloop-uitleg.js"></script>
+<script src="bloedsomloop-vragen.js"></script>
+<script src="bloedsomloop-app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
