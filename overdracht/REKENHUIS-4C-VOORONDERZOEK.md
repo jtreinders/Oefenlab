@@ -1,4 +1,6 @@
-# Rekenhuis 4C — vooronderzoek, nog geen nieuwe voorbeeldboom
+# Rekenhuis 4C — historische nulmeting vóór ontvangst van de boomreferentie
+
+**Historisch voorbereidingsdocument.** De ontbrekende boomreferentie is daarna ontvangen; de actuele demonstratie en resultaten staan in [REKENHUIS-4C-BOOMPROEF.md](REKENHUIS-4C-BOOMPROEF.md). Onderstaande status beschrijft de eerste concept-PR, vóór die ontvangst.
 
 Datum: 21 oktober 2026. Branch: `feature/rekenhuis-fase4c-boom`. Basis: GitHub-main `1e2587503ce6ac4b49c5a67ed4b64d704a481d71`, na samenvoeging van 4B via #62. Geen open PR's bij aanvang. Geen spelcode of bestaande afbeeldingen gewijzigd.
 

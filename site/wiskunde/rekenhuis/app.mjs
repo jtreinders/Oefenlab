@@ -16,7 +16,9 @@ import {estateRules,projectType} from './estate-config.mjs';
 import {renderEstate} from './estate-renderer.mjs';
 import {bindEstateUI} from './estate-ui.mjs';
 import {applyVisualQuality,qualityThumbnails,qualityApplies} from './visual-quality.mjs';
-const visualTrial=new URLSearchParams(location.search).get('ontwerpproef')==='1';
+import {applyTreeQuality,treeThumbnails} from './tree-quality.mjs';
+const treeTrial=new URLSearchParams(location.search).get('boomproef')==='1';
+const visualTrial=treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1';
 const $=id=>document.getElementById(id);
 let storage;try{storage=window.localStorage;}catch{}
 const loaded=load(storage);
@@ -39,7 +41,7 @@ function tell(text,error=false){const verdict=document.createElement('strong');v
 function persist(){if(writable&&!save(storage,state)){writable=false;loaded.message='! Opslaan lukt niet. Exporteer je voortgang voordat je dit venster sluit.';}}
 function transact(fn){try{if(externalChange)throw Error('Een ander tabblad heeft dit spel gewijzigd. Herlaad deze pagina eerst.');const next=structuredClone(state),result=fn(next);exportGame(next);state=next;persist();render();return {ok:true,result};}catch(e){tell(e.message,true);return {ok:false};}}
 function button(label,fn,key=label){const b=document.createElement('button');b.className='ol-btn-ghost';b.textContent=label;b.dataset.focus=key;b.onclick=fn;return b;}
-function renderSceneOnly(){if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode});else if(overview())renderHouse($('world'),state,camera);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
+function renderSceneOnly(){if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode});else if(overview())renderHouse($('world'),state,camera);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});if(treeTrial&&outside())applyTreeQuality($('world'),state);$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
 function sceneSoon(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;renderSceneOnly();});}
 function setPreview(p){if(!p||!chosen()||overview()){preview=null;}else preview={...p,valid:outside()?fitsOutdoor(state,chosen(),p.x,p.y,rotation):fits(board(),chosen(),roomId(),p.x,p.y,rotation)};sceneSoon();}
 function select(id){const i=activeItems().find(i=>i.id===id);if(!i)return;if(!outside()&&state.design.mode==='own'&&(overview()||i.placement&&i.placement.roomId!==roomId()))openRoom(i.placement?.roomId??roomId());draft=null;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+' gekozen. Versleep het of kies een vrije tegel.');}
@@ -95,8 +97,8 @@ function render(){
  $('world').setAttribute('aria-label',outside()?'Isometrisch landgoed':'Isometrische kamer');
  document.querySelector('.coordinate-details').hidden=overview();
  document.querySelector('.coordinate-details > p').textContent=outside()?'Tab naar het perceel en gebruik de pijltjes. Enter of spatie plaatst het gekozen object. Rij en kolom horen bij de gekozen buitenkavel. Een project past alleen op een sportkavel. Tuinpaden mogen onder tuinmeubels liggen.':'Tab naar de vloer en gebruik de pijltjes. Enter of spatie plaatst je gekozen meubel. Je kunt ook de vakjes gebruiken. Wanddecoratie past aan een achterwand; een vloerkleed kan onder meubels liggen.';
- $('visual-trial').hidden=!visualTrial;document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
- houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));renderSceneOnly();
+ $('visual-trial').hidden=!visualTrial||treeTrial;$('tree-trial').hidden=!treeTrial;document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
+ houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeTrial&&outside()&&zone().id==='garden-1')treeThumbnails($('collection-panel'));renderSceneOnly();
  if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
  if(focusedObject)[...$('world').querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===focusedObject)?.focus({preventScroll:true});
 }

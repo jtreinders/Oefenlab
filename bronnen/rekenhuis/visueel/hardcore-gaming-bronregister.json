@@ -1,0 +1,464 @@
+{
+  "archive": "bronnen/rekenhuis/visueel/hardcore-gaming-losse-assets.zip",
+  "sha256": "cba3450c66144a7fd65e057f06fe308145fa950b95ac9e650a96672ada242bdd",
+  "entries": [
+    {
+      "bestand": "LEESMIJ.txt",
+      "bytes": 641,
+      "sha256": "9562f6e957f9dfbebccbbc0558f97bc06fb610a32ccbff26b5238e043617aa96"
+    },
+    {
+      "bestand": "ui/knop_berg_op.png",
+      "bytes": 17408,
+      "sha256": "f55c1fee711c09a84ae5af3461808f6f45ad17948016d59798abcc5ab0abf6a5",
+      "width": 142,
+      "height": 134,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "ui/knop_draai.png",
+      "bytes": 16421,
+      "sha256": "bb7a3c146e284212aec5e0976d95e419bda448f525366822651290c3c93373c3",
+      "width": 137,
+      "height": 134,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "ui/header.png",
+      "bytes": 49238,
+      "sha256": "1b0997775813fd93ff06d26c24c9d01ccb9474f7b1ce2f6ce4a965d25c4d4708",
+      "width": 567,
+      "height": 82,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "ui/kamer_illustratie.png",
+      "bytes": 421790,
+      "sha256": "083dec70d7c68ac8c35c6c735031ed75f61d6b31f6f52a6546d9d2eff060fd55",
+      "width": 565,
+      "height": 420,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "ui/knop_selecteer.png",
+      "bytes": 16172,
+      "sha256": "c7996a5aa89e0e2ead7b99c02490006dc842047036c500d8a54156b92160561b",
+      "width": 140,
+      "height": 134,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "ui/knop_verplaats.png",
+      "bytes": 16165,
+      "sha256": "83e825048ffe9c0fde5390e5caafdc2a35dd6c6a74196fa382e93b56b11dbf5c",
+      "width": 135,
+      "height": 134,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/vloertegels.png",
+      "bytes": 30960,
+      "sha256": "ab4423070137ee9eb802f13f22e9442cdb3ce4cfcb1e4d8480601f2c175f4c06",
+      "width": 201,
+      "height": 129,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/neon_horizontaal.png",
+      "bytes": 13191,
+      "sha256": "2f878aeafc528879368dbaddff600eb2d28f571fc9af0e624fbeb3a6ddce78fa",
+      "width": 226,
+      "height": 70,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/neon_hoek.png",
+      "bytes": 10274,
+      "sha256": "184092b1f3e52987cb98fc15abf075828c3749a2c3e24872cf9e9a7706b0d0a8",
+      "width": 115,
+      "height": 85,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/muur.png",
+      "bytes": 31198,
+      "sha256": "8905792f418ab52a07e5bda12837dbccf4a970b826f7342b75665ad0c85a011e",
+      "width": 199,
+      "height": 128,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/plafondhoek.png",
+      "bytes": 50629,
+      "sha256": "321292f70260945a9af153319eacd49513333cf8c36f12d46c0ac700a51834b5",
+      "width": 344,
+      "height": 124,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/muurhoek.png",
+      "bytes": 29047,
+      "sha256": "1984c4b4c3939c7b4d294b5370a340334c09ac1159bb3755aa8d8b3142f8d861",
+      "width": 169,
+      "height": 141,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/neon_daklijn.png",
+      "bytes": 17066,
+      "sha256": "bf471e81fe5f188c52f76767ada158409908c7475da60b9b6ed3441121164ba7",
+      "width": 194,
+      "height": 79,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "bouw/neon_verticaal.png",
+      "bytes": 3728,
+      "sha256": "dec6046064a13f7964ec4b89d57031e9ba96dc28957a4eb070659da894dcd6a8",
+      "width": 42,
+      "height": 89,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/plant.png",
+      "bytes": 28283,
+      "sha256": "fb7246a98fe32214fe23ec9394dc9202d980d319513560f95e2d75549e808868",
+      "width": 146,
+      "height": 156,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/poster_headset.png",
+      "bytes": 18344,
+      "sha256": "511886e19a7e6de2b2ff8dd17c46bd91158d3ad79b38b6b331f022fd5aefcbd9",
+      "width": 113,
+      "height": 104,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/poster_embleem.png",
+      "bytes": 15075,
+      "sha256": "dc29ed918dd59091951ea9499acb3759d03279b46b0a4147af29060209ab8214",
+      "width": 108,
+      "height": 104,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/vloeraccent_geel.png",
+      "bytes": 23591,
+      "sha256": "4899a6c9044fd555a6b22fb984ca364a9bce659e08f07b61ae91829518958966",
+      "width": 247,
+      "height": 98,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/vloerkleed.png",
+      "bytes": 59802,
+      "sha256": "8ab1c6ae457ce37b75a71820fcc0dca78e78137540535f82f56e088cc8ab00e8",
+      "width": 341,
+      "height": 124,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/poster_cirkel.png",
+      "bytes": 18669,
+      "sha256": "474a051f7686e04f38a64cc9096b11d07ebb027340b4831d41556c720ef179bb",
+      "width": 109,
+      "height": 109,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/poster_ster.png",
+      "bytes": 17371,
+      "sha256": "573f512e9567b15f0b0d33418c4ba113fc3b0363769c87beee7a61f715a636ba",
+      "width": 121,
+      "height": 109,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/poster_hoodie.png",
+      "bytes": 17228,
+      "sha256": "1d9fcddf9217b4677b297a5968a8790e78d70a803003a6d749c5fdbe6d156d6c",
+      "width": 102,
+      "height": 104,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/gamingmat.png",
+      "bytes": 35958,
+      "sha256": "2a23485853203c0820577aafb6c94f86c4704b1b4cfc89b9f999b074a4ac32a2",
+      "width": 243,
+      "height": 112,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/vloeraccent_rood.png",
+      "bytes": 25469,
+      "sha256": "604a832189f004af7b2298b9255fa94ec31d1dff15ce378f510a360982c3b9d3",
+      "width": 249,
+      "height": 102,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "decoratie/poster_controller.png",
+      "bytes": 17733,
+      "sha256": "b554804e624a9cc3232440fdd10eb336c3f9dd6199ad74812eb35ce1dd2f3336",
+      "width": 122,
+      "height": 104,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/bank.png",
+      "bytes": 44744,
+      "sha256": "90e49629de59b125c2b7801d8ac4c9f43157b7aa011c065dc5118fc048cfee97",
+      "width": 206,
+      "height": 169,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/gamingbureau.png",
+      "bytes": 76306,
+      "sha256": "66ef916bdfe86698a3821e6f147a59d8b5f23707f749f6be8d09f31b3e98c1c0",
+      "width": 275,
+      "height": 188,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/gadgethouder.png",
+      "bytes": 28717,
+      "sha256": "f38e3f1a63fe7a0d92d2741c130a9bd60afcda60cd57ecff2d9470bd9dfe552b",
+      "width": 147,
+      "height": 151,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/wandplanken.png",
+      "bytes": 21303,
+      "sha256": "bdda8d7c78adcce7b9a6db32266605942530d9711de066f57264e53eaa333149",
+      "width": 92,
+      "height": 151,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/nachtkastje.png",
+      "bytes": 28027,
+      "sha256": "db46b18cc56bd80cb6127ff34f0b0e4e3b9d6566a132452cc22fbc74a83a568b",
+      "width": 132,
+      "height": 154,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/salontafel.png",
+      "bytes": 37691,
+      "sha256": "4343d654a029bed26162888ea1f1aaf66ae552f3d88d14e42b85f3936d4a9ea8",
+      "width": 205,
+      "height": 121,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/opbergkasten.png",
+      "bytes": 41254,
+      "sha256": "8d60fb2b9b2b181c12a8cc482fbe81da112506647ea8756720f06c7537c2d88f",
+      "width": 183,
+      "height": 152,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/displaykast.png",
+      "bytes": 28300,
+      "sha256": "d96a5ba8274eda8e9faa1704025fa85b7eb4d7f2b7d660534e9c88d894b662ad",
+      "width": 119,
+      "height": 154,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/bed.png",
+      "bytes": 62384,
+      "sha256": "e2d0866ac4caf8432e975f26f604d02477c2e78faf555201fba2b53a0c38c6a0",
+      "width": 273,
+      "height": 168,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "meubels/gamingstoel.png",
+      "bytes": 33196,
+      "sha256": "87776f36da8dd0a91cd9e2e33e7605125dbf9804acb5fdeacd26d118ce5bc938",
+      "width": 143,
+      "height": 181,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "apparatuur/speaker_pc_tower.png",
+      "bytes": 22743,
+      "sha256": "ea9fb0758d4e2b82a1bee0a660e5363173929b9242f52bed2fd5506228f95fbe",
+      "width": 122,
+      "height": 134,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "apparatuur/drie_monitoren.png",
+      "bytes": 46569,
+      "sha256": "819e37bb13855c631897e2e2f1aac24270aa211c2aab854e4ad74272e7857633",
+      "width": 279,
+      "height": 113,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "apparatuur/controller.png",
+      "bytes": 21927,
+      "sha256": "c9605906182c0dbd77d8d6f7146fb62bf574d32898ec4d941a1b8a867681af72",
+      "width": 152,
+      "height": 115,
+      "pngColorType": 2,
+      "transparentPixels": 0
+    },
+    {
+      "bestand": "referentie/exact_knop_berg_op.jpg",
+      "bytes": 10647,
+      "sha256": "133387a4664fdb168f3d6f3a3dd369af7337b6f96d55c3935e117615817cfe37"
+    },
+    {
+      "bestand": "referentie/exact_knop_draai.jpg",
+      "bytes": 11132,
+      "sha256": "fc995d8a2e4b7885e9674b7306469d190cec36ab609d97ff954044b91e40428b"
+    },
+    {
+      "bestand": "referentie/exact_header.jpg",
+      "bytes": 27436,
+      "sha256": "a90bab6876cf19d35a0407bd97a403b041bcb68f5bc4e8c9a10900c25c65e3a4"
+    },
+    {
+      "bestand": "referentie/exact_knop_selecteer.jpg",
+      "bytes": 10094,
+      "sha256": "5b6186bad18dcd064011b02341350e832cd0fe205346e8ee2240baef94df2879"
+    },
+    {
+      "bestand": "referentie/exact_knop_verplaats.jpg",
+      "bytes": 10644,
+      "sha256": "d21786507c1f199232cdece0ace6f372236648e9b7d4405536c790ca0a65b06a"
+    },
+    {
+      "bestand": "referentie/exact_kamer_zonder_knoppen.jpg",
+      "bytes": 278661,
+      "sha256": "75fbca20bb5491da70b167fe389a242d9689729f66815b5ad0c2adad8bd310c1"
+    }
+  ],
+  "photos": [
+    {
+      "aangeleverd": "10-Foto-5.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-f2f3477d3df5.jpg",
+      "sha256": "f2f3477d3df51f89b90ab2c229422355d7ee83c93c1ade4761a2115bd69651e3",
+      "bytes": 117039
+    },
+    {
+      "aangeleverd": "11-Foto-6.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-2334c41734e0.jpg",
+      "sha256": "2334c41734e0b6c8c563bd530f1d4101e7d322bb937dfb756423d507d8a55d89",
+      "bytes": 32257
+    },
+    {
+      "aangeleverd": "12-Foto-7.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-70b2d0f4b3f4.jpg",
+      "sha256": "70b2d0f4b3f444fa2bb22b941c62d57b0dd1208e24d08a7b76fa41fe5f603346",
+      "bytes": 96409
+    },
+    {
+      "aangeleverd": "13-Foto-8.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-cc69f56d05af.jpg",
+      "sha256": "cc69f56d05af4bd46fffabeef3b09cfab4d8ea5e2c0d14731360780bebbc27ae",
+      "bytes": 121602
+    },
+    {
+      "aangeleverd": "14-Foto-9.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-9ee2cf1e4333.jpg",
+      "sha256": "9ee2cf1e43339f875ef7a541ed76b2e40f7fcde21a5d7f64caf8114c7ff00f30",
+      "bytes": 145288
+    },
+    {
+      "aangeleverd": "15-Foto-10.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-27c441887fa8.jpg",
+      "sha256": "27c441887fa88268b5407612d7cc15f51e6b2c1449387f9547730a40af281078",
+      "bytes": 103994
+    },
+    {
+      "aangeleverd": "2-Foto-1.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-e0bac08ab141.jpg",
+      "sha256": "e0bac08ab141eb24a6fb920e7fb19dec8c8eba1a4871722951293ccbbb8e3027",
+      "bytes": 112968
+    },
+    {
+      "aangeleverd": "3-Foto-2.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-c353a8307f6a.jpg",
+      "sha256": "c353a8307f6ae05a9406fe411923699f0a4979c198d603377bbc3b86e6f1a5fd",
+      "bytes": 124278
+    },
+    {
+      "aangeleverd": "4-Foto-3.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-27c441887fa8.jpg",
+      "sha256": "27c441887fa88268b5407612d7cc15f51e6b2c1449387f9547730a40af281078",
+      "bytes": 103994
+    },
+    {
+      "aangeleverd": "6-Foto-1.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-04495c69e4bb.jpg",
+      "sha256": "04495c69e4bbdda28f27a7f275f284bc54448370b8836f48906d6af04777ff2b",
+      "bytes": 128024
+    },
+    {
+      "aangeleverd": "7-Foto-2.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-37693d9edf0b.jpg",
+      "sha256": "37693d9edf0b8abc2acf12f8c01299e69ead70991ba16280c839a3cc0ed9464a",
+      "bytes": 388449
+    },
+    {
+      "aangeleverd": "8-Foto-3.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-080e272a2262.jpg",
+      "sha256": "080e272a22623e25b54bd5bb9b27e722223d9de45c152d2456532c451a600780",
+      "bytes": 205358
+    },
+    {
+      "aangeleverd": "9-Foto-4.jpg",
+      "bestand": "bronnen/rekenhuis/visueel/aanvullende-referenties/referentie-04495c69e4bb.jpg",
+      "sha256": "04495c69e4bbdda28f27a7f275f284bc54448370b8836f48906d6af04777ff2b",
+      "bytes": 128024
+    }
+  ],
+  "status": "Bronpakket voor later; nog geen vier rotaties, vloerankers of spelintegratie toegevoegd."
+}
