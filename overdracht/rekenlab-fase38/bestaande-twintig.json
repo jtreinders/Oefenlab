@@ -1,0 +1,693 @@
+{
+  "status": "gecontroleerde_codeobservaties_voorlopige_centrale_crosswalk",
+  "baselineCommit": "1e2587503ce6ac4b49c5a67ed4b64d704a481d71",
+  "generatorMetadataCases": 4300,
+  "allExistingIdsPreserved": true,
+  "rows": [
+    {
+      "localSkillId": "a.mul",
+      "localLabel": "Vermenigvuldigen met tafels",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "anchors",
+        "three-four",
+        "six-eight",
+        "seven-nine",
+        "extended"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.011",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.012",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.010",
+          "implementationEvidence": "indirect_of_geen_zelfstandige_taakmeting",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Tafelantwoord en grotere producten; context kan groepsbetekenis ondersteunen, maar parate kennis/strategie niet zelfstandig aangetoond",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "a.divide",
+      "localLabel": "Exact delen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "inverse-table",
+        "split-dividend",
+        "scale-inverse"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.014",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.013",
+          "implementationEvidence": "indirect_of_geen_zelfstandige_taakmeting",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Exact quotiënt via tafel/splitsverband; context bevraagt verdeling maar niet beide betekenissen los",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "a.missing",
+      "localLabel": "Ontbrekende factor",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "inverse-table",
+        "split-dividend",
+        "scale-inverse"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.015",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Ontbrekende factor links/rechts; vrijwel dezelfde inverse berekening als a.divide in andere representatie",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "a.remainder",
+      "localLabel": "Delen met rest",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "remainder",
+        "number"
+      ],
+      "observedStructures": [
+        "quotient-remainder",
+        "containers",
+        "leftovers"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.016",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.017",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Verschillende opgaven vragen q/rest, alleen rest of extra verpakking; elk antwoord heeft één primaire lokale ID",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "a.context",
+      "localLabel": "Een bewerking kiezen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "total",
+        "per-group",
+        "remaining-total",
+        "divide-after-removal"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.021",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.020",
+          "implementationEvidence": "indirect_of_geen_zelfstandige_taakmeting",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Rechtstreeks en meerstaps contextantwoord; bewerking kiezen is impliciet, geen aparte modelselectie-respons",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "a.order",
+      "localLabel": "Bewerkingsvolgorde",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "1:product-first",
+        "1:parentheses",
+        "2:product-first",
+        "2:parentheses",
+        "3:product-first",
+        "3:parentheses",
+        "4:product-first",
+        "4:parentheses",
+        "5:product-first",
+        "5:parentheses"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.019",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Plus/min/maal/delen en haakjes; machten niet in de huidige proefskill, dus geen volledige algemene prioriteitsdekking",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.recognize",
+      "localLabel": "Breuken herkennen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "fraction"
+      ],
+      "observedStructures": [
+        "unit",
+        "nonunit",
+        "improper"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.024",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.025",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.026",
+          "implementationEvidence": "indirect_of_geen_zelfstandige_taakmeting",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Strook/lijn boven één toont breukwaarde; gemengd/onecht omzetten wordt niet als tweerichtingstaak gevraagd",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.equivalent",
+      "localLabel": "Gelijkwaardige breuken",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "fraction",
+        "number"
+      ],
+      "observedStructures": [
+        "expand",
+        "missing-numerator",
+        "missing-denominator"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.027",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Uitbreiden en ontbrekende component; expliciet gevraagde noemer moet behouden blijven",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.simplify",
+      "localLabel": "Breuken vereenvoudigen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "fraction"
+      ],
+      "observedStructures": [
+        "prime-factor",
+        "composite-factor"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.028",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Volledig reduceren met beperkte factoren; geen aparte automatische factor/GGD-beheersing",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.compare",
+      "localLabel": "Breuken vergelijken",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "choice"
+      ],
+      "observedStructures": [
+        "same",
+        "different",
+        "same-numerator",
+        "benchmark"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.029",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Diverse positieve/onechte vergelijkingsstructuren; antwoord bewijst geen gekozen strategie",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.order",
+      "localLabel": "Breuken ordenen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "sequence"
+      ],
+      "observedStructures": [
+        "same-denominator",
+        "same-numerator",
+        "benchmark",
+        "unlike"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.030",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Drie unieke waarden; nieuwe centrale scope met gelijke waarden niet geheel gedekt",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.add",
+      "localLabel": "Breuken optellen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "fraction"
+      ],
+      "observedStructures": [
+        "same",
+        "multiple",
+        "coprime",
+        "shared-factor"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.031",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.032",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Alleen optellen; geen beheersing van gecombineerde plus/min-records op basis van deze skill alleen",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.subtract",
+      "localLabel": "Breuken aftrekken",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "fraction"
+      ],
+      "observedStructures": [
+        "same",
+        "multiple",
+        "coprime",
+        "shared-factor"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.g.031",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.g.032",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Alleen aftrekken, niet-negatieve resultaten; niet als optelbewijs of negatieve-breukbeheersing behandelen",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "b.quantity",
+      "localLabel": "Breuk van een hoeveelheid",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "unit",
+        "nonunit",
+        "scale-factor"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.v.006",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.v.008",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Direct deel en sommige factoren boven één; inverse geheelberekening niet rechtstreeks bevraagd; overlap v.006/v.008 beslissen",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "c.read",
+      "localLabel": "Tabel aflezen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "value",
+        "difference",
+        "extreme"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.b.001",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.b.002",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Waarde, verschil en extrema uit tabel; geen zelfstandig tabelopstellen",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "c.fill",
+      "localLabel": "Tabel aanvullen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number"
+      ],
+      "observedStructures": [
+        "increasing",
+        "decreasing",
+        "unequal-x"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.b.004",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.b.009",
+          "implementationEvidence": "indirect_of_geen_zelfstandige_taakmeting",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Ontbrekende y op basis van lineair patroon; het expliciet formuleren van y=ax+b is geen afzonderlijke respons",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "c.point",
+      "localLabel": "Punten plaatsen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "coordinates"
+      ],
+      "observedStructures": [
+        "positive-x:positive-y",
+        "negative-x:negative-y",
+        "positive-x:negative-y",
+        "negative-x:positive-y"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.b.007",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Gegeven XY-punten plaatsen met negatieve/halve waarden; geen zelfstandige aflees- of 3D-vaardigheid",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "c.formula",
+      "localLabel": "Formule naar tabel",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "table"
+      ],
+      "observedStructures": [
+        "proportional",
+        "positive-intercept",
+        "negative-intercept",
+        "decreasing",
+        "positive-half-coefficient",
+        "negative-half-coefficient"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.b.008",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Gegeven lineaire formule naar y-waarden; geen formule opstellen, omvormen of algemene niet-lineaire bank",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "c.graph",
+      "localLabel": "Lineaire grafiek tekenen",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "graph"
+      ],
+      "observedStructures": [
+        "proportional",
+        "positive-intercept",
+        "negative-intercept",
+        "decreasing",
+        "positive-half-coefficient",
+        "negative-half-coefficient"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.b.007",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.b.008",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.b.010",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.b.005",
+          "implementationEvidence": "indirect_of_geen_zelfstandige_taakmeting",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Vier componenten: tabel, schaal, punten, lijn. Geldige schaal kiezen toont niet automatisch alle schaal-afleeshandelingen",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    },
+    {
+      "localSkillId": "c.interpret",
+      "localLabel": "Grafiek interpreteren",
+      "localIdentityStatus": "bevestigd_uit_code",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "observedStructures": [
+        "value",
+        "interval-change",
+        "direction"
+      ],
+      "checkedCentralLinks": [
+        {
+          "centralSkillId": "rk.b.011",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.b.012",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        },
+        {
+          "centralSkillId": "rk.b.013",
+          "implementationEvidence": "direct_gedeeltelijke_taakdekking",
+          "centralMappingStatus": "voorlopig_nog_te_valideren",
+          "evidenceTransferPolicy": "none"
+        }
+      ],
+      "note": "Waarde/verloop/interval van lineair verband; periodieke, staaf- of cirkelgrafieken niet inbegrepen",
+      "sourceFiles": [
+        "site/wiskunde/rekenlab/skills.mjs",
+        "site/wiskunde/rekenlab/generators-v2.mjs",
+        "site/wiskunde/rekenlab/check.mjs"
+      ],
+      "historyPolicy": "Lokale vraag, antwoord, beheersing en eerste feit blijven onder dezelfde bestaande ID; geen conversie of kindmastery."
+    }
+  ]
+}
