@@ -1,5 +1,7 @@
 # Rekenhuis v1.0 – technisch voorstel fase 2
 
+Historisch voorstel uit fase 1. De eigenaar heeft daarna expliciet fase 2 met twee collecties en twintig objecten opgedragen. De actuele uitvoering, afbakening en controles staan in [rekenhuis-fase2.md](rekenhuis-fase2.md). Onderstaande tekst bewaart de oorspronkelijke voorstelstatus.
+
 **Voorstel, niet uitgevoerd.** Doel: één volledig ingerichte voorbeeldkamer waarmee de visuele kwaliteit en bediening beoordeeld kunnen worden. De huidige blokmeubels en het raster zijn tijdelijke testbeelden en geen stijlbepaling.
 
 ## Afgebakend resultaat

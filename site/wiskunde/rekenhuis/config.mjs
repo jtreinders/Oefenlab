@@ -2,13 +2,38 @@
 export const rules = Object.freeze({startCoins:25, answers:{below:1,appropriate:2,above:3},
   completed:5,perfect:5,mastery:20,boostedRelations:['appropriate','above'],
   boosters:{double:{name:'×2-booster',multiplier:2,series:1,price:12},triple:{name:'×3-booster',multiplier:3,series:1,price:24}}});
-export const styles = ['basis','scandinavisch','industrieel','modern','klassiek','bohemian','landelijk','retro','japandi','hardcore-gaming','neon-cyber'];
-export const catalog = [
- {id:'chair',name:'Stoel',price:5,width:1,depth:1,color:'#1d4fd8',height:28},
- {id:'desk',name:'Bureau',price:12,width:2,depth:1,color:'#8a5a00',height:24},
- {id:'plant',name:'Plant',price:4,width:1,depth:1,color:'#17703f',height:38},
- {id:'bed',name:'Bed',price:15,width:1,depth:2,color:'#6d28d9',height:15},
- {id:'cabinet',name:'Kast',price:9,width:2,depth:1,color:'#55647e',height:48},
- {id:'lamp',name:'Lamp',price:6,width:1,depth:1,color:'#8a5a00',height:45}
-].map(item=>Object.freeze({...item,style:'basis',kind:'furniture',assetVersion:1}));
+export const styles = ['cozy-nature','scandinavisch','industrieel','modern','klassiek','bohemian','landelijk','retro','japandi','hardcore-gaming','neon-cyber'];
+export const collections = {'cozy-nature':'Cozy & Nature','hardcore-gaming':'Hardcore Gaming'};
+export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur'};
+const item=(id,name,price,width,depth,category,asset,height,layer='furniture')=>({id,name,price,width,depth,category,asset,height,layer});
+// De zes fase-1-ID's, prijzen en voetafdrukken blijven identiek.
+const cozy=[
+ item('chair','Bureaustoel',5,1,1,'seating','cozy-chair',70),
+ item('desk','Bureau',12,2,1,'tables','cozy-desk',57),
+ item('plant','Plant',4,1,1,'plants','cozy-plant',95),
+ item('bed','Houten bed',15,1,2,'sleep','cozy-bed',63),
+ item('cabinet','Boekenkast',9,2,1,'storage','cozy-cabinet',120),
+ item('lamp','Staande lamp',6,1,1,'lighting','cozy-lamp',115),
+ item('sofa','Zachte bank',18,2,1,'seating','cozy-sofa',65),
+ item('rug','Geweven vloerkleed',7,3,2,'decor','cozy-rug',2,'floor'),
+ item('side-table','Bijzettafel',6,1,1,'tables','cozy-side-table',38),
+ item('wall-art','Botanische wanddecoratie',8,2,1,'decor','cozy-wall-art',115,'wall')
+];
+const gaming=[
+ item('gaming-desk','Gamingbureau',18,2,1,'tables','gaming-desk',65),
+ item('gaming-chair','Gamingstoel',14,1,1,'seating','gaming-chair',88),
+ item('gaming-pc','Gaming-pc',19,1,1,'equipment','gaming-pc',70),
+ item('gaming-monitors','Meerdere monitoren',20,2,1,'equipment','gaming-monitors',100),
+ item('gaming-headset','Headsethouder',8,1,1,'equipment','gaming-headset',80),
+ item('gaming-cabinet','Gamingkast',15,2,1,'storage','gaming-cabinet',115),
+ item('gaming-led','LED-verlichting',9,1,1,'lighting','gaming-led',110),
+ item('gaming-rig','Simracecockpit',24,2,2,'equipment','gaming-rig',95),
+ item('gaming-sofa','Gamingbank',18,2,1,'seating','gaming-sofa',65),
+ item('gaming-wall-art','E-sports-wanddecoratie',10,2,1,'decor','gaming-wall-art',115,'wall')
+];
+export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.map(i=>({...i,style:'hardcore-gaming'}))].map(i=>Object.freeze({
+ ...i,kind:'furniture',rotations:i.layer==='wall'?[0,3]:[0,1,2,3],variants:['standaard'],assetVersion:2,
+ visual:{views:[0,1,2,3].map(r=>`assets/${i.asset}-${r}.svg`),size:{width:320,height:320},anchor:{x:160,y:180},
+ animation:i.category==='lighting'?{kind:'light',duration:1200}:null}
+}));
 export const product = id => catalog.find(item=>item.id===id);
