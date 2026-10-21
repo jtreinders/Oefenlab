@@ -29,4 +29,19 @@ Een losse, valide beoordelingssave met precies één kamer/tuin is `voorbeeld-tu
 
 `node bronnen/rekenhuis/visueel/analyse-boom.cjs` leest de acht bestaande boomaanzichten (fase 4 en 4B). Met lokale ontwikkelpakketten `sharp` en `playwright` maakt het script verliesloze rasterexports in het geheugen, meet de bytes en schrijft een JSON-nulmeting en tabletscreenshot naar `overdracht/rekenhuis-4c-vooronderzoek/`. Alle aanzichten staan op dezelfde schaal en hetzelfde vloeranker. Optioneel `NODE_PATH` en `REKENHUIS_BROWSER`; geen nieuwe runtime-afhankelijkheden.
 
-Dit is **geen fase-4C-boom of renderbenchmark**. De aparte boomreferentie van de opdrachtgever ontbreekt nog. Zie [vooronderzoek en openstaand werk](../../../overdracht/REKENHUIS-4C-VOORONDERZOEK.md). Na ontvangst volgen de illustratie, drieversievergelijking en prestatieproeven van de daadwerkelijk nieuwe boom. De bestaande conceptfoto wordt niet vervangen.
+Dit is de **historische nulmeting**, zonder nieuwe boom of renderbenchmark. De afzonderlijke boomreferentie is inmiddels ontvangen; zie hieronder voor de actuele proef. De bestaande conceptfoto wordt niet vervangen.
+
+## Uitgewerkte 4C-boomproef
+
+Bronnen en herkomst: [REFERENTIES-4C.md](REFERENTIES-4C.md). De ingebouwde imagegen-tool maakte `boom-4c-bron.png` op basis van de aangeleverde boom en het oorspronkelijke concept. De volledige prompt en beperkingen staan in [boom-4c-prompt.md](boom-4c-prompt.md). Geen CLI/API-fallback gebruikt.
+
+```sh
+node bronnen/rekenhuis/visueel/build-tree.cjs
+node bronnen/rekenhuis/visueel/capture-tree.cjs
+```
+
+De bouwstap gebruikt alleen lokaal Sharp als ontwikkelgereedschap: vier broncellen naar vier verliesloze WebP-bestanden plus `manifest.json` en `tree-assets.mjs`. Alphawaarden en alle zichtbare RGB-pixels worden gecontroleerd. Vier individuele grondankers vertalen naar hetzelfde logische vloercontact; geen rek-/CSS-rotatie. De oorspronkelijke rasterbron blijft ongewijzigd.
+
+De capture gebruikt lokaal Playwright en een eigen tijdelijke Python-HTTP-server; optioneel een al draaiende `REKENHUIS_URL`. `REKENHUIS_BROWSER` kan Edge/Chromium aanwijzen. Screenshots en 1/16/32-boommetingen staan in `overdracht/rekenhuis-4c-beelden/`. Contexten zijn geïsoleerd; leerlingopslag wordt niet aangeraakt. Op deze Windows-host is zo nodig `TEMP`/`TMP` op een beschrijfbare testmap gezet. Geen testafhankelijkheden of bronarchieven gaan via `site/` naar de leerlingbrowser.
+
+Open de vergelijkingspagina `boomvergelijking.html` of de interactieve variant `?boomproef=1`. Alleen de starttuin gebruikt de nieuwe boom, bovenop de bestaande 4B-materiaalproef; terugkeer zonder query gebruikt de normale beelden en dezelfde save. Zie de [actuele overdracht](../../../overdracht/REKENHUIS-4C-BOOMPROEF.md). Andere boom-/tuin-/gamingbeelden worden pas na visueel akkoord uitgewerkt.

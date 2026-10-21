@@ -3,6 +3,7 @@ import './phase2.test.mjs';
 import './phase3.test.mjs';
 import './phase4.test.mjs';
 import './visual-quality.test.mjs';
+import './tree-quality.test.mjs';
 import assert from 'node:assert/strict';
 import {newGame,validateGame,load,save,exportGame,importGame} from '../../../site/wiskunde/rekenhuis/storage.mjs';
 import {simulate} from '../../../site/wiskunde/rekenhuis/results.mjs';
