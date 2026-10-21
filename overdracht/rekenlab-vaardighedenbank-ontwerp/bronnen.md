@@ -6,7 +6,7 @@ Bron bevestigd betekent dat document/sectie bestaat. De relatie tussen een eigen
 
 [Staatsblad 2026, 198](https://zoek.officielebekendmakingen.nl/stb-2026-198.pdf) — 10 juni 2026; uitgegeven 14 juli 2026.
 
-Type: `official_legal_framework`. Vindplaats: Bijlage 1 onderdeel B; artikel II onderdeel C; artikel XI; overgangsrecht. In werking 1 augustus 2026; overgangsrecht tot 1 augustus 2031. Vier projectdomeinen zijn geen kopie van de drie domeinen van deze kerndoelen.
+Type: `official_legal_framework`. Vindplaats: Bijlage 1 onderdeel B; artikel II onderdeel F (nieuwe bijlage; C regelt overgangsrecht); artikel XI; overgangsrecht. In werking 1 augustus 2026; overgangsrecht tot 1 augustus 2031. Vier projectdomeinen zijn geen kopie van de drie domeinen van deze kerndoelen.
 
 ## slo2025
 

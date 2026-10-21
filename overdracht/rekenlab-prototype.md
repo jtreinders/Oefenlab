@@ -160,3 +160,7 @@ De tijd in bestaande G1/G2-testhulpen is bij sessiestart expliciet gemaakt. De G
 ## Centrale vaardighedenbank — nieuwe ontwerpinventarisatie
 
 Werkkaart: **Voorstel klaar, ter beoordeling**. Na PR #61 heeft de opdrachtgever de herkomst uit fases 18–20 verduidelijkt en een nieuwe systematische inventarisatie met onderwijsbronnen goedgekeurd. Zie [het herbouwverslag](rekenlab-herbouw-vaardighedenbank.md) en [de volledige ontwerpmatrix](rekenlab-vaardighedenbank-ontwerp/matrix.md). Het ontwerp bevat 162 eigen vaardigheidsrecords en 44 kandidaatfamilies, zonder de historische aantallen als verplicht totaal te gebruiken. Jaarplaatsingen en centrale koppelingen blijven voorlopig. Alle twintig huidige skillIds, productiecode, voortgang, G1/G2/G3 en resultaatcontract 1.0 blijven ongewijzigd. Deze documentatie activeert geen bank; technische uitvoering en publicatie wachten op afzonderlijke beoordeling.
+
+## Fase 38 — beoordeling en voorbereiding eerste uitbreiding
+
+Zie [de volledige inhoudelijke beoordeling](rekenlab-fase38-beoordeling.md): 162 individuele skills, 44 families, gecontroleerde twintig-koppeltabel en negen uitgewerkte voorstellen met 45 tiers. De eerste voorgestelde code-PR omvat zes IDs; PR #65 levert inmiddels herbruikbare losse getalbegripgeneratoren, maar activeert ze niet. Fase 38 corrigeert alleen een bronlocator en levert documentatie/controledata. Implementatie, nieuwe runtime-IDs en publicatie wachten op afzonderlijk akkoord.
