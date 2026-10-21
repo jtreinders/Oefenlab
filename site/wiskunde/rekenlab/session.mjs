@@ -3,27 +3,47 @@ import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due} from './adaptive.mjs';
 export class Practice {
- constructor(learner=newLearner(),session=null,config={}){this.learner=learner;this.session=session;this.config={...defaults,...config};this.internal=null;}
+ constructor(learner=newLearner(),session=null,config={}){
+  this.learner=learner;this.session=session;this.config={...defaults,...config};this.internal=null;
+  // Alleen planningsgegevens; nooit bewijs van een andere vaardigheid overnemen.
+  const planner=learner.planner??={turn:0,last:{},routes:{},scaffolds:{},cooldowns:{}};
+  const legacy=learner.supportRoute||session?.support,returnTo=learner.returnTo||session?.returnTo;
+  if(legacy&&!planner.routes[legacy.original])planner.routes[legacy.original]={...legacy,attempts:0,phase:'practice'};
+  if(returnTo)planner.routes[returnTo]={original:returnTo,phase:'recheck'};
+  delete learner.supportRoute;delete learner.returnTo;
+  if(session)delete session.returnTo;
+ }
  start({skillIds,mode='adaptive',seed=1,sessionId=crypto.randomUUID()}){
   if(!skillIds?.length||skillIds.some(id=>!skills[id])||!['lesson','support','adaptive'].includes(mode))throw Error('Ongeldige sessiekeuze');
   if(this.session?.status==='active')this.abort();
-  const support=this.learner.supportRoute&&skillIds.includes(this.learner.supportRoute.original)?structuredClone(this.learner.supportRoute):null;
-  const returnTo=skillIds.includes(this.learner.returnTo)?this.learner.returnTo:null;
-  this.session={schema:1,sessionId,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support,returnTo};this.internal=null;return this.next();
+  this.session={schema:1,sessionId,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support:null};this.internal=null;return this.next();
  }
  question(){const p=this.session?.pending;if(!p)return null;this.internal??=generate(p);return publicQuestion(this.internal);}
  next(now=Date.now()){
   const s=this.session;if(!s||s.status!=='active')return null;if(s.pending)return this.question();
   if(s.results.length>=10)throw Error('Tien antwoorden bereikt');
-  const support=s.support;let id=support?.prerequisite||s.returnTo;if(s.returnTo&&!support){delete s.returnTo;delete this.learner.returnTo;}
-  if(!id){
-   const chosen=s.skillIds.map((id,index)=>({id,index,state:skillState(this.learner,id),count:s.results.filter(r=>r.skillId===id).length}));
-   chosen.sort((a,b)=>(due(b.state,now,this.config)?1:0)-(due(a.state,now,this.config)?1:0)||a.count-b.count||a.index-b.index);id=chosen[0].id;
+  const planner=this.learner.planner;
+  // Wachttijd groeit bij ieder antwoord, ook over sessiegrenzen. Herhaling en
+  // terugkeer krijgen een begrensde voorsprong, geen onbeperkt voorrangsrecht.
+  const chosen=s.skillIds.map((id,index)=>{
+   planner.last[id]??=planner.turn;
+   const priority=due(skillState(this.learner,id),now,this.config)?s.skillIds.length:0;
+   return {id,index,score:planner.turn-planner.last[id]+priority+(planner.routes[id]?.phase==='recheck'?1:0)};
+  });
+  chosen.sort((a,b)=>b.score-a.score||a.index-b.index);
+  const ownerSkillId=chosen[0].id,route=planner.routes[ownerSkillId];
+  const diagnostic=route?.phase==='practice',id=diagnostic?route.prerequisite:ownerSkillId;
+  s.support=route||null;
+  const state=skillState(this.learner,id);let tier=state.tier;
+  if(s.mode==='support'&&!route){
+   let scaffold=planner.scaffolds[id];
+   if(!scaffold||scaffold.tier!==state.tier)scaffold=planner.scaffolds[id]={tier:state.tier,correct:0,attempts:0,check:false};
+   if(!scaffold.check)tier=Math.max(1,state.tier-1);
   }
-  const state=skillState(this.learner,id),tier=Math.max(1,state.tier-(s.mode==='support'?1:0));
-  const history=state.history;const variant=skills[id].variants[history.length%skills[id].variants.length];
+  const variants=skills[id].variants,last=state.history.at(-1);
+  const variant=variants[state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0)];
   const seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
-  s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic:!!support};
+  s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null};
   this.internal=null;return this.question();
  }
  hint(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return this.question().hint;}
@@ -35,14 +55,31 @@ export class Practice {
   const entry={eventId:`${s.sessionId}:answer:${questionId}`,questionId,skillId:q.skillId,generatorId:q.generatorId,generatorVersion:q.generatorVersion,seed:q.seed,tier:q.tier,variant:q.variant,features:q.features,difficultyRelation:p.difficultyRelation,helped:p.helped,...result,adaptation,at:now};
   s.results.push(entry);
   if(adaptation.firstMastery)s.events.push(adaptation.firstMastery);
-  if(s.support){
-   s.support.correct=result.correct&&!p.helped?s.support.correct+1:0;
-   if(s.support.correct>=this.config.prerequisiteSuccesses){s.returnTo=s.support.original;this.learner.returnTo=s.returnTo;s.support=null;this.learner.supportRoute=null;}
-  }else if(adaptation.decision==='support'||adaptation.diagnostic){
-   const prerequisite=skills[q.skillId].prerequisites[0];
-   if(prerequisite)s.support={original:q.skillId,prerequisite,correct:0};
+  const planner=this.learner.planner,owner=p.ownerSkillId||(p.diagnostic?s.support?.original:null)||q.skillId;
+  const route=planner.routes[owner],independent=result.correct&&!p.helped;
+  planner.last[owner]=++planner.turn;
+  if(route&&(p.routePhase==='practice'||(!p.routePhase&&p.diagnostic))){
+   route.correct=independent?(route.correct||0)+1:0;route.attempts=(route.attempts||0)+1;
+   // Geen recursieve voorvaardigheidsketen. Ook bij blijvende fouten volgt
+   // een hercheck van het oorspronkelijke doel, zonder beheersing te claimen.
+   if(route.correct>=this.config.prerequisiteSuccesses||route.attempts>=Math.max(4,this.config.prerequisiteSuccesses))route.phase='recheck';
+  }else if(route){
+   delete planner.routes[owner];planner.cooldowns[owner]=2;
+  }else{
+   const scaffold=planner.scaffolds[q.skillId];
+   if(s.mode==='support'&&scaffold){
+    if(q.tier<scaffold.tier){
+     scaffold.correct=independent?scaffold.correct+1:0;scaffold.attempts=(scaffold.attempts||0)+1;
+     if(scaffold.correct>=this.config.prerequisiteSuccesses||scaffold.attempts>=Math.max(4,this.config.prerequisiteSuccesses))scaffold.check=true;
+    }else if(!independent){scaffold.correct=0;scaffold.attempts=0;scaffold.check=false;}
+   }
+   if(planner.cooldowns[owner]>0)planner.cooldowns[owner]--;
+   else if(adaptation.decision==='support'||adaptation.diagnostic){
+    const prerequisite=skills[q.skillId].prerequisites[0];
+    if(prerequisite)planner.routes[owner]={original:owner,prerequisite,correct:0,attempts:0,phase:'practice'};
+   }
   }
-  if(s.support)this.learner.supportRoute=structuredClone(s.support);
+  s.support=planner.routes[owner]||null;
   if(adaptation.diagnostic)entry.feedback+=' '+patterns[adaptation.diagnostic]+' Dit is een vermoeden. De vervolgvraag helpt het te controleren.';
   s.pending=null;this.internal=null;
   if(s.results.length===10){s.status='completed';s.events.push({eventId:`${s.sessionId}:completed`,type:'session.completed'});}

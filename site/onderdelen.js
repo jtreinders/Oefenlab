@@ -87,8 +87,8 @@ window.ONDERDELEN = [
 
   {
     vak: "wiskunde", onderwerp: "rekenen",
-    titel: "Rekenhuis", soort: "Spel",
-    tekst: "Voor groep 5 t/m 8: test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
+    titel: "Rekenhuis", soort: "Spel", niveau: "Voorkennis",
+    tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
   },
 

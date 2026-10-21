@@ -1,4 +1,5 @@
 import test from 'node:test';
+import './g1-regressions.test.mjs';
 import assert from 'node:assert/strict';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';
