@@ -1,21 +1,52 @@
-import {skills,defaults} from './skills.mjs';
+import {skills,defaults,legacyVariants} from './skills.mjs';
 export function newLearner(){return {schema:1,skills:{},firstMastery:{}};}
 export function skillState(learner,id){if(!skills[id])throw Error('Onbekende vaardigheid');return learner.skills[id]??=( {tier:1,streak:0,errors:0,history:[],mastered:false,lastPractice:null,reviewPassedAt:null} );}
 export function due(state,now,config=defaults){return state.mastered&&now-(state.reviewPassedAt??state.masteredAt??state.lastPractice)>=config.reviewAfterDays*86400000;}
 export function mastery(state,config=defaults){
  const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window),n=recent.length;
- return state.tier>=3&&n>=config.minAnswers&&recent.filter(h=>h.correct).length*100>=config.correctPercent*n&&recent.filter(h=>h.correct&&!h.helped).length*100>=config.independentPercent*n&&new Set(recent.filter(h=>h.correct&&!h.helped).map(h=>h.variant)).size>=config.minVariants;
+ const numeric=state.tier>=3&&n>=config.minAnswers&&recent.filter(h=>h.correct).length*100>=config.correctPercent*n&&recent.filter(h=>h.correct&&!h.helped).length*100>=config.independentPercent*n&&new Set(recent.filter(h=>h.correct&&!h.helped).map(h=>h.variant)).size>=config.minVariants;
+ if(!numeric||state.evidenceVersion!==2)return numeric;
+ if(Object.values(state.tableEvidence||{}).some(e=>e.suspected))return false;
+ if(state.legacyBridge&&recent.filter(h=>h.generatorVersion==='2.0.0').length<config.minAnswers)return true;
+ return coverageSatisfied(state,config);
+}
+export function coverageSatisfied(state,config=defaults){
+ const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window).filter(h=>h.correct&&!h.helped&&h.contentKey&&h.coverageKey);
+ const policy=(config.coveragePolicies||defaults.coveragePolicies)[state.skillId]||defaults.coveragePolicies[state.skillId];
+ return !!policy&&new Set(recent.map(h=>h.contentKey)).size>=policy.minContents&&new Set(recent.map(h=>h.coverageKey)).size>=policy.minStructures&&!Object.values(state.tableEvidence||{}).some(e=>e.suspected);
+}
+export function focusedTable(state){
+ if((state.tableTurn||0)%2!==0)return null;
+ const pending=Object.entries(state.tableEvidence||{}).filter(([,e])=>e.suspected&&e.tier<=state.tier).sort((a,b)=>a[1].lastReviewed-b[1].lastReviewed||Number(a[0])-Number(b[0]));
+ return pending.length?{table:Number(pending[0][0]),tier:pending[0][1].tier}:null;
+}
+function tableRecord(s,q,result,helped,config){
+ const table=q.features.table;if(!Number.isInteger(table))return;
+ s.tableTurn=(s.tableTurn||0)+1;s.tableEvidence??={};
+ const e=s.tableEvidence[table]??={recent:[],suspected:false,successes:0,facts:[],tier:table<=2||table===5||table===10?1:table<=4?2:table===6||table===8?3:table<=10?4:5,lastReviewed:0};
+ e.recent.push({correct:result.correct,helped});e.recent=e.recent.slice(-8);e.lastReviewed=s.tableTurn;
+ if(!result.correct){e.successes=0;e.facts=[];if(e.recent.filter(x=>!x.correct).length>=config.tableErrorEvidence)e.suspected=true;}
+ else if(!helped){e.successes++;if(!e.facts.includes(q.features.partner))e.facts.push(q.features.partner);if(e.successes>=config.tableReviewSuccesses&&e.facts.length>=config.tableReviewFacts)e.suspected=false;}
+ else{e.successes=0;e.facts=[];}
+ e.facts=e.facts.slice(-config.tableReviewFacts);
 }
 export function record(learner,q,result,helped,now,config=defaults){
  const s=skillState(learner,q.skillId),reviewDue=due(s,now,config);
- s.history.push({questionId:q.questionId,tier:q.tier,variant:q.variant,correct:result.correct,helped,candidate:result.candidate,at:now});s.history=s.history.slice(-100);
- s.nextVariant=(skills[q.skillId].variants.indexOf(q.variant)+1)%skills[q.skillId].variants.length;
+ const calibrated=q.generatorVersion==='2.0.0';
+ // Ook een nieuw verwerkt oud antwoord mag geen nieuwe claim zonder dekking
+ // opleveren. Alleen een reeds bestaand historisch feit krijgt de overgang.
+ if(s.evidenceVersion!==2){s.legacyBridge=!!(s.mastered&&learner.firstMastery[q.skillId]);s.evidenceVersion=2;}
+ s.skillId=q.skillId;
+ s.history.push({questionId:q.questionId,tier:q.tier,variant:q.variant,correct:result.correct,helped,candidate:result.candidate,at:now,...(calibrated?{generatorVersion:q.generatorVersion,contentKey:q.features.contentKey,coverageKey:q.features.coverageKey}:{})});s.history=s.history.slice(-100);
+ const variants=calibrated?skills[q.skillId].variants:legacyVariants[q.skillId];s.nextVariant=(variants.indexOf(q.variant)+1)%variants.length;
+ if(calibrated&&q.skillId==='a.mul')tableRecord(s,q,result,helped,config);
  s.lastPractice=now;s.streak=result.correct&&!helped&&q.tier>=s.tier?s.streak+1:0;s.errors=!result.correct?s.errors+1:0;
  const recent=s.history.slice(-4),repeats=result.candidate?recent.filter(h=>h.candidate===result.candidate).length:0;
  let decision='continue';
  if(s.streak>=config.promoteStreak){decision=s.tier<5?'promote':'consolidate';s.tier=Math.min(5,s.tier+1);s.streak=0;if(reviewDue)s.reviewPassedAt=now;}
  if(s.errors>=config.errorStreak){s.tier=Math.max(1,s.tier-1);s.errors=0;decision='support';}
  let firstMastery=null;
+ if(s.history.filter(h=>h.tier>=s.tier&&h.generatorVersion==='2.0.0').length>=config.minAnswers)s.legacyBridge=false;
  const qualifies=mastery(s,config);if(s.mastered&&!qualifies)s.mastered=false;
  if(qualifies){
   if(!s.mastered)s.masteredAt=now;s.mastered=true;

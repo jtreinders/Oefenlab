@@ -29,8 +29,11 @@ function render(){
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;
  const p=q.presentation,d=q.data||{};
  if(['table-read','table-fill','table-input','graph'].includes(p))$('visual').innerHTML=table(d.xs,d.ys,p==='table-input'||p==='graph');
- if(p==='strip')$('visual').innerHTML=`<div class="strip" role="img" aria-label="${d.n} van ${d.d} gelijke delen gekleurd">${Array.from({length:d.d},(_,i)=>`<span class="${i<d.n?'filled':''}"></span>`).join('')}</div>`;
- if(p==='numberline')$('visual').innerHTML=`<svg viewBox="0 0 600 110" role="img" aria-label="Getallenlijn van 0 tot 1 met ${d.d} gelijke stappen, gekleurd tot stap ${d.n}"><line x1="30" y1="45" x2="570" y2="45" stroke="var(--ol-ink)"/><line x1="30" y1="45" x2="${30+540*d.n/d.d}" y2="45" stroke="var(--vak)" stroke-width="8"/>${Array.from({length:d.d+1},(_,i)=>`<line x1="${30+540*i/d.d}" x2="${30+540*i/d.d}" y1="35" y2="55" stroke="var(--ol-ink)"/>`).join('')}<text x="25" y="90">0</text><text x="565" y="90">1</text></svg>`;
+ if(p==='strip')$('visual').innerHTML=`<div role="img" aria-label="${d.n} gekleurde delen; één geheel heeft ${d.d} gelijke delen">${Array.from({length:d.units||1},(_,unit)=>`<div>${d.units>1?`<span class="ol-muted">Geheel ${unit+1}</span>`:''}<div class="strip">${Array.from({length:d.d},(_,i)=>`<span class="${unit*d.d+i<d.n?'filled':''}"></span>`).join('')}</div></div>`).join('')}</div>`;
+ if(p==='numberline'){
+  const units=d.units||1,parts=units*d.d;
+  $('visual').innerHTML=`<svg viewBox="0 0 600 110" role="img" aria-label="Getallenlijn van 0 tot ${units}; elk geheel heeft ${d.d} gelijke stappen, gekleurd tot stap ${d.n}"><line x1="30" y1="45" x2="570" y2="45" stroke="var(--ol-ink)"/><line x1="30" y1="45" x2="${30+540*d.n/parts}" y2="45" stroke="var(--vak)" stroke-width="8"/>${Array.from({length:parts+1},(_,i)=>`<line x1="${30+540*i/parts}" x2="${30+540*i/parts}" y1="35" y2="55" stroke="var(--ol-ink)"/>`).join('')}${Array.from({length:units+1},(_,i)=>`<text x="${25+540*i/units}" y="90">${i}</text>`).join('')}</svg>`;
+ }
  if(['points','graph','graph-read'].includes(p))setupGraph(p,d);
  if(!['points','graph','table-input','table-fill'].includes(p))$('inputs').innerHTML='<label class="answer">Jouw antwoord<input id="answer" class="ol-input" autocomplete="off" spellcheck="false"></label>';
  if(!free&&snapshot.session?.mode==='support')notice('! Je oefent een stap rustiger. Gebruik Hint als je hulp nodig hebt.','hint');

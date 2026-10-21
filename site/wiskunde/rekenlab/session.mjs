@@ -1,10 +1,11 @@
-import {skills,defaults} from './skills.mjs';
+import {skills,defaults,legacyVariants,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
-import {newLearner,skillState,record,relation,due} from './adaptive.mjs';
+import {newLearner,skillState,record,relation,due,focusedTable} from './adaptive.mjs';
 export class Practice {
  constructor(learner=newLearner(),session=null,config={}){
   this.learner=learner;this.session=session;this.config={...defaults,...config};this.internal=null;
+  if(session){session.generatorVersion??=session.pending?.generatorVersion||session.results?.at(-1)?.generatorVersion||'1.0.0';if(session.pending)session.pending.generatorVersion??=session.generatorVersion;}
   // Alleen planningsgegevens; nooit bewijs van een andere vaardigheid overnemen.
   const planner=learner.planner??={turn:0,last:{},routes:{},scaffolds:{},cooldowns:{}};
   const legacy=learner.supportRoute||session?.support,returnTo=learner.returnTo||session?.returnTo;
@@ -16,7 +17,7 @@ export class Practice {
  start({skillIds,mode='adaptive',seed=1,sessionId=crypto.randomUUID()}){
   if(!skillIds?.length||skillIds.some(id=>!skills[id])||!['lesson','support','adaptive'].includes(mode))throw Error('Ongeldige sessiekeuze');
   if(this.session?.status==='active')this.abort();
-  this.session={schema:1,sessionId,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support:null};this.internal=null;return this.next();
+  this.session={schema:1,sessionId,generatorVersion,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support:null};this.internal=null;return this.next();
  }
  question(){const p=this.session?.pending;if(!p)return null;this.internal??=generate(p);return publicQuestion(this.internal);}
  next(now=Date.now()){
@@ -40,10 +41,13 @@ export class Practice {
    if(!scaffold||scaffold.tier!==state.tier)scaffold=planner.scaffolds[id]={tier:state.tier,correct:0,attempts:0,check:false};
    if(!scaffold.check)tier=Math.max(1,state.tier-1);
   }
-  const variants=skills[id].variants,last=state.history.at(-1);
-  const variant=variants[state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0)];
+  const candidateFocus=s.generatorVersion===generatorVersion&&id==='a.mul'&&!route?focusedTable(state):null;
+  const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
+  if(focus)tier=Math.min(tier,focus.tier);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:skills[id].variants,last=state.history.at(-1);
+  const variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   const seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
-  s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null};
+  s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,...(focus?{focusTable:focus.table}:{})};
   this.internal=null;return this.question();
  }
  hint(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return this.question().hint;}
@@ -75,7 +79,7 @@ export class Practice {
    }
    if(planner.cooldowns[owner]>0)planner.cooldowns[owner]--;
    else if(adaptation.decision==='support'||adaptation.diagnostic){
-    const prerequisite=skills[q.skillId].prerequisites[0];
+    const prerequisite=q.generatorVersion==='1.0.0'?skills[q.skillId].prerequisites[0]:prerequisiteFor(q.skillId,adaptation.diagnostic);
     if(prerequisite)planner.routes[owner]={original:owner,prerequisite,correct:0,attempts:0,phase:'practice'};
    }
   }

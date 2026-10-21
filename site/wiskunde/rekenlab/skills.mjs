@@ -22,5 +22,21 @@ const rows=[
  ['c.interpret','C','Grafiek interpreteren',['c.read'],['value','growth']]
 ];
 export const skills=Object.fromEntries(rows.map(([id,module,label,prerequisites,variants])=>[id,{id,module,label,prerequisites,variants}]));
+// Alleen de oude variantnamen voor reproduceerbaarheid, geen tweede doelenbank.
+export const legacyVariants=Object.fromEntries(rows.map(([id,,,,variants])=>[id,[...variants]]));
+skills['b.equivalent'].variants=['expand','missing','denominator'];
+skills['b.compare'].variants=['same','different','same-numerator','benchmark'];
+skills['c.formula'].variants=['regel','verband'];
+skills['c.graph'].variants=['regel','verband'];
+export const coveragePolicies=Object.fromEntries(rows.map(([id])=>[id,{minContents:id==='a.mul'?6:4,minStructures:2}]));
+export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
+export function prerequisiteFor(id,diagnostic){
+ if(id==='a.order')return null; // Volgorde is geen aangetoond tekort aan tafels.
+ if(diagnostic==='not-simplified')return 'b.equivalent';
+ if(diagnostic==='denominator-order')return 'b.recognize';
+ if(diagnostic==='quantity-divide-only')return 'b.recognize';
+ if(diagnostic==='remainder-meaning')return null;
+ return skills[id].prerequisites[0]||null;
+}
 export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken'};
-export const defaults={window:20,minAnswers:12,correctPercent:85,independentPercent:70,minVariants:2,promoteStreak:3,errorStreak:3,prerequisiteSuccesses:2,reviewAfterDays:7};
+export const defaults={window:20,minAnswers:12,correctPercent:85,independentPercent:70,minVariants:2,promoteStreak:3,errorStreak:3,prerequisiteSuccesses:2,reviewAfterDays:7,coveragePolicies,tableErrorEvidence:2,tableReviewSuccesses:3,tableReviewFacts:2};
