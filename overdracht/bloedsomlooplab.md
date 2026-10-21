@@ -1,7 +1,8 @@
 # Overdracht: Bloedsomlooplab
 
 ## Wat het is
-Een oefenlab bij biologie leerjaar 2 (vmbo BB, kader, TL), hoofdstuk 8 *Hart en bloedvaten* van Vivo Biologie 2 kgt, plus gaswisseling uit 9.3.
+Een oefenlab bij biologie leerjaar 2 (vmbo BB, kader, TL) over hart en bloedvaten, met gaswisseling.
+- **Methodeonafhankelijk** (keuze JT): geen namen van lesmethodes en geen hoofdstuk- of paragraafnummers in de site, de vragen of de opmerkingen in de code.
 - Pagina: `site/biologie/bloedsomloop/bloedsomlooplab.html`
 - Toetsbank: `toetslab/banken/hart-en-bloedvaten.vragen.js`
 - Bouwen: `bronnen/bloedsomlooplab/BOUWEN.md`
@@ -18,7 +19,7 @@ Een oefenlab bij biologie leerjaar 2 (vmbo BB, kader, TL), hoofdstuk 8 *Hart en 
   - 6 leverader, 7 nierader, 8 beenader;
   - 9 hoofdslagader, 10 hoofdader (alleen TL);
   - 11 holle ader, 12 longslagader, 13 longader, 14 poortader.
-  - Geen armen. Het boek zegt halsslagader/halsader en bovenste/onderste holle ader; dat staat in de info-teksten.
+  - Geen armen. De namen halsslagader/halsader en bovenste/onderste holle ader staan als ‘ook wel’ in de info-teksten.
 - Foto's van het lesmodel op school zijn alleen gebruikt als voorbeeld voor eigen tekeningen. Ze staan niet in de site.
 
 ## Open punten

@@ -1,5 +1,5 @@
 /* Vragenbank: Hart en bloedvaten (biologie)
-   Eigen vragen, gemaakt naar de leerdoelen van Vivo Biologie 2 kgt, hoofdstuk 8.
+   Eigen vragen, methodeonafhankelijk.
    Niveaus zoals in het Bloedsomlooplab: BB (vmbo-bk), kader (vmbo-kgt) en TL (vmbo-gt).
    De schema's hieronder komen uit bronnen/bloedsomlooplab/maak-toetsfiguren.cjs (hetzelfde schema als in het lab). */
 (function(){
@@ -97,7 +97,7 @@ TOETSLAB.add({
 
  /* ---------- EHBO ---------- */
  {id:'e1',rtti:'R',ld:'ehbo',type:'volgorde',q:'Zet de vier vaste stappen bij een noodsituatie in de goede volgorde.',items:['Zorg voor veiligheid.','Beoordeel de toestand van het slachtoffer.','Bel 1-1-2 als het ernstig is.','Verleen eerste hulp.'],p:2},
- {id:'e2',rtti:'T2',ld:'ehbo',type:'mc',q:'Kevin heeft een bloedneus. Wat moet hij doen?',opts:['Hoofd iets voorover en de neus onder het neusbeen dichtknijpen.','Hoofd achterover en een propje wc-papier in zijn neus.','Gaan liggen met zijn benen omhoog.','Hard snuiten tot het stopt.'],a:0},
+ {id:'e2',rtti:'T2',ld:'ehbo',type:'mc',q:'Je hebt een bloedneus. Wat doe je?',opts:['Hoofd iets voorover en de neus onder het neusbeen dichtknijpen.','Hoofd achterover en een propje wc-papier in zijn neus.','Gaan liggen met zijn benen omhoog.','Hard snuiten tot het stopt.'],a:0},
  {id:'e3',rtti:'T2',ld:'ehbo',type:'mc',q:'Iemand is van een ladder gevallen. Hij klaagt over pijn in zijn nek en zijn benen tintelen. Wat doe je?',opts:['1-1-2 bellen en hem niet verplaatsen','hem naar een bank helpen','hem aanraden naar de huisarts te gaan','hem laten opstaan om te kijken of hij kan lopen'],a:0},
  {id:'e4',rtti:'R',ld:'ehbo',type:'koppel',q:'Waarvoor gebruik je het?',paren:[['hechtstrips','wondranden tegen elkaar'],['pincet','splinter of teek eruit'],['ontsmettingsmiddel','ziekteverwekkers doden'],['AED','schok aan het hart geven']],p:2},
  ],

@@ -1,9 +1,9 @@
-/* Bloedsomlooplab – vragen voor Oefenen. Eigen vragen, naar de leerdoelen van Vivo 2 kgt H8.
+/* Bloedsomlooplab – vragen voor Oefenen. Eigen vragen, methodeonafhankelijk.
    o: onderwerp (id uit UITLEG). niv: (mag weg) alleen voor deze niveaus ('bb', 'k', 'tl').
    Soorten: mc (opts, a = index), volgorde (items in de goede volgorde), wijs (klik op de plaat of het hart).
    Daarnaast maakt de app zelf vragen bij de plaat: aanwijzen, nummers en zuurstofrijk/-arm. */
 window.VRAGEN = [
-/* ---------- 8.1 ---------- */
+/* ---------- waarom een bloedsomloop ---------- */
 {o: 'nodig', type: 'mc', q: 'Uit welke drie onderdelen bestaat de bloedsomloop?', opts: ['hart, bloedvaten en bloed', 'hart, longen en bloed', 'bloedvaten, longen en darmen', 'hart, bloed en nieren'], a: 0, uitleg: 'De bloedsomloop bestaat uit het hart, de bloedvaten en het bloed.'},
 {o: 'nodig', type: 'mc', q: 'Een pantoffeldiertje is een eencellig diertje. Waarom heeft het geen bloedsomloop nodig?', opts: ['Stoffen gaan direct de cel in en uit.', 'Het ademt niet.', 'Het eet niet.', 'Het heeft geen cellen.'], a: 0, uitleg: 'Een pantoffeldiertje is maar één cel. Zuurstof en voedingsstoffen gaan direct de cel in. Afvalstoffen gaan direct naar buiten.'},
 {o: 'nodig', type: 'mc', q: 'Waarom heeft een koe een bloedsomloop nodig om haar spieren te laten werken?', opts: ['Het bloed brengt zuurstof uit de longen en voedingsstoffen uit de darmen naar de spiercellen.', 'Het bloed maakt zelf energie voor de spieren.', 'Het bloed maakt gras klein.', 'Het bloed brengt koolstofdioxide naar de spieren.'], a: 0, uitleg: 'Spiercellen hebben zuurstof en voedingsstoffen nodig om energie vrij te maken. Het bloed brengt ze vanaf de longen en de darmen.'},
@@ -13,7 +13,7 @@ window.VRAGEN = [
 {o: 'nodig', type: 'mc', q: 'Waar gaat koolstofdioxide uit je lichaam?', opts: ['via de longen', 'via de nieren', 'via de lever', 'via de darm'], a: 0, uitleg: 'Het bloed brengt koolstofdioxide naar de longen. Daar adem je het uit.'},
 {o: 'nodig', type: 'volgorde', q: 'Zet in de goede volgorde: hoe komt zuurstof bij een spiercel?', items: ['Je ademt lucht in.', 'Zuurstof gaat in de longen het bloed in.', 'Het hart pompt het bloed rond.', 'Het bloed geeft zuurstof af aan de spiercel.']},
 
-/* ---------- 8.2 ---------- */
+/* ---------- bloedsomloop ---------- */
 {o: 'omloop', type: 'mc', q: 'Wat is de kleine bloedsomloop?', opts: ['van het hart naar de longen en terug', 'van het hart naar de organen en terug', 'van de darm naar de lever', 'van de longen naar de organen'], a: 0, uitleg: 'Bij de kleine bloedsomloop gaat het bloed van het hart naar de longen en weer terug naar het hart.'},
 {o: 'omloop', type: 'mc', q: 'De bloedsomloop die bloed naar de maag en de lever brengt, is de …', opts: ['grote bloedsomloop', 'kleine bloedsomloop'], a: 0, uitleg: 'Alles wat niet de longen is, hoort bij de grote bloedsomloop.', niv: 'k tl'},
 {o: 'omloop', type: 'mc', q: 'Waarom heet de bloedsomloop van de mens een dubbele bloedsomloop?', opts: ['Het bloed komt bij één rondje twee keer door het hart.', 'Er zijn twee harten.', 'Er stroomt twee keer zoveel bloed.', 'Het bloed gaat twee keer door de longen.'], a: 0, uitleg: 'Kleine en grote bloedsomloop samen: bij één rondje gaat het bloed twee keer door het hart.'},
@@ -37,7 +37,7 @@ window.VRAGEN = [
 {o: 'omloop', type: 'volgorde', q: 'Zet de route van de kleine bloedsomloop in de goede volgorde.', items: ['rechterkamer', 'longslagader', 'haarvaten in de longen', 'longader', 'linkerboezem']},
 {o: 'omloop', type: 'volgorde', q: 'Zet de bloedvaten in de goede volgorde: van het hart, door een orgaan, terug naar het hart.', items: ['grote slagader', 'kleine slagader', 'haarvaten', 'kleine ader', 'grote ader']},
 
-/* ---------- 8.3 ---------- */
+/* ---------- hart ---------- */
 {o: 'hart', type: 'mc', q: 'Waar ligt je hart?', opts: ['in de borstholte, tussen de longen', 'in de buikholte, onder de lever', 'in de borstholte, boven de longen', 'in de buikholte, naast de maag'], a: 0, uitleg: 'Het hart ligt in je borstholte, tussen je longen, een beetje links van het midden.'},
 {o: 'hart', type: 'mc', q: 'Welk deel van het hart heeft de dikste wand?', opts: ['de linkerkamer', 'de rechterkamer', 'de linkerboezem', 'de rechterboezem'], a: 0, uitleg: 'De linkerkamer pompt het bloed door het hele lichaam. Daar is de meeste kracht voor nodig.'},
 {o: 'hart', type: 'mc', q: 'Welke klep zorgt dat het bloed niet vanuit een kamer terug naar een boezem stroomt?', opts: ['de hartklep', 'de halvemaanvormige klep', 'een klep in een ader'], a: 0, uitleg: 'Tussen boezem en kamer zitten de hartkleppen.'},
@@ -64,7 +64,7 @@ window.VRAGEN = [
 {o: 'hart', type: 'wijshart', q: 'Klik op de rechterkamer.', a: 'rechterkamer'},
 {o: 'hart', type: 'wijshart', q: 'Klik op de bloedvaten die zuurstofrijk bloed van de longen brengen.', a: 'longader'},
 
-/* ---------- 8.4 ---------- */
+/* ---------- bloed ---------- */
 {o: 'bloed', type: 'mc', q: 'Welk bestanddeel van bloed vervoert zuurstof?', opts: ['rode bloedcellen', 'witte bloedcellen', 'bloedplaatjes', 'bloedplasma'], a: 0, uitleg: 'In rode bloedcellen zit hemoglobine. Daar hecht de zuurstof aan.'},
 {o: 'bloed', type: 'mc', q: 'Welk bestanddeel van bloed bestrijdt ziekteverwekkers?', opts: ['witte bloedcellen', 'rode bloedcellen', 'bloedplaatjes', 'bloedplasma'], a: 0, uitleg: 'Witte bloedcellen eten ziekteverwekkers op of maken antistoffen.'},
 {o: 'bloed', type: 'mc', q: 'Welk bestanddeel van bloed helpt bij de bloedstolling?', opts: ['bloedplaatjes', 'rode bloedcellen', 'witte bloedcellen', 'hemoglobine'], a: 0, uitleg: 'Bloedplaatjes plakken vast aan de wond en vormen een prop.'},
@@ -83,7 +83,7 @@ window.VRAGEN = [
 {o: 'bloed', type: 'volgorde', q: 'Zet de stappen van de bloedstolling in de goede volgorde.', items: ['Er komt bloed uit de wond.', 'Bloedplaatjes plakken vast aan de wand van de wond.', 'Er ontstaat een prop van bloedplaatjes.', 'Eiwitdraden trekken samen: er ontstaat een korstje.']},
 {o: 'bloed', type: 'volgorde', q: 'Zet de weg van een zuurstofdeeltje in de goede volgorde.', items: ['longblaasje', 'haarvat in de long', 'hemoglobine in een rode bloedcel', 'hart', 'haarvat in een spier', 'spiercel']},
 
-/* ---------- 8.5 ---------- */
+/* ---------- transport ---------- */
 {o: 'transport', type: 'mc', q: 'Hoe heet bloedplasma als het tussen de cellen zit?', opts: ['weefselvloeistof', 'lymfe', 'urine', 'gal'], a: 0, uitleg: 'Buiten het haarvat, tussen de cellen, heet de vloeistof weefselvloeistof.'},
 {o: 'transport', type: 'mc', q: 'Hoe heet de vloeistof in een lymfevat?', opts: ['lymfe', 'weefselvloeistof', 'bloedplasma', 'urine'], a: 0, uitleg: 'In lymfevaten zit lymfe.'},
 {o: 'transport', type: 'mc', q: 'Welke vloeistof bevat veel witte bloedcellen?', opts: ['lymfe', 'weefselvloeistof', 'urine', 'gal'], a: 0, uitleg: 'In lymfe zitten veel witte bloedcellen. Ze beschermen je tegen ziekteverwekkers.'},
@@ -98,7 +98,7 @@ window.VRAGEN = [
 {o: 'transport', type: 'volgorde', q: 'Zet de stappen in de goede volgorde: hoe komt een voedingsstof bij een cel?', items: ['Het bloed brengt de voedingsstof tot vlak bij de cel.', 'Plasma gaat door gaatjes in de wand van het haarvat.', 'Tussen de cellen heet het weefselvloeistof.', 'De cel neemt de voedingsstof op.']},
 {o: 'transport', type: 'volgorde', q: 'Zet de route van alcohol van de darm naar de lever in de goede volgorde.', items: ['cellen van de darmwand', 'weefselvloeistof', 'haarvaten in de darm', 'poortader', 'lever'], niv: 'k tl'},
 
-/* ---------- 8.6 ---------- */
+/* ---------- afweer ---------- */
 {o: 'afweer', type: 'mc', q: 'Wat hoort bij de eerste verdedigingslinie?', opts: ['de huid', 'witte bloedcellen die ziekteverwekkers opeten', 'witte bloedcellen die antistoffen maken', 'een vaccinatie'], a: 0, uitleg: 'Huid, slijmvliezen, maagzuur, traanvocht en speeksel vormen de eerste linie.'},
 {o: 'afweer', type: 'mc', q: 'Bij welke verdedigingslinie horen witte bloedcellen die ziekteverwekkers insluiten en opvreten?', opts: ['de tweede', 'de eerste', 'de derde'], a: 0, uitleg: 'De tweede linie: witte bloedcellen die alles opeten wat niet in je lichaam thuishoort.'},
 {o: 'afweer', type: 'mc', q: 'Bij welke verdedigingslinie horen witte bloedcellen die antistoffen maken?', opts: ['de derde', 'de eerste', 'de tweede'], a: 0, uitleg: 'Antistoffen maken is de derde linie. Dat duurt een paar dagen.'},
@@ -114,7 +114,7 @@ window.VRAGEN = [
 {o: 'afweer', type: 'volgorde', q: 'Zet de stappen in de goede volgorde: zo werkt een vaccinatie.', items: ['Je krijgt een prik met een verzwakte ziekteverwekker.', 'Witte bloedcellen maken antistoffen.', 'Witte bloedcellen onthouden hoe dat moet.', 'Later komt de echte ziekteverwekker binnen.', 'Er worden snel veel antistoffen gemaakt.', 'Je wordt niet ziek.']},
 {o: 'afweer', type: 'volgorde', q: 'Zet in de goede volgorde: zo eet een witte bloedcel een bacterie op.', items: ['De witte bloedcel herkent de bacterie.', 'Hij stulpt om de bacterie heen.', 'De bacterie zit ingesloten.', 'De bacterie wordt afgebroken.']},
 
-/* ---------- 8.7 ---------- */
+/* ---------- eerste hulp ---------- */
 {o: 'ehbo', type: 'mc', q: 'Wat doe je bij een bloedneus?', opts: ['Hoofd iets voorover en de neus onder het neusbeen dichtknijpen.', 'Hoofd achterover en een propje in je neus.', 'Gaan liggen met je benen omhoog.', 'Je neus snuiten tot het stopt.'], a: 0, uitleg: 'Hoofd voorover, zacht deel van de neus dichtknijpen, ongeveer tien minuten. Niet achterover: dan loopt het bloed je keel in.'},
 {o: 'ehbo', type: 'mc', q: 'Er is een ongeluk gebeurd. Wat doe je als eerste?', opts: ['zorgen voor veiligheid', 'het slachtoffer omdraaien', '1-1-2 bellen', 'de wond verzorgen'], a: 0, uitleg: 'Stap 1 is altijd: zorg voor veiligheid. Je eigen veiligheid komt eerst.'},
 {o: 'ehbo', type: 'mc', q: 'Iemand is gevallen. Hij heeft pijn in zijn nek en zijn benen tintelen. Wat doe je?', opts: ['Ik bel 1-1-2.', 'Ik help hem naar een bank.', 'Ik raad hem aan naar de huisarts te gaan.'], a: 0, uitleg: 'Dit kan ernstig zijn (nek!). Bel 1-1-2 en verplaats het slachtoffer niet.'},

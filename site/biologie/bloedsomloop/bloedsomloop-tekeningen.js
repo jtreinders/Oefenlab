@@ -486,7 +486,7 @@ F.hemo = function () {
   }};
 };
 
-/* ================= GASWISSELING (H9) ================= */
+/* ================= GASWISSELING ================= */
 F.gaswisseling = function () {
   var s = svgOpen('0 0 600 320', 'Gaswisseling. Links een longblaasje met daaromheen een haarvat: zuurstof gaat van het longblaasje naar het bloed, koolstofdioxide van het bloed naar het longblaasje. Rechts een haarvat in een spier: zuurstof gaat van het bloed naar de lichaamscellen, koolstofdioxide van de cellen naar het bloed.');
   s += '<circle cx="150" cy="150" r="90" fill="#e8f2fb" stroke="#7aa3c8" stroke-width="3"/>' + T(150, 150, 'longblaasje', 'middle', 'k vet');
