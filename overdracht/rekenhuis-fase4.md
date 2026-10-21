@@ -1,6 +1,6 @@
 # Rekenhuis v1.0 — fase 4: landgoed, tuin en sport
 
-Datum: 21 oktober 2026. Status: **Ter controle**. Branch: `feature/rekenhuis-fase4`; doelbranch: `main`. Niet samengevoegd of gepubliceerd. Fase 5 is niet gestart.
+Datum: 21 oktober 2026. De implementatie is geleverd via [PR #59](https://github.com/jtreinders/Oefenlab/pull/59). GitHub registreert dat deze PR tijdens de afronding buiten deze Codex-sessie is samengevoegd. Codex heeft geen merge- of publicatiehandeling uitgevoerd. Dit definitieve testrapport wordt als documentatievervolg afzonderlijk ter controle aangeboden. Branch: `feature/rekenhuis-fase4`; doelbranch: `main`. Fase 5 is niet gestart.
 
 ## Vooronderzoek en afbakening
 
