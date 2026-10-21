@@ -21,3 +21,15 @@ De 80 zelfstandige SVG-bestanden en `illustrations.json` staan rechtstreeks in `
 - Cozy & Nature gebruikt hout, crèmekleurige stoffen, saliegroen en terracotta. Hardcore Gaming gebruikt antraciet, staal, dieprood en koud wit; dit is geen Neon & Cyber-collectie.
 
 Animaties worden door de afzonderlijke renderer geregeld. De SVG-bestanden bevatten geen scripts, externe verwijzingen of zelflopende animaties. Hoge kamerobjecten blijven onder 125 projectiepixels boven de vloer; bij schaalwijziging moeten de afbeelding en het vloeranker samen schalen.
+
+## Buitenillustraties (fase 4)
+
+```sh
+node bronnen/rekenhuis/assets/generate-outdoor.mjs
+```
+
+Deze afzonderlijke generator maakt 140 eigen SVG-aanzichten in `site/wiskunde/rekenhuis/assets/outdoor/`: zestien tuinartikelen × vier rotaties en negentien bouwfasen van zes sportprojecten × vier rotaties. De bestaande tachtig binnenillustraties blijven ongewijzigd. Tuinartikelen omvatten hout, bladgroepen, bloemen, water, schommels, een trampoline, een tuinhuisje en verlichting. Sportprojecten tonen grondwerk, aanleg en afwerking; het zwembad heeft een vierde fase met terrasmeubilair.
+
+De projectie blijft exact gelijk: `(x-y)*40, (x+y)*20-z`. De grotere afbeeldingsmaat is `1024 × 768`, `viewBox="-512 -240 1024 768"`, vloeranker `(512,240)`. De catalogus bevat de logische maat, hoogte, locatie, laag en vier paden; projectfasen verwijzen naar hun eigen aanzichten. De plaatsingscode kent geen getekende objectvorm. Vervangende illustraties of sprites kunnen hetzelfde vloeranker/voetafdrukcontract gebruiken, zonder de geldigheidscontrole te herschrijven. Nieuwe animatietypen vragen alleen een uitbreiding van de renderer; de bestaande lichtanimatie heeft pauze en reduced motion.
+
+Het door JT aangeleverde concept is richtinggevend voor een rijker, samenhangend landgoed: natuurlijke materialen, beplanting, herkenbare objecten en een duidelijk huis-/tuin-/sportoverzicht. De huidige vectorillustraties zijn bewerkbare eigen spelassets. Ze evenaren niet het schilderachtige detailniveau van dat eindbeeld. Geen rasterachtergrond of decoratief totaalbeeld vervangt de werkelijke, afzonderlijk plaatsbare objecten.

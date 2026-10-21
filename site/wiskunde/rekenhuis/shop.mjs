@@ -4,6 +4,7 @@ import {build} from './house.mjs';
 export function buy(state,id,instanceId=crypto.randomUUID(),options={}) {
  if(Object.hasOwn(building,id))return build(state,id,{...options,projectId:instanceId});
  const item=product(id),booster=rules.boosters[id],price=item?.price??booster?.price;
+ if(item?.kind==='project')throw Error('Kies dit bouwproject via het landgoedpaneel.');
  if(price===undefined)throw Error('Onbekend product.');
  if(state.coins<price)throw Error('Je hebt nog niet genoeg munten.');
  if(item && state.inventory.some(i=>i.id===instanceId))throw Error('Dit voorwerp bestaat al.');

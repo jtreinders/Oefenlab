@@ -9,15 +9,15 @@ import {orderedInstances,assetView,thumbnail} from '../../../site/wiskunde/reken
 import {boundedCamera} from '../../../site/wiskunde/rekenhuis/gestures.mjs';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/phase1.json',import.meta.url),'utf8'));
 test('fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek',()=>{
- const old=structuredClone(fixture),s=migrateGame(old);assert.equal(s.schemaVersion,3);assert.equal(s.design.mode,'own');
+ const old=structuredClone(fixture),s=migrateGame(old);assert.equal(s.schemaVersion,4);assert.equal(s.design.mode,'own');
  for(const key of Object.keys(old).filter(k=>!['schemaVersion','world'].includes(k)))assert.deepEqual(s[key],old[key],key);
  for(const key of ['plots','floors','rooms'])for(const record of old.world[key])for(const field of Object.keys(record))assert.deepEqual(s.world[key].find(r=>r.id===record.id)[field],record[field]);
  assert.deepEqual(old,fixture);assert.deepEqual(importGame(exportGame(s)),s);assert.throws(()=>migrateGame({...old,coins:1}));
 });
-test('twintig catalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s',()=>{
- assert.equal(catalog.length,20);assert.equal(new Set(catalog.map(i=>i.id)).size,20);assert.equal(styles.length,11);
+test('twintig binnencatalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s',()=>{
+ assert.equal(catalog.filter(i=>i.locations.includes('indoor')).length,20);assert.equal(new Set(catalog.map(i=>i.id)).size,36);assert.equal(styles.length,11);
  for(const style of Object.keys(collections))assert.equal(catalog.filter(p=>p.style===style).length,10);
- for(const item of catalog){assert.equal(item.visual.views.length,4);for(let r=0;r<4;r++){const file=new URL('../../../site/wiskunde/rekenhuis/'+assetView(item,r),import.meta.url);assert.ok(existsSync(file));const svg=readFileSync(file,'utf8');assert.match(svg,/viewBox="-160 -180 320 320"/);assert.doesNotMatch(svg,/<script|(?:href|src)="https?:|@import/);}}
+ for(const item of catalog.filter(i=>i.locations.includes('indoor'))){assert.equal(item.visual.views.length,4);for(let r=0;r<4;r++){const file=new URL('../../../site/wiskunde/rekenhuis/'+assetView(item,r),import.meta.url);assert.ok(existsSync(file));const svg=readFileSync(file,'utf8');assert.match(svg,/viewBox="-160 -180 320 320"/);assert.doesNotMatch(svg,/<script|(?:href|src)="https?:|@import/);}}
 });
 test('beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde',()=>{
  const s=newGame(),money=JSON.stringify([s.coins,s.earnedCoins,s.spentCoins,s.inventory,s.receipts,s.boosters]);

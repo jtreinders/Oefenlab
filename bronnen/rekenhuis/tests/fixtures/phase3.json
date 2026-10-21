@@ -1,0 +1,5272 @@
+{
+  "schemaVersion": 3,
+  "profile": {
+    "id": "phase3-example"
+  },
+  "coins": 13410,
+  "startCoins": 25,
+  "earnedCoins": 18000,
+  "spentCoins": 4615,
+  "boosters": {
+    "stock": {
+      "double": 1,
+      "triple": 0
+    },
+    "active": null
+  },
+  "inventory": [
+    {
+      "id": "example-owned-0",
+      "catalogId": "chair",
+      "placement": {
+        "roomId": "room-1",
+        "x": 1,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-1",
+      "catalogId": "desk",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 3,
+        "rotation": 1
+      }
+    },
+    {
+      "id": "example-owned-2",
+      "catalogId": "plant",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-3",
+      "catalogId": "bed",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-4",
+      "catalogId": "cabinet",
+      "placement": {
+        "roomId": "room-1",
+        "x": 3,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-5",
+      "catalogId": "lamp",
+      "placement": {
+        "roomId": "room-1",
+        "x": 5,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-6",
+      "catalogId": "sofa",
+      "placement": {
+        "roomId": "room-1",
+        "x": 3,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-7",
+      "catalogId": "rug",
+      "placement": {
+        "roomId": "room-1",
+        "x": 2,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-8",
+      "catalogId": "side-table",
+      "placement": {
+        "roomId": "room-1",
+        "x": 5,
+        "y": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-9",
+      "catalogId": "wall-art",
+      "placement": {
+        "roomId": "room-1",
+        "x": 1,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-10",
+      "catalogId": "desk",
+      "placement": {
+        "roomId": "built:demo-atelier",
+        "x": 1,
+        "y": 1,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-11",
+      "catalogId": "chair",
+      "placement": {
+        "roomId": "built:demo-atelier",
+        "x": 1,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-12",
+      "catalogId": "plant",
+      "placement": {
+        "roomId": "built:demo-atelier",
+        "x": 3,
+        "y": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-13",
+      "catalogId": "lamp",
+      "placement": {
+        "roomId": "built:demo-atelier",
+        "x": 3,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-14",
+      "catalogId": "rug",
+      "placement": {
+        "roomId": "built:demo-atelier",
+        "x": 0,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-15",
+      "catalogId": "gaming-desk",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 1,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-16",
+      "catalogId": "gaming-chair",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 2,
+        "y": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-17",
+      "catalogId": "gaming-pc",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 4,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-18",
+      "catalogId": "gaming-monitors",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 3,
+        "y": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-19",
+      "catalogId": "gaming-headset",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 0,
+        "y": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-20",
+      "catalogId": "gaming-cabinet",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-21",
+      "catalogId": "gaming-led",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 5,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-22",
+      "catalogId": "gaming-rig",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 3,
+        "y": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-23",
+      "catalogId": "gaming-sofa",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 0,
+        "y": 6,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-24",
+      "catalogId": "gaming-wall-art",
+      "placement": {
+        "roomId": "built:demo-gaming",
+        "x": 4,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-25",
+      "catalogId": "bed",
+      "placement": {
+        "roomId": "built:demo-upstairs",
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-26",
+      "catalogId": "desk",
+      "placement": {
+        "roomId": "built:demo-upstairs",
+        "x": 3,
+        "y": 1,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-27",
+      "catalogId": "chair",
+      "placement": {
+        "roomId": "built:demo-upstairs",
+        "x": 3,
+        "y": 2,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "example-owned-28",
+      "catalogId": "plant",
+      "placement": {
+        "roomId": "built:demo-upstairs",
+        "x": 4,
+        "y": 4,
+        "rotation": 0
+      }
+    }
+  ],
+  "world": {
+    "plots": [
+      {
+        "id": "plot-1"
+      }
+    ],
+    "floors": [
+      {
+        "id": "floor-1",
+        "plotId": "plot-1",
+        "level": 0,
+        "name": "Begane grond"
+      },
+      {
+        "id": "floor:demo-upstairs",
+        "plotId": "plot-1",
+        "level": 1,
+        "name": "Verdieping 1"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-1",
+        "floorId": "floor-1",
+        "name": "Startkamer",
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "depth": 6,
+        "style": "cozy-nature",
+        "floorFinish": "oak",
+        "wallFinish": "cream"
+      },
+      {
+        "id": "built:demo-atelier",
+        "floorId": "floor-1",
+        "name": "Atelier",
+        "x": 6,
+        "y": 0,
+        "width": 4,
+        "depth": 4,
+        "style": "cozy-nature",
+        "floorFinish": "ash",
+        "wallFinish": "sage"
+      },
+      {
+        "id": "built:demo-gaming",
+        "floorId": "floor-1",
+        "name": "Gamingkamer",
+        "x": 0,
+        "y": 6,
+        "width": 6,
+        "depth": 8,
+        "style": "hardcore-gaming",
+        "floorFinish": "dark",
+        "wallFinish": "charcoal"
+      },
+      {
+        "id": "built:demo-upstairs",
+        "floorId": "floor:demo-upstairs",
+        "name": "Slaapkamer",
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "depth": 6,
+        "style": "cozy-nature",
+        "floorFinish": "oak",
+        "wallFinish": "cream"
+      }
+    ],
+    "doors": [
+      {
+        "id": "door:demo-atelier",
+        "from": "room-1",
+        "to": "built:demo-atelier",
+        "axis": "x",
+        "line": 6,
+        "at": 1,
+        "width": 1,
+        "kind": "door"
+      },
+      {
+        "id": "door:demo-gaming",
+        "from": "room-1",
+        "to": "built:demo-gaming",
+        "axis": "y",
+        "line": 6,
+        "at": 2,
+        "width": 2,
+        "kind": "passage"
+      }
+    ],
+    "stairs": [
+      {
+        "id": "stair:demo-upstairs",
+        "fromFloorId": "floor-1",
+        "toFloorId": "floor:demo-upstairs",
+        "fromRoomId": "room-1",
+        "toRoomId": "built:demo-upstairs"
+      }
+    ]
+  },
+  "construction": {
+    "receipts": [
+      {
+        "projectId": "demo-atelier",
+        "type": "small",
+        "price": 800,
+        "roomId": "built:demo-atelier",
+        "floorId": "floor-1"
+      },
+      {
+        "projectId": "demo-gaming",
+        "type": "large",
+        "price": 1500,
+        "roomId": "built:demo-gaming",
+        "floorId": "floor-1"
+      },
+      {
+        "projectId": "demo-upstairs",
+        "type": "floor",
+        "price": 2000,
+        "roomId": "built:demo-upstairs",
+        "floorId": "floor:demo-upstairs"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "sessionId": "82513a2e-ce61-4dc5-8658-56003e8690a0",
+      "eventId": "82513a2e-ce61-4dc5-8658-56003e8690a0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fb47e61f-472b-4e66-9924-a5b97493c5fd",
+      "eventId": "fb47e61f-472b-4e66-9924-a5b97493c5fd:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d82d3b4b-691e-43dc-b6db-3c14dddfde96",
+      "eventId": "d82d3b4b-691e-43dc-b6db-3c14dddfde96:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c65ad43c-1308-40c2-b3c8-64deb7478d86",
+      "eventId": "c65ad43c-1308-40c2-b3c8-64deb7478d86:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "be06279f-63c1-4d84-8588-068749aed719",
+      "eventId": "be06279f-63c1-4d84-8588-068749aed719:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e2dd2ab4-7830-4d6b-8313-4ffe57a9928b",
+      "eventId": "e2dd2ab4-7830-4d6b-8313-4ffe57a9928b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3807fdcb-0e1b-46e6-a249-5c82e87c02ec",
+      "eventId": "3807fdcb-0e1b-46e6-a249-5c82e87c02ec:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3924309e-f476-4360-85d4-1a28b8b4f2eb",
+      "eventId": "3924309e-f476-4360-85d4-1a28b8b4f2eb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d0c6253c-37df-4553-8da6-56e35a27124b",
+      "eventId": "d0c6253c-37df-4553-8da6-56e35a27124b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0f6efcd4-0a10-43ee-af2c-27e28b07d88a",
+      "eventId": "0f6efcd4-0a10-43ee-af2c-27e28b07d88a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "69bb3bcd-b0a6-46eb-afc6-8a93e8ad6767",
+      "eventId": "69bb3bcd-b0a6-46eb-afc6-8a93e8ad6767:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "99e2979f-527f-45c3-9aa2-dd95c4077e5f",
+      "eventId": "99e2979f-527f-45c3-9aa2-dd95c4077e5f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8f547605-04da-4373-8c18-b263d8e89d0a",
+      "eventId": "8f547605-04da-4373-8c18-b263d8e89d0a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b914408a-aa98-495d-9adc-d5f1288efddb",
+      "eventId": "b914408a-aa98-495d-9adc-d5f1288efddb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "bb2fc137-d7d0-4aa0-9de6-b8064e6034ac",
+      "eventId": "bb2fc137-d7d0-4aa0-9de6-b8064e6034ac:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e44db4b2-da91-403e-a0e2-4d9dcedfbbc1",
+      "eventId": "e44db4b2-da91-403e-a0e2-4d9dcedfbbc1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "bcf5cb41-5084-48e1-92e5-14341f5eeb37",
+      "eventId": "bcf5cb41-5084-48e1-92e5-14341f5eeb37:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a2c34a10-3f04-45d7-b1ce-ef23e1462ba2",
+      "eventId": "a2c34a10-3f04-45d7-b1ce-ef23e1462ba2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "27826321-9180-41bc-8e08-1a5ff4a59ae5",
+      "eventId": "27826321-9180-41bc-8e08-1a5ff4a59ae5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d7319355-e627-4799-9607-322604982d9a",
+      "eventId": "d7319355-e627-4799-9607-322604982d9a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "efc200d7-2fac-42fb-b9f6-9dc46c22eed0",
+      "eventId": "efc200d7-2fac-42fb-b9f6-9dc46c22eed0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "36b272eb-9a58-43cf-b7bf-197d4472453e",
+      "eventId": "36b272eb-9a58-43cf-b7bf-197d4472453e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "13202015-e34d-4da9-abf7-45c3ab0379dc",
+      "eventId": "13202015-e34d-4da9-abf7-45c3ab0379dc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "881b22de-a56d-4ddf-b11a-f3c07a7e4acb",
+      "eventId": "881b22de-a56d-4ddf-b11a-f3c07a7e4acb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a1d6ac2c-2288-42e9-99f2-d84576c186e3",
+      "eventId": "a1d6ac2c-2288-42e9-99f2-d84576c186e3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9c3363dc-095d-4343-b621-07fe76dba23d",
+      "eventId": "9c3363dc-095d-4343-b621-07fe76dba23d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "830d183b-dceb-4d45-b512-2241b1ed6dab",
+      "eventId": "830d183b-dceb-4d45-b512-2241b1ed6dab:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1066b731-d8cf-43a4-b1de-7346ae0b887d",
+      "eventId": "1066b731-d8cf-43a4-b1de-7346ae0b887d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "de885c79-a7e1-44a3-8667-2b37712ae5ea",
+      "eventId": "de885c79-a7e1-44a3-8667-2b37712ae5ea:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7f0f40df-ad32-4a43-b19f-1bfaed8451d9",
+      "eventId": "7f0f40df-ad32-4a43-b19f-1bfaed8451d9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "630f7dfd-bab2-4c4e-8ae5-3eaf37c9fe15",
+      "eventId": "630f7dfd-bab2-4c4e-8ae5-3eaf37c9fe15:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3f7a7b54-9f11-4a7b-a89b-cdca795b7c58",
+      "eventId": "3f7a7b54-9f11-4a7b-a89b-cdca795b7c58:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "19879c11-8b70-450e-9c44-7c7f59d2ae43",
+      "eventId": "19879c11-8b70-450e-9c44-7c7f59d2ae43:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "222dc1f5-c629-41ea-a94b-678f4af26f1c",
+      "eventId": "222dc1f5-c629-41ea-a94b-678f4af26f1c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f7b77e80-1bf9-41c6-8e48-45b72a60efe6",
+      "eventId": "f7b77e80-1bf9-41c6-8e48-45b72a60efe6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ffd2de64-74af-4527-ae2b-ae29284eab31",
+      "eventId": "ffd2de64-74af-4527-ae2b-ae29284eab31:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "23c3e665-8ce9-4eb7-99ca-261dae7c7c7b",
+      "eventId": "23c3e665-8ce9-4eb7-99ca-261dae7c7c7b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "36c903ed-2656-4c4e-bd83-c8f4c921d47f",
+      "eventId": "36c903ed-2656-4c4e-bd83-c8f4c921d47f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "249b8f64-a2f8-4ff8-a5a3-fa49b19bacd3",
+      "eventId": "249b8f64-a2f8-4ff8-a5a3-fa49b19bacd3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "050dd7d3-38a1-43e1-95de-fdc48570a064",
+      "eventId": "050dd7d3-38a1-43e1-95de-fdc48570a064:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4c8a7c78-a02b-475c-8137-3b42a497062e",
+      "eventId": "4c8a7c78-a02b-475c-8137-3b42a497062e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f0c633ca-1adf-4db5-a681-5704768b99c4",
+      "eventId": "f0c633ca-1adf-4db5-a681-5704768b99c4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b088165b-f632-4b79-ab59-06c8d217ae20",
+      "eventId": "b088165b-f632-4b79-ab59-06c8d217ae20:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "706a2671-56a9-45e7-8206-05d3c2d1fd2b",
+      "eventId": "706a2671-56a9-45e7-8206-05d3c2d1fd2b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0a008351-6f82-458a-9e6b-79449f50babc",
+      "eventId": "0a008351-6f82-458a-9e6b-79449f50babc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f4849a73-e451-4358-95d6-76c0a87117ba",
+      "eventId": "f4849a73-e451-4358-95d6-76c0a87117ba:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "887caaa5-850f-4bf9-89e8-62a59bf0099a",
+      "eventId": "887caaa5-850f-4bf9-89e8-62a59bf0099a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0126428d-5921-4c7f-b373-56a397c860ab",
+      "eventId": "0126428d-5921-4c7f-b373-56a397c860ab:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5e779adc-9562-4444-8a47-96af32dca9ca",
+      "eventId": "5e779adc-9562-4444-8a47-96af32dca9ca:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2a1e1bb2-3bb3-47ba-864e-39d6af274b42",
+      "eventId": "2a1e1bb2-3bb3-47ba-864e-39d6af274b42:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "40e4d905-4173-46b8-a01f-603a9bf9aff6",
+      "eventId": "40e4d905-4173-46b8-a01f-603a9bf9aff6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "646fed65-c788-42ae-8382-4934474135fc",
+      "eventId": "646fed65-c788-42ae-8382-4934474135fc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d3722f77-2ec7-4c5e-a087-a334d7ba5482",
+      "eventId": "d3722f77-2ec7-4c5e-a087-a334d7ba5482:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dc17b424-0cc8-484b-97da-00876ae5edca",
+      "eventId": "dc17b424-0cc8-484b-97da-00876ae5edca:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a7376b68-ffa0-4df4-ba3e-a7db5ce19caa",
+      "eventId": "a7376b68-ffa0-4df4-ba3e-a7db5ce19caa:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "93dc885a-77ac-4d43-8d1e-095c2ff27ae3",
+      "eventId": "93dc885a-77ac-4d43-8d1e-095c2ff27ae3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d7d59f99-ff9d-4073-a267-8edded6f3f0d",
+      "eventId": "d7d59f99-ff9d-4073-a267-8edded6f3f0d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6defb596-5bb2-4b16-be78-7d8527d81a27",
+      "eventId": "6defb596-5bb2-4b16-be78-7d8527d81a27:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "123263e7-3dca-4a08-9740-61516273c711",
+      "eventId": "123263e7-3dca-4a08-9740-61516273c711:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f4f9598e-8b4e-42ce-84e1-2947f4a30963",
+      "eventId": "f4f9598e-8b4e-42ce-84e1-2947f4a30963:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f39aad5e-e98e-4468-ac3f-784533739578",
+      "eventId": "f39aad5e-e98e-4468-ac3f-784533739578:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ba2a8587-0c45-4baa-81aa-c5cd8ac27362",
+      "eventId": "ba2a8587-0c45-4baa-81aa-c5cd8ac27362:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "61661ef4-f650-4963-b367-e3111ce7ef16",
+      "eventId": "61661ef4-f650-4963-b367-e3111ce7ef16:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1b30e7cb-a8e7-4dce-9fd2-e1cd4bca2896",
+      "eventId": "1b30e7cb-a8e7-4dce-9fd2-e1cd4bca2896:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b9976e3d-89b2-40be-9025-01c8060b17d5",
+      "eventId": "b9976e3d-89b2-40be-9025-01c8060b17d5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "73ccc467-6ccc-40a8-80e9-a32553f68b7f",
+      "eventId": "73ccc467-6ccc-40a8-80e9-a32553f68b7f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6e1238a5-3a24-4a2d-a302-9183f442a59b",
+      "eventId": "6e1238a5-3a24-4a2d-a302-9183f442a59b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3f4e9d7a-42a3-4b16-97a8-fe09cf005685",
+      "eventId": "3f4e9d7a-42a3-4b16-97a8-fe09cf005685:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c1c774c0-5e8f-48fa-8ff5-12b540095045",
+      "eventId": "c1c774c0-5e8f-48fa-8ff5-12b540095045:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f67cd527-d6b7-4b39-8947-bab2ee312873",
+      "eventId": "f67cd527-d6b7-4b39-8947-bab2ee312873:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "22b51469-ffad-45c2-971c-d7bdaaf67ea0",
+      "eventId": "22b51469-ffad-45c2-971c-d7bdaaf67ea0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a37b09f1-29d5-47c8-a011-970e2d2bd0c7",
+      "eventId": "a37b09f1-29d5-47c8-a011-970e2d2bd0c7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7e0524bd-7232-40fe-a00c-3674b2ee8ddb",
+      "eventId": "7e0524bd-7232-40fe-a00c-3674b2ee8ddb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6aa0acdc-da39-4c6c-a704-2bad3410d8f8",
+      "eventId": "6aa0acdc-da39-4c6c-a704-2bad3410d8f8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "bb902ccb-7384-4214-8bbd-884e31172ac4",
+      "eventId": "bb902ccb-7384-4214-8bbd-884e31172ac4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f58c6fbd-61b1-4b02-81cd-59a4b61cad51",
+      "eventId": "f58c6fbd-61b1-4b02-81cd-59a4b61cad51:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7895a736-baba-4d12-9d7c-043d5b74f46d",
+      "eventId": "7895a736-baba-4d12-9d7c-043d5b74f46d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7d4ec426-888b-4b98-8635-3449b4fa30d5",
+      "eventId": "7d4ec426-888b-4b98-8635-3449b4fa30d5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "aa5e0dc0-e8a9-4cb4-aeb1-1ecf241acc38",
+      "eventId": "aa5e0dc0-e8a9-4cb4-aeb1-1ecf241acc38:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0efa22b6-2731-4bf7-b828-691474746251",
+      "eventId": "0efa22b6-2731-4bf7-b828-691474746251:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4ec1de24-4833-475e-ad06-0228856e6b75",
+      "eventId": "4ec1de24-4833-475e-ad06-0228856e6b75:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fc85181f-f08a-4ed9-bdd4-5629305b34bf",
+      "eventId": "fc85181f-f08a-4ed9-bdd4-5629305b34bf:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "676094ef-2fde-469c-8fa5-70f43b0bbaa3",
+      "eventId": "676094ef-2fde-469c-8fa5-70f43b0bbaa3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "66255a22-fe83-497d-a3eb-9ac369406a86",
+      "eventId": "66255a22-fe83-497d-a3eb-9ac369406a86:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9b276c06-1b2f-4f03-8b9a-35c9deb5605c",
+      "eventId": "9b276c06-1b2f-4f03-8b9a-35c9deb5605c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e6884842-ede2-42b8-bbd5-05bf4aa75064",
+      "eventId": "e6884842-ede2-42b8-bbd5-05bf4aa75064:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "88cc63d0-ced4-46e3-b493-f0893a9d932e",
+      "eventId": "88cc63d0-ced4-46e3-b493-f0893a9d932e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "20463658-0ec1-44bf-afec-986b0b0d2c4f",
+      "eventId": "20463658-0ec1-44bf-afec-986b0b0d2c4f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3ddf9cc1-c789-40c6-b5cb-4df99c6c7c43",
+      "eventId": "3ddf9cc1-c789-40c6-b5cb-4df99c6c7c43:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "db0d6df1-7d54-4876-9359-926fd013471d",
+      "eventId": "db0d6df1-7d54-4876-9359-926fd013471d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "97563180-fbc2-4de6-80bd-9a05daf0a655",
+      "eventId": "97563180-fbc2-4de6-80bd-9a05daf0a655:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e9cab299-36a4-45bf-8dfc-ceac4a2b69fe",
+      "eventId": "e9cab299-36a4-45bf-8dfc-ceac4a2b69fe:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ffb8a997-418f-4f87-96e4-f2fd79482cd1",
+      "eventId": "ffb8a997-418f-4f87-96e4-f2fd79482cd1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7fb545ea-3c26-45a0-b81b-c4607c43cbc2",
+      "eventId": "7fb545ea-3c26-45a0-b81b-c4607c43cbc2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3f70eb76-8efd-49bb-a61f-d883f15f6e18",
+      "eventId": "3f70eb76-8efd-49bb-a61f-d883f15f6e18:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8e4e28c2-f409-4bbe-b462-1e214ea8fe17",
+      "eventId": "8e4e28c2-f409-4bbe-b462-1e214ea8fe17:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5ebf6fda-ffe1-4964-a2af-f7b03b275167",
+      "eventId": "5ebf6fda-ffe1-4964-a2af-f7b03b275167:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "49d6df08-3257-4c36-bbb9-9bebc51dfe73",
+      "eventId": "49d6df08-3257-4c36-bbb9-9bebc51dfe73:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e5bf6ddd-423a-4c04-8b07-dd2f61e7ae4f",
+      "eventId": "e5bf6ddd-423a-4c04-8b07-dd2f61e7ae4f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c7dea14f-2e15-4e01-be2c-aed8f42cc527",
+      "eventId": "c7dea14f-2e15-4e01-be2c-aed8f42cc527:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4705010e-fa3c-4591-b52b-e4ca180e5020",
+      "eventId": "4705010e-fa3c-4591-b52b-e4ca180e5020:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0f294a26-4b3b-447c-869c-eee21571479d",
+      "eventId": "0f294a26-4b3b-447c-869c-eee21571479d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e2cfc0b8-cc95-4dbd-b17d-87afce2f1c21",
+      "eventId": "e2cfc0b8-cc95-4dbd-b17d-87afce2f1c21:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c424339e-9644-4103-a316-a6464cd0145c",
+      "eventId": "c424339e-9644-4103-a316-a6464cd0145c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a2dc04d3-bcba-4407-8c6c-2ef9c3fd5844",
+      "eventId": "a2dc04d3-bcba-4407-8c6c-2ef9c3fd5844:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "66c9ffa5-7c18-4737-86f4-5f168885d355",
+      "eventId": "66c9ffa5-7c18-4737-86f4-5f168885d355:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a507c49d-05d6-4428-a1c9-4db09627f5aa",
+      "eventId": "a507c49d-05d6-4428-a1c9-4db09627f5aa:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1e9c8104-cc5e-4ac1-a66d-5cc6fecb1def",
+      "eventId": "1e9c8104-cc5e-4ac1-a66d-5cc6fecb1def:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "98c56797-37a9-46fa-b344-513b74b03ee3",
+      "eventId": "98c56797-37a9-46fa-b344-513b74b03ee3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0f7d46e3-5871-4872-a67a-9ab12b40180e",
+      "eventId": "0f7d46e3-5871-4872-a67a-9ab12b40180e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "17870e59-e693-4c8a-865b-d8bc4acea9ac",
+      "eventId": "17870e59-e693-4c8a-865b-d8bc4acea9ac:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2a635504-7cef-4be9-b9d1-190e20947328",
+      "eventId": "2a635504-7cef-4be9-b9d1-190e20947328:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6e429da3-8f5a-4a14-8298-921d51e39711",
+      "eventId": "6e429da3-8f5a-4a14-8298-921d51e39711:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c3b25d2c-9db3-4d56-8230-f98fd14ac73e",
+      "eventId": "c3b25d2c-9db3-4d56-8230-f98fd14ac73e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ec80162c-dbdd-42cf-9fb9-35f326027ccc",
+      "eventId": "ec80162c-dbdd-42cf-9fb9-35f326027ccc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f0e24bc3-a353-4118-825e-06ec425d8582",
+      "eventId": "f0e24bc3-a353-4118-825e-06ec425d8582:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "42cac37e-0f8d-4e40-a4e7-186bbe879a47",
+      "eventId": "42cac37e-0f8d-4e40-a4e7-186bbe879a47:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5f08ee0d-6522-47f2-8cf4-a774a078fd3a",
+      "eventId": "5f08ee0d-6522-47f2-8cf4-a774a078fd3a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "309012bb-3cb8-46ee-aa3c-a8c6612eb400",
+      "eventId": "309012bb-3cb8-46ee-aa3c-a8c6612eb400:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0f34e1fb-5c98-4123-a5e2-b8762a15ebb8",
+      "eventId": "0f34e1fb-5c98-4123-a5e2-b8762a15ebb8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b9b56e34-e1bb-407e-963a-b886721438c5",
+      "eventId": "b9b56e34-e1bb-407e-963a-b886721438c5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c0e909f1-50c0-4228-9dfb-e06a68163b5c",
+      "eventId": "c0e909f1-50c0-4228-9dfb-e06a68163b5c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dcf65292-b6e5-4da1-bb7a-b868a53692c7",
+      "eventId": "dcf65292-b6e5-4da1-bb7a-b868a53692c7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6b9fe805-3887-4bd2-b2e1-b3f6ac791d73",
+      "eventId": "6b9fe805-3887-4bd2-b2e1-b3f6ac791d73:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "68529279-1b81-4ce1-a927-bba8d1e99519",
+      "eventId": "68529279-1b81-4ce1-a927-bba8d1e99519:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7617429e-7025-4597-9668-7fe953ec8870",
+      "eventId": "7617429e-7025-4597-9668-7fe953ec8870:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c4b15309-0a4f-4daa-bf3c-dadfb584a301",
+      "eventId": "c4b15309-0a4f-4daa-bf3c-dadfb584a301:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "17d60dca-6b27-46cd-9ade-656e05792c65",
+      "eventId": "17d60dca-6b27-46cd-9ade-656e05792c65:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "edfc9a6f-c0bc-415e-9c73-57ec36b0a613",
+      "eventId": "edfc9a6f-c0bc-415e-9c73-57ec36b0a613:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d0d96da9-1ca9-4038-96a3-c2125f874ba4",
+      "eventId": "d0d96da9-1ca9-4038-96a3-c2125f874ba4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3e0e983a-cd1d-4529-ad62-e03b61d81a58",
+      "eventId": "3e0e983a-cd1d-4529-ad62-e03b61d81a58:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5b70e958-f63f-4da0-b797-aae2233a0a89",
+      "eventId": "5b70e958-f63f-4da0-b797-aae2233a0a89:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fe661990-c558-42fd-a69d-51e3b6e905ca",
+      "eventId": "fe661990-c558-42fd-a69d-51e3b6e905ca:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9ff6ef03-743e-4083-a1f9-efcc13680e54",
+      "eventId": "9ff6ef03-743e-4083-a1f9-efcc13680e54:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a7bfd1ac-1384-4afb-947a-1a7c945660b0",
+      "eventId": "a7bfd1ac-1384-4afb-947a-1a7c945660b0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f2d71c5d-5eec-4086-9c6f-5a69d1855e50",
+      "eventId": "f2d71c5d-5eec-4086-9c6f-5a69d1855e50:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1cf2a9c8-7096-4ed7-b03b-71ac8b3a8769",
+      "eventId": "1cf2a9c8-7096-4ed7-b03b-71ac8b3a8769:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dcc07ea2-9ec7-47b6-9573-18d3f03715b2",
+      "eventId": "dcc07ea2-9ec7-47b6-9573-18d3f03715b2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "41b92178-66ba-4eb4-88d9-6e27a8b362da",
+      "eventId": "41b92178-66ba-4eb4-88d9-6e27a8b362da:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7f46326e-1dc8-4702-86a1-11486b02f2c0",
+      "eventId": "7f46326e-1dc8-4702-86a1-11486b02f2c0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ebc97000-4611-4844-8fd8-3f45092a133d",
+      "eventId": "ebc97000-4611-4844-8fd8-3f45092a133d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6c039284-7ccd-410c-8cb0-9e15fbb45b30",
+      "eventId": "6c039284-7ccd-410c-8cb0-9e15fbb45b30:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "445f9912-aaaa-485f-b814-cbad203e5f0f",
+      "eventId": "445f9912-aaaa-485f-b814-cbad203e5f0f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d0c5247a-61bc-4010-ada7-62300c53c2ba",
+      "eventId": "d0c5247a-61bc-4010-ada7-62300c53c2ba:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "cbebfdf0-f524-4277-9482-16c32cbf1280",
+      "eventId": "cbebfdf0-f524-4277-9482-16c32cbf1280:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1a5fd509-3409-4eb1-b753-321cb647eb5a",
+      "eventId": "1a5fd509-3409-4eb1-b753-321cb647eb5a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6325e0d4-da78-4848-bdb2-c418292931be",
+      "eventId": "6325e0d4-da78-4848-bdb2-c418292931be:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d849d392-898b-49d7-909c-b84545aa9ea8",
+      "eventId": "d849d392-898b-49d7-909c-b84545aa9ea8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8a02fe56-8a66-4259-8f2e-01bdcbb4d225",
+      "eventId": "8a02fe56-8a66-4259-8f2e-01bdcbb4d225:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b0eb6058-d1df-4657-9c36-8d90570615a8",
+      "eventId": "b0eb6058-d1df-4657-9c36-8d90570615a8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7c65785e-3ea3-4f11-b594-57e2318d6188",
+      "eventId": "7c65785e-3ea3-4f11-b594-57e2318d6188:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "03f30fd9-136c-4000-b9a0-3bc4dbae2e01",
+      "eventId": "03f30fd9-136c-4000-b9a0-3bc4dbae2e01:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2fb21d2b-9089-4edc-9e5b-e92aa8d70933",
+      "eventId": "2fb21d2b-9089-4edc-9e5b-e92aa8d70933:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b0bd555c-f751-4735-8e77-431260119983",
+      "eventId": "b0bd555c-f751-4735-8e77-431260119983:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f65e82ad-4992-41be-aeed-a8a59daf8aa4",
+      "eventId": "f65e82ad-4992-41be-aeed-a8a59daf8aa4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a2a67342-b109-4192-9e14-96e629846ae1",
+      "eventId": "a2a67342-b109-4192-9e14-96e629846ae1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b476b087-5d47-4c43-8660-5060433a3600",
+      "eventId": "b476b087-5d47-4c43-8660-5060433a3600:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d21f1073-da1a-4721-9014-c04aedf7f969",
+      "eventId": "d21f1073-da1a-4721-9014-c04aedf7f969:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ad80fc28-b77a-47a3-a87c-0d5a9749d4d4",
+      "eventId": "ad80fc28-b77a-47a3-a87c-0d5a9749d4d4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5a0fd14c-2d24-497e-a17e-e26dbd847b96",
+      "eventId": "5a0fd14c-2d24-497e-a17e-e26dbd847b96:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "feb7e99a-7430-457c-9d06-87aabf5ec1cb",
+      "eventId": "feb7e99a-7430-457c-9d06-87aabf5ec1cb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dfc8ccec-82d0-431d-8baa-7e4ab906de4d",
+      "eventId": "dfc8ccec-82d0-431d-8baa-7e4ab906de4d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0f158e26-a5fb-4ed1-bde7-d47fbdd2b726",
+      "eventId": "0f158e26-a5fb-4ed1-bde7-d47fbdd2b726:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "481712bb-1ff7-4468-b93e-e6eb462a9bfa",
+      "eventId": "481712bb-1ff7-4468-b93e-e6eb462a9bfa:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3b8122cb-cfb0-40b8-8221-3a0b514f8f12",
+      "eventId": "3b8122cb-cfb0-40b8-8221-3a0b514f8f12:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7bdabb54-c93d-4162-a8b9-457882def3ed",
+      "eventId": "7bdabb54-c93d-4162-a8b9-457882def3ed:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "acd1223a-67e3-4760-9164-cd72328bc2b9",
+      "eventId": "acd1223a-67e3-4760-9164-cd72328bc2b9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7b5f4290-3f2c-4ec0-b22e-fef52d3f29bf",
+      "eventId": "7b5f4290-3f2c-4ec0-b22e-fef52d3f29bf:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fed7ea93-15a0-4e0a-8f2f-a41345f77799",
+      "eventId": "fed7ea93-15a0-4e0a-8f2f-a41345f77799:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "281be2e6-38db-4e1b-b2df-d7155f66fc2d",
+      "eventId": "281be2e6-38db-4e1b-b2df-d7155f66fc2d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f0e0892b-149f-408c-a906-f4f0132682c9",
+      "eventId": "f0e0892b-149f-408c-a906-f4f0132682c9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "cabdee6c-50b1-407a-815e-33786c56260e",
+      "eventId": "cabdee6c-50b1-407a-815e-33786c56260e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8d7a7aa0-1c2e-43f3-b607-92b85b8a94b1",
+      "eventId": "8d7a7aa0-1c2e-43f3-b607-92b85b8a94b1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "21d3df3e-4106-4040-9b72-b358c5336a67",
+      "eventId": "21d3df3e-4106-4040-9b72-b358c5336a67:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6a76eaec-625b-41b3-8654-1c140cf4833f",
+      "eventId": "6a76eaec-625b-41b3-8654-1c140cf4833f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ed7fad88-ab9b-4f32-8fb8-0eb7deb9a5ad",
+      "eventId": "ed7fad88-ab9b-4f32-8fb8-0eb7deb9a5ad:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e04971be-695f-4fd0-a4a7-e900c3a98e42",
+      "eventId": "e04971be-695f-4fd0-a4a7-e900c3a98e42:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "14872158-d074-4632-b843-fe8c44bb9820",
+      "eventId": "14872158-d074-4632-b843-fe8c44bb9820:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5ffd71e1-d681-464f-9ef9-ff3228632a7d",
+      "eventId": "5ffd71e1-d681-464f-9ef9-ff3228632a7d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "070943c6-a7a0-4a82-8557-81294292739d",
+      "eventId": "070943c6-a7a0-4a82-8557-81294292739d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "42604640-5ad3-4b6a-b44a-e871f9c96e27",
+      "eventId": "42604640-5ad3-4b6a-b44a-e871f9c96e27:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fc5a6905-0723-4b92-b233-865ad6e0610d",
+      "eventId": "fc5a6905-0723-4b92-b233-865ad6e0610d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0be82fc9-ccb8-4759-84e7-2c230b71bb38",
+      "eventId": "0be82fc9-ccb8-4759-84e7-2c230b71bb38:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "98e17792-f952-4a96-b017-967d78ae34e5",
+      "eventId": "98e17792-f952-4a96-b017-967d78ae34e5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3ccee9ce-107c-4eee-a3f9-e01c872d7ba2",
+      "eventId": "3ccee9ce-107c-4eee-a3f9-e01c872d7ba2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f8a64c82-d435-4b70-822d-e21dd1187762",
+      "eventId": "f8a64c82-d435-4b70-822d-e21dd1187762:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b8e24fa2-6125-48c6-8588-d584ed320e83",
+      "eventId": "b8e24fa2-6125-48c6-8588-d584ed320e83:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5319b0ed-cd50-4ec3-9f42-c84730164876",
+      "eventId": "5319b0ed-cd50-4ec3-9f42-c84730164876:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2d51761f-54ce-4aa7-a62a-bbc130bb5e0d",
+      "eventId": "2d51761f-54ce-4aa7-a62a-bbc130bb5e0d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5989ebea-29b4-40f1-83ec-c422992388a6",
+      "eventId": "5989ebea-29b4-40f1-83ec-c422992388a6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "34f886c6-ecaa-4bca-b1c3-a79d9f00597e",
+      "eventId": "34f886c6-ecaa-4bca-b1c3-a79d9f00597e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f4b0629e-6cd1-40dd-9f02-2c8aa66f4a81",
+      "eventId": "f4b0629e-6cd1-40dd-9f02-2c8aa66f4a81:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7e23dec3-7a04-4711-a82d-44d54339b1bc",
+      "eventId": "7e23dec3-7a04-4711-a82d-44d54339b1bc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "720f522b-0565-484e-8993-962f7fff560f",
+      "eventId": "720f522b-0565-484e-8993-962f7fff560f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e18c5396-50cc-4d27-a647-e24fc32e7899",
+      "eventId": "e18c5396-50cc-4d27-a647-e24fc32e7899:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "33018269-59d7-4baf-af69-6495d6358c6c",
+      "eventId": "33018269-59d7-4baf-af69-6495d6358c6c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5ec375ee-e953-4e20-8360-8a8970d11e43",
+      "eventId": "5ec375ee-e953-4e20-8360-8a8970d11e43:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0a207ef3-0cc0-4687-937c-7699599ccc1f",
+      "eventId": "0a207ef3-0cc0-4687-937c-7699599ccc1f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4e213c36-fad2-4f33-8945-4ec0a9129d17",
+      "eventId": "4e213c36-fad2-4f33-8945-4ec0a9129d17:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5878fe9a-3c97-4ac3-aced-fc989414682a",
+      "eventId": "5878fe9a-3c97-4ac3-aced-fc989414682a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d3e06b2d-e1c5-4763-ae9a-2c76e15b4fef",
+      "eventId": "d3e06b2d-e1c5-4763-ae9a-2c76e15b4fef:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7f9c350f-e1b3-4666-a096-9c94a0b2fe35",
+      "eventId": "7f9c350f-e1b3-4666-a096-9c94a0b2fe35:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7eac6efc-abe4-40aa-9cde-38c7680c31c8",
+      "eventId": "7eac6efc-abe4-40aa-9cde-38c7680c31c8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "520b5a7e-5d25-40ec-9a9d-2a74b2edec9e",
+      "eventId": "520b5a7e-5d25-40ec-9a9d-2a74b2edec9e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "895ca0b8-28b2-4a2a-b97a-d757b6da45ac",
+      "eventId": "895ca0b8-28b2-4a2a-b97a-d757b6da45ac:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "11691d7f-f3c8-4713-af78-df4ab650c705",
+      "eventId": "11691d7f-f3c8-4713-af78-df4ab650c705:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4c09cb01-76f8-497d-842d-20b31d610400",
+      "eventId": "4c09cb01-76f8-497d-842d-20b31d610400:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0b0a4141-043d-40c8-bb14-77f338aeed0d",
+      "eventId": "0b0a4141-043d-40c8-bb14-77f338aeed0d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e9a5eaea-efe8-42b6-8773-1da898c10217",
+      "eventId": "e9a5eaea-efe8-42b6-8773-1da898c10217:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "65869775-58d2-41b6-9545-653bd7a5ed16",
+      "eventId": "65869775-58d2-41b6-9545-653bd7a5ed16:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f1d8e6c7-bebe-409a-acc9-f89dfc1c8a38",
+      "eventId": "f1d8e6c7-bebe-409a-acc9-f89dfc1c8a38:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e3817d48-b935-498f-9c21-1d4a0e81f8fe",
+      "eventId": "e3817d48-b935-498f-9c21-1d4a0e81f8fe:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4e92bf76-e6f3-4fb7-b21e-7de7bdfe90cb",
+      "eventId": "4e92bf76-e6f3-4fb7-b21e-7de7bdfe90cb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9890f0a7-c183-4ee3-9483-dfd937531a18",
+      "eventId": "9890f0a7-c183-4ee3-9483-dfd937531a18:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "88a19f23-c8f9-4b94-9df4-3b578f22cfa7",
+      "eventId": "88a19f23-c8f9-4b94-9df4-3b578f22cfa7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ab1b61c0-ece3-4cf3-a592-0afefd8b394a",
+      "eventId": "ab1b61c0-ece3-4cf3-a592-0afefd8b394a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ac2f8376-93e8-4957-b9c8-ddba3288908d",
+      "eventId": "ac2f8376-93e8-4957-b9c8-ddba3288908d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fd3c7357-6305-4a8b-bb8b-f94b57c87950",
+      "eventId": "fd3c7357-6305-4a8b-bb8b-f94b57c87950:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "44f1116e-1aed-486e-aa93-39a4cfbbecd1",
+      "eventId": "44f1116e-1aed-486e-aa93-39a4cfbbecd1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b6b0d0c3-5ca8-4204-83fb-c547d9779804",
+      "eventId": "b6b0d0c3-5ca8-4204-83fb-c547d9779804:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2efe12e3-6693-49d2-9218-c9887d70047e",
+      "eventId": "2efe12e3-6693-49d2-9218-c9887d70047e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f5e91e1d-e23c-494d-9a12-7fdd26b71033",
+      "eventId": "f5e91e1d-e23c-494d-9a12-7fdd26b71033:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8cf0ca70-8868-4428-9500-57d6898d2a1a",
+      "eventId": "8cf0ca70-8868-4428-9500-57d6898d2a1a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8a10db36-8808-4bed-93ea-41ef41c77e8b",
+      "eventId": "8a10db36-8808-4bed-93ea-41ef41c77e8b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "23570dda-fd85-4692-8f33-155c97b89a2e",
+      "eventId": "23570dda-fd85-4692-8f33-155c97b89a2e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "63e3b657-5f90-41a7-a24c-580495146ecb",
+      "eventId": "63e3b657-5f90-41a7-a24c-580495146ecb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b3475326-80b8-4065-a91a-8e8a69f687f1",
+      "eventId": "b3475326-80b8-4065-a91a-8e8a69f687f1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6a72db2c-24ce-4c62-836c-5d4c6536207b",
+      "eventId": "6a72db2c-24ce-4c62-836c-5d4c6536207b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d96ec2f6-b725-4f38-9cc0-6768a575f566",
+      "eventId": "d96ec2f6-b725-4f38-9cc0-6768a575f566:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "db0cc151-4c28-4439-b76c-2586d8536fde",
+      "eventId": "db0cc151-4c28-4439-b76c-2586d8536fde:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "79c92188-c3b6-40cf-92e6-ab57c4f8ddc4",
+      "eventId": "79c92188-c3b6-40cf-92e6-ab57c4f8ddc4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "cc880b25-3767-4f5b-819c-0c1f225ec923",
+      "eventId": "cc880b25-3767-4f5b-819c-0c1f225ec923:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f8ab267a-8cc1-4ebb-b65d-137d5115e12a",
+      "eventId": "f8ab267a-8cc1-4ebb-b65d-137d5115e12a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "81297552-2a0a-4b58-b293-94b0f2b6d5da",
+      "eventId": "81297552-2a0a-4b58-b293-94b0f2b6d5da:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0b218488-e6fb-4a8c-bc89-19ce90472805",
+      "eventId": "0b218488-e6fb-4a8c-bc89-19ce90472805:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b259b3ae-59d5-48ad-b2fd-da4adc4f80e5",
+      "eventId": "b259b3ae-59d5-48ad-b2fd-da4adc4f80e5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3a503d12-eaaf-4a7d-b64b-a1439f4362e1",
+      "eventId": "3a503d12-eaaf-4a7d-b64b-a1439f4362e1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7f1b821a-a025-4297-827d-0d7470ae4cad",
+      "eventId": "7f1b821a-a025-4297-827d-0d7470ae4cad:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "63ce3c52-ada6-4f16-b12e-63946dc76002",
+      "eventId": "63ce3c52-ada6-4f16-b12e-63946dc76002:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d3b4cdeb-5fd9-487b-a93a-71edb566dc49",
+      "eventId": "d3b4cdeb-5fd9-487b-a93a-71edb566dc49:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "04e2b4ea-4bd5-4f45-be6b-625a4c9ccfdc",
+      "eventId": "04e2b4ea-4bd5-4f45-be6b-625a4c9ccfdc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "74b97b4c-9677-4ddc-91a8-c7c4e49aee83",
+      "eventId": "74b97b4c-9677-4ddc-91a8-c7c4e49aee83:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "93048780-bcfd-4f92-b37b-a212ea3daba0",
+      "eventId": "93048780-bcfd-4f92-b37b-a212ea3daba0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f7d6559c-45a2-4991-918f-3ec9c4b8cd98",
+      "eventId": "f7d6559c-45a2-4991-918f-3ec9c4b8cd98:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "376bbf4e-e1c4-4d27-8a7c-fef86cc47094",
+      "eventId": "376bbf4e-e1c4-4d27-8a7c-fef86cc47094:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "cfccb1b6-6bcb-4db5-907f-9fcc77ab7da4",
+      "eventId": "cfccb1b6-6bcb-4db5-907f-9fcc77ab7da4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "334c4668-8c14-43ef-b07a-da5fdd7f5728",
+      "eventId": "334c4668-8c14-43ef-b07a-da5fdd7f5728:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "48cbb9e5-1147-455d-b422-8fcd56a62731",
+      "eventId": "48cbb9e5-1147-455d-b422-8fcd56a62731:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "80da7133-1861-45cf-8727-67328a8623ec",
+      "eventId": "80da7133-1861-45cf-8727-67328a8623ec:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c064ba7e-6137-4105-8254-24269714cfb9",
+      "eventId": "c064ba7e-6137-4105-8254-24269714cfb9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "303178fe-6c38-4043-b417-83fa0070e70a",
+      "eventId": "303178fe-6c38-4043-b417-83fa0070e70a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4707ea51-5249-4111-ac39-a6d1c004f881",
+      "eventId": "4707ea51-5249-4111-ac39-a6d1c004f881:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "cc483af5-3d16-45d5-a2ad-ccae6cd1cc88",
+      "eventId": "cc483af5-3d16-45d5-a2ad-ccae6cd1cc88:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4412eebf-e74f-41b1-8dcc-47a6c611738c",
+      "eventId": "4412eebf-e74f-41b1-8dcc-47a6c611738c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a7c60413-3021-4a22-8d13-450298c75f8c",
+      "eventId": "a7c60413-3021-4a22-8d13-450298c75f8c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d6cbebbd-5d49-4cc1-bd84-6692dc6d82ed",
+      "eventId": "d6cbebbd-5d49-4cc1-bd84-6692dc6d82ed:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6cb4a895-7dd8-4fb1-aade-0006bd7ed945",
+      "eventId": "6cb4a895-7dd8-4fb1-aade-0006bd7ed945:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f3bb66b1-6a67-4429-9382-44b25fffd455",
+      "eventId": "f3bb66b1-6a67-4429-9382-44b25fffd455:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "840c6bc1-6617-47bb-ad11-75b32a3ed4f7",
+      "eventId": "840c6bc1-6617-47bb-ad11-75b32a3ed4f7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9e376f87-abee-4204-8b5c-f631c4d2db93",
+      "eventId": "9e376f87-abee-4204-8b5c-f631c4d2db93:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7ba564f0-e458-4b9b-8ff3-33998f126de7",
+      "eventId": "7ba564f0-e458-4b9b-8ff3-33998f126de7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "01d94047-3fee-4886-9f73-42ff3ff58989",
+      "eventId": "01d94047-3fee-4886-9f73-42ff3ff58989:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "398b925b-5742-40be-a1e3-cca6e434af0f",
+      "eventId": "398b925b-5742-40be-a1e3-cca6e434af0f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d8418026-6e01-4ec7-9e48-8e409a6c528a",
+      "eventId": "d8418026-6e01-4ec7-9e48-8e409a6c528a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "32056562-3476-42c2-b933-e29d82a6ae50",
+      "eventId": "32056562-3476-42c2-b933-e29d82a6ae50:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0d40c371-57d7-4b40-bcb9-235a6cc5cad0",
+      "eventId": "0d40c371-57d7-4b40-bcb9-235a6cc5cad0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fcfd1bbd-42a4-40a0-994b-12e274090f65",
+      "eventId": "fcfd1bbd-42a4-40a0-994b-12e274090f65:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "437d774f-0223-4f72-9b57-5c1da6225fbe",
+      "eventId": "437d774f-0223-4f72-9b57-5c1da6225fbe:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "89ddec3a-6c6e-4dc7-bc4f-46a509e115a3",
+      "eventId": "89ddec3a-6c6e-4dc7-bc4f-46a509e115a3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5834f435-f2ee-4e7c-b7bc-3e22e4bba20a",
+      "eventId": "5834f435-f2ee-4e7c-b7bc-3e22e4bba20a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "67479b15-20ef-447c-82ac-f06345470db7",
+      "eventId": "67479b15-20ef-447c-82ac-f06345470db7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "18ed4c86-9173-43a6-b2ec-4b1655eabc67",
+      "eventId": "18ed4c86-9173-43a6-b2ec-4b1655eabc67:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ff6ae1de-4484-43b3-8347-047e8eec0288",
+      "eventId": "ff6ae1de-4484-43b3-8347-047e8eec0288:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6cca8cab-cbc8-4d00-af0c-93b4d253e1f1",
+      "eventId": "6cca8cab-cbc8-4d00-af0c-93b4d253e1f1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "804cbc92-ad7f-46c1-a008-f6ae44412dce",
+      "eventId": "804cbc92-ad7f-46c1-a008-f6ae44412dce:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "83e73ea1-8a66-425c-973a-24f71e402b95",
+      "eventId": "83e73ea1-8a66-425c-973a-24f71e402b95:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dbd441dd-cf2e-43f5-bb70-3455d0287bd8",
+      "eventId": "dbd441dd-cf2e-43f5-bb70-3455d0287bd8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1046838f-decc-4f25-97fb-aeec3c163d45",
+      "eventId": "1046838f-decc-4f25-97fb-aeec3c163d45:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "33d02a8f-9e8f-41f2-b18c-3bed2f108a00",
+      "eventId": "33d02a8f-9e8f-41f2-b18c-3bed2f108a00:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "af6a6e78-5bca-4f09-bbd2-421af436a296",
+      "eventId": "af6a6e78-5bca-4f09-bbd2-421af436a296:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "415196eb-88e3-4d84-b816-e8aa8ae70e51",
+      "eventId": "415196eb-88e3-4d84-b816-e8aa8ae70e51:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "eb6d91ca-9667-4c27-a3fb-41f67da28809",
+      "eventId": "eb6d91ca-9667-4c27-a3fb-41f67da28809:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "da25b8c2-bbdc-4e7d-8303-2b2d14f201d9",
+      "eventId": "da25b8c2-bbdc-4e7d-8303-2b2d14f201d9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5f945a46-1410-48a5-bab5-28651a2f15b8",
+      "eventId": "5f945a46-1410-48a5-bab5-28651a2f15b8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4082c536-4f23-4bc2-a3d5-b98f719b4ef9",
+      "eventId": "4082c536-4f23-4bc2-a3d5-b98f719b4ef9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5f7114c2-48c2-44ba-96ec-3e52bd63d2dc",
+      "eventId": "5f7114c2-48c2-44ba-96ec-3e52bd63d2dc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "497339b0-0208-41de-b0ae-cae688d767ee",
+      "eventId": "497339b0-0208-41de-b0ae-cae688d767ee:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9432ad3a-c290-4ab2-b2ae-e91e26cc4132",
+      "eventId": "9432ad3a-c290-4ab2-b2ae-e91e26cc4132:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ab205406-c2e0-462f-8224-193d8215b5fc",
+      "eventId": "ab205406-c2e0-462f-8224-193d8215b5fc:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fa7721ce-aa92-4966-8339-b99c80ac293b",
+      "eventId": "fa7721ce-aa92-4966-8339-b99c80ac293b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "68ced290-0ac5-4752-b950-ffe5860522bb",
+      "eventId": "68ced290-0ac5-4752-b950-ffe5860522bb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4faa20aa-27cc-487d-a6ca-2337ce4ff9d3",
+      "eventId": "4faa20aa-27cc-487d-a6ca-2337ce4ff9d3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6d7e6507-a86a-4ef0-ba93-960b9be8c307",
+      "eventId": "6d7e6507-a86a-4ef0-ba93-960b9be8c307:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e24976d0-893f-4df3-83c4-2f68667972d1",
+      "eventId": "e24976d0-893f-4df3-83c4-2f68667972d1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7fc185aa-a17a-459e-af7b-3bfd10b37acd",
+      "eventId": "7fc185aa-a17a-459e-af7b-3bfd10b37acd:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ad5f4e36-7064-4c69-bc8e-ca22015e7d3d",
+      "eventId": "ad5f4e36-7064-4c69-bc8e-ca22015e7d3d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8d581be3-9a14-49f1-b7cd-0aa86bea66e6",
+      "eventId": "8d581be3-9a14-49f1-b7cd-0aa86bea66e6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "aa32d333-b3b3-4902-a11e-9be8ab654e64",
+      "eventId": "aa32d333-b3b3-4902-a11e-9be8ab654e64:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e1e958ac-e10c-411d-85e1-f70e83091ef3",
+      "eventId": "e1e958ac-e10c-411d-85e1-f70e83091ef3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "17a6bf4e-da44-4756-bf8d-7efb92002b63",
+      "eventId": "17a6bf4e-da44-4756-bf8d-7efb92002b63:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "918b25e5-9075-4c10-80fb-20c4a003980f",
+      "eventId": "918b25e5-9075-4c10-80fb-20c4a003980f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a96ffcb7-fe83-4242-9990-32cac5e800af",
+      "eventId": "a96ffcb7-fe83-4242-9990-32cac5e800af:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5a9247d2-a17b-411a-84d1-acfa16506583",
+      "eventId": "5a9247d2-a17b-411a-84d1-acfa16506583:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2a47bb7a-f2c7-473f-a778-5427c914621c",
+      "eventId": "2a47bb7a-f2c7-473f-a778-5427c914621c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "deb7da03-dc9f-4627-ba2d-530e6962b445",
+      "eventId": "deb7da03-dc9f-4627-ba2d-530e6962b445:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b3259684-cb30-4b10-95f3-6e7cb2bfca7a",
+      "eventId": "b3259684-cb30-4b10-95f3-6e7cb2bfca7a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "70e947e2-1465-4578-8f57-995daaefe18f",
+      "eventId": "70e947e2-1465-4578-8f57-995daaefe18f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e8532e04-679a-4b89-aaa0-40ddf7bde208",
+      "eventId": "e8532e04-679a-4b89-aaa0-40ddf7bde208:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e4678b33-670d-4680-8060-d61821f5310e",
+      "eventId": "e4678b33-670d-4680-8060-d61821f5310e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b06681a4-ff4b-482c-ad4a-3067a360fdc8",
+      "eventId": "b06681a4-ff4b-482c-ad4a-3067a360fdc8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b8c85ac5-3d11-403e-b4f9-9c77f7bb7047",
+      "eventId": "b8c85ac5-3d11-403e-b4f9-9c77f7bb7047:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f06f54a0-0433-4632-ab9a-8dfb4a5cdb66",
+      "eventId": "f06f54a0-0433-4632-ab9a-8dfb4a5cdb66:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c5b4678d-ae66-4d3c-be42-e42e2e77b48a",
+      "eventId": "c5b4678d-ae66-4d3c-be42-e42e2e77b48a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "28804a08-7e9e-4c56-bd22-5287b34a3774",
+      "eventId": "28804a08-7e9e-4c56-bd22-5287b34a3774:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7cf9351a-996a-4ed2-a995-ca083a06339b",
+      "eventId": "7cf9351a-996a-4ed2-a995-ca083a06339b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "791ddc23-002c-473d-ba23-df54a4aa42b0",
+      "eventId": "791ddc23-002c-473d-ba23-df54a4aa42b0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "967fb5fb-ed9d-4076-a01f-799fce3fa991",
+      "eventId": "967fb5fb-ed9d-4076-a01f-799fce3fa991:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0e1a8948-7acf-41f1-bf05-dda80f8864ff",
+      "eventId": "0e1a8948-7acf-41f1-bf05-dda80f8864ff:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ff778dcd-0414-4a00-a2d3-a7019c19fb5e",
+      "eventId": "ff778dcd-0414-4a00-a2d3-a7019c19fb5e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2d4232a0-6267-45ec-b850-33e9ac437e8e",
+      "eventId": "2d4232a0-6267-45ec-b850-33e9ac437e8e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1d8d1b59-6017-410a-8973-d82a21df372d",
+      "eventId": "1d8d1b59-6017-410a-8973-d82a21df372d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ed0ca2af-fa6c-48bc-a60a-ca7dd993bf37",
+      "eventId": "ed0ca2af-fa6c-48bc-a60a-ca7dd993bf37:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6e3457d7-671a-4312-a1fd-de3f87e643b1",
+      "eventId": "6e3457d7-671a-4312-a1fd-de3f87e643b1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "55d097bf-30e6-433e-bc32-b4b800dda745",
+      "eventId": "55d097bf-30e6-433e-bc32-b4b800dda745:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a8f5ca65-714b-4b47-8e05-f67a376f45d1",
+      "eventId": "a8f5ca65-714b-4b47-8e05-f67a376f45d1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "463badf3-8948-4fb5-a9b0-441f0b3f2831",
+      "eventId": "463badf3-8948-4fb5-a9b0-441f0b3f2831:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "05a549f3-268c-4a1e-b766-b5de1afaee83",
+      "eventId": "05a549f3-268c-4a1e-b766-b5de1afaee83:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "00d1aee3-1807-4dd0-99bf-4ceffe0b88b0",
+      "eventId": "00d1aee3-1807-4dd0-99bf-4ceffe0b88b0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "87ec21d7-2e8e-4da5-90f9-eceb5d1d629c",
+      "eventId": "87ec21d7-2e8e-4da5-90f9-eceb5d1d629c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "efbcfe60-112f-4e9c-b332-8d552e643019",
+      "eventId": "efbcfe60-112f-4e9c-b332-8d552e643019:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b9f854ac-576a-44f0-b319-f40886ebcbef",
+      "eventId": "b9f854ac-576a-44f0-b319-f40886ebcbef:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7c361c67-b1d5-4551-b3b3-8b5820cb9652",
+      "eventId": "7c361c67-b1d5-4551-b3b3-8b5820cb9652:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3524fe0d-c660-4569-a3e4-1c3d625a2109",
+      "eventId": "3524fe0d-c660-4569-a3e4-1c3d625a2109:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d50ec2dc-b86a-483b-9570-978fcf631e3e",
+      "eventId": "d50ec2dc-b86a-483b-9570-978fcf631e3e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6239103a-2374-4edc-ba6a-6b93b6922d9e",
+      "eventId": "6239103a-2374-4edc-ba6a-6b93b6922d9e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "06164b75-c93d-45e1-9428-956ea9008be4",
+      "eventId": "06164b75-c93d-45e1-9428-956ea9008be4:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c1f657bf-d9a7-424b-b64c-963dcaa07413",
+      "eventId": "c1f657bf-d9a7-424b-b64c-963dcaa07413:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "18fc3fb9-b6dd-4cd7-83a0-10d7bbf8fec1",
+      "eventId": "18fc3fb9-b6dd-4cd7-83a0-10d7bbf8fec1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1ccb5258-01e4-443e-886c-563dbfe82cf8",
+      "eventId": "1ccb5258-01e4-443e-886c-563dbfe82cf8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "95b126cd-7ca0-40ed-8af7-f6812f395b80",
+      "eventId": "95b126cd-7ca0-40ed-8af7-f6812f395b80:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dc8e9f5a-dcd2-45ad-9dea-b5c33838ee4c",
+      "eventId": "dc8e9f5a-dcd2-45ad-9dea-b5c33838ee4c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3b67b8d9-ce08-412b-a91f-dc5c0b240263",
+      "eventId": "3b67b8d9-ce08-412b-a91f-dc5c0b240263:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6465ada7-c2f6-4a58-9494-f1202b9f4ed2",
+      "eventId": "6465ada7-c2f6-4a58-9494-f1202b9f4ed2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4b60bfe2-c136-4e34-a147-ba866e2f854c",
+      "eventId": "4b60bfe2-c136-4e34-a147-ba866e2f854c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "afcd486c-fa08-4ec0-9270-c9ae8b6b11a5",
+      "eventId": "afcd486c-fa08-4ec0-9270-c9ae8b6b11a5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f538ba34-e4e8-4a09-afbd-3067609aa925",
+      "eventId": "f538ba34-e4e8-4a09-afbd-3067609aa925:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "4023f377-6c46-4ed5-ac73-76daf7efe2e2",
+      "eventId": "4023f377-6c46-4ed5-ac73-76daf7efe2e2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d210cbe0-551f-47f5-9d49-10c5b335dd5f",
+      "eventId": "d210cbe0-551f-47f5-9d49-10c5b335dd5f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3645d03e-f7d2-410f-ab2d-3cbe28e79ce9",
+      "eventId": "3645d03e-f7d2-410f-ab2d-3cbe28e79ce9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e7e0e311-1ab5-40c1-b470-522cc973933c",
+      "eventId": "e7e0e311-1ab5-40c1-b470-522cc973933c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "689ad194-7657-4888-8f13-bdafc75d413a",
+      "eventId": "689ad194-7657-4888-8f13-bdafc75d413a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3dbb7246-d982-41b4-ad64-27bd4c9643e8",
+      "eventId": "3dbb7246-d982-41b4-ad64-27bd4c9643e8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "60794116-1fa4-45a4-b93d-63ea6c719289",
+      "eventId": "60794116-1fa4-45a4-b93d-63ea6c719289:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "37eaeb64-8884-463f-b716-9fe5606a4bf6",
+      "eventId": "37eaeb64-8884-463f-b716-9fe5606a4bf6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fc9269b0-10f0-467d-9958-4fb12ba70faa",
+      "eventId": "fc9269b0-10f0-467d-9958-4fb12ba70faa:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e74f5357-d518-4291-a516-8225f3d7dc99",
+      "eventId": "e74f5357-d518-4291-a516-8225f3d7dc99:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8c4b6fd5-815f-46d2-a0eb-16642ff1d067",
+      "eventId": "8c4b6fd5-815f-46d2-a0eb-16642ff1d067:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "fbb56429-20ec-47d8-8790-ed256b6f49b5",
+      "eventId": "fbb56429-20ec-47d8-8790-ed256b6f49b5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dc7703f8-005f-4950-9a10-c47a30dbed11",
+      "eventId": "dc7703f8-005f-4950-9a10-c47a30dbed11:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b79fc335-2ad1-43e9-bb1a-79ee3902005e",
+      "eventId": "b79fc335-2ad1-43e9-bb1a-79ee3902005e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7f270f44-c062-4dcd-a351-3cfe57a6b9e2",
+      "eventId": "7f270f44-c062-4dcd-a351-3cfe57a6b9e2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e5bf4660-a428-4272-916b-edd662c8fde5",
+      "eventId": "e5bf4660-a428-4272-916b-edd662c8fde5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6c1f4b4c-16b9-470d-ad58-a916aca5e48f",
+      "eventId": "6c1f4b4c-16b9-470d-ad58-a916aca5e48f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "269f817e-18ee-4e1e-8975-9d3474e7c5ff",
+      "eventId": "269f817e-18ee-4e1e-8975-9d3474e7c5ff:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "83d18b4b-07e3-41d9-b224-6a1b9b0f6016",
+      "eventId": "83d18b4b-07e3-41d9-b224-6a1b9b0f6016:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "278d90fe-61ed-4f7d-b802-feb32d2a136b",
+      "eventId": "278d90fe-61ed-4f7d-b802-feb32d2a136b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b67f83b9-93d6-464c-a22d-157ac5461a25",
+      "eventId": "b67f83b9-93d6-464c-a22d-157ac5461a25:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1e1608a5-cb21-46b4-bb1b-3aff2c75d434",
+      "eventId": "1e1608a5-cb21-46b4-bb1b-3aff2c75d434:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "613ea163-450c-4428-bce5-766e19c1407a",
+      "eventId": "613ea163-450c-4428-bce5-766e19c1407a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dc6c6a10-c7fb-4259-b177-d7026d7f2acb",
+      "eventId": "dc6c6a10-c7fb-4259-b177-d7026d7f2acb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "511a3348-2c97-4240-8aca-ff6d3adb9a28",
+      "eventId": "511a3348-2c97-4240-8aca-ff6d3adb9a28:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e8df601f-d16e-44a2-860d-fd5df7fd5b0b",
+      "eventId": "e8df601f-d16e-44a2-860d-fd5df7fd5b0b:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "cf41e994-03cc-425a-ad41-88f7c0b3272a",
+      "eventId": "cf41e994-03cc-425a-ad41-88f7c0b3272a:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "58812dcf-11c9-4204-a095-3d10ffff824c",
+      "eventId": "58812dcf-11c9-4204-a095-3d10ffff824c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a129d6f6-83fe-45a9-bf41-a63f973af272",
+      "eventId": "a129d6f6-83fe-45a9-bf41-a63f973af272:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e4326b7d-49cc-4db9-9485-865d73d3aae1",
+      "eventId": "e4326b7d-49cc-4db9-9485-865d73d3aae1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "711f6d47-3a15-45de-837e-b7715df20b3e",
+      "eventId": "711f6d47-3a15-45de-837e-b7715df20b3e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "51027646-47bc-44f9-a8d5-6def0078b6ea",
+      "eventId": "51027646-47bc-44f9-a8d5-6def0078b6ea:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2f951e2a-07e9-4836-80ba-d6a6fd84348e",
+      "eventId": "2f951e2a-07e9-4836-80ba-d6a6fd84348e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e84efb8a-b462-4d98-9757-6f3d52753992",
+      "eventId": "e84efb8a-b462-4d98-9757-6f3d52753992:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e061216b-f375-42c9-a9fb-0151ac88cc16",
+      "eventId": "e061216b-f375-42c9-a9fb-0151ac88cc16:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5ce55a13-7051-4211-a2aa-af679f4cb077",
+      "eventId": "5ce55a13-7051-4211-a2aa-af679f4cb077:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6c53428d-76e8-4713-b3be-0cfd066a9128",
+      "eventId": "6c53428d-76e8-4713-b3be-0cfd066a9128:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9e51179b-e6f1-4a2d-978d-446d41de4632",
+      "eventId": "9e51179b-e6f1-4a2d-978d-446d41de4632:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "773e697f-bc0d-4ddc-82ef-269f46e0c6cf",
+      "eventId": "773e697f-bc0d-4ddc-82ef-269f46e0c6cf:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "8a29e5b4-eb50-4685-ab38-13bfaa14b8e9",
+      "eventId": "8a29e5b4-eb50-4685-ab38-13bfaa14b8e9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3ac0bb50-4b37-4701-ae97-1239d0a53931",
+      "eventId": "3ac0bb50-4b37-4701-ae97-1239d0a53931:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "dd2585ca-d49f-4ad8-a2b6-108ff76258cb",
+      "eventId": "dd2585ca-d49f-4ad8-a2b6-108ff76258cb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b63b903b-0a7c-4679-a513-f503c9d5fa46",
+      "eventId": "b63b903b-0a7c-4679-a513-f503c9d5fa46:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7184b784-265b-4580-93d3-6b4d103a4e91",
+      "eventId": "7184b784-265b-4580-93d3-6b4d103a4e91:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b347ffa7-b464-4d8d-9781-a29dfd27f5d8",
+      "eventId": "b347ffa7-b464-4d8d-9781-a29dfd27f5d8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "cb01924d-1a60-42a8-965e-88eebd5d7915",
+      "eventId": "cb01924d-1a60-42a8-965e-88eebd5d7915:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ebddf451-368b-4f76-a0e8-d444ff903856",
+      "eventId": "ebddf451-368b-4f76-a0e8-d444ff903856:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "42904e73-20a5-44fd-9bc0-c7bd99a57b0c",
+      "eventId": "42904e73-20a5-44fd-9bc0-c7bd99a57b0c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "c0edd591-e2a4-401b-92aa-c9401b5d32e0",
+      "eventId": "c0edd591-e2a4-401b-92aa-c9401b5d32e0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "22d96003-8f5a-41ea-a214-b919203d2eca",
+      "eventId": "22d96003-8f5a-41ea-a214-b919203d2eca:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1e700bb8-35c5-4907-ae41-19d6280936c3",
+      "eventId": "1e700bb8-35c5-4907-ae41-19d6280936c3:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "76702a16-1b7c-4acd-80b8-5285942359ae",
+      "eventId": "76702a16-1b7c-4acd-80b8-5285942359ae:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a5fd03dc-75e0-48c4-bf14-30267b8c2133",
+      "eventId": "a5fd03dc-75e0-48c4-bf14-30267b8c2133:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6806ac2a-c2b5-4674-8a3e-226694ba61b6",
+      "eventId": "6806ac2a-c2b5-4674-8a3e-226694ba61b6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "547da6ca-0ef3-482a-bc58-7924825381f6",
+      "eventId": "547da6ca-0ef3-482a-bc58-7924825381f6:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "ce79a524-2026-4043-ab12-2f91529ca6de",
+      "eventId": "ce79a524-2026-4043-ab12-2f91529ca6de:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "25c9c2d8-c1d8-4640-9c63-145ea7981a80",
+      "eventId": "25c9c2d8-c1d8-4640-9c63-145ea7981a80:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5f2db4fa-2315-4393-a481-d2585882d9fb",
+      "eventId": "5f2db4fa-2315-4393-a481-d2585882d9fb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "25242236-54ac-4dc7-99e1-08ae7d1721ad",
+      "eventId": "25242236-54ac-4dc7-99e1-08ae7d1721ad:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d5899d82-dea1-4adf-9bf8-01159446fa65",
+      "eventId": "d5899d82-dea1-4adf-9bf8-01159446fa65:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "afbd0b43-0e92-4d9e-a150-b5803a208714",
+      "eventId": "afbd0b43-0e92-4d9e-a150-b5803a208714:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "34fa7763-4805-4034-be72-46c036793754",
+      "eventId": "34fa7763-4805-4034-be72-46c036793754:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f4c646af-9be3-4ed0-9e3a-a9408e553632",
+      "eventId": "f4c646af-9be3-4ed0-9e3a-a9408e553632:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7bdfc3a3-3b2e-453b-a01d-7ad7bed07cfa",
+      "eventId": "7bdfc3a3-3b2e-453b-a01d-7ad7bed07cfa:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "55109ff9-99e0-4d4e-a8dd-db7106c09ad1",
+      "eventId": "55109ff9-99e0-4d4e-a8dd-db7106c09ad1:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "a46fea2f-071e-4880-8404-b3dbe75440f9",
+      "eventId": "a46fea2f-071e-4880-8404-b3dbe75440f9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5bc4b095-970d-4664-9dcd-c1dba9da7b69",
+      "eventId": "5bc4b095-970d-4664-9dcd-c1dba9da7b69:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "0c41b8dc-7854-473e-84e2-f1d03a63c2ca",
+      "eventId": "0c41b8dc-7854-473e-84e2-f1d03a63c2ca:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3cb9b11b-02b2-499b-9904-5d49551b3028",
+      "eventId": "3cb9b11b-02b2-499b-9904-5d49551b3028:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f1a50d40-fcc0-4a9e-bf45-91d9afd99f0c",
+      "eventId": "f1a50d40-fcc0-4a9e-bf45-91d9afd99f0c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "b6bb578c-33a5-42c5-801c-8e0416aec39e",
+      "eventId": "b6bb578c-33a5-42c5-801c-8e0416aec39e:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "80819298-afef-40d4-b2cd-e2ed7ac60623",
+      "eventId": "80819298-afef-40d4-b2cd-e2ed7ac60623:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "08c7ddc9-d893-4fa2-b2aa-b22b1ee3a0e2",
+      "eventId": "08c7ddc9-d893-4fa2-b2aa-b22b1ee3a0e2:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "939687d3-76fb-4f1c-bd25-967149e6a762",
+      "eventId": "939687d3-76fb-4f1c-bd25-967149e6a762:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "acb8c11f-1660-4d9f-a4c1-c82684d0b88d",
+      "eventId": "acb8c11f-1660-4d9f-a4c1-c82684d0b88d:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9e96c0b5-b203-4109-ad95-9c753e520f4f",
+      "eventId": "9e96c0b5-b203-4109-ad95-9c753e520f4f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "2e18744e-7d88-4aa1-9fed-d87fd3510114",
+      "eventId": "2e18744e-7d88-4aa1-9fed-d87fd3510114:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1bdaa67a-841e-48bc-bd18-b0e1b0e1c20f",
+      "eventId": "1bdaa67a-841e-48bc-bd18-b0e1b0e1c20f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f22b8da1-549f-47c3-a180-bb718a158b41",
+      "eventId": "f22b8da1-549f-47c3-a180-bb718a158b41:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "05a2753b-d813-42ae-8ae8-84559bf6c5cb",
+      "eventId": "05a2753b-d813-42ae-8ae8-84559bf6c5cb:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f1338260-fb1e-4c68-84cc-c5af78349a94",
+      "eventId": "f1338260-fb1e-4c68-84cc-c5af78349a94:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "82d9a7cb-d2ad-4e20-83d0-5a35ca2f065f",
+      "eventId": "82d9a7cb-d2ad-4e20-83d0-5a35ca2f065f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "992c8ca4-d4f7-442d-bd86-05f3ef0ad5e0",
+      "eventId": "992c8ca4-d4f7-442d-bd86-05f3ef0ad5e0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d7c0909a-9384-4a7c-a10e-21958c1e2e97",
+      "eventId": "d7c0909a-9384-4a7c-a10e-21958c1e2e97:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "51df541c-b576-4084-9098-fb3cb6b74ec0",
+      "eventId": "51df541c-b576-4084-9098-fb3cb6b74ec0:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7c947959-0825-4258-ac51-68afd02f7c90",
+      "eventId": "7c947959-0825-4258-ac51-68afd02f7c90:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d449e769-7dd1-4c90-b3fa-ae7e727b292f",
+      "eventId": "d449e769-7dd1-4c90-b3fa-ae7e727b292f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "9aa1dc4a-2e6c-4e2e-9ac8-d64024e74010",
+      "eventId": "9aa1dc4a-2e6c-4e2e-9ac8-d64024e74010:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "1c95a832-c1a8-4c61-bc7f-4404acb76678",
+      "eventId": "1c95a832-c1a8-4c61-bc7f-4404acb76678:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "e643df11-24a8-4645-ac44-5c8423692f7c",
+      "eventId": "e643df11-24a8-4645-ac44-5c8423692f7c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "7de0073b-63ad-4a09-abb6-111f1e7ada00",
+      "eventId": "7de0073b-63ad-4a09-abb6-111f1e7ada00:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "6c09cad8-6b0a-42d1-be01-348759b8fef7",
+      "eventId": "6c09cad8-6b0a-42d1-be01-348759b8fef7:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "28a9355c-9683-45cd-86dd-19ee8bccc6c5",
+      "eventId": "28a9355c-9683-45cd-86dd-19ee8bccc6c5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "85cc13f0-f2cf-4e37-8b78-3cb7349a2da9",
+      "eventId": "85cc13f0-f2cf-4e37-8b78-3cb7349a2da9:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3c0dd434-949c-4a1d-a6d6-cd4f53d42726",
+      "eventId": "3c0dd434-949c-4a1d-a6d6-cd4f53d42726:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "220a832c-1b81-4b44-9530-43f83e9c1e2f",
+      "eventId": "220a832c-1b81-4b44-9530-43f83e9c1e2f:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "99756bbd-0cd8-4fec-b15e-0699ba01ba22",
+      "eventId": "99756bbd-0cd8-4fec-b15e-0699ba01ba22:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "d07a1950-53a6-4842-8009-5341cb7eacd5",
+      "eventId": "d07a1950-53a6-4842-8009-5341cb7eacd5:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "746516f6-08d4-470a-9c29-c1226f7bf93c",
+      "eventId": "746516f6-08d4-470a-9c29-c1226f7bf93c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "3422a1d7-e6dd-4e90-b666-8feb3538a3b8",
+      "eventId": "3422a1d7-e6dd-4e90-b666-8feb3538a3b8:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "669ebc62-6356-4c67-a6ca-cf4971d8a4ce",
+      "eventId": "669ebc62-6356-4c67-a6ca-cf4971d8a4ce:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5f6dd4af-24a5-40db-b8ca-2dda5158ec4c",
+      "eventId": "5f6dd4af-24a5-40db-b8ca-2dda5158ec4c:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "f6a16b3f-f9d6-40d8-b0f3-6de83e2bc228",
+      "eventId": "f6a16b3f-f9d6-40d8-b0f3-6de83e2bc228:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    },
+    {
+      "sessionId": "5d3c3f70-bed3-4edb-8ae2-5a59b92775ca",
+      "eventId": "5d3c3f70-bed3-4edb-8ae2-5a59b92775ca:completed",
+      "answers": 30,
+      "extra": 0,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 40
+    }
+  ],
+  "mastered": [],
+  "design": {
+    "mode": "own",
+    "style": "cozy-nature",
+    "paused": false,
+    "examples": {
+      "cozy-nature": [
+        {
+          "id": "example:cozy-nature:chair",
+          "catalogId": "chair",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:desk",
+          "catalogId": "desk",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 3,
+            "rotation": 1
+          }
+        },
+        {
+          "id": "example:cozy-nature:plant",
+          "catalogId": "plant",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 5,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:bed",
+          "catalogId": "bed",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:cabinet",
+          "catalogId": "cabinet",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:lamp",
+          "catalogId": "lamp",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:sofa",
+          "catalogId": "sofa",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:rug",
+          "catalogId": "rug",
+          "placement": {
+            "roomId": "room-1",
+            "x": 2,
+            "y": 2,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:side-table",
+          "catalogId": "side-table",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:wall-art",
+          "catalogId": "wall-art",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:gaming-desk",
+          "catalogId": "gaming-desk",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-chair",
+          "catalogId": "gaming-chair",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-pc",
+          "catalogId": "gaming-pc",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-monitors",
+          "catalogId": "gaming-monitors",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-headset",
+          "catalogId": "gaming-headset",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-cabinet",
+          "catalogId": "gaming-cabinet",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-led",
+          "catalogId": "gaming-led",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-rig",
+          "catalogId": "gaming-rig",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-sofa",
+          "catalogId": "gaming-sofa",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-wall-art",
+          "catalogId": "gaming-wall-art",
+          "placement": null
+        }
+      ],
+      "hardcore-gaming": [
+        {
+          "id": "example:hardcore-gaming:chair",
+          "catalogId": "chair",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:desk",
+          "catalogId": "desk",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:plant",
+          "catalogId": "plant",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:bed",
+          "catalogId": "bed",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:cabinet",
+          "catalogId": "cabinet",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:lamp",
+          "catalogId": "lamp",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:sofa",
+          "catalogId": "sofa",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:rug",
+          "catalogId": "rug",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:side-table",
+          "catalogId": "side-table",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:wall-art",
+          "catalogId": "wall-art",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-desk",
+          "catalogId": "gaming-desk",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-chair",
+          "catalogId": "gaming-chair",
+          "placement": {
+            "roomId": "room-1",
+            "x": 2,
+            "y": 1,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-pc",
+          "catalogId": "gaming-pc",
+          "placement": {
+            "roomId": "room-1",
+            "x": 4,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-monitors",
+          "catalogId": "gaming-monitors",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 1,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-headset",
+          "catalogId": "gaming-headset",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-cabinet",
+          "catalogId": "gaming-cabinet",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 2,
+            "rotation": 1
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-led",
+          "catalogId": "gaming-led",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-rig",
+          "catalogId": "gaming-rig",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 2,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-sofa",
+          "catalogId": "gaming-sofa",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-wall-art",
+          "catalogId": "gaming-wall-art",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 0,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "cameras": {
+      "own": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "cozy-nature": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "hardcore-gaming": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "house": {
+      "roomId": "room-1",
+      "floorId": "floor-1",
+      "view": "house"
+    }
+  }
+}
