@@ -109,6 +109,7 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) { this.reeksen.push(r);
 </script>
 <script src="dias/vergelijkingen.dias.js"></script>
 <script src="dias/vlakke-figuren.dias.js"></script>
+<script src="dias/voeding-en-vertering.dias.js"></script>
 <script>
 (function () {
 'use strict';
@@ -261,6 +262,8 @@ function kaalMaken(f) {
     const st = d.createElement('style');
     st.textContent = f.dataset.kaal + '{display:none!important}html,body{background:none!important}body{margin:0!important;padding:0!important}body>.wrap,body>main{padding:4px!important;margin:0!important;max-width:none!important}';
     d.head.appendChild(st);
+    d.documentElement.setAttribute('data-theme', 'light');   /* de site is altijd licht, ook in een lab met eigen donkere stand */
+    if (f.dataset.klik) { const k = d.querySelector(f.dataset.klik); if (k) k.click(); }
     const hoog = () => { const w = d.querySelector('body>.wrap,body>main') || d.body; f.style.height = Math.max(240, Math.ceil(w.getBoundingClientRect().height) + 12) + 'px'; };
     hoog();
     /* het lab mag de focus en de dia niet meenemen: de pijltjes blijven voor de presentatie */
@@ -270,7 +273,7 @@ function kaalMaken(f) {
   } catch (e) { /* ander domein of geblokkeerd: dan blijft het lab zoals het is */ }
 }
 function liveBlok(l) {
-  return `<div class="live"><iframe title="${esc(l.titel || 'Lab')}" src="${esc(l.src)}" style="height:${l.h || 520}px"${l.kaal ? ` data-kaal="${esc(l.kaal)}"` : ''}></iframe>
+  return `<div class="live"><iframe title="${esc(l.titel || 'Lab')}" src="${esc(l.src)}" style="height:${l.h || 520}px"${l.kaal ? ` data-kaal="${esc(l.kaal)}"` : ''}${l.klik ? ` data-klik="${esc(l.klik)}"` : ''}></iframe>
     ${l.open ? `<a href="${esc(l.open)}">Open dit los in het lab</a>` : ''}</div>`;
 }
 function maakDia(r, d) {
@@ -308,7 +311,7 @@ function maakDia(r, d) {
   const beeld = d.grafiek ? grafiek(d.grafiek) : d.figuur ? figuur(d.figuur) : d.live ? liveBlok(d.live) : '';
   const twee = beeld && !((d.live && d.live.breed) || (d.figuur && d.figuur.breed));
   return `<p class="dia-ld">${esc(L ? L.t : '')}</p><h2>${d.titel}</h2>
-    <div class="dia-body${twee ? ' twee' : ''}${d.live ? ' met-lab' : ''}"><div>${tekst.join('')}</div>${beeld ? `<div>${beeld}</div>` : ''}</div>
+    <div class="dia-body${twee ? ' twee' : ''}${d.live || (d.figuur && d.figuur.groot) ? ' met-lab' : ''}"><div>${tekst.join('')}</div>${beeld ? `<div>${beeld}</div>` : ''}</div>
     ${d.lab ? `<p class="dia-lab"><a href="${esc(d.lab[0])}">${esc(d.lab[1])}</a></p>` : ''}`;
 }
 
