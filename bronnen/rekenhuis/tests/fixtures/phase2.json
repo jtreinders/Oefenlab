@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 2,
+  "profile": {
+    "id": "phase-one-fixture"
+  },
+  "coins": 0,
+  "startCoins": 25,
+  "earnedCoins": 50,
+  "spentCoins": 75,
+  "boosters": {
+    "stock": {
+      "double": 0,
+      "triple": 0
+    },
+    "active": {
+      "type": "triple",
+      "remaining": 1
+    }
+  },
+  "inventory": [
+    {
+      "id": "old-desk",
+      "catalogId": "desk",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "old-bed",
+      "catalogId": "bed",
+      "placement": {
+        "roomId": "room-1",
+        "x": 2,
+        "y": 0,
+        "rotation": 1
+      }
+    },
+    {
+      "id": "old-plant",
+      "catalogId": "plant",
+      "placement": {
+        "roomId": "room-1",
+        "x": 5,
+        "y": 5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "old-cabinet",
+      "catalogId": "cabinet",
+      "placement": {
+        "roomId": "room-1",
+        "x": 0,
+        "y": 2,
+        "rotation": 1
+      }
+    },
+    {
+      "id": "old-lamp",
+      "catalogId": "lamp",
+      "placement": {
+        "roomId": "room-1",
+        "x": 4,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "old-chair",
+      "catalogId": "chair",
+      "placement": {
+        "roomId": "room-1",
+        "x": 2,
+        "y": 2,
+        "rotation": 0
+      }
+    }
+  ],
+  "world": {
+    "plots": [
+      {
+        "id": "plot-1"
+      }
+    ],
+    "floors": [
+      {
+        "id": "floor-1",
+        "plotId": "plot-1"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-1",
+        "floorId": "floor-1",
+        "width": 6,
+        "depth": 6
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "sessionId": "old-session",
+      "eventId": "old-session:completed",
+      "answers": 20,
+      "extra": 20,
+      "completion": 5,
+      "perfect": 5,
+      "mastery": 0,
+      "total": 50
+    }
+  ],
+  "mastered": [],
+  "design": {
+    "mode": "own",
+    "style": "cozy-nature",
+    "paused": false,
+    "examples": {
+      "cozy-nature": [
+        {
+          "id": "example:cozy-nature:chair",
+          "catalogId": "chair",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:desk",
+          "catalogId": "desk",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 3,
+            "rotation": 1
+          }
+        },
+        {
+          "id": "example:cozy-nature:plant",
+          "catalogId": "plant",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 5,
+            "rotation": 0
+          },
+          "powered": false
+        },
+        {
+          "id": "example:cozy-nature:bed",
+          "catalogId": "bed",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:cabinet",
+          "catalogId": "cabinet",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:lamp",
+          "catalogId": "lamp",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:sofa",
+          "catalogId": "sofa",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:rug",
+          "catalogId": "rug",
+          "placement": {
+            "roomId": "room-1",
+            "x": 2,
+            "y": 2,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:side-table",
+          "catalogId": "side-table",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:wall-art",
+          "catalogId": "wall-art",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:cozy-nature:gaming-desk",
+          "catalogId": "gaming-desk",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-chair",
+          "catalogId": "gaming-chair",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-pc",
+          "catalogId": "gaming-pc",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-monitors",
+          "catalogId": "gaming-monitors",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-headset",
+          "catalogId": "gaming-headset",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-cabinet",
+          "catalogId": "gaming-cabinet",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-led",
+          "catalogId": "gaming-led",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-rig",
+          "catalogId": "gaming-rig",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-sofa",
+          "catalogId": "gaming-sofa",
+          "placement": null
+        },
+        {
+          "id": "example:cozy-nature:gaming-wall-art",
+          "catalogId": "gaming-wall-art",
+          "placement": null
+        }
+      ],
+      "hardcore-gaming": [
+        {
+          "id": "example:hardcore-gaming:chair",
+          "catalogId": "chair",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:desk",
+          "catalogId": "desk",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:plant",
+          "catalogId": "plant",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:bed",
+          "catalogId": "bed",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:cabinet",
+          "catalogId": "cabinet",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:lamp",
+          "catalogId": "lamp",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:sofa",
+          "catalogId": "sofa",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:rug",
+          "catalogId": "rug",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:side-table",
+          "catalogId": "side-table",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:wall-art",
+          "catalogId": "wall-art",
+          "placement": null
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-desk",
+          "catalogId": "gaming-desk",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-chair",
+          "catalogId": "gaming-chair",
+          "placement": {
+            "roomId": "room-1",
+            "x": 2,
+            "y": 1,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-pc",
+          "catalogId": "gaming-pc",
+          "placement": {
+            "roomId": "room-1",
+            "x": 4,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-monitors",
+          "catalogId": "gaming-monitors",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 1,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-headset",
+          "catalogId": "gaming-headset",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-cabinet",
+          "catalogId": "gaming-cabinet",
+          "placement": {
+            "roomId": "room-1",
+            "x": 0,
+            "y": 2,
+            "rotation": 1
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-led",
+          "catalogId": "gaming-led",
+          "placement": {
+            "roomId": "room-1",
+            "x": 5,
+            "y": 0,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-rig",
+          "catalogId": "gaming-rig",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 2,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-sofa",
+          "catalogId": "gaming-sofa",
+          "placement": {
+            "roomId": "room-1",
+            "x": 1,
+            "y": 4,
+            "rotation": 0
+          }
+        },
+        {
+          "id": "example:hardcore-gaming:gaming-wall-art",
+          "catalogId": "gaming-wall-art",
+          "placement": {
+            "roomId": "room-1",
+            "x": 3,
+            "y": 0,
+            "rotation": 0
+          }
+        }
+      ]
+    },
+    "cameras": {
+      "own": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "cozy-nature": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "hardcore-gaming": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  }
+}

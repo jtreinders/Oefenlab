@@ -1,5 +1,8 @@
 import {product,rules} from './config.mjs';
-export function buy(state,id,instanceId=crypto.randomUUID()) {
+import {building} from './config.mjs';
+import {build} from './house.mjs';
+export function buy(state,id,instanceId=crypto.randomUUID(),options={}) {
+ if(Object.hasOwn(building,id))return build(state,id,{...options,projectId:instanceId});
  const item=product(id),booster=rules.boosters[id],price=item?.price??booster?.price;
  if(price===undefined)throw Error('Onbekend product.');
  if(state.coins<price)throw Error('Je hebt nog niet genoeg munten.');

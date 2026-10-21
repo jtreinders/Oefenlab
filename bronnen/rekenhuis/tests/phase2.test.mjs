@@ -9,8 +9,9 @@ import {orderedInstances,assetView,thumbnail} from '../../../site/wiskunde/reken
 import {boundedCamera} from '../../../site/wiskunde/rekenhuis/gestures.mjs';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/phase1.json',import.meta.url),'utf8'));
 test('fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek',()=>{
- const old=structuredClone(fixture),s=migrateGame(old);assert.equal(s.schemaVersion,2);assert.equal(s.design.mode,'own');
- for(const key of Object.keys(old).filter(k=>k!=='schemaVersion'))assert.deepEqual(s[key],old[key],key);
+ const old=structuredClone(fixture),s=migrateGame(old);assert.equal(s.schemaVersion,3);assert.equal(s.design.mode,'own');
+ for(const key of Object.keys(old).filter(k=>!['schemaVersion','world'].includes(k)))assert.deepEqual(s[key],old[key],key);
+ for(const key of ['plots','floors','rooms'])for(const record of old.world[key])for(const field of Object.keys(record))assert.deepEqual(s.world[key].find(r=>r.id===record.id)[field],record[field]);
  assert.deepEqual(old,fixture);assert.deepEqual(importGame(exportGame(s)),s);assert.throws(()=>migrateGame({...old,coins:1}));
 });
 test('twintig catalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s',()=>{

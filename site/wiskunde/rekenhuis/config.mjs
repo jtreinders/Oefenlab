@@ -37,3 +37,8 @@ export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.m
  animation:i.category==='lighting'?{kind:'light',duration:1200}:null}
 }));
 export const product = id => catalog.find(item=>item.id===id);
+// Bouwprijzen en technische grenzen staan los van de beloningsberekening.
+export const building = Object.freeze({small:{name:'Kleine kamer',price:800,width:4,depth:4},large:{name:'Grote kamer',price:1500,width:6,depth:8},floor:{name:'Extra verdieping',price:2000,width:6,depth:6}});
+export const houseRules = Object.freeze({maxFloors:8,maxRoomsPerFloor:12,maxCoordinate:64,levelEvery:800});
+export const floorFinishes={oak:'Warm eiken',ash:'Licht hout',dark:'Donker hout'};
+export const wallFinishes={cream:'Warm wit',sage:'Saliegroen',charcoal:'Antraciet'};

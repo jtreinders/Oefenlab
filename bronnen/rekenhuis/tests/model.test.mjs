@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import './phase2.test.mjs';
+import './phase3.test.mjs';
 import assert from 'node:assert/strict';
 import {newGame,validateGame,load,save,exportGame,importGame} from '../../../site/wiskunde/rekenhuis/storage.mjs';
 import {simulate} from '../../../site/wiskunde/rekenhuis/results.mjs';

@@ -1,4 +1,8 @@
 import {product} from './config.mjs';
+export function doorCells(world,roomId){
+ const r=world.rooms.find(r=>r.id===roomId);if(!r)return [];
+ return (world.doors??[]).filter(d=>d.from===roomId||d.to===roomId).flatMap(d=>Array.from({length:d.width},(_,i)=>d.axis==='x'?{x:d.line===r.x?0:r.width-1,y:d.at+i-r.y}:{x:d.at+i-r.x,y:d.line===r.y?0:r.depth-1}));
+}
 export function footprint(item,rotation) {return rotation%2?[item.depth,item.width]:[item.width,item.depth];}
 export function fits(state,instance,roomId,x,y,rotation) {
  const room=state.world.rooms.find(r=>r.id===roomId),item=product(instance.catalogId);
@@ -6,6 +10,7 @@ export function fits(state,instance,roomId,x,y,rotation) {
  const [w,d]=footprint(item,rotation);
  if(x<0||y<0||x+w>room.width||y+d>room.depth)return false;
  if(item.layer==='wall' && (rotation%2===0?y!==0:x!==0))return false;
+ if(item.layer!=='floor'&&doorCells(state.world,roomId).some(p=>p.x>=x&&p.x<x+w&&p.y>=y&&p.y<y+d))return false;
  return !state.inventory.some(other=>{if(other.id===instance.id||other.placement?.roomId!==roomId)return false;
  if((product(other.catalogId).layer??'furniture')!==(item.layer??'furniture'))return false;
  const p=other.placement,[ow,od]=footprint(product(other.catalogId),p.rotation);

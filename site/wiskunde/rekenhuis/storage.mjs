@@ -1,16 +1,18 @@
 import {rules,product,collections} from './config.mjs';
 import {fits} from './world.mjs';
-import {newDesign} from './presets.mjs';
+import {newDesign,exampleWorld} from './presets.mjs';
+import {startWorld,defaultFinish,houseSelection,validateHouse,houseCameraBounds} from './house.mjs';
 export const KEY='rekenhuis_v1';
-export function newGame(){return {schemaVersion:2,profile:{id:crypto.randomUUID()},coins:rules.startCoins,startCoins:rules.startCoins,earnedCoins:0,spentCoins:0,boosters:{stock:{double:1,triple:0},active:null},inventory:[],world:{plots:[{id:'plot-1'}],floors:[{id:'floor-1',plotId:'plot-1'}],rooms:[{id:'room-1',floorId:'floor-1',width:6,depth:6}]},receipts:[],mastered:[],design:newDesign()};}
+export function newGame(){const design=newDesign();design.house=houseSelection();return {schemaVersion:3,profile:{id:crypto.randomUUID()},coins:rules.startCoins,startCoins:rules.startCoins,earnedCoins:0,spentCoins:0,boosters:{stock:{double:1,triple:0},active:null},inventory:[],world:startWorld(),construction:{receipts:[]},receipts:[],mastered:[],design};}
 const integer=n=>Number.isSafeInteger(n)&&n>=0;
 const id=s=>typeof s==='string'&&s.length>0&&s.length<=200;
 function validateCore(s){
- if(!s||![1,2].includes(s.schemaVersion)||!id(s.profile?.id)||!['coins','startCoins','earnedCoins','spentCoins'].every(k=>integer(s[k]))||s.startCoins!==rules.startCoins||s.coins!==s.startCoins+s.earnedCoins-s.spentCoins)throw Error('Ongeldig muntensaldo of opslagversie.');
+ if(!s||![1,2,3].includes(s.schemaVersion)||!id(s.profile?.id)||!['coins','startCoins','earnedCoins','spentCoins'].every(k=>integer(s[k]))||s.startCoins!==rules.startCoins||s.coins!==s.startCoins+s.earnedCoins-s.spentCoins)throw Error('Ongeldig muntensaldo of opslagversie.');
  if(!Array.isArray(s.inventory)||s.inventory.length>1000||new Set(s.inventory.map(i=>i.id)).size!==s.inventory.length||!Array.isArray(s.receipts)||!Array.isArray(s.mastered))throw Error('Ongeldige spelgegevens.');
- // Deze versie accepteert alleen de ene proefkamer; volgende versies krijgen een migratie.
+ // Oude formaten moeten eerst hun oorspronkelijke wereldcontract doorstaan.
  const room=s.world?.rooms?.[0];
- if(s.world?.rooms?.length!==1||room.id!=='room-1'||room.width!==6||room.depth!==6||room.floorId!=='floor-1'||s.world.floors?.length!==1||s.world.floors[0].id!=='floor-1'||s.world.floors[0].plotId!=='plot-1'||s.world.plots?.length!==1||s.world.plots[0].id!=='plot-1')throw Error('Onbekende wereldindeling.');
+ if(s.schemaVersion<3&&(s.world?.rooms?.length!==1||room.id!=='room-1'||room.width!==6||room.depth!==6||room.floorId!=='floor-1'||s.world.floors?.length!==1||s.world.floors[0].id!=='floor-1'||s.world.floors[0].plotId!=='plot-1'||s.world.plots?.length!==1||s.world.plots[0].id!=='plot-1'))throw Error('Onbekende wereldindeling.');
+ if(s.schemaVersion===3)validateHouse(s);
  if(!s.boosters||!s.boosters.stock||!Object.keys(rules.boosters).every(k=>integer(s.boosters.stock[k])))throw Error('Ongeldige boosters.');
  const active=s.boosters.active;
  if(active!==null && (!active||!Object.hasOwn(rules.boosters,active.type)||!Number.isInteger(active.remaining)||active.remaining<1||active.remaining>rules.boosters[active.type].series))throw Error('Ongeldige actieve booster.');
@@ -26,14 +28,22 @@ function validateInventory(s){
 }
 export function validateGame(s){
  validateCore(s);
- if(s.schemaVersion!==2||!s.design||!['own',...Object.keys(collections)].includes(s.design.mode)||!Object.hasOwn(collections,s.design.style)||typeof s.design.paused!=='boolean')throw Error('Ongeldige kamerkeuze.');
- for(const style of Object.keys(collections))validateInventory({inventory:s.design.examples?.[style],world:s.world});
- for(const key of ['own',...Object.keys(collections)]){const c=s.design.cameras?.[key];if(!c||![c.x,c.y,c.zoom].every(Number.isFinite)||Math.abs(c.x)>220||Math.abs(c.y)>180||c.zoom<0.7||c.zoom>2.5)throw Error('Ongeldige camera.');}
+ if(s.schemaVersion!==3||!s.design||!['own',...Object.keys(collections)].includes(s.design.mode)||!Object.hasOwn(collections,s.design.style)||typeof s.design.paused!=='boolean')throw Error('Ongeldige kamerkeuze.');
+ for(const style of Object.keys(collections))validateInventory({inventory:s.design.examples?.[style],world:exampleWorld()});
+ for(const key of ['own',...Object.keys(collections)]){const c=s.design.cameras?.[key];if(!c||![c.x,c.y,c.zoom].every(Number.isFinite)||c.zoom<0.7||c.zoom>2.5)throw Error('Ongeldige camera.');const limits=key==='own'&&s.design.house.view==='house'?houseCameraBounds(s.world,s.design.house.floorId,c.zoom):{x:220,y:180};if(Math.abs(c.x)>limits.x||Math.abs(c.y)>limits.y)throw Error('Camera staat buiten het huis.');}
  return s;
 }
 export function migrateGame(input){
  const s=structuredClone(input);
  if(s?.schemaVersion===1){validateCore(s);s.schemaVersion=2;s.design=newDesign('own');}
+ if(s?.schemaVersion===2){
+  validateCore(s);
+  // Eerst ook ontwerpgegevens valideren; een beschadigde oude import wordt niet stil hersteld.
+  if(!s.design||!['own',...Object.keys(collections)].includes(s.design.mode)||!Object.hasOwn(collections,s.design.style)||typeof s.design.paused!=='boolean')throw Error('Ongeldige oude kamerkeuze.');
+  s.world.rooms[0]={...s.world.rooms[0],name:'Startkamer',x:0,y:0,...defaultFinish(s.design.style)};
+  s.world.floors[0]={...s.world.floors[0],level:0,name:'Begane grond'};
+  s.world.doors=[];s.world.stairs=[];s.design.house=houseSelection();s.construction={receipts:[]};s.schemaVersion=3;
+ }
  return validateGame(s);
 }
 export function exportGame(s){validateGame(s);return JSON.stringify(s,null,2);}
