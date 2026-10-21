@@ -1,66 +1,109 @@
-import {catalog,product,rules} from './config.mjs';
+import {catalog,product,rules,collections,categories} from './config.mjs';
 import {simulate} from './results.mjs';
 import {reward} from './rewards.mjs';
 import {activate} from './boosters.mjs';
 import {buy} from './shop.mjs';
-import {place,store,project} from './world.mjs';
+import {place,store,fits} from './world.mjs';
 import {load,save,exportGame,importGame,KEY} from './storage.mjs';
-import {objectSvg,thumbnail} from './art.mjs';
+import {workspace,roomStyle} from './presets.mjs';
+import {renderScene,thumbnail} from './renderer.mjs';
+import {bindGestures,bindTouchActions,boundedCamera} from './gestures.mjs';
 const $=id=>document.getElementById(id);
 let storage;try{storage=window.localStorage;}catch{}
-const loaded=load(storage);let state=loaded.state,writable=loaded.writable,selected=null,rotation=0,lastResult=null,externalChange=false;
-let cell={x:0,y:0};
-const tell=(text,error=false)=>{$('feedback').textContent=(error?'! ':'✓ ')+text;$('feedback').classList.toggle('error',error);};
+const loaded=load(storage);
+let state=loaded.state,writable=loaded.writable,selected=null,rotation=0,lastResult=null,externalChange=false;
+let panel=null,previewItem='bed',preview=null,cell={x:0,y:0},panMode=false,camera={...state.design.cameras[state.design.mode]},shopLimit=24,inventoryLimit=24,scheduled=false;
+const board=()=>workspace(state),chosen=()=>board().inventory.find(i=>i.id===selected);
+function tell(text,error=false){const verdict=document.createElement('strong');verdict.textContent=error?'! Let op. ':'✓ ';$('feedback').replaceChildren(verdict,document.createTextNode(text));$('feedback').classList.toggle('error',error);}
 function persist(){if(writable&&!save(storage,state)){writable=false;loaded.message='! Opslaan lukt niet. Exporteer je voortgang voordat je dit venster sluit.';}}
 function transact(fn){try{if(externalChange)throw Error('Een ander tabblad heeft dit spel gewijzigd. Herlaad deze pagina eerst.');const next=structuredClone(state),result=fn(next);exportGame(next);state=next;persist();render();return {ok:true,result};}catch(e){tell(e.message,true);return {ok:false};}}
-function itemButton(label,action){const b=document.createElement('button');b.className='ol-btn-ghost';b.textContent=label;b.dataset.focus=label;b.onclick=action;return b;}
-function render(){
- const focused=document.activeElement?.dataset.focus;
- $('coins').textContent=state.coins;$('earned').textContent=state.earnedCoins+' verdiend · startmunten tellen niet mee';
- $('storage-status').textContent=loaded.message;
- const receipt=state.receipts.at(-1);if(receipt)$('receipt').textContent=`Laatste reeks: +${receipt.total} munten. Antwoorden ${receipt.answers}, booster ${receipt.extra}, reeks ${receipt.completion}, alles goed ${receipt.perfect}, beheersing ${receipt.mastery}.`;
- $('shop').replaceChildren();for(const item of catalog){const card=document.createElement('div');card.className='product';card.innerHTML=thumbnail(item);const name=document.createElement('strong');name.textContent=item.name;card.append(name,document.createTextNode(`${item.width} × ${item.depth} tegels · ${item.price} munten`));const button=itemButton('Koop '+item.name,()=>{if(transact(s=>buy(s,item.id)).ok)tell(item.name+' gekocht. Kies het in je inventaris.');});button.disabled=state.coins<item.price;card.append(button);$('shop').append(card);}
- $('inventory').replaceChildren();if(!state.inventory.length)$('inventory').textContent=`Je inventaris is nog leeg. Een plant kost ${product('plant').price} munten.`;
- for(const instance of state.inventory){const item=product(instance.catalogId),card=document.createElement('div');card.className='product'+(selected===instance.id?' selected':'');card.innerHTML=thumbnail(item);const b=itemButton(item.name+(instance.placement?' · in kamer':' · opgeborgen'),()=>{selected=instance.id;rotation=instance.placement?.rotation??0;render();tell(item.name+' gekozen. Kies een tegel op de vloer.');});b.setAttribute('aria-pressed',String(selected===instance.id));card.append(b);$('inventory').append(card);}
- const chosen=state.inventory.find(i=>i.id===selected);$('selection').textContent=chosen?`${product(chosen.catalogId).name} gekozen · draaiing ${rotation*90}°${chosen.placement?' · kies een nieuwe plek om te verplaatsen':''}`:'Geen voorwerp gekozen.';
- for(const id of ['rotate','store','cancel'])$(id).disabled=!chosen;
- $('booster-status').textContent=state.boosters.active?`${rules.boosters[state.boosters.active.type].name} actief · ${state.boosters.active.remaining} geschikte reeks over`:'Geen booster actief.';
- $('boosters').replaceChildren();for(const [type,spec] of Object.entries(rules.boosters)){const count=state.boosters.stock[type];const use=itemButton(`Activeer ${spec.name} (${count})`,()=>{if(transact(s=>activate(s,type)).ok)tell(spec.name+' staat klaar.');});use.disabled=!!state.boosters.active||count<1;const purchase=itemButton(`Koop ${spec.name} · ${spec.price} munten`,()=>{if(transact(s=>buy(s,type)).ok)tell('Booster gekocht. Activeer hem voor een reeks.');});purchase.disabled=state.coins<spec.price;$('boosters').append(use,purchase);}
- draw();
- if(focused){const target=[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focused&&!el.disabled);target?.focus({preventScroll:true});}
-}
-function draw(){
- const svg=$('world');svg.replaceChildren();const ns='http://www.w3.org/2000/svg';
- function shape(tag,attrs){const el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);svg.append(el);return el;}
- shape('path',{d:'M60 220 L300 100 L540 220 L540 140 L300 20 L60 140 Z',fill:'var(--vak-soft)',stroke:'var(--ol-line)'});
- for(let y=0;y<6;y++)for(let x=0;x<6;x++){
-  const corners=[[x,y],[x+1,y],[x+1,y+1],[x,y+1]].map(([a,b])=>{const p=project(a,b);return `${p.x},${p.y}`;}).join(' ');
-  const tile=shape('polygon',{points:corners,class:'tile',role:'button',tabindex:x===cell.x&&y===cell.y?'0':'-1','aria-label':`Vloertegel ${x+1}, ${y+1}`,'data-x':x,'data-y':y});
-  tile.addEventListener('focus',()=>{cell={x,y};for(const el of svg.querySelectorAll('.tile'))el.setAttribute('tabindex',el===tile?'0':'-1');});
-  const choose=()=>{if(!selected){tell('Kies eerst een voorwerp in je inventaris.',true);return;}if(transact(s=>place(s,selected,'room-1',x,y,rotation)).ok)tell('Voorwerp geplaatst. Kies een andere tegel om het te verplaatsen.');};
-  tile.addEventListener('click',choose); // Native click ondersteunt muis en touch; geen slepen nodig.
-  tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();focusCell();}const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(delta){e.preventDefault();cell={x:Math.max(0,Math.min(5,x+delta[0])),y:Math.max(0,Math.min(5,y+delta[1]))};focusCell();}});
+function button(label,fn,key=label){const b=document.createElement('button');b.className='ol-btn-ghost';b.textContent=label;b.dataset.focus=key;b.onclick=fn;return b;}
+function renderSceneOnly(){renderScene($('world'),board(),{style:roomStyle(state),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden});$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
+function sceneSoon(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;renderSceneOnly();});}
+function setPreview(p){if(!p||!chosen()){preview=null;}else preview={...p,valid:fits(board(),chosen(),'room-1',p.x,p.y,rotation)};sceneSoon();}
+function select(id){const i=board().inventory.find(i=>i.id===id);if(!i)return;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+' gekozen. Versleep het of kies een vrije tegel.');}
+function choose(x,y){if(!selected){tell('Kies eerst een meubel in de kamer of inventaris.',true);return;}const tx=transact(s=>place(workspace(s),selected,'room-1',x,y,rotation));if(tx.ok){preview=null;tell('Meubel geplaatst. Je kunt het opnieuw verplaatsen.');}return tx.ok;}
+function setMode(mode){selected=null;preview=null;panMode=false;camera={...state.design.cameras[mode]};transact(s=>{s.design.mode=mode;});}
+function openPanel(kind){panel=panel===kind?null:kind;render();if(panel&&innerWidth<760)$('collection-panel').scrollIntoView({block:'nearest'});}
+function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return ($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
+function renderLists(){
+ $('collection-panel').hidden=!panel;$('builder-layout').classList.toggle('has-panel',!!panel);$('shop-panel').hidden=panel!=='shop';$('inventory-panel').hidden=panel!=='inventory';$('panel-title').textContent=panel==='inventory'?'Jouw inventaris':'Winkel';
+ for(const [id,kind]of [['open-shop','shop'],['open-inventory','inventory']])$(id).setAttribute('aria-expanded',String(panel===kind));
+ $('shop').replaceChildren();
+ const items=filtered(catalog);
+ if(!items.some(i=>i.id===previewItem))previewItem=items[0]?.id;
+ const example=product(previewItem);$('item-preview').replaceChildren();
+ if(example){$('item-preview').innerHTML=thumbnail(example);const info=document.createElement('div'),name=document.createElement('strong'),description=document.createElement('p');name.textContent=example.name;description.textContent=`${example.price} munten · ${example.width} × ${example.depth} tegels. ${collections[example.style]}`;info.append(name,description);$('item-preview').append(info);}
+ for(const item of items.slice(0,shopLimit)){
+  const card=document.createElement('div');card.className='product'+(item.id===previewItem?' selected':'');card.dataset.product=item.id;
+  const image=button('',()=>{previewItem=item.id;render();},'preview:'+item.id);image.className='product-visual';image.setAttribute('aria-label',item.name+' bekijken');image.innerHTML=thumbnail(item);
+  const name=document.createElement('strong');name.textContent=item.name;const owned=document.createElement('span');owned.className='owned';owned.textContent='In bezit: '+state.inventory.filter(i=>i.catalogId===item.id).length;
+  const purchase=button('Koop '+item.name,()=>{const tx=transact(s=>buy(s,item.id));if(tx.ok)tell(item.name+' gekocht voor '+item.price+' munten. Open je eigen inventaris om het te plaatsen.');},'buy:'+item.id);purchase.disabled=state.coins<item.price;
+  const price=document.createElement('small');price.textContent=item.price+' munten';card.append(image,name,price,owned,purchase);$('shop').append(card);
  }
- const objects=state.inventory.filter(i=>i.placement).sort((a,b)=>(a.placement.x+a.placement.y)-(b.placement.x+b.placement.y));
- for(const i of objects){const p=i.placement;svg.insertAdjacentHTML('beforeend',objectSvg(product(i.catalogId),p.x,p.y,p.rotation));}
+ if(!items.length)$('shop').textContent='Geen voorwerpen in deze combinatie. Kies een ander filter.';
+ if(items.length>shopLimit)$('shop').append(button('Meer voorwerpen',()=>{shopLimit+=24;render();}));
+ $('inventory-help').textContent=state.design.mode==='own'?'Dit zijn jouw gekochte meubels. Kies er één, en plaats het daarna in de kamer.':'Dit zijn geleende voorbeeldmeubels uit beide collecties. Je kunt ze vrij combineren. Je eigen aankopen blijven apart.';
+ $('inventory').replaceChildren();const inventory=filtered(board().inventory);
+ if(!inventory.length)$('inventory').textContent=board().inventory.length?'Geen meubels met dit filter.':'Je eigen inventaris is leeg. Open de winkel om een meubel te kopen.';
+ for(const i of inventory.slice(0,inventoryLimit)){const p=product(i.catalogId),card=document.createElement('div');card.className='product'+(i.id===selected?' selected':'');card.dataset.inventoryId=i.id;card.innerHTML=thumbnail(p);
+  const chooseButton=button(p.name+(i.placement?' · in kamer':' · opgeborgen'),()=>{if(innerWidth<760)panel=null;select(i.id);if(innerWidth<760)$('world').scrollIntoView({block:'center'});},'inventory:'+i.id);chooseButton.setAttribute('aria-pressed',String(i.id===selected));card.append(chooseButton);$('inventory').append(card);
+ }
+ if(inventory.length>inventoryLimit)$('inventory').append(button('Meer meubels',()=>{inventoryLimit+=24;render();}));
 }
-function focusCell(){$('world').querySelector(`[data-x="${cell.x}"][data-y="${cell.y}"]`).focus();}
-function receive(input){const tx=transact(s=>reward(s,input));if(tx.ok){const r=tx.result;$('receipt').textContent=`+${r.total} munten: antwoorden ${r.answers}, booster ${r.extra}, reeks ${r.completion}, alles goed ${r.perfect}, beheersing ${r.mastery}.`;tell('Reeks verwerkt. Je munten staan klaar.');}return tx.ok;}
-// Later kan een expliciete adapter receive aanroepen; geen automatische lezing van andere apps of vensterberichten.
+function render(){
+ const focus=document.activeElement?.dataset.focus,focusedObject=document.activeElement?.dataset.instance;
+ $('coins').textContent=state.coins;$('earned').textContent=state.earnedCoins+' verdiend';$('storage-status').textContent=loaded.message;
+ const style=roomStyle(state),own=state.design.mode==='own';$('room-mode').value=state.design.mode;$('room-style').value=style;$('room-kicker').textContent=collections[style];$('room-title').textContent=own?'Maak er jouw plek van.':style==='cozy-nature'?'Een plek om thuis te komen.':'Jouw plek aan de start.';
+ $('mode-description').textContent=own?'Jouw meubels, jouw indeling. Combineer gerust verschillende collecties.':'Een ingerichte voorbeeldkamer. Alles is te kiezen, draaien en verplaatsen.';$('room-badge').textContent=own?'Jouw eigen kamer':'Voorbeeld · geleende meubels';document.querySelector('.room-stage').classList.toggle('gaming',style==='hardcore-gaming');
+ const i=chosen();$('selection').textContent=i?`${product(i.catalogId).name} gekozen · ${rotation*90}°`:'Kies een meubel om te beginnen.';
+ for(const key of ['rotate','store','cancel'])$(key).disabled=!i;
+ $('power').hidden=!i||!product(i.catalogId).visual.animation;$('power').textContent=i?.powered===false?'Licht aan':'Licht uit';
+ $('camera-mode').setAttribute('aria-pressed',String(panMode));$('camera-mode').textContent=panMode?'Meubels kiezen':'Kamer schuiven';
+ $('pause-motion').setAttribute('aria-pressed',String(state.design.paused));$('pause-motion').textContent=state.design.paused?'Animaties hervatten':'Animaties pauzeren';
+ const receipt=state.receipts.at(-1);if(receipt)$('receipt').textContent=`Laatste reeks: +${receipt.total} munten. Antwoorden ${receipt.answers}, booster ${receipt.extra}, reeks ${receipt.completion}, alles goed ${receipt.perfect}, beheersing ${receipt.mastery}.`;
+ $('booster-status').textContent=state.boosters.active?`${rules.boosters[state.boosters.active.type].name} actief · ${state.boosters.active.remaining} geschikte reeks over`:'Geen booster actief.';
+ $('boosters').replaceChildren();for(const [type,spec]of Object.entries(rules.boosters)){const use=button(`Activeer ${spec.name} (${state.boosters.stock[type]})`,()=>{if(transact(s=>activate(s,type)).ok)tell(spec.name+' staat klaar.');},'activate:'+type);use.disabled=!!state.boosters.active||state.boosters.stock[type]<1;const purchase=button(`Koop ${spec.name} · ${spec.price} munten`,()=>{if(transact(s=>buy(s,type)).ok)tell('Booster gekocht.');},'booster-buy:'+type);purchase.disabled=state.coins<spec.price;$('boosters').append(use,purchase);}
+ renderLists();renderSceneOnly();
+ if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
+ if(focusedObject)[...$('world').querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===focusedObject)?.focus({preventScroll:true});
+}
+function cameraDone(){transact(s=>{s.design.cameras[s.design.mode]={...camera};});}
+bindGestures($('world'),{camera:()=>camera,setCamera:c=>{camera=c;sceneSoon();},cameraDone,panMode:()=>panMode,selected:()=>selected,select,placement:id=>board().inventory.find(i=>i.id===id)?.placement,preview:setPreview,choose,drop:()=>{if(preview)choose(preview.x,preview.y);}});
+$('world').addEventListener('keydown',e=>{
+ const object=e.target.closest('[data-instance]');if(object&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(object.dataset.instance);return;}
+ const tile=e.target.closest('[data-x]');if(!tile)return;
+ cell={x:Number(tile.dataset.x),y:Number(tile.dataset.y)};
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(cell.x,cell.y);}else{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();cell={x:Math.max(0,Math.min(5,cell.x+d[0])),y:Math.max(0,Math.min(5,cell.y+d[1]))};setPreview(cell);}
+ renderSceneOnly();$('world').querySelector(`[data-x="${cell.x}"][data-y="${cell.y}"]`).focus();
+});
+$('world').addEventListener('focusin',e=>{if(e.target.dataset.x!==undefined){cell={x:Number(e.target.dataset.x),y:Number(e.target.dataset.y)};for(const tile of $('world').querySelectorAll('[data-x]'))tile.setAttribute('tabindex',tile===e.target?'0':'-1');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;preview=null;panMode=false;render();}});
+$('open-shop').onclick=()=>openPanel('shop');$('open-inventory').onclick=()=>openPanel('inventory');$('close-panel').onclick=()=>{panel=null;render();$('open-shop').focus();};
+$('room-mode').onchange=()=>setMode($('room-mode').value);$('own-room').onclick=()=>{setMode('own');panel='inventory';render();};
+$('room-style').onchange=()=>{const style=$('room-style').value;if(state.design.mode==='own')transact(s=>{s.design.style=style;});else setMode(style);};
+for(const key of ['filter-style','filter-category'])$(key).onchange=()=>{shopLimit=24;inventoryLimit=24;render();};
+for(const [id,label]of Object.entries(categories)){const o=document.createElement('option');o.value=id;o.textContent=label;$('filter-category').append(o);}
+$('rotate').onclick=()=>{const i=chosen(),p=i?.placement;if(!i)return;const allowed=product(i.catalogId).rotations,next=allowed[(allowed.indexOf(rotation)+1)%allowed.length];if(p&&!transact(s=>place(workspace(s),selected,p.roomId,p.x,p.y,next)).ok)return;rotation=next;preview=null;render();tell('Meubel gedraaid. Wanddecoratie moet bij een passende achterwand blijven.');};
+$('store').onclick=()=>{if(transact(s=>store(workspace(s),selected)).ok){preview=null;tell('Meubel opgeborgen. Je vindt het terug in de inventaris.');}};
+$('cancel').onclick=()=>{selected=null;preview=null;render();tell('Keuze gewist.');};
+$('power').onclick=()=>{if(transact(s=>{const item=workspace(s).inventory.find(i=>i.id===selected);item.powered=item.powered===false;}).ok)tell('Verlichting aangepast.');};
+$('pause-motion').onclick=()=>transact(s=>{s.design.paused=!s.design.paused;});
+document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('page-hidden',document.hidden);sceneSoon();});
+$('coordinates').onsubmit=e=>{e.preventDefault();choose(Number($('tile-x').value)-1,Number($('tile-y').value)-1);};
+$('camera-mode').onclick=()=>{panMode=!panMode;preview=null;render();};
+for(const [id,amount]of [['zoom-in',.2],['zoom-out',-.2]])$(id).onclick=()=>{camera=boundedCamera({...camera,zoom:camera.zoom+amount});cameraDone();};
+$('camera-reset').onclick=()=>{camera={x:0,y:0,zoom:1};cameraDone();};
+function receive(input){const tx=transact(s=>reward(s,input));if(tx.ok)tell(`Reeks verwerkt. Je krijgt ${tx.result.total} munten voor je eigen kamer.`);return tx.ok;}
 document.addEventListener('rekenhuis:result',e=>receive(e.detail));
 $('simulate').onsubmit=e=>{e.preventDefault();try{lastResult=simulate({correct:Number($('correct').value),relation:$('relation').value,mastery:$('mastery').checked});receive(lastResult);$('repeat').disabled=false;}catch(err){tell(err.message,true);}};
 $('repeat').onclick=()=>receive(lastResult);
-$('coordinates').onsubmit=e=>{e.preventDefault();if(!selected){tell('Kies eerst een voorwerp in je inventaris.',true);return;}const x=Number($('tile-x').value)-1,y=Number($('tile-y').value)-1;if(transact(s=>place(s,selected,'room-1',x,y,rotation)).ok)tell('Voorwerp geplaatst.');};
-$('rotate').onclick=()=>{const next=(rotation+1)%4,item=state.inventory.find(i=>i.id===selected);if(item?.placement){const p=item.placement;if(!transact(s=>place(s,selected,p.roomId,p.x,p.y,next)).ok)return;}rotation=next;render();tell('Voorwerp gedraaid naar '+rotation*90+'°.');};
-$('store').onclick=()=>{if(transact(s=>store(s,selected)).ok)tell('Voorwerp opgeborgen.');};
-$('cancel').onclick=()=>{selected=null;render();tell('Keuze gewist.');};
 function download(text,name){const url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('export').onclick=()=>download(exportGame(state),'rekenhuis-voortgang.json');
-async function readFile(input,fn){try{const file=input.files[0];if(!file)return;if(file.size>5_000_000)throw Error('Kies een JSON-bestand kleiner dan 5 MB.');await fn(await file.text());}catch(e){tell('Import mislukt: '+e.message,true);}finally{input.value='';}}
-$('import').onchange=()=>readFile($('import'),text=>{const next=importGame(text);if(externalChange)throw Error('Herlaad eerst deze pagina.');state=next;selected=null;lastResult=null;$('repeat').disabled=true;$('receipt').textContent='Voortgang geïmporteerd.';writable=true;loaded.message='Voortgang wordt op dit apparaat bewaard.';persist();render();tell('Spelvoortgang hersteld.');});
+async function readFile(input,fn){try{const f=input.files[0];if(!f)return;if(f.size>5_000_000)throw Error('Kies een JSON-bestand kleiner dan 5 MB.');await fn(await f.text());}catch(e){tell('Import mislukt: '+e.message,true);}finally{input.value='';}}
+$('import').onchange=()=>readFile($('import'),text=>{const next=importGame(text);if(externalChange)throw Error('Herlaad eerst deze pagina.');state=next;selected=null;preview=null;lastResult=null;camera={...state.design.cameras[state.design.mode]};$('repeat').disabled=true;$('receipt').textContent='Voortgang geïmporteerd.';writable=true;loaded.message='Voortgang wordt op dit apparaat bewaard.';persist();render();tell('Spelvoortgang hersteld. Bestaande munten en meubels zijn behouden.');});
 $('result-import').onchange=()=>readFile($('result-import'),text=>receive(JSON.parse(text)));
-window.addEventListener('storage',e=>{if(e.key===KEY){externalChange=true;tell('Een ander tabblad heeft de voortgang gewijzigd. Herlaad voordat je verdergaat.',true);}});
-$('rules').textContent=`Goede antwoorden: onder niveau ${rules.answers.below}, passend ${rules.answers.appropriate}, hoger ${rules.answers.above}. Fout: 0. Tien afgerond: +${rules.completed}. Alles goed: +${rules.perfect}. Eerste beheersing: +${rules.mastery}. Boosters vermenigvuldigen alleen goede antwoorden op passend of hoger niveau. Bonussen worden niet vermenigvuldigd. Maximaal één booster actief.`;
-$('example-coins').textContent=10*rules.answers.appropriate+rules.completed+rules.perfect;$('start-coins').textContent=rules.startCoins;
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){externalChange=true;tell('Een ander tabblad heeft de voortgang gewijzigd. Herlaad voordat je verdergaat.',true);}});
+$('rules').textContent=`Goed onder niveau: ${rules.answers.below}. Passend: ${rules.answers.appropriate}. Hoger: ${rules.answers.above}. Fout: 0. Tien afgerond: +${rules.completed}. Alles goed: +${rules.perfect}. Eerste beheersing: +${rules.mastery}. Boosters tellen alleen voor goede passende/hogere antwoorden. Eén geschikte reeks bevat minstens één passende/hogere opgave. Startmunten tellen niet mee als verdiende munten.`;
 for(const option of $('relation').options)option.textContent+=` · ${rules.answers[option.value]} munt(en)`;
-persist();render();
+bindTouchActions(document);persist();render();
