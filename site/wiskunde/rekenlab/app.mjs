@@ -28,6 +28,7 @@ function render(){
  $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;
  const p=q.presentation,d=q.data||{};
+ if(p==='choice'&&d.options)$('visual').innerHTML='<ul>'+d.options.map(o=>`<li>${esc(o.value===o.label?o.label:o.value+': '+o.label)}</li>`).join('')+'</ul>';
  if(['table-read','table-fill','table-input','graph'].includes(p))$('visual').innerHTML=table(d.xs,d.ys,p==='table-input'||p==='graph');
  if(p==='strip')$('visual').innerHTML=`<div role="img" aria-label="${d.n} gekleurde delen; één geheel heeft ${d.d} gelijke delen">${Array.from({length:d.units||1},(_,unit)=>`<div>${d.units>1?`<span class="ol-muted">Geheel ${unit+1}</span>`:''}<div class="strip">${Array.from({length:d.d},(_,i)=>`<span class="${unit*d.d+i<d.n?'filled':''}"></span>`).join('')}</div></div>`).join('')}</div>`;
  if(p==='numberline'){

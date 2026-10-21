@@ -7,7 +7,7 @@ const registry=new Map();
 export function register(id,generate){if(registry.has(id))throw Error('Generator bestaat al');registry.set(id,generate);}
 export function generate({skillId,tier=1,seed=1,variant,questionId,generatorVersion:requestedVersion=generatorVersion}){
  if(requestedVersion!==generatorVersion)throw Error('Deze generatorversie wordt niet ondersteund');
- const skill=skills[skillId]&&{...skills[skillId],variants:legacyVariants[skillId]};if(!skill||!Number.isInteger(tier)||tier<1||tier>5||!Number.isInteger(seed))throw Error('Ongeldige opgaveparameters');
+ const skill=Object.hasOwn(legacyVariants,skillId)&&skills[skillId]&&{...skills[skillId],variants:legacyVariants[skillId]};if(!skill||!Number.isInteger(tier)||tier<1||tier>5||!Number.isInteger(seed))throw Error('Ongeldige opgaveparameters');
  variant??=skill.variants[(seed>>>0)%skill.variants.length];if(!skill.variants.includes(variant))throw Error('Onbekende variant');
  const make=registry.get(skill.module);if(!make)throw Error('Generator ontbreekt');
  const q=make(skillId,tier,variant,random(seed));

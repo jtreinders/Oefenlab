@@ -1,7 +1,8 @@
-import {skills,defaults,legacyVariants,prerequisiteFor} from './skills.mjs';
+import {skills,defaults,legacyVariants,v2Variants,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
+import {calibratedVersion} from './versions.mjs';
 import {reviewDefaults} from './review.mjs';
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
 export class Practice {
@@ -53,10 +54,10 @@ export class Practice {
    if(!scaffold||scaffold.tier!==state.tier)scaffold=planner.scaffolds[id]={tier:state.tier,correct:0,attempts:0,check:false};
    if(!scaffold.check)tier=Math.max(1,state.tier-1);
   }
-  const candidateFocus=s.generatorVersion===generatorVersion&&id==='a.mul'&&!route?focusedTable(state):null;
+  const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:skills[id].variants,last=state.history.at(-1);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:skills[id].variants,last=state.history.at(-1);
   const variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   const seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,issuedAt:now,reviewId:review?.id??null,...(focus?{focusTable:focus.table}:{})};

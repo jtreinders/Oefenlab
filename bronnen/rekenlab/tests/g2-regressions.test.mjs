@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
-import {skills,legacyVariants,tableBands,defaults} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {prototypeSkills as skills,legacyVariants,tableBands,defaults} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {newLearner,skillState,record,mastery} from '../../../site/wiskunde/rekenlab/adaptive.mjs';
@@ -19,9 +19,9 @@ test('G2: 43.000 nieuwe opgaven, onafhankelijk orakel, alle tiers/varianten en g
  for(const s of Object.values(skills))for(let tier=1;tier<=5;tier++){
   const content=new Set(),types=new Set();
   for(const variant of s.variants)for(let i=0;i<200;i++){
-   const seed=i%2?Math.imul(i+1,2654435761)>>>0:i,p={skillId:s.id,tier,variant,seed},q=generate(p),expected=oracle(q),r=check(q,expected);
+   const seed=i%2?Math.imul(i+1,2654435761)>>>0:i,p={skillId:s.id,tier,variant,seed,generatorVersion:'2.0.0'},q=generate(p),expected=oracle(q),r=check(q,expected);
    assert.equal(r.correct,true,JSON.stringify({p,prompt:q.prompt,expected,r}));assert.deepEqual(q,generate(p));
-   assert.equal(check(q,'onzin').correct,false);assert.equal(q.generatorVersion,generatorVersion);
+   assert.equal(check(q,'onzin').correct,false);assert.equal(q.generatorVersion,'2.0.0');
    for(const pattern of q.patterns)assert.equal(check(q,pattern.value).correct,false,q.prompt+' foutpatroon is correct');
    assert.equal('answer' in publicQuestion(q),false);assert.equal('patterns' in publicQuestion(q),false);
    for(const key of ['contentKey','coverageKey','operations','strategy','steps','conceptualComplexity','representation','variant','contextComplexity','prerequisiteSkills','numberRange'])assert.ok(q.features[key]!==undefined,key+' '+s.id);
@@ -62,7 +62,7 @@ test('G2: oude actieve opgaven behouden versie en oude sessie blijft versie 1',(
   const s=structuredClone(snap),p=new Practice(s.learner,s.session),before=generate(s.session.pending);
   assert.deepEqual(p.question(),publicQuestion(before));const answer=legacyAnswer(before);
   assert.equal(p.submit(before.questionId,answer,1000).correct,true);assert.equal(p.next().generatorVersion,'1.0.0');
-  p.abort();assert.equal(p.start({skillIds:s.session.skillIds,sessionId:'new-'+s.session.sessionId}).generatorVersion,'2.0.0');
+  p.abort();assert.equal(p.start({skillIds:s.session.skillIds,sessionId:'new-'+s.session.sessionId}).generatorVersion,generatorVersion);
  }
  function legacyAnswer(q){if(q.answer.kind==='graph'){const a=q.answer;return {values:a.values,points:a.points,line:[a.points[0],a.points.at(-1)],scale:{...a.bounds,xStep:1,yStep:2}};}return q.answer.denominator?`${q.data.n*q.data.target}/${q.data.target}`:q.answer.value;}
 });
@@ -259,5 +259,5 @@ test('G2: iedere vaardigheid kan met echt gevarieerde opgaven beheersing aantone
 test('G2: uitvoer blijft door de bestaande ongewijzigde Rekenhuis-validator geaccepteerd',()=>{
  const p=new Practice();play(p,10,{ids:['a.mul','b.add','c.read']});const s=p.summary();assert.equal(s.contractVersion,'1.0');assert.equal(s.results.length,10);assert.equal(validateResult(s),s);
  assert.deepEqual(Object.keys(s).sort(),['contractVersion','sessionId','eventId','status','completedTen','allTenCorrect','results','firstMasteredSkills','events'].sort());
- assert.ok(s.results.every(r=>!('planner' in r)&&r.features.contentKey&&r.generatorVersion==='2.0.0'));
+ assert.ok(s.results.every(r=>!('planner' in r)&&r.features.contentKey&&r.generatorVersion===generatorVersion));
 });

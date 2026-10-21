@@ -156,8 +156,8 @@ test('Ongeldige invoer wordt geweigerd',()=>{
 
 test('Bestaande vaardigheden blijven werken: 20 productievaardigheden en 5 getalbegripgeneratoren',t=>{
  let n=0;
- assert.equal(Object.keys(productie).length,20);assert.equal(Object.keys(productie).some(k=>k.startsWith('rk.')),false);
- for(const s of Object.values(productie))for(let tier=1;tier<=5;tier++)for(const variant of s.variants)for(let seed=0;seed<20;seed++){
+ assert.equal(Object.keys(productie).length,26);assert.deepEqual(Object.keys(productie).filter(k=>k.startsWith('rk.')).sort(),['rk.g.003','rk.g.004','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
+ for(const s of Object.values(productie).filter(s=>!s.id.startsWith('rk.')))for(let tier=1;tier<=5;tier++)for(const variant of s.variants)for(let seed=0;seed<20;seed++){
   // Het bestaande onafhankelijke orakel (oracle-v2) van de productievaardigheden.
   const q=productieGenerate({skillId:s.id,tier,variant,seed});assert.equal(check(q,productieOrakel(q)).correct,true,s.id);n++;
  }
@@ -167,7 +167,7 @@ test('Bestaande vaardigheden blijven werken: 20 productievaardigheden en 5 getal
  t.diagnostic(`regressie-opgaven: ${n}`);
 });
 
-test('Niet geactiveerd: app en engine laden deze generatoren niet',()=>{
+test('Ontwerpindex niet geladen: app gebruikt de versievaste productie-adapter',()=>{
  const dir=new URL('../../../../site/wiskunde/rekenlab/',import.meta.url);
  for(const f of readdirSync(dir))if(/\.(mjs|html|js)$/.test(f))assert.equal(readFileSync(new URL(f,dir),'utf8').includes('optellen-aftrekken'),false,f);
 });

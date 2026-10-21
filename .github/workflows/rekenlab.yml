@@ -18,11 +18,13 @@ jobs:
           python-version: '3.12'
       - name: Exact rekenen, adaptiviteit en sessies
         run: node --test bronnen/rekenlab/tests/model.test.mjs
+      - name: Statische Rekenlab-bronnen controleren
+        run: python bronnen/rekenlab/bouwronde1a/bouw.py --check
       - name: Browser klaarzetten
         run: |
           npm install --prefix "$RUNNER_TEMP/rekenlab" --no-audit --no-fund playwright@1.47.0
           node "$RUNNER_TEMP/rekenlab/node_modules/playwright/cli.js" install --with-deps chromium
-      - name: Drie modules en bediening testen
+      - name: Vier modules en bediening testen
         env:
           NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
           PYTHON: python3

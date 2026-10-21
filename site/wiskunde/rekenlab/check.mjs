@@ -1,3 +1,4 @@
+import {calibratedVersion} from './versions.mjs';
 import {parse,equal,reducedNotation} from './rational.mjs';
 const numeric=(raw,value)=>equal(parse(raw),parse(value));
 const finite=p=>p&&typeof p.x==='number'&&typeof p.y==='number'&&Number.isFinite(p.x)&&Number.isFinite(p.y);
@@ -39,13 +40,27 @@ export function check(q,raw){
  if(!correct){
   const matches=(q.patterns||[]).filter(p=>a.kind==='choice'?String(raw).trim()===p.value:numeric(raw,p.value));
   const codes=new Set(matches.map(p=>p.code));if(codes.size===1)candidate=matches[0].code;
-  if(q.generatorVersion==='2.0.0'&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
+  if(calibratedVersion(q.generatorVersion)&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
  }
  if(a.kind==='graph'&&!components.scale)candidate='scale-reading';
  return {correct,numericCorrect,notationCorrect,components,candidate,
   feedback:correct?'✓ Goed. Je kunt verder.':numericCorrect&&!notationCorrect?'! Je waarde klopt. Let op de gevraagde breuknotatie.':a.kind==='graph'?`! Kijk nog eens naar: ${Object.entries(components).filter(([,ok])=>!ok).map(([k])=>({values:'tabelwaarden',scale:'schaalverdeling',points:'punten',line:'rechte lijn'}[k])).join(', ')}.`:'! Nog niet helemaal. Gebruik de hint of probeer een andere aanpak.'};
 }
 export const patterns={
+ 'digit-not-value':'Controleer de waarde van de plaats. Een 7 bij de tientallen heeft waarde 70.',
+ 'place-off-by-one':'Tel de plaatsen vanaf rechts: eenheden, tientallen, honderdtallen.',
+ 'counted-from-left':'Begin bij de eenheden rechts. Elke plaats naar links is tien keer zoveel waard.',
+ 'no-regrouping':'Wissel 10 eenheden van een plaats voor 1 op de plaats links ervan.',
+ 'symbol-direction':'Controleer de tekens: de open kant van < of > wijst naar het grootste getal.',
+ 'truncate':'Kijk naar het cijfer direct rechts van de afrondplaats. Bij 5 of meer rond je naar boven.',
+ 'always-up':'Kijk naar het cijfer direct rechts van de afrondplaats. Bij 0 tot en met 4 rond je naar beneden.',
+ 'chain-rounding':'Rond in één keer af op de gevraagde plaats, niet via tussenstappen.',
+ 'counting-off-by-one':'Controleer waar je begint te tellen. Vul je antwoord terug in de som in.',
+ 'carry-forgotten':'Controleer elke plaats. Bij 10 of meer gaat er 1 naar de plaats links ervan.',
+ 'smaller-from-larger':'Controleer welk getal je van welk getal aftrekt. Aanvullen is ook mogelijk.',
+ 'borrow-not-reduced':'Als je een tiental wisselt, blijven er op die plaats één minder over.',
+ 'zero-skipped':'Controleer de nullen tussen de plaatsen waar je wisselt. Gebruik optellen als controle.',
+ 'wrong-inverse':'Vul het ontbrekende getal terug in. Optellen en aftrekken maken elkaar ongedaan.',
  'multiply-add':'Misschien tel je de twee getallen op. Controleer met gelijke groepjes.',
  'table-neighbour':'Misschien gebruik je een naburige tafeluitkomst. Controleer één groep meer of minder.',
  'operation-confusion':'Misschien verwissel je delen en vermenigvuldigen. Welke bewerking zoekt één groep?',
