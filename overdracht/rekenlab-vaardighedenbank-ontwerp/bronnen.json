@@ -1,0 +1,453 @@
+{
+  "status": "design",
+  "sources": [
+    {
+      "id": "wet2026",
+      "title": "Staatsblad 2026, 198",
+      "url": "https://zoek.officielebekendmakingen.nl/stb-2026-198.pdf",
+      "version": "10 juni 2026; uitgegeven 14 juli 2026",
+      "kind": "official_legal_framework",
+      "locator": "Bijlage 1 onderdeel B; artikel II onderdeel C; artikel XI; overgangsrecht",
+      "note": "In werking 1 augustus 2026; overgangsrecht tot 1 augustus 2031. Vier projectdomeinen zijn geen kopie van de drie domeinen van deze kerndoelen."
+    },
+    {
+      "id": "slo2025",
+      "title": "Definitieve conceptkerndoelen rekenen en wiskunde, herziene versie 2025",
+      "url": "https://www.slo.nl/publish/pages/22237/definitieve-conceptkerndoelen-rekenen-wiskunde-toelichtingsdocument.pdf",
+      "version": "april 2025",
+      "kind": "official_curriculum_explanation",
+      "locator": "gedrukte pagina 14–28; toelichting vanaf p. 41",
+      "note": "Historische titel bevat concept; actuele juridische status wordt aan wet2026 ontleend. Havo/vwo-aanvullingen niet als vmbo-norm overnemen."
+    },
+    {
+      "id": "slo2017",
+      "title": "Tussendoelen rekenen-wiskunde voor het primair onderwijs",
+      "url": "https://www.slo.nl/publish/pages/3176/tussendoelen-rekenen-wiskunde-po-2017_1.pdf",
+      "version": "2017",
+      "kind": "nonbinding_slo_elaboration",
+      "locator": "p. 15–70 per domein; p. 97–132 per groep 5–8",
+      "note": "Voorbeeldmatige tussendoelen naar 1S, geen wettelijk verplichte jaarindeling. Nieuwe inventaris is eigen granulariteit en geen integrale reproductie hiervan."
+    },
+    {
+      "id": "slo2f",
+      "title": "Concretisering referentieniveau 2F rekenen",
+      "url": "https://www.slo.nl/publish/pages/2830/concretisering-referentieniveau-2f-rekenen.pdf",
+      "version": "februari 2011",
+      "kind": "nonbinding_slo_elaboration",
+      "locator": "Getallen p. 13–34; Verhoudingen p. 35–52; Meten/meetkunde p. 53–90; Verbanden p. 91–130",
+      "note": "Concretisering van een kader; geen vast vmbo-jaarprogramma en geen verklaring dat een individuele ontwerpvaardigheid 2F meet."
+    },
+    {
+      "id": "cvte2027",
+      "title": "Syllabus centraal examen wiskunde vmbo 2027",
+      "url": "https://www.examenblad.nl/2027/vmbo-kb/documenten/syllabus-wiskunde-vmbo-2027",
+      "version": "versie 2, juli 2025; examenjaar 2027",
+      "kind": "official_exam_specification",
+      "locator": "BB p. 5–12; KB p. 13–22; GT p. 23–34; WI/K/4,5,6 en WI/V/1",
+      "note": "Leerwegen verschillen. WI/K/7 is SE, niet hier volledig gespecificeerd; daarvoor ook examenprogramma raadplegen. Geen volledige SE-dekking uit CE-syllabus claimen."
+    },
+    {
+      "id": "examenprogramma",
+      "title": "Examenprogramma wiskunde vmbo",
+      "url": "https://www.examenblad.nl/2027/vmbo-kb/documenten/examenprogramma-wiskunde-vmbo",
+      "version": "publicatie bij examenjaar 2027",
+      "kind": "official_exam_programme",
+      "locator": "p. 4–6: WI/K/1–8 en WI/V/1–4; leerwegkolommen BB/KB/GL-TL",
+      "note": "Bevat ook SE-eenheden. Brede eindtermen zijn geen volledige specificatie per ontwerpvaardigheid."
+    },
+    {
+      "id": "slo-opzet",
+      "title": "De opzet van het referentiekader rekenen",
+      "url": "https://www.slo.nl/handreikingen/vmbo/handreiking-se-rekenen-vmbo-havo/referentieniveaus-rekenen/opzet-referentiekader-rekenen/",
+      "version": "7 oktober 2025",
+      "kind": "official_curriculum_explanation",
+      "locator": "Domeinen en vormen van beheersing",
+      "note": "Vier domeinen en onderscheid paraat/functioneel/weten waarom; geen conversie van tiers naar referentieniveau."
+    },
+    {
+      "id": "repo",
+      "title": "Actuele Oefenlab-repository",
+      "url": "https://github.com/jtreinders/Oefenlab/tree/88f3d64ef0b7cceb44b3b86cab79ce92df077fd6",
+      "version": "88f3d64ef0b7cceb44b3b86cab79ce92df077fd6",
+      "kind": "implementation_evidence",
+      "locator": "site/wiskunde/rekenlab/; bronnen/rekenlab/; overdracht/rekenlab-*",
+      "note": "Officiële bron van twintig lokale skillIds en implementatie; geen onderwijsnorm."
+    },
+    {
+      "id": "user-history",
+      "title": "Herkomstverklaring opdrachtgever in deze chat",
+      "url": null,
+      "version": "21 oktober 2026",
+      "kind": "historical_user_statement",
+      "locator": "Fases 18–20, zoals opnieuw door opdrachtgever beschreven",
+      "note": "152=50+32+40+30; later 157 zonder domeindelta; 348=216 PO+132 vmbo; 35=10+7+10+8. Oorspronkelijke records niet teruggevonden. Geen definities afgeleid uit aantallen."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "PO10A",
+      "label": "Gehele en decimale getallen",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 10A, Staatsblad p. 7",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO10B",
+      "label": "Breuken",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 10B, Staatsblad p. 7",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO10C",
+      "label": "Verhoudingen",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 10C, Staatsblad p. 7",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO11A",
+      "label": "Grootheden en eenheden",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 11A, Staatsblad p. 7",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO12A",
+      "label": "Data",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 12A, Staatsblad p. 7",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO13A",
+      "label": "Patronen en verbanden",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 13A, Staatsblad p. 8",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO14A",
+      "label": "Meetkunde",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 14A, Staatsblad p. 8",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO15A",
+      "label": "Probleemoplossen",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 15A, Staatsblad p. 8",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO15B",
+      "label": "Modelleren",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 15B, Staatsblad p. 8",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO15C",
+      "label": "Algoritmes",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 15C, Staatsblad p. 8",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO16A",
+      "label": "Taal en representaties",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 16A, Staatsblad p. 9",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO16B",
+      "label": "Instrumenten",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 16B, Staatsblad p. 9",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO17A",
+      "label": "Attitude",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 17A, Staatsblad p. 9",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO18A",
+      "label": "Werkelijkheid",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 18A, Staatsblad p. 9",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "PO18B",
+      "label": "Andere leergebieden",
+      "sourceId": "wet2026",
+      "locator": "bijlage 1 B, kerndoel 18B, Staatsblad p. 9",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO10A",
+      "label": "Getallen en grootheden",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 10A, Staatsblad p. 29",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO10B",
+      "label": "Vergelijkingen",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 10B, Staatsblad p. 30",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO11A",
+      "label": "Data",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 11A, Staatsblad p. 30",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO11B",
+      "label": "Kans",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 11B, Staatsblad p. 30",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO12A",
+      "label": "Patronen en verbanden",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 12A, Staatsblad p. 30",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO13A",
+      "label": "Meetkunde",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 13A, Staatsblad p. 31",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO14A",
+      "label": "Probleemoplossen",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 14A, Staatsblad p. 31",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO14B",
+      "label": "Modelleren",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 14B, Staatsblad p. 31",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO14C",
+      "label": "Aantonen",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 14C, Staatsblad p. 31",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO14D",
+      "label": "Algoritmes",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 14D, Staatsblad p. 32",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO15A",
+      "label": "Taal en representaties",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 15A, Staatsblad p. 32",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO15B",
+      "label": "Instrumenten",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 15B, Staatsblad p. 32",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO16A",
+      "label": "Attitude",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 16A, Staatsblad p. 32",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO17A",
+      "label": "Werkelijkheid",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 17A, Staatsblad p. 33",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "VO17B",
+      "label": "Andere leergebieden",
+      "sourceId": "wet2026",
+      "locator": "artikel II F, nieuwe bijlage 1 onderdeel B, kerndoel 17B, Staatsblad p. 33",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "CE-BB-K4",
+      "label": "Lineaire woordverbanden",
+      "sourceId": "cvte2027",
+      "locator": "§1.2 WI/K/4, p. 7–8",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "CE-KB-K4",
+      "label": "Verbanden en formules KB",
+      "sourceId": "cvte2027",
+      "locator": "§2.2 WI/K/4, p. 15–17",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "CE-GT-K4",
+      "label": "Verbanden en formules GT",
+      "sourceId": "cvte2027",
+      "locator": "§3.2 WI/K/4 en WI/V/1, p. 25–27",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "CE-ALL-K5",
+      "label": "Rekenen meten schatten",
+      "sourceId": "cvte2027",
+      "locator": "§1.2 p. 8; §2.2 p. 17; §3.2 p. 27–28, WI/K/5; specificaties per leerweg beoordelen",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "CE-ALL-K6",
+      "label": "Meetkunde met leerwegverschillen",
+      "sourceId": "cvte2027",
+      "locator": "§1.2 p. 9; §2.2 p. 18; §3.2 p. 28–29, WI/K/6; geen uniforme scope",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO17-G",
+      "label": "Getalbegrip en bewerkingen",
+      "sourceId": "slo2017",
+      "locator": "p. 15–36; jaarhoofdstukken p. 97–132",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO17-V",
+      "label": "Verhoudingen",
+      "sourceId": "slo2017",
+      "locator": "p. 37–44; jaarhoofdstukken p. 97–132",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO17-M",
+      "label": "Meten en meetkunde",
+      "sourceId": "slo2017",
+      "locator": "p. 45–66; jaarhoofdstukken p. 97–132",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO17-B",
+      "label": "Verbanden",
+      "sourceId": "slo2017",
+      "locator": "p. 67–70; jaarhoofdstukken p. 97–132",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO2F-G",
+      "label": "Getallen",
+      "sourceId": "slo2f",
+      "locator": "p. 13–34",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO2F-V",
+      "label": "Verhoudingen",
+      "sourceId": "slo2f",
+      "locator": "p. 35–52",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO2F-M",
+      "label": "Meten en meetkunde",
+      "sourceId": "slo2f",
+      "locator": "p. 53–90",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "SLO2F-B",
+      "label": "Verbanden",
+      "sourceId": "slo2f",
+      "locator": "p. 91–130",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-K7",
+      "label": "Informatieverwerking statistiek en grafen",
+      "sourceId": "examenprogramma",
+      "locator": "WI/K/7, eindterm 10, p. 5; BB/KB/GL-TL",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-K8",
+      "label": "Geïntegreerde activiteiten",
+      "sourceId": "examenprogramma",
+      "locator": "WI/K/8, eindterm 11, p. 5",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-V2",
+      "label": "Verrijkingsopdrachten",
+      "sourceId": "examenprogramma",
+      "locator": "WI/V/2, eindterm 13, p. 6; GL-TL",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-V3",
+      "label": "Informatie zelfstandig verwerken",
+      "sourceId": "examenprogramma",
+      "locator": "WI/V/3, eindterm 14, p. 6; GL-TL",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-K1",
+      "label": "Loopbaan en maatschappelijke oriëntatie",
+      "sourceId": "examenprogramma",
+      "locator": "WI/K/1, eindterm 1, p. 4; BB/KB/GL-TL",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-K2",
+      "label": "Communiceren samenwerken en informatie",
+      "sourceId": "examenprogramma",
+      "locator": "WI/K/2, eindterm 2, p. 4; BB/KB/GL-TL",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-K3",
+      "label": "Wiskundige leervaardigheden",
+      "sourceId": "examenprogramma",
+      "locator": "WI/K/3, eindterm 3, p. 4; BB/KB/GL-TL",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-V1",
+      "label": "Formelere en complexe technieken",
+      "sourceId": "examenprogramma",
+      "locator": "WI/V/1, eindterm 12, p. 6; GL-TL",
+      "status": "source_anchor_confirmed"
+    },
+    {
+      "id": "EP-V4",
+      "label": "Vaardigheden in samenhang",
+      "sourceId": "examenprogramma",
+      "locator": "WI/V/4, eindterm 15, p. 6; GL-TL",
+      "status": "source_anchor_confirmed"
+    }
+  ],
+  "checkedOn": "2026-10-21"
+}
