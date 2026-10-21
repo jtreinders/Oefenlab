@@ -1,10 +1,10 @@
 # Rekenhuis v1.0 — fase 4: landgoed, tuin en sport
 
-Datum: 21 oktober 2026. Status: **Ter controle**. Branch: `feature/rekenhuis-fase4`; doelbranch: `main`. Niet samengevoegd of gepubliceerd. Fase 5 is niet gestart.
+Datum: 21 oktober 2026. De implementatie is geleverd via [PR #59](https://github.com/jtreinders/Oefenlab/pull/59). GitHub registreert dat deze PR tijdens de afronding buiten deze Codex-sessie is samengevoegd. Codex heeft geen merge- of publicatiehandeling uitgevoerd. Dit definitieve testrapport wordt als documentatievervolg afzonderlijk ter controle aangeboden. Branch: `feature/rekenhuis-fase4`; doelbranch: `main`. Fase 5 is niet gestart.
 
 ## Vooronderzoek en afbakening
 
-De actuele `AGENTS.md`, `overdracht/ONTWIKKELAFSPRAKEN.md`, Rekenhuis-modules, bronbestanden, fase-3-overdracht en tests zijn gelezen. Fase 3 is via PR #55 opgenomen in `main`. Het aanvankelijke uitgangspunt was `c54c934` (Rekenlab G2 en Bloedsomlooplab). Tijdens de eindcontrole is de branch zonder conflicten bijgewerkt naar de toen nieuwste `main`, `7ff1b98`, met Rekenlab G3 (PR #57). De G3-overdracht is gelezen en de gecombineerde modelproef is opnieuw uitgevoerd. Bestaande remote branches en open PR's zijn gecontroleerd; bij aanvang waren er geen open PR's. Bij de eindcontrole was Claude-PR #58 geopend voor een algemene niveaulabeltest, buiten de Rekenhuis-scope. Er waren geen nieuwe wijzigingen in de Rekenhuis-code of ontwikkelafspraken tussen de fase-3-oplevering en deze basis.
+De actuele `AGENTS.md`, `overdracht/ONTWIKKELAFSPRAKEN.md`, Rekenhuis-modules, bronbestanden, fase-3-overdracht en tests zijn gelezen. Fase 3 is via PR #55 opgenomen in `main`. Het aanvankelijke uitgangspunt was `c54c934` (Rekenlab G2 en Bloedsomlooplab). Tijdens de eindcontrole is de branch zonder conflicten bijgewerkt naar de toen nieuwste `main`, `7ff1b98`, met Rekenlab G3 (PR #57). Daarna is de inmiddels goedgekeurde algemene auditcorrectie uit PR #58 meegenomen; de laatste basis is `0b48d45`. De G3-overdracht is gelezen en de gecombineerde modelproef is opnieuw uitgevoerd. Bestaande remote branches en open PR's zijn gecontroleerd; bij aanvang waren er geen open PR's. Claude-PR #58 voor de algemene niveaulabeltest is tijdens de eindcontrole door de eigenaar samengevoegd en daarna vanuit main overgenomen. Er is in deze PR geen eigen wijziging aan die algemene test. Er waren geen nieuwe wijzigingen in de Rekenhuis-code of ontwikkelafspraken tussen de fase-3-oplevering en deze basis.
 
 Vóór implementatie is de voorgestelde structuur beschreven: afzonderlijke landgoedconfiguratie, model, renderer en bediening, met behoud van de bestaande binnenengine. De expliciete fase-4-opdracht geeft de scope; release blijft afzonderlijk ter goedkeuring. Er zijn geen gedeelde sitebestanden, referentielabs, algemene controlegereedschappen of andere apps aangepast.
 
@@ -98,10 +98,10 @@ De volledige uitvoer staat in [rekenhuis-fase4-tests.txt](rekenhuis-fase4-tests.
 | `python bronnen/tests/audit-controles.py` | Geslaagd |
 | `python tools/browsertest.py` | **61 pagina's in orde**; alleen de twee in AGENTS.md bekende Schakelingenlab-scrollwaarschuwingen |
 | Bestaande `audit-browser.py`, `bediening-browser.py`, `animatie-herstel-browser.py` | Geslaagd |
-| Bestaande `ruimte-browser.py` | **Bestaande fout** op regel 50: vast aantal van 22 niveaulabels, terwijl Bloedsomlooplab een 23e label toevoegde. Startpagina, onderdelen en test zijn in deze PR ongewijzigd. Dit wordt afzonderlijk behandeld in [PR #58](https://github.com/jtreinders/Oefenlab/pull/58). De proef stopt daar; latere checks uit dat bestand zijn daarmee niet volledig doorlopen. |
+| Bestaande `ruimte-browser.py` | **Geslaagd**, inclusief alle 3D-/2D-families, animatieklok, bronpauze en WebGL-terugval. De aanvankelijk aangetroffen vaste telling van 22 niveaulabels is door de eigenaar afzonderlijk opgelost via [PR #58](https://github.com/jtreinders/Oefenlab/pull/58); die nieuwe main is meegenomen en de volledige proef is herhaald. |
 | `git diff --check` | Geslaagd |
 
-Browsercontroles gebruiken de lokaal geïnstalleerde Edge/Chromium. De algemene repositorytool draait via een lokale runner die uitsluitend de browserbinary kiest; controlegereedschappen in de repository zijn niet gewijzigd. Tests blijven ontwikkelgereedschap. Fysieke tabletbediening is niet getest. GitHub voert de PR-controles opnieuw uit; de algemene workflow kan door de hierboven genoemde bestaande testfout rood blijven totdat de afzonderlijke correctie is goedgekeurd.
+Browsercontroles gebruiken de lokaal geïnstalleerde Edge/Chromium. De algemene repositorytool draait via een lokale runner die uitsluitend de browserbinary kiest; controlegereedschappen in de repository zijn niet gewijzigd. Tests blijven ontwikkelgereedschap. Fysieke tabletbediening is niet getest. GitHub voert de PR-controles opnieuw uit. De eerder aangetroffen algemene testfout is in de laatste basis opgelost; de volledige lokale herhaling slaagt.
 
 ## Visuele richting, grenzen en vervolg
 

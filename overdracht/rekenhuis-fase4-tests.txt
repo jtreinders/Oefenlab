@@ -1,5 +1,5 @@
 Rekenhuis fase 4 - lokale testuitvoer, 21 oktober 2026
-Basis: origin/main 7ff1b98; eigen branch feature/rekenhuis-fase4
+Basis: origin/main 0b48d45 (G3 en goedgekeurde auditcorrectie PR #58); eigen branch feature/rekenhuis-fase4
 Node v24 / Python 3.13 / geinstalleerde Edge (Chromium) via Playwright.
 De lokale runner voor tools/browsertest.py kiest alleen de browserbinary.
 
@@ -252,12 +252,25 @@ PASS voorkeur voor minder beweging
 Alle gerichte browsercontroles geslaagd; geen JavaScript-fouten.
 
 
-=== Ruimte-browser: bestaande fout, afzonderlijke PR #58 ===
-Traceback (most recent call last):
-  File "C:\Users\Gebruiker\Documents\Codex\2026-10-20\oefenlab-rekenhuis-v1-0-ontwikkelfase-1\work\Oefenlab\bronnen\tests\ruimte-browser.py", line 50, in <module>
-    assert len(actual)==22 and actual.count('2 vmbo')==5 and actual.count('3/4 vmbo')==7 and actual.count('Voorkennis')==1,actual
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ['2 vmbo', '2 vmbo', '2 vmbo', '2 vmbo', 'Voorkennis', '2 vmbo', '3/4 vmbo', '3/4 vmbo', '3/4 vmbo', '3/4 vmbo', '4 vmbo', 'Havo-vwo', 'Havo-vwo', '3 vmbo', '3 vmbo', '4 vmbo', '4 vmbo', '3 vmbo', '3/4 vmbo', '3/4 vmbo', '3/4 vmbo', '2 vmbo / 2 havo-vwo', '2 vmbo (BB, kader, TL)']
+=== Ruimte-browser na goedgekeurde main-correctie PR #58 ===
+PASS alle 31 tegels, 21 niveaulabels en typeringen gerenderd op desktop en mobiel
+PASS overbodige kijkstanden verwijderd; oorspronkelijke pagina�s laden
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/druk.html
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/hefbomen-katrollen.html
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/verkeerslab.html
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/stoffenlab.html?tab=verken&onderdeel=fa
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/scheidingslab.html?tab=verken&onderdeel=sf
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/deeltjeslab.html?tab=verken&onderdeel=at
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/gaslab.html?tab=verken&onderdeel=gas
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/materialenlab.html?tab=verken&onderdeel=co
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/massalab.html
+PASS ��n kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/titreerlab.html
+PASS Druk: vijf contactoppervlaktes, echte bronpauze, hervatten en herstart
+PASS ruimtelijke boot, waterlijn, massa/dichtheid/diepgang uit ��n balans en helling van 25�
+PASS bootopgaven: dezelfde massa, diepgang en aangrijpingspunten in 2D/3D
+PASS zichtbare afzonderlijke druppels bij drie buretstanden, pool, bronvolume en echte pauze
+PASS gedeelde klok en herstart in alle labfamilies en oorspronkelijke Straling-speler
+PASS WebGL-terugval; geen JavaScript-fouten
 
 
 === Animatie-herstel-browser ===
