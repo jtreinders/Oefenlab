@@ -15,20 +15,40 @@
           "questionId": "demo-A:q1",
           "skillId": "a.mul",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2674696781,
           "tier": 1,
           "variant": "direct",
           "features": {
+            "numberRange": [
+              2,
+              4
+            ],
+            "coverageKey": "anchors",
+            "contentKey": "a.mul:[2,4]",
+            "operations": [
+              "multiply"
+            ],
+            "strategy": "table-relation",
+            "steps": 1,
+            "conceptualComplexity": "anchors",
+            "contextComplexity": 0,
             "tables": [
               1,
               2,
               5,
               10
             ],
-            "maxFactor": 10,
-            "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "table": 2,
+            "tableBand": "anchors",
+            "partner": 4,
+            "maxFactor": 4,
+            "focusTable": null,
+            "representation": "number",
+            "variant": "direct",
+            "prerequisiteSkills": [],
+            "priorKnowledge": [],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -50,20 +70,34 @@
           "questionId": "demo-A:q2",
           "skillId": "a.divide",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 1034165246,
           "tier": 1,
           "variant": "direct",
           "features": {
-            "tables": [
+            "numberRange": [
               1,
-              2,
-              5,
-              10
+              1
             ],
-            "maxFactor": 9,
+            "coverageKey": "inverse-table",
+            "contentKey": "a.divide:[1,1]",
+            "operations": [
+              "divide"
+            ],
+            "strategy": "inverse-table",
             "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "inverse-table",
+            "contextComplexity": 0,
+            "table": 1,
+            "representation": "number",
+            "variant": "direct",
+            "prerequisiteSkills": [
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -85,20 +119,34 @@
           "questionId": "demo-A:q3",
           "skillId": "a.missing",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 3688601007,
           "tier": 1,
           "variant": "left",
           "features": {
-            "tables": [
-              1,
+            "numberRange": [
               2,
-              5,
-              10
+              12
             ],
-            "maxFactor": 8,
+            "coverageKey": "inverse-table",
+            "contentKey": "a.missing:[2,12]",
+            "operations": [
+              "divide"
+            ],
+            "strategy": "inverse-table",
             "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "inverse-table",
+            "contextComplexity": 0,
+            "table": 2,
+            "representation": "number",
+            "variant": "left",
+            "prerequisiteSkills": [
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -120,20 +168,33 @@
           "questionId": "demo-A:q4",
           "skillId": "a.remainder",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2048069472,
           "tier": 1,
           "variant": "direct",
           "features": {
-            "tables": [
-              1,
+            "numberRange": [
               2,
-              5,
-              10
+              12
             ],
-            "maxFactor": 8,
+            "coverageKey": "quotient-remainder",
+            "contentKey": "a.remainder:[12,2,\"quotient-remainder\"]",
+            "operations": [
+              "divide"
+            ],
+            "strategy": "quotient-and-remainder",
             "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "quotient-remainder",
+            "contextComplexity": 0,
+            "representation": "remainder",
+            "variant": "direct",
+            "prerequisiteSkills": [
+              "a.divide"
+            ],
+            "priorKnowledge": [
+              "a.divide"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -155,20 +216,33 @@
           "questionId": "demo-A:q5",
           "skillId": "a.context",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 407537937,
           "tier": 1,
           "variant": "multiply",
           "features": {
-            "tables": [
-              1,
-              2,
-              5,
-              10
+            "numberRange": [
+              10,
+              70
             ],
-            "maxFactor": 7,
+            "coverageKey": "total",
+            "contentKey": "a.context:[10,7,\"total\"]",
+            "operations": [
+              "multiply"
+            ],
+            "strategy": "total",
             "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "total",
+            "contextComplexity": 1,
+            "representation": "number",
+            "variant": "multiply",
+            "prerequisiteSkills": [
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -190,20 +264,34 @@
           "questionId": "demo-A:q6",
           "skillId": "a.order",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 3061973698,
           "tier": 1,
           "variant": "product-first",
           "features": {
-            "tables": [
-              1,
+            "numberRange": [
               2,
-              5,
-              10
+              18
             ],
-            "maxFactor": 6,
+            "coverageKey": "1:product-first",
+            "contentKey": "a.order:[\"5 + 2 × 9\"]",
+            "operations": [
+              "add",
+              "multiply"
+            ],
+            "strategy": "order-of-operations",
             "steps": 2,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "1:product-first",
+            "contextComplexity": 0,
+            "representation": "number",
+            "variant": "product-first",
+            "prerequisiteSkills": [
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -225,20 +313,40 @@
           "questionId": "demo-A:q7",
           "skillId": "a.mul",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 1421442163,
           "tier": 1,
           "variant": "context",
           "features": {
+            "numberRange": [
+              1,
+              3
+            ],
+            "coverageKey": "anchors",
+            "contentKey": "a.mul:[1,3]",
+            "operations": [
+              "multiply"
+            ],
+            "strategy": "table-relation",
+            "steps": 1,
+            "conceptualComplexity": "anchors",
+            "contextComplexity": 1,
             "tables": [
               1,
               2,
               5,
               10
             ],
-            "maxFactor": 5,
-            "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "table": 1,
+            "tableBand": "anchors",
+            "partner": 3,
+            "maxFactor": 3,
+            "focusTable": null,
+            "representation": "number",
+            "variant": "context",
+            "prerequisiteSkills": [],
+            "priorKnowledge": [],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -260,20 +368,34 @@
           "questionId": "demo-A:q8",
           "skillId": "a.divide",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 4075877924,
           "tier": 1,
           "variant": "inverse",
           "features": {
-            "tables": [
+            "numberRange": [
               1,
-              2,
-              5,
-              10
+              1
             ],
-            "maxFactor": 5,
+            "coverageKey": "inverse-table",
+            "contentKey": "a.divide:[1,1]",
+            "operations": [
+              "divide"
+            ],
+            "strategy": "inverse-table",
             "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "inverse-table",
+            "contextComplexity": 0,
+            "table": 1,
+            "representation": "number",
+            "variant": "inverse",
+            "prerequisiteSkills": [
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -295,20 +417,34 @@
           "questionId": "demo-A:q9",
           "skillId": "a.missing",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2435346389,
           "tier": 1,
           "variant": "right",
           "features": {
-            "tables": [
+            "numberRange": [
               1,
-              2,
-              5,
-              10
+              7
             ],
-            "maxFactor": 5,
+            "coverageKey": "inverse-table",
+            "contentKey": "a.missing:[1,7]",
+            "operations": [
+              "divide"
+            ],
+            "strategy": "inverse-table",
             "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "inverse-table",
+            "contextComplexity": 0,
+            "table": 1,
+            "representation": "number",
+            "variant": "right",
+            "prerequisiteSkills": [
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -330,20 +466,33 @@
           "questionId": "demo-A:q10",
           "skillId": "a.remainder",
           "generatorId": "prototype.A",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 794814854,
           "tier": 1,
           "variant": "context",
           "features": {
-            "tables": [
-              1,
+            "numberRange": [
               2,
-              5,
               10
             ],
-            "maxFactor": 5,
+            "coverageKey": "quotient-remainder",
+            "contentKey": "a.remainder:[10,2,\"quotient-remainder\"]",
+            "operations": [
+              "divide"
+            ],
+            "strategy": "quotient-and-remainder",
             "steps": 1,
-            "tierBasis": "tafels, getalgrootte, context en denkstappen"
+            "conceptualComplexity": "quotient-remainder",
+            "contextComplexity": 0,
+            "representation": "remainder",
+            "variant": "context",
+            "prerequisiteSkills": [
+              "a.divide"
+            ],
+            "priorKnowledge": [
+              "a.divide"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -383,15 +532,31 @@
           "questionId": "demo-B:q1",
           "skillId": "b.recognize",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2674696781,
           "tier": 1,
           "variant": "strip",
           "features": {
-            "denominator": 4,
+            "numberRange": [
+              1,
+              2
+            ],
+            "coverageKey": "unit",
+            "contentKey": "b.recognize:[1,2]",
+            "operations": [
+              "fraction"
+            ],
+            "strategy": "count-equal-parts",
+            "steps": 1,
+            "conceptualComplexity": "unit",
+            "contextComplexity": 0,
+            "denominator": 2,
             "representations": "strip",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "representation": "strip",
+            "variant": "strip",
+            "prerequisiteSkills": [],
+            "priorKnowledge": [],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -413,15 +578,34 @@
           "questionId": "demo-B:q2",
           "skillId": "b.equivalent",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 1034165246,
           "tier": 1,
           "variant": "expand",
           "features": {
-            "denominator": 4,
-            "representations": "symbolic",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "numberRange": [
+              1,
+              4
+            ],
+            "coverageKey": "expand",
+            "contentKey": "b.equivalent:[1,2,4]",
+            "operations": [
+              "multiply",
+              "divide"
+            ],
+            "strategy": "same-scale-factor",
+            "steps": 1,
+            "conceptualComplexity": "expand",
+            "contextComplexity": 0,
+            "representation": "fraction",
+            "variant": "expand",
+            "prerequisiteSkills": [
+              "b.recognize"
+            ],
+            "priorKnowledge": [
+              "b.recognize"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -443,15 +627,33 @@
           "questionId": "demo-B:q3",
           "skillId": "b.simplify",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 3688601007,
           "tier": 1,
           "variant": "proper",
           "features": {
-            "denominator": 4,
-            "representations": "symbolic",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "numberRange": [
+              2,
+              4
+            ],
+            "coverageKey": "prime-factor",
+            "contentKey": "b.simplify:[2,4]",
+            "operations": [
+              "divide"
+            ],
+            "strategy": "common-factor",
+            "steps": 1,
+            "conceptualComplexity": "prime-factor",
+            "contextComplexity": 0,
+            "representation": "fraction",
+            "variant": "proper",
+            "prerequisiteSkills": [
+              "b.equivalent"
+            ],
+            "priorKnowledge": [
+              "b.equivalent"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -473,15 +675,33 @@
           "questionId": "demo-B:q4",
           "skillId": "b.compare",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2048069472,
           "tier": 1,
           "variant": "same",
           "features": {
-            "denominator": 4,
-            "representations": "symbolic",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "numberRange": [
+              1,
+              2
+            ],
+            "coverageKey": "same",
+            "contentKey": "b.compare:[\"1/2\",\"1/2\"]",
+            "operations": [
+              "compare"
+            ],
+            "strategy": "compare-fractions",
+            "steps": 1,
+            "conceptualComplexity": "same",
+            "contextComplexity": 0,
+            "representation": "text",
+            "variant": "same",
+            "prerequisiteSkills": [
+              "b.equivalent"
+            ],
+            "priorKnowledge": [
+              "b.equivalent"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -503,15 +723,34 @@
           "questionId": "demo-B:q5",
           "skillId": "b.order",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 407537937,
           "tier": 1,
           "variant": "ascending",
           "features": {
-            "denominator": 4,
-            "representations": "symbolic",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "numberRange": [
+              0,
+              0
+            ],
+            "coverageKey": "same-denominator",
+            "contentKey": "b.order:[\"1/4\",\"1/2\",\"3/4\"]",
+            "operations": [
+              "compare",
+              "order"
+            ],
+            "strategy": "fraction-order",
+            "steps": 2,
+            "conceptualComplexity": "same-denominator",
+            "contextComplexity": 0,
+            "representation": "text",
+            "variant": "ascending",
+            "prerequisiteSkills": [
+              "b.compare"
+            ],
+            "priorKnowledge": [
+              "b.compare"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -533,15 +772,34 @@
           "questionId": "demo-B:q6",
           "skillId": "b.add",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 3061973698,
           "tier": 1,
           "variant": "same",
           "features": {
-            "denominator": 4,
-            "representations": "symbolic",
+            "numberRange": [
+              0,
+              0
+            ],
+            "coverageKey": "same",
+            "contentKey": "b.add:[\"1/2\",\"1/2\"]",
+            "operations": [
+              "add"
+            ],
+            "strategy": "common-denominator",
+            "steps": 1,
+            "conceptualComplexity": "same",
+            "contextComplexity": 0,
             "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "representation": "fraction",
+            "variant": "same",
+            "prerequisiteSkills": [
+              "b.equivalent"
+            ],
+            "priorKnowledge": [
+              "b.equivalent"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -563,15 +821,34 @@
           "questionId": "demo-B:q7",
           "skillId": "b.subtract",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 1421442163,
           "tier": 1,
           "variant": "same",
           "features": {
-            "denominator": 4,
-            "representations": "symbolic",
+            "numberRange": [
+              0,
+              0
+            ],
+            "coverageKey": "same",
+            "contentKey": "b.subtract:[\"1/2\",\"1/2\"]",
+            "operations": [
+              "subtract"
+            ],
+            "strategy": "common-denominator",
+            "steps": 1,
+            "conceptualComplexity": "same",
+            "contextComplexity": 0,
             "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "representation": "fraction",
+            "variant": "same",
+            "prerequisiteSkills": [
+              "b.equivalent"
+            ],
+            "priorKnowledge": [
+              "b.equivalent"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -593,15 +870,36 @@
           "questionId": "demo-B:q8",
           "skillId": "b.quantity",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 4075877924,
           "tier": 1,
           "variant": "direct",
           "features": {
-            "denominator": 5,
-            "representations": "symbolic",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "numberRange": [
+              1,
+              4
+            ],
+            "coverageKey": "unit",
+            "contentKey": "b.quantity:[1,2,4]",
+            "operations": [
+              "divide",
+              "multiply"
+            ],
+            "strategy": "divide-then-multiply",
+            "steps": 1,
+            "conceptualComplexity": "unit",
+            "contextComplexity": 0,
+            "representation": "number",
+            "variant": "direct",
+            "prerequisiteSkills": [
+              "a.divide",
+              "b.recognize"
+            ],
+            "priorKnowledge": [
+              "a.divide",
+              "b.recognize"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -623,15 +921,31 @@
           "questionId": "demo-B:q9",
           "skillId": "b.recognize",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2435346389,
           "tier": 1,
           "variant": "numberline",
           "features": {
-            "denominator": 5,
+            "numberRange": [
+              1,
+              2
+            ],
+            "coverageKey": "unit",
+            "contentKey": "b.recognize:[1,2]",
+            "operations": [
+              "fraction"
+            ],
+            "strategy": "count-equal-parts",
+            "steps": 1,
+            "conceptualComplexity": "unit",
+            "contextComplexity": 0,
+            "denominator": 2,
             "representations": "numberline",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "representation": "numberline",
+            "variant": "numberline",
+            "prerequisiteSkills": [],
+            "priorKnowledge": [],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -653,15 +967,34 @@
           "questionId": "demo-B:q10",
           "skillId": "b.equivalent",
           "generatorId": "prototype.B",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 794814854,
           "tier": 1,
           "variant": "missing",
           "features": {
-            "denominator": 5,
-            "representations": "symbolic",
-            "unlikeDenominators": false,
-            "tierBasis": "noemers, gelijknamigheid en representatie"
+            "numberRange": [
+              2,
+              9
+            ],
+            "coverageKey": "missing-numerator",
+            "contentKey": "b.equivalent:[2,3,9]",
+            "operations": [
+              "multiply",
+              "divide"
+            ],
+            "strategy": "same-scale-factor",
+            "steps": 1,
+            "conceptualComplexity": "missing-numerator",
+            "contextComplexity": 0,
+            "representation": "number",
+            "variant": "missing",
+            "prerequisiteSkills": [
+              "b.recognize"
+            ],
+            "priorKnowledge": [
+              "b.recognize"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -701,16 +1034,30 @@
           "questionId": "demo-C:q1",
           "skillId": "c.read",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2674696781,
           "tier": 1,
           "variant": "row",
           "features": {
-            "slope": 1,
-            "intercept": 2,
-            "negative": false,
+            "numberRange": [
+              0,
+              7
+            ],
+            "coverageKey": "value",
+            "contentKey": "c.read:[[1,2,3,4],[4,5,6,7]]",
+            "operations": [
+              "read",
+              "compare"
+            ],
+            "strategy": "read-given-data",
             "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "conceptualComplexity": "value",
+            "contextComplexity": 0,
+            "representation": "table-read",
+            "variant": "row",
+            "prerequisiteSkills": [],
+            "priorKnowledge": [],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -732,16 +1079,37 @@
           "questionId": "demo-C:q2",
           "skillId": "c.fill",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 1034165246,
           "tier": 1,
           "variant": "next",
           "features": {
+            "numberRange": [
+              0,
+              3
+            ],
+            "coverageKey": "increasing",
+            "contentKey": "c.fill:[1,0,[0,1,2,3]]",
+            "operations": [
+              "subtract",
+              "add"
+            ],
+            "strategy": "infer-linear-rule",
+            "steps": 2,
+            "conceptualComplexity": "proportional",
+            "contextComplexity": 0,
             "slope": 1,
-            "intercept": 2,
+            "intercept": 0,
             "negative": false,
-            "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "representation": "table-fill",
+            "variant": "next",
+            "prerequisiteSkills": [
+              "c.read"
+            ],
+            "priorKnowledge": [
+              "c.read"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -763,16 +1131,35 @@
           "questionId": "demo-C:q3",
           "skillId": "c.point",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 3688601007,
           "tier": 1,
           "variant": "one",
           "features": {
-            "slope": 2,
-            "intercept": 2,
-            "negative": false,
-            "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "numberRange": [
+              0,
+              6
+            ],
+            "coverageKey": "positive-x:positive-y",
+            "contentKey": "c.point:[{\"x\":1,\"y\":4}]",
+            "operations": [
+              "coordinates"
+            ],
+            "strategy": "x-then-y",
+            "steps": 2,
+            "conceptualComplexity": "positive-x:positive-y",
+            "contextComplexity": 0,
+            "coordinateStep": 1,
+            "pointCount": 1,
+            "representation": "points",
+            "variant": "one",
+            "prerequisiteSkills": [
+              "c.read"
+            ],
+            "priorKnowledge": [
+              "c.read"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -794,16 +1181,38 @@
           "questionId": "demo-C:q4",
           "skillId": "c.formula",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2048069472,
           "tier": 1,
-          "variant": "positive",
+          "variant": "regel",
           "features": {
-            "slope": 2,
-            "intercept": 2,
-            "negative": false,
+            "numberRange": [
+              0,
+              3
+            ],
+            "coverageKey": "proportional",
+            "contentKey": "c.formula:[1,0,[0,1,2,3]]",
+            "operations": [
+              "multiply"
+            ],
+            "strategy": "substitute-linear-rule",
             "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "conceptualComplexity": "proportional",
+            "contextComplexity": 0,
+            "slope": 1,
+            "intercept": 0,
+            "negative": false,
+            "representation": "table-input",
+            "variant": "regel",
+            "prerequisiteSkills": [
+              "c.fill",
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "c.fill",
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -825,16 +1234,38 @@
           "questionId": "demo-C:q5",
           "skillId": "c.graph",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 407537937,
           "tier": 1,
-          "variant": "positive",
+          "variant": "regel",
           "features": {
-            "slope": 2,
-            "intercept": 1,
-            "negative": false,
+            "numberRange": [
+              3,
+              12
+            ],
+            "coverageKey": "proportional",
+            "contentKey": "c.graph:[2,0,[3,4,5,6]]",
+            "operations": [
+              "multiply"
+            ],
+            "strategy": "substitute-linear-rule",
             "steps": 4,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "conceptualComplexity": "proportional",
+            "contextComplexity": 0,
+            "slope": 2,
+            "intercept": 0,
+            "negative": false,
+            "representation": "graph",
+            "variant": "regel",
+            "prerequisiteSkills": [
+              "c.formula",
+              "c.point"
+            ],
+            "priorKnowledge": [
+              "c.formula",
+              "c.point"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -861,16 +1292,36 @@
           "questionId": "demo-C:q6",
           "skillId": "c.interpret",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 3061973698,
           "tier": 1,
           "variant": "value",
           "features": {
-            "slope": 2,
-            "intercept": 1,
-            "negative": false,
+            "numberRange": [
+              0,
+              6
+            ],
+            "coverageKey": "value",
+            "contentKey": "c.interpret:[2,0,[0,1,2,3]]",
+            "operations": [
+              "multiply"
+            ],
+            "strategy": "substitute-linear-rule",
             "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "conceptualComplexity": "proportional",
+            "contextComplexity": 0,
+            "slope": 2,
+            "intercept": 0,
+            "negative": false,
+            "representation": "graph-read",
+            "variant": "value",
+            "prerequisiteSkills": [
+              "c.read"
+            ],
+            "priorKnowledge": [
+              "c.read"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -892,16 +1343,30 @@
           "questionId": "demo-C:q7",
           "skillId": "c.read",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 1421442163,
           "tier": 1,
           "variant": "context",
           "features": {
-            "slope": 2,
-            "intercept": 1,
-            "negative": false,
+            "numberRange": [
+              0,
+              5
+            ],
+            "coverageKey": "value",
+            "contentKey": "c.read:[[0,1,2,3],[2,3,4,5]]",
+            "operations": [
+              "read",
+              "compare"
+            ],
+            "strategy": "read-given-data",
             "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "conceptualComplexity": "value",
+            "contextComplexity": 1,
+            "representation": "table-read",
+            "variant": "context",
+            "prerequisiteSkills": [],
+            "priorKnowledge": [],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -923,16 +1388,37 @@
           "questionId": "demo-C:q8",
           "skillId": "c.fill",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 4075877924,
           "tier": 1,
           "variant": "gap",
           "features": {
-            "slope": 2,
+            "numberRange": [
+              0,
+              3
+            ],
+            "coverageKey": "increasing",
+            "contentKey": "c.fill:[1,0,[0,1,2,3]]",
+            "operations": [
+              "subtract",
+              "add"
+            ],
+            "strategy": "infer-linear-rule",
+            "steps": 2,
+            "conceptualComplexity": "proportional",
+            "contextComplexity": 0,
+            "slope": 1,
             "intercept": 0,
             "negative": false,
-            "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "representation": "table-fill",
+            "variant": "gap",
+            "prerequisiteSkills": [
+              "c.read"
+            ],
+            "priorKnowledge": [
+              "c.read"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -954,16 +1440,35 @@
           "questionId": "demo-C:q9",
           "skillId": "c.point",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 2435346389,
           "tier": 1,
           "variant": "two",
           "features": {
-            "slope": 2,
-            "intercept": 0,
-            "negative": false,
-            "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "numberRange": [
+              0,
+              7
+            ],
+            "coverageKey": "positive-x:positive-y",
+            "contentKey": "c.point:[{\"x\":3,\"y\":3},{\"x\":5,\"y\":4}]",
+            "operations": [
+              "coordinates"
+            ],
+            "strategy": "x-then-y",
+            "steps": 4,
+            "conceptualComplexity": "positive-x:positive-y",
+            "contextComplexity": 0,
+            "coordinateStep": 1,
+            "pointCount": 2,
+            "representation": "points",
+            "variant": "two",
+            "prerequisiteSkills": [
+              "c.read"
+            ],
+            "priorKnowledge": [
+              "c.read"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -985,16 +1490,38 @@
           "questionId": "demo-C:q10",
           "skillId": "c.formula",
           "generatorId": "prototype.C",
-          "generatorVersion": "1.0.0",
+          "generatorVersion": "2.0.0",
           "seed": 794814854,
           "tier": 1,
-          "variant": "negative",
+          "variant": "verband",
           "features": {
-            "slope": -2,
-            "intercept": 0,
-            "negative": true,
+            "numberRange": [
+              1,
+              8
+            ],
+            "coverageKey": "proportional",
+            "contentKey": "c.formula:[2,0,[1,2,3,4]]",
+            "operations": [
+              "multiply"
+            ],
+            "strategy": "substitute-linear-rule",
             "steps": 1,
-            "tierBasis": "helling, negatieve waarden en constructiestappen"
+            "conceptualComplexity": "proportional",
+            "contextComplexity": 0,
+            "slope": 2,
+            "intercept": 0,
+            "negative": false,
+            "representation": "table-input",
+            "variant": "verband",
+            "prerequisiteSkills": [
+              "c.fill",
+              "a.mul"
+            ],
+            "priorKnowledge": [
+              "c.fill",
+              "a.mul"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
           },
           "difficultyRelation": "appropriate",
           "helped": false,
@@ -1187,15 +1714,15 @@
       "tierBefore": 5,
       "tierAfter": 5,
       "decision": "consolidate",
-      "mastered": true,
-      "firstMastery": "mastery:a.mul:demo-adaptive-2:q1"
+      "mastered": false,
+      "firstMastery": null
     },
     {
       "questionId": "demo-adaptive-2:q2",
       "tierBefore": 5,
       "tierAfter": 5,
       "decision": "continue",
-      "mastered": true,
+      "mastered": false,
       "firstMastery": null
     },
     {
@@ -1203,7 +1730,7 @@
       "tierBefore": 5,
       "tierAfter": 5,
       "decision": "continue",
-      "mastered": true,
+      "mastered": false,
       "firstMastery": null
     },
     {
@@ -1212,7 +1739,7 @@
       "tierAfter": 5,
       "decision": "consolidate",
       "mastered": true,
-      "firstMastery": null
+      "firstMastery": "mastery:a.mul:demo-adaptive-2:q4"
     },
     {
       "questionId": "demo-adaptive-2:q5",

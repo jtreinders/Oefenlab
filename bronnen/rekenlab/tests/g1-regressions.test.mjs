@@ -178,8 +178,10 @@ test('G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakel
  // 240 antwoorden lang actief blijft. Dit is geen nieuwe productdrempel.
  const p=new Practice(undefined,null,{promoteStreak:100000}),ids=Object.keys(skills),owners=[];
  const s=skillState(p.learner,'a.mul');s.mastered=true;s.masteredAt=1000;s.tier=5;
+ // Geldige reeds bestaande beheersing heeft altijd een historisch eerste feit.
+ p.learner.firstMastery['a.mul']={eventId:'g1-existing-first',skillId:'a.mul',at:1000};
  s.history=Array.from({length:20},(_,i)=>({tier:5,correct:true,helped:false,variant:skills['a.mul'].variants[i%2]}));
- const rows=play(p,240,{ids,at:1000+8*86400000,respond:(q,i,p)=>{owners.push(p.session.pending.ownerSkillId);return {correct:q.skillId==='a.mul'};}});
+ const rows=play(p,240,{ids,at:1000+8*86400000,respond:(q,i,p)=>{assert.equal(s.mastered,true);owners.push(p.session.pending.ownerSkillId);return {correct:q.skillId==='a.mul'};}});
  assert.equal(new Set(rows.map(r=>r.questionId)).size,240);assert.equal(s.reviewPassedAt,null);assert.equal(s.mastered,true);
  for(const id of ids){
   const indices=[-1,...owners.flatMap((owner,i)=>owner===id?[i]:[]),owners.length];

@@ -16,8 +16,8 @@ async function main(){
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
  let count=0;const failures=[];
  async function context(width,touch=false,blocked=false){const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:touch});const pg=await ctx.newPage();pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});if(blocked)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});});return {ctx,pg};}
- async function fixture(pg,id,tier=1,variant=skills[id].variants[0]){
-  const p=new Practice();p.start({skillIds:[id],sessionId:'browser-'+id+'-'+tier,seed:42});p.session.pending.tier=tier;p.session.pending.variant=variant;p.internal=null;
+ async function fixture(pg,id,tier=1,variant=skills[id].variants[0],seed=42){
+  const p=new Practice();p.start({skillIds:[id],sessionId:'browser-'+id+'-'+tier,seed});p.session.pending.tier=tier;p.session.pending.variant=variant;p.session.pending.seed=seed;p.internal=null;
   await load(pg,p);return generate(p.session.pending);
  }
  async function load(pg,p){await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
@@ -36,8 +36,8 @@ async function main(){
   }
   await pg.locator('#check').press('Enter');await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor({state:'visible'});const feedback=await pg.locator('#feedback').innerText();assert.match(feedback,/✓ Goed/);
  }
- for(const width of (process.env.REKENLAB_QUICK?[1280]:[390,768,1280])){const {ctx,pg}=await context(width);for(const id of (process.env.REKENLAB_QUICK?[]:Object.keys(skills)))for(const tier of [1,5]){
-   const q=await fixture(pg,id,tier,skills[id].variants[tier===1?0:1]);await pg.locator('#reset').click();await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`${id} ${width}: overloop`);count++;
+ for(const width of (process.env.REKENLAB_QUICK?[1280]:[390,768,1280])){const {ctx,pg}=await context(width);for(const id of (process.env.REKENLAB_QUICK?[]:Object.keys(skills)))for(const tier of (width===1280?[1,2,3,4,5]:[1,5]))for(const variant of (width===1280?skills[id].variants:[skills[id].variants[tier===1?0:1]])){
+   const q=await fixture(pg,id,tier,variant);await pg.locator('#reset').click();await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`${id} ${width}: overloop`);count++;
   }
   if(width===1280){const q=await fixture(pg,'c.graph',3);await fill(pg,q,'mouse');await pg.screenshot({path:path.join(root,'../rekenlab-desktop.png'),fullPage:true});}
   await ctx.close();
@@ -82,6 +82,36 @@ async function main(){
    p=new Practice(state.learner,state.session);
   }await ctx.close();
  }
- assert.deepEqual(failures,[]);console.log(`PASS: ${count} vaardigheid/niveau/schermcombinaties; grafiek met muis, touch en toetsen; hints, verbeteren, herladen, afbreken, vrije modus, tien opgaven afronden en geblokkeerde opslag. G1: hulproute hervatten/terugkeer/afbreken, twee gemengde reeksen en resultaat-export. Geen consolefouten, 404 of externe verzoeken.`);
+ function find(id,tier,variant,predicate){for(let seed=0;seed<2000;seed++){const q=generate({skillId:id,tier,variant,seed});if(predicate(q))return seed;}throw Error('Geen browserfixture '+id);}
+ // G2: de bestaande modellen tonen ook meer dan één geheel correct.
+ {const {ctx,pg}=await context(390);
+  for(const variant of ['strip','numberline']){
+   const seed=find('b.recognize',5,variant,q=>q.data.n>q.data.d),q=await fixture(pg,'b.recognize',5,variant,seed);
+   if(variant==='strip'){assert.equal(await pg.locator('#visual .strip').count(),q.data.units);assert.equal(await pg.locator('#visual .filled').count(),q.data.n);assert.equal(await pg.locator('#visual .strip span').count(),q.data.units*q.data.d);assert.match(await pg.locator('#visual').innerText(),/Geheel 1/);assert.match(await pg.locator('#visual').innerText(),new RegExp('Geheel '+q.data.units));await pg.screenshot({path:path.join(root,'../rekenlab-g2-breuk.png'),fullPage:true});}
+   else{const end=Number(await pg.locator('#visual svg line[stroke-width="8"]').getAttribute('x2'));assert.ok(Math.abs(end-(30+540*q.data.n/(q.data.units*q.data.d)))<1e-8);assert.ok(end<=570);assert.match(await pg.locator('#visual svg').getAttribute('aria-label'),new RegExp('tot '+q.data.units));}
+   await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+  }await ctx.close();
+ }
+ // G2: negatieve halve coördinaten via touch en lijnconstructie met andere schaal.
+ {const {ctx,pg}=await context(390,true),seed=find('c.point',5,'two',q=>q.data.wanted.some(p=>p.x<0||p.y<0)),q=await fixture(pg,'c.point',5,'two',seed);await fill(pg,q,'touch');await ctx.close();}
+ {const {ctx,pg}=await context(1280),q=await fixture(pg,'c.graph',5,'verband',123);
+  const scale={xMin:q.data.bounds.xMin-2,xMax:q.data.bounds.xMax+2,yMin:q.data.bounds.yMin-2,yMax:q.data.bounds.yMax+2,xStep:.5,yStep:2};
+  for(const [key,value] of Object.entries(scale))await pg.locator('#scale-'+key).fill(String(value));await pg.locator('#apply-scale').click();await fill(pg,q);
+  assert.deepEqual((await saved(pg)).session.results[0].components,{values:true,scale:true,points:true,line:true});await pg.screenshot({path:path.join(root,'../rekenlab-g2-grafiek.png'),fullPage:true});await ctx.close();
+ }
+ {const {ctx,pg}=await context(390),q=await fixture(pg,'b.equivalent',4,'denominator',24);await fill(pg,q);await ctx.close();}
+ {const {ctx,pg}=await context(390),seed=find('b.simplify',3,'proper',q=>q.answer.value==='1/2'),q=await fixture(pg,'b.simplify',3,'proper',seed);
+  await pg.locator('#answer').fill('0,5');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});
+  const row=(await saved(pg)).session.results[0];assert.equal(row.numericCorrect,true);assert.equal(row.notationCorrect,false);assert.equal(row.candidate,null);await fill(pg,q);await ctx.close();
+ }
+ {const {ctx,pg}=await context(390),seed=find('a.remainder',5,'context',q=>q.data.task==='containers'&&q.data.n%q.data.divisor>0),q=await fixture(pg,'a.remainder',5,'context',seed);
+  await pg.locator('#answer').fill(String(Math.floor(q.data.n/q.data.divisor)));await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);assert.equal((await saved(pg)).session.results[0].correct,false);await ctx.close();
+ }
+ // G2: echte versie-1-opslag via UI/worker, zonder nieuwe uitkomst of stille reset.
+ {const {ctx,pg}=await context(1280),old=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/v1-compat.json'),'utf8'));
+  for(const snap of old.snapshots){const p=new Practice(structuredClone(snap.learner),structuredClone(snap.session)),q=generate(p.session.pending);await load(pg,p);await fill(pg,q);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();const state=await saved(pg);assert.equal(state.session.pending.generatorVersion,'1.0.0');assert.equal(state.session.results[0].correct,true);assert.equal(state.session.results[0].seed,q.seed);}
+  await ctx.close();
+ }
+ assert.deepEqual(failures,[]);console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

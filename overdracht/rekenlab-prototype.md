@@ -1,6 +1,6 @@
 # Rekenlab – drie adaptieve proefmodules
 
-Werkkaart: **Ter controle — G1**. Actuele vervolgbranch: `fix/rekenlab-g1-engine-stabiliteit`. De eigenaar heeft uitsluitend G1 uit de fase-2-audit goedgekeurd: stabiliteit van ondersteuning, terugkeer, verdeling en sessieverwerking. De oorspronkelijke proefversie stond op `feature/rekenengine-prototype`; onderstaande eerdere overdracht blijft als historie bewaard. Geen merge, publicatie, sitebrede refactor of wijziging aan Rekenhuis. G2 en G3 zijn niet goedgekeurd voor uitvoering.
+Werkkaart: **Ter controle — G2**. Actuele branch: `feature/rekenlab-g2-kalibratie`. G1 is gemergd via PR #50. De eigenaar heeft daarna G2 expliciet uitgebreid en goedgekeurd voor alle twintig bestaande vaardigheden: didactische kalibratie, inhoudelijke variatie en foutdiagnose, inclusief compatibiliteit. G3 is niet uitgevoerd. De eerdere overdracht hieronder blijft als historie bewaard. Geen merge, publicatie, sitebrede refactor of wijziging aan Rekenhuis vanuit deze uitvoering.
 
 ## Onderzoek en scope
 
@@ -98,3 +98,43 @@ De nieuwe grens van vier hulpvragen, de twee gewone doelvragen en de prioriteits
 - De auditkwaliteitschecks en profielproeven zijn afzonderlijk opnieuw uitgevoerd met de hierboven beschreven resterende G2/G3-uitkomsten. Geen formele duurzaamheids- of onderwijsvalidatie geclaimd.
 
 Er is nu een volledige actuele Git-checkout gebruikt. De beperking uit de oorspronkelijke proefversieoverdracht over een beperkte bestandsselectie geldt niet voor deze G1-controle. Release blijft een afzonderlijk besluit van de eigenaar.
+
+## G2 — didactische kalibratie en opgavevariatie
+
+Basis op 21 oktober 2026: main `3865f9b701cf83728d14f6d89643ad8a73190f15`, inclusief gemergde PR #50 en de eerdere PR's #45/#46. Actuele instructies, ontwikkelafspraken, deze overdracht, bron-LEESMIJ, alle relevante appbronnen, schema en bestaande model/browser/G1-tests zijn gelezen. PR #50 is inhoudelijk vergeleken; geen G2-implementatie aangetroffen. De open parallelle PR #51 betreft Rekenhuis en wordt niet aangepast. De wijziging van doelgroeptekst naar “voorkennis” blijft bij Claude; geen gedeelde catalogus of andere app wordt vanuit G2 gewijzigd.
+
+Het afgeronde fase-2-beoordelingsrapport uit deze chat blijft leidend voor vastgestelde fouten. De nieuwe opdracht keurt aanvullende uitwerking voor modules B/C goed naast de eerdere A-scope. Dat is een expliciete uitbreiding, geen onopgeloste inhoudelijke tegenspraak. De descriptoren en bewijscriteria zijn eerst vastgelegd in [g2-kalibratie.md](../bronnen/rekenlab/g2-kalibratie.md) en daarna geïmplementeerd/getoetst.
+
+### Wat de reviewer aantreft
+
+1. Een overzicht per skillId van alle inhoudelijke veranderingen, plus honderd beschrijvingen voor de vijf tiers, staat in de G2-kalibratie. Tiers blijven vaardigheidsspecifiek, zonder leerjaar-/referentieniveauclaims.
+2. De drie bestaande generatorfamilies krijgen versie-2-inhoud: cumulatieve tafels, inverse/splits-/schaalverbanden, restinterpretatie, meerstapscontexten en discriminerende bewerkingsvolgorde; rijkere breukstructuren; verschillende tabellen, x-waarden en lineaire vormen. Er komen geen nieuwe skillIds, families of invoercomponenten.
+3. Het bestaande features-contract registreert de kenmerken en inhoudsdekking. De standaardminima zijn vier inhoudsgevallen en twee essentiële structuren; bij a.mul zes feiten/twee tafelgroepen. `coveragePolicies` is per skillId configureerbaar. Alleen zelfstandig juiste eerste antwoorden tellen voor dekking. Cosmetische variatie wordt niet als nieuwe wiskundige inhoud geteld.
+4. Tafelhiaten zijn vermoedens per daadwerkelijk bevraagde tafel: twee fouten in maximaal acht recente tafeluitkomsten; sluiten na drie zelfstandige successen op minstens twee verschillende andere factoren. Gerichte basisvragen krijgen hun eigen lagere tier, wisselen af met gewone oefening en veranderen de G1-verdeling niet. Een G1-voorvaardigheidshercheck blijft op het eigen niveau.
+5. Foutpatronen gebruiken zichtbare gegevens en taakgebonden bewerkingen. Optellen van tellers/noemers, verkeerd gelijknamig maken, noemergrootte, onvolledig vereenvoudigen en alleen door de noemer delen zijn getest. Andere notatie alleen geeft geen diagnose van onvolledig vereenvoudigen. Eén fout blijft zonder zekere diagnose. Volgorde/restbetekenis leiden niet automatisch tot ongefundeerde tafel-/deeldiagnostiek.
+6. De bestaande strook/getallenlijn tonen ook breuken boven 1. Strookgehelen zijn apart gemarkeerd; de lijn schaalt mee. De bestaande toegankelijke tekstalternatieven en invoer blijven. Grafieken houden tabel/schaal/punten/lijn als vier oordelen; toetsing gebruikt het werkelijke x-interval met onveranderde tolerantie 0,12. Geldige alternatieve schalen blijven geaccepteerd.
+
+### Versies en behoud van voortgang
+
+`generators.mjs` kiest de versie. `generators-v1.mjs` bewaart de oorspronkelijke inhoud; `generators-v2.mjs` bevat de kalibratie voor dezelfde A/B/C-families. Nieuwe sessies krijgen 2.0.0; oude actieve sessies worden op 1.0.0 afgerond. De oude twintigduizend opgaven worden volledig vergeleken met een vóór implementatie vastgelegde SHA-256. Oude opgaven krijgen geen andere uitkomst, ook niet na herladen of opnieuw beoordelen.
+
+Lokale schema 1, skillIds, histories, tiers, G1-routes en de eerste-beheersingsledger blijven behouden. Oude onbekende inhoudsdekking wordt niet verzonnen. Bestaande geldige beheersing houdt een beperkte overgang tot twaalf relevante nieuwe antwoorden zolang de oude numerieke criteria blijven kloppen; een concreet vermoeden van een tafelhiaat kan haar eerder laten vervallen. Daarna geldt de nieuwe inhoudscontrole. De overgang is geen permanente vrijstelling voor identieke nieuwe opgaven. Er ontstaat geen tweede historisch eerste-beheersingsfeit bij verlies/herwinnen.
+
+`Practice.summary()`, resultaatcontract 1.0 en de Rekenhuis-ontvanger zijn niet gewijzigd. Een regressie laat echte versie-2-uitvoer door de bestaande ongewijzigde Rekenhuis-validator beoordelen. Extra inhoudskenmerken staan binnen het bestaande features-object. Er is geen automatische bezorging of nieuwe beloningslogica.
+
+### Uitgevoerde controle
+
+- **47/47 modeltestgroepen geslaagd**: acht oorspronkelijke groepen (oude rekenorakels/grafiekgrenzen op versie 1, toestand/sessies op de actuele kern), zestien G1-groepen en 23 G2-groepen. De G1-prioriteitsfixture bevat nu een geldig historisch eerste feit en controleert iedere beurt dat de herhalingsstatus actief blijft; geen verwachting verzwakt. Herleren oefent ook de werkelijk gesignaleerde tafelhiaten. De testverzamelaar blijft met de bestaande CI-opdracht draaien; geen algemene workflow of tool gewijzigd.
+- **63.000 matrixgevallen met onafhankelijke verwachte antwoorden**: 20.000 voor versie 1 en 43.000 voor versie 2. De nieuwe matrix kruist alle vijf tiers/alle 43 variantnamen met tweehonderd opeenvolgende/gespreide seeds. Herhaal-/replayaanroepen en de aanvullende hashcontrole van dezelfde twintigduizend tellen niet als extra unieke matrixgevallen.
+- Daarnaast 5.000 volgorde- en 1.000 rest/contextchecks en gerichte randen: volledige breuknotatie, equivalentie, halve/negatieve coördinaten, echte grafiekintervallen, alternatieve schalen, inhoudssleutels, oude opslag en geen dubbel eerste feit. Deze overlappen deels met de matrices; geen kunstmatig opgehoogd totaal.
+- Profiel D houdt tafel 7 aantoonbaar bereikbaar in gemengde reeksen; een open vermoeden blokkeert beheersing. Na hervatten en gevarieerde zelfstandige successen sluit het vermoeden, zonder tweede eerste feit. Profiel H krijgt geen beheersing uit veertig herhalingen van één feit in twee presentaties. Alle twintig inhoudsbeleiden zijn toetsbaar en met echte variatie haalbaar.
+- **295 browsercombinaties geslaagd**: op 1280 px alle twintig vaardigheden × alle vijf tiers × alle varianten; op 390/768 px de oorspronkelijke lage/hoge gevallen. Oorspronkelijke bediening en G1 blijven aanwezig. Extra G2-controles: breukmodellen boven 1, negatieve halve coördinaten via touch, andere grafiekschaal, ontbrekende noemer, restbetekenis, notatie versus diagnose en drie oude sessies via echte UI/worker. Geen consolefouten, 404 of externe verzoeken. Gerichte eindcontrole aanvullend, geen vervanging voor de volledige run.
+- `python tools/controleer.py`: **75 HTML-bestanden en 35 onderdelen in 8 vakken**, alles in orde op de volledige checkout.
+- Bestaande algemene `tools/browsertest.py`: **60 pagina's op 1280/390 px in orde**, alleen de twee vastgelegde Schakelingenlab-scrollwaarschuwingen. De repositorytool bleef ongewijzigd. Een tijdelijke runner buiten de repository kiest Edge en begrenst/logt browserstart, zoals bij G1. Browser/runtime-afhankelijkheden komen niet in de site.
+- De actuele demo-uitvoer is opnieuw gemaakt met generator 2.0.0. De mobiele strook met meerdere gehelen en de grafiek met halve/negatieve waarden en alternatieve schaal zijn visueel bekeken. Volledige schermlezer-/fysieke-tablet-/Safari-/Firefox-/leerlingproeven zijn niet uitgevoerd.
+
+### Beperkingen en later voorstel
+
+De dekkingsminima, tafelvermoedens en tierdescriptoren zijn experimentele keuzes, geen officiële onderwijsnormen. Eindantwoorden bewijzen geen werkelijke strategie of automatiseringssnelheid. Cumulatieve oefening is bewust toegestaan; een tier is geen garantie dat iedere individuele vraag moeilijker is dan iedere lagere vraag. Een paar inhoudsgevallen dekken niet een hele vaardigheid. Niet elk conceptueel probleem heeft binnen deze twintig IDs een passende aparte voorvaardigheid; feedback blijft dan binnen de bestaande taakvormen.
+
+G3 is niet uitgevoerd: de bekende oude herhalingsstreak en actieve exportidentiteit blijven een apart aandachtspunt. Geen accounts, duurzame herhaling, volledige doelenbank, overige families of Rekenhuis-wijzigingen. Voor later wordt een kleine docent-/leerlingproef op de descriptoren, contexten en dekkingsminima voorgesteld; strategie-invoer of nieuwe representaties vragen apart ontwerp. Na deze ene G2-pullrequest stopt de uitvoering en wordt de eigenaar om beoordeling gevraagd. Geen automatische merge of publicatie.

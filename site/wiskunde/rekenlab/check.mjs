@@ -30,13 +30,17 @@ export function check(q,raw){
   if(components.line){
    const slope=(line[1].y-line[0].y)/(line[1].x-line[0].x),intercept=line[0].y-slope*line[0].x;
    // Hele bedoelde x-interval; een bijna-goed lokaal lijntje is onvoldoende.
-   components.line=[0,3].every(x=>Math.abs(slope*x+intercept-(a.m*x+a.b))<=tol)&&components.scale&&line.every(p=>p.x>=input.scale.xMin&&p.x<=input.scale.xMax&&p.y>=input.scale.yMin&&p.y<=input.scale.yMax);
+   components.line=(a.interval||[0,3]).every(x=>Math.abs(slope*x+intercept-(a.m*x+a.b))<=tol)&&components.scale&&line.every(p=>p.x>=input.scale.xMin&&p.x<=input.scale.xMax&&p.y>=input.scale.yMin&&p.y<=input.scale.yMax);
   }
   numericCorrect=Object.values(components).every(Boolean);
  }
  const correct=numericCorrect&&notationCorrect;
  let candidate=null;
- if(!correct)for(const p of q.patterns||[])if(numeric(raw,p.value)){candidate=p.code;break;}
+ if(!correct){
+  const matches=(q.patterns||[]).filter(p=>a.kind==='choice'?String(raw).trim()===p.value:numeric(raw,p.value));
+  const codes=new Set(matches.map(p=>p.code));if(codes.size===1)candidate=matches[0].code;
+  if(q.generatorVersion==='2.0.0'&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
+ }
  if(a.kind==='graph'&&!components.scale)candidate='scale-reading';
  return {correct,numericCorrect,notationCorrect,components,candidate,
   feedback:correct?'✓ Goed. Je kunt verder.':numericCorrect&&!notationCorrect?'! Je waarde klopt. Let op de gevraagde breuknotatie.':a.kind==='graph'?`! Kijk nog eens naar: ${Object.entries(components).filter(([,ok])=>!ok).map(([k])=>({values:'tabelwaarden',scale:'schaalverdeling',points:'punten',line:'rechte lijn'}[k])).join(', ')}.`:'! Nog niet helemaal. Gebruik de hint of probeer een andere aanpak.'};
@@ -49,5 +53,10 @@ export const patterns={
  'order-confusion':'Controleer welke bewerking eerst komt.',
  'numerator-denominator-add':'Misschien tel je ook de noemers op. Houd gelijke delen even groot.',
  'common-denominator':'Controleer of je bij een nieuwe noemer ook de teller hebt aangepast.',
- 'scale-reading':'Controleer de getallen op de assen en de stapgrootte.'
+ 'scale-reading':'Controleer de getallen op de assen en de stapgrootte.',
+ 'inverse-addition':'Misschien tel je de zichtbare getallen op. Zoek de ontbrekende factor met delen.',
+ 'remainder-meaning':'Controleer wat de rest betekent: losse items of een extra volle verpakking of voertuig.',
+ 'denominator-order':'Bij dezelfde teller maakt een grotere noemer de delen kleiner. Controleer dit met een strook.',
+ 'not-simplified':'Je waarde klopt. Controleer of teller en noemer nog een gemeenschappelijke deler hebben.',
+ 'quantity-divide-only':'Misschien heb je alleen door de noemer gedeeld. Vermenigvuldig daarna ook met de teller.'
 };
