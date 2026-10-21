@@ -2,10 +2,12 @@ import {product} from './config.mjs';
 export function footprint(item,rotation) {return rotation%2?[item.depth,item.width]:[item.width,item.depth];}
 export function fits(state,instance,roomId,x,y,rotation) {
  const room=state.world.rooms.find(r=>r.id===roomId),item=product(instance.catalogId);
- if(!room||!item||![x,y,rotation].every(Number.isInteger)||rotation<0||rotation>3)return false;
+ if(!room||!item||![x,y,rotation].every(Number.isInteger)||!(item.rotations??[0,1,2,3]).includes(rotation))return false;
  const [w,d]=footprint(item,rotation);
  if(x<0||y<0||x+w>room.width||y+d>room.depth)return false;
+ if(item.layer==='wall' && (rotation%2===0?y!==0:x!==0))return false;
  return !state.inventory.some(other=>{if(other.id===instance.id||other.placement?.roomId!==roomId)return false;
+ if((product(other.catalogId).layer??'furniture')!==(item.layer??'furniture'))return false;
  const p=other.placement,[ow,od]=footprint(product(other.catalogId),p.rotation);
  return x<p.x+ow && x+w>p.x && y<p.y+od && y+d>p.y;});
 }
@@ -16,3 +18,4 @@ export function place(state,id,roomId,x,y,rotation=0) {
 }
 export function store(state,id) {const item=state.inventory.find(i=>i.id===id);if(!item)throw Error('Kies een voorwerp.');item.placement=null;}
 export const project=(x,y)=>({x:300+(x-y)*40,y:100+(x+y)*20});
+export const unproject=(x,y)=>({x:((x-300)/40+(y-100)/20)/2,y:((y-100)/20-(x-300)/40)/2});

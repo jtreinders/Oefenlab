@@ -1,0 +1,402 @@
+[
+  {
+    "id": "cozy-chair",
+    "width": 1,
+    "depth": 1,
+    "height": 79,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-chair-0.svg",
+      "assets/cozy-chair-1.svg",
+      "assets/cozy-chair-2.svg",
+      "assets/cozy-chair-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-desk",
+    "width": 2,
+    "depth": 1,
+    "height": 64,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-desk-0.svg",
+      "assets/cozy-desk-1.svg",
+      "assets/cozy-desk-2.svg",
+      "assets/cozy-desk-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-plant",
+    "width": 1,
+    "depth": 1,
+    "height": 108,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-plant-0.svg",
+      "assets/cozy-plant-1.svg",
+      "assets/cozy-plant-2.svg",
+      "assets/cozy-plant-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-bed",
+    "width": 1,
+    "depth": 2,
+    "height": 68,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-bed-0.svg",
+      "assets/cozy-bed-1.svg",
+      "assets/cozy-bed-2.svg",
+      "assets/cozy-bed-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-cabinet",
+    "width": 2,
+    "depth": 1,
+    "height": 119,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-cabinet-0.svg",
+      "assets/cozy-cabinet-1.svg",
+      "assets/cozy-cabinet-2.svg",
+      "assets/cozy-cabinet-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-lamp",
+    "width": 1,
+    "depth": 1,
+    "height": 115,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-lamp-0.svg",
+      "assets/cozy-lamp-1.svg",
+      "assets/cozy-lamp-2.svg",
+      "assets/cozy-lamp-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-sofa",
+    "width": 2,
+    "depth": 1,
+    "height": 64,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-sofa-0.svg",
+      "assets/cozy-sofa-1.svg",
+      "assets/cozy-sofa-2.svg",
+      "assets/cozy-sofa-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-rug",
+    "width": 3,
+    "depth": 2,
+    "height": 2,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-rug-0.svg",
+      "assets/cozy-rug-1.svg",
+      "assets/cozy-rug-2.svg",
+      "assets/cozy-rug-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-side-table",
+    "width": 1,
+    "depth": 1,
+    "height": 38,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-side-table-0.svg",
+      "assets/cozy-side-table-1.svg",
+      "assets/cozy-side-table-2.svg",
+      "assets/cozy-side-table-3.svg"
+    ]
+  },
+  {
+    "id": "cozy-wall-art",
+    "width": 2,
+    "depth": 1,
+    "height": 118,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/cozy-wall-art-0.svg",
+      "assets/cozy-wall-art-1.svg",
+      "assets/cozy-wall-art-2.svg",
+      "assets/cozy-wall-art-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-desk",
+    "width": 2,
+    "depth": 1,
+    "height": 65,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-desk-0.svg",
+      "assets/gaming-desk-1.svg",
+      "assets/gaming-desk-2.svg",
+      "assets/gaming-desk-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-chair",
+    "width": 1,
+    "depth": 1,
+    "height": 95,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-chair-0.svg",
+      "assets/gaming-chair-1.svg",
+      "assets/gaming-chair-2.svg",
+      "assets/gaming-chair-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-pc",
+    "width": 1,
+    "depth": 1,
+    "height": 78,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-pc-0.svg",
+      "assets/gaming-pc-1.svg",
+      "assets/gaming-pc-2.svg",
+      "assets/gaming-pc-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-monitors",
+    "width": 2,
+    "depth": 1,
+    "height": 88,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-monitors-0.svg",
+      "assets/gaming-monitors-1.svg",
+      "assets/gaming-monitors-2.svg",
+      "assets/gaming-monitors-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-headset",
+    "width": 1,
+    "depth": 1,
+    "height": 87,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-headset-0.svg",
+      "assets/gaming-headset-1.svg",
+      "assets/gaming-headset-2.svg",
+      "assets/gaming-headset-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-cabinet",
+    "width": 2,
+    "depth": 1,
+    "height": 117,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-cabinet-0.svg",
+      "assets/gaming-cabinet-1.svg",
+      "assets/gaming-cabinet-2.svg",
+      "assets/gaming-cabinet-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-led",
+    "width": 1,
+    "depth": 1,
+    "height": 119,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-led-0.svg",
+      "assets/gaming-led-1.svg",
+      "assets/gaming-led-2.svg",
+      "assets/gaming-led-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-rig",
+    "width": 2,
+    "depth": 2,
+    "height": 92,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-rig-0.svg",
+      "assets/gaming-rig-1.svg",
+      "assets/gaming-rig-2.svg",
+      "assets/gaming-rig-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-sofa",
+    "width": 2,
+    "depth": 1,
+    "height": 70,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-sofa-0.svg",
+      "assets/gaming-sofa-1.svg",
+      "assets/gaming-sofa-2.svg",
+      "assets/gaming-sofa-3.svg"
+    ]
+  },
+  {
+    "id": "gaming-wall-art",
+    "width": 2,
+    "depth": 1,
+    "height": 118,
+    "anchor": {
+      "x": 160,
+      "y": 180
+    },
+    "size": {
+      "width": 320,
+      "height": 320
+    },
+    "views": [
+      "assets/gaming-wall-art-0.svg",
+      "assets/gaming-wall-art-1.svg",
+      "assets/gaming-wall-art-2.svg",
+      "assets/gaming-wall-art-3.svg"
+    ]
+  }
+]

@@ -1,5 +1,7 @@
 # Rekenhuis v1.0 – ontwikkelfase 1
 
+**Actuele afronding:** PR #48 is buiten deze uitvoering samengevoegd. De vervolgcontrole staat op `fix/rekenhuis-fase1-afronding`, gebaseerd op main `3865f9b`, inclusief Rekenlab G1. Zie [het actuele testrapport](rekenhuis-fase1-testrapport.md) en [het nog niet uitgevoerde fase-2-voorstel](rekenhuis-fase2-voorstel.md). Onderstaande eerdere overdracht blijft als ontwikkelgeschiedenis behouden. Het raster en de blokmeubels zijn tijdelijke testbeelden, niet de definitieve spelstijl.
+
 Werkkaart: **Ter controle**. Branch `feature/rekenhuis-fase1`, basis `c6e17e7` op 20 oktober 2026. De expliciete opdracht en de aanvullende muntregels bepalen de implementatiescope. Release vereist afzonderlijk akkoord; geen merge of publicatie uitgevoerd.
 
 ## Vooronderzoek en afbakening
@@ -75,7 +77,7 @@ python tools/controleer.py
 python tools/browsertest.py
 ```
 
-Voor de eigen browserproef is Playwright alleen als ontwikkelhulpmiddel nodig (niet in de site). Zet `NODE_PATH` naar de beschikbare node_modules en voer `node bronnen/rekenhuis/tests/browser.cjs` uit. Optioneel `REKENHUIS_BROWSER` = bestaand Chromium/Edge-pad; `PYTHON` = Python-executable; `REKENHUIS_SCREENSHOT_DIR` = bestaande map voor screenshots. De proef start/stopt zelf een HTTP-server op 8101. Gebruik HTTP(S), geen file:// voor ES-modules.
+Voor de eigen browserproef is Playwright alleen als ontwikkelhulpmiddel nodig (niet in de site). Zet `NODE_PATH` naar de beschikbare node_modules en voer `node bronnen/rekenhuis/tests/browser.cjs` uit. Optioneel `REKENHUIS_BROWSER` = bestaand Chromium/Edge-pad; `PYTHON` = Python-executable; `REKENHUIS_SCREENSHOT_DIR` = bestaande map voor screenshots. De proef start/stopt zelf een HTTP-server op een vrij gekozen lokale poort. Gebruik HTTP(S), geen file:// voor ES-modules.
 
 ## Testresultaten op Windows, 20 oktober 2026
 
