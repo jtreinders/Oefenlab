@@ -188,7 +188,7 @@ Nog te beoordelen: voorgesteld palet, materiaal-/schaduwrichting, herkenbaarheid
 
 ## 10. Goedgekeurde aanvulling fase 4C — detailniveau en kleurvariatie
 
-Vastgelegd op 21 oktober 2026 op uitdrukkelijk verzoek van de opdrachtgever. **De onderstaande ontwerpwensen zijn goedgekeurd. De nieuwe voorbeeldboom is uitgewerkt als optionele demonstratie en wacht op visuele beoordeling.** Fase 4B is inmiddels samengevoegd via PR #62; de basis voor dit vooronderzoek is GitHub-main `1e2587503ce6ac4b49c5a67ed4b64d704a481d71`. Bij deze controle staan er geen open PR's. De historische audit en resultaten van 4B hierboven blijven als nulmeting behouden.
+Vastgelegd op 21 oktober 2026 op uitdrukkelijk verzoek van de opdrachtgever. **De onderstaande ontwerpwensen zijn goedgekeurd. De nieuwe voorbeeldboom is uitgewerkt als optionele demonstratie en wacht op visuele beoordeling.** Fase 4B is inmiddels samengevoegd via PR #62; de basis voor dit vooronderzoek is GitHub-main `1e2587503ce6ac4b49c5a67ed4b64d704a481d71`. Bij de eerste nulmeting waren er geen open PR's. De uitgewerkte boomproef is later gesynchroniseerd met main `2fdbe4b`, inclusief de inmiddels samengevoegde voorbereidende PR #64 en de niet geactiveerde ontwerpgeneratoren uit #65. De historische audit en resultaten van 4B hierboven blijven als nulmeting behouden.
 
 De kleurkracht van 4B is een duidelijke verbetering. Het belangrijkste resterende verschil met het oorspronkelijke concept is **de hoeveelheid werkelijk getekend detail per object**. Een filter, vergroting of extra kleurverloop is geen voldoende verbetering.
 

@@ -193,3 +193,23 @@ Capture en prestaties: 18 scenario’s (3 versies × 1/16/32 bomen × 2 viewport
 Repositorycontrole: 77 HTML-bestanden, 36 onderdelen in acht vakken; Alles in orde.
 Audit-controles: PASS nieuwe stijluitzondering en onbekend onderwerp worden afgekeurd.
 git diff --check: geslaagd.
+
+Na synchronisatie met main 2fdbe4b (nieuwe generatoren niet geactiveerd):
+✔ Getalnamen volgen de Taalunie-spelling (vaste voorbeelden) (1.4869ms)
+✔ Getalnamen: eigen ontleder leest elke naam terug (0–200 000 en steekproef tot 1 miljard), namen zijn uniek (919.2641ms)
+✔ Alle vaardigheden, tiers en varianten: orakel, controle, determinisme, foutpatronen (250 seeds per combinatie) (2796.0952ms)
+✔ Tierdescriptoren: getalgebied en valkuilen zitten echt in de opgaven (196.3051ms)
+✔ Dekking per tier voldoet aan het bestaande beheersingsbeleid (≥4 inhouden, ≥2 structuren) en seeds spreiden (39.3463ms)
+✔ Notatie: punt als duizendtalscheiding wordt herkend als notatiefout, niet als goed (0.2635ms)
+✔ Ongeldige invoer wordt geweigerd (0.3361ms)
+✔ Niet geactiveerd: productiekern en app laden de ontwerpgeneratoren niet (2.6219ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4115.9702
+
+Bestaande sitebestanden en productiekern zijn door deze main-toevoeging niet gewijzigd. De reeds uitgevoerde 62-pagina- en Rekenhuis-browsercontroles betreffen dezelfde live sitebestanden.

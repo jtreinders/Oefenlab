@@ -20,6 +20,6 @@ async function main(){
  const manifest={version:1,catalogId:'garden-tree',logical:{width:2,depth:2,height:160,root:{x:0,y:40}},sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),views};
  await fs.writeFile(path.join(target,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
  await fs.writeFile(path.join(root,'site/wiskunde/rekenhuis/tree-assets.mjs'),'// Gegenereerde presentatiegegevens; zie bronnen/rekenhuis/visueel/build-tree.cjs.\nexport const treeViews='+JSON.stringify(views.map(({rotation,href,size,anchor})=>({rotation,href,size,anchor})),null,2)+';\n');
- console.log(views.map(v=>({rotation:v.rotation,webp:v.bytes,png:v.pngBytes,rgba:v.decodedRgbaBytes}))); 
+ console.log(views.map(v=>({rotation:v.rotation,webp:v.bytes,png:v.pngBytes,rgba:v.decodedRgbaBytes})));
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

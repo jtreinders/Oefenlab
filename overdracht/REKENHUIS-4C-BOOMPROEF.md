@@ -1,6 +1,6 @@
 # Rekenhuis 4C — gedetailleerde boomproef
 
-Datum: 21 oktober 2026. Status: **Ter visuele beoordeling**. Branch `feature/rekenhuis-fase4c-boom`, PR #64 naar main. Basis: `1e25875`, inclusief de samengevoegde 4B-proef. De eerder ontbrekende boomafbeelding is ontvangen. De [historische nulmeting](REKENHUIS-4C-VOORONDERZOEK.md) blijft als vergelijking behouden. Niet automatisch mergen of publiceren; andere objectgroepen wachten op akkoord op deze boom.
+Datum: 21 oktober 2026. Status: **Ter visuele beoordeling**. Branch `feature/rekenhuis-fase4c-boom`, afzonderlijke vervolg-PR naar main. Startbasis: `1e25875`, inclusief de samengevoegde 4B-proef. Bij de laatste controle gesynchroniseerd met GitHub-main **`2fdbe4b`**: de voorbereidende PR #64 is inmiddels samengevoegd, evenals Claude’s nog niet geactiveerde getalbegrip-ontwerpgeneratoren uit #65. Die nieuwe bronbestanden zijn behouden; ze veranderen geen live websitebestanden of bestaande Rekenhuis-/Rekenlab-kern. Hun acht eigen tests zijn aanvullend geslaagd. De eerder ontbrekende boomafbeelding is ontvangen. De [historische nulmeting](REKENHUIS-4C-VOORONDERZOEK.md) blijft als vergelijking behouden. Niet automatisch mergen of publiceren; andere objectgroepen wachten op akkoord op deze boom.
 
 ## Wat daadwerkelijk is gebouwd
 
@@ -68,6 +68,7 @@ Uitvoer vastgelegd in [rekenhuis-4c-tests.txt](rekenhuis-4c-tests.txt).
 | --- | --- |
 | Rekenhuis-modelsuite | **49/49** geslaagd, inclusief 99 munt-/boostercombinaties, sessieontdubbeling, oude migraties en drie nieuwe 4C-groepen |
 | Rekenlab-modelsuite | **70/70** geslaagd |
+| Nieuwste main: niet geactiveerde getalbegrip-ontwerpgeneratoren | **8/8** aanvullende tests geslaagd, zonder die generatoren te activeren of te wijzigen |
 | Volledige Rekenhuis-browserproef | Fase 1–4C geslaagd op 390/768/1280 px; touch/muis, draaien/verplaatsen/opbergen, ongeldige plaatsing, kopen, toetsenbord, camera/pinch, opslag en echte export/import |
 | Extra vergelijking-/scopetest | Geslaagd: rotatiekeuze met toetsenbord, drie versies, geen verborgen tabstops in de vergelijkingsafbeeldingen, geen wijziging van bestaande save; andere kavel houdt oude boom, logische hitvorm gelijk, adapter idempotent |
 | Bron-/beeldcontrole | Acht referentiebomen en vier nieuwe aanzichten geladen; vier cel-exports en hashes; alle zichtbare kleuren en alpha verliesloos; oorspronkelijke bronbestanden intact |
