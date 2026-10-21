@@ -52,6 +52,7 @@ window.VAKKEN = [
   ]},
   { id: "biologie", naam: "Biologie", kleur: "#15803d", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
+    { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -374,6 +375,15 @@ window.ONDERDELEN = [
     tekst: "Volg je eten door het spijsverteringskanaal. Bekijk de organen in 2D of in een 3D-lichaam en oefen wat elk orgaan doet.",
     plaatje: "img/spijsvertering.jpg",
     bestand: "biologie/spijsvertering/spijsverteringslab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "bloedsomloop",
+    titel: "Bloedsomlooplab",
+    soort: "Simulatie",
+    niveau: "2 vmbo (BB, kader, TL)",
+    tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
+    plaatje: "img/bloedsomlooplab.jpg",
+    bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",
