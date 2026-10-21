@@ -1,0 +1,161 @@
+{
+  "status": "own_provisional_placement_not_official_grade_goals",
+  "profiles": {
+    "basis": {
+      "introduce": [
+        "po5"
+      ],
+      "consolidate": [
+        "po6",
+        "po7",
+        "po8"
+      ],
+      "revisit": [
+        "vo1",
+        "vo2",
+        "vo3",
+        "vo4"
+      ],
+      "routes": [
+        "bb",
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Herstel van mogelijke voorkennis van vóór groep 5; geen leeftijdsgrens."
+    },
+    "po5": {
+      "introduce": [
+        "po5"
+      ],
+      "consolidate": [
+        "po6",
+        "po7",
+        "po8"
+      ],
+      "revisit": [
+        "vo1",
+        "vo2",
+        "vo3",
+        "vo4"
+      ],
+      "routes": [
+        "bb",
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Eigen plaatsingsvoorstel; later getalgebied en context uitbreiden."
+    },
+    "po6": {
+      "introduce": [
+        "po6"
+      ],
+      "consolidate": [
+        "po7",
+        "po8"
+      ],
+      "revisit": [
+        "vo1",
+        "vo2",
+        "vo3",
+        "vo4"
+      ],
+      "routes": [
+        "bb",
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Eigen plaatsingsvoorstel, geen letterlijk SLO-jaardoel."
+    },
+    "po7": {
+      "introduce": [
+        "po7"
+      ],
+      "consolidate": [
+        "po8"
+      ],
+      "revisit": [
+        "vo1",
+        "vo2",
+        "vo3",
+        "vo4"
+      ],
+      "routes": [
+        "bb",
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Eigen plaatsingsvoorstel, onderwijsaanbod en ondersteuning kunnen eerder."
+    },
+    "po8": {
+      "introduce": [
+        "po8"
+      ],
+      "consolidate": [
+        "vo1",
+        "vo2"
+      ],
+      "revisit": [
+        "vo3",
+        "vo4"
+      ],
+      "routes": [
+        "bb",
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Eigen doorstroomvoorstel; geen toetsnorm einde groep 8."
+    },
+    "vo12": {
+      "introduce": [
+        "vo1",
+        "vo2"
+      ],
+      "consolidate": [
+        "vo3",
+        "vo4"
+      ],
+      "revisit": [],
+      "routes": [
+        "bb",
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Eigen onderbouwplaatsing; varianten per leerweg nog valideren."
+    },
+    "vo34": {
+      "introduce": [
+        "vo3",
+        "vo4"
+      ],
+      "consolidate": [],
+      "revisit": [],
+      "routes": [
+        "bb",
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Eigen bovenbouwplaatsing; geen uniforme CE-eis voor alle leerwegen."
+    },
+    "vo34kg": {
+      "introduce": [
+        "vo3",
+        "vo4"
+      ],
+      "consolidate": [],
+      "revisit": [],
+      "routes": [
+        "kb",
+        "gl",
+        "tl"
+      ],
+      "note": "Voorgestelde verdiepingsroute; BB niet als verplichte dekking inbegrepen. KB/GT-afbakening nog afzonderlijk toetsen."
+    }
+  }
+}

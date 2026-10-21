@@ -1,0 +1,246 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "bankVersion",
+    "status",
+    "repositoryBase",
+    "reviewedBy",
+    "skills"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "bankVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "proposed_not_for_runtime"
+    },
+    "repositoryBase": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "reviewedBy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/skill"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Niet-actief Rekenlab-vaardighedenontwerp",
+  "$defs": {
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "description",
+        "domain",
+        "status",
+        "origin",
+        "runtimeStatus",
+        "placementProfile",
+        "placementStatus",
+        "sourceLinks",
+        "prerequisites",
+        "taskTypes",
+        "proposedFamilyIds",
+        "answerKinds",
+        "example",
+        "scopeBoundary",
+        "difficultyDimensions",
+        "evidence",
+        "legacySkillIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^rk\\.[gvmb]\\.\\d{3}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "enum": [
+            "Getallen",
+            "Verhoudingen",
+            "Meten en meetkunde",
+            "Verbanden"
+          ]
+        },
+        "status": {
+          "const": "proposed"
+        },
+        "origin": {
+          "const": "own_didactic_elaboration"
+        },
+        "runtimeStatus": {
+          "const": "not_activated"
+        },
+        "placementProfile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placementStatus": {
+          "const": "provisional"
+        },
+        "sourceLinks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "anchorId",
+              "relation",
+              "status"
+            ],
+            "properties": {
+              "anchorId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "const": "partial_elaboration"
+              },
+              "status": {
+                "const": "provisional"
+              }
+            }
+          }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "skillId",
+              "kind",
+              "condition",
+              "status"
+            ],
+            "properties": {
+              "skillId": {
+                "type": "string",
+                "pattern": "^rk\\.[gvmb]\\.\\d{3}$"
+              },
+              "kind": {
+                "enum": [
+                  "necessary",
+                  "supporting",
+                  "diagnostic"
+                ]
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "const": "provisional"
+              }
+            }
+          }
+        },
+        "taskTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "proposedFamilyIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "answerKinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "example": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scopeBoundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "difficultyDimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "focus",
+            "notProvenByEndAnswer"
+          ],
+          "properties": {
+            "status": {
+              "const": "design_not_validated"
+            },
+            "focus": {
+              "type": "string",
+              "minLength": 1
+            },
+            "notProvenByEndAnswer": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          }
+        },
+        "legacySkillIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "$comment": "Uitsluitend documentatieontwerp. Geen vervanging van resultaatcontract 1.0 of productbank."
+}
