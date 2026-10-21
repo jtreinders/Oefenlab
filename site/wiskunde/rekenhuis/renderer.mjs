@@ -1,5 +1,6 @@
 import {product} from './config.mjs';
 import {footprint,project,fits} from './world.mjs';
+import {roomShell} from './room-shell.mjs';
 const ns='http://www.w3.org/2000/svg';
 const points=coordinates=>coordinates.map(([x,y])=>`${x},${y}`).join(' ');
 export function floorPolygon(x,y,w=1,d=1){return points([[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(([a,b])=>{const p=project(a,b);return [p.x,p.y];}));}
@@ -48,20 +49,22 @@ function roomSvg(style){
  <path d="M300 -44L60 76M300 -44L540 76" stroke="${dark?'#717a7f':'#fffaf0'}" stroke-width="4"/>
  <path d="M300 341L540 221" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
 }
-export function renderScene(svg,board,{style,selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false}={}){
+export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false}={}){
  const active=document.activeElement?.getAttribute('data-instance');
- svg.setAttribute('viewBox','-40 -95 680 520');
- svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${roomSvg(style)}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
+ const activeTile=document.activeElement?.closest('svg')===svg&&document.activeElement.dataset.x!==undefined?{x:document.activeElement.dataset.x,y:document.activeElement.dataset.y}:null;
+ const room=board.world.rooms.find(r=>r.id===roomId),w=room.width,d=room.depth;
+ svg.setAttribute('viewBox',`${300-d*40-100} -95 ${40*(w+d)+200} ${20*(w+d)+280}`);
+ svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${room.x===undefined?roomSvg(style):roomShell(room,board.world)}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
  const scene=svg.querySelector('#scene');
  scene.classList.toggle('animations-paused',paused);
  const make=(tag,attrs,parent)=>{const el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el;};
  const tiles=svg.querySelector('#tiles'),instance=board.inventory.find(i=>i.id===selected);
- for(let y=0;y<6;y++)for(let x=0;x<6;x++){
-  const valid=instance&&fits(board,instance,'room-1',x,y,rotation);
+ for(let y=0;y<d;y++)for(let x=0;x<w;x++){
+  const valid=instance&&fits(board,instance,roomId,x,y,rotation);
   make('polygon',{points:floorPolygon(x,y),class:`tile${showGrid?' grid-visible':''}${showGrid&&instance?(valid?' can-place':' cannot-place'):''}`,role:'button',tabindex:x===cell.x&&y===cell.y?'0':'-1','aria-label':`Vloertegel ${x+1}, ${y+1}`,'data-x':x,'data-y':y},tiles);
  }
  const objects=svg.querySelector('#objects');
- for(const i of orderedInstances(board.inventory)){
+ for(const i of orderedInstances(board.inventory.filter(i=>i.placement?.roomId===roomId))){
   const item=product(i.catalogId),p=i.placement,origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
   const g=make('g',{'data-instance':i.id,'data-catalog':i.catalogId,class:'furniture'+(selected===i.id?' selected':'')+(i.powered===false?' powered-off':' powered-on'),role:'button',tabindex:'0','aria-label':`${item.name}, kolom ${p.x+1}, rij ${p.y+1}. Kies om te verplaatsen.`, 'aria-pressed':String(selected===i.id)},objects);
   const a=project(p.x,p.y),b=project(p.x+w,p.y),c=project(p.x+w,p.y+d),e=project(p.x,p.y+d);
@@ -76,4 +79,5 @@ export function renderScene(svg,board,{style,selected=null,rotation=0,preview=nu
   const center=project(preview.x+w/2,preview.y+d/2);const label=make('text',{x:center.x,y:center.y+5,'text-anchor':'middle',class:'placement-symbol'},group);label.textContent=preview.valid?'✓':'×';
  }
  if(active) [...svg.querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===active)?.focus({preventScroll:true});
+ else if(activeTile)svg.querySelector(`[data-x="${activeTile.x}"][data-y="${activeTile.y}"]`)?.focus({preventScroll:true});
 }

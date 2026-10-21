@@ -10,5 +10,6 @@ export function newDesign(mode='cozy-nature'){
  return {mode,style:'cozy-nature',paused:false,examples:Object.fromEntries(Object.keys(layouts).map(style=>[style,exampleInventory(style)])),
  cameras:Object.fromEntries(['own',...Object.keys(layouts)].map(key=>[key,{x:0,y:0,zoom:1}]))};
 }
-export function workspace(state){return state.design.mode==='own'?state:{inventory:state.design.examples[state.design.mode],world:state.world};}
-export function roomStyle(state){return state.design.mode==='own'?state.design.style:state.design.mode;}
+export const exampleWorld=()=>({plots:[{id:'plot-1'}],floors:[{id:'floor-1',plotId:'plot-1'}],rooms:[{id:'room-1',floorId:'floor-1',width:6,depth:6}],doors:[]});
+export function workspace(state){return state.design.mode==='own'?state:{inventory:state.design.examples[state.design.mode],world:exampleWorld()};}
+export function roomStyle(state){return state.design.mode==='own'?(state.world.rooms.find(r=>r.id===state.design.house.roomId)?.style??state.design.style):state.design.mode;}
