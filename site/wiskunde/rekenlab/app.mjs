@@ -3,11 +3,12 @@ import {skills,modules} from './skills.mjs';
 import {parse} from './rational.mjs';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'}),calls=new Map();
+let workerFailed=false;
 let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
 let disposeLine=()=>{},hintIndex=0;
-function rpc(method,...args){return new Promise((resolve,reject)=>{const id=++callId;calls.set(id,{resolve,reject});worker.postMessage({id,method,args});});}
+function rpc(method,...args){return new Promise((resolve,reject)=>{if(workerFailed){reject(Error('Rekenkern niet beschikbaar. Vernieuw de pagina.'));return;}const id=++callId;calls.set(id,{resolve,reject});worker.postMessage({id,method,args});});}
 worker.onmessage=({data})=>{const call=calls.get(data.id);if(!call)return;calls.delete(data.id);if(data.error){call.reject(Error(data.error));return;}snapshot=data.snapshot;save();call.resolve(data.value);};
-worker.onerror=()=>{$('storage').textContent='De rekenkern kan niet starten. Open deze app via een lokale webserver of de website.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
+worker.onerror=()=>{workerFailed=true;$('start').disabled=true;$('storage').textContent='De rekenkern kan niet starten. Vernieuw de pagina of meld dit aan je docent.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
 function save(){try{localStorage.setItem('rekenlab_v1',JSON.stringify(snapshot));$('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';}catch{$('storage').textContent='Opslaan is hier geblokkeerd. Je kunt wel oefenen zolang deze pagina open blijft.';}}
 function notice(message,kind='info'){$('feedback').hidden=false;$('feedback').className=`ol-feedback is-${kind}`;$('feedback').textContent=message;}
 async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){notice('! '+e.message,'hint');}finally{busy=false;}}
@@ -16,7 +17,7 @@ $('module').addEventListener('change',options);options();
 function selected(){return $('skill').value==='all'?Object.values(skills).filter(s=>$('module').value==='all'||s.module===$('module').value).map(s=>s.id):[$('skill').value];}
 for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
  tab=button.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===button)));
- $('explain').hidden=tab!=='explain';$('setup').hidden=tab==='explain'||!!q;$('exercise').hidden=tab==='explain'||!q;$('result').hidden=tab==='explain'||!!q||!lastSummary;
+ $('explain').hidden=tab!=='explain';$('setup').hidden=tab==='explain'||!!q||!!lastSummary;$('exercise').hidden=tab==='explain'||!q;$('result').hidden=tab==='explain'||!!q||!lastSummary;
  if(!q)$('start').textContent=tab==='free'?'Probeer een losse opgave':'Start tien opgaven';
 };
 $('start').onclick=()=>action(async()=>{
@@ -91,4 +92,6 @@ $('export').onclick=()=>{const blob=new Blob([JSON.stringify(lastSummary,null,2)
 let saved=null,savedRaw=null,parseFailed=false;try{savedRaw=localStorage.getItem('rekenlab_v1');saved=JSON.parse(savedRaw);}catch{parseFailed=!!savedRaw;}
 function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recovery_v1',savedRaw);}catch{}}
 if(parseFailed)preserveRecovery();
-try{const restored=await rpc('restore',saved);if(restored.warning||parseFailed)preserveRecovery();if(restored.summary?.status==='active'){q=restored.question||await rpc('next');render();}else if(restored.summary)showResults(restored.summary);if(restored.warning||parseFailed)$('storage').textContent=restored.warning||'Eerdere opslag is beschadigd. Een herstelkopie is zo mogelijk bewaard.';}catch{preserveRecovery();try{await rpc('restore',null);}catch{}$('storage').textContent='Eerdere voortgang kon niet worden geladen. Je kunt een nieuwe reeks starten.';}
+$('start').disabled=true;
+try{const restored=await rpc('restore',saved);if(restored.warning||parseFailed)preserveRecovery();if(restored.summary?.status==='active'){q=restored.question||await rpc('next');render();}else if(restored.summary)showResults(restored.summary);if(restored.warning||parseFailed)$('storage').textContent=restored.warning||'Eerdere opslag is beschadigd. Een herstelkopie is zo mogelijk bewaard.';}catch{preserveRecovery();await rpc('restore',null);$('storage').textContent='Eerdere voortgang kon niet worden geladen. Je kunt een nieuwe reeks starten.';}
+$('start').disabled=false;

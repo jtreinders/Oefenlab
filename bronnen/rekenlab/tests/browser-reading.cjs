@@ -33,7 +33,7 @@ module.exports=async function readingBrowser({context,fixture,load,saved,fill,sk
  }
  // Ontbrekend label, niet alleen de stapvariant, met drie toenemende hints na herstel.
  {const {ctx,pg}=await context(390),seed=seedFor('rk.g.005',4,'missing-label',q=>q.features.coverageKey==='missing-label');const q=await fixture(pg,'rk.g.005',4,'missing-label',seed);
-  await pg.locator('#hint').click();const first=await pg.locator('#feedback').innerText();await pg.reload();await pg.locator('#prompt').waitFor();await pg.locator('#hint').click();assert.notEqual(await pg.locator('#feedback').innerText(),first);assert.equal((await saved(pg)).session.pending.hintLevel,2);
+  await pg.locator('#hint').click();await pg.locator('#feedback').waitFor();const first=await pg.locator('#feedback').innerText();await pg.reload();await pg.locator('#prompt').waitFor();await pg.locator('#hint').click();await pg.locator('#feedback').waitFor();assert.notEqual(await pg.locator('#feedback').innerText(),first);assert.equal((await saved(pg)).session.pending.hintLevel,2);
   await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);const s=await saved(pg);assert.equal(s.session.results.length,1);assert.equal(s.session.results[0].correct,false);assert.equal(s.session.results[0].helped,true);assert.equal(s.session.improvements.length,1);await ctx.close();
  }
  // De kernel geeft een actieve vraag niet via de previewroute vrij als nagekeken voorbeeld.

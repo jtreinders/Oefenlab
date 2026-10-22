@@ -1,5 +1,28 @@
 # Rekenlab – bouwronde 1b, getalnamen en getallenlijn
 
+## Browserdistributie en startblokkade
+
+De website laadt `bootstrap.js` en daarna `browser/app.js`. De live Plesk-host
+levert `.mjs` met onjuiste MIME-types; hierdoor blokkeerden zowel iPhone-browsers
+als Chrome op een laptop de volledige initialisatie. De canonieke `.mjs`-bronnen
+blijven bestaan. `bouw-browser.py` spiegelt ze automatisch naar `.js`, inclusief
+relatieve imports en worker-URL. Er is geen bouwstap op de server.
+
+Na iedere bronwijziging, vóór commit:
+
+```sh
+python3 bronnen/rekenlab/bouwronde1a/bouw.py
+python3 bronnen/rekenlab/bouw-browser.py
+python3 bronnen/rekenlab/bouw-browser.py --check
+node bronnen/rekenlab/tests/browser-mobile.cjs
+```
+
+De laatste proef vereist Playwright met Chromium en WebKit. Hij bootst de
+verkeerde productie-MIME-types na, reproduceert de oude blokkade en controleert
+375/390/430/1280 px, tien antwoorden, hervatten, export, drie tabbladen,
+dropdowns, touchbediening, defecte imports/workers en geblokkeerde/beschadigde
+opslag. Zie [hersteloverdracht](../../overdracht/rekenlab-startblokkade.md).
+
 Werkkaart: **Ter controle — bouwronde 1b**. Op main met PR #69 sluiten rk.g.002 en rk.g.005 aan op de bestaande 26 vaardigheden, samen **28**. Zie [1b-overdracht](../../overdracht/rekenlab-bouwronde1b.md) voor tiers, getalnaamkeuze, toegankelijke getallenlijn/telhulp, groepnotatie, bewijsbeleid, generator 2.2.0, tests en bètarisico's. Oude actieve sessies blijven op versie 1.0.0/2.0.0/2.1.0; resultaatcontract 1.0 blijft behouden. Geen automatische merge/publicatie. De onderstaande G1/G2/G3/1a-informatie beschrijft de basis en historische uitbreidingen.
 
 Werkkaart: **Ter controle — G3**. G2 is gemergd via PR #54. Zie [G3-overdracht](g3-herhaling-resultaten.md) voor de aangescherpte herhalingsregels, identiteiten, herstelstrategie en tests. De G3-opdracht is uitgevoerd binnen de bestaande architectuur en resultaatcontract 1.0. De G1-routering en G2-kalibratie blijven behouden. Andere apps, merge en publicatie vallen buiten deze uitvoering. Zie [G2-kalibratie](g2-kalibratie.md) voor de honderd tierdescriptoren, bewijscriteria per skillId, compatibiliteit, profielen D/H en resterende beperkingen.
