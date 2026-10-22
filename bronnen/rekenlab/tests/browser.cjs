@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8098';
 let server,browser;
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
- const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
+ const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {skills}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  server=spawn(process.env.PYTHON||'python',['-m','http.server','8098','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
@@ -28,7 +28,8 @@ async function main(){
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
-  if(a.kind==='table'||a.kind==='graph'){for(let i=0;i<a.values.length;i++)await pg.locator('.table-value').nth(i).fill(a.values[i]);}
+  if(q.skillId==='rk.g.002'&&a.kind==='choice')await pg.locator(`[data-choice="${a.value}"]`).click();
+  else if(a.kind==='table'||a.kind==='graph'){for(let i=0;i<a.values.length;i++)await pg.locator('.table-value').nth(i).fill(a.values[i]);}
   else if(q.presentation==='table-fill')await pg.locator('.table-value').fill(a.value);
   else if(!['coordinates'].includes(a.kind))await pg.locator('#answer').fill(a.kind==='remainder'?`${a.quotient} rest ${a.remainder}`:a.kind==='sequence'?a.values.join(';'):a.denominator?`${Number(a.value.split('/')[0])*a.denominator/Number(a.value.split('/')[1]||1)}/${a.denominator}`:a.kind==='fraction'&&a.simplified&&!a.value.includes('/')?a.value+'/1':a.value);
   if(a.kind==='coordinates'||a.kind==='graph'){
@@ -145,9 +146,9 @@ async function main(){
  // Bouwronde 1a: echte modulekeuze/worker, zichtbare opties, nieuwe versie,
  // nul/sequence en herstel; oude selectie/mastery wordt niet omgezet.
  {const {ctx,pg}=await context(390);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
-  await pg.locator('#module').selectOption('G');assert.equal(await pg.locator('#skill option').count(),7);
+  await pg.locator('#module').selectOption('G');assert.equal(await pg.locator('#skill option').count(),9);
   await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
-  let state=await saved(pg);assert.equal(state.session.skillIds.length,6);assert.equal(state.session.generatorVersion,'2.1.0');
+  let state=await saved(pg);assert.equal(state.session.skillIds.length,8);assert.equal(state.session.generatorVersion,generatorVersion);
   const before=state.session.pending;await pg.reload();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved(pg)).session.pending,before);
   await fill(pg,generate(before));await pg.locator('#next').click();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
   await pg.locator('#hint').click();const q=generate((await saved(pg)).session.pending);await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);
@@ -163,6 +164,7 @@ async function main(){
  {const {ctx,pg}=await context(1280),old=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/v2-compat.json'),'utf8'));
   for(const snap of old.snapshots){const p=new Practice(structuredClone(snap.learner),structuredClone(snap.session)),q=generate(p.session.pending);await load(pg,p);await fill(pg,q);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();assert.equal((await saved(pg)).session.pending.generatorVersion,'2.0.0');}await ctx.close();
  }
+ await require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base});
  assert.deepEqual(failures,[]);console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

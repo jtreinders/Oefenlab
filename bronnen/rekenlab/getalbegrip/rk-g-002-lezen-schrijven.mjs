@@ -64,7 +64,11 @@ const contexten=[
 ];
 
 export function make(tier,variant,r){
- const {n,structure}=getal(tier,r),w=getalnaam(n);
+ const {n,structure}=getal(tier,r);return makeForNumber(n,structure,tier,variant,r);
+}
+// Parametering voor de begrensde productie-adapter; bestaande 0.1.0 blijft gelijk.
+export function makeForNumber(n,structure,tier,variant,r){
+ const w=getalnaam(n);
  const numbers=[n],priorKnowledge=['rk.g.001'];
  if(variant==='naar-naam'){
   const mc=meerkeuze(r,w,[
@@ -107,3 +111,5 @@ export const foutpatronen={
  'place-shift':'Controleer hoeveel cijfers het getal heeft. Lees het in groepjes van drie, van rechts naar links.',
  'notation-thousands-point':'Typ het getal zonder punt of spatie. Een punt leest de app als komma.'
 };
+
+export {hints as naamHints};

@@ -44,7 +44,11 @@ export function make(tier,variant,r){
    hints:['Bereken eerst de afstand van het eerste naar het tweede getal.','Neem de helft van die afstand.','Tel de helft op bij het eerste getal.'],
    structure:tier<=2?'round-midpoint':'computed-midpoint',content:[a,b],operations:['numberline','subtract','halve','add'],strategy:'half-distance',steps:3,numbers:[a,b,mid],priorKnowledge:pk};
  }
- const l=lijn(tier,r),end=waarde(l,l.intervals);
+ return makeForLine(lijn(tier,r),tier,variant,r);
+}
+// Dezelfde opgaveconstructie op expliciete, begrensde schalen.
+export function makeForLine(l,tier,variant,r){
+ const pk=['rk.g.004'];const end=waarde(l,l.intervals);
  const helpers=tier===1?{[l.intervals/2]:waarde(l,l.intervals/2)}:{};
  if(variant==='positie'){
   const labels={0:l.start,[l.intervals]:end,...helpers},free=Array.from({length:l.intervals-1},(_,i)=>i+1).filter(i=>!(i in labels)),k=pick(r,free),v=waarde(l,k);

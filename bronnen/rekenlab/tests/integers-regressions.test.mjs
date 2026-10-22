@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
-import {skills,integerIds,integerCoverage,prototypeSkills,v2Variants,defaults} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,integerIds,integerCoverage,prototypeSkills,v2Variants,v21Variants,defaults} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {newLearner,skillState,record,mastery,coverageSatisfied} from '../../../site/wiskunde/rekenlab/adaptive.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
@@ -22,17 +22,17 @@ function carries(a,b){let carry=0,count=0;while(a||b||carry){const total=a%10+b%
 function borrows(a,b){let borrow=0,count=0;while(a||b){const digit=a%10-b%10-borrow;borrow=digit<0?1:0;count+=borrow;a=Math.floor(a/10);b=Math.floor(b/10);}return count;}
 
 test('1a: precies zes goedgekeurde IDs/varianten/tiers; overige bank niet actief',()=>{
- assert.equal(Object.keys(skills).length,26);assert.equal(Object.keys(prototypeSkills).length,20);
+ assert.equal(Object.keys(v21Variants).length,26);assert.equal(Object.keys(skills).length,28);assert.equal(Object.keys(prototypeSkills).length,20);
  assert.deepEqual(integerIds,spec.recommendedFirstRuntimeIds);
  for(const s of spec.skills.filter(s=>s.subround==='1a')){assert.deepEqual(skills[s.centralSkillId].variants,s.variants);assert.deepEqual(skills[s.centralSkillId].tiers,s.tiers.map(t=>t.description));assert.deepEqual(integerCoverage[s.centralSkillId],s.evidence.allowedCoverageKeys);assert.equal(defaults.coveragePolicies[s.centralSkillId].minStructures,s.evidence.minStructures);}
- for(const id of spec.laterPreparedIds)assert.equal(skills[id],undefined);
+ assert.equal(skills['rk.g.001'],undefined);for(const id of ['rk.g.002','rk.g.005'])assert.ok(skills[id]);
 });
 test('1a: 12.000 generatorgevallen met onafhankelijk orakel, randen, seedreplay en volledige structuurdekking',()=>{
  let count=0;const kinds=new Set();
  for(const id of integerIds)for(let tier=1;tier<=5;tier++){
   const structures=new Set(),contents=new Set(),forms=new Set();
   for(const variant of skills[id].variants)for(let i=0;i<200;i++){
-   const seed=i%2?Math.imul(i+1,2654435761)>>>0:i,params={skillId:id,tier,variant,seed},q=generate(params),expected=integerOracle(q),where=JSON.stringify(params);
+   const seed=i%2?Math.imul(i+1,2654435761)>>>0:i,params={skillId:id,tier,variant,seed,generatorVersion:'2.1.0'},q=generate(params),expected=integerOracle(q),where=JSON.stringify(params);
    assert.equal(q.generatorVersion,'2.1.0');assert.equal(check(q,expected).correct,true,where+': '+q.prompt+' -> '+expected);
    assert.deepEqual(generate(params),q);assert.deepEqual(generate({...params,features:q.features}),q);
    assert.equal(check(q,'onzin').correct,false);assert.equal('answer' in publicQuestion(q),false);assert.equal('patterns' in publicQuestion(q),false);
@@ -67,8 +67,8 @@ test('1a: v2 43.000 historische tuples blijven exact gelijk; actieve oude sessie
  }
  assert.equal(count,v2.count);assert.equal(hash.digest('hex'),v2.sha256);
  for(const q of v2.samples)assert.deepEqual(generate(q),q);
- for(const snapshot of v2.snapshots){let p=recover(snapshot).practice;const before=p.question();assert.equal(before.generatorVersion,'2.0.0');answer(p);p=copy(p);assert.equal(p.next().generatorVersion,'2.0.0');p.abort();start(p,['a.mul']);assert.equal(p.question().generatorVersion,'2.1.0');}
- for(const id of integerIds)for(const version of ['1.0.0','2.0.0','0.1.0','2.2.0'])assert.throws(()=>generate({skillId:id,generatorVersion:version}));
+ for(const snapshot of v2.snapshots){let p=recover(snapshot).practice;const before=p.question();assert.equal(before.generatorVersion,'2.0.0');answer(p);p=copy(p);assert.equal(p.next().generatorVersion,'2.0.0');p.abort();start(p,['a.mul']);assert.equal(p.question().generatorVersion,generatorVersion);}
+ for(const id of integerIds)for(const version of ['1.0.0','2.0.0','0.1.0','2.3.0'])assert.throws(()=>generate({skillId:id,generatorVersion:version}));
 });
 test('1a H: herhaalde inhoud, hints, cosmetische keys en een tien-reeks geven geen beheersing',()=>{
  for(const id of integerIds){const learner=newLearner(),s=skillState(learner,id);s.tier=5;
@@ -142,11 +142,11 @@ test('1a: G3-herhaling over sessies en herstel houdt huidig bewijs en eerste fei
   assert.equal(p.learner.skills[id].review.status,'pending');assert.equal(p.learner.skills[id].review.failures,1);
   p.next(due);p.hint();answer(p,due);assert.equal(p.learner.skills[id].review.status,'pending');
   for(let i=0;i<50;i++){if(p.session.status!=='active')start(p,[id],90+i,due);answer(p,due);if(i%7===0)p=copy(p);}
-  assert.equal(p.learner.skills[id].review.status,'passed',id);assert.deepEqual(p.learner.firstMastery,ledger);assert.ok(p.learner.skills[id].history.some(h=>h.generatorVersion==='2.1.0'));
+  assert.equal(p.learner.skills[id].review.status,'passed',id);assert.deepEqual(p.learner.firstMastery,ledger);assert.ok(p.learner.skills[id].history.some(h=>h.generatorVersion===generatorVersion));
  }
 });
 test('1a: alle 26 geselecteerde vaardigheden blijven bereikbaar bij verschillende tiers en herhalingsprioriteit',()=>{
- const p=new Practice(),ids=Object.keys(skills),counts=Object.fromEntries(ids.map(id=>[id,0]));
+ const p=new Practice(),ids=Object.keys(v21Variants),counts=Object.fromEntries(ids.map(id=>[id,0]));
  ids.forEach((id,i)=>Object.assign(skillState(p.learner,id),{tier:i%5+1,mastered:true,masteredAt:0}));
  for(let i=0;i<130;i++){if(p.session?.status!=='active')start(p,ids,29+i,8*86400000);const q=p.next(8*86400000);counts[q.skillId]++;answer(p,8*86400000);}
  for(const [id,n] of Object.entries(counts))assert.ok(n>=3,id+' wordt verdrongen '+n);

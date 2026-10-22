@@ -17,7 +17,7 @@ export function check(q,raw){
   if(a.denominator){const m=/^[+-]?\d+\s*\/\s*(\d+)$/.exec(String(raw).trim());notationCorrect=!!m&&Number(m[1])===a.denominator;}
  }
  else if(a.kind==='remainder'){const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(String(raw).trim());numericCorrect=!!m&&Number(m[1])===a.quotient&&Number(m[2])===a.remainder&&Number(m[2])<a.divisor;notationCorrect=!!m;}
- else if(a.kind==='choice')numericCorrect=String(raw).trim()===a.value;
+ else if(a.kind==='choice'){const s=String(raw).trim();numericCorrect=s===a.value||(/^[+-]?\d+$/.test(a.value)&&/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(s)&&numeric(s,a.value));}
  else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));}
  else if(a.kind==='table')numericCorrect=Array.isArray(raw)&&raw.length===a.values.length&&raw.every((v,i)=>numeric(v,a.values[i]));
  else if(a.kind==='coordinates')numericCorrect=matchPoints(raw,a.points,tol);
@@ -42,11 +42,22 @@ export function check(q,raw){
   const codes=new Set(matches.map(p=>p.code));if(codes.size===1)candidate=matches[0].code;
   if(calibratedVersion(q.generatorVersion)&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
  }
+ if(!correct&&a.kind==='number'&&String(raw).length<=80&&/^[+-]?\d{1,3}(?:\.\d{3})+$/.test(String(raw).trim())&&numeric(String(raw).replace(/\./g,''),a.value))candidate='notation-thousands-point';
  if(a.kind==='graph'&&!components.scale)candidate='scale-reading';
  return {correct,numericCorrect,notationCorrect,components,candidate,
-  feedback:correct?'✓ Goed. Je kunt verder.':numericCorrect&&!notationCorrect?'! Je waarde klopt. Let op de gevraagde breuknotatie.':a.kind==='graph'?`! Kijk nog eens naar: ${Object.entries(components).filter(([,ok])=>!ok).map(([k])=>({values:'tabelwaarden',scale:'schaalverdeling',points:'punten',line:'rechte lijn'}[k])).join(', ')}.`:'! Nog niet helemaal. Gebruik de hint of probeer een andere aanpak.'};
+  feedback:(correct?'✓ Goed. Je kunt verder.':numericCorrect&&!notationCorrect?'! Je waarde klopt. Let op de gevraagde breuknotatie.':a.kind==='graph'?`! Kijk nog eens naar: ${Object.entries(components).filter(([,ok])=>!ok).map(([k])=>({values:'tabelwaarden',scale:'schaalverdeling',points:'punten',line:'rechte lijn'}[k])).join(', ')}.`:'! Nog niet helemaal. Gebruik de hint of probeer een andere aanpak.')+(a.explanation?' Uitleg: '+a.explanation:'')};
 }
 export const patterns={
+ 'notation-thousands-point':'De punt is hier een decimaalteken. Gebruik spaties tussen duizendtallen.',
+ "zero-omitted":"Controleer de lege plaatsen. Een niet uitgesproken plaats krijgt toch een 0.",
+ "spoken-concatenation":"Schrijf de stukken niet los achter elkaar. Na duizend volgen drie plaatsen.",
+ "tens-units-reversal":"Je hoort eerst de eenheden, maar je schrijft de tientallen vooraan.",
+ "place-shift":"Lees het getal in groepjes van drie cijfers en controleer de plaatsen.",
+ "tick-count":"Een interval is niet altijd 1. Zoek eerst de stapgrootte.",
+ "interval-off-by-one":"Tel de intervallen tussen de streepjes, niet de streepjes zelf.",
+ "assumed-step":"Neem geen vaste stap aan. Bereken het verschil en deel door het aantal intervallen.",
+ "adjacent-step":"Controleer hoeveel gelijke intervallen er tussen de gegeven labels liggen.",
+
  'digit-not-value':'Controleer de waarde van de plaats. Een 7 bij de tientallen heeft waarde 70.',
  'place-off-by-one':'Tel de plaatsen vanaf rechts: eenheden, tientallen, honderdtallen.',
  'counted-from-left':'Begin bij de eenheden rechts. Elke plaats naar links is tien keer zoveel waard.',

@@ -96,8 +96,8 @@ test('Dekking per tier voldoet aan het bestaande beheersingsbeleid (≥4 inhoude
 test('Notatie: punt als duizendtalscheiding wordt herkend als notatiefout, niet als goed',()=>{
  const q=generate({skillId:'rk.g.002',tier:4,variant:'naar-cijfers',seed:3}),n=q.data.n,s=String(n);
  const r=check(q,s.slice(0,-3)+'.'+s.slice(-3));assert.equal(r.correct,false);assert.equal(r.candidate,'notation-thousands-point');
- // Bekende beperking van de bestaande corrector (zie overdracht): spaties worden niet geaccepteerd.
- assert.equal(check(q,s.slice(0,-3)+' '+s.slice(-3)).correct,false);
+ // Correct gegroepeerde spaties worden nu geaccepteerd; de punt blijft een decimaalteken.
+ assert.equal(check(q,s.slice(0,-3)+' '+s.slice(-3)).correct,true);
 });
 
 test('Ongeldige invoer wordt geweigerd',()=>{
@@ -107,9 +107,9 @@ test('Ongeldige invoer wordt geweigerd',()=>{
  assert.throws(()=>generate({skillId:'rk.g.002',tier:1,seed:1,variant:'bestaat-niet'}));
 });
 
-test('Ontwerpindex niet geladen: alleen de zes goedgekeurde nieuwe runtime-IDs bestaan',()=>{
- assert.equal(Object.keys(productie).length,26);
- assert.deepEqual(Object.keys(productie).filter(k=>k.startsWith('rk.')).sort(),['rk.g.003','rk.g.004','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
+test('Ontwerpindex niet geladen: alleen de acht goedgekeurde nieuwe runtime-IDs bestaan',()=>{
+ assert.equal(Object.keys(productie).length,28);
+ assert.deepEqual(Object.keys(productie).filter(k=>k.startsWith('rk.')).sort(),['rk.g.002','rk.g.003','rk.g.004','rk.g.005','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
  const dir=new URL('../../../../site/wiskunde/rekenlab/',import.meta.url);
  for(const f of readdirSync(dir))if(/\.(mjs|html|js)$/.test(f))assert.equal(readFileSync(new URL(f,dir),'utf8').includes('getalbegrip'),false,f);
 });
