@@ -35,7 +35,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/review/node_modules
           PYTHON: python3
-        run: node bronnen/rekenhuis/tests/browser.cjs
+        run: |
+          mkdir -p overdracht/rekenhuis-4d-beelden
+          set -o pipefail
+          node bronnen/rekenhuis/tests/browser.cjs 2>&1 | tee overdracht/rekenhuis-4d-beelden/volledige-browsercontrole.txt
       - name: Nieuwe beelden, functiecontrole en gepaarde prestatieherhaling
         env:
           NODE_PATH: ${{ runner.temp }}/review/node_modules
