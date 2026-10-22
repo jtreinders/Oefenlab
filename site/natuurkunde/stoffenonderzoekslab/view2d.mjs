@@ -9,7 +9,7 @@ export function cylinderSVG(level,max=100,eye=0,object=''){
  <path d="M180 ${y(level)-3}Q218 ${y(level)+3} 256 ${y(level)-3}V300Q218 308 180 300Z" fill="#b6dcec" fill-opacity=".8"/>
  ${object}${ticks}<path d="M180 ${y(level)}H288" stroke="#23658c" stroke-width="2"/>
  ${text(180,32,`Maatcilinder · ${max} mL`,17)}${rect(157,315,122,12,'#e2e9f1')}
- ${eye?`<circle cx="104" cy="${y(level)+eye*45}" r="10" fill="#fff" stroke="#16233b" stroke-width="2"/><path d="M115 ${y(level)+eye*45}L218 ${y(level)+3}L288 ${y(level)-eye*30}" stroke="#b3261e" stroke-dasharray="5 4" fill="none"/>${text(35,360,'Kijkfout: ga op ooghoogte staan.',17)}`:text(35,360,'Lees op ooghoogte bij de blauwe lijn.',17)}`;
+ ${eye?`<circle cx="104" cy="${y(level)-eye*45}" r="10" fill="#fff" stroke="#16233b" stroke-width="2"/><path d="M115 ${y(level)-eye*45}L218 ${y(level)}L288 ${y(level)+eye*30}" stroke="#b3261e" stroke-dasharray="5 4" fill="none"/>${text(35,360,'Kijkfout: ga op ooghoogte staan.',17)}`:text(35,360,'Lees op ooghoogte bij de blauwe lijn.',17)}`;
 }
 export function svg(s){const m=measurements(s),mat=materials[s.material],p=s.t;let art='',title='Onderzoekstafel';
  if(s.mode==='cylinder'||s.mode==='immersion'){
