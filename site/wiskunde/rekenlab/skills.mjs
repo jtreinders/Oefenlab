@@ -28,9 +28,134 @@ skills['b.equivalent'].variants=['expand','missing','denominator'];
 skills['b.compare'].variants=['same','different','same-numerator','benchmark'];
 skills['c.formula'].variants=['regel','verband'];
 skills['c.graph'].variants=['regel','verband'];
+export const v2Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const prototypeSkills=Object.fromEntries(Object.keys(v2Variants).map(id=>[id,skills[id]]));
 export const coveragePolicies=Object.fromEntries(rows.map(([id])=>[id,{minContents:id==='a.mul'?6:4,minStructures:2}]));
+
+// Alleen de zes goedgekeurde primaire handelingen; geen import van de centrale bank.
+const integerRows=[
+ {
+  "id": "rk.g.003",
+  "module": "G",
+  "label": "Plaatswaarde van gehele getallen",
+  "prerequisites": [],
+  "variants": [
+   "digit-value",
+   "place-transform"
+  ],
+  "tiers": [
+   "0–99: eenheden/tientallen; standaardontbinding, samenstellen met gegeven posities, nul heeft waarde nul.",
+   "0–999: honderden en nul op een positie; dezelfde opdrachtvormen met expliciet H/T/E.",
+   "0–9999: wisselende doelpositie, meerdere nulposities en hergroepering zoals 3 honderden + 12 tientallen + 7 eenheden; alle bewijsstructuren bereikbaar.",
+   "0–99999: standaard en niet-standaard ontbinding binnen gegeven plaatswaarden; terug van plaatswaarden naar getal zonder tussenposities te vergeten.",
+   "0–999999: gecombineerde plaatswaardetransformaties met hergroepering over twee posities; eenvoudige ankers blijven mogelijk."
+  ]
+ },
+ {
+  "id": "rk.g.004",
+  "module": "G",
+  "label": "Gehele getallen vergelijken en ordenen",
+  "prerequisites": [
+   "rk.g.003"
+  ],
+  "variants": [
+   "compare",
+   "order"
+  ],
+  "tiers": [
+   "0–20: twee waarden vergelijken, korte oplopende/aflopende lijsten en gelijkheid; geen onbekend rekenresultaat vergelijken.",
+   "0–100: verschillend aantal cijfers, nul en getallen met omgewisselde cijfers; lijsten van drie.",
+   "0–1000: zelfde/andere cijfers, eerste beslissende positie verder rechts, drie à vier waarden; alle vijf bewijsstructuren bereikbaar.",
+   "0–10000: nabije waarden met interne nullen, vier à vijf waarden; richting expliciet en afwisselend.",
+   "0–1000000: rangorde met lange gemeenschappelijke prefix, vier tot zes waarden; niet alleen grotere afstand tussen de waarden."
+  ]
+ },
+ {
+  "id": "rk.g.006",
+  "module": "G",
+  "label": "Gehele getallen afronden",
+  "prerequisites": [
+   "rk.g.003"
+  ],
+  "variants": [
+   "round-direct",
+   "choose-rounded"
+  ],
+  "tiers": [
+   "0–100 op tientallen; beide buuruitkomsten en exacte veelvouden met duidelijke doeleenheid.",
+   "0–1000 op tientallen of honderdtallen; de afrondingseenheid wisselt, ook overschrijding van een honderdgrens.",
+   "0–10000: beslissend cijfer lokaliseren, verder-rechts-cijfers negeren voor halve grens; lager/hoger/precies-half allemaal bereikbaar.",
+   "0–100000: doeleenheid als expliciete plaatswaarde in korte functionele context; leerling kiest niet zelf de nauwkeurigheid.",
+   "0–1000000: verschillende afrondingseenheden en overgang naar nieuwe leidende plaatswaarde, bijvoorbeeld 999500 naar 1000000 op duizendtallen."
+  ]
+ },
+ {
+  "id": "rk.g.007",
+  "module": "G",
+  "label": "Optel- en aftrekfeiten tot 20",
+  "prerequisites": [],
+  "variants": [
+   "direct-fact",
+   "missing-number"
+  ],
+  "tiers": [
+   "0–5: samenvoegen, verschil en eenvoudige onbekende term; geen negatieve uitkomst.",
+   "0–10: nul, verwisselde addenden en alle onbekendrollen met kleine waarden; geen twee vraagtekens.",
+   "0–20: getalfamilies zonder moeilijke tientaloverschrijding, beide bewerkingen en alle drie onbekendrollen bereikbaar.",
+   "0–20 met tientalovergang; strategie via tien mag als hint worden aangeboden, gebruik ervan wordt niet uit antwoord afgeleid.",
+   "Getalfamilies met dezelfde feiten in verschillende rolvragen en zonder contextsteun; één numeriek antwoord, geen nieuwe grotere getallen als enige differentiatie."
+  ]
+ },
+ {
+  "id": "rk.g.008",
+  "module": "G",
+  "label": "Optellen van gehele getallen",
+  "prerequisites": [
+   "rk.g.007"
+  ],
+  "variants": [
+   "sum",
+   "missing-addend"
+  ],
+  "tiers": [
+   "Uitkomst 21–100, meestal zonder tientaloverdracht; eenvoudige tientallen en eenheden, onbekende addend mogelijk.",
+   "Uitkomst <=100: één tientaloverdracht; compenseren zoals 39+6 of aanvullen wordt aangeboden, maar methode vrij.",
+   "Uitkomst <=1000: plaatswaardemenging, enkele/meervoudige overdracht (zoals 299+6) en inverse sommen; alle vier structuren bereikbaar.",
+   "Uitkomst <=10000: interne nullen en hergroepering over meerdere posities, gekozen getallen lokken splitsen/compensatie uit.",
+   "Uitkomst <=100000: gemengde korte toepassingen en ontbrekende term met selectie van hoogstens één relevant optelverband; geen meerstaps-contextclaim."
+  ]
+ },
+ {
+  "id": "rk.g.009",
+  "module": "G",
+  "label": "Aftrekken van gehele getallen",
+  "prerequisites": [
+   "rk.g.007"
+  ],
+  "variants": [
+   "difference",
+   "missing-number"
+  ],
+  "tiers": [
+   "Aftrektal 21–100, aftrekker 0..aftrektal; vooral zonder lenen, verschil en onbekendrollen eenvoudig.",
+   "Aftrektal <=100 met één tientalwisseling en aanvullen als alternatief; ook verschil 0.",
+   "Aftrektal <=1000 met lenen door nul (zoals 400-27); direct en beide inversehandelingen bereikbaar.",
+   "Aftrektal <=10000: meerdere nullen en lange hergroepering, nabij elkaar gelegen waarden geschikt voor aanvullen.",
+   "Aftrektal <=100000: korte verschil-/aanvulcontext en gemengde onbekendrollen; algoritme vrij, geen negatieve uitkomst."
+  ]
+ }
+];
+for(const s of integerRows)skills[s.id]=s;
+export const integerIds=integerRows.map(s=>s.id);
+export const integerCoverage={"rk.g.003": ["digit-value", "decompose", "compose", "regroup"], "rk.g.004": ["less", "greater", "equal", "ascending", "descending"], "rk.g.006": ["lower", "upper", "tie"], "rk.g.007": ["sum", "difference", "missing-addend", "missing-minuend", "missing-subtrahend"], "rk.g.008": ["no-carry", "one-carry", "chain-carry", "missing-addend"], "rk.g.009": ["no-borrow", "one-borrow", "zero-chain-borrow", "missing-minuend", "missing-subtrahend"]};
+for(const id of integerIds)coveragePolicies[id]={minContents:6,minStructures:integerCoverage[id].length,allowedStructures:integerCoverage[id]};
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
+ if(id.startsWith('rk.g.')){
+  if(['rk.g.003','rk.g.007'].includes(id))return null;
+  if(id==='rk.g.004'&&diagnostic==='symbol-direction')return null;
+  return skills[id].prerequisites[0]||null;
+ }
  if(id==='a.order')return null; // Volgorde is geen aangetoond tekort aan tafels.
  if(diagnostic==='not-simplified')return 'b.equivalent';
  if(diagnostic==='denominator-order')return 'b.recognize';
@@ -38,5 +163,5 @@ export function prerequisiteFor(id,diagnostic){
  if(diagnostic==='remainder-meaning')return null;
  return skills[id].prerequisites[0]||null;
 }
-export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken'};
+export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken',G:'Getallen'};
 export const defaults={window:20,minAnswers:12,correctPercent:85,independentPercent:70,minVariants:2,promoteStreak:3,errorStreak:3,prerequisiteSuccesses:2,reviewAfterDays:7,coveragePolicies,tableErrorEvidence:2,tableReviewSuccesses:3,tableReviewFacts:2};

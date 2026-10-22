@@ -1,6 +1,8 @@
-# Rekenlab – G3-herhaling en resultaatregistratie
+# Rekenlab – bouwronde 1a, zes gehele-getallenvaardigheden
 
 Werkkaart: **Ter controle — G3**. G2 is gemergd via PR #54. Zie [G3-overdracht](g3-herhaling-resultaten.md) voor de aangescherpte herhalingsregels, identiteiten, herstelstrategie en tests. De G3-opdracht is uitgevoerd binnen de bestaande architectuur en resultaatcontract 1.0. De G1-routering en G2-kalibratie blijven behouden. Andere apps, merge en publicatie vallen buiten deze uitvoering. Zie [G2-kalibratie](g2-kalibratie.md) voor de honderd tierdescriptoren, bewijscriteria per skillId, compatibiliteit, profielen D/H en resterende beperkingen.
+
+Zie [bouwronde-1a-overdracht](../../overdracht/rekenlab-bouwronde1a.md) voor de goedgekeurde eerste uitbreiding, zes IDs, voorlopige tiers, bronhergebruik uit PR #65/#67, bewijsbeleid, versie 2.1.0 en behoud van v1/v2-voortgang. De onderstaande G1/G2/G3-basis blijft gelden. Werkkaart: **Ter controle — bouwronde 1a**, geen automatische merge/publicatie.
 
 ## Starten en testen
 
@@ -15,7 +17,7 @@ node --test bronnen/rekenlab/tests/g2-regressions.test.mjs
 node bronnen/rekenlab/demo.mjs
 ```
 
-Alle appbestanden staan direct in `site/wiskunde/rekenlab/`. Dit zijn de onderhoudbare bronnen; er is geen tweede gegenereerde kopie en geen bouwstap. ES-modules en een module-Web-Worker vereisen HTTP(S); openen als file:// wordt niet ondersteund.
+De bestaande kernbestanden in `site/wiskunde/rekenlab/` blijven hun onderhoudbare bron. Alleen `getallen/` is een deterministische distributie van `bronnen/rekenlab/bouwronde1a/` en de gedeelde PR-65/67-hulpmiddelen. Na bronwijziging: `python bronnen/rekenlab/bouwronde1a/bouw.py`; controle: hetzelfde met `--check`. Er is geen bouwstap op de server. ES-modules en een module-Web-Worker vereisen HTTP(S); openen als file:// wordt niet ondersteund.
 
 Browserproef (de bestaande repository gebruikt ook Playwright):
 
@@ -29,13 +31,13 @@ python tools/browsertest.py
 
 Op Windows kan `REKENLAB_BROWSER` het pad naar een al geïnstalleerde Chromium/Edge-browser aangeven. `NODE_PATH` wijst dan naar de beschikbare node_modules-map; `PYTHON` kan de Python-executable aanwijzen. De browserproef start en stopt zelf zijn HTTP-server op poort 8098. Geen vaste browserwachttijden; wachten op zichtbare staat en servergereedheid. `REKENLAB_QUICK=1` draait alleen de gerichte bedieningsregressies en vervangt geen volledige run.
 
-`.github/workflows/rekenlab.yml` draait model- en browserproeven. `model.test.mjs` verzamelt de oorspronkelijke versie-1-orakels, bestaande G1-regressies en G2-regressies; de afzonderlijke opdrachten hierboven zijn voor gericht herhalen. De bestaande twintigduizend orakelgevallen zijn niet afgezwakt: ze blijven in `legacy-model.test.mjs` de bewaarde generatorversie 1 controleren. De toestand-/sessiegroepen gebruiken de actuele kern; herleren oefent daarbij ook werkelijk de vastgestelde tafelhiaten. De G1-prioriteitsfixture bevat nu een geldig historisch eerste feit en controleert bovendien iedere beurt dat de herhalingsstatus actief blijft. De G2-orakels berekenen nieuwe gevallen onafhankelijk met eigen BigInt-rekenkunde en een eigen expressieparser. Geen wijzigingen aan bestaande workflows of algemene tools.
+`.github/workflows/rekenlab.yml` draait model- en browserproeven. `model.test.mjs` verzamelt de oorspronkelijke versie-1-orakels, bestaande G1-regressies en G2-regressies; de afzonderlijke opdrachten hierboven zijn voor gericht herhalen. De bestaande twintigduizend orakelgevallen zijn niet afgezwakt: ze blijven in `legacy-model.test.mjs` de bewaarde generatorversie 1 controleren. De toestand-/sessiegroepen gebruiken de actuele kern; herleren oefent daarbij ook werkelijk de vastgestelde tafelhiaten. De G1-prioriteitsfixture bevat nu een geldig historisch eerste feit en controleert bovendien iedere beurt dat de herhalingsstatus actief blijft. De G2-orakels berekenen nieuwe gevallen onafhankelijk met eigen BigInt-rekenkunde en een eigen expressieparser. De Rekenlab-workflow draait nu ook de bron-/distributiecontrole. Algemene tools blijven ongewijzigd.
 
 ## Architectuur
 
 | Bestand | Verantwoordelijkheid |
 |---|---|
-| `skills.mjs` | 20 voorlopige proefvaardigheden, voorvaardigheden, varianten en aanpasbare beslisdrempels |
+| `skills.mjs` | 26 concrete runtimevaardigheden (twintig bestaande en zes goedgekeurde nieuwe), voorvaardigheden, varianten en aanpasbare beslisdrempels |
 | `rational.mjs` | Exacte BigInt-breuken en begrensde getalinvoer |
 | `generators.mjs` | Drie geregistreerde generatorfamilies; deterministisch op seed, tier, variant en versie |
 | `generators-v1.mjs` | Bevroren versie-1-inhoud voor bestaande opgaven en sessies |
@@ -121,7 +123,7 @@ De inmiddels aanwezige Rekenhuis-ontvanger wordt niet aangepast of automatisch a
 
 ## Nieuwe generator aansluiten
 
-Voeg concrete vaardigheidsdefinities, voorvaardigheden en varianten toe in `skills.mjs`. Registreer een generator via `register(moduleId, factory)`. De factory retourneert presentatiegegevens, interne antwoordspecificatie, hint en moeilijkheidskenmerken. Gebruik bestaande antwoordtypen en voer onafhankelijke generatorproeven uit. De adaptieve kern en sessie hoeven daarvoor niet te veranderen. Een werkelijk nieuw antwoordtype vereist een uitbreiding in de centrale corrector en een bijpassende UI-presentatie, niet een tweede corrector.
+Voeg concrete vaardigheidsdefinities, voorvaardigheden en varianten toe in `skills.mjs`. Registreer een generator via `register(moduleId, factory)`. Versiegeschiktheid, bevroren variantlijsten en herstelregistratie moeten expliciet worden meegenomen; een versienummer ophogen is onvoldoende. De factory retourneert presentatiegegevens, interne antwoordspecificatie, hint en moeilijkheidskenmerken. Gebruik bestaande antwoordtypen en voer onafhankelijke generatorproeven uit. De adaptieve kern en sessie hoeven daarvoor niet te veranderen. Een werkelijk nieuw antwoordtype vereist een uitbreiding in de centrale corrector en een bijpassende UI-presentatie, niet een tweede corrector.
 
 ## Grenzen en volgende fase
 

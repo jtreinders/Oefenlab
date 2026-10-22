@@ -1,3 +1,4 @@
+import {calibratedVersion} from './versions.mjs';
 import {skills,defaults,legacyVariants} from './skills.mjs';
 import {reviewDefaults,reviewDue,beginReview,recordReview} from './review.mjs';
 export {beginReview};
@@ -9,12 +10,12 @@ export function mastery(state,config=defaults){
  const numeric=state.tier>=3&&n>=config.minAnswers&&recent.filter(h=>h.correct).length*100>=config.correctPercent*n&&recent.filter(h=>h.correct&&!h.helped).length*100>=config.independentPercent*n&&new Set(recent.filter(h=>h.correct&&!h.helped).map(h=>h.variant)).size>=config.minVariants;
  if(!numeric||state.evidenceVersion!==2)return numeric;
  if(Object.values(state.tableEvidence||{}).some(e=>e.suspected))return false;
- if(state.legacyBridge&&recent.filter(h=>h.generatorVersion==='2.0.0').length<config.minAnswers)return true;
+ if(state.legacyBridge&&recent.filter(h=>calibratedVersion(h.generatorVersion)).length<config.minAnswers)return true;
  return coverageSatisfied(state,config);
 }
 export function coverageSatisfied(state,config=defaults){
- const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window).filter(h=>h.correct&&!h.helped&&h.contentKey&&h.coverageKey);
  const policy=(config.coveragePolicies||defaults.coveragePolicies)[state.skillId]||defaults.coveragePolicies[state.skillId];
+ const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window).filter(h=>h.correct&&!h.helped&&h.contentKey&&h.coverageKey&&(!policy?.allowedStructures||policy.allowedStructures.includes(h.coverageKey)));
  return !!policy&&new Set(recent.map(h=>h.contentKey)).size>=policy.minContents&&new Set(recent.map(h=>h.coverageKey)).size>=policy.minStructures&&!Object.values(state.tableEvidence||{}).some(e=>e.suspected);
 }
 export function focusedTable(state){
@@ -37,7 +38,7 @@ export function record(learner,q,result,helped,now,config=defaults,issued=null){
  const s=skillState(learner,q.skillId);s.skillId=q.skillId;
  const review=beginReview(s,now,config);
  issued??={issuedAt:now,reviewId:review?.id};
- const calibrated=q.generatorVersion==='2.0.0';
+ const calibrated=calibratedVersion(q.generatorVersion);
  // Ook een nieuw verwerkt oud antwoord mag geen nieuwe claim zonder dekking
  // opleveren. Alleen een reeds bestaand historisch feit krijgt de overgang.
  if(s.evidenceVersion!==2){s.legacyBridge=!!(s.mastered&&learner.firstMastery[q.skillId]);s.evidenceVersion=2;}
@@ -51,7 +52,7 @@ export function record(learner,q,result,helped,now,config=defaults,issued=null){
  if(s.streak>=config.promoteStreak){decision=s.tier<5?'promote':'consolidate';s.tier=Math.min(5,s.tier+1);s.streak=0;}
  if(s.errors>=config.errorStreak){s.tier=Math.max(1,s.tier-1);s.errors=0;decision='support';}
  let firstMastery=null;
- if(s.history.filter(h=>h.tier>=s.tier&&h.generatorVersion==='2.0.0').length>=config.minAnswers)s.legacyBridge=false;
+ if(s.history.filter(h=>h.tier>=s.tier&&calibratedVersion(h.generatorVersion)).length>=config.minAnswers)s.legacyBridge=false;
  const qualifies=mastery(s,config);if(s.mastered&&!qualifies)s.mastered=false;
  if(qualifies){
   if(!s.mastered)s.masteredAt=now;s.mastered=true;

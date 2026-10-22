@@ -9,12 +9,12 @@ import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {newLearner,skillState,record,mastery,due,relation} from '../../../site/wiskunde/rekenlab/adaptive.mjs';
 import {parse,equal,text} from '../../../site/wiskunde/rekenlab/rational.mjs';
-const skills=Object.fromEntries(Object.entries(currentSkills).map(([id,s])=>[id,{...s,variants:legacyVariants[id]}]));
+const skills=Object.fromEntries(Object.entries(currentSkills).filter(([id])=>legacyVariants[id]).map(([id,s])=>[id,{...s,variants:legacyVariants[id]}]));
 // Onafhankelijk testorakel: geen productrekenfuncties voor de verwachte uitkomst.
 function fraction(s){const [n,d='1']=s.split('/');return [BigInt(n),BigInt(d)];}
 function fop(a,b,sign){const [n,d]=fraction(a),[m,e]=fraction(b);return `${n*e+BigInt(sign)*m*d}/${d*e}`;}
 function oracle(q){const id=q.skillId,d=q.data,v=q.variant;
- if(q.generatorVersion==='2.0.0')return currentOracle(q);
+ if(['2.0.0','2.1.0'].includes(q.generatorVersion))return currentOracle(q);
  if(id==='a.mul')return String(d.a*d.b);
  if(['a.divide','a.missing'].includes(id))return String(d.b);
  if(id==='a.remainder')return `${Math.floor(d.n/d.divisor)} rest ${d.n%d.divisor}`;

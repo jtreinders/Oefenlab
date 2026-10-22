@@ -3,3 +3,7 @@ import './legacy-model.test.mjs';
 import './g1-regressions.test.mjs';
 import './g2-regressions.test.mjs';
 import './g3-regressions.test.mjs';
+
+import './integers-regressions.test.mjs';
+import '../getalbegrip/tests/getalbegrip.test.mjs';
+import '../optellen-aftrekken/tests/optellen-aftrekken.test.mjs';

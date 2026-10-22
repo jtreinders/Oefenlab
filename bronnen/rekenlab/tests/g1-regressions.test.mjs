@@ -176,7 +176,7 @@ test('G1: tien één-opgave-afbrekingen beginnen niet telkens bij dezelfde vaard
 test('G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakelijke herhaling',()=>{
  // Alleen deze planner-stresstest stelt consolidatie uit, zodat de due-bonus
  // 240 antwoorden lang actief blijft. Dit is geen nieuwe productdrempel.
- const p=new Practice(undefined,null,{promoteStreak:100000,reviewSuccesses:100000}),ids=Object.keys(skills),owners=[];
+ const p=new Practice(undefined,null,{promoteStreak:100000,reviewSuccesses:100000}),ids=Object.keys(skills).filter(id=>!id.startsWith('rk.')),owners=[];
  const s=skillState(p.learner,'a.mul');s.mastered=true;s.masteredAt=1000;s.tier=5;
  // Geldige reeds bestaande beheersing heeft altijd een historisch eerste feit.
  p.learner.firstMastery['a.mul']={eventId:'g1-existing-first',skillId:'a.mul',at:1000};

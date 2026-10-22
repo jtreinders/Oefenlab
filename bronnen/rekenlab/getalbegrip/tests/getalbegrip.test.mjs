@@ -107,9 +107,9 @@ test('Ongeldige invoer wordt geweigerd',()=>{
  assert.throws(()=>generate({skillId:'rk.g.002',tier:1,seed:1,variant:'bestaat-niet'}));
 });
 
-test('Niet geactiveerd: productiekern en app laden de ontwerpgeneratoren niet',()=>{
- assert.equal(Object.keys(productie).length,20);
- assert.equal(Object.keys(productie).some(k=>k.startsWith('rk.')),false);
+test('Ontwerpindex niet geladen: alleen de zes goedgekeurde nieuwe runtime-IDs bestaan',()=>{
+ assert.equal(Object.keys(productie).length,26);
+ assert.deepEqual(Object.keys(productie).filter(k=>k.startsWith('rk.')).sort(),['rk.g.003','rk.g.004','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
  const dir=new URL('../../../../site/wiskunde/rekenlab/',import.meta.url);
  for(const f of readdirSync(dir))if(/\.(mjs|html|js)$/.test(f))assert.equal(readFileSync(new URL(f,dir),'utf8').includes('getalbegrip'),false,f);
 });

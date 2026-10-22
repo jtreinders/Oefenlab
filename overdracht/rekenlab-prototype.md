@@ -164,3 +164,7 @@ Werkkaart: **Voorstel klaar, ter beoordeling**. Na PR #61 heeft de opdrachtgever
 ## Fase 38 — beoordeling en voorbereiding eerste uitbreiding
 
 Zie [de volledige inhoudelijke beoordeling](rekenlab-fase38-beoordeling.md): 162 individuele skills, 44 families, gecontroleerde twintig-koppeltabel en negen uitgewerkte voorstellen met 45 tiers. De eerste voorgestelde code-PR omvat zes IDs; PR #65 levert inmiddels herbruikbare losse getalbegripgeneratoren, maar activeert ze niet. Fase 38 corrigeert alleen een bronlocator en levert documentatie/controledata. Implementatie, nieuwe runtime-IDs en publicatie wachten op afzonderlijk akkoord.
+
+## Bouwronde 1a — zes goedgekeurde gehele-getallenvaardigheden
+
+Werkkaart: **Ter controle**. Na akkoord op fase 38 zijn rk.g.003/.004/.006/.007/.008/.009 toegevoegd onder module G. Zie [de implementatieoverdracht](rekenlab-bouwronde1a.md) voor de dertig voorlopige tiers, hergebruik van PR #65/#67, gesloten bewijssets, bron-/distributiecontrole, versie 2.1.0 met bevroren v1/v2-replay en testresultaten. Bestaande twintig IDs, resultaatcontract 1.0 en leerlingvoortgang blijven behouden. 1b en de volledige centrale bank zijn niet geactiveerd. Geen automatische merge of publicatie.
