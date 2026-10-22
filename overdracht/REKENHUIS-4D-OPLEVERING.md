@@ -75,7 +75,7 @@ Uitvoer: [rekenhuis-4d-tests.txt](rekenhuis-4d-tests.txt).
 | Controle | Resultaat |
 | --- | --- |
 | Rekenhuis-modelsuite | **53/53** geslaagd; inclusief vier nieuwe 4D-groepen, acht vaste artikelcontracten, opslagisolatie, rotaties/botsingen, bronankers, hashes en beeldbudgetten |
-| Actuele Rekenlab-modelsuite | **107/107** geslaagd; geïntegreerde generatoren van actuele main behouden |
+| Actuele Rekenlab-modelsuite | **114/114** geslaagd; geïntegreerde generatoren van actuele main behouden |
 | Volledige Rekenhuis-browserreeks | Fase 1–4D geslaagd op 390/768/1280 px: bestaande touch-/muis-/toetsenbordbediening, camera/pinch, munten/boosters, huis, kavels, projecten, oude proeflinks en opslag |
 | Gerichte 4D-browserreeks | Acht aankopen per formaat, vier rotaties per artikel, geldig/ongeldig plaatsen, toetsenbordverplaatsing, opbergen, herladen, echte bestandsexport/import en gewone opslag bytegelijk behouden |
 | Geblokkeerde opslag | Acht zichtbare proefobjecten, spelen en export mogelijk; beschadigde proefopslag blijft intact |
@@ -121,4 +121,4 @@ JS/DOM-p95 is hier de mediaan van de drie afzonderlijke p95-waarden; rAF toont b
 - `bronnen/rekenhuis/tests/garden-quality.test.mjs`, `browser-garden-quality.cjs`: compatibiliteit, opslagisolatie, aankoop/plaatsing/rotatie en browsermatrix; aangesloten op bestaande test-ingangen.
 - Deze oplevering, planstatus, testlog en `rekenhuis-4d-beelden/`: overdracht en bewijs.
 
-Zie de [bron-LEESMIJ](../bronnen/rekenhuis/visueel/garden-4d/LEESMIJ.md) voor export-/capturecommando's. Branch gestart op nieuwste main **`5a1e81d`** (samengevoegde PR #75). Claude's actuele Rekenlab- en presentatie-integraties zijn behouden; uitsluitend Rekenhuis en bijbehorende bronnen/overdracht zijn gewijzigd.
+Zie de [bron-LEESMIJ](../bronnen/rekenhuis/visueel/garden-4d/LEESMIJ.md) voor export-/capturecommando's. Branch gestart op main **`5a1e81d`** (samengevoegde PR #75) en bij oplevering gesynchroniseerd met nieuwste main **`bf43fdd`**. De tijdens het werk samengevoegde PR #76 (Stoffenonderzoekslab H2) en #77 (Rekenlab-feedback) zijn ongewijzigd meegenomen; zij wijzigen geen Rekenhuis-renderer. Rekenhuis-modeltests en de bijgewerkte Rekenlab-suite zijn opnieuw geslaagd; de algemene sitebrowsercontrole is eveneens op die basis herhaald. Claude's actuele Rekenlab- en presentatie-integraties zijn behouden; uitsluitend Rekenhuis en bijbehorende bronnen/overdracht zijn gewijzigd.
