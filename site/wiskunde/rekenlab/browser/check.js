@@ -45,8 +45,8 @@ export function check(q,raw){
  }
  if(!correct&&a.kind==='number'&&String(raw).length<=80&&/^[+-]?\d{1,3}(?:\.\d{3})+$/.test(String(raw).trim())&&numeric(String(raw).replace(/\./g,''),a.value))candidate='notation-thousands-point';
  if(a.kind==='graph'&&!components.scale)candidate='scale-reading';
- return {correct,numericCorrect,notationCorrect,components,candidate,
-  feedback:(correct?'✓ Goed. Je kunt verder.':numericCorrect&&!notationCorrect?'! Je waarde klopt. Let op de gevraagde breuknotatie.':a.kind==='graph'?`! Kijk nog eens naar: ${Object.entries(components).filter(([,ok])=>!ok).map(([k])=>({values:'tabelwaarden',scale:'schaalverdeling',points:'punten',line:'rechte lijn'}[k])).join(', ')}.`:'! Nog niet helemaal. Gebruik de hint of probeer een andere aanpak.')+(a.explanation?' Uitleg: '+a.explanation:'')};
+ const diagnosis=diagnose(q,raw,{correct,numericCorrect,notationCorrect,components,candidate});
+ return {correct,numericCorrect,notationCorrect,components,candidate,...diagnosis};
 }
 export const patterns={
  'notation-thousands-point':'De punt is hier een decimaalteken. Gebruik spaties tussen duizendtallen.',
@@ -87,3 +87,44 @@ export const patterns={
  'not-simplified':'Je waarde klopt. Controleer of teller en noemer nog een gemeenschappelijke deler hebben.',
  'quantity-divide-only':'Misschien heb je alleen door de noemer gedeeld. Vermenigvuldig daarna ook met de teller.'
 };
+
+// Presentatie van dezelfde beoordeling; verandert geen score of adaptief foutpatroon.
+function diagnose(q,raw,r){
+ const a=q.answer,s=String(raw??'').trim();
+ const result=(category,message)=>({category,feedback:(r.correct?'✓ ':'! ')+message,hint:message});
+ if(r.correct)return result('correct','Goed. Je kunt verder.'+(a.explanation?' Uitleg: '+a.explanation:''));
+ if(a.kind==='remainder'){
+  if(!s)return result('incomplete','Vul het aantal hele groepen en de rest in. Schrijf ook de rest als er niets overblijft.');
+  const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(s),n=a.quotient*a.divisor+a.remainder;
+  if(!m){
+   if(/^\d+(?:\s+rest\s*)?$/i.test(s)&&Number(s.split(/\s/)[0])===a.quotient)return result('incomplete',`Je hebt het aantal hele groepen goed: ${a.quotient}. Schrijf ook de rest op. ${a.remainder===0?'Er blijft niets over, dus de rest is 0. Vul in: '+a.quotient+' rest 0.':`Bereken wat overblijft als je ${a.quotient} groepen van ${a.divisor} van ${n} afhaalt.`}`);
+   if(/^\d+$/.test(s))return result('calculation',`Schrijf hele groepen én rest. Controleer eerst hoeveel volle groepen van ${a.divisor} in ${n} passen.`);
+   return result('notation','Ik herken de notatie niet. Schrijf twee hele getallen met het woord rest ertussen, bijvoorbeeld: 3 rest 1.');
+  }
+  const groups=Number(m[1]),rest=Number(m[2]);
+  if(rest>=a.divisor)return result('calculation',`Je rest is ${rest}. Daar past nog een hele groep van ${a.divisor} in. Maak eerst zoveel mogelijk volle groepen. De rest moet kleiner zijn dan ${a.divisor}.`);
+  if(groups===a.quotient)return result('partial',`Je hebt het aantal hele groepen goed: ${groups}. Controleer de rest: haal ${groups} × ${a.divisor} van ${n} af.`);
+  if(rest===a.remainder)return result('partial',`Je rest klopt. Controleer het aantal volle groepen: hoeveel keer past ${a.divisor} helemaal in ${n}?`);
+  return result('calculation',`Controleer eerst hoeveel volle groepen van ${a.divisor} in ${n} passen. Bereken daarna wat overblijft.`);
+ }
+ if(['number','fraction','choice','sequence'].includes(a.kind)&&!s)return result('incomplete','Je hebt nog geen antwoord ingevuld. Vul eerst je antwoord in.');
+ if(r.numericCorrect&&!r.notationCorrect)return result('notation',a.denominator?`Je waarde klopt. Schrijf de breuk met noemer ${a.denominator}. Pas de teller ook aan.`:'Je waarde klopt. Vereenvoudig de breuk: deel teller en noemer door hetzelfde getal.');
+ if(a.kind!=='graph'&&r.candidate&&patterns[r.candidate])return result(r.candidate.startsWith('notation-')?'notation':'calculation',patterns[r.candidate]);
+ if(a.kind==='sequence'||a.kind==='table'){
+  const xs=a.kind==='sequence'?s.split(';'):Array.isArray(raw)?raw:[];
+  if(xs.length!==a.values.length||xs.some(x=>!String(x).trim()))return result('incomplete',a.kind==='sequence'?`Vul alle ${a.values.length} getallen in. Zet een puntkomma tussen de getallen.`:'Vul alle lege tabelvakken in.');
+  const invalid=xs.findIndex(x=>!parse(x));if(invalid>=0)return result('notation',`Ik herken het getal op plek ${invalid+1} niet. Gebruik een getal, decimaal of breuk.`);
+  const wrong=xs.findIndex((x,i)=>!numeric(x,a.values[i])),count=xs.filter((x,i)=>numeric(x,a.values[i])).length;
+  return result(count?'partial':'calculation',`${count?`${count} van de ${xs.length} waarden kloppen. `:''}Controleer ${a.kind==='table'?'het tabelvak':'het getal'} op plek ${wrong+1}. ${a.kind==='table'?'Vul de bijbehorende x in de formule in.':'Lees de gevraagde volgorde nog eens.'}`);
+ }
+ if(a.kind==='graph'){
+  const labels={values:'tabelwaarden',scale:'schaalverdeling',points:'punten',line:'rechte lijn'},bad=Object.keys(r.components).filter(k=>!r.components[k]),good=Object.keys(r.components).filter(k=>r.components[k]);
+  const step={values:'Vul alle tabelvakken in en controleer elke y met de bijbehorende x.',scale:'Kies positieve stappen en asgrenzen waar alle punten binnen passen.',points:'Zet bij elk paar uit de tabel één punt. Controleer eerst x en dan y.',line:'Kies twee verschillende lijnpunten. Controleer of de lijn door alle tabelpunten gaat.'};
+  const input=raw&&typeof raw==='object'?raw:{};
+  const missing=!Array.isArray(input.values)||input.values.length!==a.values.length||input.values.some(x=>!String(x??'').trim())||!Array.isArray(input.points)||input.points.length<a.points.length||!Array.isArray(input.line)||input.line.length<2;
+  return result(good.length?'partial':missing?'incomplete':'calculation',`${good.length?'Dit klopt al: '+good.map(k=>labels[k]).join(', ')+'. ':''}Controleer de ${labels[bad[0]]}. ${step[bad[0]]}`);
+ }
+ if(a.kind==='coordinates')return result(!Array.isArray(raw)||!raw.length?'incomplete':'calculation',`Plaats ${a.points.length} punten. Lees per punt eerst x en dan y. Controleer de schaal op beide assen.`);
+ if(['number','fraction'].includes(a.kind)&&!parse(raw))return result('notation','Ik herken je getal niet. Gebruik cijfers, een komma voor decimalen of een breuk zoals 3/4.');
+ return result('calculation',`Je antwoord klopt nog niet. ${q.hint||'Vul je antwoord terug in de opgave in en controleer de berekening.'}`);
+}
