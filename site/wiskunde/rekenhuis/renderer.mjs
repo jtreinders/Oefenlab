@@ -1,3 +1,4 @@
+import {resolveVisual} from './visual-resolver.mjs';
 import {product} from './config.mjs';
 import {footprint,project,fits} from './world.mjs';
 import {roomShell} from './room-shell.mjs';
@@ -5,7 +6,13 @@ const ns='http://www.w3.org/2000/svg';
 const points=coordinates=>coordinates.map(([x,y])=>`${x},${y}`).join(' ');
 export function floorPolygon(x,y,w=1,d=1){return points([[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(([a,b])=>{const p=project(a,b);return [p.x,p.y];}));}
 export function assetView(item,rotation,frame=0){return item.visual.animation?.frames?.[frame]?.[rotation]??item.visual.views[rotation];}
-export function thumbnail(item,rotation=0){const [w,d]=footprint(item,rotation),v=item.visual;return `<svg viewBox="${-40*d-18} ${-item.height-18} ${40*(w+d)+36} ${20*(w+d)+item.height+36}" aria-hidden="true"><image href="${assetView(item,rotation)}" x="${-v.anchor.x}" y="${-v.anchor.y}" width="${v.size.width}" height="${v.size.height}"/></svg>`;}
+export function thumbnail(item,rotation=0,profile='standard'){
+ const [w,d]=footprint(item,rotation),v=resolveVisual(item,rotation,profile);
+ let x=-40*d-18,y=-item.height-18,right=40*w+18,bottom=20*(w+d)+18;
+ // Bijgesneden profielen kunnen een eigen schaduwmarge hebben. Oude kaarten blijven gelijk.
+ if(profile!=='standard'){x=Math.min(x,-v.anchor.x-4);y=Math.min(y,-v.anchor.y-4);right=Math.max(right,v.size.width-v.anchor.x+4);bottom=Math.max(bottom,v.size.height-v.anchor.y+4);}
+ return `<svg viewBox="${x} ${y} ${right-x} ${bottom-y}" aria-hidden="true"><image href="${v.href}" x="${-v.anchor.x}" y="${-v.anchor.y}" width="${v.size.width}" height="${v.size.height}"/></svg>`;
+}
 // Een gedeeltelijke dieptevolgorde op basis van LOGISCHE voetafdrukken, niet SVG-pixels.
 export function orderedInstances(inventory){
  const placed=inventory.filter(i=>i.placement);
@@ -49,7 +56,7 @@ function roomSvg(style){
  <path d="M300 -44L60 76M300 -44L540 76" stroke="${dark?'#717a7f':'#fffaf0'}" stroke-width="4"/>
  <path d="M300 341L540 221" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
 }
-export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false}={}){
+export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false,profile='standard'}={}){
  const active=document.activeElement?.getAttribute('data-instance');
  const activeTile=document.activeElement?.closest('svg')===svg&&document.activeElement.dataset.x!==undefined?{x:document.activeElement.dataset.x,y:document.activeElement.dataset.y}:null;
  const room=board.world.rooms.find(r=>r.id===roomId),w=room.width,d=room.depth;
@@ -65,17 +72,17 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
  }
  const objects=svg.querySelector('#objects');
  for(const i of orderedInstances(board.inventory.filter(i=>i.placement?.roomId===roomId))){
-  const item=product(i.catalogId),p=i.placement,origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
+  const item=product(i.catalogId),p=i.placement,v=resolveVisual(item,p.rotation,profile),origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
   const g=make('g',{'data-instance':i.id,'data-catalog':i.catalogId,class:'furniture'+(selected===i.id?' selected':'')+(i.powered===false?' powered-off':' powered-on'),role:'button',tabindex:'0','aria-label':`${item.name}, kolom ${p.x+1}, rij ${p.y+1}. Kies om te verplaatsen.`, 'aria-pressed':String(selected===i.id)},objects);
   const a=project(p.x,p.y),b=project(p.x+w,p.y),c=project(p.x+w,p.y+d),e=project(p.x,p.y+d);
   make('polygon',{points:points([[a.x,a.y-h],[b.x,b.y-h],[c.x,c.y-h],[c.x,c.y],[e.x,e.y],[e.x,e.y-h]]),class:'object-hit'},g);
   make('polygon',{points:floorPolygon(p.x,p.y,w,d),class:'selection-ring'},g);
   if(item.visual.animation?.kind==='light')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2,rx:42,ry:21,class:'light-glow',fill:style==='hardcore-gaming'?'#f5fcff':'#ffe3a0'},g);
-  make('image',{href:assetView(item,p.rotation),x:origin.x-item.visual.anchor.x,y:origin.y-item.visual.anchor.y,width:item.visual.size.width,height:item.visual.size.height,'pointer-events':'none',class:'object-image'},g);
+  make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);
  }
- if(instance&&preview){const item=product(instance.catalogId),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
+ if(instance&&preview){const item=product(instance.catalogId),v=resolveVisual(item,rotation,profile),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
   make('polygon',{points:floorPolygon(preview.x,preview.y,w,d),class:'ghost-base '+(preview.valid?'is-valid':'is-invalid')},group);
-  make('image',{href:assetView(item,rotation),x:origin.x-item.visual.anchor.x,y:origin.y-item.visual.anchor.y,width:item.visual.size.width,height:item.visual.size.height,opacity:'.52'},group);
+  make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,opacity:'.52'},group);
   const center=project(preview.x+w/2,preview.y+d/2);const label=make('text',{x:center.x,y:center.y+5,'text-anchor':'middle',class:'placement-symbol'},group);label.textContent=preview.valid?'✓':'×';
  }
  if(active) [...svg.querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===active)?.focus({preventScroll:true});

@@ -1,6 +1,8 @@
 # Rekenhuis fase 4D — voorstel hoogwaardige voorbeeldtuin
 
-Datum: 22 oktober 2026. Werkkaart: **Voorstel klaar — wacht op expliciet uitvoeringsakkoord**.
+Datum: 22 oktober 2026. Werkkaart: **Ter controle — uitvoering expliciet goedgekeurd en als afzonderlijke proef gebouwd**.
+
+Actuele uitvoering en bewijs: [REKENHUIS-4D-OPLEVERING.md](REKENHUIS-4D-OPLEVERING.md). De onderstaande tekst bewaart het samengevoegde voorstel uit PR #75 als uitgangspunt; uitvoeringsakkoord is daarna expliciet gegeven. Geen releaseakkoord.
 Branch: `docs/rekenhuis-fase4d-voorbeeldtuin`. Deze oplevering verandert uitsluitend overdrachtsdocumentatie. De bestaande 4C-boom is op verzoek de voorlopige kwaliteitsreferentie; dit betekent geen definitieve goedkeuring van alle boomdetails. Geen objectvervanging, merge of publicatie uitgevoerd.
 
 ## 1. Onderzochte actuele basis
