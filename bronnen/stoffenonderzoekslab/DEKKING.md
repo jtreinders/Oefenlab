@@ -1,6 +1,6 @@
 # Inhoudelijke dekking
 
-Elke rij verwijst naar werkende uitleg met controlevraag, een praktische activiteit en een oefenvraag. De nummers zijn uitsluitend intern; de leerling ziet begrippen en moduletitels. De zelfstandige oefenscore en proefconclusies worden apart bijgehouden. Eén goed antwoord betekent geoefend, niet dat beheersing van het hele leerdoel bewezen is.
+Elke rij verwijst naar werkende uitleg met controlevraag, een praktische activiteit en een oefenvraag. De nummers zijn uitsluitend intern; de leerling ziet begrippen en moduletitels. De zelfstandige oefenscore en proefconclusies worden apart bijgehouden. H2: voldoende zelfstandig geoefend vraagt twee inhoudelijk verschillende eerste antwoorden zonder hint, met een correcte laatste zelfstandige poging. Eerdere aantallen blijven behouden, maar bewijzen geen vraagvariatie. Zie de aanvullende matrix in overdracht/stoffenonderzoekslab-h2.md.
 
 | Leerdoel | Uitleg en controlevraag (`lessons`) | Praktische activiteit | Oefencontrole en uitgevoerde test |
 |---|---|---|---|

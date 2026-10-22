@@ -24,6 +24,7 @@ bestaande tests: die simuleert de verkeerde MIME-map en ontbrekende modules.
 - `engine.mjs`: toestand, dichtheden, eenheden, onderdompeling, uitzetting en filtratie.
 - `data.mjs`: oorspronkelijke leerdoelcodes, uitleg, controlevragen en variabele opgaven.
 - `app.mjs`: leerpad, experimenten, feedback, opslag en afspeelbediening.
+- `practice.mjs`: getalinvoer, antwoordmarges en bewijs van zelfstandig oefenen per vraagvariant.
 - `view2d.mjs`: eigen SVG-tekeningen.
 - `view3d.mjs`: 3D-opstellingen met de bestaande lokale Three.js r160 en OrbitControls.
 - `index.html`, `style.css`: shell en aanvullende opmaak bij de gedeelde Oefenlab-stijl.
@@ -34,10 +35,15 @@ bestaande tests: die simuleert de verkeerde MIME-map en ontbrekende modules.
 
 ```sh
 node bronnen/stoffenonderzoekslab/tests/model.mjs
+node bronnen/stoffenonderzoekslab/tests/research.mjs
+node bronnen/stoffenonderzoekslab/tests/h2.mjs
 python -m http.server 8765 --directory site
 # In een tweede terminal, met Playwright beschikbaar:
 node bronnen/stoffenonderzoekslab/tests/browser.cjs
 node bronnen/stoffenonderzoekslab/tests/animation.cjs
+node bronnen/stoffenonderzoekslab/tests/loading.cjs
+node bronnen/stoffenonderzoekslab/tests/research-browser.cjs
+node bronnen/stoffenonderzoekslab/tests/h2-browser.cjs
 python tools/controleer.py
 ```
 

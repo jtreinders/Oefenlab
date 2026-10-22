@@ -90,3 +90,10 @@ Niet getest op een fysiek digibord, een echte telefoon/Chromebook of met een sch
 Onderzoekscyclus, bewaard onderzoeksblad, experimentkaarten, meerdere meetregels en drie opdrachten met niveauverschil toegevoegd binnen de bestaande proeven. De 18 leerdoelen en bestaande modellen, oefeningen, score en 2D/3D-bediening blijven behouden. Bron en publicatie worden samen gebouwd. Volledige uitwerking, bestandsverantwoording, opslagversie en grenzen: [stoffenonderzoekslab-v1-1.md](stoffenonderzoekslab-v1-1.md).
 
 Deze aanvulling vervangt voor v1.1 de oudere opmerking dat vrije tekst en lopende proefinstellingen niet worden opgeslagen. De bestaande voortgang blijft onder dezelfde sleutel behouden. Alleen de actieve onderzoeksmomentopname wordt lokaal bewaard. Een nieuwe proef of ander experiment krijgt een leeg onderzoeksblad.
+
+
+## H2-verbeteringsronde — 22 oktober 2026
+
+Status: **Ter controle**, niet gepubliceerd of samengevoegd. De zes werkpunten zijn door de eigenaar goedgekeurd. Uitwerking, leerdoeldekking, gewijzigde tests, beeldverantwoording en screenshots: [stoffenonderzoekslab-h2.md](stoffenonderzoekslab-h2.md).
+
+Deze ronde vervangt de eerdere betekenis van het leerdoelvinkje: nu zijn twee inhoudelijk verschillende vragen nodig, zelfstandig correct in de eerste poging zonder hint, met de laatste zelfstandige poging correct. Oude tellingen blijven behouden onder dezelfde opslagsleutel; zonder variantbewijs leveren zij geen nieuw vinkje op. De 6/10-vraagrondes, 5/8-slaaggrenzen, veertien proeven, onderzoeksbladen en drie opdrachten blijven bestaan.
