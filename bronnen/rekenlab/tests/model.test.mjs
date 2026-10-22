@@ -7,3 +7,4 @@ import './g3-regressions.test.mjs';
 import './integers-regressions.test.mjs';
 import '../getalbegrip/tests/getalbegrip.test.mjs';
 import '../optellen-aftrekken/tests/optellen-aftrekken.test.mjs';
+import './reading-regressions.test.mjs';

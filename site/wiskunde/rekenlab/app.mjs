@@ -1,8 +1,10 @@
+import {mountIntegerLine} from './integer-line.mjs';
 import {skills,modules} from './skills.mjs';
 import {parse} from './rational.mjs';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'}),calls=new Map();
 let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
+let disposeLine=()=>{},hintIndex=0;
 function rpc(method,...args){return new Promise((resolve,reject)=>{const id=++callId;calls.set(id,{resolve,reject});worker.postMessage({id,method,args});});}
 worker.onmessage=({data})=>{const call=calls.get(data.id);if(!call)return;calls.delete(data.id);if(data.error){call.reject(Error(data.error));return;}snapshot=data.snapshot;save();call.resolve(data.value);};
 worker.onerror=()=>{$('storage').textContent='De rekenkern kan niet starten. Open deze app via een lokale webserver of de website.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
@@ -23,12 +25,13 @@ $('start').onclick=()=>action(async()=>{
 });
 function table(xs,ys,editable){return `<div class="table-wrap"><table><caption>Tabel met x en y</caption><tbody><tr><th scope="row">x</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th scope="row">y</th>${ys.map((y,i)=>`<td>${editable||y===null?`<label><span class="ol-sr">y bij x = ${xs[i]}</span><input class="ol-input table-value" inputmode="decimal" data-index="${i}" autocomplete="off"></label>`:esc(y)}</td>`).join('')}</tr></tbody></table></div>`;}
 function render(){
- answered=false;graph=null;$('setup').hidden=true;$('exercise').hidden=false;$('feedback').hidden=true;$('next').hidden=true;$('check').textContent='Controleer';$('visual').innerHTML='';$('inputs').innerHTML='';
+ disposeLine();disposeLine=()=>{};hintIndex=0;answered=false;graph=null;$('setup').hidden=true;$('exercise').hidden=false;$('feedback').hidden=true;$('next').hidden=true;$('check').textContent='Controleer';$('visual').innerHTML='';$('inputs').innerHTML='';
  $('progress').textContent=free?'Vrij proberen · telt niet mee':`Opgave ${(snapshot.session?.results.length||0)+1} van 10`;
  $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;
  const p=q.presentation,d=q.data||{};
- if(p==='choice'&&d.options)$('visual').innerHTML='<ul>'+d.options.map(o=>`<li>${esc(o.value===o.label?o.label:o.value+': '+o.label)}</li>`).join('')+'</ul>';
+ if(p==='choice'&&d.options&&q.skillId!=='rk.g.002')$('visual').innerHTML='<ul>'+d.options.map(o=>`<li>${esc(o.value===o.label?o.label:o.value+': '+o.label)}</li>`).join('')+'</ul>';
+ if(p==='whole-numberline')disposeLine=mountIntegerLine($('visual'),d,()=>{if(!free&&!answered)action(async()=>{await rpc('help');notice('! Je telt met ondersteuning. Bereken zelf het getal op de lijn.','hint');});});
  if(['table-read','table-fill','table-input','graph'].includes(p))$('visual').innerHTML=table(d.xs,d.ys,p==='table-input'||p==='graph');
  if(p==='strip')$('visual').innerHTML=`<div role="img" aria-label="${d.n} gekleurde delen; één geheel heeft ${d.d} gelijke delen">${Array.from({length:d.units||1},(_,unit)=>`<div>${d.units>1?`<span class="ol-muted">Geheel ${unit+1}</span>`:''}<div class="strip">${Array.from({length:d.d},(_,i)=>`<span class="${unit*d.d+i<d.n?'filled':''}"></span>`).join('')}</div></div>`).join('')}</div>`;
  if(p==='numberline'){
@@ -37,6 +40,10 @@ function render(){
  }
  if(['points','graph','graph-read'].includes(p))setupGraph(p,d);
  if(!['points','graph','table-input','table-fill'].includes(p))$('inputs').innerHTML='<label class="answer">Jouw antwoord<input id="answer" class="ol-input" autocomplete="off" spellcheck="false"></label>';
+ if(q.skillId==='rk.g.002'&&p==='choice'){
+  $('inputs').innerHTML='<div class="choice-options" role="group" aria-label="Kies de getalnaam">'+d.options.map(o=>`<button type="button" class="ol-btn-ghost" data-choice="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')+'</div><input id="answer" type="hidden" value="">';
+  for(const button of document.querySelectorAll('[data-choice]'))button.onclick=()=>{$('answer').value=button.dataset.choice;for(const other of document.querySelectorAll('[data-choice]'))other.setAttribute('aria-pressed',String(other===button));};
+ }else if(['rk.g.002','rk.g.005'].includes(q.skillId)){$('answer').setAttribute('inputmode','numeric');$('inputs').insertAdjacentHTML('beforeend','<p class="ol-muted">Spaties tussen groepjes van drie cijfers mogen. Gebruik geen punten als duizendtalscheiding.</p>');}
  if(!free&&snapshot.session?.mode==='support')notice('! Je oefent een stap rustiger. Gebruik Hint als je hulp nodig hebt.','hint');
  $('prompt').focus();
 }
@@ -72,12 +79,12 @@ function draw(readonly=false){
  if(!readonly)$('plot').onpointerdown=e=>{const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());if(local.x<51||local.x>567||local.y<27||local.y>343)return;const px=Math.min(564,Math.max(54,local.x)),py=Math.min(340,Math.max(30,local.y));place({x:Math.round((s.xMin+(px-54)/510*(s.xMax-s.xMin))*10)/10,y:Math.round((s.yMin+(340-py)/310*(s.yMax-s.yMin))*10)/10});};
 }
 function answer(){const vals=[...document.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
-$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{const result=free?await rpc('checkPreview',q,answer()):answered?await rpc('retry',q,answer()):await rpc('submit',q.questionId,answer());answered=true;notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbetering';$('next').hidden=false;});};
-$('hint').onclick=()=>action(async()=>{const hint=free||answered?q.hint:await rpc('hint');notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
-$('reset').onclick=()=>{if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input,.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
+$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.skillId==='rk.g.002'&&q.presentation==='choice'&&!answer()){notice('! Kies eerst een getalnaam.','hint');document.querySelector('[data-choice]')?.focus();return;}const result=free?await rpc('checkPreview',q,answer()):answered?await rpc('retry',q,answer()):await rpc('submit',q.questionId,answer());answered=true;notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbetering';$('next').hidden=false;});};
+$('hint').onclick=()=>action(async()=>{const hint=free||answered?await rpc('hintPreview',q,hintIndex):await rpc('hint');hintIndex=Math.min(2,hintIndex+1);notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
+$('reset').onclick=()=>{disposeLine.reset?.();for(const button of document.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input,.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
 $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
-$('abort').onclick=()=>action(async()=>{if(free){q=null;$('exercise').hidden=true;$('setup').hidden=false;}else showResults(await rpc('abort'));});
-function showResults(summary){q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
+$('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;$('exercise').hidden=true;$('setup').hidden=false;}else showResults(await rpc('abort'));});
+function showResults(summary){disposeLine();q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
  const ids=[...new Set(summary.results.map(r=>r.skillId))];$('result-skills').innerHTML=ids.map(id=>{const rows=summary.results.filter(r=>r.skillId===id),state=snapshot.learner.skills[id];return `<p><strong>${esc(skills[id].label)}</strong>: ${rows.filter(r=>r.correct).length}/${rows.length} goed · stap ${state.tier}/5 · ${state.mastered?'voorlopig beheerst':'nog oefenen'}.</p>`;}).join('');$('result-list').innerHTML=summary.results.map(r=>`<li>${esc(skills[r.skillId].label)}: ${r.correct?'✓ goed':'! verder oefenen'}${r.helped?' (met hulp)':''} · stap ${r.tier} · ${esc(r.variant)}</li>`).join('');}
 $('again').onclick=()=>{lastSummary=null;$('result').hidden=true;$('setup').hidden=false;};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(lastSummary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekenlab-resultaten.json';a.click();URL.revokeObjectURL(url);};

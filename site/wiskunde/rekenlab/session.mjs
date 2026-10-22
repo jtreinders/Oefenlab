@@ -1,4 +1,4 @@
-import {skills,defaults,legacyVariants,v2Variants,prerequisiteFor} from './skills.mjs';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
@@ -57,13 +57,14 @@ export class Practice {
   const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:skills[id].variants,last=state.history.at(-1);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:skills[id].variants,last=state.history.at(-1);
   const variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   const seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,issuedAt:now,reviewId:review?.id??null,...(focus?{focusTable:focus.table}:{})};
   this.internal=null;return this.question();
  }
- hint(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return this.question().hint;}
+ help(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return true;}
+ hint(){if(!this.session?.pending)throw Error('Geen opgave');const p=this.session.pending;p.helped=true;const q=this.internal??generate(p);if(!q.answer.hints)return q.hint;const index=Number.isInteger(p.hintLevel)?Math.max(0,Math.min(2,p.hintLevel)):0;p.hintLevel=Math.min(2,index+1);return q.answer.hints[index];}
  submit(questionId,answer,now=Date.now()){
   if(!Number.isFinite(now))throw Error('Ongeldig tijdstip');
   const s=this.session;if(!s)throw Error('Geen sessie');const previous=s.results.find(x=>x.questionId===questionId);if(previous)return structuredClone(previous);

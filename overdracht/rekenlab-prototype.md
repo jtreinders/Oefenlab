@@ -168,3 +168,7 @@ Zie [de volledige inhoudelijke beoordeling](rekenlab-fase38-beoordeling.md): 162
 ## Bouwronde 1a — zes goedgekeurde gehele-getallenvaardigheden
 
 Werkkaart: **Ter controle**. Na akkoord op fase 38 zijn rk.g.003/.004/.006/.007/.008/.009 toegevoegd onder module G. Zie [de implementatieoverdracht](rekenlab-bouwronde1a.md) voor de dertig voorlopige tiers, hergebruik van PR #65/#67, gesloten bewijssets, bron-/distributiecontrole, versie 2.1.0 met bevroren v1/v2-replay en testresultaten. Bestaande twintig IDs, resultaatcontract 1.0 en leerlingvoortgang blijven behouden. 1b en de volledige centrale bank zijn niet geactiveerd. Geen automatische merge of publicatie.
+
+## Bouwronde 1b — getalnamen en getallenlijn
+
+Werkkaart: **Ter controle**. Op main inclusief PR #69 zijn rk.g.002 en rk.g.005 aangesloten, samen 28 runtimevaardigheden. Zie [de 1b-overdracht](rekenlab-bouwronde1b.md) voor de tien tiers, twee varianten per vaardigheid, drie gesloten bewijsstructuren, getalnaamkeuze zonder spellingcorrectie, toegankelijke getallenlijn met telhulp en gedeelde duizendtalspaties. Nieuwe sessies gebruiken 2.2.0; 55.000 historische 2.1-tuples en bestaande v1/v2-fixtures beschermen replay. G1/G2/G3, oude voortgang en contract 1.0 blijven behouden. De overdracht bevat werkelijke tests en beperkingen. Geen volledige bankactivatie, Rekenhuis-wijziging, automatische merge of publicatie.

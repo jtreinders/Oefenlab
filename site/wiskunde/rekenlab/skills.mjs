@@ -149,8 +149,52 @@ for(const s of integerRows)skills[s.id]=s;
 export const integerIds=integerRows.map(s=>s.id);
 export const integerCoverage={"rk.g.003": ["digit-value", "decompose", "compose", "regroup"], "rk.g.004": ["less", "greater", "equal", "ascending", "descending"], "rk.g.006": ["lower", "upper", "tie"], "rk.g.007": ["sum", "difference", "missing-addend", "missing-minuend", "missing-subtrahend"], "rk.g.008": ["no-carry", "one-carry", "chain-carry", "missing-addend"], "rk.g.009": ["no-borrow", "one-borrow", "zero-chain-borrow", "missing-minuend", "missing-subtrahend"]};
 for(const id of integerIds)coveragePolicies[id]={minContents:6,minStructures:integerCoverage[id].length,allowedStructures:integerCoverage[id]};
+export const v21Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const readingIds=["rk.g.002", "rk.g.005"];
+const readingRows=[
+ {
+  "id": "rk.g.002",
+  "module": "G",
+  "label": "Gehele getallen lezen en schrijven",
+  "prerequisites": [],
+  "variants": [
+   "word-to-number",
+   "number-to-name-choice"
+  ],
+  "tiers": [
+   "0–20: woord naar cijfers en juiste getalnaam kiezen.",
+   "21–99: omgekeerde woordvolgorde eenheden/tientallen en samengestelde namen.",
+   "0–999: honderd/tiental/eenheid met nulposities, alle structuren bereikbaar.",
+   "0–9999: duizend en honderden onderscheiden met eenduidige standaardgetalnamen.",
+   "0–999999: grotere groepen met nulvakken en wisselende woordstructuur; grotere namen niet enige moeilijkheid, dicht bij elkaar liggende afleiders."
+  ]
+ },
+ {
+  "id": "rk.g.005",
+  "module": "G",
+  "label": "Gehele getallen op een getallenlijn",
+  "prerequisites": [
+   "rk.g.004"
+  ],
+  "variants": [
+   "read-mark",
+   "missing-label"
+  ],
+  "tiers": [
+   "0–20 met eenheidsstappen en alle referentie-eindpunten.",
+   "0–100 met stappen 2, 5 of 10 en expliciet beginpunt.",
+   "Bereik <=1000 met niet-nul-begin, ontbrekende tussenlabels en stap bepalen; alle structuren bereikbaar.",
+   "Schalen met spaarzame labels en gegeven gelijkmatige intervallen; gehele stap uit bereik/intervalaantal afleiden.",
+   "Lijnen met grotere getallen tot 1000000 maar korte zichtbare uitsnede, verschil tussen positie en waarde essentieel; geen negatieve/decimale coördinaten."
+  ]
+ }
+];
+for(const s of readingRows)skills[s.id]=s;
+export const readingCoverage={"rk.g.002":["small-name","reversed-tens","hundreds-or-more"],"rk.g.005":["read-mark","missing-label","infer-step"]};
+for(const id of readingIds)coveragePolicies[id]={minContents:6,minStructures:3,allowedStructures:readingCoverage[id]};
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
+ if(id==='rk.g.005')return null; // Schaal-/telfouten zijn geen aangetoond sorteertekort.
  if(id.startsWith('rk.g.')){
   if(['rk.g.003','rk.g.007'].includes(id))return null;
   if(id==='rk.g.004'&&diagnostic==='symbol-direction')return null;
