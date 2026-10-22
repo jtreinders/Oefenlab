@@ -130,7 +130,7 @@ async function main(){
  // G3: actieve voortgang uit een afzonderlijke echte module-worker krijgt een
  // andere identiteit na een antwoord; dezelfde export blijft exact gelijk.
  {const {ctx,pg}=await context(1280),p=new Practice();p.start({skillIds:['a.mul'],sessionId:'browser-g3-active'});await load(pg,p);const q=generate(p.session.pending);
-  const exports=await pg.evaluate(async({snapshot,answer})=>{const w=new Worker(new URL('./worker.mjs',location.href),{type:'module'});let id=0;
+  const exports=await pg.evaluate(async({snapshot,answer})=>{const w=new Worker(new URL('./browser/worker.js',location.href),{type:'module'});let id=0;
    async function rpc(method,...args){return new Promise((resolve,reject)=>{w.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);w.postMessage({id:++id,method,args});});}
    try{const r=await rpc('restore',snapshot),before=r.value.summary;await rpc('submit',snapshot.session.pending.questionId,answer);const after=(await rpc('summary')).value,repeated=(await rpc('summary')).value;return {before,after,repeated};}finally{w.terminate();}
   },{snapshot:p.snapshot(),answer:q.answer.value});assert.notEqual(exports.before.eventId,exports.after.eventId);assert.deepEqual(exports.after,exports.repeated);await ctx.close();

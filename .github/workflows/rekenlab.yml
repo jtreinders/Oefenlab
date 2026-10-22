@@ -19,13 +19,20 @@ jobs:
       - name: Exact rekenen, adaptiviteit en sessies
         run: node --test bronnen/rekenlab/tests/model.test.mjs
       - name: Statische Rekenlab-bronnen controleren
-        run: python bronnen/rekenlab/bouwronde1a/bouw.py --check
+        run: |
+          python bronnen/rekenlab/bouwronde1a/bouw.py --check
+          python bronnen/rekenlab/bouw-browser.py --check
       - name: Browser klaarzetten
         run: |
           npm install --prefix "$RUNNER_TEMP/rekenlab" --no-audit --no-fund playwright@1.47.0
-          node "$RUNNER_TEMP/rekenlab/node_modules/playwright/cli.js" install --with-deps chromium
+          node "$RUNNER_TEMP/rekenlab/node_modules/playwright/cli.js" install --with-deps chromium webkit
       - name: Vier modules en bediening testen
         env:
           NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
           PYTHON: python3
         run: node bronnen/rekenlab/tests/browser.cjs
+      - name: Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)
+        env:
+          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
+          PYTHON: python3
+        run: node bronnen/rekenlab/tests/browser-mobile.cjs
