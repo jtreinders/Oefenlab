@@ -1,14 +1,15 @@
 import {unproject} from './world.mjs';
 export const boundedCamera=(c,limits={x:220,y:180})=>({x:Math.max(-limits.x,Math.min(limits.x,c.x)),y:Math.max(-limits.y,Math.min(limits.y,c.y)),zoom:Math.max(limits.minZoom??.7,Math.min(limits.maxZoom??2.5,c.zoom))});
 // Raakknoppen reageren op loslaten, ook als de browser na slepen geen compatibiliteitsklik maakt.
-// Een eventuele daaropvolgende native klik wordt ontdubbeld; toetsenbordklikken blijven normaal.
+// Hertekenen kan een andere knop onder de vinger zetten: onderdruk de nakomende
+// native touchklik ongeacht het doel. Een nieuwe aanraking wist deze onderdrukking.
+// Toetsenbord- en muisklikken blijven normaal.
 export function bindTouchActions(container){
  const starts=new Map();let handled=null;
- const key=button=>button.dataset.focus||button.id;
- container.addEventListener('pointerdown',e=>{const button=e.target.closest('button');if(e.pointerType==='touch'&&e.isPrimary&&button&&!button.disabled)starts.set(e.pointerId,{button,x:e.clientX,y:e.clientY});},true);
+ container.addEventListener('pointerdown',e=>{const button=e.target.closest('button');if(e.pointerType==='touch'&&e.isPrimary)handled=null;if(e.pointerType==='touch'&&e.isPrimary&&button&&!button.disabled)starts.set(e.pointerId,{button,x:e.clientX,y:e.clientY});},true);
  container.addEventListener('pointercancel',e=>starts.delete(e.pointerId),true);
- container.addEventListener('pointerup',e=>{const start=starts.get(e.pointerId);starts.delete(e.pointerId);if(!start||start.button!==e.target.closest('button')||start.button.disabled||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;e.preventDefault();handled={key:key(start.button),until:performance.now()+600};start.button.click();},true);
- container.addEventListener('click',e=>{const button=e.target.closest('button'),fromTouch=e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents;if(e.isTrusted&&fromTouch&&e.detail>0&&button&&handled&&key(button)===handled.key&&performance.now()<handled.until){e.preventDefault();e.stopImmediatePropagation();}},true);
+ container.addEventListener('pointerup',e=>{const start=starts.get(e.pointerId);starts.delete(e.pointerId);if(!start||start.button!==e.target.closest('button')||start.button.disabled||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;e.preventDefault();handled={until:performance.now()+600};start.button.click();},true);
+ container.addEventListener('click',e=>{const fromTouch=e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents;if(e.isTrusted&&fromTouch&&e.detail>0&&handled&&performance.now()<handled.until){e.preventDefault();e.stopImmediatePropagation();}},true);
 }
 export function bindGestures(svg,api){
  const clamp=c=>api.boundCamera?api.boundCamera(c):boundedCamera(c);
