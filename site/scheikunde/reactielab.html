@@ -1156,12 +1156,14 @@ function renderVerken(){
     <select id="vsel">${groups.map(([k,t])=>`<optgroup label="${t}">${RX.filter(r=>r.set===k).map(r=>`<option value="${esc(r.key)}" ${r.key===verkenKey?'selected':''}>${r.num?r.num+'. ':''}${esc(eqText(r,r.sol.map(()=>1)))}${r.ctx?' · '+esc(r.ctx):''}</option>`).join('')}</optgroup>`).join('')}</select>
     <div class="eqedit" id="veq"></div>
     <div id="vinfo"></div>
-    <div class="actions"><button class="btn sec" type="button" id="vreset">Alle getallen op 1</button><button class="btn sec" type="button" id="vsol">Laat de oplossing zien</button></div>
+    <div class="actions"><button class="btn sec" type="button" id="vreset">Alle getallen op 1</button><button class="btn sec" type="button" id="vbalance">Maak de reactie kloppend</button><button class="btn sec" type="button" id="vsol">Laat de oplossing zien</button></div>
     <div id="vpred"></div>
     <label class="chk"><input type="checkbox" id="vst" ${showStates?'checked':''}> Toestandsaanduidingen tonen</label></section>`;
   const pick=()=>{ verkenKey=$('#vsel').value; const rx=RX.find(r=>r.key===verkenKey); VC=rx.sol.map(()=>1); VPRED=null; draw(); };
   $('#vsel').onchange=pick; $('#vreset').onclick=()=>{ VC=VC.map(()=>1); VPRED=null; draw(); };
-  $('#vsol').onclick=()=>{ const rx=RX.find(r=>r.key===verkenKey); VC=[...rx.sol]; draw(); };
+  const makeBalanced=()=>{ const rx=RX.find(r=>r.key===verkenKey); VC=[...rx.sol]; VPRED=null; draw(); };
+  $('#vbalance').onclick=makeBalanced;
+  $('#vsol').onclick=makeBalanced;
   $('#vst').onchange=()=>{ showStates=$('#vst').checked; try{localStorage.setItem('reactielab-toestand',showStates?'1':'0');}catch(e){} draw(); };
   pick();
 }
