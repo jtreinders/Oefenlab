@@ -22,7 +22,7 @@ Er is geen build meer: het html-bestand ís de bron. Let op: Massalab bevat een 
   Plus **Werkblad** (H4, blad 1: 40 en blad 2: 20 opgaven met de nummers van het blad, voortgang per opgave) en **Eigen mix** voor de docent.
 - Hulp past zich aan: Met hulp (telltabel met ✓/✗ + tip volgens het stappenplan) → Minder hulp (tabel zonder ✓/✗, hint achter knop) → Zelfstandig (geen tabel). "Toon de oplossing" na 3 foute pogingen. Te grote getallen worden gemeld maar niet als fout geteld.
 - Interactie: moleculen pakken uit de voorraad (klik of slepen naar de afbeelding), klik op een molecuul = terugleggen, +/− in de vergelijking. ▶ "Speel de reactie af" werkt alleen als de vergelijking klopt; na een goed antwoord speelt hij automatisch.
-- **Vrij proberen**: elke reactie (ook de werkbladen) zelf kloppend maken met +/− en klikken, tabel live, "Laat de oplossing zien". Vóór het afspelen eerst **voorspellen** ("Hoeveel zuurstofatomen zie je na de reactie?"), met overslaan-knop.
+- **Vrij proberen**: elke reactie (ook de werkbladen) zelf kloppend maken met +/− en klikken, tabel live, "Laat de oplossing zien" en "Maak de reactie kloppend" (vult de kleinste gehele coëfficiënten in en actualiseert tabel en weergave). Vóór het afspelen eerst **voorspellen** ("Hoeveel zuurstofatomen zie je na de reactie?"), met overslaan-knop.
 - **Uitleg**: bovenaan **Stap voor stap** (geanimeerd): methaan verbranden (C eerst, dan H, O als laatste, afspelen) en 4 Al + 3 O₂ → 2 Al₂O₃ (kleinste gemene veelvoud, opnieuw tellen). Daaronder: stappenplan, getal vóór vs. in de formule, twee-atomige elementen, waarom het moet kloppen.
 - Toestandsaanduidingen (s), (l), (g), (aq) aan/uit.
 
