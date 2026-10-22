@@ -66,6 +66,7 @@ async function main(){
  await require('./browser-visual-quality.cjs')({page,state,buy,choose,coordinates,feedback,drag});
  await require('./browser-tree-quality.cjs')({page,state,buy,coordinates,feedback,drag});
  await require('./browser-tree-review.cjs')({page,state});
+ await require('./browser-garden-quality.cjs')({browser,base,failures});
  if(process.env.REKENHUIS_SCREENSHOT_DIR){const dir=process.env.REKENHUIS_SCREENSHOT_DIR;fs.mkdirSync(dir,{recursive:true});const {context,pg}=await page(1440,{own:false});for(const [style,name]of [['cozy-nature','cozy-nature'],['hardcore-gaming','hardcore-gaming']]){await pg.locator('#room-mode').selectOption(style);await pg.waitForLoadState('networkidle');await pg.waitForTimeout(500);await pg.locator('.studio').screenshot({path:path.join(dir,name+'.png')});}await pg.locator('#open-shop').click();await pg.waitForLoadState('networkidle');await pg.waitForTimeout(500);await pg.locator('.studio').screenshot({path:path.join(dir,'winkel.png')});await pg.setViewportSize({width:390,height:1000});await pg.screenshot({path:path.join(dir,'telefoon.png'),fullPage:true});await context.close();}
  assert.deepEqual(failures,[]);console.log('Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.');
 }
