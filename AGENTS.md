@@ -13,6 +13,9 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
   dit bestand, `README.md`) komt niet online.
   - `tools/controleer.py` controleert de afspraken hieronder; `tools/browsertest.py` opent elke pagina in een browser.
   - Bij elke push naar `main` maakt GitHub automatisch `oefenlab-site.zip` (Releases → "Laatste versie van de site").
+  - Elke avond om 23:00 draait "Nachtcontrole en publicatie": als `main` veranderd is, draaien alle controles
+    (ook alle browsertests) en alleen als alles slaagt, gaat de site automatisch naar Mijndomein.
+    Wat je merget, staat dus de volgende ochtend online, niet meteen.
   - `bronnen/` bevat broncode waaruit een app gebouwd wordt (bijvoorbeeld het Ecosysteemlab). Pas je zo'n app aan,
     pas dan de bron aan en bouw het html-bestand in `site/` opnieuw.
 - Elke app is een los html-bestand (of een map met bestanden) dat zonder installatie in de browser werkt.
@@ -23,7 +26,7 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
   kleuren, lettertypen of indeling.
 - De volgende bestanden zijn van de site als geheel. **Verander ze alleen als JT daar expliciet om vraagt**:
   `site/index.html`, `site/terug.js`, alles in `site/gedeeld/`, `site/natuurkunde/straling/`,
-  de doorverwijsbestanden (kleine html-bestanden met `meta refresh`), `tools/` en dit bestand.
+  de doorverwijsbestanden (kleine html-bestanden met `meta refresh`), `tools/`, `.github/` (workflows en publicatie) en dit bestand.
 - Uitzondering: bij een **nieuwe app** mag je in `site/onderdelen.js` één blok voor die app toevoegen (zie §7)
   en een kaartplaatje in `site/img/` zetten. Bestaande blokken laat je staan, tenzij JT iets anders vraagt.
 - Werk je aan één app, verander dan alleen die app.
@@ -38,7 +41,17 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
   - wat je hebt getest (zie §9) en wat je níet kon testen;
   - voorstellen voor de rest van de site (los van je wijzigingen).
 - Draai vóór je pull request `python3 tools/controleer.py` (moet "geen fouten" geven) en, als het kan,
-  `python3 tools/browsertest.py`. GitHub draait ze ook automatisch bij elke pull request.
+  `python3 tools/browsertest.py` en de browsertests in `bronnen/tests/` die bij je wijziging horen.
+  GitHub draait bij een pull request alleen de lichte controle en de tests van de app die je verandert;
+  de volledige browsertests draaien 's avonds. Een fout die jij nu mist, blokkeert dus de publicatie van álle wijzigingen.
+- **Zuinig met GitHub Actions-minuten** (die kosten geld):
+  - Open een pull request eerst als **concept (draft)** en zet hem pas op "Ready for review" als hij af is.
+    Zolang hij een concept is, draaien er geen controles.
+  - Werk lokaal af en push in zo weinig mogelijk keren; elke push naar een open pull request start de controles opnieuw.
+  - Voeg geen nieuwe workflows toe en verander bestaande niet, tenzij JT erom vraagt. Een nieuwe controle voor één app
+    draait alleen bij wijzigingen aan die app (`paths:`) en niet bij concepten.
+- Schrijf tests niet met vaste aantallen van de hele site (bijvoorbeeld "precies 22 kaarten"):
+  dan faalt de controle bij elke nieuwe app. Vergelijk liever met `onderdelen.js`.
 - Werk je níet in deze repository (bijvoorbeeld in een losse chat)? Lever dan alleen de gewijzigde en nieuwe bestanden als zip,
   in dezelfde mappen als in `site/`, met een `WIJZIGINGEN.md` met dezelfde inhoud als hierboven.
 

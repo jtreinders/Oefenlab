@@ -1,6 +1,7 @@
 name: NaSk Startlab
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'bronnen/nask-startlab/**'
       - 'site/natuurkunde/nask-startlab/**'
@@ -15,6 +16,7 @@ permissions:
   contents: read
 jobs:
   leerdoelen-en-browser:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

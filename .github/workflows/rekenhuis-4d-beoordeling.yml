@@ -1,6 +1,7 @@
 name: Rekenhuis 4D beoordelingspakket
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'bronnen/rekenhuis/visueel/review-package.cjs'
       - '.github/workflows/rekenhuis-4d-beoordeling.yml'
@@ -8,6 +9,7 @@ permissions:
   contents: read
 jobs:
   beoordelingspakket:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

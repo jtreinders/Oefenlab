@@ -1,7 +1,30 @@
 name: Leerinhoud en laadherstel
-on: [pull_request, workflow_dispatch]
+# Zuinig met minuten: draait bij een pull request alleen als deze app (of iets gedeelds) verandert,
+# niet zolang de pull request een concept is, en elke avond in "Nachtcontrole en publicatie".
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'bronnen/stoffenonderzoekslab/**'
+      - 'site/natuurkunde/stoffenonderzoekslab/**'
+      - 'bronnen/nask-startlab/**'
+      - 'site/natuurkunde/nask-startlab/**'
+      - 'controles/afbeeldingen/**'
+      - 'site/img/**'
+      - 'site/scheikunde/stoffenlab.html'
+      - 'bronnen/tests/kooktraject-browser.py'
+      - 'tools/controleer.py'
+      - 'site/gedeeld/**'
+      - 'site/terug.js'
+      - '.github/workflows/kwaliteitscontrole.yml'
+  workflow_dispatch:
+  workflow_call:
+concurrency:
+  group: kwaliteitscontrole-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   regressies:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
