@@ -20,6 +20,8 @@ on:
 
 permissions:
   contents: read
+  issues: write
+  pull-requests: read
 
 concurrency:
   group: mijndomein-handmatig
@@ -91,6 +93,12 @@ jobs:
           DEPLOY_CONFIRM: ${{ inputs.bevestiging }}
           PUBLICATIE_MODUS: publiceren
         run: python3 .github/scripts/sftp_publiceer_site.py
+      - name: Controleer versiemijlpaal na geslaagde sitepublicatie
+        if: ${{ success() && inputs.actie == 'publiceer-site' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 .github/scripts/controleer_versiemijlpaal.py
       - name: Reservekopie van overschreven bestanden bewaren
         if: ${{ always() && inputs.actie == 'publiceer-site' }}
         uses: actions/upload-artifact@v4
