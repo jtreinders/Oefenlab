@@ -1,1 +1,55 @@
-const subjects=[{id:"wiskunde",name:"Wiskunde",color:"#1d4fd8",items:[["Vergelijkingen oplossen","2 vmbo","Leerpad"],["Vlakke figuren","2 vmbo","Leerpad"],["Rekenmachinehelpdesk","2 vmbo","Hulpmiddel"]]},{id:"natuurkunde",name:"Natuurkunde",color:"#c2410c",items:[["NaSk Startlab","Onderbouw","Leerpad"],["Krachten tekenen","3/4 vmbo","Oefenen"],["Hefbomen en katrollen","3/4 vmbo","Oefenen"]]},{id:"scheikunde",name:"Scheikunde",color:"#6d28d9",items:[["Stoffenlab","3 vmbo","Leerpad"],["Formulelab","4 vmbo","Oefenen"],["Reactielab","3 vmbo","Oefenen"]]},{id:"biologie",name:"Biologie",color:"#15803d",items:[["Spijsverteringslab","2 vmbo","Simulatie"],["Ecosysteemlab","Onderbouw","Simulatie"]]},{id:"aardrijkskunde",name:"Aardrijkskunde",color:"#7a5a12",items:[["Boerenlab Sahel","Onderbouw","Spel"]]},{id:"engels",name:"Engels",color:"#be185d",items:[["Engelse literatuur","6 vwo","Oefenen"]]}];function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}function mountHome(variant){const target=document.getElementById("results"),q=document.getElementById("q"),v=document.getElementById("subject"),n=document.getElementById("level"),t=document.getElementById("kind");if(!target)return;const render=()=>{target.replaceChildren();let count=0;for(const s of subjects){if(v.value!=="all"&&v.value!==s.id)continue;const matches=s.items.filter(i=>(!q.value||i[0].toLowerCase().includes(q.value.toLowerCase()))&&(n.value==="all"||i[1].includes(n.value))&&(t.value==="all"||i[2]===t.value));if(!matches.length)continue;const section=el("section","stack"),head=el("h2","subject",s.name);head.style.setProperty("--accent",s.color);section.append(head);const grid=el("div","grid");for(const i of matches){count++;const tile=el("div","tile");tile.style.setProperty("--accent",s.color);tile.append(el("strong","",i[0]),el("span","pill",i[1]+" · "+i[2]));grid.append(tile)}section.append(grid);target.append(section)}if(!count)target.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."))};[q,v,n,t].forEach(x=>x.addEventListener(x===q?"input":"change",render));render()}function mountLab(){const buttons=[...document.querySelectorAll("[data-mode]")],content=document.getElementById("mode-content");if(!content)return;const info={u:{heading:"Uitleg — Begrijpen",text:"Een kracht teken je als een pijl. De richting, lengte en het aangrijpingspunt geven de kracht weer.",cls:"content-u"},o:{heading:"Oefenen — Toepassen",text:"Teken een kracht van 40 N naar rechts. Gebruik de schaal 1 cm = 10 N.",cls:"content-o"},v:{heading:"Vrij proberen — Ontdekken",text:"Verander zelf de richting en grootte van een kracht en bekijk het effect.",cls:"content-v"}};function choose(id){buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===id)));content.className="card stack "+info[id].cls;content.replaceChildren(el("h2","",info[id].heading),el("p","",info[id].text));if(id==="o"){content.append(el("p","muted","Opdracht 1 van 8"));const ans=el("input","field");ans.placeholder="Lengte van de pijl in cm";ans.setAttribute("aria-label","Lengte in centimeter");ans.type="number";ans.step="any";content.append(ans);const actions=el("div","row");const check=el("button","","Controleer"),hint=el("button","secondary","Hint"),feedback=el("div","feedback hidden");check.onclick=()=>{feedback.className="feedback"+(Number(ans.value)===4&&ans.value.trim()?"":" bad");feedback.textContent=Number(ans.value)===4&&ans.value.trim()?"✓ Goed: 40 ÷ 10 = 4 cm.":"✕ Nog niet goed. Deel 40 N door 10 N per cm."};hint.onclick=()=>{feedback.className="feedback hint";feedback.textContent="Hint: deel de kracht door de schaalwaarde."};actions.append(check,hint);content.append(actions,feedback)}if(id==="v"){const label=el("label","","Kracht (N): "),range=el("input");range.type="range";range.min="0";range.max="100";range.value="40";const out=el("output","","40 N");range.oninput=()=>out.textContent=range.value+" N";label.append(range,out);content.append(label)}}buttons.forEach(b=>b.onclick=()=>choose(b.dataset.mode));choose("o")}document.addEventListener("DOMContentLoaded",()=>{mountHome();mountLab()});
+/* Geïsoleerde ontwerp-preview; de catalogus wordt gelezen uit de actuele onderdelen.js. */
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function mountHome(){
+ const target=$("results");if(!target)return;
+ const catalog=window.ONDERDELEN||[],subjects=window.VAKKEN||[];
+ const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
+ vak.replaceChildren(new Option("Alle vakken","all"),...subjects.map(s=>new Option(s.naam,s.id)));
+ const kinds=[...new Set(catalog.map(x=>x.soort).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
+ kind.replaceChildren(new Option("Alle soorten","all"),...kinds.map(x=>new Option(x,x)));
+ /* Niveaus blijven letterlijke labels, dus geen schijnprecisie met substringfilters. */
+ const levels=[...new Set(catalog.map(x=>x.niveau).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
+ level.replaceChildren(new Option("Alle niveaulabels","all"),...levels.map(x=>new Option(x,x)));
+ const render=()=>{
+  target.replaceChildren();let count=0;
+  const needle=q.value.trim().toLocaleLowerCase("nl");
+  for(const s of subjects){
+   if(vak.value!=="all"&&vak.value!==s.id)continue;
+   const matches=catalog.filter(x=>x.vak===s.id&&(level.value==="all"||x.niveau===level.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.niveau].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
+   if(!matches.length)continue;
+   const section=el("section","stack"),head=el("h2","subject",s.naam);head.style.setProperty("--accent",s.kleur);section.append(head);
+   const grid=el("div","grid");
+   for(const item of matches){count++;const link=el("a","tile");link.href="../"+(item.bestand||item.varianten?.[0]?.bestand||"#");link.style.setProperty("--accent",s.kleur);link.append(el("strong","",item.titel),el("span","pill",[item.niveau,item.soort].filter(Boolean).join(" · ")),el("p","muted",item.tekst||""));grid.append(link)}
+   section.append(grid);target.append(section);
+  }
+  if(!count)target.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."));
+  const counter=$("result-count");if(counter)counter.textContent=count+" onderdelen gevonden";
+ };
+ [q,vak,level,kind].forEach(x=>x.addEventListener(x===q?"input":"change",render));
+ document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();vak.value=a.dataset.filterVak;render();q.focus()}));
+ render();
+}
+function mountLab(){
+ const content=$("mode-content");if(!content)return;
+ const buttons=[...document.querySelectorAll("[data-mode]")],saved={answer:"",feedback:"",feedbackClass:"feedback hidden",force:"40"};
+ const info={u:{heading:"Uitleg — Begrijpen",text:"Een kracht teken je als een pijl. De richting, lengte en het aangrijpingspunt geven de kracht weer.",cls:"content-u"},o:{heading:"Oefenen — Toepassen",text:"Teken een kracht van 40 N naar rechts. Gebruik de schaal 1 cm = 10 N.",cls:"content-o"},v:{heading:"Vrij proberen — Ontdekken",text:"Verander zelf de grootte van de kracht en bekijk het effect.",cls:"content-v"}};
+ function choose(id){
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===id)));
+  content.className="card stack "+info[id].cls;content.replaceChildren(el("h2","",info[id].heading),el("p","",info[id].text));
+  if(id==="o"){
+   content.append(el("p","muted","Opdracht 1 van 8 (demonstratie)"));
+   const ans=el("input","field");ans.type="number";ans.step="any";ans.value=saved.answer;ans.placeholder="Lengte in cm";ans.setAttribute("aria-label","Lengte van de pijl in centimeter");ans.addEventListener("input",()=>saved.answer=ans.value);content.append(ans);
+   const actions=el("div","row"),check=el("button","","Controleer"),hint=el("button","secondary","Hint"),feedback=el("div",saved.feedbackClass,saved.feedback);
+   check.onclick=()=>{const good=ans.value.trim()!==""&&Number(ans.value)===4;saved.feedbackClass="feedback"+(good?"":" bad");saved.feedback=good?"✓ Goed: 40 ÷ 10 = 4 cm.":"✕ Nog niet goed. Deel 40 N door 10 N per cm.";feedback.className=saved.feedbackClass;feedback.textContent=saved.feedback};
+   hint.onclick=()=>{saved.feedbackClass="feedback hint";saved.feedback="Hint: deel de kracht door de schaalwaarde.";feedback.className=saved.feedbackClass;feedback.textContent=saved.feedback};
+   actions.append(check,hint);content.append(actions,feedback);
+  }else if(id==="v"){
+   const label=el("label","","Kracht (N): "),range=el("input");range.type="range";range.min="0";range.max="100";range.value=saved.force;const out=el("output","",saved.force+" N");
+   range.addEventListener("input",()=>{saved.force=range.value;out.textContent=saved.force+" N"});label.append(range,out);content.append(label);
+  }
+ }
+ buttons.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.mode)));
+ choose("o");
+}
+document.addEventListener("DOMContentLoaded",()=>{mountHome();mountLab()});
