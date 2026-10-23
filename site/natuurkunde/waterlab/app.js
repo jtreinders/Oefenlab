@@ -1,26 +1,25 @@
+import {installFeedback} from './feedback.js';
 import {createState,setPhase,step,submerged,record,sufficient} from './model.js';
 import {goals,questions} from './data.js';
 import {render2d} from './view2d.js';
 import {activity} from './thermometer.js';
 const $=id=>document.getElementById(id),clock=window.OefenlabAnimatie;
-const state=setPhase(createState(),'ice');let unit='W1',tab='explain',goal=goals[0],viewer=null,index=0,helped=false,attempted=false,locked=false,progress={};
+const state=setPhase(createState(),'ice');let unit='W1',tab='explain',selectedActivity='parts',goal=goals[0],viewer=null,index=0,helped=false,attempted=false,locked=false,progress={};
 const trials=new Map();
 let currentQuestionKey="";
-try{progress=JSON.parse(localStorage.getItem('waterlab_v1')||'{}');if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
-const trials=new Map();
-let currentQuestionKey="";}catch{}
+try{progress=JSON.parse(localStorage.getItem('waterlab_v1')||'{}');if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};}catch{}
 for(const g of goals){const stored=progress[g.id];if(stored){progress[g.id]={tries:Number.isFinite(stored.tries)?Math.max(0,stored.tries):0,evidence:Array.isArray(stored.evidence)?[...new Set(stored.evidence.filter(f=>questions.some(q=>q.goal===g.id&&q.family===f)))]:[]};}}
 function save(){try{localStorage.setItem('waterlab_v1',JSON.stringify(progress));}catch{}}
 function unitGoals(){return goals.filter(g=>unit==='W1'?['B1','B2','B3','B4','V1'].includes(g.id):['B5','B6','B7','B8','V2'].includes(g.id));}
-function goalMenu(){$('goals').innerHTML=unitGoals().map(g=>`<button data-goal="${g.id}" aria-pressed="${g.id===goal.id}">${sufficient(progress[g.id])?'✓ ':''}${g.title}<small>${g.depth?'Verdieping':'Basis'} · ${new Set(progress[g.id]?.evidence||[]).size}/2 vraagfamilies</small></button>`).join('');$('progress').textContent=goals.filter(g=>sufficient(progress[g.id])).length+' van 10 doelen zelfstandig geoefend';document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{pause();goal=goals.find(g=>g.id===b.dataset.goal);index=0;show();});}
+function goalMenu(){$('goals').innerHTML=unitGoals().map(g=>`<button data-goal="${g.id}" aria-pressed="${g.id===goal.id}">${sufficient(progress[g.id])?'✓ ':''}${g.title}<small>${g.depth?'Verdieping':'Basis'} · ${new Set(progress[g.id]?.evidence||[]).size}/2 vraagfamilies</small></button>`).join('');$('progress').textContent=goals.filter(g=>sufficient(progress[g.id])).length+' van 10 doelen zelfstandig geoefend';document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{pause();goal=goals.find(g=>g.id===b.dataset.goal);if(unit==='W2')selectedActivity=goal.activity;index=0;show();});}
 function pause(){state.playing=false;clock.pause(true);$('play').textContent='Afspelen';}
 function question(){return questions.filter(q=>q.goal===goal.id)[index%3];}
 function loadQuestion(){const q=question();currentQuestionKey=q.goal+":"+q.family;const trial=trials.get(currentQuestionKey)||{};helped=!!trial.helped;attempted=!!trial.attempted;locked=!!trial.locked;$('prompt').textContent=q.prompt;$('q-count').textContent=goal.title+` · vraagfamilie ${index%3+1} van 3`;$('options').innerHTML=q.options.map((o,i)=>`<label><input type="radio" name="answer" value="${i}"> ${o}</label>`).join('');$('feedback').textContent='';$('check').disabled=locked;if(trial.choice!==undefined){const input=document.querySelector(`[name=answer][value="${trial.choice}"]`);if(input)input.checked=true;}if(locked)document.querySelectorAll('[name=answer]').forEach(e=>e.disabled=true);$('feedback').textContent=trial.feedback||'';}
-function show(){goalMenu();$('lesson').hidden=tab!=='explain';$('practice').hidden=tab!=='practice';$('lab').hidden=tab==='practice';$('goal-kind').textContent=goal.depth?'Verdieping':'Basis';$('lesson-title').textContent=goal.title;$('lesson-text').textContent=goal.text;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));document.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.unit===unit)));$('phase-lab').hidden=unit!=='W1';$('thermo-lab').hidden=unit!=='W2';$('activity-label').hidden=unit!=='W2';$('activity-title').textContent=unit==='W1'?'Water in drie fasen':'Temperatuur onderzoeken';if(unit==='W2'){$('activity').value=goal.activity;activity(goal.activity);}if(tab==='practice')loadQuestion();}
-for(const b of document.querySelectorAll('[data-unit]'))b.onclick=()=>{pause();unit=b.dataset.unit;goal=unitGoals()[0];index=0;show();};
+function show(){goalMenu();$('lesson').hidden=tab!=='explain';$('practice').hidden=tab!=='practice';$('lab').hidden=tab==='practice';$('goal-kind').textContent=goal.depth?'Verdieping':'Basis';$('lesson-title').textContent=goal.title;$('lesson-text').textContent=goal.text;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));document.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.unit===unit)));$('phase-lab').hidden=unit!=='W1';$('thermo-lab').hidden=unit!=='W2';$('activity-label').hidden=unit!=='W2';$('activity-title').textContent=unit==='W1'?'Water in drie fasen':'Temperatuur onderzoeken';if(unit==='W2'){$('activity').value=selectedActivity;activity(selectedActivity);}if(tab==='practice')loadQuestion();}
+for(const b of document.querySelectorAll('[data-unit]'))b.onclick=()=>{pause();unit=b.dataset.unit;goal=unitGoals()[0];if(unit==='W2')selectedActivity=goal.activity;index=0;show();};
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{pause();tab=b.dataset.tab;show();};
 $('try').onclick=()=>{tab='free';show();$('lab').scrollIntoView({behavior:'instant',block:'start'});};
-$('activity').onchange=e=>activity(e.target.value);
+$('activity').onchange=e=>{selectedActivity=e.target.value;activity(selectedActivity);};
 function draw(){render2d($('scene'),state);if(viewer?.mode==='3d')viewer.update();}
 const descriptions={ice:'IJs bij −10 °C: een open, regelmatig patroon. Elk molecuul trilt rond zijn vaste plaats.',liquid:'Vloeibaar water bij 20 °C: onregelmatig, gemiddeld dichter dan ijs. Moleculen wisselen van plaats en draaien.',gas:'Waterdamp bij 120 °C: grote afstanden. Moleculen bewegen vrij en botsen.'};
 function phase(p){pause();setPhase(state,p);$('phase-description').textContent=descriptions[p];$('prediction-feedback').textContent='';document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phase===p)));draw();}
@@ -45,3 +44,5 @@ window.addEventListener('pagehide',pause);
 
 export {state};
 export function currentView(){return viewer;}
+
+installFeedback(document.querySelectorAll('#feedback,#thermo-feedback,#prediction-feedback,#float-feedback,#scale-result'));

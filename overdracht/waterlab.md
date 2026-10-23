@@ -1,6 +1,6 @@
 # Waterlab — Bouwronde 1
 
-Status: **Ter controle**. Branch: `feature/waterlab-bouwronde1`. Basis: actuele opgehaalde main `6a8e19ef4f31c360ad887f0c60bd6b5079b008cb`, 23 oktober 2026. Geen merge of publicatie. Bouwrondes na deze ronde zijn niet uitgevoerd.
+Status: **Ter controle**. Branch: `feature/waterlab-bouwronde1`. Basis: actuele opgehaalde main `ed46401` (laatste integratie vóór oplevering; oorspronkelijke bouwbasis `6a8e19e`), 23 oktober 2026. Geen merge of publicatie. Bouwrondes na deze ronde zijn niet uitgevoerd.
 
 ## Resultaat
 
@@ -64,7 +64,7 @@ Catalogus en goedkeuringsstatussen zijn niet gewijzigd. Geen nieuwe externe beel
 
 ## Bestanden, bouwen en controles
 
-Bron en bouwinstructies: `bronnen/waterlab/BOUWEN.md`. Publicatiekopie: `site/natuurkunde/waterlab/`. `.js`-extensies voorkomen het bestaande Plesk/MIME-probleem. Alle paden relatief en alle runtimebronnen lokaal. Eigen CI-workflow test zonder te publiceren.
+Bron en bouwinstructies: `bronnen/waterlab/BOUWEN.md`. Publicatiekopie: `site/natuurkunde/waterlab/`. `.js`-extensies voorkomen het bestaande Plesk/MIME-probleem. Alle paden relatief en alle runtimebronnen lokaal. Geen nieuwe workflow: de tijdens uitvoering bijgewerkte AGENTS-afspraken verbieden die zonder afzonderlijke opdracht. Automatische model-, structuur- en browsertests staan bij de bron; de bestaande sitecontroles blijven van toepassing.
 
 Modelresultaten: [model-resultaten.json](waterlab-beelden/model-resultaten.json). Browserresultaten: [browser-resultaten.json](waterlab-beelden/browser-resultaten.json). Desktop- en mobiele screenshots: [beeldindex](waterlab-beelden/LEESMIJ.md). Browsercontrole gebruikt Chromium met software-WebGL; test geen fysiek toestel of schermlezer. Toetsenbord, geëmuleerde touch, reduced motion, geblokkeerde opslag en WebGL-uitval zijn functioneel getest. Geen claim van volledige WCAG-certificering.
 
@@ -76,5 +76,12 @@ Modelresultaten: [model-resultaten.json](waterlab-beelden/model-resultaten.json)
 - Browserregressies geslaagd op 1280 en 390 px: alle fasen in 2D en echte 3D, exacte overeenkomst van 24 groepsposities/rotaties met de centrale toestand, O/H-aantallen, cameraknoppen/toetsen, start/pauze/opnieuw/snelheid, echte touch-taps, handmatig ijken, schaalherstel, aflezen, onderdelen aanwijzen, dertig vraagfamilies per viewport, lokale voortgang, hint/fout/tabwissels, opslagblokkade, WebGL-uitval en contextverlies. Geen JavaScript-fouten, ontbrekende bestanden, externe verzoeken of horizontale overflow in Waterlab.
 - `tests/structure.py` geslaagd: bron/site gelijk, methode-onafhankelijk, alleen goedgekeurde herkenningsbeelden. Deterministische herbouw gecontroleerd.
 - `python3 tools/controleer.py`: alles in orde.
-- Bestaande `tools/browsertest.py`: **67 pagina’s in orde**, op desktop en mobiel, zonder fouten. Alleen de twee al in `AGENTS.md` beschreven mobiele breedtewaarschuwingen van Schakelingenlab/practicum (615/567 px). Die apps zijn niet gewijzigd. Uitgevoerd met de bestaande Playwright-venv en systeem-Chromium via een tijdelijke launch-adapter; het testbestand zelf is ongewijzigd. De gerichte Waterlab-test is daarna opnieuw uitgevoerd voor de aanvullende controles.
+- Bestaande `tools/browsertest.py`: **68 pagina’s in orde op geïntegreerde main `ed46401`**, op desktop en mobiel, zonder fouten. Alleen de twee al in `AGENTS.md` beschreven mobiele breedtewaarschuwingen van Schakelingenlab/practicum (615/567 px). Die apps zijn niet gewijzigd. Uitgevoerd met de bestaande Playwright-venv en systeem-Chromium via een tijdelijke launch-adapter; het testbestand zelf is ongewijzigd. De gerichte Waterlab-test is daarna opnieuw uitgevoerd voor de aanvullende controles.
 - Referentielabs, centrale styles/scripts, afbeeldingenbank en bestaande kaarten inhoudelijk ongewijzigd; één nieuwe Waterlab-kaart toegevoegd. Er is geen publicatie of merge uitgevoerd.
+
+
+### Laatste main-integratie
+
+Tijdens oplevering is main `ed46401` opgehaald en zonder conflicten geïntegreerd. De nieuwe AGENTS-afspraken over zuinige controles en concept-PR zijn gelezen. De aanvankelijk voorbereide eigen workflow is verwijderd; `.github/` blijft in de uiteindelijke wijzigingsvergelijking ongewijzigd. Deze PR wordt als concept aangeboden. De recente wijzigingen van anderen aan referentielabs en homepage worden behouden; Waterlab wijzigt die niet.
+
+Definitieve controle na integratie: 84 HTML-bestanden statisch gecontroleerd; 68 volledige pagina’s in de sitebrede browsercontrole geslaagd. De Waterlab-regressie is opnieuw geslaagd, inclusief behoud van gekozen thermometeractiviteit/zelfgemaakte ijkschaal bij werkvormwissels, vetgedrukte feedback en vier afzonderlijke thermometerherkenningsvragen.

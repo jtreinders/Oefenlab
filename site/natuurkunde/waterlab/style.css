@@ -3,3 +3,5 @@ body{font-size:17px;line-height:1.5}header{margin:30px 0 20px}h1{font-family:"Br
 #thermometer [data-target]{cursor:pointer}#thermometer [data-target]:focus{outline:3px solid var(--vak);fill:#c2410c15}
 
 h2,h3{font-family:"Bricolage Grotesque",sans-serif}[data-tab="explain"][aria-pressed=true]{background:#2766ad;border-color:#2766ad}[data-tab="practice"][aria-pressed=true]{background:#18744a;border-color:#18744a}[data-tab="free"][aria-pressed=true]{background:#965516;border-color:#965516}
+
+[data-verdict="good"]{border-left-color:var(--ol-good)!important}[data-verdict="bad"]{border-left-color:var(--ol-bad)!important}[data-verdict="hint"]{border-left-color:var(--ol-hint)!important}

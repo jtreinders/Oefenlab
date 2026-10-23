@@ -50,8 +50,10 @@ with sync_playwright() as pw:
    assert p.locator('#mark').input_value()=='60'
    click(p,'#zero');p.locator('#environment').select_option('boil');p.locator('#mark').fill('260');click(p,'#hundred');p.locator('#divisions').select_option('20');click(p,'#make-scale');expect(p.locator('#scale-result')).to_contain_text('5 °C')
    p.locator('#environment').select_option('unknown');p.locator('#cal-reading').fill('34');click(p,'#cal-check');expect(p.locator('#thermo-feedback')).to_contain_text('✓')
-   width(p);p.screenshot(path=str(OUT/f'thermometer-{mode}-{w}.png'),full_page=True)
+   click(p,'[data-tab="practice"]');click(p,'[data-tab="free"]');assert p.locator('#activity').input_value()==mode;expect(p.locator('#scale-result')).to_contain_text('5 °C');width(p);p.screenshot(path=str(OUT/f'thermometer-{mode}-{w}.png'),full_page=True)
   p.locator('#activity').select_option('read');p.locator('#reading').fill('34');click(p,'#read-check');expect(p.locator('#thermo-feedback')).to_contain_text('✓');p.locator('#type').select_option('oven');click(p,'#type-check');expect(p.locator('#thermo-feedback')).to_contain_text('✓')
+  for kind in ['liquid','digital','fever','oven']:
+   p.locator('#type-scenario').select_option(kind);p.locator('#type').select_option(kind);click(p,'#type-check');expect(p.locator('#thermo-feedback')).to_contain_text('✓')
   # Alle doelen en families echt via de UI beantwoorden.
   answer_map=p.evaluate("async()=>{const m=await import('./data.js');return m.questions;}")
   for unit,ids in [('W1',['B1','B2','B3','B4','V1']),('W2',['B5','B6','B7','B8','V2'])]:
@@ -59,7 +61,7 @@ with sync_playwright() as pw:
    for gid in ids:
     click(p,f'[data-goal="{gid}"]')
     for q in [q for q in answer_map if q['goal']==gid]:
-     p.locator(f'[name="answer"][value="{q["answer"]}"]').check();click(p,'#check');expect(p.locator('#feedback')).to_contain_text('✓');click(p,'#next');width(p)
+     p.locator(f'[name="answer"][value="{q["answer"]}"]').check();click(p,'#check');expect(p.locator('#feedback')).to_contain_text('✓');expect(p.locator('#feedback strong')).to_have_count(1);click(p,'#next');width(p)
   expect(p.locator('#progress')).to_contain_text('10 van 10')
   p.reload();expect(p.locator('#progress')).to_contain_text('10 van 10')
   click(p,'[data-phase="liquid"]');expect(p.locator('#progress')).to_contain_text('10 van 10')

@@ -13,6 +13,6 @@ python3 tools/browsertest.py
 
 Voor browsercontroles: Python met Playwright en Chromium. `browser.py` gebruikt systeem-Chromium wanneer aanwezig, anders het door Playwright geïnstalleerde Chromium. `run-browser.py` start zelf een tijdelijke lokale HTTP-server op 127.0.0.1:8770. De screenshots en machineleesbare resultaten staan in `overdracht/waterlab-beelden/`.
 
-CI: `.github/workflows/waterlab.yml`. De workflow test modellen, bron/site-overeenstemming, methode-onafhankelijkheid, goedgekeurde herkenningsbeelden, de sitecontrole en echte browserbediening. Hij publiceert niets.
+De automatische testprogramma’s testen modellen, bron/site-overeenstemming, methode-onafhankelijkheid, goedgekeurde herkenningsbeelden en echte browserbediening. Volgens de actuele afspraken is geen nieuwe GitHub-workflow toegevoegd. De bestaande sitecontroles blijven van toepassing; deze scripts kunnen lokaal worden uitgevoerd en publiceren niets.
 
 De centrale toestand staat in `app.mjs`. `model.mjs` definieert star H₂O, faseposities, botsingen, ijking, drijfvolume en zelfstandig oefenbewijs. De renderer wijzigt geen modelgegevens. `thermometer.mjs` bezit één thermometerobject. `view3d.mjs` gebruikt uitsluitend lokale gedeelde bouwstenen. Oude labs worden niet geladen of gewijzigd.
