@@ -12,7 +12,8 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'onderdelen.js'), 'utf8'), co
 const catalog = JSON.parse(JSON.stringify(context.window.ONDERDELEN));
 const subjectOf = item => item.vak === 'wiskunde' && item.onderwerp === 'rekenen' ? 'rekenen' : item.vak;
 const base = (process.env.BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-const url = base + '/ontwerp/homepage-b.html';
+const finalHome = process.env.HOME_PATH === '/index.html';
+const url = base + (process.env.HOME_PATH || '/ontwerp/homepage-b.html');
 const output = process.env.OUTPUT_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'homepage-b-'));
 fs.mkdirSync(output, { recursive: true });
 const report = { catalog: catalog.length, tests: [], errors: [], externalRequests: [], failedResponses: [] };
@@ -83,6 +84,34 @@ function contrast(foreground, background) {
     }
     await reset();
   });
+  if(finalHome) await test('Brede niveaugroepen, onbekende labels en oorspronkelijke metadata', async () => {
+    const map={
+      '$vmbo':['1 vmbo-KGT','2 vmbo','2 vmbo (BB, kader, TL)','3 vmbo','3/4 vmbo','4 vmbo','2 vmbo / 2 havo-vwo'],
+      '$havo-vwo':['Havo-vwo','2 vmbo / 2 havo-vwo'],
+      '$voorkennis':['Voorkennis']
+    };
+    const known=Object.values(map).flat();
+    for(const choice of [...Object.keys(map),'$unknown']){
+      await page.locator('#level').selectOption(choice);
+      for(const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]){
+        await page.locator('#kind').selectOption(kind);
+        const expected=catalog.filter(x=>(!known.includes(x.niveau)||(map[choice]||[]).includes(x.niveau))&&(kind==='all'||x.soort===kind));
+        await checkTitles(expected);
+      }
+    }
+    assert.deepEqual(await page.evaluate(()=>['','Nieuw onbekend label'].map(label=>window.HOME_NIVEAUS.matches(label,'$vmbo'))),[true,true]);
+    await reset();
+    for(const item of catalog.filter(x=>x.niveau)){
+      const card=page.locator('.app-card').filter({has:page.getByRole('link',{name:item.titel,exact:true})});
+      assert.equal(await card.locator('.niveau-label').innerText(),item.niveau);
+    }
+    assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
+    assert.equal(await page.locator('#titel').innerText(),context.window.SITE.titel);
+    const topics=await page.locator('.topic-heading').allTextContents();
+    for(const subject of context.window.VAKKEN)for(const topic of subject.onderwerpen||[]){
+      if(catalog.some(x=>x.vak===subject.id&&x.onderwerp===topic.id))assert.ok(topics.includes(topic.naam),topic.naam);
+    }
+  });
   await test('Vakfilter schrijft deelbaar URL-fragment; terug en vooruit', async () => {
     await reset();
     await page.locator('#subject').selectOption('wiskunde');
@@ -109,7 +138,7 @@ function contrast(foreground, background) {
       for (const prefix of ['vak-','']) {
         await page.goto(url+'#'+prefix+id);
         await page.reload();
-        await checkTitles(catalog.filter(x=>subjectOf(x)===id));
+        await checkTitles(catalog.filter(x=>subjectOf(x)===id||(finalHome&&prefix===''&&id==='wiskunde'&&subjectOf(x)==='rekenen')));
       }
     }
   });
@@ -117,6 +146,13 @@ function contrast(foreground, background) {
     for (const hash of ['#vak-onbekend','#%E0%A4%A']) {
       await page.goto(url+hash);await page.reload();await checkTitles(catalog);
     }
+  });
+  if(finalHome) await test('Oude Wiskunde-link behoudt Rekenen tijdens zoeken; Alles herstelt catalogus', async () => {
+    await page.goto(url+'#wiskunde');await page.reload();
+    await page.locator('#q').fill('Rekenhuis');
+    await checkTitles(catalog.filter(x=>x.titel==='Rekenhuis'));
+    await page.locator('#subject-nav [data-filter-vak="all"]').click();
+    await checkTitles(catalog);
   });
   await test('Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis', async () => {
     await page.goto(url);await reset();
@@ -185,6 +221,7 @@ function contrast(foreground, background) {
       if([390,1280].includes(width)){
         await page.evaluate(()=>window.scrollTo(0,0));
         await page.screenshot({path:path.join(output,'homepage-b-'+width+'.png')});
+        if(finalHome&&width===1280)await page.locator('#results > section').first().screenshot({path:path.join(output,'homepage-b-kaarten-1280.png')});
       }
     }
     await page.setViewportSize({width:1280,height:900});
@@ -199,7 +236,7 @@ function contrast(foreground, background) {
   });
   await test('Labels, enkele statusmelding, focusrand en toetsenbordroute', async () => {
     assert.equal(await page.getByRole('search').count(),1);
-    for(const name of ['Zoek een oefening','Vak','Niveaulabel','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+    for(const name of ['Zoek een oefening','Vak',finalHome?'Niveau':'Niveaulabel','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
     assert.equal(await page.locator('#results[aria-live]').count(),0);
     assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
     await page.locator('#q').press('Tab');
@@ -224,6 +261,16 @@ function contrast(foreground, background) {
     assert.match(await page.locator('#mode-content').innerText(),/Goed/);
     await page.locator('[data-mode="u"]').click();await page.locator('[data-mode="o"]').click();
     assert.equal(await page.getByLabel('Lengte van de pijl in centimeter').inputValue(),'4');
+  });
+  if(finalHome) await test('Ontbrekende catalogus en uitgeschakeld JavaScript geven zichtbare uitleg', async () => {
+    const broken=await browser.newPage();
+    await broken.route('**/onderdelen.js',route=>route.abort());
+    await broken.goto(url);
+    await broken.getByText('De lijst met onderdelen kan niet worden gelezen.',{exact:false}).waitFor();
+    await broken.close();
+    const noJS=await browser.newContext({javaScriptEnabled:false});
+    const fallback=await noJS.newPage();await fallback.goto(url);
+    assert.ok(await fallback.locator('noscript').isVisible());await noJS.close();
   });
   await test('Geen JavaScript-fouten of externe verzoeken', async () => {
     assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);

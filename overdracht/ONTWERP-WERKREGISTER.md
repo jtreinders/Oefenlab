@@ -1,5 +1,5 @@
 # Oefenlab — ontwerpwerkregister
-Bijgewerkt: 23 oktober 2026. **Bron voor afspraken, uitvoering en resterend werk.** De ontwerpstudie (PR #85) en implementatievoorbereiding (PR #93) zijn naar main gemerged. Deze technische vervolgronde staat in PR #102 op `design/homepage-b-technische-controle-20261023`; geen automatische merge of wijziging van bestaande labs. De uitvoeringen G en H hieronder zijn historische standen; onderdeel I is de actuele teststand.
+Bijgewerkt: 23 oktober 2026. **Bron voor afspraken, uitvoering en resterend werk.** PR #85, #93 en #102 zijn gemerged naar main. PR #93 is gemerged om 11:08:26 en PR #102 om 15:13:31 (Europe/Amsterdam). De afronding van homepage B is voorbereid op `design/homepage-b-afronden-20261023`, vanaf main `689fd74` inclusief PR #103. **Onderdeel J is de actuele stand; G, H en I zijn historische uitvoeringen. Geen merge of publicatie in deze afrondingsronde.**
 
 Statuscodes: **Afgesproken** = ontwerpkeuze van eigenaar; **Proef** = alleen in `site/ontwerp/`; **Open** = nog uit te werken; **Te toetsen** = code aanwezig, werking niet gevalideerd; **Later onderzoeken** = geen besluit.
 
@@ -8,14 +8,14 @@ Statuscodes: **Afgesproken** = ontwerpkeuze van eigenaar; **Proef** = alleen in 
 | Onderdeel | Afspraak | Stand | Volgende actie |
 |---|---|---|---|
 | Richting | Werk verder met homepage **B**, niet A als eindrichting | **Afgesproken; proef** | B verder uitwerken; A alleen vergelijkingsmateriaal |
-| Rekenen | Eigen vak naast Wiskunde en andere vakken | **Afgesproken; proef** | Definitieve catalogusindeling ontwerpen en compatibele migratie van `site/onderdelen.js`; bestaande URL's bewaren |
+| Rekenen | Eigen vak naast Wiskunde en andere vakken | **Afgesproken; voorbereid in B** | Indeling alleen in homepage; catalogus en URL's behouden. Oude Wiskunde-links blijven ook rekenen tonen; zie J |
 | Nederlands | Op termijn eigen vak wanneer aanbod bestaat | **Open** | Geen lege tegel of fictieve modules tonen |
-| Afbeeldingen | Behoud vertrouwde afbeelding per app, liggende 2:1-kaarten | **Proef; 36/37 beelden getest** | Waterlab-bronbeeld nog in browser verifiëren; zie I |
+| Afbeeldingen | Behoud vertrouwde afbeelding per app, liggende 2:1-kaarten | **Voorbereid; 36/37 beelden lokaal getest** | Waterlab ontbreekt in de oudere live publicatie; oorspronkelijke bron lokaal nog niet uitleesbaar. Vrijgave blijft open; zie J |
 | Lettertypen | Bricolage Grotesque voor koppen; Atkinson Hyperlegible voor tekst, bediening en instructies | **Proef; getest in Edge** | Visuele acceptatie op echte apparaten; zie I |
 | Visuele identiteit | Licht ruitjespapier, bestaande vakkleuren, herkenbare kaarten | **Afgesproken; gedeeltelijk proef** | Versie B duidelijker vormgeven zonder beeldkaarten kwijt te raken |
 | Navigatie | Duidelijke vakkeuze, directe toegang tot Rekenen, Oefentoetsen, Presentaties | **Afgesproken; proef verder uitgewerkt** | Vaktegels, actieve selectie en mobiel raster browser-testen |
 | Zoeken | Zoeken in de volledige actuele catalogus | **Proef; 37 onderdelen getest** | Handmatige schermlezercontrole; tests vergelijken met de actuele catalogus |
-| Filters | Filter op vak, niveau en type; filters kunnen worden gewist | **Proef; letterlijk filteren en reset getest** | Niveau-metadata later afzonderlijk structureren; huidige labels behouden |
+| Filters | Filter op vak, niveau en type; filters kunnen worden gewist | **Voorbereid; exact en breed getest in Edge** | Expliciete indeling buiten catalogus; oorspronkelijke labels behouden; niet-ingedeelde onderdelen zichtbaar bij brede groepen. Beoordelen; zie J |
 | Linkcompatibiliteit | Bestaande links, hashlinks en terugnavigatie behouden | **Proef; getest in Edge** | Echte Safari/Firefox-controle; geen productie-URL gewijzigd |
 | Publicatie | Eerst testen, dan gerichte goedkeuring voor productie | **Open** | CI en echte browsercontrole; geen ongecontroleerde merge |
 
@@ -120,4 +120,17 @@ Herhaalbare test: `site/ontwerp/tests/homepage-b.cjs`; uitvoerinstructies in `si
 4. **Publicatie blijft geblokkeerd zonder expliciet releaseakkoord.** Ook na een groene CI is dit uitsluitend een ontwerp-proef; geen wijziging van `site/index.html` of `site/onderdelen.js`, geen merge en geen publicatie.
 
 
-CI-bewijs: [Controle en zip — geslaagde lichte controle](https://github.com/jtreinders/Oefenlab/actions/runs/39955158987). PR #102 is niet gemerged; er is geen publicatie gestart. Deze laatste registeraanvulling verandert alleen documentatie.
+Historisch CI-bewijs van PR #102: [Controle en zip — geslaagde lichte controle](https://github.com/jtreinders/Oefenlab/actions/runs/39955158987). Deze CI geldt voor die eerdere proefwijziging. **Statuscorrectie: PR #102 is inmiddels wel gemerged op 23 oktober om 15:13:31 (Europe/Amsterdam); zie J.**
+
+## J. Afronding homepage B — 23 oktober 2026
+
+- Nieuwe eigen branch `design/homepage-b-afronden-20261023` vanaf actuele main `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`. PR #93 en #102 allebei gesloten en gemerged; eerdere vermelding van #102 als open gecorrigeerd. Alleen PR #97 stond nog open, zonder overlap. Main opnieuw gecontroleerd vóór de wijzigingscommit; ongewijzigd.
+- Op opdracht van de eigenaar is **de voorgestelde definitieve B in `site/index.html` voorbereid op de aparte branch**. Dit is geen publicatie of merge. Nieuwe `site/homepage.css`, `site/homepage.js` en `site/homepage-niveaus.js`; geen wijziging aan labs, catalogus, gedeelde bestanden of workflows.
+- Vergelijking met de oude homepage uitgevoerd: merknaam/favicon, `SITE`-teksten en bronvermeldingen, onderwerpgroepen, kaartafbeeldingen, hoofd- en variantlinks, soort/niveau, Straling-label, oude vakfragmenten en Alles behouden. Oud `#wiskunde` behoudt ook Rekenen. Nieuwe Wiskunde- en Rekenen-keuze zijn apart zonder bestanden te verplaatsen. Bricolage-koppen, Atkinson-tekst/bediening, ruitjespapier en bestaande vakkleuren behouden.
+- Niveau-indeling: brede groepen Vmbo, Havo/vwo, Voorkennis en Zonder ingedeeld niveau, naast alle letterlijke cataloguslabels. Gemengde labels hebben meerdere groepen. Ontbrekende of nieuwe labels blijven zichtbaar in brede groepen. Geen verzonnen leerjaar en geen catalogusmigratie. Uitleg staat bij het veld.
+- **Waterlab-404 verklaard:** live `versie.json` draait commit `ed46401` (11:28:09 Europe/Amsterdam), waarin Waterlab nog niet voorkomt. Beeld en app ontbreken in die Git-tree en dat manifest; actuele main heeft beide. Naam, hoofdletters en cataloguspad zijn correct. Zip- en SFTP-code nemen alle sitebestanden mee. Er is geen aantoonbare codefout om met een padwijziging te herstellen. Herstel van de daadwerkelijke publicatieachterstand vereist expliciet releaseakkoord en is niet uitgevoerd.
+- **Browsercontrole: 20/21 groepen geslaagd in Edge 155**, enige rode groep: origineel Waterlab-beeld lokaal niet beschikbaar. Alle 37 registraties en 40 unieke bestemmingen behouden; exacte/brede filters, geschiedenis, reset, toetsenbord, focus, fonts, bronvermeldingen en negen breedtes getest. 36 beelden geladen met 2:1-uitsnede. Geen JavaScript-fouten of externe verzoeken; alleen lokale Waterlab-404. Screenshots op 390/1280 en desktopkaartgroep bekeken. Foutafhandeling zonder catalogus/JavaScript getest; proef A en labdemo werken nog.
+- Syntaxcontroles geslaagd. Algemene repositorycontrole op de **gedeeltelijke snapshot**: exitcode 1 met 98 ontbrekend-bestandsmeldingen, alle paden bestaan op actuele GitHub-main; geen fout voor de nieuwe `index.html`. Git-aanmelding voor volledige checkout is niet beschikbaar. Geen volledige sitebrowsertest of nieuwe groene CI geclaimd. Concept-PR houdt de bestaande CI-beperking in stand.
+- **Open vóór vrijgave:** originele Waterlab-afbeelding in volledige checkout laden en groene beeldtest; volledige repositorycontrole/CI; andere browserengine en echte iPhone/Android-/schermlezeracceptatie. Daarna expliciet besluit over merge en publicatie. Geen labs gewijzigd, geen URL hernoemd, geen workflow gestart, niets gepubliceerd.
+
+Volledige vergelijking, niveaukeuzes, herstelstappen en verificatiegrenzen: [afrondingsverslag](homepage-b-afronding/LEESMIJ.md). Ruwe [browserresultaten](homepage-b-afronding/results.json), [broncontrole](homepage-b-afronding/broncontrole.json) en screenshots staan erbij. De eerdere groene CI van #102 is geen vrijgave van deze wijziging.

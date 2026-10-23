@@ -21,3 +21,19 @@ Optionele omgevingsvariabelen: `BASE_URL` (standaard `http://127.0.0.1:8000`), `
 De tests controleren catalogusindeling, zoeken, alle letterlijke niveaulabels en types, combinaties, reset en focus, oude en nieuwe vakfragmenten, ongeldige fragmenten, terug/vooruit, alle hoofd- en variantlinks, afbeeldingladen en 2:1-uitsnedes, een geforceerde afbeeldingsfout, negen schermbreedtes, geladen fonts, toegankelijke namen, toetsenbordroute, focusranden en tekstcontrast van de gebruikte kleuren.
 
 Dit bewijst geen volledige WCAG-conformiteit. Handmatige controles met een schermlezer, iPhone/Safari en Android blijven nodig. De 640px-controle is een reflowcontrole; er wordt geen echte browserzoom bediend. Resultaten en beperkingen van de uitvoering op 23 oktober 2026 staan in `overdracht/ONTWERP-WERKREGISTER.md`, onderdeel I.
+
+
+## Voorgestelde definitieve homepage B
+
+Hetzelfde script test nu ook de voorbereide `site/index.html`. De bestaande ontwerpvarianten blijven met hun oorspronkelijke standaardsituatie getest. Gebruik voor de definitieve homepage in PowerShell:
+
+```powershell
+$env:BASE_URL = 'http://127.0.0.1:8000'
+$env:BROWSER_CHANNEL = 'msedge'
+$env:HOME_PATH = '/index.html'
+node site/ontwerp/tests/homepage-b.cjs
+```
+
+Met `HOME_PATH=/index.html` komen controles bij voor brede niveaugroepen en alle typecombinaties, behoud van oorspronkelijke labels en bronvermeldingen, onderwerpkoppen, onbekende niveau-metadata, de oude Wiskunde-link inclusief Rekenen tijdens zoeken, catalogusuitval en uitgeschakeld JavaScript. De oorspronkelijke exacte-labeltests blijven draaien. Een extra screenshot toont de desktop-kaartgroep. Verwijder `HOME_PATH` om de geïsoleerde proef B met de oorspronkelijke tests te controleren.
+
+Deze uitvoering: 20/21 groepen geslaagd; Waterlab-afbeelding ontbreekt in de gedeeltelijke lokale testsnapshot. De test blijft daarvoor rood. Zie `overdracht/homepage-b-afronding/LEESMIJ.md` voor de aangetoonde publicatieachterstand, de volledige resultaten en de nog verplichte controles vóór release. Geen individuele labs gewijzigd of inhoudelijk bediend.
