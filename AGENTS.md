@@ -57,6 +57,7 @@ gedeeld/three-r128/   three.js r128 (oud, niet-module) + GLTFLoader
 img/                  kaartplaatjes 480 x 240 (jpg)
 wiskunde/  natuurkunde/  scheikunde/  biologie/  aardrijkskunde/  engels/
 toetslab/             oefentoetsen voor alle vakken; vragenbanken in toetslab/banken/ (zie LEESMIJ.txt daar)
+leren/                Zo leer je dit: leerstrategieën en planning per lab; welke leerdoelen bij welk lab horen staat in leren/labs.js
 ```
 
 - Een app van één bestand staat los in de map van het vak, bijvoorbeeld `scheikunde/meetlab.html`.
@@ -108,6 +109,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Feedback: één blok onder de invoer met ✓, ✗ of !, een vetgedrukt oordeel, wat er mis is en de volgende stap.
   Nooit alleen kleur gebruiken om goed/fout te tonen.
 - Tabbladen heten **Oefenen · Vrij proberen · Uitleg**. Niet "Verken" of "Probeer zelf".
+  Uitzondering: de pagina Zo leer je dit (`leren/`) heeft **Oefenen · Planning · Uitleg**.
 - Toegankelijkheid (WCAG 2.2 AA): tekstcontrast minstens 4,5:1, zichtbare focus (3 px), alles met het toetsenbord te bedienen,
   knoppen zijn `<button>`, links zijn `<a href>`, afbeeldingen met betekenis hebben een `alt`.
   Animaties respecteren `prefers-reduced-motion` en hebben een pauzeknop.
@@ -126,6 +128,8 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
     480 × 240 pixels, jpg, in `site/img/` met dezelfde naam als de app.
   - Past de app bij geen bestaand onderwerp, voeg dan bij het vak in `VAKKEN` een onderwerp toe en noem dat in je pull request.
 - Oefentoetsen horen in het Toetslab (`site/toetslab/`, een vragenbank per onderwerp), niet als losse tegel.
+- **Zo leer je dit** (`site/leren/`): een lab kan een link krijgen naar `../leren/index.html?lab=<id>`, met de knoptekst
+  "Zo leer je dit", naast de tabbladen. Het lab moet dan in `leren/labs.js` staan, met leerdoelen uit een Toetslab-bank.
 
 ## 8. Niet doen
 
