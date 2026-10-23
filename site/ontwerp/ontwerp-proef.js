@@ -8,6 +8,12 @@ function mountHome(){
  const subjects=[...original];
  subjects.splice(1,0,rekenen);
  const vakVan=item=>item.vak==="wiskunde"&&item.onderwerp==="rekenen"?"rekenen":item.vak;
+ const subjectNav=$("subject-nav");
+ if(subjectNav){
+  for(const s of subjects){
+   const a=el("a","tile",s.naam);a.href="#results";a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
+  }
+ }
  const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
  vak.replaceChildren(new Option("Alle vakken","all"),...subjects.map(s=>new Option(s.naam,s.id)));
  const kinds=[...new Set(catalog.map(x=>x.soort).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
@@ -31,7 +37,7 @@ function mountHome(){
   const counter=$("result-count");if(counter)counter.textContent=count+" onderdelen gevonden";
  };
  [q,vak,level,kind].forEach(x=>x.addEventListener(x===q?"input":"change",render));
- document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();vak.value=a.dataset.filterVak;render();q.focus()}));
+ document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();vak.value=a.dataset.filterVak;render();target.scrollIntoView({block:"start",behavior:"auto"})}));
  render();
 }
 function mountLab(){
