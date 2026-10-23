@@ -1,10 +1,10 @@
 # Rekenlab ↔ Rekenhuis — fase 5A
 
-Datum: 23 oktober 2026. Status: **Ter controle**. Branch: `feature/rekenlab-rekenhuis-fase5a`, vanaf actuele main `bc861e8` (inclusief PR #79). Geen merge of publicatie uitgevoerd. Deze expliciete fase-5A-opdracht is het scope-akkoord; release vraagt afzonderlijke beoordeling.
+Datum: 23 oktober 2026. Status: **Ter controle**. Branch: `feature/rekenlab-rekenhuis-fase5a`, begonnen vanaf main `bc861e8` (inclusief PR #79), vóór oplevering bijgewerkt naar actuele main `ae9273e` (inclusief PR #81). Geen merge of publicatie uitgevoerd. Deze expliciete fase-5A-opdracht is het scope-akkoord; release vraagt afzonderlijke beoordeling.
 
 ## Vooronderzoek en beschikbaar contract
 
-Gelezen: AGENTS.md, ONTWIKKELAFSPRAKEN.md, Rekenhuis-overdrachten fase 1–4/4D, Rekenlab-prototype/startblokkade/feedback/bouwrondes, LEESMIJ, G2/G3-registratie en de betrokken runtime-, herstel-, opslag- en testcode. De lokale checkout is via `git fetch` en fast-forward bijgewerkt naar actuele main; ook de ontwikkelafspraken op GitHub zijn gecontroleerd.
+Gelezen: AGENTS.md, ONTWIKKELAFSPRAKEN.md, Rekenhuis-overdrachten fase 1–4/4D, Rekenlab-prototype/startblokkade/feedback/bouwrondes, LEESMIJ, G2/G3-registratie en de betrokken runtime-, herstel-, opslag- en testcode. De lokale checkout is via `git fetch` en fast-forward bijgewerkt naar actuele main; ook de ontwikkelafspraken op GitHub zijn gecontroleerd. Tijdens de oplevering werd PR #81 met taal/antwoordvormen opgenomen in main. Die wijzigingen zijn zonder conflicten overgenomen; de twee restvelden, nieuwe tekstlaag en actuele corrector zijn behouden. De bijbehorende overdracht is gelezen en modellen, beide 5A-browserroutes en Rekenlab-route-/feedback-/antwoordvormproeven zijn daarna opnieuw uitgevoerd.
 
 `Practice.summary()` levert resultaatcontract **1.0** al volledig genoeg voor deze koppeling. Geen tweede sessiemodel of corrector toegevoegd.
 
@@ -79,12 +79,12 @@ De regels blijven: goed onder/op/boven niveau 1/2/3 munten; fout 0; tien afgeron
 
 ## Testen
 
-De definitieve uitvoer staat in [rekenhuis-fase5a-tests.txt](rekenhuis-fase5a-tests.txt). De gerichte browserproef gebruikt de daadwerkelijke browser-.js, echte worker, HTTP, eerste antwoorden, hints en verbeteringen. Antwoorden komen uitsluitend in de test uit het bestaande interne model; de leerlinginterface krijgt geen antwoordmodel.
+De uitvoer vóór en na het opnemen van PR #81 staat gescheiden in [rekenhuis-fase5a-tests.txt](rekenhuis-fase5a-tests.txt). De gerichte browserproef gebruikt de daadwerkelijke browser-.js, echte worker, HTTP, eerste antwoorden, hints en verbeteringen. Antwoorden komen uitsluitend in de test uit het bestaande interne model; de leerlinginterface krijgt geen antwoordmodel.
 
 | Controle | Eindresultaat |
 | --- | --- |
 | Rekenhuis-model | **60/60** groepen, inclusief zeven nieuwe 5A-groepen, 99 bestaande muntcombinaties, boosters en oude saves |
-| Rekenlab-model | **114/114** groepen; bestaande corrector, adaptatie, G1/G2/G3, historische generatoren en herstel blijven slagen |
+| Rekenlab-model | **122/122** groepen; bestaande corrector, adaptatie, G1/G2/G3, historische generatoren en herstel blijven slagen |
 | Nieuwe leerlingroute | **18/18** volledige combinaties: Chromium/WebKit × 390/768/1280 px × 0/5/10 goed; bovendien zes echte reeksen per browser voor eerste/herhaalde beheersing |
 | Fout- en replayroutes | Beide browsers: incomplete reeks, quota, ontbrekende locks, beschadigde opslag, opnieuw aanbieden, transporttimeout, verkeerde origin/source, meerdere tabs en twee gelijktijdige ontvangers geslaagd |
 | Bestaand Rekenhuis | Volledige browserproef fase 1–4/4B/4C/4D geslaagd, inclusief muis, touch, pinch, toetsenbord, wereld-/prijsbehoud en save-/resultaatimport |
@@ -92,7 +92,7 @@ De definitieve uitvoer staat in [rekenhuis-fase5a-tests.txt](rekenhuis-fase5a-te
 | Algemene sitecontrole | **63 pagina's** op 390/1280 px in orde; uitsluitend de twee in AGENTS.md bekende Schakelingenlab-scrollwaarschuwingen |
 | Statische controles | **79 HTML-bestanden**, beide browserdistributies, getallenbron-/distributiecontrole en `git diff --check` in orde |
 
-Beelden: [resultaat op telefoon](rekenhuis-fase5a-beelden/resultaat-10-390.png), [tablet](rekenhuis-fase5a-beelden/resultaat-10-768.png), [desktop](rekenhuis-fase5a-beelden/resultaat-10-1280.png) en [zichtbare opslagfout zonder munten](rekenhuis-fase5a-beelden/opslagfout-quota.png). De telefoonscreenshot is visueel bekeken; beide nieuwe knoppen zijn leesbaar, raakbaar en zonder horizontale overloop.
+Beelden: [resultaat op telefoon](rekenhuis-fase5a-beelden/resultaat-10-390.png), [tablet](rekenhuis-fase5a-beelden/resultaat-10-768.png), [desktop](rekenhuis-fase5a-beelden/resultaat-10-1280.png) en [zichtbare opslagfout zonder munten](rekenhuis-fase5a-beelden/opslagfout-quota.png). De telefoonscreenshot is visueel bekeken; de twee routeknoppen zijn leesbaar, raakbaar en zonder horizontale overloop.
 
 Reproduceerbaar vanaf repositoryroot (Node, Python en Playwright zijn uitsluitend ontwikkelgereedschap):
 
@@ -108,9 +108,10 @@ node bronnen/rekenhuis/tests/browser-phase5a.cjs
 REKENHUIS_WEBKIT=1 node bronnen/rekenhuis/tests/browser-phase5a.cjs
 REKENLAB_QUICK=1 node bronnen/rekenlab/tests/browser.cjs
 python3 bronnen/rekenlab/tests/browser-feedback.py
+node bronnen/rekenlab/tests/browser-language.cjs
 python3 tools/browsertest.py
 ```
 
 Optioneel `REKENHUIS_BROWSER`/`REKENLAB_BROWSER` voor een bestaande Chromiumbinary en `PYTHON=python3`. De lokale algemene browsertest gebruikt een externe runner die alleen de Chromiumbinary kiest; `tools/` is niet gewijzigd. Voor WebKit zijn de browser en ontbrekende Linux-bibliotheken in `/tmp` geplaatst en is alleen de tijdelijke browserwrapper aangepast. Geen van deze omgevingshulpmiddelen komt in de website.
 
-De brede oude 407-combinaties-UI-matrix van Rekenlab is niet volledig herhaald; wel de bestaande snelle route-/herstelproef, 60 aanvullende 1b-gevallen, de nieuwe eind-tot-eindroute en alle 114 modelgroepen. Geen fysieke iPhone/iPad, iOS Safari/Chrome, andere fysieke tablet, schermlezer- of klassentest. WebKit en touch emuleren browsergedrag en breedtes, geen echte apparaten. Die apparaat-/leerlingproef blijft onderdeel van de beoordeling, evenals de motivatie van de bestaande muntbalans.
+De brede oude 407-combinaties-UI-matrix van Rekenlab is niet volledig herhaald; wel de bestaande snelle route-/herstelproef, 60 aanvullende 1b-gevallen, de nieuwe eind-tot-eindroute en alle 122 modelgroepen. Geen fysieke iPhone/iPad, iOS Safari/Chrome, andere fysieke tablet, schermlezer- of klassentest. WebKit en touch emuleren browsergedrag en breedtes, geen echte apparaten. Die apparaat-/leerlingproef blijft onderdeel van de beoordeling, evenals de motivatie van de bestaande muntbalans.
