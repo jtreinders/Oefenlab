@@ -1,0 +1,25 @@
+{
+  "viewports": [
+    1280,
+    390
+  ],
+  "checks": [
+    "24 H₂O per fase, 72 atomen",
+    "start/pauze/opnieuw/snelheid",
+    "2D/3D en camera",
+    "voorspelling en drijfvolume",
+    "aanwijzen via toetsenbord",
+    "verwarmen",
+    "handmatig ijken en schaalherstel",
+    "aflezen",
+    "30 vraagfamilies per viewport",
+    "voortgang na herladen en fasekeuze",
+    "hint/fout niet zelfstandig",
+    "WebGL- en opslaguitval",
+    "geen horizontale scroll"
+  ],
+  "result": "geslaagd",
+  "consoleErrors": [],
+  "missing": [],
+  "external": []
+}
