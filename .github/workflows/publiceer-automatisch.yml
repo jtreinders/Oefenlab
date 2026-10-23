@@ -29,6 +29,7 @@ jobs:
   tijd:
     name: Tijd en wijzigingen
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       doorgaan: ${{ steps.besluit.outputs.doorgaan }}
     steps:
@@ -80,6 +81,7 @@ jobs:
     needs: [tijd, controle, leerinhoud, rekenlab, rekenhuis]
     if: needs.tijd.outputs.doorgaan == 'ja'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     # Zelfde groep als de handmatige publicatie: er loopt nooit meer dan één publicatie tegelijk.
     concurrency:
       group: mijndomein-handmatig
@@ -138,6 +140,7 @@ jobs:
     needs: [tijd, controle, leerinhoud, rekenlab, rekenhuis, publiceren]
     if: failure()
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Issue maken
         env:
