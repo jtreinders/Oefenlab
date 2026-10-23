@@ -323,7 +323,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .pred .choice{flex:0 0 auto;min-width:4.5em;text-align:center}
 </style>
 
-<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#play"></script></head>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#play"></script><style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style></head>
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
@@ -334,6 +334,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
       <button role="tab" id="tab-verken" aria-selected="false">Vrij proberen</button>
       <button role="tab" id="tab-uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../leren/index.html?lab=reactielab">Zo leer je dit</a>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
@@ -1472,6 +1473,8 @@ Stage.init();
 render();
 let startMode='2d'; try{ if(localStorage.getItem('reactielab-modus')==='3d') startMode='3d'; }catch(e){}
 Stage.setMode(startMode);
+/* ?tab=uitleg of ?tab=verken in de link opent meteen dat tabblad (gebruikt door Zo leer je dit) */
+try{ const t=new URLSearchParams(location.search).get('tab'); const m={oefen:'oefen',uitleg:'uitleg',verken:'verken','vrij-proberen':'verken'}[t]; if(m&&m!=='oefen') $('#tab-'+m).click(); }catch(e){}
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{Stage.play(()=>updatePlayBtn());}};
 window.RL={predictThenPlay,draw:()=>draw(),RX,SUB,geomOf,isBalanced,gcdAll,parseSmiles,parseFormula,Q:()=>Q,nextTip,formOptions,changeCoef};
 
