@@ -16,6 +16,7 @@ import os
 import posixpath
 import stat
 import subprocess
+import time
 from pathlib import Path
 
 LOCAL = Path("site")
@@ -170,15 +171,33 @@ def main():
     except Exception:
         commit = "onbekend"
 
+    # De verbinding met Mijndomein hapert soms. Bij een netwerkfout proberen we het opnieuw.
+    # Dat is veilig: er wordt alleen geüpload wat nieuw of gewijzigd is, en nooit iets verwijderd.
+    # Een SystemExit (een echte blokkade, zoals een onverwachte doelmap) wordt niet herhaald.
+    pogingen = int(os.environ.get("PUBLICATIE_POGINGEN", "4"))
+    for poging in range(1, pogingen + 1):
+        try:
+            verbind_en_publiceer(paramiko, dest, modus, commit)
+            return
+        except (paramiko.SSHException, OSError, EOFError) as fout:
+            if poging == pogingen:
+                raise
+            wacht = 20 * poging
+            print(f"Verbinding mislukt (poging {poging} van {pogingen}): {type(fout).__name__}: {fout}")
+            print(f"Over {wacht} seconden opnieuw.", flush=True)
+            time.sleep(wacht)
+
+
+def verbind_en_publiceer(paramiko, dest, modus, commit):
     client = paramiko.SSHClient()
     client.load_host_keys(str(Path.home() / ".ssh" / "known_hosts"))
     client.set_missing_host_key_policy(paramiko.RejectPolicy())
-    client.connect(
-        hostname=os.environ["SSH_HOST"], username=os.environ["SSH_USER"],
-        pkey=paramiko.Ed25519Key.from_private_key_file(str(Path.home() / ".ssh" / "id_ed25519")),
-        look_for_keys=False, allow_agent=False, timeout=30, banner_timeout=30, auth_timeout=30,
-    )
     try:
+        client.connect(
+            hostname=os.environ["SSH_HOST"], username=os.environ["SSH_USER"],
+            pkey=paramiko.Ed25519Key.from_private_key_file(str(Path.home() / ".ssh" / "id_ed25519")),
+            look_for_keys=False, allow_agent=False, timeout=30, banner_timeout=30, auth_timeout=30,
+        )
         sftp = client.open_sftp()
         try:
             publiceer(sftp, dest, modus, commit)
