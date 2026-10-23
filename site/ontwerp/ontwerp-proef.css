@@ -5,3 +5,30 @@
 
 /* Homepage B: vakkeuze los van de toepassingskaarten. */
 .subject-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.subject-grid .tile{min-height:68px;display:flex;align-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.12rem}.subject-grid .tile.is-active{background:#eaf3ff;outline:2px solid var(--accent);outline-offset:1px}.subject-grid .tile:hover{border-color:var(--accent)}.tile-image{max-width:100%}@media(max-width:480px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-grid .tile{min-width:0;font-size:1rem}}
+
+/* Kaarten houden één hoofdlink en aparte, bereikbare versieknoppen. */
+.app-card{position:relative;min-width:0;overflow-wrap:anywhere}
+.app-card h3{margin:0 0 10px;font-size:1.12rem;font-weight:600}
+.app-link{color:inherit;text-decoration:none}
+.app-link::after{content:"";position:absolute;inset:0;border-radius:10px}
+.app-card:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.app-link:focus-visible{outline:none}
+.app-card .tile-image{height:auto}
+.variants{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.variant-link{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:7px 10px;border:1px solid var(--accent);border-radius:8px;background:white;color:var(--ink)}
+.image-fallback{aspect-ratio:2/1;display:grid;place-items:center;margin:0 0 12px;background:var(--paper);color:var(--ink);border-radius:7px;padding:10px;text-align:center}
+/* Alleen B: ruitjespapier, leesbare kaarten en krimpende filtervelden. */
+.homepage-b{background-image:linear-gradient(#c9d4e559 1px,transparent 1px),linear-gradient(90deg,#c9d4e559 1px,transparent 1px);background-size:24px 24px}
+.homepage-b .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.homepage-b .subject-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.homepage-b .grid>*{min-width:0}
+.homepage-b label{overflow-wrap:anywhere}
+.homepage-b .field{display:block;min-width:0;margin-top:5px}
+.homepage-b .subject-grid .tile{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-weight:700}
+.homepage-b h1,.homepage-b h2{font-weight:800}
+.homepage-b .filter-help{font-size:.9rem;margin:0}
+.homepage-b .comparison-links a,.homepage-b .wrap>a{display:inline-flex!important;align-items:center;justify-self:start;min-height:44px;min-width:44px;padding:8px 2px}
+.homepage-b .comparison-links{gap:8px 20px}
+.homepage-b .subject:focus{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:480px){.homepage-b .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
