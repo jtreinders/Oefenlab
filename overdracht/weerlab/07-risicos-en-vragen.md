@@ -21,14 +21,12 @@
 **B1. Doelgroep.** ChatGPT noemt groep 6–8 tot vwo 6. Oefenlab is volgens AGENTS.md voor het voortgezet onderwijs. Een aparte basisschoolstand kost extra teksten en tests.
 *Advies:* vmbo 1 – vwo 6. Basis is eenvoudig genoeg voor groep 8, maar we schrijven er niet apart voor.
 
-**B2. Tabbladvolgorde.** De ontwerpstandaard van 23 oktober zegt **Uitleg → Oefenen → Vrij proberen**. AGENTS.md §6 zegt nog **Oefenen · Vrij proberen · Uitleg**. Die twee spreken elkaar tegen.
-*Advies:* de ontwerpstandaard (nieuwer, en voor een simulatie is Uitleg de logische start). AGENTS.md zou dan later gelijkgetrokken moeten worden — dat is een aparte wijziging die alleen jij kunt vragen.
+**B2. Tabbladvolgorde.** *Besloten op 23 oktober:* de nieuwste volgorde uit de ontwerpstandaard, **Uitleg · Oefenen · Vrij proberen**. AGENTS.md §6 noemt nog de oude volgorde; gelijktrekken is een aparte wijziging die alleen JT kan vragen.
 
 **B3. Niveaunamen.** ChatGPT: Basis · Voortgezet · Verdieping. "Voortgezet" is verwarrend op een site voor het voortgezet onderwijs.
 *Advies:* **Basis · Gevorderd · Verdieping**.
 
-**B4. Natadiabatische afkoeling.** Schoolboeken gebruiken vaak een vaste 0,5 °C per 100 m. In werkelijkheid hangt het af van de temperatuur (± 0,4 bij 20 °C, ± 0,65 bij 0 °C).
-*Advies:* het model rekent echt; Verdieping toont daarnaast de vuistregel. *Vraag:* welke waarde gebruiken de methodes op jouw school? (0,5 of 0,6?)
+**B4. Natadiabatische afkoeling.** *Besloten op 23 oktober:* de gangbare schoolwaarde **0,5 °C per 100 m** (droog: 1 °C per 100 m) in alle teksten en opdrachten. Het model rekent met de echte, temperatuurafhankelijke waarde (± 0,4 bij 20 °C, ± 0,65 bij 0 °C). Waar een leerling zelf rekent (Verdieping), noemt de opdracht de vuistregel en legt de app het kleine verschil met het model uit.
 
 **B5. 3D-landschap in versie 1.0?**
 *Advies:* nee. Alleen 3D bij de moleculen. Zie LEESMIJ punt 5.
@@ -41,6 +39,9 @@
 
 **B8. Volgorde: rekenkern vóór scherm?**
 *Advies:* ja. Zie [deel 6](06-ontwikkelplan.md).
+
+**B9. Opbouw van het landschap.** Achtergrondafbeelding (ChatGPT: optie A of combinatie) of losse elementen (optie B)?
+*Advies:* optie B in SVG met vier lagen; de berg wordt uit het terreinprofiel van het model getekend. Zie [deel 8](08-visuele-referentie.md).
 
 ## 7.3 Open ontwerpvragen voor later (geen besluit nu nodig)
 

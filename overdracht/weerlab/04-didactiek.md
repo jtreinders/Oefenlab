@@ -81,7 +81,7 @@ Vraag: *Zet de begroeiing op bos. Wat verandert er?* Juiste antwoorden: meer wat
 
 ### Verdieping
 
-**Uitleg**: droogadiabatisch 9,8 °C per km (vuistregel 1 °C per 100 m). Natadiabatisch kleiner, omdat condensatie warmte vrijmaakt; hoeveel hangt af van de temperatuur (± 4 °C per km bij 20 °C, ± 6,5 bij 0 °C; vuistregel 0,5 °C per 100 m). Wolkenbasis ≈ 125 m × (*T* − *T*ᵈ). Aan de lijzijde daalt de lucht droogadiabatisch: föhn.
+**Uitleg**: droogadiabatisch 9,8 °C per km (vuistregel 1 °C per 100 m). Natadiabatisch kleiner, omdat condensatie warmte vrijmaakt; hoeveel hangt af van de temperatuur (± 4 °C per km bij 20 °C, ± 6,5 bij 0 °C; vuistregel 0,5 °C per 100 m — deze vuistregel gebruiken alle teksten en opdrachten, besluit B4). Wolkenbasis ≈ 125 m × (*T* − *T*ᵈ). Aan de lijzijde daalt de lucht droogadiabatisch: föhn.
 
 **Opdracht — rekenen, daarna controleren met het model**
 Lucht van 20 °C met dauwpunt 12 °C stroomt over een berg van 2000 m.

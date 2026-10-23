@@ -11,7 +11,9 @@ Schetsen (geen definitief ontwerp, wel de indeling):
 
 **Doorsnede, geen vogelvlucht.** Links de zee, rechts het binnenland, in het midden de berg. Onder de grond een laag met grondwater. Zo'n doorsnede is duidelijker voor infiltratie en grondwater, en het is precies wat het model uitrekent.
 
-- Getekend als **SVG**, vlakke kleuren, dunne contouren. Geen fotorealisme, geen verlopen voor sfeer. Rustig genoeg om op het digibord pijlen en labels te lezen.
+- Getekend als **SVG**, geïllustreerd met zachte verlopen in de decorlaag, dunne contouren. Geen fotorealisme. Rustig genoeg om op het digibord pijlen en labels te lezen.
+- Opbouw: SVG in vier lagen (decor, terrein uit het model, processen, bediening); zie [deel 8](08-visuele-referentie.md) en de [stijlproef](schetsen/stijlproef-landschap.svg).
+- Proceskleuren: blauw = water, groen = planten, oranje = energie; altijd met label of pijlvorm.
 - Kleuren voor landschap: gedempte natuurlijke tinten (zee blauw, land groen-bruin, sneeuw wit met contour). Kleur is nooit de enige drager van betekenis: elke stroom heeft ook een label en een pijlvorm.
 - **Waterstromen**: pijlen met een stippellijn die langzaam beweegt. Waterdamp is onzichtbaar; daarom krijgt damp een **gestippelde** pijl en vloeibaar water een **doorgetrokken** pijl. Een legenda legt dat uit.
 - **Wolk** = witte vorm met contour. Bij de laag "temperatuur en luchtvochtigheid" verschijnt de **wolkenbasis** als stippellijn met hoogte in meters.
@@ -44,7 +46,7 @@ Drie zoomniveaus ([schets](schetsen/zoomniveaus.svg)):
 
 **Digibord en laptop (1280 px en breder)**
 - Boven: titel, tabbladen (Uitleg · Oefenen · Vrij proberen), niveaukeuze, knop Hulp.
-- Midden links (± 60 %): landschap. Rechts (± 40 %): opdracht of uitleg, of het zoompaneel.
+- Midden links (± 75 %): landschap. Rechts (± 25 %, inklapbaar): opdracht of uitleg, of het zoompaneel. (Aangepast na de visuele referentie, zie [deel 8](08-visuele-referentie.md).)
 - Onder het landschap: lagen-knoppen en de schuiven (in Oefenen en Vrij proberen).
 - Meetpaneel klapt open onder het landschap.
 

@@ -42,7 +42,7 @@ Lucht van 20 °C, dauwpunt 12 °C (RV 60 %), berg 2000 m.
 | Temperatuur op de top | 5,1 °C | 5,0 °C |
 | Temperatuur lijzijde, zeeniveau | 24,6 °C | 25,0 °C |
 
-De vuistregels geven hier bijna hetzelfde. Bij koude lucht wijken ze meer af: natadiabatisch is dan ± 0,65 °C per 100 m. Daarom open vraag B4.
+De vuistregels geven hier bijna hetzelfde. Bij koude lucht wijken ze meer af: natadiabatisch is dan ± 0,65 °C per 100 m. B4 is besloten: teksten gebruiken de schoolwaarde 0,5 °C per 100 m, het model rekent de echte waarde.
 
 ## D. Controles die de rekenkern altijd moet doorstaan
 

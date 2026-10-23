@@ -15,6 +15,7 @@ Er begint geen bouwronde zonder akkoord van JT (zie [ONTWIKKELAFSPRAKEN](../ONTW
 | 5. Technische architectuur | [05-architectuur.md](05-architectuur.md) |
 | 6. Gefaseerd ontwikkelplan | [06-ontwikkelplan.md](06-ontwikkelplan.md) |
 | 7. Risico's en open vragen | [07-risicos-en-vragen.md](07-risicos-en-vragen.md) |
+| 8. Visuele referentie en opbouw landschap | [08-visuele-referentie.md](08-visuele-referentie.md) + [stijlproef](schetsen/stijlproef-landschap.svg) |
 | Referentieberekening regenschaduw | [referentie-regenschaduw.md](referentie-regenschaduw.md) |
 
 ## De kern in tien punten
@@ -37,13 +38,14 @@ Mijn advies staat er steeds bij. Volledige toelichting in [deel 7](07-risicos-en
 | # | Vraag | Mijn advies |
 |---|---|---|
 | B1 | Doelgroep: ook basisschool, of vmbo 1 – vwo 6? | Vmbo 1 – vwo 6 |
-| B2 | Tabbladvolgorde: **Uitleg · Oefenen · Vrij proberen** (ontwerpstandaard 23 okt) of **Oefenen · Vrij proberen · Uitleg** (AGENTS.md)? | Ontwerpstandaard: Uitleg eerst |
+| B2 | Tabbladvolgorde | **Besloten 23 okt:** nieuwste volgorde, Uitleg · Oefenen · Vrij proberen |
 | B3 | Namen van de drie niveaus | **Basis · Gevorderd · Verdieping** |
-| B4 | Natadiabatische afkoeling: vaste schoolwaarde (0,5 °C per 100 m) of berekend (afhankelijk van temperatuur)? | Model rekent; Verdieping legt uit dat 0,5 een vuistregel is. Graag weten welke waarde jouw methodes gebruiken |
+| B4 | Natadiabatische afkoeling | **Besloten 23 okt:** de gangbare vuistregel 0,5 °C per 100 m in teksten en opdrachten; het model rekent de echte waarde en Verdieping legt het verschil uit |
 | B5 | 3D-landschap in de eerste versie? | Nee. 3D alleen bij de moleculen |
 | B6 | Wereldbol of kaart met scenario's? | Eerst kaart met vier gebieden, later eventueel bol |
 | B7 | Naam, vak en plek | Weerlab, aardrijkskunde, `site/aardrijkskunde/weerlab/`, nieuw onderwerp "Weer en klimaat" |
 | B8 | Eerst rekenkern, dan scherm? | Ja (afwijking van het ChatGPT-plan) |
+| B9 | Opbouw van het landschap: achtergrondafbeelding of losse elementen? | Losse elementen in SVG, vier lagen; de berg wordt uit het model getekend ([deel 8](08-visuele-referentie.md)) |
 
 ## Wat ik heb bekeken
 
