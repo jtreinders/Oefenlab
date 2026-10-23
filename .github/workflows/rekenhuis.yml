@@ -1,4 +1,4 @@
-name: Rekenhuis en echte Rekenlab-koppeling 5A
+name: Rekenhuis en echte Rekenlab-koppeling 5A–5B
 on: [pull_request]
 permissions:
   contents: read
@@ -30,3 +30,4 @@ jobs:
         run: |
           node bronnen/rekenhuis/tests/browser.cjs
           node bronnen/rekenhuis/tests/browser-phase5a.cjs
+          node bronnen/rekenhuis/tests/browser-phase5b.cjs
