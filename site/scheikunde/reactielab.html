@@ -5,28 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reactielab</title>
 <meta name="description" content="Oefen reactievergelijkingen kloppend maken met moleculen uit een voorraad, in 2D of 3D.">
-<link rel="stylesheet" href="../gedeeld/lettertypen.css">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <style>
 /* Layout: werkblad links (vraag + stappen), 3D-deeltjesvenster rechts (sticky); op telefoon gestapeld */
 :root{
   --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
-  --green:#17703f; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
+  --green:#17703f; --wash:#e3f0dd; --red:#b3261e; --red-ink:#ffffff;
   --cat:#8cc4ec; --cat-ink:#164d73; --an:#a9da8e; --an-ink:#2b5f1c;
-  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#c3303a; --badwash:#fbe5e4;
+  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#b3261e; --badwash:#fbe5e4;
   --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
   --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:14px;
+  --r:14px; color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
-  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
-  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
-  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
-  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
-  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
-  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}
 html,body{height:100%}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
@@ -166,6 +156,7 @@ details.card>summary{cursor:pointer;list-style-position:outside}
 .decide .m{background:color-mix(in srgb,var(--nonmetal) 35%,var(--card))}
 .see{border:0;background:none;color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
 ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
+ul.tips{margin:4px 0 2px;padding-left:1.2em;display:grid;gap:2px}
 .ps{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));gap:2px;min-width:620px}
 .ps div{border:1px solid var(--ink);border-radius:3px;font-size:.72rem;text-align:center;padding:2px 0;line-height:1.15}
 .ps div b{display:block;font-size:.95rem}
@@ -295,6 +286,29 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
 .wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
+/* ---- Vrij proberen: keuzemenu dat opvalt ---- */
+.pick{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--wash);border:2px solid var(--green)}
+.picklabel{font-weight:700;font-size:1.1rem}
+.picklabel span{font-weight:400;color:var(--muted);font-size:.95rem}
+.pickhelp{margin:0;font-size:.95rem}
+.pickrow{display:flex;gap:6px;align-items:stretch}
+.picksel{flex:1 1 auto;min-height:48px;font-weight:700;border:2px solid var(--green);background-color:var(--card);cursor:pointer;
+  -webkit-appearance:none;appearance:none;padding-right:2.4em;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%2317703f' stroke-width='2.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .8em center;background-size:16px 10px}
+.picksel:hover{background-color:var(--wash)}
+.pickstep{min-width:48px;padding:0;font-size:1.2rem;flex:none}
+/* knop boven de afspeelknop */
+.playstack{display:inline-flex;flex-direction:column;gap:6px;align-items:stretch}
+.fixbtn{border-radius:999px;font-size:.9rem;padding:.2em .9em}
+.fb.hint{background:#fbf1da;border-left:5px solid #8a5a00}
+.fb.hint::before{content:"! ";font-weight:700;color:#8a5a00}
+/* telefoon, Vrij proberen: beeld blijft bovenin staan terwijl je + en − gebruikt */
+@media (max-width:880px){
+  body.tab-verken .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.tab-verken #stage{height:190px;min-height:0}
+  body.tab-verken .caption,body.tab-verken .legend{display:none}
+}
 
 .wtab{border-collapse:collapse;font-size:.95rem;margin-top:4px}
 .wtab th,.wtab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -310,7 +324,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 </style>
 
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#play"></script></head>
-<body>
+<body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
     <h1 class="logo">Reactielab <small>kloppend maken</small></h1>
@@ -327,7 +341,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
       <div id="stage"><div class="stage-msg" id="stageMsg"><div><b>→</b>Hier verschijnen de moleculen</div></div></div>
       <div class="vbar">
         <span class="seg" role="group" aria-label="Weergave"><button id="m2d" aria-pressed="true">2D</button><button id="m3d" aria-pressed="false">3D</button></span>
-        <button class="playbtn" id="vPlay" disabled>▶ Speel de reactie af</button>
+        <span class="playstack"><button class="btn sec fixbtn" type="button" id="vFix" hidden>Eerst kloppend maken</button><button class="playbtn" id="vPlay" disabled>▶ Speel de reactie af</button></span>
         <span class="grow"></span>
         <button class="chipbtn" id="vLabels" aria-pressed="true">Symbolen</button>
         <button class="chipbtn" id="vSpin" aria-pressed="true" hidden>Draaien</button>
@@ -800,7 +814,7 @@ const Stage={mode:'2d',v2:null,v3:null,rx:null,c:null,opts:{},
   play(done){ if(!this.rx||!isBalanced(this.rx,this.c)) return; const sc=buildScene(this.rx,this.c);
     if(this.mode==='3d'&&this.v3) this.v3.play(sc,done); else this.v2.play(sc,done); },
 };
-function updatePlayBtn(){ const b=$('#vPlay'); const ok=!!Stage.rx&&!!Stage.c&&isBalanced(Stage.rx,Stage.c)&&(Stage.opts.allowPlay!==false);
+function updatePlayBtn(){ const fx=$('#vFix'); if(fx) fx.hidden=!(tab==='verken'&&Stage.rx&&Stage.c&&!isBalanced(Stage.rx,Stage.c)); const b=$('#vPlay'); const ok=!!Stage.rx&&!!Stage.c&&isBalanced(Stage.rx,Stage.c)&&(Stage.opts.allowPlay!==false);
   b.disabled=!ok; b.title=ok?'Laat zien hoe de atomen zich hergroeperen':'Kan pas als de vergelijking klopt'; }
 
 /* ============================================================
@@ -1152,18 +1166,23 @@ function renderVerken(){
   const groups=[['e','Eenvoudig'],['m','Meer getallen'],['h','Verbrandingen en grotere moleculen'],['w1','Werkblad H4 – blad 1'],['w2','Werkblad H4 – blad 2']];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Vrij proberen</h2>
     <p style="margin:0">Hier zijn geen opgaven en geen score. Kies een reactie en maak hem zelf kloppend met + en −. Klopt hij? Voorspel dan eerst wat je gaat zien, en druk op ▶.</p>
-    <label for="vsel"><b>Reactie</b></label>
-    <select id="vsel">${groups.map(([k,t])=>`<optgroup label="${t}">${RX.filter(r=>r.set===k).map(r=>`<option value="${esc(r.key)}" ${r.key===verkenKey?'selected':''}>${r.num?r.num+'. ':''}${esc(eqText(r,r.sol.map(()=>1)))}${r.ctx?' · '+esc(r.ctx):''}</option>`).join('')}</optgroup>`).join('')}</select>
+    <div class="pick"><label for="vsel" class="picklabel">Kies een reactie <span>(${RX.length} reacties)</span></label>
+    <p class="pickhelp" id="vselhelp">Tik op het menu en kies een reactie. Of blader met ← en →.</p>
+    <div class="pickrow"><button class="btn sec pickstep" type="button" id="vprev" aria-label="Vorige reactie">←</button>
+    <select id="vsel" class="picksel" aria-describedby="vselhelp">${groups.map(([k,t])=>`<optgroup label="${t}">${RX.filter(r=>r.set===k).map(r=>`<option value="${esc(r.key)}" ${r.key===verkenKey?'selected':''}>${r.num?r.num+'. ':''}${esc(eqText(r,r.sol.map(()=>1)))}${r.ctx?' · '+esc(r.ctx):''}</option>`).join('')}</optgroup>`).join('')}</select>
+    <button class="btn sec pickstep" type="button" id="vnext" aria-label="Volgende reactie">→</button></div></div>
     <div class="eqedit" id="veq"></div>
     <div id="vinfo"></div>
-    <div class="actions"><button class="btn sec" type="button" id="vreset">Alle getallen op 1</button><button class="btn sec" type="button" id="vbalance">Maak de reactie kloppend</button><button class="btn sec" type="button" id="vsol">Laat de oplossing zien</button></div>
+    <div class="actions"><button class="btn sec" type="button" id="vtipbtn">Geef een tip</button><button class="btn sec" type="button" id="vreset">Alle getallen op 1</button><button class="btn sec" type="button" id="vbalance">Maak de reactie kloppend</button></div>
+    <div class="fb hint" id="vtip" aria-live="polite"></div>
     <div id="vpred"></div>
     <label class="chk"><input type="checkbox" id="vst" ${showStates?'checked':''}> Toestandsaanduidingen tonen</label></section>`;
   const pick=()=>{ verkenKey=$('#vsel').value; const rx=RX.find(r=>r.key===verkenKey); VC=rx.sol.map(()=>1); VPRED=null; draw(); };
-  $('#vsel').onchange=pick; $('#vreset').onclick=()=>{ VC=VC.map(()=>1); VPRED=null; draw(); };
-  const makeBalanced=()=>{ const rx=RX.find(r=>r.key===verkenKey); VC=[...rx.sol]; VPRED=null; draw(); };
+  const stepPick=d=>{ const sel=$('#vsel'), n=sel.options.length; sel.selectedIndex=(sel.selectedIndex+d+n)%n; pick(); };
+  $('#vsel').onchange=pick; $('#vprev').onclick=()=>stepPick(-1); $('#vnext').onclick=()=>stepPick(1);
+  $('#vreset').onclick=()=>{ VC=VC.map(()=>1); VPRED=null; draw(); };
   $('#vbalance').onclick=makeBalanced;
-  $('#vsol').onclick=makeBalanced;
+  $('#vtipbtn').onclick=()=>{ $('#vtip').innerHTML=balanceTip(); };
   $('#vst').onchange=()=>{ showStates=$('#vst').checked; try{localStorage.setItem('reactielab-toestand',showStates?'1':'0');}catch(e){} draw(); };
   pick();
 }
@@ -1180,6 +1199,20 @@ function draw(){
   Stage.set(rx,c,{interactive:true,onRemove:i=>vChange(i,-1)});
   setCaption(`<div><span class="f">${eqHTML(rx,c)}</span></div><div class="hand">${ok?'Kloppend. Voorspel eerst wat je gaat zien: druk op ▶.':'Klik op een molecuul om het weg te halen, of gebruik + en −.'}</div>`);
   $('#vpred').innerHTML='';
+  const tip=$('#vtip'); if(tip) tip.innerHTML='';
+  updatePlayBtn();
+}
+function makeBalanced(){ const rx=RX.find(r=>r.key===verkenKey); VC=[...rx.sol]; VPRED=null; draw(); }
+/* tip: welke atoomsoort is nu aan de beurt (volgorde van het stappenplan) */
+function balanceTip(){
+  const rx=RX.find(r=>r.key===verkenKey), c=VC, L=sideCount(rx,c,'L'), R=sideCount(rx,c,'R');
+  if(isBalanced(rx,c)){ const g=gcdAll(c); return g>1?`<b>Bijna klaar.</b> Alle getallen zijn deelbaar door ${g}. Deel ze allemaal door ${g}.`:'<b>Hij klopt al.</b> Druk op ▶ Speel de reactie af.'; }
+  const inL=e=>rx.L.filter(t=>parseFormula(t.f)[e]).length, inR=e=>rx.R.filter(t=>parseFormula(t.f)[e]).length;
+  const rank=e=>e==='O'?3:e==='H'?2:(inL(e)===1&&inR(e)===1?0:1);
+  const e=elementsOf(rx).filter(x=>L[x]!==R[x]).sort((a,b)=>rank(a)-rank(b))[0];
+  const few=L[e]<R[e]?'vóór':'na';
+  const why=rank(e)===0?`${e} zit maar in één stof vóór en één stof na de pijl. Begin daarom met ${e}.`:rank(e)===2?'Waterstof doe je vóór zuurstof.':rank(e)===3?'Zuurstof doe je als laatste.':`Doe nu ${EL_NAME[e]}.`;
+  return `<b>Kijk naar ${EL_NAME[e]} (${e}).</b> Vóór de pijl ${L[e]}, na de pijl ${R[e]}. ${why} Verhoog het getal vóór een stof met ${e} ${few} de pijl.`;
 }
 /* eerst voorspellen, dan afspelen */
 function predictThenPlay(){
@@ -1209,11 +1242,25 @@ function renderUitleg(){
     <ol class="steps">
       <li><b>Schrijf de reactie in formules.</b> Beginstoffen vóór de pijl, reactieproducten na de pijl.</li>
       <li><b>Tel per atoomsoort</b> hoeveel atomen er vóór en na de pijl zijn.</li>
-      <li><b>Maak de aantallen gelijk</b> met getallen vóór de formules (coëfficiënten). Begin met een atoomsoort die maar in één stof vóór en één stof na de pijl zit. Laat H en O, en losse elementen zoals O<sub>2</sub>, tot het laatst.</li>
+      <li><b>Maak de aantallen gelijk</b> met getallen vóór de formules (coëfficiënten). Werk in deze volgorde:
+        <ul class="tips"><li>Begin met een atoomsoort die maar in één stof vóór en één stof na de pijl zit.</li>
+        <li>Doe daarna waterstof (H).</li>
+        <li>Doe zuurstof (O) als laatste. Een los element zoals O<sub>2</sub> pas je het makkelijkst aan.</li></ul></li>
       <li><b>Verander nooit de formules zelf.</b> Dan krijg je een andere stof.</li>
       <li><b>Controleer:</b> tel opnieuw. Gebruik de kleinste getallen. Een 1 schrijf je niet op.</li>
     </ol>
     <p style="margin:0"><button class="see" data-see="2 H2 + O2 -> 2 H2O">2 H₂ + O₂ → 2 H₂O bekijken</button></p></section>
+  <section class="card" style="display:grid;gap:10px" id="half"><h2>Komt het niet uit? Reken met een half</h2>
+    <p style="margin:0">Soms lukt zuurstof niet met hele getallen. Na de pijl heb je dan een oneven aantal O-atomen nodig uit O<sub>2</sub>. Gebruik dan dit trucje:</p>
+    <ol class="steps">
+      <li><b>Maak het laatste getal een half.</b> Bijvoorbeeld 1½ O<sub>2</sub>. Een half O<sub>2</sub> is één O-atoom.</li>
+      <li><b>Vermenigvuldig alle getallen met 2.</b> Dan zijn het weer hele getallen.</li>
+      <li><b>Controleer:</b> tel opnieuw. In je antwoord staan alleen hele getallen.</li>
+    </ol>
+    <p class="weq" style="margin:0">CH<sub>4</sub>O + <span class="cf">1½</span> O<sub>2</sub> <span class="arr">→</span> CO<sub>2</sub> + <span class="cf">2</span> H<sub>2</sub>O</p>
+    <p class="weq" style="margin:0"><span class="cf">2</span> CH<sub>4</sub>O + <span class="cf">3</span> O<sub>2</sub> <span class="arr">→</span> <span class="cf">2</span> CO<sub>2</sub> + <span class="cf">4</span> H<sub>2</sub>O</p>
+    <p class="small" style="margin:0">Een half mag alleen bij een element dat uit moleculen van twee atomen bestaat, zoals O<sub>2</sub>, H<sub>2</sub>, N<sub>2</sub> en Cl<sub>2</sub>.</p>
+    <p style="margin:0"><button class="see" type="button" id="halfwalk">Bekijk methanol stap voor stap</button> · <button class="see" data-see="${esc(RX.find(r=>r.L.some(t=>t.f==='C4H10')&&r.R.some(t=>t.f==='CO2')).key)}">Bekijk butaan verbranden</button></p></section>
   <section class="card" style="display:grid;gap:10px"><h2>Getal vóór of getal in de formule?</h2>
     <div class="decide"><div class="z"><b>2 H<sub>2</sub>O</b><br>Twee <b>moleculen</b> water. Het grote getal vóór de formule mag je veranderen.<div class="mini">${iconSVG('H2O')}${iconSVG('H2O')}</div></div>
       <div class="m"><b>H<sub>2</sub>O<sub>2</sub></b><br>Eén molecuul <b>waterstofperoxide</b>: een andere stof! Het kleine getal mag je dus nooit veranderen.<div class="mini">${iconSVG('H2O2')}</div></div></div>
@@ -1227,6 +1274,7 @@ function renderUitleg(){
     <p style="margin:0">Bij een chemische reactie verdwijnen er geen atomen en komen er geen nieuwe bij. De atomen worden alleen anders gegroepeerd: de moleculen van de beginstoffen vallen uit elkaar en de atomen vormen nieuwe moleculen. Daarom moeten er van elke atoomsoort vóór en na de pijl evenveel zijn.</p>
     <p style="margin:0"><button class="see" data-see="CH4 + 2 O2 -> CO2 + 2 H2O">Bekijk de verbranding van methaan</button> · <button class="see" data-see="6 CO2 + 6 H2O -> C6H12O6 + 6 O2">Bekijk fotosynthese</button></p></section></div>`;
   wireWalk(RL_WALK());
+  $('#halfwalk').onclick=()=>{ const b=document.querySelector('#walk [data-ex="2"]'); if(b){ b.click(); document.getElementById('walk').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'}); } };
   left.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{ WALK.stop&&WALK.stop(); const rx=RX.find(r=>r.key===b.dataset.see); Stage.set(rx,rx.sol,{interactive:false}); setCaption(`<div><span class="f">${eqHTML(rx,rx.sol)}</span></div>`);
     if(matchMedia('(max-width:880px)').matches) document.querySelector('.viewer-card').scrollIntoView({behavior:'smooth'}); window.OefenlabAnimatie.timeout(()=>Stage.play(),500); });
 }
@@ -1251,7 +1299,7 @@ function wireWalk(examples){
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
     document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
     const viewer=document.querySelector('.viewer-card');
-    if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>'+st[i].h;}
+    if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>';}
     const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;};
     if(window.OefenlabUitleg)OefenlabUitleg.wissel(stepBox,drawStep,ex+'/'+i);else drawStep();
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
@@ -1270,13 +1318,14 @@ function wireWalk(examples){
 function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
 
 /* ---------- stap-voor-stap-voorbeelden Reactielab ---------- */
+const nf=n=>n%1===0.5?`${n>1?Math.floor(n):''}½`:String(n);
 function wTable(rx,c,hi){ const L=sideCount(rx,c,'L'),R=sideCount(rx,c,'R');
-  return `<table class="wtab"><thead><tr><th>atoom</th><th>vóór</th><th>na</th><th></th></tr></thead><tbody>${elementsOf(rx).map(e=>`<tr class="${e===hi?'hi':''}"><td><b>${e}</b></td><td>${L[e]}</td><td>${R[e]}</td><td class="${L[e]===R[e]?'ok':'no'}">${L[e]===R[e]?'✓':'✗'}</td></tr>`).join('')}</tbody></table>`; }
-function wEq(rx,c,newI=-1){ const t=(s,i)=>`${c[i]>1?`<span class="cf ${i===newI?'new':''}">${c[i]}</span> `:(i===newI?'<span class="cf new">1</span> ':'')}${fmt(s.f)}`;
+  return `<table class="wtab"><thead><tr><th>atoom</th><th>vóór</th><th>na</th><th></th></tr></thead><tbody>${elementsOf(rx).map(e=>`<tr class="${e===hi?'hi':''}"><td><b>${e}</b></td><td>${nf(L[e])}</td><td>${nf(R[e])}</td><td class="${L[e]===R[e]?'ok':'no'}">${L[e]===R[e]?'✓':'✗'}</td></tr>`).join('')}</tbody></table>`; }
+function wEq(rx,c,newI=-1){ const t=(s,i)=>`${c[i]!==1?`<span class="cf ${i===newI?'new':''}">${nf(c[i])}</span> `:(i===newI?'<span class="cf new">1</span> ':'')}${fmt(s.f)}`;
   return `<p class="weq">${rx.L.map((s,j)=>t(s,j)).join(' + ')} <span class="arr">→</span> ${rx.R.map((s,j)=>t(s,rx.L.length+j)).join(' + ')}</p>`; }
 function wShow(rx,c,txt){ Stage.set(rx,c,{interactive:false}); setCaption(`<div><span class="f">${eqHTML(rx,c)}</span></div>${txt?`<div class="hand">${txt}</div>`:''}`); }
 function RL_WALK(){
-  const A=RX.find(r=>r.key==='CH4 + 2 O2 -> CO2 + 2 H2O'), B=RX.find(r=>r.key==='4 Al + 3 O2 -> 2 Al2O3');
+  const A=RX.find(r=>r.key==='CH4 + 2 O2 -> CO2 + 2 H2O'), B=RX.find(r=>r.key==='4 Al + 3 O2 -> 2 Al2O3'), M=RX.find(r=>r.key==='2 CH4O + 3 O2 -> 2 CO2 + 4 H2O');
   const s=(rx,c,t,h,hi,newI,txt,extra={})=>Object.assign({t,h:wEq(rx,c,newI)+h+wTable(rx,c,hi),go:()=>wShow(rx,c,txt)},extra);
   return [
   {label:'Methaan verbranden', steps:[
@@ -1297,16 +1346,29 @@ function RL_WALK(){
     {t:'5. Controleer en kijk',h:wEq(B,[4,3,2])+'<p>Alles klopt: 4 Al en 6 O aan beide kanten.</p>'+wTable(B,[4,3,2]),dur:6,
      go:tok=>{ wShow(B,[4,3,2],'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }},
   ]},
+  {label:'Methanol: met een half', steps:[
+    s(M,[1,1,1,1],'1. Formules en tellen','<p>Methanol + zuurstof → koolstofdioxide + water. Methanol is CH<sub>4</sub>O: er zit al één O-atoom in.</p>',null,-1,'Nog zonder getallen.'),
+    s(M,[1,1,1,1],'2. Begin met C','<p>C zit in één stof vóór en één stof na de pijl: 1 = 1. Hier hoef je niets te doen.</p>','C',-1,'C: 1 en 1.'),
+    s(M,[1,1,1,2],'3. Dan H: zet een 2 vóór H₂O','<p>Vóór de pijl 4 H, na de pijl 2 H. Met 2 H<sub>2</sub>O heb je ook 4 H.</p>','H',3,'H: 4 en 4.'),
+    {t:'4. O als laatste: dat komt niet uit',h:wEq(M,[1,1,1,2])+'<p>Na de pijl: 2 + 2 = <b>4 O</b>. Vóór de pijl zit al 1 O in methanol. Uit O<sub>2</sub> moeten dus nog <b>3 O</b> komen.</p><p>Maar O<sub>2</sub> geeft O-atomen altijd per 2. Met 1 O<sub>2</sub> heb je er te weinig, met 2 O<sub>2</sub> te veel.</p>'+wTable(M,[1,1,1,2],'O'),dur:7,
+     go:()=>wShow(M,[1,1,1,2],'O: 3 tegen 4. Met hele moleculen O₂ lukt dit niet.')},
+    {t:'5. Reken met een half: 1½ O₂',h:wEq(M,[1,1.5,1,2],1)+'<p>3 O = <b>1½</b> molecuul O<sub>2</sub>. Op papier mag je even een half gebruiken. Nu klopt alles.</p><p class="small">Een half molecuul bestaat niet. Daarom is dit nog niet het antwoord.</p>'+wTable(M,[1,1.5,1,2],'O'),dur:7,
+     go:()=>wShow(M,[1,1,1,2],'Op papier: ½ O₂ is één O-atoom. Tekenen kan niet: een half molecuul bestaat niet.')},
+    s(M,[2,3,2,4],'6. Alles keer 2','<p>Vermenigvuldig <b>alle</b> getallen met 2. Dan zijn het weer hele getallen: 2, 3, 2 en 4.</p>',null,-1,'Alles keer 2: hele moleculen.'),
+    {t:'7. Controleer en kijk',h:wEq(M,[2,3,2,4])+'<p>2 C, 8 H en 8 O aan beide kanten. Kleiner kan niet.</p>'+wTable(M,[2,3,2,4]),dur:6,
+     go:tok=>{ wShow(M,[2,3,2,4],'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }},
+  ]},
   ];
 }
 
 /* ---------- tabbladen en knoppen ---------- */
-function render(){ const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
+function render(){ document.body.classList.toggle('tab-verken',tab==='verken'); updatePlayBtn(); const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitleg','uitleg']])
   $(id).onclick=()=>{ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); render(); if(t==='oefen'&&Q) wireAfterTab(); };
 function wireAfterTab(){}
 $('#m2d').onclick=()=>Stage.setMode('2d');
 $('#m3d').onclick=()=>Stage.setMode('3d');
+$('#vFix').onclick=()=>{ if(tab==='verken') makeBalanced(); };
 $('#vPlay').onclick=()=>{ if(tab==='verken'){ predictThenPlay(); return; } $('#vPlay').disabled=true; Stage.play(()=>updatePlayBtn()); };
 $('#vLabels').onclick=e=>{ const on=e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed',on); Stage.v2.labels=on; Stage.v2.setLabels(on); if(Stage.v3) Stage.v3.setLabels(on); };
 $('#vSpin').onclick=e=>{ const on=e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed',on); if(Stage.v3) Stage.v3.spin=on; };
