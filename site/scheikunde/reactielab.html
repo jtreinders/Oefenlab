@@ -51,7 +51,7 @@ nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 
 .caption{padding:10px 14px 14px;border-top:2px dashed var(--line);font-size:.95rem;min-height:3em}
 .caption .f{font-size:1.3rem;font-weight:700}
 .caption .hand{font-family:var(--font-hand);color:var(--green);font-size:1.1rem}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);padding:0 14px 10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);padding:0 14px 10px}
 .dot{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.1em;margin-right:.3em;border:1.5px solid var(--ink)}
 
 .card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px}
@@ -265,7 +265,8 @@ h2,h3{font-family:var(--font-body)}
 select{width:100%;max-width:100%;min-width:0}
 .left>*,.card{min-width:0}
 button.link{min-height:44px;display:inline-flex;align-items:center}
-.hints button.link,button.fillbtn,button.see{min-height:32px}
+.hints button.link,button.fillbtn{min-height:32px}
+button.see{min-height:44px;display:inline-flex;align-items:center;text-align:left}
 :focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px!important}
 .fb.info{background:var(--wash);border-left:5px solid var(--line)}
 .fb.good::before{content:"✓ ";font-weight:700;color:var(--good)}
@@ -286,6 +287,22 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
 .wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
+/* telefoon, Oefenen: tijdens een vraag blijft een klein beeld bovenin staan, de vraag staat er direct onder */
+@media (max-width:880px){
+  body:has(#left .prompt) .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body:has(#left .prompt) #stage{height:150px;min-height:0}
+  body:has(#left .prompt) .caption,body:has(#left .prompt) .legend{display:none}
+  body:has(#left .prompt) .ol-animatie-kolom>.ol-animatie-bediening{padding:4px 0}
+}
+@media (max-width:880px){
+  body:has(#left .prompt) .vbar{padding:6px 8px;gap:4px}
+  body:has(#left .prompt) .vbar .chipbtn,body:has(#left .prompt) .playbtn,body:has(#left .prompt) .seg button{font-size:.85rem;padding-inline:.6em}
+  body:has(#left .prompt) .shelf{display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:6px 8px}
+  body:has(#left .prompt) .shelfrow{flex-wrap:nowrap;gap:6px}
+  body:has(#left .prompt) .shelfrow .lbl{display:none}
+  body:has(#left .prompt) .shelf[hidden]{display:none!important}
+  body:has(#left .prompt) .tile .tadd svg{width:34px;height:26px}
+}
 /* ---- Vrij proberen: keuzemenu dat opvalt ---- */
 .pick{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--wash);border:2px solid var(--green)}
 .picklabel{font-weight:700;font-size:1.1rem}
@@ -1089,7 +1106,7 @@ function updateBalanceUI(){
   const L=sideCount(rx,q.c,'L'),R=sideCount(rx,q.c,'R'), els=elementsOf(rx);
   $('#ctabwrap').innerHTML=q.support==='none'&&!q.done?'':`<div class="tbl"><table class="ctab"><thead><tr><th>atoomsoort</th><th>vóór de pijl</th><th>na de pijl</th>${q.support==='full'||q.done?'<th></th>':''}</tr></thead><tbody>
     ${els.map(e=>{const ok=L[e]===R[e];return `<tr><td><span class="elchip" style="background:${COLOR[e]};color:${DARK.has(e)?'#fff':'#1d211c'}">${e}</span> ${EL_NAME[e]}</td><td class="num2">${L[e]}</td><td class="num2">${R[e]}</td>${q.support==='full'||q.done?`<td class="mk ${ok?'ok':'no'}">${ok?'✓':'✗'}</td>`:''}</tr>`;}).join('')}</tbody></table></div>`;
-  const tip=$('#tip'); const t=nextTip(rx,q.c);
+  const tip=$('#tip'); const t=nextTip(rx,q.c); const fbb=$('#fbb'); if(fbb&&!q.done&&fbb.classList.contains('bad')){ fbb.className='fb'; fbb.innerHTML=''; }
   tip.innerHTML=q.support==='full'&&!q.done&&t?`<b>Tip:</b> kijk naar <b>${EL_NAME[t.e]}</b> (${t.e}): vóór de pijl ${t.L}, na de pijl ${t.R}. Verander het getal vóór ${fmt(t.f)}.${t.e==='O'||t.e==='H'?'':' Laat H en O tot het laatst.'}`:'';
   setCaption(q.done?doneCaption():`<div><span class="f">${eqHTML(rx,q.c)}</span></div><div class="hand">${isBalanced(rx,q.c)?'Links en rechts evenveel atomen. Druk op Controleer.':'Klik op een molecuul om het terug te leggen in de voorraad.'}</div>`);
   renderShelfCounts();
@@ -1105,8 +1122,10 @@ function checkBalance(){
   }
   q.mist++;
   const L=sideCount(rx,q.c,'L'),R=sideCount(rx,q.c,'R'), diff=elementsOf(rx).filter(e=>L[e]!==R[e]);
-  fb('bad',q.support==='none'?`Nog niet kloppend. Tel ${diff.length>1?'de atomen':EL_NAME[diff[0]]+'atomen'} vóór en na de pijl.`:
-    `Nog niet kloppend: ${diff.map(e=>`${EL_NAME[e]} (${L[e]} vóór, ${R[e]} na)`).join(', ')}.`);
+  const t=nextTip(rx,q.c);
+  fb('bad',q.support==='none'?`<b>Nog niet kloppend.</b> Tel ${diff.length>1?'de atomen':EL_NAME[diff[0]]+'atomen'} vóór en na de pijl opnieuw.`:
+    `<b>Nog niet kloppend.</b> Dit klopt niet: ${diff.map(e=>`${EL_NAME[e]} (${L[e]} vóór, ${R[e]} na)`).join(', ')}.${t?`<br><b>Volgende stap:</b> begin bij ${EL_NAME[t.e]} (${t.e}). Verander het getal vóór ${fmt(t.f)} ${t.side==='L'?'vóór':'na'} de pijl.`:''}`);
+  $('#tip').innerHTML='';
   if(q.mist>=3) $('#reveal').hidden=false;
 }
 function doneCaption(){ const rx=Q.rx; return `<div><span class="f">${eqHTML(rx,Q.c)}</span></div><div class="hand">${rx.ctx?esc(cap(rx.ctx))+'. ':''}De atomen blijven dezelfde, ze worden alleen anders gegroepeerd.</div>`; }
@@ -1407,6 +1426,28 @@ function rlGreedy(rx){
   return {ok,moves,c};
 }
 
+/* tweede aanpak: zet de grootste stof op 1 en maak de rest daaromheen kloppend (eventueel met een half) */
+function rlAnchor(rx){
+  const subs=[...rx.L,...rx.R], n=subs.length, P=subs.map(t=>parseFormula(t.f)), nL=rx.L.length;
+  const size=i=>Object.values(P[i]).reduce((a,b)=>a+b,0), di=i=>/^[A-Z][a-z]?2$/.test(subs[i].f);
+  const els=elementsOf(rx), cnt=(c,e,side)=>subs.reduce((t,_,i)=>t+((side==='L')===(i<nL)?(P[i][e]||0)*c[i]:0),0);
+  const order=[...Array(n).keys()].sort((a,b)=>size(b)-size(a));
+  for(const a of order){
+    const v=rx.sol.map(x=>x/rx.sol[a]);
+    if(!v.every((x,i)=>Number.isInteger(x)||(Number.isInteger(2*x)&&di(i)))) continue;
+    const fixed=new Set([a]); let c=subs.map(()=>1); const moves=[]; let ok=true;
+    for(let guard=0;guard<els.length*2&&fixed.size<n;guard++){
+      const e=els.find(x=>{ const open=[...Array(n).keys()].filter(i=>P[i][x]&&!fixed.has(i)); return open.length===1; });
+      if(!e){ ok=false; break; }
+      const i=[...Array(n).keys()].find(j=>P[j][e]&&!fixed.has(j)); fixed.add(i);
+      const before={L:cnt(c,e,'L'),R:cnt(c,e,'R')};
+      const nc=[...c]; for(const j of fixed) nc[j]=v[j];
+      if(nc.join()!==c.join()){ c=nc; moves.push({e,i,c:[...c],before,half:!Number.isInteger(c[i])}); }
+    }
+    if(ok&&fixed.size===n&&els.every(e=>cnt(c,e,'L')===cnt(c,e,'R'))) return {ok:true,moves,c,anchor:a};
+  }
+  return null;
+}
 function rlWalkSteps(rx){
   const subs=[...rx.L,...rx.R], nL=rx.L.length, P=subs.map(t=>parseFormula(t.f));
   const names=side=>side.map(t=>esc(SUB[t.f]?SUB[t.f].name:t.f)).join(' + ');
@@ -1417,18 +1458,22 @@ function rlWalkSteps(rx){
   const steps=[
     st(one,'1. Schrijf de reactie in formules',`<p>${names(rx.L)} → ${names(rx.R)}. Elke stof begint met 1.</p>`,null,-1,'Nog zonder getallen.'),
     st(one,'2. Tel per atoomsoort',`<p>${okEls.length?`${okEls.join(', ')} ${okEls.length>1?'kloppen':'klopt'} al. `:''}${noEls.length?`${noEls.join(', ')} ${noEls.length>1?'kloppen':'klopt'} nog niet.`:'Alles klopt al.'}</p>`,null,-1,'Tel de bolletjes per kleur.')];
-  const g=rlGreedy(rx); let k=3;
+  let g=rlGreedy(rx); const redo=gg=>{ const seen=new Set(); let n=0; gg.moves.forEach(m=>{ if(seen.has(m.e)) n++; seen.add(m.e); }); return n; };
+  if(!g.ok||redo(g)>2){ const a=rlAnchor(rx); if(a&&(!g.ok||redo(a)<redo(g))) g=a; }
+  if(redo(g)>2) g={ok:false,moves:[]};
+  let k=3;
   if(!g.ok){
     steps.push(st(rx.sol,`${k++}. Deze reactie is lastig`,'<p>Met het stappenplan kom je hier niet makkelijk uit. Probeer verschillende getallen en tel na elke verandering opnieuw. Zo klopt hij:</p>',null,rx.sol.map((_,i)=>i),'Kloppend!'));
   } else {
     const seen=new Set(); let first=true;
+    if(g.anchor!=null) steps.push(st(subs.map(()=>1),`${k++}. Begin bij de grootste stof`,`<p>Bij deze reactie loopt het gewone stappenplan in rondjes. Daarom een andere aanpak: zet een <b>1</b> vóór de grootste stof, ${fmt(subs[g.anchor].f)}. Maak daarna de andere stoffen één voor één kloppend.</p>`,null,g.anchor,'Begin bij de grootste stof.'));
     const inL=e=>rx.L.filter(t=>parseFormula(t.f)[e]).length, inR=e=>rx.R.filter(t=>parseFormula(t.f)[e]).length;
     g.moves.forEach(m=>{
       const {e,i,c,before}=m, f=fmt(subs[i].f), side=i<nL?'vóór':'na', La=sideCount(rx,c,'L')[e], Ra=sideCount(rx,c,'R')[e];
       let title, why='';
       if(seen.has(e)) title=`${e} klopt niet meer`;
       else if(e==='O'&&noEls.length>1) title='O als laatste';
-      else if(first) title=`Begin met ${e}`;
+      else if(first&&g.anchor==null) title=`Begin met ${e}`;
       else title=`Dan ${e}`;
       if(!seen.has(e)){ if(first&&e!=='H'&&e!=='O'&&inL(e)===1&&inR(e)===1) why=` ${e} zit maar in één stof vóór en één stof na de pijl.`; else if(e==='H'&&els.includes('O')) why=' Waterstof doe je vóór zuurstof.'; else if(e==='O'&&noEls.length>1) why=' Zuurstof doe je als laatste.'; }
       else why=' Je hebt net een getal veranderd. Daarom tel je opnieuw.';
@@ -1477,6 +1522,16 @@ window.RL={predictThenPlay,draw:()=>draw(),RX,SUB,geomOf,isBalanced,gcdAll,parse
 
 </script>
 
+<script>
+/* tabbladen ook met de pijltjestoetsen */
+(()=>{ const nav=document.querySelector('nav.tabs'); if(!nav) return; const tabs=[...nav.querySelectorAll('[role=tab]')];
+  const sync=()=>tabs.forEach(b=>b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1);
+  nav.addEventListener('click',()=>setTimeout(sync,0));
+  nav.addEventListener('keydown',e=>{ const i=tabs.indexOf(document.activeElement); if(i<0) return;
+    let j=null; if(e.key==='ArrowRight') j=(i+1)%tabs.length; else if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length; else if(e.key==='Home') j=0; else if(e.key==='End') j=tabs.length-1;
+    if(j==null) return; e.preventDefault(); tabs[j].click(); tabs[j].focus(); sync(); });
+  sync(); })();
+</script>
 <script src="../terug.js" defer></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
 </body>
