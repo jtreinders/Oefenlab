@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenhuis · Begeleide docenttest</title>
+<meta name="description" content="Lokale afvinklijst en observaties voor een begeleide proef met Rekenlab en Rekenhuis.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<style>
+main{max-width:850px}section{margin-block:20px}label{display:block;margin-block:12px}textarea{display:block;width:100%;box-sizing:border-box;min-height:100px;font:inherit}select{display:block;font:inherit;min-height:44px;max-width:100%}input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:10px}label:has(input){min-height:44px;display:flex;align-items:center}button,a,summary{min-height:44px} :focus-visible{outline:3px solid var(--ol-ink);outline-offset:3px}p,li{max-width:68ch}
+</style>
+</head>
+<body data-vak="wiskunde">
+<main class="ol-wrap">
+<header class="ol-head"><div><h1 class="ol-title">Begeleide docenttest</h1><p>Rekenlab en Rekenhuis · groep 5–8</p></div></header>
+<p>Gebruik een apart browserprofiel voor de proef. Wis geen bestaande voortgang. Laat de leerling eerst zelf proberen; geef hulp als dat nodig is.</p>
+<nav class="ol-row" aria-label="Testpagina's"><a class="ol-btn" href="../rekenlab/index.html" target="_blank" rel="noopener">Open Rekenlab (nieuw tabblad)</a><a class="ol-btn-ghost" href="index.html" target="_blank" rel="noopener">Open Rekenhuis (nieuw tabblad)</a></nav>
+<section class="ol-card"><h2 class="ol-h2">Leerlingroute</h2><p>Rekenen → tien opgaven afmaken → resultaat en munten bekijken → naar het huis → kopen → plaatsen → verder rekenen.</p><p>Vraag: “Maak tien opgaven, koop iets voor je kamer en zet het neer. Ga daarna verder rekenen.” Leg de knoppen vooraf niet uit.</p></section>
+<form id="observations">
+<section class="ol-card"><h2 class="ol-h2">Afvinklijst</h2>
+<label><input type="checkbox" name="start">De leerling kan een vaardigheid kiezen en starten.</label>
+<label><input type="checkbox" name="ten">De leerling maakt tien opgaven en vindt het resultaat.</label>
+<label><input type="checkbox" name="reward">De leerling ziet en begrijpt de muntbeloning.</label>
+<label><input type="checkbox" name="house">De leerling vindt het eigen huis en de winkel.</label>
+<label><input type="checkbox" name="purchase">Een aankoop verlaagt het saldo; bij te weinig munten is duidelijk wat nodig is.</label>
+<label><input type="checkbox" name="place">De leerling vindt de aankoop in de inventaris en plaatst deze.</label>
+<label><input type="checkbox" name="rotate">Draaien en opbergen lukt; het voorwerp blijft in bezit.</label>
+<label><input type="checkbox" name="reload">Na herladen blijven saldo, aankoop en plaatsing behouden.</label>
+<label><input type="checkbox" name="resume">Een onafgemaakte reeks hervat na herladen.</label>
+<label><input type="checkbox" name="second">Terug naar rekenen en een tweede reeks afronden lukt.</label>
+<label><input type="checkbox" name="duplicate">Resultaat herladen geeft geen dubbele munten.</label>
+<label><input type="checkbox" name="keyboard">Knoppen, plaatsing en terugkeren werken met het toetsenbord.</label>
+</section>
+<section class="ol-card"><h2 class="ol-h2">Korte observatie</h2><p>Geen namen of andere herkenbare leerlinggegevens invullen. Alles blijft in deze browser. De export is een lokaal JSON-bestand.</p>
+<label for="device">Getest scherm<select id="device" name="device"><option value="">Kies een scherm</option><option>Telefoon</option><option>Tablet</option><option>Desktop of laptop</option></select></label>
+<label for="understanding">Begrijpt de leerling wat hij moet doen?<select id="understanding" name="understanding"><option value="">Nog niet beoordeeld</option><option>Zelfstandig</option><option>Na een korte aanwijzing</option><option>Na voordoen</option></select></label>
+<label for="help">Hoeveel hulp is nodig?<select id="help" name="help"><option value="">Nog niet beoordeeld</option><option>Geen hulp</option><option>Een of twee aanwijzingen</option><option>Regelmatig hulp</option><option>Voortdurend samen doen</option></select></label>
+<label for="stuck">Waar loopt de leerling vast?<textarea id="stuck" name="stuck" maxlength="4000"></textarea></label>
+<label for="notes">Wat viel verder op? Wat moet beter?<textarea id="notes" name="notes" maxlength="4000"></textarea></label>
+<p id="save-status" role="status" aria-live="polite"></p><button id="export-findings" class="ol-btn" type="button">Exporteer testbevindingen</button>
+</section></form>
+</main>
+<script type="module" src="browser/docenttest.js"></script>
+<script src="../../terug.js" defer></script>
+</body></html>

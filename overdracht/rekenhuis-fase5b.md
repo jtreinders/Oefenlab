@@ -1,5 +1,7 @@
 # Rekenhuis fase 5B — integratie- en leerlingroute
 
+Vervolg: [fase 5C — leerlingklaar maken en begeleide docenttest](rekenhuis-fase5c.md).
+
 23 oktober 2026 · Werkkaart: **Ter controle** · Branch `test/rekenhuis-fase5b`.
 Startbasis: GitHub-main `8e91fd45433e9e32c47e2b414f722e470ff5df6a`.
 Bij oplevering overgenomen: actuele main `6a8e19e` (PR #85).

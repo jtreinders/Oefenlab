@@ -20,3 +20,6 @@ button,a,select,input{touch-action:manipulation}
 .visual-trial{padding:16px 24px;border-bottom:2px solid #308937;background:#eff8df;color:#163345;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.visual-trial p{margin:0;flex:1 1 320px;max-width:68ch;font-size:.9rem}.quality-active .room-stage:not(.gaming){background:radial-gradient(ellipse at 45% 42%,#fff5db,#e5eccd)}.quality-active .stage-badges span{color:#23422d;border-color:#709d52;background:#fffef1}.quality-active .selection-tools{border-top:2px solid #669d3c}
 
 .quality-active .furniture.selected .selection-ring,.quality-active .furniture:focus-visible .selection-ring{stroke:#163345;stroke-width:3;filter:drop-shadow(0 0 1px #fff)}.quality-active #world .tile:focus-visible{stroke:#163345;stroke-width:3;fill:#ffffff5c}.quality-active .ghost-base.is-valid,.quality-active .ghost-base.is-invalid{stroke:#163345;stroke-width:3;filter:drop-shadow(0 0 1px #fff)}
+
+/* Op smalle schermen krijgt het huisoverzicht een eigen rij. */
+@media(max-width:480px){.house-pickers>button{flex:1 1 100%;min-width:0}}
