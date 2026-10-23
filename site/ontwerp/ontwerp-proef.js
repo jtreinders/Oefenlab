@@ -3,7 +3,17 @@ const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function mountHome(){
  const target=$("results");if(!target)return;
- const catalog=window.ONDERDELEN||[],subjects=window.VAKKEN||[];
+ const catalog=window.ONDERDELEN||[],original=window.VAKKEN||[];
+ const rekenen={id:"rekenen",naam:"Rekenen",kleur:"#0e7490"};
+ const subjects=[...original];
+ if(catalog.some(x=>x.vak==="wiskunde"&&x.onderwerp==="rekenen"))subjects.splice(1,0,rekenen);
+ const vakVan=item=>item.vak==="wiskunde"&&item.onderwerp==="rekenen"?"rekenen":item.vak;
+ const subjectNav=$("subject-nav");
+ if(subjectNav){
+  for(const s of subjects){
+   const a=el("a","tile",s.naam);a.href="#results";a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
+  }
+ }
  const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
  vak.replaceChildren(new Option("Alle vakken","all"),...subjects.map(s=>new Option(s.naam,s.id)));
  const kinds=[...new Set(catalog.map(x=>x.soort).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
@@ -16,18 +26,20 @@ function mountHome(){
   const needle=q.value.trim().toLocaleLowerCase("nl");
   for(const s of subjects){
    if(vak.value!=="all"&&vak.value!==s.id)continue;
-   const matches=catalog.filter(x=>x.vak===s.id&&(level.value==="all"||x.niveau===level.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.niveau].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
+   const matches=catalog.filter(x=>vakVan(x)===s.id&&(level.value==="all"||x.niveau===level.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.niveau].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.style.setProperty("--accent",s.kleur);section.append(head);
    const grid=el("div","grid");
-   for(const item of matches){count++;const link=el("a","tile");link.href="../"+(item.bestand||item.varianten?.[0]?.bestand||"#");link.style.setProperty("--accent",s.kleur);link.append(el("strong","",item.titel),el("span","pill",[item.niveau,item.soort].filter(Boolean).join(" · ")),el("p","muted",item.tekst||""));grid.append(link)}
+   for(const item of matches){count++;const link=el("a","tile");link.href="../"+(item.bestand||item.varianten?.[0]?.bestand||"#");link.style.setProperty("--accent",s.kleur);if(item.plaatje){const img=el("img","tile-image");img.src="../"+item.plaatje;img.alt="";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});link.append(img)}link.append(el("strong","",item.titel),el("span","pill",[item.niveau,item.soort].filter(Boolean).join(" · ")),el("p","muted",item.tekst||""));grid.append(link)}
    section.append(grid);target.append(section);
   }
   if(!count)target.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."));
-  const counter=$("result-count");if(counter)counter.textContent=count+" onderdelen gevonden";
+  const counter=$("result-count");if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden");
+  document.querySelectorAll("[data-filter-vak]").forEach(a=>{const active=vak.value===a.dataset.filterVak;a.classList.toggle("is-active",active);if(active)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
  };
  [q,vak,level,kind].forEach(x=>x.addEventListener(x===q?"input":"change",render));
- document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();vak.value=a.dataset.filterVak;render();q.focus()}));
+ document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();vak.value=a.dataset.filterVak;render();target.scrollIntoView({block:"start",behavior:"auto"})}));
+ const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{q.value="";vak.value="all";level.value="all";kind.value="all";render();q.focus()});
  render();
 }
 function mountLab(){
