@@ -147,6 +147,15 @@ window.ONDERDELEN = [
   /* ================= Natuurkunde ================= */
   {
     vak: "natuurkunde", onderwerp: "basis",
+    titel: "Waterlab",
+    soort: "Leerpad",
+    niveau: "1 vmbo-KGT",
+    tekst: "Vergelijk ijs, vloeibaar water en waterdamp met H₂O-moleculen. Leer een thermometer ijken, aflezen en een foute schaal herstellen.",
+    plaatje: "img/waterlab.jpg",
+    bestand: "natuurkunde/waterlab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "basis",
     titel: "NaSk Startlab",
     soort: "Leerpad",
     tekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",

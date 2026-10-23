@@ -1,0 +1,1 @@
+import('./app.js').catch(()=>{const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Waterlab kon niet worden geladen. Vernieuw de pagina om opnieuw te proberen.';document.querySelector('main').prepend(p);});
