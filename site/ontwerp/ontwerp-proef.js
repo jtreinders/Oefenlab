@@ -6,7 +6,7 @@ function mountHome(){
  const catalog=window.ONDERDELEN||[],original=window.VAKKEN||[];
  const rekenen={id:"rekenen",naam:"Rekenen",kleur:"#0e7490"};
  const subjects=[...original];
- subjects.splice(1,0,rekenen);
+ if(catalog.some(x=>x.vak==="wiskunde"&&x.onderwerp==="rekenen"))subjects.splice(1,0,rekenen);
  const vakVan=item=>item.vak==="wiskunde"&&item.onderwerp==="rekenen"?"rekenen":item.vak;
  const subjectNav=$("subject-nav");
  if(subjectNav){
@@ -34,10 +34,12 @@ function mountHome(){
    section.append(grid);target.append(section);
   }
   if(!count)target.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."));
-  const counter=$("result-count");if(counter)counter.textContent=count+" onderdelen gevonden";
+  const counter=$("result-count");if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden");
+  document.querySelectorAll("[data-filter-vak]").forEach(a=>{const active=vak.value===a.dataset.filterVak;a.classList.toggle("is-active",active);if(active)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
  };
  [q,vak,level,kind].forEach(x=>x.addEventListener(x===q?"input":"change",render));
  document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();vak.value=a.dataset.filterVak;render();target.scrollIntoView({block:"start",behavior:"auto"})}));
+ const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{q.value="";vak.value="all";level.value="all";kind.value="all";render();q.focus()});
  render();
 }
 function mountLab(){
