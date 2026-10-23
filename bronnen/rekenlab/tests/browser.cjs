@@ -10,7 +10,8 @@ let server,browser;
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
- const {skills}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
+ const {skills:allSkills,v22Variants}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
+ const skills=Object.fromEntries(Object.keys(v22Variants).map(id=>[id,allSkills[id]]));
  server=spawn(process.env.PYTHON||'python',['-m','http.server','8098','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
@@ -28,7 +29,7 @@ async function main(){
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
-  if(q.skillId==='rk.g.002'&&a.kind==='choice')await pg.locator(`[data-choice="${a.value}"]`).click();
+  if(q.data.options)await pg.locator(`[data-choice="${a.value}"]`).click();
   else if(a.kind==='table'||a.kind==='graph'){for(let i=0;i<a.values.length;i++)await pg.locator('.table-value').nth(i).fill(a.values[i]);}
   else if(q.presentation==='table-fill')await pg.locator('.table-value').fill(a.value);
   else if(a.kind==='remainder'){await pg.locator('#groups').fill(String(a.quotient));await pg.locator('#remainder').fill(String(a.remainder));}
@@ -157,7 +158,7 @@ async function main(){
   await pg.locator('#abort').click();await pg.locator('#result').waitFor();assert.equal((await saved(pg)).session.status,'aborted');await ctx.close();
  }
  for(const id of ['rk.g.003','rk.g.004','rk.g.006','rk.g.007','rk.g.008','rk.g.009']){const {ctx,pg}=await context(390);
-  for(const tier of [3,5])for(const variant of skills[id].variants){const q=await fixture(pg,id,tier,variant,73);if(q.data.options)for(const option of q.data.options)assert.ok((await pg.locator('#visual').innerText()).includes(option.label));await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
+  for(const tier of [3,5])for(const variant of skills[id].variants){const q=await fixture(pg,id,tier,variant,73);if(q.data.options)for(const option of q.data.options)assert.ok((await pg.locator('#inputs').innerText()).includes(option.label));await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
   await ctx.close();
  }
  {const {ctx,pg}=await context(390,false,true);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#module').selectOption('G');await pg.locator('#skill').selectOption('rk.g.007');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#storage').innerText(),/geblokkeerd/);await ctx.close();}

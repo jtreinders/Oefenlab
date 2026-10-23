@@ -1,3 +1,5 @@
+> Integratie-update 23 oktober 2026: de makers zijn aangesloten in bouwronde 2c. Zie `overdracht/rekenlab-bouwronde2c.md` voor de actuele runtime, bewijskeuzes en tests. De oorspronkelijke oplevering hieronder blijft als historie behouden.
+
 # Overdracht Rekenlab bouwronde 2b
 
 Werkkaart: **Ter controle — generatoren, niet geactiveerd**. 23 oktober 2026.

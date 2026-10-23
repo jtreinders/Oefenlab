@@ -108,8 +108,8 @@ test('Ongeldige invoer wordt geweigerd',()=>{
 });
 
 test('Ontwerpindex niet geladen: alleen de acht goedgekeurde nieuwe runtime-IDs bestaan',()=>{
- assert.equal(Object.keys(productie).length,28);
- assert.deepEqual(Object.keys(productie).filter(k=>k.startsWith('rk.')).sort(),['rk.g.002','rk.g.003','rk.g.004','rk.g.005','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
+ assert.equal(Object.keys(productie).length,36);
+ assert.deepEqual(Object.keys(productie).filter(k=>productie[k].module==='G').sort(),['rk.g.002','rk.g.003','rk.g.004','rk.g.005','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
  const dir=new URL('../../../../site/wiskunde/rekenlab/',import.meta.url);
  for(const f of readdirSync(dir))if(/\.(mjs|html|js)$/.test(f))assert.equal(readFileSync(new URL(f,dir),'utf8').includes('getalbegrip'),false,f);
 });

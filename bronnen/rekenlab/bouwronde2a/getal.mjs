@@ -1,3 +1,4 @@
+import {rounded} from '../../../site/wiskunde/rekenlab/decimal-exact.mjs';
 // Exacte kommagetallen voor bouwronde 2a.
 // Een getal is {u, s}: u is een geheel aantal eenheden van 10^-s (u ≥ 0, s = aantal decimalen).
 // Alle rekenwerk gebeurt met gehele getallen; er wordt nooit met binaire breuken gerekend.
@@ -20,8 +21,8 @@ export function deelMacht(x,k){return D(x.u,x.s+k);}
 // Afronden op k decimalen in één stap, halve gevallen naar boven (alleen niet-negatief).
 export function rondAf(x,k){
  if(k>=x.s)return opSchaal(x,k);
- const m=P(x.s-k),q=Math.floor(x.u/m),r=x.u%m;
- return D(2*r>=m?q+1:q,k);
+ const y=rounded({n:BigInt(x.u),d:10n**BigInt(x.s)},k);
+ return D(Number(y.n*(10n**BigInt(k))/y.d),k);
 }
 // Cijfer op plaats p: p ≥ 0 gehele plaatsen (0 = eenheden), p < 0 decimalen (−1 = tienden).
 export function cijfer(x,p){const e=x.s+p;if(e<0)return 0;return Math.floor(x.u/P(e))%10;}

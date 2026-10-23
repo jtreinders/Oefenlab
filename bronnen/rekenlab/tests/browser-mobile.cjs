@@ -48,7 +48,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    const tab=async name=>{await pg.locator(`[data-tab="${name}"]`).tap();assert.equal(await pg.locator(`[data-tab="${name}"]`).getAttribute('aria-selected'),'true');};
    const ready=async()=>{await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled&&!!localStorage.getItem('rekenlab_v1'));};
    await ready();
-   for(const mod of ['A','B','C','G','all']){await pg.locator('#module').selectOption(mod);assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>mod==='all'||s.module===mod).length);}
+   for(const mod of ['A','B','C','G','D','all']){await pg.locator('#module').selectOption(mod);assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>mod==='all'||s.module===mod).length);}
    for(const mode of ['lesson','support','adaptive'])await pg.locator('#mode').selectOption(mode);
    await pg.locator('#module').selectOption('A');
    await tab('explain');assert.equal(await pg.locator('#explain').isVisible(),true);assert.equal(await pg.locator('#setup').isVisible(),false);
@@ -69,7 +69,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    await pg.locator('#result').waitFor();assert.equal((await saved()).session.results.length,10);assert.match(await pg.locator('#result-text').innerText(),/Reeks afgerond: 10 van 10/);
    await tab('explain');await tab('practice');assert.equal(await pg.locator('#setup').isVisible(),false);
    const download=pg.waitForEvent('download');await pg.locator('#export').tap();const stream=await(await download).createReadStream();let content='';for await(const chunk of stream)content+=chunk;assert.equal(JSON.parse(content).completedTen,true);
-   await pg.locator('#again').tap();await pg.locator('#module').selectOption('all');await pg.locator('#start').tap();await pg.locator('#prompt').waitFor();assert.equal((await saved()).session.skillIds.length,28);await pg.locator('#abort').tap();await pg.locator('#again').tap();
+   await pg.locator('#again').tap();await pg.locator('#module').selectOption('all');await pg.locator('#start').tap();await pg.locator('#prompt').waitFor();assert.equal((await saved()).session.skillIds.length,Object.keys(skills).length);await pg.locator('#abort').tap();await pg.locator('#again').tap();
    // Fixtures gebruiken de echte herstelroute; alle bediening blijft via touch.
    async function fixture(id,tier,variant){const p=new Practice();p.start({skillIds:[id],seed:73});Object.assign(p.session.pending,{tier,variant,seed:73});const snap=p.snapshot();await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),snap);await pg.reload();await pg.locator('#prompt').waitFor();return generate((await saved()).session.pending);}
    await fixture('rk.g.005',1,'read-mark');await pg.locator('[data-line-right]').tap();assert.equal(await pg.locator('#integer-line').getAttribute('aria-valuenow'),'1');await pg.locator('[data-line-left]').tap();await pg.locator('#integer-line').tap();await pg.locator('#integer-line').press('End');await pg.locator('#reset').tap();assert.equal(await pg.locator('#integer-line').getAttribute('aria-valuenow'),'0');

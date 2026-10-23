@@ -1,8 +1,21 @@
-# Rekenlab – bouwronde 1b, getalnamen en getallenlijn
+# Rekenlab – bouwronde 2c, acht vaardigheden met kommagetallen
+
+## Integratie 2c — ter controle
+
+36 actieve vaardigheden, met module **Kommagetallen** en generator 2.3.0.
+De canonieke makers blijven in bouwronde2a en bouwronde2b; de bestaande
+`bouwronde1a/bouw.py` spiegelt ook deze bronnen, daarna bouwt `bouw-browser.py`
+de productiegeschikte .js-modules. Beide bouwcontroles blijven verplicht.
+Geen bouwstap op de webserver. `tests/model.test.mjs` omvat nu beide makersuites
+en `decimals-regressions.test.mjs`; de nieuwe browsermatrix draait met
+`node bronnen/rekenlab/tests/browser-decimals.cjs` (Chromium en WebKit).
+
+Zie [de overdracht](../../overdracht/rekenlab-bouwronde2c.md) voor de bewijssets,
+de zelfstandige plaatsingshandeling, historische fixtures en werkelijk uitgevoerde tests.
 
 ## Taal en antwoordvormen — ter controle
 
-Delen met rest gebruikt twee velden voor volle groepjes en rest. Alle 28
+Delen met rest gebruikt twee velden voor volle groepjes en rest. Alle 36
 vaardigheden hebben vooraf een duidelijke antwoordvorm en zijn op taal gecontroleerd.
 De presentatie zit in `language.mjs`; generatorinhoud, voortgang, G1/G2/G3 en
 resultaatcontract 1.0 blijven behouden. Zie de
@@ -74,7 +87,7 @@ Op Windows kan `REKENLAB_BROWSER` het pad naar een al geïnstalleerde Chromium/E
 
 | Bestand | Verantwoordelijkheid |
 |---|---|
-| `skills.mjs` | 28 concrete runtimevaardigheden (twintig oorspronkelijke en acht gehele-getallenvaardigheden), voorvaardigheden, varianten en aanpasbare beslisdrempels |
+| `skills.mjs` | 36 concrete runtimevaardigheden (twintig oorspronkelijke, acht gehele-getallenvaardigheden en acht met kommagetallen), voorvaardigheden, varianten en aanpasbare beslisdrempels |
 | `rational.mjs` | Exacte BigInt-breuken en begrensde getalinvoer |
 | `generators.mjs` | Drie geregistreerde generatorfamilies; deterministisch op seed, tier, variant en versie |
 | `generators-v1.mjs` | Bevroren versie-1-inhoud voor bestaande opgaven en sessies |
@@ -99,6 +112,7 @@ Alle onderstaande IDs zijn lokale prototype-IDs, geen verzonnen invulling van de
 | A | `a.mul`: direct/context; `a.divide`: direct/omgekeerd; `a.missing`: factor links/rechts; `a.remainder`: kaal/context; `a.context`: vermenigvuldigen/delen; `a.order`: product eerst/haakjes |
 | B | `b.recognize`: strook/getallenlijn, ook meer dan één geheel; `b.equivalent`: voorgeschreven noemer/ontbrekende teller/ontbrekende noemer; `b.simplify`: echte/onechte breuk; `b.compare`: gelijke noemer, verschillende noemers, gelijke teller, ijkpunt; `b.order`: oplopend/aflopend met meerdere vergelijkingsstructuren; `b.add` en `b.subtract`: gelijke/ongelijke noemers; `b.quantity`: kaal/context |
 | C | `c.read`: aflezen/verschil/uiterste in verschillende tabellen; `c.fill`: volgende waarde/gat, ook dalend en ongelijke x-stappen; `c.point`: één/twee punten, later negatieve/halve coördinaten; `c.formula` en `c.graph`: `regel`/`verband` met per tier verschillende lineaire structuren; `c.interpret`: waarde/verandering/richting |
+| D | `rk.g.036` t/m `rk.g.043`: plaatswaarde, vergelijken/zelfstandig plaatsen, afronden, plus/min, maal, delen, machten van tien en breuk/decimaal. Vijf tiers per vaardigheid. |
 | G | `rk.g.003/.004/.006/.007/.008/.009`: de zes 1a-vaardigheden; `rk.g.002`: naam naar cijfers/passende naam kiezen; `rk.g.005`: pijl aflezen/ontbrekend label, vanaf tier 3 ook stap bepalen. Zie beide bouwoverdrachten voor precieze varianten en tiers. |
 
 Gewone deelsommen worden vanuit deler × geheel quotiënt opgebouwd. Kale restopgaven accepteren `3 rest 1` en ook rest nul. De rest is altijd niet-negatief en kleiner dan de deler. Contextvragen kunnen juist alleen de losse rest of het minimaal benodigde aantal busjes vragen; daarvoor gebruiken zij de bestaande getalinvoer. Decimale deelsommen zijn geen afzonderlijke generatorvariant. De getalcontrole accepteert exacte decimale getallen met punt of komma.
@@ -137,7 +151,7 @@ G2 vult de bestaande foutpatronen aan en koppelt vermoedens aan passende vervolg
 
 ## Versies en bestaande voortgang
 
-Nieuwe sessies gebruiken generator 2.2.0. Oude actieve sessies worden op hun eigen versie 1.0.0, 2.0.0 of 2.1.0 afgerond, met dezelfde opgaven en uitkomsten; oude publieke opgaven kunnen ook opnieuw worden beoordeeld. Ontbreekt de sessieversie, dan wordt de versie uit de actieve opgave/laatste resultaat afgeleid, anders 1.0.0 voor de oude opslag. De oorspronkelijke 20.000 opgaven worden volledig met een vóór de wijziging vastgelegde SHA-256 vergeleken; aanvullende fixtures beschermen 43.000 v2- en 55.000 v2.1-tuples. Variantnamen van historische versies blijven apart beschikbaar voor hun oorspronkelijke skillcohort.
+Nieuwe sessies gebruiken generator 2.3.0. Oude actieve sessies worden op hun eigen versie 1.0.0, 2.0.0, 2.1.0 of 2.2.0 afgerond, met dezelfde opgaven en uitkomsten; oude publieke opgaven kunnen ook opnieuw worden beoordeeld. Ontbreekt de sessieversie, dan wordt de versie uit de actieve opgave/laatste resultaat afgeleid, anders 1.0.0 voor de oude opslag. De oorspronkelijke 20.000 opgaven worden volledig met een vóór de wijziging vastgelegde SHA-256 vergeleken; aanvullende fixtures beschermen 43.000 v2- en 55.000 v2.1-tuples. Variantnamen van historische versies blijven apart beschikbaar voor hun oorspronkelijke skillcohort.
 
 “Dezelfde uitkomsten” betreft de opgaven en rekenantwoorden. Nieuwe beheersingsclaims volgen de actuele G2-eisen, ook tijdens het afronden van een oude sessie. Ontbrekende inhoudsmetadata zijn geen brede dekking. De beperkte overgang hieronder geldt uitsluitend voor reeds bestaande geldige beheersing met een historisch eerste feit.
 

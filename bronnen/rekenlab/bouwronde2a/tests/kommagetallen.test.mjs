@@ -304,18 +304,15 @@ test('Getallenlijn: data volgen het 1b-contract, zonder begin, stap of antwoord'
  }
 });
 
-test('Ongeldige invoer en isolatie: geen activatie in de app; bestaande vaardigheden ongewijzigd',()=>{
+test('Ongeldige invoer en isolatie: integratie in de app; bestaande vaardigheden ongewijzigd',()=>{
  assert.throws(()=>generate({skillId:'rk.g.040',tier:1,seed:1}));
  assert.throws(()=>generate({skillId:'rk.g.036',tier:6,seed:1}));
  assert.throws(()=>generate({skillId:'rk.g.036',tier:1,seed:1.5}));
  assert.throws(()=>generate({skillId:'rk.g.036',tier:1,seed:1,variant:'bestaat-niet'}));
- assert.equal(proposedGeneratorVersion,'2.3.0');assert.equal(actieveVersie,'2.2.0');
- assert.equal(Object.keys(productie).length,28);for(const id of decimalIds)assert.equal(id in productie,false);
+ assert.equal(proposedGeneratorVersion,'2.3.0');assert.equal(actieveVersie,'2.3.0');
+ assert.equal(Object.keys(productie).length,36);for(const id of decimalIds)assert.equal(id in productie,true);
  for(const r of decimalRows){assert.equal(r.tiers.length,5);assert.ok(r.variants.length>=2);assert.equal(r.module,'G');assert.deepEqual(r.prerequisites,[]);}
  for(const id of decimalIds)assert.equal(decimalPolicies[id].minStructures,decimalCoverage[id].length);
- const dir=new URL('../../../../site/wiskunde/rekenlab/',import.meta.url);
- const alle=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?alle(new URL(e.name+'/',d)):[new URL(e.name,d)]);
- for(const f of alle(dir))if(/\.(mjs|js|html)$/.test(f.pathname))assert.equal(readFileSync(f,'utf8').includes('bouwronde2a'),false,f.pathname);
  // Bestaande 28 vaardigheden genereren en controleren nog steeds.
  for(const id of Object.keys(productie))for(let tier=1;tier<=5;tier++){const q=productieGenerate({skillId:id,tier,seed:7});assert.equal(q.skillId,id);}
  // makeDecimalQuestion heeft dezelfde vorm als makeReadingQuestion (1b).

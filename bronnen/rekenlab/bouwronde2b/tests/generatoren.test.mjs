@@ -62,10 +62,10 @@ test('Equivalentie, breuknotatie en geen ongeoorloofde benadering',()=>{
  assert.ok(!check(q,'0,333').correct);
  }
 });
-test('Alleen ontwerp; ongeldige parameters en hoge seeds',()=>{
- assert.equal(generatorVersion,'2.2.0');
+test('Ontwerp én runtime geregistreerd; ongeldige parameters en hoge seeds',()=>{
+ assert.equal(generatorVersion,'2.3.0');
  for(const skillId of Object.keys(skills)){
- assert.ok(!active[skillId]);
+ assert.ok(active[skillId]);
  for(const tier of [0,6,1.5])assert.throws(()=>generate({skillId,tier}));
  for(const seed of [-1,1.1,2**32,NaN])assert.throws(()=>generate({skillId,seed}));
  for(const seed of [0,2**31,2**32-1])assert.deepEqual(generate({skillId,seed}),generate({skillId,seed}));

@@ -1,0 +1,190 @@
+Herstel PR #121 — uitgevoerde controles op 23 oktober 2026
+Branch: codex/rekenlab-bouwronde-2c; productiecode ongewijzigd.
+CI-reproductie: Node 20.20.2, Playwright 1.47.0, Chromium 129.0.6668.29.
+Oorspronkelijke test: blocked slaagt, silent wacht vergeefs na retry.
+Correctie: continu uitlezen van de stderr-stream van de Python-testserver.
+Geen time-out, muntregel, resultaatcontract of generatorversie gewijzigd.
+
+=== VÓÓR: exact gereproduceerde fout, daarna uitsluitend stderr uitlezen ===
+390px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+768px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+1280px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode": "silent", "browserErrors": [], "stderrBuffered": 16504, "stderrPaused": false, "diagnostic": {"status": "! Beloning niet bevestigd. Rekenhuis heeft de overdracht nog niet bevestigd. Probeer het opnieuw. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.", "probe": [], "stored": null, "locks": {"held": [], "pending": []}, "iframes": 0}}
+{"mode": "silent", "afterDraining": {"status": "✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.", "stored": {"coins": 55, "earnedCoins": 30, "receipts": [{"sessionId": "85373aa0-80b0-406f-b1ee-20831e5f50c7", "eventId": "85373aa0-80b0-406f-b1ee-20831e5f50c7:result:completed", "answerEventIds": ["85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q1", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q2", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q3", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q4", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q5", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q6", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q7", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q8", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q9", "85373aa0-80b0-406f-b1ee-20831e5f50c7:answer:85373aa0-80b0-406f-b1ee-20831e5f50c7:q10"], "answers": 20, "extra": 0, "completion": 5, "perfect": 5, "mastery": 0, "total": 30}]}, "probe": [{"type": "rekenhuis:ready:v1"}, {"type": "rekenhuis:receipt:v1", "ok": true, "requestId": "278f3adf-2100-4dd0-ab64-0c9558e72c7d"}]}}
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten, 404 of externe verzoeken in de drie volledige routes.
+
+=== NA: blocked afzonderlijk ===
+{"mode":"blocked","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslag is geblokkeerd. Er zijn geen munten toegekend. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"e35e6a9d-58b4-40b2-95f9-0434c2b47167","sessionId":"e98df3f4-5982-45dd-b714-6b39b8c0b5bb","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"e35e6a9d-58b4-40b2-95f9-0434c2b47167","sessionId":"e98df3f4-5982-45dd-b714-6b39b8c0b5bb","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."},{"requestId":"68306f72-a287-45eb-99b3-745241828830","sessionId":"e98df3f4-5982-45dd-b714-6b39b8c0b5bb","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"e98df3f4-5982-45dd-b714-6b39b8c0b5bb","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"5ba8b97d-c30a-4665-8496-bcf79658e07c","sessionId":"e98df3f4-5982-45dd-b714-6b39b8c0b5bb","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"e98df3f4-5982-45dd-b714-6b39b8c0b5bb","total":30}]},"locks":{"held":[],"pending":[]}}
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== NA: silent afzonderlijk ===
+{"mode":"silent","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"c783c106-0409-475c-b168-ac56f2940f6f","sessionId":"94e64355-b986-4fc1-8b59-2b68a0b12338","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"c783c106-0409-475c-b168-ac56f2940f6f","sessionId":"94e64355-b986-4fc1-8b59-2b68a0b12338","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"d7143dea-0a5a-44aa-9fcc-1b82bfe2a1cc","sessionId":"94e64355-b986-4fc1-8b59-2b68a0b12338","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"94e64355-b986-4fc1-8b59-2b68a0b12338","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"1372a41e-6d6c-4144-b21c-e4da1679ed66","sessionId":"94e64355-b986-4fc1-8b59-2b68a0b12338","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"94e64355-b986-4fc1-8b59-2b68a0b12338","total":30}]},"locks":{"held":[],"pending":[]}}
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== NA: readback afzonderlijk ===
+{"mode":"readback","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"81da9b0f-b622-4668-91c3-efd8dda0f448","sessionId":"d4d7ec0e-f002-4047-95cc-db3b6627b17d","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"d4d7ec0e-f002-4047-95cc-db3b6627b17d","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"81da9b0f-b622-4668-91c3-efd8dda0f448","sessionId":"d4d7ec0e-f002-4047-95cc-db3b6627b17d","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"0bdff2ea-95c0-40fb-b054-50fe52d12b20","sessionId":"d4d7ec0e-f002-4047-95cc-db3b6627b17d","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"d4d7ec0e-f002-4047-95cc-db3b6627b17d","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"3b63df5e-297e-46e5-815b-c1f7ed199104","sessionId":"d4d7ec0e-f002-4047-95cc-db3b6627b17d","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"d4d7ec0e-f002-4047-95cc-db3b6627b17d","total":30}]},"locks":{"held":[],"pending":[]}}
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== NA: gecombineerd ===
+{"mode":"blocked","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslag is geblokkeerd. Er zijn geen munten toegekend. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"fdf38ad9-37d0-4075-ac79-95ae29a4715d","sessionId":"96d84d4c-ace2-44da-8893-a2dee7d317ae","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"fdf38ad9-37d0-4075-ac79-95ae29a4715d","sessionId":"96d84d4c-ace2-44da-8893-a2dee7d317ae","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."},{"requestId":"7a1bcbc7-995e-4dc4-a0b0-ea28f06d8e1d","sessionId":"96d84d4c-ace2-44da-8893-a2dee7d317ae","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"96d84d4c-ace2-44da-8893-a2dee7d317ae","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"484c8d84-2765-4eb7-87b6-d5433342c688","sessionId":"96d84d4c-ace2-44da-8893-a2dee7d317ae","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"96d84d4c-ace2-44da-8893-a2dee7d317ae","total":30}]},"locks":{"held":[],"pending":[]}}
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"silent","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"2db44a00-c6ca-47b5-a1e3-d7c1ef947b4a","sessionId":"9064e57d-cd12-4392-8ed1-81b91313f126","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"2db44a00-c6ca-47b5-a1e3-d7c1ef947b4a","sessionId":"9064e57d-cd12-4392-8ed1-81b91313f126","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"a154308f-778d-474e-a174-48d506c26ce3","sessionId":"9064e57d-cd12-4392-8ed1-81b91313f126","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"9064e57d-cd12-4392-8ed1-81b91313f126","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"924fc83f-af0b-4906-9c1f-243ec466473b","sessionId":"9064e57d-cd12-4392-8ed1-81b91313f126","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"9064e57d-cd12-4392-8ed1-81b91313f126","total":30}]},"locks":{"held":[],"pending":[]}}
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"readback","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"c3fca576-78ee-46be-8dc2-d9c691a5d1c6","sessionId":"c1b25ea7-78c8-4e9f-a510-30c1d7749c06","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"c1b25ea7-78c8-4e9f-a510-30c1d7749c06","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"c3fca576-78ee-46be-8dc2-d9c691a5d1c6","sessionId":"c1b25ea7-78c8-4e9f-a510-30c1d7749c06","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"d13d260a-5849-4340-abc1-4de1c93baab8","sessionId":"c1b25ea7-78c8-4e9f-a510-30c1d7749c06","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"c1b25ea7-78c8-4e9f-a510-30c1d7749c06","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"52e7e9f2-58f0-447f-a1e0-cae8414b4111","sessionId":"c1b25ea7-78c8-4e9f-a510-30c1d7749c06","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"c1b25ea7-78c8-4e9f-a510-30c1d7749c06","total":30}]},"locks":{"held":[],"pending":[]}}
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== NA: volledige Rekenhuis-browsersuite ===
+Touchknoppen: elke tik koopt precies één voorwerp
+390px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+768px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+1280px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+390px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+768px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+1280px: echt muis-slepen, ongeldige drop, draaien, camera en opbergen in orde
+Stijlfilters, twee collecties combineren en herstel zonder munt-/objectverlies in orde
+Werkelijke fase-1-JSON via localStorage: alles behouden, ook actieve ×3-booster
+Gelijke meubels houden eigen toetsenbordfocus
+Geblokkeerde opslag: geen onbevestigde beloning, exporteren blijft werken
+Gelijktijdig tabblad overschrijft geen voortgang
+Verlichting, pauze en reduced motion
+36 geplaatste meubels × 10 renders: 112 ms
+Fase 3: onvoldoende munten blokkeert bouwen
+Fase 3 390px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 768px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 1280px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase-2-JSON: opslagmigratie en echte bestandsimport behouden meubels, actief ×3 en bewerkte voorbeelden
+Breed huis: touchcamera kan verder dan de oude kamergrens en bewaart/herstelt de positie
+Fase 3 prestatie: 12 kamers, 24 meubels × 10 renders: 213 ms
+Fase 4: nieuw profiel, 25 munten, 16 tuinartikelen en onvoldoende saldo
+Fase 4 390px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 768px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 1280px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, muis, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 3: bestandsimport behoudt huis, verdieping, meubels, munten en boosters; huis selecteren vanuit tuin
+Fase 4 prestatie: 168 artikelen, zes projecten, vier kamers en twee kavels × 10 renders: 339 ms
+4B 390px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 768px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 1280px: proefassets, muis-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B begrenzing: één tuin, één Cozy-startkamer; andere kamers, Hardcore Gaming en sportbeelden ongewijzigd
+4C 390px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 768px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 1280px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C vergelijkingspagina: toetsenbord, drie versies, vier aanzichten, geen savewijziging; beeldadapter blijft binnen oorspronkelijke kavel en behoudt hitgebied.
+4D 390px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D: geblokkeerde opslag blijft speelbaar en exporteerbaar
+Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
+
+=== NA: volledige 5A-browserproef ===
+chromium 390px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 390px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 390px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+Echte beheersing over zes reeksen: één bonus, herhaalde beheersing geen tweede bonus
+Afgebroken reeks ontvangt geen munten
+quota: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+locks: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+corrupt: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+Meerdere tabbladen en stale huis-tab: geen dubbele bonnen of overschreven beloning
+Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol
+Twee echte ontvangers tegelijk: exact één betaling
+Geen consolefouten, externe verzoeken, 404 of runtime-.mjs; fout MIME bewust actief.
+
+=== NA: volledige 5B-browserproef ===
+390px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+768px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+1280px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+{"mode":"blocked","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslag is geblokkeerd. Er zijn geen munten toegekend. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"7bee41fd-ccfb-431f-a573-54f598245d72","sessionId":"97414072-1630-4528-b555-5b5cb9905da1","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"7bee41fd-ccfb-431f-a573-54f598245d72","sessionId":"97414072-1630-4528-b555-5b5cb9905da1","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."},{"requestId":"144c94aa-01e5-48a1-89cc-59b3f86e99d5","sessionId":"97414072-1630-4528-b555-5b5cb9905da1","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"97414072-1630-4528-b555-5b5cb9905da1","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"64ec51e0-f214-43f7-8286-5bb884c747ad","sessionId":"97414072-1630-4528-b555-5b5cb9905da1","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"97414072-1630-4528-b555-5b5cb9905da1","total":30}]},"locks":{"held":[],"pending":[]}}
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"silent","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"4b4639c2-54ad-4ad8-ade5-ade42aa18c6a","sessionId":"6a5a3a71-08ed-4a5c-9a0f-587221d28de2","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"4b4639c2-54ad-4ad8-ade5-ade42aa18c6a","sessionId":"6a5a3a71-08ed-4a5c-9a0f-587221d28de2","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"c3aad620-515f-4838-b95a-ed7a3a05e4fd","sessionId":"6a5a3a71-08ed-4a5c-9a0f-587221d28de2","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"6a5a3a71-08ed-4a5c-9a0f-587221d28de2","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"1c579fef-a953-47ac-bbae-1d8a7e6e9c9d","sessionId":"6a5a3a71-08ed-4a5c-9a0f-587221d28de2","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"6a5a3a71-08ed-4a5c-9a0f-587221d28de2","total":30}]},"locks":{"held":[],"pending":[]}}
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"readback","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"83c936fd-f970-45a4-9a10-2eed7a49648e","sessionId":"35daa8ab-51b5-46e3-adbc-ebb642655bc4","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"35daa8ab-51b5-46e3-adbc-ebb642655bc4","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"83c936fd-f970-45a4-9a10-2eed7a49648e","sessionId":"35daa8ab-51b5-46e3-adbc-ebb642655bc4","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"699d050a-e042-4ef6-b414-934ac67ad1b3","sessionId":"35daa8ab-51b5-46e3-adbc-ebb642655bc4","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"35daa8ab-51b5-46e3-adbc-ebb642655bc4","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"13604f0f-b138-4142-bd14-13fa6e866c86","sessionId":"35daa8ab-51b5-46e3-adbc-ebb642655bc4","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"35daa8ab-51b5-46e3-adbc-ebb642655bc4","total":30}]},"locks":{"held":[],"pending":[]}}
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== NA: mobiele/MIME Rekenlab-proef ===
+PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+
+=== Rekenlab-modelsuite: laatste regels ===
+  ...
+# Subtest: 2c G1: alle 36 doelen blijven bereikbaar met sterk verschillende tiers en onderbrekingen
+ok 200 - 2c G1: alle 36 doelen blijven bereikbaar met sterk verschillende tiers en onderbrekingen
+  ---
+  duration_ms: 172.538785
+  ...
+1..200
+# tests 200
+# suites 0
+# pass 200
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185026.932178
+
+=== Rekenhuis-modelsuite: laatste regels ===
+  ...
+# Subtest: plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata
+ok 60 - plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata
+  ---
+  duration_ms: 1.284638
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22930.021375
+
+=== Distributie/repository ===
+33 Rekenhuis-browsermodules in orde
+41 Rekenlab-browsermodules in orde
+23 bron-/distributiebestanden in orde
+85 html-bestanden gecontroleerd
+Alles in orde.
+git diff --check: exit 0

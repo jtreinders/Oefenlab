@@ -1,11 +1,9 @@
 // Dunne exacte hulpmiddelen boven de bestaande rationale kern. Geen corrector.
-import {random as coreRandom} from '../../../site/wiskunde/rekenlab/generators-v1.mjs';
+import {random as coreRandom} from '../../../site/wiskunde/rekenlab/random.mjs';
 import {rational,parse,text,equal,add} from '../../../site/wiskunde/rekenlab/rational.mjs';
 export {rational,parse,text,equal,add};
-export const mul=(a,b)=>rational(a.n*b.n,a.d*b.d);
-export const div=(a,b)=>rational(a.n*b.d,a.d*b.n);
+export {mul,div,rounded} from '../../../site/wiskunde/rekenlab/decimal-exact.mjs';
 export const scaled=(n,places)=>rational(n,10n**BigInt(places));
-export function rounded(a,places){const s=10n**BigInt(places);return rational((2n*a.n*s+a.d)/(2n*a.d),s);}
 export function decimal(a,places){
  if(a.n<0n)return '-'+decimal(rational(-a.n,a.d),places);
  let n=a.n/a.d,r=a.n%a.d,s=String(n),f='';
