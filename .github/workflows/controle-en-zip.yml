@@ -1,25 +1,45 @@
 name: Controle en zip
 
+# Zuinig met minuten:
+# - Pull request (niet als concept) en merge naar main: alleen de lichte controle (seconden).
+# - De zware browsertests draaien elke avond in "Nachtcontrole en publicatie", vóór het publiceren,
+#   of met de hand via "Run workflow" hieronder (zet dan 'browsertests' aan).
+# - Een nieuwe commit stopt een controle die voor dezelfde pull request nog loopt.
+
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      browsertests:
+        description: 'Ook de browsertests draaien (kost ongeveer 6 minuten)'
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      browsertests:
+        type: boolean
+        default: true
 
 permissions:
   contents: write
 
+# Alleen bij pull requests: een nieuwe commit stopt de oude controle. Andere runs hebben elk een eigen groep.
+concurrency:
+  group: controle-en-zip-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   controle:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
       - name: Afspraken controleren
         run: python3 tools/controleer.py --rapport controlerapport.json
       - name: Controlerapport bewaren
@@ -30,6 +50,19 @@ jobs:
           path: controlerapport.json
       - name: Controleregels testen
         run: python3 bronnen/tests/audit-controles.py
+
+  browser:
+    needs: controle
+    if: inputs.browsertests == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Browser installeren
         run: |
           pip install playwright==1.47.0
@@ -48,7 +81,7 @@ jobs:
 
   zip:
     needs: controle
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +92,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           DATUM=$(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M')
-          NOTES="Zip voor upload naar httpdocs bij Mijndomein. Gemaakt op $DATUM uit commit ${GITHUB_SHA::7}."
+          NOTES="Zip voor upload naar httpdocs bij Mijndomein. Gemaakt op $DATUM uit commit ${GITHUB_SHA::7}. Let op: de browsertests draaien pas 's avonds; de nachtelijke publicatie is de gecontroleerde versie."
           if gh release view laatste >/dev/null 2>&1; then
             gh release edit laatste --title "Laatste versie van de site" --notes "$NOTES"
           else

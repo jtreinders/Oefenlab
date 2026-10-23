@@ -1,53 +1,97 @@
-name: Automatisch publiceren
+name: Nachtcontrole en publicatie
 
-# Na elke merge naar main: zodra "Controle en zip" geslaagd is, gaat de site naar Mijndomein.
-# Er wordt nooit iets verwijderd; overschreven bestanden komen als reservekopie bij de run.
-# Handmatig publiceren kan nog steeds via "Publicatie Mijndomein".
+# Elke avond om 23:00 (Nederlandse tijd):
+# 1. Is main veranderd sinds de vorige publicatie? Zo niet, dan stopt alles meteen (kost bijna niets).
+# 2. Alle controles, ook alle browsertests van alle apps.
+# 3. Alleen als álles slaagt: publiceren naar Mijndomein (nieuwe en gewijzigde bestanden, nooit iets verwijderen).
+# 4. Mislukt er iets, dan komt er een issue in de repository (je krijgt daar een melding van) en blijft de site zoals hij was.
+# Met de hand starten kan ook: Actions → "Nachtcontrole en publicatie" → Run workflow.
+# Snel iets online zetten zonder alle controles kan nog steeds via "Publicatie Mijndomein".
 
 on:
-  workflow_run:
-    workflows: ["Controle en zip"]
-    types: [completed]
-    branches: [main]
+  schedule:
+    # GitHub rekent in UTC. 21:00 UTC = 23:00 zomertijd, 22:00 UTC = 23:00 wintertijd.
+    # De stap 'Tijd en wijzigingen' laat alleen de juiste van de twee doorgaan.
+    - cron: '0 21 * * *'
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      forceren:
+        description: 'Ook publiceren als main niet veranderd is'
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
-
-# Zelfde groep als de handmatige publicatie: er loopt nooit meer dan één publicatie tegelijk.
-concurrency:
-  group: mijndomein-handmatig
-  cancel-in-progress: false
+  contents: write
+  issues: write
 
 jobs:
-  publiceren:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main'
+  tijd:
+    name: Tijd en wijzigingen
     runs-on: ubuntu-latest
+    outputs:
+      doorgaan: ${{ steps.besluit.outputs.doorgaan }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-      - name: Alleen de nieuwste versie van main publiceren
-        id: nieuwste
+      - id: besluit
         env:
           GH_TOKEN: ${{ github.token }}
-          GECONTROLEERD: ${{ github.event.workflow_run.head_sha }}
+          SCHEMA: ${{ github.event.schedule }}
+          FORCEREN: ${{ inputs.forceren }}
         run: |
-          NU=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
-          if [ "$NU" = "$GECONTROLEERD" ]; then
-            echo "doorgaan=ja" >> "$GITHUB_OUTPUT"
-          else
-            echo "Main is intussen verder ($NU). Deze oudere versie wordt niet gepubliceerd; de controle van de nieuwere versie publiceert straks."
-            echo "doorgaan=nee" >> "$GITHUB_OUTPUT"
+          set -eu
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            if [ "$(TZ=Europe/Amsterdam date +%z)" = "+0200" ]; then JUIST='0 21 * * *'; else JUIST='0 22 * * *'; fi
+            if [ "$SCHEMA" != "$JUIST" ]; then
+              echo "Dit is niet 23:00 Nederlandse tijd; de andere geplande run doet het werk."
+              echo "doorgaan=nee" >> "$GITHUB_OUTPUT"; exit 0
+            fi
           fi
+          VORIGE=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/gepubliceerd" --jq .object.sha 2>/dev/null || echo geen)
+          if [ "$VORIGE" = "$GITHUB_SHA" ] && [ "$FORCEREN" != "true" ]; then
+            echo "Main is niet veranderd sinds de vorige publicatie (${GITHUB_SHA::7}). Niets te doen."
+            echo "doorgaan=nee" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "Vorige publicatie: ${VORIGE::7}. Nu: ${GITHUB_SHA::7}. Controleren en publiceren."
+          echo "doorgaan=ja" >> "$GITHUB_OUTPUT"
+
+  controle:
+    needs: tijd
+    if: needs.tijd.outputs.doorgaan == 'ja'
+    uses: ./.github/workflows/controle-en-zip.yml
+    with:
+      browsertests: true
+
+  leerinhoud:
+    needs: tijd
+    if: needs.tijd.outputs.doorgaan == 'ja'
+    uses: ./.github/workflows/kwaliteitscontrole.yml
+
+  rekenlab:
+    needs: tijd
+    if: needs.tijd.outputs.doorgaan == 'ja'
+    uses: ./.github/workflows/rekenlab.yml
+
+  rekenhuis:
+    needs: tijd
+    if: needs.tijd.outputs.doorgaan == 'ja'
+    uses: ./.github/workflows/rekenhuis.yml
+
+  publiceren:
+    needs: [tijd, controle, leerinhoud, rekenlab, rekenhuis]
+    if: needs.tijd.outputs.doorgaan == 'ja'
+    runs-on: ubuntu-latest
+    # Zelfde groep als de handmatige publicatie: er loopt nooit meer dan één publicatie tegelijk.
+    concurrency:
+      group: mijndomein-handmatig
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        if: steps.nieuwste.outputs.doorgaan == 'ja'
         with:
           python-version: '3.12'
       - name: Afspraken controleren
-        if: steps.nieuwste.outputs.doorgaan == 'ja'
         run: python3 tools/controleer.py
       - name: SSH configureren
-        if: steps.nieuwste.outputs.doorgaan == 'ja'
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
@@ -62,10 +106,8 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/known_hosts
       - name: SFTP-bibliotheek installeren
-        if: steps.nieuwste.outputs.doorgaan == 'ja'
         run: pip install 'paramiko==3.5.1'
       - name: Site publiceren (nieuwe en gewijzigde bestanden, niets verwijderen)
-        if: steps.nieuwste.outputs.doorgaan == 'ja'
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -74,10 +116,38 @@ jobs:
           PUBLICATIE_MODUS: publiceren
         run: python3 .github/scripts/sftp_publiceer_site.py
       - name: Reservekopie van overschreven bestanden bewaren
-        if: ${{ always() && steps.nieuwste.outputs.doorgaan == 'ja' }}
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reservekopie-site
           path: deploy-backup/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Gepubliceerde versie markeren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/gepubliceerd" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/gepubliceerd" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/gepubliceerd -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          echo "Online staat nu ${GITHUB_SHA::7}."
+
+  melding:
+    needs: [tijd, controle, leerinhoud, rekenlab, rekenhuis, publiceren]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Issue maken
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATUM=$(TZ=Europe/Amsterdam date '+%d-%m-%Y')
+          gh issue create -R "$GITHUB_REPOSITORY" \
+            --title "Nachtcontrole of publicatie mislukt ($DATUM)" \
+            --body "De nachtelijke controle of publicatie is niet gelukt. De site online is niet veranderd.
+
+          Bekijk wat er misging: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+
+          Commit: ${GITHUB_SHA::7}"

@@ -1,12 +1,25 @@
 name: Rekenlab proefversie
+# Zuinig met minuten: draait bij een pull request alleen als deze app (of iets gedeelds) verandert,
+# niet zolang de pull request een concept is, en elke avond in "Nachtcontrole en publicatie".
 on:
   pull_request:
-  push:
-    branches: [feature/rekenengine-prototype]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'bronnen/rekenlab/**'
+      - 'site/wiskunde/rekenlab/**'
+      - 'site/gedeeld/**'
+      - 'site/terug.js'
+      - '.github/workflows/rekenlab.yml'
+  workflow_dispatch:
+  workflow_call:
+concurrency:
+  group: rekenlab-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   rekenlab:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
