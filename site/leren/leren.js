@@ -263,7 +263,7 @@
       } else {
         html += '<p style="margin:0">Bij dit leerdoel horen vooral vaardigheden. Kon je uitleggen hoe je zo\'n opgave aanpakt, met een voorbeeld?</p>';
       }
-      html += '<p style="margin:0">Vergelijk ook met de uitleg: <a href="' + esc(l.uitleg) + '" target="_blank" rel="noopener">uitleg in het lab (nieuw tabblad)</a>.</p>' +
+      html += '<p style="margin:0">Vergelijk ook met de uitleg: <a href="' + esc(l.uitleg) + '" data-venster="Uitleg" data-taak="Vergelijk met je braindump. Wat wist je niet?">bekijk de uitleg in het lab</a>.</p>' +
         '<div class="ol-row" role="group" aria-label="Hoe goed wist je dit?"><span class="ol-label">Hoe ging het?</span><div class="ol-seg" data-ld="' + l.key + '">' +
         '<button type="button" data-o="goed" aria-pressed="false">Ik wist bijna alles</button><button type="button" data-o="half" aria-pressed="false">Ongeveer de helft</button><button type="button" data-o="niet" aria-pressed="false">Bijna niets</button></div></div></fieldset>';
     });
@@ -363,7 +363,7 @@
     if (gen.length) {
       var banken = gen.map(function (l) { return l.bank; }).filter(function (b, i, a) { return a.indexOf(b) === i; });
       html += feedback('info', 'De oefentoets voor ' + (gewoon.length ? 'een deel van ' : '') + 'deze leerdoelen staat in het Toetslab.',
-        'Daar krijg je steeds nieuwe opgaven. ' + banken.map(function (b) { return '<a href="../toetslab/toetslab.html?toets=' + encodeURIComponent(b) + '" target="_blank" rel="noopener">Open de oefentoets in het Toetslab (nieuw tabblad)</a>'; }).join(' · '));
+        'Daar krijg je steeds nieuwe opgaven. ' + banken.map(function (b) { return '<a href="../toetslab/toetslab.html?toets=' + encodeURIComponent(b) + '" data-venster="Oefentoets in het Toetslab" data-taak="Maak de toets. Geef bij elke vraag eerlijk antwoord.">Open de oefentoets</a>'; }).join(' · '));
     }
     if (!gewoon.length) { w.innerHTML = html; return; }
     var rij = [];
@@ -496,21 +496,22 @@
     stopKlok();
     var stap = (STAAT.inoefen && STAAT.inoefen[l.key]) || 0;
     var stappen = [
-      { t: 'Bekijk het voorbeeld', d: 'Open de uitleg in het lab. Lees het voorbeeld. Volg elke stap en vraag je af waarom die stap er staat.', link: l.uitleg, linktekst: 'Open de uitleg (nieuw tabblad)' },
-      { t: 'Oefen met hulp', d: 'Maak drie opgaven in het lab. Zit je vast? Gebruik de hint of het stappenplan. Dat mag nu.', link: l.oefen, linktekst: 'Open het oefenen (nieuw tabblad)' },
-      { t: 'Oefen zonder hulp', d: 'Maak opgaven zonder hint en zonder stappenplan. Ga door tot je er drie achter elkaar goed hebt. Fout? Kijk wat er mis ging en begin opnieuw met tellen.', link: l.oefen, linktekst: 'Open het oefenen (nieuw tabblad)' },
+      { t: 'Bekijk het voorbeeld', d: 'Open de uitleg in het lab. Lees het voorbeeld. Volg elke stap en vraag je af waarom die stap er staat.', link: l.uitleg, linktekst: 'Open de uitleg' },
+      { t: 'Oefen met hulp', d: 'Maak drie opgaven in het lab. Zit je vast? Gebruik de hint of het stappenplan. Dat mag nu.', link: l.oefen, linktekst: 'Open het oefenen' },
+      { t: 'Oefen zonder hulp', d: 'Maak opgaven zonder hint en zonder stappenplan. Ga door tot je er drie achter elkaar goed hebt. Fout? Kijk wat er mis ging en begin opnieuw met tellen.', link: l.oefen, linktekst: 'Open het oefenen' },
       { t: 'Kijk terug', d: 'Hoe ging het zonder hulp?' }
     ];
     var html = '<h3 class="ol-h2">Begeleid inoefenen</h3><p class="ol-text" style="margin:0"><b>' + esc(l.t) + '</b></p><ol class="ol-steps">' +
       stappen.map(function (s, k) { return '<li' + (k === stap ? ' aria-current="step"' : '') + '><b>' + s.t + '</b>' + (k < stap ? ' ✓ <span class="ol-sr">klaar</span>' : '') + '</li>'; }).join('') + '</ol>';
     var s = stappen[stap];
     html += '<div class="ol-card" style="padding:14px"><p class="ol-label" style="margin:0">Stap ' + (stap + 1) + ': ' + s.t + '</p><p style="margin:0">' + s.d + '</p>';
-    if (s.link) html += '<p style="margin:0"><a href="' + esc(s.link) + '" target="_blank" rel="noopener">' + s.linktekst + '</a></p><div class="ol-row"><button type="button" class="ol-btn" id="z-stapklaar">Klaar, volgende stap</button>' + (stap ? '<button type="button" class="ol-btn-ghost" id="z-stapterug">Vorige stap</button>' : '') + '</div>';
+    if (s.link) html += '<p style="margin:0"><a href="' + esc(s.link) + '" data-venster="Stap ' + (stap + 1) + ': ' + s.t + '" data-taak="' + esc(s.d) + '" data-klaar="Klaar, naar stap ' + (stap + 2) + '">' + s.linktekst + '</a></p><div class="ol-row"><button type="button" class="ol-btn" id="z-stapklaar">Klaar, volgende stap</button>' + (stap ? '<button type="button" class="ol-btn-ghost" id="z-stapterug">Vorige stap</button>' : '') + '</div>';
     else html += '<div class="ol-seg" role="group" aria-label="Hoe ging het?"><button type="button" data-o="goed" aria-pressed="false">Drie keer goed, zonder hulp</button><button type="button" data-o="half" aria-pressed="false">Het lukte soms</button><button type="button" data-o="niet" aria-pressed="false">Het lukte nog niet</button></div><div id="z-oeffb"></div>';
     html += '</div>';
     w.innerHTML = html;
     function zet(n) { STAAT.inoefen = STAAT.inoefen || {}; STAAT.inoefen[l.key] = n; opslaan(); inoefenen(w, l); var b = $('#z-stapklaar') || $('#z-work .ol-seg button'); if (b) b.focus(); }
     if ($('#z-stapklaar')) $('#z-stapklaar').addEventListener('click', function () { zet(stap + 1); });
+    var vl = $('#z-work a[data-venster]'); if (vl) vl._klaar = function () { zet(stap + 1); };
     if ($('#z-stapterug')) $('#z-stapterug').addEventListener('click', function () { zet(stap - 1); });
     $$('#z-work .ol-seg button').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -655,6 +656,51 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
+
+  /* ---------- LABVENSTER: lab of Toetslab openen over de leerpagina ---------- */
+  var venster = $('#z-venster'), vframe = $('#z-vframe'), vterugFocus = null, vklaarFn = null;
+  function openVenster(a) {
+    var url = a.getAttribute('href');
+    vterugFocus = a; vklaarFn = a._klaar || null;
+    $('#z-vtitel').textContent = (LAB ? LAB.titel + ' · ' : '') + (a.dataset.venster || 'Lab');
+    $('#z-vtaak').textContent = a.dataset.taak || '';
+    $('#z-vklaar').textContent = vklaarFn ? '✓ ' + (a.dataset.klaar || 'Klaar') : 'Terug naar je leersessie';
+    $('#z-vterug').hidden = !vklaarFn;
+    $('#z-vnieuw').href = url;
+    vframe.title = $('#z-vtitel').textContent;
+    vframe.src = url;
+    venster.hidden = false;
+    document.body.classList.add('z-open');
+    $('#app').inert = true; $('#app').setAttribute('aria-hidden', 'true');
+    $('#z-vklaar').focus();
+  }
+  function sluitVenster(klaar) {
+    if (venster.hidden) return;
+    venster.hidden = true;
+    vframe.src = 'about:blank';
+    document.body.classList.remove('z-open');
+    $('#app').inert = false; $('#app').removeAttribute('aria-hidden');
+    var fn = vklaarFn; vklaarFn = null;
+    if (klaar && fn) fn();                                   // zet zelf de focus op de volgende stap
+    else if (vterugFocus && document.contains(vterugFocus)) vterugFocus.focus();
+  }
+  $('#z-vklaar').addEventListener('click', function () { sluitVenster(true); });
+  $('#z-vterug').addEventListener('click', function () { sluitVenster(false); });
+  $('#z-vnieuw').addEventListener('click', function () { sluitVenster(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !venster.hidden) { e.preventDefault(); sluitVenster(false); } });
+  vframe.addEventListener('load', function () {           // Escape werkt ook als je in het lab klikt
+    try {
+      var d = vframe.contentWindow.document;
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape') sluitVenster(false); });
+      // de knop "Zo leer je dit" in het lab zou de leerpagina in het venster openen: verbergen
+      Array.prototype.forEach.call(d.querySelectorAll('a.leren-link'), function (a) { a.hidden = true; });
+    } catch (e) {}
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-venster]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   // ctrl-klik: gewoon een nieuw tabblad
+    e.preventDefault(); openVenster(a);
+  });
 
   /* ---------- labkeuze ---------- */
   function toonLabkeuze() {
