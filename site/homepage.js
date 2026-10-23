@@ -6,6 +6,8 @@ function mountHome(){
  const site=window.SITE||{};
  $("titel").textContent=site.titel||"Oefenlab";document.title=site.titel||"Oefenlab";
  $("ondertitel").textContent=site.ondertitel||"";$("voettekst").textContent=site.voettekst||"";
+ // De daadwerkelijke publicatieversie komt uit versie.json, niet uit een ongepubliceerde PR.
+ const versionNode=$("siteversie");if(versionNode){fetch("versie.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&typeof v.siteversie==="string"&&v.siteversie.length<24)versionNode.textContent=" · "+v.siteversie;}).catch(()=>{});}
  if(!Array.isArray(window.ONDERDELEN)||!Array.isArray(window.VAKKEN)||!window.HOME_NIVEAUS){
   target.append(el("p","card","De lijst met onderdelen kan niet worden gelezen. Probeer de pagina opnieuw te laden."));return;
  }
