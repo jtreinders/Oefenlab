@@ -34,7 +34,7 @@ GitHub bevestigde de startbasis via de connector. `git fetch` werkte aanvankelij
 niet binnen de beperkte sandbox; met toegestane netwerktoegang werkte Git wel.
 Bij de eindcontrole was #85 inmiddels gemergd. Die ontwerpwijzigingen zijn met
 een conflictvrije rebase overgenomen; de twee apps zijn daarin ongewijzigd.
-De algemene sitebrowsercontrole wordt op deze eindbasis opnieuw uitgevoerd.
+De algemene sitebrowsercontrole is op deze eindbasis opnieuw geslaagd.
 Na #83 bevat #82 (`057cc8a`, merge `7bb67ef`) de gedeeltelijke restinvoer en
 Enter-bediening. Die blijven behouden. #84 bevat ontwerpvoorbeelden buiten de
 leerlingroute en is niet gewijzigd. Geen oude implementatie uit #83 teruggezet.
@@ -157,14 +157,23 @@ Opslagfouten: [geblokkeerd](rekenhuis-fase5b-beelden/fout-blocked.png),
   407-combinatiematrix is in deze ronde niet opnieuw uitgevoerd.
 - `tools/controleer.py`: **82 HTML-bestanden**, 36 onderdelen, alles in orde.
 - Bron/browserdistributies: **26 Rekenlab- en 32 Rekenhuis-modules** in orde.
-- Algemene sitebrowsercontrole: **66 pagina's in orde**, geen JS-/netwerkfouten.
-  Vier overloopwaarschuwingen op 390 px: de twee bekende Schakelingenlab-pagina's
-  (567/615 px) en `ontwerp/homepage-a.html` / `homepage-b.html` (407 px).
-  De ontwerpvoorbeelden kwamen via #84; geen wijziging buiten deze route.
-  Voorstel voor een afzonderlijk onderwerp: beoordeel de mobiele overloop van
-  beide ontwerpvoorbeelden. Rekenlab en Rekenhuis hebben geen waarschuwing.
+- Algemene sitebrowsercontrole op eindbasis #85: **66 pagina's in orde**, geen
+  JS-/netwerkfouten. Alleen de twee bekende overloopwaarschuwingen van
+  Schakelingenlab (567/615 px). De eerste run op #84 had daarnaast twee
+  ontwerpwaarschuwingen (407 px); die verdwijnen met de overgenomen #85.
+  Rekenlab en Rekenhuis hebben in beide runs geen waarschuwing.
 - `git diff --check`: geslaagd.
 - Browser: Chromium **154.0.8037.57**, Playwright **1.62.1**, Linux.
+
+## Nog uit te voeren praktijkproef
+
+Laat enkele leerlingen uit groep 5–8 zonder mondelinge uitleg een reeks maken,
+de beloning uitleggen, het huis vinden, een plant kopen/plaatsen en terugkeren
+voor een tweede reeks. Observeer waar zij hulp vragen; een geslaagde technische
+klikroute geldt niet als bewijs van begrip. Controleer op een fysieke telefoon
+en tablet ook het schermtoetsenbord, tikken op tegels, scrollen en herladen.
+Gebruik een apart browserprofiel voor een opslagfout en laat de leerling de
+herstelmelding volgen. Verwijder daarvoor geen bestaande leerlingvoortgang.
 
 ## Herhalen en bestanden
 

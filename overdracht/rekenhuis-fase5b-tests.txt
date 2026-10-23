@@ -308,3 +308,11 @@ LET OP  ontwerp/homepage-b.html: op 390 px breed is de pagina 407 px (horizontaa
 
 Browser: Chromium 154.0.8037.57; Playwright 1.62.1.
 Distributies: 26 Rekenlab-modules en 32 Rekenhuis-modules in orde. git diff --check: geslaagd.
+
+Algemene sitebrowsercontrole na overnemen actuele main 6a8e19e / PR #85
+..................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+66 pagina's in orde, 2 punt(en) om op te letten.
+
+Exitcode 0. Geen gewijzigde Rekenlab/Rekenhuis-bronnen in #85. GitHub-controles stonden bij de PR-controle nog in de wachtrij; geen groen CI-resultaat geclaimd.
