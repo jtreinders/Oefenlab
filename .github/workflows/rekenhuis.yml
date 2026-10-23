@@ -1,4 +1,4 @@
-name: Rekenhuis fase 1 tot en met 4B
+name: Rekenhuis en echte Rekenlab-koppeling 5A
 on: [pull_request]
 permissions:
   contents: read
@@ -13,6 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Browserdistributies controleren
+        run: |
+          python3 bronnen/rekenhuis/bouw-browser.py --check
+          python3 bronnen/rekenlab/bouw-browser.py --check
       - name: Munten, boosters, huis, landgoed, bouwfasen, visuele proef en migratie
         run: node --test bronnen/rekenhuis/tests/model.test.mjs
       - name: Browser klaarzetten
@@ -23,4 +27,6 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/rekenhuis/node_modules
           PYTHON: python3
-        run: node bronnen/rekenhuis/tests/browser.cjs
+        run: |
+          node bronnen/rekenhuis/tests/browser.cjs
+          node bronnen/rekenhuis/tests/browser-phase5a.cjs

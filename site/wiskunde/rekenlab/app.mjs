@@ -1,3 +1,4 @@
+import {deliverResult} from './delivery.mjs';
 import {mountIntegerLine} from './integer-line.mjs';
 import {skills,modules} from './skills.mjs';
 import {parse} from './rational.mjs';
@@ -87,8 +88,27 @@ $('reset').onclick=()=>{disposeLine.reset?.();for(const button of document.query
 $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
 $('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;$('exercise').hidden=true;$('setup').hidden=false;}else showResults(await rpc('abort'));});
 function showResults(summary){disposeLine();q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
+ $('result-title').focus();updateReward(summary);
  const ids=[...new Set(summary.results.map(r=>r.skillId))];$('result-skills').innerHTML=ids.map(id=>{const rows=summary.results.filter(r=>r.skillId===id),state=snapshot.learner.skills[id];return `<p><strong>${esc(skills[id].label)}</strong>: ${rows.filter(r=>r.correct).length}/${rows.length} goed · stap ${state.tier}/5 · ${state.mastered?'voorlopig beheerst':'nog oefenen'}.</p>`;}).join('');$('result-list').innerHTML=summary.results.map(r=>`<li>${esc(skills[r.skillId].label)}: ${r.correct?'✓ goed':'! verder oefenen'}${r.helped?' (met hulp)':''} · stap ${r.tier} · ${esc(r.variant)}</li>`).join('');}
-$('again').onclick=()=>{lastSummary=null;$('result').hidden=true;$('setup').hidden=false;};
+let deliveryNumber=0;
+async function updateReward(summary){
+ const number=++deliveryNumber;
+ $('reward-retry').hidden=true;
+ $('reward-status').textContent=summary.completedTen?'Je resultaat wordt aan Rekenhuis overgedragen…':'Geen munten: rond eerst een reeks van tien opgaven af.';
+ if(!summary.completedTen)return;
+ try{
+  const confirmation=await deliverResult(summary);
+  if(number!==deliveryNumber||lastSummary!==summary)return;
+  const r=confirmation.receipt;
+  $('reward-status').textContent=`✓ Beloning verwerkt en opgeslagen in je Rekenhuis: ${r.total} munten verdiend. Beheersingsbonus: ${r.mastery} munten.`+(confirmation.alreadyProcessed?' Deze reeks was al verwerkt. Je krijgt de munten één keer.':'');
+ }catch(error){
+  if(number!==deliveryNumber||lastSummary!==summary)return;
+  $('reward-status').textContent='! Beloning niet bevestigd. '+error.message+' Bewaar je resultaten als JSON als je later verder wilt.';
+  $('reward-retry').hidden=false;
+ }
+}
+$('reward-retry').onclick=()=>{if(lastSummary)updateReward(lastSummary);};
+$('again').onclick=()=>{++deliveryNumber;lastSummary=null;$('result').hidden=true;$('setup').hidden=false;};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(lastSummary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekenlab-resultaten.json';a.click();URL.revokeObjectURL(url);};
 let saved=null,savedRaw=null,parseFailed=false;try{savedRaw=localStorage.getItem('rekenlab_v1');saved=JSON.parse(savedRaw);}catch{parseFailed=!!savedRaw;}
 function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recovery_v1',savedRaw);}catch{}}
