@@ -1,0 +1,2 @@
+PASS nieuwste main #109: Scheidingslab en leerknop op 1280px; geen JS-/HTTP-fouten, externe verzoeken of overloop
+PASS nieuwste main #109: Scheidingslab en leerknop op 390px; geen JS-/HTTP-fouten, externe verzoeken of overloop

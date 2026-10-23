@@ -1,0 +1,25 @@
+{
+  "base": "89ebe1cf48c52d7b82f258ecf80f25d707c6e8a1",
+  "passed": true,
+  "catalogEntries": 37,
+  "moved": [
+    {
+      "title": "Rekenhuis",
+      "url": "wiskunde/rekenhuis/index.html"
+    },
+    {
+      "title": "Rekenmachinehelpdesk fx-82NL+",
+      "url": "wiskunde/rekenmachine.html"
+    }
+  ],
+  "unchanged": "Alle overige catalogusvelden, bestaande vakken/kleuren, bronvermeldingen en alle sitebestanden buiten de zeven toegestane homepage-/catalogus-/testbestanden zijn bytegelijk aan main. Inclusief apps, beelden, fonts, Straling, Reflections, leeromgeving en Formulelab.",
+  "changed": [
+    "site/homepage-niveaus.js",
+    "site/homepage.js",
+    "site/index.html",
+    "site/onderdelen.js",
+    "site/ontwerp/tests/LEESMIJ.md",
+    "site/ontwerp/tests/homepage-b.cjs",
+    "site/terug.js"
+  ]
+}
