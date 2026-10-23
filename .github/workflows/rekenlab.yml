@@ -36,3 +36,8 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
           PYTHON: python3
         run: node bronnen/rekenlab/tests/browser-mobile.cjs
+      - name: Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)
+        env:
+          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
+          PYTHON: python3
+        run: node bronnen/rekenlab/tests/browser-language.cjs

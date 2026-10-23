@@ -26,7 +26,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'site')))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
-out=ROOT/'overdracht/rekenlab-feedback';out.mkdir(exist_ok=True)
+out=ROOT/'overdracht/rekenlab-taal-antwoordvormen/beelden';out.mkdir(parents=True,exist_ok=True)
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(**({'executable_path':os.environ['REKENLAB_BROWSER']} if os.environ.get('REKENLAB_BROWSER') else {}))
@@ -42,8 +42,10 @@ try:
    page.evaluate('(s)=>localStorage.setItem("rekenlab_v1",JSON.stringify(s))',fixture)
    page.reload();page.locator('#prompt').wait_for(state='visible')
    assert '10 : 5' in page.locator('#prompt').inner_text()
-   for raw,fragment in [('2','Vul in: 2 rest 0'),('3 rest 0','Je rest klopt'),('1 rest 5','nog een hele groep'),('2 rest 1','hele groepen goed'),('?','notatie niet'),('','Vul het aantal'),('2 rest 0','✓ Goed')]:
-    page.locator('#answer').fill(raw);page.locator('#check').press('Enter')
+   for raw,fragment in [('2','Vul bij rest 0 in'),('3 rest 0','Je rest klopt'),('1 rest 5','nog een hele groep'),('2 rest 1','hele groepen goed'),('?','aantal volle groepjes in als een heel getal'),('','Vul het aantal'),('2 rest 0','✓ Goed')]:
+    parts=raw.split(' rest ')
+    page.locator('#groups').fill(parts[0]);page.locator('#remainder').fill(parts[1] if len(parts)>1 else '')
+    page.locator('#check').press('Enter')
     page.wait_for_function('(t)=>document.getElementById("feedback").textContent.includes(t)',arg=fragment)
     feedback=page.locator('#feedback').inner_text()
     page.locator('#hint').click()

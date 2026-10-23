@@ -1,0 +1,1099 @@
+{
+  "mainBasis": "bc861e8",
+  "seedsPerTierVariant": 40,
+  "total": 11800,
+  "skills": [
+    {
+      "id": "a.mul",
+      "label": "Vermenigvuldigen met tafels",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "anchors",
+        "three-four",
+        "six-eight",
+        "seven-nine",
+        "extended"
+      ],
+      "contextTemplates": [
+        "Een zaal heeft # rij van # stoelen. Hoeveel stoelen zijn dat?",
+        "Een zaal heeft # rijen van # stoelen. Hoeveel stoelen zijn dat?",
+        "Er liggen # doosjes met elk # potloden. Hoeveel potloden zijn dat?",
+        "Een bakker legt op elk van # dienbladen # broodjes. Hoeveel broodjes zijn dat?",
+        "Een bakker legt op # dienblad # broodjes. Hoeveel broodjes zijn dat?",
+        "Er ligt # doosje met elk # potloden. Hoeveel potloden zijn dat?",
+        "Een zaal heeft # rijen van # stoel. Hoeveel stoelen zijn dat?",
+        "Een bakker legt op elk van # dienbladen # broodje. Hoeveel broodjes zijn dat?"
+      ],
+      "contextExamples": [
+        {
+          "tier": 1,
+          "variant": "context",
+          "seed": 1,
+          "prompt": "Een zaal heeft 1 rij van 2 stoelen. Hoeveel stoelen zijn dat?"
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "seed": 2,
+          "prompt": "Een zaal heeft 5 rijen van 10 stoelen. Hoeveel stoelen zijn dat?"
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "seed": 3,
+          "prompt": "Er liggen 10 doosjes met elk 9 potloden. Hoeveel potloden zijn dat?"
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "seed": 4,
+          "prompt": "Een bakker legt op elk van 10 dienbladen 8 broodjes. Hoeveel broodjes zijn dat?"
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "direct",
+          "prompt": "1 × 2 = ?",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "prompt": "Een zaal heeft 1 rij van 2 stoelen. Hoeveel stoelen zijn dat?",
+          "instruction": "Schrijf een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "a.divide",
+      "label": "Exact delen",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "inverse-table",
+        "split-dividend",
+        "scale-inverse"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "direct",
+          "prompt": "2 : 1 = ?",
+          "instruction": "Schrijf een heel getal. Bij deze opgave blijft niets over."
+        },
+        {
+          "tier": 1,
+          "variant": "inverse",
+          "prompt": "Verdeel 2 fiches gelijk over 1 bakje. Hoeveel fiches per bakje?",
+          "instruction": "Schrijf een heel getal. Bij deze opgave blijft niets over."
+        }
+      ]
+    },
+    {
+      "id": "a.missing",
+      "label": "Ontbrekende factor",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "inverse-table",
+        "split-dividend",
+        "scale-inverse"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "left",
+          "prompt": "? × 1 = 2",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "right",
+          "prompt": "1 × ? = 2",
+          "instruction": "Schrijf een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "a.remainder",
+      "label": "Delen met rest",
+      "cases": 400,
+      "forms": [
+        "remainder",
+        "whole"
+      ],
+      "structures": [
+        "quotient-remainder",
+        "leftovers",
+        "containers"
+      ],
+      "contextTemplates": [
+        "Verpak # kaarten in volle pakjes van #. Hoeveel kaarten blijven los over?",
+        "Er gaan # mensen mee. In één busje passen # mensen. Hoeveel voertuigen zijn minimaal nodig?",
+        "Er gaan # mensen mee. In één bus passen # mensen. Hoeveel voertuigen zijn minimaal nodig?",
+        "Er gaan # mensen mee. In één auto passen # mensen. Hoeveel voertuigen zijn minimaal nodig?"
+      ],
+      "contextExamples": [
+        {
+          "tier": 3,
+          "variant": "context",
+          "seed": 1,
+          "prompt": "Verpak 27 kaarten in volle pakjes van 2. Hoeveel kaarten blijven los over?"
+        },
+        {
+          "tier": 3,
+          "variant": "context",
+          "seed": 4,
+          "prompt": "Er gaan 69 mensen mee. In één busje passen 8 mensen. Hoeveel voertuigen zijn minimaal nodig?"
+        },
+        {
+          "tier": 3,
+          "variant": "context",
+          "seed": 7,
+          "prompt": "Er gaan 117 mensen mee. In één bus passen 10 mensen. Hoeveel voertuigen zijn minimaal nodig?"
+        },
+        {
+          "tier": 3,
+          "variant": "context",
+          "seed": 18,
+          "prompt": "Er gaan 41 mensen mee. In één auto passen 3 mensen. Hoeveel voertuigen zijn minimaal nodig?"
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "direct",
+          "prompt": "13 : 2 = ? Hoeveel volle groepjes van 2 kun je maken? Hoeveel blijft er over?",
+          "instruction": "Vul beide vakken in met hele getallen. Blijft er niets over? Vul bij rest 0 in."
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "prompt": "13 : 2 = ? Hoeveel volle groepjes van 2 kun je maken? Hoeveel blijft er over?",
+          "instruction": "Vul beide vakken in met hele getallen. Blijft er niets over? Vul bij rest 0 in."
+        }
+      ]
+    },
+    {
+      "id": "a.context",
+      "label": "Een bewerking kiezen",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "total",
+        "per-group",
+        "remaining-total",
+        "divide-after-removal"
+      ],
+      "contextTemplates": [
+        "# kind krijgt # stickers. Hoeveel stickers zijn nodig?",
+        "# kinderen krijgen elk # stickers. Hoeveel stickers zijn nodig?",
+        "# kinderen krijgen elk # sticker. Hoeveel stickers zijn nodig?",
+        "Verdeel # stickers gelijk over # kind. Hoeveel krijgt ieder?",
+        "Verdeel # stickers gelijk over # kinderen. Hoeveel krijgt ieder?",
+        "# kinderen krijgen elk # stickers. Hoeveel stickers zijn nodig? Op de tafel liggen ook # lege enveloppen.",
+        "Verdeel # stickers gelijk over # kinderen. Hoeveel krijgt ieder? Op de tafel liggen ook # lege enveloppen.",
+        "Er zijn # dozen met elk # boeken. Er worden # boeken uitgedeeld. Hoeveel boeken blijven over?",
+        "Er zijn # dozen met elk # boeken. Er wordt # boek uitgedeeld. Hoeveel boeken blijven over?",
+        "Van # kaartjes worden er eerst # apart gelegd. Verdeel de rest gelijk over # kinderen. Hoeveel krijgt ieder?",
+        "Er zijn # dozen met elk # boeken. Er worden # boeken uitgedeeld. Hoeveel boeken blijven over? Op de tafel liggen ook # lege enveloppen.",
+        "Er zijn # dozen met elk # boeken. Er wordt # boek uitgedeeld. Hoeveel boeken blijven over? Op de tafel liggen ook # lege enveloppen.",
+        "Van # kaartjes worden er eerst # apart gelegd. Verdeel de rest gelijk over # kinderen. Hoeveel krijgt ieder? Op de tafel liggen ook # lege enveloppen."
+      ],
+      "contextExamples": [
+        {
+          "tier": 1,
+          "variant": "multiply",
+          "seed": 1,
+          "prompt": "1 kind krijgt 2 stickers. Hoeveel stickers zijn nodig?"
+        },
+        {
+          "tier": 1,
+          "variant": "multiply",
+          "seed": 2,
+          "prompt": "5 kinderen krijgen elk 10 stickers. Hoeveel stickers zijn nodig?"
+        },
+        {
+          "tier": 1,
+          "variant": "multiply",
+          "seed": 33,
+          "prompt": "5 kinderen krijgen elk 1 sticker. Hoeveel stickers zijn nodig?"
+        },
+        {
+          "tier": 1,
+          "variant": "divide",
+          "seed": 1,
+          "prompt": "Verdeel 2 stickers gelijk over 1 kind. Hoeveel krijgt ieder?"
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "multiply",
+          "prompt": "1 kind krijgt 2 stickers. Hoeveel stickers zijn nodig?",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "divide",
+          "prompt": "Verdeel 2 stickers gelijk over 1 kind. Hoeveel krijgt ieder?",
+          "instruction": "Schrijf een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "a.order",
+      "label": "Bewerkingsvolgorde",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "1:product-first",
+        "1:parentheses",
+        "2:product-first",
+        "2:parentheses",
+        "3:product-first",
+        "3:parentheses",
+        "4:product-first",
+        "4:parentheses",
+        "5:product-first",
+        "5:parentheses"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "product-first",
+          "prompt": "5 + 2 × 2 = ?",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "parentheses",
+          "prompt": "(5 + 2) × 2 = ?",
+          "instruction": "Schrijf een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "b.recognize",
+      "label": "Breuken herkennen",
+      "cases": 400,
+      "forms": [
+        "fraction"
+      ],
+      "structures": [
+        "unit",
+        "nonunit",
+        "improper"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "strip",
+          "prompt": "Welk deel is gekleurd? Eén geheel bestaat uit 2 gelijke delen. Schrijf een breuk.",
+          "instruction": "Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is."
+        },
+        {
+          "tier": 1,
+          "variant": "numberline",
+          "prompt": "Welk deel is gekleurd? Eén geheel bestaat uit 2 gelijke delen. Schrijf een breuk.",
+          "instruction": "Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is."
+        }
+      ]
+    },
+    {
+      "id": "b.equivalent",
+      "label": "Gelijkwaardige breuken",
+      "cases": 600,
+      "forms": [
+        "fraction",
+        "whole"
+      ],
+      "structures": [
+        "expand",
+        "missing-numerator",
+        "missing-denominator"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "expand",
+          "prompt": "Schrijf een gelijkwaardige breuk voor 1/2 met noemer 6.",
+          "instruction": "Schrijf een breuk met noemer 6. De noemer is het getal onder de breukstreep."
+        },
+        {
+          "tier": 1,
+          "variant": "missing",
+          "prompt": "1/2 = ?/6. Welke teller ontbreekt?",
+          "instruction": "Vul het ontbrekende hele getal in. De teller staat boven de breukstreep; de noemer eronder."
+        },
+        {
+          "tier": 1,
+          "variant": "denominator",
+          "prompt": "1/2 = 3/?. Welke noemer ontbreekt?",
+          "instruction": "Vul het ontbrekende hele getal in. De teller staat boven de breukstreep; de noemer eronder."
+        }
+      ]
+    },
+    {
+      "id": "b.simplify",
+      "label": "Breuken vereenvoudigen",
+      "cases": 400,
+      "forms": [
+        "fraction"
+      ],
+      "structures": [
+        "prime-factor",
+        "composite-factor"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "proper",
+          "prompt": "Vereenvoudig 2/4 zo ver mogelijk.",
+          "instruction": "Schrijf een breuk als teller/noemer, bijvoorbeeld 3/4. De teller staat boven de breukstreep; de noemer eronder."
+        },
+        {
+          "tier": 1,
+          "variant": "improper",
+          "prompt": "Vereenvoudig 2/4 zo ver mogelijk.",
+          "instruction": "Schrijf een breuk als teller/noemer, bijvoorbeeld 3/4. De teller staat boven de breukstreep; de noemer eronder."
+        }
+      ]
+    },
+    {
+      "id": "b.compare",
+      "label": "Breuken vergelijken",
+      "cases": 800,
+      "forms": [
+        "choice"
+      ],
+      "structures": [
+        "same",
+        "different",
+        "same-numerator",
+        "benchmark"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "same",
+          "prompt": "Vul <, = of > in: 1/2 … 1/2",
+          "instruction": "Typ één teken: <, = of >."
+        },
+        {
+          "tier": 1,
+          "variant": "different",
+          "prompt": "Vul <, = of > in: 1/2 … 1/4",
+          "instruction": "Typ één teken: <, = of >."
+        },
+        {
+          "tier": 1,
+          "variant": "same-numerator",
+          "prompt": "Vul <, = of > in: 1/2 … 1/4",
+          "instruction": "Typ één teken: <, = of >."
+        },
+        {
+          "tier": 1,
+          "variant": "benchmark",
+          "prompt": "Vul <, = of > in: 1/2 … 1/2",
+          "instruction": "Typ één teken: <, = of >."
+        }
+      ]
+    },
+    {
+      "id": "b.order",
+      "label": "Breuken ordenen",
+      "cases": 400,
+      "forms": [
+        "sequence"
+      ],
+      "structures": [
+        "same-denominator",
+        "same-numerator",
+        "unlike",
+        "benchmark"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "ascending",
+          "prompt": "Zet 1/2 ; 2/2 ; 0/2 van klein naar groot. Scheid met een puntkomma.",
+          "instruction": "Zet een puntkomma tussen de antwoorden, bijvoorbeeld 2;3;4."
+        },
+        {
+          "tier": 1,
+          "variant": "descending",
+          "prompt": "Zet 1/2 ; 2/2 ; 0/2 van groot naar klein. Scheid met een puntkomma.",
+          "instruction": "Zet een puntkomma tussen de antwoorden, bijvoorbeeld 2;3;4."
+        }
+      ]
+    },
+    {
+      "id": "b.add",
+      "label": "Breuken optellen",
+      "cases": 400,
+      "forms": [
+        "fraction"
+      ],
+      "structures": [
+        "same",
+        "multiple",
+        "coprime",
+        "shared-factor"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "same",
+          "prompt": "1/2 + 1/2 = ?",
+          "instruction": "Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is."
+        },
+        {
+          "tier": 1,
+          "variant": "different",
+          "prompt": "1/2 + 2/6 = ?",
+          "instruction": "Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is."
+        }
+      ]
+    },
+    {
+      "id": "b.subtract",
+      "label": "Breuken aftrekken",
+      "cases": 400,
+      "forms": [
+        "fraction"
+      ],
+      "structures": [
+        "same",
+        "multiple",
+        "coprime",
+        "shared-factor"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "same",
+          "prompt": "1/2 − 1/2 = ?",
+          "instruction": "Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is."
+        },
+        {
+          "tier": 1,
+          "variant": "different",
+          "prompt": "1/2 − 2/6 = ?",
+          "instruction": "Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is."
+        }
+      ]
+    },
+    {
+      "id": "b.quantity",
+      "label": "Breuk van een hoeveelheid",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "unit",
+        "nonunit",
+        "scale-factor"
+      ],
+      "contextTemplates": [
+        "Van # appels wordt #/# gebruikt. Hoeveel appels zijn dat?",
+        "Van # leerlingen komt #/# op de fiets. Hoeveel leerlingen zijn dat?"
+      ],
+      "contextExamples": [
+        {
+          "tier": 1,
+          "variant": "context",
+          "seed": 1,
+          "prompt": "Van 10 appels wordt 1/2 gebruikt. Hoeveel appels zijn dat?"
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "seed": 4,
+          "prompt": "Van 16 leerlingen komt 1/4 op de fiets. Hoeveel leerlingen zijn dat?"
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "direct",
+          "prompt": "Bereken 1/2 van 10 gram.",
+          "instruction": "Schrijf het aantal als een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "prompt": "Van 10 appels wordt 1/2 gebruikt. Hoeveel appels zijn dat?",
+          "instruction": "Schrijf het aantal als een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "c.read",
+      "label": "Tabel aflezen",
+      "cases": 400,
+      "forms": [
+        "number"
+      ],
+      "structures": [
+        "value",
+        "difference",
+        "extreme"
+      ],
+      "contextTemplates": [
+        "Bij een meting zijn waarden voor x en y genoteerd. Lees de tabel. Wat is y bij x = #?",
+        "Bij een meting zijn waarden voor x en y genoteerd. Hoeveel verandert y van x = # naar x = #? Bereken de nieuwe y min de vorige y. Gebruik een minteken als y kleiner wordt.",
+        "Bij een meting zijn waarden voor x en y genoteerd. Bij welke x-waarde is y het grootst? Schrijf de eerste x-waarde als er meer zijn.",
+        "Bij een meting zijn waarden voor x en y genoteerd. Bij welke x-waarde is y het kleinst? Schrijf de eerste x-waarde als er meer zijn.",
+        "Bij een meting zijn waarden voor x en y genoteerd. Hoeveel verandert y van x = -# naar x = -#? Bereken de nieuwe y min de vorige y. Gebruik een minteken als y kleiner wordt.",
+        "Bij een meting zijn waarden voor x en y genoteerd. Lees de tabel. Wat is y bij x = -#?",
+        "Bij een meting zijn waarden voor x en y genoteerd. Hoeveel verandert y van x = -# naar x = #? Bereken de nieuwe y min de vorige y. Gebruik een minteken als y kleiner wordt."
+      ],
+      "contextExamples": [
+        {
+          "tier": 1,
+          "variant": "context",
+          "seed": 1,
+          "prompt": "Bij een meting zijn waarden voor x en y genoteerd. Lees de tabel. Wat is y bij x = 2?"
+        },
+        {
+          "tier": 2,
+          "variant": "context",
+          "seed": 1,
+          "prompt": "Bij een meting zijn waarden voor x en y genoteerd. Hoeveel verandert y van x = 2 naar x = 3? Bereken de nieuwe y min de vorige y. Gebruik een minteken als y kleiner wordt."
+        },
+        {
+          "tier": 3,
+          "variant": "context",
+          "seed": 2,
+          "prompt": "Bij een meting zijn waarden voor x en y genoteerd. Bij welke x-waarde is y het grootst? Schrijf de eerste x-waarde als er meer zijn."
+        },
+        {
+          "tier": 3,
+          "variant": "context",
+          "seed": 6,
+          "prompt": "Bij een meting zijn waarden voor x en y genoteerd. Bij welke x-waarde is y het kleinst? Schrijf de eerste x-waarde als er meer zijn."
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "row",
+          "prompt": "Lees de tabel. Wat is y bij x = 2?",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        },
+        {
+          "tier": 1,
+          "variant": "context",
+          "prompt": "Bij een meting zijn waarden voor x en y genoteerd. Lees de tabel. Wat is y bij x = 2?",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        }
+      ]
+    },
+    {
+      "id": "c.fill",
+      "label": "Tabel aanvullen",
+      "cases": 400,
+      "forms": [
+        "number"
+      ],
+      "structures": [
+        "increasing",
+        "decreasing",
+        "unequal-x"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "next",
+          "prompt": "Bij een gelijke stap in x verandert y steeds evenveel. Vul de lege waarde in.",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        },
+        {
+          "tier": 1,
+          "variant": "gap",
+          "prompt": "Bij een gelijke stap in x verandert y steeds evenveel. Vul de lege waarde in.",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        }
+      ]
+    },
+    {
+      "id": "c.point",
+      "label": "Punten plaatsen",
+      "cases": 400,
+      "forms": [
+        "coordinates"
+      ],
+      "structures": [
+        "positive-x:positive-y",
+        "positive-x:negative-y",
+        "negative-x:positive-y",
+        "negative-x:negative-y"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "one",
+          "prompt": "Plaats (3; 4) in het assenstelsel.",
+          "instruction": "Plaats de gevraagde punten. Bij (x; y) ga je eerst horizontaal naar x en dan verticaal naar y."
+        },
+        {
+          "tier": 1,
+          "variant": "two",
+          "prompt": "Plaats (3; 4) en (5; 5) in het assenstelsel.",
+          "instruction": "Plaats de gevraagde punten. Bij (x; y) ga je eerst horizontaal naar x en dan verticaal naar y."
+        }
+      ]
+    },
+    {
+      "id": "c.formula",
+      "label": "Formule naar tabel",
+      "cases": 400,
+      "forms": [
+        "table"
+      ],
+      "structures": [
+        "proportional",
+        "positive-intercept",
+        "negative-intercept",
+        "decreasing",
+        "positive-half-coefficient",
+        "negative-half-coefficient"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "regel",
+          "prompt": "Vul de tabel in bij y = 1 × x + 0.",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        },
+        {
+          "tier": 1,
+          "variant": "verband",
+          "prompt": "Vul de tabel in bij y = 1 × x + 0.",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        }
+      ]
+    },
+    {
+      "id": "c.graph",
+      "label": "Lineaire grafiek tekenen",
+      "cases": 400,
+      "forms": [
+        "graph"
+      ],
+      "structures": [
+        "proportional",
+        "positive-intercept",
+        "negative-intercept",
+        "decreasing",
+        "positive-half-coefficient",
+        "negative-half-coefficient"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "regel",
+          "prompt": "Bereken de tabel bij y = 1 × x + 0. Kies een schaal. Plaats de vier tabelpunten. Kies daarna twee lijnpunten om de rechte lijn te tekenen.",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        },
+        {
+          "tier": 1,
+          "variant": "verband",
+          "prompt": "Bereken de tabel bij y = 1 × x + 0. Kies een schaal. Plaats de vier tabelpunten. Kies daarna twee lijnpunten om de rechte lijn te tekenen.",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        }
+      ]
+    },
+    {
+      "id": "c.interpret",
+      "label": "Grafiek interpreteren",
+      "cases": 400,
+      "forms": [
+        "number",
+        "choice"
+      ],
+      "structures": [
+        "value",
+        "interval-change",
+        "direction"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "value",
+          "prompt": "Lees de grafiek. Wat is y bij x = 1?",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        },
+        {
+          "tier": 1,
+          "variant": "growth",
+          "prompt": "Hoeveel verandert y van x = 1 naar x = 2? Bereken de nieuwe y min de vorige y. Gebruik een minteken als y kleiner wordt.",
+          "instruction": "Vul getallen in. Gebruik een komma voor decimalen, bijvoorbeeld 0,5. Een exacte breuk zoals 1/2 mag ook."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.003",
+      "label": "Plaatswaarde van gehele getallen",
+      "cases": 400,
+      "forms": [
+        "whole",
+        "sequence"
+      ],
+      "structures": [
+        "digit-value",
+        "decompose",
+        "compose",
+        "regroup"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "digit-value",
+          "prompt": "Welke waarde heeft het cijfer op de plaats van de tientallen in 11?",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "place-transform",
+          "prompt": "Splits 11 in de waarden van de cijfers. Geef de waarden van tientallen, eenheden in die volgorde, gescheiden door puntkomma's.",
+          "instruction": "Zet een puntkomma tussen de antwoorden, bijvoorbeeld 2;3;4."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.004",
+      "label": "Gehele getallen vergelijken en ordenen",
+      "cases": 400,
+      "forms": [
+        "choice",
+        "sequence"
+      ],
+      "structures": [
+        "less",
+        "greater",
+        "equal",
+        "descending",
+        "ascending"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "compare",
+          "prompt": "Vergelijk 16 en 19. Typ <, > of =: 16 … 19",
+          "instruction": "Typ één teken: <, = of >."
+        },
+        {
+          "tier": 1,
+          "variant": "order",
+          "prompt": "Zet 1, 4, 7 van groot naar klein. Scheid de getallen met puntkomma's.",
+          "instruction": "Zet een puntkomma tussen de antwoorden, bijvoorbeeld 2;3;4."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.006",
+      "label": "Gehele getallen afronden",
+      "cases": 400,
+      "forms": [
+        "whole",
+        "choice"
+      ],
+      "structures": [
+        "lower",
+        "upper",
+        "tie"
+      ],
+      "contextTemplates": [
+        "Een teller geeft # aan. Rond # af op tientallen.",
+        "Een teller geeft # aan. Rond # af op tienduizendtallen.",
+        "Een teller geeft # aan. Rond # af op honderdtallen.",
+        "Een teller geeft # aan. Rond # af op duizendtallen.",
+        "Een teller geeft # aan. Rond # af op tientallen. Typ één van de getoonde waarden.",
+        "Een teller geeft # aan. Rond # af op tienduizendtallen. Typ één van de getoonde waarden.",
+        "Een teller geeft # aan. Rond # af op honderdtallen. Typ één van de getoonde waarden.",
+        "Een teller geeft # aan. Rond # af op duizendtallen. Typ één van de getoonde waarden.",
+        "Een teller geeft # aan. Rond # af op honderdduizendtallen.",
+        "Een teller geeft # aan. Rond # af op honderdduizendtallen. Typ één van de getoonde waarden."
+      ],
+      "contextExamples": [
+        {
+          "tier": 4,
+          "variant": "round-direct",
+          "seed": 1,
+          "prompt": "Een teller geeft 91834 aan. Rond 91834 af op tientallen."
+        },
+        {
+          "tier": 4,
+          "variant": "round-direct",
+          "seed": 2,
+          "prompt": "Een teller geeft 88262 aan. Rond 88262 af op tienduizendtallen."
+        },
+        {
+          "tier": 4,
+          "variant": "round-direct",
+          "seed": 9,
+          "prompt": "Een teller geeft 18367 aan. Rond 18367 af op honderdtallen."
+        },
+        {
+          "tier": 4,
+          "variant": "round-direct",
+          "seed": 11,
+          "prompt": "Een teller geeft 97500 aan. Rond 97500 af op duizendtallen."
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "round-direct",
+          "prompt": "Rond 94 af op tientallen.",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "choose-rounded",
+          "prompt": "Rond 94 af op tientallen. Typ één van de getoonde waarden.",
+          "instruction": "Typ één van de getoonde antwoorden."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.007",
+      "label": "Optel- en aftrekfeiten tot 20",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "difference",
+        "sum",
+        "missing-subtrahend",
+        "missing-addend",
+        "missing-minuend"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "direct-fact",
+          "prompt": "1 − 0 = ?",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "missing-number",
+          "prompt": "1 − ? = 1",
+          "instruction": "Schrijf een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.008",
+      "label": "Optellen van gehele getallen",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "no-carry",
+        "missing-addend",
+        "one-carry",
+        "chain-carry"
+      ],
+      "contextTemplates": [
+        "Een drukkerij heeft # kaarten klaar. Er komen # bij. Hoeveel zijn het samen?",
+        "Er waren # kaarten. Na een levering zijn er #. Hoeveel kaarten kwamen erbij?"
+      ],
+      "contextExamples": [
+        {
+          "tier": 5,
+          "variant": "sum",
+          "seed": 1,
+          "prompt": "Een drukkerij heeft 11022 kaarten klaar. Er komen 43 bij. Hoeveel zijn het samen?"
+        },
+        {
+          "tier": 5,
+          "variant": "missing-addend",
+          "seed": 1,
+          "prompt": "Er waren 43 kaarten. Na een levering zijn er 11065. Hoeveel kaarten kwamen erbij?"
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "sum",
+          "prompt": "0 + 29 = ?",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "missing-addend",
+          "prompt": "? + 0 = 29",
+          "instruction": "Schrijf een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.009",
+      "label": "Aftrekken van gehele getallen",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "no-borrow",
+        "missing-subtrahend",
+        "missing-minuend",
+        "one-borrow",
+        "zero-chain-borrow"
+      ],
+      "contextTemplates": [
+        "Van # kaarten worden er # verstuurd. Hoeveel blijven er over?",
+        "Na het versturen van # kaarten blijven er # over. Hoeveel waren er eerst?",
+        "Van # kaarten blijven er # over. Hoeveel kaarten zijn verstuurd?"
+      ],
+      "contextExamples": [
+        {
+          "tier": 5,
+          "variant": "difference",
+          "seed": 2,
+          "prompt": "Van 54087 kaarten worden er 9 verstuurd. Hoeveel blijven er over?"
+        },
+        {
+          "tier": 5,
+          "variant": "missing-number",
+          "seed": 1,
+          "prompt": "Na het versturen van 11022 kaarten blijven er 43 over. Hoeveel waren er eerst?"
+        },
+        {
+          "tier": 5,
+          "variant": "missing-number",
+          "seed": 2,
+          "prompt": "Van 54087 kaarten blijven er 54078 over. Hoeveel kaarten zijn verstuurd?"
+        }
+      ],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "difference",
+          "prompt": "29 − 29 = ?",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "missing-number",
+          "prompt": "29 − ? = 0",
+          "instruction": "Schrijf een heel getal."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.002",
+      "label": "Gehele getallen lezen en schrijven",
+      "cases": 400,
+      "forms": [
+        "whole",
+        "choice"
+      ],
+      "structures": [
+        "small-name",
+        "reversed-tens",
+        "hundreds-or-more"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "word-to-number",
+          "prompt": "Schrijf in cijfers: twee. Spaties tussen duizendtallen mogen.",
+          "instruction": "Schrijf een heel getal."
+        },
+        {
+          "tier": 1,
+          "variant": "number-to-name-choice",
+          "prompt": "Welke getalnaam hoort bij 2? Kies een antwoord.",
+          "instruction": "Kies één getalnaam."
+        }
+      ]
+    },
+    {
+      "id": "rk.g.005",
+      "label": "Gehele getallen op een getallenlijn",
+      "cases": 400,
+      "forms": [
+        "whole"
+      ],
+      "structures": [
+        "read-mark",
+        "missing-label",
+        "infer-step"
+      ],
+      "contextTemplates": [],
+      "contextExamples": [],
+      "examples": [
+        {
+          "tier": 1,
+          "variant": "read-mark",
+          "prompt": "Welk getal hoort bij de pijl?",
+          "instruction": "Schrijf een heel getal. De ruimte tussen twee streepjes noemen we een interval."
+        },
+        {
+          "tier": 1,
+          "variant": "missing-label",
+          "prompt": "Welk getal hoort bij het vraagteken?",
+          "instruction": "Schrijf een heel getal. De ruimte tussen twee streepjes noemen we een interval."
+        }
+      ]
+    }
+  ]
+}
