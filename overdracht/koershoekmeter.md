@@ -228,3 +228,9 @@ browser-touch-events (CDP):
 Niet getest op fysieke telefoon, digibord, Chromebook of met schermlezer.
 De automatische test monteert de echte constructiestap voor de oriëntatiematrix;
 zij is geen volledige leerlingdoorloop van elke willekeurige constructieopgave.
+
+Ook de sitebrede `tools/browsertest.py` is geslaagd: 66 pagina's op beide
+schermbreedtes, geen fouten. Uitgevoerd met de geïnstalleerde `/usr/bin/chromium`
+via een tijdelijke launcher, zonder het testbestand aan te passen. Alleen de twee
+al in `AGENTS.md` genoemde waarschuwingen voor horizontaal scrollen bij
+Schakelingenlab en het bijbehorende practicum blijven bestaan.
