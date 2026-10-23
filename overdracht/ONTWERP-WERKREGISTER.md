@@ -1,5 +1,5 @@
 # Oefenlab — ontwerpwerkregister
-Bijgewerkt: 23 oktober 2026. **Bron voor afspraken, uitvoering en resterend werk.** De ontwerpstudie (PR #85) en implementatievoorbereiding (PR #93) zijn naar main gemerged. Deze technische vervolgronde staat op `design/homepage-b-technische-controle-20261023`; geen automatische merge of wijziging van bestaande labs. De uitvoeringen G en H hieronder zijn historische standen; onderdeel I is de actuele teststand.
+Bijgewerkt: 23 oktober 2026. **Bron voor afspraken, uitvoering en resterend werk.** De ontwerpstudie (PR #85) en implementatievoorbereiding (PR #93) zijn naar main gemerged. Deze technische vervolgronde staat in PR #102 op `design/homepage-b-technische-controle-20261023`; geen automatische merge of wijziging van bestaande labs. De uitvoeringen G en H hieronder zijn historische standen; onderdeel I is de actuele teststand.
 
 Statuscodes: **Afgesproken** = ontwerpkeuze van eigenaar; **Proef** = alleen in `site/ontwerp/`; **Open** = nog uit te werken; **Te toetsen** = code aanwezig, werking niet gevalideerd; **Later onderzoeken** = geen besluit.
 
@@ -73,7 +73,7 @@ De eerdere proefcode koppelt catalogus en kaartafbeeldingen en maakt Rekenen als
 
 ### Bron, branch en reikwijdte
 - De acht opgegeven GitHub-bestanden en `AGENTS.md` gelezen. PR #93 is al gemerged op 23 oktober 2026 om 11:08 uur (Europe/Amsterdam); de bestaande PR kan geen vervolgwijzigingen ontvangen.
-- Oorspronkelijke branch `design/homepage-b-implementatie-20261023`: `f841991801a553fc29b05b456dc61a024a867952`. Actuele `main` bij begin en einde van de voorbereiding: `0ad50b34ac8a2eafbdda4de4b089f2e1c73a743c` (inclusief latere PR #95). Vervolgbranch vanaf deze main; werk van andere ontwikkelaars behouden.
+- Oorspronkelijke branch `design/homepage-b-implementatie-20261023`: `f841991801a553fc29b05b456dc61a024a867952`. Actuele `main` bij begin en einde van de voorbereiding: `0ad50b34ac8a2eafbdda4de4b089f2e1c73a743c` (inclusief latere PR #95). Vervolgbranch vanaf deze main, aangeboden als opvolg-PR #102; werk van andere ontwikkelaars behouden.
 - Alleen `site/ontwerp/` en dit werkregister gewijzigd. Productiehomepage, catalogus, gedeelde bestanden en individuele labs blijven buiten deze wijziging.
 - Git-checkout kon niet aanmelden bij de private repository. Daarom een lokale testsnapshot samengesteld uit de GitHub-connector, met de echte catalogus en de 40 unieke HTML-bestemmingen. De 36 beschikbare kaartbeelden en 10 fontbestanden van jtreinders.nl zijn met Git-blobhashes gecontroleerd: alle 46 exact gelijk aan de bestanden op GitHub.
 
@@ -109,14 +109,15 @@ Uitvoering: Playwright met de geïnstalleerde Microsoft Edge 155.0.4283.62, loka
 | Regressie | Proef A toont de volledige catalogus. Labnavigatiedemo blijft werken en bewaart antwoord en feedback bij werkvormwissel. De inhoud van `mountLab` is niet gewijzigd. |
 | Fouten en privacy | Geen JavaScript-fouten en geen externe verzoeken vanuit de geteste pagina's. Eén echte lokale HTTP 404: het niet opgehaalde Waterlab-beeld; de geforceerde afbeeldingsfout is een afzonderlijke test. |
 | Syntax | `node --check` geslaagd voor het proefscript en de browsertest. |
-| Repositorycontrole | `tools/controleer.py` uitgevoerd op de gedeeltelijke snapshot: exitcode 1 met 98 ontbrekende-bestandsmeldingen. Alle 98 verwijzen naar bestanden die wél op GitHub staan. Dit is geen geslaagde volledige repositorycontrole; laat CI deze op de volledige checkout herhalen. |
+| Repositorycontrole | Lokaal op de gedeeltelijke snapshot: exitcode 1 met 98 ontbrekende-bestandsmeldingen; alle 98 bestanden staan wél op GitHub. **Op volledige checkout geslaagd in GitHub Actions:** `tools/controleer.py` en `bronnen/tests/audit-controles.py`, run 39955158987 op commit `cbc669eb70594b389a812ebdd07fa54068bad2c6`. De zware browser- en zipjobs zijn overgeslagen, zoals bedoeld voor deze PR. |
 
 Herhaalbare test: `site/ontwerp/tests/homepage-b.cjs`; uitvoerinstructies in `site/ontwerp/tests/LEESMIJ.md`. Geen nieuwe workflow of buildstap toegevoegd. De volledige `tools/browsertest.py` is niet gedraaid op deze onvolledige snapshot; de gerichte Playwright-test dekt de gewijzigde homepage en de twee gedeelde proefpagina's.
 
 ### Open werkpunten en publicatierisico's
 1. **Waterlab-beeld verifiëren vanuit een volledige checkout.** Het juiste pad en het bestand staan op GitHub, maar de connector kan dit binaire bestand niet uitlezen. `https://jtreinders.nl/img/waterlab.jpg` gaf tijdens de controle HTTP 404. Daarom geen vervangend beeld toegevoegd en de beeldtest bewust niet groen gemaakt.
-2. Lichte repositorycontrole op de volledige GitHub-checkout laten slagen; CI-status controleren op de opvolg-PR. De lokale snapshotfouten zijn geen bewijs van ontbrekende bronbestanden.
-3. Echte iPhone/Safari-, Android- en schermlezercontrole met docent/leerling, plus andere browserengine (Firefox/WebKit), blijven open. De Edge-schermbreedtetests zijn geen fysieke apparaattests en bewijzen geen volledige WCAG-conformiteit.
-4. Niveaus blijven vrije teksten: leerlingen zien nu expliciet dat de filter het hele label vergelijkt. Een echte niveau-indeling en eventuele catalogusmigratie zijn een afzonderlijke vervolgopdracht.
-5. **Publicatie blijft geblokkeerd zonder expliciet releaseakkoord.** Ook na een groene CI is dit uitsluitend een ontwerp-proef; geen wijziging van `site/index.html` of `site/onderdelen.js`, geen merge en geen publicatie.
+2. Echte iPhone/Safari-, Android- en schermlezercontrole met docent/leerling, plus andere browserengine (Firefox/WebKit), blijven open. De Edge-schermbreedtetests zijn geen fysieke apparaattests en bewijzen geen volledige WCAG-conformiteit.
+3. Niveaus blijven vrije teksten: leerlingen zien nu expliciet dat de filter het hele label vergelijkt. Een echte niveau-indeling en eventuele catalogusmigratie zijn een afzonderlijke vervolgopdracht.
+4. **Publicatie blijft geblokkeerd zonder expliciet releaseakkoord.** Ook na een groene CI is dit uitsluitend een ontwerp-proef; geen wijziging van `site/index.html` of `site/onderdelen.js`, geen merge en geen publicatie.
 
+
+CI-bewijs: [Controle en zip — geslaagde lichte controle](https://github.com/jtreinders/Oefenlab/actions/runs/39955158987). PR #102 is niet gemerged; er is geen publicatie gestart. Deze laatste registeraanvulling verandert alleen documentatie.
