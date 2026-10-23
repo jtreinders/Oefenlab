@@ -155,3 +155,76 @@ Niet getest:
 - **Titel:** Koershoekmeter
 - **Soort:** Oefenen
 - **Tekst:** Meet en teken hoeken met de koershoekmeter. Eerst schatten, dan precies meten, met een vergrootglas om goed af te lezen.
+
+## Integratiecontrole 23 oktober 2026
+
+Uitgevoerd op actuele `main` (`6a8e19e`), in een afzonderlijke branch.
+De historische beschrijving hierboven is geen actuele foutenlijst: de losse app
+laadt inmiddels `../terug.js` en de gedeelde instrumenttekening.
+
+### Opgeloste verschillen in Driehoeken tekenen
+
+- De rode lijn kan nu over de lijn zelf worden vastgepakt, zoals in de losse app.
+  Bij loslaten binnen 1,5° van nul klikt zij op de noordpijl vast.
+- Vastklikken van het midden gebeurt bij loslaten met muis/aanraking. Met
+  pijltjestoetsen kun je nu van een vastgeklikt punt weg: voorheen trok iedere
+  toetsdruk het instrument onmiddellijk terug. Verplaatsen blijft 1 px of,
+  met Shift, 10 px; toetsenbordverplaatsing blijft binnen het werkblad.
+- Een keuzelijst laat de pijltjestoetsen ook het tekenpunt en vergrootglas
+  bedienen. A/D, Q/E en de knoppen voor halve graden blijven beschikbaar.
+- Het SVG-vergrootglas wordt met `display:none` verborgen. Het HTML-attribuut
+  `hidden` op een SVG-groep verbergt deze niet betrouwbaar in Chromium.
+- Zonder expliciete draairichting kiest de beoordeling het hoogste van de twee
+  mogelijke benen. De oude keuze testte alleen of één richting positief was;
+  bij bijvoorbeeld een basisrichting van 135° koos zij het lagere been.
+  Expliciete linksom/rechtsom-opdrachten blijven hun opgegeven kant beoordelen.
+  De hint voor 360 min de hoek houdt rekening met de opgegeven draairichting.
+
+### Bewust behouden
+
+- De losse app en `site/wiskunde/koershoekmeter-instrument.js` zijn niet gewijzigd.
+  Beide gebruiken al `OefenlabKoershoekmeter.maak`: 360 graadstreepjes, getallen
+  per 10°, Nederlandse windrichtingen en dezelfde rode en zwarte knoppen.
+  De bronkopie van de instrumenttekening is gelijk aan het sitebestand.
+- Het constructiebord gebruikt cm en een omgekeerde y-as; de losse app gebruikt
+  schermcoördinaten. De eigen interactie vertaalt naar deze coördinaten en
+  behoudt de opeenvolgende constructiestappen, liniaal, passer en snijpunten.
+  Deze logica is daarom niet vervangen door die van de meetoefeningen.
+- Constructies behouden hun 1,5° tolerantie (de losse meetoefeningen 2°),
+  controle op midden/noordpijl/rode lijn en de voorgeschreven kant van het been.
+- Schaalbare instrumentgrootte, de knop die het tekenpunt op de rode lijn zet,
+  de 2,2× lens en het verslepen van de lens blijven bestaan. De lens neemt
+  aanrakingen op haar eigen oppervlak over, net als in de losse app.
+- De zeven lespagina's bevatten dezelfde gegenereerde constructiebibliotheek.
+  Ze zijn opnieuw gebouwd uit `bronnen/vlakke-figuren/tools.js`; er is geen
+  tweede instrumenttekening of nieuwe handmatig onderhouden kopie toegevoegd.
+
+### Reproduceerbare tests
+
+Start `python3 -m http.server 8000 --directory site` en voer met een Python-omgeving
+met Playwright uit:
+
+```
+python bronnen/vlakke-figuren/tests/koershoekmeter.py
+```
+
+Standaard gebruikt de test `/usr/bin/chromium`; wijzig dit met `CHROMIUM`.
+Een ander serveradres kan met `OEFENLAB_TEST_URL` (inclusief afsluitende slash).
+
+Geslaagd in Chromium op 1280×900 en 390×900, op telefoonformaat ook via echte
+browser-touch-events (CDP):
+
+- 18 combinaties van basisrichting en expliciete draairichting per formaat:
+  goede been geaccepteerd, spiegelbeeld afgewezen; plus zes gedraaide
+  constructies zonder expliciete draairichting.
+- Rode lijn verslepen en op nul vastklikken; midden vastklikken aan/uit;
+  zwarte knop slepen zonder de relatieve rode hoek te veranderen.
+- Halve graden voor meter en rode lijn; pijltjestoetsen en Shift;
+  tekenpunt via toetsenbord; vergrootglas aan/uit en toetsenbordbediening.
+- Beide apps openen zonder JavaScript-fouten, externe verzoeken of ontbrekende
+  bestanden; geen horizontale scroll op 390 px.
+- `python3 tools/controleer.py`: alles in orde (82 HTML-bestanden).
+
+Niet getest op fysieke telefoon, digibord, Chromebook of met schermlezer.
+De automatische test monteert de echte constructiestap voor de oriëntatiematrix;
+zij is geen volledige leerlingdoorloop van elke willekeurige constructieopgave.
