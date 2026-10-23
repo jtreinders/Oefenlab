@@ -1,4 +1,6 @@
-import {skills,tableBands,v2Variants,v21Variants,readingIds} from './skills.mjs';
+import {makeDecimalQuestion,decimalIds as decimalA,foutpatronen as feedbackA} from './kommagetallen/bouwronde2a/index.mjs';
+import {makeProductQuestion,foutpatronen as feedbackB} from './kommagetallen/bouwronde2b/runtime.mjs';
+import {skills,tableBands,v2Variants,v21Variants,v22Variants,readingIds} from './skills.mjs';
 import {generate as legacyGenerate,random} from './generators-v1.mjs';
 import {makeQuestion} from './generators-v2.mjs';
 import {parse,equal} from './rational.mjs';
@@ -12,21 +14,32 @@ export {generatorVersion};
 export function generate(options){
  const {skillId,tier=1,seed=1,questionId,generatorVersion:version=generatorVersion}=options;
  if(version==='1.0.0')return legacyGenerate(options);
- if(!['2.0.0','2.1.0',generatorVersion].includes(version))throw Error('Deze generatorversie wordt niet ondersteund');
+ if(!['2.0.0','2.1.0','2.2.0',generatorVersion].includes(version))throw Error('Deze generatorversie wordt niet ondersteund');
  const registered=Object.hasOwn(skills,skillId)?skills[skillId]:null;
- const historical=version==='2.0.0'?v2Variants:version==='2.1.0'?v21Variants:null;
+ const historical=version==='2.0.0'?v2Variants:version==='2.1.0'?v21Variants:version==='2.2.0'?v22Variants:null;
  const skill=registered&&(historical?(historical[skillId]?{...registered,variants:historical[skillId]}:null):registered);if(!skill||!Number.isInteger(tier)||tier<1||tier>5||!Number.isInteger(seed))throw Error('Ongeldige opgaveparameters');
  const variant=options.variant??skill.variants[(seed>>>0)%skill.variants.length];if(!skill.variants.includes(variant))throw Error('Onbekende variant');
  const focusTable=options.focusTable??options.features?.focusTable??undefined;
  if(focusTable!==undefined&&(skillId!=='a.mul'||!Number.isInteger(focusTable)||!tableBands[tier-1].includes(focusTable)))throw Error('Ongeldige gerichte tafel');
  // Versie 2 spreidt ook opeenvolgende seeds; versie 1 blijft bit-voor-bit gelijk.
  let mixed=seed>>>0;mixed=Math.imul(mixed^(mixed>>>16),0x45d9f3b);mixed=Math.imul(mixed^(mixed>>>16),0x45d9f3b);mixed^=mixed>>>16;
- const q=readingIds.includes(skillId)?makeReadingQuestion(skillId,tier,variant,random(mixed)):skill.module==='G'?makeIntegerQuestion(skillId,tier,variant,random(mixed)):makeQuestion(skill,tier,variant,random(mixed),{focusTable});
+ const q=skill.module==='D'?(decimalA.includes(skillId)?makeDecimalQuestion(skillId,tier,variant,random(mixed),{independentPlacement:true}):makeProductQuestion(skillId,tier,variant,random(mixed))):readingIds.includes(skillId)?makeReadingQuestion(skillId,tier,variant,random(mixed)):skill.module==='G'?makeIntegerQuestion(skillId,tier,variant,random(mixed)):makeQuestion(skill,tier,variant,random(mixed),{focusTable});
+ if(skill.module==='D'){
+  q.answer.hints??=q.hints;delete q.hints;
+  q.feedbackPatterns=decimalA.includes(skillId)?feedbackA:feedbackB;
+  if(!decimalA.includes(skillId)){
+   q.features={...q.features,numberRange:[0,[100,100,1000,1000,2000][tier-1]],
+    operations:skillId==='rk.g.040'?[variant==='missing'?'divide':'multiply',...(variant==='estimate'?['round']:[])]:skillId==='rk.g.041'?['divide',...(variant==='round'?['round']:[])]:['convert',...(variant==='approximate'?['round']:[])],
+    strategy:skillId==='rk.g.040'?'place-value-and-product':skillId==='rk.g.041'?'scale-both-numbers':'fraction-decimal-equivalence',
+    steps:2,conceptualComplexity:q.features.coverageKey,contextComplexity:variant==='context'?1:0,
+    coverageKey:variant==='context'?(skillId==='rk.g.040'?'product':'exact'):variant};
+  }
+ }
  // Een toevallig gelijkwaardige waarde is geen foutpatroon. Dit construeert
  // alleen kandidaatfouten; leerlingantwoorden blijven via check.mjs lopen.
  q.patterns=(q.patterns||[]).filter(p=>q.answer.kind==='choice'?p.value!==q.answer.value:!equal(parse(p.value),parse(q.answer.value)));
  const numbers=[];function collect(x){if(typeof x==='number')numbers.push(x);else if(x&&typeof x==='object')Object.values(x).forEach(collect);}collect(q.data);
- return {...q,questionId:questionId||`${skillId}:${version}:${tier}:${variant}:${seed>>>0}${focusTable===undefined?'':':table'+focusTable}`,generatorId:skill.module==='G'?'rekenlab.getallen':`prototype.${skill.module}`,generatorVersion:version,skillId,variant,tier,seed:seed>>>0,
-  prerequisites:skill.prerequisites,features:{numberRange:numbers.length?[Math.min(...numbers),Math.max(...numbers)]:[0,0],...q.features,contentKey:skillId+':'+q.features.contentKey,representation:q.presentation,variant,prerequisiteSkills:skill.prerequisites,priorKnowledge:[...skill.prerequisites,...(skill.module==='C'&&tier>=3?['negatieve getallen']:[]),...(skill.module==='C'&&tier===5?['halve eenheden']:[])],tierBasis:'vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau'},rules:{numeric:'exact-rational',geometricTolerance:0.12}};
+ return {...q,questionId:questionId||`${skillId}:${version}:${tier}:${variant}:${seed>>>0}${focusTable===undefined?'':':table'+focusTable}`,generatorId:['G','D'].includes(skill.module)?'rekenlab.getallen':`prototype.${skill.module}`,generatorVersion:version,skillId,variant,tier,seed:seed>>>0,
+  prerequisites:skill.prerequisites,features:{numberRange:numbers.length?[Math.min(...numbers),Math.max(...numbers)]:[0,0],...q.features,contentKey:skillId+':'+q.features.contentKey,representation:q.presentation,variant,prerequisiteSkills:q.features.prerequisiteSkills??skill.prerequisites,priorKnowledge:[...(q.features.priorKnowledge??skill.prerequisites),...(skill.module==='C'&&tier>=3?['negatieve getallen']:[]),...(skill.module==='C'&&tier===5?['halve eenheden']:[])],tierBasis:'vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau'},rules:{numeric:'exact-rational',geometricTolerance:0.12}};
 }
-export function publicQuestion(q){const {answer,patterns,...p}=q;return structuredClone({...p,...learnerText(q),hint:learnerHint(q)});}
+export function publicQuestion(q){const {answer,patterns,feedbackPatterns,...p}=q;return structuredClone({...p,...learnerText(q),hint:learnerHint(q)});}

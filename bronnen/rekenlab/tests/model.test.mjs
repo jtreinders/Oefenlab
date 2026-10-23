@@ -12,3 +12,7 @@ import './reading-regressions.test.mjs';
 import './feedback.test.mjs';
 
 import './language.test.mjs';
+
+import '../bouwronde2a/tests/kommagetallen.test.mjs';
+import '../bouwronde2b/tests/generatoren.test.mjs';
+import './decimals-regressions.test.mjs';

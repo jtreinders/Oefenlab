@@ -2,7 +2,8 @@
 import {skills,legacyVariants} from './skills.mjs';
 import {rational,add,sub,text,compare} from './rational.mjs';
 export const generatorVersion='1.0.0';
-export function random(seed){let s=seed>>>0;return (a,b)=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return a+Math.floor(s/4294967296*(b-a+1));};}
+import {random} from './random.mjs';
+export {random};
 const registry=new Map();
 export function register(id,generate){if(registry.has(id))throw Error('Generator bestaat al');registry.set(id,generate);}
 export function generate({skillId,tier=1,seed=1,variant,questionId,generatorVersion:requestedVersion=generatorVersion}){

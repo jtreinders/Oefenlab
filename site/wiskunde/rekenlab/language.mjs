@@ -30,7 +30,7 @@ export function learnerText(q){
  }else if(a.kind==='sequence'){
   form='sequence';instruction='Zet een puntkomma tussen de antwoorden, bijvoorbeeld 2;3;4.';
  }else if(a.kind==='choice'){
-  form='choice';instruction=q.skillId==='rk.g.002'?'Kies één getalnaam.':d.options?'Typ één van de getoonde antwoorden.':q.skillId==='c.interpret'?'Schrijf stijgt of daalt.':'Typ één teken: <, = of >.';
+  form='choice';instruction=q.skillId==='rk.g.002'?'Kies één getalnaam.':d.options?'Kies één antwoord.':q.skillId==='c.interpret'?'Schrijf stijgt of daalt.':'Typ één teken: <, = of >.';
  }else if(a.kind==='coordinates'){
   form='coordinates';instruction='Plaats de gevraagde punten. Bij (x; y) ga je eerst horizontaal naar x en dan verticaal naar y.';
  }else if(a.kind==='table'||a.kind==='graph'||q.skillId.startsWith('c.')){
@@ -45,6 +45,12 @@ export function learnerText(q){
  if(q.skillId==='c.fill')prompt=prompt.replace('Het verband is lineair: bij elke stap komt er evenveel bij of af.','Bij een gelijke stap in x verandert y steeds evenveel.').replace('Het verband is lineair: bij een gelijke stap in x verandert y steeds evenveel.','Bij een gelijke stap in x verandert y steeds evenveel.');
  if(q.skillId==='c.read')prompt=prompt.replace('Schrijf het verschil met teken.','Bereken de nieuwe y min de vorige y. Gebruik een minteken als y kleiner wordt.');
  if(q.skillId==='c.interpret')prompt=prompt.replace('Schrijf het verschil met teken.','Bereken de nieuwe y min de vorige y. Gebruik een minteken als y kleiner wordt.');
+ if(/^rk[.]g[.]0(3[6-9]|4[0-3])$/.test(q.skillId)){
+  if(a.kind==='number'){form='number';instruction='Schrijf een getal. Gebruik een komma voor decimalen. Een gelijkwaardige exacte breuk mag ook.';}
+  if(d.options){form='choice';instruction='Kies één antwoord.';}
+  if(q.instruction)instruction=q.instruction;
+  if(d.task==='place'){form='line-position';}
+ }
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
  prompt=prompt.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ +/g,' ').trim();
  return {prompt,answerForm:form,answerInstruction:instruction};

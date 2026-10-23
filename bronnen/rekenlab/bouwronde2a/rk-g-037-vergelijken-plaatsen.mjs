@@ -139,16 +139,22 @@ function stap(t,r){
   coverage:'infer-step',content:['step',waarde(L.start),waarde(L.step),L.n,i1,i2],operations:['numberline','subtract','divide'],strategy:'infer-step',steps:2,
   arithmetic:{decimals:kort(L.step).s,intervals:i2-i1}};
 }
-function plaatsen(t,r){
+function plaatsen(t,r,independent=false){
  const L=lijn(t,r),labels={0:toon(op(L,0)),[L.n]:toon(op(L,L.n))};if(L.mid)labels[L.n/2]=toon(op(L,L.n/2));
  // Doel is altijd een kommagetal; een heel getal op de lijn hoort bij rk.g.005.
- const vrij=Array.from({length:L.n-1},(_,i)=>i+1).filter(i=>!(i in labels)&&op(L,i).s>0);if(!vrij.length)return plaatsen(t,r);const k=pick(r,vrij),v=op(L,k);
+ const vrij=Array.from({length:L.n-1},(_,i)=>i+1).filter(i=>!(i in labels)&&op(L,i).s>0);if(!vrij.length)return plaatsen(t,r,independent);const k=pick(r,vrij),v=op(L,k);
+ if(independent)return {prompt:`Plaats ${toon(v)} op de getallenlijn. Wijs het juiste streepje aan.`,presentation:'decimal-numberline',instruction:'Tik op een streepje of gebruik de pijltjestoetsen. Druk daarna op Controleer.',
+  data:{intervals:L.n,labels,marker:null,task:'place',description:beschrijving(L.n,labels,null)},
+  answer:{kind:'number',value:String(k)},patterns:[{value:String(k+1),code:'interval-off-by-one'},{value:String(k-1),code:'interval-off-by-one'}],
+  hints:[...lijnHints.slice(0,2),`Hoeveel stappen ligt ${toon(v)} na ${labels[0]}? Tel dat aantal intervallen vanaf links.`],
+  explanation:`${lijnUitleg(L,0,L.n)} ${toon(v)} ligt ${k} ${k===1?'stap':'stappen'} na ${labels[0]}.`,
+  coverage:'place-on-line',content:['place',waarde(L.start),waarde(L.step),L.n,k],operations:['numberline','subtract','divide'],strategy:'step-size-then-count',steps:2,arithmetic:{decimals:kort(L.step).s,intervals:L.n}};
  const tiende=L.step.u===1&&kort(L.step).s===1;
  // Foute plaats: één interval ernaast, of de plaats bij een aangenomen stap van 0,1.
  const kTiende=tiende?null:(()=>{const d=min(v,L.start),x=opSchaal(d,Math.max(d.s,1));const per=x.u/P(x.s-1);return Number.isInteger(per)&&per>0&&per<L.n&&per!==k?per:null;})();
  const kand=[{i:k+1,code:'interval-off-by-one'},{i:k-1,code:'interval-off-by-one'},{i:kTiende,code:'assumed-step-tenth'},...shuffle(r,vrij).map(i=>({i,code:null}))].filter(c=>c.i!=null&&vrij.includes(c.i)&&c.i!==k);
  const gekozen=[k];const pats=[];for(const c of kand){if(gekozen.length>=4)break;if(gekozen.includes(c.i))continue;gekozen.push(c.i);if(c.code)pats.push(c);}
- if(gekozen.length<3)return plaatsen(t,r);
+ if(gekozen.length<3)return plaatsen(t,r,independent);
  const sorted=[...gekozen].sort((a,b)=>a-b),letters=Object.fromEntries(sorted.map((i,n)=>[i,'ABCD'[n]]));
  return {prompt:`Bij welke letter hoort ${toon(v)}? Kies een letter.`,presentation:'decimal-numberline',instruction:instructie.keuze,
   data:{intervals:L.n,labels,marker:null,letters,task:'place',options:sorted.map(i=>({value:letters[i],label:letters[i]})),description:beschrijving(L.n,labels,null,letters)},
@@ -157,7 +163,7 @@ function plaatsen(t,r){
   coverage:'place-on-line',content:['place',waarde(L.start),waarde(L.step),L.n,k],operations:['numberline','subtract','divide'],strategy:'step-size-then-count',steps:2,
   arithmetic:{decimals:kort(L.step).s,intervals:L.n}};
 }
-export function make(t,v,r){return ({vergelijken,kiezen,aflezen,stap,plaatsen})[v](t,r);}
+export function make(t,v,r,{independentPlacement=false}={}){return v==='plaatsen'?plaatsen(t,r,independentPlacement):({vergelijken,kiezen,aflezen,stap})[v](t,r);}
 
 export const foutpatronen={
  'decimal-part-as-whole':'Je vergelijkt de cijfers na de komma alsof het hele getallen zijn. 0,7 is 70 honderdsten en dat is meer dan 65 honderdsten.',

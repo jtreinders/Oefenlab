@@ -1,4 +1,4 @@
-import {skills,defaults,legacyVariants,v2Variants,v21Variants,prerequisiteFor} from './skills.mjs';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
@@ -57,9 +57,23 @@ export class Practice {
   const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:skills[id].variants,last=state.history.at(-1);
-  const variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
-  const seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:skills[id].variants,last=state.history.at(-1);
+  let variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
+  let seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
+  // Bied echte afrondstructuren op de actuele tier aan, oudste eerst.
+  // Geen lager niveau, soepeler beheersingsdrempel of cosmetische nieuwe variant.
+  if(s.generatorVersion==='2.3.0'&&id==='rk.g.038'&&tier>=3){
+   const structures=['direction','half','carry','chain-trap','judge','boundary'];
+   const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
+   const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
+   variant=wanted==='judge'?'beoordelen':wanted==='boundary'?'grens':wanted==='direction'?'afronden':'grensgeval';
+   let found=false;
+   for(let i=0;i<512;i++){
+    const candidate=(seed+Math.imul(i,2654435761))>>>0;
+    if(generate({skillId:id,tier,variant,seed:candidate,generatorVersion:s.generatorVersion}).features.coverageKey===wanted){seed=candidate;found=true;break;}
+   }
+   if(!found)throw Error('Afrondstructuur niet bereikbaar op dit niveau');
+  }
   s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,issuedAt:now,reviewId:review?.id??null,...(focus?{focusTable:focus.table}:{})};
   this.internal=null;return this.question();
  }

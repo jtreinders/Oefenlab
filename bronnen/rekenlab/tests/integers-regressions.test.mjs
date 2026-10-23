@@ -22,7 +22,7 @@ function carries(a,b){let carry=0,count=0;while(a||b||carry){const total=a%10+b%
 function borrows(a,b){let borrow=0,count=0;while(a||b){const digit=a%10-b%10-borrow;borrow=digit<0?1:0;count+=borrow;a=Math.floor(a/10);b=Math.floor(b/10);}return count;}
 
 test('1a: precies zes goedgekeurde IDs/varianten/tiers; overige bank niet actief',()=>{
- assert.equal(Object.keys(v21Variants).length,26);assert.equal(Object.keys(skills).length,28);assert.equal(Object.keys(prototypeSkills).length,20);
+ assert.equal(Object.keys(v21Variants).length,26);assert.equal(Object.keys(skills).length,36);assert.equal(Object.keys(prototypeSkills).length,20);
  assert.deepEqual(integerIds,spec.recommendedFirstRuntimeIds);
  for(const s of spec.skills.filter(s=>s.subround==='1a')){assert.deepEqual(skills[s.centralSkillId].variants,s.variants);assert.deepEqual(skills[s.centralSkillId].tiers,s.tiers.map(t=>t.description));assert.deepEqual(integerCoverage[s.centralSkillId],s.evidence.allowedCoverageKeys);assert.equal(defaults.coveragePolicies[s.centralSkillId].minStructures,s.evidence.minStructures);}
  assert.equal(skills['rk.g.001'],undefined);for(const id of ['rk.g.002','rk.g.005'])assert.ok(skills[id]);
@@ -68,7 +68,7 @@ test('1a: v2 43.000 historische tuples blijven exact gelijk; actieve oude sessie
  assert.equal(count,v2.count);assert.equal(hash.digest('hex'),v2.sha256);
  for(const q of v2.samples)assert.deepEqual(generate(q),q);
  for(const snapshot of v2.snapshots){let p=recover(snapshot).practice;const before=p.question();assert.equal(before.generatorVersion,'2.0.0');answer(p);p=copy(p);assert.equal(p.next().generatorVersion,'2.0.0');p.abort();start(p,['a.mul']);assert.equal(p.question().generatorVersion,generatorVersion);}
- for(const id of integerIds)for(const version of ['1.0.0','2.0.0','0.1.0','2.3.0'])assert.throws(()=>generate({skillId:id,generatorVersion:version}));
+ for(const id of integerIds)for(const version of ['1.0.0','2.0.0','0.1.0','9.9.9'])assert.throws(()=>generate({skillId:id,generatorVersion:version}));
 });
 test('1a H: herhaalde inhoud, hints, cosmetische keys en een tien-reeks geven geen beheersing',()=>{
  for(const id of integerIds){const learner=newLearner(),s=skillState(learner,id);s.tier=5;

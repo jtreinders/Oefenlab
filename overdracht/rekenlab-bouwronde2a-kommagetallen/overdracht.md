@@ -1,3 +1,5 @@
+> Integratie-update 23 oktober 2026: de makers zijn aangesloten in bouwronde 2c. Zie `overdracht/rekenlab-bouwronde2c.md` voor de actuele runtime, bewijskeuzes en tests. De oorspronkelijke oplevering hieronder blijft als historie behouden.
+
 # Rekenlab bouwronde 2a — opgavengeneratoren kommagetallen
 
 Werkkaart: **Ter controle — ontwerp, niet geactiveerd.** Datum 23 oktober 2026. Branch `feature/rekenlab-kommagetallen-claude`, basis main `89ebe1c` (bevat PR #97, technische voorbereiding van Codex). Dit is het makergedeelte waar [de voorbereiding](../rekenlab-bouwronde2a-technische-voorbereiding.md) naar verwijst. Codex integreert pas na afzonderlijke goedkeuring.

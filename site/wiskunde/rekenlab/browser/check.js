@@ -1,4 +1,6 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {foutpatronen as feedbackA} from './kommagetallen/bouwronde2a/index.js';
+import {foutpatronen as feedbackB} from './kommagetallen/bouwronde2b/runtime.js';
 import {calibratedVersion} from './versions.js';
 import {parse,equal,reducedNotation} from './rational.js';
 import {learnerHint} from './language.js';
@@ -127,7 +129,7 @@ function diagnose(q,raw,r){
  }
  if(['number','fraction','choice','sequence'].includes(a.kind)&&!s)return result('incomplete','Je hebt nog geen antwoord ingevuld. Vul eerst je antwoord in.');
  if(r.numericCorrect&&!r.notationCorrect)return result('notation',a.denominator?`Je waarde klopt. Schrijf de breuk met noemer ${a.denominator}. Pas de teller ook aan.`:'Je waarde klopt. Vereenvoudig de breuk: deel teller en noemer door hetzelfde getal.');
- if(a.kind!=='graph'&&r.candidate&&patterns[r.candidate])return result(r.candidate.startsWith('notation-')?'notation':'calculation',patterns[r.candidate]);
+ if(a.kind!=='graph'&&r.candidate&&(q.feedbackPatterns?.[r.candidate]||patterns[r.candidate]))return result(r.candidate.startsWith('notation-')?'notation':'calculation',q.feedbackPatterns?.[r.candidate]||patterns[r.candidate]);
  if(a.kind==='sequence'||a.kind==='table'){
   const xs=a.kind==='sequence'?s.split(';'):Array.isArray(raw)?raw:[];
   if(xs.length!==a.values.length||xs.some(x=>!String(x).trim()))return result('incomplete',a.kind==='sequence'?`Vul alle ${a.values.length} getallen in. Zet een puntkomma tussen de getallen.`:'Vul alle lege tabelvakken in.');
@@ -146,3 +148,6 @@ function diagnose(q,raw,r){
  if(['number','fraction'].includes(a.kind)&&!parse(raw))return result('notation','Ik herken je getal niet. Gebruik cijfers, een komma voor decimalen of een breuk zoals 3/4.');
  return result('calculation',`Je antwoord klopt nog niet. ${learnerHint(q)||'Vul je antwoord terug in de opgave in en controleer de berekening.'}`);
 }
+
+// Bestaande teksten blijven behouden; nieuwe codes zijn centraal beschikbaar.
+for(const [code,message] of Object.entries({...feedbackA,...feedbackB}))if(!patterns[code])patterns[code]=message;

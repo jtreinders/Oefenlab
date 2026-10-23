@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
-import {skills,readingIds,readingCoverage,v21Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,readingIds,readingCoverage,v21Variants,v22Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {check,patterns} from '../../../site/wiskunde/rekenlab/check.mjs';
 import {parse,text} from '../../../site/wiskunde/rekenlab/rational.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
@@ -23,13 +23,13 @@ function assertPublic(q){
 }
 test('1b: 10.000 cases, alle tiers/varianten, onafhankelijk orakel, afbakening en privé-antwoorden',()=>{
  let count=0;const cases=new Map();let sameCases=0;
- assert.equal(Object.keys(skills).length,28);assert.deepEqual(readingIds,['rk.g.002','rk.g.005']);assert.equal(skills['rk.g.001'],undefined);
+ assert.equal(Object.keys(v22Variants).length,28);assert.deepEqual(readingIds,['rk.g.002','rk.g.005']);assert.equal(skills['rk.g.001'],undefined);
  for(const id of readingIds){const plan=spec.skills.find(s=>s.centralSkillId===id);assert.deepEqual(skills[id].variants,plan.variants);assert.deepEqual(skills[id].tiers,plan.tiers.map(t=>t.description));
  for(let tier=1;tier<=5;tier++){
   const keys=new Set(),contents=new Set();
   for(const variant of skills[id].variants)for(let i=0;i<500;i++){
    const seed=i%2?Math.imul(i+1,2654435761)>>>0:i,params={skillId:id,tier,variant,seed},q=generate(params),expected=readingOracle(q),where=JSON.stringify(params);
-   assert.equal(q.generatorVersion,'2.2.0');assert.equal(check(q,expected).correct,true,where);assert.equal(check(q,'fout').correct,false);assert.deepEqual(generate(params),q);assertPublic(q);
+   assert.equal(q.generatorVersion,generatorVersion);assert.equal(check(q,expected).correct,true,where);assert.equal(check(q,'fout').correct,false);assert.deepEqual(generate(params),q);assertPublic(q);
    for(const p of q.patterns){assert.ok(patterns[p.code],where+' feedback '+p.code);assert.equal(check(q,p.value).correct,false,where+' juist foutpatroon '+p.code);}
    if(id==='rk.g.002'){
     const n=q.data.words?leesNaam(q.data.words):q.data.n;assert.ok(n>=0&&n<=[20,99,999,9999,999999][tier-1]);
@@ -69,7 +69,7 @@ test('1b: 55.000 oude 2.1-tuples blijven exact gelijk; 2.2 houdt alle bestaande 
  }
  assert.equal(count,old.count);assert.equal(count,55000);assert.equal(digest.digest('hex'),old.sha256);for(const q of old.samples)assert.deepEqual(generate(q),q);
  for(const s of old.snapshots){const r=recover(s);assert.equal(r.warning,null);const p=r.practice;assert.equal(p.question().generatorVersion,'2.1.0');answer(p);const restored=copy(p);assert.equal(restored.warning,null);assert.equal(restored.practice.next().generatorVersion,'2.1.0');p.abort();start(p,['rk.g.002']);assert.equal(p.question().generatorVersion,generatorVersion);}
- for(const id of readingIds)for(const version of ['1.0.0','2.0.0','2.1.0','0.1.0','2.3.0'])assert.throws(()=>generate({skillId:id,generatorVersion:version}));
+ for(const id of readingIds)for(const version of ['1.0.0','2.0.0','2.1.0','0.1.0','9.9.9'])assert.throws(()=>generate({skillId:id,generatorVersion:version}));
 });
 test('1b: hintlagen/telhulp zijn ondersteuning; uitleg pas na beoordeling en hervatten behoudt hintniveau',()=>{
  for(const id of readingIds){let p=new Practice();start(p,[id],8);const issued=p.question();assert.equal('answer' in issued,false);const hints=[p.hint()];p=copy(p).practice;hints.push(p.hint(),p.hint(),p.hint());assert.equal(hints[2],hints[3]);assert.ok(new Set(hints).size>=2);assert.equal(p.session.pending.helped,true);assert.equal(p.session.pending.hintLevel,2);
@@ -96,7 +96,7 @@ test('1b: gemengde nieuwe/26 oude skills, onderbrekingen, verlies/herwinnen, her
   for(let i=0;i<60;i++){if(p.session.status!=='active')start(p,readingIds,seed+i,due);answer(p,true,due);}
   for(const id of readingIds)assert.equal(p.learner.skills[id].review.status,'passed');assert.deepEqual(p.learner.firstMastery,ledger);
  }
- let p=new Practice(),ids=Object.keys(skills),seen=new Set();skillState(p.learner,'a.mul').tier=5;skillState(p.learner,'rk.g.002').tier=1;
+ let p=new Practice(),ids=Object.keys(v22Variants),seen=new Set();skillState(p.learner,'a.mul').tier=5;skillState(p.learner,'rk.g.002').tier=1;
  for(let i=0;i<140;i++){if(p.session?.status!=='active')start(p,ids,15+i);const q=p.next();seen.add(q.skillId);const row=answer(p,q.skillId!=='rk.g.002');if(q.skillId==='rk.g.002')assert.equal(row.skillId,'rk.g.002');if(i%9===0)p=copy(p).practice;}
  assert.equal(seen.size,28);assert.equal(p.learner.skills['a.mul'].tier,5);assert.equal(p.learner.skills['rk.g.002'].tier,1);
  p.abort();start(p,['rk.g.002','rk.g.005','rk.g.008','b.add']);const q=p.question();const first=answer(p);assert.deepEqual(p.submit(q.questionId,'anders'),first);const active=p.summary();assert.deepEqual(copy(p).practice.summary(),active);for(let i=1;i<10;i++)answer(p);const summary=p.summary();assert.ok(validateResult(summary));assert.equal(summary.completedTen,true);assert.equal(summary.results.length,10);assert.deepEqual(p.summary(),summary);assert.deepEqual(copy(p).practice.summary(),summary);

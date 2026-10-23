@@ -1,3 +1,5 @@
+> Integratie-update 23 oktober 2026: de makers zijn aangesloten in bouwronde 2c. Zie `overdracht/rekenlab-bouwronde2c.md` voor de actuele runtime, bewijskeuzes en tests. De oorspronkelijke oplevering hieronder blijft als historie behouden.
+
 # Bouwronde 2a — opgavengeneratoren kommagetallen (rk.g.036, .037, .038, .039, .042)
 
 **Niet geactiveerd.** Deze map komt niet online. De Rekenlab-app, `skills.mjs`, de engine en de browserdistributie laden haar niet.

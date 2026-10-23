@@ -1,4 +1,6 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {decimalRows,decimalPolicies} from './kommagetallen/bouwronde2a/index.js';
+import {skills as productSkills} from './kommagetallen/bouwronde2b/runtime.js';
 // Alleen daadwerkelijk geïmplementeerde proefvaardigheden; geen 157-doelenbank.
 const rows=[
  ['a.mul','A','Vermenigvuldigen met tafels',[],['direct','context']],
@@ -193,6 +195,15 @@ const readingRows=[
 for(const s of readingRows)skills[s.id]=s;
 export const readingCoverage={"rk.g.002":["small-name","reversed-tens","hundreds-or-more"],"rk.g.005":["read-mark","missing-label","infer-step"]};
 for(const id of readingIds)coveragePolicies[id]={minContents:6,minStructures:3,allowedStructures:readingCoverage[id]};
+export const v22Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of decimalRows){skills[s.id]={...s,module:'D'};coveragePolicies[s.id]=decimalPolicies[s.id];}
+for(const s of Object.values(productSkills)){
+ skills[s.id]={id:s.id,module:'D',label:s.label,prerequisites:[],variants:[...s.variants],tiers:Object.values(s.tiers)};
+ // Tier is already part of relevance. Context and the bare calculation share one structure.
+ const structures=s.id==='rk.g.040'?['product','missing','estimate']:s.id==='rk.g.041'?['exact','round']:['to-decimal','to-fraction','equivalent','approximate'];
+ coveragePolicies[s.id]={minContents:6,minStructures:structures.length,allowedStructures:structures};
+}
+export const decimalIds=Object.keys(skills).filter(id=>skills[id].module==='D');
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id==='rk.g.005')return null; // Schaal-/telfouten zijn geen aangetoond sorteertekort.
@@ -208,5 +219,5 @@ export function prerequisiteFor(id,diagnostic){
  if(diagnostic==='remainder-meaning')return null;
  return skills[id].prerequisites[0]||null;
 }
-export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken',G:'Getallen'};
+export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken',G:'Getallen',D:'Kommagetallen'};
 export const defaults={window:20,minAnswers:12,correctPercent:85,independentPercent:70,minVariants:2,promoteStreak:3,errorStreak:3,prerequisiteSuccesses:2,reviewAfterDays:7,coveragePolicies,tableErrorEvidence:2,tableReviewSuccesses:3,tableReviewFacts:2};

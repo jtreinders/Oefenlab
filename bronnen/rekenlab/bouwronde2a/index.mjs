@@ -1,14 +1,15 @@
 // Bouwronde 2a — ontwerpgeneratoren kommagetallen rk.g.036, .037, .038, .039 en .042.
-// NIET geactiveerd: de app, skills.mjs, de engine en de browserdistributie laden dit bestand niet.
+// Makers worden sinds integratie 2c via de bestaande generatorfaçade geladen.
+// De zelfstandige generate()-proef houdt haar eigen ontwerpversie en letterkeuze.
 //
 // Exports voor Codex:
 //  - decimalIds, decimalRows, decimalCoverage, decimalPolicies: registratievoorstel (vorm van skills.mjs, module 'G').
 //  - makeDecimalQuestion(id, tier, variant, r): ruwe vraag in dezelfde vorm als makeReadingQuestion() uit bouwronde 1b.
 //    De façade (generators.mjs) voegt questionId, versie, skillId-prefix op contentKey en rules toe.
 //  - generate({skillId, tier, seed, variant}): zelfstandige variant voor tests, met dezelfde seedmenging als de façade.
-import {random} from '../../../site/wiskunde/rekenlab/generators-v1.mjs';
+import {random} from '../../../site/wiskunde/rekenlab/random.mjs';
 import {parse,equal} from '../../../site/wiskunde/rekenlab/rational.mjs';
-import {hash} from '../optellen-aftrekken/gemeenschappelijk.mjs';
+import {hash} from '../bouwronde2b/exact.mjs';
 import * as g036 from './rk-g-036-plaatswaarde.mjs';
 import * as g037 from './rk-g-037-vergelijken-plaatsen.mjs';
 import * as g038 from './rk-g-038-afronden.mjs';
@@ -40,9 +41,9 @@ function opschonen(q){
  }
  return uit;
 }
-export function makeDecimalQuestion(id,tier,variant,r){
+export function makeDecimalQuestion(id,tier,variant,r,options){
  const m=modules[id];if(!m)throw Error('Onbekende kommagetalvaardigheid');
- const q=m.make(tier,variant,r);
+ const q=m.make(tier,variant,r,options);
  return {prompt:q.prompt,presentation:q.presentation,instruction:q.instruction,data:q.data,
   answer:{...q.answer,hints:q.hints,explanation:q.explanation},hint:q.hints[0],patterns:opschonen(q),
   features:{contentKey:hash(JSON.stringify(q.content)),coverageKey:q.coverage,numberRange:[0,bereik[tier-1]],operations:q.operations,strategy:q.strategy,steps:q.steps,

@@ -1,3 +1,5 @@
+> Integratie-update 23 oktober 2026: de makers zijn aangesloten in bouwronde 2c. Zie `overdracht/rekenlab-bouwronde2c.md` voor de actuele runtime, bewijskeuzes en tests. De oorspronkelijke oplevering hieronder blijft als historie behouden.
+
 # Rekenlab bouwronde 2b
 
 Drie zelfstandige ontwerpgeneratoren, **niet geactiveerd**. Alleen deze map is
