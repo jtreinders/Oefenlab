@@ -16,7 +16,9 @@
 | **Conflict met lopend werk** | Klein | Mergeconflicten | Alles in nieuwe mappen; alleen bij fase 2 één blok in `onderdelen.js` en een nieuw onderwerp in `VAKKEN`. Op 23 okt geen overlap met open PR's #120 en #121 |
 | **Rechten op beelden** | Klein | Bronprobleem zoals bij de 3D-torso | Alleen eigen SVG-tekeningen; wereldkaart eigen of aantoonbaar publiek domein |
 
-## 7.2 Beslissingen voor JT
+## 7.2 Beslissingen
+
+*Alle beslissingen B1–B9 zijn op 23 oktober genomen volgens het advies hieronder (B2 en B4 met de keuze van JT).*
 
 **B1. Doelgroep.** ChatGPT noemt groep 6–8 tot vwo 6. Oefenlab is volgens AGENTS.md voor het voortgezet onderwijs. Een aparte basisschoolstand kost extra teksten en tests.
 *Advies:* vmbo 1 – vwo 6. Basis is eenvoudig genoeg voor groep 8, maar we schrijven er niet apart voor.
