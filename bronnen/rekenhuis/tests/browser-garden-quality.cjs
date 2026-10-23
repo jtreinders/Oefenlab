@@ -7,7 +7,7 @@ module.exports=async function({browser,base,failures=[],out}){
   pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base+'/')&&!/^(data:|blob:)/.test(r.url()))failures.push('extern '+r.url());});
   await pg.goto(url);await pg.locator('#coins').waitFor();const normal=await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1'));
   await pg.goto(url+'?tuinproef=1');await pg.waitForLoadState('networkidle');assert.equal(await pg.locator('#garden-trial').isVisible(),true);assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);
-  const state=()=>pg.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);const initial=await state();assert.equal(initial.inventory.length,8);assert.equal(initial.spentCoins,995);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const state=async()=>{await pg.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')!=='true');return pg.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);};const initial=await state();assert.equal(initial.inventory.length,8);assert.equal(initial.spentCoins,995);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(out){await fs.mkdir(out,{recursive:true});await pg.locator('#world').screenshot({path:path.join(out,`tuin-${width}.png`)});await pg.screenshot({path:path.join(out,`spelen-${width}.png`),fullPage:true});}
   await pg.locator('#open-shop').click();if(out)await pg.locator('#collection-panel').screenshot({path:path.join(out,`winkel-${width}.png`)});
   const ids=initial.inventory.map(i=>i.catalogId);

@@ -1,0 +1,46 @@
+// Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+// Alle schrijvers (huis, resultaatontvanger en import) delen één Web Lock.
+// localStorage heeft zelf geen atomaire read-modify-write over tabbladen.
+import {KEY,newGame,importGame,exportGame,validateGame} from './storage.js';
+import {validateResult} from './results.js';
+import {reward} from './rewards.js';
+export const LOCK='rekenhuis:save:v1';
+export async function updateGame(storage,change,{locks=globalThis.navigator?.locks,key=KEY,expected,initial,recover=false}={}){
+ if(!locks?.request)throw Error('Veilig opslaan is hier niet beschikbaar. Open de website via HTTPS in een recente browser.');
+ return locks.request(key===KEY?LOCK:LOCK+':'+key,{mode:'exclusive'},()=>{
+  let raw;
+  try{raw=storage.getItem(key);}catch{throw Error('Opslag is geblokkeerd. Er zijn geen munten toegekend.');}
+  if(expected!==undefined&&raw!==expected)throw Error('Een ander tabblad heeft de voortgang gewijzigd. Herlaad deze pagina eerst.');
+  // Beschadigde opslag blijft onaangeroerd, behalve bij een bewuste save-import.
+  let state;
+  try{state=raw===null?structuredClone(initial??newGame()):importGame(raw);}
+  catch(error){if(!recover)throw error;state=null;}
+  const changed=change(state),next=changed.state??state,result=changed.result;
+  const text=exportGame(next);
+  try{storage.setItem(key,text);if(storage.getItem(key)!==text)throw Error('Niet bevestigd');}
+  catch{throw Error('Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.');}
+  return {state:next,result,raw:text};
+ });
+}
+export async function receiveResult(storage,input,options){
+ validateResult(input);
+ if(!input.completedTen)throw Error('Rond eerst alle tien opgaven af.');
+ return updateGame(storage,state=>{
+  const previous=state.receipts.find(r=>r.sessionId===input.sessionId);
+  if(previous)return {result:{receipt:previous,alreadyProcessed:true}};
+  return {result:{receipt:reward(state,input),alreadyProcessed:false}};
+ },options);
+}
+// Een oudere export mag reeds ontvangen reeksen niet opnieuw betaalbaar maken.
+// Huizen/meubels komen uit de import; de lokale beloningsgeschiedenis groeit alleen.
+export function mergeRewardHistory(incoming,current){
+ const next=structuredClone(incoming);
+ if(!current)return validateGame(next);
+ for(const receipt of current.receipts){
+  const old=next.receipts.find(r=>r.sessionId===receipt.sessionId);
+  if(old){for(const key of ['eventId','answers','extra','completion','perfect','mastery','total'])if(old[key]!==receipt[key])throw Error('Tegenstrijdige beloningsgeschiedenis in import.');}
+  else{next.receipts.push(structuredClone(receipt));next.earnedCoins+=receipt.total;next.coins+=receipt.total;}
+ }
+ for(const event of current.mastered)if(!next.mastered.some(e=>e.skillId===event.skillId||e.eventId===event.eventId))next.mastered.push(structuredClone(event));
+ return validateGame(next);
+}

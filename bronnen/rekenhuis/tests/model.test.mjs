@@ -1,3 +1,4 @@
+import './phase5a.test.mjs';
 import {test} from 'node:test';
 import './phase2.test.mjs';
 import './phase3.test.mjs';
@@ -44,7 +45,7 @@ test('gemengde reeks, hint, dubbele sessie en eerste beheersing',()=>{
  assert.equal(reward(s,simulate({mastery:true})).mastery,0);const changed=simulate({mastery:true});changed.firstMasteredSkills[0].eventId='different';assert.equal(reward(s,changed).mastery,0);validateGame(s);
 });
 test('afgebroken en ongeldige resultaten; misvormde invoer wijzigt niets',()=>{
- const s=newGame();activate(s,'double');const r=simulate();r.status='aborted';r.completedTen=false;r.allTenCorrect=false;r.results=r.results.slice(0,3);assert.equal(reward(s,r).total,6);assert.equal(s.boosters.active.remaining,1);
+ const s=newGame();activate(s,'double');const r=simulate();r.status='aborted';r.completedTen=false;r.allTenCorrect=false;r.results=r.results.slice(0,3);assert.throws(()=>reward(s,r),/afgeronde reeks/);assert.equal(s.boosters.active.remaining,1);
  for(const alter of [r=>r.status='active',r=>r.results[0].difficultyRelation='easy',r=>r.results[0].correct='yes',r=>r.results[1].eventId=r.results[0].eventId,r=>r.allTenCorrect=false,r=>r.results.pop()]){const bad=simulate(),before=exportGame(s);alter(bad);assert.throws(()=>reward(s,bad));assert.equal(exportGame(s),before);}
 });
 test('echte Practice.summary zonder wijzigingen aan rekengenerator',()=>{

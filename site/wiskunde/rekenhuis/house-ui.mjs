@@ -14,10 +14,10 @@ export function bindHouseUI({getState,transact,tell,navigate,clear}){
  $('open-build').onclick=()=>{const panel=$('building-panel');panel.hidden=!panel.hidden;$('open-build').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.scrollIntoView({block:'nearest'});};
  for(const id of ['build-type','build-direction','build-connection'])$(id).onchange=resetPlan;
  $('new-plan').onclick=resetPlan;
- $('build-form').onsubmit=e=>{e.preventDefault();if(built)return;const s=getState(),type=$('build-type').value,request={projectId:planId,anchorId:s.design.house.roomId,direction:$('build-direction').value,connection:$('build-connection').value};
+ $('build-form').onsubmit=async e=>{e.preventDefault();if(built)return;const s=getState(),type=$('build-type').value,request={projectId:planId,anchorId:s.design.house.roomId,direction:$('build-direction').value,connection:$('build-connection').value};
   if(s.design.mode!=='own'){tell('Bouwen kan alleen in je eigen huis.',true);return;}
   try{planBuild(s,type,request);}catch(err){tell(err.message,true);return;}
-  clear();const tx=transact(next=>{const id=buy(next,type,planId,request),room=next.world.rooms.find(r=>r.id===id);next.design.house={roomId:id,floorId:room.floorId,view:'house'};next.design.cameras.own={x:0,y:0,zoom:1};return id;});
+  clear();const tx=await transact(next=>{const id=buy(next,type,planId,request),room=next.world.rooms.find(r=>r.id===id);next.design.house={roomId:id,floorId:room.floorId,view:'house'};next.design.cameras.own={x:0,y:0,zoom:1};return id;});
   if(tx.ok){built=true;render();tell(`${building[type].name} gebouwd voor ${building[type].price.toLocaleString('nl-NL')} munten. Kies een kamer in het overzicht om die in te richten.`);}
  };
  for(const [id,field]of [['floor-finish','floorFinish'],['wall-finish','wallFinish']])$(id).onchange=()=>{const value=$(id).value;transact(s=>{selectedRoom(s)[field]=value;});};

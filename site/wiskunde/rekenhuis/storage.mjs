@@ -20,6 +20,8 @@ function validateCore(s){
  validateInventory(s);
  if(new Set(s.receipts.map(r=>r.sessionId)).size!==s.receipts.length||new Set(s.mastered.map(e=>e.skillId)).size!==s.mastered.length||new Set(s.mastered.map(e=>e.eventId)).size!==s.mastered.length)throw Error('Dubbele gebeurtenissen in opslag.');
  let earned=0;for(const r of s.receipts){if(!id(r.sessionId)||!id(r.eventId)||!['answers','extra','completion','perfect','mastery','total'].every(k=>integer(r[k]))||r.total!==r.answers+r.extra+r.completion+r.perfect+r.mastery)throw Error('Ongeldig beloningsbewijs.');earned+=r.total;}
+ const answerIds=s.receipts.flatMap(r=>r.answerEventIds??[]);
+ if(s.receipts.some(r=>r.answerEventIds!==undefined&&(!Array.isArray(r.answerEventIds)||r.answerEventIds.length!==10||r.answerEventIds.some(e=>!id(e))))||new Set(answerIds).size!==answerIds.length||new Set(s.receipts.map(r=>r.eventId)).size!==s.receipts.length)throw Error('Dubbele of ongeldige beloningsgebeurtenissen.');
  if(earned!==s.earnedCoins||s.mastered.some(e=>!id(e.skillId)||!id(e.eventId)))throw Error('Onvolledige beloningsgeschiedenis.');
  return s;
 }
