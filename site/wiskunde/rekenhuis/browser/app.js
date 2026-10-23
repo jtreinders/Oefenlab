@@ -57,7 +57,7 @@ async function transact(fn){
   }
   const tx=await updateGame(storage,next=>({result:fn(next)}),{expected:expectedRaw,initial:state,key:gameKey});
   state=tx.state;expectedRaw=tx.raw;render();return {ok:true,result:tx.result};
- }catch(e){tell(e.message,true);return {ok:false};}finally{setTransactionBusy(false);}
+ }catch(e){tell(e.message+(/opslag|opslaan/i.test(e.message)?' Exporteer je voortgang bij Bewaren & meenemen voordat je dit venster sluit. Vraag je docent om hulp.':''),true);return {ok:false};}finally{setTransactionBusy(false);}
 }
 function button(label,fn,key=label){const b=document.createElement('button');b.className='ol-btn-ghost';b.textContent=label;b.dataset.focus=key;b.onclick=fn;return b;}
 function renderSceneOnly(){if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode,profile});else if(overview())renderHouse($('world'),state,camera,profile);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden,profile});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});if(treeTrial&&outside())applyTreeQuality($('world'),state);$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
@@ -81,7 +81,7 @@ function renderLists(){
   const image=button('',()=>{previewItem=item.id;render();},'preview:'+item.id);image.className='product-visual';image.setAttribute('aria-label',item.name+' bekijken');image.innerHTML=thumbnail(item,0,profile);
   const name=document.createElement('strong');name.textContent=item.name;const owned=document.createElement('span');owned.className='owned';owned.textContent='In bezit: '+state.inventory.filter(i=>i.catalogId===item.id).length;
   const purchase=button('Koop '+item.name,async()=>{const tx=await transact(s=>buy(s,item.id));if(tx.ok)tell(item.name+' gekocht voor '+item.price+' munten. Open je eigen inventaris om het te plaatsen.');},'buy:'+item.id);purchase.disabled=state.coins<item.price;
-  const price=document.createElement('small');price.textContent=item.price+' munten';card.append(image,name,price,owned,purchase);$('shop').append(card);
+  const price=document.createElement('small');price.textContent=state.coins<item.price?`${item.price} munten · Je mist nog ${item.price-state.coins} munten. Maak in Rekenlab een reeks af om verder te sparen.`:item.price+' munten';card.append(image,name,price,owned,purchase);$('shop').append(card);
  }
  if(!items.length)$('shop').textContent='Geen voorwerpen in deze combinatie. Kies een ander filter.';
  if(items.length>shopLimit)$('shop').append(button('Meer voorwerpen',()=>{shopLimit+=24;render();}));
@@ -109,7 +109,7 @@ function render(){
  $('power').hidden=!i||!product(i.catalogId).visual.animation;$('power').textContent=i?.powered===false?'Licht aan':'Licht uit';
  $('camera-mode').setAttribute('aria-pressed',String(panMode));$('camera-mode').textContent=panMode?'Objecten kiezen':outside()?'Landgoed schuiven':'Kamer schuiven';
  $('pause-motion').setAttribute('aria-pressed',String(state.design.paused));$('pause-motion').textContent=state.design.paused?'Animaties hervatten':'Animaties pauzeren';
- const receipt=state.receipts.at(-1);if(receipt)$('receipt').textContent=`Laatste reeks: +${receipt.total} munten. Antwoorden ${receipt.answers}, booster ${receipt.extra}, reeks ${receipt.completion}, alles goed ${receipt.perfect}, beheersing ${receipt.mastery}.`;
+ const receipt=state.receipts.at(-1),pupilReward=receipt?`Laatste afgeronde reeks: ${receipt.total} munten verdiend. Je hebt nu ${state.coins} munten om te besteden.`:`Je begint met ${rules.startCoins} munten. Verdien meer door tien opgaven af te maken.`;if($('pupil-reward').textContent!==pupilReward)$('pupil-reward').textContent=pupilReward;if(receipt)$('receipt').textContent=`Laatste reeks: +${receipt.total} munten. Antwoorden ${receipt.answers}, booster ${receipt.extra}, reeks ${receipt.completion}, alles goed ${receipt.perfect}, beheersing ${receipt.mastery}.`;
  $('booster-status').textContent=state.boosters.active?`${rules.boosters[state.boosters.active.type].name} actief · ${state.boosters.active.remaining} geschikte reeks over`:'Geen booster actief.';
  $('boosters').replaceChildren();for(const [type,spec]of Object.entries(rules.boosters)){const use=button(`Activeer ${spec.name} (${state.boosters.stock[type]})`,async()=>{if((await transact(s=>activate(s,type))).ok)tell(spec.name+' staat klaar.');},'activate:'+type);use.disabled=!!state.boosters.active||state.boosters.stock[type]<1;const purchase=button(`Koop ${spec.name} · ${spec.price} munten`,async()=>{if((await transact(s=>buy(s,type))).ok)tell('Booster gekocht.');},'booster-buy:'+type);purchase.disabled=state.coins<spec.price;$('boosters').append(use,purchase);}
  $('world-help').textContent=outside()?'Tik op een buitenobject of project om het te kiezen. Versleep het of kies een vrije plek. Tik op het huis om naar binnen te gaan. Twee vingers verschuiven en zoomen.':overview()?'Tik op een kamer om die in te richten. Versleep de achtergrond of gebruik twee vingers om te zoomen.':'Tik op een meubel om het te kiezen. Versleep het of tik op een vrije plek. Met twee vingers kun je zoomen en de kamer verschuiven.';
