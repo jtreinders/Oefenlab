@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-size="15">
+  <title>Schets Weerlab op 1280 px breed</title>
+  <rect width="1280" height="800" fill="#f3f6fb"/>
+  <!-- kop -->
+  <text x="40" y="52" font-size="30" font-weight="700" fill="#16233b">Weerlab</text>
+  <text x="40" y="78" fill="#55647e">Waar valt de regen? Volg het water van zee over de berg.</text>
+  <g font-weight="700">
+    <rect x="40" y="96" width="110" height="44" rx="22" fill="#7a5a12"/><text x="95" y="124" text-anchor="middle" fill="#fff">Uitleg</text>
+    <rect x="158" y="96" width="120" height="44" rx="22" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="218" y="124" text-anchor="middle" fill="#16233b">Oefenen</text>
+    <rect x="286" y="96" width="150" height="44" rx="22" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="361" y="124" text-anchor="middle" fill="#16233b">Vrij proberen</text>
+  </g>
+  <text x="760" y="124" fill="#16233b" font-weight="700">Niveau</text>
+  <g>
+    <rect x="822" y="100" width="90" height="38" rx="8" fill="#f4ecd9" stroke="#7a5a12" stroke-width="2"/><text x="867" y="124" text-anchor="middle" font-weight="700">Basis</text>
+    <rect x="918" y="100" width="110" height="38" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="973" y="124" text-anchor="middle">Gevorderd</text>
+    <rect x="1034" y="100" width="110" height="38" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="1089" y="124" text-anchor="middle">Verdieping</text>
+  </g>
+  <rect x="1156" y="100" width="84" height="38" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="1198" y="124" text-anchor="middle">Hulp ▾</text>
+
+  <!-- landschap -->
+  <rect x="40" y="160" width="740" height="380" rx="10" fill="#fff" stroke="#c9d4e5"/>
+  <rect x="41" y="161" width="738" height="250" fill="#eaf2fb"/>
+  <path d="M41 330 L250 330 L250 330 Q300 330 330 310 L470 200 L520 190 L560 205 L680 300 Q720 325 779 325 L779 411 L41 411 Z" fill="#cfe0b8" stroke="#55647e"/>
+  <path d="M470 200 L520 190 L560 205 L540 214 L520 206 L495 213 Z" fill="#fff" stroke="#55647e"/>
+  <rect x="41" y="330" width="209" height="81" fill="#9cc3e6"/>
+  <text x="80" y="380" fill="#16233b" font-weight="700">Zee</text>
+  <rect x="41" y="411" width="738" height="128" fill="#e9dcc0"/>
+  <path d="M250 470 Q500 455 779 465 L779 539 L250 539 Z" fill="#b8d3ec" opacity=".8"/>
+  <text x="560" y="510" fill="#16233b">Grondwater</text>
+  <!-- bos -->
+  <g fill="#6f9a5a"><circle cx="268" cy="320" r="9"/><circle cx="288" cy="320" r="9"/><circle cx="308" cy="318" r="9"/></g><text x="262" y="350" font-size="12" fill="#16233b">bos</text>
+  <!-- wolk -->
+  <path d="M330 220 q0 -30 35 -30 q10 -25 45 -15 q30 -10 45 15 q30 5 25 30 z" fill="#fff" stroke="#55647e" stroke-width="1.5"/>
+  <line x1="300" y1="222" x2="480" y2="222" stroke="#16233b" stroke-dasharray="6 5"/>
+  <text x="294" y="226" font-size="13" fill="#16233b" text-anchor="end">wolkenbasis 420 m</text>
+  <!-- regen -->
+  <g stroke="#1d4f9a" stroke-width="2"><line x1="360" y1="226" x2="355" y2="260"/><line x1="385" y1="226" x2="380" y2="252"/><line x1="410" y1="226" x2="405" y2="240"/><line x1="440" y1="226" x2="436" y2="234"/></g>
+  <text x="350" y="280" font-size="13" fill="#16233b">regen (loefzijde)</text>
+  <!-- damp pijl -->
+  <path d="M120 320 C125 230 200 200 318 198" fill="none" stroke="#1d4f9a" stroke-width="3" stroke-dasharray="3 6"/>
+  <polygon points="322,198 308,191 308,205" fill="#1d4f9a"/>
+  <text x="70" y="290" font-size="14" fill="#16233b">verdamping</text>
+  <!-- wind -->
+  <path d="M120 190 L280 190" stroke="#16233b" stroke-width="4"/><polygon points="290,190 274,182 274,198" fill="#16233b"/>
+  <text x="120" y="182" font-size="14" fill="#16233b">wind van zee naar land</text>
+  <!-- lijzijde -->
+  <text x="620" y="270" font-size="14" fill="#16233b">warm en droog</text>
+  <text x="620" y="288" font-size="14" fill="#16233b">(regenschaduw)</text>
+  <!-- zoom icoon -->
+  <circle cx="160" cy="340" r="16" fill="#fff" stroke="#7a5a12" stroke-width="3"/><line x1="171" y1="351" x2="182" y2="362" stroke="#7a5a12" stroke-width="4"/>
+  <text x="188" y="378" font-size="13" fill="#7a5a12" font-weight="700">Zoom in</text>
+  <!-- 2D/3D niet bij landschap -->
+  <text x="410" y="530" font-size="12" fill="#55647e">landschap: alleen 2D (doorsnede)</text>
+
+  <!-- lagen -->
+  <text x="40" y="572" font-weight="700" fill="#16233b">Wat wil je zien?</text>
+  <g font-size="14">
+    <rect x="40" y="584" width="150" height="44" rx="8" fill="#f4ecd9" stroke="#7a5a12" stroke-width="2"/><text x="115" y="611" text-anchor="middle">✓ Waterstromen</text>
+    <rect x="198" y="584" width="190" height="44" rx="8" fill="#f4ecd9" stroke="#7a5a12" stroke-width="2"/><text x="293" y="611" text-anchor="middle">✓ Wolken en neerslag</text>
+    <rect x="396" y="584" width="230" height="44" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="511" y="611" text-anchor="middle">Temperatuur en vocht</text>
+    <rect x="634" y="584" width="146" height="44" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="707" y="611" text-anchor="middle">Grondwater</text>
+  </g>
+  <!-- schuiven (in Oefenen/Vrij proberen) -->
+  <rect x="40" y="644" width="740" height="130" rx="10" fill="#fff" stroke="#c9d4e5" stroke-dasharray="5 4"/>
+  <text x="56" y="668" font-size="13" fill="#55647e">Alleen in Oefenen en Vrij proberen</text>
+  <g font-size="14" fill="#16233b">
+    <text x="56" y="698">Berghoogte</text><line x1="190" y1="693" x2="420" y2="693" stroke="#c9d4e5" stroke-width="6"/><circle cx="305" cy="693" r="11" fill="#7a5a12"/><text x="432" y="698" font-weight="700">1500 m</text>
+    <text x="56" y="734">Luchtvochtigheid</text><line x1="190" y1="729" x2="420" y2="729" stroke="#c9d4e5" stroke-width="6"/><circle cx="370" cy="729" r="11" fill="#7a5a12"/><text x="432" y="734" font-weight="700">80 %</text>
+    <text x="530" y="698">Wind</text>
+    <rect x="580" y="676" width="90" height="38" rx="8" fill="#f4ecd9" stroke="#7a5a12" stroke-width="2"/><text x="625" y="700" text-anchor="middle" font-size="13">Aanlandig</text>
+    <rect x="676" y="676" width="90" height="38" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="721" y="700" text-anchor="middle" font-size="13">Aflandig</text>
+    <text x="530" y="750">Temperatuur 15 °C</text>
+  </g>
+
+  <!-- rechterkolom -->
+  <rect x="800" y="160" width="440" height="614" rx="10" fill="#fff" stroke="#c9d4e5"/>
+  <text x="820" y="192" font-weight="700" font-size="18" fill="#16233b">Zee › Proces › Molecuul</text>
+  <text x="820" y="214" font-size="13" fill="#55647e">zoomladder — elke stap is een knop</text>
+  <rect x="1150" y="176" width="74" height="36" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="1187" y="199" text-anchor="middle" font-size="13">2D | 3D</text>
+  <rect x="820" y="228" width="400" height="230" rx="8" fill="#f8fbff" stroke="#c9d4e5"/>
+  <rect x="821" y="360" width="398" height="97" fill="#cfe2f5"/>
+  <g>
+    <g transform="translate(870 400)"><circle r="9" fill="#dc322f"/><circle cx="-8" cy="-7" r="6" fill="#fff" stroke="#16233b"/><circle cx="8" cy="-7" r="6" fill="#fff" stroke="#16233b"/></g>
+    <g transform="translate(930 420) rotate(40)"><circle r="9" fill="#dc322f"/><circle cx="-8" cy="-7" r="6" fill="#fff" stroke="#16233b"/><circle cx="8" cy="-7" r="6" fill="#fff" stroke="#16233b"/></g>
+    <g transform="translate(1000 395) rotate(-30)"><circle r="9" fill="#dc322f"/><circle cx="-8" cy="-7" r="6" fill="#fff" stroke="#16233b"/><circle cx="8" cy="-7" r="6" fill="#fff" stroke="#16233b"/></g>
+    <g transform="translate(1080 425) rotate(80)"><circle r="9" fill="#dc322f"/><circle cx="-8" cy="-7" r="6" fill="#fff" stroke="#16233b"/><circle cx="8" cy="-7" r="6" fill="#fff" stroke="#16233b"/></g>
+    <g transform="translate(1160 405) rotate(10)"><circle r="9" fill="#dc322f"/><circle cx="-8" cy="-7" r="6" fill="#fff" stroke="#16233b"/><circle cx="8" cy="-7" r="6" fill="#fff" stroke="#16233b"/></g>
+    <g transform="translate(1010 290) rotate(120)"><circle r="9" fill="#dc322f"/><circle cx="-8" cy="-7" r="6" fill="#fff" stroke="#16233b"/><circle cx="8" cy="-7" r="6" fill="#fff" stroke="#16233b"/></g>
+    <path d="M1010 340 L1010 305" stroke="#1d4f9a" stroke-width="2" stroke-dasharray="3 4"/>
+  </g>
+  <line x1="836" y1="446" x2="896" y2="446" stroke="#16233b" stroke-width="3"/><text x="902" y="450" font-size="12">≈ 1 nanometer</text>
+  <text x="820" y="484" font-size="14" fill="#16233b">Snelle moleculen kunnen loskomen van het</text>
+  <text x="820" y="504" font-size="14" fill="#16233b">wateroppervlak. Ze worden waterdamp.</text>
+  <text x="820" y="524" font-size="13" fill="#55647e">Dit is een model. Echte moleculen zijn kleiner en sneller.</text>
+  <g font-size="14">
+    <rect x="820" y="540" width="130" height="44" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="885" y="567" text-anchor="middle">▶ Afspelen</text>
+    <rect x="958" y="540" width="120" height="44" rx="8" fill="#fff" stroke="#c9d4e5" stroke-width="2"/><text x="1018" y="567" text-anchor="middle">↺ Opnieuw</text>
+  </g>
+  <text x="820" y="620" font-size="14" fill="#16233b">Temperatuur zeewater</text>
+  <line x1="820" y1="640" x2="1100" y2="640" stroke="#c9d4e5" stroke-width="6"/><circle cx="950" cy="640" r="11" fill="#7a5a12"/>
+  <text x="820" y="700" font-size="13" fill="#55647e">In Oefenen staat hier de opdracht met</text>
+  <text x="820" y="718" font-size="13" fill="#55647e">Controleer · Hint · Opnieuw · Volgende en het feedbackblok.</text>
+</svg>
