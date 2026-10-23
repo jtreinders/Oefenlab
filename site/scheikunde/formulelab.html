@@ -1185,7 +1185,9 @@ function renderSummary(){
 }
 
 /* ---------- vrij proberen ---------- */
-let verkenSel='salt:Al|SO4';
+let verkenSel='salt:Al|SO4', uitlegSel='salt:Ca|NO3', uitlegCustom=false;
+function stofOptions(sel){ const opt=(v,t)=>`<option value="${v}" ${v===sel?'selected':''}>${t}</option>`;
+  return `<optgroup label="Moleculaire stoffen">${MOLS.map(m=>opt('mol:'+m.f,uniF(m.f)+' – '+m.n)).join('')}</optgroup><optgroup label="Zouten">${allSalts().map(x=>opt('salt:'+x.cat.id+'|'+x.an.id,uniF(x.formula)+' – '+x.name)).join('')}</optgroup>`; }
 const FREE={mode:'salt',counts:{}};
 function renderVerken(){
   const sal=allSalts(); const opt=(v,t)=>`<option value="${v}" ${v===verkenSel?'selected':''}>${t}</option>`;
@@ -1195,14 +1197,15 @@ function renderVerken(){
     <div class="pick"><label for="vsel" class="picklabel">Kies een stof <span>(${MOLS.length+sal.length} stoffen)</span></label>
     <p class="pickhelp" id="vselhelp">Tik op het menu en kies een stof. Of blader met ← en →.</p>
     <div class="pickrow"><button class="btn sec pickstep" type="button" id="vprev" aria-label="Vorige stof">←</button>
-    <select id="vsel" class="picksel" aria-describedby="vselhelp"><optgroup label="Moleculaire stoffen">${MOLS.map(m=>opt('mol:'+m.f,m.f.replace(/\d/g,d=>SUBS[d])+' – '+m.n)).join('')}</optgroup>
-      <optgroup label="Zouten">${sal.map(s=>opt('salt:'+s.cat.id+'|'+s.an.id,uniF(s.formula)+' – '+s.name)).join('')}</optgroup></select>
+    <select id="vsel" class="picksel" aria-describedby="vselhelp">${stofOptions(verkenSel)}</select>
     <button class="btn sec pickstep" type="button" id="vnext" aria-label="Volgende stof">→</button></div></div>
-    <div id="vinfo"></div></section>
+    <div id="vinfo"></div>
+    <div class="actions"><button class="btn sec" type="button" id="vexplain">Leg deze stof stap voor stap uit</button></div></section>
   <section class="card free" id="free"></section>`;
   const go=()=>{ verkenSel=$('#vsel').value; const it=itemFrom(verkenSel); show(it);
     $('#vinfo').innerHTML=`<div class="fb info">${typeExplain(it)}</div>`; };
   const stepPick=d=>{ const sel=$('#vsel'), n=sel.options.length; sel.selectedIndex=(sel.selectedIndex+d+n)%n; go(); };
+  $('#vexplain').onclick=()=>{ uitlegSel=verkenSel; uitlegCustom=true; $('#tab-uitleg').click(); const w=document.getElementById('walk'); if(w) w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); };
   $('#vsel').onchange=go; $('#vprev').onclick=()=>stepPick(-1); $('#vnext').onclick=()=>stepPick(1); go();
   renderFree(false);
 }
@@ -1267,7 +1270,12 @@ function renderUitleg(){
   const see=(key,txt)=>`<button class="see" data-see="${key}">${txt}</button>`;
   const cells=[]; for(const z in PS_NAMES){const [p,g]=psPos(z);const [s,n]=PS_NAMES[z];
     cells.push(`<div class="${isMetal(s)?'m':'n'} ${SYLLABUS.has(s)?'':'x'}" style="grid-row:${p};grid-column:${g}" title="${n} (${z})"><b>${s}</b>${z}</div>`);}
-  left.innerHTML=`<div class="uitleg">${walkHTML(FL_WALK())}
+  const EX=FL_WALK(), CI=EX.length;
+  EX.push({label:'Andere stof kiezen',custom:true,steps:flWalkSteps(itemFrom(uitlegSel))});
+  const pickHTML=`<div class="pick" id="wpick" hidden><label for="wsel" class="picklabel">Kies een stof <span>(${MOLS.length+allSalts().length} stoffen)</span></label>
+    <p class="pickhelp" id="wselhelp">De app legt de naam en de formule van de gekozen stof stap voor stap uit.</p>
+    <div class="pickrow"><button class="btn sec pickstep" type="button" id="wprev2" aria-label="Vorige stof">←</button><select id="wsel" class="picksel" aria-describedby="wselhelp">${stofOptions(uitlegSel)}</select><button class="btn sec pickstep" type="button" id="wnext2" aria-label="Volgende stof">→</button></div></div>`;
+  left.innerHTML=`<div class="uitleg">${walkHTML(EX,'Stap voor stap',pickHTML)}
    <section class="card" style="display:grid;gap:10px"><h2>Zout of moleculaire stof?</h2>
     <p class="hand" style="margin:0">Kijk eerst naar de atoomsoorten. Dat bepaalt hoe je de naam maakt.</p>
     <div class="decide">
@@ -1301,7 +1309,13 @@ function renderUitleg(){
     <p class="small" style="margin:0">Indeling zoals in Binas tabel 34: <span class="elchip m">metaal</span> <span class="elchip n">niet-metaal</span>. Vet = symbolen die je moet kennen.</p>
     <p class="small pshint">Schuif de tabel opzij om alles te zien →</p><div class="tbl"><div class="ps">${cells.join('')}</div></div>
    </section></div>`;
-  wireWalk(FL_WALK());
+  wireWalk(EX);
+  const wp=$('#wpick');
+  document.querySelectorAll('#walk [data-ex]').forEach(b=>b.addEventListener('click',()=>{ wp.hidden=+b.dataset.ex!==CI; }));
+  const choose=()=>{ uitlegSel=$('#wsel').value; EX[CI].steps=flWalkSteps(itemFrom(uitlegSel)); WALK.show(CI); };
+  const stepSel=d=>{ const sel=$('#wsel'), n=sel.options.length; sel.selectedIndex=(sel.selectedIndex+d+n)%n; choose(); };
+  $('#wsel').onchange=choose; $('#wprev2').onclick=()=>stepSel(-1); $('#wnext2').onclick=()=>stepSel(1);
+  if(uitlegCustom){ uitlegCustom=false; $('#wsel').value=uitlegSel; wp.hidden=false; choose(); }
   left.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{ WALK.stop&&WALK.stop(); const it=itemFrom(b.dataset.see); setVMode('one'); show(it);
     if(matchMedia('(max-width:880px)').matches) document.querySelector('.viewer-card').scrollIntoView({behavior:'smooth'}); });
 }
@@ -1311,9 +1325,9 @@ function renderUitleg(){
    STAP VOOR STAP (geanimeerde uitleg, gedeeld door alle labs)
    ============================================================ */
 const WALK={timer:null,token:0,stop:null};
-function walkHTML(examples,title='Stap voor stap'){
+function walkHTML(examples,title='Stap voor stap',extra=''){
   return `<section class="card walk" id="walk"><div class="walkhead"><h2>${title}</h2>
-   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>
+   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>${extra}
    <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
    <div class="wstep" id="wstep" aria-live="polite"></div>
    <div class="actions"><button class="btn sec" type="button" id="wprev">← Vorige</button><button class="btn" type="button" id="wnext">Volgende →</button><button class="btn sec" type="button" id="wplay">▶ Speel alles af</button></div></section>`;
@@ -1338,6 +1352,7 @@ function wireWalk(examples){
   document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
+  WALK.show=x=>{ stop(); ex=x; document.querySelectorAll('#walk [data-ex]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ex===x))); go(0); };
   OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
   go(0);
 }
@@ -1348,6 +1363,55 @@ function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.time
 function wtBuild(list,isIon){ if(!viewer) return; viewer.clear(); stage(null); list.forEach(k=>viewer.addBuild(k,isIon)); }
 function wtAdd(k,isIon){ if(viewer){ stage(null); viewer.addBuild(k,isIon); } }
 const chg=t=>t===0?'0':t>0?t+'+':(-t)+'−';
+
+/* ---------- uitleg bij een zelfgekozen stof ---------- */
+function flWalkSteps(it){
+  const cap=html=>{ caption.innerHTML=html; };
+  if(it.kind==='mol'){
+    const m=it.mol, p=parseOrdered(m.f), [a,b]=p, F=fmt(m.f);
+    const atoms=p.flatMap(([e,n])=>Array(n).fill(e));
+    const pre1=a[1]>1?PRE[a[1]]:'', pre2=PRE[b[1]], ide=NM[b[0]][1];
+    return [
+      {t:'1. Kijk naar de atoomsoorten',h:`<p>${a[0]} (${NM[a[0]][0]}) en ${b[0]} (${NM[b[0]][0]}) zijn allebei <b>niet-metalen</b>. Niet-metaalatomen vormen samen <b>moleculen</b>.</p><p>Bij een moleculaire stof gebruik je <b>voorvoegsels</b>.</p>`,
+       go:()=>{ setVMode('one'); stageEls(p.map(([e])=>[e,NM[e][0],0]),'Alleen niet-metalen → moleculen'); cap('<div class="hand">Alleen niet-metalen → moleculen.</div>'); }},
+      {t:'2. Tel de atomen',h:`<p>${F}: <b>${a[1]}</b> ${NM[a[0]][0]}${a[1]>1?'atomen':'atoom'} en <b>${b[1]}</b> ${NM[b[0]][0]}${b[1]>1?'atomen':'atoom'}.</p><p class="wtally" id="wtally"></p>`,dur:Math.max(5,atoms.length*0.9+2),
+       go:tok=>{ setVMode('one'); wtBuild([]); const c={}; walkSeq(tok,atoms.map(k=>()=>{ wtAdd(k,false); c[k]=(c[k]||0)+1; const e=document.getElementById('wtally'); if(e) e.textContent=p.map(([x])=>`${c[x]||0} × ${x}`).join(' en '); }),800); }},
+      {t:'3. De atomen zitten aan elkaar',h:`<p>De atomen vormen samen één molecuul ${F}.</p>`,
+       go:tok=>{ setVMode('one'); wtBuild(atoms,false); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeMolecule(m); },400); }},
+      {t:'4. Voorvoegsels',h:`<p>mono = 1 · di = 2 · tri = 3 · tetra = 4 · penta = 5</p><p>${a[1]>1?`${a[1]} ${NM[a[0]][0]} → <b>${pre1}</b>${NM[a[0]][0]}.`:`1 ${NM[a[0]][0]} vooraan: <b>geen</b> voorvoegsel.`} ${b[1]} ${NM[b[0]][0]} → <b>${pre2}</b>…</p>`,
+       go:()=>{ cap(`<div class="hand">${a[1]>1?pre1+' = '+a[1]+', ':''}${pre2} = ${b[1]}</div>`); }},
+      {t:'5. Het laatste atoom krijgt -ide',h:`<p>Het laatste atoom krijgt de <b>-ide</b>-naam: ${NM[b[0]][0]} wordt <b>${ide}</b>.</p>`,
+       go:()=>{ cap(`<div class="hand">${NM[b[0]][0]} → ${ide}</div>`); }},
+      {t:'6. De naam',h:`<p>${[pre1,NM[a[0]][0],pre2,ide].filter(Boolean).join(' + ')}:</p><p class="wbig">${esc(m.n)}</p>${m.n.includes('-')?'<p class="small">Twee klinkers naast elkaar: Binas zet er een streepje tussen.</p>':''}`,
+       go:()=>{ setVMode('one'); show(it); }},
+      {t:'7. In het echt: veel losse moleculen',h:'<p>Een moleculaire stof bestaat uit heel veel losse moleculen, allemaal hetzelfde.</p>',
+       go:()=>{ setVMode('many'); show(it); }},
+    ];
+  }
+  const C=it.cat, A=it.an, [x,y]=saltCounts(C,A), rom=needsRoman(C), F=fmt(it.formula);
+  const catTiles=C.poly?parseOrdered(C.f).map(([e])=>[e,NM[e][0],0]):[[C.f,C.nm,1]];
+  const anTiles=parseOrdered(A.f).map(([e])=>[e,NM[e][0],0]);
+  const seq=[]; for(let k=0;k<Math.max(x,y);k++){ if(k<x) seq.push(C.id); if(k<y) seq.push(A.id); }
+  const cName=cationName(C,rom)+'ion', aName=A.nm+(A.nm.endsWith('ide')?'-ion':'ion');
+  const haak=(C.poly&&x>1)||(A.poly&&y>1);
+  return [
+    {t:`1. Lees de naam: ${esc(it.name)}`,h:`<p>${C.poly?`${cap1(C.nm)} (NH<sub>4</sub><sup>+</sup>) is een samengesteld positief ion. Het gedraagt zich als een metaal.`:`${cap1(C.nm)} is een <b>metaal</b>.`} ${A.poly?`${cap1(A.nm)} is een samengesteld ion.`:`${cap1(NM[A.f]?NM[A.f][0]:A.nm)} is een niet-metaal.`} Daarom bestaat de stof uit <b>ionen</b>: het is een <b>zout</b>.</p><p>Een zout krijgt <b>geen</b> voorvoegsels (geen di, tri…).</p>`,
+     go:()=>{ setVMode('one'); stageEls([...catTiles,...anTiles],`${C.poly?'Ammonium':'Metaal'} + niet-metaal → ionen → een zout`); cap('<div class="hand">Een zout bestaat uit ionen.</div>'); }},
+    {t:'2. Zoek de twee ionen op',h:`<p>Positief ion: ${ionHTML(C)} (${cName}).<br>Negatief ion: ${ionHTML(A)} (${aName}).</p>${rom?`<p>Het Romeinse cijfer <b>(${C.rom})</b> in de naam zegt de lading: ${C.nm} is hier ${ionHTML(C)}.</p>`:''}<p>Je vindt ze in de ionentabel hieronder of in Binas.</p>`,
+     go:tok=>{ setVMode('one'); wtBuild([]); walkSeq(tok,[()=>wtAdd(C.id,true),()=>wtAdd(A.id,true)],700); cap(`<div class="hand">${ionHTML(C)} en ${ionHTML(A)}</div>`); }},
+    {t:'3. Maak de totale lading 0',h:`<p>Voeg ionen toe tot plus en min even groot zijn.</p><p class="wtally" id="wtally"></p>`,dur:Math.max(5,seq.length*1.1+2),
+     go:tok=>{ setVMode('one'); wtBuild([]); let t=0; const txt=[];
+       walkSeq(tok,seq.map(k=>()=>{ wtAdd(k,true); t+=ION[k].q; txt.push(ionHTML(ION[k])); const e=document.getElementById('wtally'); if(e) e.innerHTML=`${txt.join(' + ')} → lading ${chg(t)}${t===0?' ✓':''}`; cap(`<div class="hand">Totale lading: <b>${chg(t)}</b></div>`); }),1100); }},
+    {t:'4. De kleinste verhouding',h:`<p>${x} × ${ionHTML(C)} = ${x*C.q}+ en ${y} × ${ionHTML(A)} = ${-y*A.q}−. Samen is de lading 0.</p><p>Kleiner kan niet. Dit is geen molecuul: de formule geeft alleen de verhouding van de ionen.</p>`,
+     go:tok=>{ setVMode('one'); wtBuild(seq,true); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(C,A,x,y); },500); cap(`<div class="hand">${x} : ${y}</div>`); }},
+    {t:'5. Schrijf de formule',h:`<p>Eerst het positieve ion, dan het negatieve. Het aantal schrijf je klein áchter het ion. Een 1 schrijf je niet op.</p>${haak?`<p>${C.poly&&x>1?fmt(C.f):fmt(A.f)} komt ${C.poly&&x>1?x:y} keer voor. Daarom zet je het tussen haakjes.</p>`:''}<p class="wbig">${F}</p>`,
+     go:tok=>{ setVMode('one'); wtBuild(seq,true); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&viewer) viewer.arrangeSalt(C,A,x,y); },300); cap(`<div><span class="f">${F}</span> · ${esc(it.name)}</div>`); }},
+    {t:'6. In het echt: een rooster',h:`<p>Een korrel ${esc(it.name)} bestaat uit heel veel ionen in een rooster. Overal is de verhouding ${x} : ${y}.</p>`,
+     go:()=>{ setVMode('many'); show(it); }},
+  ];
+}
+function cap1(t){ return /^ij/.test(t)?'IJ'+t.slice(2):t.charAt(0).toUpperCase()+t.slice(1); }
+
 function FL_WALK(){
   const Al=ION.Al, SO4=ION.SO4, Fe3=ION.Fe3, O=ION.O, N2O4=MOLS.find(m=>m.f==='N2O4');
   const cap=html=>{ caption.innerHTML=html; };
