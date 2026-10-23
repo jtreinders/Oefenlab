@@ -34,6 +34,9 @@ window.LEREN_LABS = [
   { id: 'formulelab', titel: 'Formulelab', vak: 'scheikunde', bestand: '../scheikunde/formulelab.html',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['zout', 'molnaam'] }] },
 
+  { id: 'reactielab', titel: 'Reactielab', vak: 'scheikunde', bestand: '../scheikunde/reactielab.html', oefen: 'tab',
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }] },
+
   { id: 'massalab', titel: 'Massalab', vak: 'scheikunde', bestand: '../scheikunde/massalab.html',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }] },
 
