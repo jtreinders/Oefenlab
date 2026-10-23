@@ -1,0 +1,1216 @@
+{
+  "basis": "5956f1498b06d20491337522319618f42c05beba",
+  "rules": {
+    "startCoins": 25,
+    "answers": {
+      "below": 1,
+      "appropriate": 2,
+      "above": 3
+    },
+    "completed": 5,
+    "perfect": 5,
+    "mastery": 20,
+    "boostedRelations": [
+      "appropriate",
+      "above"
+    ],
+    "boosters": {
+      "double": {
+        "name": "×2-booster",
+        "multiplier": 2,
+        "series": 1,
+        "price": 12
+      },
+      "triple": {
+        "name": "×3-booster",
+        "multiplier": 3,
+        "series": 1,
+        "price": 24
+      }
+    }
+  },
+  "profiles": [
+    {
+      "id": "hulp",
+      "name": "Veel hulp",
+      "p": 0.5,
+      "below": 4,
+      "weekly": 3,
+      "minutes": 20,
+      "coins": 13.0048828125,
+      "eligible": 6,
+      "variance": 7.10251522064209
+    },
+    {
+      "id": "gemiddeld",
+      "name": "Gemiddeld",
+      "p": 0.75,
+      "below": 0,
+      "weekly": 5,
+      "minutes": 12,
+      "coins": 20.281567573547363,
+      "eligible": 15,
+      "variance": 11.6442333047371
+    },
+    {
+      "id": "sterk",
+      "name": "Sterk",
+      "p": 0.9,
+      "below": 0,
+      "weekly": 5,
+      "minutes": 8,
+      "coins": 24.743392200499976,
+      "eligible": 18.00000000000001,
+      "variance": 16.251113439737082
+    },
+    {
+      "id": "dag10",
+      "name": "Dagelijks 10 sommen",
+      "p": 0.75,
+      "below": 0,
+      "weekly": 7,
+      "minutes": 12,
+      "coins": 20.281567573547363,
+      "eligible": 15,
+      "variance": 11.6442333047371
+    },
+    {
+      "id": "dag30",
+      "name": "Dagelijks 30 sommen",
+      "p": 0.75,
+      "below": 0,
+      "weekly": 21,
+      "minutes": 12,
+      "coins": 20.281567573547363,
+      "eligible": 15,
+      "variance": 11.6442333047371
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "small": 800,
+      "large": 1500,
+      "floor": 2000,
+      "parcel": 1500,
+      "factor": 1
+    },
+    "B": {
+      "small": 600,
+      "large": 1500,
+      "floor": 2000,
+      "parcel": 1200,
+      "factor": 1
+    },
+    "C": {
+      "small": 400,
+      "large": 900,
+      "floor": 1200,
+      "parcel": 750,
+      "factor": 0.5
+    }
+  },
+  "roomIds": [
+    "chair",
+    "desk",
+    "plant",
+    "bed",
+    "cabinet",
+    "lamp",
+    "sofa",
+    "rug",
+    "side-table",
+    "wall-art"
+  ],
+  "gardenIds": [
+    "garden-tree",
+    "garden-flowers",
+    "garden-shrub",
+    "garden-bench",
+    "garden-path"
+  ],
+  "room": 90,
+  "garden": 195,
+  "skillCount": 28,
+  "milestones": [
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Eerste kleine kamer los",
+      "cost": 800,
+      "series": 60,
+      "weeks": 20,
+      "practiceMinutes": 1200
+    },
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 5,
+      "weeks": 1.67,
+      "practiceMinutes": 100
+    },
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 14,
+      "weeks": 4.67,
+      "practiceMinutes": 280
+    },
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4500,
+      "series": 345,
+      "weeks": 115,
+      "practiceMinutes": 6900
+    },
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 20,
+      "weeks": 6.67,
+      "practiceMinutes": 400
+    },
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 1085,
+      "series": 82,
+      "weeks": 27.33,
+      "practiceMinutes": 1640
+    },
+    {
+      "scenario": "A",
+      "profile": "hulp",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5585,
+      "series": 428,
+      "weeks": 142.67,
+      "practiceMinutes": 8560
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Eerste kleine kamer los",
+      "cost": 800,
+      "series": 39,
+      "weeks": 7.8,
+      "practiceMinutes": 468
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.8,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 1.8,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4500,
+      "series": 221,
+      "weeks": 44.2,
+      "practiceMinutes": 2652
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 2.6,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 1085,
+      "series": 53,
+      "weeks": 10.6,
+      "practiceMinutes": 636
+    },
+    {
+      "scenario": "A",
+      "profile": "gemiddeld",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5585,
+      "series": 275,
+      "weeks": 55,
+      "practiceMinutes": 3300
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Eerste kleine kamer los",
+      "cost": 800,
+      "series": 32,
+      "weeks": 6.4,
+      "practiceMinutes": 256
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 3,
+      "weeks": 0.6,
+      "practiceMinutes": 24
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 7,
+      "weeks": 1.4,
+      "practiceMinutes": 56
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4500,
+      "series": 181,
+      "weeks": 36.2,
+      "practiceMinutes": 1448
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 11,
+      "weeks": 2.2,
+      "practiceMinutes": 88
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 1085,
+      "series": 43,
+      "weeks": 8.6,
+      "practiceMinutes": 344
+    },
+    {
+      "scenario": "A",
+      "profile": "sterk",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5585,
+      "series": 225,
+      "weeks": 45,
+      "practiceMinutes": 1800
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Eerste kleine kamer los",
+      "cost": 800,
+      "series": 39,
+      "weeks": 5.57,
+      "practiceMinutes": 468
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.57,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 1.29,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4500,
+      "series": 221,
+      "weeks": 31.57,
+      "practiceMinutes": 2652
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 1.86,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 1085,
+      "series": 53,
+      "weeks": 7.57,
+      "practiceMinutes": 636
+    },
+    {
+      "scenario": "A",
+      "profile": "dag10",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5585,
+      "series": 275,
+      "weeks": 39.29,
+      "practiceMinutes": 3300
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Eerste kleine kamer los",
+      "cost": 800,
+      "series": 39,
+      "weeks": 1.86,
+      "practiceMinutes": 468
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.19,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 0.43,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4500,
+      "series": 221,
+      "weeks": 10.52,
+      "practiceMinutes": 2652
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 0.62,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 1085,
+      "series": 53,
+      "weeks": 2.52,
+      "practiceMinutes": 636
+    },
+    {
+      "scenario": "A",
+      "profile": "dag30",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5585,
+      "series": 275,
+      "weeks": 13.1,
+      "practiceMinutes": 3300
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Eerste kleine kamer los",
+      "cost": 600,
+      "series": 45,
+      "weeks": 15,
+      "practiceMinutes": 900
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 5,
+      "weeks": 1.67,
+      "practiceMinutes": 100
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 14,
+      "weeks": 4.67,
+      "practiceMinutes": 280
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4200,
+      "series": 322,
+      "weeks": 107.33,
+      "practiceMinutes": 6440
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 20,
+      "weeks": 6.67,
+      "practiceMinutes": 400
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 885,
+      "series": 67,
+      "weeks": 22.33,
+      "practiceMinutes": 1340
+    },
+    {
+      "scenario": "B",
+      "profile": "hulp",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5085,
+      "series": 390,
+      "weeks": 130,
+      "practiceMinutes": 7800
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Eerste kleine kamer los",
+      "cost": 600,
+      "series": 29,
+      "weeks": 5.8,
+      "practiceMinutes": 348
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.8,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 1.8,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4200,
+      "series": 206,
+      "weeks": 41.2,
+      "practiceMinutes": 2472
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 2.6,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 885,
+      "series": 43,
+      "weeks": 8.6,
+      "practiceMinutes": 516
+    },
+    {
+      "scenario": "B",
+      "profile": "gemiddeld",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5085,
+      "series": 250,
+      "weeks": 50,
+      "practiceMinutes": 3000
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Eerste kleine kamer los",
+      "cost": 600,
+      "series": 24,
+      "weeks": 4.8,
+      "practiceMinutes": 192
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 3,
+      "weeks": 0.6,
+      "practiceMinutes": 24
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 7,
+      "weeks": 1.4,
+      "practiceMinutes": 56
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4200,
+      "series": 169,
+      "weeks": 33.8,
+      "practiceMinutes": 1352
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 11,
+      "weeks": 2.2,
+      "practiceMinutes": 88
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 885,
+      "series": 35,
+      "weeks": 7,
+      "practiceMinutes": 280
+    },
+    {
+      "scenario": "B",
+      "profile": "sterk",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5085,
+      "series": 205,
+      "weeks": 41,
+      "practiceMinutes": 1640
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Eerste kleine kamer los",
+      "cost": 600,
+      "series": 29,
+      "weeks": 4.14,
+      "practiceMinutes": 348
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.57,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 1.29,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4200,
+      "series": 206,
+      "weeks": 29.43,
+      "practiceMinutes": 2472
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 1.86,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 885,
+      "series": 43,
+      "weeks": 6.14,
+      "practiceMinutes": 516
+    },
+    {
+      "scenario": "B",
+      "profile": "dag10",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5085,
+      "series": 250,
+      "weeks": 35.71,
+      "practiceMinutes": 3000
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Eerste kleine kamer los",
+      "cost": 600,
+      "series": 29,
+      "weeks": 1.38,
+      "practiceMinutes": 348
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.19,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 0.43,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 4200,
+      "series": 206,
+      "weeks": 9.81,
+      "practiceMinutes": 2472
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 0.62,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 885,
+      "series": 43,
+      "weeks": 2.05,
+      "practiceMinutes": 516
+    },
+    {
+      "scenario": "B",
+      "profile": "dag30",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 5085,
+      "series": 250,
+      "weeks": 11.9,
+      "practiceMinutes": 3000
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Eerste kleine kamer los",
+      "cost": 400,
+      "series": 29,
+      "weeks": 9.67,
+      "practiceMinutes": 580
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 5,
+      "weeks": 1.67,
+      "practiceMinutes": 100
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 14,
+      "weeks": 4.67,
+      "practiceMinutes": 280
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 2250,
+      "series": 172,
+      "weeks": 57.33,
+      "practiceMinutes": 3440
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 20,
+      "weeks": 6.67,
+      "practiceMinutes": 400
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 685,
+      "series": 51,
+      "weeks": 17,
+      "practiceMinutes": 1020
+    },
+    {
+      "scenario": "C",
+      "profile": "hulp",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 2935,
+      "series": 224,
+      "weeks": 74.67,
+      "practiceMinutes": 4480
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Eerste kleine kamer los",
+      "cost": 400,
+      "series": 19,
+      "weeks": 3.8,
+      "practiceMinutes": 228
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.8,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 1.8,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 2250,
+      "series": 110,
+      "weeks": 22,
+      "practiceMinutes": 1320
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 2.6,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 685,
+      "series": 33,
+      "weeks": 6.6,
+      "practiceMinutes": 396
+    },
+    {
+      "scenario": "C",
+      "profile": "gemiddeld",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 2935,
+      "series": 144,
+      "weeks": 28.8,
+      "practiceMinutes": 1728
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Eerste kleine kamer los",
+      "cost": 400,
+      "series": 16,
+      "weeks": 3.2,
+      "practiceMinutes": 128
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 3,
+      "weeks": 0.6,
+      "practiceMinutes": 24
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 7,
+      "weeks": 1.4,
+      "practiceMinutes": 56
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 2250,
+      "series": 90,
+      "weeks": 18,
+      "practiceMinutes": 720
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 11,
+      "weeks": 2.2,
+      "practiceMinutes": 88
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 685,
+      "series": 27,
+      "weeks": 5.4,
+      "practiceMinutes": 216
+    },
+    {
+      "scenario": "C",
+      "profile": "sterk",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 2935,
+      "series": 118,
+      "weeks": 23.6,
+      "practiceMinutes": 944
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Eerste kleine kamer los",
+      "cost": 400,
+      "series": 19,
+      "weeks": 2.71,
+      "practiceMinutes": 228
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.57,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 1.29,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 2250,
+      "series": 110,
+      "weeks": 15.71,
+      "practiceMinutes": 1320
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 1.86,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 685,
+      "series": 33,
+      "weeks": 4.71,
+      "practiceMinutes": 396
+    },
+    {
+      "scenario": "C",
+      "profile": "dag10",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 2935,
+      "series": 144,
+      "weeks": 20.57,
+      "practiceMinutes": 1728
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Eerste aankoop (plant)",
+      "cost": 4,
+      "series": 0,
+      "weeks": 0,
+      "practiceMinutes": 0
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Eerste kleine kamer los",
+      "cost": 400,
+      "series": 19,
+      "weeks": 0.9,
+      "practiceMinutes": 228
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Ingerichte kamer (10 objecten)",
+      "cost": 90,
+      "series": 4,
+      "weeks": 0.19,
+      "practiceMinutes": 48
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Tuin (5 objecten)",
+      "cost": 195,
+      "series": 9,
+      "weeks": 0.43,
+      "practiceMinutes": 108
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Voetbalveld + sportkavel los",
+      "cost": 2250,
+      "series": 110,
+      "weeks": 5.24,
+      "practiceMinutes": 1320
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Route: kamer + tuin",
+      "cost": 285,
+      "series": 13,
+      "weeks": 0.62,
+      "practiceMinutes": 156
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Route: daarna kleine kamer",
+      "cost": 685,
+      "series": 33,
+      "weeks": 1.57,
+      "practiceMinutes": 396
+    },
+    {
+      "scenario": "C",
+      "profile": "dag30",
+      "goal": "Route: daarna sportgrond + voetbal",
+      "cost": 2935,
+      "series": 144,
+      "weeks": 6.86,
+      "practiceMinutes": 1728
+    }
+  ]
+}
