@@ -3,12 +3,14 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {spawn}=require('node:child_process');
-let base=process.env.REKENHUIS_BASE,server;
+let base=process.env.REKENHUIS_BASE,server,serverLog='';
 const out=process.env.REKENHUIS_SCREENSHOT_DIR;if(out)fs.mkdirSync(out,{recursive:true});
 (async()=>{
  if(!base){
   server=spawn(process.env.PYTHON||'python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',path.resolve(__dirname,'../../../site')]);
-  base=await new Promise((resolve,reject)=>{server.once('error',reject);server.once('exit',c=>reject(Error('Server '+c)));server.stdout.on('data',b=>{const m=String(b).match(/port (\d+)/);if(m)resolve('http://127.0.0.1:'+m[1]);});});
+  // HTTP-toegangslogs blijven anders in een volle stderr-pipe steken (Node 20/CI).
+  server.stderr.on('data',chunk=>{serverLog=(serverLog+chunk).slice(-4000);});
+  base=await new Promise((resolve,reject)=>{server.once('error',reject);server.once('exit',c=>reject(Error('Server '+c+' '+serverLog)));server.stdout.on('data',b=>{const m=String(b).match(/port (\d+)/);if(m)resolve('http://127.0.0.1:'+m[1]);});});
  }
  const browser=await chromium.launch(process.env.REKENHUIS_BROWSER?{executablePath:process.env.REKENHUIS_BROWSER}:{});
  const errors=[];
@@ -35,7 +37,7 @@ const out=process.env.REKENHUIS_SCREENSHOT_DIR;if(out)fs.mkdirSync(out,{recursiv
   }
   await p.locator('#result').waitFor({state:'visible'});assert.match(await p.locator('#result-text').innerText(),/10 van 10/);
  }
- for(const width of [390,768,1280]){
+ if(!process.env.REKENHUIS_STORAGE_ONLY)for(const width of [390,768,1280]){
   const ctx=await browser.newContext({viewport:{width,height:950},hasTouch:true});
   ctx.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});p.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))errors.push(r.url());});});
   const p=await ctx.newPage();await p.goto(base+'/wiskunde/rekenlab/');await ready(p);await shot(p,'start-'+width);
@@ -57,19 +59,43 @@ const out=process.env.REKENHUIS_SCREENSHOT_DIR;if(out)fs.mkdirSync(out,{recursiv
   await ctx.close();console.log(width+'px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81');
  }
  // Opslagfouten worden geïnjecteerd; opgaven en resultaat blijven werkelijk doorlopen.
- for(const mode of ['blocked','silent','readback']){
+ for(const mode of (process.env.REKENHUIS_STORAGE_MODES||'blocked,silent,readback').split(',')){
+  assert.ok(['blocked','silent','readback'].includes(mode),'Onbekende opslagproef: '+mode);
   const ctx=await browser.newContext({viewport:{width:390,height:950},hasTouch:true});
   await ctx.addInitScript(mode=>{
-   if(top===window)window.rejectSave=true;
+   if(top===window)window.rejectSave=sessionStorage.getItem('rekenhuis_test_storage_recovered')!=='1';
    const get=Storage.prototype.getItem,set=Storage.prototype.setItem;
+   if(top===window){
+    window.storageProbe=[];window.actualGame=()=>get.call(localStorage,'rekenhuis_v1');
+    addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='rekenhuis:receipt:v1')return;
+     const {requestId,sessionId,ok,message,receipt,alreadyProcessed}=e.data;
+     window.storageProbe.push({requestId,sessionId,ok,message,alreadyProcessed,...(receipt?{total:receipt.total,mastery:receipt.mastery}:{})});
+    });
+   }
    Storage.prototype.getItem=function(k){if(k==='rekenhuis_v1'&&top.rejectSave&&(mode==='blocked'||(mode==='readback'&&top.didWrite)))throw new DOMException('Test opslag geblokkeerd','SecurityError');return get.call(this,k);};
    Storage.prototype.setItem=function(k,v){if(k==='rekenhuis_v1'&&top.rejectSave){if(mode==='silent')return;set.call(this,k,v);top.didWrite=true;return;}return set.call(this,k,v);};
   },mode);
-  const p=await ctx.newPage();await p.goto(base+'/wiskunde/rekenlab/');await ready(p);await series(p);
-  await p.locator('#reward-status').filter({hasText:/Beloning niet bevestigd/}).waitFor();assert.doesNotMatch(await p.locator('#reward-status').innerText(),/✓|\d+ munten verdiend/);await shot(p,'fout-'+mode);
-  await p.evaluate(()=>window.rejectSave=false);const before=await state(p);assert.equal(before?.receipts.length||0,mode==='readback'?1:0);
-  await p.locator('#reward-retry').tap();await confirmed(p);const s=await state(p);assert.equal(s.coins,55);assert.equal(s.receipts.length,1);await ctx.close();console.log(mode+': geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend');
+  const p=await ctx.newPage(),browserErrors=[];
+  p.on('pageerror',e=>browserErrors.push(e.message));p.on('console',m=>{if(m.type()==='error')browserErrors.push(m.text());});
+  async function diagnostic(stage){
+   const data=await p.evaluate(async()=>{
+    const s=JSON.parse(window.actualGame());
+    return {status:document.querySelector('#reward-status').textContent,receipts:window.storageProbe,
+     stored:s?{coins:s.coins,earnedCoins:s.earnedCoins,receipts:s.receipts.map(({sessionId,total})=>({sessionId,total}))}:null,locks:await navigator.locks.query()};
+   });
+   console.log(JSON.stringify({mode,stage,browserErrors,...data,...(stage==='retry-mislukt'?{serverLog}:{})}));
+   assert.deepEqual(browserErrors,[]);return data;
+  }
+  await p.goto(base+'/wiskunde/rekenlab/');await ready(p);await series(p);
+  await p.locator('#reward-status').filter({hasText:/Beloning niet bevestigd/}).waitFor();assert.doesNotMatch(await p.locator('#reward-status').innerText(),/✓|\d+ munten verdiend/);await shot(p,'fout-'+mode);const failed=await diagnostic('mislukte-poging');
+  assert.equal(failed.receipts.at(-1).ok,false);assert.equal(failed.stored?.receipts.length||0,mode==='readback'?1:0);
+  await p.evaluate(()=>{window.rejectSave=false;sessionStorage.setItem('rekenhuis_test_storage_recovered','1');});const before=await state(p);assert.equal(before?.receipts.length||0,mode==='readback'?1:0);
+  await p.locator('#reward-retry').tap();try{await confirmed(p);}catch(error){await diagnostic('retry-mislukt');throw error;}
+  const retried=await diagnostic('retry-bevestigd');assert.equal(retried.receipts.at(-1).ok,true);assert.equal(retried.receipts.at(-1).alreadyProcessed,mode==='readback');
+  const s=await state(p);assert.equal(s.coins,55);assert.equal(s.earnedCoins,30);assert.equal(s.receipts.length,1);
+  await p.reload();await confirmed(p);assert.deepEqual(await state(p),s);const reloaded=await diagnostic('herladen');assert.equal(reloaded.receipts.at(-1).alreadyProcessed,true);
+  await ctx.close();console.log(mode+': geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend');
  }
- assert.deepEqual(errors,[]);console.log('Geen consolefouten, 404 of externe verzoeken in de drie volledige routes.');
+ assert.deepEqual(errors,[]);console.log('Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server?.kill());

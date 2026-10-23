@@ -223,3 +223,9 @@ deze PR door JT.** Geen technische blocker gevonden. Begin met beperkte groepen,
 controleer hun werkelijke mobiele invoer en toegankelijkheid en verzamel feedback
 over taal/tieropbouw. Dit is geen gevalideerde beheersingsnorm of beveiligde toets.
 Niet automatisch mergen of publiceren.
+
+## Aanvulling: herstel GitHub-check PR #121
+
+De aanvankelijke Rekenhuis-check liep vast door een ongelezen HTTP-logbuffer in
+de testserver. Zie [oorzaak, bewijs en herstelproeven](rekenlab-bouwronde2c-herstel-pr121.md).
+De correctie wijzigt uitsluitend de browsertest; de productiecode blijft gelijk.
