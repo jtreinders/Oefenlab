@@ -169,3 +169,9 @@ Voeg concrete vaardigheidsdefinities, voorvaardigheden en varianten toe in `skil
 Geen volledige doelenbank, 35 families, boekkoppelingen, accounts, klassenbeheer, serveropslag, spelonderdelen, geldige officiële onderwijsnormen of beveiligde toetsing. Alleen de lopende sessie en vaardigheidsgeschiedenis (maximaal 100 pogingen per vaardigheid) worden bewaard; geen archief van alle oude sessies. Een nog niet ingediend tekstveld of getekende conceptlijn gaat bij herladen verloren; de opgave en eerdere antwoorden blijven. Opslagfouten blokkeren het oefenen niet. Eerste beheersingsfeiten gaan verloren wanneer de gebruiker de browseropslag wist; er is geen apparaatoverschrijdende identiteit.
 
 G3 herstelt geldige onderdelen afzonderlijk en bewaart zo mogelijk een herstelkopie bij beschadigde opslag; zie de G3-overdracht. Geen fysieke touchapparaten, Safari, Firefox of afzonderlijke schermlezerproef. Meetmarges en de betekenis van beheersing moeten met leerlingen worden onderzocht. Volgende stap: doelen/voorvaardigheden valideren, proeflessen uitvoeren, grafiekmarges op echte tablets beoordelen en samen met de andere ontwikkelchat het Rekenhuis-resultaatcontract vaststellen.
+
+De twee restvelden bewaren conceptinvoer apart van de voortgang. Herladen van
+dezelfde onbeantwoorde opgave herstelt beide velden; Opnieuw wist ze. Enter gaat
+van het groepsaantal naar Rest en controleert vanuit Rest. De bestaande
+`tests/browser-language.cjs` controleert dit in Chromium en WebKit op
+375/390/430/1280 px, inclusief behoud van het eerste antwoord.

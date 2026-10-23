@@ -6,7 +6,7 @@ import {generate} from '../../../site/wiskunde/rekenlab/generators.mjs';
 const q=(answer,extra={})=>({answer,rules:{geometricTolerance:.12},generatorVersion:'2.2.0',hint:'Controleer je berekening.',...extra});
 test('10 : 5: concrete diagnose, zonder gewijzigde score of kandidaat',()=>{
  const task=q({kind:'remainder',quotient:2,remainder:0,divisor:5});
- for(const [raw,category,fragment] of [['2','incomplete','Vul bij rest 0 in'],['2 rest 0','correct','Goed'],['3 rest 0','partial','Je rest klopt'],['1 rest 5','calculation','nog een hele groep'],['2 rest 1','partial','hele groepen goed'],['2 rest','incomplete','Schrijf ook de rest'],['?', 'notation','invoer niet'],['','incomplete','nog'],['3','calculation','volle groepen'],['3 rest 1','calculation','daarna']]){
+ for(const [raw,category,fragment] of [['2','incomplete','Vul bij rest 0 in'],['2 rest 0','correct','Goed'],['3 rest 0','partial','Je rest klopt'],['1 rest 5','calculation','nog een hele groep'],['2 rest 1','partial','hele groepen goed'],['2 rest','incomplete','Schrijf ook de rest'],['?', 'notation','invoer niet'],['','incomplete','nog'],['3','incomplete','rest ontbreekt'],['3 rest 1','calculation','daarna']]){
   const r=check(task,raw);assert.equal(r.category,category);assert.equal(r.correct,raw==='2 rest 0');assert.equal(r.candidate,null);if(raw!=='')assert.ok(r.feedback.includes(fragment),r.feedback);assert.equal(r.hint,r.feedback.slice(2));
  }
  const r=check(q({kind:'remainder',quotient:2,remainder:1,divisor:5}),'2');assert.equal(r.category,'incomplete');assert.match(r.feedback,/Bereken wat overblijft/);assert.doesNotMatch(r.feedback,/Vul in/);

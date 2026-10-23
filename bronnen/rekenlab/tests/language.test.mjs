@@ -85,3 +85,11 @@ test('notatie en vaktaal in opdracht en hint sluiten op elkaar aan',()=>{
  const f=generate({skillId:'b.simplify',seed:42});assert.match(publicQuestion(f).answerInstruction,/teller.*boven/);assert.match(learnerHint(f),/groter dan 1/);
  for(const id of ['c.read','c.fill','c.formula','c.graph'])assert.match(publicQuestion(generate({skillId:id,tier:5,seed:42})).answerInstruction,/komma.*exacte breuk/);
 });
+
+ test('ontbrekende rest blijft onvolledig bij een verkeerd groepsaantal',()=>{
+  const q=remainder(5,2);
+  for(const raw of ['3','3 rest','1 rest']){
+   const r=check(q,raw);assert.equal(r.category,'incomplete');assert.match(r.feedback,/rest ontbreekt/);
+   assert.equal(r.correct,false);assert.equal(r.numericCorrect,false);assert.equal(r.notationCorrect,false);assert.equal(r.candidate,null);
+  }
+ });

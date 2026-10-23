@@ -135,3 +135,48 @@ python3 bronnen/rekenlab/tests/browser-feedback.py
 python3 tools/controleer.py
 python3 tools/browsertest.py
 ```
+
+## Aanvullende controle na gelijktijdige PR #81 — 23 oktober 2026
+
+PR #81 is tijdens deze opdracht door een andere werksessie aan main toegevoegd
+(`ae9273e`). Bij aanvang stond main op `bc861e8` en waren er geen open PR’s.
+De onafhankelijke uitwerking is vergeleken met #81; de taalcorrecties,
+antwoordvormen, twee restvelden en diagnose uit #81 blijven leidend. De aparte
+vervolg-PR bevat uitsluitend de resterende verbeteringen hieronder. Deze sessie
+heeft niets gemerged of gepubliceerd.
+
+- `app.mjs`: gedeeltelijke invoer in beide restvelden overleeft herladen van
+  dezelfde onbeantwoorde opgave. Dit concept staat onder een aparte lokale
+  sleutel, gekoppeld aan de opgave-ID. Ongeldige of geblokkeerde conceptopslag
+  verhindert oefenen niet; de bestaande voortgang en contract 1.0 blijven intact.
+  Opnieuw wist beide conceptvelden. Een volgende opgave neemt ze niet over.
+- Enter in “Aantal volle groepjes” verplaatst de focus naar Rest zonder een
+  eerste antwoord te registreren. Enter in Rest controleert zoals voorheen.
+  `enterkeyhint` geeft mobiele toetsenborden de bedoeling “next” en “done”.
+  De labels, instructies en bestaande Controleer/Hint/Volgende-routes blijven staan.
+- `check.mjs`: ook bij een verkeerd groepsaantal is een ontbrekende rest
+  onvolledige invoer (`incomplete`). De leerling krijgt eerst de vraag de rest
+  in te vullen. Scorebooleans, onderdelen, kandidaten en eerste registratie
+  blijven hetzelfde. De bestaande hints bij een juist groepsaantal blijven staan.
+- Regressies: drie onvolledige invoervormen met verkeerd groepsaantal; de
+  bestaande antwoordvormbrowserproef controleert nu ook concept herstellen,
+  ongeldige concepttekst, wissen, Enter/focus, geen voortgang door alleen Enter
+  in het eerste veld en lege velden bij de volgende opgave. Deze proef draait
+  via de bestaande Rekenlab-workflow, nu op 375/390/430/1280 px.
+
+De systematische taalcontrole en didactische vervolgvoorstellen hierboven en in
+[taalcontrole.md](taalcontrole.md) blijven van toepassing. Geen nieuwe generator,
+vaardigheid, beheersingsregel of wijziging aan Rekenhuis/andere apps.
+
+Controle van de aanvulling op `ae9273e`: **123 modeltests geslaagd**; de bestaande
+taalcontrole bevestigt **11.800 opgaven en 28 vaardigheden**. De uitgebreide
+antwoordvormbrowserproef slaagt met **80 invoerproeven in Chromium en WebKit op
+375/390/430/1280 px**, plus de extra controles van conceptinvoer, focus en wissen.
+De bestaande volledige mobiele proef slaagt opnieuw in beide engines op deze
+vier breedtes. De gerichte browserregressie (`REKENLAB_QUICK=1`) slaagt met de
+60 leesproeven en de G1/G2/G3-, opslag-, export- en herstelroutes; de volledige
+407-combinatiematrix is voor deze beperkte aanvulling niet opnieuw gedraaid.
+Bron-/browserbouwcontrole en repositorycontrole zijn foutloos. Testuitvoer:
+`testresultaten/aanvulling-*.txt`. De algemene sitebrowsercontrole gaf eerder
+63 pagina’s in orde en alleen de twee bekende Schakelingenlab-waarschuwingen.
+Geen fysieke iPhone, schermlezer of leerlingproef; de beperking blijft gelden.
