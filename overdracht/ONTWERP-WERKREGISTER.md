@@ -127,3 +127,16 @@ Dit deel komt uit PR #105 (gemerged om 14:53:44 UTC) en is ongewijzigd overgenom
 - **Open vóór vrijgave:** originele Waterlab-afbeelding in volledige checkout laden en groene beeldtest; volledige repositorycontrole/CI; andere browserengine en echte iPhone/Android-/schermlezeracceptatie. Daarna expliciet besluit over merge en publicatie. Geen labs gewijzigd, geen URL hernoemd, geen workflow gestart, niets gepubliceerd.
 
 Volledige vergelijking, niveaukeuzes, herstelstappen en verificatiegrenzen: [afrondingsverslag](homepage-b-afronding/LEESMIJ.md). Ruwe [browserresultaten](homepage-b-afronding/results.json), [broncontrole](homepage-b-afronding/broncontrole.json) en screenshots staan erbij. De eerdere groene CI van #102 is geen vrijgave van deze wijziging.
+
+
+## SEO fase 3A — technische basis, 23 oktober 2026
+
+Status: **Ter controle**, branch `seo/fase-3a`, basis actuele main `ced58de05d7d215d4fde8902e293b9daaed98c96`. Uitvoering expliciet opgedragen; geen merge of publicatie.
+
+- Sitemap (40 live gecontroleerde openbare URL’s), robots.txt, vijf canonicals, homepage-metadata en noindex voor de drie ontwerp-proeven voorbereid.
+- Voorkeur `https://jtreinders.nl/`; HTTP → HTTPS werkt, www-consolidatie vraagt nog hostingwerk na vrijgave.
+- Live catalogus 39/40 bereikbaar: Waterlab geeft 404 door publicatieachterstand en blijft voorlopig buiten de sitemap. Lokale catalogus en paden behouden.
+- Bestaande redirects behouden en gecontroleerd. Straling/Reflections onaangeroerd; bewust niet-indexeerbare/beschermde inhoud uitgesloten.
+- Lichte controle herkent nu een eigen canonical als metadata; negatieve regressies bewaken externe scripts/stylesheets.
+
+Alle gewijzigde bestanden, exacte testresultaten, live bewijs en resterende vrijgavepunten: [SEO fase 3A](seo-fase3a/LEESMIJ.md). Dit sluit de technische onderdelen van S2 voor deze scope af als Ter controle; onderwerpstartpagina’s en verdere appmetadata blijven vervolgwerk.
