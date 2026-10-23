@@ -11,7 +11,7 @@ Elk werkpunt heeft precies één status: **Afgesproken**, **In ontwikkeling**, *
 | ID | Werkpunt | Status | Bereik en bewijs | Vervolg |
 |---|---|---|---|---|
 | D1 | Centrale ontwerpstandaard | Gereed voor controle | Documentatie in deze PR; afspraken van eigenaar geconsolideerd | Eigenaar controleert document |
-| H1 | Homepage B als richting | Gereed voor controle | Nieuwe `site/index.html` op werkbranch, nog niet op main of live | Visuele acceptatie en afzonderlijke vrijgave |
+| H1 | Homepage B als richting | Gereed voor controle | Eerste versie (#105) staat op main, nog niet live; deze branch vervangt die door de versie van #108 | Visuele acceptatie en afzonderlijke vrijgave |
 | H2 | Licht ruitjespapier, bestaande vakkleuren en kaartbeelden | Getest | Voorgestelde productiehomepage; alle originele beelden laden | Na toegestane release ook live controleren |
 | H3 | Bricolage-koppen en Atkinson-tekst/bediening | Getest | Werkelijk lokaal geladen in nieuwe `site/index.html` | Fysieke apparaten accepteren |
 | H4 | Zelfstandig vak Rekenen | Getest | Echte VAKKEN-registratie; twee items heringedeeld, app-URL’s behouden | Samen met nieuwe homepage vrijgeven |
@@ -34,7 +34,7 @@ Elk werkpunt heeft precies één status: **Afgesproken**, **In ontwikkeling**, *
 | S1 | SEO-nulmeting en Search Console-voorbereiding | Gereed voor controle | [SEO-PLAN.md](SEO-PLAN.md); uitsluitend documentatie | Voorkeurs-URL’s en hostingbeleid vaststellen |
 | S2 | Sitemap, robots, canonical, metadata en onderwerpstartpagina’s | Afgesproken | Aanbevolen vervolg; niets publiek toegevoegd | Afzonderlijke scope en vrijgave; beschermde apps uitsluiten |
 
-**Productiecode versus publicatie:** `site/index.html` op deze werkbranch bevat homepage B, inclusief zoeken, filters, fonts en bronvermeldingen. De catalogus registreert Rekenen zelfstandig. Dit is nog niet gemerged en niet gepubliceerd. De bestaande online website blijft staan. Geen werkpunt krijgt status Gepubliceerd zonder hostingbewijs.
+**Productiecode versus publicatie:** `site/index.html` op deze werkbranch bevat homepage B, inclusief zoeken, filters, fonts en bronvermeldingen. De catalogus registreert Rekenen zelfstandig. Op main staat sinds 14:53 UTC de eerste versie uit #105; deze branch vervangt die. Niets hiervan is al gepubliceerd. De bestaande online website blijft staan. Geen werkpunt krijgt status Gepubliceerd zonder hostingbewijs.
 
 ## Actuele PR-controle en samenwerking
 
@@ -46,6 +46,12 @@ Via GitHub gecontroleerd op 23 oktober 2026 (UTC):
 | [#93](https://github.com/jtreinders/Oefenlab/pull/93) | Gemerged 09:08:26 | `1b7070a` | Deelbare vaklinks in proef |
 | [#102](https://github.com/jtreinders/Oefenlab/pull/102) | Gemerged 13:13:31 | `ca6d274` | Navigatieherstel, fonts, beeldenfallback en gerichte tests in proef |
 | [#103](https://github.com/jtreinders/Oefenlab/pull/103) | Merge aangetroffen op actuele main | `689fd74` | Latere Reactielab-wijziging behouden; deze opdracht wijzigt die niet |
+| [#97](https://github.com/jtreinders/Oefenlab/pull/97) | Gemerged 14:19:58 | `e89018d` | Rekenlab-overdracht; geen overlap |
+| [#104](https://github.com/jtreinders/Oefenlab/pull/104) | Gemerged 14:53:05 | `e253866` | Zo leer je dit; geen overlap met de homepage |
+| [#105](https://github.com/jtreinders/Oefenlab/pull/105) | **Gemerged 14:53:44** | `0cfae86` | Homepage B (eerste versie) op main, nog niet gepubliceerd. **Wordt door #108 vervangen** (zie Mergestatus hieronder) |
+| [#106](https://github.com/jtreinders/Oefenlab/pull/106) | Open | — | Ontwerpdocumentatie; volledig opgenomen in #108 |
+| [#107](https://github.com/jtreinders/Oefenlab/pull/107) | Gemerged 14:54:30 | `9a657f3` | Formulelab; geen overlap |
+| [#108](https://github.com/jtreinders/Oefenlab/pull/108) | Open, conflicten met main opgelost | — | Opvolger van #105: homepage B met zelfstandig Rekenen en leerjaarfilters |
 
 De lokaal verouderde `origin/main` wees nog naar een oudere commit; `git fetch` kon de proxy niet bereiken. Daarom GitHub-main via connector gecontroleerd en vergeleken met lokale HEAD. Branch en concept-PR worden via de connector op de gecontroleerde basis gezet. De publicatiemarkering `gepubliceerd` wees bij controle op `ed464013c5c2061b6c11b518e9c668fc92ebf1ec` (merge PR #94), niet op actuele main. Dit is workflowbewijs, geen live visuele controle. Geen werk van Claude of andere sessies teruggedraaid; auteurschap is niet uit bestandsnamen afgeleid.
 
@@ -98,3 +104,26 @@ De vorige registerinhoud, inclusief uitvoeringen G/H/I en CI-bewijs van PR #102,
 Actuele rapporten: [homepage-b-implementatie/LEESMIJ.md](homepage-b-implementatie/LEESMIJ.md). De oorspronkelijke fase-1-rapporten blijven historisch bewaard. Definitieve resultaten: homepage **24/24**, proef B **18/18**, alle 37 originele kaartbeelden geladen en 40 unieke bestemmingen bereikbaar. Repositorycontrole en auditcontroles geslaagd. Volledige sitebrowsertest: 68 pagina’s in orde met alleen de twee bekende mobiele overloopwaarschuwingen. Elf homepagebreedtes 320–1920px, toetsenbord, labels/focus/contrast, touch/landscape-emulatie, geblokkeerde opslag, submap en teruglinkroutes slagen. Screenshots lokaal bekeken. Geen fysieke iPhone/Safari/Android, andere engine, schermlezer, echte zoom of docent-/leerlingacceptatie uitgevoerd; geen volledige WCAG-conformiteit geclaimd.
 
 Release blijft een **Open besluit**: geen merge, workflowpublicatie of hostingupload uitgevoerd. Eerst beoordeling van deze concept-PR en afzonderlijke expliciete toestemming voor vrijgave.
+
+## Mergestatus en conflictoplossing — 23 oktober 2026
+
+- #105 is om 14:53:44 UTC naar main gemerged, terwijl #108 als opvolger nog open stond. Daardoor gaf #108 conflicten in `site/index.html`, `site/homepage.js`, `site/homepage-niveaus.js`, `site/ontwerp/tests/homepage-b.cjs`, `site/ontwerp/tests/LEESMIJ.md` en dit register.
+- Op aanwijzing van de eigenaar is #108 leidend: main is in #108 samengevoegd en bij de vijf sitebestanden is de versie van #108 behouden. `site/homepage.css` was in beide gelijk.
+- Vooraf vergeleken: #108 bevat alles uit #105 (foutmelding bij ontbrekende catalogus, oude #wiskunde-links, uitleg bij het niveaufilter, breedtecontrole). De homepagetest van #108 is uitgebreider (11 breedtes 320–1920 px in plaats van 9).
+- Werkregister: de nieuwe opzet van #108 is behouden. De oude afsprakentabel van main is vervallen; die afspraken staan nu in [ONTWERPSTANDAARD.md](ONTWERPSTANDAARD.md). Het afrondingsverslag van #105 staat hieronder als historisch deel.
+- Publicatie: online staat `ed46401`. Na een merge van #108 publiceert de nachtcontrole om 23:00 de homepage van #108, maar alleen als alle controles slagen. Zonder merge van #108 gaat om 23:00 de homepage van #105 online.
+
+## Historisch: J. Afronding homepage B (#105) — 23 oktober 2026
+
+Dit deel komt uit PR #105 (gemerged om 14:53:44 UTC) en is ongewijzigd overgenomen. De homepagecode uit #105 is vervangen door die van #108; de bevindingen hieronder blijven als bewijs bewaard.
+
+- Nieuwe eigen branch `design/homepage-b-afronden-20261023` vanaf actuele main `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`. PR #93 en #102 allebei gesloten en gemerged; eerdere vermelding van #102 als open gecorrigeerd. Alleen PR #97 stond nog open, zonder overlap. Main opnieuw gecontroleerd vóór de wijzigingscommit; ongewijzigd.
+- Op opdracht van de eigenaar is **de voorgestelde definitieve B in `site/index.html` voorbereid op de aparte branch**. Dit is geen publicatie of merge. Nieuwe `site/homepage.css`, `site/homepage.js` en `site/homepage-niveaus.js`; geen wijziging aan labs, catalogus, gedeelde bestanden of workflows.
+- Vergelijking met de oude homepage uitgevoerd: merknaam/favicon, `SITE`-teksten en bronvermeldingen, onderwerpgroepen, kaartafbeeldingen, hoofd- en variantlinks, soort/niveau, Straling-label, oude vakfragmenten en Alles behouden. Oud `#wiskunde` behoudt ook Rekenen. Nieuwe Wiskunde- en Rekenen-keuze zijn apart zonder bestanden te verplaatsen. Bricolage-koppen, Atkinson-tekst/bediening, ruitjespapier en bestaande vakkleuren behouden.
+- Niveau-indeling: brede groepen Vmbo, Havo/vwo, Voorkennis en Zonder ingedeeld niveau, naast alle letterlijke cataloguslabels. Gemengde labels hebben meerdere groepen. Ontbrekende of nieuwe labels blijven zichtbaar in brede groepen. Geen verzonnen leerjaar en geen catalogusmigratie. Uitleg staat bij het veld.
+- **Waterlab-404 verklaard:** live `versie.json` draait commit `ed46401` (11:28:09 Europe/Amsterdam), waarin Waterlab nog niet voorkomt. Beeld en app ontbreken in die Git-tree en dat manifest; actuele main heeft beide. Naam, hoofdletters en cataloguspad zijn correct. Zip- en SFTP-code nemen alle sitebestanden mee. Er is geen aantoonbare codefout om met een padwijziging te herstellen. Herstel van de daadwerkelijke publicatieachterstand vereist expliciet releaseakkoord en is niet uitgevoerd.
+- **Browsercontrole: 20/21 groepen geslaagd in Edge 155**, enige rode groep: origineel Waterlab-beeld lokaal niet beschikbaar. Alle 37 registraties en 40 unieke bestemmingen behouden; exacte/brede filters, geschiedenis, reset, toetsenbord, focus, fonts, bronvermeldingen en negen breedtes getest. 36 beelden geladen met 2:1-uitsnede. Geen JavaScript-fouten of externe verzoeken; alleen lokale Waterlab-404. Screenshots op 390/1280 en desktopkaartgroep bekeken. Foutafhandeling zonder catalogus/JavaScript getest; proef A en labdemo werken nog.
+- Syntaxcontroles geslaagd. Algemene repositorycontrole op de **gedeeltelijke snapshot**: exitcode 1 met 98 ontbrekend-bestandsmeldingen, alle paden bestaan op actuele GitHub-main; geen fout voor de nieuwe `index.html`. Git-aanmelding voor volledige checkout is niet beschikbaar. Geen volledige sitebrowsertest of nieuwe groene CI geclaimd. Concept-PR houdt de bestaande CI-beperking in stand.
+- **Open vóór vrijgave:** originele Waterlab-afbeelding in volledige checkout laden en groene beeldtest; volledige repositorycontrole/CI; andere browserengine en echte iPhone/Android-/schermlezeracceptatie. Daarna expliciet besluit over merge en publicatie. Geen labs gewijzigd, geen URL hernoemd, geen workflow gestart, niets gepubliceerd.
+
+Volledige vergelijking, niveaukeuzes, herstelstappen en verificatiegrenzen: [afrondingsverslag](homepage-b-afronding/LEESMIJ.md). Ruwe [browserresultaten](homepage-b-afronding/results.json), [broncontrole](homepage-b-afronding/broncontrole.json) en screenshots staan erbij. De eerdere groene CI van #102 is geen vrijgave van deze wijziging.

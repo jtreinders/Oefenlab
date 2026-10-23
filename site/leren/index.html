@@ -56,9 +56,20 @@
 .z-uitleg h3{margin:1.2em 0 .3em;font-size:1.05rem}
 .z-uitleg h3:first-child{margin-top:0}
 .z-progress{color:var(--ol-soft);font-variant-numeric:tabular-nums}
+/* labvenster: het lab opent over de leerpagina, met een vaste balk bovenaan */
+.z-venster{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:var(--ol-bg)}
+.z-vbalk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 16px;background:var(--ol-surface);border-bottom:2px solid var(--vak)}
+.z-vtekst{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.z-vtekst b{font-size:1rem}
+.z-vtekst span{font-size:.92rem;color:var(--ol-soft)}
+.z-vknoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.z-vknoppen a{font-size:.92rem;color:var(--ol-ink)}
+.z-venster iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff}
+body.z-open{overflow:hidden}
+@media (max-width:600px){.z-vbalk{padding:8px 10px}.z-vtekst span{display:none}.z-vnieuw{display:none}}
 @media print{
   body{background:#fff}
-  .ol-head nav,.z-noprint,#p-oefenen,#p-uitleg{display:none!important}
+  .ol-head nav,.z-noprint,.z-venster,#p-oefenen,#p-uitleg{display:none!important}
   #p-planning{display:block!important}
   .ol-card{border:0;padding:0}
 }
@@ -159,6 +170,19 @@
     </div>
   </section>
 </main>
+
+<!-- ============ LABVENSTER ============ -->
+<div class="z-venster" id="z-venster" role="dialog" aria-modal="true" aria-labelledby="z-vtitel" hidden>
+  <div class="z-vbalk">
+    <div class="z-vtekst"><b id="z-vtitel">Lab</b><span id="z-vtaak"></span></div>
+    <div class="z-vknoppen">
+      <button type="button" class="ol-btn" id="z-vklaar">Terug naar je leersessie</button>
+      <button type="button" class="ol-btn-ghost" id="z-vterug" hidden>Terug</button>
+      <a class="z-vnieuw" id="z-vnieuw" href="#" target="_blank" rel="noopener">Open in een nieuw tabblad</a>
+    </div>
+  </div>
+  <iframe id="z-vframe" title="Lab"></iframe>
+</div>
 
 <script src="labs.js"></script>
 <script src="leren.js"></script>

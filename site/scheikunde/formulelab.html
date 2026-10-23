@@ -5,28 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Formulelab</title>
 <meta name="description" content="Oefen naam en formule van zouten en moleculaire stoffen, met deeltjes in 3D.">
-<link rel="stylesheet" href="../gedeeld/lettertypen.css">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <style>
 /* Layout: werkblad links (vraag + stappen), 3D-deeltjesvenster rechts (sticky); op telefoon gestapeld */
 :root{
   --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
-  --green:#17703f; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
+  --green:#17703f; --wash:#e3f0dd; --red:#b3261e; --red-ink:#ffffff;
   --cat:#8cc4ec; --cat-ink:#164d73; --an:#a9da8e; --an-ink:#2b5f1c;
-  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#c3303a; --badwash:#fbe5e4;
+  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#b3261e; --badwash:#fbe5e4;
   --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
   --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:14px;
+  --r:14px; color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
-  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
-  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
-  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
-  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
-  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
-  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}
 html,body{height:100%}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
@@ -38,7 +28,7 @@ sub,sup{font-size:.68em;line-height:0}
 header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:14px}
 .logo{font-family:var(--font-hand);font-weight:700;font-size:2.1rem;line-height:1;margin:0;
   background:linear-gradient(transparent 62%,var(--wash) 62%);padding:0 .15em}
-.logo small{font-weight:400;font-size:.5em;color:var(--green);margin-left:.4em}
+.logo small{font-weight:400;font-size:.5em;color:var(--green);margin-left:.4em;display:inline-block;white-space:nowrap}
 nav.tabs{display:flex;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-left:auto}
 nav.tabs button{border:0;background:transparent;padding:.35em 1em;border-radius:999px;cursor:pointer;font-weight:700}
 nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 var(--line)}
@@ -166,7 +156,7 @@ details.card>summary{cursor:pointer;list-style-position:outside}
 .decide .m{background:color-mix(in srgb,var(--nonmetal) 35%,var(--card))}
 .see{border:0;background:none;color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
 ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
-.ps{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));gap:2px;min-width:620px}
+.ps{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;min-width:500px}
 .ps div{border:1px solid var(--ink);border-radius:3px;font-size:.72rem;text-align:center;padding:2px 0;line-height:1.15}
 .ps div b{display:block;font-size:.95rem}
 .ps .m{background:var(--metal)} .ps .n{background:var(--nonmetal)}
@@ -215,6 +205,35 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
 .wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
+/* ---- Vrij proberen: keuzemenu dat opvalt ---- */
+.pick{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--wash);border:2px solid var(--green)}
+.picklabel{font-weight:700;font-size:1.1rem}
+.picklabel span{font-weight:400;color:var(--muted);font-size:.95rem}
+.pickhelp{margin:0;font-size:.95rem}
+.pickrow{display:flex;gap:6px;align-items:stretch}
+.picksel{flex:1 1 auto;min-height:48px;font-weight:700;border:2px solid var(--green);background-color:var(--card);cursor:pointer;
+  -webkit-appearance:none;appearance:none;padding-right:2.4em;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%2317703f' stroke-width='2.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .8em center;background-size:16px 10px}
+.picksel:hover{background-color:var(--wash)}
+.pickstep{min-width:48px;padding:0;font-size:1.2rem;flex:none}
+/* stap 1 van de voorbeelden: welke atoomsoorten? */
+.stage-els{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stage-el{width:96px;border:2px solid var(--ink);border-radius:8px;padding:6px 4px;color:var(--ink);font-size:.95rem;line-height:1.25}
+.stage-el.m{background:var(--metal)} .stage-el.n{background:var(--nonmetal)}
+.stage-msg .stage-el b{font-size:2rem;color:var(--ink);line-height:1.1}
+.stage-el i{display:block;font-style:normal;font-weight:700;font-size:.8rem;margin-top:2px}
+.stage-concl{margin:14px 0 0;font-weight:700;color:var(--ink);font-size:1.05rem}
+/* periodiek systeem: op een smal scherm opzij schuiven */
+.pshint{display:none;margin:0}
+@media (max-width:600px){.pshint{display:block}}
+@media (max-width:480px){.logo{font-size:1.85rem}}
+/* telefoon, Vrij proberen: beeld blijft bovenin staan terwijl je deeltjes kiest */
+@media (max-width:880px){
+  body.tab-verken .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.tab-verken #stage{height:190px;min-height:0}
+  body.tab-verken .caption,body.tab-verken .legend{display:none}
+}
 
 .free{display:grid;gap:10px}
 .free .seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;justify-self:start}
@@ -224,7 +243,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#wprev"></script><style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>
 </head>
-<body>
+<body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
     <h1 class="logo">Formulelab <small>zouten &amp; moleculen</small></h1>
@@ -577,8 +596,9 @@ class Viewer{
     new ResizeObserver(()=>this.resize()).observe(host); this.resize();
     this.last=window.OefenlabAnimatie.now(); this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(this.reduced) this.controls.autoRotate=false;
-    const loop=t=>{this.tick(Math.min(0.05,(t-this.last)/1000));this.last=t;window.OefenlabAnimatie.frame(loop);};
-    window.OefenlabAnimatie.frame(loop);
+    this.last=performance.now();
+    const loop=t=>{ if(!window.OefenlabAnimatie.paused) this.tick(Math.min(0.05,(t-this.last)/1000)); this.last=t; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
   }
   resize(){const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
   mat(color,opts){const k=color+(opts?JSON.stringify(opts):'');if(!this.mats[k])this.mats[k]=new THREE.MeshToonMaterial(Object.assign({color,gradientMap:this.grad},opts||{}));return this.mats[k];}
@@ -746,6 +766,7 @@ let vMode='one';
 const tally={ok:0,tot:0};
 
 function setScore(){ $('#score').textContent = tally.tot? `✓ ${tally.ok} van ${tally.tot} foutloos` : ''; }
+function stageEls(els,line){ viewer&&viewer.clear(); stageMsg.hidden=false; stageMsg.innerHTML=`<div><div class="stage-els">${els.map(([sym,naam,m])=>`<div class="stage-el ${m?'m':'n'}"><b>${sym}</b>${naam}<i>${m?'metaal':'niet-metaal'}</i></div>`).join('')}</div><p class="stage-concl">${line}</p></div>`; }
 function stage(msg){ stageMsg.hidden=!msg; if(msg) stageMsg.innerHTML='<div><b>?</b>'+msg+'</div>'; }
 
 function show(item,opts={}){ // item: {kind, mol|cat,an}
@@ -778,7 +799,7 @@ function canToggle(){ return !(tab==='oefen'&&Q&&!Q.done&&shown!==Q); }
 /* ---------- tabbladen ---------- */
 for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitleg','uitleg']])
   $(id).onclick=()=>{ WALK.stop&&WALK.stop(); setVMode('one'); tab=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t));render();};
-function render(){ const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
+function render(){ document.body.classList.toggle('tab-verken',tab==='verken'); const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 
 /* ---------- leerpad ---------- */
 const LEVELS=[
@@ -1171,14 +1192,18 @@ function renderVerken(){
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
     <h2>Vrij proberen</h2>
     <p style="margin:0">Hier zijn geen opgaven en geen score. Bekijk een stof, of bouw zelf een stof met deeltjes.</p>
-    <label for="vsel"><b>Bekijk een stof</b></label>
-    <select id="vsel"><optgroup label="Moleculaire stoffen">${MOLS.map(m=>opt('mol:'+m.f,m.f.replace(/\d/g,d=>SUBS[d])+' – '+m.n)).join('')}</optgroup>
+    <div class="pick"><label for="vsel" class="picklabel">Kies een stof <span>(${MOLS.length+sal.length} stoffen)</span></label>
+    <p class="pickhelp" id="vselhelp">Tik op het menu en kies een stof. Of blader met ← en →.</p>
+    <div class="pickrow"><button class="btn sec pickstep" type="button" id="vprev" aria-label="Vorige stof">←</button>
+    <select id="vsel" class="picksel" aria-describedby="vselhelp"><optgroup label="Moleculaire stoffen">${MOLS.map(m=>opt('mol:'+m.f,m.f.replace(/\d/g,d=>SUBS[d])+' – '+m.n)).join('')}</optgroup>
       <optgroup label="Zouten">${sal.map(s=>opt('salt:'+s.cat.id+'|'+s.an.id,uniF(s.formula)+' – '+s.name)).join('')}</optgroup></select>
+    <button class="btn sec pickstep" type="button" id="vnext" aria-label="Volgende stof">→</button></div></div>
     <div id="vinfo"></div></section>
   <section class="card free" id="free"></section>`;
   const go=()=>{ verkenSel=$('#vsel').value; const it=itemFrom(verkenSel); show(it);
     $('#vinfo').innerHTML=`<div class="fb info">${typeExplain(it)}</div>`; };
-  $('#vsel').onchange=go; go();
+  const stepPick=d=>{ const sel=$('#vsel'), n=sel.options.length; sel.selectedIndex=(sel.selectedIndex+d+n)%n; go(); };
+  $('#vsel').onchange=go; $('#vprev').onclick=()=>stepPick(-1); $('#vnext').onclick=()=>stepPick(1); go();
   renderFree(false);
 }
 function renderFree(clearView=true){
@@ -1274,7 +1299,7 @@ function renderUitleg(){
    </section>
    <section class="card" style="display:grid;gap:10px"><h2>Metalen en niet-metalen</h2>
     <p class="small" style="margin:0">Indeling zoals in Binas tabel 34: <span class="elchip m">metaal</span> <span class="elchip n">niet-metaal</span>. Vet = symbolen die je moet kennen.</p>
-    <div class="tbl"><div class="ps">${cells.join('')}</div></div>
+    <p class="small pshint">Schuif de tabel opzij om alles te zien →</p><div class="tbl"><div class="ps">${cells.join('')}</div></div>
    </section></div>`;
   wireWalk(FL_WALK());
   left.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{ WALK.stop&&WALK.stop(); const it=itemFrom(b.dataset.see); setVMode('one'); show(it);
@@ -1301,7 +1326,7 @@ function wireWalk(examples){
     document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
     document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
     const viewer=document.querySelector('.viewer-card');
-    if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>'+st[i].h;}
+    if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>';}
     const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;};
     if(window.OefenlabUitleg)OefenlabUitleg.wissel(stepBox,drawStep,ex+'/'+i);else drawStep();
     document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
@@ -1329,7 +1354,7 @@ function FL_WALK(){
   return [
   {label:'Zout: aluminiumsulfaat', steps:[
     {t:'1. Lees de naam: aluminiumsulfaat', h:'<p>Aluminium is een <b>metaal</b>. Sulfaat is een samengesteld ion. Metaal + niet-metaal → <b>ionen</b>. Het is dus een <b>zout</b>.</p><p>Een zout krijgt <b>geen</b> voorvoegsels (geen di, tri…).</p>',
-     go:()=>{ setVMode('one'); if(viewer) viewer.clear(); stage('Aluminiumsulfaat: een zout'); cap('<div class="hand">Een zout bestaat uit ionen.</div>'); }},
+     go:()=>{ setVMode('one'); stageEls([['Al','aluminium',1],['S','zwavel',0],['O','zuurstof',0]],'Metaal + niet-metaal → ionen → een zout'); cap('<div class="hand">Een zout bestaat uit ionen.</div>'); }},
     {t:'2. Zoek de twee ionen op', h:`<p>Positief ion: ${ionHTML(Al)} (aluminiumion).<br>Negatief ion: ${ionHTML(SO4)} (sulfaation).</p><p>Je vindt ze in de ionentabel hieronder of in Binas.</p>`,
      go:tok=>{ setVMode('one'); wtBuild([]); walkSeq(tok,[()=>wtAdd('Al',true),()=>wtAdd('SO4',true)],700); cap(`<div class="hand">${ionHTML(Al)} en ${ionHTML(SO4)}</div>`); }},
     {t:'3. Maak de totale lading 0', h:`<p>Voeg ionen toe tot plus en min even groot zijn.</p><p class="wtally" id="wtally"></p>`, dur:8,
@@ -1344,7 +1369,7 @@ function FL_WALK(){
   ]},
   {label:'Molecuul: N₂O₄', steps:[
     {t:'1. Kijk naar de atoomsoorten', h:'<p>N (stikstof) en O (zuurstof) zijn allebei <b>niet-metalen</b>. Niet-metaalatomen vormen samen <b>moleculen</b>.</p><p>Bij een moleculaire stof gebruik je <b>voorvoegsels</b>.</p>',
-     go:()=>{ setVMode('one'); if(viewer) viewer.clear(); stage('N₂O₄: een moleculaire stof'); cap('<div class="hand">Alleen niet-metalen → moleculen.</div>'); }},
+     go:()=>{ setVMode('one'); stageEls([['N','stikstof',0],['O','zuurstof',0]],'Alleen niet-metalen → moleculen'); cap('<div class="hand">Alleen niet-metalen → moleculen.</div>'); }},
     {t:'2. Tel de atomen', h:'<p>N<sub>2</sub>O<sub>4</sub>: <b>2</b> stikstofatomen en <b>4</b> zuurstofatomen.</p><p class="wtally" id="wtally"></p>', dur:7,
      go:tok=>{ setVMode('one'); wtBuild([]); const seq=['N','N','O','O','O','O']; const c={N:0,O:0};
        walkSeq(tok,seq.map(k=>()=>{ wtAdd(k,false); c[k]++; const e=document.getElementById('wtally'); if(e) e.textContent=`${c.N} × N en ${c.O} × O`; }),800); }},
@@ -1361,7 +1386,7 @@ function FL_WALK(){
   ]},
   {label:'Romeins cijfer: Fe₂O₃', steps:[
     {t:'1. Een zout met ijzer', h:`<p>Fe (ijzer) is een metaal, dus Fe<sub>2</sub>O<sub>3</sub> is een zout.</p><p>Maar ijzer kan twee soorten ionen vormen: ${ionHTML(ION.Fe2)} en ${ionHTML(Fe3)}. Welke zit hierin?</p>`,
-     go:()=>{ setVMode('one'); if(viewer) viewer.clear(); stage('Fe²⁺ of Fe³⁺?'); cap('<div class="hand">De lading van het ijzerion is onbekend.</div>'); }},
+     go:()=>{ setVMode('one'); stageEls([['Fe','ijzer',1],['O','zuurstof',0]],'Een zout. Maar is het Fe²⁺ of Fe³⁺?'); cap('<div class="hand">De lading van het ijzerion is onbekend.</div>'); }},
     {t:'2. Begin bij het ion dat je kent', h:`<p>Zuurstof vormt altijd ${ionHTML(O)}. Er zijn er 3: 3 × 2− = <b>6−</b>.</p>`,
      go:tok=>{ setVMode('one'); wtBuild([]); walkSeq(tok,[()=>wtAdd('O',true),()=>wtAdd('O',true),()=>wtAdd('O',true)],700); cap('<div class="hand">3 × O²⁻ = 6−</div>'); }},
     {t:'3. Maak de lading 0', h:'<p>De twee ijzerionen moeten samen <b>6+</b> zijn. 6+ verdeeld over 2 ionen: elk ijzerion is <b>3+</b>.</p>',

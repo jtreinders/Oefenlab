@@ -1,0 +1,556 @@
+{
+  "main": "689fd74c8fdbc2519ff2326ec8a9a7698aabad33",
+  "snapshot_onvolledig": true,
+  "ongewijzigde_bronnen": [
+    {
+      "pad": "site/onderdelen.js",
+      "git_blob": "d348e36a4bbd7cab2637ec9356bac7a529e7f935",
+      "main_blob": "d348e36a4bbd7cab2637ec9356bac7a529e7f935",
+      "gelijk": true
+    },
+    {
+      "pad": "site/ontwerp/homepage-b.html",
+      "git_blob": "caf7dad9aae0e76a7d8a35c85154bdbbaaeba5b3",
+      "main_blob": "caf7dad9aae0e76a7d8a35c85154bdbbaaeba5b3",
+      "gelijk": true
+    },
+    {
+      "pad": "site/ontwerp/ontwerp-proef.js",
+      "git_blob": "a65b47331dfcc5b0704cb2d410a8028d3d65895b",
+      "main_blob": "a65b47331dfcc5b0704cb2d410a8028d3d65895b",
+      "gelijk": true
+    },
+    {
+      "pad": "site/ontwerp/ontwerp-proef.css",
+      "git_blob": "3ca97efd40a70895ba7c775d60b9a785a26092a5",
+      "main_blob": "3ca97efd40a70895ba7c775d60b9a785a26092a5",
+      "gelijk": true
+    },
+    {
+      "pad": "site/gedeeld/oefenlab.css",
+      "git_blob": "3fd63f250a553542f2c167c54df9d8fd944530e9",
+      "main_blob": "3fd63f250a553542f2c167c54df9d8fd944530e9",
+      "gelijk": true
+    },
+    {
+      "pad": "site/gedeeld/lettertypen.css",
+      "git_blob": "1327a074d9bcd56e29a751fa3b983eff585580bb",
+      "main_blob": "1327a074d9bcd56e29a751fa3b983eff585580bb",
+      "gelijk": true
+    },
+    {
+      "pad": "site/terug.js",
+      "git_blob": "d70070b58e84e4e0be3d50ae121971634e7a7fdc",
+      "main_blob": "d70070b58e84e4e0be3d50ae121971634e7a7fdc",
+      "gelijk": true
+    }
+  ],
+  "waterlab": {
+    "repository": {
+      "path": "site/img/waterlab.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85083a0fff387486cfefaee0cdffd19bc94f6365",
+      "size": 15245,
+      "url": "https://api.github.com/repos/jtreinders/Oefenlab/git/blobs/85083a0fff387486cfefaee0cdffd19bc94f6365"
+    },
+    "live_status": 404,
+    "live_commit": "ed464013c5c2061b6c11b518e9c668fc92ebf1ec",
+    "live_manifest_bevat_beeld": false,
+    "live_manifest_bevat_app": false
+  },
+  "repositorycontrole_exitcode": 1,
+  "meldingen": [
+    {
+      "melding": "biologie/bloedsomloop/bloedsomlooplab.html: bestand bestaat niet: bloedsomloop-plaat.js",
+      "bronpad": "site/biologie/bloedsomloop/bloedsomloop-plaat.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/bloedsomloop/bloedsomlooplab.html: bestand bestaat niet: bloedsomloop-tekeningen.js",
+      "bronpad": "site/biologie/bloedsomloop/bloedsomloop-tekeningen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/bloedsomloop/bloedsomlooplab.html: bestand bestaat niet: bloedsomloop-uitleg.js",
+      "bronpad": "site/biologie/bloedsomloop/bloedsomloop-uitleg.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/bloedsomloop/bloedsomlooplab.html: bestand bestaat niet: bloedsomloop-vragen.js",
+      "bronpad": "site/biologie/bloedsomloop/bloedsomloop-vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/bloedsomloop/bloedsomlooplab.html: bestand bestaat niet: bloedsomloop-app.js",
+      "bronpad": "site/biologie/bloedsomloop/bloedsomloop-app.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/spijsvertering/spijsverteringslab.html: bestand bestaat niet: spijsvertering-plaat.jpg",
+      "bronpad": "site/biologie/spijsvertering/spijsvertering-plaat.jpg",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/spijsvertering/spijsverteringslab.html: bestand bestaat niet: spijsvertering-plaat.jpg",
+      "bronpad": "site/biologie/spijsvertering/spijsvertering-plaat.jpg",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/spijsvertering/spijsverteringslab.html: bestand bestaat niet: js/three.min.js",
+      "bronpad": "site/biologie/spijsvertering/js/three.min.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "biologie/spijsvertering/spijsverteringslab.html: bestand bestaat niet: js/GLTFLoader.js",
+      "bronpad": "site/biologie/spijsvertering/js/GLTFLoader.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/druk.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/druk.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/druk.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/gaslab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/gaslab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/gaslab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/hefbomen-katrollen.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/hefbomen-katrollen.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/hefbomen-katrollen.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/krachten/krachten-samenstellen.html: bestand bestaat niet: ../../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/krachten/krachten-samenstellen.html: bestand bestaat niet: index.html",
+      "bronpad": "site/natuurkunde/krachten/index.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/krachten/krachten-tekenen.html: bestand bestaat niet: ../../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/krachten/krachten-tekenen.html: bestand bestaat niet: index.html",
+      "bronpad": "site/natuurkunde/krachten/index.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/krachten/krachten-tekenen.html: bestand bestaat niet: krachten-optellen.js",
+      "bronpad": "site/natuurkunde/krachten/krachten-optellen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/krachten/krachten-tekenen.html: bestand bestaat niet: ../../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/materialenlab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/materialenlab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/materialenlab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/nask-startlab/index.html: bestand bestaat niet: css/app.css",
+      "bronpad": "site/natuurkunde/nask-startlab/css/app.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/nask-startlab/index.html: bestand bestaat niet: ../../afbeeldingen/bibliotheek.css",
+      "bronpad": "site/afbeeldingen/bibliotheek.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/nask-startlab/index.html: bestand bestaat niet: js/app.js",
+      "bronpad": "site/natuurkunde/nask-startlab/js/app.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/schakelingenlab/practicum.html: bestand bestaat niet: ../../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/schakelingenlab/practicum.html: bestand bestaat niet: practicum-levels.js",
+      "bronpad": "site/natuurkunde/schakelingenlab/practicum-levels.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/schakelingenlab/schakelingenlab.html: bestand bestaat niet: ../../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/stoffenonderzoekslab/index.html: bestand bestaat niet: style.css",
+      "bronpad": "site/natuurkunde/stoffenonderzoekslab/style.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/stoffenonderzoekslab/index.html: bestand bestaat niet: ../../afbeeldingen/bibliotheek.css",
+      "bronpad": "site/afbeeldingen/bibliotheek.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/stoffenonderzoekslab/index.html: bestand bestaat niet: start.js",
+      "bronpad": "site/natuurkunde/stoffenonderzoekslab/start.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/straling/index.html: bestand bestaat niet: vraag.js",
+      "bronpad": "site/natuurkunde/straling/vraag.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/straling/index.html: bestand bestaat niet: animatie.html",
+      "bronpad": "site/natuurkunde/straling/animatie.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/verkeerslab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/verkeerslab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/waterlab/index.html: bestand bestaat niet: ../../gedeeld/ruimte.css",
+      "bronpad": "site/gedeeld/ruimte.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/waterlab/index.html: bestand bestaat niet: style.css",
+      "bronpad": "site/natuurkunde/waterlab/style.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/waterlab/index.html: bestand bestaat niet: ../../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "natuurkunde/waterlab/index.html: bestand bestaat niet: start.js",
+      "bronpad": "site/natuurkunde/waterlab/start.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "presentatielab/index.html: bestand bestaat niet: dias/vergelijkingen.dias.js",
+      "bronpad": "site/presentatielab/dias/vergelijkingen.dias.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "presentatielab/index.html: bestand bestaat niet: dias/vlakke-figuren.dias.js",
+      "bronpad": "site/presentatielab/dias/vlakke-figuren.dias.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "presentatielab/index.html: bestand bestaat niet: dias/voeding-en-vertering.dias.js",
+      "bronpad": "site/presentatielab/dias/voeding-en-vertering.dias.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "presentatielab/index.html: bestand bestaat niet: dias/stoffen-en-mengsels.dias.js",
+      "bronpad": "site/presentatielab/dias/stoffen-en-mengsels.dias.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "presentatielab/index.html: bestand bestaat niet: dias/krachten.dias.js",
+      "bronpad": "site/presentatielab/dias/krachten.dias.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/deeltjeslab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/deeltjeslab.html: bestand bestaat niet: ../afbeeldingen/bibliotheek.css",
+      "bronpad": "site/afbeeldingen/bibliotheek.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/deeltjeslab.html: bestand bestaat niet: ../leren/index.html",
+      "bronpad": "site/leren/index.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/deeltjeslab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/deeltjeslab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/deeltjeslab.html: bestand bestaat niet: ../afbeeldingen/atoomvoorbeelden.js",
+      "bronpad": "site/afbeeldingen/atoomvoorbeelden.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/formulelab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/formulelab.html: bestand bestaat niet: ../leren/index.html",
+      "bronpad": "site/leren/index.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/formulelab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/massalab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/massalab.html: bestand bestaat niet: ../leren/index.html",
+      "bronpad": "site/leren/index.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/massalab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/massalab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/meetlab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/meetlab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/reactielab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/reactielab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/scheidingslab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/scheidingslab.html: bestand bestaat niet: ../afbeeldingen/bibliotheek.css",
+      "bronpad": "site/afbeeldingen/bibliotheek.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/scheidingslab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/scheidingslab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/scheidingslab.html: bestand bestaat niet: ../afbeeldingen/koppelingen.js",
+      "bronpad": "site/afbeeldingen/koppelingen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/stoffenlab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/stoffenlab.html: bestand bestaat niet: ../afbeeldingen/bibliotheek.css",
+      "bronpad": "site/afbeeldingen/bibliotheek.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/stoffenlab.html: bestand bestaat niet: ../leren/index.html",
+      "bronpad": "site/leren/index.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/stoffenlab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/stoffenlab.html: bestand bestaat niet: ../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/stoffenlab.html: bestand bestaat niet: ../afbeeldingen/koppelingen.js",
+      "bronpad": "site/afbeeldingen/koppelingen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/titreerlab.html: bestand bestaat niet: ../gedeeld/animatie-bediening.js",
+      "bronpad": "site/gedeeld/animatie-bediening.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "scheikunde/titreerlab.html: bestand bestaat niet: ../gedeeld/ruimte-apps.js",
+      "bronpad": "site/gedeeld/ruimte-apps.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/_beelden.js",
+      "bronpad": "site/toetslab/banken/_beelden.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/hart-en-bloedvaten.vragen.js",
+      "bronpad": "site/toetslab/banken/hart-en-bloedvaten.vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/krachten.vragen.js",
+      "bronpad": "site/toetslab/banken/krachten.vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/stoffen-en-deeltjes.vragen.js",
+      "bronpad": "site/toetslab/banken/stoffen-en-deeltjes.vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/stoffen-en-mengsels.vragen.js",
+      "bronpad": "site/toetslab/banken/stoffen-en-mengsels.vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/vergelijkingen.vragen.js",
+      "bronpad": "site/toetslab/banken/vergelijkingen.vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/vlakke-figuren.vragen.js",
+      "bronpad": "site/toetslab/banken/vlakke-figuren.vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "toetslab/toetslab.html: bestand bestaat niet: banken/voeding-en-vertering.vragen.js",
+      "bronpad": "site/toetslab/banken/voeding-en-vertering.vragen.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/koershoekmeter.html: bestand bestaat niet: koershoekmeter-instrument.js",
+      "bronpad": "site/wiskunde/koershoekmeter-instrument.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/rekenhuis/index.html: bestand bestaat niet: style.css",
+      "bronpad": "site/wiskunde/rekenhuis/style.css",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/rekenhuis/index.html: bestand bestaat niet: ../rekenlab/index.html",
+      "bronpad": "site/wiskunde/rekenlab/index.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/rekenhuis/index.html: bestand bestaat niet: tuinvergelijking.html",
+      "bronpad": "site/wiskunde/rekenhuis/tuinvergelijking.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/rekenhuis/index.html: bestand bestaat niet: boomvergelijking.html",
+      "bronpad": "site/wiskunde/rekenhuis/boomvergelijking.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/rekenhuis/index.html: bestand bestaat niet: boomvergelijking.html",
+      "bronpad": "site/wiskunde/rekenhuis/boomvergelijking.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/rekenhuis/index.html: bestand bestaat niet: browser/app.js",
+      "bronpad": "site/wiskunde/rekenhuis/browser/app.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/vergelijkingen/balansmethode.html: bestand bestaat niet: 2-balans.html",
+      "bronpad": "site/wiskunde/vergelijkingen/2-balans.html",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/vergelijkingen/balansmethode.html: bestand bestaat niet: ../../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "wiskunde/vergelijkingen/index.html: bestand bestaat niet: ../../gedeeld/uitleg-animatie.js",
+      "bronpad": "site/gedeeld/uitleg-animatie.js",
+      "staat_op_main": true
+    },
+    {
+      "melding": "onderdelen.js: Waterlab: bestand bestaat niet: img/waterlab.jpg",
+      "bronpad": "site/img/waterlab.jpg",
+      "staat_op_main": true
+    }
+  ],
+  "index_fouten": []
+}
