@@ -1,5 +1,5 @@
 # Oefenlab — ontwerpwerkregister
-Bijgewerkt: 23 oktober 2026. **Bron voor afspraken, uitvoering en resterend werk.** De ontwerpbranch en PR #84 zijn een proef; geen automatische merge of wijziging van bestaande labs.
+Bijgewerkt: 23 oktober 2026. **Bron voor afspraken, uitvoering en resterend werk.** De eerdere ontwerpstudie is via PR #85 naar main gemerged. De implementatievoorbereiding loopt afzonderlijk op `design/homepage-b-implementatie-20261023`; geen automatische merge of wijziging van bestaande labs.
 
 Statuscodes: **Afgesproken** = ontwerpkeuze van eigenaar; **Proef** = alleen in `site/ontwerp/`; **Open** = nog uit te werken; **Te toetsen** = code aanwezig, werking niet gevalideerd; **Later onderzoeken** = geen besluit.
 
@@ -61,3 +61,10 @@ De eerdere proefcode koppelt catalogus en kaartafbeeldingen en maakt Rekenen als
 - CSS-volgorde voor versie B gecorrigeerd zodat proefopmaak voorrang heeft.
 - Compact raster voor mobiele vakkeuze toegevoegd.
 - **Nog niet getest:** daadwerkelijke iPhone/desktopweergave, gebroken plaatjes, alle 36 links, CI en live publicatie. Volgende stap: deze verificatie en vervolgens gecontroleerde preview.
+
+## H. Implementatieronde — 23 oktober 2026
+- Nieuwe branch vanaf actuele `main`: `design/homepage-b-implementatie-20261023`.
+- Gecontroleerd: `overdracht/ONTWIKKELAFSPRAKEN.md`; geen labwijzigingen zonder afzonderlijk scope- en releaseakkoord.
+- Proefpagina B: vaklinks gebruiken nu `#vak-<id>`; hashselectie werkt bij laden en bij browser-terug/vooruit. Geen productie-URL's gewijzigd.
+- **Nog nodig:** browser- en toegankelijkheidstests, afbeeldingen en alle links controleren, metadata-niveaus structureren, vergelijking met bestaande homepage, releasebesluit.
+- **Releasepoort:** pas na afzonderlijke expliciete goedkeuring `site/index.html` en eventuele catalogus aanpassen; geen automatische deploy.

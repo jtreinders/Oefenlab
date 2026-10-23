@@ -6,16 +6,18 @@ function mountHome(){
  const catalog=window.ONDERDELEN||[],original=window.VAKKEN||[];
  const rekenen={id:"rekenen",naam:"Rekenen",kleur:"#0e7490"};
  const subjects=[...original];
- if(catalog.some(x=>x.vak==="wiskunde"&&x.onderwerp==="rekenen"))subjects.splice(1,0,rekenen);
+ if(catalog.some(x=>x.vak==="wiskunde"&&x.onderwerp==="rekenen"))subjects.splice(subjects.findIndex(s=>s.id==="wiskunde")+1,0,rekenen);
  const vakVan=item=>item.vak==="wiskunde"&&item.onderwerp==="rekenen"?"rekenen":item.vak;
  const subjectNav=$("subject-nav");
  if(subjectNav){
   for(const s of subjects){
-   const a=el("a","tile",s.naam);a.href="#results";a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
+   const a=el("a","tile",s.naam);a.href="#vak-"+encodeURIComponent(s.id);a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
   }
  }
  const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
  vak.replaceChildren(new Option("Alle vakken","all"),...subjects.map(s=>new Option(s.naam,s.id)));
+ const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));const id=h.startsWith("vak-")?h.slice(4):"";return subjects.some(s=>s.id===id)?id:"all"};
+ vak.value=fromHash();
  const kinds=[...new Set(catalog.map(x=>x.soort).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
  kind.replaceChildren(new Option("Alle soorten","all"),...kinds.map(x=>new Option(x,x)));
  /* Niveaus blijven letterlijke labels, dus geen schijnprecisie met substringfilters. */
@@ -38,8 +40,9 @@ function mountHome(){
   document.querySelectorAll("[data-filter-vak]").forEach(a=>{const active=vak.value===a.dataset.filterVak;a.classList.toggle("is-active",active);if(active)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
  };
  [q,vak,level,kind].forEach(x=>x.addEventListener(x===q?"input":"change",render));
- document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();vak.value=a.dataset.filterVak;render();target.scrollIntoView({block:"start",behavior:"auto"})}));
- const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{q.value="";vak.value="all";level.value="all";kind.value="all";render();q.focus()});
+ document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();location.hash="vak-"+encodeURIComponent(a.dataset.filterVak);vak.value=a.dataset.filterVak;render();target.scrollIntoView({block:"start",behavior:"auto"})}));
+ const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{q.value="";vak.value="all";level.value="all";kind.value="all";history.replaceState(null,"",location.pathname+location.search);render();q.focus()});
+ window.addEventListener("hashchange",()=>{vak.value=fromHash();render()});
  render();
 }
 function mountLab(){
