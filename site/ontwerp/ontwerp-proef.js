@@ -3,7 +3,11 @@ const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function mountHome(){
  const target=$("results");if(!target)return;
- const catalog=window.ONDERDELEN||[],subjects=window.VAKKEN||[];
+ const catalog=window.ONDERDELEN||[],original=window.VAKKEN||[];
+ const rekenen={id:"rekenen",naam:"Rekenen",kleur:"#0e7490"};
+ const subjects=[...original];
+ subjects.splice(1,0,rekenen);
+ const vakVan=item=>item.vak==="wiskunde"&&item.onderwerp==="rekenen"?"rekenen":item.vak;
  const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
  vak.replaceChildren(new Option("Alle vakken","all"),...subjects.map(s=>new Option(s.naam,s.id)));
  const kinds=[...new Set(catalog.map(x=>x.soort).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
@@ -16,11 +20,11 @@ function mountHome(){
   const needle=q.value.trim().toLocaleLowerCase("nl");
   for(const s of subjects){
    if(vak.value!=="all"&&vak.value!==s.id)continue;
-   const matches=catalog.filter(x=>x.vak===s.id&&(level.value==="all"||x.niveau===level.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.niveau].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
+   const matches=catalog.filter(x=>vakVan(x)===s.id&&(level.value==="all"||x.niveau===level.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.niveau].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.style.setProperty("--accent",s.kleur);section.append(head);
    const grid=el("div","grid");
-   for(const item of matches){count++;const link=el("a","tile");link.href="../"+(item.bestand||item.varianten?.[0]?.bestand||"#");link.style.setProperty("--accent",s.kleur);link.append(el("strong","",item.titel),el("span","pill",[item.niveau,item.soort].filter(Boolean).join(" · ")),el("p","muted",item.tekst||""));grid.append(link)}
+   for(const item of matches){count++;const link=el("a","tile");link.href="../"+(item.bestand||item.varianten?.[0]?.bestand||"#");link.style.setProperty("--accent",s.kleur);if(item.plaatje){const img=el("img","tile-image");img.src="../"+item.plaatje;img.alt="";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});link.append(img)}link.append(el("strong","",item.titel),el("span","pill",[item.niveau,item.soort].filter(Boolean).join(" · ")),el("p","muted",item.tekst||""));grid.append(link)}
    section.append(grid);target.append(section);
   }
   if(!count)target.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."));
