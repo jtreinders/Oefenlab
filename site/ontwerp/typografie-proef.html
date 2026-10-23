@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typografieproef — Oefenlab (niet publiceren)</title>
+<link rel="stylesheet" href="../gedeeld/lettertypen.css">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#16233b;font:17px/1.5 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:24px 16px 70px}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;line-height:1.18}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}h2{font-size:1.55rem;font-weight:600}
+p{max-width:68ch}.panel{background:white;border:1px solid #c9d4e5;border-radius:14px;padding:20px;margin:16px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px}.sample{flex:1 1 270px;min-width:0;padding:14px;border:1px solid #c9d4e5;border-radius:9px}
+.atkinson{font-family:"Atkinson Hyperlegible",Verdana,sans-serif}.system{font-family:system-ui,sans-serif}
+.next{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif}
+button{font:700 17px/1.2 "Atkinson Hyperlegible",sans-serif;padding:12px 18px;min-height:44px;border:2px solid #1d4fd8;background:#1d4fd8;color:white;border-radius:9px}
+.symbols{font-size:clamp(1.1rem,3vw,1.45rem);overflow-wrap:anywhere;line-height:1.8}
+small{color:#55647e}code{font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px;border-bottom:1px solid #c9d4e5}td.num{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:480px){.panel{padding:15px}}
+</style>
+</head>
+<body><main>
+<p><strong>Ontwerpstudie — geen productieonderdeel</strong></p>
+<h1>Oefenlab: typografische proefpagina</h1>
+<p>Vergelijk de leesbaarheid op telefoon, tablet en computer. Dit is een geïsoleerde test; bestaande labs en de homepage blijven ongewijzigd.</p>
+<section class="panel"><h2>Lettertypevergelijking</h2><div class="row">
+<div class="sample atkinson"><strong>Atkinson Hyperlegible — lokaal</strong><p>Bereken de dichtheid van een voorwerp. Schrijf je berekening en de juiste eenheid op.</p><p>Il1 · O0 · rn m · 6b · 8B</p></div>
+<div class="sample next"><strong>Atkinson Hyperlegible Next — alleen als geïnstalleerd</strong><p>Bereken de dichtheid van een voorwerp. Schrijf je berekening en de juiste eenheid op.</p><p>Il1 · O0 · rn m · 6b · 8B</p><small>Let op: Next is in deze proef niet als afzonderlijk webfont geladen. Dit vak valt terug op de bestaande Atkinson en is dus nog geen geldige A/B-test.</small></div>
+<div class="sample system"><strong>Systeemlettertype — referentie</strong><p>Bereken de dichtheid van een voorwerp. Schrijf je berekening en de juiste eenheid op.</p><p>Il1 · O0 · rn m · 6b · 8B</p></div>
+</div></section>
+<section class="panel"><h2>Natuurkunde</h2><p class="symbols">ΔT = 25 °C · ρ = 1,2 kg/m³ · λ = 550 nm · μ = 0,35 · F<sub>n</sub> = 12 N</p></section>
+<section class="panel"><h2>Scheikunde</h2><p class="symbols">2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</p><p class="symbols">Ca<sup>2+</sup> · SO<sub>4</sub><sup>2−</sup> · Fe<sup>3+</sup> · ⇌ · ΔH</p></section>
+<section class="panel"><h2>Wiskunde</h2><p class="symbols">√25 = 5 · x<sup>2</sup> + 3x − 4 = 0</p><p class="symbols">≤ ≥ ≠ ± × ÷ ∞ π ∑ ∫ ∠</p><small>Complexe formules vereisen een afzonderlijke formuleweergave; deze proef controleert alleen basisglyphen en eenvoudige HTML-notatie.</small></section>
+<section class="panel"><h2>Interface en cijfers</h2><p><button type="button">Controleer antwoord</button></p><table><thead><tr><th>Grootheid</th><th>Waarde</th></tr></thead><tbody><tr><td>Massa</td><td class="num">1,25 kg</td></tr><tr><td>Volume</td><td class="num">0,005 m³</td></tr><tr><td>Dichtheid</td><td class="num">250 kg/m³</td></tr></tbody></table></section>
+<section class="panel"><h2>Controlepunten</h2><p>Controleer ontbrekende tekens, wisselende lijndiktes, de plaatsing van sub- en superscript, leesbaarheid op kleine schermen, focus van knoppen en getaluitlijning. Controleer in ontwikkelaarshulpmiddelen welke fonts werkelijk worden gebruikt: zichtbare symbolen bewijzen niet dat alle glyphen uit Atkinson komen.</p></section>
+</main></body></html>
