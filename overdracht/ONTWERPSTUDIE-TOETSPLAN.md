@@ -1,3 +1,5 @@
+> **Historisch document — 23 oktober 2026.** Bewaard als oorspronkelijke ontwerpstudie. Actuele afspraken: [ONTWERPSTANDAARD.md](ONTWERPSTANDAARD.md); actuele stand en controles: [ONTWERP-WERKREGISTER.md](ONTWERP-WERKREGISTER.md). Onderstaande open keuzes en uitspraken over mock-ups, ontbrekende cataloguskoppeling en niet-uitgevoerde tests beschrijven een eerdere stand en gelden niet als actuele bevindingen.
+
 # Oefenlab — toetsplan ontwerpstudie
 Status: werkdocument; nog geen browser- of leerlingtest uitgevoerd.
 
