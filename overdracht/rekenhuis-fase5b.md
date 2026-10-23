@@ -1,7 +1,8 @@
 # Rekenhuis fase 5B — integratie- en leerlingroute
 
 23 oktober 2026 · Werkkaart: **Ter controle** · Branch `test/rekenhuis-fase5b`.
-Basis: actuele GitHub-main `8e91fd45433e9e32c47e2b414f722e470ff5df6a`.
+Startbasis: GitHub-main `8e91fd45433e9e32c47e2b414f722e470ff5df6a`.
+Bij oplevering overgenomen: actuele main `6a8e19e` (PR #85).
 De expliciete opdracht autoriseert gerichte verbeteringen binnen deze route.
 Geen merge of publicatie uitgevoerd.
 
@@ -29,8 +30,11 @@ bestaande model-/browsertests zijn bekeken. PR #83 is via GitHub en de lokale
 merge `b54f786` gecontroleerd: same-origin ontvangst, validatie, Web Lock,
 gezamenlijke opslag van saldo/bon en bevestigende terugleescontrole.
 
-GitHub bevestigde main via de connector; lokaal `git fetch` faalde doordat de
-sessieproxy niet bereikbaar was. De checkout was al exact gelijk aan main.
+GitHub bevestigde de startbasis via de connector. `git fetch` werkte aanvankelijk
+niet binnen de beperkte sandbox; met toegestane netwerktoegang werkte Git wel.
+Bij de eindcontrole was #85 inmiddels gemergd. Die ontwerpwijzigingen zijn met
+een conflictvrije rebase overgenomen; de twee apps zijn daarin ongewijzigd.
+De algemene sitebrowsercontrole wordt op deze eindbasis opnieuw uitgevoerd.
 Na #83 bevat #82 (`057cc8a`, merge `7bb67ef`) de gedeeltelijke restinvoer en
 Enter-bediening. Die blijven behouden. #84 bevat ontwerpvoorbeelden buiten de
 leerlingroute en is niet gewijzigd. Geen oude implementatie uit #83 teruggezet.
