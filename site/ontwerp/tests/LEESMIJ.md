@@ -22,7 +22,7 @@ De geïsoleerde proef B apart controleren:
 HOME_PATH=/ontwerp/homepage-b.html node site/ontwerp/tests/homepage-b.cjs
 ```
 
-De test bewaart results.json en screenshots van de homepage op 320, 390 en 1280px, plus de eerste desktop-kaartgroep. Exitcode 1 betekent dat een controlegroep niet slaagt. Een ontbrekend beeld wordt niet overgeslagen.
+De test bewaart results.json en screenshots van de homepage op 320, 375, 390, 430, 768 en 1280px, plus de eerste desktop-kaartgroep. Exitcode 1 betekent dat een controlegroep niet slaagt. Een ontbrekend beeld wordt niet overgeslagen.
 
 Dekking: catalogus en vakindeling, zoeken, exacte niveaulabels en types, gestructureerde school-/leerjaargroepen, ontbrekende niveaugegevens, onderwerpindeling en bronvermeldingen, alle hoofd-/variantlinks, originele beelden en 2:1-uitsnede, foutfallback, oude/nieuwe/ongeldige fragmenten, geschiedenis en filterherstel, reset, labels, statusmelding, focus en toetsenbord, werkelijk geladen fonts en tekstcontrast. Alle vakken worden op 11 breedtes van 320 tot 1920px gecontroleerd. De productiehomepage krijgt ook tests voor catalogusuitval, noscript, gedeelde teruglinkroutes, touch/landscape, geblokkeerde opslag en relatieve paden onder een submap. Proef A en de labdemo krijgen regressiecontrole.
 
