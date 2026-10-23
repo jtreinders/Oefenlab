@@ -10,3 +10,5 @@ import '../optellen-aftrekken/tests/optellen-aftrekken.test.mjs';
 import './reading-regressions.test.mjs';
 
 import './feedback.test.mjs';
+
+import './language.test.mjs';

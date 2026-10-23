@@ -1,5 +1,17 @@
 # Rekenlab – bouwronde 1b, getalnamen en getallenlijn
 
+## Taal en antwoordvormen — ter controle
+
+Delen met rest gebruikt twee velden voor volle groepjes en rest. Alle 28
+vaardigheden hebben vooraf een duidelijke antwoordvorm en zijn op taal gecontroleerd.
+De presentatie zit in `language.mjs`; generatorinhoud, voortgang, G1/G2/G3 en
+resultaatcontract 1.0 blijven behouden. Zie de
+[overdracht met taalcontrole en testresultaten](../../overdracht/rekenlab-taal-antwoordvormen/overdracht.md).
+De nieuwe proef `tests/browser-language.cjs` controleert beide velden, mobiele
+bediening en behoud van het eerste antwoord in Chromium en WebKit. Deze draait
+mee in de bestaande Rekenlab-workflow. Geen automatische merge of publicatie.
+
+
 ## Browserdistributie en startblokkade
 
 De website laadt `bootstrap.js` en daarna `browser/app.js`. De live Plesk-host

@@ -3,6 +3,7 @@ import {skills,tableBands,v2Variants,v21Variants,readingIds} from './skills.js';
 import {generate as legacyGenerate,random} from './generators-v1.js';
 import {makeQuestion} from './generators-v2.js';
 import {parse,equal} from './rational.js';
+import {learnerText,learnerHint} from './language.js';
 export {random};
 export {register} from './generators-v2.js';
 import {generatorVersion} from './versions.js';
@@ -29,4 +30,4 @@ export function generate(options){
  return {...q,questionId:questionId||`${skillId}:${version}:${tier}:${variant}:${seed>>>0}${focusTable===undefined?'':':table'+focusTable}`,generatorId:skill.module==='G'?'rekenlab.getallen':`prototype.${skill.module}`,generatorVersion:version,skillId,variant,tier,seed:seed>>>0,
   prerequisites:skill.prerequisites,features:{numberRange:numbers.length?[Math.min(...numbers),Math.max(...numbers)]:[0,0],...q.features,contentKey:skillId+':'+q.features.contentKey,representation:q.presentation,variant,prerequisiteSkills:skill.prerequisites,priorKnowledge:[...skill.prerequisites,...(skill.module==='C'&&tier>=3?['negatieve getallen']:[]),...(skill.module==='C'&&tier===5?['halve eenheden']:[])],tierBasis:'vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau'},rules:{numeric:'exact-rational',geometricTolerance:0.12}};
 }
-export function publicQuestion(q){const {answer,patterns,...p}=q;return structuredClone(p);}
+export function publicQuestion(q){const {answer,patterns,...p}=q;return structuredClone({...p,...learnerText(q),hint:learnerHint(q)});}

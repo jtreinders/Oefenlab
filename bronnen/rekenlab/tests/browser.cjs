@@ -31,6 +31,7 @@ async function main(){
   if(q.skillId==='rk.g.002'&&a.kind==='choice')await pg.locator(`[data-choice="${a.value}"]`).click();
   else if(a.kind==='table'||a.kind==='graph'){for(let i=0;i<a.values.length;i++)await pg.locator('.table-value').nth(i).fill(a.values[i]);}
   else if(q.presentation==='table-fill')await pg.locator('.table-value').fill(a.value);
+  else if(a.kind==='remainder'){await pg.locator('#groups').fill(String(a.quotient));await pg.locator('#remainder').fill(String(a.remainder));}
   else if(!['coordinates'].includes(a.kind))await pg.locator('#answer').fill(a.kind==='remainder'?`${a.quotient} rest ${a.remainder}`:a.kind==='sequence'?a.values.join(';'):a.denominator?`${Number(a.value.split('/')[0])*a.denominator/Number(a.value.split('/')[1]||1)}/${a.denominator}`:a.kind==='fraction'&&a.simplified&&!a.value.includes('/')?a.value+'/1':a.value);
   if(a.kind==='coordinates'||a.kind==='graph'){
    const points=a.points;

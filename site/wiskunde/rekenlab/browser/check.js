@@ -1,7 +1,9 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
 import {calibratedVersion} from './versions.js';
 import {parse,equal,reducedNotation} from './rational.js';
+import {learnerHint} from './language.js';
 const numeric=(raw,value)=>equal(parse(raw),parse(value));
+function remainderParts(raw){const s=String(raw??'').trim(),m=/^(.*?)\brest\b(.*?)$/i.exec(s);return m?{groups:m[1].trim(),rest:m[2].trim()}:/^\d+$/.test(s)?{groups:s,rest:''}:null;}
 const finite=p=>p&&typeof p.x==='number'&&typeof p.y==='number'&&Number.isFinite(p.x)&&Number.isFinite(p.y);
 export function matchPoints(actual,expected,tolerance){
  if(!Array.isArray(actual)||actual.length!==expected.length||!actual.every(finite))return false;
@@ -17,7 +19,12 @@ export function check(q,raw){
   if(a.simplified)notationCorrect=reducedNotation(raw);
   if(a.denominator){const m=/^[+-]?\d+\s*\/\s*(\d+)$/.exec(String(raw).trim());notationCorrect=!!m&&Number(m[1])===a.denominator;}
  }
- else if(a.kind==='remainder'){const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(String(raw).trim());numericCorrect=!!m&&Number(m[1])===a.quotient&&Number(m[2])===a.remainder&&Number(m[2])<a.divisor;notationCorrect=!!m;}
+ else if(a.kind==='remainder'){
+  const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(String(raw).trim()),parts=remainderParts(raw);
+  components.groups=!!parts&&/^\d+$/.test(parts.groups)&&Number(parts.groups)===a.quotient;
+  components.rest=!!parts&&/^\d+$/.test(parts.rest)&&Number(parts.rest)===a.remainder&&Number(parts.rest)<a.divisor;
+  numericCorrect=!!m&&components.groups&&components.rest;notationCorrect=!!m;
+ }
  else if(a.kind==='choice'){const s=String(raw).trim();numericCorrect=s===a.value||(/^[+-]?\d+$/.test(a.value)&&/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(s)&&numeric(s,a.value));}
  else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));}
  else if(a.kind==='table')numericCorrect=Array.isArray(raw)&&raw.length===a.values.length&&raw.every((v,i)=>numeric(v,a.values[i]));
@@ -96,13 +103,23 @@ function diagnose(q,raw,r){
  if(a.kind==='remainder'){
   if(!s)return result('incomplete','Vul het aantal hele groepen en de rest in. Schrijf ook de rest als er niets overblijft.');
   const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(s),n=a.quotient*a.divisor+a.remainder;
+  const parts=remainderParts(raw),knownGroups=r.components.groups?`Je hebt het aantal hele groepen goed: ${a.quotient}. `:'',knownRest=r.components.rest?'Je rest klopt. ':'';
+  if(parts){
+   if(!parts.groups)return result('incomplete',`${knownRest}Het aantal volle groepjes ontbreekt. Hoeveel keer past ${a.divisor} helemaal in ${n}?`);
+   if(parts.rest&&!parse(parts.rest))return result('notation',`${knownGroups}Ik herken de rest niet. Vul een heel getal in. Er kan ook 0 overblijven.`);
+   if(parts.rest&&parse(parts.rest)&&parse(parts.rest).d!==1n)return result('notation',`${knownGroups}Bij delen met rest tel je hele dingen die overblijven. De rest is een heel getal, geen decimaal of breuk. Een decimale uitkomst hoort bij een andere antwoordvorm. Haal je volle groepjes van ${n} af en vul in hoeveel er overblijft.`);
+   if(parts.rest&&parse(parts.rest)?.n<0n)return result('calculation',`${knownGroups}De rest kan niet negatief zijn. Maak niet meer volle groepjes dan er in ${n} passen.`);
+   if(parts.groups&&!/^\d+$/.test(parts.groups))return result('notation',`${knownRest}Vul het aantal volle groepjes in als een heel getal van 0 of meer, zonder komma of breukstreep.`);
+   if(parts.rest&&parse(parts.rest)&&!/^\d+$/.test(parts.rest))return result('notation',`${knownGroups}Schrijf de rest als een heel getal, zonder komma of breukstreep. De rest kan ook 0 zijn.`);
+  }
   if(!m){
-   if(/^\d+(?:\s+rest\s*)?$/i.test(s)&&Number(s.split(/\s/)[0])===a.quotient)return result('incomplete',`Je hebt het aantal hele groepen goed: ${a.quotient}. Schrijf ook de rest op. ${a.remainder===0?'Er blijft niets over, dus de rest is 0. Vul in: '+a.quotient+' rest 0.':`Bereken wat overblijft als je ${a.quotient} groepen van ${a.divisor} van ${n} afhaalt.`}`);
+   if(/^\d+(?:\s+rest\s*)?$/i.test(s)&&Number(s.split(/\s/)[0])===a.quotient)return result('incomplete',`Je hebt het aantal hele groepen goed: ${a.quotient}. Schrijf ook de rest op. ${a.remainder===0?'Er blijft niets over, dus de rest is 0. Vul bij rest 0 in.':`Bereken wat overblijft als je ${a.quotient} groepen van ${a.divisor} van ${n} afhaalt.`}`);
    if(/^\d+$/.test(s))return result('calculation',`Schrijf hele groepen én rest. Controleer eerst hoeveel volle groepen van ${a.divisor} in ${n} passen.`);
-   return result('notation','Ik herken de notatie niet. Schrijf twee hele getallen met het woord rest ertussen, bijvoorbeeld: 3 rest 1.');
+   return result('notation','Ik herken je invoer niet. Vul in beide vakken een heel getal in. Bij rest kan ook 0 staan.');
   }
   const groups=Number(m[1]),rest=Number(m[2]);
-  if(rest>=a.divisor)return result('calculation',`Je rest is ${rest}. Daar past nog een hele groep van ${a.divisor} in. Maak eerst zoveel mogelijk volle groepen. De rest moet kleiner zijn dan ${a.divisor}.`);
+  if(rest>=a.divisor&&r.components.groups)return result('partial',`${knownGroups}Je rest is ${rest}. De rest moet kleiner zijn dan ${a.divisor}. Haal ${groups} × ${a.divisor} van ${n} af om de rest te vinden.`);
+  if(rest>=a.divisor)return result('calculation',`${knownGroups}Je rest is ${rest}. Daar past nog een hele groep van ${a.divisor} in. Maak eerst zoveel mogelijk volle groepen. De rest moet kleiner zijn dan ${a.divisor}.`);
   if(groups===a.quotient)return result('partial',`Je hebt het aantal hele groepen goed: ${groups}. Controleer de rest: haal ${groups} × ${a.divisor} van ${n} af.`);
   if(rest===a.remainder)return result('partial',`Je rest klopt. Controleer het aantal volle groepen: hoeveel keer past ${a.divisor} helemaal in ${n}?`);
   return result('calculation',`Controleer eerst hoeveel volle groepen van ${a.divisor} in ${n} passen. Bereken daarna wat overblijft.`);
@@ -126,5 +143,5 @@ function diagnose(q,raw,r){
  }
  if(a.kind==='coordinates')return result(!Array.isArray(raw)||!raw.length?'incomplete':'calculation',`Plaats ${a.points.length} punten. Lees per punt eerst x en dan y. Controleer de schaal op beide assen.`);
  if(['number','fraction'].includes(a.kind)&&!parse(raw))return result('notation','Ik herken je getal niet. Gebruik cijfers, een komma voor decimalen of een breuk zoals 3/4.');
- return result('calculation',`Je antwoord klopt nog niet. ${q.hint||'Vul je antwoord terug in de opgave in en controleer de berekening.'}`);
+ return result('calculation',`Je antwoord klopt nog niet. ${learnerHint(q)||'Vul je antwoord terug in de opgave in en controleer de berekening.'}`);
 }
