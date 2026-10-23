@@ -1,0 +1,543 @@
+[
+  {
+    "url": "http://jtreinders.nl/",
+    "status": 301,
+    "location": "https://jtreinders.nl/"
+  },
+  {
+    "url": "http://www.jtreinders.nl/",
+    "status": 301,
+    "location": "https://www.jtreinders.nl/"
+  },
+  {
+    "url": "https://jtreinders.nl/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/aardrijkskunde/boerenlab-groningen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/aardrijkskunde/boerenlab-sahel.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/aardrijkskunde/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "../index.html#aardrijkskunde"
+  },
+  {
+    "url": "https://jtreinders.nl/biologie/bloedsomloop/bloedsomlooplab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/biologie/ecosysteemlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/biologie/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "../index.html#biologie"
+  },
+  {
+    "url": "https://jtreinders.nl/biologie/spijsvertering/spijsverteringslab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/engels/engelse-literatuur.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/engels/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "../index.html#engels"
+  },
+  {
+    "url": "https://jtreinders.nl/leren/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/druk.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/gaslab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/hefbomen-katrollen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "../index.html#natuurkunde"
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/krachten-samenstellen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "krachten/krachten-samenstellen.html"
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/krachten-tekenen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "krachten/krachten-tekenen.html"
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/krachten/krachten-samenstellen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/krachten/krachten-tekenen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/materialenlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/nask-startlab/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/reflections-en.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/reflections-kleur-en.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/reflections-kleur.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/reflections.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/schakelingenlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "schakelingenlab/schakelingenlab.html"
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/schakelingenlab/practicum.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/schakelingenlab/schakelingenlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/stoffenonderzoekslab/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/verkeerslab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/presentatielab/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/presentatielab/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/reflections-kleur.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "natuurkunde/reflections-kleur.html"
+  },
+  {
+    "url": "https://jtreinders.nl/reflections.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "natuurkunde/reflections.html"
+  },
+  {
+    "url": "https://jtreinders.nl/schakelingenlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "natuurkunde/schakelingenlab/schakelingenlab.html"
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/deeltjeslab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/formulelab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "../index.html#scheikunde"
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/massalab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/meetlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/reactielab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/scheidingslab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/stoffenlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/scheikunde/titreerlab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/toetslab/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "toetslab.html"
+  },
+  {
+    "url": "https://jtreinders.nl/toetslab/toetslab.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/balansmethode.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "vergelijkingen/balansmethode.html"
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/geodriehoek.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "../index.html#wiskunde"
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/koershoekmeter.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/rekenhuis/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/rekenmachine.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/vergelijkingen/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/vergelijkingen/balansmethode.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/vergelijkingen/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/vlakke-figuren.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": "vlakke-figuren/index.html"
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/vlakke-figuren/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/vlakke-figuren/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  },
+  {
+    "url": "https://www.jtreinders.nl/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "robots": [],
+    "canonical": [],
+    "meta_refresh": null
+  }
+]

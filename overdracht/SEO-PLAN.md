@@ -1,8 +1,20 @@
 # SEO-plan — nulmeting en vervolg
 
-Peildatum: 23 oktober 2026; repository-main `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`. Status: Gereed voor controle. Deze nulmeting betreft aangetroffen broncode, geen gemeten Google-indexdekking. Geen openbare SEO-pagina’s, robotsbeleid of metadata gewijzigd.
+Historische peildatum: 23 oktober 2026; repository-main `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`. Status nulmeting: Gereed voor controle. Deze nulmeting betreft aangetroffen broncode, geen gemeten Google-indexdekking. Geen openbare SEO-pagina’s, robotsbeleid of metadata gewijzigd.
 
-## Nulmeting
+## Fase 3A — technische SEO, 23 oktober 2026
+
+Status: **Ter controle** op branch `seo/fase-3a`, vanaf actuele main `ced58de05d7d215d4fde8902e293b9daaed98c96`. De nulmeting hieronder blijft historisch; de toen ontbrekende technische basis is nu in deze conceptwijziging uitgewerkt, nog niet gepubliceerd.
+
+- Voorkeursdomein: `https://jtreinders.nl/`. HTTP geeft 301 naar HTTPS; HTTPS-www geeft nog zelfstandig 200. Consolidatie www → non-www blijft hostingvervolg na expliciete vrijgave. Geen hostingredirect toegevoegd.
+- Sitemap met 40 gecontroleerde openbare URL’s; robots.txt verwijst ernaar en laat het lezen van HTML-noindex toe. Straling, afbeeldingenbibliotheek, ontwerp-proeven, redirects en interne hulppagina’s uitgesloten. Waterlab ontbreekt voorlopig wegens aantoonbare live 404; lokaal pad blijft correct.
+- Homepage: SEO-titel en beschrijving verbeterd. Eigen canonicals op homepage, Toetslab, Presentatielab, Vergelijkingen en Vlakke figuren. Geen algemene canonical die alle apps of parameterafhankelijke leerstrategieën samenvoegt.
+- Alle drie ontwerp-proeven krijgen `noindex,follow`. Bestaande bewuste noindex behouden. Straling en Reflections niet gewijzigd.
+- Alle catalogusbestemmingen, interne HTML-links en 15 bestaande redirects gecontroleerd. Live 39/40 catalogusbestemmingen bereikbaar; Waterlab wacht op publicatie. Alle 40 sitemapvermeldingen live 200 zonder noindex of redirect.
+
+Bestanden, uitsluitingen, hostingbewijs en testresultaten: [opleververslag fase 3A](seo-fase3a/LEESMIJ.md). Vervolg: na vrijgave hostingredirect www, live sitemap/robots/canonicals controleren, Waterlab na bewezen publicatie toevoegen en Search Console inspecteren. Geen onderwerpstartpagina’s aangemaakt.
+
+## Historische nulmeting
 
 | Onderwerp | Aangetroffen | Gevolg / aanbeveling |
 |---|---|---|

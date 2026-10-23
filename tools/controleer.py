@@ -6,6 +6,21 @@ Geeft een lijst met problemen en stopt met foutcode 1 als er iets mis is.
 Alleen standaard-Python, geen extra pakketten nodig.
 """
 import os, re, sys, json, subprocess
+from html.parser import HTMLParser
+
+
+class CanonicalTag(HTMLParser):
+    """Een canonical is metadata en laadt geen externe bron."""
+    def __init__(self, tag, url):
+        super().__init__()
+        self.geldig = False
+        self.url = url
+        self.feed(tag)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.geldig = (tag == 'link' and attrs.get('rel', '').lower().split() == ['canonical']
+                       and attrs.get('href') == self.url)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 ROOT = os.path.normpath(ROOT)
@@ -73,6 +88,10 @@ for rel in alle_html:
         tag = s[tag_begin:tag_begin + 6].lower()
         if tag.startswith('<a ') or tag.startswith('<a\n'):
             continue                                    # gewone link naar een andere site
+        tag_einde = s.find('>', m.end())
+        canonical = 'https://jtreinders.nl/' + ('' if rel == 'index.html' else rel)
+        if url == canonical and CanonicalTag(s[tag_begin:tag_einde + 1], canonical).geldig:
+            continue                                    # uitsluitend eigen canonical, geen stylesheet/preload
         if not EXTERN_TOEGESTAAN.match(url):
             fout(rel, f'laadt iets van buiten: {url[:90]}')
     for verboden in ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com']:

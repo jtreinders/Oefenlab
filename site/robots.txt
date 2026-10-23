@@ -1,0 +1,8 @@
+# Openbare inhoud mag worden gecrawld.
+# Noindex staat in de HTML van proeven en bewust uitgesloten pagina’s.
+# Laat crawlers die pagina’s lezen om noindex te kunnen verwerken.
+# Dit bestand biedt geen toegangsbeveiliging.
+User-agent: *
+Disallow:
+
+Sitemap: https://jtreinders.nl/sitemap.xml

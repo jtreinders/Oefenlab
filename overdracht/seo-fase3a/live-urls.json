@@ -1,0 +1,299 @@
+[
+  {
+    "path": "aardrijkskunde/boerenlab-groningen.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 112853
+  },
+  {
+    "path": "aardrijkskunde/boerenlab-sahel.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 113364
+  },
+  {
+    "path": "biologie/bloedsomloop/bloedsomlooplab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 21644
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 165541
+  },
+  {
+    "path": "biologie/spijsvertering/spijsverteringslab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 160802
+  },
+  {
+    "path": "engels/engelse-literatuur.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 75127
+  },
+  {
+    "path": "natuurkunde/druk.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 30896
+  },
+  {
+    "path": "natuurkunde/gaslab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 571037
+  },
+  {
+    "path": "natuurkunde/hefbomen-katrollen.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 81161
+  },
+  {
+    "path": "natuurkunde/krachten/krachten-samenstellen.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 95635
+  },
+  {
+    "path": "natuurkunde/krachten/krachten-tekenen.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 87053
+  },
+  {
+    "path": "natuurkunde/materialenlab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 571017
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 1825
+  },
+  {
+    "path": "natuurkunde/reflections-en.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 640846
+  },
+  {
+    "path": "natuurkunde/reflections-kleur-en.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 656320
+  },
+  {
+    "path": "natuurkunde/reflections-kleur.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 652037
+  },
+  {
+    "path": "natuurkunde/reflections.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 640846
+  },
+  {
+    "path": "natuurkunde/schakelingenlab/practicum.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 294058
+  },
+  {
+    "path": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 263502
+  },
+  {
+    "path": "natuurkunde/stoffenonderzoekslab/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 3747
+  },
+  {
+    "path": "natuurkunde/straling/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 4436
+  },
+  {
+    "path": "natuurkunde/verkeerslab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 47515
+  },
+  {
+    "path": "natuurkunde/waterlab/index.html",
+    "status": 404,
+    "location": null
+  },
+  {
+    "path": "presentatielab/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 30489
+  },
+  {
+    "path": "scheikunde/deeltjeslab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 572245
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 108608
+  },
+  {
+    "path": "scheikunde/massalab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 120643
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 571024
+  },
+  {
+    "path": "scheikunde/reactielab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 112193
+  },
+  {
+    "path": "scheikunde/scheidingslab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 571812
+  },
+  {
+    "path": "scheikunde/stoffenlab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 877825
+  },
+  {
+    "path": "scheikunde/titreerlab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 111155
+  },
+  {
+    "path": "toetslab/toetslab.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 193540
+  },
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 34123
+  },
+  {
+    "path": "wiskunde/koershoekmeter.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 38629
+  },
+  {
+    "path": "wiskunde/rekenhuis/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 13368
+  },
+  {
+    "path": "wiskunde/rekenmachine.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 501579
+  },
+  {
+    "path": "wiskunde/vergelijkingen/balansmethode.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 63869
+  },
+  {
+    "path": "wiskunde/vergelijkingen/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 26692
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 29953
+  },
+  {
+    "path": "leren/index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 10978
+  },
+  {
+    "path": "index.html",
+    "status": 200,
+    "location": null,
+    "robots": null,
+    "bytes": 14397
+  },
+  {
+    "path": "bestaat-niet-seo-controle.html",
+    "status": 404,
+    "location": null
+  }
+]
