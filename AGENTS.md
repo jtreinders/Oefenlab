@@ -13,6 +13,9 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
   dit bestand, `README.md`) komt niet online.
   - `tools/controleer.py` controleert de afspraken hieronder; `tools/browsertest.py` opent elke pagina in een browser.
   - Bij elke push naar `main` maakt GitHub automatisch `oefenlab-site.zip` (Releases → "Laatste versie van de site").
+  - Elke avond om 23:00 draait "Nachtcontrole en publicatie": als `main` veranderd is, draaien alle controles
+    (ook alle browsertests) en alleen als alles slaagt, gaat de site automatisch naar Mijndomein.
+    Wat je merget, staat dus de volgende ochtend online, niet meteen.
   - `bronnen/` bevat broncode waaruit een app gebouwd wordt (bijvoorbeeld het Ecosysteemlab). Pas je zo'n app aan,
     pas dan de bron aan en bouw het html-bestand in `site/` opnieuw.
 - Elke app is een los html-bestand (of een map met bestanden) dat zonder installatie in de browser werkt.
@@ -23,7 +26,7 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
   kleuren, lettertypen of indeling.
 - De volgende bestanden zijn van de site als geheel. **Verander ze alleen als JT daar expliciet om vraagt**:
   `site/index.html`, `site/terug.js`, alles in `site/gedeeld/`, `site/natuurkunde/straling/`,
-  de doorverwijsbestanden (kleine html-bestanden met `meta refresh`), `tools/` en dit bestand.
+  de doorverwijsbestanden (kleine html-bestanden met `meta refresh`), `tools/`, `.github/` (workflows en publicatie) en dit bestand.
 - Uitzondering: bij een **nieuwe app** mag je in `site/onderdelen.js` één blok voor die app toevoegen (zie §7)
   en een kaartplaatje in `site/img/` zetten. Bestaande blokken laat je staan, tenzij JT iets anders vraagt.
 - Werk je aan één app, verander dan alleen die app.
@@ -38,7 +41,17 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
   - wat je hebt getest (zie §9) en wat je níet kon testen;
   - voorstellen voor de rest van de site (los van je wijzigingen).
 - Draai vóór je pull request `python3 tools/controleer.py` (moet "geen fouten" geven) en, als het kan,
-  `python3 tools/browsertest.py`. GitHub draait ze ook automatisch bij elke pull request.
+  `python3 tools/browsertest.py` en de browsertests in `bronnen/tests/` die bij je wijziging horen.
+  GitHub draait bij een pull request alleen de lichte controle en de tests van de app die je verandert;
+  de volledige browsertests draaien 's avonds. Een fout die jij nu mist, blokkeert dus de publicatie van álle wijzigingen.
+- **Zuinig met GitHub Actions-minuten** (die kosten geld):
+  - Open een pull request eerst als **concept (draft)** en zet hem pas op "Ready for review" als hij af is.
+    Zolang hij een concept is, draaien er geen controles.
+  - Werk lokaal af en push in zo weinig mogelijk keren; elke push naar een open pull request start de controles opnieuw.
+  - Voeg geen nieuwe workflows toe en verander bestaande niet, tenzij JT erom vraagt. Een nieuwe controle voor één app
+    draait alleen bij wijzigingen aan die app (`paths:`) en niet bij concepten.
+- Schrijf tests niet met vaste aantallen van de hele site (bijvoorbeeld "precies 22 kaarten"):
+  dan faalt de controle bij elke nieuwe app. Vergelijk liever met `onderdelen.js`.
 - Werk je níet in deze repository (bijvoorbeeld in een losse chat)? Lever dan alleen de gewijzigde en nieuwe bestanden als zip,
   in dezelfde mappen als in `site/`, met een `WIJZIGINGEN.md` met dezelfde inhoud als hierboven.
 
@@ -57,6 +70,7 @@ gedeeld/three-r128/   three.js r128 (oud, niet-module) + GLTFLoader
 img/                  kaartplaatjes 480 x 240 (jpg)
 wiskunde/  natuurkunde/  scheikunde/  biologie/  aardrijkskunde/  engels/
 toetslab/             oefentoetsen voor alle vakken; vragenbanken in toetslab/banken/ (zie LEESMIJ.txt daar)
+leren/                Zo leer je dit: leerstrategieën en planning per lab; welke leerdoelen bij welk lab horen staat in leren/labs.js
 ```
 
 - Een app van één bestand staat los in de map van het vak, bijvoorbeeld `scheikunde/meetlab.html`.
@@ -108,6 +122,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Feedback: één blok onder de invoer met ✓, ✗ of !, een vetgedrukt oordeel, wat er mis is en de volgende stap.
   Nooit alleen kleur gebruiken om goed/fout te tonen.
 - Tabbladen heten **Oefenen · Vrij proberen · Uitleg**. Niet "Verken" of "Probeer zelf".
+  Uitzondering: de pagina Zo leer je dit (`leren/`) heeft **Oefenen · Planning · Uitleg**.
 - Toegankelijkheid (WCAG 2.2 AA): tekstcontrast minstens 4,5:1, zichtbare focus (3 px), alles met het toetsenbord te bedienen,
   knoppen zijn `<button>`, links zijn `<a href>`, afbeeldingen met betekenis hebben een `alt`.
   Animaties respecteren `prefers-reduced-motion` en hebben een pauzeknop.
@@ -126,6 +141,8 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
     480 × 240 pixels, jpg, in `site/img/` met dezelfde naam als de app.
   - Past de app bij geen bestaand onderwerp, voeg dan bij het vak in `VAKKEN` een onderwerp toe en noem dat in je pull request.
 - Oefentoetsen horen in het Toetslab (`site/toetslab/`, een vragenbank per onderwerp), niet als losse tegel.
+- **Zo leer je dit** (`site/leren/`): een lab kan een link krijgen naar `../leren/index.html?lab=<id>`, met de knoptekst
+  "Zo leer je dit", naast de tabbladen. Het lab moet dan in `leren/labs.js` staan, met leerdoelen uit een Toetslab-bank.
 
 ## 8. Niet doen
 
