@@ -1160,20 +1160,22 @@ function renderSummary(){
 }
 
 /* ---------- vrij proberen ---------- */
+const RX_GROUPS=[['e','Eenvoudig'],['m','Meer getallen'],['h','Verbrandingen en grotere moleculen'],['w1','Werkblad H4 – blad 1'],['w2','Werkblad H4 – blad 2']];
+function rxOptions(sel){ return RX_GROUPS.map(([k,t])=>`<optgroup label="${t}">${RX.filter(r=>r.set===k).map(r=>`<option value="${esc(r.key)}" ${r.key===sel?'selected':''}>${r.num?r.num+'. ':''}${esc(eqText(r,r.sol.map(()=>1)))}${r.ctx?' · '+esc(r.ctx):''}</option>`).join('')}</optgroup>`).join(''); }
+let uitlegKey='2 C2H6 + 7 O2 -> 4 CO2 + 6 H2O', uitlegCustom=false;
 let verkenKey='CH4 + 2 O2 -> CO2 + 2 H2O', VC=null, VPRED=null;
 function renderVerken(){
   renderShelf();
-  const groups=[['e','Eenvoudig'],['m','Meer getallen'],['h','Verbrandingen en grotere moleculen'],['w1','Werkblad H4 – blad 1'],['w2','Werkblad H4 – blad 2']];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Vrij proberen</h2>
     <p style="margin:0">Hier zijn geen opgaven en geen score. Kies een reactie en maak hem zelf kloppend met + en −. Klopt hij? Voorspel dan eerst wat je gaat zien, en druk op ▶.</p>
     <div class="pick"><label for="vsel" class="picklabel">Kies een reactie <span>(${RX.length} reacties)</span></label>
     <p class="pickhelp" id="vselhelp">Tik op het menu en kies een reactie. Of blader met ← en →.</p>
     <div class="pickrow"><button class="btn sec pickstep" type="button" id="vprev" aria-label="Vorige reactie">←</button>
-    <select id="vsel" class="picksel" aria-describedby="vselhelp">${groups.map(([k,t])=>`<optgroup label="${t}">${RX.filter(r=>r.set===k).map(r=>`<option value="${esc(r.key)}" ${r.key===verkenKey?'selected':''}>${r.num?r.num+'. ':''}${esc(eqText(r,r.sol.map(()=>1)))}${r.ctx?' · '+esc(r.ctx):''}</option>`).join('')}</optgroup>`).join('')}</select>
+    <select id="vsel" class="picksel" aria-describedby="vselhelp">${rxOptions(verkenKey)}</select>
     <button class="btn sec pickstep" type="button" id="vnext" aria-label="Volgende reactie">→</button></div></div>
     <div class="eqedit" id="veq"></div>
     <div id="vinfo"></div>
-    <div class="actions"><button class="btn sec" type="button" id="vtipbtn">Geef een tip</button><button class="btn sec" type="button" id="vreset">Alle getallen op 1</button><button class="btn sec" type="button" id="vbalance">Maak de reactie kloppend</button></div>
+    <div class="actions"><button class="btn sec" type="button" id="vtipbtn">Geef een tip</button><button class="btn sec" type="button" id="vreset">Alle getallen op 1</button><button class="btn sec" type="button" id="vbalance">Maak de reactie kloppend</button><button class="btn sec" type="button" id="vexplain">Leg deze reactie stap voor stap uit</button></div>
     <div class="fb hint" id="vtip" aria-live="polite"></div>
     <div id="vpred"></div>
     <label class="chk"><input type="checkbox" id="vst" ${showStates?'checked':''}> Toestandsaanduidingen tonen</label></section>`;
@@ -1182,6 +1184,7 @@ function renderVerken(){
   $('#vsel').onchange=pick; $('#vprev').onclick=()=>stepPick(-1); $('#vnext').onclick=()=>stepPick(1);
   $('#vreset').onclick=()=>{ VC=VC.map(()=>1); VPRED=null; draw(); };
   $('#vbalance').onclick=makeBalanced;
+  $('#vexplain').onclick=()=>{ uitlegKey=verkenKey; uitlegCustom=true; $('#tab-uitleg').click(); const w=document.getElementById('walk'); if(w) w.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'}); };
   $('#vtipbtn').onclick=()=>{ $('#vtip').innerHTML=balanceTip(); };
   $('#vst').onchange=()=>{ showStates=$('#vst').checked; try{localStorage.setItem('reactielab-toestand',showStates?'1':'0');}catch(e){} draw(); };
   pick();
@@ -1237,7 +1240,12 @@ function predictThenPlay(){
 /* ---------- uitleg ---------- */
 function renderUitleg(){
   renderShelf();
-  left.innerHTML=`<div class="uitleg">${walkHTML(RL_WALK())}
+  const EX=RL_WALK(), CI=EX.length, curRx=()=>RX.find(r=>r.key===uitlegKey)||RX[0];
+  EX.push({label:'Andere reactie kiezen',custom:true,steps:rlWalkSteps(curRx())});
+  const pickHTML=`<div class="pick" id="wpick" hidden><label for="wsel" class="picklabel">Kies een reactie <span>(${RX.length} reacties)</span></label>
+    <p class="pickhelp" id="wselhelp">De app legt de gekozen reactie uit met het stappenplan.</p>
+    <div class="pickrow"><button class="btn sec pickstep" type="button" id="wrxprev" aria-label="Vorige reactie">←</button><select id="wsel" class="picksel" aria-describedby="wselhelp">${rxOptions(uitlegKey)}</select><button class="btn sec pickstep" type="button" id="wrxnext" aria-label="Volgende reactie">→</button></div></div>`;
+  left.innerHTML=`<div class="uitleg">${walkHTML(EX,'Stap voor stap',pickHTML)}
   <section class="card" style="display:grid;gap:10px"><h2>Stappenplan: reactievergelijking kloppend maken</h2>
     <ol class="steps">
       <li><b>Schrijf de reactie in formules.</b> Beginstoffen vóór de pijl, reactieproducten na de pijl.</li>
@@ -1273,7 +1281,13 @@ function renderUitleg(){
   <section class="card" style="display:grid;gap:10px"><h2>Waarom moet het kloppen?</h2>
     <p style="margin:0">Bij een chemische reactie verdwijnen er geen atomen en komen er geen nieuwe bij. De atomen worden alleen anders gegroepeerd: de moleculen van de beginstoffen vallen uit elkaar en de atomen vormen nieuwe moleculen. Daarom moeten er van elke atoomsoort vóór en na de pijl evenveel zijn.</p>
     <p style="margin:0"><button class="see" data-see="CH4 + 2 O2 -> CO2 + 2 H2O">Bekijk de verbranding van methaan</button> · <button class="see" data-see="6 CO2 + 6 H2O -> C6H12O6 + 6 O2">Bekijk fotosynthese</button></p></section></div>`;
-  wireWalk(RL_WALK());
+  wireWalk(EX);
+  const wp=$('#wpick');
+  document.querySelectorAll('#walk [data-ex]').forEach(b=>b.addEventListener('click',()=>{ wp.hidden=+b.dataset.ex!==CI; }));
+  const choose=()=>{ uitlegKey=$('#wsel').value; EX[CI].steps=rlWalkSteps(curRx()); WALK.show(CI); };
+  const stepRx=d=>{ const sel=$('#wsel'), n=sel.options.length; sel.selectedIndex=(sel.selectedIndex+d+n)%n; choose(); };
+  $('#wsel').onchange=choose; $('#wrxprev').onclick=()=>stepRx(-1); $('#wrxnext').onclick=()=>stepRx(1);
+  if(uitlegCustom){ uitlegCustom=false; $('#wsel').value=uitlegKey; wp.hidden=false; choose(); }
   $('#halfwalk').onclick=()=>{ const b=document.querySelector('#walk [data-ex="2"]'); if(b){ b.click(); document.getElementById('walk').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'}); } };
   left.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{ WALK.stop&&WALK.stop(); const rx=RX.find(r=>r.key===b.dataset.see); Stage.set(rx,rx.sol,{interactive:false}); setCaption(`<div><span class="f">${eqHTML(rx,rx.sol)}</span></div>`);
     if(matchMedia('(max-width:880px)').matches) document.querySelector('.viewer-card').scrollIntoView({behavior:'smooth'}); window.OefenlabAnimatie.timeout(()=>Stage.play(),500); });
@@ -1284,9 +1298,9 @@ function renderUitleg(){
    STAP VOOR STAP (geanimeerde uitleg, gedeeld door alle labs)
    ============================================================ */
 const WALK={timer:null,token:0,stop:null};
-function walkHTML(examples,title='Stap voor stap'){
+function walkHTML(examples,title='Stap voor stap',extra=''){
   return `<section class="card walk" id="walk"><div class="walkhead"><h2>${title}</h2>
-   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>
+   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>${extra}
    <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
    <div class="wstep" id="wstep" aria-live="polite"></div>
    <div class="actions"><button class="btn sec" type="button" id="wprev">← Vorige</button><button class="btn" type="button" id="wnext">Volgende →</button><button class="btn sec" type="button" id="wplay">▶ Speel alles af</button></div></section>`;
@@ -1311,6 +1325,7 @@ function wireWalk(examples){
   document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
   document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
   WALK.stop=()=>{ stop(); WALK.token++; };
+  WALK.show=x=>{ stop(); ex=x; document.querySelectorAll('#walk [data-ex]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ex===x))); go(0); };
   OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
   go(0);
 }
@@ -1321,7 +1336,7 @@ function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.time
 const nf=n=>n%1===0.5?`${n>1?Math.floor(n):''}½`:String(n);
 function wTable(rx,c,hi){ const L=sideCount(rx,c,'L'),R=sideCount(rx,c,'R');
   return `<table class="wtab"><thead><tr><th>atoom</th><th>vóór</th><th>na</th><th></th></tr></thead><tbody>${elementsOf(rx).map(e=>`<tr class="${e===hi?'hi':''}"><td><b>${e}</b></td><td>${nf(L[e])}</td><td>${nf(R[e])}</td><td class="${L[e]===R[e]?'ok':'no'}">${L[e]===R[e]?'✓':'✗'}</td></tr>`).join('')}</tbody></table>`; }
-function wEq(rx,c,newI=-1){ const t=(s,i)=>`${c[i]!==1?`<span class="cf ${i===newI?'new':''}">${nf(c[i])}</span> `:(i===newI?'<span class="cf new">1</span> ':'')}${fmt(s.f)}`;
+function wEq(rx,c,newI=-1){ const isNew=i=>Array.isArray(newI)?newI.includes(i):i===newI; const t=(s,i)=>`${c[i]!==1?`<span class="cf ${isNew(i)?'new':''}">${nf(c[i])}</span> `:(isNew(i)?'<span class="cf new">1</span> ':'')}${fmt(s.f)}`;
   return `<p class="weq">${rx.L.map((s,j)=>t(s,j)).join(' + ')} <span class="arr">→</span> ${rx.R.map((s,j)=>t(s,rx.L.length+j)).join(' + ')}</p>`; }
 function wShow(rx,c,txt){ Stage.set(rx,c,{interactive:false}); setCaption(`<div><span class="f">${eqHTML(rx,c)}</span></div>${txt?`<div class="hand">${txt}</div>`:''}`); }
 function RL_WALK(){
@@ -1359,6 +1374,82 @@ function RL_WALK(){
      go:tok=>{ wShow(M,[2,3,2,4],'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }},
   ]},
   ];
+}
+
+
+/* ---------- uitleg bij een zelfgekozen reactie ---------- */
+/* Maakt een reactie kloppend zoals een leerling: per atoomsoort in de volgorde van het stappenplan,
+   telkens de kant met te weinig aanvullen; komt zuurstof (of een ander los element) op een half uit, dan × 2. */
+function rlGreedy(rx){
+  const subs=[...rx.L,...rx.R], n=subs.length, P=subs.map(t=>parseFormula(t.f)), nL=rx.L.length;
+  const size=i=>Object.values(P[i]).reduce((a,b)=>a+b,0), di=i=>/^[A-Z][a-z]?2$/.test(subs[i].f);
+  const els=elementsOf(rx);
+  const inL=e=>rx.L.filter(t=>parseFormula(t.f)[e]).length, inR=e=>rx.R.filter(t=>parseFormula(t.f)[e]).length;
+  const rank=e=>e==='O'?3:e==='H'?2:(inL(e)===1&&inR(e)===1?0:1);
+  const ranked=[...els].sort((a,b)=>rank(a)-rank(b));
+  const cnt=(c,e,side)=>subs.reduce((s,t,i)=>s+((side==='L')===(i<nL)?(P[i][e]||0)*c[i]:0),0);
+  const bal=(c,e)=>cnt(c,e,'L')===cnt(c,e,'R');
+  let c=subs.map(()=>1); const moves=[];
+  for(let it=0;it<40;it++){
+    const unb=ranked.filter(e=>!bal(c,e));
+    if(!unb.length) break;
+    const e=unb[0], L=cnt(c,e,'L'), R=cnt(c,e,'R'), lowL=L<R, d=Math.abs(L-R);
+    const cands=[...Array(n).keys()].filter(i=>(i<nL)===lowL&&P[i][e]);
+    const disturb=i=>Object.keys(P[i]).filter(x=>x!==e&&bal(c,x)).length;
+    cands.sort((a,b)=>disturb(a)-disturb(b)||size(a)-size(b));
+    const lastOne=unb.length===1;
+    let i=cands.find(j=>d%P[j][e]===0||(lastOne&&di(j)&&(2*d)%P[j][e]===0)), add;
+    if(i!=null) add=d/P[i][e]; else { i=cands[0]; add=Math.ceil(d/P[i][e]); }
+    const before={L,R}; c=[...c]; c[i]+=add;
+    moves.push({e,i,c:[...c],before,half:!Number.isInteger(c[i])});
+  }
+  const ok=ranked.every(e=>bal(c,e));
+  return {ok,moves,c};
+}
+
+function rlWalkSteps(rx){
+  const subs=[...rx.L,...rx.R], nL=rx.L.length, P=subs.map(t=>parseFormula(t.f));
+  const names=side=>side.map(t=>esc(SUB[t.f]?SUB[t.f].name:t.f)).join(' + ');
+  const draw=c=>c.map(x=>Number.isInteger(x)?x:Math.max(1,Math.floor(x)));
+  const one=subs.map(()=>1), L0=sideCount(rx,one,'L'), R0=sideCount(rx,one,'R'), els=elementsOf(rx);
+  const okEls=els.filter(e=>L0[e]===R0[e]), noEls=els.filter(e=>L0[e]!==R0[e]);
+  const st=(c,t,h,hi,newI,txt,extra={})=>Object.assign({t,h:wEq(rx,c,newI)+h+wTable(rx,c,hi),go:()=>wShow(rx,draw(c),txt)},extra);
+  const steps=[
+    st(one,'1. Schrijf de reactie in formules',`<p>${names(rx.L)} → ${names(rx.R)}. Elke stof begint met 1.</p>`,null,-1,'Nog zonder getallen.'),
+    st(one,'2. Tel per atoomsoort',`<p>${okEls.length?`${okEls.join(', ')} ${okEls.length>1?'kloppen':'klopt'} al. `:''}${noEls.length?`${noEls.join(', ')} ${noEls.length>1?'kloppen':'klopt'} nog niet.`:'Alles klopt al.'}</p>`,null,-1,'Tel de bolletjes per kleur.')];
+  const g=rlGreedy(rx); let k=3;
+  if(!g.ok){
+    steps.push(st(rx.sol,`${k++}. Deze reactie is lastig`,'<p>Met het stappenplan kom je hier niet makkelijk uit. Probeer verschillende getallen en tel na elke verandering opnieuw. Zo klopt hij:</p>',null,rx.sol.map((_,i)=>i),'Kloppend!'));
+  } else {
+    const seen=new Set(); let first=true;
+    const inL=e=>rx.L.filter(t=>parseFormula(t.f)[e]).length, inR=e=>rx.R.filter(t=>parseFormula(t.f)[e]).length;
+    g.moves.forEach(m=>{
+      const {e,i,c,before}=m, f=fmt(subs[i].f), side=i<nL?'vóór':'na', La=sideCount(rx,c,'L')[e], Ra=sideCount(rx,c,'R')[e];
+      let title, why='';
+      if(seen.has(e)) title=`${e} klopt niet meer`;
+      else if(e==='O'&&noEls.length>1) title='O als laatste';
+      else if(first) title=`Begin met ${e}`;
+      else title=`Dan ${e}`;
+      if(!seen.has(e)){ if(first&&e!=='H'&&e!=='O'&&inL(e)===1&&inR(e)===1) why=` ${e} zit maar in één stof vóór en één stof na de pijl.`; else if(e==='H'&&els.includes('O')) why=' Waterstof doe je vóór zuurstof.'; else if(e==='O'&&noEls.length>1) why=' Zuurstof doe je als laatste.'; }
+      else why=' Je hebt net een getal veranderd. Daarom tel je opnieuw.';
+      let h=`<p>Vóór de pijl ${nf(before.L)} ${e}, na de pijl ${nf(before.R)}.${why}</p>`;
+      if(m.half){ title+=': reken met een half';
+        h+=`<p>${f} geeft ${e}-atomen per ${P[i][e]}. Met hele moleculen lukt het niet. Gebruik even een half: <b>${nf(c[i])} ${f}</b>. Een half ${f} is één ${e}-atoom.</p>`; }
+      else h+=`<p>Zet ${c[i]===2?'een 2':'een '+c[i]} vóór ${f} (${side} de pijl).${La===Ra?` Dan heb je aan beide kanten ${nf(La)} ${e}.`:` Nu zijn het er ${nf(La)} tegen ${nf(Ra)}: tel straks opnieuw.`}</p>`;
+      steps.push(st(c,`${k++}. ${title}`,h,e,i,m.half?'Op papier: een half. Tekenen kan niet: een half molecuul bestaat niet.':`${e}: ${nf(La)} en ${nf(Ra)}.`,m.half?{dur:7}:{}));
+      seen.add(e); first=false;
+    });
+    let c=g.c;
+    if(c.some(x=>!Number.isInteger(x))){ c=c.map(x=>x*2);
+      steps.push(st(c,`${k++}. Alles keer 2`,'<p>Vermenigvuldig <b>alle</b> getallen met 2. Dan zijn het weer hele getallen.</p>',null,c.map((_,i)=>i),'Alles keer 2: hele moleculen.')); }
+    const gg=gcdAll(c);
+    if(gg>1){ c=c.map(x=>x/gg);
+      steps.push(st(c,`${k++}. Maak de getallen kleiner`,`<p>Alle getallen zijn deelbaar door ${gg}. Deel ze allemaal door ${gg}.</p>`,null,c.map((_,i)=>i),'Zo klein mogelijk.')); }
+  }
+  const fin=rx.sol;
+  steps.push({t:`${k}. Controleer en kijk`,h:wEq(rx,fin)+'<p>Tel opnieuw: van elke atoomsoort zijn er vóór en na de pijl evenveel. Een 1 schrijf je niet op.</p>'+wTable(rx,fin),dur:6,
+    go:tok=>{ wShow(rx,fin,'Kloppend!'); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) Stage.play(()=>updatePlayBtn()); },600); }});
+  return steps;
 }
 
 /* ---------- tabbladen en knoppen ---------- */
