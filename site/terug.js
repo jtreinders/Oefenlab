@@ -16,6 +16,9 @@
   var start = new URL('.', script.src).href;         // de hoofdmap van de site
   var rest = location.href.indexOf(start) === 0 ? location.href.slice(start.length) : '';
   var map = rest.indexOf('/') > 0 ? rest.split('/')[0] : '';
+  // Rekenen staat als zelfstandig vak in de catalogus; bestaande app-URL’s blijven onder wiskunde/.
+  if (rest.split(/[?#]/)[0] === 'wiskunde/rekenmachine.html' ||
+      /^wiskunde\/rekenhuis(?:\/|$)/.test(rest.split(/[?#]/)[0])) map = 'rekenen';
   var a = document.createElement('a');
   a.href = start + 'index.html' + (map ? '#' + map : '');
 

@@ -11,14 +11,14 @@
 
 window.SITE = {
   titel: "Oefenlab",
-  ondertitel: "Oefenen met wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde en Engels. Alles werkt direct in je browser.",
+  ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde en Engels. Alles werkt direct in je browser.",
   voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boerenlab (Sahel) is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
 /* ---------------------------------------------------------------------
    VAKKEN en hun ONDERWERPEN, in de volgorde van de startpagina.
 
-   - id        naam van de map en van de link (jtreinders.nl/wiskunde)
+   - id        vak-id voor navigatie; applicatiepaden hoeven niet in die map te staan
    - kleur     de kleur van het vak
    - icoon     het plaatje bij de kaarten van dat onderwerp. Kies uit:
                balans, hoek, rekenmachine, bliksem, pijl, lichtstraal,
@@ -31,8 +31,10 @@ window.VAKKEN = [
   { id: "wiskunde", naam: "Wiskunde", kleur: "#1d4fd8", onderwerpen: [
     { id: "vergelijkingen", naam: "Vergelijkingen", icoon: "balans" },
     { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
-    { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" },
-    { id: "rekenen",        naam: "Rekenen",        icoon: "rekenmachine" }
+    { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" }
+  ]},
+  { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
+    { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
   ]},
   { id: "natuurkunde", naam: "Natuurkunde", kleur: "#c2410c", onderwerpen: [
     { id: "basis", naam: "NaSk basis", icoon: "kolf" },
@@ -87,7 +89,7 @@ window.VAKKEN = [
 window.ONDERDELEN = [
 
   {
-    vak: "wiskunde", onderwerp: "rekenen",
+    vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenhuis", soort: "Spel", niveau: "Voorkennis",
     tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
@@ -135,7 +137,7 @@ window.ONDERDELEN = [
     bestand: "wiskunde/vlakke-figuren/index.html"
   },
   {
-    vak: "wiskunde", onderwerp: "rekenen",
+    vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachinehelpdesk fx-82NL+",
     soort: "Hulpmiddel",
     niveau: "2 vmbo",

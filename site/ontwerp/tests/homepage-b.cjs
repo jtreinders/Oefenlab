@@ -10,9 +10,10 @@ const root = path.resolve(__dirname, '../..');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'onderdelen.js'), 'utf8'), context);
 const catalog = JSON.parse(JSON.stringify(context.window.ONDERDELEN));
-const subjectOf = item => item.vak === 'wiskunde' && item.onderwerp === 'rekenen' ? 'rekenen' : item.vak;
+const subjectOf = item => item.vak;
 const base = (process.env.BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-const url = base + '/ontwerp/homepage-b.html';
+const finalHome = (process.env.HOME_PATH || '/index.html') === '/index.html';
+const url = base + (process.env.HOME_PATH || '/index.html');
 const output = process.env.OUTPUT_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'homepage-b-'));
 fs.mkdirSync(output, { recursive: true });
 const report = { catalog: catalog.length, tests: [], errors: [], externalRequests: [], failedResponses: [] };
@@ -29,7 +30,7 @@ function contrast(foreground, background) {
   return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
 }
 (async () => {
-  const browser = await chromium.launch({ headless: true, ...(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {}) });
+  const browser = await chromium.launch({ headless: true, ...(process.env.BROWSER_EXECUTABLE ? { executablePath: process.env.BROWSER_EXECUTABLE } : process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {}) });
   report.browser = browser.version();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'nl-NL' });
   page.setDefaultTimeout(5000);
@@ -83,6 +84,48 @@ function contrast(foreground, background) {
     }
     await reset();
   });
+  if(finalHome) await test('Brede niveaugroepen, onbekende labels en oorspronkelijke metadata', async () => {
+    const map={
+      '$vmbo':['Voorkennis','1 vmbo-KGT','2 vmbo','2 vmbo (BB, kader, TL)','3 vmbo','3/4 vmbo','4 vmbo','2 vmbo / 2 havo-vwo'],
+      '$havo-vwo':['Voorkennis','Havo-vwo','2 vmbo / 2 havo-vwo'],
+      '$voorkennis':['Voorkennis'],
+      '$jaar-1':['Voorkennis','Havo-vwo','1 vmbo-KGT'],
+      '$jaar-2':['Voorkennis','Havo-vwo','2 vmbo','2 vmbo (BB, kader, TL)','2 vmbo / 2 havo-vwo'],
+      '$jaar-3':['Voorkennis','Havo-vwo','3 vmbo','3/4 vmbo'],
+      '$jaar-4':['Voorkennis','Havo-vwo','3/4 vmbo','4 vmbo']
+    };
+    const known=Object.values(map).flat();
+    for(const choice of [...Object.keys(map),'$unknown']){
+      await page.locator('#level').selectOption(choice);
+      for(const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]){
+        await page.locator('#kind').selectOption(kind);
+        const expected=catalog.filter(x=>(!known.includes(x.niveau)||(map[choice]||[]).includes(x.niveau))&&(kind==='all'||x.soort===kind));
+        await checkTitles(expected);
+      }
+    }
+    assert.deepEqual(await page.evaluate(()=>['','Nieuw onbekend label'].map(label=>window.HOME_NIVEAUS.matches(label,'$vmbo'))),[true,true]);
+    const details=await page.evaluate(()=>({
+      mixed:HOME_NIVEAUS.metadata('2 vmbo / 2 havo-vwo'),
+      range:HOME_NIVEAUS.metadata('3/4 vmbo'),
+      noYear:HOME_NIVEAUS.metadata('Havo-vwo'),
+      missing:HOME_NIVEAUS.metadata('Nieuw onbekend label')
+    }));
+    assert.deepEqual(details.mixed.doelgroepen.map(g=>[g.school,g.leerjaren]),[['vmbo',[2]],['havo',[2]],['vwo',[2]]]);
+    assert.deepEqual(details.range.doelgroepen[0].leerjaren,[3,4]);
+    assert.ok(details.noYear.doelgroepen.every(g=>g.leerjaren===undefined));
+    assert.equal(details.missing,null);
+    await reset();
+    for(const item of catalog.filter(x=>x.niveau)){
+      const card=page.locator('.app-card').filter({has:page.getByRole('link',{name:item.titel,exact:true})});
+      assert.equal(await card.locator('.niveau-label').innerText(),item.niveau);
+    }
+    assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
+    assert.equal(await page.locator('#titel').innerText(),context.window.SITE.titel);
+    const topics=await page.locator('.topic-heading').allTextContents();
+    for(const subject of context.window.VAKKEN)for(const topic of subject.onderwerpen||[]){
+      if(catalog.some(x=>x.vak===subject.id&&x.onderwerp===topic.id))assert.ok(topics.includes(topic.naam),topic.naam);
+    }
+  });
   await test('Vakfilter schrijft deelbaar URL-fragment; terug en vooruit', async () => {
     await reset();
     await page.locator('#subject').selectOption('wiskunde');
@@ -109,7 +152,7 @@ function contrast(foreground, background) {
       for (const prefix of ['vak-','']) {
         await page.goto(url+'#'+prefix+id);
         await page.reload();
-        await checkTitles(catalog.filter(x=>subjectOf(x)===id));
+        await checkTitles(catalog.filter(x=>subjectOf(x)===id||(finalHome&&prefix===''&&id==='wiskunde'&&subjectOf(x)==='rekenen')));
       }
     }
   });
@@ -117,6 +160,13 @@ function contrast(foreground, background) {
     for (const hash of ['#vak-onbekend','#%E0%A4%A']) {
       await page.goto(url+hash);await page.reload();await checkTitles(catalog);
     }
+  });
+  if(finalHome) await test('Oude Wiskunde-link behoudt Rekenen tijdens zoeken; Alles herstelt catalogus', async () => {
+    await page.goto(url+'#wiskunde');await page.reload();
+    await page.locator('#q').fill('Rekenhuis');
+    await checkTitles(catalog.filter(x=>x.titel==='Rekenhuis'));
+    await page.locator('#subject-nav [data-filter-vak="all"]').click();
+    await checkTitles(catalog);
   });
   await test('Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis', async () => {
     await page.goto(url);await reset();
@@ -173,18 +223,26 @@ function contrast(foreground, background) {
     assert.ok(await page.getByRole('link',{name:'Rekenhuis',exact:true}).isVisible());
     await page.unroute('**/img/rekenhuis.jpg');await page.goto(url);await reset();
   });
-  await test('375–430 px, tablet, desktop en 640 px reflow: geen horizontale overloop', async () => {
+  await test('320–1920 px, alle vakken en filters: geen horizontale overloop', async () => {
     report.viewports=[];
-    for(const width of [375,390,414,430,768,1024,1280,1920,640]){
+    for(const width of [320,375,390,414,430,640,768,940,1024,1280,1920]){
       await page.setViewportSize({width,height:900});
       const dimensions=await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth}));
       report.viewports.push({width,...dimensions});
+      if(finalHome){
+        for(const id of new Set(catalog.map(subjectOf))){
+          await page.locator('#subject').selectOption(id);
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width}px / ${id}`);
+        }
+        await reset();
+      }
       assert.ok(dimensions.scroll<=dimensions.inner+1,JSON.stringify(dimensions));
       const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
       assert.ok(fields.every(x=>x.height>=44&&x.width>=44),JSON.stringify(fields.filter(x=>x.height<44||x.width<44)));
-      if([390,1280].includes(width)){
+      if([320,390,1280].includes(width)){
         await page.evaluate(()=>window.scrollTo(0,0));
         await page.screenshot({path:path.join(output,'homepage-b-'+width+'.png')});
+        if(finalHome&&width===1280)await page.locator('#results > section').first().screenshot({path:path.join(output,'homepage-b-kaarten-1280.png')});
       }
     }
     await page.setViewportSize({width:1280,height:900});
@@ -199,7 +257,7 @@ function contrast(foreground, background) {
   });
   await test('Labels, enkele statusmelding, focusrand en toetsenbordroute', async () => {
     assert.equal(await page.getByRole('search').count(),1);
-    for(const name of ['Zoek een oefening','Vak','Niveaulabel','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+    for(const name of ['Zoek een oefening','Vak',finalHome?'Niveau':'Niveaulabel','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
     assert.equal(await page.locator('#results[aria-live]').count(),0);
     assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
     await page.locator('#q').press('Tab');
@@ -224,6 +282,73 @@ function contrast(foreground, background) {
     assert.match(await page.locator('#mode-content').innerText(),/Goed/);
     await page.locator('[data-mode="u"]').click();await page.locator('[data-mode="o"]').click();
     assert.equal(await page.getByLabel('Lengte van de pijl in centimeter').inputValue(),'4');
+  });
+  if(finalHome) await test('Ontbrekende catalogus en uitgeschakeld JavaScript geven zichtbare uitleg', async () => {
+    const broken=await browser.newPage();
+    await broken.route('**/onderdelen.js',route=>route.abort());
+    await broken.goto(url);
+    await broken.getByText('De lijst met onderdelen kan niet worden gelezen.',{exact:false}).waitFor();
+    await broken.close();
+    const noJS=await browser.newContext({javaScriptEnabled:false});
+    const fallback=await noJS.newPage();await fallback.goto(url);
+    assert.ok(await fallback.locator('noscript').isVisible());await noJS.close();
+  });
+  if(finalHome) await test('Springlink zet zoekfocus zonder vak of filters te wijzigen', async () => {
+    await page.goto(url+'#vak-rekenen');
+    await page.locator('#q').fill('Rekenhuis');
+    await page.locator('.skip-link').focus();
+    const before=page.url();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'q');
+    assert.equal(page.url(),before);
+    await checkTitles(catalog.filter(x=>x.titel==='Rekenhuis'));
+    await reset();
+  });
+  if(finalHome) await test('Teruglinks volgen de catalogus, zonder individuele labs te wijzigen', async () => {
+    const terug=fs.readFileSync(path.join(root,'terug.js'),'utf8');
+    const siteRoot=new URL('./',url).href;
+    const originalSubject=item=>item.vak==='rekenen'?'rekenen':item.bestand.split('/')[0];
+    for(const item of catalog){
+      // Test het gedeelde script met dezelfde URL en een neutrale pagina; bedien geen beschermd lab.
+      await page.goto(url);
+      const result=await page.evaluate(({script,appUrl,siteRoot})=>{
+        const doc=document.implementation.createHTMLDocument('Teruglinktest');
+        const node=doc.createElement('script');node.src=siteRoot+'terug.js';
+        Object.defineProperty(doc,'currentScript',{value:node});
+        const sandboxWindow={};sandboxWindow.self=sandboxWindow;sandboxWindow.top=sandboxWindow;
+        new Function('document','window','location',script)(doc,sandboxWindow,{href:appUrl});
+        return doc.querySelector('a').href;
+      },{script:terug,appUrl:new URL(item.bestand,siteRoot).href,siteRoot});
+      assert.equal(result,siteRoot+'index.html#'+originalSubject(item),item.titel);
+    }
+    await page.goto(url);
+  });
+  if(finalHome) await test('Touch, landscape, geblokkeerde opslag en submap blijven bruikbaar', async () => {
+    const mobile=await browser.newContext({viewport:{width:320,height:740},isMobile:true,hasTouch:true});
+    await mobile.addInitScript(()=>{
+      Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Geblokkeerd','SecurityError')}});
+    });
+    const phone=await mobile.newPage();
+    const errors=[];phone.on('pageerror',e=>errors.push(e.message));
+    await phone.goto(url);
+    await phone.locator('[data-filter-vak="rekenen"]').tap();
+    assert.equal(await phone.locator('#subject').inputValue(),'rekenen');
+    await phone.locator('#level').selectOption('$jaar-2');
+    await phone.locator('#reset-filters').tap();
+    assert.equal(await phone.locator('.app-link').count(),catalog.length);
+    await phone.setViewportSize({width:740,height:320});
+    assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.deepEqual(errors,[]);await mobile.close();
+    const sub=await browser.newPage();
+    // Een virtuele submap gebruikt exact dezelfde bestanden via de lokale server.
+    await sub.route(base+'/submap/**',async route=>{
+      const source=route.request().url().replace(base+'/submap/',base+'/');
+      const response=await sub.request.get(source);await route.fulfill({response});
+    });
+    await sub.goto(base+'/submap/index.html#vak-rekenen');
+    const links=await sub.locator('.app-link').evaluateAll(nodes=>nodes.map(a=>a.href));
+    assert.deepEqual(links.sort(),catalog.filter(x=>x.vak==='rekenen').map(x=>base+'/submap/'+x.bestand).sort());
+    await sub.close();
   });
   await test('Geen JavaScript-fouten of externe verzoeken', async () => {
     assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);
