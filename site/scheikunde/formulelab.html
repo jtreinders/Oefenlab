@@ -51,7 +51,7 @@ nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 
 .caption{padding:10px 14px 14px;border-top:2px dashed var(--line);font-size:.95rem;min-height:3em}
 .caption .f{font-size:1.3rem;font-weight:700}
 .caption .hand{font-family:var(--font-hand);color:var(--green);font-size:1.1rem}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);padding:0 14px 10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);padding:0 14px 10px}
 .dot{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.1em;margin-right:.3em;border:1.5px solid var(--ink)}
 
 .card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px}
@@ -184,7 +184,8 @@ h2,h3{font-family:var(--font-body)}
 select{width:100%;max-width:100%;min-width:0}
 .left>*,.card{min-width:0}
 button.link{min-height:44px;display:inline-flex;align-items:center}
-.hints button.link,button.fillbtn,button.see{min-height:32px}
+.hints button.link,button.fillbtn{min-height:32px}
+button.see{min-height:44px;display:inline-flex;align-items:center;text-align:left}
 :focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px!important}
 .fb.info{background:var(--wash);border-left:5px solid var(--line)}
 .fb.good::before{content:"✓ ";font-weight:700;color:var(--good)}
@@ -205,6 +206,13 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
 .wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
+/* telefoon, Oefenen: tijdens een vraag blijft een klein beeld bovenin staan, de vraag staat er direct onder */
+@media (max-width:880px){
+  body:has(#left .prompt) .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body:has(#left .prompt) #stage{height:150px;min-height:0}
+  body:has(#left .prompt) .caption,body:has(#left .prompt) .legend{display:none}
+  body:has(#left .prompt) .ol-animatie-kolom>.ol-animatie-bediening{padding:4px 0}
+}
 /* ---- Vrij proberen: keuzemenu dat opvalt ---- */
 .pick{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--wash);border:2px solid var(--green)}
 .picklabel{font-weight:700;font-size:1.1rem}
@@ -913,14 +921,14 @@ function enterStep(first){ // viewer + caption bij het begin van een stap
   const s=curStep();
   if(s==='type'){ updateCaption(null,'<span class="small">Bepaal eerst: zout of moleculaire stof?</span>'); return; }
   if(s==='charge'){ if(viewer)viewer.clear(); stage('Eerst de lading uitrekenen'); updateCaption(null,'<span class="small">De deeltjes verschijnen als je de lading hebt gevonden.</span>'); return; }
-  if(s==='build'){ if(viewer){viewer.clear();stage(null);} updateCaption(null,buildCaption()); return; }
+  if(s==='build'){ if(viewer){viewer.clear();stage('Kies deeltjes. Ze verschijnen hier.');} updateCaption(null,buildCaption()); return; }
   if(s==='answer'){ if(Q.dir==='f2n'&&shown!==Q&&!(isRomF2n(Q)&&!Q.steps.includes('charge'))) show(Q); else if(shown!==Q){ if(viewer)viewer.clear(); stage('Hier verschijnen de deeltjes'); updateCaption(null,''); } }
 }
 function restoreViewer(){
   if(!viewer||!Q) return;
   if(Q.done||Q.revealed){ show(Q); return; }
   const s=curStep();
-  if(s==='build'){ viewer.clear(); stage(null); for(const k in Q.counts) for(let i=0;i<Q.counts[k];i++) viewer.addBuild(k,Q.kind==='salt'); updateCaption(null,buildCaption()); return; }
+  if(s==='build'){ viewer.clear(); stage(Object.values(Q.counts).some(n=>n>0)?null:'Kies deeltjes. Ze verschijnen hier.'); for(const k in Q.counts) for(let i=0;i<Q.counts[k];i++) viewer.addBuild(k,Q.kind==='salt'); updateCaption(null,buildCaption()); return; }
   if(s==='answer'&&((Q.dir==='f2n'&&!(isRomF2n(Q)&&!Q.steps.includes('charge')))||Q.steps.includes('build'))){ show(Q); if(Q.dir==='n2f') caption.innerHTML='<div class="hand">Schrijf nu de formule.</div>'; return; }
   viewer.clear(); stage(s==='charge'?'Eerst de lading uitrekenen':'Hier verschijnen de deeltjes'); updateCaption(null,'');
 }
@@ -1475,6 +1483,16 @@ OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.()
 window.FL={Q:()=>Q,checkName,checkFormula,allItems,allSalts,MOLS,makeRound,S:()=>S,saltFormula,ION};
 </script>
 
+<script>
+/* tabbladen ook met de pijltjestoetsen */
+(()=>{ const nav=document.querySelector('nav.tabs'); if(!nav) return; const tabs=[...nav.querySelectorAll('[role=tab]')];
+  const sync=()=>tabs.forEach(b=>b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1);
+  nav.addEventListener('click',()=>setTimeout(sync,0));
+  nav.addEventListener('keydown',e=>{ const i=tabs.indexOf(document.activeElement); if(i<0) return;
+    let j=null; if(e.key==='ArrowRight') j=(i+1)%tabs.length; else if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length; else if(e.key==='Home') j=0; else if(e.key==='End') j=tabs.length-1;
+    if(j==null) return; e.preventDefault(); tabs[j].click(); tabs[j].focus(); sync(); });
+  sync(); })();
+</script>
 <script src="../terug.js" defer></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
 </body>
