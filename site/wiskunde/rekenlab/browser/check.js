@@ -114,7 +114,8 @@ function diagnose(q,raw,r){
   }
   if(!m){
    if(/^\d+(?:\s+rest\s*)?$/i.test(s)&&Number(s.split(/\s/)[0])===a.quotient)return result('incomplete',`Je hebt het aantal hele groepen goed: ${a.quotient}. Schrijf ook de rest op. ${a.remainder===0?'Er blijft niets over, dus de rest is 0. Vul bij rest 0 in.':`Bereken wat overblijft als je ${a.quotient} groepen van ${a.divisor} van ${n} afhaalt.`}`);
-   if(/^\d+$/.test(s))return result('calculation',`Schrijf hele groepen én rest. Controleer eerst hoeveel volle groepen van ${a.divisor} in ${n} passen.`);
+   if(parts&&!parts.rest)return result('incomplete','De rest ontbreekt. Schrijf ook de rest op. Blijft er niets over? Vul bij rest 0 in.');
+   if(/^\d+$/.test(s))return result('incomplete',`Schrijf hele groepen én rest. Controleer eerst hoeveel volle groepen van ${a.divisor} in ${n} passen.`);
    return result('notation','Ik herken je invoer niet. Vul in beide vakken een heel getal in. Bij rest kan ook 0 staan.');
   }
   const groups=Number(m[1]),rest=Number(m[2]);
