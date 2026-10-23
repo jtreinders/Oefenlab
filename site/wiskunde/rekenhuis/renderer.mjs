@@ -10,7 +10,7 @@ export function thumbnail(item,rotation=0,profile='standard'){
  const [w,d]=footprint(item,rotation),v=resolveVisual(item,rotation,profile);
  let x=-40*d-18,y=-item.height-18,right=40*w+18,bottom=20*(w+d)+18;
  // Bijgesneden profielen kunnen een eigen schaduwmarge hebben. Oude kaarten blijven gelijk.
- if(profile!=='standard'){x=Math.min(x,-v.anchor.x-4);y=Math.min(y,-v.anchor.y-4);right=Math.max(right,v.size.width-v.anchor.x+4);bottom=Math.max(bottom,v.size.height-v.anchor.y+4);}
+ if(v.anchor!==item.visual.anchor||v.size!==item.visual.size){x=Math.min(x,-v.anchor.x-4);y=Math.min(y,-v.anchor.y-4);right=Math.max(right,v.size.width-v.anchor.x+4);bottom=Math.max(bottom,v.size.height-v.anchor.y+4);}
  return `<svg viewBox="${x} ${y} ${right-x} ${bottom-y}" aria-hidden="true"><image href="${v.href}" x="${-v.anchor.x}" y="${-v.anchor.y}" width="${v.size.width}" height="${v.size.height}"/></svg>`;
 }
 // Een gedeeltelijke dieptevolgorde op basis van LOGISCHE voetafdrukken, niet SVG-pixels.
