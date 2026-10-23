@@ -61,7 +61,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    for(let i=0;i<10;i++){
     await pg.locator('#progress').filter({hasText:`Opgave ${i+1} van 10`}).waitFor();
     const q=generate((await saved()).session.pending),a=q.answer;
-    await pg.locator('#answer').fill(a.kind==='remainder'?`${a.quotient} rest ${a.remainder}`:a.value);
+    if(a.kind==='remainder'){await pg.locator('#groups').fill(String(a.quotient));await pg.locator('#remainder').fill(String(a.remainder));}else await pg.locator('#answer').fill(a.value);
     await pg.locator('#check').tap();await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
     if(i===4){await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 6 van 10'}).waitFor();}
     else await pg.locator('#next').tap();
