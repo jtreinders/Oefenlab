@@ -1,0 +1,83 @@
+name: Automatisch publiceren
+
+# Na elke merge naar main: zodra "Controle en zip" geslaagd is, gaat de site naar Mijndomein.
+# Er wordt nooit iets verwijderd; overschreven bestanden komen als reservekopie bij de run.
+# Handmatig publiceren kan nog steeds via "Publicatie Mijndomein".
+
+on:
+  workflow_run:
+    workflows: ["Controle en zip"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Zelfde groep als de handmatige publicatie: er loopt nooit meer dan één publicatie tegelijk.
+concurrency:
+  group: mijndomein-handmatig
+  cancel-in-progress: false
+
+jobs:
+  publiceren:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Alleen de nieuwste versie van main publiceren
+        id: nieuwste
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GECONTROLEERD: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          NU=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
+          if [ "$NU" = "$GECONTROLEERD" ]; then
+            echo "doorgaan=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "Main is intussen verder ($NU). Deze oudere versie wordt niet gepubliceerd; de controle van de nieuwere versie publiceert straks."
+            echo "doorgaan=nee" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.nieuwste.outputs.doorgaan == 'ja'
+        with:
+          python-version: '3.12'
+      - name: Afspraken controleren
+        if: steps.nieuwste.outputs.doorgaan == 'ja'
+        run: python3 tools/controleer.py
+      - name: SSH configureren
+        if: steps.nieuwste.outputs.doorgaan == 'ja'
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/known_hosts
+      - name: SFTP-bibliotheek installeren
+        if: steps.nieuwste.outputs.doorgaan == 'ja'
+        run: pip install 'paramiko==3.5.1'
+      - name: Site publiceren (nieuwe en gewijzigde bestanden, niets verwijderen)
+        if: steps.nieuwste.outputs.doorgaan == 'ja'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_CONFIRM: PUBLICEREN
+          PUBLICATIE_MODUS: publiceren
+        run: python3 .github/scripts/sftp_publiceer_site.py
+      - name: Reservekopie van overschreven bestanden bewaren
+        if: ${{ always() && steps.nieuwste.outputs.doorgaan == 'ja' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reservekopie-site
+          path: deploy-backup/
+          if-no-files-found: ignore
+          retention-days: 7
