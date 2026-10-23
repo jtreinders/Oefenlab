@@ -1,0 +1,236 @@
+/* Uitvoeren met Playwright en een lokale server: BASE_URL=http://127.0.0.1:8000 node site/ontwerp/tests/homepage-b.cjs.
+   Optioneel: BROWSER_CHANNEL=msedge, OUTPUT_DIR=<rapportmap>. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '../..');
+const context = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, 'onderdelen.js'), 'utf8'), context);
+const catalog = JSON.parse(JSON.stringify(context.window.ONDERDELEN));
+const subjectOf = item => item.vak === 'wiskunde' && item.onderwerp === 'rekenen' ? 'rekenen' : item.vak;
+const base = (process.env.BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const url = base + '/ontwerp/homepage-b.html';
+const output = process.env.OUTPUT_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'homepage-b-'));
+fs.mkdirSync(output, { recursive: true });
+const report = { catalog: catalog.length, tests: [], errors: [], externalRequests: [], failedResponses: [] };
+async function test(name, run) {
+  try { await run(); report.tests.push({ name, passed: true }); console.log('OK ' + name); }
+  catch (error) { report.tests.push({ name, passed: false, error: error.message }); console.log('FOUT ' + name + ': ' + error.message); }
+}
+function contrast(foreground, background) {
+  const lum = hex => {
+    const rgb = hex.match(/\w\w/g).map(v => parseInt(v, 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+  };
+  const a = lum(foreground), b = lum(background);
+  return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+}
+(async () => {
+  const browser = await chromium.launch({ headless: true, ...(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {}) });
+  report.browser = browser.version();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'nl-NL' });
+  page.setDefaultTimeout(5000);
+  page.on('pageerror', e => report.errors.push(e.message));
+  page.on('request', r => { if (!r.url().startsWith(base + '/') && !/^(data:|blob:|about:)/.test(r.url())) report.externalRequests.push(r.url()); });
+  page.on('response', r => { if (r.status() >= 400) report.failedResponses.push({ url: r.url(), status: r.status() }); });
+  const titles = () => page.locator('#results .app-link, #results .tile > strong').allTextContents();
+  const expectedTitles = list => list.map(x => x.titel).sort();
+  async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(expected)); }
+  const reset = () => page.locator('#reset-filters').click();
+  await page.goto(url);
+  await test('Catalogus: elk onderdeel precies eenmaal en bij het juiste vak', async () => {
+    await checkTitles(catalog);
+    const groups = await page.locator('#results > section').evaluateAll(sections => sections.map(s => ({ subject:s.querySelector('h2').textContent, titles:[...s.querySelectorAll('.app-link, .tile > strong')].map(a=>a.textContent) })));
+    const subjects = [...context.window.VAKKEN, {id:'rekenen',naam:'Rekenen'}];
+    for (const group of groups) {
+      const id = subjects.find(s=>s.naam===group.subject).id;
+      assert.deepEqual(group.titles.sort(), expectedTitles(catalog.filter(x=>subjectOf(x)===id)));
+    }
+  });
+  await test('Vakfilter: alle vakken, Rekenen apart, geen leeg Nederlands', async () => {
+    for (const id of new Set(catalog.map(subjectOf))) {
+      await page.locator('#subject').selectOption(id);
+      await checkTitles(catalog.filter(x=>subjectOf(x)===id));
+    }
+    assert.equal(await page.locator('#subject option[value="nederlands"]').count(),0);
+    await reset();
+  });
+  await test('Zoeken: alle titels, hoofdletters, witruimte en lege resultaten', async () => {
+    for (const item of catalog) {
+      await page.locator('#q').fill('  ' + item.titel.toLocaleUpperCase('nl') + '  ');
+      assert.ok((await titles()).includes(item.titel),item.titel);
+    }
+    await page.locator('#q').fill('onbestaand-onderdeel-xyz');
+    assert.equal((await titles()).length,0);
+    assert.match(await page.locator('#results').innerText(),/Geen resultaten/);
+    await reset();
+  });
+  await test('Niveau en type: elk letterlijk label, elk type en combinaties', async () => {
+    for (const level of new Set(catalog.map(x=>x.niveau).filter(Boolean))) {
+      await page.locator('#level').selectOption(level);
+      for (const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]) {
+        await page.locator('#kind').selectOption(kind);
+        await checkTitles(catalog.filter(x=>x.niveau===level&&(kind==='all'||x.soort===kind)));
+      }
+    }
+    await reset();
+    for (const kind of new Set(catalog.map(x=>x.soort).filter(Boolean))) {
+      await page.locator('#kind').selectOption(kind);
+      await checkTitles(catalog.filter(x=>x.soort===kind));
+    }
+    await reset();
+  });
+  await test('Vakfilter schrijft deelbaar URL-fragment; terug en vooruit', async () => {
+    await reset();
+    await page.locator('#subject').selectOption('wiskunde');
+    assert.ok(page.url().endsWith('#vak-wiskunde'));
+    await page.locator('#subject').selectOption('rekenen');
+    await page.goBack();
+    await page.waitForFunction(()=>document.querySelector('#subject').value==='wiskunde');
+    await checkTitles(catalog.filter(x=>subjectOf(x)==='wiskunde'));
+    await page.goForward();
+    await page.waitForFunction(()=>document.querySelector('#subject').value==='rekenen');
+    await checkTitles(catalog.filter(x=>subjectOf(x)==='rekenen'));
+  });
+  await test('Vaklinks met Enter: andere filters wissen en focus naar resultaten', async () => {
+    await reset();
+    await page.locator('#q').fill('onbestaand');
+    await page.locator('#subject-nav a[data-filter-vak="rekenen"]').press('Enter');
+    await checkTitles(catalog.filter(x=>subjectOf(x)==='rekenen'));
+    assert.equal(await page.locator('#q').inputValue(),'');
+    assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H2');
+    assert.equal(await page.locator('#subject-nav [aria-current="true"]').count(),1);
+  });
+  await test('Directe nieuwe en oude vakfragmenten bij laden', async () => {
+    for (const id of new Set(catalog.map(subjectOf))) {
+      for (const prefix of ['vak-','']) {
+        await page.goto(url+'#'+prefix+id);
+        await page.reload();
+        await checkTitles(catalog.filter(x=>subjectOf(x)===id));
+      }
+    }
+  });
+  await test('Ongeldige en fout gecodeerde fragmenten blokkeren de pagina niet', async () => {
+    for (const hash of ['#vak-onbekend','#%E0%A4%A']) {
+      await page.goto(url+hash);await page.reload();await checkTitles(catalog);
+    }
+  });
+  await test('Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis', async () => {
+    await page.goto(url);await reset();
+    await page.locator('#subject').selectOption('rekenen');
+    await page.locator('#q').fill('rekenhuis');
+    await page.locator('#level').selectOption('Voorkennis');
+    await page.locator('#kind').selectOption('Spel');
+    await checkTitles(catalog.filter(x=>x.titel==='Rekenhuis'));
+    await page.locator('#reset-filters').press('Space');
+    await checkTitles(catalog);
+    assert.equal(new URL(page.url()).hash,'');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'q');
+    await page.goBack();
+    await page.waitForFunction(()=>document.querySelector('#subject').value==='rekenen');
+    assert.equal(await page.locator('#q').inputValue(),'rekenhuis');
+    assert.equal(await page.locator('#level').inputValue(),'Voorkennis');
+    assert.equal(await page.locator('#kind').inputValue(),'Spel');
+    await reset();
+  });
+  await test('Alle hoofd- en variantlinks behouden hun bestaande bestemming', async () => {
+    await page.goto(url);await reset();
+    const links=await page.locator('#results a').evaluateAll(links=>links.map(a=>({text:a.textContent,href:a.href})));
+    for(const item of catalog){
+      assert.ok(links.some(a=>a.text===item.titel&&a.href===new URL(item.bestand,base+'/').href),item.titel);
+      for(const variant of item.varianten||[])assert.ok(links.some(a=>a.text===variant.naam&&a.href===new URL(variant.bestand,base+'/').href),variant.naam);
+    }
+    for(const destination of new Set(catalog.flatMap(x=>[x.bestand,...(x.varianten||[]).map(v=>v.bestand)]))){
+      const response=await page.request.get(base+'/'+destination);
+      assert.equal(response.status(),200,destination);
+    }
+  });
+  await test('Alle kaartafbeeldingen laden en hebben een uitsnede van 2:1', async () => {
+    await reset();
+    report.images=[];
+    for(const item of catalog.filter(x=>x.plaatje)){
+      const card=page.locator('#results .tile').filter({has:page.getByRole('link',{name:item.titel,exact:true})});
+      await card.scrollIntoViewIfNeeded();
+      try{
+        await card.locator('img').evaluate(img=>img.decode());
+        const size=await card.locator('img').evaluate(img=>({w:img.getBoundingClientRect().width,h:img.getBoundingClientRect().height}));
+        assert.ok(Math.abs(size.w/size.h-2)<.02,JSON.stringify(size));
+        report.images.push({title:item.titel,loaded:true,...size});
+      }catch(error){report.images.push({title:item.titel,loaded:false,error:error.message})}
+    }
+    assert.deepEqual(report.images.filter(x=>!x.loaded).map(x=>x.title),[],'Niet geladen: '+report.images.filter(x=>!x.loaded).map(x=>x.title).join(', '));
+    assert.equal(await page.locator('#results img').count(),catalog.filter(x=>x.plaatje).length);
+    assert.equal(await page.locator('.image-fallback').count(),0);
+  });
+  await test('Afbeeldingsfout: leesbare fallback, kaart en link blijven bereikbaar', async () => {
+    await page.route('**/img/rekenhuis.jpg',route=>route.abort());
+    await page.goto(url+'#vak-rekenen');await page.reload();
+    await page.locator('.image-fallback').waitFor();
+    assert.match(await page.locator('.image-fallback').innerText(),/Afbeelding niet beschikbaar/);
+    assert.ok(await page.getByRole('link',{name:'Rekenhuis',exact:true}).isVisible());
+    await page.unroute('**/img/rekenhuis.jpg');await page.goto(url);await reset();
+  });
+  await test('375–430 px, tablet, desktop en 640 px reflow: geen horizontale overloop', async () => {
+    report.viewports=[];
+    for(const width of [375,390,414,430,768,1024,1280,1920,640]){
+      await page.setViewportSize({width,height:900});
+      const dimensions=await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth}));
+      report.viewports.push({width,...dimensions});
+      assert.ok(dimensions.scroll<=dimensions.inner+1,JSON.stringify(dimensions));
+      const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
+      assert.ok(fields.every(x=>x.height>=44&&x.width>=44),JSON.stringify(fields.filter(x=>x.height<44||x.width<44)));
+      if([390,1280].includes(width)){
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await page.screenshot({path:path.join(output,'homepage-b-'+width+'.png')});
+      }
+    }
+    await page.setViewportSize({width:1280,height:900});
+  });
+  await test('Lokale fonts zijn werkelijk geladen: Bricolage koppen, Atkinson tekst en bediening', async () => {
+    await page.evaluate(()=>document.fonts.ready);
+    const fonts=await page.evaluate(()=>({h1:getComputedStyle(document.querySelector('h1')).fontFamily,h3:getComputedStyle(document.querySelector('#results h3')).fontFamily,body:getComputedStyle(document.body).fontFamily,input:getComputedStyle(document.querySelector('#q')).fontFamily,nav:getComputedStyle(document.querySelector('#subject-nav a')).fontFamily,loaded:[...document.fonts].filter(f=>f.status==='loaded').map(f=>({family:f.family,weight:f.weight}))}));
+    report.fonts=fonts;
+    assert.match(fonts.h1,/Bricolage Grotesque/);assert.match(fonts.h3,/Bricolage Grotesque/);
+    for(const value of [fonts.body,fonts.input,fonts.nav])assert.match(value,/Atkinson Hyperlegible/);
+    for(const family of ['Atkinson Hyperlegible','Bricolage Grotesque'])assert.ok(fonts.loaded.some(f=>f.family.includes(family)),family);
+  });
+  await test('Labels, enkele statusmelding, focusrand en toetsenbordroute', async () => {
+    assert.equal(await page.getByRole('search').count(),1);
+    for(const name of ['Zoek een oefening','Vak','Niveaulabel','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+    assert.equal(await page.locator('#results[aria-live]').count(),0);
+    assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
+    await page.locator('#q').press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'subject');
+    assert.equal(await page.locator('#subject').evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
+    for(const id of ['level','kind','reset-filters']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),id)}
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.className),'app-link');
+    assert.equal(await page.locator('.app-card:focus-within').evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
+  });
+  await test('Tekstcontrast van gebruikte kleuren voldoet aan 4,5:1', async () => {
+    report.contrast=[];
+    for(const [fg,bg] of [['16233b','ffffff'],['55647e','ffffff'],['16233b','f3f6fb'],['55647e','f3f6fb'],['16233b','eaf3ff']]){
+      const ratio=contrast(fg,bg);report.contrast.push({foreground:fg,background:bg,ratio});assert.ok(ratio>=4.5);
+    }
+  });
+  await test('Proef A en labdemo: gedeeld script blijft werken', async () => {
+    await page.goto(base+'/ontwerp/homepage-a.html');await checkTitles(catalog);
+    await page.goto(base+'/ontwerp/lab-navigatie.html');
+    await page.getByLabel('Lengte van de pijl in centimeter').fill('4');
+    await page.getByRole('button',{name:'Controleer',exact:true}).click();
+    assert.match(await page.locator('#mode-content').innerText(),/Goed/);
+    await page.locator('[data-mode="u"]').click();await page.locator('[data-mode="o"]').click();
+    assert.equal(await page.getByLabel('Lengte van de pijl in centimeter').inputValue(),'4');
+  });
+  await test('Geen JavaScript-fouten of externe verzoeken', async () => {
+    assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);
+  });
+  await browser.close();
+  report.failedResponses=[...new Map(report.failedResponses.map(r=>[r.url,r])).values()];
+  fs.writeFileSync(path.join(output,'results.json'),JSON.stringify(report,null,2)+'\n');
+  console.log('Rapport: '+output);
+  process.exitCode=report.tests.some(t=>!t.passed)?1:0;
+})().catch(e=>{console.error(e);process.exitCode=1});
