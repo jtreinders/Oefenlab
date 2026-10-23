@@ -6,6 +6,9 @@ base=re.sub(r'@media \(prefers-color-scheme: dark\)\{:root:not\(\[data-theme="li
 base=re.sub(r':root\[data-theme="dark"\]\{.*?\}\n','',base,flags=re.S)
 css=OL.replace('@import url("lettertypen.css");','')+'\n'+base+'\n'+(d/'extra.css').read_text()+'\n'+(d/'audit.css').read_text()+'\n'+(d/'theme.css').read_text()
 css=css.replace('#1f8a4c','#17703f')
+# Labs met een knop naar Zo leer je dit. Voeg een lab toe als het ook in site/leren/labs.js staat.
+LEREN={'stoffenlab'}
+LEREN_STYLE='<style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
 jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','deeltjes.js','deel3d.js']
 js='\n'.join((d/f).read_text() for f in jsfiles)
 MEDIA=(d/'ghs.js').read_text()+'\n'+(d/'fotos.js').read_text()
@@ -25,6 +28,9 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
   h=h.replace('Stoffenlab <small>stoffen, mengsels &amp; fasen</small>',f'{t} <small>{sub}</small>')
   h=h.replace('<body>',f'<body data-vak="{vak}">')
+  if aid in LEREN:   # knop naar Zo leer je dit (site/leren/); het lab moet in site/leren/labs.js staan
+    h=h.replace('    </nav>\n  </header>',f'    </nav>\n    <a class="leren-link" href="../leren/index.html?lab={aid}">Zo leer je dit</a>\n  </header>')
+    h=h.replace('</head>',LEREN_STYLE+'</head>',1)
   h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+js)
   # losse versie (voorbeeld/artifact): oefenlab-stijl ingebouwd
   solo=h.replace('/*CSS*/',css).replace('@@THREE@@','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
