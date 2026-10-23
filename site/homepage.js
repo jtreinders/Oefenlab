@@ -3,20 +3,15 @@ const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function mountHome(){
  const target=$("results");if(!target)return;
+ const site=window.SITE||{};
+ $("titel").textContent=site.titel||"Oefenlab";document.title=site.titel||"Oefenlab";
+ $("ondertitel").textContent=site.ondertitel||"";$("voettekst").textContent=site.voettekst||"";
  if(!Array.isArray(window.ONDERDELEN)||!Array.isArray(window.VAKKEN)||!window.HOME_NIVEAUS){
   target.append(el("p","card","De lijst met onderdelen kan niet worden gelezen. Probeer de pagina opnieuw te laden."));return;
  }
  const catalog=window.ONDERDELEN,original=window.VAKKEN;
- const site=window.SITE||{};
- $("titel").textContent=site.titel||"Oefenlab";document.title=site.titel||"Oefenlab";
- $("ondertitel").textContent=site.ondertitel||"";$("voettekst").textContent=site.voettekst||"";
- const vakVan=item=>item.vak==="wiskunde"&&item.onderwerp==="rekenen"?"rekenen":item.vak;
- const subjects=[...original];
- if(!subjects.some(s=>s.id==="rekenen")&&catalog.some(x=>vakVan(x)==="rekenen")){
-  subjects.splice(Math.max(0,subjects.findIndex(s=>s.id==="wiskunde")+1),0,{id:"rekenen",naam:"Rekenen",kleur:"#0e7490"});
- }
- for(const item of catalog){const id=vakVan(item);if(!subjects.some(s=>s.id===id))subjects.push({id,naam:id,kleur:"#16233b"})}
- const visibleSubjects=subjects.filter(s=>catalog.some(x=>vakVan(x)===s.id));
+ const vakVan=item=>item.vak;
+ const visibleSubjects=original.filter(s=>catalog.some(x=>x.vak===s.id));
  const subjectNav=$("subject-nav");
  if(subjectNav){
   for(const s of [{id:"all",naam:"Alles",kleur:"#16233b"},...visibleSubjects]){
@@ -24,6 +19,8 @@ function mountHome(){
   }
  }
  const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
+ // De springlink verplaatst alleen focus; hij mag geen vakfilter of geschiedenis wijzigen.
+ document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();q.focus()});
  vak.replaceChildren(new Option("Alle vakken","all"),...visibleSubjects.map(s=>new Option(s.naam,s.id)));
  const fromHash=()=>{
   let h;try{h=decodeURIComponent(location.hash.slice(1))}catch{return "all"}
@@ -62,7 +59,6 @@ function mountHome(){
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.id="result-vak-"+s.id;head.tabIndex=-1;head.style.setProperty("--accent",s.kleur);section.setAttribute("aria-labelledby",head.id);section.append(head);
    const source=original.find(v=>v.id===s.id);
    const topics=[...(source?.onderwerpen||[])];
-   if(!source)for(const item of matches){const t=original.find(v=>v.id===item.vak)?.onderwerpen?.find(t=>t.id===item.onderwerp);if(t&&!topics.some(x=>x.id===t.id))topics.push(t)}
    const known=topics.map(t=>t.id);
    if(matches.some(x=>!known.includes(x.onderwerp)))topics.push({id:null,naam:"Overig"});
    const topicList=el("div","topic-list");
@@ -84,6 +80,7 @@ function mountHome(){
     const labels=el("div","kaartlabels");
     if(item.soort)labels.append(el("span","pill",item.soort));
     if(item.niveau)labels.append(el("span","pill niveau-label",item.niveau));
+    else labels.append(el("span","pill muted","Niveau niet vermeld"));
     if(item.slot)labels.append(el("span","pill slot","met vraag"));
     card.append(labels,el("p","muted",item.tekst||""));
     if(item.varianten?.length){
@@ -113,7 +110,8 @@ function mountHome(){
  window.addEventListener("popstate",()=>{restore(history.state?.oefenlabHome);render()});
  window.addEventListener("hashchange",()=>{vak.value=fromHash();render()});
  restore(history.state?.oefenlabHome);
- /* Bewaar filters bij terug/vooruit, maar laat bestaande en ongeldige fragmenten intact bij laden. */
+ /* Oude #wiskunde-links omvatten ook het vroegere rekenaanbod. Nieuwe #vak-wiskunde-links kiezen uitsluitend Wiskunde.
+    Filters leven alleen in de browsergeschiedenis; er is geen opslag of netwerkverzoek nodig. */
  history.replaceState({...history.state,oefenlabHome:snapshot()},"");
  render();
 }

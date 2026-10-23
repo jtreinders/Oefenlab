@@ -1,39 +1,31 @@
 # Homepage B controleren
 
-Dit script test de geïsoleerde homepage tegen de actuele `site/onderdelen.js`. Het gebruikt geen vaste aantallen onderdelen. Het opent geen individuele labs; hun hoofd- en variantbestemmingen worden met HTTP GET gecontroleerd. De gedeelde proefpagina A en de labnavigatiedemo krijgen een beperkte regressiecontrole.
+De bestaande test richt zich nu standaard op de voorgestelde productiehomepage `site/index.html`. Dezelfde test kan de geïsoleerde proef B controleren. Er zijn geen vaste aantallen voor de gehele catalogus: verwachte onderdelen en links komen uit de actuele `site/onderdelen.js`.
 
-Benodigd: Node.js, Playwright en Chromium of de bestaande Microsoft Edge-browser. Gebruik een volledige checkout, inclusief de bestaande beelden en lokale fonts. Het script is ontwikkelgereedschap en wordt niet door de webpagina geladen.
+Benodigd: Node.js, Playwright en Chromium (of een bestaande Edge-browser). Gebruik een volledige checkout met originele kaartbeelden en lokale fonts. De test wordt niet door de website geladen. Start vanuit de repository:
 
-Start vanuit de repository een server:
-
-```text
-python -m http.server 8000 --bind 127.0.0.1 --directory site
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Voer in een tweede terminal de tests uit:
+In een tweede terminal:
 
-```text
+```sh
 node site/ontwerp/tests/homepage-b.cjs
 ```
 
-Optionele omgevingsvariabelen: `BASE_URL` (standaard `http://127.0.0.1:8000`), `BROWSER_CHANNEL` (bijvoorbeeld `msedge`) en `OUTPUT_DIR`. Zonder uitvoermap schrijft het script naar een tijdelijke map buiten de site. Het maakt `results.json` en screenshots op 390 en 1280 px. Exitcode 1 betekent dat minstens één controle niet slaagt. Een ontbrekend beeld blijft een fout; die wordt niet overgeslagen of als geslaagd gemeld.
+Optioneel: `BASE_URL` (standaard http://127.0.0.1:8000), `HOME_PATH` (standaard /index.html), `BROWSER_EXECUTABLE` (pad naar eigen Chromium), `BROWSER_CHANNEL` (bijvoorbeeld msedge) en `OUTPUT_DIR` (anders tijdelijke map). BROWSER_EXECUTABLE heeft voorrang op BROWSER_CHANNEL.
 
-De tests controleren catalogusindeling, zoeken, alle letterlijke niveaulabels en types, combinaties, reset en focus, oude en nieuwe vakfragmenten, ongeldige fragmenten, terug/vooruit, alle hoofd- en variantlinks, afbeeldingladen en 2:1-uitsnedes, een geforceerde afbeeldingsfout, negen schermbreedtes, geladen fonts, toegankelijke namen, toetsenbordroute, focusranden en tekstcontrast van de gebruikte kleuren.
+De geïsoleerde proef B apart controleren:
 
-Dit bewijst geen volledige WCAG-conformiteit. Handmatige controles met een schermlezer, iPhone/Safari en Android blijven nodig. De 640px-controle is een reflowcontrole; er wordt geen echte browserzoom bediend. Resultaten en beperkingen van de uitvoering op 23 oktober 2026 staan in `overdracht/ONTWERP-WERKREGISTER.md`, onderdeel I.
-
-
-## Voorgestelde definitieve homepage B
-
-Hetzelfde script test nu ook de voorbereide `site/index.html`. De bestaande ontwerpvarianten blijven met hun oorspronkelijke standaardsituatie getest. Gebruik voor de definitieve homepage in PowerShell:
-
-```powershell
-$env:BASE_URL = 'http://127.0.0.1:8000'
-$env:BROWSER_CHANNEL = 'msedge'
-$env:HOME_PATH = '/index.html'
-node site/ontwerp/tests/homepage-b.cjs
+```sh
+HOME_PATH=/ontwerp/homepage-b.html node site/ontwerp/tests/homepage-b.cjs
 ```
 
-Met `HOME_PATH=/index.html` komen controles bij voor brede niveaugroepen en alle typecombinaties, behoud van oorspronkelijke labels en bronvermeldingen, onderwerpkoppen, onbekende niveau-metadata, de oude Wiskunde-link inclusief Rekenen tijdens zoeken, catalogusuitval en uitgeschakeld JavaScript. De oorspronkelijke exacte-labeltests blijven draaien. Een extra screenshot toont de desktop-kaartgroep. Verwijder `HOME_PATH` om de geïsoleerde proef B met de oorspronkelijke tests te controleren.
+De test bewaart results.json en screenshots van de homepage op 320, 390 en 1280px, plus de eerste desktop-kaartgroep. Exitcode 1 betekent dat een controlegroep niet slaagt. Een ontbrekend beeld wordt niet overgeslagen.
 
-Deze uitvoering: 20/21 groepen geslaagd; Waterlab-afbeelding ontbreekt in de gedeeltelijke lokale testsnapshot. De test blijft daarvoor rood. Zie `overdracht/homepage-b-afronding/LEESMIJ.md` voor de aangetoonde publicatieachterstand, de volledige resultaten en de nog verplichte controles vóór release. Geen individuele labs gewijzigd of inhoudelijk bediend.
+Dekking: catalogus en vakindeling, zoeken, exacte niveaulabels en types, gestructureerde school-/leerjaargroepen, ontbrekende niveaugegevens, onderwerpindeling en bronvermeldingen, alle hoofd-/variantlinks, originele beelden en 2:1-uitsnede, foutfallback, oude/nieuwe/ongeldige fragmenten, geschiedenis en filterherstel, reset, labels, statusmelding, focus en toetsenbord, werkelijk geladen fonts en tekstcontrast. Alle vakken worden op 11 breedtes van 320 tot 1920px gecontroleerd. De productiehomepage krijgt ook tests voor catalogusuitval, noscript, gedeelde teruglinkroutes, touch/landscape, geblokkeerde opslag en relatieve paden onder een submap. Proef A en de labdemo krijgen regressiecontrole.
+
+De teruglinktest voert alleen het gedeelde script uit in een neutraal document met iedere catalogus-URL. Individuele labs worden daarmee niet inhoudelijk bediend. Hoofd-/variantbestemmingen worden met HTTP GET gecontroleerd.
+
+Dit bewijst geen volledige WCAG-conformiteit. De touchtest gebruikt Chromium-emulatie en is geen fysieke iPhone/Safari- of Android-test. Schermlezeracceptatie, andere browserengines, echte zoom en docent-/leerlingacceptatie blijven aparte controles. Resultaten en beperkingen van deze ronde staan in `overdracht/homepage-b-implementatie/LEESMIJ.md`.

@@ -1,128 +1,121 @@
 # Oefenlab — ontwerpwerkregister
-Bijgewerkt: 23 oktober 2026. **Bron voor afspraken, uitvoering en resterend werk.** PR #85, #93 en #102 zijn gemerged naar main. PR #93 is gemerged om 11:08:26 en PR #102 om 15:13:31 (Europe/Amsterdam). De afronding van homepage B is voorbereid op `design/homepage-b-afronden-20261023`, vanaf main `689fd74` inclusief PR #103. **Onderdeel J is de actuele stand; G, H en I zijn historische uitvoeringen. Geen merge of publicatie in deze afrondingsronde.**
 
-Statuscodes: **Afgesproken** = ontwerpkeuze van eigenaar; **Proef** = alleen in `site/ontwerp/`; **Open** = nog uit te werken; **Te toetsen** = code aanwezig, werking niet gevalideerd; **Later onderzoeken** = geen besluit.
+Bijgewerkt: 23 oktober 2026. Basis: actuele GitHub-main `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`, ook lokaal aanwezig. Werkbranch: `design/homepage-b-productie`. De nog niet gemergede documentatie uit PR #106 is bewust als basis meegenomen; opdracht 2 autoriseert de implementatie op deze afzonderlijke branch, geen merge of publicatie. Dit register beschrijft uitvoering; alleen [ONTWERPSTANDAARD.md](ONTWERPSTANDAARD.md) legt de actuele ontwerpafspraken vast.
 
-## A. Website en homepage — versie B als gekozen ontwerprichting
+## Vaste statussen
 
-| Onderdeel | Afspraak | Stand | Volgende actie |
+Elk werkpunt heeft precies één status: **Afgesproken**, **In ontwikkeling**, **Gereed voor controle**, **Getest**, **Gepubliceerd** of **Open besluit**. De kolom bereik vermeldt afzonderlijk of iets in productiecode, proefcode of alleen documentatie staat. Getest betekent alleen de genoemde testdekking. Gepubliceerd vereist bewijs van de hosting; een merge naar main is daarvoor niet voldoende.
+
+## Actuele werkpunten
+
+| ID | Werkpunt | Status | Bereik en bewijs | Vervolg |
+|---|---|---|---|---|
+| D1 | Centrale ontwerpstandaard | Gereed voor controle | Documentatie in deze PR; afspraken van eigenaar geconsolideerd | Eigenaar controleert document |
+| H1 | Homepage B als richting | Gereed voor controle | Eerste versie (#105) staat op main, nog niet live; deze branch vervangt die door de versie van #108 | Visuele acceptatie en afzonderlijke vrijgave |
+| H2 | Licht ruitjespapier, bestaande vakkleuren en kaartbeelden | Getest | Voorgestelde productiehomepage; alle originele beelden laden | Na toegestane release ook live controleren |
+| H3 | Bricolage-koppen en Atkinson-tekst/bediening | Getest | Werkelijk lokaal geladen in nieuwe `site/index.html` | Fysieke apparaten accepteren |
+| H4 | Zelfstandig vak Rekenen | Getest | Echte VAKKEN-registratie; twee items heringedeeld, app-URL’s behouden | Samen met nieuwe homepage vrijgeven |
+| H5 | Vaknavigatie, zoeken, type- en niveaufilters | Getest | Nieuwe homepage; exacte labels én school-/leerjaargroepen; onbekenden blijven zichtbaar in brede filters | Inhoudelijke en gebruiksacceptatie |
+| H6 | Oude/nieuwe fragmenten, geschiedenis, reset en variantlinks | Getest | Nieuwe homepage en gedeelde teruglinks; oude #wiskunde omvat ook voormalig rekenaanbod | Na release live controleren |
+| H7 | Betekenisvolle niveaugegevens | Getest | Expliciete vertaling van bestaande labels in `homepage-niveaus.js`; geen leerjaren of niveaus geraden | Ontbrekende gegevens later inhoudelijk beoordelen |
+| H8 | B responsive en toetsenbord | Getest | Chromium: 11 breedtes 320–1920px, alle vakken; touch, landscape, labels, focus en contrast | Echte Safari/iPhone, Android, schermlezer en zoom open |
+| H9 | Productie-inbouw inclusief SITE-naam/footer/bronvermeldingen | Getest | Nieuwe homepage behoudt deze velden, onderwerpsecties, varianten, beelden en vraaglabels | Eigenaar beoordeelt voorgestelde homepage |
+| H10 | Homepage-B-implementatieplan fase 2 | Gereed voor controle | Implementatie op afzonderlijke branch; testbewijs en grenzen hieronder | Concept-PR beoordelen |
+| H11 | Merge/publicatie nieuwe homepage | Open besluit | Geen releaseakkoord; geen hostingpublicatie uitgevoerd of vastgesteld | Expliciete toestemming vereist |
+| L1 | Uitleg → Oefenen → Vrij proberen en werkvormkleuren | Afgesproken | Labdemo aanwezig; gedeelde CSS gebruikt nog vakkleur voor actieve tabs | Per lab analyseren; geen automatische toepassing |
+| L2 | Korte beschrijving, Hulp en feedback | Afgesproken | Demo; geen bewijs van sitebrede toepassing | Per goedgekeurd lab inhoud en toegankelijkheid toetsen |
+| L3 | Behoud invoer en voortgang bij wisselen | Getest | Demo bewaart antwoord/feedback; dit bewijst geen gedrag van alle labs | Per lab testen, ook vrije invoer en voortgang |
+| L4 | Neutrale opdrachtkaarten | Afgesproken | Demo wijkt af: `.content-o` gebruikt groene achtergrond | Voor pilot corrigeren binnen goedgekeurde scope |
+| L5 | NaSk Startlab als eerste analysekandidaat | Afgesproken | Geen labcode gewijzigd | Actuele bronnen lezen, voorstel en afzonderlijk scope-akkoord |
+| L6 | Beschermde en referentieapps behouden | Afgesproken | Straling/Reflections onaangeroerd; Stoffenlab/Formulelab/Reactielab niet gewijzigd | Referenties niet restylen zonder aparte toestemming |
+| O1 | Naam Oefenlab en achtervoegsel -lab | Open besluit | Alleen onderzoek, geen hernoeming | Leerlingbegrip, herkenbaarheid en vindbaarheid onderzoeken |
+| O2 | Atkinson Hyperlegible Next | Open besluit | Geen vervanging doorgevoerd | Alleen met echte fonts apart beoordelen |
+| O3 | Nieuwe vakken zonder aanbod | Open besluit | Geen lege Nederlands-ingang toegevoegd | Eerst inhoudelijk aanbod |
+| S1 | SEO-nulmeting en Search Console-voorbereiding | Gereed voor controle | [SEO-PLAN.md](SEO-PLAN.md); uitsluitend documentatie | Voorkeurs-URL’s en hostingbeleid vaststellen |
+| S2 | Sitemap, robots, canonical, metadata en onderwerpstartpagina’s | Afgesproken | Aanbevolen vervolg; niets publiek toegevoegd | Afzonderlijke scope en vrijgave; beschermde apps uitsluiten |
+
+**Productiecode versus publicatie:** `site/index.html` op deze werkbranch bevat homepage B, inclusief zoeken, filters, fonts en bronvermeldingen. De catalogus registreert Rekenen zelfstandig. Op main staat sinds 14:53 UTC de eerste versie uit #105; deze branch vervangt die. Niets hiervan is al gepubliceerd. De bestaande online website blijft staan. Geen werkpunt krijgt status Gepubliceerd zonder hostingbewijs.
+
+## Actuele PR-controle en samenwerking
+
+Via GitHub gecontroleerd op 23 oktober 2026 (UTC):
+
+| PR | Actuele status | Mergecommit | Betekenis |
 |---|---|---|---|
-| Richting | Werk verder met homepage **B**, niet A als eindrichting | **Afgesproken; proef** | B verder uitwerken; A alleen vergelijkingsmateriaal |
-| Rekenen | Eigen vak naast Wiskunde en andere vakken | **Afgesproken; voorbereid in B** | Indeling alleen in homepage; catalogus en URL's behouden. Oude Wiskunde-links blijven ook rekenen tonen; zie J |
-| Nederlands | Op termijn eigen vak wanneer aanbod bestaat | **Open** | Geen lege tegel of fictieve modules tonen |
-| Afbeeldingen | Behoud vertrouwde afbeelding per app, liggende 2:1-kaarten | **Voorbereid; 36/37 beelden lokaal getest** | Waterlab ontbreekt in de oudere live publicatie; oorspronkelijke bron lokaal nog niet uitleesbaar. Vrijgave blijft open; zie J |
-| Lettertypen | Bricolage Grotesque voor koppen; Atkinson Hyperlegible voor tekst, bediening en instructies | **Proef; getest in Edge** | Visuele acceptatie op echte apparaten; zie I |
-| Visuele identiteit | Licht ruitjespapier, bestaande vakkleuren, herkenbare kaarten | **Afgesproken; gedeeltelijk proef** | Versie B duidelijker vormgeven zonder beeldkaarten kwijt te raken |
-| Navigatie | Duidelijke vakkeuze, directe toegang tot Rekenen, Oefentoetsen, Presentaties | **Afgesproken; proef verder uitgewerkt** | Vaktegels, actieve selectie en mobiel raster browser-testen |
-| Zoeken | Zoeken in de volledige actuele catalogus | **Proef; 37 onderdelen getest** | Handmatige schermlezercontrole; tests vergelijken met de actuele catalogus |
-| Filters | Filter op vak, niveau en type; filters kunnen worden gewist | **Voorbereid; exact en breed getest in Edge** | Expliciete indeling buiten catalogus; oorspronkelijke labels behouden; niet-ingedeelde onderdelen zichtbaar bij brede groepen. Beoordelen; zie J |
-| Linkcompatibiliteit | Bestaande links, hashlinks en terugnavigatie behouden | **Proef; getest in Edge** | Echte Safari/Firefox-controle; geen productie-URL gewijzigd |
-| Publicatie | Eerst testen, dan gerichte goedkeuring voor productie | **Open** | CI en echte browsercontrole; geen ongecontroleerde merge |
+| [#85](https://github.com/jtreinders/Oefenlab/pull/85) | Gemerged 07:05:50 | `6a8e19e` | Ontwerpstudie op main |
+| [#93](https://github.com/jtreinders/Oefenlab/pull/93) | Gemerged 09:08:26 | `1b7070a` | Deelbare vaklinks in proef |
+| [#102](https://github.com/jtreinders/Oefenlab/pull/102) | Gemerged 13:13:31 | `ca6d274` | Navigatieherstel, fonts, beeldenfallback en gerichte tests in proef |
+| [#103](https://github.com/jtreinders/Oefenlab/pull/103) | Merge aangetroffen op actuele main | `689fd74` | Latere Reactielab-wijziging behouden; deze opdracht wijzigt die niet |
+| [#97](https://github.com/jtreinders/Oefenlab/pull/97) | Gemerged 14:19:58 | `e89018d` | Rekenlab-overdracht; geen overlap |
+| [#104](https://github.com/jtreinders/Oefenlab/pull/104) | Gemerged 14:53:05 | `e253866` | Zo leer je dit; geen overlap met de homepage |
+| [#105](https://github.com/jtreinders/Oefenlab/pull/105) | **Gemerged 14:53:44** | `0cfae86` | Homepage B (eerste versie) op main, nog niet gepubliceerd. **Wordt door #108 vervangen** (zie Mergestatus hieronder) |
+| [#106](https://github.com/jtreinders/Oefenlab/pull/106) | Open | — | Ontwerpdocumentatie; volledig opgenomen in #108 |
+| [#107](https://github.com/jtreinders/Oefenlab/pull/107) | Gemerged 14:54:30 | `9a657f3` | Formulelab; geen overlap |
+| [#108](https://github.com/jtreinders/Oefenlab/pull/108) | Open, conflicten met main opgelost | — | Opvolger van #105: homepage B met zelfstandig Rekenen en leerjaarfilters |
 
-## B. Gedeelde ontwerpstandaard voor individuele labs
+De lokaal verouderde `origin/main` wees nog naar een oudere commit; `git fetch` kon de proxy niet bereiken. Daarom GitHub-main via connector gecontroleerd en vergeleken met lokale HEAD. Branch en concept-PR worden via de connector op de gecontroleerde basis gezet. De publicatiemarkering `gepubliceerd` wees bij controle op `ed464013c5c2061b6c11b518e9c668fc92ebf1ec` (merge PR #94), niet op actuele main. Dit is workflowbewijs, geen live visuele controle. Geen werk van Claude of andere sessies teruggedraaid; auteurschap is niet uit bestandsnamen afgeleid.
 
-| Onderdeel | Afspraak | Stand | Volgende actie |
-|---|---|---|---|
-| Werkvormen | **Uitleg → Oefenen → Vrij proberen** in vaste volgorde, vrij te kiezen | **Afgesproken; proefdemo** | Per lab bestaande structuur en werkvormen analyseren |
-| Werkvormkleuren | Uitleg blauw, Oefenen groen, Vrij proberen amber; kleur niet als enige signaal | **Afgesproken; proefdemo** | Integreren met `site/gedeeld/oefenlab.css` zonder dubbeling |
-| Kop | Labtitel, teruglink, korte zichtbare doelzin | **Afgesproken; proefdemo** | Op mobiel maximaal circa twee regels voor doelzin |
-| Hulp | Uitklapbare, duidelijk benoemde knop **Hulp** | **Afgesproken; proefdemo** | Toets touchdoel, toetsenbord en schermlezer |
-| Uitleg | Duidelijke blauwe uitlegkaart, begrijpelijke voorbeelden | **Afgesproken; proefdemo** | Inhoudelijke uitwerking per lab |
-| Oefening | Neutrale opdrachtkaart, instructie direct bij de opdracht | **Afgesproken; proefdemo** | Voortgang, Controleer, Hint, Opnieuw, Volgende per lab |
-| Feedback | Onder invoer, goed/fout/hint visueel onderscheiden met tekst en volgende stap | **Afgesproken; proefdemo** | Controleer ook bij foutieve antwoorden en lege invoer |
-| Voortgang | Geen onbedoeld verlies bij wisselen tussen werkvormen | **Afgesproken; deels proef** | Demo bewaart antwoord; echte labs per stuk testen |
-| Mobiel/toegankelijk | Min. 44x44px, WCAG AA, zichtbare focus, reduced motion | **Afgesproken; te toetsen** | iPhone, desktop, toetsenbord, schermlezer |
-| Inhoud | Uitleg en oefeningen voldoende diepgaand voor doelgroep; vrije simulatie behouden | **Afgesproken; open per lab** | Geen algemene inhoudelijke herschrijving zonder analyse |
+## Tegenstrijdigheden opgelost of afgebakend
 
-## C. Uitrol per lab
-- **Eerste kandidaat: NaSk Startlab.** Eerst actuele GitHub-code, bronbestanden, overdracht en ontwikkelafspraken lezen; daarna concreet voorstel met afzonderlijk scope-akkoord.
-- **Referenties behouden:** Straling, Stoffenlab, Formulelab, Reactielab niet automatisch aanpassen. Reflections buiten scope; Toetslab-afbeeldingen geen prioriteit.
-- Per lab: analyse → voorstel → expliciet akkoord → branch/PR → tests → expliciete vrijgave. Bestaande functionaliteit behouden.
+- Oud register zei “PR #102 niet gemerged”: inmiddels wel gemerged. Dat bewijst geen vervanging van de homepage of hostingpublicatie.
+- Oud toetsplan zei mock-ups zonder cataloguskoppeling en verlies van demo-invoer: actuele code leest ONDERDELEN/VAKKEN en bewaart demoantwoord/feedback.
+- Voorstel vroeg nog A/B en zelfstandig Rekenen te kiezen: B en zelfstandig Rekenen zijn nu afspraken.
+- AGENTS.md noemt de eerdere tabvolgorde; de nieuwe standaard legt de expliciete opdracht vast zonder bestaande apps automatisch te wijzigen.
+- Lettertypen staan lokaal, maar de productiehomepage gebruikt systeemfonts; aanwezigheid is geen toepassing.
+- Letterlijke niveaulabels werken technisch, maar zijn geen genormaliseerde niveau-indeling.
+- De demo-opdracht is groen; de afgesproken opdrachtkaart is neutraal. Geen stilzwijgende CSS-migratie.
 
-## D. Bewust nog geen besluiten
-- Naam **Oefenlab** en het gebruik van het achtervoegsel **-lab** versus oefenmodule/leerpad/simulatie: **later onderzoeken**, niets hernoemen.
-- Atkinson Hyperlegible **Next**: pas testen met echte fontbestanden; niet stilzwijgend vervangen.
-- Eventuele nieuwe vakken of leerroutes zonder inhoud: pas toevoegen na inhoudelijke keuze.
+De vorige registerinhoud, inclusief uitvoeringen G/H/I en CI-bewijs van PR #102, staat ongewijzigd onder een historisch voorblad in [ONTWERP-WERKREGISTER-HISTORISCH-20261023.md](ONTWERP-WERKREGISTER-HISTORISCH-20261023.md). Voorstel en oorspronkelijk toetsplan zijn eveneens als historisch gemarkeerd. Zij zijn geen tweede bron van actuele afspraken.
 
-## E. Werkvolgorde
-1. Versie B afronden: volwaardige vaknavigatie, echte afbeeldingen, echte catalogus, duidelijke visuele hiërarchie.
-2. Browser- en CI-controle op iPhone/desktop; fouten corrigeren; preview beschikbaar maken.
-3. Ontwerpkeuze B visueel goedkeuren; dan pas productiehomepage aanpassen via afzonderlijke gecontroleerde wijziging.
-4. Labnavigatie-demo toetsen; daarna één pilotlab met expliciet akkoord.
-5. Register bij iedere ontwerp-PR bijwerken: **afgesproken / proef / getest / gepubliceerd / open**.
+## Historisch bewijs — documentatieronde fase 1
 
-## F. Verificatiegrens
-De eerdere proefcode koppelt catalogus en kaartafbeeldingen en maakt Rekenen als apart vak zichtbaar **zonder** de productiecatalogus te wijzigen. Dat is nog geen bewezen productieklare implementatie. In dit register betekent 'proef' nooit 'getest' of 'gepubliceerd'.
+- `python3 tools/controleer.py --rapport controlerapport.json`: geslaagd, 84 HTML-bestanden, 37 onderdelen in 8 catalogusgroepen; geen fouten. Rapport wordt als documentatiebewijs onder `overdracht/controles-ontwerpstandaard/` bewaard.
+- `python3 bronnen/tests/audit-controles.py`: geslaagd.
+- Bestaande `site/ontwerp/tests/homepage-b.cjs`: **18/18 controlegroepen geslaagd**, systeem-Chromium 154.0.8037.57 en lokale HTTP-server. Playwright geladen uit de aanwezige Python-driver; alleen tijdelijke launcher buiten repository gebruikt om `/usr/bin/chromium` te selecteren. Testcode en website niet aangepast.
+- Alle 37 beelden laden, inclusief Waterlab; 40 unieke hoofd-/variantbestemmingen bereikbaar. Alle lokale fontfaces geladen; geen onverwachte HTTP-fouten, externe verzoeken of JavaScript-fouten. Een geforceerde afbeeldingsfout is apart getest en herstelt naar leesbare fallback.
+- Zoek-/filtercombinaties, oude/nieuwe/ongeldige fragmenten, terug/vooruit, reset, focus, contrast, negen breedtes en beperkte regressie van A en labdemo slagen. Dit bewijst geen volledige WCAG-conformiteit of inhoudelijke werking van de individuele labs.
+- SEO-broninventarisatie: 84 HTML, 15 redirects, alle titels aanwezig, 36 ontbrekende beschrijvingen (21 bij niet-redirects), geen canonicals, geen sitemap.xml/robots.txt. Geen live-indexeringsmeting.
+- Volledige `tools/browsertest.py`: geslaagd, 68 pagina’s in orde; twee bekende overloopwaarschuwingen op 390px bij Schakelingenlab (615px) en practicum (567px). Geen JS-fouten, externe verzoeken of ontbrekende bestanden. Standaardstart blokkeerde eerst op sandboxserver en daarna ontbrekende standaard Playwright-browser; heruitvoering met lokale server buiten sandbox en aanwezige systeem-Chromium, zonder repositorycode te wijzigen.
+- Handmatig: fysieke iPhone/Safari, Android, schermlezer, docent-/leerlingacceptatie en live hosting nog niet uitgevoerd. Die blijven vrijgavevoorwaarden.
 
-## G. Laatste uitvoering — homepage B
-- Vaktegels dynamisch uit `VAKKEN`, met Rekenen als zelfstandige proefcategorie; geen wijziging aan de productiecatalogus.
-- Afbeeldingen van apps uit `plaatje` blijven op de kaarten; ontbrekende afbeeldingen worden in de preview verborgen.
-- Actieve vaktegel herkenbaar gemaakt; filter-reset toegevoegd; niveau heet voorlopig 'Niveaulabel'.
-- CSS-volgorde voor versie B gecorrigeerd zodat proefopmaak voorrang heeft.
-- Compact raster voor mobiele vakkeuze toegevoegd.
-- **Nog niet getest:** daadwerkelijke iPhone/desktopweergave, gebroken plaatjes, alle 36 links, CI en live publicatie. Volgende stap: deze verificatie en vervolgens gecontroleerde preview.
+## Implementatieronde fase 2 — opdracht 2
 
-## H. Implementatieronde — 23 oktober 2026
-- Nieuwe branch vanaf actuele `main`: `design/homepage-b-implementatie-20261023`.
-- Gecontroleerd: `overdracht/ONTWIKKELAFSPRAKEN.md`; geen labwijzigingen zonder afzonderlijk scope- en releaseakkoord.
-- Proefpagina B: vaklinks gebruiken nu `#vak-<id>`; hashselectie werkt bij laden en bij browser-terug/vooruit. Geen productie-URL's gewijzigd.
-- **Nog nodig:** browser- en toegankelijkheidstests, afbeeldingen en alle links controleren, metadata-niveaus structureren, vergelijking met bestaande homepage, releasebesluit.
-- **Releasepoort:** pas na afzonderlijke expliciete goedkeuring `site/index.html` en eventuele catalogus aanpassen; geen automatische deploy.
+### Basis en samenwerking
 
-## I. Technische vervolgronde — 23 oktober 2026
+- Actuele main bij start: `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`.
+- Tijdens eindcontrole is #97 gemerged; main staat nu op `e89018dac6b50f69bd62f54cfab874fff3d9aaec`. Alleen een nieuw Rekenlab-overdrachtsdocument, ongewijzigd meegenomen; geen sitecodeverschil.
+- Open PR’s bij start gecontroleerd: #97 (Rekenlab-documentatie), #104 (leeromgeving), #105 (overlappende homepage-implementatie) en #106 (ontwerpconsolidatie). Branchlijst eveneens gecontroleerd.
+- #106 is niet gemerged: de nieuwe branch bevat diens vastgepinde documentatieboom `39001bd097091744221e6beaa238588439fb1dcc` / remote commit `3aad452d239979c605351573b1d19b38aea99bb4`. Er wordt niet stilzwijgend vanaf alleen oude main gewerkt.
+- Bestaande homepagecode uit #105 op `c71f9999c182761090a0d997833ccfe9ac7eaa47` gelezen en gericht hergebruikt. Dit voorkomt het opnieuw bouwen van reeds uitgewerkte navigatie, onderwerpkaarten, fonts en tests. De huidige ronde voegt de echte Rekenen-catalogusregistratie, gedeelde teruglinkcorrectie, gestructureerde leerjaren en bredere regressiecontrole toe.
+- Geen bestaande branch of PR aangepast, gesloten of gemerged. #105 blijft een overlappend alternatief en moet niet daarnaast ongecontroleerd worden gemerged. #106 kan eerst worden beoordeeld/gemerged; deze opvolg-PR bevat zijn documentatie als voorouder en actualiseert dit register.
 
-### Bron, branch en reikwijdte
-- De acht opgegeven GitHub-bestanden en `AGENTS.md` gelezen. PR #93 is al gemerged op 23 oktober 2026 om 11:08 uur (Europe/Amsterdam); de bestaande PR kan geen vervolgwijzigingen ontvangen.
-- Oorspronkelijke branch `design/homepage-b-implementatie-20261023`: `f841991801a553fc29b05b456dc61a024a867952`. Actuele `main` bij begin en einde van de voorbereiding: `0ad50b34ac8a2eafbdda4de4b089f2e1c73a743c` (inclusief latere PR #95). Vervolgbranch vanaf deze main, aangeboden als opvolg-PR #102; werk van andere ontwikkelaars behouden.
-- Alleen `site/ontwerp/` en dit werkregister gewijzigd. Productiehomepage, catalogus, gedeelde bestanden en individuele labs blijven buiten deze wijziging.
-- Git-checkout kon niet aanmelden bij de private repository. Daarom een lokale testsnapshot samengesteld uit de GitHub-connector, met de echte catalogus en de 40 unieke HTML-bestemmingen. De 36 beschikbare kaartbeelden en 10 fontbestanden van jtreinders.nl zijn met Git-blobhashes gecontroleerd: alle 46 exact gelijk aan de bestanden op GitHub.
+### Geïmplementeerd
 
-### Aangetoond en opgelost
-- Vak-dropdown wijzigde de URL niet; deze schrijft nu hetzelfde deelbare `#vak-<id>` als de vaklinks.
-- Oude fragmenten zoals `#wiskunde` werden genegeerd. Oude en nieuwe vakfragmenten worden nu herkend. Een fout gecodeerd fragment (`#%E0%A4%A`) veroorzaakte `URI malformed` en een lege pagina; onbekende of ongeldige fragmenten vallen nu veilig terug op alle vakken.
-- Een vaklink liet een eerdere zoekopdracht actief en kon daardoor nul resultaten tonen. Vaklinks wissen nu zoek-, niveau- en typebeperkingen. De dropdown behoudt bewust de andere filters voor gecombineerd zoeken.
-- Terug/vooruit en reset gebruiken nu geschiedenisitems met de bijbehorende filterwaarden. Reset wist alle velden en zet focus op zoeken; terug herstelt ook de eerdere zoek-, niveau- en typekeuze.
-- Variantlinks ontbraken: de Engelse versies van Reflections en de losse balansmethode waren niet bereikbaar vanaf de proef. Alle geregistreerde versies staan nu als eigen links op dezelfde kaart, zonder dubbele applicatiekaarten.
-- Vaklinks verplaatsten alleen het beeld, niet de toetsenbordfocus. Focus gaat nu naar de zichtbare vakkop. Kaarten hebben echte koppen en een duidelijke focusrand; de volledige kaart blijft aanklikbaar en de versieknoppen zijn afzonderlijk bereikbaar.
-- De volledige resultatenlijst en de teller waren beide live-regio's. Alleen de compacte teller meldt nu veranderingen. Filters hebben expliciete labels, een zoeklandmark en uitleg over letterlijke niveaulabels. De vraagbeperking bij Straling blijft zichtbaar als 'met vraag'.
-- Een mislukte afbeelding werd stil verwijderd. Nu verschijnt een leesbare 2:1-fallback en blijft de applicatielink staan. Geen beeld vervangen.
-- Het proef-CSS had een effen achtergrond en gebruikte Bricolage voor vakbediening maar Atkinson voor kaarttitels. B krijgt weer licht ruitjespapier; koppen gebruiken Bricolage 600/800, overige tekst en bediening Atkinson. Vakkleuren behouden. Nieuwe B-opmaak is op de B-pagina begrensd.
+- Nieuwe homepage in `site/index.html`, met aparte `homepage.css`, `homepage.js` en `homepage-niveaus.js`. Geen proefteksten of vergelijkingslinks op de productiehomepage.
+- Echte Rekenen-registratie in `onderdelen.js`; uitsluitend Rekenhuis en rekenmachinehelpdesk heringedeeld. Geen appbestand of afbeelding verplaatst/hernoemd. Scheikundig rekenen blijft Scheikunde.
+- Onderwerpsecties, alle hoofd-/variantlinks, oorspronkelijke kaartteksten en niveaulabels, vraagmarkering en SITE-titel/bronvermeldingen behouden. Alle oude vakkleuren gelijk; Rekenen gebruikt de bestaande proefkleur #0e7490.
+- De gedeelde `terug.js` koppelt alleen de twee bestaande rekenpaden aan #rekenen. Alle overige routes houden hun eerdere gedrag. Individuele labs, Straling/Reflections, referentieapps, gedeelde CSS, tools en workflows zijn niet gewijzigd.
+- Oude #wiskunde-links behouden ook het voormalige rekenaanbod; nieuwe #vak-wiskunde-links kiezen uitsluitend Wiskunde. Andere oude vakfragmenten en nieuwe #vak-varianten blijven werken. Fout gecodeerde fragmenten blokkeren de homepage niet.
+- Niveaus zijn expliciet uit bestaande labels vertaald naar gekoppelde doelgroepen met onderwijssoort en, uitsluitend waar genoemd, leerjaar/leerweg. Havo-vwo krijgt geen verzonnen leerjaar; gemengde labels bewaren hun koppeling. Voorkennis is geen schoolniveau. Nieuwe/onbekende labels blijven onbekend. Onderdelen zonder gegevens blijven in school-/leerjaarfilters zichtbaar met eerlijke kaartlabels; exacte labelfilters selecteren alleen dat label.
+- Geen accounts, trackers, externe bronnen of opslag toegevoegd. Filters worden alleen in de browsergeschiedenis bewaard.
 
-### Uitgevoerde controles
-Uitvoering: Playwright met de geïnstalleerde Microsoft Edge 155.0.4283.62, lokale HTTP-server, 23 oktober 2026. **17 van 18 controlegroepen geslaagd; de afbeeldingsgroep blijft rood door de ontbrekende Waterlab-afbeelding in de testsnapshot. Geen volledige groene vrijgave.**
+### Testresultaten en grenzen
 
-| Controle | Resultaat |
-|---|---|
-| Catalogus | Alle 37 actuele registraties precies eenmaal, bij de juiste groep. 9 navigatiegroepen: 8 catalogusvakken plus Rekenen. Geen leeg Nederlands-vak. |
-| Rekenen | Rekenhuis en rekenmachinehelpdesk alleen bij Rekenen; overige Wiskunde-kaarten bij Wiskunde. Bestaande `wiskunde/...`-URL's behouden. |
-| Zoeken | Alle 37 titels gevonden, ook met hoofdletters en omringende witruimte; lege resultaten en herstel getest. Zoeken omvat ook vaknamen en versienamen. |
-| Filters | Ieder van de 9 letterlijke niveaulabels, ieder van de 8 types, alle niveau/type-combinaties en ieder vak gecontroleerd tegen de catalogus. Reset en gecombineerde zoekopdracht getest. Geen metadata genormaliseerd. |
-| Navigatie | Alle nieuwe en oude vakfragmenten bij laden; dropdown-URL, Enter op vaklink, terug/vooruit, reset-terug en herstel van filters geslaagd. |
-| Applicatielinks | Alle hoofd- en variantlinks vergeleken met de catalogus; alle 40 unieke bestemmingen geven lokaal HTTP 200. Dit controleert de bestemming, niet de volledige werking van de labs. |
-| Bronpaden | Alle 80 geregistreerde padvermeldingen (inclusief herhaalde varianten) bestaan in de actuele GitHub-bestandenlijst, ook `img/waterlab.jpg`. |
-| Afbeeldingen | 36 bestaande beelden geladen en hun gerenderde 2:1-verhouding gemeten. Waterlab niet geladen: zie beperkingen. Geforceerde laadfout bij Rekenhuis toont de fallback; kaart en link blijven bereikbaar. |
-| Responsief | 375, 390, 414, 430, 640, 768, 1024, 1280 en 1920 CSS-pixels: geen horizontale overloop. Screenshots op 390 en 1280 px bekeken. 640 px is een reflowcontrole, geen bediende browserzoom. |
-| Bediening | Tab-route door zoeken, vak, niveau, type, reset en kaarten; Enter op vakkeuze; spatie op reset; focusherstel en 3px-focusrand gecontroleerd. De gecontroleerde velden, links en knoppen zijn minstens 44×44 px. |
-| Toegankelijkheid | Toegankelijke namen en browsertoegankelijkheidsboom gecontroleerd; één atomaire statusmelding, gelabelde vakregio's en koppenstructuur. Geen volledige schermlezeracceptatietest. |
-| Contrast | Gebruikte inkt- en zachte tekstkleuren op wit, papier en actieve tegelachtergrond: minimaal 5,52:1 bij de gecontroleerde combinaties. Focus gebruikt de inktkleur. |
-| Typografie | Werkelijk geladen lokale fontfaces en berekende stijlen gecontroleerd: Bricolage op H1/H3, Atkinson op tekst, invoer en vakbediening. |
-| Regressie | Proef A toont de volledige catalogus. Labnavigatiedemo blijft werken en bewaart antwoord en feedback bij werkvormwissel. De inhoud van `mountLab` is niet gewijzigd. |
-| Fouten en privacy | Geen JavaScript-fouten en geen externe verzoeken vanuit de geteste pagina's. Eén echte lokale HTTP 404: het niet opgehaalde Waterlab-beeld; de geforceerde afbeeldingsfout is een afzonderlijke test. |
-| Syntax | `node --check` geslaagd voor het proefscript en de browsertest. |
-| Repositorycontrole | Lokaal op de gedeeltelijke snapshot: exitcode 1 met 98 ontbrekende-bestandsmeldingen; alle 98 bestanden staan wél op GitHub. **Op volledige checkout geslaagd in GitHub Actions:** `tools/controleer.py` en `bronnen/tests/audit-controles.py`, run 39955158987 op commit `cbc669eb70594b389a812ebdd07fa54068bad2c6`. De zware browser- en zipjobs zijn overgeslagen, zoals bedoeld voor deze PR. |
+Actuele rapporten: [homepage-b-implementatie/LEESMIJ.md](homepage-b-implementatie/LEESMIJ.md). De oorspronkelijke fase-1-rapporten blijven historisch bewaard. Definitieve resultaten: homepage **24/24**, proef B **18/18**, alle 37 originele kaartbeelden geladen en 40 unieke bestemmingen bereikbaar. Repositorycontrole en auditcontroles geslaagd. Volledige sitebrowsertest: 68 pagina’s in orde met alleen de twee bekende mobiele overloopwaarschuwingen. Elf homepagebreedtes 320–1920px, toetsenbord, labels/focus/contrast, touch/landscape-emulatie, geblokkeerde opslag, submap en teruglinkroutes slagen. Screenshots lokaal bekeken. Geen fysieke iPhone/Safari/Android, andere engine, schermlezer, echte zoom of docent-/leerlingacceptatie uitgevoerd; geen volledige WCAG-conformiteit geclaimd.
 
-Herhaalbare test: `site/ontwerp/tests/homepage-b.cjs`; uitvoerinstructies in `site/ontwerp/tests/LEESMIJ.md`. Geen nieuwe workflow of buildstap toegevoegd. De volledige `tools/browsertest.py` is niet gedraaid op deze onvolledige snapshot; de gerichte Playwright-test dekt de gewijzigde homepage en de twee gedeelde proefpagina's.
+Release blijft een **Open besluit**: geen merge, workflowpublicatie of hostingupload uitgevoerd. Eerst beoordeling van deze concept-PR en afzonderlijke expliciete toestemming voor vrijgave.
 
-### Open werkpunten en publicatierisico's
-1. **Waterlab-beeld verifiëren vanuit een volledige checkout.** Het juiste pad en het bestand staan op GitHub, maar de connector kan dit binaire bestand niet uitlezen. `https://jtreinders.nl/img/waterlab.jpg` gaf tijdens de controle HTTP 404. Daarom geen vervangend beeld toegevoegd en de beeldtest bewust niet groen gemaakt.
-2. Echte iPhone/Safari-, Android- en schermlezercontrole met docent/leerling, plus andere browserengine (Firefox/WebKit), blijven open. De Edge-schermbreedtetests zijn geen fysieke apparaattests en bewijzen geen volledige WCAG-conformiteit.
-3. Niveaus blijven vrije teksten: leerlingen zien nu expliciet dat de filter het hele label vergelijkt. Een echte niveau-indeling en eventuele catalogusmigratie zijn een afzonderlijke vervolgopdracht.
-4. **Publicatie blijft geblokkeerd zonder expliciet releaseakkoord.** Ook na een groene CI is dit uitsluitend een ontwerp-proef; geen wijziging van `site/index.html` of `site/onderdelen.js`, geen merge en geen publicatie.
+## Mergestatus en conflictoplossing — 23 oktober 2026
 
+- #105 is om 14:53:44 UTC naar main gemerged, terwijl #108 als opvolger nog open stond. Daardoor gaf #108 conflicten in `site/index.html`, `site/homepage.js`, `site/homepage-niveaus.js`, `site/ontwerp/tests/homepage-b.cjs`, `site/ontwerp/tests/LEESMIJ.md` en dit register.
+- Op aanwijzing van de eigenaar is #108 leidend: main is in #108 samengevoegd en bij de vijf sitebestanden is de versie van #108 behouden. `site/homepage.css` was in beide gelijk.
+- Vooraf vergeleken: #108 bevat alles uit #105 (foutmelding bij ontbrekende catalogus, oude #wiskunde-links, uitleg bij het niveaufilter, breedtecontrole). De homepagetest van #108 is uitgebreider (11 breedtes 320–1920 px in plaats van 9).
+- Werkregister: de nieuwe opzet van #108 is behouden. De oude afsprakentabel van main is vervallen; die afspraken staan nu in [ONTWERPSTANDAARD.md](ONTWERPSTANDAARD.md). Het afrondingsverslag van #105 staat hieronder als historisch deel.
+- Publicatie: online staat `ed46401`. Na een merge van #108 publiceert de nachtcontrole om 23:00 de homepage van #108, maar alleen als alle controles slagen. Zonder merge van #108 gaat om 23:00 de homepage van #105 online.
 
-Historisch CI-bewijs van PR #102: [Controle en zip — geslaagde lichte controle](https://github.com/jtreinders/Oefenlab/actions/runs/39955158987). Deze CI geldt voor die eerdere proefwijziging. **Statuscorrectie: PR #102 is inmiddels wel gemerged op 23 oktober om 15:13:31 (Europe/Amsterdam); zie J.**
+## Historisch: J. Afronding homepage B (#105) — 23 oktober 2026
 
-## J. Afronding homepage B — 23 oktober 2026
+Dit deel komt uit PR #105 (gemerged om 14:53:44 UTC) en is ongewijzigd overgenomen. De homepagecode uit #105 is vervangen door die van #108; de bevindingen hieronder blijven als bewijs bewaard.
 
 - Nieuwe eigen branch `design/homepage-b-afronden-20261023` vanaf actuele main `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`. PR #93 en #102 allebei gesloten en gemerged; eerdere vermelding van #102 als open gecorrigeerd. Alleen PR #97 stond nog open, zonder overlap. Main opnieuw gecontroleerd vóór de wijzigingscommit; ongewijzigd.
 - Op opdracht van de eigenaar is **de voorgestelde definitieve B in `site/index.html` voorbereid op de aparte branch**. Dit is geen publicatie of merge. Nieuwe `site/homepage.css`, `site/homepage.js` en `site/homepage-niveaus.js`; geen wijziging aan labs, catalogus, gedeelde bestanden of workflows.
