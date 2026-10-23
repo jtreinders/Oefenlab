@@ -13,9 +13,9 @@ Statuscodes: **Afgesproken** = ontwerpkeuze van eigenaar; **Proef** = alleen in 
 | Afbeeldingen | Behoud vertrouwde afbeelding per app, liggende 2:1-kaarten | **Afgesproken; proef** | Afbeeldingspaden en ontbrekende plaatjes in browser controleren |
 | Lettertypen | Bricolage Grotesque voor koppen; Atkinson Hyperlegible voor tekst, bediening en instructies | **Afgesproken; proef, te toetsen** | Controleer CSS-volgorde, daadwerkelijke rendering en mobiele leesbaarheid |
 | Visuele identiteit | Licht ruitjespapier, bestaande vakkleuren, herkenbare kaarten | **Afgesproken; gedeeltelijk proef** | Versie B duidelijker vormgeven zonder beeldkaarten kwijt te raken |
-| Navigatie | Duidelijke vakkeuze, directe toegang tot Rekenen, Oefentoetsen, Presentaties | **Afgesproken; proef** | Toets navigatie op iPhone; alle echte links laten werken |
+| Navigatie | Duidelijke vakkeuze, directe toegang tot Rekenen, Oefentoetsen, Presentaties | **Afgesproken; proef verder uitgewerkt** | Vaktegels, actieve selectie en mobiel raster browser-testen |
 | Zoeken | Zoeken in de volledige actuele catalogus | **Proef; te toetsen** | Test alle 36 onderdelen, lege resultaten, toetsenbord, schermlezers |
-| Filters | Filter op vak, niveau en type | **Proef; te toetsen** | Normaliseer niveau-metadata; huidige labels zijn vrije tekst |
+| Filters | Filter op vak, niveau en type; filters kunnen worden gewist | **Proef; reset toegevoegd; te toetsen** | Normaliseer niveau-metadata; huidige labels zijn vrije tekst |
 | Linkcompatibiliteit | Bestaande links, hashlinks en terugnavigatie behouden | **Afgesproken; open** | Test oude deep links, hashfilters en browser-terug |
 | Publicatie | Eerst testen, dan gerichte goedkeuring voor productie | **Open** | CI en echte browsercontrole; geen ongecontroleerde merge |
 
@@ -53,3 +53,11 @@ Statuscodes: **Afgesproken** = ontwerpkeuze van eigenaar; **Proef** = alleen in 
 
 ## F. Verificatiegrens
 De eerdere proefcode koppelt catalogus en kaartafbeeldingen en maakt Rekenen als apart vak zichtbaar **zonder** de productiecatalogus te wijzigen. Dat is nog geen bewezen productieklare implementatie. In dit register betekent 'proef' nooit 'getest' of 'gepubliceerd'.
+
+## G. Laatste uitvoering — homepage B
+- Vaktegels dynamisch uit `VAKKEN`, met Rekenen als zelfstandige proefcategorie; geen wijziging aan de productiecatalogus.
+- Afbeeldingen van apps uit `plaatje` blijven op de kaarten; ontbrekende afbeeldingen worden in de preview verborgen.
+- Actieve vaktegel herkenbaar gemaakt; filter-reset toegevoegd; niveau heet voorlopig 'Niveaulabel'.
+- CSS-volgorde voor versie B gecorrigeerd zodat proefopmaak voorrang heeft.
+- Compact raster voor mobiele vakkeuze toegevoegd.
+- **Nog niet getest:** daadwerkelijke iPhone/desktopweergave, gebroken plaatjes, alle 36 links, CI en live publicatie. Volgende stap: deze verificatie en vervolgens gecontroleerde preview.
