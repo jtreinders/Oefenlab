@@ -43,6 +43,10 @@ function contrast(foreground, background) {
   const reset = () => page.locator('#reset-filters').click();
   await page.goto(url);
   await test('Catalogus: elk onderdeel precies eenmaal en bij het juiste vak', async () => {
+    const registered = context.window.VAKKEN;
+    assert.equal(registered.filter(s=>s.id==='rekenen').length,1,'Rekenen moet in VAKKEN geregistreerd zijn');
+    assert.ok(!catalog.some(x=>x.vak==='wiskunde'&&x.onderwerp==='rekenen'),'Geen virtuele herindeling van Rekenen');
+    for(const item of catalog)assert.ok(registered.some(s=>s.id===item.vak&&s.onderwerpen.some(t=>t.id===item.onderwerp)),item.titel);
     await checkTitles(catalog);
     const groups = await page.locator('#results > section').evaluateAll(sections => sections.map(s => ({ subject:s.querySelector('h2').textContent, titles:[...s.querySelectorAll('.app-link, .tile > strong')].map(a=>a.textContent) })));
     const subjects = [...context.window.VAKKEN, {id:'rekenen',naam:'Rekenen'}];
@@ -239,7 +243,7 @@ function contrast(foreground, background) {
       assert.ok(dimensions.scroll<=dimensions.inner+1,JSON.stringify(dimensions));
       const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
       assert.ok(fields.every(x=>x.height>=44&&x.width>=44),JSON.stringify(fields.filter(x=>x.height<44||x.width<44)));
-      if([320,390,1280].includes(width)){
+      if([320,375,390,430,768,1280].includes(width)){
         await page.evaluate(()=>window.scrollTo(0,0));
         await page.screenshot({path:path.join(output,'homepage-b-'+width+'.png')});
         if(finalHome&&width===1280)await page.locator('#results > section').first().screenshot({path:path.join(output,'homepage-b-kaarten-1280.png')});
