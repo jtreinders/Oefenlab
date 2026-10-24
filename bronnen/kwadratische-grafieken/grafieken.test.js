@@ -1,0 +1,12 @@
+"use strict";
+const assert=require("node:assert/strict");
+const g=require("./grafieken.js");
+for(const [a,b,c,level,count] of [[1,0,1,0,0],[1,0,0,0,1],[1,0,-4,0,2],[-1,0,4,0,2],[2,-4,2,0,1]]){
+ const r=g.analyze(a,b,c,level);assert.equal(r.count,count);
+ for(const p of r.intersections)assert.ok(Math.abs(a*p.x*p.x+b*p.x+c-level)<1e-9);
+ const drawing=g.plot(a,b,c,level);assert.match(drawing.svg,/<svg /);assert.equal(drawing.points.length,161);
+}
+for(let i=0;i<1000;i++){const n=i/1000;const p=g.generate(()=>n);assert.equal(p.answer,g.analyze(p.coefficients.a,p.coefficients.b,p.coefficients.c,p.level).count);}
+assert.throws(()=>g.analyze(0,2,3));
+assert.throws(()=>g.plot(1,2,3,0,{width:0,height:10}));
+console.log("Grafieken: tests geslaagd.");
