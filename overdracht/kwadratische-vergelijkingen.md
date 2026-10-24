@@ -1,0 +1,32 @@
+# Overdracht — Kwadratische vergelijkingenlab
+
+Status: fase 1 prototype, ter controle. Branch: `feat/kwadratische-vergelijkingen-fase1`.
+
+## Doel en doelgroep
+Zelfstandig oefenlab kwadratische vergelijkingen voor 3 vwo. Het lesboek is uitsluitend gebruikt als didactische achtergrond. **In de leerlinginterface nooit methodenamen, hoofdstuknummers, paragraafnummers of boekopgaven vermelden.**
+
+## Fase 1
+- `site/wiskunde/kwadratische-vergelijkingen/index.html`: zelfstandig HTML-prototype.
+- Uitleg: nulproductregel met voorbeeld.
+- Oefenen: generator van twee gehele nulpunten, volgorde-onafhankelijke controle, drie hints en score voor zelfstandig goede antwoorden.
+- Vrij proberen: instelbare a, b, c, grafiek, discriminant en nulpunten.
+- Werkvormen: Uitleg → Oefenen → Vrij proberen.
+- Geen wijzigingen aan bestaande apps, gedeelde componenten of catalogus.
+
+## Bekende beperkingen en te controleren
+- Geen automatische browser- of CI-test uitgevoerd in deze connectoromgeving.
+- Score is alleen in de huidige sessie aanwezig en registreert per opgave de eerste controle; dit gedrag moet nog didactisch worden gevalideerd.
+- De grafiek gebruikt een vast venster en SVG-clipping; visueel testen op mobiel, digibord en Safari.
+- Fase 1 behandelt nog niet kwadraat afsplitsen, abc-formule, methodekeuze of toepassingsopgaven.
+- Catalogusregistratie en kaartafbeelding ontbreken bewust: pas toevoegen na beoordeling van het prototype.
+- Wiskundige validatie en toegankelijkheidstest zijn vereist vóór release.
+
+## Vervolg na akkoord
+1. Wiskundige tests voor generator, oplossingen en discriminant.
+2. Uitbreiding met kwadraat afsplitsen en abc-formule.
+3. Adaptieve oefenreeksen met onderscheid zelfstandig/met hulp.
+4. Methodekeuze en toepassingen.
+5. Catalogusregistratie en publicatie na afzonderlijk release-akkoord.
+
+## Ontwerpafspraken
+Volg `AGENTS.md`, `overdracht/ONTWERPSTANDAARD.md` en `overdracht/ONTWIKKELAFSPRAKEN.md`. Geen merge zonder expliciete goedkeuring.
