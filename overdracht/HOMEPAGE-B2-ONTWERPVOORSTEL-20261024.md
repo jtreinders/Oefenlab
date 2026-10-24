@@ -46,3 +46,20 @@ Controleer minimaal breedtes 375, 390, 768, 1280 en 1920 px; geen horizontale ov
 
 ## Aanbevolen volgorde
 Eerst visueel ontwerpvoorstel en acceptatie van de B2-scope; daarna een kleine implementatie-PR met regressietests; vervolgens pas gecontroleerd mergen volgens `AGENTS.md`. Geen automatische merge van dit voorstel als toestemming voor een onbesproken herontwerp.
+
+## Besluiten eigenaar — vervolg 24 oktober 2026
+- Het **vakfilter** verdwijnt uit de zichtbare homepage; de vaktegels blijven de primaire vaknavigatie. Zorg dat alle vakken bereikbaar blijven en dat zoekresultaten en reset correct werken.
+- Het **typefilter** verdwijnt eveneens uit de zichtbare homepage. Het type blijft als catalogusmetadata en op kaarten beschikbaar; verwijder geen data.
+- **Zoeken** en **niveaufilter** blijven zichtbaar en functioneel.
+- Reserveer in de ontwerpdocumentatie ruimte voor **Nederlands, Geschiedenis, Duits en Frans**. Maak deze vakken pas zichtbaar zodra er echte inhoud voor is; geen lege tegels.
+- **Economie, Maatschappijleer en Informatica** blijven optionele toekomstige vakken.
+- Voorbereidende vakgroepen: Rekenen en wiskunde; Natuurwetenschappen; Mens en maatschappij; Talen; Technologie. Het raster blijft voorlopig één geheel; nog geen verplichte groepskoppen in de homepage.
+- Nieuwe vakkleuren zijn **voorstellen, niet definitief**. Beoordeel de volledige set samen op onderlinge herkenbaarheid en toegankelijk contrast, met bijzondere aandacht voor overlap Duits/Scheikunde, Frans/Engels en Nederlands/Aardrijkskunde. Bestaande vakkleuren blijven ongewijzigd.
+- De besluiten geven richting aan B2, maar vormen **geen toestemming om zonder visuele controle de productiehomepage te vervangen**.
+
+### Aangepaste B2-acceptatiecriteria
+1. Er is geen zichtbaar vak- of type-dropdownfilter meer; vaktegels, zoeken en niveaufilter werken.
+2. Alle catalogusitems blijven via de homepage bereikbaar, inclusief zoekopdrachten en het overzicht **Alles**.
+3. Terug/vooruit, oude fragmentlinks, wissen van filters en resultaatmeldingen blijven werken.
+4. Geen lege toekomstige vaktegels of nieuwe vakregistraties zonder inhoud.
+5. Regressietests verifiëren dat bestaande kaartsoorten als metadata zichtbaar blijven.
