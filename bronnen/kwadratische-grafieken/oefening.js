@@ -2,7 +2,8 @@
 (function(root){"use strict";
 function mount(host,api=root.KwadratischeGrafieken){
  if(!host||!api)throw Error("Grafiekcontainer of grafiekenmodule ontbreekt.");
- let problem=api.generate(),checked=false;
+ let problem=api.generate(),checked=false,view=null;
+ const fixedView=()=>{const {a,b,c}=problem.coefficients;const top=api.analyze(a,b,c,0).vertex;const span=6;const f=x=>a*x*x+b*x+c;const edge=Math.max(Math.abs(f(top.x-span)),Math.abs(f(top.x+span)),10,Math.abs(top.y));return {xmin:top.x-span,xmax:top.x+span,ymin:Math.min(-10,top.y-2),ymax:Math.max(10,edge+2)};};
  const doc=host.ownerDocument;
  const make=(tag,text)=>{const el=doc.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
  const title=make("h3","Parabool en horizontale lijn");
@@ -16,14 +17,14 @@ function mount(host,api=root.KwadratischeGrafieken){
  const lineLabel=make("label","Hoogte van de horizontale lijn");
  const line=make("input");line.type="range";line.setAttribute("aria-label","Hoogte van horizontale lijn");line.min="-10";line.max="10";line.step="1";line.value=String(problem.level);
  const lineValue=make("output");lineValue.textContent="y = "+problem.level;
- line.id="kwadratisch-lijnniveau";lineLabel.htmlFor=line.id;lineLabel.append(line,lineValue);
+ line.id="kwadratisch-lijnniveau-"+Math.random().toString(36).slice(2);lineLabel.htmlFor=line.id;lineLabel.append(line,lineValue);
  const explore=make("p","Verschuif de horizontale lijn en onderzoek hoe het aantal snijpunten verandert.");
  const next=make("button","Volgende");next.type="button";
  const status=make("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const controls=make("div");controls.append(label,check,next);
  host.append(title,question,explore,lineLabel,graph,controls,status);
- function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false}).svg;}
- function newProblem(){problem=api.generate();checked=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
+ function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false,bounds:view}).svg;}
+ function newProblem(){problem=api.generate();view=fixedView();checked=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
  line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;select.value="";status.textContent="";draw();});
  check.addEventListener("click",()=>{
   if(checked)return;
@@ -34,7 +35,7 @@ function mount(host,api=root.KwadratischeGrafieken){
   draw();
  });
  next.addEventListener("click",newProblem);
- draw();
+ view=fixedView();draw();
  return {next:newProblem,destroy(){host.replaceChildren();}};
 }
 const api=Object.freeze({mount});
