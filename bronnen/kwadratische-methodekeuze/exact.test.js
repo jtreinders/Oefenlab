@@ -21,3 +21,14 @@ for(const bad of ["", "1/0", "Math.sqrt(2)", "alert(1)", "sqrt(-1)", "1+", "(1+2
  assert.throws(()=>exact.parse(bad),undefined,"Moet weigeren: "+bad);
 }
 console.log("Exacte antwoordcontrole: basistests geslaagd.");
+
+assert.deepEqual(exact.quadraticRoots(1,0,1),[]);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:0,c:1},[]).correct,true);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:2,c:1},["-1"]).correct,true);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:2,c:1},["-1","-1"]).correct,false);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:0,c:-8},["2√2","-√8"]).correct,true);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:0,c:-8},["2.828427","-2.828427"]).correct,false);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:0,c:-8},["2,83","-2,83"],"afgerond",2).correct,true);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:0,c:-8},["2,82","-2,82"],"afgerond",2).correct,false);
+assert.equal(exact.checkQuadraticAnswers({a:2,b:1,c:-1},["1/2","-1"]).correct,true);
+assert.equal(exact.checkQuadraticAnswers({a:1,b:0,c:-2},["√2","-√2"]).correct,true);
