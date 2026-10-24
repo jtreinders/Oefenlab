@@ -27,10 +27,11 @@ function feedback(message){
 }
 let problem,hints=0;
 let graphProgress={total:0,independent:0,helped:0};
+const methodeProgress={total:0,independent:0,helped:0};
 let progress={total:0,independent:0,helped:0,checked:false,help:false,done:false};
 try{const saved=JSON.parse(localStorage.getItem('kwadratische_voortgang'));if(saved&&['total','independent','helped'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0))progress={...progress,total:saved.total,independent:saved.independent,helped:saved.helped};}catch{}
 function renderScore(){
- $('score').textContent='Vergelijkingen — zelfstandig goed: '+progress.independent+' · Goed met hulp: '+progress.helped+' · Afgerond: '+progress.total+' | Totaal inclusief grafieken — zelfstandig goed: '+(progress.independent+graphProgress.independent)+' · Goed met hulp: '+(progress.helped+graphProgress.helped)+' · Afgerond: '+(progress.total+graphProgress.total);
+ $('score').textContent='Vergelijkingen — zelfstandig goed: '+progress.independent+' · Goed met hulp: '+progress.helped+' · Afgerond: '+progress.total+' | Totaal inclusief grafieken — zelfstandig goed: '+(progress.independent+graphProgress.independent+methodeProgress.independent)+' · Goed met hulp: '+(progress.helped+graphProgress.helped+methodeProgress.helped)+' · Afgerond: '+(progress.total+graphProgress.total+methodeProgress.total);
  try{localStorage.setItem('kwadratische_voortgang',JSON.stringify(progress));}catch{}
 }
 function reset(){hints=0;progress={...progress,checked:false,help:false,done:false};$('antwoord1').value='';$('antwoord2').value='';feedback('');}
@@ -59,7 +60,6 @@ svg.innerHTML=s;}
 ["a","b","c"].forEach(id=>$(id).addEventListener("input",graph));newProblem();graph();function renderGraphScore(){ $('grafiek-score').textContent='Grafiekopgaven — zelfstandig goed: '+graphProgress.independent+' · Goed met hulp: '+graphProgress.helped+' · Beoordeeld: '+graphProgress.total;try{localStorage.setItem('kwadratische_grafiek_voortgang',JSON.stringify(graphProgress));}catch{}}
 try{const saved=JSON.parse(localStorage.getItem('kwadratische_grafiek_voortgang'));if(saved&&['total','independent','helped'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0)&&saved.independent+saved.helped<=saved.total)graphProgress=saved;}catch{}
 renderGraphScore();renderScore();KwadratischeGrafiekOefening.mount($("grafiek-opgave"),undefined,({correct,independent})=>{graphProgress.total++;if(correct){if(independent)graphProgress.independent++;else graphProgress.helped++;}renderGraphScore();renderScore();});
-const methodeProgress={total:0,independent:0,helped:0};
 try{const saved=JSON.parse(localStorage.getItem('kwadratische_methode_voortgang'));if(saved&&['total','independent','helped'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0)&&saved.independent+saved.helped<=saved.total)Object.assign(methodeProgress,saved);}catch{}
 let methodeOpgave,methodeKlaar=false,methodeFout=false;
 function methodeScore(){
@@ -85,5 +85,5 @@ $('methode-controleer').addEventListener('click',()=>{
  methodeScore();renderScore();
 });
 $('methode-volgende').addEventListener('click',methodeNieuw);
-methodeNieuw();methodeScore();
+methodeNieuw();methodeScore();renderScore();
 </script><script src="../../terug.js" defer></script></body></html>
