@@ -154,3 +154,48 @@ De sitebrede run startte vóór toevoeging van album.html. Deze nieuwe pagina is
 
 Git diff --check: geslaagd. Geen wijzigingen in de rekenengine, gedeelde stijlen, tools of workflows.
 Niet uitgevoerd: fysieke tablet, Safari/WebKit, schermlezer en leerlingproef. Geen merge of publicatie.
+
+Herstel PR #172 — testverwachtingen schema 5
+
+Gecontroleerd tegen bijgewerkte main 7f3dc08. Geen productiecode, prijzen,
+rekenengine of workflow gewijzigd voor deze reparatie.
+
+- node --test bronnen/rekenhuis/tests/model.test.mjs: geslaagd (exit 0).
+- node bronnen/rekenhuis/tests/phase5g.test.mjs: 12/12 geslaagd, inclusief
+  expliciete controles voor migratie van schema 1, 2, 3 en 4 naar 5.
+- browser-phase5a.cjs: geslaagd; negen schermbreedte/score-combinaties,
+  beheersing, abort, quota, locks, beschadiging, tabs, transport en dubbele ontvangst.
+- browser-phase5b.cjs: geslaagd; zichtbare sommen en echte leerlingroute op
+  390/768/1280 px, opslagfouten en retry zonder dubbele betaling.
+- browser-phase5c.cjs: geslaagd op 390/768/1280 px, ook geblokkeerde opslag.
+- browser-phase5g.cjs: geslaagd op 390/768/1280 px.
+- bouw-browser.py --check: Rekenhuis 37 en Rekenlab 41 modules in orde.
+- python3 tools/controleer.py: 98 HTML-bestanden, alles in orde.
+- git diff --check: geslaagd.
+
+Lokale browseromgeving: Playwright 1.47.0 (gelijk aan de Rekenhuis-CI),
+REKENHUIS_BROWSER=/usr/bin/chromium, PYTHON=python3. Node v24.19.0;
+GitHub Actions controleert daarnaast de in de workflow vastgelegde Node 20.
+
+Aanvullend:
+- node --test bronnen/rekenlab/tests/model.test.mjs: geslaagd (exit 0).
+- Sitebrede tools/browsertest.py met aanwezige Chromium via de asynchrone
+  BrowserType.launch, zonder wijziging van het testscript: 81 pagina's in orde.
+  Alleen de twee bekende mobiele Schakelingenlab-waarschuwingen.
+- Gerichte browser-garden-quality.cjs: geslaagd op 390/768/1280 px en bij
+  geblokkeerde opslag; oudere backup behoudt latere betaalde aankopen.
+
+De eerste volledige browserrun passeerde beide gerepareerde versieasserties,
+maar ontdekte een boomproeffixture zonder bijgewerkte albumclaim. Die fixture
+verwerkt nu de claim vóór het openen met de bestaande modelroutine en test
+expliciet de leesset. Bij controle van de aansluitende tuinproef is ook de
+verouderde verwachting van verdwenen aankopen bij backupherstel bijgewerkt.
+Beide correcties volgen de bestaande, gedocumenteerde schema-5-functionaliteit;
+geen productiecode aangepast en volledige savevergelijkingen behouden.
+
+Volledige herhaling na de fixturecorrecties:
+- browser.cjs: geslaagd (exit 0), inclusief alle fase-1/3/4-, 4B-, 4C- en
+  4D-regressies, muis/touch/toetsenbord, imports en eigen proefopslag.
+  Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
+- De gecorrigeerde boomfixture en tuin-import zijn op alle drie breedtes
+  doorlopen binnen de volledige run.

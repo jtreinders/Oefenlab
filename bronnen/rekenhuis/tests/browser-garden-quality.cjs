@@ -26,7 +26,9 @@ module.exports=async function({browser,base,failures=[],out}){
   }
   const done=await state();assert.equal(done.inventory.length,16);await pg.reload();await pg.waitForLoadState('networkidle');assert.deepEqual(await state(),done);
   const download=pg.waitForEvent('download');await pg.locator('#export').click();const file=await download;const downloaded=await fs.readFile(await file.path(),'utf8');assert.deepEqual(JSON.parse(downloaded),done);
-  await pg.locator('#import').setInputFiles({name:'proef.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))});await pg.locator('#feedback').filter({hasText:'hersteld'}).waitFor();assert.deepEqual(await state(),initial);
+  // Een oudere backup herstelt de indeling; latere aankopen blijven betaald en opgeborgen.
+  const restored=structuredClone(initial);restored.inventory.push(...done.inventory.filter(i=>!initial.inventory.some(old=>old.id===i.id)).map(i=>({...i,placement:null})));restored.spentCoins=done.spentCoins;restored.coins=done.coins;
+  await pg.locator('#import').setInputFiles({name:'proef.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))});await pg.locator('#feedback').filter({hasText:'hersteld'}).waitFor();assert.deepEqual(await state(),restored);
   assert.equal(await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1')),normal);
   await pg.goto(url);await pg.waitForLoadState('networkidle');assert.equal(await pg.locator('#world image[href$=".webp"]').count(),0);assert.equal(await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1')),normal);
   await pg.goto(url+'tuinvergelijking.html');await pg.waitForLoadState('networkidle');const trialSave=await pg.evaluate(k=>localStorage.getItem(k),key);

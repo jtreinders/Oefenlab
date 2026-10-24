@@ -33,9 +33,9 @@ test('5G: geen bewijs met hints, onder niveau, één variant of herhaalde vragen
  }
 });
 test('5G: oud schema 1–4 behoudt alle economie en bezit; migratie is idempotent',()=>{
- for(const name of ['phase1','phase2','phase3']){const old=JSON.parse(readFileSync(new URL('./fixtures/'+name+'.json',import.meta.url)));const s=importGame(JSON.stringify(old));for(const k of ['coins','earnedCoins','spentCoins','inventory','receipts','mastered','boosters'])assert.deepEqual(s[k],old[k]);assert.deepEqual(importGame(exportGame(s)),s);assert.equal(s.progression.legacyRights.length,60);}
+ for(const name of ['phase1','phase2','phase3']){const old=JSON.parse(readFileSync(new URL('./fixtures/'+name+'.json',import.meta.url)));const s=importGame(JSON.stringify(old));assert.equal(s.schemaVersion,5);for(const k of ['coins','earnedCoins','spentCoins','inventory','receipts','mastered','boosters'])assert.deepEqual(s[k],old[k]);assert.deepEqual(importGame(exportGame(s)),s);assert.equal(s.progression.legacyRights.length,60);}
  const old=newGame();reward(old,simulate());old.schemaVersion=4;delete old.progression;
- const s=importGame(JSON.stringify(old));assert.equal(s.progression.xpHighWater,30);assert.equal(proofSkills(s).size,0);
+ const s=importGame(JSON.stringify(old));assert.equal(s.schemaVersion,5);assert.deepEqual(importGame(exportGame(s)),s);assert.equal(s.progression.xpHighWater,30);assert.equal(proofSkills(s).size,0);
 });
 test('5G: legacysets uit eigen bezit, voorbeelden en duplicaten tellen niet; claims blijven',()=>{
  const s=newGame();assert.equal(setOverview(s).filter(s=>s.awarded).length,0);

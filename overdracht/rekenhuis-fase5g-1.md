@@ -125,3 +125,32 @@ koppen en gewone lijsten blijven beschikbaar voor hulptechnologie.
 Geen fysieke tablet-, Safari/WebKit-, schermlezer- of leerlingproef uitgevoerd.
 Geen hosting/publicatie of merge uitgevoerd. Een latere economische activatie
 vraagt een afzonderlijke fase en controle van de bonusadministratie.
+
+## Herstel PR #172 — verouderde browsertestverwachtingen
+
+De opslagimplementatie en bovenstaande migratieroute gebruiken terecht schema 5.
+De algemene browsercontrole en de visuele proef verwachtten nog schema 4.
+Beide controles volgen nu de versie van `newGame()` uit de bestaande opslagmodule;
+er is geen gedeelde schemaconstante en voor deze testreparatie is de productiecode
+niet gewijzigd. De specifieke 5G-migratietest controleert expliciet dat elk schema
+1–4 versie 5 oplevert, met behoud van gegevens en een stabiele export/import.
+Historische fixtureversies en ongeldige versie 999 blijven bewust hardgecodeerd.
+De overige opslagversie-asserties zijn gecontroleerd; geen verouderde verwachting
+van versie 4 meer gevonden. Ook de oude schema-4-testnaam is bijgewerkt.
+
+De PR-branch is zonder conflicten bijgewerkt met main `7f3dc08`, zodat de echte
+Rekenlab-koppeling wordt gecontroleerd met de inmiddels gemergde fase 3A.
+Open PR's #162, #171 en #175 bevatten geen noodzakelijke Rekenhuis-voorganger.
+De actuele gebruikersopdracht voor deze reparatie vervangt de eerdere beperking
+“geen merge”; merge blijft afhankelijk van alle geslaagde controles.
+
+De volledige browserrun ontdekte daarnaast een oude boomproeffixture die
+rechtstreeks meubels kocht, buiten de browsertransacties om. Die fixture werkt
+nu vóór het openen de albumclaims bij via de bestaande `refreshProgression`;
+de verwachte leessetclaim wordt expliciet gecontroleerd. De volledige vergelijking
+van opgeslagen gegevens blijft behouden. Dit is uitsluitend testvoorbereiding.
+De aansluitende tuinproef verwachtte bij herstel nog dat latere aankopen
+verdwijnen. De schema-5-import bewaart die volgens het gedocumenteerde contract
+opgeborgen en houdt de uitgaven vast. De test controleert nu expliciet de oude
+indeling plus alle behouden, betaalde aankopen; de volledige savevergelijking
+blijft ook hier behouden.
