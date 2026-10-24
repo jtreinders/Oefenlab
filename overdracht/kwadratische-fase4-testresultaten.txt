@@ -1,0 +1,217 @@
+Fase 4 — lokale testuitvoer, 24 oktober 2026
+Basis 4f443bd; geen publicatie.
+
+=== rekenen ===
+✔ discriminant, dubbele wortel, geen wortels, breuken en lineaire gevallen (1.300462ms)
+✔ alle generatoren: 7000 reproduceerbare opgaven, substitutie, variatie en stappen (384.923865ms)
+✔ antwoordcontrole weigert leeg, ongeldige getallen, dubbele en verkeerde oplossingen (0.348535ms)
+✔ score: eerste goed, hulp, herstel, herhaling en hint na afronden (0.349816ms)
+✔ exacte parser: equivalente breuken, tekens, wortels en wortelbewerkingen (0.588079ms)
+✔ nul, één en twee reële oplossingen, inclusief negatieve a en gebroken wortels (0.67647ms)
+✔ parsergrenzen: ongeldige en nog niet ondersteunde notaties (0.463195ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 396.349798
+
+=== exact ===
+✔ 7000 generatoropgaven door de exacte integratiecontrole (134.81566ms)
+✔ exacte breuken, negatieve a, nul/een/twee reële oplossingen, irrationale wortels (1.262576ms)
+✔ gedocumenteerde grenzen en ongeldige invoer (0.89358ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.715973
+
+=== eindcontrole ===
+✔ methodekeuze onderscheidt geldig, efficiënt en niet rechtstreeks toepasbaar (20.295099ms)
+✔ 4000 grafieken: beide richtingen, alle aantallen en sliderbereik binnen vaste assen (232.638036ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 259.890595
+
+=== stappen ===
+✔ 1500 reproduceerbare generatoropgaven door alle tussenstappen (145.873259ms)
+✔ equivalente factoren, volgorde, schalen en lineaire nulvergelijkingen (1.125152ms)
+✔ afsplitsen: normaliseren, breukhelft, equivalent bordje, ± en tekenfouten (1.086425ms)
+✔ abc: negatieve a, correcte tekens, berekeningen en volledige noemer (0.932047ms)
+✔ nuloplossing, dubbele wortel, D=0 en geen reële oplossingen (1.817235ms)
+✔ ongeldige syntaxis, variabele noemers en code worden niet beoordeeld (0.44665ms)
+✔ score per hele opgave: eerste goed, fout, hint, opnieuw en dubbeltelling (1.561037ms)
+✔ elke stap heeft vier oplopende hints; status blijft per stap bewaard (1.016632ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.140447
+
+=== niveaus ===
+✔ basis/herleiden: 1000 onafhankelijke controles (77.731899ms)
+✔ basis/bordjes: 1000 onafhankelijke controles (51.968532ms)
+✔ basis/gemeenschappelijk: 1000 onafhankelijke controles (34.954701ms)
+✔ basis/merkwaardig: 1000 onafhankelijke controles (26.100407ms)
+✔ basis/factoren: 1000 onafhankelijke controles (113.160241ms)
+✔ basis/kwadraat: 1000 onafhankelijke controles (168.494294ms)
+✔ basis/abc: 1000 onafhankelijke controles (78.848129ms)
+✔ gevorderd/herleiden: 1000 onafhankelijke controles (94.166645ms)
+✔ gevorderd/bordjes: 1000 onafhankelijke controles (60.79909ms)
+✔ gevorderd/gemeenschappelijk: 1000 onafhankelijke controles (34.15584ms)
+✔ gevorderd/merkwaardig: 1000 onafhankelijke controles (37.848416ms)
+✔ gevorderd/factoren: 1000 onafhankelijke controles (162.785839ms)
+✔ gevorderd/kwadraat: 1000 onafhankelijke controles (183.192633ms)
+✔ gevorderd/abc: 1000 onafhankelijke controles (59.160518ms)
+✔ uitdaging/herleiden: 1000 onafhankelijke controles (47.017415ms)
+✔ uitdaging/bordjes: 1000 onafhankelijke controles (36.789321ms)
+✔ uitdaging/gemeenschappelijk: 1000 onafhankelijke controles (55.742277ms)
+✔ uitdaging/merkwaardig: 1000 onafhankelijke controles (47.695046ms)
+✔ uitdaging/factoren: 1000 onafhankelijke controles (132.106838ms)
+✔ uitdaging/kwadraat: 1000 onafhankelijke controles (140.116226ms)
+✔ uitdaging/abc: 1000 onafhankelijke controles (73.406589ms)
+✔ irrationale wortelvergelijkingen, schaal, volgorde, breuken en foutgevallen (1.484864ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1726.994925
+
+=== toepassen ===
+✔ oppervlakte/basis: 1000 onafhankelijke model- en domeincontroles (99.010076ms)
+✔ oppervlakte/gevorderd: 1000 onafhankelijke model- en domeincontroles (95.379196ms)
+✔ oppervlakte/uitdaging: 1000 onafhankelijke model- en domeincontroles (81.873399ms)
+✔ beweging/basis: 1000 onafhankelijke model- en domeincontroles (91.982668ms)
+✔ beweging/gevorderd: 1000 onafhankelijke model- en domeincontroles (81.355755ms)
+✔ beweging/uitdaging: 1000 onafhankelijke model- en domeincontroles (86.451835ms)
+✔ opbrengst/basis: 1000 onafhankelijke model- en domeincontroles (95.686049ms)
+✔ opbrengst/gevorderd: 1000 onafhankelijke model- en domeincontroles (80.094401ms)
+✔ opbrengst/uitdaging: 1000 onafhankelijke model- en domeincontroles (82.756054ms)
+✔ model-equivalentie, alle algebraïsche wortels, domein en eenheid apart beoordelen (0.694255ms)
+✔ exact en afgerond gescheiden, komma/punt, nauwkeurigheid en volgorde (0.41278ms)
+✔ methode kiezen, onderbouwen en oplossen: 1000 basis (217.95186ms)
+✔ methode kiezen, onderbouwen en oplossen: 1000 gevorderd (180.688267ms)
+✔ methode kiezen, onderbouwen en oplossen: 1000 uitdaging (176.522067ms)
+✔ methodefouten, onderbouwing, efficiënt versus geldig, late fout en hints (1.210258ms)
+✔ gemengde reeks: vormen en oplossingsgevallen geschud op basis (43.531384ms)
+✔ gemengde reeks: vormen en oplossingsgevallen geschud op gevorderd (57.280756ms)
+✔ gemengde reeks: vormen en oplossingsgevallen geschud op uitdaging (65.23871ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1551.953071
+
+=== grafiek ===
+✔ formule-invoer: machten, decimalen, breuken, scientific en ongeldige syntaxis (6.208135ms)
+✔ 12000 grafieken: onafhankelijke rationale D, top, symmetrie, wortels en automatisch venster (438.75286ms)
+✔ extremen, vrijwel raakpunten, lineaire randgevallen en begrensde zoom (19.993394ms)
+✔ SVG bevat schaal, verborgen voorspellingen, clipping en mathematisch juiste Béziersegmenten (23.847015ms)
+✔ snijpunten/basis: 1000 gecontroleerde grafiekoefeningen (32.389069ms)
+✔ snijpunten/gevorderd: 1000 gecontroleerde grafiekoefeningen (34.228167ms)
+✔ snijpunten/uitdaging: 1000 gecontroleerde grafiekoefeningen (25.706387ms)
+✔ top/basis: 1000 gecontroleerde grafiekoefeningen (47.271529ms)
+✔ top/gevorderd: 1000 gecontroleerde grafiekoefeningen (43.577325ms)
+✔ top/uitdaging: 1000 gecontroleerde grafiekoefeningen (44.346506ms)
+✔ verband/basis: 1000 gecontroleerde grafiekoefeningen (66.696754ms)
+✔ verband/gevorderd: 1000 gecontroleerde grafiekoefeningen (48.600838ms)
+✔ verband/uitdaging: 1000 gecontroleerde grafiekoefeningen (57.536845ms)
+✔ fout, hint, herkansen en equivalentie in grafische toepassingen (0.631693ms)
+✔ contrast van tekst, assen en zes onderscheiden curves tegen wit (0.313693ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 904.331016
+
+=== bron-exact ===
+Exacte antwoordcontrole: basistests geslaagd.
+
+=== bron-methode ===
+Methodekeuze: basistests geslaagd.
+
+=== bron-grafiek ===
+Grafieken: tests geslaagd.
+
+=== browser-final ===
+PASS: interactieve grafieken {'freeCases': 6, 'extremeScales': True, 'formulaAndCoefficients': True, 'multipleCurves': True, 'predictionBeforeReveal': True, 'exercises': 90, 'retention': True}
+PASS: zelfstandig toepassen en contexten {'contexts': 72, 'methods': 36, 'mixedAnswers': 126, 'inefficientAccepted': True, 'retention': True}
+PASS: niveaus en nieuwe generatoren {'legacy': 140, 'stepped': 60, 'solutionCounts': [0, 1, 2], 'levelRetention': True}
+PASS: tussenstappen {'kinds': 3, 'checkedStages': 24, 'retention': True, 'hints': 4, 'scorePerProblem': True}
+PASS: tussenstappen zichtbaar, zonder overloop en met Enter/spatie bedienbaar op 390px
+PASS: discriminantvergelijking werkelijk zichtbaar en oplosbaar op 390px (vier routes)
+PASS: behoud bij alle wissels {'exerciseVariants': 9, 'topicRoundTrips': 81, 'graphRetention': True, 'methodRetention': True}
+PASS: onderwerpnavigatie {'topics': 9, 'discriminantCases': 3, 'answerRetention': True}
+PASS: extra werkvormregressies {'graphCases': 6, 'methodCases': 3}
+PASS: grafiektoetsenbord, SVG-tekstalternatief, leesbare schaal en screenshots op 390px
+PASS: 390px, interactie, score, opslag, grafiek, netwerk en console
+PASS: interactieve grafieken {'freeCases': 6, 'extremeScales': True, 'formulaAndCoefficients': True, 'multipleCurves': True, 'predictionBeforeReveal': True, 'exercises': 90, 'retention': True}
+PASS: zelfstandig toepassen en contexten {'contexts': 72, 'methods': 36, 'mixedAnswers': 126, 'inefficientAccepted': True, 'retention': True}
+PASS: niveaus en nieuwe generatoren {'legacy': 140, 'stepped': 60, 'solutionCounts': [0, 1, 2], 'levelRetention': True}
+PASS: tussenstappen {'kinds': 3, 'checkedStages': 24, 'retention': True, 'hints': 4, 'scorePerProblem': True}
+PASS: tussenstappen zichtbaar, zonder overloop en met Enter/spatie bedienbaar op 768px
+PASS: discriminantvergelijking werkelijk zichtbaar en oplosbaar op 768px (vier routes)
+PASS: behoud bij alle wissels {'exerciseVariants': 9, 'topicRoundTrips': 81, 'graphRetention': True, 'methodRetention': True}
+PASS: onderwerpnavigatie {'topics': 9, 'discriminantCases': 3, 'answerRetention': True}
+PASS: extra werkvormregressies {'graphCases': 6, 'methodCases': 3}
+PASS: grafiektoetsenbord, SVG-tekstalternatief, leesbare schaal en screenshots op 768px
+PASS: 768px, interactie, score, opslag, grafiek, netwerk en console
+PASS: interactieve grafieken {'freeCases': 6, 'extremeScales': True, 'formulaAndCoefficients': True, 'multipleCurves': True, 'predictionBeforeReveal': True, 'exercises': 90, 'retention': True}
+PASS: zelfstandig toepassen en contexten {'contexts': 72, 'methods': 36, 'mixedAnswers': 126, 'inefficientAccepted': True, 'retention': True}
+PASS: niveaus en nieuwe generatoren {'legacy': 140, 'stepped': 60, 'solutionCounts': [0, 1, 2], 'levelRetention': True}
+PASS: tussenstappen {'kinds': 3, 'checkedStages': 24, 'retention': True, 'hints': 4, 'scorePerProblem': True}
+PASS: tussenstappen zichtbaar, zonder overloop en met Enter/spatie bedienbaar op 1280px
+PASS: discriminantvergelijking werkelijk zichtbaar en oplosbaar op 1280px (vier routes)
+PASS: behoud bij alle wissels {'exerciseVariants': 9, 'topicRoundTrips': 81, 'graphRetention': True, 'methodRetention': True}
+PASS: onderwerpnavigatie {'topics': 9, 'discriminantCases': 3, 'answerRetention': True}
+PASS: extra werkvormregressies {'graphCases': 6, 'methodCases': 3}
+PASS: grafiektoetsenbord, SVG-tekstalternatief, leesbare schaal en screenshots op 1280px
+PASS: 1280px, interactie, score, opslag, grafiek, netwerk en console
+PASS: interactieve grafieken {'freeCases': 6, 'extremeScales': True, 'formulaAndCoefficients': True, 'multipleCurves': True, 'predictionBeforeReveal': True, 'exercises': 90, 'retention': True}
+PASS: zelfstandig toepassen en contexten {'contexts': 72, 'methods': 36, 'mixedAnswers': 126, 'inefficientAccepted': True, 'retention': True}
+PASS: niveaus en nieuwe generatoren {'legacy': 140, 'stepped': 60, 'solutionCounts': [0, 1, 2], 'levelRetention': True}
+PASS: tussenstappen {'kinds': 3, 'checkedStages': 24, 'retention': True, 'hints': 4, 'scorePerProblem': True}
+PASS: tussenstappen zichtbaar, zonder overloop en met Enter/spatie bedienbaar op 1920px
+PASS: discriminantvergelijking werkelijk zichtbaar en oplosbaar op 1920px (vier routes)
+PASS: behoud bij alle wissels {'exerciseVariants': 9, 'topicRoundTrips': 81, 'graphRetention': True, 'methodRetention': True}
+PASS: onderwerpnavigatie {'topics': 9, 'discriminantCases': 3, 'answerRetention': True}
+PASS: extra werkvormregressies {'graphCases': 6, 'methodCases': 3}
+PASS: grafiektoetsenbord, SVG-tekstalternatief, leesbare schaal en screenshots op 1920px
+PASS: 1920px, interactie, score, opslag, grafiek, netwerk en console
+PASS: integratie-browser.js daadwerkelijk uitgevoerd {'generated': 7000, 'parserCalls': 14018, 'score': [7016, 7004, 12], 'seed': 147}
+PASS: grafieken met geblokkeerde opslag {'freeCases': 6, 'extremeScales': True, 'formulaAndCoefficients': True, 'multipleCurves': True, 'predictionBeforeReveal': True, 'exercises': 90, 'retention': True}
+PASS: nieuwe werkvormen met geblokkeerde opslag {'contexts': 72, 'methods': 36, 'mixedAnswers': 126, 'inefficientAccepted': True, 'retention': True}
+PASS: geblokkeerde localStorage
+
+=== controleer ===
+onderdelen.js: 39 onderdelen in 9 vakken
+97 html-bestanden gecontroleerd
+Alles in orde.
+
+=== repository-browser ===
+.................................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+81 pagina's in orde, 2 punt(en) om op te letten.
