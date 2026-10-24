@@ -1,6 +1,6 @@
 # Uitvoering fase 1 — Kwadratische Vergelijkingenlab 3 vwo
 
-Status: implementatieopdracht, nog geen geaccepteerde leerlingfunctionaliteit. Basis: actuele `main`. Lees `AGENTS.md`, `overdracht/ONTWERPSTANDAARD.md`, `overdracht/kwadratische-vergelijkingen-leerdoelen.md`, `overdracht/kwadratische-vergelijkingen-vervolgontwerp.md` en `overdracht/kwadratische-eindcontrole-pr150.md`. Het boek hoofdstuk 4 is de didactische referentie. Zie ook `overdracht/kwadratische-vergelijkingen-releaseplan.md` op `integratie/kwadratische-149-148`; neem dit document pas over na controle tegen main.
+Status: fase 1 geïmplementeerd op de bestaande branch van concept-PR #154; acceptatie door de eigenaar staat open. Zie [resultaat en fase-2-grenzen](kwadratische-fase1-resultaat.md). Basis: actuele `main`. Lees `AGENTS.md`, `overdracht/ONTWERPSTANDAARD.md`, `overdracht/kwadratische-vergelijkingen-leerdoelen.md`, `overdracht/kwadratische-vergelijkingen-vervolgontwerp.md` en `overdracht/kwadratische-eindcontrole-pr150.md`. Het boek hoofdstuk 4 is de didactische referentie. Zie ook `overdracht/kwadratische-vergelijkingen-releaseplan.md` op `integratie/kwadratische-149-148`; neem dit document pas over na controle tegen main.
 
 ## Fase 1: beoogde leerlingervaring
 - De leerling kiest **eerst een onderwerp**, vervolgens **Uitleg** of **Oefenen**. **Vrij proberen** is een gezamenlijke werkvorm en blijft vanuit elk onderwerp bereikbaar. Standaardvolgorde in de UI: Uitleg → Oefenen → Vrij proberen.

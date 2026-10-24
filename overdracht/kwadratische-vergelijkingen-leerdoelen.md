@@ -39,3 +39,14 @@ Dit document is een dekkingsaudit en geen bewijs dat ontbrekende functionaliteit
 
 ## Testbewijs basisuitbreiding
 Automatische rekencontroles omvatten 7.000 reproduceerbare opgaven over zeven onderwerpen, substitutie van oplossingen, antwoordcontrole, D<0/D=0/D>0, lineaire randgevallen en scoretelling zelfstandig/met hulp. Dit bewijst geen volledige dekking van de acceptatiecriteria hierboven. Zie het actuele TESTPLAN voor browserresultaten.
+
+## Fase 1 onderwerpgerichte omgeving — 24 oktober 2026, PR #154
+
+De acht onderwerpen hebben nu eigen uitleg met minimaal twee uitgewerkte voorbeelden
+en directe oefening. Grafiek en methodekeuze zijn ondergebracht bij hun onderwerp.
+Gemengd oefenen combineert de zeven bestaande generatoren. Voor discriminant is een
+basisoefening toegevoegd: D en het aantal reële oplossingen, inclusief D < 0, D = 0,
+D > 0 en negatieve a. Dit vervangt voor die basis de eerdere ontbrekende zelfstandige
+discriminantoefening. Kwadraat afsplitsen heeft een gelabeld vierkantmodel.
+De overige ontbrekende oefenvormen en acceptatiecriteria blijven gelden;
+zie [fase-1-resultaat](kwadratische-fase1-resultaat.md). Geen volledige dekkingsclaim.

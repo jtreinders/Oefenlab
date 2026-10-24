@@ -119,3 +119,23 @@ Chromium slaagt op 390, 768, 1280 en 1920 px in alle vijf werkvormen.
 Alle drie scoretotalen blijven na herladen behouden; onafgemaakte opgaven worden
 niet hersteld. Safari, schermlezer, echte mobiele apparaten, volledige WCAG-audit
 en een lesproef blijven handmatige vervolgcontroles.
+
+## Fase 1 onderwerpgerichte omgeving — PR #154
+
+De zes opdrachten uit de definitieve PR #150-controle blijven gelden.
+De gerichte browser voert aanvullend `onderwerpen-browser.js` op iedere breedte uit:
+acht onderwerpen met minstens twee uitgewerkte voorbeelden, directe Oefenen-route,
+gezamenlijk Vrij proberen, behoud van opgave/antwoorden/hints/foutmarkering en
+nuloplossingenkeuze, afzonderlijke oefenvarianten, geen dubbele score na onderwerpwissel,
+discriminant met 0/1/2 oplossingen en score met hulp. De oorspronkelijke algebra-,
+parser-, grafiek-, methode-, netwerk-, opslag- en toetsenbordassertions blijven aanwezig.
+Alle acht onderwerpen × drie werkvormen worden op 390, 768, 1280 en 1920 px op
+horizontale overloop gecontroleerd. Enter activeert onderwerpknoppen met zichtbare focus.
+
+De run schrijft zes reviewbeelden (uitleg, oefenen en vierkantmodel op 390/1280 px)
+naar `overdracht/screenshots/kwadratische-fase1/` en twintig extra werkvormbeelden
+naar `/tmp/fase1-*.png`. Dit zijn screenshots van een lokale server, geen publicatie.
+
+Actuele resultaten en grenzen:
+[overdracht](../../overdracht/kwadratische-fase1-resultaat.md) en
+[ruwe uitvoer](../../overdracht/kwadratische-fase1-testresultaten.txt).

@@ -18,12 +18,16 @@ with sync_playwright() as p:
   page.on('request',lambda r:external.append(r.url) if not r.url.startswith(base) else None)
   page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
   page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
-  page.locator('[data-mode=oefenen]').click()
+  print('PASS: onderwerpnavigatie',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/onderwerpen-browser.js').read_text()))
+  page.locator('[data-topic=factoren]').click();page.locator('[data-mode=oefenen]').click()
   page.evaluate('''window.exactCalls=0; const original=KwadratischeExact; window.KwadratischeExact={...original,checkQuadraticAnswers(...args){window.exactCalls++;return original.checkQuadraticAnswers(...args)}}''')
+  page.locator('[data-topic=voorkennis]').click();page.locator('[data-mode=oefenen]').click()
   page.locator('#onderwerp').focus();page.keyboard.press('Home');page.keyboard.press('ArrowDown');page.keyboard.press('Enter')
   assert page.locator('#onderwerp').input_value()=='bordjes'
   for kind in ['herleiden','bordjes','gemeenschappelijk','merkwaardig','factoren','kwadraat','abc']:
-   page.select_option('#onderwerp',kind)
+   topic={'herleiden':'voorkennis','bordjes':'voorkennis','gemeenschappelijk':'factoren','merkwaardig':'voorkennis','factoren':'factoren','kwadraat':'kwadraat','abc':'abc'}[kind]
+   page.locator('[data-topic='+topic+']').click();page.locator('[data-mode=oefenen]').click()
+   if page.locator('#onderwerp').is_visible():page.select_option('#onderwerp',kind)
    roots=page.evaluate('problem.roots')
    page.fill('#antwoord1',format(roots[0], 'g'))
    if len(roots)>1:page.fill('#antwoord2',format(roots[1], 'g'))
@@ -82,7 +86,7 @@ with sync_playwright() as p:
   for invalid in ['', '101']:
    page.fill('#a',invalid);assert 'Vul geldige getallen' in page.locator('#grafiek-info').inner_text()
   # Integratie PR #150: nieuwe werkvormen, hints, score en geen dubbeltelling.
-  page.locator('[data-mode=grafiek-oefenen]').click()
+  page.locator('[data-topic=grafiek]').click();page.locator('[data-mode=oefenen]').click()
   assert page.locator('#grafiek-opgave svg').count()==1
   graph_before=page.evaluate('graphProgress.total')
   graph_select=page.locator('#grafiek-opgave select')
@@ -99,7 +103,7 @@ with sync_playwright() as p:
   assert page.evaluate('graphProgress.helped')>=1
   page.locator('#grafiek-opgave button').filter(has_text='Controleer').click()
   assert page.evaluate('graphProgress.total')==graph_before+1
-  page.locator('[data-mode=methode-oefenen]').click()
+  page.locator('[data-topic=methode]').click();page.locator('[data-mode=oefenen]').click()
   assert page.locator('#methode-opgave').inner_text()
   method_before=page.evaluate('methodeProgress.total')
   recommended=page.evaluate('methodeOpgave.recommended')
@@ -111,7 +115,7 @@ with sync_playwright() as p:
   page.locator('#methode-volgende').click()
   assert page.locator('#methode-keuze').input_value()==''
   print('PASS: extra werkvormregressies',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/werkvormen-browser.js').read_text()))
-  page.locator('[data-mode=grafiek-oefenen]').click()
+  page.locator('[data-topic=grafiek]').click();page.locator('[data-mode=oefenen]').click()
   slider=page.locator('#grafiek-opgave input[type=range]');slider.focus()
   slider.press('Home');assert slider.input_value()=='-10'
   slider.press('ArrowRight');assert slider.input_value()=='-9'
@@ -120,13 +124,29 @@ with sync_playwright() as p:
   page.reload()
   assert page.evaluate('[progress.total,progress.independent,progress.helped,graphProgress,methodeProgress]')==stored
   for mode in ['grafiek-oefenen','methode-oefenen']:
-   page.locator('[data-mode='+mode+']').click()
+   page.locator('[data-topic='+('grafiek' if mode=='grafiek-oefenen' else 'methode')+']').click();page.locator('[data-mode=oefenen]').click()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
-   page.screenshot(path=f'/tmp/pr150-{width}-{mode}.png',full_page=True)
+   page.screenshot(path=f'/tmp/fase1-{width}-{mode}.png',full_page=True)
+  page.locator('[data-topic=kwadraat]').click()
   for mode in ['uitleg','oefenen','vrij']:
    page.locator('[data-mode='+mode+']').click()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
-   page.screenshot(path=f'/tmp/pr150-{width}-{mode}.png',full_page=True)
+   page.screenshot(path=f'/tmp/fase1-{width}-{mode}.png',full_page=True)
+  # Alle onderwerpen en werkvormen op iedere gevraagde breedte.
+  for topic in ['voorkennis','factoren','kwadraat','abc','discriminant','methode','gemengd','grafiek']:
+   page.locator('[data-topic='+topic+']').click()
+   for mode in ['uitleg','oefenen','vrij']:
+    page.locator('[data-mode='+mode+']').click()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,topic,mode)
+  page.locator('[data-topic=kwadraat]').focus();page.keyboard.press('Enter')
+  assert page.locator('[data-topic=kwadraat]').get_attribute('aria-pressed')=='true'
+  assert page.locator('[data-topic=kwadraat]').evaluate('(e)=>getComputedStyle(e).outlineWidth')=='3px'
+  if width in [390,1280]:
+   folder=ROOT/'overdracht/screenshots/kwadratische-fase1';folder.mkdir(parents=True,exist_ok=True)
+   page.screenshot(path=str(folder/f'{width}-uitleg.png'),full_page=True)
+   page.locator('#onderwerp-uitleg figure').screenshot(path=str(folder/f'{width}-vierkantmodel.png'))
+   page.locator('[data-mode=oefenen]').click()
+   page.screenshot(path=str(folder/f'{width}-oefenen.png'),full_page=True)
   assert page.locator('a').filter(has_text='Alle onderdelen').count()==1
   assert not errors and not external and not missing,(errors,external,missing)
   page.close();print(f'PASS: {width}px, interactie, score, opslag, grafiek, netwerk en console')
