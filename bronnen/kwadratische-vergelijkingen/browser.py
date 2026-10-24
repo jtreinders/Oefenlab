@@ -81,6 +81,38 @@ with sync_playwright() as p:
    assert expected in page.locator('#grafiek-info').inner_text()
   for invalid in ['', '101']:
    page.fill('#a',invalid);assert 'Vul geldige getallen' in page.locator('#grafiek-info').inner_text()
+  # Integratie PR #150: nieuwe werkvormen, hints, score en geen dubbeltelling.
+  page.locator('[data-mode=grafiek-oefenen]').click()
+  assert page.locator('#grafiek-opgave svg').count()==1
+  graph_before=page.evaluate('graphProgress.total')
+  graph_select=page.locator('#grafiek-opgave select')
+  graph_select.select_option('0')
+  page.locator('#grafiek-opgave button').filter(has_text='Hint').click()
+  assert 'Hint:' in page.locator('#grafiek-opgave [role=status]').inner_text()
+  # Zoek via het DOM alleen de juiste keuze; de grafiekopgave heeft een vaste interne toestand.
+  for option in ['0','1','2']:
+   graph_select.select_option(option)
+   page.locator('#grafiek-opgave button').filter(has_text='Controleer').click()
+   if 'Goed.' in page.locator('#grafiek-opgave [role=status]').inner_text():break
+  else:raise AssertionError('Geen geldige grafiekkeuze gevonden')
+  assert page.evaluate('graphProgress.total')==graph_before+1
+  assert page.evaluate('graphProgress.helped')>=1
+  page.locator('#grafiek-opgave button').filter(has_text='Controleer').click()
+  assert page.evaluate('graphProgress.total')==graph_before+1
+  page.locator('[data-mode=methode-oefenen]').click()
+  assert page.locator('#methode-opgave').inner_text()
+  method_before=page.evaluate('methodeProgress.total')
+  recommended=page.evaluate('methodeOpgave.recommended')
+  page.select_option('#methode-keuze',recommended)
+  page.locator('#methode-controleer').click()
+  assert page.evaluate('methodeProgress.total')==method_before+1
+  page.locator('#methode-controleer').click()
+  assert page.evaluate('methodeProgress.total')==method_before+1
+  page.locator('#methode-volgende').click()
+  assert page.locator('#methode-keuze').input_value()==''
+  for mode in ['grafiek-oefenen','methode-oefenen']:
+   page.locator('[data-mode='+mode+']').click()
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
   for mode in ['uitleg','oefenen','vrij']:
    page.locator('[data-mode='+mode+']').click()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
