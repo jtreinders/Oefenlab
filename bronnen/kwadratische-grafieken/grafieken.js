@@ -43,7 +43,7 @@ function plot(a,b,c,level=0,options={}){
 function generate(rng=Math.random){
  const pick=(lo,hi)=>{const u=rng();if(!Number.isFinite(u)||u<0||u>=1)throw Error("Ongeldige toevalsbron.");return lo+Math.floor(u*(hi-lo+1));};
  const a=pick(0,1)?1:-1,h=pick(-4,4),k=pick(-3,3),caseIndex=pick(0,2);
- const level=k+(caseIndex===0?a*pick(1,5):caseIndex===1?0:-a*pick(1,5));
+ const level=k+(caseIndex===0?-a*pick(1,5):caseIndex===1?0:a*pick(1,5));
  const b=-2*a*h,c=a*h*h+k;
  const info=analyze(a,b,c,level);
  if(info.count!==caseIndex)throw Error('Opgavecategorie en snijpunten komen niet overeen.');
