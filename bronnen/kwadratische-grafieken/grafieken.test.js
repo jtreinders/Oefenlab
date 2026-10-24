@@ -10,3 +10,10 @@ for(let i=0;i<1000;i++){const n=i/1000;const p=g.generate(()=>n);assert.equal(p.
 assert.throws(()=>g.analyze(0,2,3));
 assert.throws(()=>g.plot(1,2,3,0,{width:50,height:10}));
 console.log("Grafieken: tests geslaagd.");
+
+// Dwing elke categorie af met een deterministische toevalsbron.
+for(const a of [1,-1])for(let category=0;category<3;category++){
+ const values=[a===1?0.75:0.25,0.5,0.5,(category+0.1)/3,0.5];
+ let index=0;const p=g.generate(()=>values[index++]);
+ assert.equal(p.answer,category,'Categorie '+category+' bij a='+a);
+}
