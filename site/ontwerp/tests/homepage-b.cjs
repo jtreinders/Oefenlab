@@ -76,6 +76,20 @@ function contrast(foreground, background) {
     assert.equal(await page.locator('#subject option[value="nederlands"]').count(),0);
     await reset();
   });
+  await test('B2-vaktegels: zichtbare selectie, toegankelijke naam en vinkje', async () => {
+    await reset();
+    const rekenen = page.locator('[data-filter-vak="rekenen"]');
+    assert.equal(await rekenen.getAttribute('aria-label'), 'Toon vak Rekenen');
+    await rekenen.click();
+    assert.equal(await rekenen.getAttribute('aria-current'), 'true');
+    assert.ok(await rekenen.evaluate(e => e.classList.contains('is-active')));
+    assert.equal(await rekenen.evaluate(e => getComputedStyle(e, '::after').content), '"✓"');
+    const alles = page.locator('[data-filter-vak="all"]');
+    await alles.click();
+    assert.equal(await alles.getAttribute('aria-current'), 'true');
+    assert.equal(await rekenen.getAttribute('aria-current'), null);
+    await checkTitles(catalog);
+  });
   await test('Zoeken: alle titels, hoofdletters, witruimte en lege resultaten', async () => {
     for (const item of catalog) {
       await page.locator('#q').fill('  ' + item.titel.toLocaleUpperCase('nl') + '  ');
