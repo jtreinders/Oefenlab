@@ -10,11 +10,13 @@ function mount(host){
  function syncFields(){const c=current();if(c){for(const key of ['a','b','c'])$(key).value=scalarText(c[key]);$('functie').value=G.formula(c);}$('verkenner-voorspelling').value=c?.prediction||'';}
  function resetReveal(){for(const c of curves){c.revealed=false;c.prediction='';}$('verkenner-voorspelling').value='';}
  function fit(origin=true,only){view=G.bounds(only||curves,level,origin);}
+ // De hoogte k zoals de leerling die typte (1/2, 0,5, −3), in nette notatie.
+ function kText(){const s=String(level).trim(),F=root.KwadratischeFormule;try{return F.getal(s);}catch{return F.antwoord(s.replace(',','.'));}}
  function infoText(c){
   const i=G.analyze(c,level),z=G.analyze(c,0),base=c.name+': '+G.formula(c)+'. ';
   if(!i.vertex)return base+'Bij a = 0 is dit een rechte lijn, geen parabool. '+(c.revealed?'Aantal snijpunten met y = k: '+(i.count===Infinity?'oneindig':i.count)+'.':'Voorspel eerst de snijpunten.');
   let s=base+'a '+(i.a>0?'> 0':'< 0')+': de parabool opent '+i.direction+'. Top ≈ ('+G.fmt(i.axis)+'; '+G.fmt(i.vertex.y)+'). Symmetrieas x ≈ '+G.fmt(i.axis)+'. ';
-  if(c.revealed){s+='Discriminant voor nulpunten D₀ = '+z.exact.D+'. '+(z.count===0?'Geen reële nulpunten.':z.count===1?'Eén nulpunt.':'Twee nulpunten.')+' Bij '+G.formula(c).slice(4)+' = '+level+' is Dₖ = b² − 4a(c − k) = '+i.exact.D+'. '+(i.count===0?'Geen snijpunten':i.count===1?'Eén snijpunt':'Twee snijpunten')+' met y = '+level+'.';}else s+='Onderzoek ax² + bx + c = k met Dₖ = b² − 4a(c − k). De aantallen en coördinaten worden pas na je voorspelling getoond.';
+  if(c.revealed){s+='Discriminant voor nulpunten D₀ = '+root.KwadratischeFormule.getal(z.exact.D)+'. '+(z.count===0?'Geen reële nulpunten.':z.count===1?'Eén nulpunt.':'Twee nulpunten.')+' Bij '+G.formula(c).slice(4)+' = '+kText()+' is Dₖ = b² − 4a(c − k) = '+root.KwadratischeFormule.getal(i.exact.D)+'. '+(i.count===0?'Geen snijpunten':i.count===1?'Eén snijpunt':'Twee snijpunten')+' met y = '+kText()+'.';}else s+='Onderzoek ax² + bx + c = k met Dₖ = b² − 4a(c − k). De aantallen en coördinaten worden pas na je voorspelling getoond.';
   return s;
  }
  function draw(){
@@ -44,7 +46,7 @@ function mount(host){
    const remove=document.createElement('button');remove.type='button';remove.textContent='Verwijder '+c.name;remove.addEventListener('click',()=>{curves=curves.filter(x=>x.id!==c.id);if(active===c.id)active=curves[0]?.id??null;invalid=false;syncFields();if($('grafiek-auto').checked)fit(true);render();(list.querySelector('[data-edit="'+active+'"]')||$('grafiek-toevoegen')).focus();});li.append(remove);list.append(li);
   }
  }
- function render(){const k=G.analyze({a:0,b:0,c:level}).c;$('k-waarde').textContent='y = '+level;$('k-schuif').min=String(Math.min(-10,Math.floor(k-10)));$('k-schuif').max=String(Math.max(10,Math.ceil(k+10)));$('k-schuif').value=String(k);$('k-schuif').setAttribute('aria-valuetext','y = '+level);legend();draw();}
+ function render(){const k=G.analyze({a:0,b:0,c:level}).c;$('k-waarde').textContent='y = '+kText();$('k-schuif').min=String(Math.min(-10,Math.floor(k-10)));$('k-schuif').max=String(Math.max(10,Math.ceil(k+10)));$('k-schuif').value=String(k);$('k-schuif').setAttribute('aria-valuetext','y = '+kText());legend();draw();}
  function input(){
   try{
    const parsed=coefsFromFields(),line=$('k').value.trim();G.analyze(parsed,line);const c=current(),changedLine=line!==level;

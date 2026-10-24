@@ -50,7 +50,7 @@ function generate(rng=Math.random){
  const b=-2*a*h,c=a*h*h+k;
  const info=analyze(a,b,c,level);
  if(info.count!==caseIndex)throw Error('Opgavecategorie en snijpunten komen niet overeen.');
- return {coefficients:{a,b,c},level,info,question:"Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?",answer:info.count};
+ return {coefficients:{a,b,c},level,info,question:"Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+String(level).replace(".",",").replace(/^-/,"\u2212")+"?",answer:info.count};
 }
 const api=Object.freeze({analyze,bounds,plot,generate});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;

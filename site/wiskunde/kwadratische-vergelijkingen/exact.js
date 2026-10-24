@@ -67,6 +67,8 @@ function checkQuadraticAnswers(coefficients,answers,mode="exact",decimals=2){
  const expected=quadraticRoots(a,b,c);
  if(mode==="exact")return {correct:compareSets(answers,expected),expected,mode};
  if(mode!=="afgerond"||!Number.isInteger(decimals)||decimals<0||decimals>6)throw Error("Ongeldige antwoordmodus.");
+ // Een echt minteken (−) telt als min, net als bij exacte invoer.
+ answers=answers.map(x=>typeof x==="string"?x.replace(/\u2212/g,"-"):x);
  if(answers.length!==expected.length||!answers.every(x=>typeof x==="string"&&/^[+-]?\d+(?:[.,]\d+)?$/.test(x.trim())))return {correct:false,expected,mode};
  const actual=answers.map(x=>Number(x.replace(",","."))).sort((x,y)=>x-y);
  const D=b*b-4*a*c;

@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 const S=typeof module!=='undefined'&&module.exports?require('./tussenstappen.js'):root.KwadratischeStappen;
+const F=typeof module!=='undefined'&&module.exports?require('./formules.js'):root.KwadratischeFormule;
 function rat(n,d=1n){n=BigInt(n);d=BigInt(d);if(!d)throw Error('Delen door nul.');if(d<0n){n=-n;d=-d;}let a=n<0n?-n:n,b=d;while(b)[a,b]=[b,a%b];return [n/(a||1n),d/(a||1n)];}
 const add=(a,b)=>rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
 const neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b));
@@ -30,9 +31,7 @@ function parseFormula(input){
  let s=input.trim().replace(/^(?:y|f\(x\))\s*=\s*/i,'');if(s.includes('='))throw Error('Schrijf y = een uitdrukking met x.');
  const p=S.polynomial(decimals(s));return coefficients(p[2],p[1],p[0]);
 }
-function formula(coef){
- const parts=[];for(const [key,v] of [['a','x²'],['b','x'],['c','']]){const r=rational(coef[key]),n=r[0];if(!n)continue;const abs=rat(n<0n?-n:n,r[1]),body=(abs[0]===abs[1]&&v?'':abs[1]===1n?String(abs[0]):'('+text(abs)+')')+v;parts.push((parts.length?(n<0n?' − ':' + '):(n<0n?'−':''))+body);}return 'y = '+(parts.join('')||'0');
-}
+function formula(coef){return 'y = '+F.veelterm(rational(coef.a),rational(coef.b),rational(coef.c));}
 function analyze(coef,level=0){
  const parsed=coefficients(coef.a,coef.b,coef.c),a=rational(parsed.a),b=rational(parsed.b),c=rational(parsed.c),k=validate(rational(level),'k');
  const A=num(a),B=num(b),C=num(c),K=num(k),shift=sub(c,k),D=sub(mul(b,b),mul(rat(4),mul(a,shift)));
@@ -63,6 +62,6 @@ function bounds(curves,level=0,origin=false){
 function validView(v){return v&&['xmin','xmax','ymin','ymax'].every(k=>Number.isFinite(v[k]))&&v.xmax>v.xmin&&v.ymax>v.ymin;}
 function zoom(view,factor){if(!validView(view)||!Number.isFinite(factor)||factor<=0)throw Error('Ongeldig zoomvenster.');const x=(view.xmin+view.xmax)/2,y=(view.ymin+view.ymax)/2,dx=(view.xmax-view.xmin)*factor/2,dy=(view.ymax-view.ymin)*factor/2;const next={xmin:x-dx,xmax:x+dx,ymin:y-dy,ymax:y+dy};return validView(next)&&Object.values(next).every(n=>Math.abs(n)<=1e24)&&dx>1e-100&&dy>1e-100&&dx>Math.abs(x)*Number.EPSILON*64&&dy>Math.abs(y)*Number.EPSILON*64?next:view;}
 function ticks(min,max,target=6){const raw=(max-min)/target,power=10**Math.floor(Math.log10(raw)),unit=raw/power,step=(unit<=1.5?1:unit<=3?2:unit<=7?5:10)*power;const out=[];for(let n=Math.ceil(min/step),i=0;i<30&&n*step<=max+step*1e-10;n++,i++)out.push(Object.is(n*step,-0)?0:n*step);return out;}
-function fmt(n,digits=5){if(n===0)return '0';if(!Number.isFinite(n))return 'onbepaald';if(Math.abs(n)>=1e6||Math.abs(n)<1e-4)return n.toExponential(1).replace('.0e','e').replace('e+','e').replace('.',',');return Number(n.toPrecision(digits)).toLocaleString('nl-NL',{maximumFractionDigits:8,useGrouping:false});}
+function fmt(n,digits=5){if(n===0)return '0';if(!Number.isFinite(n))return 'onbepaald';if(Math.abs(n)>=1e6||Math.abs(n)<1e-4)return n.toExponential(1).replace('.0e','e').replace('e+','e').replace('.',',').replace(/-/g,'\u2212');return Number(n.toPrecision(digits)).toLocaleString('nl-NL',{maximumFractionDigits:8,useGrouping:false}).replace(/^-/,'\u2212');}
 const api=Object.freeze({coefficients,parseFormula,formula,analyze,value,rootsAt,features,bounds,zoom,ticks,validView,fmt});if(typeof module!=='undefined'&&module.exports)module.exports=api;root.KwadratischeGrafiekRekenen=api;
 })(globalThis);

@@ -1,5 +1,6 @@
 /* Toegankelijke, zelfstandige bediening voor de grafiekenmodule. */
 (function(root){"use strict";
+const toon=v=>String(v).replace(".",",").replace(/^-/,"\u2212")
 function mount(host,api=root.KwadratischeGrafieken,onResult){
  if(!host||!api)throw Error("Grafiekcontainer of grafiekenmodule ontbreekt.");
  let problem=api.generate(),checked=false,view=null,attempted=false,hintUsed=false,reported=false;
@@ -16,7 +17,7 @@ function mount(host,api=root.KwadratischeGrafieken,onResult){
  const check=make("button","Controleer");check.type="button";
  const lineLabel=make("label","Hoogte van de horizontale lijn");
  const line=make("input");line.type="range";line.setAttribute("aria-label","Hoogte van horizontale lijn");line.min="-10";line.max="10";line.step="1";line.value=String(problem.level);
- const lineValue=make("output");lineValue.textContent="y = "+problem.level;
+ const lineValue=make("output");lineValue.textContent="y = "+toon(problem.level);
  line.id="kwadratisch-lijnniveau-"+Math.random().toString(36).slice(2);lineLabel.htmlFor=line.id;lineLabel.append(line,lineValue);
  const explore=make("p","Verschuif de horizontale lijn en onderzoek hoe het aantal snijpunten verandert.");
  const hint=make("button","Hint");hint.type="button";
@@ -24,15 +25,15 @@ function mount(host,api=root.KwadratischeGrafieken,onResult){
  const status=make("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const controls=make("div");controls.append(label,check,hint,next);
  host.append(title,question,explore,lineLabel,graph,controls,status);
- function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false,bounds:view,width:Math.max(300,Math.min(1000,graph.clientWidth||host.clientWidth||360))}).svg;}
+ function draw(){question.textContent=problem.question;lineValue.textContent="y = "+toon(problem.level);graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false,bounds:view,width:Math.max(300,Math.min(1000,graph.clientWidth||host.clientWidth||360))}).svg;}
  function newProblem(){problem=api.generate();view=fixedView();checked=false;attempted=false;hintUsed=false;reported=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
- line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;select.value="";status.textContent="";draw();});
+ line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+toon(level)+"?";checked=false;select.value="";status.textContent="";draw();});
  hint.addEventListener("click",()=>{
   if(checked)return;
   hintUsed=true;
   const {a}=problem.coefficients,top=problem.info.vertex;
   status.textContent="Hint: de parabool opent "+(a>0?"omhoog":"omlaag")+
-   ". De top ligt op hoogte "+Number(top.y.toFixed(2))+
+   ". De top ligt op hoogte "+toon(Number(top.y.toFixed(2)))+
    ". Vergelijk de hoogte van de horizontale lijn met de top.";
  });
  check.addEventListener("click",()=>{

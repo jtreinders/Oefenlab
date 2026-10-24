@@ -6,8 +6,15 @@ const f=(n,d=1n)=>[BigInt(n),BigInt(d)];
 const add=(a,b)=>[a[0]*b[1]+b[0]*a[1],a[1]*b[1]];
 const mul=(a,b)=>[a[0]*b[0],a[1]*b[1]];
 const minus=(a,b)=>add(a,[-b[0],b[1]]);
+// Zet nette notatie (−, x², (…)², x(…), 2(…)) om naar JavaScript; alleen voor vertrouwde generatoruitvoer.
+function notatieNaarJs(text){
+ let s=text.replaceAll('−','-').replace(/\s/g,''),prev;
+ do{prev=s;s=s.replace(/\(([^()]*)\)²/g,'(($1)*($1))');}while(s!==prev);
+ s=s.replaceAll('x²','(x*x)').replace(/(\d|\)|x)(?=x|\()/g,'$1*');
+ return s.replace(/x/g,'z');
+}
 function evalTrusted(text,x){
- const s=text.replaceAll('−','-').replaceAll('x²','(x*x)').replaceAll('²','**2').replace(/(\d|\))(?=x|\()/g,'$1*').replace(/x/g,'z');
+ const s=notatieNaarJs(text);
  assert.match(s,/^[\dz+\-*/().\s]+$/);return Function('z','return '+s)(x);
 }
 for(const level of ['basis','gevorderd','uitdaging'])for(const kind of G.kinds)test(level+'/'+kind+': 1000 onafhankelijke controles',()=>{

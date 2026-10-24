@@ -257,3 +257,30 @@ van `tools/`, workflows of gedeelde sitebestanden.
 
 Resultaat en resterende menselijke controles:
 [overdracht fase 4](../../overdracht/kwadratische-fase4-resultaat.md).
+
+## Integratie fase 1–4 en formuleweergave — PR #161
+
+Alle formules die een leerling ziet, lopen nu via één module: `site/wiskunde/kwadratische-vergelijkingen/formules.js`
+(`KwadratischeFormule`). Rekenen en antwoordcontrole blijven in `exact.js` en `tussenstappen.js`.
+In die module staan ook de controleregels (`controleer`) voor onwenselijke notatie, zoals `1x²`, `(0)`,
+`+ (−3)x`, `(x)`, een koppelteken als minteken, `sqrt(` en een decimale punt.
+
+Aanvullend uitvoeren:
+
+```sh
+node bronnen/kwadratische-vergelijkingen/notatie.test.cjs
+python3 bronnen/kwadratische-vergelijkingen/notatie-browser.py
+```
+
+- `notatie.test.cjs`: de opmaakregels zelf; de controleregels herkennen foute voorbeelden en laten nette door;
+  alle generatoren (basis, drie niveaus, tussenstappen, contexten, methode kiezen, gemengd, grafieken) zijn schoon;
+  elk antwoord zoals hint 4 het toont, wordt teruggevoerd en goedgekeurd. Deze test faalt op de code van vóór PR #161.
+- `notatie-browser.py`: doorloopt in Chromium alle 9 onderwerpen × 3 niveaus × routes en keuzelijsten met echte klikken,
+  op 1280 en 390 px. Bij elke opgave alle vier hints, elke stap met het antwoord uit hint 4, een fout en een goed eindantwoord.
+  Alle zichtbare tekst wordt gescand. Niet gescand: de uitklapblokken over invoeren (die leren bewust `sqrt(2)` typen)
+  en wat de leerling zelf invult. Ook `onbepaald`, `NaN` en `undefined` laten de test falen. `browser.py` roept deze test aan.
+- `browser.py` leest a, b en c nu uit de nette vergelijking (`coefficienten`) en weigert de oude notatie.
+- De evaluatoren in `rekenen.test.cjs` en `niveaus.test.cjs` begrijpen nu nette notatie (`−(x − 3)²`, `x(x + 2)`);
+  de controle dat de getoonde vergelijking gelijk is aan de bedoelde blijft even streng.
+
+Resultaten en grenzen: `overdracht/kwadratische-integratie-fase1-4.md`.

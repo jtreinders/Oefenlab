@@ -41,7 +41,7 @@ function mount(host,kind,onEvent=()=>{},generator,taskFactory){
   result.events.forEach(onEvent);render();if(result.events.some(e=>e.type==='completed'))result.result.feedback+=(state.help?' Goed met hulp.':' Zelfstandig goed.');report(result.result);
   if(!result.result.valid){const input=fields.querySelectorAll('input,select,textarea')[result.result.field||0];input.setAttribute('aria-invalid','true');input.focus();}
  });
- find('[data-hint]').addEventListener('click',()=>{const result=C.hint(state);state=result.state;const stage=state.task.stages[state.index];const message=state.hints[state.index]===4&&!state.accepted[state.index]?'Antwoord: '+stage.answers.map((v,i)=>stage.options?.[i]?.find(o=>o.value===v)?.label||v).join(' ; '):result.message;help.textContent=(state.accepted[state.index]?'':'Hint '+state.hints[state.index]+' van 4: ')+message;});
+ find('[data-hint]').addEventListener('click',()=>{const result=C.hint(state);state=result.state;const stage=state.task.stages[state.index];const message=state.hints[state.index]===4&&!state.accepted[state.index]?'Antwoord: '+stage.answers.map((v,i)=>stage.options?.[i]?.find(o=>o.value===v)?.label||root.KwadratischeFormule.antwoord(v)).join(' ; '):result.message;help.textContent=(state.accepted[state.index]?'':'Hint '+state.hints[state.index]+' van 4: ')+message;});
  find('[data-advance]').addEventListener('click',()=>{state=C.advance(state);status.replaceChildren();help.replaceChildren();render();focusFirst();});
  find('[data-restart]').addEventListener('click',()=>{state=C.restart(state);status.replaceChildren();help.replaceChildren();render();focusFirst();});
  find('[data-next]').addEventListener('click',()=>fresh(true));

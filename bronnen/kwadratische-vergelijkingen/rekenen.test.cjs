@@ -2,6 +2,13 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const Q=require('../../site/wiskunde/kwadratische-vergelijkingen/rekenen.js');
 const E=require('../../site/wiskunde/kwadratische-vergelijkingen/exact.js');
+// Zet nette notatie (−, x², (…)², x(…), 2(…)) om naar JavaScript; alleen voor vertrouwde generatoruitvoer.
+function notatieNaarJs(text){
+ let s=text.replaceAll('−','-').replace(/\s/g,''),prev;
+ do{prev=s;s=s.replace(/\(([^()]*)\)²/g,'(($1)*($1))');}while(s!==prev);
+ s=s.replaceAll('x²','(x*x)').replace(/(\d|\)|x)(?=x|\()/g,'$1*');
+ return s.replace(/x/g,'z');
+}
 test('discriminant, dubbele wortel, geen wortels, breuken en lineaire gevallen',()=>{
  for(const [a,b,c,D,roots] of [[1,-1,-6,25,[-2,3]],[1,2,1,0,[-1]],[1,0,1,-4,[]],[2,-1,0,1,[0,.5]],[-2,0,8,64,[-2,2]]]){const r=Q.solve(a,b,c);assert.equal(r.D,D);assert.deepEqual(r.roots,roots);}
  assert.deepEqual(Q.solve(0,2,1).roots,[-.5]);assert.equal(Q.solve(0,0,0).infinite,true);assert.equal(Q.solve(NaN,1,2).valid,false);
@@ -12,7 +19,7 @@ test('alle generatoren: 7000 reproduceerbare opgaven, substitutie, variatie en s
  const seen=new Set();for(let i=0;i<1000;i++){
  const p=Q.generate(kind,rng);seen.add(p.question);assert.ok(p.steps.length>=3);
  // Evalueer alleen de vertrouwde generatoruitvoer; controleer de getoonde vergelijking onafhankelijk van de wortelberekening.
- const evaluate=(text,z)=>Function('z','return '+text.replaceAll('−','-').replaceAll('²','**2').replaceAll('x','z').replace(/(\d)(z|\()/g,'$1*$2').replace(/\)(\(|z)/g,')*$1'))(z);
+ const evaluate=(text,z)=>{const js=notatieNaarJs(text);assert.match(js,/^[\dz+\-*/().]+$/,text);return Function('z','return '+js)(z);};
  const [left,right]=p.question.split('=');
  for(const z of [-7,-.5,0,2,8])assert.ok(Math.abs(evaluate(left,z)-evaluate(right,z)-(p.a*z*z+p.b*z+p.c))<1e-8,p.question);
 

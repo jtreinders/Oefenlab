@@ -3,6 +3,17 @@ import functools, http.server, threading, os, re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
+def coefficienten(tekst):
+ """Lees a, b en c uit de zichtbare nette vergelijking, zoals −x² + 3x − 5 = 0."""
+ links,rechts=tekst.replace('−','-').replace(' ','').split('=')
+ assert rechts=='0',tekst
+ assert not re.search(r'1x|0x|\+\(|\(\d+\)|\+-|--',links),('onnette notatie',tekst)
+ coef={'x²':0,'x':0,'':0}
+ for teken,getal,macht in re.findall(r'([+-]?)(\d*)(x²|x|)',links):
+  if not getal and not macht:continue
+  waarde=int(getal) if getal else 1
+  coef[macht]+=-waarde if teken=='-' else waarde
+ return coef['x²'],coef['x'],coef['']
 def eindantwoord(page):
  if page.locator('#grafiek-oefenen').is_visible():page.locator('[data-graph-route=basis]').click()
  if page.locator('#methode-oefenen').is_visible():page.locator('[data-method-route=keuze]').click()
@@ -31,9 +42,7 @@ def controleer_discriminant_zichtbaar(page, width):
   assert not page.locator('#antwoord1').is_visible()
   # Bereken het antwoord uit de werkelijk zichtbare tekst, zonder problem te lezen.
   shown=equation.inner_text()
-  match=re.fullmatch(r'(-?\d+)x² \+ \((-?\d+)\)x \+ \((-?\d+)\) = 0',shown)
-  assert match,shown
-  a,b,c=map(int,match.groups());D=b*b-4*a*c
+  a,b,c=coefficienten(shown);D=b*b-4*a*c
   if action=='onderwerpwissel':
    page.fill('#discriminant-antwoord',str(D));page.select_option('#aantal-oplossingen',str(0 if D<0 else 1 if D==0 else 2))
    page.locator('#discriminant-antwoord').press('Enter')
@@ -58,7 +67,7 @@ def controleer_stappenbediening(page, width):
  # Echte toetsenbordbediening; coëfficiënten uit de zichtbare vergelijking lezen.
  host=page.locator('[data-step-topic=abc]');host.locator('[data-next]').click()
  shown=host.locator('[data-question]').inner_text()
- a,b,c=map(int,re.fullmatch(r'(-?\d+)x² \+ \((-?\d+)\)x \+ \((-?\d+)\) = 0',shown).groups())
+ a,b,c=coefficienten(shown)
  fields=host.locator('[data-fields] input')
  fields.nth(0).fill(str(a));fields.nth(1).fill(str(b));fields.nth(2).fill(str(c));fields.nth(2).press('Enter')
  expect(host.locator('[data-feedback]')).to_contain_text('✓ Goed.')
@@ -314,6 +323,10 @@ with sync_playwright() as p:
  print('PASS: integratie-browser.js daadwerkelijk uitgevoerd',result);page.close()
  context=browser.new_context();context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
  page=context.new_page();blocked_errors=[];page.on('pageerror',lambda e:blocked_errors.append(str(e)));page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html');print('PASS: grafieken met geblokkeerde opslag',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/grafiek-lab-browser.js').read_text()));print('PASS: nieuwe werkvormen met geblokkeerde opslag',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/toepassen-browser.js').read_text()));assert page.locator('#opgave').inner_text();page.locator('[data-mode=oefenen]').click();eindantwoord(page);page.locator('#hint').click();page.locator('#opnieuw').click();assert not blocked_errors;context.close()
+ # Notatie: alle onderwerpen, niveaus en routes in de echte interface (zie notatie-browser.py).
+ import importlib.util
+ spec=importlib.util.spec_from_file_location('notatie_browser',ROOT/'bronnen/kwadratische-vergelijkingen/notatie-browser.py');notatie=importlib.util.module_from_spec(spec);spec.loader.exec_module(notatie)
+ for width in [1280,390]:print('PASS: notatie in de leerlinginterface',notatie.controleer_notatie(browser,base,width))
  browser.close()
 server.shutdown()
 print('PASS: geblokkeerde localStorage')
