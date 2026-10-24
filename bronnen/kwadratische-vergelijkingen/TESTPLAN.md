@@ -77,3 +77,9 @@ Definitieve volledige repository-browsertest: exitcode 0, 81 pagina’s in orde.
 Alleen twee bekende waarschuwingen buiten dit lab: Schakelingenlab op 390 px
 (615 px documentbreedte) en het practicum (567 px). Deze bestanden zijn niet aangepast.
 Ruwe resultaten staan in `overdracht/kwadratische-integratie-testresultaten.txt`.
+
+## PR #150 — aanvullende integratietest (nog uitvoeren)
+
+`browser.py` is uitgebreid met controles op grafiekhints en herkansing, eenmaal tellen na correct antwoord, methodekeuze en dubbele controles, navigatie en horizontale overloop op 390, 768, 1280 en 1920 px. Deze toevoegingen zijn **nog niet uitgevoerd** in Chromium. De GitHub Actions-run voor de concept-PR was overgeslagen. De eerdere testresultaten van PR #149 mogen niet als resultaat van de volledige PR #150 worden beschouwd.
+
+Uitvoeren vóór merge: `node bronnen/kwadratische-vergelijkingen/rekenen.test.cjs`, `node bronnen/kwadratische-vergelijkingen/exact-integratie.test.cjs`, `python3 bronnen/kwadratische-vergelijkingen/browser.py`, `python3 tools/controleer.py`, `python3 tools/browsertest.py`. Vervolgens handmatige Safari-/schermlezercontrole plannen.
