@@ -37,7 +37,7 @@ const {kind,p,q}=problem;
 let msg;
 if(kind==="factoren")msg=hints===1?"Hint 1: stel beide factoren afzonderlijk gelijk aan nul.":hints===2?"Hint 2: de eerste factor geeft x = "+p+".":"Antwoord: x = "+p+" en x = "+q+".";
 else if(kind==="kwadraat"){const half=-(p+q)/2;msg=hints===1?"Hint 1: breng de constante term naar rechts.":hints===2?"Hint 2: de helft van de coëfficiënt van x is "+half+". Maak hiermee een kwadraat.":"Antwoord: x = "+p+" en x = "+q+".";}
-else{const a=[...$("opgave").textContent.matchAll(/-?\d+/g)].map(x=>Number(x[0]));msg=hints===1?"Hint 1: bepaal a, b en c en bereken D = b² − 4ac.":hints===2?"Hint 2: gebruik x = (−b ± √D)/(2a).":"Antwoord: x = "+p+" en x = "+q+".";}
+else{msg=hints===1?"Hint 1: bepaal a, b en c en bereken D = b² − 4ac.":hints===2?"Hint 2: gebruik x = (−b ± √D)/(2a).":"Antwoord: x = "+p+" en x = "+q+".";}
 $("feedback").textContent=msg;
 });
 function fmt(n){return Number.isFinite(n)?Number(n.toFixed(3)).toLocaleString("nl-NL"):"–";}
