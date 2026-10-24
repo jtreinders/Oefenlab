@@ -1,5 +1,9 @@
 # Overdracht — Kwadratische vergelijkingenlab
 
+Actuele status: zie [definitieve eindcontrole PR #150](kwadratische-eindcontrole-pr150.md).
+Onderstaande tekst beschrijft de historische fase; openstaande integratietests
+zijn waar vermeld door die eindcontrole vervangen.
+
 Status: basisvaardigheden en testbasis uitgewerkt op `feat/kwadratische-vergelijkingen-fase1`, concept-PR #144. Niet gemergd of gepubliceerd.
 
 ## Scope en bestanden
