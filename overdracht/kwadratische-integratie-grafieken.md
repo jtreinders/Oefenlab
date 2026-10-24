@@ -1,5 +1,9 @@
 # Integratie grafiekoefeningen — concept
 
+Actuele status: zie [definitieve eindcontrole PR #150](kwadratische-eindcontrole-pr150.md).
+Onderstaande tekst beschrijft de historische fase; openstaande integratietests
+zijn waar vermeld door die eindcontrole vervangen.
+
 Deze branch bouwt voort op `feat/kwadratische-integratie-exact` (PR #147). PR #144, #145 en #146 zijn niet aangepast.
 
 ## Gerealiseerd

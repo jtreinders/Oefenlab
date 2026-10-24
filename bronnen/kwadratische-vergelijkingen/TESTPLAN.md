@@ -78,8 +78,44 @@ Alleen twee bekende waarschuwingen buiten dit lab: Schakelingenlab op 390 px
 (615 px documentbreedte) en het practicum (567 px). Deze bestanden zijn niet aangepast.
 Ruwe resultaten staan in `overdracht/kwadratische-integratie-testresultaten.txt`.
 
-## PR #150 — aanvullende integratietest (nog uitvoeren)
+## Definitieve PR #150-controle — 24 oktober 2026
 
-`browser.py` is uitgebreid met controles op grafiekhints en herkansing, eenmaal tellen na correct antwoord, methodekeuze en dubbele controles, navigatie en horizontale overloop op 390, 768, 1280 en 1920 px. Deze toevoegingen zijn **nog niet uitgevoerd** in Chromium. De GitHub Actions-run voor de concept-PR was overgeslagen. De eerdere testresultaten van PR #149 mogen niet als resultaat van de volledige PR #150 worden beschouwd.
+De eerdere resultaten hierboven zijn historie. De eindcontrole betreft reparatiecommit
+`d367eb6` (na `ceddc5e`) op de bestaande branch `integratie/kwadratische-149-148`.
+Zie [eindrapport](../../overdracht/kwadratische-eindcontrole-pr150.md) en
+[ruwe resultaten](../../overdracht/kwadratische-eindcontrole-pr150-resultaten.txt).
 
-Uitvoeren vóór merge: `node bronnen/kwadratische-vergelijkingen/rekenen.test.cjs`, `node bronnen/kwadratische-vergelijkingen/exact-integratie.test.cjs`, `python3 bronnen/kwadratische-vergelijkingen/browser.py`, `python3 tools/controleer.py`, `python3 tools/browsertest.py`. Vervolgens handmatige Safari-/schermlezercontrole plannen.
+Voer vanuit de repository uit:
+
+```sh
+node bronnen/kwadratische-vergelijkingen/rekenen.test.cjs
+node bronnen/kwadratische-vergelijkingen/exact-integratie.test.cjs
+node bronnen/kwadratische-vergelijkingen/eindcontrole.test.cjs
+python3 bronnen/kwadratische-vergelijkingen/browser.py
+python3 tools/controleer.py
+python3 tools/browsertest.py
+```
+
+Gebruik Python met Playwright. In de controleomgeving is dat
+`/workspace/.oefenlab-venv/bin/python`; de gerichte browser gebruikt
+`CHROMIUM_EXECUTABLE=/usr/bin/chromium`. Voor de ongewijzigde volledige sitetest
+is uitsluitend de hierboven beschreven tijdelijke runtime-wrapper gebruikt.
+Geen wijzigingen aan tools of workflows.
+
+`browser.py` voert nu zowel `werkvormen-browser.js` op alle vier breedtes als
+`integratie-browser.js` in een verse pagina met zichtbare Oefenen-werkvorm uit.
+De run moet expliciet `generated: 7000` en `parserCalls: 14018` afdrukken;
+alleen de aanwezigheid van het JS-bestand is geen geslaagde test.
+De massatest controleert ook dat de oude numerieke antwoordcontrole niet wordt gebruikt.
+
+Regressies: ontbinden met irrationale wortels geldig maar omslachtig; abc/kwadraat
+afsplitsen altijd geldig voor de gegenereerde kwadratische vergelijkingen;
+worteltrekken bij een volledig kwadraat geldig, anders met x-term eerst kwadraat afsplitsen; grafiek slider wist geen
+hulphistorie en levert na afronding geen dubbele punten op; Opnieuw wist
+foutmarkeringen en herstelt focus. Lege/ongeldige syntaxis telt conform #149 niet
+als wiskundige beoordeling. Alle bestaande parsergrenzen blijven getest.
+
+Chromium slaagt op 390, 768, 1280 en 1920 px in alle vijf werkvormen.
+Alle drie scoretotalen blijven na herladen behouden; onafgemaakte opgaven worden
+niet hersteld. Safari, schermlezer, echte mobiele apparaten, volledige WCAG-audit
+en een lesproef blijven handmatige vervolgcontroles.
