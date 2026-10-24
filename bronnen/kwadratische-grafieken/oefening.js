@@ -13,12 +13,18 @@ function mount(host,api=root.KwadratischeGrafieken){
  for(const n of ["Kies een antwoord","0","1","2"]){const opt=make("option",n);opt.value=n==="Kies een antwoord"?"":n;select.append(opt);}
  label.append(select);
  const check=make("button","Controleer");check.type="button";
+ const lineLabel=make("label","Hoogte van de horizontale lijn");
+ const line=make("input");line.type="range";line.min="-10";line.max="10";line.step="1";line.value=String(problem.level);
+ const lineValue=make("output");lineValue.textContent="y = "+problem.level;
+ lineLabel.append(line,lineValue);
+ const explore=make("p","Verschuif de horizontale lijn en onderzoek hoe het aantal snijpunten verandert.");
  const next=make("button","Volgende");next.type="button";
  const status=make("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const controls=make("div");controls.append(label,check,next);
- host.append(title,question,graph,controls,status);
- function draw(){question.textContent=problem.question;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false}).svg;}
- function newProblem(){problem=api.generate();checked=false;select.value="";status.textContent="";draw();}
+ host.append(title,question,explore,lineLabel,graph,controls,status);
+ function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false}).svg;}
+ function newProblem(){problem=api.generate();checked=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
+ line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;select.value="";status.textContent="";draw();});
  check.addEventListener("click",()=>{
   if(checked)return;
   if(select.value===""){status.textContent="Kies eerst 0, 1 of 2 snijpunten.";return;}
