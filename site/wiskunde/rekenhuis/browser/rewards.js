@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {recordProgression} from './progression.js';
 import {rules} from './config.js';
 import {validateResult} from './results.js';
 import {boosterFor} from './boosters.js';
@@ -21,5 +22,6 @@ export function reward(state,input) {
  const receipt={sessionId:result.sessionId,eventId:result.eventId,answerEventIds,answers,extra,completion,perfect,mastery,total};
  state.coins+=total;state.earnedCoins+=total;state.mastered.push(...newSkills);state.receipts.push(receipt);
  if(boost.consume && --state.boosters.active.remaining===0)state.boosters.active=null;
+ recordProgression(state,result);
  return receipt;
 }

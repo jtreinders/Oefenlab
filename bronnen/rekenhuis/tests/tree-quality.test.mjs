@@ -22,7 +22,7 @@ test('4C-beeldadapter gebruikt wereldanker, verandert geen hitgebied en is idemp
  const attrs={href:'assets/outdoor/garden-tree-2.svg',x:'-212',y:'-140',width:'1024',height:'768'},image={dataset:{},getAttribute:k=>attrs[k],setAttribute:(k,v)=>{attrs[k]=String(v);}};
  applyTreeImage(image,2);const v=treeViews[2];assert.equal(Number(attrs.x),300-v.anchor.x);assert.equal(Number(attrs.y),100-v.anchor.y);assert.equal(attrs.href,v.href);assert.equal(treeRotation(attrs.href),null);assert.equal(image.dataset.treeQuality,'4c');
 });
-test('beoordelingsscènes plaatsen 1/4/16/32 bomen legaal en bewaren normale schema-4-voortgang',()=>{
+test('beoordelingsscènes plaatsen 1/4/16/32 bomen legaal en bewaren normale voortgang',()=>{
  for(const n of [1,4,16,32]){const s=treeReviewState(n);validateGame(s);const json=exportGame(s);assert.equal(s.inventory.filter(i=>i.catalogId==='garden-tree'&&i.placement?.roomId==='outdoors').length,n);assert.deepEqual(importGame(json),s);assert.ok(!json.includes('tree-quality'));assert.equal(s.startCoins,25);}
  assert.throws(()=>treeReviewState(375));
 });

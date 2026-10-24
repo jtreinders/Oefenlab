@@ -1,8 +1,12 @@
 const assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),path=require('node:path');
 module.exports=async function({page,state,coordinates,drag,feedback,buy}){
  const {treeReviewState}=await import(pathToFileURL(path.resolve(__dirname,'../../../site/wiskunde/rekenhuis/tree-review.mjs')));
+ const {refreshProgression}=await import(pathToFileURL(path.resolve(__dirname,'../../../site/wiskunde/rekenhuis/progression.mjs')));
  for(const width of [390,768,1280]){
-  const fixture=treeReviewState(),{context,pg}=await page(width,{fixture,touch:width!==1280,treeTrial:true});
+  const fixture=treeReviewState();
+  // Rechtstreekse modelaankopen moeten net als browsertransacties albumclaims verwerken.
+  refreshProgression(fixture);assert.deepEqual(fixture.progression.setAwards.map(a=>a.setId),['reading']);
+  const {context,pg}=await page(width,{fixture,touch:width!==1280,treeTrial:true});
   assert.equal(await pg.locator('#tree-trial').isVisible(),true);assert.equal(await pg.locator('#world image[data-tree-quality]').count(),4);assert.deepEqual(await state(pg),fixture);
   await pg.locator('#open-inventory').click();await pg.getByRole('button',{name:'Boom · in het landgoed',exact:true}).first().click();
   if(await pg.locator('#collection-panel').isVisible())await pg.locator('#close-panel').click();
