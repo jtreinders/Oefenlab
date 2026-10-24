@@ -11,7 +11,7 @@ function add(x,y){return rat(x[0]*y[1]+y[0]*x[1],x[1]*y[1]);}
 function mul(x,y){return rat(x[0]*y[0],x[1]*y[1]);}
 function neg(x){return [-x[0],x[1]];}
 function term(a,b,n){return {a,b,n};}
-function sum(x,y){if(x.n!==y.n&&x.b[0]!==0&&y.b[0]!==0)throw Error("Twee verschillende worteltermen worden nog niet ondersteund.");return term(add(x.a,y.a),add(x.n===y.n?x.b:rat(0),y.b),x.b[0]!==0?x.n:y.n);}
+function sum(x,y){if(x.n!==y.n&&x.b[0]!==0&&y.b[0]!==0)throw Error("Twee verschillende worteltermen worden nog niet ondersteund.");return term(add(x.a,y.a),add(x.b,y.b),x.b[0]!==0?x.n:y.n);}
 function product(x,y){
  if(x.b[0]!==0&&y.b[0]!==0&&x.n!==y.n)throw Error("Product met verschillende wortels niet ondersteund.");
  const n=x.b[0]!==0?x.n:y.n;
