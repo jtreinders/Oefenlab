@@ -477,4 +477,3 @@ function contrast(foreground, background) {
   console.log('Rapport: '+output);
   process.exitCode=report.tests.some(t=>!t.passed)?1:0;
 })().catch(e=>{console.error(e);process.exitCode=1});
-

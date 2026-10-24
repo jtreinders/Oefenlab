@@ -36,4 +36,3 @@ Dit is een simulatie in Chromium, **geen** echte iPhone-, Android- of schermleze
 ## Vrijgavebesluit
 
 Stap 9 is pas volledig geaccepteerd wanneer automatische tests groen zijn **en** de handmatige checks zijn afgetekend. Geen automatische testresultaten presenteren als bewijs voor echte apparaten of schermlezers. Grote visuele wijzigingen blijven buiten deze stap.
-
