@@ -17,7 +17,8 @@ function bounds(info,padding=1.2){
  return {xmin,xmax,ymin:min-extra,ymax:max+extra};
 }
 function plot(a,b,c,level=0,options={}){
- const info=analyze(a,b,c,level),width=options.width||640,height=options.height||400;
+ const info=analyze(a,b,c,level),width=options.width??640,height=options.height??400;
+ const reveal=options.reveal===true,showVertex=options.showVertex!==false,showAxis=options.showAxis===true;
  if(!finite(width,height)||width<100||height<100)throw Error("Ongeldige afmetingen.");
  const view=options.bounds||bounds(info);
  const {xmin,xmax,ymin,ymax}=view;
@@ -29,13 +30,14 @@ function plot(a,b,c,level=0,options={}){
  const curve=points.map(([x,y],i)=>(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)).join(" ");
  const escape=n=>Number(n).toFixed(2);
  const lines=[];
+ if(showAxis)lines.push('<line x1="'+escape(xpx(info.axis))+'" y1="0" x2="'+escape(xpx(info.axis))+'" y2="'+height+'" class="symmetrieas"/>');
  if(xmin<=0&&xmax>=0)lines.push('<line x1="'+escape(xpx(0))+'" y1="0" x2="'+escape(xpx(0))+'" y2="'+height+'" class="as"/>');
  if(ymin<=0&&ymax>=0)lines.push('<line x1="0" y1="'+escape(ypx(0))+'" x2="'+width+'" y2="'+escape(ypx(0))+'" class="as"/>');
  lines.push('<line x1="0" y1="'+escape(ypx(level))+'" x2="'+width+'" y2="'+escape(ypx(level))+'" class="niveau"/>');
  lines.push('<path d="'+curve+'" class="parabool"/>');
- lines.push('<circle cx="'+escape(xpx(info.vertex.x))+'" cy="'+escape(ypx(info.vertex.y))+'" r="5" class="top"/>');
- for(const p of info.intersections)lines.push('<circle cx="'+escape(xpx(p.x))+'" cy="'+escape(ypx(p.y))+'" r="6" class="snijpunt"/>');
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Grafiek van een kwadratische functie met horizontale lijn"><style>.as{stroke:#64748b;stroke-width:1.5}.niveau{stroke:#b45309;stroke-width:2;stroke-dasharray:7 5}.parabool{fill:none;stroke:#1d4fd8;stroke-width:3}.top{fill:#0f766e}.snijpunt{fill:#be123c}</style>'+lines.join("")+'</svg>';
+ if(showVertex)lines.push('<circle cx="'+escape(xpx(info.vertex.x))+'" cy="'+escape(ypx(info.vertex.y))+'" r="5" class="top"/>');
+ if(reveal)for(const p of info.intersections)lines.push('<circle cx="'+escape(xpx(p.x))+'" cy="'+escape(ypx(p.y))+'" r="6" class="snijpunt"/>');
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Grafiek van een kwadratische functie met horizontale lijn"><style>.as{stroke:#64748b;stroke-width:1.5}.symmetrieas{stroke:#0f766e;stroke-width:1.5;stroke-dasharray:3 5}.niveau{stroke:#b45309;stroke-width:2;stroke-dasharray:7 5}.parabool{fill:none;stroke:#1d4fd8;stroke-width:3}.top{fill:#0f766e}.snijpunt{fill:#be123c}</style>'+lines.join("")+'</svg>';
  return {info,view,svg,points};
 }
 function generate(rng=Math.random){
