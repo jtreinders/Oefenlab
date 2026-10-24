@@ -13,7 +13,7 @@ Deze module is een **losse bronmodule** onder `bronnen/kwadratische-methodekeuze
 - Methodekeuze is een aanbeveling op basis van generatorcategorie; didactische geschiktheid is nog niet onafhankelijk geverifieerd.
 - Sommige gegenereerde abc-opgaven zijn ook goed te ontbinden; de classificatie moet verfijnd worden.
 - De module registreert nog geen leerresultaten of hints.
-- De tests zijn in de GitHub-connectoromgeving nog niet daadwerkelijk uitgevoerd.
+- De bestaande modulebasistests zijn op 24 oktober 2026 uitgevoerd in een geïsoleerde JavaScript-runtime met een Node-assert-compatibiliteitslaag: beide testsuites geslaagd. Dit is geen volledige Node-, browser- of CI-test.
 - De module is niet geïmporteerd in `site/wiskunde/kwadratische-vergelijkingen/`.
 
 ## Integratie na Codex
