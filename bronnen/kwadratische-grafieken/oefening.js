@@ -14,9 +14,9 @@ function mount(host,api=root.KwadratischeGrafieken){
  label.append(select);
  const check=make("button","Controleer");check.type="button";
  const lineLabel=make("label","Hoogte van de horizontale lijn");
- const line=make("input");line.type="range";line.min="-10";line.max="10";line.step="1";line.value=String(problem.level);
+ const line=make("input");line.type="range";line.setAttribute("aria-label","Hoogte van horizontale lijn");line.min="-10";line.max="10";line.step="1";line.value=String(problem.level);
  const lineValue=make("output");lineValue.textContent="y = "+problem.level;
- lineLabel.append(line,lineValue);
+ line.id="kwadratisch-lijnniveau";lineLabel.htmlFor=line.id;lineLabel.append(line,lineValue);
  const explore=make("p","Verschuif de horizontale lijn en onderzoek hoe het aantal snijpunten verandert.");
  const next=make("button","Volgende");next.type="button";
  const status=make("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
