@@ -8,5 +8,5 @@ for(const [a,b,c,level,count] of [[1,0,1,0,0],[1,0,0,0,1],[1,0,-4,0,2],[-1,0,4,0
 }
 for(let i=0;i<1000;i++){const n=i/1000;const p=g.generate(()=>n);assert.equal(p.answer,g.analyze(p.coefficients.a,p.coefficients.b,p.coefficients.c,p.level).count);}
 assert.throws(()=>g.analyze(0,2,3));
-assert.throws(()=>g.plot(1,2,3,0,{width:0,height:10}));
+assert.throws(()=>g.plot(1,2,3,0,{width:50,height:10}));
 console.log("Grafieken: tests geslaagd.");
