@@ -26,11 +26,11 @@ De bestaande afbeeldingen in Toetslab hebben **geen prioriteit** voor verbeterin
 2. **Voorstel:** presenteer concrete, afgebakende werkpunten met reden, effect, risico en betrokken bestanden. Scheid noodzakelijk van optioneel.
 3. **Akkoord 1 (scope):** de eigenaar keurt per lab en per wijzigingsgroep expliciet goed wat uitgevoerd mag worden. Geen akkoord = niet uitvoeren.
 4. **Implementatie:** werk uitsluitend binnen de goedgekeurde scope, op een afzonderlijke branch. Behoud bestaande functionaliteit.
-5. **Controle:** voer tests uit en lever een overzicht van gewijzigde bestanden en aantoonbare resultaten; maak een pull request zonder automatisch samenvoegen.
-6. **Akkoord 2 (release):** pas na expliciete goedkeuring van de eigenaar mag de pull request naar `main` worden samengevoegd of de website worden gepubliceerd.
-7. **Afronden:** werk overdrachtsdocument en werkpuntstatus bij; ga pas dan naar het volgende lab.
+5. **Controle:** voer tests uit en lever een overzicht van gewijzigde bestanden en aantoonbare resultaten; maak een pull request. Start als concept (draft), en zet pas op klaar voor beoordeling wanneer de wijziging en controles compleet zijn.
+6. **Gecontroleerde autonome merge:** na voorafgaand scope-akkoord mag een agent de PR zonder extra toestemming van de eigenaar naar `main` mergen zodra alle vereiste checks slagen, de actuele diff en afhankelijkheden zijn gecontroleerd en er geen openstaande inhoudelijke beslissingen of regressies zijn. Dit geldt ook voor regulier onderhoud en documentatie binnen bestaande afspraken. De agent bepaalt en bewaakt zelf de juiste mergevolgorde bij parallel werk van Codex en Claude. Conflicten alleen oplossen met behoud van functionaliteit en opnieuw testen; bij twijfel of ontbrekende controles niet mergen maar rapporteren. Een merge kan de bestaande automatische nachtpublicatie activeren. Handmatige of versnelde publicatie, hosting-/workflow-/secretwijzigingen en nieuwe scope blijven apart akkoordplichtig.
+7. **Afronden:** verifieer de merge en relevante controles op `main`, werk overdrachtsdocument en werkpuntstatus bij en meld wat is gemerged en wat nog blokkeert; ga pas dan naar het volgende lab.
 
-Dit geldt ook voor AI-assistenten, waaronder ChatGPT, Codex en Claude. Geen brede sitebrede refactor of autonome aanpassing van meerdere labs tegelijk zonder aparte toestemming.
+Dit geldt ook voor AI-assistenten, waaronder ChatGPT, Codex en Claude. Het nieuwe mergebeleid vervangt uitsluitend de afzonderlijke mergegoedkeuring, niet het voorafgaande scope-akkoord. Geen brede sitebrede refactor of autonome aanpassing van meerdere labs tegelijk zonder aparte toestemming.
 
 ## 4. Werkvoorraad en volgorde
 
