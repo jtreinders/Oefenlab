@@ -26,7 +26,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
  for(const [engine,type] of Object.entries({chromium,webkit})){
   if(process.env.REKENLAB_ENGINE&&engine!==process.env.REKENLAB_ENGINE)continue;
   browser=await type.launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
-  for(const width of [375,390,430,1280]){
+  for(const width of (process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').map(Number)){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<1000,acceptDownloads:true}),pg=await ctx.newPage();pg.setDefaultTimeout(15000);await ctx.addInitScript(()=>{const set=Storage.prototype.setItem,get=Storage.prototype.getItem;Storage.prototype.setItem=function(k,v){if(k==='rekenhuis_v1'&&get.call(this,'rekenlab_test_fail_reward')==='1')throw Error('opslagproef');return set.call(this,k,v);};});
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
@@ -40,7 +40,9 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
      else{const svg=pg.locator('#integer-line');await svg.scrollIntoViewIfNeeded();const box=await svg.boundingBox();const vb=await svg.evaluate(e=>e.viewBox.baseVal.width);const x=box.x+(28+(vb-56)*tick/q.data.intervals)*box.width/vb,y=box.y+70*box.width/vb;await pg.touchscreen.tap(x,y);}
     }else if(q.data.options)await pg.locator(`[data-choice="${expected}"]`).press('Enter');
     else await pg.locator('#answer').fill(q.answer.kind==='number'?str(value(expected)).replace('.',','):expected);
-    await pg.locator('#check').press('Enter');await pg.locator('#feedback').filter({hasText:/✓ Goed/}).waitFor();
+    await pg.locator('#check').press('Enter');
+    try{await pg.locator('#feedback').filter({hasText:/✓ Goed/}).waitFor();}
+    catch(error){throw Error(JSON.stringify({engine,width,skillId:q.skillId,tier:q.tier,variant:q.variant,seed:q.seed,expected,feedback:await pg.locator('#feedback').innerText(),pending:(await saved())?.session?.pending})+' '+error.message);}
    }
    let count=0;
    for(const id of decimalIds)for(const tier of width===1280?[1,2,3,4,5]:[1,5])for(const variant of skills[id].variants){
