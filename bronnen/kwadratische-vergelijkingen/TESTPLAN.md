@@ -205,3 +205,23 @@ Nieuwe screenshots worden gemaakt in `overdracht/screenshots/kwadratische-fase2b
 
 Zie [resultaat](../../overdracht/kwadratische-fase2b-resultaat.md) en
 [ruwe uitvoer](../../overdracht/kwadratische-fase2b-testresultaten.txt).
+
+## Fase 3 — toepassen, context en afronding
+
+Aanvullend: `node bronnen/kwadratische-vergelijkingen/toepassen.test.cjs`.
+Deze suite controleert 9.000 contexten onafhankelijk, 3.000 methode-opgaven met
+alternatieven en 3.000 gemengde reeksen. Exacte wortelsubstitutie met BigInt-breuken,
+modelcoëfficiënten uit de verhaalparameters, domeinrestricties en afronding worden
+apart getoetst. Foutieve modellen, eenheden, selecties, onderbouwingen en scores
+zijn regressiegevallen.
+
+`browser.py` voert aanvullend `toepassen-browser.js` uit op alle vier breedtes:
+72 contexten, 36 methode-opgaven en 126 gemengde antwoorden per breedte. Dezelfde
+nieuwe werkvormen worden ook met geblokkeerde opslag uitgevoerd. Eerdere tests
+blijven actief; de oude methodekeuze kiest expliciet Alleen kiezen oefenen.
+De navigatie omvat nu ook het negende onderwerp Contextopgaven.
+
+Nieuwe screenshots: `overdracht/screenshots/kwadratische-fase3/`. Historische
+fase-2B-reviewbeelden gaan bij reproductie naar `/tmp/fase3-regressiebeelden/`.
+Zie [overdracht](../../overdracht/kwadratische-fase3-resultaat.md) en
+[ruwe resultaten](../../overdracht/kwadratische-fase3-testresultaten.txt).

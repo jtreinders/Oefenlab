@@ -1,14 +1,14 @@
 () => {
  const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
- const click=s=>{document.querySelector(s).click();if(s==='[data-mode=oefenen]'||s==='#naar-oefenen'){const legacy=document.querySelector('[data-route=eindantwoord]');if(!document.getElementById('oefenroutes').hidden)legacy.click();}};
+ const click=s=>{document.querySelector(s).click();if(s==='[data-mode=oefenen]'&&currentTopic==='methode')document.querySelector('[data-method-route=keuze]').click();if(s==='[data-mode=oefenen]'||s==='#naar-oefenen'){const legacy=document.querySelector('[data-route=eindantwoord]');if(!document.getElementById('oefenroutes').hidden)legacy.click();}};
  const topics=[...document.querySelectorAll('[data-topic]')];
- assert(topics.length===8,'acht gevulde onderwerpen');
+ assert(topics.length===9,'negen gevulde onderwerpen');
  for(const button of topics){
   button.click();assert(!$('uitleg').hidden,'onderwerp opent uitleg');
   assert($('onderwerp-uitleg').querySelectorAll('article').length>=2,'twee uitgewerkte voorbeelden per onderwerp');
   assert($('onderwerp-uitleg').querySelectorAll('ol li').length>=6,'genummerde tussenstappen');
   click('#naar-oefenen');
-  const panel=button.dataset.topic==='grafiek'?'grafiek-oefenen':button.dataset.topic==='methode'?'methode-oefenen':'oefenen';
+  const panel=button.dataset.topic==='grafiek'?'grafiek-oefenen':button.dataset.topic==='methode'?'methode-oefenen':button.dataset.topic==='context'?'context-oefenen':'oefenen';
   assert(!$(panel).hidden,'direct passende oefening');
   assert(panel!=='oefenen'||$('opgave').textContent,'opgave gevuld');
   click('[data-mode=vrij]');assert(!$('vrij').hidden,'gezamenlijk vrij proberen');

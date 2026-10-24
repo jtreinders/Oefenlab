@@ -86,7 +86,8 @@ function create(kind,coefficients){
  return {kind,a,b,c,D,h,k,roots:unique,question:coefficients?.needsRewrite?coefficients.question:normalQuestion,normalQuestion:coefficients?.needsRewrite?normalQuestion:null,stages};
 }
 function evaluate(task,index,values){
- const s=task.stages[index];let parsed=[];
+ const s=task.stages[index];if(s.assess){if(!Array.isArray(values)||values.some(v=>typeof v!=='string'||v.length>300))return {valid:false,correct:false,feedback:'Gebruik een kort antwoord.',field:0};return s.assess(values);}
+ let parsed=[];
  try{
   if(values.length!==s.labels.length||values.every(v=>!String(v).trim()))return {valid:false,correct:false,feedback:'Vul eerst deze stap in.',field:0};
   for(let i=0;i<s.labels.length;i++){
@@ -139,7 +140,7 @@ function initial(task){return {task,index:0,values:task.stages.map(s=>s.labels.m
 function submit(state,values){
  if(state.accepted[state.index])return {state,result:{valid:true,correct:true,feedback:'Deze stap is al goedgekeurd.'},events:[]};
  const result=evaluate(state.task,state.index,values),next={...state,values:state.values.map((v,i)=>i===state.index?[...values]:v),accepted:[...state.accepted]},events=[];
- if(result.valid){if(!next.checked){next.checked=true;events.push({type:'assessed'});}if(!result.correct)next.help=true;else{next.accepted[next.index]=true;if(next.index===next.task.stages.length-1&&!next.done){next.done=true;events.push({type:'completed',independent:!next.help});}}}
+ if(result.valid){if(!next.checked){next.checked=true;events.push({type:'assessed'});}if(!result.correct)next.help=true;else{if(next.task.stages[next.index].onAccept){next.task.stages[next.index].onAccept(values);next.values[next.index+1]=next.task.stages[next.index+1].labels.map(()=>'');}next.accepted[next.index]=true;if(next.index===next.task.stages.length-1&&!next.done){next.done=true;events.push({type:'completed',independent:!next.help});}}}
  return {state:next,result,events};
 }
 function hint(state){if(state.accepted[state.index])return {state,message:'Deze stap is al goedgekeurd.'};const levels=[...state.hints];levels[state.index]=Math.min(4,levels[state.index]+1);return {state:{...state,help:true,hints:levels},message:state.task.stages[state.index].hints[levels[state.index]-1]};}

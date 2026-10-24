@@ -72,3 +72,18 @@ krijgt geen opgaven zonder reële lineaire factoren; die gevallen horen bij de
 passende andere onderwerpen. Zie [fase-2B-overdracht](kwadratische-fase2b-resultaat.md)
 voor testbewijs en invoergrenzen. Contexten, domeinrestricties, afronding,
 praktijkvalidatie en de open boekvergelijking blijven expliciete vervolgstappen.
+
+## Fase 3 — zelfstandig toepassen (concept boven fase 2B)
+
+| Vaardigheid | Nieuwe dekking | Beperking |
+| --- | --- | --- |
+| Methode kiezen én toepassen | Eigen methodekeuze, geselecteerde wiskundige onderbouwing, controle van een methodestap en alle oplossingen; feedback over andere geldige/efficiënte aanpakken | Vrije toelichting en volledig handgeschreven bewijs niet automatisch beoordeeld |
+| Gemengde vergelijkingen | Geschudde reeksen op drie niveaus; hogere niveaus bevatten 0/1/2 oplossingen, meerdere vormen en herleiden; geen methode vooraf | Geen adaptieve beheersingsregistratie per vaardigheid |
+| Contextopgaven | Oorspronkelijke oppervlakte-, bewegings- en opbrengstmodellen: vergelijking, alle wortels, domein, antwoord met eenheid | Drie families; geen brede contextbank of discrete opbrengstoptimalisatie |
+| Exact en afgerond | Exacte oplossingsstap blijft exact; expliciete benaderingsopgaven op 1/2 decimalen met komma/punt | Geen significante cijfers, meetonzekerheid of algemene afrondvoorschriften |
+| Domeinrestricties | Negatieve lengte/tijd/prijsverhoging afwijzen waar nodig; verwacht aantal kaarten niet negatief; onbereikbare doelen | Nieuwe contexttypen vragen eigen domeincontroles |
+
+Zie [fase-3-overdracht](kwadratische-fase3-resultaat.md) voor onafhankelijk testbewijs,
+interfacecontroles en resterende beperkingen. Deze conceptfase bouwt op `296ed65`
+uit #158; #154/#157/#158 blijven ongewijzigd. Volledige leerdoeldekking, directe
+boekvergelijking en praktijkacceptatie blijven afzonderlijk te beoordelen.
