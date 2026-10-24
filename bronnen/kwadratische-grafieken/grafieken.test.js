@@ -17,3 +17,11 @@ for(const a of [1,-1])for(let category=0;category<3;category++){
  let index=0;const p=g.generate(()=>values[index++]);
  assert.equal(p.answer,category,'Categorie '+category+' bij a='+a);
 }
+
+// Antwoordmarkeringen mogen vóór de controle niet zichtbaar zijn.
+const hidden=g.plot(1,0,-4,0);
+assert.doesNotMatch(hidden.svg,/class="snijpunt"/);
+const revealed=g.plot(1,0,-4,0,{reveal:true,showAxis:true});
+assert.equal((revealed.svg.match(/class="snijpunt"/g)||[]).length,2);
+assert.match(revealed.svg,/class="symmetrieas"/);
+assert.throws(()=>g.plot(1,0,-4,0,{width:0}));
