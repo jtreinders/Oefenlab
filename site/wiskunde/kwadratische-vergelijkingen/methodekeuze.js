@@ -26,9 +26,9 @@ function integerBetween(rng,lo,hi){const u=rng();assert(Number.isFinite(u)&&u>=0
 function choice(rng,items){return items[integerBetween(rng,0,items.length-1)];}
 function assess(coefficients,method){
  const {a,b,c}=coefficients,D=b*b-4*a*c;
- const direct=method!=="worteltrekken"||b===0;
+ const direct=method!=="worteltrekken"||b===0||D===0;
  const valid=direct&&(method!=="ontbinden"||D>=0);
- const efficient=valid&&(method==="worteltrekken"?b===0:method==="ontbinden"?square(D):method==="kwadraat-afsplitsen"?b!==0&&b%(2*a)===0:!square(D)&&b!==0);
+ const efficient=valid&&(method==="worteltrekken"?(b===0||D===0):method==="ontbinden"?square(D):method==="kwadraat-afsplitsen"?b!==0&&b%(2*a)===0:!square(D)&&b!==0);
  const feedback=!valid?"Deze methode is niet rechtstreeks toepasbaar. "+(method==="ontbinden"?"Bij een negatieve discriminant zijn er geen reële lineaire factoren.":"Splits eerst een kwadraat af om de x-term weg te werken."):efficient?"Goed. Dit is een geschikte en efficiënte methode.":"Dit is een geldige, maar mogelijk omslachtige methode. "+(method==="ontbinden"&&!square(D)?"Bij irrationale nulpunten moet je de wortels eerst bepalen.":"Een andere aanpak kan korter zijn.");
  return {valid,efficient,feedback};
 }

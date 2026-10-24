@@ -17,7 +17,7 @@
   next.click();select.value=String(info.count);check.click();assert(results.length===2&&results[1].independent,'volgende zelfstandig');
   host.remove();cases++;
  }
- for(const [coefficients,method,valid] of [[{a:1,b:2,c:-1},'ontbinden',true],[{a:1,b:2,c:1},'worteltrekken',false],[{a:1,b:0,c:1},'abc-formule',true]]){
+ for(const [coefficients,method,valid] of [[{a:1,b:2,c:-1},'ontbinden',true],[{a:1,b:2,c:2},'worteltrekken',false],[{a:1,b:0,c:1},'abc-formule',true]]){
   methodeNieuw();methodeOpgave={...methodeOpgave,coefficients};const before=methodeProgress.total;
   $('methode-keuze').value=method;$('methode-controleer').click();
   assert(methodeProgress.total===before+Number(valid),'methode-score');

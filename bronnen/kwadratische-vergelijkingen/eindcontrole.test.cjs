@@ -8,8 +8,9 @@ test('methodekeuze onderscheidt geldig, efficiënt en niet rechtstreeks toepasba
  }
  assert.deepEqual([M.assess({a:1,b:2,c:-1},'ontbinden').valid,M.assess({a:1,b:2,c:-1},'ontbinden').efficient],[true,false]);
  assert.equal(M.assess({a:1,b:0,c:1},'ontbinden').valid,false);
- assert.equal(M.assess({a:1,b:2,c:1},'worteltrekken').valid,false);
+ assert.equal(M.assess({a:1,b:2,c:2},'worteltrekken').valid,false);
  assert.equal(M.assess({a:1,b:0,c:1},'worteltrekken').valid,true);
+ assert.equal(M.assess({a:1,b:2,c:1},'worteltrekken').valid,true);
  let seed=150;const rng=()=>((seed=(1664525*seed+1013904223)>>>0)/2**32);
  for(const kind of M.METHODS)for(let i=0;i<1000;i++){
   const p=M.create(kind,rng);assert.ok(p.acceptedMethods.includes(p.recommended));
