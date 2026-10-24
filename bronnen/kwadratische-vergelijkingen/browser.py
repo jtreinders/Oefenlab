@@ -1,5 +1,5 @@
 """Gerichte browsertest; start een tijdelijke lokale HTTP-server."""
-import functools, http.server, threading
+import functools, http.server, threading, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
@@ -9,42 +9,81 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,d
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as p:
- browser=p.chromium.launch()
- for width in [390,1280,1920]:
+ browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
+ for width in [390,768,1280,1920]:
   page=browser.new_page(viewport={'width':width,'height':900})
+  page.add_init_script('let seed=147;Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/2**32)')
   errors=[]; external=[]; missing=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.on('request',lambda r:external.append(r.url) if not r.url.startswith(base) else None)
   page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
   page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
   page.locator('[data-mode=oefenen]').click()
+  page.evaluate('''window.exactCalls=0; const original=KwadratischeExact; window.KwadratischeExact={...original,checkQuadraticAnswers(...args){window.exactCalls++;return original.checkQuadraticAnswers(...args)}}''')
+  page.locator('#onderwerp').focus();page.keyboard.press('Home');page.keyboard.press('ArrowDown');page.keyboard.press('Enter')
+  assert page.locator('#onderwerp').input_value()=='bordjes'
   for kind in ['herleiden','bordjes','gemeenschappelijk','merkwaardig','factoren','kwadraat','abc']:
    page.select_option('#onderwerp',kind)
    roots=page.evaluate('problem.roots')
-   page.fill('#antwoord1',str(roots[0]))
-   if len(roots)>1:page.fill('#antwoord2',str(roots[1]))
+   page.fill('#antwoord1',format(roots[0], 'g'))
+   if len(roots)>1:page.fill('#antwoord2',format(roots[1], 'g'))
+   independent=page.evaluate('progress.independent')
    page.locator('#controleer').click()
+   assert page.evaluate('progress.independent')==independent+1
    assert '✓ Goed!' in page.locator('#feedback').inner_text()
    score=page.locator('#score').inner_text();page.locator('#controleer').click();assert page.locator('#score').inner_text()==score
    page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=oefenen]').click()
-   assert page.locator('#antwoord1').input_value()==str(roots[0])
+   assert page.locator('#antwoord1').input_value()==format(roots[0], 'g')
   page.locator('#volgende').click();page.locator('#hint').click()
-  roots=page.evaluate('problem.roots');page.fill('#antwoord1',str(roots[0]))
-  if len(roots)>1:page.fill('#antwoord2',str(roots[1]))
-  page.locator('#antwoord1').press('Enter');assert 'Goed met hulp' in page.locator('#feedback').inner_text()
+  helped=page.evaluate('progress.helped')
+  roots=page.evaluate('problem.roots');page.fill('#antwoord1',format(roots[0], 'g'))
+  if len(roots)>1:page.fill('#antwoord2',format(roots[1], 'g'))
+  page.locator('#antwoord1').press('Enter');assert page.evaluate('progress.helped')==helped+1;assert 'Goed met hulp' in page.locator('#feedback').inner_text()
   page.locator('#volgende').click()
   before=page.locator('#score').inner_text();page.locator('#controleer').click();assert page.locator('#score').inner_text()==before
   page.fill('#antwoord1','999');page.fill('#antwoord2','998');page.locator('#controleer').click();assert '✗' in page.locator('#feedback').inner_text()
   total=page.evaluate('progress.total');page.locator('#opnieuw').click()
-  roots=page.evaluate('problem.roots');page.fill('#antwoord1',str(roots[0]))
-  if len(roots)>1:page.fill('#antwoord2',str(roots[1]))
+  roots=page.evaluate('problem.roots');page.fill('#antwoord1',format(roots[0], 'g'))
+  if len(roots)>1:page.fill('#antwoord2',format(roots[1], 'g'))
   page.locator('#controleer').click();assert 'Goed met hulp' in page.locator('#feedback').inner_text();assert page.evaluate('progress.total')==total
+  assert page.evaluate('window.exactCalls')>=10
+  # Vaste integratiegevallen: de generator levert zelf alleen gehele wortels.
+  for a,b,c,answers in [(2,1,-1,['1/2','-1']),(1,-2,-1,['1+sqrt(2)','1-√2']),(4,4,1,['-1/2']),(1,0,1,[])]:
+   page.evaluate('''([a,b,c])=>{problem={...problem,a,b,c};reset();}''',[a,b,c])
+   for i,answer in enumerate(answers):page.fill('#antwoord'+str(i+1),answer)
+   if not answers:page.check('#geen-oplossingen')
+   page.locator('#controleer').focus();page.keyboard.press('Enter')
+   assert '✓ Goed!' in page.locator('#feedback').inner_text()
+  page.locator('#volgende').click()
+  for invalid in ['1/0','0,5','±√2','x=2','(']:
+   before=page.evaluate('JSON.stringify(progress)')
+   page.fill('#antwoord1',invalid);page.locator('#antwoord1').press('Enter')
+   assert 'Controleer je invoer' in page.locator('#feedback').inner_text()
+   assert page.evaluate('JSON.stringify(progress)')==before
+  page.fill('#antwoord1','1/2');page.check('#geen-oplossingen');page.locator('#controleer').click()
+  assert 'Maak de antwoordvakken leeg' in page.locator('#feedback').inner_text()
+  page.uncheck('#geen-oplossingen')
+  page.locator('[data-mode=vrij]').focus();page.keyboard.press('Space')
+  page.fill('#a','-2');page.fill('#b','3');page.fill('#c','4')
+  page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=oefenen]').click()
+  assert page.locator('#antwoord1').input_value()=='1/2'
+  page.locator('[data-mode=vrij]').click()
+  assert [page.locator('#'+id).input_value() for id in ['a','b','c']]==['-2','3','4']
+  page.locator('[data-mode=oefenen]').click()
+  page.locator('#antwoord1').focus();page.keyboard.press('Tab');assert page.locator('#antwoord2').evaluate('(e)=>e===document.activeElement')
+  page.keyboard.press('Tab');assert page.locator('#geen-oplossingen').evaluate('(e)=>e===document.activeElement')
+  page.keyboard.press('Space');assert page.locator('#geen-oplossingen').is_checked()
+  page.keyboard.press('Tab');assert page.locator('#controleer').evaluate('(e)=>e===document.activeElement')
   saved=page.locator('#score').inner_text();page.reload();assert page.locator('#score').inner_text()==saved
   page.locator('[data-mode=vrij]').click()
   for a,b,c,expected in [(1,2,1,'Eén nulpunt'),(1,0,1,'Geen reële'),(0,2,1,'rechte lijn')]:
    for id,value in [('a',a),('b',b),('c',c)]:page.fill('#'+id,str(value))
    assert expected in page.locator('#grafiek-info').inner_text()
-  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  for invalid in ['', '101']:
+   page.fill('#a',invalid);assert 'Vul geldige getallen' in page.locator('#grafiek-info').inner_text()
+  for mode in ['uitleg','oefenen','vrij']:
+   page.locator('[data-mode='+mode+']').click()
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
   assert page.locator('a').filter(has_text='Alle onderdelen').count()==1
   assert not errors and not external and not missing,(errors,external,missing)
   page.close();print(f'PASS: {width}px, interactie, score, opslag, grafiek, netwerk en console')
