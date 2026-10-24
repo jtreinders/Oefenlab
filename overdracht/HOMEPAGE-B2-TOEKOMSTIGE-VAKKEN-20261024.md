@@ -85,3 +85,11 @@ In `HOMEPAGE-B2-KLEURPROEF.html` staan de oude voorstellen naast de volgende alt
 ### Beslispunt
 
 Deze PR kan als **onderzoeksdocumentatie** worden samengevoegd zonder een kleurkeuze te maken. Het opnemen van nieuwe vakken in de catalogus en het wijzigen van huidige kleuren blijven uitdrukkelijk buiten scope. Visuele goedkeuring is nodig voordat nieuwe vakken worden ingevoerd.
+
+## Nieuwe ontwerprichting: kleurenfamilies (24 oktober 2026)
+
+De eigenaar heeft ingestemd met onderzoek naar een **samenhangend kleurensysteem per vakgroep** in plaats van uitsluitend maximaal verschillende losse vakkleuren. Daarmee zijn de individuele nieuwe kleuren in de tabellen hierboven uitsluitend historische proefvarianten, **niet het definitieve palet**.
+
+Voorlopige groepering: Rekenen en wiskunde; Natuurwetenschappen; Talen; Mens en maatschappij; eventueel Technologie. Vakken binnen een groep krijgen verwante tinten, maar blijven herkenbaar door hun altijd zichtbare vaknaam. Antraciet moet expliciet als optie worden meegenomen, zonder te veel te lijken op de donkerblauwe algemene tekstkleur of de tegel 'Alles'.
+
+**Nog te beslissen vóór uitvoering:** groepskleuren en onderlinge tinten; toegankelijkheidscontrole op tekstcontrast en zichtbare selectie; vergelijking van de volledige desktop- en mobiele homepage; migratie van bestaande vakkleuren. Bestaande kleuren en catalogus niet wijzigen totdat de eigenaar het complete nieuwe palet heeft goedgekeurd.
