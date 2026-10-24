@@ -1,5 +1,47 @@
 # Oefenlab — ontwerpwerkregister
 
+## Actuele nulmeting — 24 oktober 2026
+
+Statusvaststelling op onderzoeks-main `4b40b0466d582608af96e8a6038f05166190783e`, werkbranch `controle/fase1-nulmeting-20261024`. Live manifest: `2b2a4622c5655c951f3df214b05ad36eded1216a`, gepubliceerd 23 oktober 21:39:39 UTC. **901/901 manifestbestanden via HTTP bereikbaar en SHA-256 correct**; geen bewijs van releasevermenging. Main loopt voor op hosting. Volledig onderzoek, reproducties, testgrenzen en prioriteiten: [FASE1-NULMETING-20261024.md](FASE1-NULMETING-20261024.md).
+
+Deze actuele vaststelling gaat voor de historische statuszinnen hieronder, zoals “#108 open”, “niet live”, “Waterlab 404” en “nog geen sitemap”. De historische tekst blijft integraal behouden. Een status Gepubliceerd geldt alleen voor de genoemde live inhoud, niet automatisch voor latere mainwijzigingen. Voor deze nulmeting wordt **Geblokkeerd** toegevoegd: een noodzakelijke controle of functie kan binnen de huidige opdracht/omgeving niet worden voltooid. Andere statussen behouden hun eerdere betekenis.
+
+| ID | Werkpunt | Status | Actueel bewijs / bereik | Vervolg |
+|---|---|---|---|---|
+| D1 | Ontwerpstandaard | Gereed voor controle | #106/#108 gemerged; document bevat historische formulering dat homepage nog niet vervangen is | Eigenaar beoordeelt; nieuwe B2-opdracht baseert zich op bestaande B |
+| H1 | Homepage B als richting/productie | Gepubliceerd | B op live `2b2a462`; #105/#108 gemerged, #113 gesloten zonder merge | Geen nieuwe vervanging op basis van oude proef |
+| H2 | Licht ruitjespapier, vakkleuren, beelden | Gepubliceerd | Live 37/37 beelden gedecodeerd op vijf breedtes; main 38/38 lokaal | Nieuw Weerlab na toegestane release opnieuw controleren |
+| H3 | Bricolage / Atkinson | Getest | Lokale font-/typografietest groen; live fonttest en visuele inspectie groen | Fysieke apparaten blijven open |
+| H4 | Zelfstandig Rekenen | Gepubliceerd | Eigen tegel; Rekenhuis en Rekenmachinehelpdesk, bestaande URL’s behouden | Inhoudelijke acceptatie |
+| H5 | Zoeken, vak, niveau, type | Getest | 24/24 lokale regressiegroepen; live filters afzonderlijk met live catalogus getest | Inhoudelijke niveauvalidatie apart |
+| H6 | Fragmenten, reset, varianten, terugnavigatie | Getest | Lokale regressie groen; live reset/focus/vakkeuze en 40 hoofd-/variantbestemmingen getest | Behoud in B2; geen URL-wijziging |
+| H7 | Niveaugegevens | Open besluit | 13 ontbrekende niveaus; nieuw Weerlab-label Onderbouw niet gemapt, issue #139 | Expliciete inhoudelijke indeling, niet raden |
+| H8 | Responsive/toetsenbord | Getest | Chromium lokaal/live: 375/390/768/1280/1920 zonder overloop; focus 3px; springlink/Tab/Enter/reset getest | WebKit geblokkeerd door bibliotheken; echte iPhone/Safari/Android/schermlezer niet getest |
+| H9 | Homepagefooter/bronvermeldingen | Gepubliceerd | Live copyright, disclaimer, contact en bronvermelding; geen versienummer. Nieuwe infolinks alleen op main | Gedeelde labfooter en vindbaarheid apart beoordelen |
+| H10 | Implementatieplan | Gereed voor controle | Historische voorbereiding; implementatie #108 inmiddels gemerged en B live | B2 opnieuw afbakenen op actuele main |
+| H11 | Merge/publicatie homepage B | Gepubliceerd | #108 gemerged; live HTTP/hash/browserbewijs. Dit is geen nieuwe toestemming of afsluiting | Fase 1 expliciet laten goedkeuren |
+| S1 | SEO-nulmeting/Search Console | Gereed voor controle | Actuele nulmeting gereed; geen Search Console-toegang/indexeringsmeting | Eigenaar beoordeelt en regelt toegang |
+| S2 | Technische SEO-basis | Gepubliceerd | #120 gemerged; robots/sitemap/canonical live; 40 sitemapdoelen 200 | Waterlab toevoegen voorstellen; www-consolidatie en appmetadata open |
+| S3 | Nieuwe informatie-/vakpagina’s | Gereed voor controle | #131/#132/#133/#142 gemerged; negen pagina’s lokaal aanwezig, live 404 | Na release live testen; #134/#136/#137 overlappen met #142 |
+| S4 | Vakinfo-links homepage | Gereed voor controle | #141 open concept, niet op onderzoeks-main of live | Review na #142; geen overlap overschrijven |
+| F1 | Disclaimer | Gepubliceerd | Live oudere tekst; #130-aanvulling nog niet live | Bedoelde release kiezen en na akkoord nacontroleren |
+| F2 | Privacy-inventarisatie | Open besluit | Privacytekst voorlopig; gerichte reeks zonder externe requests is geen volledige audit | Browseropslag/cookies/diensten/hostingbeleid onderzoeken |
+| F3 | Footer in afzonderlijke labs | Gereed voor controle | Afspraak #99 nog onvolledig; gedeeld terugscript maakt geen disclaimerfooter, Waterlab mist disclaimerlink | Afzonderlijk voorstel; beschermde labs respecteren |
+| F4 | Siteversie | Geblokkeerd | Manifestmakers schrijven geen siteversie; live footer leeg | Afzonderlijke goedgekeurde script/workflowwijziging nodig |
+| F5 | Waterlab | Gepubliceerd | Beeld/app 200, hashes gelijk aan main; werkvormen/fase/3D live bediend | Oude 404-vermelding achterhaald; sitemapaanvulling voorstellen |
+| F6 | Straling-codeveld | Getest | Main gemaskeerd/neutraal; live nog oude vraag. Ongeldige code geweigerd | #130 nog niet gepubliceerd; geen labwijziging in nulmeting |
+| F7 | Straling-afscherming | Open besluit | Hoog risico: antwoord in live LEESMIJ; directe HTML 200; browser zonder code gaat terug naar ingang | Besluit Plesk-beveiliging/nieuwe code; geen toegangscode in rapport |
+| F8 | Betrouwbare publicatienacontrole | Gereed voor controle | SFTP per bestand gecontroleerd, geen release-atomiciteit/publieke HTTP-gate; aanbevelingen in nulmeting | Aparte scope/goedkeuring; workflows ongewijzigd |
+| F9 | Afsluiting fase 1 | Open besluit | Advies: eerst hoge risico’s/herstel en acceptatiepunten beoordelen | Wacht op expliciete goedkeuring; geen herstel/afsluiting uitgevoerd |
+
+L1–L6 en O1–O3 blijven inhoudelijk de bestaande afspraken/besluiten; deze nulmeting voert geen labmigratie, hernoeming of fontvervanging uit. De neutrale opdrachtkaart en behoud van voortgang zijn geen sitebreed getest resultaat.
+
+Validatie: repositorycontrole 96 HTML/38 onderdelen/9 groepen groen; audit-controleregels en SEO-controle groen; lokale homepage 24/24; volledige sitebrowser 80 pagina’s in orde met twee bekende Schakelingenlab-overloopwaarschuwingen. Live vergelijking tegen main: 11/24 groen, 13/24 rood, verklaard/afgebakend als releaseverschil en vervolgteststaat; aparte live filters/beelden/bediening slagen. Geen claim van live/main-gelijkheid of echte Safari/iPhone-test.
+
+## Historische registerinhoud — ongewijzigd bewaard
+
+# Oefenlab — ontwerpwerkregister
+
 Bijgewerkt: 23 oktober 2026. Basis: actuele GitHub-main `689fd74c8fdbc2519ff2326ec8a9a7698aabad33`, ook lokaal aanwezig. Werkbranch: `design/homepage-b-productie`. De nog niet gemergede documentatie uit PR #106 is bewust als basis meegenomen; opdracht 2 autoriseert de implementatie op deze afzonderlijke branch, geen merge of publicatie. Dit register beschrijft uitvoering; alleen [ONTWERPSTANDAARD.md](ONTWERPSTANDAARD.md) legt de actuele ontwerpafspraken vast.
 
 ## Vaste statussen
