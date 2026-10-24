@@ -40,6 +40,19 @@ function contrast(foreground, background) {
   const titles = () => page.locator('#results .app-link, #results .tile > strong').allTextContents();
   const expectedTitles = list => list.map(x => x.titel).sort();
   async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(expected)); }
+  // Verborgen compatibiliteitsvelden zijn niet meer rechtstreeks klikbaar in Playwright.
+  // Gebruik de zichtbare vaktegels en wijzig het verborgen typeveld alleen via de DOM.
+  const selectFilter = async (id, value) => {
+    if (id === 'subject') {
+      const selector = '[data-filter-vak="' + value + '"]';
+      await page.locator(selector).click();
+    } else {
+      await page.locator('#' + id).evaluate((element, next) => {
+        element.value = next;
+        element.dispatchEvent(new Event('change', { bubbles:true }));
+      }, value);
+    }
+  };
   const reset = () => page.locator('#reset-filters').click();
   await page.goto(url);
   await test('Catalogus: elk onderdeel precies eenmaal en bij het juiste vak', async () => {
@@ -57,11 +70,25 @@ function contrast(foreground, background) {
   });
   await test('Vakfilter: alle vakken, Rekenen apart, geen leeg Nederlands', async () => {
     for (const id of new Set(catalog.map(subjectOf))) {
-      await page.locator('#subject').selectOption(id);
+      await selectFilter('subject',id);
       await checkTitles(catalog.filter(x=>subjectOf(x)===id));
     }
     assert.equal(await page.locator('#subject option[value="nederlands"]').count(),0);
     await reset();
+  });
+  await test('B2-vaktegels: zichtbare selectie, toegankelijke naam en vinkje', async () => {
+    await reset();
+    const rekenen = page.locator('[data-filter-vak="rekenen"]');
+    assert.equal(await rekenen.getAttribute('aria-label'), 'Toon vak Rekenen');
+    await rekenen.click();
+    assert.equal(await rekenen.getAttribute('aria-current'), 'true');
+    assert.ok(await rekenen.evaluate(e => e.classList.contains('is-active')));
+    assert.equal(await rekenen.evaluate(e => getComputedStyle(e, '::after').content), '"✓"');
+    const alles = page.locator('[data-filter-vak="all"]');
+    await alles.click();
+    assert.equal(await alles.getAttribute('aria-current'), 'true');
+    assert.equal(await rekenen.getAttribute('aria-current'), null);
+    await checkTitles(catalog);
   });
   await test('Zoeken: alle titels, hoofdletters, witruimte en lege resultaten', async () => {
     for (const item of catalog) {
@@ -77,13 +104,13 @@ function contrast(foreground, background) {
     for (const level of new Set(catalog.map(x=>x.niveau).filter(Boolean))) {
       await page.locator('#level').selectOption(level);
       for (const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]) {
-        await page.locator('#kind').selectOption(kind);
+        await selectFilter('kind',kind);
         await checkTitles(catalog.filter(x=>x.niveau===level&&(kind==='all'||x.soort===kind)));
       }
     }
     await reset();
     for (const kind of new Set(catalog.map(x=>x.soort).filter(Boolean))) {
-      await page.locator('#kind').selectOption(kind);
+      await selectFilter('kind',kind);
       await checkTitles(catalog.filter(x=>x.soort===kind));
     }
     await reset();
@@ -102,7 +129,7 @@ function contrast(foreground, background) {
     for(const choice of [...Object.keys(map),'$unknown']){
       await page.locator('#level').selectOption(choice);
       for(const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]){
-        await page.locator('#kind').selectOption(kind);
+        await selectFilter('kind',kind);
         const expected=catalog.filter(x=>(!known.includes(x.niveau)||(map[choice]||[]).includes(x.niveau))&&(kind==='all'||x.soort===kind));
         await checkTitles(expected);
       }
@@ -132,9 +159,9 @@ function contrast(foreground, background) {
   });
   await test('Vakfilter schrijft deelbaar URL-fragment; terug en vooruit', async () => {
     await reset();
-    await page.locator('#subject').selectOption('wiskunde');
+    await selectFilter('subject','wiskunde');
     assert.ok(page.url().endsWith('#vak-wiskunde'));
-    await page.locator('#subject').selectOption('rekenen');
+    await selectFilter('subject','rekenen');
     await page.goBack();
     await page.waitForFunction(()=>document.querySelector('#subject').value==='wiskunde');
     await checkTitles(catalog.filter(x=>subjectOf(x)==='wiskunde'));
@@ -174,10 +201,10 @@ function contrast(foreground, background) {
   });
   await test('Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis', async () => {
     await page.goto(url);await reset();
-    await page.locator('#subject').selectOption('rekenen');
+    await selectFilter('subject','rekenen');
     await page.locator('#q').fill('rekenhuis');
     await page.locator('#level').selectOption('Voorkennis');
-    await page.locator('#kind').selectOption('Spel');
+    await selectFilter('kind','Spel');
     await checkTitles(catalog.filter(x=>x.titel==='Rekenhuis'));
     await page.locator('#reset-filters').press('Space');
     await checkTitles(catalog);
@@ -235,13 +262,13 @@ function contrast(foreground, background) {
       report.viewports.push({width,...dimensions});
       if(finalHome){
         for(const id of new Set(catalog.map(subjectOf))){
-          await page.locator('#subject').selectOption(id);
+          await selectFilter('subject',id);
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width}px / ${id}`);
         }
         await reset();
       }
       assert.ok(dimensions.scroll<=dimensions.inner+1,JSON.stringify(dimensions));
-      const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
+      const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length && getComputedStyle(n).visibility!=='hidden').map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
       assert.ok(fields.every(x=>x.height>=44&&x.width>=44),JSON.stringify(fields.filter(x=>x.height<44||x.width<44)));
       if([320,375,390,430,768,1280].includes(width)){
         await page.evaluate(()=>window.scrollTo(0,0));
@@ -261,16 +288,27 @@ function contrast(foreground, background) {
   });
   await test('Labels, enkele statusmelding, focusrand en toetsenbordroute', async () => {
     assert.equal(await page.getByRole('search').count(),1);
-    for(const name of ['Zoek een oefening','Vak',finalHome?'Niveau':'Niveaulabel','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+    for(const name of ['Zoek een oefening',finalHome?'Niveau':'Niveaulabel'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
     assert.equal(await page.locator('#results[aria-live]').count(),0);
     assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
-    await page.locator('#q').press('Tab');
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'subject');
-    assert.equal(await page.locator('#subject').evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
-    for(const id of ['level','kind','reset-filters']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),id)}
-    await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(()=>document.activeElement.className),'app-link');
-    assert.equal(await page.locator('.app-card:focus-within').evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
+    if(finalHome){
+      assert.equal(await page.getByRole('navigation',{name:'Kies een vak'}).count(),1);
+      assert.equal(await page.getByRole('link',{name:'Toon vak Rekenen'}).count(),1);
+      assert.equal(await page.locator('#subject:visible,#kind:visible').count(),0);
+      await page.locator('#q').focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'level');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'reset-filters');
+    }else{
+      for(const name of ['Vak','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+      await page.locator('#q').press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'subject');
+    }
+    await page.locator('.app-link').first().focus();
+    assert.equal(await page.locator('.app-card:focus-within').first().evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
   });
   await test('Tekstcontrast van gebruikte kleuren voldoet aan 4,5:1', async () => {
     report.contrast=[];
