@@ -4,12 +4,12 @@ Deze module is een **losse bronmodule** onder `bronnen/kwadratische-methodekeuze
 
 ## Wat er nu is
 - `generator.js`: kwadratische vergelijkingen, discriminant, reële oplossingensets, aanbevolen en toepasbare oplossingsmethoden, gemengde reeksen.
-- `generator.test.js`: deterministische tests voor 0/1/2 oplossingen, volgorde, ongeldige antwoorden en methoden.
+- `generator.test.js`: deterministische tests voor 0/1/2 oplossingen, volgorde, ongeldige antwoorden en methoden.\n- `exact.js` en `exact.test.js`: eerste symbolische parser en equivalentietests voor exacte antwoorden.
 - `generateMixed` spreidt vier oefencategorieën en mengt de volgorde.
 - Alternatieve correcte methoden blijven wiskundig correct; efficiëntie is aparte feedback.
 
 ## Beperkingen
-- Alleen numerieke oplossingen: exacte wortelvormen en equivalentie van symbolische uitdrukkingen nog niet ondersteund.
+- Er is nu een **losse eerste exacte antwoordparser** (`exact.js`) met breuken en één wortelterm; deze is nog niet gekoppeld aan `generator.js` of de leerlinginterface.\n- Ondersteunt onder meer `√8 = 2√2`, `(1+√5)/2 = 1/2+√5/2` en volgorde-onafhankelijke oplossingensets. Complexere algebraïsche expressies, meerdere verschillende worteltermen en wortels in de noemer worden nog niet ondersteund.
 - Methodekeuze is een aanbeveling op basis van generatorcategorie; didactische geschiktheid is nog niet onafhankelijk geverifieerd.
 - Sommige gegenereerde abc-opgaven zijn ook goed te ontbinden; de classificatie moet verfijnd worden.
 - De module registreert nog geen leerresultaten of hints.
@@ -18,7 +18,7 @@ Deze module is een **losse bronmodule** onder `bronnen/kwadratische-methodekeuze
 
 ## Integratie na Codex
 1. Inspecteer de actuele broncode, testarchitectuur en interface van PR #144.
-2. Verifieer de bestaande testresultaten; voer `node bronnen/kwadratische-methodekeuze/generator.test.js` uit.
+2. Verifieer de bestaande testresultaten; voer `node bronnen/kwadratische-methodekeuze/generator.test.js` en `node bronnen/kwadratische-methodekeuze/exact.test.js` uit.
 3. Bepaal een gedeeld interfacecontract voor exacte oplossingen, numerieke benaderingen en tussenstappen.
 4. Integreer in een afzonderlijke, gecontroleerde wijziging zonder parallelle bewerking van Codex-bestanden.
 5. Voeg onafhankelijke controle van methodegeschiktheid en misconceptfeedback toe.
