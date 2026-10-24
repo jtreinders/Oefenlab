@@ -140,3 +140,17 @@ Status: **Ter controle**, branch `seo/fase-3a`, basis actuele main `ced58de05d7d
 - Lichte controle herkent nu een eigen canonical als metadata; negatieve regressies bewaken externe scripts/stylesheets.
 
 Alle gewijzigde bestanden, exacte testresultaten, live bewijs en resterende vrijgavepunten: [SEO fase 3A](seo-fase3a/LEESMIJ.md). Dit sluit de technische onderdelen van S2 voor deze scope af als Ter controle; onderwerpstartpagina’s en verdere appmetadata blijven vervolgwerk.
+
+## Publicatie: disclaimer, footer en toegang Straling — 24 oktober 2026
+
+Status: **Gereed voor controle**, branch `herstel/disclaimer-straling-toegang`, basis main `2b2a462`. Geen merge, publicatie of hostingwijziging.
+
+| ID | Werkpunt | Status | Bereik en bewijs | Vervolg |
+|---|---|---|---|---|
+| P1 | Disclaimerpagina | Gereed voor controle | Op main en gepubliceerd (`gepubliceerd` = `2b2a462`); dubbele terug-link weg, Straling-tekst volgens #99 | Live controleren |
+| P2 | Footer homepage | Gepubliceerd | Aanwezig, maar ruim 10 (desktop) tot 20 (telefoon) schermen onder de catalogus | Zichtbaarheid: zie P3 |
+| P3 | Footer in alle labs (#99) | Open besluit | Niet uitgevoerd; raakt alle labs via `terug.js` | Besluit JT, aparte PR |
+| P4 | Siteversie in footer | Open besluit | `versie.json` bevat geen `siteversie`; footer toont niets | Publicatiescript aanpassen, aparte PR (#99 §5, #100) |
+| P5 | Straling: neutraal gemaskeerd codeveld | Gereed voor controle | Code behouden; antwoord uit openbare `LEESMIJ.txt` verwijderd | Accepteren |
+| P6 | Straling: afscherming op de server | Open besluit | Alleen JavaScript-drempel; `animatie.html` direct op te halen | Plesk-wachtwoord, zie [straling-toegang.md](straling-toegang.md) |
+| P7 | Straling: nieuwe toegangscode | Open besluit | Huidige code kort en raadbaar | JT kiest code via `#maak=` |
