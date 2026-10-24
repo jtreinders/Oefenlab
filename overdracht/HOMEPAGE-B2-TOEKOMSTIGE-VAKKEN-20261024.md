@@ -69,3 +69,19 @@ De voorgestelde accentkleuren zijn getoetst met de WCAG-relatieve luminantieform
 ### Visuele acceptatie vóór implementatie
 
 Controleer alle elf vaktegels samen bij normale grootte en op een iPhone, met kleurenblindheidssimulaties (ten minste deuteranopie en protanopie), focus- en hovertoestanden en zonder kleur als enige onderscheid. Laat de eigenaar daarna pas de vier nieuwe kleuren goedkeuren.
+
+## Tweede controle: drie alternatieven
+
+In `HOMEPAGE-B2-KLEURPROEF.html` staan de oude voorstellen naast de volgende alternatieven. Berekend contrast tegen wit:
+
+| Vak | Eerste voorstel | Contrast op wit | Alternatief | Contrast op wit |
+|---|---|---:|---|---:|
+| Nederlands | #b45309 | 5,02:1 | #9f1239 | 8,02:1 |
+| Duits | #7c3aed | 5,70:1 | #3f6212 | 7,08:1 |
+| Frans | #db2777 | 4,60:1 | #0f766e | 5,47:1 |
+
+**Belangrijke beperking:** de alternatieven zijn niet noodzakelijk beter als *geheel*: Nederlands-bordeaux nadert Engels-roze, Duits-olijf nadert Biologie-groen en Frans-petrol nadert Rekenen-petrol. Een voldoende contrastwaarde met wit betekent niet dat twee vakkleuren goed te onderscheiden zijn. Daarom **geen van de alternatieven definitief vastleggen** zonder visuele acceptatie van het gehele raster.
+
+### Beslispunt
+
+Deze PR kan als **onderzoeksdocumentatie** worden samengevoegd zonder een kleurkeuze te maken. Het opnemen van nieuwe vakken in de catalogus en het wijzigen van huidige kleuren blijven uitdrukkelijk buiten scope. Visuele goedkeuring is nodig voordat nieuwe vakken worden ingevoerd.
