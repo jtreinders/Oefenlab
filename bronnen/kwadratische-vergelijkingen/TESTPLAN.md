@@ -225,3 +225,35 @@ Nieuwe screenshots: `overdracht/screenshots/kwadratische-fase3/`. Historische
 fase-2B-reviewbeelden gaan bij reproductie naar `/tmp/fase3-regressiebeelden/`.
 Zie [overdracht](../../overdracht/kwadratische-fase3-resultaat.md) en
 [ruwe resultaten](../../overdracht/kwadratische-fase3-testresultaten.txt).
+
+## Fase 4 — interactieve grafieken
+
+Aanvullend uitvoeren:
+
+```
+node bronnen/kwadratische-vergelijkingen/grafiek-lab.test.cjs
+CHROMIUM_EXECUTABLE=/usr/bin/chromium python3 bronnen/kwadratische-vergelijkingen/browser.py
+```
+
+De bestaande browserrunner voert `grafiek-lab-browser.js` automatisch uit op
+390/768/1280/1920 px en met geblokkeerde opslag. Per run: 90 volledige nieuwe
+opgaven, inclusief fouten/hints, equivalenten, score en behoud. Bovendien echte
+Tab/Enter/spatie/pijltjes, SVG-tekstalternatieven, focus en schaaltekstgrootte.
+Screenshots worden op 390/1280 px opgeslagen in
+`overdracht/screenshots/kwadratische-fase4/`. Historische screenshots blijven staan.
+
+Nieuwe Node-suite: 12.000 onafhankelijke grafiekcontroles en 9.000 grafiekopgaven,
+formuleparser, alle D-tekens, negatieve a, kleine/grote coëfficiënten,
+lineair/constant, exacte decimale raakpunten, automatisch inpassen, numerieke
+zoomgrenzen, SVG-Béziergeometrie en contrast. Alle bestaande suites hierboven
+blijven verplicht. De oude grafiekregressies kiezen expliciet de behouden route
+Alleen snijpunten oefenen; de vrije verkenner vraagt eerst een voorspelling voor
+het onthullen. De bovengrens is nu 1.000.000; de invaliditeitstest gebruikt daarom
+1.000.001 in plaats van de voormalige grens 101.
+
+In deze omgeving gebruikt de volledige ongewijzigde site-browsertest tijdelijk
+een wrapper buiten de repository om `/usr/bin/chromium` te starten. Geen wijziging
+van `tools/`, workflows of gedeelde sitebestanden.
+
+Resultaat en resterende menselijke controles:
+[overdracht fase 4](../../overdracht/kwadratische-fase4-resultaat.md).

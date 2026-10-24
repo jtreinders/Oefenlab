@@ -24,7 +24,7 @@ function mount(host,api=root.KwadratischeGrafieken,onResult){
  const status=make("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const controls=make("div");controls.append(label,check,hint,next);
  host.append(title,question,explore,lineLabel,graph,controls,status);
- function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false,bounds:view}).svg;}
+ function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false,bounds:view,width:Math.max(300,Math.min(1000,graph.clientWidth||host.clientWidth||360))}).svg;}
  function newProblem(){problem=api.generate();view=fixedView();checked=false;attempted=false;hintUsed=false;reported=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
  line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;select.value="";status.textContent="";draw();});
  hint.addEventListener("click",()=>{
@@ -51,6 +51,7 @@ function mount(host,api=root.KwadratischeGrafieken,onResult){
   draw();
  });
  next.addEventListener("click",newProblem);
+ if(typeof ResizeObserver!=='undefined'){let lastWidth=0;new ResizeObserver(()=>{const width=graph.clientWidth;if(width&&width!==lastWidth){lastWidth=width;draw();}}).observe(graph);}
  view=fixedView();draw();
  return {next:newProblem,destroy(){host.replaceChildren();}};
 }

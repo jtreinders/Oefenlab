@@ -1,6 +1,6 @@
 () => {
  const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
- const click=s=>{document.querySelector(s).click();if(s==='[data-mode=oefenen]'&&currentTopic==='methode')document.querySelector('[data-method-route=keuze]').click();if(s==='[data-mode=oefenen]'||s==='#naar-oefenen'){const legacy=document.querySelector('[data-route=eindantwoord]');if(!document.getElementById('oefenroutes').hidden)legacy.click();}};
+ const click=s=>{document.querySelector(s).click();if(s==='[data-mode=oefenen]'&&currentTopic==='grafiek')document.querySelector('[data-graph-route=basis]').click();if(s==='[data-mode=oefenen]'&&currentTopic==='methode')document.querySelector('[data-method-route=keuze]').click();if(s==='[data-mode=oefenen]'||s==='#naar-oefenen'){const legacy=document.querySelector('[data-route=eindantwoord]');if(!document.getElementById('oefenroutes').hidden)legacy.click();}};
  const open=topic=>{click('[data-topic='+topic+']');click('[data-mode=oefenen]');};
  const variant=kind=>{if($('onderwerp').value!==kind){$('onderwerp').value=kind;$('onderwerp').dispatchEvent(new Event('change'));}};
  const totals=()=>JSON.stringify([progress.total,progress.independent,progress.helped,graphProgress,methodeProgress]);

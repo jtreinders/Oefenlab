@@ -1,6 +1,6 @@
 () => {
  const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
- const click=s=>{document.querySelector(s).click();if(s==='[data-mode=oefenen]'&&currentTopic==='methode')document.querySelector('[data-method-route=keuze]').click();if(s==='[data-mode=oefenen]'||s==='#naar-oefenen'){const legacy=document.querySelector('[data-route=eindantwoord]');if(!document.getElementById('oefenroutes').hidden)legacy.click();}};
+ const click=s=>{document.querySelector(s).click();if(s==='[data-mode=oefenen]'&&currentTopic==='grafiek')document.querySelector('[data-graph-route=basis]').click();if(s==='[data-mode=oefenen]'&&currentTopic==='methode')document.querySelector('[data-method-route=keuze]').click();if(s==='[data-mode=oefenen]'||s==='#naar-oefenen'){const legacy=document.querySelector('[data-route=eindantwoord]');if(!document.getElementById('oefenroutes').hidden)legacy.click();}};
  const topics=[...document.querySelectorAll('[data-topic]')];
  assert(topics.length===9,'negen gevulde onderwerpen');
  for(const button of topics){

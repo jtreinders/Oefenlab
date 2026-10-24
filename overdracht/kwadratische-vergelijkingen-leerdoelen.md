@@ -87,3 +87,18 @@ Zie [fase-3-overdracht](kwadratische-fase3-resultaat.md) voor onafhankelijk test
 interfacecontroles en resterende beperkingen. Deze conceptfase bouwt op `296ed65`
 uit #158; #154/#157/#158 blijven ongewijzigd. Volledige leerdoeldekking, directe
 boekvergelijking en praktijkacceptatie blijven afzonderlijk te beoordelen.
+
+## Fase 4 — interactieve grafieken (concept boven fase 3)
+
+| Vaardigheid | Nieuwe dekking | Beperking |
+| --- | --- | --- |
+| Functie onderzoeken | Formule of a/b/c, meerdere parabolen, y = k, vaste of automatische schaal, zoom | Maximaal zes functies, begrensde rationale invoer |
+| Grafiek lezen | Numerieke assen, rooster, nulpunten, top, symmetrieas, snijpunten; tekstalternatieven | Coördinaten zijn benaderingen; grote schaalverschillen vragen afzonderlijk inpassen |
+| Verband algebra/grafiek | Voorspellen vóór onthullen, D₀ versus Dₖ, ax² + bx + c = k en exacte oplossingen | Geen algemene CAS of willekeurige functies |
+| Grafisch oefenen | Aantal snijpunten, top/symmetrie/opening, vergelijking opstellen en exact oplossen; drie niveaus | Overzichtelijke topvormbank, nog geen brede grafische contextbank |
+| Zelfstandig versus met hulp | Vier hints per stap, eerste poging en hulphistorie, behoud bij wissels | Geen adaptieve beheersingsdiagnose per grafische deelvaardigheid |
+
+Zie [fase-4-overdracht](kwadratische-fase4-resultaat.md) voor onafhankelijk
+rekenbewijs, UI-controles, screenshots en grenzen. Basis is `4f443bd` uit #159;
+de eerdere Draft-PR's blijven ongewijzigd. Boek-/lesacceptatie, echte schermlezer
+en Safari blijven afzonderlijke beoordelingen vóór publicatie.
