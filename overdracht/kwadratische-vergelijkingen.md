@@ -1,5 +1,7 @@
 # Overdracht — Kwadratische vergelijkingenlab
 
+Dit document beschrijft de basisfase. Voor de integratie vanaf PR #147 / `f20dc23`, exacte invoer en actuele testresultaten: zie [kwadratische-integratie-exact.md](kwadratische-integratie-exact.md). De beperkingen hieronder zijn die van de basisfase.
+
 Status: basisvaardigheden en testbasis uitgewerkt op `feat/kwadratische-vergelijkingen-fase1`, concept-PR #144. Niet gemergd of gepubliceerd.
 
 ## Scope en bestanden
