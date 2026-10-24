@@ -48,7 +48,7 @@ function parse(input){
  const result=expression();if(i!==s.length)throw Error("Onverwachte tekens.");
  return result;
 }
-function equivalent(a,b){const x=parse(a),y=parse(b);return x.a[0]===y.a[0]&&x.a[1]===y.a[1]&&x.b[0]===y.b[0]&&x.b[1]===y.b[1]&&(x.b[0]===0||x.n===y.n);}
+function equivalent(a,b){try{const x=parse(a),y=parse(b);return x.a[0]===y.a[0]&&x.a[1]===y.a[1]&&x.b[0]===y.b[0]&&x.b[1]===y.b[1]&&(x.b[0]===0||x.n===y.n);}catch{return false;}}
 function compareSets(actual,expected){if(!Array.isArray(actual)||!Array.isArray(expected)||actual.length!==expected.length)return false;try{const used=new Set();return actual.every(a=>{const i=expected.findIndex((e,j)=>!used.has(j)&&equivalent(a,e));if(i<0)return false;used.add(i);return true;});}catch{return false;}}
 function quadraticRoots(a,b,c){
  if(![a,b,c].every(Number.isSafeInteger)||a===0)throw Error("Gehele coëfficiënten vereist; a mag niet nul zijn.");
