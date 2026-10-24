@@ -81,6 +81,27 @@ jobs:
       - name: Elke pagina openen in de browser
         run: python3 tools/browsertest.py
 
+  homepage_b2:
+    needs: controle
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Playwright en Chromium installeren
+        run: |
+          npm install --no-save --no-package-lock playwright@1.47.0
+          npx playwright install --with-deps chromium
+      - name: Homepage B2 regressietest
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory site >/tmp/oefenlab-homepage-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          BASE_URL=http://127.0.0.1:8766 node site/ontwerp/tests/homepage-b.cjs
+
   zip:
     needs: controle
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
