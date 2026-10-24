@@ -18,7 +18,7 @@ function mountHome(){
  const subjectNav=$("subject-nav");
  if(subjectNav){
   for(const s of [{id:"all",naam:"Alles",kleur:"#16233b"},...visibleSubjects]){
-   const a=el("a","tile",s.naam);a.href=s.id==="all"?"#":"#vak-"+encodeURIComponent(s.id);a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
+   const a=el("a","tile",s.naam);a.href=s.id==="all"?"#":"#vak-"+encodeURIComponent(s.id);a.setAttribute("aria-label",s.id==="all"?"Toon alle vakken":"Toon vak "+s.naam);a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
   }
  }
  const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
