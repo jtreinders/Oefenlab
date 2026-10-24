@@ -278,6 +278,23 @@ function contrast(foreground, background) {
     }
     await page.setViewportSize({width:1280,height:900});
   });
+  if(finalHome) await test('Stap 9: mobiele zoom, bediening en selectie zonder horizontale overloop', async () => {
+    for(const width of [320,375,390,414,430,768]){
+      await page.setViewportSize({width,height:780});
+      await page.goto(url);
+      await page.evaluate(()=>{document.documentElement.style.zoom='2'});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px bij 200% zoom');
+      await page.locator('[data-filter-vak="rekenen"]').click();
+      assert.equal(await page.locator('[data-filter-vak="rekenen"]').getAttribute('aria-current'),'true');
+      await page.locator('#q').fill('Rekenhuis');
+      assert.ok((await page.locator('#results .app-link').allTextContents()).includes('Rekenhuis'));
+      await page.locator('#reset-filters').click();
+      assert.equal(await page.locator('[data-filter-vak="all"]').getAttribute('aria-current'),'true');
+      await page.evaluate(()=>{document.documentElement.style.zoom=''});
+    }
+    await page.setViewportSize({width:1280,height:900});
+    await page.goto(url);
+  });
   await test('Lokale fonts zijn werkelijk geladen: Bricolage koppen, Atkinson tekst en bediening', async () => {
     await page.evaluate(()=>document.fonts.ready);
     const fonts=await page.evaluate(()=>({h1:getComputedStyle(document.querySelector('h1')).fontFamily,h3:getComputedStyle(document.querySelector('#results h3')).fontFamily,body:getComputedStyle(document.body).fontFamily,input:getComputedStyle(document.querySelector('#q')).fontFamily,nav:getComputedStyle(document.querySelector('#subject-nav a')).fontFamily,loaded:[...document.fonts].filter(f=>f.status==='loaded').map(f=>({family:f.family,weight:f.weight}))}));
