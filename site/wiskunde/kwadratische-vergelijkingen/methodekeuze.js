@@ -24,6 +24,14 @@ function solve(a,b,c){
 }
 function integerBetween(rng,lo,hi){const u=rng();assert(Number.isFinite(u)&&u>=0&&u<1,"Randomgenerator moet [0,1) teruggeven.");return lo+Math.floor(u*(hi-lo+1));}
 function choice(rng,items){return items[integerBetween(rng,0,items.length-1)];}
+function assess(coefficients,method){
+ const {a,b,c}=coefficients,D=b*b-4*a*c;
+ const direct=method!=="worteltrekken"||b===0;
+ const valid=direct&&(method!=="ontbinden"||D>=0);
+ const efficient=valid&&(method==="worteltrekken"?b===0:method==="ontbinden"?square(D):method==="kwadraat-afsplitsen"?b!==0&&b%(2*a)===0:!square(D)&&b!==0);
+ const feedback=!valid?"Deze methode is niet rechtstreeks toepasbaar. "+(method==="ontbinden"?"Bij een negatieve discriminant zijn er geen reële lineaire factoren.":"Splits eerst een kwadraat af om de x-term weg te werken."):efficient?"Goed. Dit is een geschikte en efficiënte methode.":"Dit is een geldige, maar mogelijk omslachtige methode. "+(method==="ontbinden"&&!square(D)?"Bij irrationale nulpunten moet je de wortels eerst bepalen.":"Een andere aanpak kan korter zijn.");
+ return {valid,efficient,feedback};
+}
 function create(kind,rng=Math.random){
  assert(METHODS.includes(kind),"Onbekende methode.");
  let a,b,c,reason;
@@ -42,7 +50,7 @@ function create(kind,rng=Math.random){
   [a,b,c]=choice(rng,pairs);reason="De abc-formule is hier een directe, algemene aanpak.";
  }
  const [A,B,C]=normalize(a,b,c),solution=solve(A,B,C);
- return {kind,coefficients:{a:A,b:B,c:C},solution,recommended:kind,reason,acceptedMethods:METHODS.filter(m=>m==="abc-formule"||m==="kwadraat-afsplitsen"||(m==="worteltrekken"&&B===0)||(m==="ontbinden"&&square(solution.discriminant)))};
+ return {kind,coefficients:{a:A,b:B,c:C},solution,recommended:kind,reason,acceptedMethods:METHODS.filter(m=>assess({a:A,b:B,c:C},m).valid)};
 }
 function evaluate(problem,method,submitted){
  assert(METHODS.includes(method),"Ongeldige oplossingsmethode.");
@@ -54,7 +62,7 @@ function evaluate(problem,method,submitted){
  const sorted=actual.slice().sort((a,b)=>a-b);
  const correct=valid&&sorted.every((x,i)=>Math.abs(x-expected[i])<=1e-8*Math.max(1,Math.abs(expected[i])));
  const methodAccepted=problem.acceptedMethods.includes(method);
- const efficient=method===problem.recommended;
+ const efficient=assess(problem.coefficients,method).efficient;
  const feedback=!correct?"Controleer de vergelijking en alle reële oplossingen.":!methodAccepted?"De antwoorden kloppen, maar deze aanpak is niet zonder meer geschikt voor deze vergelijking.":efficient?"Correct en een geschikte aanpak.":"Correct. Er bestaat ook een directere aanpak.";
  return {correct,efficient,methodAccepted,feedback};
 }
@@ -65,7 +73,7 @@ function generateMixed(count=10,rng=Math.random){
  for(let i=items.length-1;i>0;i--){const j=integerBetween(rng,0,i);[items[i],items[j]]=[items[j],items[i]];}
  return items;
 }
-const api=Object.freeze({METHODS,solve,create,evaluate,generateMixed});
+const api=Object.freeze({METHODS,solve,assess,create,evaluate,generateMixed});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 root.KwadratischeMethodekeuze=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

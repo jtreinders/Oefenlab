@@ -26,7 +26,7 @@ function mount(host,api=root.KwadratischeGrafieken,onResult){
  host.append(title,question,explore,lineLabel,graph,controls,status);
  function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false,bounds:view}).svg;}
  function newProblem(){problem=api.generate();view=fixedView();checked=false;attempted=false;hintUsed=false;reported=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
- line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;attempted=false;hintUsed=false;reported=false;select.value="";status.textContent="";draw();});
+ line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;select.value="";status.textContent="";draw();});
  hint.addEventListener("click",()=>{
   if(checked)return;
   hintUsed=true;

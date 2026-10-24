@@ -36,11 +36,11 @@
  assert(progress.help&&progress.checked,'Opnieuw bewaart hulphistorie');answer(problem.roots.map(String));helped++;expect([total,independent,helped],'herstel na fout');
  fresh();click('opnieuw');answer(problem.roots.map(String));total++;helped++;expect([total,independent,helped],'Opnieuw voor eerste controle');
  for(const invalid of ['1/0','(1+2','±sqrt(2)','1,5','1.5','x=2','sqrt(1/2)','1/sqrt(2)','<script>']){
-  fresh();answer([invalid]);total++;expect([total,independent,helped],'ongeldige invoer');
-  assert($('feedback').textContent.startsWith('! Invoer niet herkend.'),'gerichte invoerfeedback');
+  fresh();answer([invalid]);expect([total,independent,helped],'ongeldige invoer');
+  assert($('feedback').textContent.startsWith('! Controleer je invoer.'),'gerichte invoerfeedback');
   assert($('antwoord1').getAttribute('aria-invalid')==='true'&&document.activeElement===$('antwoord1'),'fout gemarkeerd en focus');
   click('opnieuw');assert(!$('antwoord1').hasAttribute('aria-invalid'),'foutmarkering gewist');
-  answer(problem.roots.map(String));helped++;expect([total,independent,helped],'goed na invoerfout telt met hulp');
+  answer(problem.roots.map(String));total++;helped++;expect([total,independent,helped],'goed na invoerfout telt met hulp');
  }
  fresh();assert(!progress.help&&!progress.checked&&!progress.done,'Volgende reset opgavestatus');
  expect([total,independent,helped],'Volgende bewaart totalen');

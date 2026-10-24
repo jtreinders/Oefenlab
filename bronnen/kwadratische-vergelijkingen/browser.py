@@ -110,17 +110,34 @@ with sync_playwright() as p:
   assert page.evaluate('methodeProgress.total')==method_before+1
   page.locator('#methode-volgende').click()
   assert page.locator('#methode-keuze').input_value()==''
+  print('PASS: extra werkvormregressies',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/werkvormen-browser.js').read_text()))
+  page.locator('[data-mode=grafiek-oefenen]').click()
+  slider=page.locator('#grafiek-opgave input[type=range]');slider.focus()
+  slider.press('Home');assert slider.input_value()=='-10'
+  slider.press('ArrowRight');assert slider.input_value()=='-9'
+  assert slider.evaluate('(e)=>getComputedStyle(e).outlineWidth')=='3px'
+  stored=page.evaluate('[progress.total,progress.independent,progress.helped,graphProgress,methodeProgress]')
+  page.reload()
+  assert page.evaluate('[progress.total,progress.independent,progress.helped,graphProgress,methodeProgress]')==stored
   for mode in ['grafiek-oefenen','methode-oefenen']:
    page.locator('[data-mode='+mode+']').click()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
+   page.screenshot(path=f'/tmp/pr150-{width}-{mode}.png',full_page=True)
   for mode in ['uitleg','oefenen','vrij']:
    page.locator('[data-mode='+mode+']').click()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
+   page.screenshot(path=f'/tmp/pr150-{width}-{mode}.png',full_page=True)
   assert page.locator('a').filter(has_text='Alle onderdelen').count()==1
   assert not errors and not external and not missing,(errors,external,missing)
   page.close();print(f'PASS: {width}px, interactie, score, opslag, grafiek, netwerk en console')
+ page=browser.new_page();mass_errors=[];page.on('pageerror',lambda e:mass_errors.append(str(e)));page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
+ page.locator('[data-mode=oefenen]').click()
+ result=page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/integratie-browser.js').read_text())
+ assert not mass_errors,mass_errors
+ assert result['generated']==7000 and result['parserCalls']>=14000,result
+ print('PASS: integratie-browser.js daadwerkelijk uitgevoerd',result);page.close()
  context=browser.new_context();context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
- page=context.new_page();page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html');assert page.locator('#opgave').inner_text();context.close()
+ page=context.new_page();blocked_errors=[];page.on('pageerror',lambda e:blocked_errors.append(str(e)));page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html');assert page.locator('#opgave').inner_text();page.locator('[data-mode=oefenen]').click();page.locator('#hint').click();page.locator('#opnieuw').click();assert not blocked_errors;context.close()
  browser.close()
 server.shutdown()
 print('PASS: geblokkeerde localStorage')

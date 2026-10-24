@@ -31,10 +31,10 @@ const methodeProgress={total:0,independent:0,helped:0};
 let progress={total:0,independent:0,helped:0,checked:false,help:false,done:false};
 try{const saved=JSON.parse(localStorage.getItem('kwadratische_voortgang'));if(saved&&['total','independent','helped'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0))progress={...progress,total:saved.total,independent:saved.independent,helped:saved.helped};}catch{}
 function renderScore(){
- $('score').textContent='Vergelijkingen — zelfstandig goed: '+progress.independent+' · Goed met hulp: '+progress.helped+' · Beoordeeld: '+progress.total+' | Totaal inclusief grafieken en methodekeuze — zelfstandig goed: '+(progress.independent+graphProgress.independent+methodeProgress.independent)+' · Goed met hulp: '+(progress.helped+graphProgress.helped+methodeProgress.helped)+' · Afgerond: '+(progress.total+graphProgress.total+methodeProgress.total);
+ $('score').textContent='Vergelijkingen — zelfstandig goed: '+progress.independent+' · Goed met hulp: '+progress.helped+' · Beoordeeld: '+progress.total+' | Totaal inclusief grafieken en methodekeuze — zelfstandig goed: '+(progress.independent+graphProgress.independent+methodeProgress.independent)+' · Goed met hulp: '+(progress.helped+graphProgress.helped+methodeProgress.helped)+' · Beoordeeld of afgerond: '+(progress.total+graphProgress.total+methodeProgress.total);
  try{localStorage.setItem('kwadratische_voortgang',JSON.stringify(progress));}catch{}
 }
-function reset(){hints=0;progress={...progress,checked:false,help:false,done:false};$('antwoord1').value='';$('antwoord2').value='';$('geen-oplossingen').checked=false;feedback('');}
+function reset(){['antwoord1','antwoord2'].forEach(id=>$(id).removeAttribute('aria-invalid'));hints=0;progress={...progress,checked:false,help:false,done:false};$('antwoord1').value='';$('antwoord2').value='';$('geen-oplossingen').checked=false;feedback('');}
 function newProblem(){problem=Quadratic.generate($('onderwerp').value);reset();$('opgave').textContent=problem.question;$('instructie').textContent='Vul alle verschillende oplossingen exact in (bijvoorbeeld 1/2 of 2√2). Bij één oplossing blijft één vak leeg. Bij geen reële oplossingen vink je het vakje aan. De volgorde maakt niet uit.';renderScore();}
 $('onderwerp').addEventListener('change',newProblem);
 function check(){
@@ -51,8 +51,8 @@ function check(){
 $('controleer').addEventListener('click',check);
 ['antwoord1','antwoord2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')check();}));
 $('volgende').addEventListener('click',newProblem);
-$('opnieuw').addEventListener('click',()=>{hints=0;$('antwoord1').value='';$('antwoord2').value='';$('geen-oplossingen').checked=false;feedback('');progress=Quadratic.score(progress,'hint');});
-$('hint').addEventListener('click',()=>{progress=Quadratic.score(progress,'hint');hints++;feedback('! '+problem.steps.slice(0,hints).join(' → ')+(hints>=problem.steps.length?' → Oplossingen: '+problem.roots.join(' en ')+'.':''));});
+$('opnieuw').addEventListener('click',()=>{hints=0;$('antwoord1').value='';$('antwoord2').value='';$('geen-oplossingen').checked=false;['antwoord1','antwoord2'].forEach(id=>$(id).removeAttribute('aria-invalid'));feedback('');progress=Quadratic.score(progress,'hint');renderScore();$('antwoord1').focus();});
+$('hint').addEventListener('click',()=>{progress=Quadratic.score(progress,'hint');hints++;feedback('! '+problem.steps.slice(0,hints).join(' → ')+(hints>=problem.steps.length?' → Oplossingen: '+problem.roots.join(' en ')+'.':''));renderScore();});
 function fmt(n){return Number.isFinite(n)?Number(n.toFixed(3)).toLocaleString("nl-NL"):"–";}
 function graph(){const a=Number($("a").value),b=Number($("b").value),c=Number($("c").value),svg=$("grafiek");if(![a,b,c].every(n=>Number.isFinite(n)&&Math.abs(n)<=100)||[$("a"),$("b"),$("c")].some(el=>el.value.trim()==="")){$("grafiek-info").textContent="Vul geldige getallen in.";svg.replaceChildren();return;}
 const X=x=>300+30*x,Y=y=>200-20*y;let s='<g stroke="#e7ecf5" stroke-width="1">';for(let x=-10;x<=10;x++)s+='<line x1="'+X(x)+'" y1="0" x2="'+X(x)+'" y2="400"/>';for(let y=-10;y<=10;y++)s+='<line x1="0" y1="'+Y(y)+'" x2="600" y2="'+Y(y)+'"/>';s+='</g><g stroke="#42526b" stroke-width="2"><line x1="0" y1="200" x2="600" y2="200"/><line x1="300" y1="0" x2="300" y2="400"/></g>';
@@ -80,11 +80,12 @@ $('methode-controleer').addEventListener('click',()=>{
  if(methodeKlaar)return;
  const chosen=$('methode-keuze').value;
  if(!chosen){$('methode-feedback').textContent='Kies eerst een oplossingsmethode.';return;}
- const suitable=methodeOpgave.acceptedMethods.includes(chosen);
- if(!suitable){methodeFout=true;$('methode-feedback').textContent='Deze methode is hier niet geschikt. Probeer een andere aanpak.';return;}
+ const assessment=KwadratischeMethodekeuze.assess(methodeOpgave.coefficients,chosen);
+ const suitable=assessment.valid;
+ if(!suitable){methodeFout=true;$('methode-feedback').textContent=assessment.feedback+' Probeer een andere aanpak.';return;}
  methodeKlaar=true;methodeProgress.total++;
  if(!methodeFout)methodeProgress.independent++;else methodeProgress.helped++;
- $('methode-feedback').textContent=chosen===methodeOpgave.recommended?'Goed. '+methodeOpgave.reason:'Dit kan ook. '+methodeOpgave.reason;
+ $('methode-feedback').textContent=assessment.feedback;
  methodeScore();renderScore();
 });
 $('methode-volgende').addEventListener('click',methodeNieuw);
