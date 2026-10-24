@@ -1,0 +1,37 @@
+/* Toegankelijke, zelfstandige bediening voor de grafiekenmodule. */
+(function(root){"use strict";
+function mount(host,api=root.KwadratischeGrafieken){
+ if(!host||!api)throw Error("Grafiekcontainer of grafiekenmodule ontbreekt.");
+ let problem=api.generate(),checked=false;
+ const doc=host.ownerDocument;
+ const make=(tag,text)=>{const el=doc.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
+ const title=make("h3","Parabool en horizontale lijn");
+ const question=make("p");
+ const graph=make("div");graph.setAttribute("role","group");graph.setAttribute("aria-label","Grafiek van de parabool");
+ const label=make("label","Aantal snijpunten");
+ const select=make("select");select.setAttribute("aria-label","Aantal snijpunten");
+ for(const n of ["Kies een antwoord","0","1","2"]){const opt=make("option",n);opt.value=n==="Kies een antwoord"?"":n;select.append(opt);}
+ label.append(select);
+ const check=make("button","Controleer");check.type="button";
+ const next=make("button","Volgende");next.type="button";
+ const status=make("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+ const controls=make("div");controls.append(label,check,next);
+ host.append(title,question,graph,controls,status);
+ function draw(){question.textContent=problem.question;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false}).svg;}
+ function newProblem(){problem=api.generate();checked=false;select.value="";status.textContent="";draw();}
+ check.addEventListener("click",()=>{
+  if(checked)return;
+  if(select.value===""){status.textContent="Kies eerst 0, 1 of 2 snijpunten.";return;}
+  checked=true;
+  const correct=Number(select.value)===problem.answer;
+  status.textContent=(correct?"Goed. ":"Nog niet goed. ")+"De grafiek heeft "+problem.answer+" snijpunt"+(problem.answer===1?"":"en")+" met de horizontale lijn. Bekijk waar de parabool de lijn raakt of snijdt.";
+  draw();
+ });
+ next.addEventListener("click",newProblem);
+ draw();
+ return {next:newProblem,destroy(){host.replaceChildren();}};
+}
+const api=Object.freeze({mount});
+if(typeof module!=="undefined"&&module.exports)module.exports=api;
+root.KwadratischeGrafiekOefening=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
