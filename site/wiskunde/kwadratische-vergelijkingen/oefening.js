@@ -3,7 +3,7 @@
 function mount(host,api=root.KwadratischeGrafieken,onResult){
  if(!host||!api)throw Error("Grafiekcontainer of grafiekenmodule ontbreekt.");
  let problem=api.generate(),checked=false,view=null,attempted=false,hintUsed=false,reported=false;
- const fixedView=()=>{const {a,b,c}=problem.coefficients;const top=api.analyze(a,b,c,0).vertex;const span=6;const f=x=>a*x*x+b*x+c;const edge=Math.max(Math.abs(f(top.x-span)),Math.abs(f(top.x+span)),10,Math.abs(top.y));return {xmin:top.x-span,xmax:top.x+span,ymin:Math.min(-10,top.y-2),ymax:Math.max(10,edge+2)};};
+ const fixedView=()=>{const {a,b,c}=problem.coefficients;const top=api.analyze(a,b,c,0).vertex;const span=6;const f=x=>a*x*x+b*x+c;const ys=[f(top.x-span),f(top.x+span),top.y,-10,10,0];const low=Math.min(...ys),high=Math.max(...ys);const padding=Math.max(2,(high-low)*0.08);return {xmin:top.x-span,xmax:top.x+span,ymin:low-padding,ymax:high+padding};};
  const doc=host.ownerDocument;
  const make=(tag,text)=>{const el=doc.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
  const title=make("h3","Parabool en horizontale lijn");
