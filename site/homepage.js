@@ -95,6 +95,15 @@ function mountHome(){
    }
    topicSection.append(grid);topicList.append(topicSection);
    }
+   // Extra vakinformatie staat los van de bestaande filtertegels en app-links.
+   // De link verschijnt alleen voor vakken met een afgesproken info.html-route.
+   const infoVakken=new Set(["rekenen","wiskunde","natuurkunde","scheikunde","biologie","aardrijkskunde","engels"]);
+   if(infoVakken.has(s.id)){
+    const info=el("a","subject-info-link","Over dit vak");
+    info.href=s.id+"/info.html";
+    info.setAttribute("aria-label","Meer informatie over "+s.naam);
+    section.append(info);
+   }
    section.append(topicList);
    target.append(section);
   }
