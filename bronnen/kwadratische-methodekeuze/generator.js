@@ -42,7 +42,7 @@ function create(kind,rng=Math.random){
   [a,b,c]=choice(rng,pairs);reason="De abc-formule is hier een directe, algemene aanpak.";
  }
  const [A,B,C]=normalize(a,b,c),solution=solve(A,B,C);
- return {kind,coefficients:{a:A,b:B,c:C},solution,recommended:kind,reason,acceptedMethods:METHODS.slice()};
+ return {kind,coefficients:{a:A,b:B,c:C},solution,recommended:kind,reason,acceptedMethods:METHODS.filter(m=>m==="abc-formule"||m==="kwadraat-afsplitsen"||(m==="worteltrekken"&&B===0)||(m==="ontbinden"&&Number.isInteger(Math.sqrt(solution.discriminant))))};
 }
 function evaluate(problem,method,submitted){
  assert(METHODS.includes(method),"Ongeldige oplossingsmethode.");
@@ -52,7 +52,7 @@ function evaluate(problem,method,submitted){
  const valid=actual.every(Number.isFinite)&&actual.length===expected.length;
  const sorted=actual.slice().sort((a,b)=>a-b);
  const correct=valid&&sorted.every((x,i)=>Math.abs(x-expected[i])<=1e-8*Math.max(1,Math.abs(expected[i])));
- return {correct,efficient:method===problem.recommended,methodAccepted:true,feedback:correct?(method===problem.recommended?"Correct en een geschikte aanpak.":"Correct. Er bestaat ook een directere aanpak."): "Controleer de vergelijking en alle reële oplossingen."};
+ return {correct,efficient:method===problem.recommended,methodAccepted:problem.acceptedMethods.includes(method),feedback:correct?(method===problem.recommended?"Correct en een geschikte aanpak.":"Correct. Er bestaat ook een directere aanpak."): "Controleer de vergelijking en alle reële oplossingen."};
 }
 function generateMixed(count=10,rng=Math.random){
  assert(Number.isInteger(count)&&count>=1&&count<=100,"Aantal opgaven moet 1–100 zijn.");
