@@ -26,10 +26,11 @@ function feedback(message){
  if(end>=0)node.append(document.createTextNode(message.slice(end+1)));
 }
 let problem,hints=0;
+let graphProgress={total:0,independent:0,helped:0};
 let progress={total:0,independent:0,helped:0,checked:false,help:false,done:false};
 try{const saved=JSON.parse(localStorage.getItem('kwadratische_voortgang'));if(saved&&['total','independent','helped'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0))progress={...progress,total:saved.total,independent:saved.independent,helped:saved.helped};}catch{}
 function renderScore(){
- $('score').textContent='Vergelijkingen — zelfstandig goed: '+progress.independent+' · Goed met hulp: '+progress.helped+' · Afgerond: '+progress.total+' | Totaal inclusief grafieken — zelfstandig goed: '+(progress.independent+(typeof graphProgress==='undefined'?0:graphProgress.independent))+' · Goed met hulp: '+(progress.helped+(typeof graphProgress==='undefined'?0:graphProgress.helped))+' · Afgerond: '+(progress.total+(typeof graphProgress==='undefined'?0:graphProgress.total));
+ $('score').textContent='Vergelijkingen — zelfstandig goed: '+progress.independent+' · Goed met hulp: '+progress.helped+' · Afgerond: '+progress.total+' | Totaal inclusief grafieken — zelfstandig goed: '+(progress.independent+graphProgress.independent)+' · Goed met hulp: '+(progress.helped+graphProgress.helped)+' · Afgerond: '+(progress.total+graphProgress.total);
  try{localStorage.setItem('kwadratische_voortgang',JSON.stringify(progress));}catch{}
 }
 function reset(){hints=0;progress={...progress,checked:false,help:false,done:false};$('antwoord1').value='';$('antwoord2').value='';feedback('');}
@@ -56,6 +57,6 @@ let d="";for(let i=0;i<=800;i++){const x=-10+i/40,y=a*x*x+b*x+c;d+=(i===0?"M":"L
 if(a!==0){const D=Quadratic.solve(a,b,c).D;let info="Discriminant D = "+fmt(D)+". ";if(D<0)info+="Geen reële nulpunten.";else{const x1=(-b-Math.sqrt(Math.max(0,D)))/(2*a),x2=(-b+Math.sqrt(Math.max(0,D)))/(2*a);info+=D===0?"Eén nulpunt: x = "+fmt(x1)+".":"Twee nulpunten: x = "+fmt(x1)+" en x = "+fmt(x2)+".";for(const r of [x1,x2])if(r>=-10&&r<=10)s+='<circle cx="'+X(r)+'" cy="200" r="5" fill="#d14b2a"/>';} $("grafiek-info").textContent=info;}else{$("grafiek-info").textContent="Bij a = 0 is dit een rechte lijn, geen parabool.";}
 svg.innerHTML=s;}
 ["a","b","c"].forEach(id=>$(id).addEventListener("input",graph));newProblem();graph();function renderGraphScore(){ $('grafiek-score').textContent='Grafiekopgaven — zelfstandig goed: '+graphProgress.independent+' · Goed met hulp: '+graphProgress.helped+' · Beoordeeld: '+graphProgress.total;try{localStorage.setItem('kwadratische_grafiek_voortgang',JSON.stringify(graphProgress));}catch{}}
-let graphProgress={total:0,independent:0,helped:0};try{const saved=JSON.parse(localStorage.getItem('kwadratische_grafiek_voortgang'));if(saved&&['total','independent','helped'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0)&&saved.independent+saved.helped<=saved.total)graphProgress=saved;}catch{}
+try{const saved=JSON.parse(localStorage.getItem('kwadratische_grafiek_voortgang'));if(saved&&['total','independent','helped'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0)&&saved.independent+saved.helped<=saved.total)graphProgress=saved;}catch{}
 renderGraphScore();renderScore();KwadratischeGrafiekOefening.mount($("grafiek-opgave"),undefined,({correct,independent})=>{graphProgress.total++;if(correct){if(independent)graphProgress.independent++;else graphProgress.helped++;}renderGraphScore();renderScore();});
 </script><script src="../../terug.js" defer></script></body></html>
