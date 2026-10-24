@@ -40,6 +40,19 @@ function contrast(foreground, background) {
   const titles = () => page.locator('#results .app-link, #results .tile > strong').allTextContents();
   const expectedTitles = list => list.map(x => x.titel).sort();
   async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(expected)); }
+  // Verborgen compatibiliteitsvelden zijn niet meer rechtstreeks klikbaar in Playwright.
+  // Gebruik de zichtbare vaktegels en wijzig het verborgen typeveld alleen via de DOM.
+  const selectFilter = async (id, value) => {
+    if (id === 'subject') {
+      const selector = '[data-filter-vak="' + value + '"]';
+      await page.locator(selector).click();
+    } else {
+      await page.locator('#' + id).evaluate((element, next) => {
+        element.value = next;
+        element.dispatchEvent(new Event('change', { bubbles:true }));
+      }, value);
+    }
+  };
   const reset = () => page.locator('#reset-filters').click();
   await page.goto(url);
   await test('Catalogus: elk onderdeel precies eenmaal en bij het juiste vak', async () => {
@@ -57,7 +70,7 @@ function contrast(foreground, background) {
   });
   await test('Vakfilter: alle vakken, Rekenen apart, geen leeg Nederlands', async () => {
     for (const id of new Set(catalog.map(subjectOf))) {
-      await page.locator('#subject').selectOption(id);
+      await selectFilter('subject',id);
       await checkTitles(catalog.filter(x=>subjectOf(x)===id));
     }
     assert.equal(await page.locator('#subject option[value="nederlands"]').count(),0);
@@ -77,13 +90,13 @@ function contrast(foreground, background) {
     for (const level of new Set(catalog.map(x=>x.niveau).filter(Boolean))) {
       await page.locator('#level').selectOption(level);
       for (const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]) {
-        await page.locator('#kind').selectOption(kind);
+        await selectFilter('kind',kind);
         await checkTitles(catalog.filter(x=>x.niveau===level&&(kind==='all'||x.soort===kind)));
       }
     }
     await reset();
     for (const kind of new Set(catalog.map(x=>x.soort).filter(Boolean))) {
-      await page.locator('#kind').selectOption(kind);
+      await selectFilter('kind',kind);
       await checkTitles(catalog.filter(x=>x.soort===kind));
     }
     await reset();
@@ -102,7 +115,7 @@ function contrast(foreground, background) {
     for(const choice of [...Object.keys(map),'$unknown']){
       await page.locator('#level').selectOption(choice);
       for(const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]){
-        await page.locator('#kind').selectOption(kind);
+        await selectFilter('kind',kind);
         const expected=catalog.filter(x=>(!known.includes(x.niveau)||(map[choice]||[]).includes(x.niveau))&&(kind==='all'||x.soort===kind));
         await checkTitles(expected);
       }
@@ -132,9 +145,9 @@ function contrast(foreground, background) {
   });
   await test('Vakfilter schrijft deelbaar URL-fragment; terug en vooruit', async () => {
     await reset();
-    await page.locator('#subject').selectOption('wiskunde');
+    await selectFilter('subject','wiskunde');
     assert.ok(page.url().endsWith('#vak-wiskunde'));
-    await page.locator('#subject').selectOption('rekenen');
+    await selectFilter('subject','rekenen');
     await page.goBack();
     await page.waitForFunction(()=>document.querySelector('#subject').value==='wiskunde');
     await checkTitles(catalog.filter(x=>subjectOf(x)==='wiskunde'));
@@ -174,10 +187,10 @@ function contrast(foreground, background) {
   });
   await test('Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis', async () => {
     await page.goto(url);await reset();
-    await page.locator('#subject').selectOption('rekenen');
+    await selectFilter('subject','rekenen');
     await page.locator('#q').fill('rekenhuis');
     await page.locator('#level').selectOption('Voorkennis');
-    await page.locator('#kind').selectOption('Spel');
+    await selectFilter('kind','Spel');
     await checkTitles(catalog.filter(x=>x.titel==='Rekenhuis'));
     await page.locator('#reset-filters').press('Space');
     await checkTitles(catalog);
@@ -235,7 +248,7 @@ function contrast(foreground, background) {
       report.viewports.push({width,...dimensions});
       if(finalHome){
         for(const id of new Set(catalog.map(subjectOf))){
-          await page.locator('#subject').selectOption(id);
+          await selectFilter('subject',id);
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width}px / ${id}`);
         }
         await reset();
