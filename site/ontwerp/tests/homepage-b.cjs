@@ -54,6 +54,29 @@ function contrast(foreground, background) {
     }
   };
   const reset = () => page.locator('#reset-filters').click();
+  async function checkOverflow(label) {
+    await page.evaluate(()=>document.fonts.ready);
+    const dimensions=await page.evaluate(()=>({inner:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,zoom:getComputedStyle(document.documentElement).zoom}));
+    (report.layoutChecks ||= []).push({label,...dimensions});
+    if(dimensions.scroll>dimensions.inner+1){
+      const elements=await page.evaluate(()=>{
+        const selector=e=>e.id?'#'+CSS.escape(e.id):e.parentElement?selector(e.parentElement)+' > '+e.localName+':nth-child('+([...e.parentElement.children].indexOf(e)+1)+')':e.localName;
+        return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').flatMap(e=>{
+          const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+          const textRects=[...e.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim()).flatMap(n=>{const range=document.createRange();range.selectNodeContents(n);return [...range.getClientRects()].map(r=>({left:r.left,right:r.right}));});
+          if(r.right<=innerWidth+1&&r.left>=-1&&e.scrollWidth<=e.clientWidth+1&&textRects.every(r=>r.right<=innerWidth+1&&r.left>=-1))return [];
+          return [{selector:selector(e),text:e.textContent.trim().replace(/\s+/g,' ').slice(0,100),left:r.left,right:r.right,width:r.width,client:e.clientWidth,scroll:e.scrollWidth,minWidth:s.minWidth,overflowX:s.overflowX,overflowWrap:s.overflowWrap,grid:s.gridTemplateColumns,textRects}];
+        });
+      });
+      const diagnosis={label,...dimensions,elements};
+      (report.overflows ||= []).push(diagnosis);
+      const screenshot='overloop-'+report.overflows.length+'.png';
+      await page.screenshot({path:path.join(output,screenshot)});
+      diagnosis.screenshot=screenshot;
+      console.log('OVERLOOP '+JSON.stringify({...diagnosis,elementCount:elements.length,elements:elements.filter(e=>e.selector.startsWith('#result-vak-')).concat(elements.slice(0,12))}));
+    }
+    assert.ok(dimensions.scroll<=dimensions.inner+1,label+': '+JSON.stringify(dimensions));
+  }
   await page.goto(url);
   await test('Catalogus: elk onderdeel precies eenmaal en bij het juiste vak', async () => {
     const registered = context.window.VAKKEN;
@@ -263,11 +286,11 @@ function contrast(foreground, background) {
       if(finalHome){
         for(const id of new Set(catalog.map(subjectOf))){
           await selectFilter('subject',id);
-          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width}px / ${id}`);
+          await checkOverflow(`${width}px / ${id}`);
         }
         await reset();
       }
-      assert.ok(dimensions.scroll<=dimensions.inner+1,JSON.stringify(dimensions));
+      await checkOverflow(`${width}px / Alles`);
       const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length && getComputedStyle(n).visibility!=='hidden').map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
       assert.ok(fields.every(x=>x.height>=44&&x.width>=44),JSON.stringify(fields.filter(x=>x.height<44||x.width<44)));
       if([320,375,390,430,768,1280].includes(width)){
@@ -278,6 +301,59 @@ function contrast(foreground, background) {
     }
     await page.setViewportSize({width:1280,height:900});
   });
+  if(finalHome) for(const width of [320,375,390,414,430,768]){
+    // CSS-zoom blijft als regressieproef behouden. Een gehalveerde viewport
+    // controleert daarnaast de reflow van 200% browserzoom, inclusief mediaqueries.
+    // Dit automatiseert geen echte browserzoom, pinchzoom of tekstvergroting.
+    for(const mode of ['100%','200% CSS-zoom','200% reflow']){
+      const viewport=mode==='200% reflow'?Math.floor(width/2):width;
+      const label=`Stap 9: ${width}px / ${mode} / viewport ${viewport}px`;
+      await test(label,async()=>{
+        try{
+          await page.setViewportSize({width:viewport,height:mode==='200% reflow'?390:780});
+          await page.goto(url);
+          if(mode==='200% CSS-zoom')await page.evaluate(()=>{document.documentElement.style.zoom='2'});
+          await checkOverflow(label+' / Alles');
+          for(const id of new Set(catalog.map(subjectOf))){
+            await page.locator(`[data-filter-vak="${id}"]`).click();
+            await checkTitles(catalog.filter(x=>subjectOf(x)===id));
+            await checkOverflow(label+' / '+id);
+          }
+          await page.locator('[data-filter-vak="rekenen"]').focus();
+          await page.keyboard.press('Enter');
+          assert.equal(await page.locator('[data-filter-vak="rekenen"]').getAttribute('aria-current'),'true');
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'result-vak-rekenen');
+          await page.locator('#q').fill('Rekenhuis');
+          await page.locator('#q').press('Tab');
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'level');
+          await page.keyboard.press('Home');
+          await page.keyboard.press('ArrowDown');
+          assert.notEqual(await page.locator('#level').inputValue(),'all');
+          await page.locator('#level').selectOption('Voorkennis');
+          await checkTitles(catalog.filter(x=>x.vak==='rekenen'&&x.titel==='Rekenhuis'&&x.niveau==='Voorkennis'));
+          assert.ok((await titles()).includes('Rekenhuis'));
+          await page.locator('#level').press('Tab');
+          assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
+          await page.keyboard.press('Space');
+          assert.equal(await page.locator('.filter-help').getAttribute('open'),'');
+          await checkOverflow(label+' / zoeken, niveau en geopende hulp');
+          await page.keyboard.press('Tab');
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'reset-filters');
+          await page.keyboard.press('Space');
+          await checkTitles(catalog);
+          assert.equal(await page.locator('[data-filter-vak="all"]').getAttribute('aria-current'),'true');
+          assert.equal(await page.locator('#q').inputValue(),'');
+          assert.equal(await page.locator('#level').inputValue(),'all');
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'q');
+          await checkOverflow(label+' / reset');
+        }finally{
+          await page.evaluate(()=>{document.documentElement.style.zoom=''});
+          await page.setViewportSize({width:1280,height:900});
+          await page.goto(url);
+        }
+      });
+    }
+  }
   await test('Lokale fonts zijn werkelijk geladen: Bricolage koppen, Atkinson tekst en bediening', async () => {
     await page.evaluate(()=>document.fonts.ready);
     const fonts=await page.evaluate(()=>({h1:getComputedStyle(document.querySelector('h1')).fontFamily,h3:getComputedStyle(document.querySelector('#results h3')).fontFamily,body:getComputedStyle(document.body).fontFamily,input:getComputedStyle(document.querySelector('#q')).fontFamily,nav:getComputedStyle(document.querySelector('#subject-nav a')).fontFamily,loaded:[...document.fonts].filter(f=>f.status==='loaded').map(f=>({family:f.family,weight:f.weight}))}));
