@@ -74,3 +74,7 @@ footer.wrap { padding-bottom:32px; border-top:1px solid var(--line); }
   .subject-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .subject-grid .tile { min-width:0; font-size:1rem; }
 }
+
+/* B2: de niveauhulp is optioneel, maar blijft bereikbaar met toetsenbord en schermlezer. */
+.filter-help summary { cursor:pointer; width:fit-content; min-height:44px; display:list-item; align-content:center; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.filter-help p { margin:4px 0 0; }
