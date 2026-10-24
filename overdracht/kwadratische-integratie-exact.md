@@ -1,5 +1,9 @@
 # Integratie exacte antwoordcontrole — testoverdracht
 
+Actuele status: zie [definitieve eindcontrole PR #150](kwadratische-eindcontrole-pr150.md).
+Onderstaande tekst beschrijft de historische fase; openstaande integratietests
+zijn waar vermeld door die eindcontrole vervangen.
+
 Testbranch `test/kwadratische-integratie-f20dc23`, rechtstreeks vanaf
 `f20dc23e59c28f5a46ab41aec876c9aac1b955bb` (PR #147).
 Doelbranch: `feat/kwadratische-integratie-exact`. PR #144, #145 en #146 blijven ongewijzigd.
