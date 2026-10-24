@@ -35,7 +35,10 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
 ## 3. Werkwijze en opleveren
 
 - Werk op een **eigen branch** en open een **pull request** naar `main`. Push nooit direct naar `main`:
-  `main` is wat online komt, en JT keurt elke wijziging goed.
+  `main` wordt automatisch gepubliceerd via de bestaande nachtworkflow. **Agents mogen goedgekeurde wijzigingen zelfstandig mergen** volgens de voorwaarden hieronder; JT hoeft niet iedere merge afzonderlijk te bevestigen.
+- **Autonoom mergebeleid:** toestemming voor de inhoudelijke scope blijft vereist, maar een afzonderlijk merge-akkoord niet. Een agent mag een PR zelfstandig mergen wanneer (1) de scope vooraf is goedgekeurd of het uitsluitend onderhoud/documentatie binnen bestaande afspraken betreft, (2) de PR niet meer draft is, (3) alle vereiste CI- en relevante regressietests groen zijn, (4) de diff en actuele `main` opnieuw zijn gecontroleerd, (5) er geen onopgeloste conflicten, regressies of afhankelijkheden zijn en (6) de wijziging geen nieuwe expliciet voorbehouden beslissing vergt. Een ontbrekende test, onduidelijke scope of onbekend risico betekent: niet mergen, eerst melden.
+- **Volgorde en parallel werk:** inventariseer vóór de merge openstaande PR's en afhankelijkheden van Codex, Claude en andere agents; merge eerst noodzakelijke voorgangers. Werk verouderde branches bij, herhaal tests na conflictoplossing, controleer dat eerder gemergede functionaliteit behouden blijft en voorkom dubbel uitgevoerde wijzigingen. Force-push nooit over andermans werk. Laat bij twijfel de PR open met een concrete blokkade.
+- **Na elke merge:** controleer mergecommit, CI en relevante bestanden op `main`; leg PR-nummer, resultaat en eventuele open punten vast. De bestaande nachtpublicatie kan door een merge automatisch starten: een merge is daarom ook toestemming om deze bestaande publicatieroute te laten lopen, niet om handmatig of versneld te publiceren. Wijzigingen aan hosting, secrets, beveiliging of publicatieworkflows vereisen apart expliciet akkoord.
 - Eén pull request per app of per onderwerp. Titel en beschrijving in het Nederlands, voor een docent zonder programmeerkennis:
   - wat er nieuw of veranderd is, per bestand in een paar zinnen;
   - wat je hebt getest (zie §9) en wat je níet kon testen;
