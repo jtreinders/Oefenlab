@@ -2,7 +2,7 @@
 (function(root){"use strict";
 function mount(host,api=root.KwadratischeGrafieken,onResult){
  if(!host||!api)throw Error("Grafiekcontainer of grafiekenmodule ontbreekt.");
- let problem=api.generate(),checked=false,view=null,attempted=false;
+ let problem=api.generate(),checked=false,view=null,attempted=false,hintUsed=false,reported=false;
  const fixedView=()=>{const {a,b,c}=problem.coefficients;const top=api.analyze(a,b,c,0).vertex;const span=6;const f=x=>a*x*x+b*x+c;const edge=Math.max(Math.abs(f(top.x-span)),Math.abs(f(top.x+span)),10,Math.abs(top.y));return {xmin:top.x-span,xmax:top.x+span,ymin:Math.min(-10,top.y-2),ymax:Math.max(10,edge+2)};};
  const doc=host.ownerDocument;
  const make=(tag,text)=>{const el=doc.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
@@ -19,21 +19,35 @@ function mount(host,api=root.KwadratischeGrafieken,onResult){
  const lineValue=make("output");lineValue.textContent="y = "+problem.level;
  line.id="kwadratisch-lijnniveau-"+Math.random().toString(36).slice(2);lineLabel.htmlFor=line.id;lineLabel.append(line,lineValue);
  const explore=make("p","Verschuif de horizontale lijn en onderzoek hoe het aantal snijpunten verandert.");
+ const hint=make("button","Hint");hint.type="button";
  const next=make("button","Volgende");next.type="button";
  const status=make("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- const controls=make("div");controls.append(label,check,next);
+ const controls=make("div");controls.append(label,check,hint,next);
  host.append(title,question,explore,lineLabel,graph,controls,status);
  function draw(){question.textContent=problem.question;lineValue.textContent="y = "+problem.level;graph.innerHTML=api.plot(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,problem.level,{reveal:checked,showAxis:false,bounds:view}).svg;}
- function newProblem(){problem=api.generate();view=fixedView();checked=false;attempted=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
- line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;attempted=false;select.value="";status.textContent="";draw();});
+ function newProblem(){problem=api.generate();view=fixedView();checked=false;attempted=false;hintUsed=false;reported=false;select.value="";status.textContent="";line.value=String(problem.level);draw();}
+ line.addEventListener("input",()=>{const level=Number(line.value);problem={...problem,level,info:api.analyze(problem.coefficients.a,problem.coefficients.b,problem.coefficients.c,level)};problem.answer=problem.info.count;problem.question="Hoeveel snijpunten heeft de parabool met de horizontale lijn y = "+level+"?";checked=false;attempted=false;hintUsed=false;reported=false;select.value="";status.textContent="";draw();});
+ hint.addEventListener("click",()=>{
+  if(checked)return;
+  hintUsed=true;
+  const {a}=problem.coefficients,top=problem.info.vertex;
+  status.textContent="Hint: de parabool opent "+(a>0?"omhoog":"omlaag")+
+   ". De top ligt op hoogte "+Number(top.y.toFixed(2))+
+   ". Vergelijk de hoogte van de horizontale lijn met de top.";
+ });
  check.addEventListener("click",()=>{
   if(checked)return;
   if(select.value===""){status.textContent="Kies eerst 0, 1 of 2 snijpunten.";return;}
-  checked=true;
   const correct=Number(select.value)===problem.answer;
-  if(typeof onResult==="function")onResult({correct,independent:correct&&!attempted});
-  if(!correct)attempted=true;
-  status.textContent=(correct?"Goed. ":"Nog niet goed. ")+"De grafiek heeft "+problem.answer+" snijpunt"+(problem.answer===1?"":"en")+" met de horizontale lijn. Bekijk waar de parabool de lijn raakt of snijdt.";
+  if(!correct){
+   attempted=true;
+   status.textContent="Nog niet goed. Probeer opnieuw. Je kunt de hint gebruiken.";
+   return;
+  }
+  checked=true;
+  if(!reported&&typeof onResult==="function")onResult({correct:true,independent:!attempted&&!hintUsed});
+  reported=true;
+  status.textContent="Goed. De grafiek heeft "+problem.answer+" snijpunt"+(problem.answer===1?"":"en")+" met de horizontale lijn.";
   draw();
  });
  next.addEventListener("click",newProblem);
