@@ -41,3 +41,31 @@ Geen groepskoppen toevoegen aan de huidige homepage. Het huidige vakkenraster bl
 2. Toets contrast en onderscheid van het gehele palet.
 3. Leg na eigenaarstoestemming de definitieve kleuren vast in de centrale ontwerpstandaard.
 4. Voeg een nieuw vak pas toe bij een daadwerkelijk ontwikkeld en getest onderdeel.
+
+## Eerste objectieve contrastcontrole — 24 oktober 2026
+
+De voorgestelde accentkleuren zijn getoetst met de WCAG-relatieve luminantieformule tegen wit (`#ffffff`) en donkerblauw (`#16233b`). Waarden hieronder zijn afgerond; **dit is geen volledige visuele of toegankelijkheidsaudit**.
+
+| Vak | Accent | Contrast op wit | Contrast met donkerblauw |
+|---|---|---:|---:|
+| Rekenen | #0e7490 | 5,36:1 | 2,93:1 |
+| Wiskunde | #1d4fd8 | 6,64:1 | 2,36:1 |
+| Natuurkunde | #c2410c | 5,18:1 | 3,03:1 |
+| Scheikunde | #6d28d9 | 7,10:1 | 2,21:1 |
+| Biologie | #15803d | 5,02:1 | 3,13:1 |
+| Aardrijkskunde | #7a5a12 | 6,37:1 | 2,47:1 |
+| Engels | #be185d | 6,04:1 | 2,60:1 |
+| Nederlands (voorstel) | #b45309 | 5,02:1 | 3,13:1 |
+| Geschiedenis (voorstel) | #475569 | 7,58:1 | 2,07:1 |
+| Duits (voorstel) | #7c3aed | 5,70:1 | 2,75:1 |
+| Frans (voorstel) | #db2777 | 4,60:1 | 3,42:1 |
+
+**Conclusies:**
+- Alle elf kleuren halen op een witte achtergrond numeriek minimaal 4,5:1 voor normale tekst. Frans heeft de kleinste marge (4,60:1); daarom niet zonder extra controle als kleine tekstkleur toepassen.
+- Geen van deze accentkleuren haalt 4,5:1 tegen donkerblauw. Houd de vaknaam in de bestaande donkerblauwe tekst op witte tegels; gebruik de kleur als accent, niet als donkere achtergrond met donkerblauwe tekst.
+- Het contrast tussen twee *verschillende* accentkleuren is **geen betrouwbare maat voor kleuronderscheid**. Voor visuele gelijkenis en kleurenzienstoornissen is een aparte vergelijking nodig.
+- De mogelijke botsingen Nederlands/Aardrijkskunde, Duits/Scheikunde en Frans/Engels zijn nog niet opgelost. Geen definitieve kleurkeuze of wijziging aan `site/onderdelen.js` op basis van deze berekening.
+
+### Visuele acceptatie vóór implementatie
+
+Controleer alle elf vaktegels samen bij normale grootte en op een iPhone, met kleurenblindheidssimulaties (ten minste deuteranopie en protanopie), focus- en hovertoestanden en zonder kleur als enige onderscheid. Laat de eigenaar daarna pas de vier nieuwe kleuren goedkeuren.
