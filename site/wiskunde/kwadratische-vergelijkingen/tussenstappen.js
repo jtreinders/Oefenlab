@@ -28,6 +28,20 @@ function polynomial(input){
 }
 function equation(s){const sides=s.split('=');if(sides.length!==2)throw Error('Schrijf een vergelijking met één =, bijvoorbeeld x + 3 = 0.');const left=polynomial(sides[0]),right=polynomial(sides[1]);return {left,right,p:plus(left,scale(right,[-1,1]))};}
 function linearSame(a,b){if(a[2][0]||b[2][0]||!a[1][0]||!b[1][0])return false;return eq(mul(a[0],b[1]),mul(b[0],a[1]));}
+function radicalEquation(input){
+ try{const v=equation(input);if(v.p[2][0]||!v.p[1][0])return {root:null};return {root:text(mul(neg(v.p[0]),rat(v.p[1][1],v.p[1][0])))};}catch(original){
+  const sides=input.replace(/\s/g,'').replace(/−/g,'-').split('=');if(sides.length!==2)throw original;
+  const parts=sides.map(s=>{
+   const matches=[...s.matchAll(/(^|[+\-])(?:(\d+(?:\/\d+)?)\*?)?x(?:\/(\d+))?/g)];
+   if((s.match(/x/g)||[]).length!==matches.length||matches.length>1)throw Error('Gebruik een lineaire vergelijking, bijvoorbeeld 2x + 1 = √2.');
+   if(!matches.length){scalar(s);return {coefficient:[0,1],constant:s};}
+   const m=matches[0],coefficient=scalar((m[1]==='-'?'-':'')+(m[2]||'1')+'/'+(m[3]||'1'));if(coefficient.b[0])throw original;
+   const constant=s.slice(0,m.index)+(m[1]||'')+'0'+s.slice(m.index+m[0].length);scalar(constant);return {coefficient:coefficient.a,constant};
+  });
+  const coefficient=add(parts[0].coefficient,neg(parts[1].coefficient));if(!coefficient[0])return {root:null};
+  return {root:'(('+parts[1].constant+')-('+parts[0].constant+'))/('+text(coefficient)+')'};
+ }
+}
 function scalar(s){s=s.replace(/[×·]/g,'*');try{return E.parse(s);}catch(original){if(/[x]/.test(s))throw original;const p=polynomial(s);return {a:p[0],b:[0,1],n:1};}}
 function scalarSame(s,t){try{const x=scalar(s),y=scalar(t);return eq(x.a,y.a)&&eq(x.b,y.b)&&(!x.b[0]||x.n===y.n);}catch{return false;}}
 function numberSame(s,r){return scalarSame(s,text(r));}
@@ -44,9 +58,9 @@ function create(kind,coefficients){
  const stages=[];
  if(kind==='factoren'){
   // De fase-2A-generator levert gehele wortels; geen afgeronde factoren toestaan.
-  const solved=Q.solve(a,b,c).roots;if(solved.length<1||!solved.every(Number.isInteger))throw Error('Deze ontbindreeks vereist gehele wortels; uitgebreidere generatoren volgen later.');
-  const r1=solved[0],r2=solved[1]??r1;
-  const f=a+'(x + ('+(-r1)+'))',g='x + ('+(-r2)+')';
+  const solved=unique.map(r=>E.parse(r));if(!solved.length||solved.some(v=>v.b[0]))throw Error('Deze ontbindreeks vereist rationale wortels.');
+  const r1=solved[0].a,r2=solved[1]?.a??r1;
+  const f=a+'(x + ('+text(neg(r1))+'))',g='x + ('+text(neg(r2))+')';
   stages.push(stage('factoren','Factoren bepalen','Schrijf het linkerlid als een product van twee lineaire factoren. Vul elke factor apart in. Een lineaire factor bevat x, maar geen x².',['Eerste factor','Tweede factor'],[f,g],'Zoek twee getallen met de juiste som en het juiste product.','Eén passende factor is '+f+'. Zoek de factor die daarbij hoort.','Werk je twee factoren uit: de coëfficiënten van x², x en de constante moeten alle drie kloppen.'));
   stages.push(stage('nulproduct','Nulproductregel toepassen','Stel elke factor afzonderlijk gelijk aan nul. Verbind de twee mogelijkheden met “of”.',['Eerste vergelijking','Tweede vergelijking'],[f+' = 0',g+' = 0'],'Een product is nul als minstens één factor nul is.','Schrijf bij beide factoren afzonderlijk = 0.','Je hoeft niet beide factoren tegelijk nul te maken. Delen door x kan een nuloplossing verliezen.'));
  }else if(kind==='kwadraat'){
@@ -54,10 +68,9 @@ function create(kind,coefficients){
   stages.push(stage('helft','De helft bepalen','Bepaal h: de helft van de coëfficiënt van x ná het delen door a.',['De helft h'],[text(h)],'Neem de helft van de hele coëfficiënt, inclusief het teken.','Bereken ('+text(bn)+') / 2.','Gebruik h = b/(2a). Halveren is delen door 2, niet kwadrateren.'));
   stages.push(stage('kwadraat','Een kwadraat vormen','Vul het bordje en het rechterlid in: (bordje)² = rechterlid. Tel h² aan beide kanten op.',['Bordje binnen het kwadraat','Rechterlid'],[linearText(text(h)),text(k)],'Gebruik (x + h)² = x² + 2hx + h².','Tel ('+text(h)+')² aan beide kanten op.','Links vormt zich een volledig kwadraat. Rechts komt h² − c/a; verander beide kanten evenveel.'));
   if(D>=0){
-   const r=rat(Math.round(Math.sqrt(D)),2*Math.abs(a));
-   if(Math.sqrt(D)!==Math.round(Math.sqrt(D)))throw Error('Irrationale afsplitsopgaven volgen in fase 2B.');
-   const branches=[linearText(text(h))+' = '+text(r)];if(D>0)branches.push(linearText(text(h))+' = '+text(neg(r)));
-   stages.push(stage('wortels','Worteltrekken','Schrijf de vergelijking(en) zonder kwadraat. Bij een positief rechterlid zijn er twee mogelijkheden. Laat bij één mogelijkheid het tweede vak leeg.',['Eerste vergelijking','Tweede vergelijking'],branches,'Een positief getal heeft een positieve én een negatieve wortelmogelijkheid.','De niet-negatieve wortel van '+text(k)+' is '+text(r)+'.','Als u² = k > 0, dan u = √k of u = −√k. Bij k = 0 vallen de twee mogelijkheden samen.'));
+   const r='sqrt('+D+')/('+2*Math.abs(a)+')';
+   const branches=[linearText(text(h))+' = '+r];if(D>0)branches.push(linearText(text(h))+' = -('+r+')');
+   stages.push(stage('wortels','Worteltrekken','Schrijf de vergelijking(en) zonder kwadraat. Bij een positief rechterlid zijn er twee mogelijkheden. Laat bij één mogelijkheid het tweede vak leeg.',['Eerste vergelijking','Tweede vergelijking'],branches,'Een positief getal heeft een positieve én een negatieve wortelmogelijkheid.','De niet-negatieve wortel van '+text(k)+' is '+r+'.','Als u² = k > 0, dan u = √k of u = −√k. Bij k = 0 vallen de twee mogelijkheden samen.'));
   }else stages.push(stage('geen','Negatief kwadraat onderzoeken','Kan een kwadraat van een reëel getal negatief zijn? Typ nee.',['Kan dit?'],['nee'],'Denk aan het teken van een kwadraat.','Het rechterlid is '+text(k)+'.','Een reëel kwadraat is minstens nul. Een negatief rechterlid geeft geen reële oplossingen.'));
  }else{
   stages.push(stage('abc','a, b en c bepalen','Lees a, b en c af uit ax² + bx + c = 0. Neem de tekens mee.',['a','b','c'],[String(a),String(b),String(c)],'Zoek de termen met x², met x en zonder x.','De x²-term is '+a+'x². Dat getal bepaalt a; lees daarna b en c af.','Het teken hoort bij de coëfficiënt: bij −3x is b = −3.'));
@@ -66,7 +79,11 @@ function create(kind,coefficients){
   else stages.push(stage('geen','Negatieve discriminant onderzoeken','Er staat een negatieve waarde onder de wortel. Zijn er reële oplossingen? Typ nee.',['Reële oplossingen?'],['nee'],'Een negatief getal heeft geen reële vierkantswortel.','D = '+D+' is kleiner dan nul.','De abc-formule geeft dan geen reële oplossingen.'));
  }
  stages.push(stage('oplossingen','Oplossingen geven','Geef alle verschillende oplossingen exact, zonder x =. Laat bij één oplossing het tweede vak leeg. Typ bij geen reële oplossingen “geen” in het eerste vak.',['Eerste oplossing','Tweede oplossing'],unique.length?unique:['geen'],'Maak x vrij en controleer je uitkomsten in de beginvergelijking.',D<0?'De vorige stap laat zien dat er geen reële wortels zijn. Schrijf je conclusie op.':kind==='factoren'?'Los eerst '+stages[1].answers[0]+' op.':kind==='kwadraat'?'Trek ('+text(h)+') af in de wortelvergelijkingen.':'Bereken eerst ('+(-b)+' − √('+D+')) / ('+(2*a)+').','Gebruik breuken of exacte wortels. Bij worteltrekken vergeet je de negatieve mogelijkheid niet.'));
- return {kind,a,b,c,D,h,k,roots:unique,question:polyText(a,b,c)+' = 0',stages};
+ const normalQuestion=polyText(a,b,c)+' = 0';
+ if(coefficients?.needsRewrite){
+  stages.unshift(stage('normaliseren','Eerst herleiden','Werk de haakjes uit, breng alles links en werk breuken weg. Geef een equivalente vergelijking met gehele coëfficiënten en 0 rechts. Vanaf de volgende stap gebruiken we de vereenvoudigde vorm.',['Vergelijking met 0 rechts'],[normalQuestion],'Voer aan beide kanten dezelfde bewerking uit.','Trek de termen rechts aan beide kanten af. Vermenigvuldig daarna alle termen met een gemeenschappelijke noemer.','Een niet-nul getalfactor verandert de oplossingen niet. Je mag beide kanten door een gemeenschappelijke factor delen.'));
+ }
+ return {kind,a,b,c,D,h,k,roots:unique,question:coefficients?.needsRewrite?coefficients.question:normalQuestion,normalQuestion:coefficients?.needsRewrite?normalQuestion:null,stages};
 }
 function evaluate(task,index,values){
  const s=task.stages[index];let parsed=[];
@@ -75,13 +92,20 @@ function evaluate(task,index,values){
   for(let i=0;i<s.labels.length;i++){
    const v=String(values[i]??'').trim();
    if(!v){if((s.id==='oplossingen'||s.id==='wortels')&&i===1){parsed.push(null);continue;}return {valid:false,correct:false,feedback:'Vul '+s.labels[i]+' in.',field:i};}
-   try{parsed.push(['factoren','kwadraat'].includes(s.id)&&!(s.id==='kwadraat'&&i===1)?polynomial(v):['herleiden','nulproduct','wortels'].includes(s.id)?equation(v):s.id==='geen'||(s.id==='oplossingen'&&v.toLowerCase()==='geen')?v.toLowerCase():scalar(v));}catch(error){return {valid:false,correct:false,feedback:'Controleer je invoer: '+error.message,field:i};}
+   try{parsed.push(['factoren','kwadraat'].includes(s.id)&&!(s.id==='kwadraat'&&i===1)?polynomial(v):s.id==='wortels'?radicalEquation(v):['herleiden','nulproduct','normaliseren'].includes(s.id)?equation(v):s.id==='geen'||(s.id==='oplossingen'&&v.toLowerCase()==='geen')?v.toLowerCase():scalar(v));}catch(error){return {valid:false,correct:false,feedback:'Controleer je invoer: '+error.message,field:i};}
   }
   let correct=false,feedback='Controleer de bewerking en probeer deze stap opnieuw.';
   if(s.id==='factoren'){
    correct=parsed.every(p=>p[1][0]!==0&&p[2][0]===0)&&same(times(parsed[0],parsed[1]),[[task.c,1],[task.b,1],[task.a,1]]);
    feedback='Werk beide factoren uit. Controleer zowel de som van de kruistermen als het product van de constanten.';
-  }else if(s.id==='nulproduct'||s.id==='wortels'){
+  }else if(s.id==='wortels'){
+   const actual=parsed.filter(Boolean).map(v=>v.root),used=new Set();correct=actual.length===task.roots.length&&actual.every(v=>{const i=task.roots.findIndex((e,j)=>!used.has(j)&&v!==null&&scalarSame(v,e));if(i<0)return false;used.add(i);return true;});
+   feedback='Neem beide wortelmogelijkheden. Bij een positief kwadraat hoort ook de negatieve mogelijkheid; bij nul is er maar één.';
+  }else if(s.id==='normaliseren'){
+   const v=parsed[0],wanted=[[task.c,1],[task.b,1],[task.a,1]];
+   correct=v.right.every(x=>x[0]===0)&&v.left.every(x=>x[1]===1)&&v.left[2][0]!==0&&v.left.every((x,i)=>eq(mul(x,wanted[2]),mul(wanted[i],v.left[2])));
+   feedback='Breng alle termen links, werk breuken weg en schrijf 0 rechts. Alle coëfficiënten moeten met dezelfde niet-nul factor veranderen.';
+  }else if(s.id==='nulproduct'){
    const expected=task.roots.map(r=>{const v=E.parse(r);if(v.b[0])throw Error('Deze tussenstap vereist rationale wortels.');return [neg(v.a),[1,1],[0,1]];});
    if(s.id==='nulproduct'&&expected.length===1)expected.push(expected[0]);
    const actual=parsed.filter(Boolean).map(v=>v.p),used=new Set();

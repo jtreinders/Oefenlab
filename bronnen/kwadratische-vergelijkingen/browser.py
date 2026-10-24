@@ -51,7 +51,7 @@ def controleer_stappenbediening(page, width):
   expect(host.locator('[data-question]')).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   if width in [390,1280]:
-   folder=ROOT/'overdracht/screenshots/kwadratische-fase2a';folder.mkdir(parents=True,exist_ok=True)
+   folder=Path('/tmp/fase2b-regressiebeelden');folder.mkdir(parents=True,exist_ok=True)
    page.screenshot(path=str(folder/f'{width}-{topic}.png'),full_page=True)
  # Echte toetsenbordbediening; coëfficiënten uit de zichtbare vergelijking lezen.
  host=page.locator('[data-step-topic=abc]');host.locator('[data-next]').click()
@@ -65,6 +65,24 @@ def controleer_stappenbediening(page, width):
  assert host.locator('[data-fields] input').evaluate('(e)=>e===document.activeElement')
  print(f'PASS: tussenstappen zichtbaar, zonder overloop en met Enter/spatie bedienbaar op {width}px')
 
+def screenshots_niveaus(page,width):
+ if width not in [390,1280]:return
+ folder=ROOT/'overdracht/screenshots/kwadratische-fase2b';folder.mkdir(parents=True,exist_ok=True)
+ page.locator('[data-topic=kwadraat]').click();page.locator('[data-mode=oefenen]').click()
+ page.select_option('#niveau','uitdaging');page.locator('[data-route=stappen]').click()
+ host=page.locator('#stappen-route > div:not([hidden])');host.locator('[data-next]').click()
+ for _ in range(4):
+  for _ in range(4):host.locator('[data-hint]').click()
+  answer=host.locator('[data-help]').inner_text().split('Antwoord: ')[1].split(' ; ')
+  fields=host.locator('[data-fields] input')
+  for i in range(fields.count()):fields.nth(i).fill(answer[i] if i<len(answer) else '')
+  host.locator('button[type=submit]').click();expect(host.locator('[data-feedback]')).to_contain_text('✓ Goed.')
+  host.locator('[data-advance]').click()
+ host.locator('[data-hint]').click()
+ page.screenshot(path=str(folder/f'{width}-tussenstappen.png'),full_page=True)
+ page.locator('[data-topic=gemengd]').click();page.locator('[data-mode=oefenen]').click();page.select_option('#niveau','uitdaging')
+ page.locator('#volgende').click();page.screenshot(path=str(folder/f'{width}-gemengd.png'),full_page=True)
+
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
  for width in [390,768,1280,1920]:
@@ -75,6 +93,8 @@ with sync_playwright() as p:
   page.on('request',lambda r:external.append(r.url) if not r.url.startswith(base) else None)
   page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
   page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
+  print('PASS: niveaus en nieuwe generatoren',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/niveaus-browser.js').read_text()))
+  page.reload()
   print('PASS: tussenstappen',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/tussenstappen-browser.js').read_text()))
   controleer_stappenbediening(page,width)
   page.reload()
@@ -209,6 +229,7 @@ with sync_playwright() as p:
    page.locator('#onderwerp-uitleg figure').screenshot(path=str(folder/f'{width}-vierkantmodel.png'))
    page.locator('[data-mode=oefenen]').click();eindantwoord(page)
    page.screenshot(path=str(folder/f'{width}-oefenen.png'),full_page=True)
+  screenshots_niveaus(page,width)
   assert page.locator('a').filter(has_text='Alle onderdelen').count()==1
   assert not errors and not external and not missing,(errors,external,missing)
   page.close();print(f'PASS: {width}px, interactie, score, opslag, grafiek, netwerk en console')

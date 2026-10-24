@@ -50,3 +50,25 @@ D > 0 en negatieve a. Dit vervangt voor die basis de eerdere ontbrekende zelfsta
 discriminantoefening. Kwadraat afsplitsen heeft een gelabeld vierkantmodel.
 De overige ontbrekende oefenvormen en acceptatiecriteria blijven gelden;
 zie [fase-1-resultaat](kwadratische-fase1-resultaat.md). Geen volledige dekkingsclaim.
+
+## Fase 2A/2B — actuele uitbreiding, concepten boven #154
+
+Fase 2A (#157, `a3ecd5a`) levert gecontroleerde tussenstappen voor ontbinden,
+afsplitsen en abc, met exacte equivalentie, vier hints per stap en een score per
+hele opgave. Fase 2B bouwt op die ontwikkelbranch voort; geen productieclaim.
+
+| Vaardigheid | Toegevoegd in fase 2B | Nog geen volledige dekking |
+| --- | --- | --- |
+| Ontbinden | Rationale breukoplossingen, negatieve a, fractionele presentatie en gecontroleerd herleiden | Meer zelfstandige methodekeuze en gerichte diagnostiek |
+| Kwadraat afsplitsen | Breukcoëfficiënten, irrationale wortelvergelijkingen, D < 0/D = 0/D > 0, eerst herleiden | Algemene algebra-invoer en volledige foutadaptiviteit |
+| Abc-formule | Gehele en gebroken coëfficiënten, rationaal/irrationaal, 0/1/2 oplossingen, negatieve tekens | Voorgeschreven afronding en interpretatie in context |
+| Merkwaardige producten | Volledige kwadraten en verschil van kwadraten op drie niveaus | Afzonderlijke stapcontrole van de herkenning |
+| Voorkennis en gemengd | Herleiden van beide kanten, breuken wegwerken, complexere exacte antwoorden; gemengd zonder methode vooraf | Adaptieve diagnostiek en beheersing per deelvaardigheid |
+| Discriminant | Alle tekens worden onafhankelijk in de nieuwe banken getoetst; aparte bestaande oefening behouden | Nieuwe niveauvarianten van de zelfstandige discriminantwerkvorm |
+
+De niveaus Basis/Gevorderd/Uitdaging verschillen in benodigde bewerkingen,
+herleidingsstappen en antwoordcomplexiteit. Getallen blijven klein. Ontbinden
+krijgt geen opgaven zonder reële lineaire factoren; die gevallen horen bij de
+passende andere onderwerpen. Zie [fase-2B-overdracht](kwadratische-fase2b-resultaat.md)
+voor testbewijs en invoergrenzen. Contexten, domeinrestricties, afronding,
+praktijkvalidatie en de open boekvergelijking blijven expliciete vervolgstappen.

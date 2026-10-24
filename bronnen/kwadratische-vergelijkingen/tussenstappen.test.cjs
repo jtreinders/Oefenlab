@@ -61,7 +61,7 @@ test('abc: negatieve a, correcte tekens, berekeningen en volledige noemer',()=>{
 test('nuloplossing, dubbele wortel, D=0 en geen reële oplossingen',()=>{
  for(const kind of ['factoren','kwadraat','abc'])for(const p of [{a:1,b:-4,c:0},{a:1,b:-4,c:4}])assert.ok(run(S.create(kind,p)).state.done);
  for(const kind of ['kwadraat','abc'])assert.ok(run(S.create(kind,{a:1,b:2,c:2})).state.done);
- assert.throws(()=>S.create('factoren',{a:1,b:0,c:1}),/gehele wortels/);
+ assert.throws(()=>S.create('factoren',{a:1,b:0,c:1}),/rationale wortels/);
  assert.equal(S.evaluate(S.create('abc',{a:1,b:0,c:-2}),3,['sqrt(8)/2','-√2']).correct,true,'exacte equivalente wortels bij vaste fixture');
 });
 test('ongeldige syntaxis, variabele noemers en code worden niet beoordeeld',()=>{

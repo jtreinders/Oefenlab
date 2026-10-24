@@ -187,3 +187,21 @@ worden niet overschreven; nieuwe reviewbeelden van de drie stapreeksen komen in
 
 Zie [resultaat en grenzen](../../overdracht/kwadratische-fase2a-resultaat.md) en
 [ruwe uitvoer](../../overdracht/kwadratische-fase2a-testresultaten.txt).
+
+## Fase 2B — generatoren en niveaus
+
+Aanvullend: `node bronnen/kwadratische-vergelijkingen/niveaus.test.cjs`.
+Deze suite test 21 categorieën (zeven onderwerpen × drie niveaus), elk met 1.000
+opgaven: 21.000 totaal, plus irrationale wortelvergelijkingen. Onafhankelijke
+controle van de zichtbare vergelijking, exacte substitutie met BigInt-breuken,
+discriminantteken, aantal verschillende oplossingen en alle tussenstappen.
+
+`browser.py` voert ook `niveaus-browser.js` uit op 390, 768, 1280 en 1920 px:
+per breedte 140 nieuwe eindantwoordopgaven en 60 volledige tussenstapreeksen,
+0/1/2 oplossingen, exacte invoer, hints, score en behoud bij niveauwissels.
+Alle bestaande regressies blijven actief. Fase-2A-reviewbeelden worden niet
+overschreven; reproductiebeelden gaan naar `/tmp/fase2b-regressiebeelden/`.
+Nieuwe screenshots worden gemaakt in `overdracht/screenshots/kwadratische-fase2b/`.
+
+Zie [resultaat](../../overdracht/kwadratische-fase2b-resultaat.md) en
+[ruwe uitvoer](../../overdracht/kwadratische-fase2b-testresultaten.txt).
