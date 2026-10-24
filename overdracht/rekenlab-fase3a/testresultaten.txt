@@ -393,3 +393,38 @@ Algemene browsertest, volledige uitvoer:
 LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
 LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
 81 pagina's in orde, 2 punt(en) om op te letten.
+
+Afronding PR #174, 24 oktober 2026 — oorspronkelijke uitvoer hierboven blijft historie.
+Opnieuw gereproduceerd op oorspronkelijke PR-commit, zonder injectie
+PASS chromium 375px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 64 vaardigheid/tier/variantgevallen
+Error: {"engine":"chromium","width":390,"skillId":"rk.g.037","tier":1,"variant":"vergelijken","seed":1013905113,"expected":"<","feedback":"! Maak de getallen even lang door nullen achteraan toe te voegen. Bijvoorbeeld 0,7 = 0,70.","pending":{"questionId":"decimal-ten-130:q2","generatorVersion":"2.3.0","skillId":"rk.g.037","tier":1,"seed":1013905113,"variant":"vergelijken","difficultyRelation":"appropriate","helped":true,"diagnostic":false,"ownerSkillId":"rk.g.037","routePhase":null,"issuedAt":1792880131206,"reviewId":null,"hintLevel":2}} locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#feedback').filter({ hasText: /✓ Goed/ }) to be visible[22m
+
+    at fill (/workspace/Oefenlab/bronnen/rekenlab/tests/browser-decimals.cjs:45:24)
+    at async main (/workspace/Oefenlab/bronnen/rekenlab/tests/browser-decimals.cjs:71:10)
+
+Oorzakelijke proef vóór correctie: 250 ms vertraging van hint-workerrequests, 390 px
+PASS chromium 390px: 64 vaardigheid/tier/variantgevallen
+Error: {"engine":"chromium","width":390,"skillId":"rk.g.037","tier":1,"variant":"vergelijken","seed":1013905113,"expected":"<","feedback":"! Maak de getallen even lang door nullen achteraan toe te voegen. Bijvoorbeeld 0,7 = 0,70.","pending":{"questionId":"decimal-ten-65:q2","generatorVersion":"2.3.0","skillId":"rk.g.037","tier":1,"seed":1013905113,"variant":"vergelijken","difficultyRelation":"appropriate","helped":true,"diagnostic":false,"ownerSkillId":"rk.g.037","routePhase":null,"issuedAt":1792880238419,"reviewId":null,"hintLevel":2}} locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#feedback').filter({ hasText: /✓ Goed/ }) to be visible[22m
+
+    at fill (/workspace/Oefenlab/bronnen/rekenlab/tests/browser-decimals.cjs:45:24)
+    at async main (/workspace/Oefenlab/bronnen/rekenlab/tests/browser-decimals.cjs:71:10)
+
+Zelfde vertraagde proef ná correctie: geslaagd, 64 gevallen / twee reeksen
+PASS chromium 390px: 64 vaardigheid/tier/variantgevallen
+PASS decimalen: 64 browsergevallen; 2 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+Volledige Chromium-matrix ná correctie: geslaagd, 352 gevallen / acht reeksen
+PASS chromium 375px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 430px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 1280px: 160 vaardigheid/tier/variantgevallen
+PASS decimalen: 352 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+Scope opnieuw gecontroleerd: site/, workflows, generators, G1/G2/G3, opslag en Rekenhuis ongewijzigd.
+180 profielen / 3960 antwoorden / 2275 orakelgevallen opnieuw geslaagd; gegenereerde uitvoer bytegelijk.
+Alleen testsynchronisatie en afrondingsdocumentatie aangepast. Definitieve GitHub Actions-uitslag en mergecommit staan bij PR #174. Zie afronding.md voor resterende onzekerheden.

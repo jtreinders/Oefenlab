@@ -66,7 +66,19 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    const pending=(await saved()).session.pending;await pg.reload();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved()).session.pending,pending);
    for(let i=0;i<10;i++){
     const q=generate((await saved()).session.pending);
-    if(i===1){await pg.locator('#hint').click();await pg.locator('#feedback').waitFor();const h=await pg.locator('#feedback').textContent();await pg.reload();await pg.locator('#prompt').waitFor();await pg.locator('#hint').click();await pg.locator('#feedback').filter({hasNotText:h}).waitFor();await pg.locator('#hint').click();await pg.waitForFunction(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.pending.hintLevel===2);}
+    if(i===1){
+     await pg.locator('#hint').click();await pg.locator('#feedback').waitFor();
+     const firstHint=await pg.locator('#feedback').textContent();
+     await pg.reload();await pg.locator('#prompt').waitFor();
+     await pg.locator('#hint').click();await pg.locator('#feedback').filter({hasNotText:firstHint}).waitFor();
+     const secondHint=await pg.locator('#feedback').textContent();
+     await pg.locator('#hint').click();
+     // hintLevel is na hint 2 al maximaal. Wacht op de zichtbare derde hint,
+     // zodat Controleer pas volgt nadat de hintactie werkelijk is afgerond.
+     await pg.locator('#feedback').filter({hasNotText:secondHint}).waitFor();
+     assert.equal(await pg.locator('#feedback').textContent(),'! '+q.answer.hints[2]);
+     assert.equal((await saved()).session.pending.hintLevel,2);
+    }
     if(i===2){await pg.locator('#answer').fill('onjuist');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(q);const s=await saved();assert.equal(s.session.results[i].correct,false);assert.equal(s.session.improvements.length,1);}
     else await fill(q);
     if(i===4){await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 6 van 10'}).waitFor();}
