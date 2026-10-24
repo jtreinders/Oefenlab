@@ -253,7 +253,7 @@ window.ONDERDELEN = [
     titel: "Animatie Straling",
     soort: "Animatie",
     niveau: "4 vmbo",
-    tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je beantwoordt eerst een vraag om ze te openen.",
+    tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je hebt een toegangscode van je docent nodig.",
     plaatje: "img/straling.jpg",
     bestand: "natuurkunde/straling/index.html",
     slot: true

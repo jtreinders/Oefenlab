@@ -84,7 +84,7 @@ function mountHome(){
     if(item.soort)labels.append(el("span","pill",item.soort));
     if(item.niveau)labels.append(el("span","pill niveau-label",item.niveau));
     else labels.append(el("span","pill muted","Niveau niet vermeld"));
-    if(item.slot)labels.append(el("span","pill slot","met vraag"));
+    if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
     card.append(labels,el("p","muted",item.tekst||""));
     if(item.varianten?.length){
      const variants=el("div","variants");variants.setAttribute("role","group");variants.setAttribute("aria-label","Versies van "+item.titel);

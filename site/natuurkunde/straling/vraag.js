@@ -1,13 +1,13 @@
-/* De vraag die een leerling moet beantwoorden om de animatie te openen.
+/* De tekst boven het invoerveld en de code die een leerling moet invullen om de animatie te openen.
 
-   De vraag zelf mag je hier gewoon aanpassen.
+   De tekst zelf mag je hier gewoon aanpassen.
 
-   Het antwoord staat hier niet leesbaar in, maar als code. Een ander antwoord instellen:
-   1. Open in je browser:  .../natuurkunde/straling/index.html#maak=HETNIEUWEANTWOORD
-   2. De pagina toont de code die bij dat antwoord hoort.
-   3. Zet die code hieronder tussen de aanhalingstekens bij "code". */
+   De toegangscode staat hier niet leesbaar in, maar onherkenbaar gemaakt. Een andere toegangscode instellen:
+   1. Open in je browser:  .../natuurkunde/straling/index.html#maak=DENIEUWECODE
+   2. De pagina toont de onherkenbare vorm van die code.
+   3. Zet die onherkenbare vorm hieronder tussen de aanhalingstekens bij "code". */
 window.STRALING_VRAAG = {
-  vraag: "Wat is het huisnummer van jouw school?",
+  vraag: "Voer je toegangscode in",
   code: "1ob4nke1m9xqye"
 };
 

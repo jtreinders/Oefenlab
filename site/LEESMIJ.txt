@@ -64,7 +64,7 @@ EEN ONDERDEEL TOEVOEGEN
   bij Reflections. Elke variant wordt een knopje op de kaart.
 
   Slotje op de kaart: voeg  slot: true  toe. Dat toont alleen het label
-  "met vraag"; de vraag zelf zit in het onderdeel (zie Straling).
+  "met toegangscode"; de code zelf zit in het onderdeel (zie Straling).
 
 EEN NIEUW ONDERWERP OF VAK
   Onderwerp: voeg in onderdelen.js bij het vak een regel toe, bijvoorbeeld
@@ -102,22 +102,24 @@ EEN ONDERDEEL VERVANGEN DOOR EEN NIEUWE VERSIE
   Grotesk. Gebruikt een nieuw onderdeel een ander lettertype, dan moet dat
   erbij.
 
-ANIMATIE STRALING EN DE VRAAG
-  natuurkunde/straling/index.html     de vraag
-  natuurkunde/straling/vraag.js       de tekst van de vraag en de code van het antwoord
+ANIMATIE STRALING EN DE TOEGANGSCODE
+  natuurkunde/straling/index.html     de pagina waar de leerling de toegangscode invult
+  natuurkunde/straling/vraag.js       de tekst boven het invoerveld en de onherkenbare vorm van de code
   natuurkunde/straling/animatie.html  de animatie
 
-  Het antwoord (nu 83) staat niet leesbaar in de bestanden, maar als code.
-  Ander antwoord: open  jtreinders.nl/natuurkunde/straling/index.html#maak=NIEUW
-  en zet de code die je ziet in vraag.js. De vraag zelf pas je daar gewoon aan.
+  De toegangscode staat niet leesbaar in de bestanden. Zet hem ook nergens anders
+  in de site: alles in deze map is voor iedereen te lezen, ook dit bestand.
+  Andere code: open  jtreinders.nl/natuurkunde/straling/index.html#maak=NIEUW
+  en zet wat je ziet in vraag.js bij "code".
 
-  Wie het goede antwoord geeft, kan de animatie openen tot het tabblad dicht
-  gaat. Een doorgestuurde link naar animatie.html werkt niet zonder antwoord.
+  Wie de goede code invult, kan de animatie openen tot het tabblad dicht
+  gaat. Een doorgestuurde link naar animatie.html werkt niet zonder code.
 
   LET OP: dit is een drempel, geen beveiliging. Het bestand staat gewoon op de
-  server en iemand met technische kennis kan het zonder antwoord ophalen.
-  Moet het echt afgeschermd zijn, zet dan in Plesk een wachtwoord op de map
-  natuurkunde/straling ("Met wachtwoord beveiligde mappen").
+  server en iemand met technische kennis kan het zonder code ophalen.
+  Echte afscherming kan alleen op de server: zet in Plesk een wachtwoord op de
+  map natuurkunde/straling ("Met wachtwoord beveiligde mappen").
+  Zie overdracht/straling-toegang.md in de repository.
 
 GOED OM TE WETEN
   - De startpagina is altijd licht, ook als het apparaat op donker staat.
