@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {renderAlbum} from './album-ui.js';
 import {updateGame,receiveResult,mergeRewardHistory} from './transactions.js';
 import {GARDEN_KEY,gardenIds,loadGardenTrial} from './garden-review.js';
 import {catalog,product,rules,collections,categories,catalogCollections} from './config.js';
@@ -97,6 +98,7 @@ function renderLists(){
  if(inventory.length>inventoryLimit)$('inventory').append(button('Meer meubels',()=>{inventoryLimit+=24;render();}));
 }
 function render(){
+ renderAlbum($('album-overview'),state);
  const focus=document.activeElement?.dataset.focus,focusedObject=document.activeElement?.dataset.instance;
  $('coins').textContent=state.coins;$('earned').textContent=state.earnedCoins+' verdiend';$('storage-status').textContent=loaded.message;
  const style=roomStyle(state),own=state.design.mode==='own';$('room-mode').value=state.design.mode;$('room-style').value=style;$('room-kicker').textContent=collections[style];$('room-title').textContent=own?'Maak er jouw plek van.':style==='cozy-nature'?'Een plek om thuis te komen.':'Jouw plek aan de start.';

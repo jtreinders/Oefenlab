@@ -1,0 +1,156 @@
+Rekenhuis fase 5G-1 — automatische controles (24 oktober 2026)
+Basis main: afdab62ad38952c2e5b7464efe6a610e73f26eae
+
+Commando: node bronnen/rekenhuis/tests/model.test.mjs
+✔ 5G: exacte twintig levels, tachtig rechten en tien sets uit 5F (4.499951ms)
+✔ 5G: XP onafhankelijk van booster, hulp, beheersing en onder-niveau munten (35.394243ms)
+✔ 5G: vier eerste antwoorden, twee reeksen en varianten; bewijs blijft (25.812076ms)
+✔ 5G: geen bewijs met hints, onder niveau, één variant of herhaalde vragen (2.354186ms)
+✔ 5G: oud schema 1–4 behoudt alle economie en bezit; migratie is idempotent (149.480624ms)
+✔ 5G: legacysets uit eigen bezit, voorbeelden en duplicaten tellen niet; claims blijven (3.077805ms)
+✔ 5G: nieuwe set wacht op albumrecht zonder aankopen te blokkeren (1.754774ms)
+✔ 5G: dubbele ontvangst/twee tabs en oude backup behouden XP precies eenmaal (11.055893ms)
+✔ 5G: oude/nieuwe baseline menging behoudt hoogwater in beide importvolgorden (13.573896ms)
+✔ 5G: beschadigde XP, bewijs, rechten, claims en onbekende versie geweigerd (19.087097ms)
+✔ 5G: voldoende XP zonder bewijs stopt op 8; basisbouw blijft open; vier vaardigheden openen 20 (80.773246ms)
+✔ 5G: vier-naar-vijf bewaart tuinplaatsing, booster en alle negen oude sets (309.915349ms)
+✔ 5A: echte corrector, 0/5/10, niveaus, hulp en stabiele summary-ID’s (212.308447ms)
+✔ 5A: echte eerste beheersing over reeksen, herhaling geeft geen nieuw feit/bonus (235.992818ms)
+✔ 5A: aborted/active, misvormd en dubbele gebeurtenissen wijzigen niets (4.322127ms)
+✔ 5A: gelijktijdig tien keer dezelfde reeks, twee verschillende reeksen en boosters (37.702856ms)
+✔ 5A: falende write/read, beschadiging en ontbrekende Web Locks betalen nooit onbevestigd (7.355991ms)
+✔ 5A: verouderde huis-tab kan beloning niet overschrijven (3.251253ms)
+✔ 5A: bestaande fase-1/2/3-saves, oudere backup en export/import houden beloningen (304.885844ms)
+✔ fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek (5.484482ms)
+✔ twintig binnencatalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s (49.579036ms)
+✔ beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde (3.124491ms)
+✔ vloerkleed, meubels en wandlagen: mengen mag, botsingen binnen een laag niet (0.413232ms)
+✔ renderer tekent achterste meubels vóór voorste meubels en gronddecoratie onder meubels (3.231748ms)
+✔ isometrische omrekening en begrensde camera zijn onafhankelijk van afbeeldingen (3.686257ms)
+✔ beschadigde ontwerpkeuze of camera wordt vóór import afgewezen (7.17828ms)
+✔ bouwprijzen, eenmalige betaling en startmunten buiten het bouwlevel (1580.392186ms)
+✔ vier bouwrichtingen sluiten aan; kamerbotsingen worden voor betaling geweigerd (7002.531377ms)
+✔ deuren en brede doorgangen houden een vrije tegel aan beide kanten (1892.926632ms)
+✔ meubels en afwerkingen blijven per kamer; opbergen laat kamerwissel toe (657.076046ms)
+✔ verdiepingen worden éénmaal gekocht en hebben kamers en trapverbindingen (1363.206158ms)
+✔ fase-1- en fase-2-bestanden behouden munten, boosters, meubels, voorbeelden en camera’s (31.271807ms)
+✔ voorbeelden blijven 6×6 en onafhankelijk van betaalde kamers en doorgangen (863.536526ms)
+✔ huisimport weigert losse kamers, overlap, foute deuren, trappen en bouwbonnen (1510.298557ms)
+✔ overzichtgrenzen en cameraruimte groeien met het huis; andere verdiepingen blijven apart (393.340047ms)
+✔ zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten (3.669303ms)
+✔ buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen (2824.843092ms)
+✔ voetafdrukken, huiszone en kavelgrenzen worden onafhankelijk van afbeeldingen bewaakt (2726.486553ms)
+✔ tuinpaden mogen onder gewone tuinmeubels, nooit onder een bouwproject (2578.141305ms)
+✔ buitenkavel kopen: vier richtingen, prijs, aansluiten, dubbel plan en onvoldoende saldo (19154.404451ms)
+✔ grote projecten passen alleen op sportgrond en mogen niet over de perceelrand steken (23114.970466ms)
+✔ ieder project heeft zichtbare betaalde fasen en een afzonderlijke voortgang, zonder dubbele betaling (19672.748093ms)
+✔ afgewezen fase zonder saldo of met oud actienummer wijzigt geen project (4832.522517ms)
+✔ project verplaatsen en draaien bewaart de bouwfase en reserveert de volledige eindmaat (2398.052648ms)
+✔ huisuitbreiding en tuin houden wederzijds ruimte vrij zonder bestaande functies te blokkeren (2305.94439ms)
+✔ fase 1, 2 en 3 migreren verliesvrij; bovenverdieping, bouwlevel en boosters blijven behouden (23.507103ms)
+✔ beschadigde kavels, locaties, fasen, betalingen en camera worden vóór import geweigerd (3663.545405ms)
+✔ wereldkader en camera groeien mee; dieptevolgorde en grondlagen blijven geometrisch (3050.419199ms)
+✔ 72 proefassets behouden bronmaat, vloeranker en oorspronkelijke geometrie; alle verwijzingen zijn lokaal (24.354483ms)
+✔ proef beperkt zich tot Cozy-startkamer en eerste tuin; de spelstaat verandert niet (2.792355ms)
+✔ voorgestelde tekst-/knopcombinaties halen minimaal 4,5:1 contrast (0.385745ms)
+✔ het originele, door de opdrachtgever aangeleverde referentiebestand is ongewijzigd vastgelegd (4.368042ms)
+✔ los beoordelingsbestand bevat één valide kamer en tuin, zonder nieuwe gebieden of proefopslagvelden (5.207331ms)
+✔ 4C presenteert dezelfde boom met vier lokale, controleerbare aanzichten en hetzelfde grondcontact (2.554165ms)
+✔ 4C-beeldadapter gebruikt wereldanker, verandert geen hitgebied en is idempotent via padherkenning (0.363284ms)
+✔ beoordelingsscènes plaatsen 1/4/16/32 bomen legaal en bewaren normale schema-4-voortgang (132.617466ms)
+✔ 4D bewaart acht artikelcontracten, normale beeldpaden en 4C-boommetadata (1.185281ms)
+✔ 4D-proefopslag raakt gewone voortgang niet, ook niet bij import of beschadigde proef (130.519346ms)
+✔ alle acht proefartikelen draaien, verplaatsen en opbergen met ongewijzigde botsingen en saves (310.112775ms)
+✔ nieuwe beelden hebben gecontroleerde bytes, bronankers, vier richtingen en afgesproken budget (5.98478ms)
+✔ 99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3 (37.692628ms)
+✔ alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand (30.841823ms)
+✔ startmunten tellen niet als verdiend; niveaus en bonussen (2.867907ms)
+✔ ×2 en ×3 vermenigvuldigen uitsluitend passende/hogere goede antwoorden (2.664348ms)
+✔ gemengde reeks, hint, dubbele sessie en eerste beheersing (25.241805ms)
+✔ afgebroken en ongeldige resultaten; misvormde invoer wijzigt niets (2.159049ms)
+✔ echte Practice.summary zonder wijzigingen aan rekengenerator (3.700859ms)
+✔ aankopen, saldo, onbekende producten en unieke inventaris (0.29785ms)
+✔ plaatsen, bezetting, rand, draaien, verplaatsen en opbergen (0.39291ms)
+✔ opslag, export/import, dubbele resultaten na herstel en beschadiging (7.986915ms)
+✔ actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets (2.321048ms)
+✔ plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata (2.509668ms)
+ℹ tests 72
+ℹ suites 0
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103993.521041
+
+Commando: node bronnen/rekenhuis/tests/phase5g.test.mjs
+✔ 5G: exacte twintig levels, tachtig rechten en tien sets uit 5F (2.387599ms)
+✔ 5G: XP onafhankelijk van booster, hulp, beheersing en onder-niveau munten (13.778232ms)
+✔ 5G: vier eerste antwoorden, twee reeksen en varianten; bewijs blijft (5.439272ms)
+✔ 5G: geen bewijs met hints, onder niveau, één variant of herhaalde vragen (1.153467ms)
+✔ 5G: oud schema 1–4 behoudt alle economie en bezit; migratie is idempotent (36.729212ms)
+✔ 5G: legacysets uit eigen bezit, voorbeelden en duplicaten tellen niet; claims blijven (4.24651ms)
+✔ 5G: nieuwe set wacht op albumrecht zonder aankopen te blokkeren (1.17124ms)
+✔ 5G: dubbele ontvangst/twee tabs en oude backup behouden XP precies eenmaal (5.198927ms)
+✔ 5G: oude/nieuwe baseline menging behoudt hoogwater in beide importvolgorden (5.863357ms)
+✔ 5G: beschadigde XP, bewijs, rechten, claims en onbekende versie geweigerd (11.211339ms)
+✔ 5G: voldoende XP zonder bewijs stopt op 8; basisbouw blijft open; vier vaardigheden openen 20 (25.139004ms)
+✔ 5G: vier-naar-vijf bewaart tuinplaatsing, booster en alle negen oude sets (98.489339ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.306805
+
+Commando: REKENHUIS_BROWSER=/usr/bin/chromium node bronnen/rekenhuis/tests/browser-phase5a.cjs
+chromium 390px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 390px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 390px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+Echte beheersing over zes reeksen: één bonus, herhaalde beheersing geen tweede bonus
+Afgebroken reeks ontvangt geen munten
+quota: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+locks: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+corrupt: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+Meerdere tabbladen en stale huis-tab: geen dubbele bonnen of overschreven beloning
+Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol
+Twee echte ontvangers tegelijk: exact één betaling
+Geen consolefouten, externe verzoeken, 404 of runtime-.mjs; fout MIME bewust actief.
+
+Commando: node bronnen/rekenhuis/tests/browser-phase5c.cjs
+390px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+768px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+1280px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+Docentexport werkt ook bij geblokkeerde opslag.
+
+Commando: node bronnen/rekenhuis/tests/browser-phase5g.cjs
+5G album/migratie/export/import/tabs/herladen 390px: OK
+5G album/migratie/export/import/tabs/herladen 768px: OK
+5G album/migratie/export/import/tabs/herladen 1280px: OK
+
+Commando: python3 tools/controleer.py
+onderdelen.js: 39 onderdelen in 9 vakken
+98 html-bestanden gecontroleerd
+Alles in orde.
+
+Commando: python3 bronnen/rekenhuis/bouw-browser.py --check
+37 browsermodules in orde
+
+Sitebrede browsercontrole: tools/browsertest.py, met BrowserType.launch runtime ingesteld op /usr/bin/chromium. Het beschermde testscript is niet aangepast.
+.................................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+81 pagina's in orde, 2 punt(en) om op te letten.
+
+De sitebrede run startte vóór toevoeging van album.html. Deze nieuwe pagina is afzonderlijk getest op 390/768/1280 px in browser-phase5g.cjs: geen runtimefouten, 404, externe verzoeken of horizontale overloop.
+
+Git diff --check: geslaagd. Geen wijzigingen in de rekenengine, gedeelde stijlen, tools of workflows.
+Niet uitgevoerd: fysieke tablet, Safari/WebKit, schermlezer en leerlingproef. Geen merge of publicatie.

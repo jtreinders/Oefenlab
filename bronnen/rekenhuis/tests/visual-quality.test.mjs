@@ -32,5 +32,5 @@ test('het originele, door de opdrachtgever aangeleverde referentiebestand is ong
 });
 test('los beoordelingsbestand bevat één valide kamer en tuin, zonder nieuwe gebieden of proefopslagvelden',()=>{
  const s=importGame(readFileSync(new URL('../visueel/voorbeeld-tuin.json',import.meta.url),'utf8'));
- assert.equal(s.world.rooms.length,1);assert.equal(s.estate.parcels.length,1);assert.equal(s.estate.projects.length,0);assert.equal(s.inventory.filter(i=>i.placement?.roomId==='room-1').length,10);assert.ok(s.inventory.filter(i=>i.placement?.roomId==='outdoors').length>15);assert.equal(s.schemaVersion,4);assert.ok(!JSON.stringify(s).includes('visual-quality/'));
+ assert.equal(s.world.rooms.length,1);assert.equal(s.estate.parcels.length,1);assert.equal(s.estate.projects.length,0);assert.equal(s.inventory.filter(i=>i.placement?.roomId==='room-1').length,10);assert.ok(s.inventory.filter(i=>i.placement?.roomId==='outdoors').length>15);assert.equal(s.schemaVersion,5);assert.ok(!JSON.stringify(s).includes('visual-quality/'));
 });

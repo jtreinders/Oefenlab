@@ -1,3 +1,4 @@
+import {refreshProgression,mergeProgression} from './progression.mjs';
 // Alle schrijvers (huis, resultaatontvanger en import) delen één Web Lock.
 // localStorage heeft zelf geen atomaire read-modify-write over tabbladen.
 import {KEY,newGame,importGame,exportGame,validateGame} from './storage.mjs';
@@ -15,6 +16,7 @@ export async function updateGame(storage,change,{locks=globalThis.navigator?.loc
   try{state=raw===null?structuredClone(initial??newGame()):importGame(raw);}
   catch(error){if(!recover)throw error;state=null;}
   const changed=change(state),next=changed.state??state,result=changed.result;
+  refreshProgression(next);
   const text=exportGame(next);
   try{storage.setItem(key,text);if(storage.getItem(key)!==text)throw Error('Niet bevestigd');}
   catch{throw Error('Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.');}
@@ -31,7 +33,7 @@ export async function receiveResult(storage,input,options){
  },options);
 }
 // Een oudere export mag reeds ontvangen reeksen niet opnieuw betaalbaar maken.
-// Huizen/meubels komen uit de import; de lokale beloningsgeschiedenis groeit alleen.
+// De indeling komt uit de import; latere aankopen blijven opgeborgen bewaard.
 export function mergeRewardHistory(incoming,current){
  const next=structuredClone(incoming);
  if(!current)return validateGame(next);
@@ -41,5 +43,14 @@ export function mergeRewardHistory(incoming,current){
   else{next.receipts.push(structuredClone(receipt));next.earnedCoins+=receipt.total;next.coins+=receipt.total;}
  }
  for(const event of current.mastered)if(!next.mastered.some(e=>e.skillId===event.skillId||e.eventId===event.eventId))next.mastered.push(structuredClone(event));
+ // Restore layout from the backup; keep later purchases safely in storage.
+ for(const item of current.inventory){
+  const old=next.inventory.find(i=>i.id===item.id);
+  if(old&&old.catalogId!==item.catalogId)throw Error('Tegenstrijdig eigendom in import.');
+  if(!old)next.inventory.push({...structuredClone(item),placement:null});
+ }
+ next.spentCoins=Math.max(next.spentCoins,current.spentCoins);
+ next.coins=next.startCoins+next.earnedCoins-next.spentCoins;
+ mergeProgression(next,current);
  return validateGame(next);
 }
