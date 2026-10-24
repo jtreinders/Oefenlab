@@ -138,6 +138,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/vlakke-figuren/index.html"
   },
   {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Kwadratische vergelijkingen",
+    soort: "Oefenen",
+    niveau: "Havo-vwo",
+    tekst: "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
+    plaatje: "img/kwadratische-vergelijkingen.jpg",
+    bestand: "wiskunde/kwadratische-vergelijkingen/index.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachinehelpdesk fx-82NL+",
     soort: "Hulpmiddel",
