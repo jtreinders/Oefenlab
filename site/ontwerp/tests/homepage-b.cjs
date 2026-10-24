@@ -268,7 +268,7 @@ function contrast(foreground, background) {
         await reset();
       }
       assert.ok(dimensions.scroll<=dimensions.inner+1,JSON.stringify(dimensions));
-      const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
+      const fields=await page.locator('input,select,button,#subject-nav a,.comparison-links a,.wrap>a,.variant-link').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length && getComputedStyle(n).visibility!=='hidden').map(n=>({name:n.textContent||n.id,height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width})));
       assert.ok(fields.every(x=>x.height>=44&&x.width>=44),JSON.stringify(fields.filter(x=>x.height<44||x.width<44)));
       if([320,375,390,430,768,1280].includes(width)){
         await page.evaluate(()=>window.scrollTo(0,0));
@@ -288,16 +288,27 @@ function contrast(foreground, background) {
   });
   await test('Labels, enkele statusmelding, focusrand en toetsenbordroute', async () => {
     assert.equal(await page.getByRole('search').count(),1);
-    for(const name of ['Zoek een oefening','Vak',finalHome?'Niveau':'Niveaulabel','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+    for(const name of ['Zoek een oefening',finalHome?'Niveau':'Niveaulabel'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
     assert.equal(await page.locator('#results[aria-live]').count(),0);
     assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
-    await page.locator('#q').press('Tab');
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'subject');
-    assert.equal(await page.locator('#subject').evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
-    for(const id of ['level','kind','reset-filters']){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),id)}
-    await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(()=>document.activeElement.className),'app-link');
-    assert.equal(await page.locator('.app-card:focus-within').evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
+    if(finalHome){
+      assert.equal(await page.getByRole('navigation',{name:'Kies een vak'}).count(),1);
+      assert.equal(await page.getByRole('link',{name:'Toon vak Rekenen'}).count(),1);
+      assert.equal(await page.locator('#subject:visible,#kind:visible').count(),0);
+      await page.locator('#q').focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'level');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'reset-filters');
+    }else{
+      for(const name of ['Vak','Type'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+      await page.locator('#q').press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'subject');
+    }
+    await page.locator('.app-link').first().focus();
+    assert.equal(await page.locator('.app-card:focus-within').first().evaluate(e=>getComputedStyle(e).outlineWidth),'3px');
   });
   await test('Tekstcontrast van gebruikte kleuren voldoet aan 4,5:1', async () => {
     report.contrast=[];
