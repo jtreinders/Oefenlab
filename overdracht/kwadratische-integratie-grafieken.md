@@ -15,3 +15,10 @@ Deze branch bouwt voort op `feat/kwadratische-integratie-exact` (PR #147). PR #1
 - Grafiekverkenner en grafiekoefening inhoudelijk samenbrengen; nu nog twee verschillende schermen.
 - Methodekeuze en overige leerdoelen integreren.
 - CI daadwerkelijk laten draaien. Niet mergen of publiceren.
+
+## Integratiecontrole PR #150
+- De integratiebranch is gebaseerd op de head van PR #149; de gewijzigde invoer voor nul oplossingen en de exacte antwoordcontrole zijn behouden.
+- Grafiekmodule, oefenmodule en methodekeuze uit PR #148 zijn toegevoegd zonder PR #149 te overschrijven.
+- De vaste grafiekassen zijn gecorrigeerd voor neerwaartse parabolen en lijnhoogtes van −10 tot 10.
+- Gerichte controles: 3.000 grafiekopgaven en 3.000 methodekeuzeopgaven, alle basisinvarianten geslaagd (geen volledige Node-/browsertests).
+- Volledige integratie-, mobiele en toegankelijkheidstests staan nog open. Geen merge of publicatie.
