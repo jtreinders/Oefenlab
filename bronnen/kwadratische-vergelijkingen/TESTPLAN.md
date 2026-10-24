@@ -159,3 +159,31 @@ staan bij de overige reviewbeelden (390/1280 px).
 Actueel correctiebewijs staat in
 `overdracht/kwadratische-fase1-correctie-testresultaten.txt`; de eerdere ruwe
 resultaten blijven als historisch bewijs staan.
+
+## Fase 2A — gecontroleerde tussenstappen
+
+Aanvullend uitvoeren:
+
+```sh
+node bronnen/kwadratische-vergelijkingen/tussenstappen.test.cjs
+node bronnen/kwadratische-methodekeuze/exact.test.js
+node bronnen/kwadratische-methodekeuze/generator.test.js
+node bronnen/kwadratische-grafieken/grafieken.test.js
+```
+
+De bestaande opdrachten blijven gelden. `browser.py` voert nu ook
+`tussenstappen-browser.js` uit. Dat bestand controleert per breedte drie methoden,
+24 correcte/foutieve stapcontroles (zelfstandig en met hulp), vier hints,
+syntaxfouten, equivalente invoer, volledige scoretelling en toestandbehoud bij
+onderwerp-, werkvorm- en aanpakwissels. Herhalen van afgeronde reeksen geeft geen
+extra punten. De Pythoncontrole test daarnaast echte Enter-/spatiebediening,
+focus en zichtbaarheid. Alle vier breedtes blijven actief.
+
+De oude eindantwoordtests selecteren expliciet Eindantwoord oefenen. Hun
+relevante assertions en massatest blijven behouden. Historische fase-1-screenshots
+worden niet overschreven; nieuwe reviewbeelden van de drie stapreeksen komen in
+`overdracht/screenshots/kwadratische-fase2a/`. Overige regressiebeelden gaan naar
+`/tmp/fase2a-regressiebeelden/` en `/tmp/fase1-*.png`.
+
+Zie [resultaat en grenzen](../../overdracht/kwadratische-fase2a-resultaat.md) en
+[ruwe uitvoer](../../overdracht/kwadratische-fase2a-testresultaten.txt).

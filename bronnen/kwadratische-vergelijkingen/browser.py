@@ -2,6 +2,9 @@
 import functools, http.server, threading, os, re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+
+def eindantwoord(page):
+ if page.locator('#oefenroutes').is_visible():page.locator('[data-route=eindantwoord]').click()
 ROOT=Path(__file__).resolve().parents[2]
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
@@ -10,14 +13,14 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 def controleer_discriminant_zichtbaar(page, width):
  page.locator('[data-topic=discriminant]').click()
- page.locator('[data-mode=oefenen]').click()
+ page.locator('[data-mode=oefenen]').click();eindantwoord(page)
  equation=page.locator('#opgave')
  for action in ['openen','volgende','werkvormwissel','onderwerpwissel']:
   if action=='volgende':page.locator('#volgende').click()
   if action=='werkvormwissel':
-   page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=vrij]').click();page.locator('[data-mode=oefenen]').click()
+   page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=vrij]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   if action=='onderwerpwissel':
-   page.locator('[data-topic=abc]').click();page.locator('[data-topic=discriminant]').click();page.locator('[data-mode=oefenen]').click()
+   page.locator('[data-topic=abc]').click();page.locator('[data-topic=discriminant]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   expect(equation).to_be_visible()
   equation.scroll_into_view_if_needed()
   box=equation.bounding_box()
@@ -34,10 +37,33 @@ def controleer_discriminant_zichtbaar(page, width):
    page.locator('#discriminant-antwoord').press('Enter')
    expect(page.locator('#feedback')).to_contain_text('✓ Goed!')
  if width in [390,1280]:
-  folder=ROOT/'overdracht/screenshots/kwadratische-fase1';folder.mkdir(parents=True,exist_ok=True)
+  folder=Path('/tmp/fase2a-regressiebeelden');folder.mkdir(parents=True,exist_ok=True)
   page.screenshot(path=str(folder/f'{width}-discriminant.png'),full_page=True)
  print(f'PASS: discriminantvergelijking werkelijk zichtbaar en oplosbaar op {width}px (vier routes)')
  page.reload()
+
+def controleer_stappenbediening(page, width):
+ for topic in ['factoren','kwadraat','abc']:
+  page.locator('[data-topic='+topic+']').click();page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-route=stappen]').click()
+  host=page.locator('[data-step-topic='+topic+']')
+  host.locator('[data-next]').click();host.locator('[data-hint]').click()
+  expect(host.locator('[data-question]')).to_be_visible()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  if width in [390,1280]:
+   folder=ROOT/'overdracht/screenshots/kwadratische-fase2a';folder.mkdir(parents=True,exist_ok=True)
+   page.screenshot(path=str(folder/f'{width}-{topic}.png'),full_page=True)
+ # Echte toetsenbordbediening; coëfficiënten uit de zichtbare vergelijking lezen.
+ host=page.locator('[data-step-topic=abc]');host.locator('[data-next]').click()
+ shown=host.locator('[data-question]').inner_text()
+ a,b,c=map(int,re.fullmatch(r'(-?\d+)x² \+ \((-?\d+)\)x \+ \((-?\d+)\) = 0',shown).groups())
+ fields=host.locator('[data-fields] input')
+ fields.nth(0).fill(str(a));fields.nth(1).fill(str(b));fields.nth(2).fill(str(c));fields.nth(2).press('Enter')
+ expect(host.locator('[data-feedback]')).to_contain_text('✓ Goed.')
+ host.locator('[data-advance]').focus();page.keyboard.press('Space')
+ expect(host.locator('[data-title]')).to_have_text('Discriminant berekenen')
+ assert host.locator('[data-fields] input').evaluate('(e)=>e===document.activeElement')
+ print(f'PASS: tussenstappen zichtbaar, zonder overloop en met Enter/spatie bedienbaar op {width}px')
 
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
@@ -49,17 +75,20 @@ with sync_playwright() as p:
   page.on('request',lambda r:external.append(r.url) if not r.url.startswith(base) else None)
   page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
   page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
+  print('PASS: tussenstappen',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/tussenstappen-browser.js').read_text()))
+  controleer_stappenbediening(page,width)
+  page.reload()
   controleer_discriminant_zichtbaar(page,width)
   print('PASS: behoud bij alle wissels',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/behoud-browser.js').read_text()))
   print('PASS: onderwerpnavigatie',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/onderwerpen-browser.js').read_text()))
-  page.locator('[data-topic=factoren]').click();page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-topic=factoren]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   page.evaluate('''window.exactCalls=0; const original=KwadratischeExact; window.KwadratischeExact={...original,checkQuadraticAnswers(...args){window.exactCalls++;return original.checkQuadraticAnswers(...args)}}''')
-  page.locator('[data-topic=voorkennis]').click();page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-topic=voorkennis]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   page.locator('#onderwerp').focus();page.keyboard.press('Home');page.keyboard.press('ArrowDown');page.keyboard.press('Enter')
   assert page.locator('#onderwerp').input_value()=='bordjes'
   for kind in ['herleiden','bordjes','gemeenschappelijk','merkwaardig','factoren','kwadraat','abc']:
    topic={'herleiden':'voorkennis','bordjes':'voorkennis','gemeenschappelijk':'factoren','merkwaardig':'voorkennis','factoren':'factoren','kwadraat':'kwadraat','abc':'abc'}[kind]
-   page.locator('[data-topic='+topic+']').click();page.locator('[data-mode=oefenen]').click()
+   page.locator('[data-topic='+topic+']').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
    if page.locator('#onderwerp').is_visible():page.select_option('#onderwerp',kind)
    roots=page.evaluate('problem.roots')
    page.fill('#antwoord1',format(roots[0], 'g'))
@@ -69,7 +98,7 @@ with sync_playwright() as p:
    assert page.evaluate('progress.independent')==independent+1
    assert '✓ Goed!' in page.locator('#feedback').inner_text()
    score=page.locator('#score').inner_text();page.locator('#controleer').click();assert page.locator('#score').inner_text()==score
-   page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=oefenen]').click()
+   page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
    assert page.locator('#antwoord1').input_value()==format(roots[0], 'g')
   page.locator('#volgende').click();page.locator('#hint').click()
   helped=page.evaluate('progress.helped')
@@ -102,11 +131,11 @@ with sync_playwright() as p:
   page.uncheck('#geen-oplossingen')
   page.locator('[data-mode=vrij]').focus();page.keyboard.press('Space')
   page.fill('#a','-2');page.fill('#b','3');page.fill('#c','4')
-  page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   assert page.locator('#antwoord1').input_value()=='1/2'
   page.locator('[data-mode=vrij]').click()
   assert [page.locator('#'+id).input_value() for id in ['a','b','c']]==['-2','3','4']
-  page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   page.locator('#antwoord1').focus();page.keyboard.press('Tab');assert page.locator('#antwoord2').evaluate('(e)=>e===document.activeElement')
   page.keyboard.press('Tab');assert page.locator('#geen-oplossingen').evaluate('(e)=>e===document.activeElement')
   page.keyboard.press('Space');assert page.locator('#geen-oplossingen').is_checked()
@@ -119,7 +148,7 @@ with sync_playwright() as p:
   for invalid in ['', '101']:
    page.fill('#a',invalid);assert 'Vul geldige getallen' in page.locator('#grafiek-info').inner_text()
   # Integratie PR #150: nieuwe werkvormen, hints, score en geen dubbeltelling.
-  page.locator('[data-topic=grafiek]').click();page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-topic=grafiek]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   assert page.locator('#grafiek-opgave svg').count()==1
   graph_before=page.evaluate('graphProgress.total')
   graph_select=page.locator('#grafiek-opgave select')
@@ -136,7 +165,7 @@ with sync_playwright() as p:
   assert page.evaluate('graphProgress.helped')>=1
   page.locator('#grafiek-opgave button').filter(has_text='Controleer').click()
   assert page.evaluate('graphProgress.total')==graph_before+1
-  page.locator('[data-topic=methode]').click();page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-topic=methode]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   assert page.locator('#methode-opgave').inner_text()
   method_before=page.evaluate('methodeProgress.total')
   recommended=page.evaluate('methodeOpgave.recommended')
@@ -148,7 +177,7 @@ with sync_playwright() as p:
   page.locator('#methode-volgende').click()
   assert page.locator('#methode-keuze').input_value()==''
   print('PASS: extra werkvormregressies',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/werkvormen-browser.js').read_text()))
-  page.locator('[data-topic=grafiek]').click();page.locator('[data-mode=oefenen]').click()
+  page.locator('[data-topic=grafiek]').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
   slider=page.locator('#grafiek-opgave input[type=range]');slider.focus()
   slider.press('Home');assert slider.input_value()=='-10'
   slider.press('ArrowRight');assert slider.input_value()=='-9'
@@ -157,40 +186,40 @@ with sync_playwright() as p:
   page.reload()
   assert page.evaluate('[progress.total,progress.independent,progress.helped,graphProgress,methodeProgress]')==stored
   for mode in ['grafiek-oefenen','methode-oefenen']:
-   page.locator('[data-topic='+('grafiek' if mode=='grafiek-oefenen' else 'methode')+']').click();page.locator('[data-mode=oefenen]').click()
+   page.locator('[data-topic='+('grafiek' if mode=='grafiek-oefenen' else 'methode')+']').click();page.locator('[data-mode=oefenen]').click();eindantwoord(page)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
    page.screenshot(path=f'/tmp/fase1-{width}-{mode}.png',full_page=True)
   page.locator('[data-topic=kwadraat]').click()
   for mode in ['uitleg','oefenen','vrij']:
-   page.locator('[data-mode='+mode+']').click()
+   page.locator('[data-mode='+mode+']').click();eindantwoord(page)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,mode)
    page.screenshot(path=f'/tmp/fase1-{width}-{mode}.png',full_page=True)
   # Alle onderwerpen en werkvormen op iedere gevraagde breedte.
   for topic in ['voorkennis','factoren','kwadraat','abc','discriminant','methode','gemengd','grafiek']:
    page.locator('[data-topic='+topic+']').click()
    for mode in ['uitleg','oefenen','vrij']:
-    page.locator('[data-mode='+mode+']').click()
+    page.locator('[data-mode='+mode+']').click();eindantwoord(page)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,topic,mode)
   page.locator('[data-topic=kwadraat]').focus();page.keyboard.press('Enter')
   assert page.locator('[data-topic=kwadraat]').get_attribute('aria-pressed')=='true'
   assert page.locator('[data-topic=kwadraat]').evaluate('(e)=>getComputedStyle(e).outlineWidth')=='3px'
   if width in [390,1280]:
-   folder=ROOT/'overdracht/screenshots/kwadratische-fase1';folder.mkdir(parents=True,exist_ok=True)
+   folder=Path('/tmp/fase2a-regressiebeelden');folder.mkdir(parents=True,exist_ok=True)
    page.screenshot(path=str(folder/f'{width}-uitleg.png'),full_page=True)
    page.locator('#onderwerp-uitleg figure').screenshot(path=str(folder/f'{width}-vierkantmodel.png'))
-   page.locator('[data-mode=oefenen]').click()
+   page.locator('[data-mode=oefenen]').click();eindantwoord(page)
    page.screenshot(path=str(folder/f'{width}-oefenen.png'),full_page=True)
   assert page.locator('a').filter(has_text='Alle onderdelen').count()==1
   assert not errors and not external and not missing,(errors,external,missing)
   page.close();print(f'PASS: {width}px, interactie, score, opslag, grafiek, netwerk en console')
  page=browser.new_page();mass_errors=[];page.on('pageerror',lambda e:mass_errors.append(str(e)));page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
- page.locator('[data-mode=oefenen]').click()
+ page.locator('[data-mode=oefenen]').click();eindantwoord(page)
  result=page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/integratie-browser.js').read_text())
  assert not mass_errors,mass_errors
  assert result['generated']==7000 and result['parserCalls']>=14000,result
  print('PASS: integratie-browser.js daadwerkelijk uitgevoerd',result);page.close()
  context=browser.new_context();context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
- page=context.new_page();blocked_errors=[];page.on('pageerror',lambda e:blocked_errors.append(str(e)));page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html');assert page.locator('#opgave').inner_text();page.locator('[data-mode=oefenen]').click();page.locator('#hint').click();page.locator('#opnieuw').click();assert not blocked_errors;context.close()
+ page=context.new_page();blocked_errors=[];page.on('pageerror',lambda e:blocked_errors.append(str(e)));page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html');assert page.locator('#opgave').inner_text();page.locator('[data-mode=oefenen]').click();eindantwoord(page);page.locator('#hint').click();page.locator('#opnieuw').click();assert not blocked_errors;context.close()
  browser.close()
 server.shutdown()
 print('PASS: geblokkeerde localStorage')
