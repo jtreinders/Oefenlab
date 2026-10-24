@@ -38,7 +38,8 @@ $('onderwerp').addEventListener('change',newProblem);
 function check(){
  const values=[$('antwoord1').value,$('antwoord2').value];
  if(values.every(v=>v.trim()==='')){feedback('! Vul eerst een oplossing in.');return;}
- const result=Quadratic.check(values,problem.roots);
+ const entered=values.filter(v=>v.trim()!=='');
+ const result=KwadratischeExact.checkQuadraticAnswers({a:problem.a,b:problem.b,c:problem.c},entered,'exact');
  progress=Quadratic.score(progress,'check',result.correct);
  feedback(result.correct?'✓ Goed! '+(progress.help?'Goed met hulp. ':'Zelfstandig goed. ')+'Alle oplossingen voldoen aan de vergelijking.':'✗ Nog niet goed. '+problem.feedback+' Gebruik gehele getallen, breuken of exacte wortelvormen; vul elke verschillende oplossing één keer in.');
  renderScore();
