@@ -50,7 +50,31 @@ function parse(input){
 }
 function equivalent(a,b){const x=parse(a),y=parse(b);return x.a[0]===y.a[0]&&x.a[1]===y.a[1]&&x.b[0]===y.b[0]&&x.b[1]===y.b[1]&&(x.b[0]===0||x.n===y.n);}
 function compareSets(actual,expected){if(!Array.isArray(actual)||!Array.isArray(expected)||actual.length!==expected.length)return false;try{const used=new Set();return actual.every(a=>{const i=expected.findIndex((e,j)=>!used.has(j)&&equivalent(a,e));if(i<0)return false;used.add(i);return true;});}catch{return false;}}
-const api=Object.freeze({parse,equivalent,compareSets});
+function quadraticRoots(a,b,c){
+ if(![a,b,c].every(Number.isSafeInteger)||a===0)throw Error("Gehele coëfficiënten vereist; a mag niet nul zijn.");
+ const D=b*b-4*a*c;
+ if(!Number.isSafeInteger(D))throw Error("Discriminant buiten ondersteund bereik.");
+ if(D<0)return [];
+ if(D===0)return [String(-b)+"/"+String(2*a)];
+ return [
+  "("+String(-b)+"-sqrt("+D+"))/("+String(2*a)+")",
+  "("+String(-b)+"+sqrt("+D+"))/("+String(2*a)+")"
+ ];
+}
+function checkQuadraticAnswers(coefficients,answers,mode="exact",decimals=2){
+ const {a,b,c}=coefficients||{};
+ if(!Array.isArray(answers))return {correct:false,reason:"Ongeldige antwoorden."};
+ const expected=quadraticRoots(a,b,c);
+ if(mode==="exact")return {correct:compareSets(answers,expected),expected,mode};
+ if(mode!=="afgerond"||!Number.isInteger(decimals)||decimals<0||decimals>6)throw Error("Ongeldige antwoordmodus.");
+ if(answers.length!==expected.length||!answers.every(x=>typeof x==="string"&&/^[+-]?\\d+(?:[.,]\\d+)?$/.test(x.trim())))return {correct:false,expected,mode};
+ const actual=answers.map(x=>Number(x.replace(",","."))).sort((x,y)=>x-y);
+ const D=b*b-4*a*c;
+ const roots=D<0?[]:D===0?[-b/(2*a)]:[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].sort((x,y)=>x-y);
+ const round=x=>Number(x.toFixed(decimals));
+ return {correct:actual.every((x,i)=>x===round(roots[i])),expected,mode};
+}
+const api=Object.freeze({parse,equivalent,compareSets,quadraticRoots,checkQuadraticAnswers});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 root.KwadratischeExact=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
