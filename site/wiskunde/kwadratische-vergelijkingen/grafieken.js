@@ -1,5 +1,6 @@
 /* Losse grafiekmodule voor kwadratische functies; geen DOM of externe afhankelijkheden. */
 (function(root){"use strict";
+let plotCounter=0;
 function finite(...xs){return xs.every(Number.isFinite);}
 function analyze(a,b,c,level=0){
  if(!finite(a,b,c,level)||a===0)throw Error("Ongeldige functie.");
@@ -38,7 +39,9 @@ function plot(a,b,c,level=0,options={}){
  if(showVertex)lines.push('<circle cx="'+escape(xpx(info.vertex.x))+'" cy="'+escape(ypx(info.vertex.y))+'" r="5" class="top"/>');
  if(reveal)for(const p of info.intersections)lines.push('<circle cx="'+escape(xpx(p.x))+'" cy="'+escape(ypx(p.y))+'" r="6" class="snijpunt"/>');
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Grafiek van een kwadratische functie met horizontale lijn"><style>.as{stroke:#64748b;stroke-width:1.5}.symmetrieas{stroke:#0f766e;stroke-width:1.5;stroke-dasharray:3 5}.niveau{stroke:#b45309;stroke-width:2;stroke-dasharray:7 5}.parabool{fill:none;stroke:#1d4fd8;stroke-width:3}.top{fill:#0f766e}.snijpunt{fill:#be123c}</style>'+lines.join("")+'</svg>';
- return {info,view,svg,points};
+ const picture=root.KwadratischeGrafiekBeeld;
+ const readable=picture?picture.draw([{a,b,c,name:'P'}],level,{view,width,height,reveal,showVertex,showAxis,zeroes:false,answerText:reveal,prefix:'grafiek-basis-'+(++plotCounter)}).svg:svg;
+ return {info,view,svg:readable,points};
 }
 function generate(rng=Math.random){
  const pick=(lo,hi)=>{const u=rng();if(!Number.isFinite(u)||u<0||u>=1)throw Error("Ongeldige toevalsbron.");return lo+Math.floor(u*(hi-lo+1));};

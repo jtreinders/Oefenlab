@@ -119,3 +119,141 @@ Chromium slaagt op 390, 768, 1280 en 1920 px in alle vijf werkvormen.
 Alle drie scoretotalen blijven na herladen behouden; onafgemaakte opgaven worden
 niet hersteld. Safari, schermlezer, echte mobiele apparaten, volledige WCAG-audit
 en een lesproef blijven handmatige vervolgcontroles.
+
+## Fase 1 onderwerpgerichte omgeving — PR #154
+
+De zes opdrachten uit de definitieve PR #150-controle blijven gelden.
+De gerichte browser voert aanvullend `onderwerpen-browser.js` op iedere breedte uit:
+acht onderwerpen met minstens twee uitgewerkte voorbeelden, directe Oefenen-route,
+gezamenlijk Vrij proberen, behoud van opgave/antwoorden/hints/foutmarkering en
+nuloplossingenkeuze, afzonderlijke oefenvarianten, geen dubbele score na onderwerpwissel,
+discriminant met 0/1/2 oplossingen en score met hulp. De oorspronkelijke algebra-,
+parser-, grafiek-, methode-, netwerk-, opslag- en toetsenbordassertions blijven aanwezig.
+Alle acht onderwerpen × drie werkvormen worden op 390, 768, 1280 en 1920 px op
+horizontale overloop gecontroleerd. Enter activeert onderwerpknoppen met zichtbare focus.
+
+De run schrijft zes reviewbeelden (uitleg, oefenen en vierkantmodel op 390/1280 px)
+naar `overdracht/screenshots/kwadratische-fase1/` en twintig extra werkvormbeelden
+naar `/tmp/fase1-*.png`. Dit zijn screenshots van een lokale server, geen publicatie.
+
+Actuele resultaten en grenzen:
+[overdracht](../../overdracht/kwadratische-fase1-resultaat.md) en
+[ruwe uitvoer](../../overdracht/kwadratische-fase1-testresultaten.txt).
+
+## Correctieronde fase 1 — PR #154
+
+`browser.py` controleert nu met Playwright `to_be_visible` dat de
+Discriminant-vergelijking werkelijk wordt weergegeven. Na scrollen moeten de
+zichtbare afmetingen binnen het venster liggen. Openen, Volgende, werkvormwissel
+en onderwerpwissel worden op alle vier breedtes gecontroleerd. D wordt berekend
+uit de zichtbare vergelijkingstekst en via het formulier beantwoord. De test
+faalde op de oude DOM-indeling en slaagt na het verplaatsen van `#opgave`.
+
+`behoud-browser.js` controleert aanvullend negen oefensituaties en 72
+onderwerp-terugkeerbezoeken per breedte, variantwissels in beide richtingen,
+werkvormwissels, gedeeltelijke antwoorden, twee hints en exacte scoretotalen.
+Grafiekselectie, slider, hint en methodekeuze worden eveneens vergeleken.
+De bestaande controles blijven actief. Screenshots van de herstelde discriminant
+staan bij de overige reviewbeelden (390/1280 px).
+
+Actueel correctiebewijs staat in
+`overdracht/kwadratische-fase1-correctie-testresultaten.txt`; de eerdere ruwe
+resultaten blijven als historisch bewijs staan.
+
+## Fase 2A — gecontroleerde tussenstappen
+
+Aanvullend uitvoeren:
+
+```sh
+node bronnen/kwadratische-vergelijkingen/tussenstappen.test.cjs
+node bronnen/kwadratische-methodekeuze/exact.test.js
+node bronnen/kwadratische-methodekeuze/generator.test.js
+node bronnen/kwadratische-grafieken/grafieken.test.js
+```
+
+De bestaande opdrachten blijven gelden. `browser.py` voert nu ook
+`tussenstappen-browser.js` uit. Dat bestand controleert per breedte drie methoden,
+24 correcte/foutieve stapcontroles (zelfstandig en met hulp), vier hints,
+syntaxfouten, equivalente invoer, volledige scoretelling en toestandbehoud bij
+onderwerp-, werkvorm- en aanpakwissels. Herhalen van afgeronde reeksen geeft geen
+extra punten. De Pythoncontrole test daarnaast echte Enter-/spatiebediening,
+focus en zichtbaarheid. Alle vier breedtes blijven actief.
+
+De oude eindantwoordtests selecteren expliciet Eindantwoord oefenen. Hun
+relevante assertions en massatest blijven behouden. Historische fase-1-screenshots
+worden niet overschreven; nieuwe reviewbeelden van de drie stapreeksen komen in
+`overdracht/screenshots/kwadratische-fase2a/`. Overige regressiebeelden gaan naar
+`/tmp/fase2a-regressiebeelden/` en `/tmp/fase1-*.png`.
+
+Zie [resultaat en grenzen](../../overdracht/kwadratische-fase2a-resultaat.md) en
+[ruwe uitvoer](../../overdracht/kwadratische-fase2a-testresultaten.txt).
+
+## Fase 2B — generatoren en niveaus
+
+Aanvullend: `node bronnen/kwadratische-vergelijkingen/niveaus.test.cjs`.
+Deze suite test 21 categorieën (zeven onderwerpen × drie niveaus), elk met 1.000
+opgaven: 21.000 totaal, plus irrationale wortelvergelijkingen. Onafhankelijke
+controle van de zichtbare vergelijking, exacte substitutie met BigInt-breuken,
+discriminantteken, aantal verschillende oplossingen en alle tussenstappen.
+
+`browser.py` voert ook `niveaus-browser.js` uit op 390, 768, 1280 en 1920 px:
+per breedte 140 nieuwe eindantwoordopgaven en 60 volledige tussenstapreeksen,
+0/1/2 oplossingen, exacte invoer, hints, score en behoud bij niveauwissels.
+Alle bestaande regressies blijven actief. Fase-2A-reviewbeelden worden niet
+overschreven; reproductiebeelden gaan naar `/tmp/fase2b-regressiebeelden/`.
+Nieuwe screenshots worden gemaakt in `overdracht/screenshots/kwadratische-fase2b/`.
+
+Zie [resultaat](../../overdracht/kwadratische-fase2b-resultaat.md) en
+[ruwe uitvoer](../../overdracht/kwadratische-fase2b-testresultaten.txt).
+
+## Fase 3 — toepassen, context en afronding
+
+Aanvullend: `node bronnen/kwadratische-vergelijkingen/toepassen.test.cjs`.
+Deze suite controleert 9.000 contexten onafhankelijk, 3.000 methode-opgaven met
+alternatieven en 3.000 gemengde reeksen. Exacte wortelsubstitutie met BigInt-breuken,
+modelcoëfficiënten uit de verhaalparameters, domeinrestricties en afronding worden
+apart getoetst. Foutieve modellen, eenheden, selecties, onderbouwingen en scores
+zijn regressiegevallen.
+
+`browser.py` voert aanvullend `toepassen-browser.js` uit op alle vier breedtes:
+72 contexten, 36 methode-opgaven en 126 gemengde antwoorden per breedte. Dezelfde
+nieuwe werkvormen worden ook met geblokkeerde opslag uitgevoerd. Eerdere tests
+blijven actief; de oude methodekeuze kiest expliciet Alleen kiezen oefenen.
+De navigatie omvat nu ook het negende onderwerp Contextopgaven.
+
+Nieuwe screenshots: `overdracht/screenshots/kwadratische-fase3/`. Historische
+fase-2B-reviewbeelden gaan bij reproductie naar `/tmp/fase3-regressiebeelden/`.
+Zie [overdracht](../../overdracht/kwadratische-fase3-resultaat.md) en
+[ruwe resultaten](../../overdracht/kwadratische-fase3-testresultaten.txt).
+
+## Fase 4 — interactieve grafieken
+
+Aanvullend uitvoeren:
+
+```
+node bronnen/kwadratische-vergelijkingen/grafiek-lab.test.cjs
+CHROMIUM_EXECUTABLE=/usr/bin/chromium python3 bronnen/kwadratische-vergelijkingen/browser.py
+```
+
+De bestaande browserrunner voert `grafiek-lab-browser.js` automatisch uit op
+390/768/1280/1920 px en met geblokkeerde opslag. Per run: 90 volledige nieuwe
+opgaven, inclusief fouten/hints, equivalenten, score en behoud. Bovendien echte
+Tab/Enter/spatie/pijltjes, SVG-tekstalternatieven, focus en schaaltekstgrootte.
+Screenshots worden op 390/1280 px opgeslagen in
+`overdracht/screenshots/kwadratische-fase4/`. Historische screenshots blijven staan.
+
+Nieuwe Node-suite: 12.000 onafhankelijke grafiekcontroles en 9.000 grafiekopgaven,
+formuleparser, alle D-tekens, negatieve a, kleine/grote coëfficiënten,
+lineair/constant, exacte decimale raakpunten, automatisch inpassen, numerieke
+zoomgrenzen, SVG-Béziergeometrie en contrast. Alle bestaande suites hierboven
+blijven verplicht. De oude grafiekregressies kiezen expliciet de behouden route
+Alleen snijpunten oefenen; de vrije verkenner vraagt eerst een voorspelling voor
+het onthullen. De bovengrens is nu 1.000.000; de invaliditeitstest gebruikt daarom
+1.000.001 in plaats van de voormalige grens 101.
+
+In deze omgeving gebruikt de volledige ongewijzigde site-browsertest tijdelijk
+een wrapper buiten de repository om `/usr/bin/chromium` te starten. Geen wijziging
+van `tools/`, workflows of gedeelde sitebestanden.
+
+Resultaat en resterende menselijke controles:
+[overdracht fase 4](../../overdracht/kwadratische-fase4-resultaat.md).
