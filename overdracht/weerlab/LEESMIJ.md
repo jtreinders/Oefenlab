@@ -16,6 +16,8 @@ Er begint geen bouwronde zonder akkoord van JT (zie [ONTWIKKELAFSPRAKEN](../ONTW
 | 6. Gefaseerd ontwikkelplan | [06-ontwikkelplan.md](06-ontwikkelplan.md) |
 | 7. Risico's en open vragen | [07-risicos-en-vragen.md](07-risicos-en-vragen.md) |
 | 8. Visuele referentie en opbouw landschap | [08-visuele-referentie.md](08-visuele-referentie.md) + [stijlproef](schetsen/stijlproef-landschap.svg) |
+| 9. Visuele route naar de referentie | [09-visuele-route.md](09-visuele-route.md) |
+| Overdracht voor de volgende agent | [OVERDRACHT.md](OVERDRACHT.md) |
 | Referentieberekening regenschaduw | [referentie-regenschaduw.md](referentie-regenschaduw.md) |
 
 ## De kern in tien punten
