@@ -22,18 +22,18 @@
     <label>Zoek een oefening
       <input class="field" id="q" type="search" placeholder="Bijvoorbeeld krachten of formules" aria-controls="results">
     </label>
-    <div class="grid">
-      <div><label for="subject">Vak</label>
-        <select class="field" id="subject" aria-controls="results"><option value="all">Alle vakken</option></select>
-      </div>
-      <div><label for="level">Niveau</label>
-        <select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle niveaus</option></select>
-      </div>
-      <div><label for="kind">Type</label>
-        <select class="field" id="kind" aria-controls="results"><option value="all">Alle soorten</option></select>
-      </div>
+    <!-- Vakkeuze verloopt via de vaktegels. Verborgen velden behouden de bestaande
+         filter- en geschiedenislogica zonder een tweede zichtbare bediening. -->
+    <select id="subject" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle vakken</option></select>
+    <select id="kind" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle soorten</option></select>
+    <div>
+      <label for="level">Niveau</label>
+      <select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle niveaus</option></select>
     </div>
-    <p class="muted filter-help" id="level-help">Kies een schoolniveau, leerjaar of oorspronkelijk label. Bij schoolniveau en leerjaar blijven onderdelen zonder die gegevens zichtbaar. Het label op de kaart laat zien wat bekend is. Een exact label toont alleen dat label.</p>
+    <details class="filter-help">
+      <summary>Hoe werkt het niveaufilter?</summary>
+      <p class="muted" id="level-help">Kies een schoolniveau, leerjaar of oorspronkelijk label. Bij schoolniveau en leerjaar blijven onderdelen zonder die gegevens zichtbaar. Het label op de kaart laat zien wat bekend is. Een exact label toont alleen dat label.</p>
+    </details>
   </div>
   <div class="row between">
     <p id="result-count" role="status" aria-atomic="true"></p>
