@@ -1,13 +1,44 @@
 """Gerichte browsertest; start een tijdelijke lokale HTTP-server."""
-import functools, http.server, threading, os
+import functools, http.server, threading, os, re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[2]
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'site')))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
+def controleer_discriminant_zichtbaar(page, width):
+ page.locator('[data-topic=discriminant]').click()
+ page.locator('[data-mode=oefenen]').click()
+ equation=page.locator('#opgave')
+ for action in ['openen','volgende','werkvormwissel','onderwerpwissel']:
+  if action=='volgende':page.locator('#volgende').click()
+  if action=='werkvormwissel':
+   page.locator('[data-mode=uitleg]').click();page.locator('[data-mode=vrij]').click();page.locator('[data-mode=oefenen]').click()
+  if action=='onderwerpwissel':
+   page.locator('[data-topic=abc]').click();page.locator('[data-topic=discriminant]').click();page.locator('[data-mode=oefenen]').click()
+  expect(equation).to_be_visible()
+  equation.scroll_into_view_if_needed()
+  box=equation.bounding_box()
+  assert box and box['width']>0 and box['height']>0 and box['y']>=0 and box['y']+box['height']<=900,(width,action,box)
+  assert page.locator('#discriminant-antwoord').is_visible()
+  assert not page.locator('#antwoord1').is_visible()
+  # Bereken het antwoord uit de werkelijk zichtbare tekst, zonder problem te lezen.
+  shown=equation.inner_text()
+  match=re.fullmatch(r'(-?\d+)x² \+ \((-?\d+)\)x \+ \((-?\d+)\) = 0',shown)
+  assert match,shown
+  a,b,c=map(int,match.groups());D=b*b-4*a*c
+  if action=='onderwerpwissel':
+   page.fill('#discriminant-antwoord',str(D));page.select_option('#aantal-oplossingen',str(0 if D<0 else 1 if D==0 else 2))
+   page.locator('#discriminant-antwoord').press('Enter')
+   expect(page.locator('#feedback')).to_contain_text('✓ Goed!')
+ if width in [390,1280]:
+  folder=ROOT/'overdracht/screenshots/kwadratische-fase1';folder.mkdir(parents=True,exist_ok=True)
+  page.screenshot(path=str(folder/f'{width}-discriminant.png'),full_page=True)
+ print(f'PASS: discriminantvergelijking werkelijk zichtbaar en oplosbaar op {width}px (vier routes)')
+ page.reload()
+
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
  for width in [390,768,1280,1920]:
@@ -18,6 +49,8 @@ with sync_playwright() as p:
   page.on('request',lambda r:external.append(r.url) if not r.url.startswith(base) else None)
   page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
   page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
+  controleer_discriminant_zichtbaar(page,width)
+  print('PASS: behoud bij alle wissels',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/behoud-browser.js').read_text()))
   print('PASS: onderwerpnavigatie',page.evaluate((ROOT/'bronnen/kwadratische-vergelijkingen/onderwerpen-browser.js').read_text()))
   page.locator('[data-topic=factoren]').click();page.locator('[data-mode=oefenen]').click()
   page.evaluate('''window.exactCalls=0; const original=KwadratischeExact; window.KwadratischeExact={...original,checkQuadraticAnswers(...args){window.exactCalls++;return original.checkQuadraticAnswers(...args)}}''')

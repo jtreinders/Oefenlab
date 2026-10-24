@@ -139,3 +139,23 @@ naar `/tmp/fase1-*.png`. Dit zijn screenshots van een lokale server, geen public
 Actuele resultaten en grenzen:
 [overdracht](../../overdracht/kwadratische-fase1-resultaat.md) en
 [ruwe uitvoer](../../overdracht/kwadratische-fase1-testresultaten.txt).
+
+## Correctieronde fase 1 — PR #154
+
+`browser.py` controleert nu met Playwright `to_be_visible` dat de
+Discriminant-vergelijking werkelijk wordt weergegeven. Na scrollen moeten de
+zichtbare afmetingen binnen het venster liggen. Openen, Volgende, werkvormwissel
+en onderwerpwissel worden op alle vier breedtes gecontroleerd. D wordt berekend
+uit de zichtbare vergelijkingstekst en via het formulier beantwoord. De test
+faalde op de oude DOM-indeling en slaagt na het verplaatsen van `#opgave`.
+
+`behoud-browser.js` controleert aanvullend negen oefensituaties en 72
+onderwerp-terugkeerbezoeken per breedte, variantwissels in beide richtingen,
+werkvormwissels, gedeeltelijke antwoorden, twee hints en exacte scoretotalen.
+Grafiekselectie, slider, hint en methodekeuze worden eveneens vergeleken.
+De bestaande controles blijven actief. Screenshots van de herstelde discriminant
+staan bij de overige reviewbeelden (390/1280 px).
+
+Actueel correctiebewijs staat in
+`overdracht/kwadratische-fase1-correctie-testresultaten.txt`; de eerdere ruwe
+resultaten blijven als historisch bewijs staan.

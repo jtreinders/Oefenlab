@@ -10,3 +10,8 @@ Geen hosting of publicatie. De browserrun is reproduceerbaar via
 
 De test controleert ook 768 en 1920 px en bewaart aanvullende werkvormbeelden
 in `/tmp/fase1-*.png`. De screenshots tonen testscoretotalen, geen leerlinggegevens.
+
+Correctieronde: [Discriminant op telefoon](390-discriminant.png) en
+[desktop](1280-discriminant.png), met zichtbare vergelijking en goedgekeurd
+antwoord op basis van die vergelijking. Uitleg, oefenen en model zijn opnieuw
+vastgelegd na de correcties.
