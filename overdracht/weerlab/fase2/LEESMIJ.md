@@ -1,6 +1,7 @@
 # Weerlab — fase 2: landschap, Uitleg en Vrij proberen (niveau Basis)
 
-Status: **Ter controle**. Branch `weerlab/fase2-landschap`, bovenop fase 1 (PR #127). 24 oktober 2026.
+Status: **Ter controle**. Branch `weerlab/fase2-landschap`, op de actuele main (`13aaec5`). 24 oktober 2026.
+Deze branch bevat ook de rekenkern van fase 1: PR #127 is in de ontwerpbranch gemerged in plaats van in main, en staat dus nog niet op main.
 Na een merge staat het Weerlab de volgende ochtend online (nachtpublicatie).
 
 ## Wat er is
@@ -20,9 +21,9 @@ Bewust nog niet: niveaus Gevorderd en Verdieping, het tabblad Oefenen, de molecu
 |---|---|
 | `node bronnen/weerlab/tests/model.mjs` | geslaagd, 1241 controles (ongewijzigd sinds fase 1) |
 | `python3 bronnen/weerlab/tests/structure.py` | in orde: bron gelijk aan site, niets van buiten, tegel en plaatje 480 × 240 |
-| `python3 bronnen/weerlab/tests/run-browser.py` | geslaagd, 20 controlegroepen op 1280 en 390 px ([resultaten](browser-resultaten.json)) |
-| `python3 tools/controleer.py` | alles in orde |
-| `python3 tools/browsertest.py` | 70 pagina's in orde; alleen de twee bekende breedtewaarschuwingen van Schakelingenlab |
+| `python3 bronnen/weerlab/tests/run-browser.py` | geslaagd, 20 controlegroepen op 1280 en 390 px, drie keer achter elkaar ([resultaten](browser-resultaten.json)) |
+| `python3 tools/controleer.py` | geen fouten in het Weerlab. Wel 2 fouten die al op main staan (`over-oefenlab.html`, `voor-docenten.html` missen `terug.js`); PR #132 lost die op |
+| `python3 tools/browsertest.py` | 73 pagina's in orde; alleen de twee bekende breedtewaarschuwingen van Schakelingenlab |
 
 De browsercontrole klikt echt: alle zeven uitlegstappen, onderdelen via landschap en lijst, berg 0 / 1500 / 3000 m (geen regen / regen / sneeuw), wind omdraaien, alle lagen, toetsenbord (pijltjes, Enter, tabbladen), pauzeknop (ook na hertekenen), herladen, geblokkeerde opslag en verminderde beweging. Geen fouten in de console, geen verzoeken naar buiten, geen ontbrekende bestanden, geen horizontaal scrollen.
 
@@ -35,13 +36,14 @@ Schermafbeeldingen in deze map: `uitleg-*.png`, `vrij-3000-*.png`, `vrij-aflandi
 
 ## Opgevallen en opgelost
 
-- **Pauzeknop verdween.** De gedeelde animatiebediening verbergt zich als er geen animatie loopt. Na Pauzeren tekende het Weerlab bij elke klik nieuwe pijlen, en dan was de knop Afspelen weg. Opgelost in het Weerlab zelf (`houdPauze`); de gedeelde code is niet aangepast. Er is een test bij gekomen.
+- **Pauzeknop verdween.** De gedeelde animatiebediening (`gedeeld/animatie-bediening.js`) zet eerst de pauzeklasse en kijkt daarna welke animaties nog lopen. Die staan dan al stil, dus ze worden niet onthouden en de bediening verbergt zich: Afspelen is weg. Het Weerlab houdt de bediening nu zichtbaar met een lege, pauzeerbare taak. De gedeelde code is niet aangepast. De test pauzeert, tekent opnieuw en speelt weer af; drie keer achter elkaar geslaagd.
 - **"Even warm dan boven zee"** was fout Nederlands en klopte niet bij wind van land. Nu: "even warm als …" en de vergelijking met de plek waar de lucht vandaan komt.
 
 ## Voorstel voor de rest van de site (niet uitgevoerd)
 
 - Het niveaulabel van de tegel is **"Onderbouw"**. Dat label kent `homepage-niveaus.js` nog niet, dus de tegel valt in het filter onder "Zonder ingedeeld niveau". Wil je dat hij bij vmbo én havo/vwo leerjaar 1–2 verschijnt, dan is één regel in `homepage-niveaus.js` nodig. Dat is een gedeeld bestand; ik heb het niet aangepast.
-- De gedeelde `animatie-bediening.js` zou zelf nieuwe animaties kunnen pauzeren die na een pauze ontstaan. Dan hoeft geen enkele app dat apart te regelen.
+- In `gedeeld/animatie-bediening.js` staat in `pause()` de regel die de klasse `ol-animatie-pauze` zet vóór de regel die lopende animaties onthoudt. Omdraaien lost het probleem op voor alle apps met CSS-animaties. Gedeeld bestand, dus niet aangepast.
+- Het Weerlab staat nog niet in `sitemap.xml`. Volgens het SEO-plan komt een nieuwe app pas in de sitemap als de publicatie bewezen is.
 
 ## Volgende stap
 

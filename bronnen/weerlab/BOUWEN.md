@@ -56,4 +56,4 @@ Regels:
 Afspraken:
 - In Uitleg rekent de app altijd met de standaardsituatie (berg 1500 m, wind van zee). In Vrij proberen met de keuzes van de leerling.
 - Sneeuw wordt getekend waar het pakketje 0 °C of kouder is. De kern rekent zonder ijsfase.
-- Nieuwe pijlen na hertekenen blijven stil als de leerling heeft gepauzeerd (`houdPauze` in `app.mjs`).
+- Pauzeren gaat via de gedeelde animatiebediening. Een lege taak (`OefenlabAnimatie.interval`) houdt die bediening zichtbaar; zonder die taak verdwijnt Afspelen na Pauzeren (zie overdracht fase 2).

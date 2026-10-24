@@ -64,15 +64,7 @@ function render() {
   $('#schuiven').hidden = st.tab !== 'vrij';
   $('#berg').value = st.berg; $('#berg-uit').textContent = `${st.berg} m`;
   paneel(s, res);
-  houdPauze();
   bewaar();
-}
-
-// Nieuwe pijlen na het hertekenen blijven stil als de leerling op Pauzeren heeft gedrukt.
-// Zo blijft ook de knop Afspelen zichtbaar (de gedeelde bediening kijkt naar gepauzeerde animaties).
-function houdPauze() {
-  if (!window.OefenlabAnimatie?.paused) return;
-  for (const a of document.getAnimations()) if (!a._olPaused) { a._olPaused = true; a.pause(); }
 }
 
 function infoBlok() {
@@ -146,5 +138,12 @@ svg.addEventListener('keydown', e => {
 });
 let wacht;
 addEventListener('resize', () => { clearTimeout(wacht); wacht = setTimeout(render, 150); });
-if (window.OefenlabAnimatie) window.OefenlabAnimatie.restart = render;
+// De gedeelde animatiebediening toont Pauzeren/Afspelen alleen zolang ze een animatie ziet.
+// Onze pijlen zijn CSS-animaties; die ziet ze na Pauzeren niet meer, waardoor Afspelen verdween.
+// Een lege, pauzeerbare taak houdt de bediening zichtbaar. Pauzeren werkt via de gedeelde klasse
+// ol-animatie-pauze, ook voor pijlen die na het hertekenen nieuw zijn.
+if (window.OefenlabAnimatie) {
+  window.OefenlabAnimatie.restart = render;
+  window.OefenlabAnimatie.interval(() => {}, 1000);
+}
 render();

@@ -1,6 +1,6 @@
 """Controleert bron en publicatiekopie: gelijk na bouwen, niets van buiten, verplichte onderdelen aanwezig."""
 from pathlib import Path
-import re, struct
+import re, struct, shutil, subprocess
 ROOT = Path(__file__).resolve().parents[3]
 SRC, SITE = ROOT / 'bronnen/weerlab', ROOT / 'site/aardrijkskunde/weerlab'
 fouten = []
@@ -41,6 +41,12 @@ else:
         i += 2 + lengte
     if maat != (480, 240):
         fouten.append(f'kaartplaatje is {maat}, moet 480 × 240 zijn')
+node = shutil.which('node')
+if node:
+    for p in SRC.rglob('*.mjs'):
+        r = subprocess.run([node, '--check', str(p)], capture_output=True, text=True)
+        if r.returncode:
+            fouten.append(f'syntaxfout in {p.relative_to(ROOT)}: ' + (r.stderr.strip().splitlines() or ['?'])[-1])
 if fouten:
     raise SystemExit('Structuurcontrole mislukt:\n- ' + '\n- '.join(fouten))
 print('Structuurcontrole Weerlab: in orde')
