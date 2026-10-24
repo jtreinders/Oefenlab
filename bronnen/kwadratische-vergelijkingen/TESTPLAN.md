@@ -1,28 +1,25 @@
-# Testplan — Kwadratische vergelijkingenlab
+# Tests — Kwadratische vergelijkingenlab
 
-## Wiskundige controles
-1. `(x − 2)(x + 3) = 0`: accepteer 2 en −3 in beide volgordes; wijs andere antwoorden af.
-2. Een gegenereerde opgave moet twee **verschillende** gehele nulpunten tussen −6 en 6 hebben.
-3. Controleer tekens bij negatieve nulpunten, bijvoorbeeld `(x + 4)` geeft −4.
-4. `a=1,b=-1,c=-6`: D=25, nulpunten −2 en 3.
-5. `a=1,b=2,c=1`: D=0, één nulpunt −1.
-6. `a=1,b=0,c=1`: D=−4, geen reële nulpunten.
-7. `a=0,b=2,c=1`: rechte lijn, geen parabool.
-8. Lege en ongeldige invoer moeten een melding tonen, zonder fout in de browserconsole.
+## Uitvoeren
+Vanuit de repository:
 
-## Leerlinginteractie
-- Uitleg → Oefenen → Vrij proberen en terug, zonder bestaande invoer te verliezen.
-- Eerste poging correct zonder hints: zelfstandig goed +1.
-- Eerste poging fout en daarna correct: **niet** zelfstandig goed.
-- Hints gebruikt vóór controle: **niet** zelfstandig goed.
-- Herhaald controleren van dezelfde opgave: totaal aantal beoordeelde opgaven niet opnieuw verhogen.
-- Na Volgende: invoer, hints en feedback gereset; totaalscore behouden.
-- Na derde hint verschijnt het volledige antwoord.
+```
+node bronnen/kwadratische-vergelijkingen/rekenen.test.cjs
+python3 bronnen/kwadratische-vergelijkingen/browser.py
+python3 tools/controleer.py
+python3 tools/browsertest.py
+```
 
-## Toegankelijkheid en responsiviteit
-- 390px breedte (iPhone/Safari), tablet, laptop en digibord.
-- Toetsenbordbediening, zichtbare focus, invoerlabels, statusmeldingen, voldoende contrast.
-- Geen horizontale overloop en geen methode- of hoofdstukverwijzingen in de leerlinginterface.
+Voor de browsertests: Python Playwright met Chromium. De gerichte test start zelf een lokale HTTP-server. Geen npm- of bouwstap voor de app.
 
-## Uitvoering
-Deze checklist is een **testplan**, geen bewijs van geslaagde tests. Browser- en repositorytests zijn nog niet uitgevoerd. De PR blijft concept totdat tests aantoonbaar slagen.
+## Resultaten op 24 oktober 2026
+- **Rekencontroles: 4/4 geslaagd.** 7.000 reproduceerbare opgaven over zeven onderwerpen. De getoonde vergelijking wordt onafhankelijk geëvalueerd op vijf waarden en vergeleken met de gegenereerde coëfficiënten; alle oplossingen worden terug ingevuld. Variatie en aanwezigheid van stappen worden gecontroleerd.
+- **Discriminant:** D<0, D=0, D>0, negatieve a, nulwortel, halve oplossing, a=0 en ongeldige coëfficiënten geslaagd.
+- **Antwoordcontrole:** omgekeerde volgorde, één oplossing met leeg vak, lege/ongeldige/oneindige invoer, dubbele en verkeerde antwoorden geslaagd.
+- **Score:** zelfstandig goed, goed na hint, goed na fout, herhaalde controle en hint na afronden geslaagd.
+- **Gerichte Chromium-browsertest:** geslaagd op 390, 1280 en 1920 px. Alle zeven onderwerpen correct beantwoord; hints, Enter-bediening, dubbele score voorkomen, tabwissel met behoud van invoer, totalen na herladen, geblokkeerde localStorage en discriminantgevallen in de verkenner gecontroleerd. Geen JS-fouten, externe verzoeken, 404 of horizontale overloop. Terug-link aanwezig.
+- **Repositorycontrole:** 97 HTML-bestanden; alles in orde.
+- **Volledige repository-browsertest:** exitcode 0; 81 pagina’s in orde. Twee bestaande waarschuwingen voor horizontale overloop op 390px in Schakelingenlab en het bijbehorende practicum (bekende uitzonderingen in AGENTS.md). Geen fouten.
+
+## Handmatig nog nodig vóór release
+Echte iPhone/Safari, schermlezer, volledige focusvolgorde en contrastaudit. De browsertests vormen geen bewijs voor volledige toegankelijkheid. Exacte wortelinvoer en nul oplossingen in oefeningen zijn nog buiten scope; zie leerdoelenmatrix. Niet mergen of publiceren.

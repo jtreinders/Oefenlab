@@ -1,32 +1,28 @@
 # Overdracht — Kwadratische vergelijkingenlab
 
-Status: prototype uitgebreid met kwadraat afsplitsen en abc-formule; nog niet getest of vrijgegeven. Branch: `feat/kwadratische-vergelijkingen-fase1`.
+Status: basisvaardigheden en testbasis uitgewerkt op `feat/kwadratische-vergelijkingen-fase1`, concept-PR #144. Niet gemergd of gepubliceerd.
 
-## Doel en doelgroep
-Zelfstandig oefenlab kwadratische vergelijkingen voor 3 vwo. Het lesboek is uitsluitend gebruikt als didactische achtergrond. **In de leerlinginterface nooit methodenamen, hoofdstuknummers, paragraafnummers of boekopgaven vermelden.**
+## Scope en bestanden
+- `site/wiskunde/kwadratische-vergelijkingen/index.html`: behoudt Uitleg → Oefenen → Vrij proberen, nulproductregel, kwadraat afsplitsen, abc-formule en paraboolverkenner. Toegevoegd: herleiden, bordjes, gemeenschappelijke factor en merkwaardige producten, uitgewerkte voorbeelden, oplopende hints en feedback per vaardigheid.
+- `rekenen.js` naast de pagina: zuivere generatoren, oplossingsberekening, antwoordcontrole en scoretelling voor pagina en tests.
+- `bronnen/kwadratische-vergelijkingen/rekenen.test.cjs` en `browser.py`: reproduceerbare automatische controles; geen extra afhankelijkheden in de leerlingpagina.
+- Gedeelde bestanden, catalogus en andere labs blijven ongewijzigd. Ontwerp volgens de bestaande standaard; geen verwijzingen naar boeken of methoden in de leerlinginterface.
 
-## Fase 1
-- `site/wiskunde/kwadratische-vergelijkingen/index.html`: zelfstandig HTML-prototype.
-- Uitleg: nulproductregel met voorbeeld.
-- Oefenen: drie onderwerpen (ontbinden in factoren, kwadraat afsplitsen, abc-formule), generatoren met twee verschillende gehele nulpunten, volgorde-onafhankelijke controle, drie hints en score voor zelfstandig goede antwoorden.
-- Vrij proberen: instelbare a, b, c, grafiek, discriminant en nulpunten.
-- Werkvormen: Uitleg → Oefenen → Vrij proberen.
-- Geen wijzigingen aan bestaande apps, gedeelde componenten of catalogus.
+## Wiskundige controle en gedrag
+De drie bestaande generatoren waren wiskundig correct, maar beperkten zich tot twee verschillende gehele oplossingen. Die oefeningen blijven behouden. Bordjes en merkwaardige producten oefenen ook één oplossing; gemeenschappelijke factoren oefenen expliciet de oplossing x = 0. Negatieve hoofdecoëfficiënten zijn aanwezig bij bordjes, gemeenschappelijke factoren en abc. Generatoren vermijden onbegrensde herhaallussen.
 
-## Bekende beperkingen en te controleren
-- Geen automatische browser- of CI-test uitgevoerd in deze connectoromgeving.
-- Score is alleen in de huidige sessie aanwezig en registreert per opgave de eerste controle; dit gedrag moet nog didactisch worden gevalideerd.
-- De grafiek gebruikt een vast venster en SVG-clipping; visueel testen op mobiel, digibord en Safari.
-- De nieuwe uitleg en oefengeneratoren voor kwadraat afsplitsen en abc-formule zijn nog niet met browsertests gevalideerd. Methodekeuze en toepassingsopgaven ontbreken nog.
-- Catalogusregistratie en kaartafbeelding ontbreken bewust: pas toevoegen na beoordeling van het prototype.
-- Wiskundige validatie en toegankelijkheidstest zijn vereist vóór release.
+Feedback was bij elk onderwerp ten onrechte op factoren gericht; die is nu onderwerpafhankelijk. Alle verschillende oplossingen moeten ingevuld worden, in willekeurige volgorde; bij één oplossing blijft één invoervak leeg. Tolerantie 1e-9 voor de huidige gehele/halve oplossingen. Dit is geen algemene parser voor exacte wortelvormen.
 
-## Vervolg na akkoord
-1. Wiskundige tests voor generator, oplossingen en discriminant.
-2. Uitbreiding met kwadraat afsplitsen en abc-formule: eerste versie geïmplementeerd, controle vereist.
-3. Adaptieve oefenreeksen met onderscheid zelfstandig/met hulp.
-4. Methodekeuze en toepassingen.
-5. Catalogusregistratie en publicatie na afzonderlijk release-akkoord.
+Score: eerste correcte controle zonder hint of eerdere fout = zelfstandig goed. Correct na hint of fout = goed met hulp. Elke opgave telt maximaal eenmaal als beoordeeld en eenmaal als goed. Lege invoer telt niet. Opnieuw wist invoer maar bewaart de scorehistorie van de opgave en geldt als hulp; Volgende start een nieuwe opgave. Een hint na afronden verandert de score niet. Totalen worden lokaal opgeslagen; wisselen van werkvorm bewaart invoer. Herladen begint een nieuwe opgave en bewaart totalen. Geblokkeerde opslag wordt opgevangen.
 
-## Ontwerpafspraken
-Volg `AGENTS.md`, `overdracht/ONTWERPSTANDAARD.md` en `overdracht/ONTWIKKELAFSPRAKEN.md`. Geen merge zonder expliciete goedkeuring.
+Het tijdens deze opdracht toegevoegde `kwadratische-vergelijkingen-vervolgontwerp.md` is gelezen en ongewijzigd behouden. Het specificeert een latere fase, niet reeds gerealiseerde dekking.
+
+## Resterende grenzen
+- Geen volledige leerdoeldekking: zie de matrix. Exacte wortelinvoer, zelf ingevoerde tussenstappen, zelfstandige discriminantoefeningen, gemengde methodekeuze en contexten ontbreken nog.
+- D<0 is getest in rekenlogica en verkenner, maar nog geen oefengenerator met nul oplossingen.
+- De verkenner heeft een vast venster; a=0 blijft expliciet een rechte lijn. Geen algemene lineaire oefenmodule.
+- Geen catalogusregistratie of publicatie. Release vereist apart akkoord.
+- Chromium-emulatie vervangt geen echte iPhone/Safari- of handmatige toegankelijkheidscontrole.
+
+## Validatie
+Zie `bronnen/kwadratische-vergelijkingen/TESTPLAN.md` voor opdrachten en uitgevoerde resultaten.
