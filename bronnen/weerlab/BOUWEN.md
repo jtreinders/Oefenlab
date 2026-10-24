@@ -1,14 +1,20 @@
 # Weerlab — bron, bouwen en controleren
 
-Stand: **fase 1** (alleen rekenkern). Er staat nog niets in `site/`. Ontwerp: `overdracht/weerlab/`.
+Stand: **fase 2** (rekenkern + landschap, tabbladen Uitleg en Vrij proberen, niveau Basis). Publicatiekopie: `site/aardrijkskunde/weerlab/`. Ontwerp: `overdracht/weerlab/`.
 
 Geen npm, geen framework, geen bouwstap op de hosting. Node is alleen nodig om de tests te draaien.
 
 ```sh
-node bronnen/weerlab/tests/model.mjs     # wetenschappelijke tests van de rekenkern
-node bronnen/weerlab/tests/rapport.mjs   # tabellen en grafiek in overdracht/weerlab/fase1/
-python3 tools/controleer.py              # sitecontrole (ongewijzigd)
+node bronnen/weerlab/tests/model.mjs          # wetenschappelijke tests van de rekenkern
+python3 bronnen/weerlab/build.py              # kopieert naar site/aardrijkskunde/weerlab/ (.mjs → .js)
+python3 bronnen/weerlab/tests/structure.py    # bron = site, niets van buiten, tegel en kaartplaatje aanwezig
+python3 bronnen/weerlab/tests/run-browser.py  # echte browser op 1280 en 390 px; schermafbeeldingen in overdracht/weerlab/fase2/
+python3 bronnen/weerlab/tests/card.py         # maakt opnieuw site/img/weerlab.jpg (480 × 240) uit het landschap
+node bronnen/weerlab/tests/rapport.mjs        # tabellen en grafiek in overdracht/weerlab/fase1/
+python3 tools/controleer.py && python3 tools/browsertest.py
 ```
+
+Pas altijd de bron aan, nooit de kopie in `site/`. Daarna `build.py` draaien.
 
 ## Rekenkern (`kern/`)
 
@@ -35,3 +41,19 @@ Regels:
 | `wind` | `aanlandig` | `aanlandig` / `aflandig` |
 | `efficientie` | 1 | 0 – 1 (neerslagefficiëntie) |
 | `stapKm`, `maxDz`, `uitvoerKm` | 0,01 km, 1 m, 0,25 km | rekenstap, hoogtestap, afstand tussen bewaarde punten |
+
+## Scherm (fase 2)
+
+| Bestand | Wat |
+|---|---|
+| `index.html` | Pagina volgens AGENTS.md §5; laadt `oefenlab.css`, `animatie-bediening.js` en `terug.js` |
+| `style.css` | Alleen wat `oefenlab.css` niet regelt: indeling, werkvormkleuren, klikbare onderdelen |
+| `start.mjs` | Laadt de app en toont een melding als dat mislukt |
+| `app.mjs` | Toestand, tabbladen, bediening, opslag (`weerlab_v1` in `localStorage`, altijd in `try`) |
+| `beeld/landschap.mjs` | Tekent de doorsnede als SVG uit de modeluitkomst, in vier lagen. Verandert niets aan het model |
+| `didactiek/basis.mjs` | Teksten op niveau Basis: uitlegstappen, onderdelen, ideeën, woorden voor vocht en warmte |
+
+Afspraken:
+- In Uitleg rekent de app altijd met de standaardsituatie (berg 1500 m, wind van zee). In Vrij proberen met de keuzes van de leerling.
+- Sneeuw wordt getekend waar het pakketje 0 °C of kouder is. De kern rekent zonder ijsfase.
+- Nieuwe pijlen na hertekenen blijven stil als de leerling heeft gepauzeerd (`houdPauze` in `app.mjs`).
