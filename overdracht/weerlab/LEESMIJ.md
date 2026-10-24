@@ -1,6 +1,6 @@
 # Weerlab — ontwerpvoorstel (ontwerpfase)
 
-Status: **Voorstel klaar**. Opgesteld op 23 oktober 2026 op branch `ontwerp/weerlab`, vanaf main `b26f77e`.
+Status: **Goedgekeurd** (scope-akkoord JT, 23 oktober 2026, 21:38: akkoord met alle adviezen B1–B9). Opgesteld op 23 oktober 2026 op branch `ontwerp/weerlab`, vanaf main `b26f77e`.
 Dit is alleen documentatie. Er is geen code geschreven en er is niets aan de site veranderd.
 Er begint geen bouwronde zonder akkoord van JT (zie [ONTWIKKELAFSPRAKEN](../ONTWIKKELAFSPRAKEN.md), stap 3).
 
@@ -16,6 +16,8 @@ Er begint geen bouwronde zonder akkoord van JT (zie [ONTWIKKELAFSPRAKEN](../ONTW
 | 6. Gefaseerd ontwikkelplan | [06-ontwikkelplan.md](06-ontwikkelplan.md) |
 | 7. Risico's en open vragen | [07-risicos-en-vragen.md](07-risicos-en-vragen.md) |
 | 8. Visuele referentie en opbouw landschap | [08-visuele-referentie.md](08-visuele-referentie.md) + [stijlproef](schetsen/stijlproef-landschap.svg) |
+| 9. Visuele route naar de referentie | [09-visuele-route.md](09-visuele-route.md) |
+| Overdracht voor de volgende agent | [OVERDRACHT.md](OVERDRACHT.md) |
 | Referentieberekening regenschaduw | [referentie-regenschaduw.md](referentie-regenschaduw.md) |
 
 ## De kern in tien punten
@@ -31,11 +33,11 @@ Er begint geen bouwronde zonder akkoord van JT (zie [ONTWIKKELAFSPRAKEN](../ONTW
 9. **Veel is herbruikbaar.** Het H₂O-model, de 2D/3D-viewer, de animatieklok en de bouw- en testaanpak van het Waterlab passen direct. Ik kopieer, ik wijzig het Waterlab niet.
 10. **De wereldbol wordt eerst een kaart met vier gebieden.** Met echte klimaatgemiddelden en bron. Een draaiende bol voegt weinig toe en kost veel.
 
-## Wat JT moet beslissen
+## Besluiten
 
-Mijn advies staat er steeds bij. Volledige toelichting in [deel 7](07-risicos-en-vragen.md).
+Op 23 oktober genomen. B2 en B4 door JT zelf; de overige volgens het advies ("akkoord met alle adviezen"). Volledige toelichting in [deel 7](07-risicos-en-vragen.md).
 
-| # | Vraag | Mijn advies |
+| # | Vraag | Besluit |
 |---|---|---|
 | B1 | Doelgroep: ook basisschool, of vmbo 1 – vwo 6? | Vmbo 1 – vwo 6 |
 | B2 | Tabbladvolgorde | **Besloten 23 okt:** nieuwste volgorde, Uitleg · Oefenen · Vrij proberen |

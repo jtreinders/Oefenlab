@@ -58,7 +58,8 @@ window.VAKKEN = [
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
-    { id: "landbouw", naam: "Landbouw", icoon: "plant" }
+    { id: "landbouw", naam: "Landbouw", icoon: "plant" },
+    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
@@ -376,6 +377,15 @@ window.ONDERDELEN = [
     tekst: "Leid 25 jaar een gemengd bedrijf op de Groninger klei, met akkerbouw en melkvee. Vergelijk daarna met de Sahel.",
     plaatje: "img/boerenlab-groningen.jpg",
     bestand: "aardrijkskunde/boerenlab-groningen.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "weer",
+    titel: "Weerlab",
+    soort: "Simulatie",
+    niveau: "Onderbouw",
+    tekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
+    plaatje: "img/weerlab.jpg",
+    bestand: "aardrijkskunde/weerlab/index.html"
   },
   /* ================= Biologie ================= */
   {
