@@ -7,7 +7,7 @@
 const METHODS=Object.freeze(["worteltrekken","ontbinden","kwadraat-afsplitsen","abc-formule"]);
 function assert(ok,message){if(!ok)throw new Error(message);}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
-function square(n){return Number.isInteger(Math.sqrt(n));}
+function square(n){return n>=0&&Number.isInteger(Math.sqrt(n));}
 function normalize(a,b,c){
  assert([a,b,c].every(Number.isInteger)&&a!==0,"Gehele coëfficiënten vereist; a mag niet nul zijn.");
  const g=gcd(gcd(a,b),c),sign=a<0?-1:1;
@@ -38,25 +38,32 @@ function create(kind,rng=Math.random){
   a=1;b=2*h;c=h*h-r;reason="Vorm een volledig kwadraat; de oplossingen bevatten een wortel.";
  }else{
   // Coëfficiënten zonder gehele nulpunten en niet eenvoudig te ontbinden.
-  const pairs=[[2,1,-1],[2,1,-2],[3,2,-2],[2,3,-2],[3,1,-1]];
+  const pairs=[[2,1,-1],[2,1,-2],[3,2,-2],[2,3,-2],[3,1,-1],[1,0,1],[1,2,1],[2,2,3],[3,-6,3]];
   [a,b,c]=choice(rng,pairs);reason="De abc-formule is hier een directe, algemene aanpak.";
  }
  const [A,B,C]=normalize(a,b,c),solution=solve(A,B,C);
- return {kind,coefficients:{a:A,b:B,c:C},solution,recommended:kind,reason,acceptedMethods:METHODS.filter(m=>m==="abc-formule"||m==="kwadraat-afsplitsen"||(m==="worteltrekken"&&B===0)||(m==="ontbinden"&&Number.isInteger(Math.sqrt(solution.discriminant))))};
+ return {kind,coefficients:{a:A,b:B,c:C},solution,recommended:kind,reason,acceptedMethods:METHODS.filter(m=>m==="abc-formule"||m==="kwadraat-afsplitsen"||(m==="worteltrekken"&&B===0)||(m==="ontbinden"&&square(solution.discriminant)))};
 }
 function evaluate(problem,method,submitted){
  assert(METHODS.includes(method),"Ongeldige oplossingsmethode.");
  assert(Array.isArray(submitted),"Antwoorden moeten een lijst zijn.");
  const expected=problem.solution.roots;
- const actual=submitted.map(Number);
- const valid=actual.every(Number.isFinite)&&actual.length===expected.length;
+ const validInput=submitted.every(x=>typeof x==="number"&&Number.isFinite(x));
+ const actual=validInput?submitted:[];
+ const valid=validInput&&actual.length===expected.length;
  const sorted=actual.slice().sort((a,b)=>a-b);
  const correct=valid&&sorted.every((x,i)=>Math.abs(x-expected[i])<=1e-8*Math.max(1,Math.abs(expected[i])));
- return {correct,efficient:method===problem.recommended,methodAccepted:problem.acceptedMethods.includes(method),feedback:correct?(method===problem.recommended?"Correct en een geschikte aanpak.":"Correct. Er bestaat ook een directere aanpak."): "Controleer de vergelijking en alle reële oplossingen."};
+ const methodAccepted=problem.acceptedMethods.includes(method);
+ const efficient=method===problem.recommended;
+ const feedback=!correct?"Controleer de vergelijking en alle reële oplossingen.":!methodAccepted?"De antwoorden kloppen, maar deze aanpak is niet zonder meer geschikt voor deze vergelijking.":efficient?"Correct en een geschikte aanpak.":"Correct. Er bestaat ook een directere aanpak.";
+ return {correct,efficient,methodAccepted,feedback};
 }
 function generateMixed(count=10,rng=Math.random){
  assert(Number.isInteger(count)&&count>=1&&count<=100,"Aantal opgaven moet 1–100 zijn.");
- return Array.from({length:count},(_,i)=>create(METHODS[i%METHODS.length],rng));
+ const offset=integerBetween(rng,0,METHODS.length-1);
+ const items=Array.from({length:count},(_,i)=>create(METHODS[(i+offset)%METHODS.length],rng));
+ for(let i=items.length-1;i>0;i--){const j=integerBetween(rng,0,i);[items[i],items[j]]=[items[j],items[i]];}
+ return items;
 }
 const api=Object.freeze({METHODS,solve,create,evaluate,generateMixed});
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
