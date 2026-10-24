@@ -42,7 +42,7 @@ function check(){
  if(values.every(v=>v.trim()==='')&&!$('geen-oplossingen').checked){feedback('! Vul eerst een oplossing in.');return;}
  const entered=values.filter(v=>v.trim()!=='');
  if($('geen-oplossingen').checked&&entered.length){feedback('! Kies geen reële oplossingen of vul oplossingen in. Maak de antwoordvakken leeg als er geen reële oplossingen zijn.');return;}
- for(const value of entered){try{KwadratischeExact.parse(value);}catch(error){feedback('! Controleer je invoer. '+error.message+' Gebruik bijvoorbeeld -3/4 of (1+sqrt(5))/2.');return;}}
+ for(const id of ['antwoord1','antwoord2']){const field=$(id);field.removeAttribute('aria-invalid');if(!field.value.trim())continue;try{KwadratischeExact.parse(field.value);}catch(error){field.setAttribute('aria-invalid','true');feedback('! Controleer je invoer. '+error.message+' Gebruik bijvoorbeeld -3/4 of (1+sqrt(5))/2.');field.focus();return;}}
  const result=KwadratischeExact.checkQuadraticAnswers({a:problem.a,b:problem.b,c:problem.c},entered,'exact');
  progress=Quadratic.score(progress,'check',result.correct);
  feedback(result.correct?'✓ Goed! '+(progress.help?'Goed met hulp. ':'Zelfstandig goed. ')+(result.expected.length?'Alle oplossingen voldoen aan de vergelijking.':'De discriminant is negatief. Er zijn geen reële oplossingen.'):'✗ Nog niet goed. '+problem.feedback+' Gebruik gehele getallen, breuken of exacte wortelvormen; vul elke verschillende oplossing één keer in.');
