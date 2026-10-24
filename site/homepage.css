@@ -30,7 +30,8 @@ label { overflow-wrap:anywhere; }
 .field { display:block; width:100%; min-width:0; min-height:44px; margin-top:5px; padding:10px; border:1px solid #8190a8; border-radius:8px; background:white; color:var(--ink); }
 button { min-height:44px; padding:9px 14px; border:2px solid var(--line); background:white; color:var(--ink); border-radius:9px; cursor:pointer; }
 .filter-help { font-size:.9rem; margin:0; }
-.subject { margin:16px 0 0; border-bottom:3px solid var(--accent); padding:0 0 8px; font-size:1.35rem; }
+/* Lange vaknamen mogen bij sterke zoom de gridkolom niet verbreden. */
+.subject { margin:16px 0 0; border-bottom:3px solid var(--accent); padding:0 0 8px; font-size:1.35rem; overflow-wrap:anywhere; }
 .subject-info-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; width:max-content; max-width:100%; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--ink); font-weight:700; text-underline-offset:3px; }
 .subject-info-link:hover { border-color:var(--accent,#1d4fd8); }
 .topic-heading { margin:0; font-size:1.05rem; }
@@ -86,3 +87,4 @@ footer.wrap { padding-bottom:32px; border-top:1px solid var(--line); }
 .subject-grid .tile:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
 @media (hover:hover) { .subject-grid .tile:hover { box-shadow:0 3px 12px #16233b18; } }
 @media (prefers-reduced-motion:reduce) { .subject-grid .tile { transition:none; } }
+
