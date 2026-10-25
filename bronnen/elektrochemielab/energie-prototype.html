@@ -16,4 +16,4 @@ $("next").onclick=()=>{index=(index+1)%CASES.length;render()};
 $("calculate").onclick=()=>{const a=Number($("etaA").value),b=Number($("etaB").value);try{$("chainFeedback").textContent="ηtotaal = "+a+"% × "+b+"% = "+(100*chainEfficiency([a/100,b/100])).toLocaleString("nl-NL",{maximumFractionDigits:4})+"%";}catch(e){$("chainFeedback").textContent="Gebruik twee rendementen groter dan 0% en maximaal 100%."}};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(t=>t.setAttribute("aria-selected",String(t===b)));for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==b.dataset.tab)});
 render();
-</script></body></html>
+</script><script type="module" src="./module-nav.mjs"></script></body></html>
