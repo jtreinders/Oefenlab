@@ -84,6 +84,7 @@ function mountHome(){
     if(item.soort)labels.append(el("span","pill",item.soort));
     if(item.niveau)labels.append(el("span","pill niveau-label",item.niveau));
     else labels.append(el("span","pill muted","Niveau niet vermeld"));
+    if(item.kwaliteitsstatus==="beta"||item.kwaliteitsstatus==="proefversie"){const label=item.kwaliteitsstatus==="beta"?"Bèta":"Proefversie";const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=label==="Bèta"?"Dit onderdeel wordt nog verbeterd.":"Dit onderdeel is experimenteel en wordt nog getest.";labels.append(badge);}
     if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
     card.append(labels,el("p","muted",item.tekst||""));
     if(item.varianten?.length){

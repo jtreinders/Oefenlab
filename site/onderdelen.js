@@ -92,6 +92,7 @@ window.ONDERDELEN = [
   {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenhuis", soort: "Spel", niveau: "Voorkennis",
+    kwaliteitsstatus: "proefversie",
     tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
   },
@@ -100,6 +101,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Vergelijkingen oplossen",
+    kwaliteitsstatus: "beta",
     soort: "Leerpad",
     niveau: "2 vmbo",
     tekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies vmbo kader/TL, TL of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
@@ -113,6 +115,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Geodriehoek",
+    kwaliteitsstatus: "beta",
     soort: "Oefenen",
     niveau: "2 vmbo",
     tekst: "Meet hoeken met de geodriehoek. Kies eerst of de hoek scherp of stomp is.",
@@ -122,6 +125,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Koershoekmeter",
+    kwaliteitsstatus: "beta",
     soort: "Oefenen",
     niveau: "2 vmbo",
     tekst: "Meet hoeken en koershoeken op een zeekaart en zet zelf een koers uit.",
@@ -131,6 +135,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "figuren",
     titel: "Vlakke figuren",
+    kwaliteitsstatus: "beta",
     soort: "Leerpad",
     niveau: "2 vmbo",
     tekst: "Zes onderdelen en een herhaling: namen van figuren, hoeken in driehoeken en vierhoeken, driehoeken tekenen, parallellogram, ruit, vlieger en trapezium.",
@@ -140,6 +145,7 @@ window.ONDERDELEN = [
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Kwadratische vergelijkingen",
+    kwaliteitsstatus: "beta",
     soort: "Oefenen",
     niveau: "Havo-vwo",
     tekst: "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
@@ -160,6 +166,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Waterlab",
+    kwaliteitsstatus: "proefversie",
     soort: "Leerpad",
     niveau: "1 vmbo-KGT",
     tekst: "Vergelijk ijs, vloeibaar water en waterdamp met H₂O-moleculen. Leer een thermometer ijken, aflezen en een foute schaal herstellen.",
@@ -374,6 +381,7 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boerenlab Sahel",
+    kwaliteitsstatus: "proefversie",
     soort: "Spel",
     tekst: "Leid 25 jaar een boerenfamilie in Burkina Faso. Kies je gewassen en dieren en overleef droogte en slechte jaren.",
     plaatje: "img/boerenlab.jpg",
@@ -382,6 +390,7 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boerenlab Groningen",
+    kwaliteitsstatus: "proefversie",
     soort: "Spel",
     tekst: "Leid 25 jaar een gemengd bedrijf op de Groninger klei, met akkerbouw en melkvee. Vergelijk daarna met de Sahel.",
     plaatje: "img/boerenlab-groningen.jpg",
@@ -418,6 +427,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosysteemlab",
+    kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
     tekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
     plaatje: "img/ecosysteemlab.jpg",
