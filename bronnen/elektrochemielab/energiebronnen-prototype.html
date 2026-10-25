@@ -88,7 +88,7 @@ function systemView(){
  $("status").textContent=SYSTEMS[source].description+" "+(source==="secondary"?(operation==="charge"?"Het opladen kost elektrische energie.":"De accu levert elektrische energie."):"");
  $("freeReaction").textContent=source==="fuelCell"?PEM.total:"Anode: oxidatie. Kathode: reductie.";
  $("freeExplanation").textContent=source==="fuelCell"?PEM.note:source==="primary"?"Deze cel is niet bedoeld om op te laden.":"Bij opladen wordt de netto ontlaadreactie omgekeerd met elektrische energie.";
- syncParticles();$("pemChallenge").hidden=source!=="fuelCell";$("pemExam").hidden=source!=="fuelCell";
+ syncParticles();syncPEMExercises();
 }
 $("source").onchange=systemView;$("operation").onchange=systemView;
 const questions=[
@@ -102,7 +102,8 @@ function renderQuestion(){const it=questions[q];$("questionNumber").textContent=
 $("questionForm").onsubmit=e=>{e.preventDefault();if(answered)return;if(selected===null){$("feedback").textContent="Kies eerst een antwoord.";return}const item=questions[q];if(selected===item.answer){answered=true;renderQuestion()}else $("feedback").textContent="Nog niet correct. Probeer opnieuw of gebruik de hint."};
 $("hint").onclick=()=>{$("feedback").textContent=questions[q].hint};
 $("nextQuestion").onclick=()=>{if(q===questions.length-1){$("feedback").textContent="Oefenreeks afgerond.";return}q++;answered=false;selected=null;renderQuestion()};
-document.querySelectorAll("[data-tab]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===button)));for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==button.dataset.tab)});
+function syncPEMExercises(){const current=document.querySelector('[data-tab][aria-selected="true"]');const visible=$("source").value==="fuelCell"&&current&&current.dataset.tab==="oefenen";$("pemChallenge").hidden=!visible;$("pemExam").hidden=!visible}
+document.querySelectorAll("[data-tab]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===button)));for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==button.dataset.tab);syncPEMExercises()});
 particles("electronPath","electronParticles",0);particles("protonPath","protonParticles",0);let pemQ=0;function renderPEMQuestion(){const item=PEM_PREDICTIONS[pemQ];$("pemQuestion").textContent=item.question;$("pemOptions").replaceChildren();item.options.forEach((txt,i)=>{const label=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="pemPrediction";radio.value=String(i);label.append(radio,document.createTextNode(txt));$("pemOptions").append(label)});$("pemFeedback").textContent="Maak eerst een voorspelling."} 
 $("pemQuestionForm").onsubmit=e=>{e.preventDefault();const chosen=document.querySelector('input[name="pemPrediction"]:checked');const result=checkPrediction(PEM_PREDICTIONS[pemQ].id,chosen?Number(chosen.value):-1);$("pemFeedback").textContent=result.feedback};
 $("pemNext").onclick=()=>{pemQ=(pemQ+1)%PEM_PREDICTIONS.length;renderPEMQuestion()};
