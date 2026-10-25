@@ -46,3 +46,13 @@ JavaScript-syntaxis gecontroleerd, maar Node-tests, echte browserscreenshots, mo
 - HTML toont deze casus alleen bij selectie van de PEM-brandstofcel. Onafhankelijke Node-test toegevoegd.
 
 **Nog niet gecontroleerd:** werkelijke Node-uitvoering, browserscreenshots, mobiel en chemische acceptatie door docent. Deze oefencasus is geen gevalideerde echte examenopgave of model van praktijkrendement. Geen merge of publicatie.
+
+## Vrije invoer chemische reacties
+- Beperkte en afzonderlijk testbare chemische parser toegevoegd als `pem-reactieinvoer.mjs`.
+- Alleen PEM-stoffen H₂, O₂, H⁺, e⁻ en H₂O worden ondersteund; niet bedoeld als algemene scheikundeparser.
+- Reactie-invoer mag ASCII-notatie en subscripts/superscripts bevatten, evenals een tekstpijl of Unicode-pijl.
+- Controle vindt plaats op twee zijden, atoombehoud, ladingsbehoud en inhoudelijk gevraagde reactierichting. Gehele evenredige varianten van coëfficiënten worden geaccepteerd.
+- In `energiebronnen-prototype.html` kunnen leerlingen de anode-, kathode- en totaalreactie zelfstandig typen; feedback is specifiek voor syntax, atomen, lading of reactiekeuze.
+- Node-testbestand `pem-reactieinvoer.test.mjs` toegevoegd.
+
+**Nog nodig:** testen in echte Node- en browseromgeving, beoordeling van tekstinvoer op mobiel, chemische inhoudsreview. Geen wijzigingen aan `site/` of de Daniellcel. PR #205 blijft draft.
