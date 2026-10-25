@@ -50,7 +50,8 @@ window.VAKKEN = [
     { id: "formules",    naam: "Formules en namen",   icoon: "kolf" },
     { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
-    { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" }
+    { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
+    { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" }
   ]},
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
@@ -386,6 +387,32 @@ window.ONDERDELEN = [
     tekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
     plaatje: "img/buffers.jpg",
     bestand: "scheikunde/buffers/"
+  },
+
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Amfolyten",
+    soort: "Leerpad",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
+    plaatje: "img/amfolyten.jpg",
+    bestand: "scheikunde/amfolyten/"
+  },
+
+  {
+    vak: "scheikunde", onderwerp: "elektrochemie",
+    titel: "Elektrochemielab · Daniellcel",
+    soort: "Simulatie", niveau: "6 vwo", kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek de Daniellcel: elektronen- en ionentransport, halfreacties en bronspanning.",
+    bestand: "scheikunde/elektrochemielab/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "elektrochemie",
+    titel: "Elektrochemielab · Accu en brandstofcel",
+    soort: "Simulatie", niveau: "6 vwo", kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek accu's, batterijen en PEM-brandstofcellen. Oefen met halfreacties, deeltjesstromen en berekeningen.",
+    bestand: "scheikunde/elektrochemielab/energiebronnen.html"
   },
 
   {
