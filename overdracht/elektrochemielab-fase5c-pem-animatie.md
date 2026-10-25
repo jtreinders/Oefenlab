@@ -65,3 +65,9 @@ Op 25 oktober is #206 naar de integratiebranch van PR #201 gemerged. PR #205 hee
 `bronnen/elektrochemielab/pem_browser.py` toegevoegd: Chromium Playwright op desktop (1440 px), tablet (768 px), mobiel (390 px), reduced-motion; test zichtbaarheid van PEM-oefeningen, acceptatie van correcte vrije halfreacties, afwijzing van onjuiste ladingsbalans, verbergen bij accukeuze, JavaScript-fouten en horizontale overflow.
 
 Uitvoeren met `python bronnen/elektrochemielab/pem_browser.py` vanuit een checkout met Python Playwright en Chromium. De test is vastgelegd maar **nog niet gedraaid**. Laat PR #205 draft totdat browser en Node-resultaten bekend zijn en de vormgeving is afgestemd op #206.
+
+
+## Kwaliteitsronde werkvormen en gecontroleerde functies
+- De PEM-voorspelvragen en vierstaps examencasus zijn nu uitsluitend zichtbaar bij combinatie **PEM-brandstofcel + Oefenen**, niet langer bij Uitleg of Vrij proberen. De bijbehorende Playwright-test is daarop aangepast.
+- De onafhankelijke JavaScript-functies voor PEM-reactiecontrole, rekenantwoorden en gestructureerde didactiek zijn met gerichte voorbeeldgevallen daadwerkelijk uitgevoerd in een geïsoleerde JavaScript-omgeving; alle tien voorbeeldcontroles waren correct. Dit is **geen** volledige uitvoering van Node-testbestanden en geen browseracceptatie.
+- PR #205 blijft concept. Na de merge van #206 in #201 loopt de branch één mergecommit achter; GitHub meldt geen mergeconflict, maar de laatste visuele afstemming en complete tests ontbreken nog.
