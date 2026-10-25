@@ -71,3 +71,7 @@ Uitvoeren met `python bronnen/elektrochemielab/pem_browser.py` vanuit een checko
 - De PEM-voorspelvragen en vierstaps examencasus zijn nu uitsluitend zichtbaar bij combinatie **PEM-brandstofcel + Oefenen**, niet langer bij Uitleg of Vrij proberen. De bijbehorende Playwright-test is daarop aangepast.
 - De onafhankelijke JavaScript-functies voor PEM-reactiecontrole, rekenantwoorden en gestructureerde didactiek zijn met gerichte voorbeeldgevallen daadwerkelijk uitgevoerd in een geïsoleerde JavaScript-omgeving; alle tien voorbeeldcontroles waren correct. Dit is **geen** volledige uitvoering van Node-testbestanden en geen browseracceptatie.
 - PR #205 blijft concept. Na de merge van #206 in #201 loopt de branch één mergecommit achter; GitHub meldt geen mergeconflict, maar de laatste visuele afstemming en complete tests ontbreken nog.
+
+
+## Technische afwerking — invoercontrole
+De PEM-examencasus gebruikt nu `parseDutchNumber` uit de bestaande energiekern. Dat voorkomt alternatieve getalnotaties (`0x...`, exponentnotatie en eenheden in het antwoordveld) die eerder door `Number()` onbedoeld werden geaccepteerd. Nieuwe regressietest toegevoegd. De vier positieve rekengevallen en vijf ongeldige invoeren zijn daadwerkelijk als onafhankelijke JavaScript-functietests uitgevoerd en geslaagd. Browser- en volledige Node-tests nog niet in een checkout uitgevoerd; daarom geen merge of vrijgave.
