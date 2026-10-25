@@ -1,5 +1,7 @@
 # Rekenlab fase 3A — didactische acceptatie en leerlingproef
 
+**Versiegebonden historie (36 doelen / 2.3.0).** Voor actuele main met 40 doelen en generator 2.4.0 geldt het [bijgewerkte acceptatiepakket](rekenlab-fase3a-40.md). De onderstaande uitkomsten worden niet achteraf naar 40 doelen omgeschreven.
+
 Werkkaart: **Ter controle in PR #174**. Eigen branch `codex/rekenlab-fase3a-leerlingproef`, basis main `afdab62` inclusief PR #121. Geen nieuwe generatoren of productiewijzigingen. De oorspronkelijke oplevering was zonder merge; de vervolgopdracht staat afronding en merge na groene controles toe. Zie [afrondingsverslag](rekenlab-fase3a/afronding.md) en de actuele PR-status.
 
 Het proefpakket bevat een [acceptatietestplan](rekenlab-fase3a/acceptatietestplan.md), [docentprotocol voor vijf leerlingen](rekenlab-fase3a/docentprotocol.md), [anoniem observatieformulier](rekenlab-fase3a/observatieformulier.md), [risico-/bevindingenrapport en GO/NO-GO](rekenlab-fase3a/bevindingen.md), [visuele beoordeling](rekenlab-fase3a/visuele-beoordeling.md) en [testverslag](rekenlab-fase3a/testresultaten.txt).

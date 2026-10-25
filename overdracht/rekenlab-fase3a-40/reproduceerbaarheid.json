@@ -1,0 +1,11 @@
+{
+  "generatorVersion": "2.4.0",
+  "twoRunsIdentical": true,
+  "sha256": {
+    "adaptieve-scenarios.json": "04873e6926282f753214c571f78a20e538fbaafb6636e1791baa164307878485",
+    "adaptieve-samenvatting.md": "401fc2af477c6ab7e13c3dcf5802f0e34ac5ed082beee97a3e61ecb54d142a14",
+    "gemengde-reeksen.json": "96d2614205fb3c172be35bca1f64d406831de190febbcbb5b9487229f63e6ed2",
+    "opgavensteekproef.json": "424471f56d41c9ef5f48ac4d3faac156dfacec29cefc46a7bc2fb2852ac727f3",
+    "opgavensteekproef.md": "f564e95da1b06af4ba17013fae5ec75f1b546f41d2315cabcfb49cb7040b97a5"
+  }
+}
