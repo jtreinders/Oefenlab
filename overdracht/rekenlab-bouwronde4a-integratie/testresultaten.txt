@@ -669,3 +669,17 @@ Alles in orde.
 LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 582 px (horizontaal scrollen)
 LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 631 px (horizontaal scrollen)
 88 pagina's in orde, 2 punt(en) om op te letten.
+
+=== CI 64eaf9e: testclassificatie hersteld ===
+Alle 320 gevallen en 16 reeksen slaagden. Alleen de externe-verzoekenwacht keurde
+vier same-origin blob-downloads uit WebKit 1.47 af. Nu echte originvergelijking
+in browser-ratios.cjs en browser-decimals.cjs. Productiecode ongewijzigd.
+
+=== Hertest na originherstel, Chromium en WebKit op 390 px (exitcode 0) ===
+PASS chromium 390px: 40 vaardigheid/tier/variantgevallen
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px: 40 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 80 browsergevallen; 4 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+Gerichte URL-controle: lokale HTTP- en blob-origin toegestaan; externe HTTP-,
+externe blob- en URL met misleidende userinfo afgewezen.

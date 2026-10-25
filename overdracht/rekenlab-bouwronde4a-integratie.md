@@ -109,6 +109,14 @@ lege invoer nog de vorige melding, omdat beide teksten hetzelfde fragment bevatt
 Hij wacht nu op de geregistreerde antwoordverwerking; de productcode is daarvoor
 niet gewijzigd. De volledige proef is daarna geslaagd.
 
+De eerste GitHub-CI-poging op `64eaf9e` keurde na 320 geslaagde gevallen
+vier lokale JSON-downloads af als externe verzoeken. WebKit 1.47 rapporteert die
+als `blob:http://127.0.0.1:8103/...`; lokaal WebKit 1.57 deed dat niet. De
+netwerkbewaking in de verhouding- en decimalenproef vergelijkt nu de echte origin.
+Lokale blobs zijn toegestaan, externe hosts en externe blobs blijven afgewezen.
+Dit verandert uitsluitend testclassificatie; de productiecode is ongewijzigd.
+De aanvullende mobiele hertest en definitieve CI-uitkomst staan bij de PR.
+
 De modelverzamelaar importeert zowel de nieuwe makersuite als de runtimeproeven.
 De bestaande browser-language-suite start daarna browser-ratios; de bestaande
 GitHub-workflow hoeft daarvoor niet te veranderen.
