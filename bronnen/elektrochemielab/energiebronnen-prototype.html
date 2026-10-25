@@ -8,7 +8,7 @@ body{margin:0}main{max-width:1080px;margin:0 auto;padding:24px 16px 52px}h1{marg
 button,select{border:2px solid #cbd5e1;border-radius:8px;min-height:44px;background:white;color:#17233b;padding:8px 13px;font:inherit;cursor:pointer}
 button[aria-selected=true],button.primary{background:#6d28d9;color:white;border-color:#6d28d9}button:focus-visible,select:focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
 label{display:block;margin:10px 0 4px;font-weight:bold}select{display:block;width:100%}.hint{color:#52607a}.note{background:#eef2ff;border-left:4px solid #6d28d9;padding:12px;border-radius:6px}.hidden{display:none!important}
-figure{margin:0}svg{display:block;width:100%;height:auto}.choices label{font-weight:normal;border:1px solid #cbd5e1;padding:8px;border-radius:8px}.choices input{width:20px;height:20px;margin-right:8px}
+figure{margin:0}svg{display:block;width:100%;height:auto}.speed{display:flex;align-items:center;gap:8px;margin:0}.speed select{width:auto}.controls[hidden]{display:none!important}.choices label{font-weight:normal;border:1px solid #cbd5e1;padding:8px;border-radius:8px}.choices input{width:20px;height:20px;margin-right:8px}
 @media(max-width:750px){.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <p class="hint">6 vwo · Scheikunde · Prototype (nog niet op de website)</p><h1>Batterijen, accu’s en brandstofcellen</h1>
@@ -22,16 +22,16 @@ figure{margin:0}svg{display:block;width:100%;height:auto}.choices label{font-wei
 <title id="diagramTitle">Schematisch model van elektrochemische energieomzetting</title>
 <desc id="diagramDesc">Links de plaats waar oxidatie gebeurt, rechts de plaats waar reductie gebeurt. Een uitwendige stroomkring verbindt beide. Bij een PEM-brandstofcel komen waterstof en zuurstof van buiten en gaat protontransport door het membraan.</desc>
 <rect x="22" y="90" width="224" height="156" rx="14" fill="#e8f1ff" stroke="#4f6791" stroke-width="2"/><rect x="375" y="90" width="224" height="156" rx="14" fill="#e9f7f1" stroke="#40836b" stroke-width="2"/>
-<path d="M132 90V34H488V90" fill="none" stroke="#344660" stroke-width="5"/>
+<path id="wirePath" d="M132 90V34H488V90" fill="none" stroke="#344660" stroke-width="5"/><path id="electronPath" d="M132 90V34H488V90" fill="none" stroke="none"/><g id="electronParticles" opacity="0"><circle r="8" fill="#efb138"/><circle r="8" fill="#efb138"/><circle r="8" fill="#efb138"/></g>
 <rect x="282" y="12" width="55" height="44" rx="8" fill="white" stroke="#344660" stroke-width="3"/><text x="310" y="39" text-anchor="middle" font-size="18">e⁻</text>
-<rect x="259" y="120" width="102" height="97" rx="10" fill="#f1e6ff" stroke="#6d28d9" stroke-width="2"/>
+<rect x="259" y="120" width="102" height="97" rx="10" fill="#f1e6ff" stroke="#6d28d9" stroke-width="2"/><path id="protonPath" d="M246 168H375" stroke="none" fill="none"/><g id="protonParticles" opacity="0"><circle r="10" fill="#9e54d4"/><circle r="10" fill="#9e54d4"/></g>
 <text id="middleLabel" x="310" y="160" text-anchor="middle" font-size="15">ionenpad</text><text x="310" y="181" text-anchor="middle" font-size="14">geen e⁻</text>
 <text id="leftTitle" x="133" y="136" text-anchor="middle" font-size="21" font-weight="bold">Anode</text><text id="leftSub" x="133" y="170" text-anchor="middle" font-size="15">oxidatie</text>
 <text id="rightTitle" x="487" y="136" text-anchor="middle" font-size="21" font-weight="bold">Kathode</text><text id="rightSub" x="487" y="170" text-anchor="middle" font-size="15">reductie</text>
 <text id="leftFeed" x="133" y="224" text-anchor="middle" font-size="15"></text><text id="rightFeed" x="487" y="224" text-anchor="middle" font-size="15"></text>
 <text id="bottomLabel" x="310" y="286" text-anchor="middle" font-size="16"></text></svg>
 <figcaption class="hint">Schematisch: anode en kathode zijn procesnamen. Tijdens opladen wisselt de polariteit.</figcaption></figure>
-<div id="status" class="note" aria-live="polite"></div>
+<div class="controls" id="particleControls"><button id="animateParticles" type="button" disabled>▶ Deeltjes animeren</button><button id="resetParticles" type="button">↺ Herstellen</button><label class="speed" for="particleSpeed">Snelheid <select id="particleSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><p id="particleLegend" class="hint">Deeltjesanimatie is beschikbaar bij de PEM-brandstofcel. Elektronen bewegen via de draad, protonen door het membraan.</p><div id="status" class="note" aria-live="polite"></div>
 </section>
 <section class="panel" id="uitleg">
 <p class="hint" id="stepIndex"></p><h2 id="stepTitle"></h2><p id="stepText"></p><p class="note" id="stepReaction"></p>
@@ -51,7 +51,14 @@ const steps=[
 ["De totaalreactie","De halfreacties worden opgeteld. De elektronen en protonen verdwijnen uit de netto vergelijking doordat ze in de beide halfreacties wegvallen.","2 H₂ + O₂ → 2 H₂O"],
 ["Begripscontrole","Welk deel is voor protonen toegankelijk, maar niet voor elektronen? En waarom stopt de brandstofcel als de toevoer van waterstof stopt?","Membraan voor H⁺, buitenkring voor e⁻."]
 ];
-let step=0,q=0,answered=false,selected=null;
+let step=0,q=0,answered=false,selected=null;let active=false,frame=0,lastTime=null,travel=0;const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+function particles(pathId,groupId,dist){const path=$(pathId),len=path.getTotalLength(),nodes=$(groupId).querySelectorAll("circle");nodes.forEach((node,i)=>{const position=(dist+i*len/nodes.length)%len,p=path.getPointAtLength(position),fade=Math.min(position,len-position,20)/20;node.setAttribute("cx",p.x);node.setAttribute("cy",p.y);node.setAttribute("opacity",Math.max(0,Math.min(1,fade)))});}
+function stopParticles(){active=false;lastTime=null;cancelAnimationFrame(frame);$("animateParticles").textContent=reducedMotion.matches?"Animatie uitgeschakeld":"▶ Deeltjes animeren"}
+function drawParticles(t){if(!active)return;if(lastTime!==null)travel+=Math.min(50,t-lastTime)*.075*Number($("particleSpeed").value);lastTime=t;particles("electronPath","electronParticles",travel);particles("protonPath","protonParticles",travel*.38);frame=requestAnimationFrame(drawParticles)}
+function syncParticles(){const pem=$("source").value==="fuelCell";if(!pem||reducedMotion.matches)stopParticles();$("electronParticles").setAttribute("opacity",pem?"1":"0");$("protonParticles").setAttribute("opacity",pem?"1":"0");$("particleControls").hidden=!pem;$("animateParticles").disabled=!pem||reducedMotion.matches;$("particleLegend").textContent=pem?"Model: gele elektronen via de draad, paarse H⁺ door het PEM-membraan; zuurstof wordt aan de kathode aangevoerd.": "Dit is een kwalitatief model. Zonder gespecificeerde elektrodematerialen tonen we geen verzonnen ionentrajecten.";}
+$("animateParticles").onclick=()=>{if(active)stopParticles();else{active=true;lastTime=null;$("animateParticles").textContent="⏸ Pauzeren";frame=requestAnimationFrame(drawParticles)}};
+$("resetParticles").onclick=()=>{stopParticles();travel=0;$("particleSpeed").value="1";particles("electronPath","electronParticles",0);particles("protonPath","protonParticles",0)};
+reducedMotion.addEventListener?.("change",syncParticles);document.addEventListener("visibilitychange",()=>{if(document.hidden)stopParticles()});
 function viewStep(){const s=steps[step];$("stepIndex").textContent="Stap "+(step+1)+" van "+steps.length;$("stepTitle").textContent=s[0];$("stepText").textContent=s[1];$("stepReaction").textContent=s[2];$("prev").disabled=step===0;$("next").disabled=step===steps.length-1}
 $("prev").onclick=()=>{step--;viewStep()};$("next").onclick=()=>{step++;viewStep()};
 function systemView(){
@@ -68,6 +75,7 @@ function systemView(){
  $("status").textContent=SYSTEMS[source].description+" "+(source==="secondary"?(operation==="charge"?"Het opladen kost elektrische energie.":"De accu levert elektrische energie."):"");
  $("freeReaction").textContent=source==="fuelCell"?PEM.total:"Anode: oxidatie. Kathode: reductie.";
  $("freeExplanation").textContent=source==="fuelCell"?PEM.note:source==="primary"?"Deze cel is niet bedoeld om op te laden.":"Bij opladen wordt de netto ontlaadreactie omgekeerd met elektrische energie.";
+ syncParticles();
 }
 $("source").onchange=systemView;$("operation").onchange=systemView;
 const questions=[
@@ -82,5 +90,5 @@ $("questionForm").onsubmit=e=>{e.preventDefault();if(answered)return;if(selected
 $("hint").onclick=()=>{$("feedback").textContent=questions[q].hint};
 $("nextQuestion").onclick=()=>{if(q===questions.length-1){$("feedback").textContent="Oefenreeks afgerond.";return}q++;answered=false;selected=null;renderQuestion()};
 document.querySelectorAll("[data-tab]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===button)));for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==button.dataset.tab)});
-viewStep();renderQuestion();systemView();
+particles("electronPath","electronParticles",0);particles("protonPath","protonParticles",0);viewStep();renderQuestion();systemView();
 </script><script type="module" src="./module-nav.mjs"></script></body></html>
