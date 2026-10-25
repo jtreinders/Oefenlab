@@ -9,7 +9,7 @@ test("energiedichtheid per massa en volume",()=>{
 });
 test("rendement en ketenrendement",()=>{
  assert.equal(efficiency({useful:130,input:200}),0.65);
- assert.equal(chainEfficiency([0.65,0.45]),0.2925);
+ assert.ok(Math.abs(chainEfficiency([0.65,0.45])-0.2925)<1e-12);
  assert.throws(()=>efficiency({useful:110,input:100}),RangeError);
  assert.throws(()=>chainEfficiency([0.9,1.1]),RangeError);
 });
