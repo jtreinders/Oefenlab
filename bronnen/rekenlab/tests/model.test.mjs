@@ -16,3 +16,6 @@ import './language.test.mjs';
 import '../bouwronde2a/tests/kommagetallen.test.mjs';
 import '../bouwronde2b/tests/generatoren.test.mjs';
 import './decimals-regressions.test.mjs';
+
+import '../bouwronde4a/tests/generatoren.test.mjs';
+import './ratios-regressions.test.mjs';

@@ -1,3 +1,11 @@
+# Rekenlab — 40 vaardigheden, bouwronde 4A
+
+Nieuwe sessies gebruiken 2.4.0. Module **Verhoudingen** activeert rk.v.001–rk.v.004
+via de canonieke makers en de bestaande engine. Historische sessies behouden
+hun versie en cohort. Zie [integratieoverdracht 4A](../../overdracht/rekenlab-bouwronde4a-integratie.md)
+voor bewijsbeleid, invoer, regressies en GO/NO-GO. De eerdere bouwoverdrachten
+hieronder blijven de historische basis beschrijven.
+
 # Rekenlab – bouwronde 2c, acht vaardigheden met kommagetallen
 
 ## Integratie 2c — ter controle

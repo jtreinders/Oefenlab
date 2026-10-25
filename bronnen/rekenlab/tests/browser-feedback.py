@@ -42,15 +42,17 @@ try:
    page.evaluate('(s)=>localStorage.setItem("rekenlab_v1",JSON.stringify(s))',fixture)
    page.reload();page.locator('#prompt').wait_for(state='visible')
    assert '10 : 5' in page.locator('#prompt').inner_text()
-   for raw,fragment in [('2','Vul bij rest 0 in'),('3 rest 0','Je rest klopt'),('1 rest 5','nog een hele groep'),('2 rest 1','hele groepen goed'),('?','aantal volle groepjes in als een heel getal'),('','Vul het aantal'),('2 rest 0','✓ Goed')]:
+   for attempt,(raw,fragment) in enumerate([('2','Vul bij rest 0 in'),('3 rest 0','Je rest klopt'),('1 rest 5','nog een hele groep'),('2 rest 1','hele groepen goed'),('?','aantal volle groepjes in als een heel getal'),('','Vul het aantal'),('2 rest 0','✓ Goed')]):
     parts=raw.split(' rest ')
     page.locator('#groups').fill(parts[0]);page.locator('#remainder').fill(parts[1] if len(parts)>1 else '')
     page.locator('#check').press('Enter')
+    # Wacht op het verwerkte antwoord; opeenvolgende teksten kunnen hetzelfde fragment bevatten.
+    page.wait_for_function('(n)=>{const s=JSON.parse(localStorage.getItem("rekenlab_v1")).session;return s.results.length===1&&(s.improvements||[]).length===n;}',arg=attempt)
     page.wait_for_function('(t)=>document.getElementById("feedback").textContent.includes(t)',arg=fragment)
     feedback=page.locator('#feedback').inner_text()
     page.locator('#hint').click()
     page.wait_for_function('()=>document.getElementById("feedback").textContent.includes("eerste antwoord")')
-    assert feedback[2:] in page.locator('#feedback').inner_text()
+    assert feedback[2:] in page.locator('#feedback').inner_text(), (width, raw, feedback, page.locator('#feedback').inner_text())
     if raw=='2':page.screenshot(path=str(out/f'feedback-{width}.png'),full_page=True)
     saved=page.evaluate('JSON.parse(localStorage.getItem("rekenlab_v1"))')
     assert len(saved['session']['results'])==1
@@ -71,7 +73,7 @@ try:
     assert not feedback.startswith('✓'),(task['skillId'],raw,feedback)
     page.locator('#hint').click()
     page.wait_for_function('()=>document.getElementById("feedback").textContent.includes("eerste antwoord")')
-    assert feedback[2:] in page.locator('#feedback').inner_text()
+    assert feedback[2:] in page.locator('#feedback').inner_text(), (width, raw, feedback, page.locator('#feedback').inner_text())
    assert not errors,errors
    context.close()
   browser.close()

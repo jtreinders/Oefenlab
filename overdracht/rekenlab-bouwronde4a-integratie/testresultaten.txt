@@ -1,0 +1,685 @@
+Rekenlab 4A integratie — 25 oktober 2026
+Basis f6a38058840ad8517906bec8176ea0000236d176
+Alle hieronder opgenomen definitieve opdrachten zijn met exitcode 0 afgerond.
+Node 24.19.0; Chromium 154; WebKit 2227 via Playwright 1.57.
+Voor algemene Python-browsercontrole: Playwright 1.47 / Chromium 1134.
+Browsers op 375/390/430/1280 px; algemene Rekenlabmatrix ook 768 px.
+WebKit-bibliotheken lokaal uitgepakt; alleen generieke hostvalidatie overgeslagen.
+Geen fysieke apparaten, Safari, Firefox of leerlingproef.
+
+Distributie: bouwronde1a/bouw.py --check: 28 bestanden in orde.
+bouw-browser.py --check: 46 modules in orde. git diff --check: groen.
+Workflow-, tools-, Rekenhuis-productie- en gedeelde sitebestanden: ongewijzigd.
+
+De feedbackbrowserproef wacht nu op geregistreerde verwerking in plaats van
+een herhaald tekstfragment (oude timingrace bij de lege invoer na ?).
+
+=== Baseline main: node --test --test-isolation=none bronnen/rekenlab/tests/model.test.mjs ===
+G2 matrix: 43000 unieke parametersets; nogmaals gegenereerd voor reproduceerbaarheid.
+Taal-/vormmatrix: 18200 opgaven, 36 vaardigheden, 5 tiers en alle varianten.
+Geïntegreerd exact orakel: 80000 vragen; 40 vaardigheid/tiers; 160 variant/tiers.
+Afronddekking: 3300/3300 vensters van 20, tiers 3–5.
+✔ 20.000 opgaven: onafhankelijk orakel, alle tiers/varianten, herhaalbaarheid en antwoordvormen (847.382668ms)
+✔ exacte rationale invoer, equivalente breuken en notatie zijn afzonderlijk (0.297504ms)
+✔ grafiek: waarden, schaal, unieke punten en hele lijn apart beoordelen (0.426546ms)
+✔ adaptiviteit: stabiel, per vaardigheid, hints, herhaling en drempels (7.132737ms)
+✔ sessie: tien antwoorden, gemengd, afbreken, hints, export en idempotentie (2.470057ms)
+✔ voorvaardigheid en terugkeer; vermoeden pas na herhaling; herstel pending (1.185589ms)
+✔ eerste beheersing komt over sessies en herhaalde verwerking slechts één keer (3.752963ms)
+✔ versiegrens, relatie bij uitgifte en ondersteuning over een sessiegrens (1.464416ms)
+✔ G1: 1.200 zelfstandige successen houden variatie en beheersing, ook na hervatten (73.509917ms)
+✔ G1: oude historie van honderd antwoorden kiest na migratie de volgende variant (0.749228ms)
+✔ G1: ondersteuningsmodus bouwt via zelfstandige herchecks op tot tier 5 (9.921952ms)
+✔ G1: hints bewijzen geen voorkennis of geslaagde zelfstandige hercheck (1.71477ms)
+✔ G1: lagere tiers leveren geen doel-tier-beheersing of promotie (0.313468ms)
+✔ G1: voorvaardigheid keert na twee zelfstandige successen terug op eigen niveau (0.865892ms)
+✔ G1: blijvend falende voorvaardigheid is begrensd en veroorzaakt geen recursieve keten (8.013563ms)
+✔ G1: hints op voorvaardigheid tellen niet als succes; na begrensde hulp toch hercheck (0.50277ms)
+✔ G1: routes en hercheck over reeksgrens, afbreken, selectie wisselen en hervatten (2.037691ms)
+✔ G1: oude opgeslagen hulproute en terugkeermarkering blijven bruikbaar (0.69642ms)
+✔ G1: twee verschillende hulproutes overschrijven elkaar niet (1.623624ms)
+✔ G1: afgebroken lagere-tier-opgave verbruikt geen succes of hercheck (0.462851ms)
+✔ G1: sterke tafels en blijvend zwakke breuken krijgen beide opgaven in iedere reeks (15.206951ms)
+✔ G1: herhaling krijgt voorrang zonder de overige geselecteerde vaardigheden te verdringen (6.321777ms)
+✔ G1: tien één-opgave-afbrekingen beginnen niet telkens bij dezelfde vaardigheid (2.176449ms)
+✔ G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakelijke herhaling (17.545562ms)
+✔ G2: 43.000 nieuwe opgaven, onafhankelijk orakel, alle tiers/varianten en gespreide seeds (2467.409639ms)
+✔ G2: 20.000 oude opgaven zijn exact gelijk aan de vóór G2 vastgelegde SHA-256 (52.083621ms)
+✔ G2: oude actieve opgaven behouden versie en oude sessie blijft versie 1 (1.203337ms)
+✔ G2 H: ook het afronden van een oude sessie verleent geen nieuwe claim zonder inhoudsdekking (0.651593ms)
+✔ G2: bestaande beheersing heeft een begrensde overgang, eerste feit blijft gelijk (4.849599ms)
+✔ G2: overgang is geen permanente vrijstelling voor vrijwel identiek nieuw bewijs (0.956678ms)
+✔ G2: tafeltiers zijn cumulatief; hogere tiers registreren toepassen/splitsen (4.397936ms)
+✔ G2: tierdescriptoren begrenzen voorkennis en veranderen meer dan getalgrootte (12.644846ms)
+✔ G2: ongebruikte of cosmetische gegevens maken geen nieuwe inhoudssleutel (9.314545ms)
+✔ G2: volgordepatronen zijn onjuist en slaan op de zichtbare som (41.069369ms)
+✔ G2: onbekende factor diagnosticeert geen som van de verborgen en bekende factor (0.200509ms)
+✔ G2: rest nul, volle groepjes, losse rest en extra busje worden onderscheiden (3.850027ms)
+✔ G2: herkenbare breukfouten zijn vermoedens, met taakgebonden vervolg (1.157448ms)
+✔ G2: 1/2 + 1/4 = 2/6 leidt pas na een tweede verwante fout tot een vermoeden (0.689679ms)
+✔ G2: additie wisselt operandvolgorde en equivalente antwoorden blijven geldig (3.893062ms)
+✔ G2: andere notatie is niet automatisch een vermoeden van onvolledig vereenvoudigen (0.117966ms)
+✔ G2: negatieve/decimale coördinaten en constructie over het echte x-interval (1.238518ms)
+✔ G2 H: één tafelfeit in twee presentaties bewijst geen beheersing (2.349066ms)
+✔ G2 H: inhoudsbeleid geldt per vaardigheid en is configureerbaar (0.992832ms)
+✔ G2 D: tafel-7-hiaten blijven gericht bereikbaar, zonder andere doelen te verdringen (17.223752ms)
+✔ G2 D: gerichte basisherhaling vervangt geen G1-voorvaardigheidshercheck op eigen niveau (0.326868ms)
+✔ G2: iedere vaardigheid kan met echt gevarieerde opgaven beheersing aantonen (2.015358ms)
+✔ G2: uitvoer blijft door de bestaande ongewijzigde Rekenhuis-validator geaccepteerd (0.963819ms)
+✔ G3: oude streak twee plus één nieuw antwoord vernieuwt geen herhaling (2.262818ms)
+✔ G3: vóór/op/na interval en per-vaardigheidsinterval zijn exact configureerbaar (7.241981ms)
+✔ G3: nieuwe gevarieerde herhaling sluit af en start volgende interval bij bewijsdatum (2.475275ms)
+✔ G3: gedeeltelijk resultaat, fout en hint blijven bewaard na sessiegrens en herstel (3.758511ms)
+✔ G3: verlies, tierverlaging en herwinnen behouden herhaling en historisch eerste feit (4.043446ms)
+✔ G3: lagere ondersteuning kan geen hogere herhalingscontrole afronden (2.600942ms)
+✔ G3: hogere tier vraagt nieuw bewijs, promotie en controle zijn losgekoppeld (1.918444ms)
+✔ G3: vóór de controle uitgegeven opgave telt niet als nieuw herhalingsbewijs (2.087947ms)
+✔ G3: één vrijwel identiek feit blijft onvoldoende herhalingsbewijs (2.490097ms)
+✔ G3: gemengde reeksen, afbreken en herstel blijven eerlijk bij mislukte herhaling (14.628057ms)
+✔ G3: actieve export-ID volgt inhoud; herhalen, herstel en verbeteringen veranderen haar niet (0.568699ms)
+✔ G3: definitieve resultaat-ID verschilt van voltooiingsmarker en blijft stabiel (1.087023ms)
+✔ G3: dubbele indiening na herladen verandert bewijs of gebeurtenissen niet (2.372301ms)
+✔ G3: ID-hergebruik, ongeldige parameters en vreemde verbeterpogingen worden afgewezen (0.576541ms)
+✔ G3: beschadigde sessie verwijdert geen geldige historie of eerste feiten (2.475816ms)
+✔ G3: ongeldige vaardigheid/planner/review wordt afzonderlijk geïsoleerd (1.934718ms)
+✔ G3: herstel benut aanwezige eerste gebeurtenis en verzint ontbrekend historisch feit niet (4.002324ms)
+✔ G3: bestaande G1/G2-sessies en definitieve oude IDs blijven bruikbaar (1.72829ms)
+✔ G3: contract 1.0, afgebroken reeksen en semantische tegenvoorbeelden (1.419679ms)
+✔ G3: verschillende controle-eisen en meerdere herhalingscycli blijven gescheiden (2.427634ms)
+✔ G3: ongeldige versies en tegenstrijdige feiten beschadigen de bestaande ledger niet (2.267215ms)
+✔ G3: onbekende en geërfde skillnamen worden niet als geldige vaardigheid behandeld (2.609045ms)
+✔ G3: geldige oude hulproutes migreren; defecte oude routes wissen geen historie (2.12341ms)
+✔ 1a: precies zes goedgekeurde IDs/varianten/tiers; overige bank niet actief (0.171016ms)
+✔ 1a: 12.000 generatorgevallen met onafhankelijk orakel, randen, seedreplay en volledige structuurdekking (873.327609ms)
+✔ 1a: v2 43.000 historische tuples blijven exact gelijk; actieve oude sessies blijven v2 (234.59704ms)
+✔ 1a H: herhaalde inhoud, hints, cosmetische keys en een tien-reeks geven geen beheersing (6.759681ms)
+✔ 1a: gemengde sessieseeds bereiken volledig bewijs en bewaren één historisch eerste feit (261.631589ms)
+✔ 1a G1/G3: ongelijke tiers, begrensde hulp/terugkeer, tien eerste antwoorden en stabiele exports (12.709352ms)
+✔ 1a: canonieke inhoud negeert presentatie en onbekendpositie; alle kleine getalfamilies bereikbaar (351.614596ms)
+✔ 1a: afrondingsranden en getalnotatie blijven exact via de gebruikte maker/corrector (0.746464ms)
+✔ 1a: G3-herhaling over sessies en herstel houdt huidig bewijs en eerste feiten gescheiden (63.684309ms)
+✔ 1a: alle 26 geselecteerde vaardigheden blijven bereikbaar bij verschillende tiers en herhalingsprioriteit (11.061473ms)
+✔ 1a: statische distributie is exact gelijk aan de canonieke bronbestanden (0.625894ms)
+✔ 1a: alle 231 geordende kleine families in zes antwoordrollen, brute-force unieke oplossing (383.048151ms)
+✔ Getalnamen volgen de Taalunie-spelling (vaste voorbeelden) (0.544193ms)
+✔ Getalnamen: eigen ontleder leest elke naam terug (0–200 000 en steekproef tot 1 miljard), namen zijn uniek (418.666152ms)
+✔ Alle vaardigheden, tiers en varianten: orakel, controle, determinisme, foutpatronen (250 seeds per combinatie) (1329.583467ms)
+✔ Tierdescriptoren: getalgebied en valkuilen zitten echt in de opgaven (62.433442ms)
+✔ Dekking per tier voldoet aan het bestaande beheersingsbeleid (≥4 inhouden, ≥2 structuren) en seeds spreiden (13.278172ms)
+✔ Notatie: punt als duizendtalscheiding wordt herkend als notatiefout, niet als goed (0.292086ms)
+✔ Ongeldige invoer wordt geweigerd (0.15367ms)
+✔ Ontwerpindex niet geladen: alleen de acht goedgekeurde nieuwe runtime-IDs bestaan (0.672764ms)
+✔ Alle vaardigheden × 5 tiers × alle varianten × 300 seeds: orakel, controle, foutpatronen, uitleg, geen lekken (1808.234902ms)
+ℹ aantallen: {"opgaven":25500,"orakel":25500,"controles":25500,"foutpatronen":66870,"foutAntwoorden":51959,"lekcontroles":25500}
+✔ Tiers: getalstructuur, overschrijdingen, nullen en niet-negatieve uitkomsten (287.32882ms)
+ℹ structuurcontroles: 60000
+✔ Tussenstappen: precies nul of één foute stap, keten consistent, verschillende fouttypen komen voor (39.32782ms)
+ℹ tussenstapopgaven: 6000; verdeling: {"rk.g.008:place-value-mixing":669,"rk.g.008:geen":731,"rk.g.008:carry-forgotten":1600,"rk.g.009:place-value-mixing":1072,"rk.g.009:geen":882,"rk.g.009:smaller-from-larger":228,"rk.g.009:compensation-direction":585,"rk.g.009:zero-skipped":154,"rk.g.009:borrow-not-reduced":79}
+✔ Variatie: dekking per tier volgens het bestaande beleid en spreiding tussen seeds (16.542064ms)
+✔ Inhoudssleutel = getalfamilie: omwisselen, inverse en plaats van de onbekende geven geen nieuwe inhoud (36.717202ms)
+ℹ familiecontroles: 7600; sleutels: 106
+✔ Vertaling naar fase-38-kernstructuren: alleen toegestane waarden, consistent met de getallen (37.761291ms)
+✔ Ongeldige invoer wordt geweigerd (0.240469ms)
+✔ Bestaande vaardigheden blijven werken: 20 productievaardigheden en 5 getalbegripgeneratoren (40.275083ms)
+ℹ regressie-opgaven: 6200
+✔ Ontwerpindex niet geladen: app gebruikt de versievaste productie-adapter (0.600627ms)
+✔ 1b: 10.000 cases, alle tiers/varianten, onafhankelijk orakel, afbakening en privé-antwoorden (483.198107ms)
+✔ 1b: woordvormen tegen vaste referenties; dezelfde waarde is geen nieuwe inhoud in andere presentatie (11.979583ms)
+✔ 1b: spaties strikt als duizendtalscheiding; breuken en decimaalpunt behouden hun betekenis (3.458483ms)
+✔ 1b: 55.000 oude 2.1-tuples blijven exact gelijk; 2.2 houdt alle bestaande vraaginhoud gelijk (418.214804ms)
+✔ 1b: hintlagen/telhulp zijn ondersteuning; uitleg pas na beoordeling en hervatten behoudt hintniveau (1.484407ms)
+✔ 1b H: dezelfde inhoud en succes met hulp leveren geen voortijdige beheersing (2.669935ms)
+✔ 1b: gemengde nieuwe/26 oude skills, onderbrekingen, verlies/herwinnen, herhaling en eerste feiten (100.21037ms)
+✔ 1b: tien nieuwe bronbestanden blijven exact gelijk aan statische distributie (0.492826ms)
+✔ 10 : 5: concrete diagnose, zonder gewijzigde score of kandidaat (0.377163ms)
+✔ bestaande foutpatronen sturen feedback in alle rekenmodules (0.116084ms)
+✔ getal, breuk en keuze: leeg, notatie en rekenfout (0.109133ms)
+✔ tabel en reeks: ontbrekend, onleesbaar, gedeeltelijk en fout (0.187811ms)
+✔ grafiek: behoud juiste onderdelen en benoem eerstvolgende stap (0.161902ms)
+✔ verbeteren en gerichte hints veranderen eerste bewijs en contract niet (0.308461ms)
+✔ fout antwoord onthult geen gegenereerde uitwerking (0.117245ms)
+✔ gevraagde deelsommen en onafhankelijke onderdelen (0.156062ms)
+✔ rest moet geheel en niet-negatief zijn en kleiner dan de deler (0.143164ms)
+✔ onafhankelijk orakel voor alle gegenereerde restopgaven (10.036232ms)
+✔ alle 36 vaardigheden en varianten hebben vooraf een antwoordvorm zonder antwoordlek (698.408076ms)
+✔ contextzinnen met 1, 2 en meerdere kinderen en voorwerpen (0.800986ms)
+✔ oude versies krijgen begrijpelijke presentatie maar houden generatoridentiteit (0.245867ms)
+✔ eerste antwoord en beheersingsbewijs blijven vast na tweeveldverbetering (0.322922ms)
+✔ notatie en vaktaal in opdracht en hint sluiten op elkaar aan (0.505905ms)
+✔ ontbrekende rest blijft onvolledig bij een verkeerd groepsaantal (0.099308ms)
+✔ Exacte voorbeelden: kern (getal.mjs), orakel en bestaande corrector (0.968375ms)
+✔ Alle 5 vaardigheden × 5 tiers × alle varianten × 400 seeds (4246.733602ms)
+ℹ aantallen: {"opgaven":42000,"orakel":42000,"controle-goed":42000,"controle-fout":62905,"foutpatronen":97903,"lekcontroles":42000,"taalcontroles":352189,"punt-botsing":296}
+✔ Tiers: decimalen, nullen, overschrijdingen, grensgevallen en lijnen per tier (366.557294ms)
+ℹ structuurcontroles: 45000
+✔ Gesloten dekking: alle voorgestelde structuren bereikbaar vanaf tier 3, en spreiding tussen seeds (81.158645ms)
+✔ Context is geen nieuw bewijs: zelfde getallen en handeling geven dezelfde contentKey (745.017547ms)
+ℹ kaal-contextparen met gelijke sleutel: 5149
+✔ Getallenlijn: data volgen het 1b-contract, zonder begin, stap of antwoord (128.058208ms)
+✔ Ongeldige invoer en isolatie: integratie in de app; bestaande vaardigheden ongewijzigd (2.653231ms)
+✔ rk.g.040 tier 1 product: 2000 seeds (131.98488ms)
+✔ rk.g.040 tier 1 missing: 2000 seeds (123.15617ms)
+✔ rk.g.040 tier 1 estimate: 2000 seeds (123.995774ms)
+✔ rk.g.040 tier 1 context: 2000 seeds (123.134167ms)
+✔ rk.g.040 tier 2 product: 2000 seeds (124.367288ms)
+✔ rk.g.040 tier 2 missing: 2000 seeds (138.277904ms)
+✔ rk.g.040 tier 2 estimate: 2000 seeds (81.279085ms)
+✔ rk.g.040 tier 2 context: 2000 seeds (128.507869ms)
+✔ rk.g.040 tier 3 product: 2000 seeds (130.977285ms)
+✔ rk.g.040 tier 3 missing: 2000 seeds (130.319093ms)
+✔ rk.g.040 tier 3 estimate: 2000 seeds (116.946189ms)
+✔ rk.g.040 tier 3 context: 2000 seeds (137.843435ms)
+✔ rk.g.040 tier 4 product: 2000 seeds (131.443602ms)
+✔ rk.g.040 tier 4 missing: 2000 seeds (132.108154ms)
+✔ rk.g.040 tier 4 estimate: 2000 seeds (117.586876ms)
+✔ rk.g.040 tier 4 context: 2000 seeds (136.742582ms)
+✔ rk.g.040 tier 5 product: 2000 seeds (160.910691ms)
+✔ rk.g.040 tier 5 missing: 2000 seeds (132.40652ms)
+✔ rk.g.040 tier 5 estimate: 2000 seeds (94.803404ms)
+✔ rk.g.040 tier 5 context: 2000 seeds (140.371719ms)
+✔ rk.g.041 tier 1 exact: 2000 seeds (125.559948ms)
+✔ rk.g.041 tier 1 round: 2000 seeds (138.581219ms)
+✔ rk.g.041 tier 1 context: 2000 seeds (131.44862ms)
+✔ rk.g.041 tier 2 exact: 2000 seeds (115.372872ms)
+✔ rk.g.041 tier 2 round: 2000 seeds (138.485636ms)
+✔ rk.g.041 tier 2 context: 2000 seeds (126.244251ms)
+✔ rk.g.041 tier 3 exact: 2000 seeds (124.172558ms)
+✔ rk.g.041 tier 3 round: 2000 seeds (147.914982ms)
+✔ rk.g.041 tier 3 context: 2000 seeds (132.743795ms)
+✔ rk.g.041 tier 4 exact: 2000 seeds (129.287915ms)
+✔ rk.g.041 tier 4 round: 2000 seeds (187.254489ms)
+✔ rk.g.041 tier 4 context: 2000 seeds (138.46216ms)
+✔ rk.g.041 tier 5 exact: 2000 seeds (134.439706ms)
+✔ rk.g.041 tier 5 round: 2000 seeds (150.649033ms)
+✔ rk.g.041 tier 5 context: 2000 seeds (143.012193ms)
+✔ rk.g.043 tier 1 to-decimal: 2000 seeds (127.006149ms)
+✔ rk.g.043 tier 1 to-fraction: 2000 seeds (110.287ms)
+✔ rk.g.043 tier 1 equivalent: 2000 seeds (97.804165ms)
+✔ rk.g.043 tier 1 approximate: 2000 seeds (114.854088ms)
+✔ rk.g.043 tier 2 to-decimal: 2000 seeds (116.488788ms)
+✔ rk.g.043 tier 2 to-fraction: 2000 seeds (104.233994ms)
+✔ rk.g.043 tier 2 equivalent: 2000 seeds (122.087616ms)
+✔ rk.g.043 tier 2 approximate: 2000 seeds (135.328732ms)
+✔ rk.g.043 tier 3 to-decimal: 2000 seeds (117.339759ms)
+✔ rk.g.043 tier 3 to-fraction: 2000 seeds (99.152999ms)
+✔ rk.g.043 tier 3 equivalent: 2000 seeds (112.636357ms)
+✔ rk.g.043 tier 3 approximate: 2000 seeds (130.411673ms)
+✔ rk.g.043 tier 4 to-decimal: 2000 seeds (122.312292ms)
+✔ rk.g.043 tier 4 to-fraction: 2000 seeds (104.590425ms)
+✔ rk.g.043 tier 4 equivalent: 2000 seeds (96.5945ms)
+✔ rk.g.043 tier 4 approximate: 2000 seeds (131.77652ms)
+✔ rk.g.043 tier 5 to-decimal: 2000 seeds (125.998194ms)
+✔ rk.g.043 tier 5 to-fraction: 2000 seeds (102.418433ms)
+✔ rk.g.043 tier 5 equivalent: 2000 seeds (97.873368ms)
+✔ rk.g.043 tier 5 approximate: 2000 seeds (130.969204ms)
+✔ Afrondingsgrenzen onafhankelijk, direct en exact (0.222192ms)
+✔ Equivalentie, breuknotatie en geen ongeoorloofde benadering (0.3415ms)
+✔ Ontwerp én runtime geregistreerd; ongeldige parameters en hoge seeds (0.420648ms)
+✔ Gelijke rekenfeiten in kale som en context geven dezelfde inhoudssleutel (4.701268ms)
+✔ Kernvoorbeelden onafhankelijk nagerekend en specifieke feedback bereikbaar (0.258405ms)
+✔ Eindnullen en equivalente exacte invoer behouden hun waarde (0.101161ms)
+✔ Voorbeeldquotiënten en omzettingen met exacte hulpmiddelen (0.072268ms)
+✔ Verwisselde factoren blijven hetzelfde rekenfeit (4.966584ms)
+✔ 2c historie: 492.500 volledige opgaven en 14 actieve saves exact gelijk aan main vóór integratie (2417.695158ms)
+✔ 2c: 80.000 geïntegreerde vragen; alle 160 tier/variantcombinaties via onafhankelijk exact orakel (4837.929179ms)
+✔ 2c afronden: zes echte structuren in ieder venster van twintig, zonder lager tieraanbod (2786.061385ms)
+✔ 2c G1/G2/G3: eigen bewijs, tier 1–5, hints/verbeteringen, herstel en één historisch eerste feit (353.521975ms)
+✔ 2c G2: één structuur, hintbewijs of lager-tierbewijs geeft geen beheersing (0.528739ms)
+✔ 2c gemengde tien: contract 1.0, stabiele exports, hervatten en afzonderlijke bewijsregistratie (4.951221ms)
+✔ 2c G1: alle 36 doelen blijven bereikbaar met sterk verschillende tiers en onderbrekingen (21.485985ms)
+ℹ tests 200
+ℹ suites 0
+ℹ pass 200
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34694.851779
+
+=== node --test --test-isolation=none bronnen/rekenlab/tests/model.test.mjs ===
+G2 matrix: 43000 unieke parametersets; nogmaals gegenereerd voor reproduceerbaarheid.
+Taal-/vormmatrix: 19800 opgaven, 40 vaardigheden, 5 tiers en alle varianten.
+Geïntegreerd exact orakel: 80000 vragen; 40 vaardigheid/tiers; 160 variant/tiers.
+Afronddekking: 3300/3300 vensters van 20, tiers 3–5.
+Bouwronde 4A: {"questions":80000,"patterns":112000,"misconceptions":44000,"choices":136000,"reproductions":80000,"contextSwitches":80000,"coverageKeys":40}
+Verhoudingen: 80000 runtimevragen onafhankelijk exact gecontroleerd.
+✔ 20.000 opgaven: onafhankelijk orakel, alle tiers/varianten, herhaalbaarheid en antwoordvormen (2808.323014ms)
+✔ exacte rationale invoer, equivalente breuken en notatie zijn afzonderlijk (0.298915ms)
+✔ grafiek: waarden, schaal, unieke punten en hele lijn apart beoordelen (1.085609ms)
+✔ adaptiviteit: stabiel, per vaardigheid, hints, herhaling en drempels (10.960586ms)
+✔ sessie: tien antwoorden, gemengd, afbreken, hints, export en idempotentie (2.883229ms)
+✔ voorvaardigheid en terugkeer; vermoeden pas na herhaling; herstel pending (1.132799ms)
+✔ eerste beheersing komt over sessies en herhaalde verwerking slechts één keer (31.645291ms)
+✔ versiegrens, relatie bij uitgifte en ondersteuning over een sessiegrens (1.999712ms)
+✔ G1: 1.200 zelfstandige successen houden variatie en beheersing, ook na hervatten (223.521875ms)
+✔ G1: oude historie van honderd antwoorden kiest na migratie de volgende variant (1.206499ms)
+✔ G1: ondersteuningsmodus bouwt via zelfstandige herchecks op tot tier 5 (21.414534ms)
+✔ G1: hints bewijzen geen voorkennis of geslaagde zelfstandige hercheck (2.19333ms)
+✔ G1: lagere tiers leveren geen doel-tier-beheersing of promotie (0.321169ms)
+✔ G1: voorvaardigheid keert na twee zelfstandige successen terug op eigen niveau (0.881455ms)
+✔ G1: blijvend falende voorvaardigheid is begrensd en veroorzaakt geen recursieve keten (11.080243ms)
+✔ G1: hints op voorvaardigheid tellen niet als succes; na begrensde hulp toch hercheck (0.575789ms)
+✔ G1: routes en hercheck over reeksgrens, afbreken, selectie wisselen en hervatten (2.068264ms)
+✔ G1: oude opgeslagen hulproute en terugkeermarkering blijven bruikbaar (0.718992ms)
+✔ G1: twee verschillende hulproutes overschrijven elkaar niet (31.660623ms)
+✔ G1: afgebroken lagere-tier-opgave verbruikt geen succes of hercheck (0.564302ms)
+✔ G1: sterke tafels en blijvend zwakke breuken krijgen beide opgaven in iedere reeks (20.689272ms)
+✔ G1: herhaling krijgt voorrang zonder de overige geselecteerde vaardigheden te verdringen (10.686015ms)
+✔ G1: tien één-opgave-afbrekingen beginnen niet telkens bij dezelfde vaardigheid (1.923027ms)
+✔ G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakelijke herhaling (24.089994ms)
+✔ G2: 43.000 nieuwe opgaven, onafhankelijk orakel, alle tiers/varianten en gespreide seeds (10899.955269ms)
+✔ G2: 20.000 oude opgaven zijn exact gelijk aan de vóór G2 vastgelegde SHA-256 (169.165849ms)
+✔ G2: oude actieve opgaven behouden versie en oude sessie blijft versie 1 (1.784404ms)
+✔ G2 H: ook het afronden van een oude sessie verleent geen nieuwe claim zonder inhoudsdekking (0.761377ms)
+✔ G2: bestaande beheersing heeft een begrensde overgang, eerste feit blijft gelijk (10.732612ms)
+✔ G2: overgang is geen permanente vrijstelling voor vrijwel identiek nieuw bewijs (2.662044ms)
+✔ G2: tafeltiers zijn cumulatief; hogere tiers registreren toepassen/splitsen (11.210386ms)
+✔ G2: tierdescriptoren begrenzen voorkennis en veranderen meer dan getalgrootte (53.538828ms)
+✔ G2: ongebruikte of cosmetische gegevens maken geen nieuwe inhoudssleutel (24.393557ms)
+✔ G2: volgordepatronen zijn onjuist en slaan op de zichtbare som (118.026833ms)
+✔ G2: onbekende factor diagnosticeert geen som van de verborgen en bekende factor (0.215642ms)
+✔ G2: rest nul, volle groepjes, losse rest en extra busje worden onderscheiden (6.598061ms)
+✔ G2: herkenbare breukfouten zijn vermoedens, met taakgebonden vervolg (3.734986ms)
+✔ G2: 1/2 + 1/4 = 2/6 leidt pas na een tweede verwante fout tot een vermoeden (1.311338ms)
+✔ G2: additie wisselt operandvolgorde en equivalente antwoorden blijven geldig (6.075801ms)
+✔ G2: andere notatie is niet automatisch een vermoeden van onvolledig vereenvoudigen (0.11381ms)
+✔ G2: negatieve/decimale coördinaten en constructie over het echte x-interval (1.48706ms)
+✔ G2 H: één tafelfeit in twee presentaties bewijst geen beheersing (36.075432ms)
+✔ G2 H: inhoudsbeleid geldt per vaardigheid en is configureerbaar (3.243622ms)
+✔ G2 D: tafel-7-hiaten blijven gericht bereikbaar, zonder andere doelen te verdringen (96.5968ms)
+✔ G2 D: gerichte basisherhaling vervangt geen G1-voorvaardigheidshercheck op eigen niveau (0.541318ms)
+✔ G2: iedere vaardigheid kan met echt gevarieerde opgaven beheersing aantonen (2.760952ms)
+✔ G2: uitvoer blijft door de bestaande ongewijzigde Rekenhuis-validator geaccepteerd (4.342834ms)
+✔ G3: oude streak twee plus één nieuw antwoord vernieuwt geen herhaling (7.465365ms)
+✔ G3: vóór/op/na interval en per-vaardigheidsinterval zijn exact configureerbaar (23.490108ms)
+✔ G3: nieuwe gevarieerde herhaling sluit af en start volgende interval bij bewijsdatum (5.602334ms)
+✔ G3: gedeeltelijk resultaat, fout en hint blijven bewaard na sessiegrens en herstel (5.109548ms)
+✔ G3: verlies, tierverlaging en herwinnen behouden herhaling en historisch eerste feit (8.777734ms)
+✔ G3: lagere ondersteuning kan geen hogere herhalingscontrole afronden (32.483128ms)
+✔ G3: hogere tier vraagt nieuw bewijs, promotie en controle zijn losgekoppeld (12.039263ms)
+✔ G3: vóór de controle uitgegeven opgave telt niet als nieuw herhalingsbewijs (10.364213ms)
+✔ G3: één vrijwel identiek feit blijft onvoldoende herhalingsbewijs (7.725043ms)
+✔ G3: gemengde reeksen, afbreken en herstel blijven eerlijk bij mislukte herhaling (98.601669ms)
+✔ G3: actieve export-ID volgt inhoud; herhalen, herstel en verbeteringen veranderen haar niet (0.974495ms)
+✔ G3: definitieve resultaat-ID verschilt van voltooiingsmarker en blijft stabiel (8.33266ms)
+✔ G3: dubbele indiening na herladen verandert bewijs of gebeurtenissen niet (11.238938ms)
+✔ G3: ID-hergebruik, ongeldige parameters en vreemde verbeterpogingen worden afgewezen (3.064635ms)
+✔ G3: beschadigde sessie verwijdert geen geldige historie of eerste feiten (2.484018ms)
+✔ G3: ongeldige vaardigheid/planner/review wordt afzonderlijk geïsoleerd (4.915078ms)
+✔ G3: herstel benut aanwezige eerste gebeurtenis en verzint ontbrekend historisch feit niet (14.132232ms)
+✔ G3: bestaande G1/G2-sessies en definitieve oude IDs blijven bruikbaar (25.810964ms)
+✔ G3: contract 1.0, afgebroken reeksen en semantische tegenvoorbeelden (3.714295ms)
+✔ G3: verschillende controle-eisen en meerdere herhalingscycli blijven gescheiden (4.171618ms)
+✔ G3: ongeldige versies en tegenstrijdige feiten beschadigen de bestaande ledger niet (3.814845ms)
+✔ G3: onbekende en geërfde skillnamen worden niet als geldige vaardigheid behandeld (5.92144ms)
+✔ G3: geldige oude hulproutes migreren; defecte oude routes wissen geen historie (3.978069ms)
+✔ 1a: precies zes goedgekeurde IDs/varianten/tiers; overige bank niet actief (0.215131ms)
+✔ 1a: 12.000 generatorgevallen met onafhankelijk orakel, randen, seedreplay en volledige structuurdekking (4516.601556ms)
+✔ 1a: v2 43.000 historische tuples blijven exact gelijk; actieve oude sessies blijven v2 (962.08321ms)
+✔ 1a H: herhaalde inhoud, hints, cosmetische keys en een tien-reeks geven geen beheersing (13.714765ms)
+✔ 1a: gemengde sessieseeds bereiken volledig bewijs en bewaren één historisch eerste feit (794.18631ms)
+✔ 1a G1/G3: ongelijke tiers, begrensde hulp/terugkeer, tien eerste antwoorden en stabiele exports (21.057026ms)
+✔ 1a: canonieke inhoud negeert presentatie en onbekendpositie; alle kleine getalfamilies bereikbaar (1372.389197ms)
+✔ 1a: afrondingsranden en getalnotatie blijven exact via de gebruikte maker/corrector (2.075939ms)
+✔ 1a: G3-herhaling over sessies en herstel houdt huidig bewijs en eerste feiten gescheiden (253.759372ms)
+✔ 1a: alle 26 geselecteerde vaardigheden blijven bereikbaar bij verschillende tiers en herhalingsprioriteit (79.539663ms)
+✔ 1a: statische distributie is exact gelijk aan de canonieke bronbestanden (3.783038ms)
+✔ 1a: alle 231 geordende kleine families in zes antwoordrollen, brute-force unieke oplossing (1219.248752ms)
+✔ Getalnamen volgen de Taalunie-spelling (vaste voorbeelden) (1.007804ms)
+✔ Getalnamen: eigen ontleder leest elke naam terug (0–200 000 en steekproef tot 1 miljard), namen zijn uniek (1959.215596ms)
+✔ Alle vaardigheden, tiers en varianten: orakel, controle, determinisme, foutpatronen (250 seeds per combinatie) (4791.723706ms)
+✔ Tierdescriptoren: getalgebied en valkuilen zitten echt in de opgaven (329.649829ms)
+✔ Dekking per tier voldoet aan het bestaande beheersingsbeleid (≥4 inhouden, ≥2 structuren) en seeds spreiden (79.666234ms)
+✔ Notatie: punt als duizendtalscheiding wordt herkend als notatiefout, niet als goed (0.419195ms)
+✔ Ongeldige invoer wordt geweigerd (0.211706ms)
+✔ Ontwerpindex niet geladen: alleen de acht goedgekeurde nieuwe runtime-IDs bestaan (3.543831ms)
+✔ Alle vaardigheden × 5 tiers × alle varianten × 300 seeds: orakel, controle, foutpatronen, uitleg, geen lekken (8504.258699ms)
+ℹ aantallen: {"opgaven":25500,"orakel":25500,"controles":25500,"foutpatronen":66870,"foutAntwoorden":51959,"lekcontroles":25500}
+✔ Tiers: getalstructuur, overschrijdingen, nullen en niet-negatieve uitkomsten (937.529525ms)
+ℹ structuurcontroles: 60000
+✔ Tussenstappen: precies nul of één foute stap, keten consistent, verschillende fouttypen komen voor (167.934025ms)
+ℹ tussenstapopgaven: 6000; verdeling: {"rk.g.008:place-value-mixing":669,"rk.g.008:geen":731,"rk.g.008:carry-forgotten":1600,"rk.g.009:place-value-mixing":1072,"rk.g.009:geen":882,"rk.g.009:smaller-from-larger":228,"rk.g.009:compensation-direction":585,"rk.g.009:zero-skipped":154,"rk.g.009:borrow-not-reduced":79}
+✔ Variatie: dekking per tier volgens het bestaande beleid en spreiding tussen seeds (85.629364ms)
+✔ Inhoudssleutel = getalfamilie: omwisselen, inverse en plaats van de onbekende geven geen nieuwe inhoud (126.224066ms)
+ℹ familiecontroles: 7600; sleutels: 106
+✔ Vertaling naar fase-38-kernstructuren: alleen toegestane waarden, consistent met de getallen (99.704157ms)
+✔ Ongeldige invoer wordt geweigerd (1.071259ms)
+✔ Bestaande vaardigheden blijven werken: 20 productievaardigheden en 5 getalbegripgeneratoren (161.314693ms)
+ℹ regressie-opgaven: 6200
+✔ Ontwerpindex niet geladen: app gebruikt de versievaste productie-adapter (0.686135ms)
+✔ 1b: 10.000 cases, alle tiers/varianten, onafhankelijk orakel, afbakening en privé-antwoorden (1996.70039ms)
+✔ 1b: woordvormen tegen vaste referenties; dezelfde waarde is geen nieuwe inhoud in andere presentatie (34.364985ms)
+✔ 1b: spaties strikt als duizendtalscheiding; breuken en decimaalpunt behouden hun betekenis (4.308922ms)
+✔ 1b: 55.000 oude 2.1-tuples blijven exact gelijk; 2.2 houdt alle bestaande vraaginhoud gelijk (1016.622845ms)
+✔ 1b: hintlagen/telhulp zijn ondersteuning; uitleg pas na beoordeling en hervatten behoudt hintniveau (1.573008ms)
+✔ 1b H: dezelfde inhoud en succes met hulp leveren geen voortijdige beheersing (36.362005ms)
+✔ 1b: gemengde nieuwe/26 oude skills, onderbrekingen, verlies/herwinnen, herhaling en eerste feiten (242.423275ms)
+✔ 1b: tien nieuwe bronbestanden blijven exact gelijk aan statische distributie (0.568699ms)
+✔ 10 : 5: concrete diagnose, zonder gewijzigde score of kandidaat (0.379637ms)
+✔ bestaande foutpatronen sturen feedback in alle rekenmodules (0.119238ms)
+✔ getal, breuk en keuze: leeg, notatie en rekenfout (0.457933ms)
+✔ tabel en reeks: ontbrekend, onleesbaar, gedeeltelijk en fout (0.178677ms)
+✔ grafiek: behoud juiste onderdelen en benoem eerstvolgende stap (0.162282ms)
+✔ verbeteren en gerichte hints veranderen eerste bewijs en contract niet (0.304174ms)
+✔ fout antwoord onthult geen gegenereerde uitwerking (0.120419ms)
+✔ gevraagde deelsommen en onafhankelijke onderdelen (0.211305ms)
+✔ rest moet geheel en niet-negatief zijn en kleiner dan de deler (0.193699ms)
+✔ onafhankelijk orakel voor alle gegenereerde restopgaven (16.059931ms)
+✔ alle 40 vaardigheden en varianten hebben vooraf een antwoordvorm zonder antwoordlek (1367.873049ms)
+✔ contextzinnen met 1, 2 en meerdere kinderen en voorwerpen (2.316698ms)
+✔ oude versies krijgen begrijpelijke presentatie maar houden generatoridentiteit (0.357714ms)
+✔ eerste antwoord en beheersingsbewijs blijven vast na tweeveldverbetering (2.81336ms)
+✔ notatie en vaktaal in opdracht en hint sluiten op elkaar aan (0.525254ms)
+✔ ontbrekende rest blijft onvolledig bij een verkeerd groepsaantal (0.103524ms)
+✔ Exacte voorbeelden: kern (getal.mjs), orakel en bestaande corrector (4.360298ms)
+✔ Alle 5 vaardigheden × 5 tiers × alle varianten × 400 seeds (9404.777145ms)
+ℹ aantallen: {"opgaven":42000,"orakel":42000,"controle-goed":42000,"controle-fout":62905,"foutpatronen":97903,"lekcontroles":42000,"taalcontroles":352189,"punt-botsing":296}
+✔ Tiers: decimalen, nullen, overschrijdingen, grensgevallen en lijnen per tier (1299.572551ms)
+ℹ structuurcontroles: 45000
+✔ Gesloten dekking: alle voorgestelde structuren bereikbaar vanaf tier 3, en spreiding tussen seeds (251.533187ms)
+✔ Context is geen nieuw bewijs: zelfde getallen en handeling geven dezelfde contentKey (1631.517906ms)
+ℹ kaal-contextparen met gelijke sleutel: 5149
+✔ Getallenlijn: data volgen het 1b-contract, zonder begin, stap of antwoord (228.895879ms)
+✔ Ongeldige invoer en isolatie: integratie in de app; bestaande vaardigheden ongewijzigd (4.315603ms)
+✔ rk.g.040 tier 1 product: 2000 seeds (264.416059ms)
+✔ rk.g.040 tier 1 missing: 2000 seeds (304.673782ms)
+✔ rk.g.040 tier 1 estimate: 2000 seeds (204.89688ms)
+✔ rk.g.040 tier 1 context: 2000 seeds (271.344638ms)
+✔ rk.g.040 tier 2 product: 2000 seeds (235.610809ms)
+✔ rk.g.040 tier 2 missing: 2000 seeds (273.537669ms)
+✔ rk.g.040 tier 2 estimate: 2000 seeds (117.442075ms)
+✔ rk.g.040 tier 2 context: 2000 seeds (218.687078ms)
+✔ rk.g.040 tier 3 product: 2000 seeds (312.628935ms)
+✔ rk.g.040 tier 3 missing: 2000 seeds (293.703499ms)
+✔ rk.g.040 tier 3 estimate: 2000 seeds (371.758694ms)
+✔ rk.g.040 tier 3 context: 2000 seeds (218.887668ms)
+✔ rk.g.040 tier 4 product: 2000 seeds (263.376407ms)
+✔ rk.g.040 tier 4 missing: 2000 seeds (183.472304ms)
+✔ rk.g.040 tier 4 estimate: 2000 seeds (210.316912ms)
+✔ rk.g.040 tier 4 context: 2000 seeds (288.221521ms)
+✔ rk.g.040 tier 5 product: 2000 seeds (209.72741ms)
+✔ rk.g.040 tier 5 missing: 2000 seeds (225.000294ms)
+✔ rk.g.040 tier 5 estimate: 2000 seeds (175.895994ms)
+✔ rk.g.040 tier 5 context: 2000 seeds (198.730414ms)
+✔ rk.g.041 tier 1 exact: 2000 seeds (241.506877ms)
+✔ rk.g.041 tier 1 round: 2000 seeds (293.559939ms)
+✔ rk.g.041 tier 1 context: 2000 seeds (314.052479ms)
+✔ rk.g.041 tier 2 exact: 2000 seeds (258.864398ms)
+✔ rk.g.041 tier 2 round: 2000 seeds (244.170241ms)
+✔ rk.g.041 tier 2 context: 2000 seeds (177.441334ms)
+✔ rk.g.041 tier 3 exact: 2000 seeds (224.339656ms)
+✔ rk.g.041 tier 3 round: 2000 seeds (210.918747ms)
+✔ rk.g.041 tier 3 context: 2000 seeds (166.584977ms)
+✔ rk.g.041 tier 4 exact: 2000 seeds (266.291534ms)
+✔ rk.g.041 tier 4 round: 2000 seeds (254.641023ms)
+✔ rk.g.041 tier 4 context: 2000 seeds (248.674404ms)
+✔ rk.g.041 tier 5 exact: 2000 seeds (191.601043ms)
+✔ rk.g.041 tier 5 round: 2000 seeds (203.208363ms)
+✔ rk.g.041 tier 5 context: 2000 seeds (233.140536ms)
+✔ rk.g.043 tier 1 to-decimal: 2000 seeds (165.259866ms)
+✔ rk.g.043 tier 1 to-fraction: 2000 seeds (218.807343ms)
+✔ rk.g.043 tier 1 equivalent: 2000 seeds (204.825047ms)
+✔ rk.g.043 tier 1 approximate: 2000 seeds (231.215979ms)
+✔ rk.g.043 tier 2 to-decimal: 2000 seeds (241.171784ms)
+✔ rk.g.043 tier 2 to-fraction: 2000 seeds (162.684231ms)
+✔ rk.g.043 tier 2 equivalent: 2000 seeds (176.933925ms)
+✔ rk.g.043 tier 2 approximate: 2000 seeds (186.476813ms)
+✔ rk.g.043 tier 3 to-decimal: 2000 seeds (207.745007ms)
+✔ rk.g.043 tier 3 to-fraction: 2000 seeds (122.069171ms)
+✔ rk.g.043 tier 3 equivalent: 2000 seeds (156.305457ms)
+✔ rk.g.043 tier 3 approximate: 2000 seeds (215.661305ms)
+✔ rk.g.043 tier 4 to-decimal: 2000 seeds (205.675918ms)
+✔ rk.g.043 tier 4 to-fraction: 2000 seeds (188.239324ms)
+✔ rk.g.043 tier 4 equivalent: 2000 seeds (233.107293ms)
+✔ rk.g.043 tier 4 approximate: 2000 seeds (394.686183ms)
+✔ rk.g.043 tier 5 to-decimal: 2000 seeds (316.516924ms)
+✔ rk.g.043 tier 5 to-fraction: 2000 seeds (188.206635ms)
+✔ rk.g.043 tier 5 equivalent: 2000 seeds (189.992372ms)
+✔ rk.g.043 tier 5 approximate: 2000 seeds (265.44255ms)
+✔ Afrondingsgrenzen onafhankelijk, direct en exact (0.457313ms)
+✔ Equivalentie, breuknotatie en geen ongeoorloofde benadering (0.345777ms)
+✔ Ontwerp én runtime geregistreerd; ongeldige parameters en hoge seeds (0.4959ms)
+✔ Gelijke rekenfeiten in kale som en context geven dezelfde inhoudssleutel (8.689744ms)
+✔ Kernvoorbeelden onafhankelijk nagerekend en specifieke feedback bereikbaar (0.34834ms)
+✔ Eindnullen en equivalente exacte invoer behouden hun waarde (0.152327ms)
+✔ Voorbeeldquotiënten en omzettingen met exacte hulpmiddelen (0.129603ms)
+✔ Verwisselde factoren blijven hetzelfde rekenfeit (6.843938ms)
+✔ 2c historie: 492.500 volledige opgaven en 14 actieve saves exact gelijk aan main vóór integratie (4986.001301ms)
+✔ 2c: 80.000 geïntegreerde vragen; alle 160 tier/variantcombinaties via onafhankelijk exact orakel (10950.301665ms)
+✔ 2c afronden: zes echte structuren in ieder venster van twintig, zonder lager tieraanbod (6752.150313ms)
+✔ 2c G1/G2/G3: eigen bewijs, tier 1–5, hints/verbeteringen, herstel en één historisch eerste feit (741.12381ms)
+✔ 2c G2: één structuur, hintbewijs of lager-tierbewijs geeft geen beheersing (0.882998ms)
+✔ 2c gemengde tien: contract 1.0, stabiele exports, hervatten en afzonderlijke bewijsregistratie (38.918644ms)
+✔ 2c G1: alle 36 doelen blijven bereikbaar met sterk verschillende tiers en onderbrekingen (26.641384ms)
+✔ rk.v.001 tier 1 relatie: 2000 seeds (136.746406ms)
+✔ rk.v.001 tier 1 referentie: 2000 seeds (178.789313ms)
+✔ rk.v.001 tier 2 relatie: 2000 seeds (215.898876ms)
+✔ rk.v.001 tier 2 referentie: 2000 seeds (111.701855ms)
+✔ rk.v.001 tier 3 relatie: 2000 seeds (155.721007ms)
+✔ rk.v.001 tier 3 referentie: 2000 seeds (132.784876ms)
+✔ rk.v.001 tier 4 relatie: 2000 seeds (174.001105ms)
+✔ rk.v.001 tier 4 referentie: 2000 seeds (203.179777ms)
+✔ rk.v.001 tier 5 relatie: 2000 seeds (197.164586ms)
+✔ rk.v.001 tier 5 referentie: 2000 seeds (169.953061ms)
+✔ rk.v.002 tier 1 gelijke: 2000 seeds (205.895732ms)
+✔ rk.v.002 tier 1 afwijkende: 2000 seeds (129.832132ms)
+✔ rk.v.002 tier 2 gelijke: 2000 seeds (194.093662ms)
+✔ rk.v.002 tier 2 afwijkende: 2000 seeds (203.196002ms)
+✔ rk.v.002 tier 3 gelijke: 2000 seeds (216.461896ms)
+✔ rk.v.002 tier 3 afwijkende: 2000 seeds (101.43055ms)
+✔ rk.v.002 tier 4 gelijke: 2000 seeds (108.805601ms)
+✔ rk.v.002 tier 4 afwijkende: 2000 seeds (83.376488ms)
+✔ rk.v.002 tier 5 gelijke: 2000 seeds (97.513332ms)
+✔ rk.v.002 tier 5 afwijkende: 2000 seeds (102.479724ms)
+✔ rk.v.003 tier 1 vooruit: 2000 seeds (85.766953ms)
+✔ rk.v.003 tier 1 schaalstap: 2000 seeds (81.487276ms)
+✔ rk.v.003 tier 2 vooruit: 2000 seeds (67.729888ms)
+✔ rk.v.003 tier 2 schaalstap: 2000 seeds (63.482677ms)
+✔ rk.v.003 tier 3 vooruit: 2000 seeds (91.123705ms)
+✔ rk.v.003 tier 3 schaalstap: 2000 seeds (65.141754ms)
+✔ rk.v.003 tier 4 vooruit: 2000 seeds (115.069127ms)
+✔ rk.v.003 tier 4 schaalstap: 2000 seeds (118.778393ms)
+✔ rk.v.003 tier 5 vooruit: 2000 seeds (111.009131ms)
+✔ rk.v.003 tier 5 schaalstap: 2000 seeds (110.145567ms)
+✔ rk.v.004 tier 1 direct: 2000 seeds (204.477326ms)
+✔ rk.v.004 tier 1 omgekeerd: 2000 seeds (189.975498ms)
+✔ rk.v.004 tier 2 direct: 2000 seeds (157.576111ms)
+✔ rk.v.004 tier 2 omgekeerd: 2000 seeds (138.293255ms)
+✔ rk.v.004 tier 3 direct: 2000 seeds (152.240255ms)
+✔ rk.v.004 tier 3 omgekeerd: 2000 seeds (133.926938ms)
+✔ rk.v.004 tier 4 direct: 2000 seeds (163.28281ms)
+✔ rk.v.004 tier 4 omgekeerd: 2000 seeds (157.840055ms)
+✔ rk.v.004 tier 5 direct: 2000 seeds (158.813479ms)
+✔ rk.v.004 tier 5 omgekeerd: 2000 seeds (225.243426ms)
+✔ parameters en seedgrenzen (3.281919ms)
+✔ volledige gesloten dekking en werkelijk uitgevoerde aantallen (0.363192ms)
+✔ 4A historie: 227.500 volledige 2.3.0-opgaven en 36 saves exact gelijk aan actuele main (3224.490444ms)
+✔ 4A runtime: 80.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek (5168.491312ms)
+✔ 4A G1/G2/G3: doorstroming, hintstatus, verbeteringen, herstel en één primair beheersingsfeit (154.341323ms)
+✔ 4A ondersteuning en inhoudelijk bewijs: lager niveau, hints en één structuur zijn onvoldoende (2.286694ms)
+✔ 4A gemengde reeks: tien eerste antwoorden, idempotent, contract 1.0 en geen b.quantity-credit (3.632183ms)
+✔ 4A herhaalde conceptuele fout: concrete feedback en geen verzonnen voorkennisroute (1.249966ms)
+ℹ tests 248
+ℹ suites 0
+ℹ pass 248
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109659.58892
+
+=== node --test --test-isolation=none bronnen/rekenhuis/tests/model.test.mjs ===
+✔ 5G: exacte twintig levels, tachtig rechten en tien sets uit 5F (1.612005ms)
+✔ 5G: XP onafhankelijk van booster, hulp, beheersing en onder-niveau munten (6.083749ms)
+✔ 5G: vier eerste antwoorden, twee reeksen en varianten; bewijs blijft (1.578366ms)
+✔ 5G: geen bewijs met hints, onder niveau, één variant of herhaalde vragen (0.905171ms)
+✔ 5G: oud schema 1–4 behoudt alle economie en bezit; migratie is idempotent (18.051159ms)
+✔ 5G: legacysets uit eigen bezit, voorbeelden en duplicaten tellen niet; claims blijven (22.237989ms)
+✔ 5G: nieuwe set wacht op albumrecht zonder aankopen te blokkeren (2.052453ms)
+✔ 5G: dubbele ontvangst/twee tabs en oude backup behouden XP precies eenmaal (3.51745ms)
+✔ 5G: oude/nieuwe baseline menging behoudt hoogwater in beide importvolgorden (5.179059ms)
+✔ 5G: beschadigde XP, bewijs, rechten, claims en onbekende versie geweigerd (5.940536ms)
+✔ 5G: voldoende XP zonder bewijs stopt op 8; basisbouw blijft open; vier vaardigheden openen 20 (24.541026ms)
+✔ 5G: vier-naar-vijf bewaart tuinplaatsing, booster en alle negen oude sets (78.81757ms)
+✔ 5A: echte corrector, 0/5/10, niveaus, hulp en stabiele summary-ID’s (20.726634ms)
+✔ 5A: echte eerste beheersing over reeksen, herhaling geeft geen nieuw feit/bonus (23.440143ms)
+✔ 5A: aborted/active, misvormd en dubbele gebeurtenissen wijzigen niets (1.334601ms)
+✔ 5A: gelijktijdig tien keer dezelfde reeks, twee verschillende reeksen en boosters (37.594647ms)
+✔ 5A: falende write/read, beschadiging en ontbrekende Web Locks betalen nooit onbevestigd (1.289023ms)
+✔ 5A: verouderde huis-tab kan beloning niet overschrijven (0.442781ms)
+✔ 5A: bestaande fase-1/2/3-saves, oudere backup en export/import houden beloningen (43.630066ms)
+✔ fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek (2.17821ms)
+✔ twintig binnencatalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s (2.843093ms)
+✔ beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde (0.648327ms)
+✔ vloerkleed, meubels en wandlagen: mengen mag, botsingen binnen een laag niet (0.233389ms)
+✔ renderer tekent achterste meubels vóór voorste meubels en gronddecoratie onder meubels (0.272397ms)
+✔ isometrische omrekening en begrensde camera zijn onafhankelijk van afbeeldingen (0.337584ms)
+✔ beschadigde ontwerpkeuze of camera wordt vóór import afgewezen (1.06538ms)
+✔ bouwprijzen, eenmalige betaling en startmunten buiten het bouwlevel (264.793878ms)
+✔ vier bouwrichtingen sluiten aan; kamerbotsingen worden voor betaling geweigerd (1220.650387ms)
+✔ deuren en brede doorgangen houden een vrije tegel aan beide kanten (701.683364ms)
+✔ meubels en afwerkingen blijven per kamer; opbergen laat kamerwissel toe (318.040951ms)
+✔ verdiepingen worden éénmaal gekocht en hebben kamers en trapverbindingen (341.551086ms)
+✔ fase-1- en fase-2-bestanden behouden munten, boosters, meubels, voorbeelden en camera’s (8.614424ms)
+✔ voorbeelden blijven 6×6 en onafhankelijk van betaalde kamers en doorgangen (241.594598ms)
+✔ huisimport weigert losse kamers, overlap, foute deuren, trappen en bouwbonnen (446.65414ms)
+✔ overzichtgrenzen en cameraruimte groeien met het huis; andere verdiepingen blijven apart (233.27629ms)
+✔ zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten (3.636356ms)
+✔ buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen (2014.634692ms)
+✔ voetafdrukken, huiszone en kavelgrenzen worden onafhankelijk van afbeeldingen bewaakt (2114.738542ms)
+✔ tuinpaden mogen onder gewone tuinmeubels, nooit onder een bouwproject (1649.703529ms)
+✔ buitenkavel kopen: vier richtingen, prijs, aansluiten, dubbel plan en onvoldoende saldo (8416.511154ms)
+✔ grote projecten passen alleen op sportgrond en mogen niet over de perceelrand steken (13635.159561ms)
+✔ ieder project heeft zichtbare betaalde fasen en een afzonderlijke voortgang, zonder dubbele betaling (8813.986333ms)
+✔ afgewezen fase zonder saldo of met oud actienummer wijzigt geen project (2697.584254ms)
+✔ project verplaatsen en draaien bewaart de bouwfase en reserveert de volledige eindmaat (1498.511467ms)
+✔ huisuitbreiding en tuin houden wederzijds ruimte vrij zonder bestaande functies te blokkeren (2180.09457ms)
+✔ fase 1, 2 en 3 migreren verliesvrij; bovenverdieping, bouwlevel en boosters blijven behouden (7.963959ms)
+✔ beschadigde kavels, locaties, fasen, betalingen en camera worden vóór import geweigerd (1567.947309ms)
+✔ wereldkader en camera groeien mee; dieptevolgorde en grondlagen blijven geometrisch (1182.918065ms)
+✔ 72 proefassets behouden bronmaat, vloeranker en oorspronkelijke geometrie; alle verwijzingen zijn lokaal (13.131505ms)
+✔ proef beperkt zich tot Cozy-startkamer en eerste tuin; de spelstaat verandert niet (0.597832ms)
+✔ voorgestelde tekst-/knopcombinaties halen minimaal 4,5:1 contrast (0.249743ms)
+✔ het originele, door de opdrachtgever aangeleverde referentiebestand is ongewijzigd vastgelegd (0.787426ms)
+✔ los beoordelingsbestand bevat één valide kamer en tuin, zonder nieuwe gebieden of proefopslagvelden (3.816498ms)
+✔ 4C presenteert dezelfde boom met vier lokale, controleerbare aanzichten en hetzelfde grondcontact (1.281523ms)
+✔ 4C-beeldadapter gebruikt wereldanker, verandert geen hitgebied en is idempotent via padherkenning (6.389899ms)
+✔ beoordelingsscènes plaatsen 1/4/16/32 bomen legaal en bewaren normale voortgang (88.175038ms)
+✔ 4D bewaart acht artikelcontracten, normale beeldpaden en 4C-boommetadata (0.756529ms)
+✔ 4D-proefopslag raakt gewone voortgang niet, ook niet bij import of beschadigde proef (73.750302ms)
+✔ alle acht proefartikelen draaien, verplaatsen en opbergen met ongewijzigde botsingen en saves (150.328317ms)
+✔ nieuwe beelden hebben gecontroleerde bytes, bronankers, vier richtingen en afgesproken budget (2.854451ms)
+✔ 99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3 (7.107351ms)
+✔ alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand (7.618044ms)
+✔ startmunten tellen niet als verdiend; niveaus en bonussen (0.46188ms)
+✔ ×2 en ×3 vermenigvuldigen uitsluitend passende/hogere goede antwoorden (0.73648ms)
+✔ gemengde reeks, hint, dubbele sessie en eerste beheersing (0.504112ms)
+✔ afgebroken en ongeldige resultaten; misvormde invoer wijzigt niets (0.852833ms)
+✔ echte Practice.summary zonder wijzigingen aan rekengenerator (1.812536ms)
+✔ aankopen, saldo, onbekende producten en unieke inventaris (0.168051ms)
+✔ plaatsen, bezetting, rand, draaien, verplaatsen en opbergen (0.18754ms)
+✔ opslag, export/import, dubbele resultaten na herstel en beschadiging (2.654833ms)
+✔ actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets (0.650632ms)
+✔ plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata (0.79039ms)
+ℹ tests 72
+ℹ suites 0
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50302.54405
+
+=== node bronnen/rekenlab/tests/browser.cjs ===
+PASS 1b: 60 aanvullende tier/variant/schermgevallen, toetsenbord/muis/touch, leesbare tekstalternatieven, hintlagen, privé-workerdata, groepnotatie en v2.1-herstel.
+PASS: 407 vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.
+
+=== node bronnen/rekenlab/tests/browser-mobile.cjs ===
+PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+
+=== node bronnen/rekenlab/tests/browser-language.cjs (inclusief browser-ratios) ===
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS 80 invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.
+PASS chromium 375px: 40 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 40 vaardigheid/tier/variantgevallen
+PASS chromium 430px: 40 vaardigheid/tier/variantgevallen
+PASS chromium 1280px: 40 vaardigheid/tier/variantgevallen
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 375px: 40 vaardigheid/tier/variantgevallen
+PASS webkit 390px: 40 vaardigheid/tier/variantgevallen
+PASS webkit 430px: 40 vaardigheid/tier/variantgevallen
+PASS webkit 1280px: 40 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 320 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+=== Chromium: node bronnen/rekenlab/tests/browser-decimals.cjs ===
+PASS chromium 375px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 430px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 1280px: 160 vaardigheid/tier/variantgevallen
+PASS decimalen: 352 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+=== WebKit: node bronnen/rekenlab/tests/browser-decimals.cjs ===
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 375px: 64 vaardigheid/tier/variantgevallen
+PASS webkit 390px: 64 vaardigheid/tier/variantgevallen
+PASS webkit 430px: 64 vaardigheid/tier/variantgevallen
+PASS webkit 1280px: 160 vaardigheid/tier/variantgevallen
+PASS decimalen: 352 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+=== python bronnen/rekenlab/tests/browser-feedback.py ===
+Chromium: 390 en 1280 px, 7 antwoordcategorieën en 7 moduleproeven, hints, toetsenbord, voortgang en netwerk in orde.
+
+=== node bronnen/rekenhuis/tests/browser-phase5b.cjs ===
+390px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+768px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+1280px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+{"mode":"blocked","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslag is geblokkeerd. Er zijn geen munten toegekend. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"75daad15-decb-4efb-87bc-973938cb3f68","sessionId":"6542d802-f5a9-4feb-b267-60755b4e67ca","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"75daad15-decb-4efb-87bc-973938cb3f68","sessionId":"6542d802-f5a9-4feb-b267-60755b4e67ca","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."},{"requestId":"2814fb4c-fef9-41f4-9c03-9db4be46efe9","sessionId":"6542d802-f5a9-4feb-b267-60755b4e67ca","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"6542d802-f5a9-4feb-b267-60755b4e67ca","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"2addea51-dfb3-46ed-9897-8b7a78009031","sessionId":"6542d802-f5a9-4feb-b267-60755b4e67ca","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"6542d802-f5a9-4feb-b267-60755b4e67ca","total":30}]},"locks":{"held":[],"pending":[]}}
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"silent","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"5f21923a-4a5d-4fc0-ba3a-ac1689be6b31","sessionId":"19447bdb-89fe-4752-be19-6986ba6414bb","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten.","receipts":[{"requestId":"5f21923a-4a5d-4fc0-ba3a-ac1689be6b31","sessionId":"19447bdb-89fe-4752-be19-6986ba6414bb","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"42d4149c-1128-41ca-8cd5-3f4e83b5d77c","sessionId":"19447bdb-89fe-4752-be19-6986ba6414bb","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"19447bdb-89fe-4752-be19-6986ba6414bb","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"265218d6-2d07-4013-a183-4ce42b0ee257","sessionId":"19447bdb-89fe-4752-be19-6986ba6414bb","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"19447bdb-89fe-4752-be19-6986ba6414bb","total":30}]},"locks":{"held":[],"pending":[]}}
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"readback","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"a2e12336-17b0-48bb-a281-d82b524b4d6f","sessionId":"8b8f752d-b3d7-4ef6-9da9-07726fdbaa01","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"8b8f752d-b3d7-4ef6-9da9-07726fdbaa01","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"a2e12336-17b0-48bb-a281-d82b524b4d6f","sessionId":"8b8f752d-b3d7-4ef6-9da9-07726fdbaa01","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"686dd1ff-6e42-419c-a953-83e91bbe6210","sessionId":"8b8f752d-b3d7-4ef6-9da9-07726fdbaa01","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"8b8f752d-b3d7-4ef6-9da9-07726fdbaa01","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"de5ad1ff-62d3-45e8-911e-d9914ec2c46b","sessionId":"8b8f752d-b3d7-4ef6-9da9-07726fdbaa01","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"8b8f752d-b3d7-4ef6-9da9-07726fdbaa01","total":30}]},"locks":{"held":[],"pending":[]}}
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== python tools/controleer.py ===
+onderdelen.js: 39 onderdelen in 9 vakken
+105 html-bestanden gecontroleerd
+Alles in orde.
+
+=== python tools/browsertest.py ===
+........................................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 582 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 631 px (horizontaal scrollen)
+88 pagina's in orde, 2 punt(en) om op te letten.
+
+=== CI 64eaf9e: testclassificatie hersteld ===
+Alle 320 gevallen en 16 reeksen slaagden. Alleen de externe-verzoekenwacht keurde
+vier same-origin blob-downloads uit WebKit 1.47 af. Nu echte originvergelijking
+in browser-ratios.cjs en browser-decimals.cjs. Productiecode ongewijzigd.
+
+=== Hertest na originherstel, Chromium en WebKit op 390 px (exitcode 0) ===
+PASS chromium 390px: 40 vaardigheid/tier/variantgevallen
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px: 40 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 80 browsergevallen; 4 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+Gerichte URL-controle: lokale HTTP- en blob-origin toegestaan; externe HTTP-,
+externe blob- en URL met misleidende userinfo afgewezen.

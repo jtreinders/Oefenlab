@@ -9,10 +9,14 @@ TARGET=BASE/'site/wiskunde/rekenlab/getallen'
 FILES=['bouwronde1b/generators.mjs','getalbegrip/getalnamen.mjs','getalbegrip/rk-g-002-lezen-schrijven.mjs','getalbegrip/rk-g-005-getallenlijn.mjs','bouwronde1a/generators.mjs','getalbegrip/gemeenschappelijk.mjs','getalbegrip/rk-g-003-plaatswaarde.mjs','getalbegrip/rk-g-004-vergelijken-ordenen.mjs','getalbegrip/rk-g-006-afronden.mjs','optellen-aftrekken/gemeenschappelijk.mjs']
 FILES += [str(p.relative_to(SOURCE)) for folder in ('bouwronde2a','bouwronde2b') for p in sorted((SOURCE/folder).glob('*.mjs')) if p.name not in ('index.mjs','voorbeelden.mjs')]
 FILES += ['bouwronde2a/index.mjs']
+FILES += ['bouwronde4a/'+name for name in ('runtime.mjs','rk-v-001.mjs','rk-v-002.mjs','rk-v-003.mjs','rk-v-004.mjs')]
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde2a/','bouwronde2b/')):
+  if name.startswith('bouwronde4a/'):
+   dest=TARGET.parent/'verhoudingen'/Path(name).name
+   text=text.replace("'../../../site/wiskunde/rekenlab/","'../").replace("'../bouwronde2a/","'../kommagetallen/bouwronde2a/")
+  elif name.startswith(('bouwronde2a/','bouwronde2b/')):
    dest=TARGET.parent/'kommagetallen'/name
    text=text.replace("'../../../site/wiskunde/rekenlab/","'../../").replace("'../optellen-aftrekken/","'../../getallen/optellen-aftrekken/")
   elif name.startswith('bouwronde1b/'):

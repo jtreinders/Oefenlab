@@ -51,6 +51,10 @@ export function learnerText(q){
   if(q.instruction)instruction=q.instruction;
   if(d.task==='place'){form='line-position';}
  }
+ if(q.skillId.startsWith('rk.v.')){
+  form=a.kind;
+  instruction=q.data.options?'Kies één antwoord.':q.skillId==='rk.v.004'?'Vul beide vakken in: eerst per eenheid, daarna de gevraagde waarde. Gebruik exacte getallen, komma’s of breuken zoals 1/2.':'Vul elk leeg vak in. Een exact kommagetal of een breuk zoals 1/2 mag ook.';
+ }
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
  prompt=prompt.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ +/g,' ').trim();
  return {prompt,answerForm:form,answerInstruction:instruction};
