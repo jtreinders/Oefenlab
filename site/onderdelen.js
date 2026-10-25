@@ -377,6 +377,17 @@ window.ONDERDELEN = [
     bestand: "scheikunde/titreerlab.html"
   },
 
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Buffers",
+    soort: "Leerpad",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
+    plaatje: "img/buffers.jpg",
+    bestand: "scheikunde/buffers/"
+  },
+
   /* ================= Aardrijkskunde ================= */
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
