@@ -83,4 +83,4 @@ $("hint").onclick=()=>{$("feedback").textContent=questions[q].hint};
 $("nextQuestion").onclick=()=>{if(q===questions.length-1){$("feedback").textContent="Oefenreeks afgerond.";return}q++;answered=false;selected=null;renderQuestion()};
 document.querySelectorAll("[data-tab]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===button)));for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==button.dataset.tab)});
 viewStep();renderQuestion();systemView();
-</script></body></html>
+</script><script type="module" src="./module-nav.mjs"></script></body></html>
