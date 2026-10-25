@@ -4,12 +4,12 @@
 <style>
 :root{font-family:Arial,sans-serif;background:#f5f7fb;color:#17233b}*{box-sizing:border-box}
 body{margin:0}main{max-width:1080px;margin:0 auto;padding:24px 16px 52px}h1{margin:.2rem 0}h2{font-size:1.25rem}
-.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.panel{background:white;border:1px solid #c9d4e5;border-radius:14px;padding:18px;min-width:0}.tabs,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid #c9d4e5;border-radius:17px;padding:20px;min-width:0;box-shadow:0 8px 24px #233f7010}.tabs,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 button,select{border:2px solid #cbd5e1;border-radius:8px;min-height:44px;background:white;color:#17233b;padding:8px 13px;font:inherit;cursor:pointer}
 button[aria-selected=true],button.primary{background:#6d28d9;color:white;border-color:#6d28d9}button:focus-visible,select:focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
 label{display:block;margin:10px 0 4px;font-weight:bold}select{display:block;width:100%}.hint{color:#52607a}.note{background:#eef2ff;border-left:4px solid #6d28d9;padding:12px;border-radius:6px}.hidden{display:none!important}
-figure{margin:0}svg{display:block;width:100%;height:auto}.speed{display:flex;align-items:center;gap:8px;margin:0}.speed select{width:auto}.controls[hidden]{display:none!important}.choices label{font-weight:normal;border:1px solid #cbd5e1;padding:8px;border-radius:8px}.choices input{width:20px;height:20px;margin-right:8px}
-@media(max-width:750px){.grid{grid-template-columns:1fr}}
+figure{margin:0;border:1px solid #d8e3ef;border-radius:13px;background:linear-gradient(155deg,#f8fcff,#e4edf9);padding:10px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;margin-top:8px}.speed{display:flex;align-items:center;gap:8px;margin:0}.speed select{width:auto}.controls[hidden]{display:none!important}.choices label{font-weight:normal;border:1px solid #cbd5e1;padding:8px;border-radius:8px}.choices input{width:20px;height:20px;margin-right:8px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:460px){main{padding:15px 10px}.panel{padding:12px}figure{padding:2px}}
 </style></head><body><main>
 <p class="hint">6 vwo · Scheikunde · Prototype (nog niet op de website)</p><h1>Batterijen, accu’s en brandstofcellen</h1>
 <p>Onderzoek het verschil tussen stroom leveren, opladen en continu brandstof toevoeren. Een model legt de chemische processen uit, niet de exacte laadcurve of levensduur.</p>
