@@ -11,6 +11,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 APP_DIR = Path(__file__).resolve().parent
+SCREEN_DIR = APP_DIR / 'screenshots'
+SCREEN_DIR.mkdir(exist_ok=True)
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -31,6 +33,7 @@ def main():
                     failures = []
                     page.on("pageerror", lambda error: failures.append(str(error)))
                     page.goto(f"http://127.0.0.1:{server.server_port}/daniellcel-prototype.html")
+                    page.screenshot(path=str(SCREEN_DIR / f"daniellcel-{width}-begin.png"), full_page=True)
                     page.locator("#leftReaction").select_option("oxidation")
                     page.locator("#rightReaction").select_option("reduction")
                     page.locator("#wire").click()
@@ -41,6 +44,7 @@ def main():
                     page.locator("#play").click()
                     assert "Pauzeren" in page.locator("#play").inner_text()
                     page.wait_for_timeout(250)
+                    page.screenshot(path=str(SCREEN_DIR / f"daniellcel-{width}-werkend.png"), full_page=True)
                     page.locator("#play").click()
                     assert "Afspelen" in page.locator("#play").inner_text()
                     page.locator("#rightReaction").select_option("oxidation")
@@ -61,6 +65,7 @@ def main():
                 assert page.locator("#play").is_disabled(), "Reduced-motion should suppress animation"
                 reduced.close()
                 print("Daniellcel browser-smoke OK: desktop, mobile, reduced-motion")
+                print(f"Screenshots opgeslagen in {SCREEN_DIR}")
             finally:
                 browser.close()
     finally:
