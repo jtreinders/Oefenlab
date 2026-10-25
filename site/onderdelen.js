@@ -50,7 +50,8 @@ window.VAKKEN = [
     { id: "formules",    naam: "Formules en namen",   icoon: "kolf" },
     { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
-    { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" }
+    { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
+    { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" }
   ]},
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
@@ -386,6 +387,16 @@ window.ONDERDELEN = [
     tekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
     plaatje: "img/buffers.jpg",
     bestand: "scheikunde/buffers/"
+  },
+
+  {
+    vak: "scheikunde", onderwerp: "elektrochemie",
+    titel: "Elektrochemielab · Daniellcel",
+    soort: "Simulatie",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek elektronen- en ionentransport, halfreacties en bronspanning in een interactieve Daniellcel.",
+    bestand: "scheikunde/elektrochemielab/"
   },
 
   /* ================= Aardrijkskunde ================= */
