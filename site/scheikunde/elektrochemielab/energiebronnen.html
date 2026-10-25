@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrochemielab — batterijen en brandstofcellen (prototype)</title>
+<meta name="description" content="Onderzoek batterij, accu en PEM-brandstofcel: protonen, elektronen, halfreacties en examenberekeningen voor 6 vwo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="./energiebronnen-design.css"></head><body data-vak="scheikunde"><main>
+<p class="eyebrow">ELEKTROCHEMIELAB · 6 VWO · ONTWIKKELVERSIE</p><h1>Batterijen, accu’s en brandstofcellen</h1>
+<p>Onderzoek het verschil tussen stroom leveren, opladen en continu brandstof toevoeren. Een model legt de chemische processen uit, niet de exacte laadcurve of levensduur.</p>
+<nav class="tabs" role="tablist" aria-label="Werkvorm"><button id="tab-oefenen" role="tab" aria-controls="oefenen" tabindex="-1" data-tab="oefenen" aria-selected="false">Oefenen</button><button id="tab-vrij" role="tab" aria-controls="vrij" tabindex="-1" data-tab="vrij" aria-selected="false">Vrij proberen</button><button id="tab-uitleg" role="tab" aria-controls="uitleg" data-tab="uitleg" aria-selected="true">Uitleg</button></nav>
+<div class="grid">
+<section class="panel scene-panel"><h2>Onderzoek een systeem</h2><div class="source-controls">
+<label for="source">Kies de elektrochemische bron</label><select id="source"><option value="primary">Niet-oplaadbare batterij</option><option value="secondary">Oplaadbare accu</option><option value="fuelCell">Waterstofbrandstofcel (PEM)</option></select>
+<label for="operation">Toestand</label><select id="operation"><option value="discharge">Stroom leveren / ontladen</option><option value="charge">Opladen</option></select>
+</div><figure><svg viewBox="0 0 800 510" role="img" aria-labelledby="diagramTitle diagramDesc">
+<title id="diagramTitle">Elektrochemische laboratoriumopstelling</title>
+<desc id="diagramDesc">Doorsnede: waterstof links naar de anode, zuurstof rechts naar de kathode, water rechts naar buiten. Elektronen gaan via de uitwendige stroomkring van anode naar kathode. Alleen protonen passeren het PEM-membraan. De generieke batterij toont procesplaatsen, geen vaste elektrodematerialen.</desc>
+<defs>
+<linearGradient id="metal"><stop stop-color="#465464"/><stop offset=".2" stop-color="#bcc9d4"/><stop offset=".45" stop-color="#eef4f7"/><stop offset=".7" stop-color="#8e9daa"/><stop offset="1" stop-color="#495b6b"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#b8d7ea" stop-opacity=".7"/><stop offset=".1" stop-color="white" stop-opacity=".8"/><stop offset=".4" stop-color="#edf7ff" stop-opacity=".2"/><stop offset="1" stop-color="#99bbd2" stop-opacity=".65"/></linearGradient>
+<linearGradient id="pemMembrane"><stop stop-color="#9167c7"/><stop offset=".5" stop-color="#e6d9fa"/><stop offset="1" stop-color="#9167c7"/></linearGradient>
+<linearGradient id="case" x2="0" y2="1"><stop stop-color="#536477"/><stop offset="1" stop-color="#243447"/></linearGradient>
+<pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#354757"/><path d="M0 0L8 8M-4 4L4 12M4-4L12 4" stroke="#708493" stroke-width="2"/></pattern>
+<pattern id="polymer" width="13" height="20" patternUnits="userSpaceOnUse"><path d="M0 0Q13 5 0 10T0 20" stroke="#7343a4" fill="none" opacity=".5"/></pattern>
+<marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#356d93"/></marker>
+</defs>
+<path d="M0 438H800V510H0Z" fill="#d9e3ed"/><path d="M0 438H800" stroke="#bacbd9"/>
+<ellipse cx="400" cy="441" rx="250" ry="19" fill="#294a6820"/>
+<path id="wirePath" d="M264 228V108Q264 87 285 87H515Q536 87 536 108V228" fill="none" stroke="#293a50" stroke-width="9"/>
+<path d="M264 228V108Q264 87 285 87H515Q536 87 536 108V228" fill="none" stroke="#8798aa" stroke-width="2"/>
+<rect x="339" y="42" width="122" height="86" rx="12" fill="url(#case)" stroke="#1f3044" stroke-width="2"/>
+<rect x="352" y="53" width="96" height="34" rx="5" fill="#edf5eb"/><text id="deviceLabel" x="400" y="76" text-anchor="middle" font-size="19" fill="#253f34">BELASTING</text>
+<circle cx="366" cy="108" r="6" fill="#f1c853"/><circle cx="434" cy="108" r="6" fill="#f1c853"/><text x="400" y="145" text-anchor="middle" font-size="17">uitwendige stroomkring · e⁻ →</text>
+<g id="genericIllustration">
+<path d="M204 228L226 210H587L608 228V418H204Z" fill="url(#metal)" stroke="#657e92" stroke-width="2"/>
+<rect x="219" y="240" width="373" height="161" rx="12" fill="#e9f1f7" stroke="#9baebd"/>
+<rect x="246" y="253" width="38" height="127" rx="5" fill="url(#metal)"/><rect x="516" y="253" width="38" height="127" rx="5" fill="url(#carbon)"/>
+<path d="M390 247V393M410 247V393" stroke="#9270b9" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="400" y="278" text-anchor="middle" font-size="19">elektrolyt</text><text x="400" y="308" text-anchor="middle" font-size="17">ionentransport</text><text x="400" y="338" text-anchor="middle" font-size="17">geen e⁻</text>
+</g>
+<g id="pemIllustration" opacity="0" aria-hidden="true">
+<!-- Gas channels, porous carbon electrodes, catalyst and polymer in cutaway. -->
+<path d="M181 238L202 219H598L619 238V417H181Z" fill="url(#metal)" stroke="#657e92" stroke-width="2"/>
+<rect x="192" y="244" width="416" height="159" rx="10" fill="url(#glass)" stroke="#819eb4" stroke-width="2"/>
+<path d="M211 257V389M230 257V389M570 257V389M589 257V389" stroke="#91b5cb" stroke-width="6"/>
+<rect x="251" y="239" width="42" height="171" rx="5" fill="url(#carbon)"/><rect x="507" y="239" width="42" height="171" rx="5" fill="url(#carbon)"/>
+<path d="M298 245V402M502 245V402" stroke="#d5ab49" stroke-width="7" stroke-dasharray="3 4"/>
+<rect x="363" y="234" width="74" height="181" rx="6" fill="url(#pemMembrane)" stroke="#7951a6" stroke-width="2"/><rect x="368" y="240" width="64" height="169" fill="url(#polymer)"/>
+<text x="400" y="260" text-anchor="middle" font-size="18" fill="#402365">PEM</text><text x="400" y="395" text-anchor="middle" font-size="17" fill="#402365">geen e⁻</text>
+<path id="hydrogenPath" d="M44 293H247" stroke="#356d93" stroke-width="8" fill="none" marker-end="url(#flowArrow)"/>
+<path id="oxygenPath" d="M756 293H553" stroke="#356d93" stroke-width="8" fill="none" marker-end="url(#flowArrow)"/>
+<path id="waterPath" d="M552 363H644Q665 363 665 384V411H752" stroke="#356d93" stroke-width="8" fill="none" marker-end="url(#flowArrow)"/>
+<text x="91" y="267" text-anchor="middle" font-size="24" fill="#254f70" font-weight="700">H₂ in</text><text x="709" y="267" text-anchor="middle" font-size="24" fill="#254f70" font-weight="700">O₂ in</text><text x="714" y="387" text-anchor="middle" font-size="23" fill="#254f70" font-weight="700">H₂O uit</text>
+<g id="hydrogenParticles"><circle r="7" fill="#edfaff" stroke="#254f70" stroke-width="2"/><circle r="7" fill="#edfaff" stroke="#254f70" stroke-width="2"/></g>
+<g id="oxygenParticles"><circle r="8" fill="#c7e4ef" stroke="#254f70" stroke-width="2"/><circle r="8" fill="#c7e4ef" stroke="#254f70" stroke-width="2"/></g>
+<g id="waterParticles"><circle r="7" fill="#1882ab" stroke="white" stroke-width="2"/><circle r="7" fill="#1882ab" stroke="white" stroke-width="2"/></g>
+<text x="400" y="467" text-anchor="middle" font-size="17">poreuze elektrode · katalysator · protongeleidend polymeer</text>
+</g>
+<path id="electronPath" d="M264 228V108Q264 87 285 87H515Q536 87 536 108V228" fill="none" stroke="none"/>
+<path id="protonPath" d="M299 325H501" fill="none" stroke="none"/>
+<g id="electronParticles" opacity="0"><circle r="7" fill="#f7cc54" stroke="#6d531c"/><circle r="7" fill="#f7cc54" stroke="#6d531c"/><circle r="7" fill="#f7cc54" stroke="#6d531c"/></g>
+<g id="protonParticles" opacity="0"><circle r="9" fill="#7543b4" stroke="white" stroke-width="2"/><circle r="9" fill="#7543b4" stroke="white" stroke-width="2"/></g>
+<text id="middleLabel" x="400" y="354" text-anchor="middle" font-size="18" fill="#402365">ionenpad</text>
+<text id="leftTitle" x="255" y="184" text-anchor="middle" font-size="24" font-weight="700">Anode (−)</text><text id="leftSub" x="255" y="208" text-anchor="middle" font-size="18">oxidatie</text>
+<text id="rightTitle" x="545" y="184" text-anchor="middle" font-size="24" font-weight="700">Kathode (+)</text><text id="rightSub" x="545" y="208" text-anchor="middle" font-size="18">reductie</text>
+<text id="leftFeed" x="255" y="433" text-anchor="middle" font-size="17"></text><text id="rightFeed" x="565" y="433" text-anchor="middle" font-size="15"></text>
+<text id="bottomLabel" x="400" y="497" text-anchor="middle" font-size="19" font-weight="700"></text></svg>
+<figcaption class="hint">Doorsnedemodel, geen schaalmodel. Anode = oxidatie; kathode = reductie. Bij opladen wisselen de procesnamen van de fysieke accu-elektroden. Links blijft in dit model de oxidatieplaats.</figcaption></figure><div id="pemReactions" class="reaction-summary" hidden><p><strong>Anode (−), oxidatie:</strong><br>H₂ → 2 H⁺ + 2 e⁻</p><p><strong>Kathode (+), reductie:</strong><br>O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O</p><p><strong>Totaal:</strong> 2 H₂ + O₂ → 2 H₂O</p></div>
+<div class="controls" id="particleControls"><button id="animateParticles" type="button" disabled>▶ Deeltjes animeren</button><button id="resetParticles" type="button">↺ Herstellen</button><label class="speed" for="particleSpeed">Snelheid <select id="particleSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><p id="particleLegend" class="hint">Deeltjesanimatie is beschikbaar bij de PEM-brandstofcel. Elektronen bewegen via de draad, protonen door het membraan.</p><div id="status" class="note" aria-live="polite"></div>
+</section>
+<section class="panel" id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg">
+<p class="hint" id="stepIndex"></p><h2 id="stepTitle"></h2><p id="stepText"></p><p class="note" id="stepReaction"></p>
+<div class="controls"><button id="prev">Vorige</button><button id="next" class="primary">Volgende</button></div>
+</section>
+<section class="panel hidden" id="oefenen" role="tabpanel" aria-labelledby="tab-oefenen"><p class="hint" id="questionNumber"></p><h2 id="questionTitle"></h2><p id="questionText"></p><form id="questionForm"><div id="choices" class="choices"></div><div class="controls"><button class="primary" type="submit">Controleer</button><button id="hint" type="button">Hint</button><button id="nextQuestion" type="button" disabled>Volgende</button></div></form><p id="feedback" class="note" aria-live="polite"></p></section>
+<section class="panel hidden" id="vrij" role="tabpanel" aria-labelledby="tab-vrij"><h2>Vrij proberen</h2><p>Vergelijk met de keuzelijsten links de werking en de polariteit. Gebruik bij de waterstofbrandstofcel de uitleg van de halfreacties hieronder.</p><p id="freeReaction" class="note"></p><p id="freeExplanation"></p></section>
+</div><section class="panel pem-challenge" id="pemChallenge" hidden><h2>Onderzoek de PEM-brandstofcel</h2><p>Voorspel wat er gebeurt en controleer daarna je verklaring.</p><p id="pemQuestion"></p><form id="pemQuestionForm"><div id="pemOptions" class="choices"></div><div class="controls"><button class="primary" type="submit">Controleer voorspelling</button><button id="pemNext" type="button">Volgende situatie</button></div></form><p class="note" id="pemFeedback" aria-live="polite"></p><h3>Schrijf de halfreacties zelf op</h3><p>Gebruik H2, O2, H+, e- en H2O. Schrijf stoffen gescheiden met spaties rond +. Een pijl mag als -&gt; of →.</p><form id="pemFreeForm"><label for="pemFreeAnode">Anode: oxidatie van waterstof</label><input id="pemFreeAnode" aria-describedby="pemFreeAnodeFeedback" type="text" spellcheck="false" placeholder="H2 -> 2 H+ + 2 e-" autocomplete="off"><p class="hint" id="pemFreeAnodeFeedback" aria-live="polite"></p><label for="pemFreeCathode">Kathode: reductie van zuurstof</label><input id="pemFreeCathode" aria-describedby="pemFreeCathodeFeedback" type="text" spellcheck="false" placeholder="O2 + 4 H+ + 4 e- -> 2 H2O" autocomplete="off"><p class="hint" id="pemFreeCathodeFeedback" aria-live="polite"></p><label for="pemFreeTotal">Totaalreactie</label><input id="pemFreeTotal" aria-describedby="pemFreeTotalFeedback" type="text" spellcheck="false" placeholder="2 H2 + O2 -> 2 H2O" autocomplete="off"><p class="hint" id="pemFreeTotalFeedback" aria-live="polite"></p><button class="primary" type="submit">Controleer eigen reacties</button></form><h3>Combineer de halfreacties</h3><p>Kies voor iedere regel de juiste reactie. Onderzoek welke ionen en elektronen wegvallen.</p><form id="pemAssemblyForm"><label for="pemAnode">Anode (oxidatie)</label><select id="pemAnode"><option value="">Kies</option><option value="2 H₂ → 4 H⁺ + 4 e⁻">2 H₂ → 4 H⁺ + 4 e⁻</option><option value="O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O">O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O</option></select><label for="pemCathode">Kathode (reductie)</label><select id="pemCathode"><option value="">Kies</option><option value="O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O">O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O</option><option value="2 H₂ → 4 H⁺ + 4 e⁻">2 H₂ → 4 H⁺ + 4 e⁻</option></select><label for="pemTotal">Totaalreactie</label><select id="pemTotal"><option value="">Kies</option><option value="2 H₂ + O₂ → 2 H₂O">2 H₂ + O₂ → 2 H₂O</option><option value="2 H₂ + O₂ + 4 H⁺ → 2 H₂O">2 H₂ + O₂ + 4 H⁺ → 2 H₂O</option></select><div class="controls"><button class="primary" type="submit">Controleer reacties</button></div></form><p class="note" id="pemAssemblyFeedback" aria-live="polite"></p></section><section class="panel pem-challenge" id="pemExam" hidden><h2>Examenopgave: waterstofverbruik</h2><p>Een PEM-brandstofcel levert gedurende 32 minuten een constante stroom van 5,0 A bij 0,70 V. Neem een faradisch rendement van 100%. Gebruik F = 96 485 C/mol en M(H₂) = 2,016 g/mol. Dit zijn gegevens voor deze oefencasus.</p><form id="pemExamForm"><div id="pemExamFields"></div><div class="controls"><button class="primary" type="submit">Controleer berekeningen</button></div></form><p id="pemExamFeedback" class="note" aria-live="polite">Vul de vier tussenstappen in.</p></section></main><script type="module">
+import {SYSTEMS,PEM,electrodeRoles,assessSystem,EXERCISES} from "./energiebronnen.mjs";
+import {PEM_PREDICTIONS,checkPrediction,checkPEMAssembly} from "./pem-didactiek.mjs";
+import {EXAM_CASE,assessExamAnswer} from "./pem-examencasus.mjs";
+import {assessFreePEMReaction} from "./pem-reactieinvoer.mjs";
+const $=id=>document.getElementById(id);
+const steps=[
+["Drie soorten energiebronnen","Een primaire cel wordt gewoonlijk niet opgeladen. Een secundaire cel kan opnieuw worden opgeladen. Een brandstofcel krijgt de reagentia tijdens het bedrijf aangevoerd.","Let op: een brandstofcel is geen gewone accu."],
+["Stroom leveren","Bij een galvanische cel is de anode de negatieve elektrode, waar oxidatie plaatsvindt. De kathode is positief: daar vindt reductie plaats.","Anode = oxidatie, kathode = reductie."],
+["Een accu opladen","Bij opladen levert een externe voedingsbron elektrische energie om een niet-spontane reactie aan te drijven. De anode is dan positief, de kathode negatief.","De naam anode blijft gekoppeld aan oxidatie, niet aan een vast teken."],
+["Een PEM-brandstofcel","Waterstof reageert aan de anode tot H⁺ en elektronen. De protonen passeren het protongeleidende membraan; de elektronen lopen via de draad.","2 H₂ → 4 H⁺ + 4 e⁻"],
+["Water vormt bij de kathode","Aan de kathode nemen zuurstof, protonen en elektronen samen deel aan de reductie. De producten zijn watermoleculen.","O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O"],
+["De totaalreactie","De halfreacties worden opgeteld. De elektronen en protonen verdwijnen uit de netto vergelijking doordat ze in de beide halfreacties wegvallen.","2 H₂ + O₂ → 2 H₂O"],
+["Begripscontrole","Welk deel is voor protonen toegankelijk, maar niet voor elektronen? En waarom stopt de brandstofcel als de toevoer van waterstof stopt?","Membraan voor H⁺, buitenkring voor e⁻."]
+];
+let step=0,q=0,answered=false,selected=null;let active=false,frame=0,lastTime=null,travel=0;const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+function particles(pathId,groupId,dist){const path=$(pathId),len=path.getTotalLength(),nodes=$(groupId).querySelectorAll("circle");nodes.forEach((node,i)=>{const position=(dist+i*len/nodes.length)%len,p=path.getPointAtLength(position),fade=Math.min(position,len-position,20)/20;node.setAttribute("cx",p.x);node.setAttribute("cy",p.y);node.setAttribute("opacity",Math.max(0,Math.min(1,fade)))});}
+function drawFlows(){for(const name of ["hydrogen","oxygen","water"])particles(name+"Path",name+"Particles",travel*.5)}
+function stopParticles(){active=false;lastTime=null;cancelAnimationFrame(frame);$("animateParticles").textContent=reducedMotion.matches?"Animatie uitgeschakeld":"▶ Deeltjes animeren"}
+function drawParticles(t){if(!active)return;if(lastTime!==null)travel+=Math.min(50,t-lastTime)*.075*Number($("particleSpeed").value);lastTime=t;particles("electronPath","electronParticles",travel);particles("protonPath","protonParticles",travel*.38);drawFlows();frame=requestAnimationFrame(drawParticles)}
+function syncParticles(){const pem=$("source").value==="fuelCell";if(!pem||reducedMotion.matches)stopParticles();$("electronParticles").setAttribute("opacity",pem?"1":"0");$("protonParticles").setAttribute("opacity",pem?"1":"0");$("pemIllustration").setAttribute("opacity",pem?"1":"0");$("genericIllustration").setAttribute("opacity",pem?"0":"1");$("particleControls").hidden=!pem;$("pemReactions").hidden=!pem;$("animateParticles").disabled=!pem||reducedMotion.matches;$("particleLegend").textContent=pem?"Geel: e⁻ via de draad. Paars: H⁺ door het PEM-membraan. Licht: H₂ en O₂ naar de elektroden; blauw: H₂O naar buiten. Deeltjesaantallen en snelheden zijn kwalitatief; zie de gebalanceerde reacties in Uitleg.": "Dit is een kwalitatief model. Zonder gespecificeerde elektrodematerialen tonen we geen verzonnen ionentrajecten.";}
+$("animateParticles").onclick=()=>{if(active)stopParticles();else{active=true;lastTime=null;$("animateParticles").textContent="⏸ Pauzeren";frame=requestAnimationFrame(drawParticles)}};
+$("resetParticles").onclick=()=>{stopParticles();travel=0;$("particleSpeed").value="1";particles("electronPath","electronParticles",0);particles("protonPath","protonParticles",0);drawFlows()};
+reducedMotion.addEventListener?.("change",syncParticles);document.addEventListener("visibilitychange",()=>{if(document.hidden)stopParticles()});
+function viewStep(){const s=steps[step];$("stepIndex").textContent="Stap "+(step+1)+" van "+steps.length;$("stepTitle").textContent=s[0];$("stepText").textContent=s[1];$("stepReaction").textContent=s[2];$("prev").disabled=step===0;$("next").disabled=step===steps.length-1}
+$("prev").onclick=()=>{step--;viewStep()};$("next").onclick=()=>{step++;viewStep()};
+function systemView(){
+ let source=$("source").value,operation=$("operation").value;
+ $("operation").disabled=source!=="secondary";
+ if(source!=="secondary"){$("operation").value="discharge";operation="discharge"}
+ const role=electrodeRoles(operation);
+ $("leftTitle").textContent="Anode ("+(role.anode.polarity==="positive"?"+":"−")+")";
+ $("rightTitle").textContent="Kathode ("+(role.cathode.polarity==="positive"?"+":"−")+")";
+ $("middleLabel").textContent=source==="fuelCell"?"H⁺ →":"";$("deviceLabel").textContent=operation==="charge"?"VOEDING":"BELASTING";
+ $("leftFeed").textContent=source==="fuelCell"?"H₂ → 2 H⁺ + 2 e⁻":"oxidatieplaats";
+ $("rightFeed").textContent=source==="fuelCell"?"O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O":"reductieplaats";
+ $("bottomLabel").textContent=operation==="charge"?"elektrische energie erin":"elektrische energie eruit";
+ $("status").textContent=SYSTEMS[source].description+" "+(source==="secondary"?(operation==="charge"?"Het opladen kost elektrische energie.":"De accu levert elektrische energie."):"");
+ $("freeReaction").textContent=source==="fuelCell"?PEM.total:"Anode: oxidatie. Kathode: reductie.";
+ $("freeExplanation").textContent=source==="fuelCell"?PEM.note:source==="primary"?"Deze cel is niet bedoeld om op te laden.":"Bij opladen wordt de netto ontlaadreactie omgekeerd met elektrische energie.";
+ syncParticles();syncPEMExercises();
+}
+$("source").onchange=systemView;$("operation").onchange=systemView;
+const questions=[
+ {prompt:"Een apparaat wordt met elektrische energie opnieuw opgeladen. Wat is het?",options:["Primaire batterij","Oplaadbare accu","PEM-brandstofcel"],answer:1,hint:"Kijk of de cel wordt opgeladen."},
+ {prompt:"Een systeem krijgt tijdens bedrijf steeds H₂ en O₂ aangevoerd. Welk type is dit?",options:["Primaire batterij","Accu","Brandstofcel"],answer:2,hint:"Brandstof komt voortdurend van buiten."},
+ {prompt:"Wat gebeurt bij de anode tijdens ontladen?",options:["Oxidatie","Reductie","Er gebeurt niets"],answer:0,hint:"Anode betekent oxidatie, altijd."},
+ {prompt:"Welke polariteit heeft de anode bij elektrolytisch opladen?",options:["Negatief","Positief","Geen"],answer:1,hint:"Bij elektrolyse is de anode positief."},
+ {prompt:"Hoe bereiken elektronen de kathode van een PEM-brandstofcel?",options:["Via het membraan","Via de uitwendige draad","Als H⁺-ionen"],answer:1,hint:"Het membraan transporteert H⁺, geen e⁻."}
+];
+function renderQuestion(){const it=questions[q];$("questionNumber").textContent="Vraag "+(q+1)+" van "+questions.length;$("questionTitle").textContent="Controleer je begrip";$("questionText").textContent=it.prompt;$("choices").replaceChildren();it.options.forEach((name,i)=>{const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name="answer";input.value=String(i);input.checked=selected===i;input.disabled=answered;input.onchange=()=>selected=i;label.append(input,document.createTextNode(name));$("choices").append(label)});$("nextQuestion").disabled=!answered;$("feedback").textContent=answered?"Goed. Ga verder.":"Kies een antwoord."}
+$("questionForm").onsubmit=e=>{e.preventDefault();if(answered)return;if(selected===null){$("feedback").textContent="Kies eerst een antwoord.";return}const item=questions[q];if(selected===item.answer){answered=true;renderQuestion()}else $("feedback").textContent="Nog niet correct. Probeer opnieuw of gebruik de hint."};
+$("hint").onclick=()=>{$("feedback").textContent=questions[q].hint};
+$("nextQuestion").onclick=()=>{if(q===questions.length-1){$("feedback").textContent="Oefenreeks afgerond.";return}q++;answered=false;selected=null;renderQuestion()};
+function syncPEMExercises(){const current=document.querySelector('[data-tab][aria-selected="true"]');const visible=$("source").value==="fuelCell"&&current&&current.dataset.tab==="oefenen";$("pemChallenge").hidden=!visible;$("pemExam").hidden=!visible}
+document.querySelectorAll("[data-tab]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(b=>{b.setAttribute("aria-selected",String(b===button));b.tabIndex=b===button?0:-1});for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==button.dataset.tab);syncPEMExercises()});
+const tabs=[...document.querySelectorAll('[data-tab]')];tabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;if(next!==undefined){event.preventDefault();tabs[next].click();tabs[next].focus()}}));
+drawFlows();particles("electronPath","electronParticles",0);particles("protonPath","protonParticles",0);let pemQ=0;function renderPEMQuestion(){const item=PEM_PREDICTIONS[pemQ];$("pemQuestion").textContent=item.question;$("pemOptions").replaceChildren();item.options.forEach((txt,i)=>{const label=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="pemPrediction";radio.value=String(i);label.append(radio,document.createTextNode(txt));$("pemOptions").append(label)});$("pemFeedback").textContent="Maak eerst een voorspelling."}
+$("pemQuestionForm").onsubmit=e=>{e.preventDefault();const chosen=document.querySelector('input[name="pemPrediction"]:checked');const result=checkPrediction(PEM_PREDICTIONS[pemQ].id,chosen?Number(chosen.value):-1);$("pemFeedback").textContent=result.feedback};
+$("pemNext").onclick=()=>{pemQ=(pemQ+1)%PEM_PREDICTIONS.length;renderPEMQuestion()};
+$("pemFreeForm").onsubmit=e=>{e.preventDefault();for(const [kind,id] of [["anode","pemFreeAnode"],["cathode","pemFreeCathode"],["total","pemFreeTotal"]]){const result=assessFreePEMReaction(kind,$(id).value);$(id+"Feedback").textContent=(result.correct?"✓ ":"✗ ")+result.feedback;$(id).setAttribute("aria-invalid",String(!result.correct))}};
+$("pemAssemblyForm").onsubmit=e=>{e.preventDefault();const result=checkPEMAssembly({anode:$("pemAnode").value,cathode:$("pemCathode").value,total:$("pemTotal").value});$("pemAssemblyFeedback").textContent=result.feedback};
+EXAM_CASE.steps.forEach(item=>{const wrapper=document.createElement("div"),label=document.createElement("label"),input=document.createElement("input"),feedback=document.createElement("p");label.htmlFor="exam-"+item.key;label.textContent=item.prompt;input.id="exam-"+item.key;input.type="text";input.inputMode="decimal";input.autocomplete="off";input.setAttribute("aria-describedby","exam-feedback-"+item.key);feedback.id="exam-feedback-"+item.key;feedback.className="hint";wrapper.append(label,input,document.createTextNode(" "+item.unit),feedback);$("pemExamFields").append(wrapper)});$("pemExamForm").onsubmit=e=>{e.preventDefault();let count=0;EXAM_CASE.steps.forEach(item=>{const result=assessExamAnswer(item.key,$("exam-"+item.key).value);$("exam-feedback-"+item.key).textContent=(result.correct?"✓ ":"✗ ")+result.feedback;$("exam-"+item.key).setAttribute("aria-invalid",String(!result.correct));if(result.correct)count++});$("pemExamFeedback").textContent=count+" van "+EXAM_CASE.steps.length+" tussenstappen correct."};renderPEMQuestion();viewStep();renderQuestion();systemView();
+</script><script src="../../terug.js" defer></script></body></html>
