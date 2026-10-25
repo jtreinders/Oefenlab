@@ -66,3 +66,10 @@ De grafiek is een evenwichtsVERDELING bij extern gekozen pH, niet de pH van de o
 - Antwoordcontrole blokkeert een volgende stap totdat het huidige antwoord correct is; iedere stap heeft een hint en feedback.
 - Het rekenen vanuit NaH₂PO₄-bereiding verwijst naar dezelfde fosfaat-solver. Opgaven zijn nieuw geformuleerd, niet gekopieerd uit een boek.
 - Verplichte vervolgcontrole: `node --test bronnen/amfolyten/*.test.mjs`, repositorycontrole, Chromium desktop/mobiel, visuele beoordeling; daarna beslist docent over een eigen Proefversie-tegel. De code is nog **niet** integraal getest; PR blijft draft.
+
+## Publicatievoorbereiding – 25 oktober 2026
+- Herhaalbare controles toegevoegd: `python3 bronnen/amfolyten/controleer.py` controleert vier gedeelde bron/runtime-modules, alle lokale module-imports en alle scripts in HTML.
+- `python3 bronnen/amfolyten/browser-regressie.py` start een lokale HTTP-server en test in Chromium drie weergaven (desktop, tablet, mobiel), pH-berekening, tabs, casussen en protonanimatie; slaat screenshots op.
+- Relevante Node-tests: `node --test bronnen/amfolyten/*.test.mjs`. Daarnaast `python3 tools/controleer.py` en de algemene website-browsertest draaien.
+- **Nog niet uitgevoerd:** bovenstaande tests, Chromium-screenshots en CI. De repository is privé en de werkomgeving kan haar branchbestanden niet rechtstreeks als checkout uitvoeren; geprogrammeerde tests mogen niet als groen worden gerapporteerd voordat ze zijn gedraaid.
+- Blokker: browseracceptatie + Node/websitecontrole, chemische docentacceptatie en centrale tegel/kaartplaatje. PR #202 blijft draft: nog NIET mergen of publiceren.
