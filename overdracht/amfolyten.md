@@ -26,3 +26,12 @@ De grafiek is een evenwichtsVERDELING bij extern gekozen pH, niet de pH van de o
 5. Deeltjesvisualisatie plus schematische protonoverdracht.
 6. Desktop/mobiel/toegankelijkheid, regressies en onafhankelijke controle.
 7. Pas daarna tegel met label Proefversie en merge volgens AGENTS.md.
+
+## Fase 2 – rekenleerpad toegevoegd (25 oktober 2026)
+- Zes numerieke opgavetypen (acht gecontroleerde tussenstappen) voor 6 vwo in het tabblad Oefenen.
+- Pure rekenmodule `site/scheikunde/amfolyten/rekenen.mjs` en bronkopie `bronnen/amfolyten/rekenen.mjs`.
+- Nieuwe UI `reken-ui.mjs` met antwoorden in wetenschappelijke notatie, hints, controle per stap en feedback.
+- `bronnen/amfolyten/rekenen.test.mjs`: negen onafhankelijke testgevallen geschreven voor rekenregels, inhoud, foutafhandeling; uitvoering nog vereist.
+- Expliciet onderscheid: een opgelegde pH en relatieve verdeling versus berekende pH vanuit een bereid mengsel. Laatste is nog niet beschikbaar.
+- Geen browser- of regressietests uitgevoerd en nog geen BINAS-controle. **Niet mergen of publiceren.**
+- Nog open: grotere opgavenbank conform §17.1, numerieke solver bij samenstellen, tests uitvoeren, bestanden consistent opbouwen vanuit `bronnen/`, 2D-deeltjesweergave, tegel/kaart na acceptatie.
