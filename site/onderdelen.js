@@ -388,6 +388,16 @@ window.ONDERDELEN = [
     bestand: "scheikunde/buffers/"
   },
 
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Enzymen",
+    soort: "Simulatie",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek enzym-substraatcomplexen, activeringsenergie en reactiesnelheid met interactieve modellen.",
+    bestand: "scheikunde/enzymen/"
+  },
+
   /* ================= Aardrijkskunde ================= */
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
