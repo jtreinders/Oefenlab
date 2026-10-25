@@ -17,11 +17,11 @@ function update(){const s=reactiestap($('animStelsel').value,$('animRol').value)
  label(140,112,left,'#6d28d9');label(363,112,right,'#0e7490');
  if(start){el('circle',{cx:protonX,cy:66,r:15,fill:'#f59e0b',stroke:'#fff','stroke-width':3});
  el('text',{x:protonX,y:72,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#111827'},'H⁺');}
- el('text',{x:250,y:190,'text-anchor':'middle','font-size':13,fill:'#475569'},start?'Proton wordt overgedragen →':'Producten van protonoverdracht');
+ el('text',{x:250,y:190,'text-anchor':'middle','font-size':13,fill:'#475569'},start?(acid?'Proton wordt overgedragen →':'← Proton wordt overgedragen'):'Producten van protonoverdracht');
  $('animUitleg').textContent=acid?'De amfolyt staat een proton af aan water. Het watermolecuul vormt H₃O⁺.':'De amfolyt neemt een proton op van water. Daardoor ontstaat OH⁻.';
 }
 function stop(){playing=false;cancelAnimationFrame(raf);$('animPlay').textContent='Speel af'}
-function tick(t){if(!playing)return;if(!last)last=t;if(t-last>35){frame=Math.min(100,frame+1);last=t;update();if(frame===100){stop();return}}raf=requestAnimationFrame(tick)}
+function tick(t){if(!playing)return;if(reduce()){frame=100;update();stop();return}if(!last)last=t;if(t-last>35){frame=Math.min(100,frame+1);last=t;update();if(frame===100){stop();return}}raf=requestAnimationFrame(tick)}
 if(typeof document!=='undefined'&&$('animCanvas')){
  for(const id of ['animStelsel','animRol'])$(id).addEventListener('change',()=>{stop();frame=0;update()});
  $('animPlay').addEventListener('click',()=>{if(playing){stop();return}if(reduce()){frame=100;update();return}if(frame>=100)frame=0;playing=true;last=0;$('animPlay').textContent='Pauzeer';raf=requestAnimationFrame(tick)});

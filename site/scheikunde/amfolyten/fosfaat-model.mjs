@@ -10,11 +10,11 @@ export function fosfaatUitNaH2PO4(concentratie){if(!Number.isFinite(concentratie
 export function fosfaatContexten(){return [
  {titel:'Bereiding met natriumdiwaterstoffosfaat',context:'Je lost 0,0200 mol NaH₂PO₄ op en vult aan tot 200,0 mL. Veronderstel een gesloten ideale oplossing bij 25 °C.',stappen:[
  {label:'Bereken de analytische fosfaatconcentratie in mol/L.',antwoord:.02/.2,hint:'c = n/V; zet mL om in L.',uitleg:'c = 0,0200 / 0,2000 = 0,100 mol/L.'},
- {label:'Bereken de pH met het volledige evenwichtsmodel.',antwoord:fosfaatUitNaH2PO4(.1).pH,hint:'Los de fosfaatmassabalans en ladingsbalans op; in de ideale benadering ligt de pH rond (pKz₁+pKz₂)/2.',uitleg:'De numerieke evenwichtsoplossing geeft pH ≈ '+fosfaatUitNaH2PO4(.1).pH.toFixed(2)+'; de benadering (2,16 + 7,21)/2 = 4,69 is hier bruikbaar.'}
+ {label:'Benader de pH met ½(pKz₁ + pKz₂), in 2 decimalen.',antwoord:(PKA[0]+PKA[1])/2,rel:0,abs:.0051,hint:'Bereken (2,16 + 7,21)/2. Vergelijk daarna met de numeriek berekende pH hierboven.',uitleg:'De numerieke evenwichtsoplossing geeft pH ≈ '+fosfaatUitNaH2PO4(.1).pH.toFixed(2)+'; de benadering (2,16 + 7,21)/2 = 4,69 is hier bruikbaar.'}
  ]},
  {titel:'Gelijke concentraties van twee fosfaatvormen',context:'In een fosfaatoplossing geldt [HPO₄²⁻] = [H₂PO₄⁻]. Gebruik pKz₂ = 7,21.',stappen:[
  {label:'Bereken de verhouding [HPO₄²⁻]/[H₂PO₄⁻].',antwoord:1,hint:'De twee concentraties zijn gelijk.',uitleg:'De verhouding is 1.'},
- {label:'Bereken de pH.',antwoord:7.21,hint:'Kz₂ = [H₃O⁺] × [HPO₄²⁻]/[H₂PO₄⁻].',uitleg:'Bij gelijke concentraties geldt [H₃O⁺] = Kz₂ en dus pH = pKz₂ = 7,21.'}
+ {label:'Bereken de pH.',antwoord:7.21,rel:0,abs:.0051,hint:'Kz₂ = [H₃O⁺] × [HPO₄²⁻]/[H₂PO₄⁻].',uitleg:'Bij gelijke concentraties geldt [H₃O⁺] = Kz₂ en dus pH = pKz₂ = 7,21.'}
  ]},
  {titel:'Amfolyt: sterker zuur of base?',context:'Onderzoek HPO₄²⁻. pKz₂ = 7,21 voor H₂PO₄⁻ en pKz₃ = 12,32 voor HPO₄²⁻.',stappen:[
  {label:'Bereken Kb van HPO₄²⁻.',antwoord:KW/10**(-7.21),hint:'Kb = Kw / Kz₂.',uitleg:'Kb = 10⁻¹⁴ / 10⁻⁷·²¹ ≈ 1,62 × 10⁻⁷.'},

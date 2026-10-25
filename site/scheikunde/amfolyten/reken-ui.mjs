@@ -1,10 +1,21 @@
 import {maakOpgave,toetsAntwoord} from './rekenen.mjs';
-const el=id=>document.getElementById(id);
-let nummer=0,stap=0,fouten=0,afgerond=false,opgave;
-function toon(){opgave=maakOpgave(nummer);stap=0;fouten=0;afgerond=false;el('rekenTitel').textContent=opgave.titel;el('rekenContext').textContent=opgave.prompt;el('rekenVolgende').disabled=true;toonStap()}
-function toonStap(){const s=opgave.stappen[stap];el('rekenVoortgang').textContent='Opgave '+(nummer+1)+' · stap '+(stap+1)+' van '+opgave.stappen.length;el('rekenVraag').textContent=s.vraag;el('rekenInvoer').value='';el('rekenInvoer').disabled=false;el('rekenCheck').disabled=false;el('rekenHint').disabled=false;el('rekenFeedback').textContent='Bereken de uitkomst. Een hint is beschikbaar.'}
-el('rekenCheck').addEventListener('click',()=>{if(afgerond)return;const s=opgave.stappen[stap],raw=el('rekenInvoer').value; if(!raw.trim()){el('rekenFeedback').textContent='Vul eerst een getal in.';return}if(toetsAntwoord(raw,s.antwoord)){el('rekenFeedback').textContent='Goed. '+s.uitleg;el('rekenInvoer').disabled=true;el('rekenCheck').disabled=true;el('rekenHint').disabled=true;if(stap+1<opgave.stappen.length){stap++;const b=document.createElement('button');b.type='button';b.textContent='Volgende stap';b.addEventListener('click',()=>{b.remove();toonStap()},{once:true});el('rekenFeedback').append(document.createElement('br'),b)}else{afgerond=true;el('rekenFeedback').append(document.createTextNode(' Je hebt alle stappen afgerond.'));el('rekenVolgende').disabled=false}}else{fouten++;el('rekenFeedback').textContent='Nog niet juist. Controleer de formule, machten van tien en eenheden. '+(fouten>=2?s.hint:'Gebruik eventueel Hint.')}}});
-el('rekenHint').addEventListener('click',()=>{el('rekenFeedback').textContent=opgave.stappen[stap].hint});
-el('rekenVolgende').addEventListener('click',()=>{nummer++;toon()});
-el('rekenInvoer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!el('rekenCheck').disabled)el('rekenCheck').click()});
+import {leesVoortgang,bewaarVoortgang,indexOfNul} from './voortgang.mjs';
+const el=id=>document.getElementById(id),opslag=leesVoortgang('rekenen');
+let nummer=indexOfNul(opslag.nummer),stap=indexOfNul(opslag.stap,maakOpgave(nummer).stappen.length),goed=opslag.goed===true,fouten=0;
+function save(){bewaarVoortgang('rekenen',{nummer,stap,goed})}
+function toon(){const opgave=maakOpgave(nummer),s=opgave.stappen[stap];
+ el('rekenTitel').textContent=opgave.titel;el('rekenContext').textContent=opgave.prompt;
+ el('rekenVoortgang').textContent='Opgave '+(nummer+1)+' · stap '+(stap+1)+' van '+opgave.stappen.length;
+ el('rekenVraag').textContent=s.vraag;el('rekenInvoer').value=goed?String(s.antwoord).replace('.',','):'';
+ for(const id of ['rekenInvoer','rekenCheck','rekenHint'])el(id).disabled=goed;
+ el('rekenVolgende').disabled=!goed;el('rekenVolgende').textContent=stap+1<opgave.stappen.length?'Volgende stap':'Volgende opgave';
+ el('rekenFeedback').textContent=goed?'Goed. '+s.uitleg:'Bereken de uitkomst. Een hint is beschikbaar.';
+}
+el('rekenCheck').addEventListener('click',()=>{if(goed)return;const s=maakOpgave(nummer).stappen[stap],raw=el('rekenInvoer').value;
+ if(toetsAntwoord(raw,s.antwoord,s.rel??.025,s.abs??0)){goed=true;save();toon();el('rekenVolgende').focus()}
+ else{fouten++;el('rekenFeedback').textContent='Nog niet juist. Controleer de formule, machten van tien en eenheden. '+(fouten>=2?s.hint:'Gebruik eventueel Hint.')}
+});
+el('rekenHint').addEventListener('click',()=>{el('rekenFeedback').textContent='Hint. '+maakOpgave(nummer).stappen[stap].hint});
+el('rekenVolgende').addEventListener('click',()=>{if(!goed)return;if(stap+1<maakOpgave(nummer).stappen.length)stap++;else{nummer++;stap=0}goed=false;fouten=0;save();toon();el('rekenInvoer').focus()});
+el('rekenInvoer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!goed){e.preventDefault();el('rekenCheck').click()}});
 toon();

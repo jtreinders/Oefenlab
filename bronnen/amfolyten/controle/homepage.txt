@@ -1,0 +1,44 @@
+OK Catalogus: elk onderdeel precies eenmaal en bij het juiste vak
+OK Vakfilter: alle vakken, Rekenen apart, geen leeg Nederlands
+OK B2-vaktegels: zichtbare selectie, toegankelijke naam en vinkje
+OK Zoeken: alle titels, hoofdletters, witruimte en lege resultaten
+OK Niveau en type: elk letterlijk label, elk type en combinaties
+OK Brede niveaugroepen, onbekende labels en oorspronkelijke metadata
+OK Vakfilter schrijft deelbaar URL-fragment; terug en vooruit
+OK Vaklinks met Enter: andere filters wissen en focus naar resultaten
+OK Directe nieuwe en oude vakfragmenten bij laden
+OK Ongeldige en fout gecodeerde fragmenten blokkeren de pagina niet
+OK Oude Wiskunde-link behoudt Rekenen tijdens zoeken; Alles herstelt catalogus
+OK Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis
+OK Alle hoofd- en variantlinks behouden hun bestaande bestemming
+OK Alle kaartafbeeldingen laden en hebben een uitsnede van 2:1
+OK Afbeeldingsfout: leesbare fallback, kaart en link blijven bereikbaar
+OK 320–1920 px, alle vakken en filters: geen horizontale overloop
+OK Stap 9: 320px / 100% / viewport 320px
+OK Stap 9: 320px / 200% CSS-zoom / viewport 320px
+OK Stap 9: 320px / 200% reflow / viewport 160px
+OK Stap 9: 375px / 100% / viewport 375px
+OK Stap 9: 375px / 200% CSS-zoom / viewport 375px
+OK Stap 9: 375px / 200% reflow / viewport 187px
+OK Stap 9: 390px / 100% / viewport 390px
+OK Stap 9: 390px / 200% CSS-zoom / viewport 390px
+OK Stap 9: 390px / 200% reflow / viewport 195px
+OK Stap 9: 414px / 100% / viewport 414px
+OK Stap 9: 414px / 200% CSS-zoom / viewport 414px
+OK Stap 9: 414px / 200% reflow / viewport 207px
+OK Stap 9: 430px / 100% / viewport 430px
+OK Stap 9: 430px / 200% CSS-zoom / viewport 430px
+OK Stap 9: 430px / 200% reflow / viewport 215px
+OK Stap 9: 768px / 100% / viewport 768px
+OK Stap 9: 768px / 200% CSS-zoom / viewport 768px
+OK Stap 9: 768px / 200% reflow / viewport 384px
+OK Lokale fonts zijn werkelijk geladen: Bricolage koppen, Atkinson tekst en bediening
+OK Labels, enkele statusmelding, focusrand en toetsenbordroute
+OK Tekstcontrast van gebruikte kleuren voldoet aan 4,5:1
+OK Proef A en labdemo: gedeeld script blijft werken
+OK Ontbrekende catalogus en uitgeschakeld JavaScript geven zichtbare uitleg
+OK Springlink zet zoekfocus zonder vak of filters te wijzigen
+OK Teruglinks volgen de catalogus, zonder individuele labs te wijzigen
+OK Touch, landscape, geblokkeerde opslag en submap blijven bruikbaar
+OK Geen JavaScript-fouten of externe verzoeken
+Rapport: /workspace/Oefenlab/bronnen/amfolyten/controle/homepage

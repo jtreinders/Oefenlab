@@ -1,12 +1,12 @@
 // Samengestelde redeneer- en rekenopgaven voor §17.1, eigen opgaveteksten.
 // Bij de pH-bereiding wordt expliciet aangegeven waar een numeriek model geldt.
-import {fosfaatUitNaH2PO4} from './fosfaat-model.mjs';
+import {toetsAntwoord} from './rekenen.mjs';
 export const CASUSSEN=[
  {titel:'Diwaterstoffosfaat in water',context:'Een leerling lost 0,0100 mol NaH₂PO₄ op en vult aan tot 100,0 mL. Het water is 25 °C. Gebruik pKz₁ = 2,16 en pKz₂ = 7,21.',stappen:[
   {type:'keuze',vraag:'Welke vergelijking toont H₂PO₄⁻ als zuur?',opties:['H₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + H₃O⁺','H₂PO₄⁻ + H₂O ⇌ H₃PO₄ + OH⁻','H₂PO₄⁻ + H₂O → HPO₄²⁻ + OH⁻'],goed:0,hint:'Een zuur staat H⁺ af aan water.',uitleg:'H₂PO₄⁻ staat een proton af; H₃O⁺ ontstaat.'},
   {type:'keuze',vraag:'Welke vergelijking toont H₂PO₄⁻ als base?',opties:['H₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + H₃O⁺','H₂PO₄⁻ + H₂O ⇌ H₃PO₄ + OH⁻','H₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + OH⁻'],goed:1,hint:'Een base neemt H⁺ van water op.',uitleg:'H₂PO₄⁻ neemt een proton van water op, zodat OH⁻ achterblijft.'},
   {type:'getal',vraag:'Bereken de analytische fosfaatconcentratie (mol/L).',antwoord:.1,hint:'c = n/V, met V in liter.',uitleg:'0,0100 / 0,1000 = 0,100 mol/L.'},
-  {type:'getal',vraag:'Bereken met het volledige ideale evenwichtsmodel de pH (2 decimalen).',antwoord:fosfaatUitNaH2PO4(.1).pH,rel:.002,hint:'De benadering (pKz₁ + pKz₂)/2 geeft ongeveer 4,69; het numerieke resultaat is iets anders.',uitleg:'Massabalans en ladingsbalans geven pH ≈ 4,70 voor 0,100 mol/L.'}
+  {type:'getal',vraag:'Benader de pH met ½(pKz₁ + pKz₂). Rond af op 2 decimalen.',antwoord:(2.16+7.21)/2,rel:0,abs:.0051,hint:'Bereken (2,16 + 7,21)/2. Bij deze concentratie is de amfolytbenadering bruikbaar.',uitleg:'De benadering geeft 4,685 ≈ 4,69. Het ideale volledige model bij Vrij proberen geeft 4,70; water en alle fosfaatvormen tellen daar mee.'}
  ]},
  {titel:'Waterstoffosfaat is ook een amfolyt',context:'Een oplossing bevat HPO₄²⁻. Gebruik pKz₂ = 7,21, pKz₃ = 12,32 en Kw = 1,0 × 10⁻¹⁴.',stappen:[
   {type:'keuze',vraag:'Wat is het product als HPO₄²⁻ als zuur reageert met water?',opties:['H₂PO₄⁻ en OH⁻','PO₄³⁻ en H₃O⁺','H₃PO₄ en H₃O⁺'],goed:1,hint:'Een zuur verliest een proton.',uitleg:'HPO₄²⁻ + H₂O ⇌ PO₄³⁻ + H₃O⁺.'},
@@ -21,5 +21,9 @@ export const CASUSSEN=[
   {type:'keuze',vraag:'Welke conclusie is gerechtvaardigd?',opties:['[HPO₄²⁻] is tienmaal [H₂PO₄⁻], zonder dat daarmee alle andere fosfaatvormen verdwijnen.','Alle fosfaat zit uitsluitend als HPO₄²⁻ in oplossing.','De totale fosfaatconcentratie is 10 mol/L.'],goed:0,hint:'Een verhouding tussen twee soorten zegt niet dat overige soorten exact nul zijn.',uitleg:'Het gaat om een verhouding van twee aangrenzende soorten, niet de absolute totale concentratie.'}
  ]}
 ];
-export function beoordeelStap(stap,invoer){if(stap.type==='keuze')return Number.isInteger(invoer)&&invoer===stap.goed;if(stap.type!=='getal')throw RangeError('Onbekend staptype');const t=String(invoer).trim().replace(',','.').replace(/\s/g,'');if(!t)return false;const v=Number(t);if(!Number.isFinite(v))return false;return Math.abs(v-stap.antwoord)<=Math.abs(stap.antwoord)*(stap.rel??.025)}
+export function beoordeelStap(stap,invoer){
+ if(stap.type==='keuze')return Number.isInteger(invoer)&&invoer===stap.goed;
+ if(stap.type!=='getal')throw RangeError('Onbekend staptype');
+ return toetsAntwoord(invoer,stap.antwoord,stap.rel??.025,stap.abs??0);
+}
 export function controleerCasussen(){return CASUSSEN.every(c=>c.stappen.length>=3&&c.stappen.every(s=>s.hint&&s.uitleg&&(s.type==='keuze'?s.opties[s.goed]!==undefined:Number.isFinite(s.antwoord))))}

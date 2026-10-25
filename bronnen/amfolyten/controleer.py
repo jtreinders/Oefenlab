@@ -5,13 +5,14 @@ import re,sys
 ROOT=Path(__file__).resolve().parents[2]
 site=ROOT/"site/scheikunde/amfolyten"
 bronnen=ROOT/"bronnen/amfolyten"
-required=["rekenen.mjs","fosfaat-model.mjs","casussen.mjs","proton-animatie.mjs"]
+from build import uitvoer
+required=uitvoer()
 errors=[]
 for name in required:
- a,b=site/name,bronnen/name
- if not a.is_file() or not b.is_file(): errors.append(f"Ontbrekend bron/runtimebestand: {name}")
- elif a.read_bytes()!=b.read_bytes(): errors.append(f"Bron/runtime mismatch: {name}")
-for f in site.glob("*.mjs"):
+ a=site/name
+ if not a.is_file():errors.append(f"Ontbrekend runtimebestand: {name}")
+ elif a.read_bytes()!=required[name]:errors.append(f"Bron/runtime mismatch: {name}")
+for f in [*site.glob("*.mjs"),*site.glob("*.js")]:
  txt=f.read_text(encoding="utf-8")
  for imp in re.findall(r"\bfrom\s+['\"](\./[^'\"]+)['\"]",txt):
   if not (f.parent/imp).is_file():errors.append(f"Ontbrekende import: {f.name}: {imp}")

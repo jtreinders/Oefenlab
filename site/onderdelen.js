@@ -388,6 +388,17 @@ window.ONDERDELEN = [
     bestand: "scheikunde/buffers/"
   },
 
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Amfolyten",
+    soort: "Leerpad",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
+    plaatje: "img/amfolyten.jpg",
+    bestand: "scheikunde/amfolyten/"
+  },
+
   /* ================= Aardrijkskunde ================= */
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
