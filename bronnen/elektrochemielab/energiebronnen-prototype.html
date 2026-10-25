@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrochemielab — batterijen en brandstofcellen (prototype)</title>
+<style>
+:root{font-family:Arial,sans-serif;background:#f5f7fb;color:#17233b}*{box-sizing:border-box}
+body{margin:0}main{max-width:1080px;margin:0 auto;padding:24px 16px 52px}h1{margin:.2rem 0}h2{font-size:1.25rem}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.panel{background:white;border:1px solid #c9d4e5;border-radius:14px;padding:18px;min-width:0}.tabs,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button,select{border:2px solid #cbd5e1;border-radius:8px;min-height:44px;background:white;color:#17233b;padding:8px 13px;font:inherit;cursor:pointer}
+button[aria-selected=true],button.primary{background:#6d28d9;color:white;border-color:#6d28d9}button:focus-visible,select:focus-visible{outline:3px solid #6d28d9;outline-offset:2px}
+label{display:block;margin:10px 0 4px;font-weight:bold}select{display:block;width:100%}.hint{color:#52607a}.note{background:#eef2ff;border-left:4px solid #6d28d9;padding:12px;border-radius:6px}.hidden{display:none!important}
+figure{margin:0}svg{display:block;width:100%;height:auto}.choices label{font-weight:normal;border:1px solid #cbd5e1;padding:8px;border-radius:8px}.choices input{width:20px;height:20px;margin-right:8px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="hint">6 vwo · Scheikunde · Prototype (nog niet op de website)</p><h1>Batterijen, accu’s en brandstofcellen</h1>
+<p>Onderzoek het verschil tussen stroom leveren, opladen en continu brandstof toevoeren. Een model legt de chemische processen uit, niet de exacte laadcurve of levensduur.</p>
+<nav class="tabs" aria-label="Werkvorm"><button data-tab="uitleg" aria-selected="true">Uitleg</button><button data-tab="oefenen" aria-selected="false">Oefenen</button><button data-tab="vrij" aria-selected="false">Vrij proberen</button></nav>
+<div class="grid">
+<section class="panel"><h2>Onderzoek een systeem</h2>
+<label for="source">Kies de elektrochemische bron</label><select id="source"><option value="primary">Niet-oplaadbare batterij</option><option value="secondary">Oplaadbare accu</option><option value="fuelCell">Waterstofbrandstofcel (PEM)</option></select>
+<label for="operation">Toestand</label><select id="operation"><option value="discharge">Stroom leveren / ontladen</option><option value="charge">Opladen</option></select>
+<figure><svg viewBox="0 0 620 310" role="img" aria-labelledby="diagramTitle diagramDesc">
+<title id="diagramTitle">Schematisch model van elektrochemische energieomzetting</title>
+<desc id="diagramDesc">Links de plaats waar oxidatie gebeurt, rechts de plaats waar reductie gebeurt. Een uitwendige stroomkring verbindt beide. Bij een PEM-brandstofcel komen waterstof en zuurstof van buiten en gaat protontransport door het membraan.</desc>
+<rect x="22" y="90" width="224" height="156" rx="14" fill="#e8f1ff" stroke="#4f6791" stroke-width="2"/><rect x="375" y="90" width="224" height="156" rx="14" fill="#e9f7f1" stroke="#40836b" stroke-width="2"/>
+<path d="M132 90V34H488V90" fill="none" stroke="#344660" stroke-width="5"/>
+<rect x="282" y="12" width="55" height="44" rx="8" fill="white" stroke="#344660" stroke-width="3"/><text x="310" y="39" text-anchor="middle" font-size="18">e⁻</text>
+<rect x="259" y="120" width="102" height="97" rx="10" fill="#f1e6ff" stroke="#6d28d9" stroke-width="2"/>
+<text id="middleLabel" x="310" y="160" text-anchor="middle" font-size="15">ionenpad</text><text x="310" y="181" text-anchor="middle" font-size="14">geen e⁻</text>
+<text id="leftTitle" x="133" y="136" text-anchor="middle" font-size="21" font-weight="bold">Anode</text><text id="leftSub" x="133" y="170" text-anchor="middle" font-size="15">oxidatie</text>
+<text id="rightTitle" x="487" y="136" text-anchor="middle" font-size="21" font-weight="bold">Kathode</text><text id="rightSub" x="487" y="170" text-anchor="middle" font-size="15">reductie</text>
+<text id="leftFeed" x="133" y="224" text-anchor="middle" font-size="15"></text><text id="rightFeed" x="487" y="224" text-anchor="middle" font-size="15"></text>
+<text id="bottomLabel" x="310" y="286" text-anchor="middle" font-size="16"></text></svg>
+<figcaption class="hint">Schematisch: anode en kathode zijn procesnamen. Tijdens opladen wisselt de polariteit.</figcaption></figure>
+<div id="status" class="note" aria-live="polite"></div>
+</section>
+<section class="panel" id="uitleg">
+<p class="hint" id="stepIndex"></p><h2 id="stepTitle"></h2><p id="stepText"></p><p class="note" id="stepReaction"></p>
+<div class="controls"><button id="prev">Vorige</button><button id="next" class="primary">Volgende</button></div>
+</section>
+<section class="panel hidden" id="oefenen"><p class="hint" id="questionNumber"></p><h2 id="questionTitle"></h2><p id="questionText"></p><form id="questionForm"><div id="choices" class="choices"></div><div class="controls"><button class="primary" type="submit">Controleer</button><button id="hint" type="button">Hint</button><button id="nextQuestion" type="button" disabled>Volgende</button></div></form><p id="feedback" class="note" aria-live="polite"></p></section>
+<section class="panel hidden" id="vrij"><h2>Vrij proberen</h2><p>Vergelijk met de keuzelijsten links de werking en de polariteit. Gebruik bij de waterstofbrandstofcel de uitleg van de halfreacties hieronder.</p><p id="freeReaction" class="note"></p><p id="freeExplanation"></p></section>
+</div></main><script type="module">
+import {SYSTEMS,PEM,electrodeRoles,assessSystem,EXERCISES} from "./energiebronnen.mjs";
+const $=id=>document.getElementById(id);
+const steps=[
+["Drie soorten energiebronnen","Een primaire cel wordt gewoonlijk niet opgeladen. Een secundaire cel kan opnieuw worden opgeladen. Een brandstofcel krijgt de reagentia tijdens het bedrijf aangevoerd.","Let op: een brandstofcel is geen gewone accu."],
+["Stroom leveren","Bij een galvanische cel is de anode de negatieve elektrode, waar oxidatie plaatsvindt. De kathode is positief: daar vindt reductie plaats.","Anode = oxidatie, kathode = reductie."],
+["Een accu opladen","Bij opladen levert een externe voedingsbron elektrische energie om een niet-spontane reactie aan te drijven. De anode is dan positief, de kathode negatief.","De naam anode blijft gekoppeld aan oxidatie, niet aan een vast teken."],
+["Een PEM-brandstofcel","Waterstof reageert aan de anode tot H⁺ en elektronen. De protonen passeren het protongeleidende membraan; de elektronen lopen via de draad.","2 H₂ → 4 H⁺ + 4 e⁻"],
+["Water vormt bij de kathode","Aan de kathode nemen zuurstof, protonen en elektronen samen deel aan de reductie. De producten zijn watermoleculen.","O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O"],
+["De totaalreactie","De halfreacties worden opgeteld. De elektronen en protonen verdwijnen uit de netto vergelijking doordat ze in de beide halfreacties wegvallen.","2 H₂ + O₂ → 2 H₂O"],
+["Begripscontrole","Welk deel is voor protonen toegankelijk, maar niet voor elektronen? En waarom stopt de brandstofcel als de toevoer van waterstof stopt?","Membraan voor H⁺, buitenkring voor e⁻."]
+];
+let step=0,q=0,answered=false,selected=null;
+function viewStep(){const s=steps[step];$("stepIndex").textContent="Stap "+(step+1)+" van "+steps.length;$("stepTitle").textContent=s[0];$("stepText").textContent=s[1];$("stepReaction").textContent=s[2];$("prev").disabled=step===0;$("next").disabled=step===steps.length-1}
+$("prev").onclick=()=>{step--;viewStep()};$("next").onclick=()=>{step++;viewStep()};
+function systemView(){
+ let source=$("source").value,operation=$("operation").value;
+ $("operation").disabled=source!=="secondary";
+ if(source!=="secondary"){$("operation").value="discharge";operation="discharge"}
+ const role=electrodeRoles(operation);
+ $("leftTitle").textContent="Anode ("+(role.anode.polarity==="positive"?"+":"−")+")";
+ $("rightTitle").textContent="Kathode ("+(role.cathode.polarity==="positive"?"+":"−")+")";
+ $("middleLabel").textContent=source==="fuelCell"?"H⁺-membraan":"ionenpad";
+ $("leftFeed").textContent=source==="fuelCell"?"H₂ wordt aangevoerd":"oxidatie";
+ $("rightFeed").textContent=source==="fuelCell"?"O₂ wordt aangevoerd":"reductie";
+ $("bottomLabel").textContent=operation==="charge"?"elektrische energie erin":"elektrische energie eruit";
+ $("status").textContent=SYSTEMS[source].description+" "+(source==="secondary"?(operation==="charge"?"Het opladen kost elektrische energie.":"De accu levert elektrische energie."):"");
+ $("freeReaction").textContent=source==="fuelCell"?PEM.total:"Anode: oxidatie. Kathode: reductie.";
+ $("freeExplanation").textContent=source==="fuelCell"?PEM.note:source==="primary"?"Deze cel is niet bedoeld om op te laden.":"Bij opladen wordt de netto ontlaadreactie omgekeerd met elektrische energie.";
+}
+$("source").onchange=systemView;$("operation").onchange=systemView;
+const questions=[
+ {prompt:"Een apparaat wordt met elektrische energie opnieuw opgeladen. Wat is het?",options:["Primaire batterij","Oplaadbare accu","PEM-brandstofcel"],answer:1,hint:"Kijk of de cel wordt opgeladen."},
+ {prompt:"Een systeem krijgt tijdens bedrijf steeds H₂ en O₂ aangevoerd. Welk type is dit?",options:["Primaire batterij","Accu","Brandstofcel"],answer:2,hint:"Brandstof komt voortdurend van buiten."},
+ {prompt:"Wat gebeurt bij de anode tijdens ontladen?",options:["Oxidatie","Reductie","Er gebeurt niets"],answer:0,hint:"Anode betekent oxidatie, altijd."},
+ {prompt:"Welke polariteit heeft de anode bij elektrolytisch opladen?",options:["Negatief","Positief","Geen"],answer:1,hint:"Bij elektrolyse is de anode positief."},
+ {prompt:"Hoe bereiken elektronen de kathode van een PEM-brandstofcel?",options:["Via het membraan","Via de uitwendige draad","Als H⁺-ionen"],answer:1,hint:"Het membraan transporteert H⁺, geen e⁻."}
+];
+function renderQuestion(){const it=questions[q];$("questionNumber").textContent="Vraag "+(q+1)+" van "+questions.length;$("questionTitle").textContent="Controleer je begrip";$("questionText").textContent=it.prompt;$("choices").replaceChildren();it.options.forEach((name,i)=>{const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name="answer";input.value=String(i);input.checked=selected===i;input.disabled=answered;input.onchange=()=>selected=i;label.append(input,document.createTextNode(name));$("choices").append(label)});$("nextQuestion").disabled=!answered;$("feedback").textContent=answered?"Goed. Ga verder.":"Kies een antwoord."}
+$("questionForm").onsubmit=e=>{e.preventDefault();if(answered)return;if(selected===null){$("feedback").textContent="Kies eerst een antwoord.";return}const item=questions[q];if(selected===item.answer){answered=true;renderQuestion()}else $("feedback").textContent="Nog niet correct. Probeer opnieuw of gebruik de hint."};
+$("hint").onclick=()=>{$("feedback").textContent=questions[q].hint};
+$("nextQuestion").onclick=()=>{if(q===questions.length-1){$("feedback").textContent="Oefenreeks afgerond.";return}q++;answered=false;selected=null;renderQuestion()};
+document.querySelectorAll("[data-tab]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===button)));for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==button.dataset.tab)});
+viewStep();renderQuestion();systemView();
+</script></body></html>
