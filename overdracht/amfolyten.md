@@ -52,3 +52,10 @@ De grafiek is een evenwichtsVERDELING bij extern gekozen pH, niet de pH van de o
 - Bewust geen model van microscopische kinetiek en geen gelijke verhouding van getekende moleculen met werkelijk zeer kleine [H₃O⁺]/[OH⁻]. Deze animatie is een chemisch schema naast de afzonderlijke evenwichtsgrafiek.
 - **Openstaande tests:** de Node-tests en Chromium-regressie zijn hier nog niet uitgevoerd. De app is nog een ontwerp-/ontwikkelversie, niet mergen of publiceren.
 - **Belangrijk volgende kwaliteitsronde:** de getoonde labels en eindtoestand grafisch chemisch nalopen, broncode voor gehele app onder `bronnen/amfolyten/` synchroniseren, onafhankelijke fosfaatberekening verifiëren en §17.1-opgavenset uitbreiden.
+
+## Kwaliteitsronde 25 oktober 2026
+- Fout verholpen: bewegend H⁺ keerde in het oude animatieverloop onbedoeld terug; nieuwe weergave eindigt bij producten en stopt vanzelf, met herstart, pauze en stop bij tabwissel.
+- Bron `bronnen/amfolyten/proton-animatie.mjs` is bijgewerkt naar dezelfde inhoud als de siteversie.
+- 81 directe JS-controles op de daadwerkelijk uit de branch opgehaalde reken- en reactiefuncties geslaagd. Deze controleren onder andere pH↔[H3O+], verdelingsfracties 0–14, massa- en ladingsbalansen bij zes NaH2PO4-concentraties, vier reactierichtingen en numerieke oefenantwoorden.
+- Dit is **geen volledige uitvoering van de Node-testbestanden of browsertests**: de DOM-interactie, mobiele weergave en animatieframes zijn niet onafhankelijk in Chromium getest. Houd de PR draft en laat Codex/CI die alsnog draaien.
+- Nog te doen: integraal controleleerpad, vergroten van de examenachtige opgavenbank en docentacceptatie.
