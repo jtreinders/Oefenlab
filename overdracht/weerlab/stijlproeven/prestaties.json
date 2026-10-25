@@ -1,0 +1,26 @@
+{
+  "context": "Een lokale desktoprun op 1280 px met systeem-Chromium; software-WebGL, gelijktijdige regressietest, geen telefoonbenchmark. Tijd tot beeld gereed, zonder vaste screenshotwachttijd.",
+  "metingen": [
+    {
+      "style": "a",
+      "readyMs": 491,
+      "svgElements": 715,
+      "webgl": null
+    },
+    {
+      "style": "b",
+      "readyMs": 1091,
+      "svgElements": 0,
+      "webgl": null
+    },
+    {
+      "style": "c",
+      "readyMs": 1440,
+      "svgElements": 0,
+      "webgl": {
+        "calls": 192,
+        "triangles": 17573
+      }
+    }
+  ]
+}

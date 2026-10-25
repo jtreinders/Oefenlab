@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nl">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Verfijnde SVG-illustratie · Weerlab</title>
+<meta name="description" content="Visuele stijlproef van de regenschaduw bij een berg van 2500 meter.">
+<link rel="stylesheet" href="../../../site/gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../../site/gedeeld/ruimte.css">
+<link rel="stylesheet" href="stijl.css">
+<script type="importmap">{"imports":{"three":"../../../site/gedeeld/three/three.module.min.js"}}</script>
+<body data-vak="aardrijkskunde" data-style="a">
+<main>
+<nav aria-label="Stijlproeven"><a href="index.html">← Vergelijk de stijlen</a><span>WEERLAB / STIJLPROEF A</span>
+</nav>
+<header>
+<p class="eyebrow">ZEE → LAND · 2500 METER</p>
+<h1>Atlas in lagen</h1>
+<p>Verfijnde SVG-illustratie — één berekend landschap, drie manieren van kijken.</p>
+</header>
+<figure>
+<div id="beeld">
+</div>
+<figcaption>Vochtige lucht stijgt aan zeezijde. Aan de andere kant daalt en verwarmt de lucht.</figcaption>
+</figure>
+<div class="bediening"><button id="processen" aria-pressed="false">Toon procespijlen</button><button id="uitleg" aria-expanded="false" aria-controls="details">Lees het landschap</button>
+</div>
+<section id="details" hidden>
+<h2>Van zee naar regenschaduw</h2>
+<p>Wolken ontstaan vanaf de berekende wolkenbasis. Neerslag valt alleen waar het luchtpakket water verliest. Bij 0 °C of kouder tonen we sneeuw. De kern rekent zonder ijsfase; de sneeuwbedekking is een schematische aanduiding.</p>
+<p>Blauw: water. Groen: waterafgifte door planten. Oranje: zonnestraling. Rivier, grondwater en vegetatie zijn schematisch; hun debiet en groei zijn niet berekend. Water stroomt omlaag naar zee. Het grondwater volgt een schematisch drukverval naar de kust.</p>
+</section>
+<section class="cijfers" aria-label="Berekende modeluitkomsten" id="cijfers">
+</section>
+<footer>Fase 2b · stap 1 · stijlkeuze ter bespreking. Hoogte is overdreven. Licht en textuur zijn illustratief.</footer>
+</main>
+<script type="module" src="proef.mjs">
+</script>
+</body>
+</html>
