@@ -35,3 +35,11 @@ De grafiek is een evenwichtsVERDELING bij extern gekozen pH, niet de pH van de o
 - Expliciet onderscheid: een opgelegde pH en relatieve verdeling versus berekende pH vanuit een bereid mengsel. Laatste is nog niet beschikbaar.
 - Geen browser- of regressietests uitgevoerd en nog geen BINAS-controle. **Niet mergen of publiceren.**
 - Nog open: grotere opgavenbank conform §17.1, numerieke solver bij samenstellen, tests uitvoeren, bestanden consistent opbouwen vanuit `bronnen/`, 2D-deeltjesweergave, tegel/kaart na acceptatie.
+
+## Fase 3 – contexten, bereiding en deeltjesmodel (25 oktober 2026)
+- Drie nieuwe samengestelde fosfaatcontexten met zes numerieke tussenstappen.
+- `site/scheikunde/amfolyten/fosfaat-model.mjs`: volledige fosfaatverdeling met drie pKz-waarden; voor NaH₂PO₄ wordt pH opgelost via fosfaatmassabalans, Na⁺-tegenion, ladingsbalans en waterautoprotolyse. Numerieke grenzen: concentratie 0–3 M (exclusief 0), 25 °C, ideaal gesloten watermodel.
+- `site/scheikunde/amfolyten/fosfaat-ui.mjs`: eigen concentratie-invoer en berekende pH, schematische aantallen protoneringsvormen, contextvragen met hints en voortgang per tussenstap.
+- `bronnen/amfolyten/fosfaat-model.mjs` en `fosfaat-model.test.mjs`: bronkopie plus 6 testgroepen voor fracties, massa/ladingsbalans, pH-range, invoer en contexten.
+- De stippenvisualisatie is nadrukkelijk niet op één schaal met H₃O⁺, OH⁻, water en tegenionen. Geen kinetische reactiemodellering.
+- **Open:** tests daadwerkelijk draaien, onafhankelijk chemisch valideren, visuele browsertests, een volwaardige deeltjesanimatie van protonoverdracht, uitbreiding op leerboekniveau, export/bronbuildconsistentie, BINAS-verificatie, leerlingenacceptatie. Dus draft houden, niet mergen en niet publiceren.
