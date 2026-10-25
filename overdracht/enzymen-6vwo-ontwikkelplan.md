@@ -1,0 +1,58 @@
+# Ontwikkelplan – Enzymen 6 vwo
+
+**Status:** ontwerp, niet mergen of publiceren. Eigen applicatie en eigen tegel **Enzymen · Proefversie · 6 vwo** pas bij aantoonbaar werkende en didactisch geaccepteerde versie.
+
+## Afbakening en positie
+- Zelfstandige module in `site/scheikunde/enzymen/`, broncode en tests onder `bronnen/enzymen/`.
+- Niet doorbouwen op de onderbouw-enzymquiz uit het Spijsverteringslab; die hoort bij biologie en een ander niveau.
+- Vormgeving en terugnavigatie volgens AGENTS.md en bestaande Buffers-app.
+- De precieze leerdoelen en paragraafindeling uit *Chemie Overal* moeten tegen de daadwerkelijke door de gebruiker gebruikte editie worden gecontroleerd. Zonder controle niet claimen dat het boek precies deze opgaven vraagt.
+
+## Didactische kern
+**Oefenen**
+1. Enzym, substraat, product, actief centrum en enzym-substraatcomplex herkennen en verklaren.
+2. Energiediagram van ongekatalyseerde en gekatalyseerde route lezen: lagere activeringsenergie, gelijke reactiewarmte en geen verandering van de ligging van het evenwicht.
+3. Reactiesnelheid vergelijken bij variatie van substraatconcentratie, enzymhoeveelheid en remming.
+4. Temperatuur en pH verklaren zonder 'hogere temperatuur = altijd sneller'; aantasting/denaturatie van het enzym als afzonderlijk verschijnsel.
+5. Oefenen met gegevens, grafieken, meettabellen en conclusies op vwo6-niveau. Gegevensinterpretatie belangrijker dan formule invullen.
+
+**Vrij proberen**
+- Eén simulatie met duidelijk gescheiden bediening van [S], hoeveelheid enzym, temperatuur, pH en remming.
+- Realtime reactiecurves en substraatomzetting als model, met schakelbare referentiesituatie.
+- Schematisch 2D-deeltjesmodel voor binding, reactie en productafgifte; niet suggereren dat de animatie een moleculaire tijdschaal of werkelijk deeltjesaantal toont.
+- Twee modi: (a) alleen kinetiek in optimale omstandigheden, (b) kwalitatieve omgevingsfactoren. Onderscheid expliciet.
+
+**Uitleg**
+- Stap-voor-stap proces van substraatbinding en katalyse, energiediagram, begrippen en aanpak van meetgrafieken.
+- Contexten uit biochemie/levensmiddelen/industrie uitsluitend waar passend bij de gecontroleerde leerdoelen.
+
+## Chemisch/wiskundig model
+- Voor basale kinetiek optioneel (v_0=V_{max}[S]/(K_m+[S])), uitsluitend met de toelichting dat dit een vereenvoudigd model met aannames is en niet op elk enzym toepasbaar.
+- Gebruik dimensie- en eenheidscontroles en fysisch zinvolle begrenzingen; geen negatieve concentraties of snelheden.
+- Competitieve en niet-competitieve remming pas nadat het didactische niveau is vastgesteld; maak onderscheid tussen het onderwijsschema en formele kinetische mechanismen.
+- Temperatuur-/pH-effect: niet automatisch kwantitatief voorspellen met willekeurige 'natuurwetten'; kies toetsbaar voorbeeldmodel, duidelijk aangeduid als illustratief.
+- Evenwicht/activeringsenergie: katalysator versnelt voorwaartse én teruggaande reactie en verandert K niet.
+
+## Interactie-ontwerp
+- Begin bij Oefenen; daarnaast Vrij proberen en Uitleg, zoals Buffers.
+- Eén primaire oefenactiviteit tegelijk zichtbaar, heldere navigatie en voortgang per vaardigheid.
+- Antwoordcontrole op wetenschappelijke notatie, significante cijfers waar relevant, eenheden, redeneringen, hints en toetsvragen.
+- Kleur/typografie via Oefenlab-tokens; voldoende contrast; mobiel zonder horizontaal scrollen.
+
+## Uitvoering
+**Fase 1:** boekleerdoelen verifiëren; wireframe, datamodel en onafhankelijke rekenkern met tests.
+**Fase 2:** SVG-animatie enzym-substraatproces, simulatie en grafieken; controle dat model en visualisatie consistent zijn.
+**Fase 3:** stapsgewijze oefenopgaven, denkvragen, echte grafiekinterpretatie en feedback.
+**Fase 4:** chemisch-inhoudelijke audit en modelgrenzen.
+**Fase 5:** Node-tests, browseracceptatie desktop/tablet/mobiel, toegankelijkheid, screenshotreview, `tools/controleer.py`, CI, eigen tegel + kaartplaatje, docentacceptatie.
+**Fase 6:** merge volgens AGENTS.md; automatische publicatie afzonderlijk controleren.
+
+## Acceptatiecriteria
+- Berekeningen zijn onafhankelijk geverifieerd tegen grenswaarden en eenheden; geen visuele animatie die chemisch onjuiste conclusies suggereert.
+- De drie werkvormen zijn compleet en duidelijk verschillend; leerlingen krijgen voldoende zelfstandig oefenmateriaal.
+- Geen andere labs gewijzigd; geen externe CDN of tracking.
+- Screenshotvergelijking op drie schermformaten en testresultaten staan in `bronnen/enzymen/controle/`.
+- Pas na acceptatie een tegel **Proefversie · 6 vwo**. Geen tegel voor een lege of demonstratieve versie.
+
+## Samenwerking
+Codex werkt parallel aan Amfolyten PR #202: verander die PR en `site/scheikunde/amfolyten/` niet vanuit deze branch. Buffers op main blijft ongewijzigd.
