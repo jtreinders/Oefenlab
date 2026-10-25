@@ -8,7 +8,7 @@ export const STRUCTURE_KIND=Object.freeze({
 });
 const NS='http://www.w3.org/2000/svg';
 function el(svg,tag,attrs,text){const x=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,String(v)));if(text!==undefined)x.textContent=text;svg.append(x);return x}
-function tx(svg,x,y,label,fill='#182139',size=14){return el(svg,'text',{x,y,fill,'font-size':size,'text-anchor':'middle','font-family':'Arial, sans-serif'},label)}
+function tx(svg,x,y,label,fill='#182139',size=14){return el(svg,'text',{x,y,fill,'font-size':size,'text-anchor':'middle','font-family':'Atkinson Hyperlegible, sans-serif'},label)}
 function ln(svg,x1,y1,x2,y2){return el(svg,'line',{x1,y1,x2,y2,stroke:'#364152','stroke-width':2.2,'stroke-linecap':'round'})}
 function group(svg,pair,x,acid){
  const kind=STRUCTURE_KIND[pair];const cx=x+89;
@@ -46,7 +46,10 @@ export function drawStructures(svg,pair,acidName,baseName){
  el(svg,'rect',{x:8,y:8,width:185,height:132,rx:10,fill:'#f4efff',stroke:'#ddd1ef'});
  el(svg,'rect',{x:227,y:8,width:185,height:132,rx:10,fill:'#ecf8fc',stroke:'#c2e5f1'});
  group(svg,pair,8,true);group(svg,pair,227,false);
+ const k=STRUCTURE_KIND[pair],cx=97;
+ const mark=k.kind==='ammonia'?[cx,116]:k.kind==='phosphate'?(k.step===2?[cx+50,65]:[cx-40,65]):k.kind==='carbonate'?[cx-40,97]:[cx+54,96];
+ el(svg,'circle',{cx:mark[0],cy:mark[1],r:9,fill:'none',stroke:'#6d28d9','stroke-width':2});
  tx(svg,210,77,'⇌','#513097',26);
  el(svg,'title',{},`${acidName} en ${baseName}: schematische 2D-structuren. De zuurvorm heeft één proton meer.`);
- return 'Schematische 2D-structuren; de protonoverdracht is gemarkeerd. Resonantie, werkelijke bindingslengten en ruimtelijke structuur zijn niet volledig weergegeven.';
+ return `Links ${acidName}, rechts ${baseName}. Het omcirkelde H wordt als H⁺ afgestaan; de overige atomen blijven. Schematische 2D-structuren. Resonantie, werkelijke bindingslengten en ruimtelijke structuur zijn niet volledig weergegeven.`;
 }

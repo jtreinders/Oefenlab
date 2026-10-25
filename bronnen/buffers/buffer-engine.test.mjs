@@ -11,7 +11,7 @@ for(const pair of Object.keys(PAIRS)) {
  test(`${pair}: atoom- en ladingsbalans`,()=>{const b=addReagent(createBuffer({pair}), 'acid', .002);const r=evaluate(b);near((r.otherSpecies.length?r.otherSpecies.reduce((sum,v)=>sum+v.concentration,0):r.acid+r.base)*b.volume,b.nTotal,1e-12);near(r.chargeResidual,0,1e-10)});
 }
 test('monoprotisch azijnzuur: zuivere verdunde zure oplossing',()=>{const r=evaluate(createBuffer({baseFraction:0,concentration:.01}));near(r.pH,3.385,0.015)});
-test('azijnzuur bij gelijke componenten: 2:1 verhouding',()=>{const r=evaluate(createBuffer({baseFraction:2/3}));near(r.pH,4.77+Math.log10(2),.001)});
+test('azijnzuur bij gelijke componenten: 2:1 verhouding',()=>{const r=evaluate(createBuffer({baseFraction:2/3}));near(r.pH,4.76+Math.log10(2),.001)});
 test('onmogelijke hoeveelheden worden geweigerd',()=>assert.throws(()=>createBuffer({concentration:-1}),RangeError));
 test('negatieve toevoeging wordt geweigerd',()=>assert.throws(()=>addReagent(createBuffer(),'acid',-.001),RangeError));
 

@@ -1,6 +1,7 @@
 /** Eigen examencasussen voor 6 vwo: zuur-baseherkenning, reactie, molbalans en pH.
  * Gebruik van een ideaal monoprotisch buffersysteem; géén boekopgaven overgenomen.
  */
+import {parseAnswer} from './rekenleerpad.mjs';
 const PAIRS=[
  {name:'ethaanzuur/acetaat',acid:'CH₃COOH',base:'CH₃COO⁻',pKa:4.76},
  {name:'melkzuur/lactaat',acid:'C₃H₆O₃',base:'C₃H₅O₃⁻',pKa:3.86},
@@ -34,11 +35,9 @@ export function makeCombinedCase(rng=Math.random){
 }
 export function gradeCombinedStep(step,response){
  if(step.type==='choice'){const ok=response!==null&&response!==undefined&&Number(response)===step.correct;return {ok,feedback:ok?'Correct. '+step.why:'Onjuist of nog geen keuze gemaakt. '+step.why};}
- const str=String(response).trim().replace(/,/g,'.').replace(/−/g,'-').replace(/\s/g,'');
- const m=str.match(/^([-+]?(?:\d+(?:\.\d*)?|\.\d+))(?:[×*·]10\^([-+]?\d+))?$/);
- const value=m?Number(m[1])*10**Number(m[2]||0):Number(str);
+ const str=String(response).trim(),value=parseAnswer(response);
  if(!str||!Number.isFinite(value))return {ok:false,feedback:'Voer een getal in, bijvoorbeeld 3,6e-5 of 3,6×10^-5.'};
- const tolerance=step.unit==='pH'?0.015:Math.max(1e-12,Math.abs(step.answer)*.015);
+ const tolerance=step.unit==='pH'?0.015:Math.abs(step.answer)*.015;
  const ok=Math.abs(value-step.answer)<=tolerance;
  return {ok,feedback:ok?'Correct. '+step.why:'Controleer de verhouding, de hoeveelheid stof, de eenheid en de afronding. De volgende stap wordt nog niet vrijgegeven.'};
 }

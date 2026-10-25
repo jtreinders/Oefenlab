@@ -15,6 +15,12 @@ export function makeQuestion(level=1,rng=Math.random){
  case 'buffer_ph':{const result=pKz+Math.log10(ratio);question=`Een buffer heeft pKz = ${fmt(pKz)} en [Z⁻]/[HZ] = ${fmt(ratio)}. Bereken de pH.`;steps=[['Herken de verhouding','De geconjugeerde base is Z⁻, het zwakke zuur HZ.','recognize'],['Schrijf de evenwichtsvoorwaarde','Kz = [Z⁻][H₃O⁺]/[HZ]','formula'],['Maak oxoniumionen vrij','[H₃O⁺] = Kz × [HZ]/[Z⁻]','rearrange'],['Bepaal de pH',`pH = pKz + log([Z⁻]/[HZ]) = ${fmt(pKz)} + log(${fmt(ratio)}) = ${fmt(result)}`,'answer']];answer=result;tolerance=.02;break;}
  case 'buffer_h':{const H=10**(-pKz)/ratio;question=`Een buffer heeft pKz = ${fmt(pKz)} en [Z⁻]/[HZ] = ${fmt(ratio)}. Bereken [H₃O⁺] in mol L⁻¹.`;steps=[['Herken zuur en base','Z⁻ is de geconjugeerde base; HZ is het zwakke zuur.','recognize'],['Schrijf de evenwichtsvoorwaarde','Kz = [Z⁻][H₃O⁺]/[HZ]','formula'],['Maak oxoniumionen vrij','[H₃O⁺] = Kz × [HZ]/[Z⁻]','rearrange'],['Bereken eerst Kz',`Kz = 10^(−${fmt(pKz)}) = ${sci(10**(-pKz))}`,'substitute'],['Bereken de concentratie',`[H₃O⁺] = ${sci(H)} mol L⁻¹`,'answer']];answer=H;unit='mol L⁻¹';tolerance=.015;break;}
  case 'buffer_verhouding':{const result=ratio;const pHBuffer=pKz+Math.log10(ratio);question=`Een buffer heeft pKz = ${fmt(pKz)} en pH = ${fmt(pHBuffer,3)}. Bereken [Z⁻]/[HZ]. Rond af op twee decimalen.`;steps=[['Start bij de evenwichtsvoorwaarde','Kz = [Z⁻][H₃O⁺]/[HZ]','formula'],['Herleid de verhouding','[Z⁻]/[HZ] = Kz/[H₃O⁺] = 10^(pH − pKz)','rearrange'],['Vul de waarden in',`[Z⁻]/[HZ] = 10^(${fmt(pHBuffer,3)} − ${fmt(pKz)})`,'substitute'],['Bepaal de verhouding',`[Z⁻]/[HZ] ≈ ${fmt(result)}`,'answer']];answer=result;tolerance=.02;break;}
+ case 'buffer_zuur':{
+   const base=[.10,.20,.40][Math.floor(rng()*3)],ph=pKz+Math.log10(ratio),acid=base/ratio;
+   question=`Een buffer heeft pH = ${fmt(ph,3)} en pKz = ${fmt(pKz)}. De evenwichtsconcentratie [Z⁻] = ${fmt(base)} mol L⁻¹. Bereken [HZ] in mol L⁻¹.`;
+   steps=[['Schrijf de evenwichtsvoorwaarde','Kz = [H₃O⁺][Z⁻]/[HZ]','formula'],['Herleid naar het zuur','[HZ] = [H₃O⁺][Z⁻]/Kz','rearrange'],['Vul de waarden in',`[HZ] = 10^(−${fmt(ph,3)}) × ${fmt(base)} / 10^(−${fmt(pKz)})`,'substitute'],['Bereken de zuurconcentratie',`[HZ] = ${sci(acid)} mol L⁻¹`,'answer']];
+   answer=acid;unit='mol L⁻¹';tolerance=.015;break;
+ }
  case 'buffer_samenstellen_base':
  case 'buffer_samenstellen_zuur':{
    const totalC=[.10,.20,.30][Math.floor(rng()*3)], volumeMl=[100,200,250,500][Math.floor(rng()*4)];
@@ -32,5 +38,5 @@ export function makeQuestion(level=1,rng=Math.random){
  }
  return {type,question,steps,answer,unit,tolerance,level};
 }
-export function parseAnswer(input){const s=String(input).trim().replace(/\s/g,'').replace(',','.').replace(/[×·]/g,'*').replace(/10\^([−-]?\d+)/g,(_,n)=>`1e${n.replace('−','-')}`);if(!s)return NaN;let m=s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\*(1e[+-]?\d+))?$/i);if(m)return Number(m[1])*(m[2]?Number(m[2]):1);return Number(s);}
+export function parseAnswer(input){const s=String(input).trim().replaceAll('−','-').replace(/\s/g,'').replace(',','.').replace(/[×·]/g,'*').replace(/10\^([−-]?\d+)/g,(_,n)=>`1e${n.replace('−','-')}`);if(!s)return NaN;let m=s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\*(1e[+-]?\d+))?$/i);if(m)return Number(m[1])*(m[2]?Number(m[2]):1);return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;}
 export function checkAnswer(q,input){const got=parseAnswer(input);if(!Number.isFinite(got))return {ok:false,reason:'Vul een geldig getal in. Gebruik eventueel 1,5e-5 voor de wetenschappelijke notatie.'};const absolute=['ph_uit_h','pkz_uit_kz','buffer_ph','buffer_verhouding'].includes(q.type);const ok=absolute?Math.abs(got-q.answer)<=q.tolerance:Math.abs(got-q.answer)/q.answer<=q.tolerance;return {ok,reason:ok?'Correct.':absolute?'Controleer de logaritme, het teken en de volgorde van de verhouding.':'Controleer het minteken in de exponent, de formule en de eenheid.'};}
