@@ -1,0 +1,27 @@
+/* Daniellcel grafische herbouw, bronprototype; geen productie-styles aangepast */
+:root{--purple:#6523d5;--ink:#172542;--line:#d7deed}
+body{background:#f0f3fa;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1510px;padding:20px 24px 48px}
+main>h1{font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.04em;margin:6px 0}
+main>.sub{margin:2px 0 14px}
+.layout{grid-template-columns:minmax(0,1.72fr) minmax(330px,.9fr);gap:20px;align-items:start}
+.panel{border-radius:18px;box-shadow:0 8px 24px #233f7010;border-color:var(--line);padding:20px}
+.layout>.panel:first-child{grid-row:1/span 4;background:linear-gradient(180deg,#fff,#f8faff)}
+.layout>.panel:not(:first-child){grid-column:2}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}
+.tabs button{border-radius:13px;background:#fff;box-shadow:0 2px 6px #22376c0a;font-weight:650}
+.tabs button[aria-selected=true],.primary{background:linear-gradient(110deg,#6122d1,#7930df);color:#fff;border-color:#6122d1}
+.panel h2{font-size:1.3rem}
+.lab-scene{border-radius:15px;background:radial-gradient(circle at 50% 24%,#fafdff 4%,#dce7f5 83%);border:1px solid #cbd8e8;overflow:hidden;padding:12px 10px 6px}
+.lab-scene svg{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 11px #56678320)}
+.lab-scene figcaption{font-size:.82rem;padding:9px 10px;text-align:center}
+.reaction-pickers{grid-template-columns:1fr 1fr;column-gap:15px;align-items:end}
+.reaction-pickers label{font-size:.92rem}
+.reaction-pickers select{background:#fff;color:#192747;font-size:.92rem;border-radius:10px}
+#reactionFeedback{border-left-color:#6d28d9;background:#f1ecff}
+#status{font-size:.94rem;background:#eef4ff}
+.actions button{font-weight:600}
+#play{background:#6d28d9;color:#fff;border-color:#6d28d9}
+#play:disabled{opacity:.5}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.layout>.panel:first-child,.layout>.panel:not(:first-child){grid-column:auto;grid-row:auto}}
+@media(max-width:560px){main{padding:14px 10px 35px}.reaction-pickers{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}.panel{padding:13px}.lab-scene{padding:3px}.reaction-pickers select{font-size:.9rem}}
