@@ -63,7 +63,7 @@ test('Equivalentie, breuknotatie en geen ongeoorloofde benadering',()=>{
  }
 });
 test('Ontwerp én runtime geregistreerd; ongeldige parameters en hoge seeds',()=>{
- assert.equal(generatorVersion,'2.3.0');
+ assert.equal(generatorVersion,'2.4.0');
  for(const skillId of Object.keys(skills)){
  assert.ok(active[skillId]);
  for(const tier of [0,6,1.5])assert.throws(()=>generate({skillId,tier}));

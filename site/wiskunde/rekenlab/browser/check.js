@@ -52,6 +52,11 @@ export function check(q,raw){
   const codes=new Set(matches.map(p=>p.code));if(codes.size===1)candidate=matches[0].code;
   if(calibratedVersion(q.generatorVersion)&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
  }
+ if(!correct&&q.skillId?.startsWith('rk.v.')){
+  const xs=a.kind==='sequence'?String(raw).split(';'):raw;
+  const matches=(a.misconceptions||[]).filter(m=>Array.isArray(xs)&&xs.length===m.values.length&&xs.every((x,i)=>numeric(x,m.values[i])));
+  if(matches.length===1)candidate=matches[0].code;
+ }
  if(!correct&&a.kind==='number'&&String(raw).length<=80&&/^[+-]?\d{1,3}(?:\.\d{3})+$/.test(String(raw).trim())&&numeric(String(raw).replace(/\./g,''),a.value))candidate='notation-thousands-point';
  if(a.kind==='graph'&&!components.scale)candidate='scale-reading';
  const diagnosis=diagnose(q,raw,{correct,numericCorrect,notationCorrect,components,candidate});
@@ -130,6 +135,13 @@ function diagnose(q,raw,r){
  if(['number','fraction','choice','sequence'].includes(a.kind)&&!s)return result('incomplete','Je hebt nog geen antwoord ingevuld. Vul eerst je antwoord in.');
  if(r.numericCorrect&&!r.notationCorrect)return result('notation',a.denominator?`Je waarde klopt. Schrijf de breuk met noemer ${a.denominator}. Pas de teller ook aan.`:'Je waarde klopt. Vereenvoudig de breuk: deel teller en noemer door hetzelfde getal.');
  if(a.kind!=='graph'&&r.candidate&&(q.feedbackPatterns?.[r.candidate]||patterns[r.candidate]))return result(r.candidate.startsWith('notation-')?'notation':'calculation',q.feedbackPatterns?.[r.candidate]||patterns[r.candidate]);
+ if(q.skillId==='rk.v.004'&&!r.correct){
+  const xs=s.split(';');
+  if(xs.length!==2||xs.some(x=>!x.trim()))return result('incomplete','Vul beide vakken in: de waarde per eenheid én de gevraagde eindwaarde.');
+  if(xs.some(x=>!parse(x)))return result('notation','Gebruik een exact getal, een komma of een breuk zoals 1/2 in beide vakken.');
+  return result(numeric(xs[0],a.values[0])||numeric(xs[1],a.values[1])?'partial':'calculation',numeric(xs[0],a.values[0])?'De waarde per eenheid klopt. Vermenigvuldig die met het gevraagde aantal.':'Controleer eerst de waarde per eenheid. Deel de hoeveelheid door het aantal in de gevraagde richting.');
+ }
+ if(q.skillId==='rk.v.003'&&a.kind==='table'&&!r.correct)return result('calculation','Controleer elk leeg vak. Gebruik in beide rijen dezelfde factor per kolom.');
  if(a.kind==='sequence'||a.kind==='table'){
   const xs=a.kind==='sequence'?s.split(';'):Array.isArray(raw)?raw:[];
   if(xs.length!==a.values.length||xs.some(x=>!String(x).trim()))return result('incomplete',a.kind==='sequence'?`Vul alle ${a.values.length} getallen in. Zet een puntkomma tussen de getallen.`:'Vul alle lege tabelvakken in.');
