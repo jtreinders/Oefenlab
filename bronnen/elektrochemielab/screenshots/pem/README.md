@@ -1,6 +1,6 @@
 # PEM — screenshots van de werkende module
 
-Gemaakt met `python bronnen/elektrochemielab/pem_browser.py` in Chromium. De PNG's zijn duurzame bestanden in PR #205, geen tijdelijk verlopende Actions-artifacts. Downloadlinks verwijzen naar de werkbranch; de bestanden blijven na merge ook op de integratiebranch beschikbaar.
+Gemaakt met `python bronnen/elektrochemielab/pem_browser.py` in Chromium. De PNG's zijn duurzame bestanden in PR #205, geen tijdelijk verlopende Actions-artifacts. De repository is privé: log in met een account dat repositorytoegang heeft. Alle vijf originele bestanden zijn na upload via de geauthenticeerde GitHub Contents API opgehaald en byte voor byte geverifieerd ([resultaat](download-results.json)). Downloadlinks verwijzen naar de werkbranch; de bestanden blijven na merge ook op de integratiebranch beschikbaar.
 
 | Opname | Bekijken | Originele PNG downloaden |
 | --- | --- | --- |

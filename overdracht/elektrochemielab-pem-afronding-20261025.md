@@ -34,13 +34,14 @@ De bestaande zeven uitlegstappen, vijf begripsvragen, drie voorspelvragen, react
 | Daniellcel-regressie | `browser_smoke.py` en `browser_acceptance.py` geslaagd; onder meer 108 toestandcombinaties, alle werkvormen en animaties |
 | `python3 tools/controleer.py` | 105 HTML-bestanden, alles in orde |
 | `python3 bronnen/tests/audit-controles.py` | Geslaagd |
+| Volledige `tools/browsertest.py` | 88 pagina’s in orde; uitsluitend twee bekende Schakelingenlab-overloopmeldingen uit AGENTS.md §10 |
 | `git diff --check` | Geen witruimtefouten |
 
 De browsercommando's gebruiken `/workspace/.oefenlab-venv/bin/python` en `/usr/bin/chromium`. De test vindt systeemchromium automatisch; `CHROMIUM_PATH` kan dit overschrijven. Axe is uitsluitend tijdelijk buiten de repo geïnstalleerd. Herhalen met `AXE_PATH=/pad/naar/axe.min.js python bronnen/elektrochemielab/pem_browser.py`. Geen dependencies toegevoegd aan de app.
 
 ## Screenshots en artifacts
 
-De vijf screenshots komen uit de echte Chromium-DOM. De PEM-opnamen zijn gemaakt tijdens afspelen. Ze staan als duurzame PR-bestanden onder [screenshots/pem](../bronnen/elektrochemielab/screenshots/pem/README.md), inclusief machineleesbaar acceptatieresultaat en SHA256-controlesommen. Na push worden de originele downloadlinks gecontroleerd.
+De vijf screenshots komen uit de echte Chromium-DOM. De PEM-opnamen zijn gemaakt tijdens afspelen. Ze staan als duurzame PR-bestanden onder [screenshots/pem](../bronnen/elektrochemielab/screenshots/pem/README.md), inclusief machineleesbaar acceptatieresultaat en SHA256-controlesommen. Alle vijf geüploade PNG’s zijn via de geauthenticeerde GitHub Contents API opnieuw opgehaald en byte voor byte gecontroleerd. De repository is privé: bekijken/downloaden vereist bestaande GitHub-toegang. Anonieme raw-verzoeken leveren daarom 404; er is niets openbaar gemaakt. Zie ook `download-results.json`.
 
 ## Praktische grenzen
 

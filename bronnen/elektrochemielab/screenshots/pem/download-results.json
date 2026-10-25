@@ -1,0 +1,36 @@
+{
+  "private_repository": true,
+  "commit": "b4d599a7b1b5ffbae6f921477610a505d4df2875",
+  "files": [
+    {
+      "name": "desktop-accu.png",
+      "authenticated_download": "passed",
+      "bytes": 368466,
+      "sha256": "5a9cc7089cb25182cf654a987fb1286d41263929a36d04dc41da59fa57f31908"
+    },
+    {
+      "name": "desktop-pem-animatie.png",
+      "authenticated_download": "passed",
+      "bytes": 459755,
+      "sha256": "09d7d172f3537d576b08388e2eebf080620094d900288d958827272f2a95b20b"
+    },
+    {
+      "name": "mobiel-pem.png",
+      "authenticated_download": "passed",
+      "bytes": 204595,
+      "sha256": "af1553725d0d8af888bc2f20a0b1bf08f26bbca6ffd715dc6347bc770828cdb0"
+    },
+    {
+      "name": "oefenen-examenberekening.png",
+      "authenticated_download": "passed",
+      "bytes": 78831,
+      "sha256": "7930d66f828ae55f8b89cfea51023e0b44e7da40ed8af2e7a1be36d782892d1f"
+    },
+    {
+      "name": "oefenen-halfreacties.png",
+      "authenticated_download": "passed",
+      "bytes": 38548,
+      "sha256": "97748d91cb24a516f05e6c0288aac147eb9b5df7aff29c062e1cab9645110630"
+    }
+  ]
+}
