@@ -10,7 +10,7 @@
 <rect x="89" y="87" width="42" height="185" fill="#a2afb4" stroke="#556"/><rect x="509" y="87" width="42" height="185" fill="#ce855a" stroke="#874b2a"/>
 <text x="110" y="178" font-size="20" text-anchor="middle">Zn</text><text x="530" y="178" font-size="20" text-anchor="middle">Cu</text><text x="154" y="289" text-anchor="middle">Zn²⁺(aq)</text><text x="477" y="289" text-anchor="middle">Cu²⁺(aq)</text>
 <path id="bridge" d="M234 230V135Q234 110 260 110H378Q406 110 406 135V230" stroke="#9a4ad1" opacity=".2" stroke-width="21" stroke-linecap="round" fill="none"/>
-<g id="electrons" opacity="0"><circle cx="184" cy="34" r="9" fill="#efa51b"/><circle cx="235" cy="34" r="9" fill="#efa51b"/><circle cx="410" cy="34" r="9" fill="#efa51b"/></g>
+<path id="electronTrack" d="M110 95V34H530V95" fill="none" stroke="none"/><g id="electrons" opacity="0"><circle r="8" fill="#efa51b"/><circle r="8" fill="#efa51b"/><circle r="8" fill="#efa51b"/></g>
 <g id="ions" opacity="0"><text x="250" y="108" font-size="15" fill="#7527ad">Cl⁻ ←</text><text x="345" y="108" font-size="15" fill="#0b68ae">→ K⁺</text></g>
 <text x="130" y="342" text-anchor="middle">anode (−)</text><text x="518" y="342" text-anchor="middle">kathode (+)</text></svg>
 <figcaption>Schematisch model, niet op schaal. Elektronen bewegen door de draad; ionen via de zoutbrug.</figcaption></figure>
@@ -37,16 +37,16 @@ const steps=[
 ];
 function showStep(){const s=steps[step];$("counter").textContent="Stap "+(step+1)+" van "+steps.length;$("heading").textContent=s[0];$("description").textContent=s[1];$("formula").textContent=s[2];$("prev").disabled=step===0;$("next").disabled=step===steps.length-1}
 $("prev").onclick=()=>{step--;showStep()};$("next").onclick=()=>{step++;showStep()};
-function stop(){playing=false;cancelAnimationFrame(frame);$("play").textContent="▶ Afspelen"}
+function stop(){playing=false;lastFrame=null;cancelAnimationFrame(frame);$("play").textContent="▶ Afspelen"}
 function showCircuit(){let closed=circuitState({wireConnected:wire,bridgeConnected:salt}).continuousCurrent;
-$("wire").textContent=wire?"Draad losmaken":"Draad aansluiten";$("salt").textContent=salt?"Zoutbrug losmaken":"Zoutbrug aansluiten";$("wire").setAttribute("aria-pressed",String(wire));$("salt").setAttribute("aria-pressed",String(salt));$("bridge").setAttribute("opacity",salt?"1":".2");$("ions").setAttribute("opacity",closed?"1":"0");$("electrons").setAttribute("opacity",closed?"1":"0");$("voltmeter").textContent=closed?formatVoltage(cell.E0):"—";$("play").disabled=!closed;
+$("wire").textContent=wire?"Draad losmaken":"Draad aansluiten";$("salt").textContent=salt?"Zoutbrug losmaken":"Zoutbrug aansluiten";$("wire").setAttribute("aria-pressed",String(wire));$("salt").setAttribute("aria-pressed",String(salt));$("bridge").setAttribute("opacity",salt?"1":".2");$("ions").setAttribute("opacity",closed?"1":"0");$("electrons").setAttribute("opacity",closed?"1":"0");$("voltmeter").textContent=closed?formatVoltage(cell.E0):"—";$("play").disabled=!closed||reducedMotion.matches;
 $("status").textContent=closed?"De cel is gesloten: redoxreactie en transport zijn mogelijk. De meter toont de standaardbronspanning.":wire?"De draad is verbonden maar de zoutbrug ontbreekt.":salt?"De zoutbrug is verbonden maar de draad ontbreekt.":"Sluit draad en zoutbrug aan.";
 if(!closed)stop()}
 $("wire").onclick=()=>{wire=!wire;showCircuit()};$("salt").onclick=()=>{salt=!salt;showCircuit()};
-let x=0;function animate(){if(!playing)return;x=(x+1.1)%220;const circles=$("electrons").querySelectorAll("circle");circles.forEach((c,i)=>{c.setAttribute("cx",String(110+(x+i*85)%425))});frame=requestAnimationFrame(animate)}
+let x=0,lastFrame=null;function animate(now){if(!playing)return;const path=$("electronTrack"),length=path.getTotalLength();if(lastFrame!==null)x=(x+Math.min(now-lastFrame,50)*.07)%length;lastFrame=now;const circles=$("electrons").querySelectorAll("circle");circles.forEach((c,i)=>{const pt=path.getPointAtLength((x+i*length/circles.length)%length);c.setAttribute("cx",String(pt.x));c.setAttribute("cy",String(pt.y))});frame=requestAnimationFrame(animate)}
 $("play").onclick=()=>{if(playing)stop();else{playing=true;$("play").textContent="⏸ Pauzeren";frame=requestAnimationFrame(animate)}};
 $("reset").onclick=()=>{stop();wire=false;salt=false;step=0;x=0;showStep();showCircuit()};
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){$("play").disabled=true;$("play").title="Animatie uitgeschakeld wegens minder beweging"}
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");if(reducedMotion.matches){$("play").disabled=true;$("play").textContent="Animatie uitgeschakeld";$("play").title="Animatie uitgeschakeld wegens minder beweging"}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 const questions=[
 ["Oxidatie","Welke stof staat elektronen af?",["Zn(s)","Cu(s)","Cu²⁺(aq)"],0,"Oxidatie is elektronen afstaan.","Zn → Zn²⁺ + 2 e⁻."],
