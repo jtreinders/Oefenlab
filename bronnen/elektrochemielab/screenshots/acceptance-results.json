@@ -1,0 +1,69 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "state_combinations": 36,
+      "console_errors": [],
+      "missing_requests": [],
+      "external_requests": []
+    },
+    {
+      "width": 768,
+      "state_combinations": 36,
+      "console_errors": [],
+      "missing_requests": [],
+      "external_requests": []
+    },
+    {
+      "width": 390,
+      "state_combinations": 36,
+      "console_errors": [],
+      "missing_requests": [],
+      "external_requests": []
+    }
+  ],
+  "checks": [
+    "108 state combinations",
+    "pause/resume/disconnect",
+    "all four modes",
+    "all seven practice questions",
+    "independent half-reaction and voltage validation",
+    "worksheet and progress retained on mode change",
+    "nine explanation steps",
+    "no overflow, missing resources, external requests or JavaScript errors",
+    "keyboard: selects, Enter, Space, Tab, arrow keys, Home/End, 3px focus",
+    "deterministic speeds 0.5/1/2x, correct path directions, 67 faded wraps over 32.5s",
+    "initial and live reduced-motion changes; static particles",
+    "blocked localStorage; navigation works"
+  ],
+  "axe": [
+    {
+      "width": 1440,
+      "violations": [],
+      "passes": 27
+    },
+    {
+      "width": 768,
+      "violations": [],
+      "passes": 26
+    },
+    {
+      "width": 390,
+      "violations": [],
+      "passes": 26
+    }
+  ],
+  "animation": {
+    "speed_step_distances": [
+      1.039988483510943,
+      2.0799217400394796,
+      4.1594653796423255
+    ],
+    "path_lengths": [
+      859.2446899414062,
+      259.6684875488281,
+      259.6684875488281
+    ],
+    "faded_wraps": 67
+  }
+}
