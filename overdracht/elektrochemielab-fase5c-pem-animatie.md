@@ -17,3 +17,13 @@ JavaScript-syntaxis gecontroleerd, maar Node-tests, echte browserscreenshots, mo
 2. Animatie- en bewegingspaden in browser valideren (ook reduced motion en Safari).
 3. Didactische open vragen en examencasus toevoegen met procesgerichte feedback.
 4. Na Codex' Daniellcelwijziging gedeelde visuele thema's en navigatie inpassen zonder zijn code te overschrijven.
+
+
+## Vervolgronde: aanvoer, membraan en afvoer
+- Bij PEM zijn nu ook afzonderlijke grafische markeringen toegevoegd voor waterstoftoevoer H₂ links, zuurstoftoevoer O₂ rechts en waterafvoer H₂O rechts.
+- Het getekende PEM-membraan wordt bij de PEM-weergave getoond en bij generieke accu/batterijmodellen verborgen. De tekst en modelreactie blijven gekoppeld aan de bestaande kern.
+- De labillustratie heeft op desktop meer ruimte gekregen en valt bij kleinere schermen onder de uitleg.
+- UI-contracttest uitgebreid met aanwezigheid van de PEM-illustratie en voorwaardelijke zichtbaarheid.
+- De weergave is **schematisch**. De algemene accu- en batterijvoorstellingen bevatten geen verzonnen specifieke halfreacties.
+
+**Controle uitgevoerd:** inline JavaScript-syntaxis. **Niet uitgevoerd:** volledige Node-tests, Chromium-rendering, iOS Safari en chemisch-visuele acceptatie. Niet mergen of publiceren totdat deze controles slagen.
