@@ -29,7 +29,17 @@ figure{margin:0}svg{display:block;width:100%;height:auto}.speed{display:flex;ali
 <text id="leftTitle" x="133" y="136" text-anchor="middle" font-size="21" font-weight="bold">Anode</text><text id="leftSub" x="133" y="170" text-anchor="middle" font-size="15">oxidatie</text>
 <text id="rightTitle" x="487" y="136" text-anchor="middle" font-size="21" font-weight="bold">Kathode</text><text id="rightSub" x="487" y="170" text-anchor="middle" font-size="15">reductie</text>
 <text id="leftFeed" x="133" y="224" text-anchor="middle" font-size="15"></text><text id="rightFeed" x="487" y="224" text-anchor="middle" font-size="15"></text>
-<text id="bottomLabel" x="310" y="286" text-anchor="middle" font-size="16"></text></svg>
+<g id="pemIllustration" opacity="0" aria-hidden="true">
+<defs><linearGradient id="pemMembrane" x1="0" x2="1"><stop stop-color="#a68de2"/><stop offset=".5" stop-color="#eee8ff"/><stop offset="1" stop-color="#a68de2"/></linearGradient></defs>
+<rect x="290" y="101" width="40" height="130" rx="7" fill="url(#pemMembrane)" stroke="#7032c6" stroke-width="2"/>
+<path d="M10 176H58" stroke="#4d91cc" stroke-width="6" stroke-linecap="round"/><path d="M49 166L62 176L49 186" fill="none" stroke="#4d91cc" stroke-width="4"/>
+<path d="M562 176H610" stroke="#47987e" stroke-width="6" stroke-linecap="round"/><path d="M572 166L560 176L572 186" fill="none" stroke="#47987e" stroke-width="4"/>
+<path d="M483 251V269H586" stroke="#377db5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M577 261L590 269L577 277" stroke="#377db5" stroke-width="4" fill="none"/>
+<text x="32" y="158" font-size="17" text-anchor="middle" fill="#28669c" font-weight="bold">H₂</text>
+<text x="590" y="158" font-size="17" text-anchor="middle" fill="#256b56" font-weight="bold">O₂</text>
+<text x="545" y="259" font-size="16" fill="#236b9c" font-weight="bold">H₂O</text>
+<text x="310" y="239" font-size="13" text-anchor="middle" fill="#6125a6">PEM</text>
+</g><text id="bottomLabel" x="310" y="300" text-anchor="middle" font-size="16"></text></svg>
 <figcaption class="hint">Schematisch: anode en kathode zijn procesnamen. Tijdens opladen wisselt de polariteit.</figcaption></figure>
 <div class="controls" id="particleControls"><button id="animateParticles" type="button" disabled>▶ Deeltjes animeren</button><button id="resetParticles" type="button">↺ Herstellen</button><label class="speed" for="particleSpeed">Snelheid <select id="particleSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><p id="particleLegend" class="hint">Deeltjesanimatie is beschikbaar bij de PEM-brandstofcel. Elektronen bewegen via de draad, protonen door het membraan.</p><div id="status" class="note" aria-live="polite"></div>
 </section>
@@ -55,7 +65,7 @@ let step=0,q=0,answered=false,selected=null;let active=false,frame=0,lastTime=nu
 function particles(pathId,groupId,dist){const path=$(pathId),len=path.getTotalLength(),nodes=$(groupId).querySelectorAll("circle");nodes.forEach((node,i)=>{const position=(dist+i*len/nodes.length)%len,p=path.getPointAtLength(position),fade=Math.min(position,len-position,20)/20;node.setAttribute("cx",p.x);node.setAttribute("cy",p.y);node.setAttribute("opacity",Math.max(0,Math.min(1,fade)))});}
 function stopParticles(){active=false;lastTime=null;cancelAnimationFrame(frame);$("animateParticles").textContent=reducedMotion.matches?"Animatie uitgeschakeld":"▶ Deeltjes animeren"}
 function drawParticles(t){if(!active)return;if(lastTime!==null)travel+=Math.min(50,t-lastTime)*.075*Number($("particleSpeed").value);lastTime=t;particles("electronPath","electronParticles",travel);particles("protonPath","protonParticles",travel*.38);frame=requestAnimationFrame(drawParticles)}
-function syncParticles(){const pem=$("source").value==="fuelCell";if(!pem||reducedMotion.matches)stopParticles();$("electronParticles").setAttribute("opacity",pem?"1":"0");$("protonParticles").setAttribute("opacity",pem?"1":"0");$("particleControls").hidden=!pem;$("animateParticles").disabled=!pem||reducedMotion.matches;$("particleLegend").textContent=pem?"Model: gele elektronen via de draad, paarse H⁺ door het PEM-membraan; zuurstof wordt aan de kathode aangevoerd.": "Dit is een kwalitatief model. Zonder gespecificeerde elektrodematerialen tonen we geen verzonnen ionentrajecten.";}
+function syncParticles(){const pem=$("source").value==="fuelCell";if(!pem||reducedMotion.matches)stopParticles();$("electronParticles").setAttribute("opacity",pem?"1":"0");$("protonParticles").setAttribute("opacity",pem?"1":"0");$("pemIllustration").setAttribute("opacity",pem?"1":"0");$("particleControls").hidden=!pem;$("animateParticles").disabled=!pem||reducedMotion.matches;$("particleLegend").textContent=pem?"Model: gele elektronen via de draad, paarse H⁺ door het PEM-membraan; zuurstof wordt aan de kathode aangevoerd.": "Dit is een kwalitatief model. Zonder gespecificeerde elektrodematerialen tonen we geen verzonnen ionentrajecten.";}
 $("animateParticles").onclick=()=>{if(active)stopParticles();else{active=true;lastTime=null;$("animateParticles").textContent="⏸ Pauzeren";frame=requestAnimationFrame(drawParticles)}};
 $("resetParticles").onclick=()=>{stopParticles();travel=0;$("particleSpeed").value="1";particles("electronPath","electronParticles",0);particles("protonPath","protonParticles",0)};
 reducedMotion.addEventListener?.("change",syncParticles);document.addEventListener("visibilitychange",()=>{if(document.hidden)stopParticles()});
@@ -68,9 +78,9 @@ function systemView(){
  const role=electrodeRoles(operation);
  $("leftTitle").textContent="Anode ("+(role.anode.polarity==="positive"?"+":"−")+")";
  $("rightTitle").textContent="Kathode ("+(role.cathode.polarity==="positive"?"+":"−")+")";
- $("middleLabel").textContent=source==="fuelCell"?"H⁺-membraan":"ionenpad";
+ $("middleLabel").textContent=source==="fuelCell"?"H⁺":"ionenpad";
  $("leftFeed").textContent=source==="fuelCell"?"H₂ wordt aangevoerd":"oxidatie";
- $("rightFeed").textContent=source==="fuelCell"?"O₂ wordt aangevoerd":"reductie";
+ $("rightFeed").textContent=source==="fuelCell"?"O₂ + H⁺ + e⁻ → H₂O":"reductie";
  $("bottomLabel").textContent=operation==="charge"?"elektrische energie erin":"elektrische energie eruit";
  $("status").textContent=SYSTEMS[source].description+" "+(source==="secondary"?(operation==="charge"?"Het opladen kost elektrische energie.":"De accu levert elektrische energie."):"");
  $("freeReaction").textContent=source==="fuelCell"?PEM.total:"Anode: oxidatie. Kathode: reductie.";
