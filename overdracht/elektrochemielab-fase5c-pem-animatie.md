@@ -75,3 +75,6 @@ Uitvoeren met `python bronnen/elektrochemielab/pem_browser.py` vanuit een checko
 
 ## Technische afwerking — invoercontrole
 De PEM-examencasus gebruikt nu `parseDutchNumber` uit de bestaande energiekern. Dat voorkomt alternatieve getalnotaties (`0x...`, exponentnotatie en eenheden in het antwoordveld) die eerder door `Number()` onbedoeld werden geaccepteerd. Nieuwe regressietest toegevoegd. De vier positieve rekengevallen en vijf ongeldige invoeren zijn daadwerkelijk als onafhankelijke JavaScript-functietests uitgevoerd en geslaagd. Browser- en volledige Node-tests nog niet in een checkout uitgevoerd; daarom geen merge of vrijgave.
+
+## Afrondingsronde 25 oktober 2026
+De eerdere open controles en eerste vormgeving zijn opgevolgd in [de actuele afrondingsoverdracht](elektrochemielab-pem-afronding-20261025.md): werkende SVG-labopstelling, 56 groene Node-tests, uitgebreide Chromium-acceptatie op drie breedtes en vijf echte screenshots. Die overdracht bevat de actuele scope, resultaten en grenzen; bovenstaande tussenstanden zijn historische voortgangsnotities.

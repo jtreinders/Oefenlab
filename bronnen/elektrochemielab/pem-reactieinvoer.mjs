@@ -5,7 +5,9 @@ function parseTerm(raw){
  const m=raw.trim().match(/^([1-9][0-9]*)?\s*(H2O|H2|O2|H\+|e-)$/i);
  if(!m)throw new Error("Gebruik H2, O2, H+, H2O of e- met eventueel een gehele coëfficiënt.");
  const name={h2:"H2",o2:"O2",h2o:"H2O","h+":"Hplus","e-":"electron"}[m[2].toLowerCase()];
- return {name,count:m[1]?Number(m[1]):1};
+ const count=m[1]?Number(m[1]):1;
+ if(!Number.isSafeInteger(count)||count>10000)throw new Error("Gebruik gehele coëfficiënten van 1 tot en met 10000.");
+ return {name,count};
 }
 function parseSide(raw){
  // Splits alleen bij plustekens die een nieuwe reactieterm scheiden, niet bij H+.
@@ -38,8 +40,8 @@ export function assessFreePEMReaction(kind,input){
  if(!Object.hasOwn(expected,kind))throw new RangeError("Onbekend PEM-reactietype.");
  let parsed;try{parsed=parsePEMReaction(input)}catch(e){return {correct:false,reason:"syntax",feedback:e.message}}
  const a=tally(parsed.left),b=tally(parsed.right);
- if(a.H!==b.H||a.O!==b.O)return {correct:false,reason:"atoms",feedback:"De aantallen H- en O-atomen zijn links en rechts niet gelijk."};
- if(a.charge!==b.charge)return {correct:false,reason:"charge",feedback:"Controleer de totale elektrische lading aan beide kanten; elektronen hebben lading -1."};
+ if(a.H!==b.H||a.O!==b.O)return {correct:false,reason:"atoms",feedback:`De atoomaantallen zijn niet gelijk: H links ${a.H}, rechts ${b.H}; O links ${a.O}, rechts ${b.O}. Pas de coëfficiënten aan; verander geen formules.`};
+ if(a.charge!==b.charge)return {correct:false,reason:"charge",feedback:"Controleer de totale elektrische lading aan beide kanten; elektronen hebben lading -1. Voeg de ontbrekende elektronen of protonen toe en controleer opnieuw."};
  const ref=expected[kind];const anchor=Object.keys(ref.left)[0];const factor=(a.out[anchor]||0)/ref.left[anchor];
  if(!factor||!matches(a.out,ref.left,factor)||!matches(b.out,ref.right,factor))
  return {correct:false,reason:"reaction",feedback:"De vergelijking is wel in balans, maar niet de gevraagde PEM-reactie. Controleer de reactierichting en stoffen."};

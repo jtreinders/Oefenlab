@@ -1,0 +1,346 @@
+TAP version 13
+# Subtest: halfreactie-keuzes links en rechts
+ok 1 - halfreactie-keuzes links en rechts
+  ---
+  duration_ms: 2.752346
+  type: 'test'
+  ...
+# Subtest: animatiepaden zijn onderscheiden
+ok 2 - animatiepaden zijn onderscheiden
+  ---
+  duration_ms: 0.202246
+  type: 'test'
+  ...
+# Subtest: niet laten afspelen zonder complete cel of correcte halfreacties
+ok 3 - niet laten afspelen zonder complete cel of correcte halfreacties
+  ---
+  duration_ms: 0.158531
+  type: 'test'
+  ...
+# Subtest: reset en draadweergave
+ok 4 - reset en draadweergave
+  ---
+  duration_ms: 0.243943
+  type: 'test'
+  ...
+# Subtest: PEM-animatie heeft aparte elektronen- en protonenbanen
+ok 5 - PEM-animatie heeft aparte elektronen- en protonenbanen
+  ---
+  duration_ms: 0.195578
+  type: 'test'
+  ...
+# Subtest: bediening voor animeren, pauzeren en snelheid
+ok 6 - bediening voor animeren, pauzeren en snelheid
+  ---
+  duration_ms: 0.83051
+  type: 'test'
+  ...
+# Subtest: alleen PEM toont specifieke deeltjes
+ok 7 - alleen PEM toont specifieke deeltjes
+  ---
+  duration_ms: 0.147914
+  type: 'test'
+  ...
+# Subtest: PEM-visualisatie heeft invoer en waterafvoer zonder andere systemen te claimen
+ok 8 - PEM-visualisatie heeft invoer en waterafvoer zonder andere systemen te claimen
+  ---
+  duration_ms: 0.227268
+  type: 'test'
+  ...
+# Subtest: correcte verschillen tussen primaire cel, accu en brandstofcel
+ok 9 - correcte verschillen tussen primaire cel, accu en brandstofcel
+  ---
+  duration_ms: 0.548844
+  type: 'test'
+  ...
+# Subtest: anode is altijd oxidatie en kathode altijd reductie
+ok 10 - anode is altijd oxidatie en kathode altijd reductie
+  ---
+  duration_ms: 0.525797
+  type: 'test'
+  ...
+# Subtest: polariteit wisselt tussen ontladen en elektrolytisch opladen
+ok 11 - polariteit wisselt tussen ontladen en elektrolytisch opladen
+  ---
+  duration_ms: 0.233841
+  type: 'test'
+  ...
+# Subtest: waterstofbrandstofcel verbruikt H2 en O2 en transporteert H+ via membraan
+ok 12 - waterstofbrandstofcel verbruikt H2 en O2 en transporteert H+ via membraan
+  ---
+  duration_ms: 0.66342
+  type: 'test'
+  ...
+# Subtest: onbekende en hybride configuraties expliciet niet ondersteund
+ok 13 - onbekende en hybride configuraties expliciet niet ondersteund
+  ---
+  duration_ms: 0.941938
+  type: 'test'
+  ...
+# Subtest: alle oefenidentificaties zijn uniek
+ok 14 - alle oefenidentificaties zijn uniek
+  ---
+  duration_ms: 0.088918
+  type: 'test'
+  ...
+# Subtest: energieomzettingen
+ok 15 - energieomzettingen
+  ---
+  duration_ms: 0.108663
+  type: 'test'
+  ...
+# Subtest: energiedichtheid per massa en volume
+ok 16 - energiedichtheid per massa en volume
+  ---
+  duration_ms: 0.145969
+  type: 'test'
+  ...
+# Subtest: rendement en ketenrendement
+ok 17 - rendement en ketenrendement
+  ---
+  duration_ms: 0.374701
+  type: 'test'
+  ...
+# Subtest: invoer en beoordelingsmarge
+ok 18 - invoer en beoordelingsmarge
+  ---
+  duration_ms: 0.247124
+  type: 'test'
+  ...
+# Subtest: ongeldige energie- en massa-invoer
+ok 19 - ongeldige energie- en massa-invoer
+  ---
+  duration_ms: 0.12148
+  type: 'test'
+  ...
+# Subtest: voorbeelduitwerkingen
+ok 20 - voorbeelduitwerkingen
+  ---
+  duration_ms: 0.063247
+  type: 'test'
+  ...
+# Subtest: correcte oxidatie- en reductiehalfreacties
+ok 21 - correcte oxidatie- en reductiehalfreacties
+  ---
+  duration_ms: 1.488777
+  type: 'test'
+  ...
+# Subtest: verkeerd aantal elektronen wordt afgekeurd
+ok 22 - verkeerd aantal elektronen wordt afgekeurd
+  ---
+  duration_ms: 0.647289
+  type: 'test'
+  ...
+# Subtest: spanningsopgave vereist juiste stappen en voortekens
+ok 23 - spanningsopgave vereist juiste stappen en voortekens
+  ---
+  duration_ms: 0.773587
+  type: 'test'
+  ...
+# Subtest: reductiepotentialen worden bij verwisseling consistent verwerkt
+ok 24 - reductiepotentialen worden bij verwisseling consistent verwerkt
+  ---
+  duration_ms: 1.004778
+  type: 'test'
+  ...
+# Subtest: decimale komma, plus/minteken en V zijn toegestaan
+ok 25 - decimale komma, plus/minteken en V zijn toegestaan
+  ---
+  duration_ms: 0.433257
+  type: 'test'
+  ...
+# Subtest: drie PEM voorspelvragen uniek
+ok 26 - drie PEM voorspelvragen uniek
+  ---
+  duration_ms: 0.092444
+  type: 'test'
+  ...
+# Subtest: waterstof stopt en membraanfunctie
+ok 27 - waterstof stopt en membraanfunctie
+  ---
+  duration_ms: 0.108009
+  type: 'test'
+  ...
+# Subtest: halfreacties en nettovergelijking
+ok 28 - halfreacties en nettovergelijking
+  ---
+  duration_ms: 0.119272
+  type: 'test'
+  ...
+# Subtest: ongeldige voorspelling
+ok 29 - ongeldige voorspelling
+  ---
+  duration_ms: 0.085186
+  type: 'test'
+  ...
+# Subtest: PEM casus heeft vier afzonderlijke stappen
+ok 30 - PEM casus heeft vier afzonderlijke stappen
+  ---
+  duration_ms: 0.037947
+  type: 'test'
+  ...
+# Subtest: berekende antwoorden zijn juist
+ok 31 - berekende antwoorden zijn juist
+  ---
+  duration_ms: 0.13162
+  type: 'test'
+  ...
+# Subtest: komma en afronding worden geaccepteerd
+ok 32 - komma en afronding worden geaccepteerd
+  ---
+  duration_ms: 0.044203
+  type: 'test'
+  ...
+# Subtest: foutieve en ongeldige getallen worden afgekeurd
+ok 33 - foutieve en ongeldige getallen worden afgekeurd
+  ---
+  duration_ms: 0.141286
+  type: 'test'
+  ...
+# Subtest: onbedoelde notaties zoals hex, exponenten en witruimte binnen getallen worden geweigerd
+ok 34 - onbedoelde notaties zoals hex, exponenten en witruimte binnen getallen worden geweigerd
+  ---
+  duration_ms: 0.107353
+  type: 'test'
+  ...
+# Subtest: alle tussenstappen accepteren tweecijferige afronding en komma
+ok 35 - alle tussenstappen accepteren tweecijferige afronding en komma
+  ---
+  duration_ms: 0.135343
+  type: 'test'
+  ...
+# Subtest: iedere stap controleert marge, eenhedenfouten en ongeldige invoer
+ok 36 - iedere stap controleert marge, eenhedenfouten en ongeldige invoer
+  ---
+  duration_ms: 0.293515
+  type: 'test'
+  ...
+# Subtest: correcte PEM-reacties inclusief alternatieve evenredige coëfficiënten
+ok 37 - correcte PEM-reacties inclusief alternatieve evenredige coëfficiënten
+  ---
+  duration_ms: 1.435884
+  type: 'test'
+  ...
+# Subtest: deeltjesbalans en lading worden onafhankelijk gecontroleerd
+ok 38 - deeltjesbalans en lading worden onafhankelijk gecontroleerd
+  ---
+  duration_ms: 0.130567
+  type: 'test'
+  ...
+# Subtest: incorrecte syntax en onbekende stoffen worden afgewezen
+ok 39 - incorrecte syntax en onbekende stoffen worden afgewezen
+  ---
+  duration_ms: 0.174188
+  type: 'test'
+  ...
+# Subtest: volgorde, toestandsaanduidingen en verdubbelde reacties
+ok 40 - volgorde, toestandsaanduidingen en verdubbelde reacties
+  ---
+  duration_ms: 2.032368
+  type: 'test'
+  ...
+# Subtest: ontbrekende deeltjes, verkeerde coëfficiënten en omkering
+ok 41 - ontbrekende deeltjes, verkeerde coëfficiënten en omkering
+  ---
+  duration_ms: 0.274012
+  type: 'test'
+  ...
+# Subtest: Daniellcel: elektroden, bronspanning en beide richtingen
+ok 42 - Daniellcel: elektroden, bronspanning en beide richtingen
+  ---
+  duration_ms: 0.27639
+  type: 'test'
+  ...
+# Subtest: halfreacties zijn exact in atomen en lading in evenwicht
+ok 43 - halfreacties zijn exact in atomen en lading in evenwicht
+  ---
+  duration_ms: 0.174141
+  type: 'test'
+  ...
+# Subtest: verkeerde halfreactie krijgt inhoudelijke foutmelding
+ok 44 - verkeerde halfreactie krijgt inhoudelijke foutmelding
+  ---
+  duration_ms: 0.86668
+  type: 'test'
+  ...
+# Subtest: elektronen op verkeerde zijde worden afgekeurd
+ok 45 - elektronen op verkeerde zijde worden afgekeurd
+  ---
+  duration_ms: 0.1894
+  type: 'test'
+  ...
+# Subtest: termen in andere volgorde zijn equivalent
+ok 46 - termen in andere volgorde zijn equivalent
+  ---
+  duration_ms: 0.17233
+  type: 'test'
+  ...
+# Subtest: geen schijnbare stroom zonder complete schakeling
+ok 47 - geen schijnbare stroom zonder complete schakeling
+  ---
+  duration_ms: 0.114597
+  type: 'test'
+  ...
+# Subtest: zoutbrug en electrodeveranderingen zijn didactisch correct
+ok 48 - zoutbrug en electrodeveranderingen zijn didactisch correct
+  ---
+  duration_ms: 0.11742
+  type: 'test'
+  ...
+# Subtest: uitkomsten onafhankelijk van aanlevervolgorde van koppels
+ok 49 - uitkomsten onafhankelijk van aanlevervolgorde van koppels
+  ---
+  duration_ms: 0.070997
+  type: 'test'
+  ...
+# Subtest: ongeldige data worden niet geaccepteerd
+ok 50 - ongeldige data worden niet geaccepteerd
+  ---
+  duration_ms: 0.62716
+  type: 'test'
+  ...
+# Subtest: exports zijn niet wijzigbaar
+ok 51 - exports zijn niet wijzigbaar
+  ---
+  duration_ms: 0.056602
+  type: 'test'
+  ...
+# Subtest: lesroute heeft zes stappen
+ok 52 - lesroute heeft zes stappen
+  ---
+  duration_ms: 0.034778
+  type: 'test'
+  ...
+# Subtest: omzettingsketen
+ok 53 - omzettingsketen
+  ---
+  duration_ms: 0.269578
+  type: 'test'
+  ...
+# Subtest: uitstootberekening
+ok 54 - uitstootberekening
+  ---
+  duration_ms: 0.270637
+  type: 'test'
+  ...
+# Subtest: scenario's met dezelfde energie-input
+ok 55 - scenario's met dezelfde energie-input
+  ---
+  duration_ms: 0.182065
+  type: 'test'
+  ...
+# Subtest: argumentrubric: aanwezigheid, geen inhoudelijk oordeel
+ok 56 - argumentrubric: aanwezigheid, geen inhoudelijk oordeel
+  ---
+  duration_ms: 0.123308
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 112.775126
