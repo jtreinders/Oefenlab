@@ -57,9 +57,9 @@ te omzeilen.
 - Rekenlab `app.mjs`: uitsluitend de beloningstekst na ontvangst toont de
   toegepaste factor en twee extra's. Engine, planner, adaptatie, beheersing,
   generatoren en transportcontract zijn ongewijzigd.
-- Browserdistributies opnieuw gegenereerd: Rekenhuis 39, Rekenlab 41 modules
-  op de geteste basis met 36 vaardigheden. Een latere Rekenlab-integratie wordt
-  bij de mergecontrole afzonderlijk behouden en opnieuw door CI gecontroleerd.
+- Browserdistributies opnieuw gegenereerd: Rekenhuis 39, Rekenlab 46 modules.
+  De inmiddels gemergde Rekenlab-4A-integratie met 40 vaardigheden is behouden;
+  de engine verschilt niet van de actuele main-basis `cf158da`.
 
 Schema 6 bewaart de geordende nieuwe sessie-ID's en laatste rest naast de
 bonnen. De validator rekent iedere stap opnieuw uit met de opgeslagen
@@ -81,22 +81,32 @@ bonusgeschiedenis van twee bestaande verschillende profielen wordt geweigerd.
 De nieuwe echte tabbladtest reproduceerde een oude race: de Web Lock was
 wel exclusief, maar een volgend browserproces las soms nog zijn oude
 localStorage-cache. Een wachttaak bleek daarvoor onvoldoende. Dit is verholpen
-met `storage-fence.mjs`: een lokaal IndexedDB-record bevat uitsluitend de
-SHA-256-controlesom van de laatst bevestigde JSON, geen spelgegevens, saldo,
+met `storage-fence.mjs`: een lokaal IndexedDB-record bevat uitsluitend
+SHA-256-controlegetallen, na bevestiging alleen die van de opgeslagen JSON.
+Het bevat geen spelgegevens, saldo,
 antwoorden, inventaris of herstelkopie. Alle voortgang blijft in localStorage
 én de gewone JSON-export staan.
 
 Binnen dezelfde Web Lock leest de volgende schrijver eerst dit procesgedeelde
-controlegetal. Een verouderde cache mag pas gebruikt worden als de JSON ermee
-overeenkomt. De korte herhalingswacht dient alleen om cachebijwerking te
+controlegetal. Ook een verouderde lege cache mag een bestaande save niet
+vervangen. Vóór een write worden alleen de hashes van de vorige en beoogde
+JSON vastgelegd. Een gesloten tabblad kan daardoor vóór of na de JSON-write
+worden hersteld. Alleen een bekende toestand wordt behouden; onbekende of
+beschadigde gegevens worden niet stil gerepareerd. Bij herstel dwingt een
+whitespaceverschil één atomaire write af zonder eerst speldata te verwijderen.
+Een verouderde cache mag pas gebruikt worden als de JSON met het bevestigde
+controlegetal overeenkomt. De korte herhalingswacht dient alleen om cachebijwerking te
 ontvangen; de timeout geeft een fout, nooit toestemming om oude gegevens te
 gebruiken. Na write/readback wordt de nieuwe controlesom bevestigd vóór
 lockvrijgave en succesmelding. Geen extra uitbetaling als opslag of deze
 controle niet beschikbaar is. Een geslaagde write met mislukte readback blijft
 onbevestigd; zodra opnieuw leesbaar wordt de werkelijke save herkenbaar en
-kan dezelfde reeks veilig opnieuw worden aangeboden. Als ook de bevestiging
-van het controlegetal faalt, wordt de onbevestigde wijziging teruggezet naar de
-vorige JSON. Ook deze metadata-uitval en de daaropvolgende retry zijn getest.
+kan dezelfde reeks veilig opnieuw worden aangeboden. Ook bij blijvend
+geblokkeerde readback blijven een geslaagde native write, bon en fractie
+bewaard. Dit was de CI-bevinding op `7559628` en is nu afzonderlijk afgedekt.
+Alleen als ook de bevestiging van het controlegetal blijft mislukken, wordt
+de onbevestigde wijziging teruggezet. Ook metadata-uitval, een afgesloten tab
+en de daaropvolgende retry zijn getest.
 
 Het controlegetal is apparaatgebonden synchronisatiemetadata en hoort niet in
 een backup. Op een leeg apparaat wordt het uit de daar geldige save opgebouwd.
@@ -114,7 +124,7 @@ booster. Historische migratietests volgen het actuele doelschema, met behoud
 van alle inhoudelijke vergelijkingen. De 5G-1-tests die een oud formaat
 nabouwen verwijderen expliciet de nieuwe bonusvelden uit hun testfixture.
 
-Exacte resultaten en commando's komen in `rekenhuis-fase5g-2-tests.txt`.
+Exacte resultaten en commando's staan in `rekenhuis-fase5g-2-tests.txt`.
 De nieuwe suites omvatten alle elf bonusstanden, 1089 score/niveau/booster-
 combinaties, onafhankelijke BigInt-controle, fractieoverdracht, gemengde reeksen,
 nieuwe claims na ontvangst, import in beide richtingen, vertakkingen, dubbele
@@ -122,15 +132,15 @@ ontvangst, quota, onzekere readback, echte gelijktijdige tabs en bewust vertraag
 cachelezingen. Browsers controleren 390/768/1280 px en oude saves 1–5.
 
 Niet gewijzigd: prijzen, bouwfasen, catalogus, bestaande kooprechten, tijdelijke
-boosters en Rekenlab-engine. De bestaande 5 MB-importgrens en browserquota blijven gelden. Geen handmatige
-publicatie, hosting-, workflow-,
-secret- of gedeelde sitewijziging. Geen fysieke apparaten, Safari/WebKit,
+boosters en Rekenlab-engine. De bestaande 5 MB-importgrens en browserquota
+blijven gelden. Geen handmatige publicatie, hosting-, workflow-, secret- of
+gedeelde sitewijziging. Geen fysieke apparaten, Safari/WebKit,
 schermlezer- of leerlingproef uitgevoerd. Lokale JSON is niet fraudebestendig.
 
-Samenloop: #175/#178 (losse Rekenlab-4A-bronnen) en #177 (Weerlabproeven)
-zijn inmiddels opgenomen in main; laatste gecontroleerde main `5cf6a96`.
-#162 (homepage), #180 (SEO) en #183 (Weerlab-stijlgids) zijn geen noodzakelijke
-voorganger. De parallelle #182 integreert 40 Rekenlab-vaardigheden en raakt ook
-`app.mjs` en de browserdistributie. Geen functionele afhankelijkheid, maar vóór
-merge worden actuele main, behoud van de bonusweergave, distributies en de
-gezamenlijke CI gecontroleerd. Deze fase wijzigt de engine niet.
+Samenloop: #175/#178 en #177 waren al op main opgenomen. Inmiddels is ook
+#182 (Rekenlab 4A, 40 vaardigheden) conflictvrij overgenomen van main
+`cf158da`, samen met het nieuwe kwaliteitsbeleid uit #184/#185. De status
+Proefversie blijft behouden. Tegen deze main verandert in Rekenlab uitsluitend
+de beloningstekst en de bijbehorende gegenereerde regel; de engine en alle
+nieuwe vaardigheden blijven bytegelijk. De definitieve CI wordt op deze
+gezamenlijke basis herhaald vóór merge. Geen handmatige publicatie.

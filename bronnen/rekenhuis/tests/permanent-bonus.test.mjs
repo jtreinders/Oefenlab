@@ -110,3 +110,11 @@ test('5G-2: alle negen beschikbare sets echt kopen, claimen en met geldige bonne
   validateGame(s);assert.deepEqual(importGame(exportGame(s)),s);
  }
 });
+
+test('5G-2: blijvend geblokkeerde readback bewaart de geschreven bon en fractie tot herstel',async()=>{
+ const db=dbFor(old()),locks=lock(),input=simulate({correct:1,relation:'above'});let blocked=false;
+ const unreadable={getItem:k=>{if(blocked)throw Error('readback blijft geblokkeerd');return db.getItem(k);},setItem:(k,v)=>{db.setItem(k,v);blocked=true;}};
+ await assert.rejects(receiveResult(unreadable,input,{locks}),/bevestigd/);
+ const written=importGame(db.getItem(KEY));assert.equal(written.permanentBonus.sessions.length,1);assert.equal(written.permanentBonus.remainder,4500);assert.equal(written.boosters.active,null);
+ blocked=false;const retry=await receiveResult(db,input,{locks});assert.equal(retry.result.alreadyProcessed,true);assert.deepEqual(retry.state,written);
+});

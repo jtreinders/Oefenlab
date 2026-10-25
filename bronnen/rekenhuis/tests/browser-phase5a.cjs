@@ -118,7 +118,7 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   await ctx.close();console.log('Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol');
  }
  // Gelijktijdige ontvangst in twee echte frames met nog onbetaald resultaat.
- {const ctx=await context(),pg=await lab(ctx);await series(pg);await confirmed(pg);const saved=await snapshot(pg);await pg.evaluate(()=>localStorage.removeItem('rekenhuis_v1'));
+ {const ctx=await context(),pg=await lab(ctx);await series(pg);await confirmed(pg);const saved=await snapshot(pg);await pg.evaluate(async()=>{localStorage.removeItem('rekenhuis_v1');await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase('rekenhuis-opslagsynchronisatie-v1');r.onsuccess=resolve;r.onerror=reject;});});
   const a=await ctx.newPage(),b=await ctx.newPage();await Promise.all([a.goto(base+'/wiskunde/rekenlab/'),b.goto(base+'/wiskunde/rekenlab/')]);await Promise.all([confirmed(a),confirmed(b)]);const state=await house(a);assert.equal(state.receipts.length,1);assert.equal(state.earnedCoins,30);assert.equal(state.receipts[0].sessionId,saved.session.sessionId);await ctx.close();console.log('Twee echte ontvangers tegelijk: exact één betaling');
  }
  await browser.close();browser=null;

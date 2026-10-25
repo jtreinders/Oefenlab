@@ -21,15 +21,19 @@ export async function updateGame(storage,change,{locks=globalThis.navigator?.loc
   const changed=change(state),next=changed.state??state,result=changed.result;
   refreshProgression(next);
   const text=exportGame(next);
-  try{storage.setItem(key,text);if(storage.getItem(key)!==text)throw Error('Niet bevestigd');await fence.confirm(text);}
+  let written=false,readbackFailed=false;
+  try{await fence.prepare(text,raw);storage.setItem(key,text);written=true;
+   let actual;try{actual=storage.getItem(key);}catch(error){readbackFailed=true;throw error;}
+   if(actual!==text)throw Error('Niet bevestigd');await fence.confirm(text);}
   catch{
    // Een write kan gelukt zijn terwijl alleen de readback faalde. Publiceer
-   // dan het controlegetal, maar meld nog steeds geen bevestigd succes.
+   // dan het controlegetal, ook zolang lezen geblokkeerd blijft. De write
+   // moet zelf geslaagd zijn; zonder readback melden we nog geen succes.
    let reconciled=false;
-   try{if(storage.getItem(key)===text){await fence.confirm(text);reconciled=true;}}catch{}
+   try{if(written&&(readbackFailed||storage.getItem(key)===text)){await fence.confirm(text);reconciled=true;}}catch{}
    // Faalt ook de controlesom, zet de onbevestigde wijziging terug. Anders
    // zou een blijvend oude controlesom een volgende veilige retry blokkeren.
-   if(!reconciled)try{if(raw===null)storage.removeItem(key);else storage.setItem(key,raw);}catch{}
+   if(!reconciled)try{if(written){if(raw===null)storage.removeItem(key);else storage.setItem(key,raw);}if(storage.getItem(key)===raw)await fence.cancel(raw);}catch{}
    throw Error('Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.');}
   return {state:next,result,raw:text};
  });

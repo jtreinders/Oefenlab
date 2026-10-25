@@ -56,11 +56,13 @@ module.exports=async function(){
    const fork=await p.evaluate(async save=>{const {reward}=await import('./browser/rewards.js'),{simulate}=await import('./browser/results.js');reward(save,simulate({correct:1}));return save;},save);
    await p.locator('#import').setInputFiles({name:'fork.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fork))});await p.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('vertakt'));
    assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),latest.coins);
-   const staleCache=await p.evaluate(async({old,input})=>{
+   for(const empty of [false,true]){
+   const staleCache=await p.evaluate(async({old,input,empty})=>{
     const {receiveResult}=await import('./browser/transactions.js'),original=Storage.prototype.getItem;let staleReads=0;
-    Storage.prototype.getItem=function(key){if(key==='rekenhuis_v1'&&staleReads++<5)return JSON.stringify(old);return original.call(this,key);};
+    Storage.prototype.getItem=function(key){if(key==='rekenhuis_v1'&&staleReads++<5)return empty?null:JSON.stringify(old);return original.call(this,key);};
     try{const tx=await receiveResult(localStorage,input);return {already:tx.result.alreadyProcessed,staleReads,remainder:tx.state.permanentBonus.remainder};}finally{Storage.prototype.getItem=original;}
-   },{old:save,input});assert.equal(staleCache.already,true);assert.ok(staleCache.staleReads>=5);assert.equal(staleCache.remainder,9000);
+   },{old:save,input,empty});assert.equal(staleCache.already,true);assert.ok(staleCache.staleReads>=5);assert.equal(staleCache.remainder,9000);
+   }
    const authoritative=await p.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));
    const bad=structuredClone(authoritative);bad.permanentBonus.remainder++;await p.evaluate(s=>localStorage.setItem('rekenhuis_v1',JSON.stringify(s)),bad);await p.reload();await ready();
    const unchanged=await p.evaluate(async()=>{const before=localStorage.getItem('rekenhuis_v1');const {receiveResult}=await import('./browser/transactions.js'),{simulate}=await import('./browser/results.js');let rejected=false;try{await receiveResult(localStorage,simulate());}catch{rejected=true;}return rejected&&before===localStorage.getItem('rekenhuis_v1');});assert.ok(unchanged);
@@ -87,12 +89,35 @@ module.exports=async function(){
    });assert.ok(missingFence);
    const metadataFailure=await p.evaluate(async()=>{
     const {receiveResult}=await import('./browser/transactions.js'),{simulate}=await import('./browser/results.js'),before=localStorage.getItem('rekenhuis_v1'),original=IDBObjectStore.prototype.put,input=simulate({correct:1,relation:'above'});let failures=0,rejected=false;
-    IDBObjectStore.prototype.put=function(...args){if(this.name==='commits'&&failures++<2)throw Error('metadata quota');return original.apply(this,args);};
+    IDBObjectStore.prototype.put=function(...args){if(this.name==='commits'&&typeof args[0]==='string'&&failures<2){failures++;throw Error('metadata quota');}return original.apply(this,args);};
     try{await receiveResult(localStorage,input);}catch{rejected=true;}finally{IDBObjectStore.prototype.put=original;}
     return {rejected,failures,unchanged:before===localStorage.getItem('rekenhuis_v1'),input};
    });assert.ok(metadataFailure.rejected&&metadataFailure.unchanged);assert.equal(metadataFailure.failures,2);
    const recovered=await p.evaluate(async input=>{const {receiveResult}=await import('./browser/transactions.js');return (await receiveResult(localStorage,input)).result;},metadataFailure.input);assert.equal(recovered.alreadyProcessed,false);assert.equal(recovered.receipt.bonus.bps,11500);
    assert.deepEqual(errors,[]);await ctx.close();console.log('5G-2 '+width+'px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK');
+  }
+  // Sluit een echte schrijver terwijl hij de Web Lock houdt: vóór en na de JSON-write.
+  for(const write of [false,true]){
+   const ctx=await browser.newContext(),errors=[];ctx.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
+   const actor=await ctx.newPage(),reader=await ctx.newPage();
+   await Promise.all([actor,reader].map(p=>p.goto(base+'/wiskunde/rekenhuis/ontvangst.html')));
+   const input=await actor.evaluate(async()=>{const {simulate}=await import('./browser/results.js');return simulate({correct:1,relation:'above'});});
+   const before=await actor.evaluate(async({saved,input,write})=>{
+    const {KEY,importGame,exportGame}=await import('./browser/storage.js'),{storageFence}=await import('./browser/storage-fence.js'),{reward}=await import('./browser/rewards.js'),{LOCK,receiveResult}=await import('./browser/transactions.js'),{simulate}=await import('./browser/results.js');
+    localStorage.setItem(KEY,JSON.stringify(saved));
+    await receiveResult(localStorage,simulate({correct:1,relation:'above'}));await receiveResult(localStorage,simulate({correct:1,relation:'above'}));
+    const baseline=importGame(localStorage.getItem(KEY));window.interruptedReady=false;
+    void navigator.locks.request(LOCK,{mode:'exclusive'},async()=>{
+     const fence=await storageFence(localStorage,KEY),raw=await fence.read(),state=importGame(raw);reward(state,input);const text=exportGame(state);
+     await fence.prepare(text,raw);if(write)localStorage.setItem(KEY,text);window.interruptedReady=true;
+     await new Promise(()=>{});
+    }).catch(()=>{});return baseline;
+   },{saved:fixtures[5],input,write});
+   await actor.waitForFunction(()=>window.interruptedReady);await actor.close();
+   const recovered=await reader.evaluate(async input=>{const {receiveResult}=await import('./browser/transactions.js');return receiveResult(localStorage,input);},input);
+   assert.equal(recovered.result.alreadyProcessed,write);assert.equal(before.permanentBonus.remainder,9000);assert.equal(recovered.state.coins,before.coins+9);assert.equal(recovered.result.receipt.permanentExtra,1);assert.equal(recovered.state.permanentBonus.remainder,3500);assert.equal(recovered.state.permanentBonus.sessions.length,3);assert.deepEqual(recovered.state.inventory,fixtures[5].inventory);
+   const replay=await reader.evaluate(async input=>{const {receiveResult}=await import('./browser/transactions.js');return receiveResult(localStorage,input);},input);assert.equal(replay.result.alreadyProcessed,true);assert.equal(replay.state.coins,recovered.state.coins);assert.deepEqual(errors,[]);
+   await ctx.close();console.log('5G-2 afgesloten tab '+(write?'na':'vóór')+' JSON-write: bon, saldo, bezit en rest hersteld zonder dubbele betaling');
   }
  }finally{await browser?.close();server?.kill();}
 };

@@ -6,11 +6,11 @@ Geen handmatige publicatie.
 Modellen
 
 node bronnen/rekenhuis/tests/model.test.mjs
-81 tests, 81 geslaagd, 0 fouten.
+82 tests, 82 geslaagd, 0 fouten.
 Inclusief alle bestaande huis-, landgoed-, bouwfase-, visuele en migratietests.
 
 node bronnen/rekenhuis/tests/permanent-bonus.test.mjs
-9 tests, 9 geslaagd, 0 fouten. Ook afzonderlijk na de laatste opslagcorrectie.
+10 tests, 10 geslaagd, 0 fouten. Ook afzonderlijk na de laatste opslagcorrectie.
 - Alle 11 factorstanden en het maximum, inclusief de toekomstige tiende set.
 - 1089 combinaties: 11 setaantallen × 11 scores × 3 niveaus × 3 boosters.
 - Onafhankelijk BigInt-orakel: geschikte basis 0–30 en resten 0/250/5000/9750/9999.
@@ -29,10 +29,10 @@ node bronnen/rekenhuis/tests/phase5a.test.mjs
 7/7 geslaagd, afzonderlijk herhaald na de laatste correctie van foutafhandeling.
 
 node bronnen/rekenlab/tests/model.test.mjs
-200/200 geslaagd op de basis met 36 vaardigheden, inclusief G1/G2/G3 en
-historische versies. De engine is niet gewijzigd in deze PR. De aparte 4A-
-integratie (#182) krijgt eigen controles en moet bij eventuele eerdere merge
-ook in de uiteindelijke gezamenlijke PR-CI behouden blijven.
+248/248 geslaagd op de gezamenlijke basis met 40 vaardigheden uit PR #182.
+De volledige nieuwe integratie en historische versies blijven behouden.
+Onze enginebestanden zijn bytegelijk aan main cf158da; Rekenlab verandert
+uitsluitend de beloningstekst. Ook de Rekenhuis-suite is op die basis herhaald.
 
 Browsercontroles
 
@@ -57,11 +57,16 @@ Geslaagd (exit 0) op 390/768/1280 px; tevens opgenomen in browser.cjs en CI.
 - Twee tabs met dezelfde reeks: precies één nieuwe betaling.
 - Twaalf extra tabraces op 1280 px: per ronde een dubbele ontvangst plus twee
   verschillende reeksen. Alle 36 unieke reeksen blijven bewaard met één rest.
-- Bewust vijf keer een oude cache teruggeven: schrijver wacht op juiste JSON.
-- IndexedDB bevat alleen één 64-tekens-controlesom, geen spelgegevens.
+- Bewust vijf keer een oude én lege cache teruggeven: schrijver wacht op
+  de juiste JSON en kan geen bestaand saldo door een nieuw spel vervangen.
+- Na bevestiging bevat IndexedDB één 64-tekens-controlesom, geen spelgegevens.
+  Tijdens een write staan alleen hashes van de bekende toestanden klaar.
 - Ontbrekende synchronisatieopslag: geen write of bevestigd succes.
-- Twee geforceerde fouten bij bewaren van de controlesom: onbevestigde write
+- Twee geforceerde fouten bij bevestigen van de controlesom: onbevestigde write
   wordt teruggezet; daarna slaagt dezelfde reeks veilig precies eenmaal.
+- Een echte tab sluiten terwijl hij de Web Lock houdt, vóór en na de JSON-write:
+  twee eerdere bevestigde reeksen blijven behouden; de rest gaat van 9000 naar
+  3500 met precies één extra hele munt, ook na herontvangst.
 
 node bronnen/rekenhuis/tests/browser-phase5a.cjs
 Geslaagd (exit 0): negen score/breedte-combinaties, echte antwoorden, verbeteren,
@@ -98,7 +103,7 @@ python3 bronnen/rekenhuis/bouw-browser.py --check
 39 browsermodules in orde.
 
 python3 bronnen/rekenlab/bouw-browser.py --check
-41 browsermodules in orde op de geteste 36-vaardighedenbasis.
+46 browsermodules in orde op de gezamenlijke 40-vaardighedenbasis.
 
 node --check site/wiskunde/rekenhuis/app.mjs
 node --check site/wiskunde/rekenlab/app.mjs
@@ -129,3 +134,24 @@ controleren expliciet schema 6 en alle financiële/ruimtelijke gegevens.
 De nieuwe tabbladtest heeft de cache-race onder de bestaande Web Lock
 reproduceerbaar gevonden; een losse wachttaak was geen voldoende oplossing.
 De definitieve controlesomproef en de fout-/herstelproeven slagen.
+
+CI-herstel op de gezamenlijke main-basis cf158da
+
+Eerste CI op 7559628: Controle en zip en Rekenlab waren groen. De 81 toenmalige
+Rekenhuis-modeltests, volledige browserrun en 5A slaagden; alleen de readback-
+proef in 5B faalde (verwacht één geschreven bon, gevonden nul). Oorzaak: bij
+blijvend geweigerde reads werd een geslaagde write alsnog teruggezet.
+
+Hersteld: geslaagde native write en mislukte readback worden apart bijgehouden.
+De bon en fractie blijven staan zonder succesmelding; retry vindt exact dezelfde
+bon. Een extra modeltest dekt een aanhoudende leesblokkade af. De nieuwe
+opslagvoorbereiding met alleen hashes herstelt ook een gesloten schrijver en
+weigert een oude lege cache. De 5A-fixture die bewust een heel opgeslagen spel
+wist, verwijdert daarbij ook de bijbehorende testmetadata; echte transacties
+blijven de normale vergrendelde route volgen.
+
+Lokale hertest gebruikt nu exact Playwright 1.47.0 en de bijbehorende Chromium
+1134 uit CI (niet de nieuwere systeem-Chromium). Volledige 5A en 5B, inclusief
+blocked/silent/readback, slagen. Ook de bonusproeven en gesloten-tabproeven op
+390/768/1280 px slagen. Geen tests of foutmeldingen genegeerd, geen workflows
+gewijzigd. De nieuwe definitieve workflowresultaten staan bij PR #181.
