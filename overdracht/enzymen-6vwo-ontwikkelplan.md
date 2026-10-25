@@ -70,3 +70,10 @@ Codex werkt parallel aan Amfolyten PR #202: verander die PR en `site/scheikunde/
 - `site/scheikunde/enzymen/energie.mjs`: pure modelmodule, bronkopie in `bronnen/enzymen/energie.mjs`, vier Node-testgevallen in `bronnen/enzymen/energie.test.mjs`. `energie-ui.mjs`: SVG-tekening en tekstuele toelichting.
 - Directe controle van eindpunten/modelwaarden uitgevoerd, vervolgens de eindpunten exact gelijk gemaakt om floatingpointverschillen te vermijden. Node-tests nog niet als volledige testreeks uitgevoerd; geen browseracceptatie.
 - **Resterend:** vloeiende, didactisch kloppende beweging van substraat naar actief centrum en productafgifte; betere pasvorm en induced-fit-weergave; kinetische simulatie, inhoudelijke 6-vwo-opgaven en onafhankelijke chemische en technische tests. PR blijft een concept, niet mergen/publiceren.
+
+## Implementatie fase 3 – kinetiek (25 oktober 2026)
+- Michaelis-Menten-model `site/scheikunde/enzymen/kinetiek.mjs` met invoer [S], [E] en vaste modelparameters Km = 2 mmol/L, kcat = 5 min⁻¹. Het resultaat is een illustratieve beginsnelheid v₀ in mmol/(L·min).
+- Vrij proberen heeft nu schuifregelaars voor substraat- en enzymconcentratie, een interactief snelheidsdiagram en een Vmax-indicatie.
+- Rekenkern gekopieerd naar `bronnen/enzymen/kinetiek.mjs`; vijf Node-testgevallen in `bronnen/enzymen/kinetiek.test.mjs`.
+- Dit model gebruikt standaard aannames van eenvoudige Michaelis-Menten-kinetiek en voorspelt niet automatisch de effecten van temperatuur, pH, productremming of alle mogelijke enzymmechanismen. De waarden zijn niet afkomstig uit het leerboek of metingen.
+- **Open:** volledige tests nog uitvoeren; animatie verfijnen tot vloeiende binding en vrijgave; uitgebreider rekenleerpad, browser-/toegankelijkheidscontrole, zelfstandig onderwijskundig oordeel. PR blijft draft, geen tegel, geen publicatie.
