@@ -1,0 +1,6 @@
+PASS bronanimatie, pauze, hervatten en herstart krachten-tekenen
+PASS bronanimatie, pauze, hervatten en herstart krachten-samenstellen
+PASS stroomanimatie pauze en herstart met behoud schakeling schakelingenlab
+PASS stroomanimatie pauze en herstart met behoud schakeling practicum
+PASS zichtbare hoofdstukcodes verwijderd in alle onderwerpen druk
+PASS zichtbare hoofdstukcodes verwijderd in alle onderwerpen hefbomen-katrollen
