@@ -52,7 +52,7 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   }
   await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),new RegExp(`${correct} van 10`));
  }
- async function confirmed(pg){await pg.locator('#reward-status').filter({hasText:/Beloning verwerkt en opgeslagen/}).waitFor();}
+ async function confirmed(pg){await pg.locator('#reward-status').filter({hasText:/Beloning verwerkt en opgeslagen/}).waitFor();assert.match(await pg.locator('#reward-status').innerText(),/Permanente muntbonus ×1: \+0 munten/);}
  async function shot(pg,name){if(out){fs.mkdirSync(out,{recursive:true});await pg.screenshot({path:path.join(out,name+'.png'),fullPage:true});}}
  for(const width of [390,768,1280])for(const correct of [0,5,10]){
   const ctx=await context(width),pg=await lab(ctx);await series(pg,correct,{hint:true,resume:true});await confirmed(pg);

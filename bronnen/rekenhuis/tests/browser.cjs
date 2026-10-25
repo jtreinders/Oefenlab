@@ -8,7 +8,8 @@ const root=path.resolve(__dirname,'../../..');
 let server,browser,base,lastPg,serverLog='';
 const failures=[];
 async function main(){
- // De algemene browsertests volgen het actuele opslagcontract; migratietests pinnen schema 5.
+ await require('./browser-permanent-bonus.cjs')();
+ // De algemene browsertests volgen het actuele opslagcontract; migratietests pinnen de historische schema’s.
  const {newGame}=await import(path.join(root,'site/wiskunde/rekenhuis/storage.mjs'));
  const schemaVersion=newGame().schemaVersion;
  const serve="import http.server,functools,sys;http.server.ThreadingHTTPServer.request_queue_size=128;http.server.test(HandlerClass=functools.partial(http.server.SimpleHTTPRequestHandler,directory=sys.argv[1]),ServerClass=http.server.ThreadingHTTPServer,port=0,bind='127.0.0.1')";

@@ -9,6 +9,7 @@ import * as design from '../voortgang/ontwerp.mjs';
 import {refreshProgression,proofSkills,setOverview} from '../../../site/wiskunde/rekenhuis/progression.mjs';
 import {mergeRewardHistory,receiveResult,updateGame} from '../../../site/wiskunde/rekenhuis/transactions.mjs';
 import {buy} from '../../../site/wiskunde/rekenhuis/shop.mjs';
+const historical=s=>{delete s.permanentBonus;for(const r of s.receipts){delete r.bonus;delete r.permanentExtra;}return s;};
 const locks=()=>{let q=Promise.resolve();return {request(k,o,fn){const p=q.then(fn);q=p.catch(()=>{});return p;}};};
 const storage=()=>{let raw=null;return {getItem:()=>raw,setItem:(k,s)=>raw=s};};
 const round=(variant='a')=>{const r=simulate();r.results.forEach((a,i)=>a.variant=i%2?variant:'b');return r;};
@@ -33,14 +34,14 @@ test('5G: geen bewijs met hints, onder niveau, één variant of herhaalde vragen
  }
 });
 test('5G: oud schema 1–4 behoudt alle economie en bezit; migratie is idempotent',()=>{
- for(const name of ['phase1','phase2','phase3']){const old=JSON.parse(readFileSync(new URL('./fixtures/'+name+'.json',import.meta.url)));const s=importGame(JSON.stringify(old));assert.equal(s.schemaVersion,5);for(const k of ['coins','earnedCoins','spentCoins','inventory','receipts','mastered','boosters'])assert.deepEqual(s[k],old[k]);assert.deepEqual(importGame(exportGame(s)),s);assert.equal(s.progression.legacyRights.length,60);}
- const old=newGame();reward(old,simulate());old.schemaVersion=4;delete old.progression;
- const s=importGame(JSON.stringify(old));assert.equal(s.schemaVersion,5);assert.deepEqual(importGame(exportGame(s)),s);assert.equal(s.progression.xpHighWater,30);assert.equal(proofSkills(s).size,0);
+ for(const name of ['phase1','phase2','phase3']){const old=JSON.parse(readFileSync(new URL('./fixtures/'+name+'.json',import.meta.url)));const s=importGame(JSON.stringify(old));assert.equal(s.schemaVersion,6);for(const k of ['coins','earnedCoins','spentCoins','inventory','receipts','mastered','boosters'])assert.deepEqual(s[k],old[k]);assert.deepEqual(importGame(exportGame(s)),s);assert.equal(s.progression.legacyRights.length,60);}
+ const old=newGame();reward(old,simulate());old.schemaVersion=4;delete old.progression;historical(old);
+ const s=importGame(JSON.stringify(old));assert.equal(s.schemaVersion,6);assert.deepEqual(importGame(exportGame(s)),s);assert.equal(s.progression.xpHighWater,30);assert.equal(proofSkills(s).size,0);
 });
 test('5G: legacysets uit eigen bezit, voorbeelden en duplicaten tellen niet; claims blijven',()=>{
  const s=newGame();assert.equal(setOverview(s).filter(s=>s.awarded).length,0);
  for(let i=0;i<3;i++)reward(s,simulate());for(const id of sets.find(s=>s.id==='reading').ids)buy(s,id);
- s.schemaVersion=4;delete s.progression;const old=importGame(JSON.stringify(s));assert.equal(old.progression.setAwards.length,1);
+ s.schemaVersion=4;delete s.progression;historical(s);const old=importGame(JSON.stringify(s));assert.equal(old.progression.setAwards.length,1);
  const award=structuredClone(old.progression.setAwards);refreshProgression(old);assert.deepEqual(old.progression.setAwards,award);
  const fresh=newGame();fresh.profile=old.profile;const merged=mergeRewardHistory(fresh,old);assert.deepEqual(merged.progression.setAwards,award);assert.equal(merged.inventory.length,5);
 });
@@ -55,7 +56,7 @@ test('5G: dubbele ontvangst/twee tabs en oude backup behouden XP precies eenmaal
  await assert.rejects(updateGame(db,()=>({}),{locks:lock,expected:'stale'}));
 });
 test('5G: oude/nieuwe baseline menging behoudt hoogwater in beide importvolgorden',()=>{
- const s=newGame();reward(s,simulate({relation:'below'}));const raw=structuredClone(s);raw.schemaVersion=4;delete raw.progression;const old=importGame(JSON.stringify(raw));
+ const s=newGame();reward(s,simulate({relation:'below'}));historical(s);s.permanentBonus={rulesVersion:1,remainder:0,sessions:[]};const raw=structuredClone(s);raw.schemaVersion=4;delete raw.progression;historical(raw);const old=importGame(JSON.stringify(raw));
  for(const [a,b]of [[s,old],[old,s]]){const m=mergeRewardHistory(a,b);assert.equal(m.progression.xpHighWater,20);validateGame(m);assert.deepEqual(importGame(exportGame(m)),m);}
 });
 test('5G: beschadigde XP, bewijs, rechten, claims en onbekende versie geweigerd',()=>{
@@ -73,7 +74,7 @@ test('5G: vier-naar-vijf bewaart tuinplaatsing, booster en alle negen oude sets'
  const s=newGame();for(let n=0;n<150;n++)reward(s,simulate({relation:'above'}));
  for(const id of new Set(sets.filter(s=>s.id!=='music').flatMap(s=>s.ids)))buy(s,id);
  const tree=s.inventory.find(i=>i.catalogId==='garden-tree');tree.placement={roomId:'outdoors',x:0,y:10,rotation:0};
- s.boosters.active={type:'double',remaining:1};s.schemaVersion=4;delete s.progression;
+ s.boosters.active={type:'double',remaining:1};s.schemaVersion=4;delete s.progression;historical(s);
  const migrated=importGame(JSON.stringify(s));assert.equal(migrated.progression.setAwards.length,9);
  for(const key of Object.keys(s).filter(k=>k!=='schemaVersion'))assert.deepEqual(migrated[key],s[key]);
  assert.deepEqual(importGame(exportGame(migrated)),migrated);

@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {createBonus,validateBonus} from './permanent-bonus.js';
 import {createProgression,migrateProgression,validateProgression} from './progression.js';
 import {rules,product,collections} from './config.js';
 import {fits} from './world.js';
@@ -6,11 +7,11 @@ import {newDesign,exampleWorld} from './presets.js';
 import {startWorld,defaultFinish,houseSelection,validateHouse,houseCameraBounds} from './house.js';
 import {newEstate,estateDesign,validateEstate,fitsOutdoor,OUTSIDE} from './estate.js';
 export const KEY='rekenhuis_v1';
-export function newGame(){const design=newDesign();design.house=houseSelection();design.estate=estateDesign();return {schemaVersion:5,progression:createProgression(),profile:{id:crypto.randomUUID()},coins:rules.startCoins,startCoins:rules.startCoins,earnedCoins:0,spentCoins:0,boosters:{stock:{double:1,triple:0},active:null},inventory:[],world:startWorld(),construction:{receipts:[]},estate:newEstate(),receipts:[],mastered:[],design};}
+export function newGame(){const design=newDesign();design.house=houseSelection();design.estate=estateDesign();return {schemaVersion:6,permanentBonus:createBonus(),progression:createProgression(),profile:{id:crypto.randomUUID()},coins:rules.startCoins,startCoins:rules.startCoins,earnedCoins:0,spentCoins:0,boosters:{stock:{double:1,triple:0},active:null},inventory:[],world:startWorld(),construction:{receipts:[]},estate:newEstate(),receipts:[],mastered:[],design};}
 const integer=n=>Number.isSafeInteger(n)&&n>=0;
 const id=s=>typeof s==='string'&&s.length>0&&s.length<=200;
 function validateCore(s){
- if(!s||![1,2,3,4,5].includes(s.schemaVersion)||!id(s.profile?.id)||!['coins','startCoins','earnedCoins','spentCoins'].every(k=>integer(s[k]))||s.startCoins!==rules.startCoins||s.coins!==s.startCoins+s.earnedCoins-s.spentCoins)throw Error('Ongeldig muntensaldo of opslagversie.');
+ if(!s||![1,2,3,4,5,6].includes(s.schemaVersion)||!id(s.profile?.id)||!['coins','startCoins','earnedCoins','spentCoins'].every(k=>integer(s[k]))||s.startCoins!==rules.startCoins||s.coins!==s.startCoins+s.earnedCoins-s.spentCoins)throw Error('Ongeldig muntensaldo of opslagversie.');
  if(!Array.isArray(s.inventory)||s.inventory.length>1000||new Set(s.inventory.map(i=>i.id)).size!==s.inventory.length||!Array.isArray(s.receipts)||!Array.isArray(s.mastered))throw Error('Ongeldige spelgegevens.');
  // Oude formaten moeten eerst hun oorspronkelijke wereldcontract doorstaan.
  const room=s.world?.rooms?.[0];
@@ -21,7 +22,7 @@ function validateCore(s){
  if(active!==null && (!active||!Object.hasOwn(rules.boosters,active.type)||!Number.isInteger(active.remaining)||active.remaining<1||active.remaining>rules.boosters[active.type].series))throw Error('Ongeldige actieve booster.');
  validateInventory(s);
  if(new Set(s.receipts.map(r=>r.sessionId)).size!==s.receipts.length||new Set(s.mastered.map(e=>e.skillId)).size!==s.mastered.length||new Set(s.mastered.map(e=>e.eventId)).size!==s.mastered.length)throw Error('Dubbele gebeurtenissen in opslag.');
- let earned=0;for(const r of s.receipts){if(!id(r.sessionId)||!id(r.eventId)||!['answers','extra','completion','perfect','mastery','total'].every(k=>integer(r[k]))||r.total!==r.answers+r.extra+r.completion+r.perfect+r.mastery)throw Error('Ongeldig beloningsbewijs.');earned+=r.total;}
+ let earned=0;for(const r of s.receipts){if(!id(r.sessionId)||!id(r.eventId)||!['answers','extra','completion','perfect','mastery','total'].every(k=>integer(r[k]))||r.total!==r.answers+r.extra+(s.schemaVersion===6?(r.permanentExtra??0):0)+r.completion+r.perfect+r.mastery||s.schemaVersion<6&&(r.bonus!==undefined||r.permanentExtra!==undefined))throw Error('Ongeldig beloningsbewijs.');earned+=r.total;}
  const answerIds=s.receipts.flatMap(r=>r.answerEventIds??[]);
  if(s.receipts.some(r=>r.answerEventIds!==undefined&&(!Array.isArray(r.answerEventIds)||r.answerEventIds.length!==10||r.answerEventIds.some(e=>!id(e))))||new Set(answerIds).size!==answerIds.length||new Set(s.receipts.map(r=>r.eventId)).size!==s.receipts.length)throw Error('Dubbele of ongeldige beloningsgebeurtenissen.');
  if(earned!==s.earnedCoins||s.mastered.some(e=>!id(e.skillId)||!id(e.eventId)))throw Error('Onvolledige beloningsgeschiedenis.');
@@ -37,7 +38,7 @@ function validateDesign(s){
  for(const key of ['own',...Object.keys(collections)]){const c=s.design.cameras?.[key];if(!c||![c.x,c.y,c.zoom].every(Number.isFinite)||c.zoom<0.7||c.zoom>2.5)throw Error('Ongeldige camera.');const limits=key==='own'&&s.design.house.view==='house'?houseCameraBounds(s.world,s.design.house.floorId,c.zoom):{x:220,y:180};if(Math.abs(c.x)>limits.x||Math.abs(c.y)>limits.y)throw Error('Camera staat buiten het huis.');}
  return s;
 }
-export function validateGame(s){validateCore(s);if(s.schemaVersion!==5)throw Error('Ongeldige opslagversie.');validateDesign(s);validateEstate(s);validateProgression(s);return s;}
+export function validateGame(s){validateCore(s);if(s.schemaVersion!==6)throw Error('Ongeldige opslagversie.');validateDesign(s);validateEstate(s);validateProgression(s);validateBonus(s);return s;}
 export function migrateGame(input){
  const s=structuredClone(input);
  if(s?.schemaVersion===1){validateCore(s);s.schemaVersion=2;s.design=newDesign('own');}
@@ -51,6 +52,7 @@ export function migrateGame(input){
  }
  if(s?.schemaVersion===3){validateCore(s);validateDesign(s);s.estate=newEstate();s.design.estate=estateDesign();s.schemaVersion=4;}
  if(s?.schemaVersion===4){validateCore(s);validateDesign(s);validateEstate(s);migrateProgression(s);s.schemaVersion=5;}
+ if(s?.schemaVersion===5){validateCore(s);validateDesign(s);validateEstate(s);validateProgression(s);s.permanentBonus=createBonus();s.schemaVersion=6;}
  return validateGame(s);
 }
 // Compacte JSON houdt lange belonings-/bewijsledgers binnen de bestaande importgrens.

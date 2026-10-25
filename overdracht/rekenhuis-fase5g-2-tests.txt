@@ -1,0 +1,35 @@
+Rekenhuis fase 5G-2 — controles, 25 oktober 2026
+Status: definitieve regressies lopen nog; PR blijft concept tot alle resultaten bekend zijn.
+
+Geslaagd:
+- node bronnen/rekenhuis/tests/permanent-bonus.test.mjs: 8/8.
+  Alle 11 factorstanden; 1089 combinaties (11 × 11 scores × 3 niveaus × 3 boosters).
+  Exacte afronding vergeleken met onafhankelijk BigInt-orakel.
+  Migratie 1/2/3/5, snapshots, hints, gemengde niveaus, XP, oude bonnen,
+  prefix-imports in beide richtingen, vertakkingen, quota en onzekere readback.
+- Geïsoleerde diagnose van 8 gelijktijdige tabraces met controlesom:
+  telkens precies één nieuwe betaling, oorspronkelijke bon bij replay.
+- python3 tools/controleer.py: 101 HTML-bestanden, alles in orde.
+- python3 bronnen/rekenhuis/bouw-browser.py --check: 39 modules in orde.
+- python3 bronnen/rekenlab/bouw-browser.py --check: 41 modules in orde.
+- git diff --check: geslaagd.
+
+De volledige Rekenhuis-model-, browser- en sitebrede controles worden hieronder
+na voltooiing vastgelegd. De Rekenlab-modelsuite loopt ook als extra regressie.
+
+Herstelde bevindingen tijdens ontwikkeling:
+- Vier historische modeltests hadden een vast schema-5-doel. Ze volgen nu het
+  actuele schema, met behoud van de volledige verliesvrije vergelijking.
+- Een echte browserproces-race bleef ondanks de Web Lock oude localStorage
+  lezen. Een losse wachttaak was onvoldoende. De nieuwe controlesom bewaakt
+  dat iedere volgende schrijver exact de laatst bevestigde JSON leest.
+- De nieuwe corruptietest moest na een historische import ook de werkelijk
+  herstelde tijdelijke boosterstand terugzetten; een oud testsnapshot is geen
+  geldige vervanging voor de actuele, gecontroleerde JSON.
+
+Omgeving: Node v24.19.0, Python 3.12, Playwright met /usr/bin/chromium.
+Browsercommando's: REKENHUIS_BROWSER=/usr/bin/chromium PYTHON=python3.
+De sitebrede controle gebruikt de aanwezige Chromium via een tijdelijke
+BrowserType.launch-override; tools/browsertest.py is niet aangepast.
+Geen fysieke apparaten, Safari/WebKit, schermlezer of leerlingproef.
+Geen handmatige publicatie.
