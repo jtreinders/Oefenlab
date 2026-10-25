@@ -43,3 +43,12 @@ De grafiek is een evenwichtsVERDELING bij extern gekozen pH, niet de pH van de o
 - `bronnen/amfolyten/fosfaat-model.mjs` en `fosfaat-model.test.mjs`: bronkopie plus 6 testgroepen voor fracties, massa/ladingsbalans, pH-range, invoer en contexten.
 - De stippenvisualisatie is nadrukkelijk niet op één schaal met H₃O⁺, OH⁻, water en tegenionen. Geen kinetische reactiemodellering.
 - **Open:** tests daadwerkelijk draaien, onafhankelijk chemisch valideren, visuele browsertests, een volwaardige deeltjesanimatie van protonoverdracht, uitbreiding op leerboekniveau, export/bronbuildconsistentie, BINAS-verificatie, leerlingenacceptatie. Dus draft houden, niet mergen en niet publiceren.
+
+## Fase 4 — schematische protonoverdracht in 2D
+- Nieuwe module `site/scheikunde/amfolyten/proton-animatie.mjs` en bronkopie onder `bronnen/amfolyten/`.
+- Selecteer fosfaat (H₂PO₄⁻) of carbonaat (HCO₃⁻), en of de amfolyt als zuur of als base reageert.
+- De getoonde vergelijking en vorm wisselen mee. Proton wordt schematisch overgedragen, met afspelen/pauzeren/reset, pauze bij verborgen tab en respect voor verminderde beweging.
+- Nieuwe testbron `bronnen/amfolyten/proton-animatie.test.mjs` met controles van de vier reactierichtingen.
+- Bewust geen model van microscopische kinetiek en geen gelijke verhouding van getekende moleculen met werkelijk zeer kleine [H₃O⁺]/[OH⁻]. Deze animatie is een chemisch schema naast de afzonderlijke evenwichtsgrafiek.
+- **Openstaande tests:** de Node-tests en Chromium-regressie zijn hier nog niet uitgevoerd. De app is nog een ontwerp-/ontwikkelversie, niet mergen of publiceren.
+- **Belangrijk volgende kwaliteitsronde:** de getoonde labels en eindtoestand grafisch chemisch nalopen, broncode voor gehele app onder `bronnen/amfolyten/` synchroniseren, onafhankelijke fosfaatberekening verifiëren en §17.1-opgavenset uitbreiden.
