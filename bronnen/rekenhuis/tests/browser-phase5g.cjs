@@ -3,6 +3,7 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
 let server;
 (async()=>{
  server=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',path.resolve(__dirname,'../../../site')]);
+ server.stderr.on('data',()=>{});
  const base=await new Promise((resolve,reject)=>{server.once('error',reject);server.once('exit',()=>reject(Error('Server gestopt')));server.stdout.on('data',b=>{const m=String(b).match(/port (\d+)/);if(m)resolve('http://127.0.0.1:'+m[1]);});});
  const browser=await chromium.launch({executablePath:process.env.REKENHUIS_BROWSER||'/usr/bin/chromium'});
  const dir=path.resolve(__dirname,'../../../overdracht/rekenhuis-fase5g-1-beelden');fs.mkdirSync(dir,{recursive:true});
@@ -12,16 +13,17 @@ let server;
    p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.url());});p.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))errors.push(r.url());});
    await p.goto(base+'/wiskunde/rekenhuis/');await p.locator('#world .tile').first().waitFor();
    const summary=p.locator('.album-overview>summary');await summary.focus();await p.keyboard.press('Enter');await p.locator('#album-overview h4').first().waitFor({state:'visible'});
-   assert.equal(await p.locator('#album-overview h4').count(),10);assert.match(await p.locator('#album-overview').innerText(),/nog niet actief/);assert.match(await p.locator('#album-overview h2').innerText(),/1 van 20/);
+   assert.equal(await p.locator('#album-overview h4').count(),10);assert.match(await p.locator('#album-overview').innerText(),/Permanente muntbonus · ×1/);assert.match(await p.locator('#album-overview h2').innerText(),/1 van 20/);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await p.screenshot({path:path.join(dir,'album-'+width+'.png'),fullPage:true});
    await p.evaluate(async()=>{
     const {newGame,KEY}=await import('./storage.mjs');const {reward}=await import('./rewards.mjs');const {simulate}=await import('./results.mjs');const {buy}=await import('./shop.mjs');
-    const s=newGame();for(let i=0;i<4;i++)reward(s,simulate());for(const id of ['chair','lamp','cabinet','side-table','rug'])buy(s,id);s.schemaVersion=4;delete s.progression;localStorage.setItem(KEY,JSON.stringify(s));
+    await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase('rekenhuis-opslagsynchronisatie-v1');r.onsuccess=resolve;r.onerror=reject;});
+    const s=newGame();for(let i=0;i<4;i++)reward(s,simulate());for(const id of ['chair','lamp','cabinet','side-table','rug'])buy(s,id);s.schemaVersion=4;delete s.progression;delete s.permanentBonus;for(const r of s.receipts){delete r.bonus;delete r.permanentExtra;}localStorage.setItem(KEY,JSON.stringify(s));
    });
    await p.reload();await p.locator('#world .tile').first().waitFor();await summary.click();
    assert.match(await p.locator('#album-overview').innerText(),/eerder|eerdere/);assert.match(await p.locator('#album-overview').innerText(),/1 van 10 sets/);
-   const snapshot=await p.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));assert.equal(snapshot.schemaVersion,5);assert.equal(snapshot.progression.xpHighWater,120);assert.equal(snapshot.inventory.length,5);assert.equal(snapshot.progression.setAwards.length,1);
+   const snapshot=await p.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));assert.equal(snapshot.schemaVersion,6);assert.equal(snapshot.progression.xpHighWater,120);assert.equal(snapshot.inventory.length,5);assert.equal(snapshot.progression.setAwards.length,1);
    await p.screenshot({path:path.join(dir,'legacy-'+width+'.png'),fullPage:true});
    await p.goto(base+'/wiskunde/rekenhuis/album.html');await p.locator('#album-overview h4').first().waitFor();
    assert.match(await p.locator('#album-overview h2').innerText(),/4 van 20/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

@@ -52,8 +52,21 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   }
   await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),new RegExp(`${correct} van 10`));
  }
- async function confirmed(pg){await pg.locator('#reward-status').filter({hasText:/Beloning verwerkt en opgeslagen/}).waitFor();}
+ async function confirmed(pg){await pg.locator('#reward-status').filter({hasText:/Beloning verwerkt en opgeslagen/}).waitFor();assert.match(await pg.locator('#reward-status').innerText(),/Permanente muntbonus ×1: \+0 munten/);}
  async function shot(pg,name){if(out){fs.mkdirSync(out,{recursive:true});await pg.screenshot({path:path.join(out,name+'.png'),fullPage:true});}}
+ // Echte oefenroute met een oude set, actieve tijdelijke booster en bonusfractie.
+ {
+  const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/phase5.json'),'utf8')),ctx=await context(390);
+  await ctx.addInitScript(s=>{try{if(!localStorage.getItem('rekenhuis_v1'))localStorage.setItem('rekenhuis_v1',JSON.stringify(s));}catch{}},fixture);
+  const pg=await lab(ctx);await series(pg,1);await pg.locator('#reward-status').filter({hasText:/Beloning verwerkt en opgeslagen/}).waitFor();
+  assert.match(await pg.locator('#reward-status').innerText(),/Permanente muntbonus ×1,15: \+0 munten/);assert.match(await pg.locator('#reward-status').innerText(),/Delen van een bonusmunt blijven bewaard/);
+  const state=await house(pg),receipt=state.receipts.at(-1);assert.equal(receipt.total,11);assert.equal(receipt.extra,4);assert.equal(receipt.bonus.remainderAfter,3000);assert.equal(state.coins,fixture.coins+11);
+  await pg.reload();await pg.locator('#reward-status').filter({hasText:/Deze reeks was al verwerkt/}).waitFor();assert.deepEqual(await house(pg),state);
+  await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();await pg.locator('#world .tile').first().waitFor();assert.match(await pg.locator('#pupil-reward').innerText(),/Delen van een bonusmunt blijven bewaard/);
+  await pg.locator('.album-overview>summary').click();assert.match(await pg.locator('#album-overview h3').first().innerText(),/muntbonus ×1,15/);
+  await shot(pg,'permanente-bonus-390');await ctx.close();console.log('Echte bonusroute: oude set ×1,15, tijdelijke ×3 apart, 0,30 munt bewaard, herladen betaalt niet dubbel');
+ }
+ if(process.env.REKENHUIS_BONUS_ONLY){await browser.close();browser=null;continue;}
  for(const width of [390,768,1280])for(const correct of [0,5,10]){
   const ctx=await context(width),pg=await lab(ctx);await series(pg,correct,{hint:true,resume:true});await confirmed(pg);
   const state=await house(pg);assert.equal(state.earnedCoins,correct*2+5+(correct===10?5:0));assert.equal((await snapshot(pg)).session.results[0].helped,true);
@@ -105,7 +118,7 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   await ctx.close();console.log('Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol');
  }
  // Gelijktijdige ontvangst in twee echte frames met nog onbetaald resultaat.
- {const ctx=await context(),pg=await lab(ctx);await series(pg);await confirmed(pg);const saved=await snapshot(pg);await pg.evaluate(()=>localStorage.removeItem('rekenhuis_v1'));
+ {const ctx=await context(),pg=await lab(ctx);await series(pg);await confirmed(pg);const saved=await snapshot(pg);await pg.evaluate(async()=>{localStorage.removeItem('rekenhuis_v1');await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase('rekenhuis-opslagsynchronisatie-v1');r.onsuccess=resolve;r.onerror=reject;});});
   const a=await ctx.newPage(),b=await ctx.newPage();await Promise.all([a.goto(base+'/wiskunde/rekenlab/'),b.goto(base+'/wiskunde/rekenlab/')]);await Promise.all([confirmed(a),confirmed(b)]);const state=await house(a);assert.equal(state.receipts.length,1);assert.equal(state.earnedCoins,30);assert.equal(state.receipts[0].sessionId,saved.session.sessionId);await ctx.close();console.log('Twee echte ontvangers tegelijk: exact één betaling');
  }
  await browser.close();browser=null;
