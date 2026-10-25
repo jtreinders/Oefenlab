@@ -1,0 +1,2 @@
+Daniellcel browser-smoke OK: desktop, tablet, mobile, reduced-motion
+Screenshots opgeslagen in /workspace/Oefenlab/bronnen/elektrochemielab/screenshots

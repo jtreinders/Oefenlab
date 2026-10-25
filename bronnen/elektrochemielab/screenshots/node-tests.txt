@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: halfreactie-keuzes links en rechts
+ok 1 - halfreactie-keuzes links en rechts
+  ---
+  duration_ms: 3.364856
+  type: 'test'
+  ...
+# Subtest: animatiepaden zijn onderscheiden
+ok 2 - animatiepaden zijn onderscheiden
+  ---
+  duration_ms: 0.652461
+  type: 'test'
+  ...
+# Subtest: niet laten afspelen zonder complete cel of correcte halfreacties
+ok 3 - niet laten afspelen zonder complete cel of correcte halfreacties
+  ---
+  duration_ms: 0.149428
+  type: 'test'
+  ...
+# Subtest: reset en draadweergave
+ok 4 - reset en draadweergave
+  ---
+  duration_ms: 0.145493
+  type: 'test'
+  ...
+# Subtest: correcte verschillen tussen primaire cel, accu en brandstofcel
+ok 5 - correcte verschillen tussen primaire cel, accu en brandstofcel
+  ---
+  duration_ms: 0.192639
+  type: 'test'
+  ...
+# Subtest: anode is altijd oxidatie en kathode altijd reductie
+ok 6 - anode is altijd oxidatie en kathode altijd reductie
+  ---
+  duration_ms: 0.460569
+  type: 'test'
+  ...
+# Subtest: polariteit wisselt tussen ontladen en elektrolytisch opladen
+ok 7 - polariteit wisselt tussen ontladen en elektrolytisch opladen
+  ---
+  duration_ms: 0.151314
+  type: 'test'
+  ...
+# Subtest: waterstofbrandstofcel verbruikt H2 en O2 en transporteert H+ via membraan
+ok 8 - waterstofbrandstofcel verbruikt H2 en O2 en transporteert H+ via membraan
+  ---
+  duration_ms: 0.140413
+  type: 'test'
+  ...
+# Subtest: onbekende en hybride configuraties expliciet niet ondersteund
+ok 9 - onbekende en hybride configuraties expliciet niet ondersteund
+  ---
+  duration_ms: 0.739371
+  type: 'test'
+  ...
+# Subtest: alle oefenidentificaties zijn uniek
+ok 10 - alle oefenidentificaties zijn uniek
+  ---
+  duration_ms: 0.197659
+  type: 'test'
+  ...
+# Subtest: energieomzettingen
+ok 11 - energieomzettingen
+  ---
+  duration_ms: 0.140762
+  type: 'test'
+  ...
+# Subtest: energiedichtheid per massa en volume
+ok 12 - energiedichtheid per massa en volume
+  ---
+  duration_ms: 3.588402
+  type: 'test'
+  ...
+# Subtest: rendement en ketenrendement
+ok 13 - rendement en ketenrendement
+  ---
+  duration_ms: 0.255716
+  type: 'test'
+  ...
+# Subtest: invoer en beoordelingsmarge
+ok 14 - invoer en beoordelingsmarge
+  ---
+  duration_ms: 0.331043
+  type: 'test'
+  ...
+# Subtest: ongeldige energie- en massa-invoer
+ok 15 - ongeldige energie- en massa-invoer
+  ---
+  duration_ms: 0.133421
+  type: 'test'
+  ...
+# Subtest: voorbeelduitwerkingen
+ok 16 - voorbeelduitwerkingen
+  ---
+  duration_ms: 0.066319
+  type: 'test'
+  ...
+# Subtest: correcte oxidatie- en reductiehalfreacties
+ok 17 - correcte oxidatie- en reductiehalfreacties
+  ---
+  duration_ms: 0.611165
+  type: 'test'
+  ...
+# Subtest: verkeerd aantal elektronen wordt afgekeurd
+ok 18 - verkeerd aantal elektronen wordt afgekeurd
+  ---
+  duration_ms: 0.434393
+  type: 'test'
+  ...
+# Subtest: spanningsopgave vereist juiste stappen en voortekens
+ok 19 - spanningsopgave vereist juiste stappen en voortekens
+  ---
+  duration_ms: 0.717771
+  type: 'test'
+  ...
+# Subtest: reductiepotentialen worden bij verwisseling consistent verwerkt
+ok 20 - reductiepotentialen worden bij verwisseling consistent verwerkt
+  ---
+  duration_ms: 1.004156
+  type: 'test'
+  ...
+# Subtest: decimale komma, plus/minteken en V zijn toegestaan
+ok 21 - decimale komma, plus/minteken en V zijn toegestaan
+  ---
+  duration_ms: 0.467913
+  type: 'test'
+  ...
+# Subtest: Daniellcel: elektroden, bronspanning en beide richtingen
+ok 22 - Daniellcel: elektroden, bronspanning en beide richtingen
+  ---
+  duration_ms: 0.321888
+  type: 'test'
+  ...
+# Subtest: halfreacties zijn exact in atomen en lading in evenwicht
+ok 23 - halfreacties zijn exact in atomen en lading in evenwicht
+  ---
+  duration_ms: 0.219703
+  type: 'test'
+  ...
+# Subtest: verkeerde halfreactie krijgt inhoudelijke foutmelding
+ok 24 - verkeerde halfreactie krijgt inhoudelijke foutmelding
+  ---
+  duration_ms: 0.134762
+  type: 'test'
+  ...
+# Subtest: elektronen op verkeerde zijde worden afgekeurd
+ok 25 - elektronen op verkeerde zijde worden afgekeurd
+  ---
+  duration_ms: 0.060892
+  type: 'test'
+  ...
+# Subtest: termen in andere volgorde zijn equivalent
+ok 26 - termen in andere volgorde zijn equivalent
+  ---
+  duration_ms: 0.259837
+  type: 'test'
+  ...
+# Subtest: geen schijnbare stroom zonder complete schakeling
+ok 27 - geen schijnbare stroom zonder complete schakeling
+  ---
+  duration_ms: 0.228653
+  type: 'test'
+  ...
+# Subtest: zoutbrug en electrodeveranderingen zijn didactisch correct
+ok 28 - zoutbrug en electrodeveranderingen zijn didactisch correct
+  ---
+  duration_ms: 0.115437
+  type: 'test'
+  ...
+# Subtest: uitkomsten onafhankelijk van aanlevervolgorde van koppels
+ok 29 - uitkomsten onafhankelijk van aanlevervolgorde van koppels
+  ---
+  duration_ms: 0.080251
+  type: 'test'
+  ...
+# Subtest: ongeldige data worden niet geaccepteerd
+ok 30 - ongeldige data worden niet geaccepteerd
+  ---
+  duration_ms: 0.350561
+  type: 'test'
+  ...
+# Subtest: exports zijn niet wijzigbaar
+ok 31 - exports zijn niet wijzigbaar
+  ---
+  duration_ms: 0.146433
+  type: 'test'
+  ...
+# Subtest: lesroute heeft zes stappen
+ok 32 - lesroute heeft zes stappen
+  ---
+  duration_ms: 0.059952
+  type: 'test'
+  ...
+# Subtest: omzettingsketen
+ok 33 - omzettingsketen
+  ---
+  duration_ms: 0.140212
+  type: 'test'
+  ...
+# Subtest: uitstootberekening
+ok 34 - uitstootberekening
+  ---
+  duration_ms: 0.107055
+  type: 'test'
+  ...
+# Subtest: scenario's met dezelfde energie-input
+ok 35 - scenario's met dezelfde energie-input
+  ---
+  duration_ms: 0.418796
+  type: 'test'
+  ...
+# Subtest: argumentrubric: aanwezigheid, geen inhoudelijk oordeel
+ok 36 - argumentrubric: aanwezigheid, geen inhoudelijk oordeel
+  ---
+  duration_ms: 0.406554
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.56168
