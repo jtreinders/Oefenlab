@@ -1,0 +1,28 @@
+# Amfolyten 6 vwo – overdracht fase 1
+
+Status: **ontwikkelversie, niet publiceren en niet mergen**. Zelfstandige app: \`site/scheikunde/amfolyten/index.html\`, met \`app.mjs\`. Geplaatst op aparte branch. De eigen startpaginategel wordt pas toegevoegd wanneer de module volledig getest en docent-geaccepteerd is.
+
+## Leerdoelen en scope
+Gericht op §17.1 van Chemie Overal 6 vwo:
+- herkennen en uitleggen waarom HCO3−, H2PO4− en HPO4²− als zuur én base kunnen reageren;
+- beide protonoverdrachtsreacties met water kunnen opstellen;
+- gedrag voorspellen uit pKz-waarden en interpretatie van de verdelingsfracties;
+- rekenen met de verhouding [base]/[zuur] bij opgelegde pH en de relatie [H3O+]=10^(-pH).
+
+### Wat er nu werkt
+Tabs Oefenen, Vrij proberen, Uitleg. Vier begripsvragen met feedback. Instelbare pH tussen 0 en 14, twee zuur-base-systemen, alle protoneringsvormen met relatieve fracties, interactieve grafiek en reactievergelijkingen. Bij het koolzuursysteem is pKz1=6,35 expliciet aangeduid als schijnbaar omdat CO2(aq) en H2CO3 zijn samengenomen.
+
+### Wat er nog ontbreekt
+Zelf antwoorden invoeren, veel meer 6-vwo-opgaven en controle van leerboekdekking, volledige pH-solver voor een bereid amfolytmengsel, animatie van protonoverdracht, BINAS-verificatie van alle getallen, volledige browser-/mobiele regressie, kaartplaatje en eigen tegel. Geen hergebruik van buffer-engine zonder verificatie van massabalans/ladingbalans. Volg AGENTS.md en voer tests uit voordat PR ready wordt.
+
+## Technische beperking
+De grafiek is een evenwichtsVERDELING bij extern gekozen pH, niet de pH van de oplossing. Activiteitscorrecties en gasuitwisseling ontbreken. Geen externe scripts of CDN. Gedeelde site-stijl en terug.js worden lokaal geladen. Geen bestaande labs gewijzigd.
+
+## Fase 2
+1. Broncode en tests organiseren onder bronnen/amfolyten.
+2. pKz-dataset volgens gebruikte BINAS-editie controleren.
+3. Numerieke 6-vwo-opgaven: Kz, Kb, [H3O+], dominante vorm, dubbelrol, reactievergelijkingen, stap-voor-stap feedback.
+4. Volledige massa-/ladingsbalans voor een zelfgemaakte amfolytoplossing (start met fosfaat).
+5. Deeltjesvisualisatie plus schematische protonoverdracht.
+6. Desktop/mobiel/toegankelijkheid, regressies en onafhankelijke controle.
+7. Pas daarna tegel met label Proefversie en merge volgens AGENTS.md.
