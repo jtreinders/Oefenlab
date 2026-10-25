@@ -23,3 +23,9 @@ Peildatum: 24 oktober 2026. Dit document actualiseert de historische implementat
 ## Vrijgave
 
 Kleine, onafhankelijke verbeteringen mogen via aparte PR na codecontrole worden gemerged. Grootschalige kleurmigratie of wijziging van bestaande labs pas na goedkeuring van het complete ontwerp. Voorleeshulp blijft geparkeerd.
+
+## Afrondingsbesluit 25 oktober 2026
+
+De eigenaar heeft B2 als **afgerond** aangemerkt. PR #188 is gemerged en de overeengekomen kleurenfamilies staan in de actuele catalogus. Dit is een product-/ontwerpbesluit; het is **geen** claim dat eerder openstaande handmatige iPhone-, Android-, schermlezer- of live-publicatiecontroles zijn uitgevoerd. Die controles blijven als regressie- en publicatiechecks relevant.
+
+Vervolgwerk valt onder **B3 — navigatie en oriëntatie**, in afzonderlijke PR's. Bestaande B2-functionaliteit, kleuren en kwaliteitslabels blijven behouden.
