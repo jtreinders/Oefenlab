@@ -36,7 +36,7 @@ window.VAKKEN = [
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
   ]},
-  { id: "natuurkunde", naam: "Natuurkunde", kleur: "#c2410c", onderwerpen: [
+  { id: "natuurkunde", naam: "Natuurkunde", kleur: "#155e75", onderwerpen: [
     { id: "basis", naam: "NaSk basis", icoon: "kolf" },
     { id: "elektriciteit", naam: "Elektriciteit", icoon: "bliksem" },
     { id: "beweging",      naam: "Beweging",      icoon: "pijl" },
@@ -45,14 +45,14 @@ window.VAKKEN = [
     { id: "straling",      naam: "Straling",      icoon: "straling" },
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" }
   ]},
-  { id: "scheikunde", naam: "Scheikunde", kleur: "#6d28d9", onderwerpen: [
+  { id: "scheikunde", naam: "Scheikunde", kleur: "#0f766e", onderwerpen: [
     { id: "stoffen",     naam: "Stoffen en mengsels", icoon: "deeltjes" },
     { id: "formules",    naam: "Formules en namen",   icoon: "kolf" },
     { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
     { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" }
   ]},
-  { id: "biologie", naam: "Biologie", kleur: "#15803d", onderwerpen: [
+  { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
