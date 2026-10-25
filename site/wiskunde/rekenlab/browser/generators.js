@@ -1,7 +1,8 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {makeRatioQuestion} from './verhoudingen/runtime.js';
 import {makeDecimalQuestion,decimalIds as decimalA,foutpatronen as feedbackA} from './kommagetallen/bouwronde2a/index.js';
 import {makeProductQuestion,foutpatronen as feedbackB} from './kommagetallen/bouwronde2b/runtime.js';
-import {skills,tableBands,v2Variants,v21Variants,v22Variants,readingIds} from './skills.js';
+import {skills,tableBands,v2Variants,v21Variants,v22Variants,v23Variants,readingIds} from './skills.js';
 import {generate as legacyGenerate,random} from './generators-v1.js';
 import {makeQuestion} from './generators-v2.js';
 import {parse,equal} from './rational.js';
@@ -15,16 +16,16 @@ export {generatorVersion};
 export function generate(options){
  const {skillId,tier=1,seed=1,questionId,generatorVersion:version=generatorVersion}=options;
  if(version==='1.0.0')return legacyGenerate(options);
- if(!['2.0.0','2.1.0','2.2.0',generatorVersion].includes(version))throw Error('Deze generatorversie wordt niet ondersteund');
+ if(!['2.0.0','2.1.0','2.2.0','2.3.0',generatorVersion].includes(version))throw Error('Deze generatorversie wordt niet ondersteund');
  const registered=Object.hasOwn(skills,skillId)?skills[skillId]:null;
- const historical=version==='2.0.0'?v2Variants:version==='2.1.0'?v21Variants:version==='2.2.0'?v22Variants:null;
+ const historical=version==='2.0.0'?v2Variants:version==='2.1.0'?v21Variants:version==='2.2.0'?v22Variants:version==='2.3.0'?v23Variants:null;
  const skill=registered&&(historical?(historical[skillId]?{...registered,variants:historical[skillId]}:null):registered);if(!skill||!Number.isInteger(tier)||tier<1||tier>5||!Number.isInteger(seed))throw Error('Ongeldige opgaveparameters');
  const variant=options.variant??skill.variants[(seed>>>0)%skill.variants.length];if(!skill.variants.includes(variant))throw Error('Onbekende variant');
  const focusTable=options.focusTable??options.features?.focusTable??undefined;
  if(focusTable!==undefined&&(skillId!=='a.mul'||!Number.isInteger(focusTable)||!tableBands[tier-1].includes(focusTable)))throw Error('Ongeldige gerichte tafel');
  // Versie 2 spreidt ook opeenvolgende seeds; versie 1 blijft bit-voor-bit gelijk.
  let mixed=seed>>>0;mixed=Math.imul(mixed^(mixed>>>16),0x45d9f3b);mixed=Math.imul(mixed^(mixed>>>16),0x45d9f3b);mixed^=mixed>>>16;
- const q=skill.module==='D'?(decimalA.includes(skillId)?makeDecimalQuestion(skillId,tier,variant,random(mixed),{independentPlacement:true}):makeProductQuestion(skillId,tier,variant,random(mixed))):readingIds.includes(skillId)?makeReadingQuestion(skillId,tier,variant,random(mixed)):skill.module==='G'?makeIntegerQuestion(skillId,tier,variant,random(mixed)):makeQuestion(skill,tier,variant,random(mixed),{focusTable});
+ const q=skill.module==='V'?makeRatioQuestion(skillId,tier,variant,random(mixed)):skill.module==='D'?(decimalA.includes(skillId)?makeDecimalQuestion(skillId,tier,variant,random(mixed),{independentPlacement:true}):makeProductQuestion(skillId,tier,variant,random(mixed))):readingIds.includes(skillId)?makeReadingQuestion(skillId,tier,variant,random(mixed)):skill.module==='G'?makeIntegerQuestion(skillId,tier,variant,random(mixed)):makeQuestion(skill,tier,variant,random(mixed),{focusTable});
  if(skill.module==='D'){
   q.answer.hints??=q.hints;delete q.hints;
   q.feedbackPatterns=decimalA.includes(skillId)?feedbackA:feedbackB;
@@ -40,7 +41,7 @@ export function generate(options){
  // alleen kandidaatfouten; leerlingantwoorden blijven via check.js lopen.
  q.patterns=(q.patterns||[]).filter(p=>q.answer.kind==='choice'?p.value!==q.answer.value:!equal(parse(p.value),parse(q.answer.value)));
  const numbers=[];function collect(x){if(typeof x==='number')numbers.push(x);else if(x&&typeof x==='object')Object.values(x).forEach(collect);}collect(q.data);
- return {...q,questionId:questionId||`${skillId}:${version}:${tier}:${variant}:${seed>>>0}${focusTable===undefined?'':':table'+focusTable}`,generatorId:['G','D'].includes(skill.module)?'rekenlab.getallen':`prototype.${skill.module}`,generatorVersion:version,skillId,variant,tier,seed:seed>>>0,
+ return {...q,questionId:questionId||`${skillId}:${version}:${tier}:${variant}:${seed>>>0}${focusTable===undefined?'':':table'+focusTable}`,generatorId:skill.module==='V'?'rekenlab.verhoudingen':['G','D'].includes(skill.module)?'rekenlab.getallen':`prototype.${skill.module}`,generatorVersion:version,skillId,variant,tier,seed:seed>>>0,
   prerequisites:skill.prerequisites,features:{numberRange:numbers.length?[Math.min(...numbers),Math.max(...numbers)]:[0,0],...q.features,contentKey:skillId+':'+q.features.contentKey,representation:q.presentation,variant,prerequisiteSkills:q.features.prerequisiteSkills??skill.prerequisites,priorKnowledge:[...(q.features.priorKnowledge??skill.prerequisites),...(skill.module==='C'&&tier>=3?['negatieve getallen']:[]),...(skill.module==='C'&&tier===5?['halve eenheden']:[])],tierBasis:'vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau'},rules:{numeric:'exact-rational',geometricTolerance:0.12}};
 }
 export function publicQuestion(q){const {answer,patterns,feedbackPatterns,...p}=q;return structuredClone({...p,...learnerText(q),hint:learnerHint(q)});}

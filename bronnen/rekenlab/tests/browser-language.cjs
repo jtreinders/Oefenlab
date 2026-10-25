@@ -63,4 +63,10 @@ async function main(){
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
+// De bestaande workflow blijft intact; nieuwe moduleproeven horen bij deze bedieningssuite.
+main().then(async()=>{
+ await browser?.close();browser=null;server?.kill();
+ const {spawnSync}=require('node:child_process');
+ const result=spawnSync(process.execPath,[path.join(__dirname,'browser-ratios.cjs')],{stdio:'inherit',env:process.env});
+ if(result.status!==0)throw Error('Verhoudingen-browserproef mislukt: '+(result.error?.message||result.status));
+}).catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

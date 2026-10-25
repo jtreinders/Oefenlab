@@ -1,5 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
-import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,prerequisiteFor} from './skills.js';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,prerequisiteFor} from './skills.js';
 import {generate,publicQuestion,generatorVersion} from './generators.js';
 import {check,patterns} from './check.js';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.js';
@@ -58,12 +58,12 @@ export class Practice {
   const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:skills[id].variants,last=state.history.at(-1);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:skills[id].variants,last=state.history.at(-1);
   let variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   let seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   // Bied echte afrondstructuren op de actuele tier aan, oudste eerst.
   // Geen lager niveau, soepeler beheersingsdrempel of cosmetische nieuwe variant.
-  if(s.generatorVersion==='2.3.0'&&id==='rk.g.038'&&tier>=3){
+  if(['2.3.0','2.4.0'].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
    const structures=['direction','half','carry','chain-trap','judge','boundary'];
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -114,7 +114,7 @@ export class Practice {
    }
   }
   s.support=planner.routes[owner]||null;
-  if(adaptation.diagnostic)entry.feedback+=' '+patterns[adaptation.diagnostic]+' Dit is een vermoeden. De vervolgvraag helpt het te controleren.';
+  if(adaptation.diagnostic)entry.feedback+=' '+(q.feedbackPatterns?.[adaptation.diagnostic]??patterns[adaptation.diagnostic]??q.hint)+' Dit is een vermoeden. De vervolgvraag helpt het te controleren.';
   s.pending=null;this.internal=null;
   if(s.results.length===10){s.status='completed';s.events.push({eventId:`${s.sessionId}:completed`,type:'session.completed'});}
   return structuredClone(entry);

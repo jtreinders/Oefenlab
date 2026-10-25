@@ -1,3 +1,11 @@
+# Productie-integratie 4A
+
+De vier makers zijn via `runtime.mjs` aangesloten op module Verhoudingen in
+Rekenlab 2.4.0 (40 actieve vaardigheden). De zelfstandige API hieronder houdt
+haar ontwerpversie 0.1.0. Zie [de integratieoverdracht](../../../overdracht/rekenlab-bouwronde4a-integratie.md)
+voor activering, historische sessies, G2-beleid en testresultaten. Onderstaande
+niet-activeringsstatus beschrijft uitsluitend de oorspronkelijke generatorronde #178.
+
 # Verhoudingen — zelfstandige makers, bouwronde 4A
 
 Niet geactiveerd. Basis: main `7f3dc08b1d06a95b471890c795eea410b15ff662`.
