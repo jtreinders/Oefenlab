@@ -43,8 +43,8 @@ export async function storageFence(storage,key,{recover=false}={}){
    }
    if(pending){
     // Een afgesloten tab kan tussen JSON-write en bevestiging zijn gestopt.
-    // Beide voorbereide toestanden waren nog onbevestigd; behoud de leesbare
-    // toestand. Whitespace dwingt één atomaire backend-write af, ook als deze
+    // De wijziging was nog onbevestigd; behoud de leesbare, bekende
+    // toestand met alle eerdere bevestigde betalingen. Whitespace dwingt één atomaire backend-write af, ook als deze
     // renderer een oudere cache heeft. Er wordt nooit eerst data verwijderd.
     if(raw!==null){
      const restored=raw+'\n',restoredHash=await digest(restored);
