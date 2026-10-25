@@ -56,3 +56,12 @@ JavaScript-syntaxis gecontroleerd, maar Node-tests, echte browserscreenshots, mo
 - Node-testbestand `pem-reactieinvoer.test.mjs` toegevoegd.
 
 **Nog nodig:** testen in echte Node- en browseromgeving, beoordeling van tekstinvoer op mobiel, chemische inhoudsreview. Geen wijzigingen aan `site/` of de Daniellcel. PR #205 blijft draft.
+
+
+## Integratie na Daniellcel-merge #206
+Op 25 oktober is #206 naar de integratiebranch van PR #201 gemerged. PR #205 heeft daardoor een achterstand van één mergecommit, maar GitHub rapporteert momenteel geen mergeconflict. Deze branch niet naar main mergen; de PR blijft tegen #201 gericht. Vóór latere merge opnieuw branch en diff controleren.
+
+## Browsertest voor de vrije PEM-invoer
+`bronnen/elektrochemielab/pem_browser.py` toegevoegd: Chromium Playwright op desktop (1440 px), tablet (768 px), mobiel (390 px), reduced-motion; test zichtbaarheid van PEM-oefeningen, acceptatie van correcte vrije halfreacties, afwijzing van onjuiste ladingsbalans, verbergen bij accukeuze, JavaScript-fouten en horizontale overflow.
+
+Uitvoeren met `python bronnen/elektrochemielab/pem_browser.py` vanuit een checkout met Python Playwright en Chromium. De test is vastgelegd maar **nog niet gedraaid**. Laat PR #205 draft totdat browser en Node-resultaten bekend zijn en de vormgeving is afgestemd op #206.
