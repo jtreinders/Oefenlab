@@ -25,6 +25,8 @@ def main():
                     page.goto(f"http://127.0.0.1:{server.server_port}/energiebronnen-prototype.html")
                     assert page.locator("#pemChallenge").is_hidden()
                     page.locator("#source").select_option("fuelCell")
+                    assert page.locator("#pemChallenge").is_hidden(), "Oefeningen mogen niet in Uitleg verschijnen"
+                    page.locator('[data-tab="oefenen"]').click()
                     assert page.locator("#pemChallenge").is_visible()
                     assert page.locator("#pemExam").is_visible()
                     page.locator("#pemFreeAnode").fill("H2 -> 2 H+ + 2 e-")
