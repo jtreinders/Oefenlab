@@ -246,4 +246,5 @@ function add(which){
 }
 pairSelect.addEventListener('change',init);$('volume').addEventListener('input',init);
 $('zuur').onclick=()=>add('zuur');$('base').onclick=()=>add('base');$('water').onclick=()=>add('water');$('reset').onclick=init;$('vergelijk-paar').onchange=compare;init();
+window.__labStarted=true;
 })();
