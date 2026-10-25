@@ -59,3 +59,10 @@ De grafiek is een evenwichtsVERDELING bij extern gekozen pH, niet de pH van de o
 - 81 directe JS-controles op de daadwerkelijk uit de branch opgehaalde reken- en reactiefuncties geslaagd. Deze controleren onder andere pH↔[H3O+], verdelingsfracties 0–14, massa- en ladingsbalansen bij zes NaH2PO4-concentraties, vier reactierichtingen en numerieke oefenantwoorden.
 - Dit is **geen volledige uitvoering van de Node-testbestanden of browsertests**: de DOM-interactie, mobiele weergave en animatieframes zijn niet onafhankelijk in Chromium getest. Houd de PR draft en laat Codex/CI die alsnog draaien.
 - Nog te doen: integraal controleleerpad, vergroten van de examenachtige opgavenbank en docentacceptatie.
+
+## Fase 5 – geïntegreerde vwo-casus
+- Drie originele samengestelde casussen met totaal twaalf stappen (keuze van reactie, Kz/Kb, concentratieverhouding, pH, massabalans en interpretatie), in het bestaande Oefenen-tabblad.
+- Model: `casussen.mjs` en `casus-ui.mjs`; zuivere modelkopie en Node-tests onder `bronnen/amfolyten/`.
+- Antwoordcontrole blokkeert een volgende stap totdat het huidige antwoord correct is; iedere stap heeft een hint en feedback.
+- Het rekenen vanuit NaH₂PO₄-bereiding verwijst naar dezelfde fosfaat-solver. Opgaven zijn nieuw geformuleerd, niet gekopieerd uit een boek.
+- Verplichte vervolgcontrole: `node --test bronnen/amfolyten/*.test.mjs`, repositorycontrole, Chromium desktop/mobiel, visuele beoordeling; daarna beslist docent over een eigen Proefversie-tegel. De code is nog **niet** integraal getest; PR blijft draft.
