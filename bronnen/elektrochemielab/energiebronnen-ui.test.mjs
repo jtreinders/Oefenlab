@@ -14,3 +14,10 @@ test("alleen PEM toont specifieke deeltjes",()=>{
  assert.match(html,/const pem=\$\("source"\)\.value==="fuelCell"/);
  assert.match(html,/\$\("particleControls"\)\.hidden=!pem/);
 });
+
+test("PEM-visualisatie heeft invoer en waterafvoer zonder andere systemen te claimen",()=>{
+ assert.match(html,/id="pemIllustration"/);
+ assert.match(html,/H₂O/);
+ assert.match(html,/O₂/);
+ assert.match(html,/\$\("pemIllustration"\)\.setAttribute\("opacity",pem\?/);
+});
