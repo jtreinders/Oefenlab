@@ -27,3 +27,13 @@ JavaScript-syntaxis gecontroleerd, maar Node-tests, echte browserscreenshots, mo
 - De weergave is **schematisch**. De algemene accu- en batterijvoorstellingen bevatten geen verzonnen specifieke halfreacties.
 
 **Controle uitgevoerd:** inline JavaScript-syntaxis. **Niet uitgevoerd:** volledige Node-tests, Chromium-rendering, iOS Safari en chemisch-visuele acceptatie. Niet mergen of publiceren totdat deze controles slagen.
+
+
+## Didactische verdieping: voorspelvragen en reactievergelijkingen
+- Nieuwe onafhankelijke `pem-didactiek.mjs` met drie voorspelvragen over H₂-toevoer, PEM-membraan en kathodereactie, inclusief verklarende feedback.
+- In `energiebronnen-prototype.html` verschijnt bij selectie van de PEM-brandstofcel een extra oefenpaneel, met voorspelvragen en keuzemenu's om anode-, kathode- en totaalreactie te combineren.
+- `pem-didactiek.test.mjs` bevat toetsgevallen voor goede/foute antwoorden en foutieve invoer.
+- Het beoordelen van de halfreacties gebruikt momenteel **exacte gestructureerde keuzeteksten**: het is nog geen vrije chemische formule-invoer of chemische vergelijkingparser. De bestaande onafhankelijke redoxkern wordt hierdoor niet gewijzigd.
+- De simulatie blijft een schematisch deeltjesmodel; de oefeningen betreffen de PEM-brandstofcel met zuur protongeleidend membraan, niet een alkalische brandstofcel.
+
+**Controle:** inline JavaScript in de gewijzigde HTML is syntactisch geparseerd. **Nog niet uitgevoerd:** Node-tests, Playwright/Chromium, Safari en visuele inhoudscontrole. PR #205 blijft draft; geen merge of websitepublicatie.
