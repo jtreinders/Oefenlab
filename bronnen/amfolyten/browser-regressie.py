@@ -39,7 +39,10 @@ def run():
     assert not errors,errors
     page.screenshot(path=str(ROOT/("bronnen/amfolyten/"+label+"-uitleg.png")),full_page=True)
     page.close()
-  browser.close()
+   browser.close()
+ finally:
+  server.shutdown()
+  server.server_close()
 if __name__=="__main__":
  run()
  print("Chromium regressies desktop/tablet/mobiel geslaagd")
