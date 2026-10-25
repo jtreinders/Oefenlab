@@ -64,3 +64,9 @@ Codex werkt parallel aan Amfolyten PR #202: verander die PR en `site/scheikunde/
 - Het door de docent aangeleverde referentiebeeld toont een enzym met een actief centrum, substraatbinding, ES-complex en productafgifte. De website bevat een eigen getekende, vereenvoudigde SVG-uitwerking; de afbeelding zelf is niet gekopieerd of gepubliceerd.
 - In deze eerste illustratie is de enzymvorm nog statisch en de animatie is een opeenvolging van fasen, geen vloeiende beweging of natuurgetrouwe deeltjesreactie. Het reactiemechanisme E + S ⇌ ES → E + P is een didactische vereenvoudiging.
 - **Nog nodig:** toets de visualisatie inhoudelijk en visueel, verbeter pasvorm van substraat/actief centrum, voeg vloeiende binding/productafgifte toe, voeg het energiediagram en kinetische simulatie toe, breid 6-vwo-vragen uit, voer Node-/browser-/websitecontroles uit en doe docentacceptatie. Geen tegel, geen publicatie, PR blijft concept.
+
+## Implementatie fase 2 – energiediagram (25 oktober 2026)
+- Een zelfstandig schematisch energiediagram is in het tabblad Vrij proberen toegevoegd, met de katalytische en ongekatalyseerde route, gelijke begin- en eindniveaus en lagere activeringsenergie bij de katalytische route.
+- `site/scheikunde/enzymen/energie.mjs`: pure modelmodule, bronkopie in `bronnen/enzymen/energie.mjs`, vier Node-testgevallen in `bronnen/enzymen/energie.test.mjs`. `energie-ui.mjs`: SVG-tekening en tekstuele toelichting.
+- Directe controle van eindpunten/modelwaarden uitgevoerd, vervolgens de eindpunten exact gelijk gemaakt om floatingpointverschillen te vermijden. Node-tests nog niet als volledige testreeks uitgevoerd; geen browseracceptatie.
+- **Resterend:** vloeiende, didactisch kloppende beweging van substraat naar actief centrum en productafgifte; betere pasvorm en induced-fit-weergave; kinetische simulatie, inhoudelijke 6-vwo-opgaven en onafhankelijke chemische en technische tests. PR blijft een concept, niet mergen/publiceren.
