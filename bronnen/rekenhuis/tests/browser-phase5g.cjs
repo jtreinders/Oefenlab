@@ -3,6 +3,7 @@ const assert=require('node:assert/strict'),{spawn}=require('node:child_process')
 let server;
 (async()=>{
  server=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',path.resolve(__dirname,'../../../site')]);
+ server.stderr.on('data',()=>{});
  const base=await new Promise((resolve,reject)=>{server.once('error',reject);server.once('exit',()=>reject(Error('Server gestopt')));server.stdout.on('data',b=>{const m=String(b).match(/port (\d+)/);if(m)resolve('http://127.0.0.1:'+m[1]);});});
  const browser=await chromium.launch({executablePath:process.env.REKENHUIS_BROWSER||'/usr/bin/chromium'});
  const dir=path.resolve(__dirname,'../../../overdracht/rekenhuis-fase5g-1-beelden');fs.mkdirSync(dir,{recursive:true});

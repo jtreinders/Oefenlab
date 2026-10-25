@@ -24,7 +24,11 @@ export async function updateGame(storage,change,{locks=globalThis.navigator?.loc
   catch{
    // Een write kan gelukt zijn terwijl alleen de readback faalde. Publiceer
    // dan het controlegetal, maar meld nog steeds geen bevestigd succes.
-   try{if(storage.getItem(key)===text)await fence.confirm(text);}catch{}
+   let reconciled=false;
+   try{if(storage.getItem(key)===text){await fence.confirm(text);reconciled=true;}}catch{}
+   // Faalt ook de controlesom, zet de onbevestigde wijziging terug. Anders
+   // zou een blijvend oude controlesom een volgende veilige retry blokkeren.
+   if(!reconciled)try{if(raw===null)storage.removeItem(key);else storage.setItem(key,raw);}catch{}
    throw Error('Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.');}
   return {state:next,result,raw:text};
  });

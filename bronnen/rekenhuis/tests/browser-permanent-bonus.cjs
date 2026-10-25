@@ -7,6 +7,7 @@ module.exports=async function(){
  let server,browser;
  try{
   server=spawn(process.env.PYTHON||'python3',['-u','-m','http.server','0','--bind','127.0.0.1','--directory',path.resolve(__dirname,'../../../site')]);
+  server.stderr.on('data',()=>{}); // HTTP-logs mogen de serverpipe niet vullen.
   const base=await new Promise((resolve,reject)=>{server.once('error',reject);server.once('exit',()=>reject(Error('server stopped')));server.stdout.on('data',b=>{const m=String(b).match(/port (\d+)/);if(m)resolve('http://127.0.0.1:'+m[1]);});});
   browser=await chromium.launch(process.env.REKENHUIS_BROWSER?{executablePath:process.env.REKENHUIS_BROWSER}:{});
   for(const width of [390,768,1280]){
@@ -36,7 +37,7 @@ module.exports=async function(){
     return (await receiveResult(localStorage,input)).result.receipt;
    });
    assert.equal(first.bonus.bps,11500);assert.equal(first.bonus.remainderAfter,4500);assert.equal(first.extra,6);
-   await p.reload();await ready();assert.match(await p.locator('#pupil-reward').innerText(),/Permanente bonus ×1,15/);
+   await p.reload();await ready();assert.match(await p.locator('#pupil-reward').innerText(),/Permanente bonus ×1,15/);assert.match(await p.locator('#pupil-reward').innerText(),/Delen van een bonusmunt blijven bewaard/);
    await p.locator('.album-overview>summary').focus();await p.keyboard.press('Enter');assert.match(await p.locator('#album-overview').innerText(),/Permanente muntbonus · ×1,15/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(process.env.REKENHUIS_SCREENSHOT_DIR){fs.mkdirSync(process.env.REKENHUIS_SCREENSHOT_DIR,{recursive:true});await p.screenshot({path:path.join(process.env.REKENHUIS_SCREENSHOT_DIR,'bonus-'+width+'.png'),fullPage:true});}
    const save=await p.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));
@@ -84,6 +85,13 @@ module.exports=async function(){
     try{await receiveResult(localStorage,simulate());}catch{rejected=true;}finally{if(descriptor)Object.defineProperty(window,'indexedDB',descriptor);else delete window.indexedDB;}
     return rejected&&before===localStorage.getItem('rekenhuis_v1');
    });assert.ok(missingFence);
+   const metadataFailure=await p.evaluate(async()=>{
+    const {receiveResult}=await import('./browser/transactions.js'),{simulate}=await import('./browser/results.js'),before=localStorage.getItem('rekenhuis_v1'),original=IDBObjectStore.prototype.put,input=simulate({correct:1,relation:'above'});let failures=0,rejected=false;
+    IDBObjectStore.prototype.put=function(...args){if(this.name==='commits'&&failures++<2)throw Error('metadata quota');return original.apply(this,args);};
+    try{await receiveResult(localStorage,input);}catch{rejected=true;}finally{IDBObjectStore.prototype.put=original;}
+    return {rejected,failures,unchanged:before===localStorage.getItem('rekenhuis_v1'),input};
+   });assert.ok(metadataFailure.rejected&&metadataFailure.unchanged);assert.equal(metadataFailure.failures,2);
+   const recovered=await p.evaluate(async input=>{const {receiveResult}=await import('./browser/transactions.js');return (await receiveResult(localStorage,input)).result;},metadataFailure.input);assert.equal(recovered.alreadyProcessed,false);assert.equal(recovered.receipt.bonus.bps,11500);
    assert.deepEqual(errors,[]);await ctx.close();console.log('5G-2 '+width+'px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK');
   }
  }finally{await browser?.close();server?.kill();}

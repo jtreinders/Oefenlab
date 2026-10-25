@@ -1,6 +1,8 @@
 # Rekenhuis fase 5G-2 — permanente muntbonus
 
-25 oktober 2026. Werkkaart: **In uitvoering / controles**.
+25 oktober 2026. Werkkaart: **Uitvoering en lokale controles gereed**.
+PR: [#181](https://github.com/jtreinders/Oefenlab/pull/181); daar staan ook de
+vereiste CI-resultaten en de uiteindelijke mergestatus.
 Branch `codex/rekenhuis-5g-2-permanente-muntbonus`, gestart vanaf actuele main
 `1640187`. Scope: de uitdrukkelijk gevraagde activatie van bonusmodel C uit 5F.
 Gelezen: AGENTS.md, ontwikkelafspraken en overdrachten 5D, 5E, 5F en 5G-1.
@@ -55,7 +57,9 @@ te omzeilen.
 - Rekenlab `app.mjs`: uitsluitend de beloningstekst na ontvangst toont de
   toegepaste factor en twee extra's. Engine, planner, adaptatie, beheersing,
   generatoren en transportcontract zijn ongewijzigd.
-- Browserdistributies opnieuw gegenereerd: Rekenhuis 39, Rekenlab 41 modules.
+- Browserdistributies opnieuw gegenereerd: Rekenhuis 39, Rekenlab 41 modules
+  op de geteste basis met 36 vaardigheden. Een latere Rekenlab-integratie wordt
+  bij de mergecontrole afzonderlijk behouden en opnieuw door CI gecontroleerd.
 
 Schema 6 bewaart de geordende nieuwe sessie-ID's en laatste rest naast de
 bonnen. De validator rekent iedere stap opnieuw uit met de opgeslagen
@@ -90,7 +94,9 @@ gebruiken. Na write/readback wordt de nieuwe controlesom bevestigd vóór
 lockvrijgave en succesmelding. Geen extra uitbetaling als opslag of deze
 controle niet beschikbaar is. Een geslaagde write met mislukte readback blijft
 onbevestigd; zodra opnieuw leesbaar wordt de werkelijke save herkenbaar en
-kan dezelfde reeks veilig opnieuw worden aangeboden.
+kan dezelfde reeks veilig opnieuw worden aangeboden. Als ook de bevestiging
+van het controlegetal faalt, wordt de onbevestigde wijziging teruggezet naar de
+vorige JSON. Ook deze metadata-uitval en de daaropvolgende retry zijn getest.
 
 Het controlegetal is apparaatgebonden synchronisatiemetadata en hoort niet in
 een backup. Op een leeg apparaat wordt het uit de daar geldige save opgebouwd.
@@ -116,11 +122,15 @@ ontvangst, quota, onzekere readback, echte gelijktijdige tabs en bewust vertraag
 cachelezingen. Browsers controleren 390/768/1280 px en oude saves 1–5.
 
 Niet gewijzigd: prijzen, bouwfasen, catalogus, bestaande kooprechten, tijdelijke
-boosters en Rekenlab-engine. Geen handmatige publicatie, hosting-, workflow-,
+boosters en Rekenlab-engine. De bestaande 5 MB-importgrens en browserquota blijven gelden. Geen handmatige
+publicatie, hosting-, workflow-,
 secret- of gedeelde sitewijziging. Geen fysieke apparaten, Safari/WebKit,
 schermlezer- of leerlingproef uitgevoerd. Lokale JSON is niet fraudebestendig.
 
-Open PR's geïnventariseerd: #162 (homepagevoorstel), #175/#178 (los Rekenlab-
-verhoudingsontwerp/-makers), #177 (Weerlabproeven) en #180 (SEO). Geen noodzakelijke
-Rekenhuis-voorganger; de Rekenlab-makers staan alleen buiten productie. Deze
-PR's worden niet aangepast. Main en samenloop worden vóór merge opnieuw bekeken.
+Samenloop: #175/#178 (losse Rekenlab-4A-bronnen) en #177 (Weerlabproeven)
+zijn inmiddels opgenomen in main; laatste gecontroleerde main `5cf6a96`.
+#162 (homepage), #180 (SEO) en #183 (Weerlab-stijlgids) zijn geen noodzakelijke
+voorganger. De parallelle #182 integreert 40 Rekenlab-vaardigheden en raakt ook
+`app.mjs` en de browserdistributie. Geen functionele afhankelijkheid, maar vóór
+merge worden actuele main, behoud van de bonusweergave, distributies en de
+gezamenlijke CI gecontroleerd. Deze fase wijzigt de engine niet.

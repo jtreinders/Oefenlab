@@ -1,35 +1,131 @@
 Rekenhuis fase 5G-2 — controles, 25 oktober 2026
-Status: definitieve regressies lopen nog; PR blijft concept tot alle resultaten bekend zijn.
-
-Geslaagd:
-- node bronnen/rekenhuis/tests/permanent-bonus.test.mjs: 8/8.
-  Alle 11 factorstanden; 1089 combinaties (11 × 11 scores × 3 niveaus × 3 boosters).
-  Exacte afronding vergeleken met onafhankelijk BigInt-orakel.
-  Migratie 1/2/3/5, snapshots, hints, gemengde niveaus, XP, oude bonnen,
-  prefix-imports in beide richtingen, vertakkingen, quota en onzekere readback.
-- Geïsoleerde diagnose van 8 gelijktijdige tabraces met controlesom:
-  telkens precies één nieuwe betaling, oorspronkelijke bon bij replay.
-- python3 tools/controleer.py: 101 HTML-bestanden, alles in orde.
-- python3 bronnen/rekenhuis/bouw-browser.py --check: 39 modules in orde.
-- python3 bronnen/rekenlab/bouw-browser.py --check: 41 modules in orde.
-- git diff --check: geslaagd.
-
-De volledige Rekenhuis-model-, browser- en sitebrede controles worden hieronder
-na voltooiing vastgelegd. De Rekenlab-modelsuite loopt ook als extra regressie.
-
-Herstelde bevindingen tijdens ontwikkeling:
-- Vier historische modeltests hadden een vast schema-5-doel. Ze volgen nu het
-  actuele schema, met behoud van de volledige verliesvrije vergelijking.
-- Een echte browserproces-race bleef ondanks de Web Lock oude localStorage
-  lezen. Een losse wachttaak was onvoldoende. De nieuwe controlesom bewaakt
-  dat iedere volgende schrijver exact de laatst bevestigde JSON leest.
-- De nieuwe corruptietest moest na een historische import ook de werkelijk
-  herstelde tijdelijke boosterstand terugzetten; een oud testsnapshot is geen
-  geldige vervanging voor de actuele, gecontroleerde JSON.
-
-Omgeving: Node v24.19.0, Python 3.12, Playwright met /usr/bin/chromium.
-Browsercommando's: REKENHUIS_BROWSER=/usr/bin/chromium PYTHON=python3.
-De sitebrede controle gebruikt de aanwezige Chromium via een tijdelijke
-BrowserType.launch-override; tools/browsertest.py is niet aangepast.
-Geen fysieke apparaten, Safari/WebKit, schermlezer of leerlingproef.
+PR: https://github.com/jtreinders/Oefenlab/pull/181
+Status: alle lokale controles geslaagd. Vereiste CI en mergestatus staan op de PR.
 Geen handmatige publicatie.
+
+Modellen
+
+node bronnen/rekenhuis/tests/model.test.mjs
+81 tests, 81 geslaagd, 0 fouten.
+Inclusief alle bestaande huis-, landgoed-, bouwfase-, visuele en migratietests.
+
+node bronnen/rekenhuis/tests/permanent-bonus.test.mjs
+9 tests, 9 geslaagd, 0 fouten. Ook afzonderlijk na de laatste opslagcorrectie.
+- Alle 11 factorstanden en het maximum, inclusief de toekomstige tiende set.
+- 1089 combinaties: 11 setaantallen × 11 scores × 3 niveaus × 3 boosters.
+- Onafhankelijk BigInt-orakel: geschikte basis 0–30 en resten 0/250/5000/9750/9999.
+- Twintig keer 0,15 levert exact drie hele munten; geen verlies door afronding.
+- Goede eerste antwoorden, hints, beheersing, gemengde niveaus en onveranderde XP.
+- Alle negen beschikbare sets werkelijk kopen, claimen, belonen, valideren,
+  exporteren en importeren. Restoverdracht bij iedere factorstap.
+- Migratie 1/2/3/5 en de schema-4-regressies in de bestaande suite: oude bonnen,
+  saldo, betaald bezit, plaatsingen en boosters behouden; geen nabetaling.
+- Oudere/langere backup in beide richtingen: laatste rest behouden, nooit som
+  of maximum. Vertakte geschiedenis en verschillende actieve profielen geweigerd.
+- Gelijktijdige ontvangst, gewijzigde replay, stale tab, quota en onzekere readback.
+- Beschadigde factoren, bonnen, restketens en opslag blijven onaangeroerd.
+
+node bronnen/rekenhuis/tests/phase5a.test.mjs
+7/7 geslaagd, afzonderlijk herhaald na de laatste correctie van foutafhandeling.
+
+node bronnen/rekenlab/tests/model.test.mjs
+200/200 geslaagd op de basis met 36 vaardigheden, inclusief G1/G2/G3 en
+historische versies. De engine is niet gewijzigd in deze PR. De aparte 4A-
+integratie (#182) krijgt eigen controles en moet bij eventuele eerdere merge
+ook in de uiteindelijke gezamenlijke PR-CI behouden blijven.
+
+Browsercontroles
+
+Omgevingskeuze voor alle Node-browsercommando's:
+REKENHUIS_BROWSER=/usr/bin/chromium PYTHON=python3
+
+node bronnen/rekenhuis/tests/browser.cjs
+Geslaagd (exit 0). Volledige fase-1/3/4-, 4B-, 4C- en 4D-regressies:
+- Muis, touch, toetsenbord, kopen, draaien, verplaatsen en opbergen.
+- Kamers, doorgangen, verdiepingen, grond en vier betaalde zwembadfasen.
+- Historische JSON, actieve boosters, echte bestandsimport, herladen en exports.
+- Boom-, tuin- en visuele proeven; eigen proefopslag blijft gescheiden.
+- Geblokkeerde opslag blijft speelbaar en exporteerbaar.
+Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
+
+node bronnen/rekenhuis/tests/browser-permanent-bonus.cjs
+Geslaagd (exit 0) op 390/768/1280 px; tevens opgenomen in browser.cjs en CI.
+- Alle factorgrenzen en afzonderlijke tijdelijke boosters, met exacte resten.
+- Migratie van echte saves 1–5, oorspronkelijke bedragen en bezit identiek.
+- Actieve factor en afrondingsuitleg zichtbaar; geen horizontale overloop.
+- Echte export/import, oudere backups, vertakkingen, corruptie en quota.
+- Twee tabs met dezelfde reeks: precies één nieuwe betaling.
+- Twaalf extra tabraces op 1280 px: per ronde een dubbele ontvangst plus twee
+  verschillende reeksen. Alle 36 unieke reeksen blijven bewaard met één rest.
+- Bewust vijf keer een oude cache teruggeven: schrijver wacht op juiste JSON.
+- IndexedDB bevat alleen één 64-tekens-controlesom, geen spelgegevens.
+- Ontbrekende synchronisatieopslag: geen write of bevestigd succes.
+- Twee geforceerde fouten bij bewaren van de controlesom: onbevestigde write
+  wordt teruggezet; daarna slaagt dezelfde reeks veilig precies eenmaal.
+
+node bronnen/rekenhuis/tests/browser-phase5a.cjs
+Geslaagd (exit 0): negen score/breedte-combinaties, echte antwoorden, verbeteren,
+hints, hervatten, beheersing, abort, quota, locks, corruptie, transporttimeout,
+verkeerde origin/source, twee echte ontvangers en herhaalde ontvangst.
+
+REKENHUIS_BONUS_ONLY=1 node bronnen/rekenhuis/tests/browser-phase5a.cjs
+Nieuwe echte bonusroute afzonderlijk geslaagd na de laatste tekstwijziging.
+Oude schema-5-save met één set en actieve ×3, één goed eerste passend antwoord:
+2 basis + 4 tijdelijk + 5 afronding = 11 hele munten; 0,30 permanente munt blijft
+bewaard. Herladen geeft dezelfde bon, geen tweede betaling. Rekenlab en
+Rekenhuis tonen factor en afrondingsuitleg; albumkop toont de actieve factor.
+Geen consolefouten, 404, externe verzoeken of runtime-.mjs, ook bij bewust
+verkeerd .mjs-MIME. Deze route draait standaard ook in de bestaande 5A-CI-suite.
+
+node bronnen/rekenhuis/tests/browser-phase5b.cjs
+Geslaagd (exit 0), 390/768/1280 px: zichtbare tafelsommen, hervatten, resultaat,
+plant kopen/plaatsen, herladen en tweede reeks; blocked/silent/readback en retry.
+
+node bronnen/rekenhuis/tests/browser-phase5c.cjs
+Geslaagd (exit 0), 390/768/1280 px: hulp, spaardoel, toetsenbord, bewaren,
+docentlijst en export, ook met geblokkeerde opslag.
+
+node bronnen/rekenhuis/tests/browser-phase5g.cjs
+Geslaagd (exit 0), 390/768/1280 px: album, migratie, export/import, tabs,
+herladen en geblokkeerde opslag.
+
+Algemeen
+
+python3 tools/controleer.py
+105 HTML-bestanden gecontroleerd; alles in orde op de bijgewerkte main.
+
+python3 bronnen/rekenhuis/bouw-browser.py --check
+39 browsermodules in orde.
+
+python3 bronnen/rekenlab/bouw-browser.py --check
+41 browsermodules in orde op de geteste 36-vaardighedenbasis.
+
+node --check site/wiskunde/rekenhuis/app.mjs
+node --check site/wiskunde/rekenlab/app.mjs
+git diff --check
+Alle geslaagd.
+
+python3 tools/browsertest.py, met de aanwezige Chromium via een tijdelijke
+BrowserType.launch-override: 88 pagina's in orde. Alleen de twee bekende
+mobiele scrollwaarschuwingen van Schakelingenlab. Het beschermde script is
+niet gewijzigd. Na de main-update zijn de acht gewijzigde SEO-pagina's
+(vier nieuw, vier bestaande vakpagina's) aanvullend op 390/1280 px gecontroleerd:
+geen runtimefouten, 404, externe verzoeken of overloop. Dus ook die main-wijziging
+is meegenomen zonder SEO-bestanden aan te passen.
+
+Reproduceerbaarheid en grenzen
+
+Node v24.19.0, Python 3.12.14, Playwright 1.62.1, Chromium 154.0.8037.57.
+De bestaande GitHub-CI herhaalt de controles op Node 20 en Playwright 1.47.0.
+De CI-resultaten en eventuele WebKit-controles worden op PR #181 vastgelegd.
+Geen nieuwe workflow; geen handmatige publicatie, hosting- of secretwijziging.
+Geen fysieke apparaten, Safari, schermlezer- of leerlingproef uitgevoerd.
+
+De historische browserfixture verwijdert de nieuwe bonusvelden wanneer een
+oud formaat wordt nagebouwd. HTTP-testserverlogs worden afgevoerd zodat een
+volle stderr-pipe de browserproef niet kan blokkeren. De vier oude harde
+schema-5-doelasserties volgen het actuele schema; afzonderlijke migratietests
+controleren expliciet schema 6 en alle financiële/ruimtelijke gegevens.
+De nieuwe tabbladtest heeft de cache-race onder de bestaande Web Lock
+reproduceerbaar gevonden; een losse wachttaak was geen voldoende oplossing.
+De definitieve controlesomproef en de fout-/herstelproeven slagen.

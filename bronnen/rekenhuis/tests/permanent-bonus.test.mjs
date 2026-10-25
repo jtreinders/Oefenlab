@@ -97,3 +97,16 @@ test('5G-2: gemengde reeks en onzekere write-read gevolgd door retry; verschille
  const receipts=await Promise.all([receiveResult(db,simulate({correct:1,relation:'above'}),{locks}),receiveResult(db,simulate({correct:1,relation:'above'}),{locks})]);
  const final=importGame(db.getItem(KEY));assert.equal(final.permanentBonus.remainder,3500);assert.equal(final.permanentBonus.sessions.length,3);assert.equal(receipts.reduce((n,t)=>n+t.result.receipt.permanentExtra,0),1);
 });
+test('5G-2: alle negen beschikbare sets echt kopen, claimen en met geldige bonnen exporteren',()=>{
+ let s=newGame();for(let i=0;i<150;i++)reward(s,simulate({relation:'above'}));
+ // A genuine pre-bonus balance gives a legacy pupil the existing album rights.
+ s.schemaVersion=4;delete s.progression;delete s.permanentBonus;for(const r of s.receipts){delete r.bonus;delete r.permanentExtra;}
+ s=importGame(JSON.stringify(s));let remainder=0;
+ for(const [index,set] of sets.filter(set=>set.id!=='music').entries()){
+  for(const id of set.ids)if(!s.inventory.some(item=>item.catalogId===id))buy(s,id);
+  refreshProgression(s);assert.equal(s.progression.setAwards.length,index+1);
+  const r=reward(s,simulate({correct:1,relation:'above'})),numerator=3*(expected[index+1]-10000)+remainder;
+  assert.equal(r.bonus.bps,expected[index+1]);assert.equal(r.bonus.remainderBefore,remainder);assert.equal(r.permanentExtra,Math.floor(numerator/10000));remainder=numerator%10000;assert.equal(s.permanentBonus.remainder,remainder);
+  validateGame(s);assert.deepEqual(importGame(exportGame(s)),s);
+ }
+});

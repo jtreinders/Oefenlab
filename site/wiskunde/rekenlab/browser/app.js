@@ -113,7 +113,7 @@ async function updateReward(summary){
   const confirmation=await deliverResult(summary);
   if(number!==deliveryNumber||lastSummary!==summary)return;
   const r=confirmation.receipt;
-  $('reward-status').textContent=`✓ Beloning verwerkt en opgeslagen in je Rekenhuis: ${r.total} munten verdiend. Beheersingsbonus: ${r.mastery} munten.`+(r.bonus?` Permanente muntbonus ×${(r.bonus.bps/10000).toLocaleString('nl-NL',{maximumFractionDigits:3})}: +${r.permanentExtra} munten. Tijdelijke booster: +${r.extra} munten. Deze extra’s zijn apart over de antwoordbasis berekend.`:'')+(confirmation.alreadyProcessed?' Deze reeks was al verwerkt. Je krijgt de munten één keer.':'');
+  $('reward-status').textContent=`✓ Beloning verwerkt en opgeslagen in je Rekenhuis: ${r.total} munten verdiend. Beheersingsbonus: ${r.mastery} munten.`+(r.bonus?` Permanente muntbonus ×${(r.bonus.bps/10000).toLocaleString('nl-NL',{maximumFractionDigits:3})}: +${r.permanentExtra} munten. Tijdelijke booster: +${r.extra} munten. Deze extra’s zijn apart over de antwoordbasis berekend.${r.bonus.remainderAfter?' Delen van een bonusmunt blijven bewaard.':''}`:'')+(confirmation.alreadyProcessed?' Deze reeks was al verwerkt. Je krijgt de munten één keer.':'');
  }catch(error){
   if(number!==deliveryNumber||lastSummary!==summary)return;
   $('reward-status').textContent='! Beloning niet bevestigd. '+error.message+' Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.';

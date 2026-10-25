@@ -10,7 +10,7 @@ export function renderAlbum(target,state){
  target.append(node('p',`${proofs} vaardigheden met zelfstandig bewijs. Een licht bewijs vraagt vier goede eerste antwoorden zonder hulp op passend of hoger niveau, in twee reeksen en twee varianten. Bestaande eerste beheersing telt ook.`));
  target.append(node('p',`Je bouwlevel blijft ${1+Math.floor(state.earnedCoins/800)}. XP kun je niet uitgeven. Bestaande koop- en bouwmogelijkheden blijven beschikbaar.`));
  const overview=setOverview(state),awarded=overview.filter(s=>s.awarded).length;
- target.append(node('h3',`Verzamelalbum · ${awarded} van ${overview.length} sets`),node('p','Sets worden automatisch één keer vastgelegd zodra jouw artikelen en albumrecht compleet zijn. Opbergen behoudt je claim. Geleende meubels tellen niet mee.'));
+ target.append(node('h3',`Verzamelalbum · ${awarded} van ${overview.length} sets · muntbonus ${factorText(multiplierBps(awarded))}`),node('p','Sets worden automatisch één keer vastgelegd zodra jouw artikelen en albumrecht compleet zijn. Opbergen behoudt je claim. Geleende meubels tellen niet mee.'));
  if(p.legacy)target.append(node('p','Je eerdere voortgang en bezit zijn erkend. Complete sets met bestaande artikelen hoeven niet op een albumlevel te wachten.'));
  const grid=node('div','');grid.className='album-grid';
  for(const set of overview){const card=node('section','');card.className='ol-card';card.append(node('h4',set.name),node('p',set.awarded?'✓ Blijvend verzameld':set.missing.length?`${set.ids.length-set.missing.length} van ${set.ids.length} artikelen in bezit`: 'Alle artikelen in bezit'));
