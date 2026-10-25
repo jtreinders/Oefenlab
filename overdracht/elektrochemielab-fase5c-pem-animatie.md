@@ -37,3 +37,12 @@ JavaScript-syntaxis gecontroleerd, maar Node-tests, echte browserscreenshots, mo
 - De simulatie blijft een schematisch deeltjesmodel; de oefeningen betreffen de PEM-brandstofcel met zuur protongeleidend membraan, niet een alkalische brandstofcel.
 
 **Controle:** inline JavaScript in de gewijzigde HTML is syntactisch geparseerd. **Nog niet uitgevoerd:** Node-tests, Playwright/Chromium, Safari en visuele inhoudscontrole. PR #205 blijft draft; geen merge of websitepublicatie.
+
+
+## Vervolgronde: vierstaps examencasus PEM-brandstofcel
+- Nieuwe onafhankelijke module `pem-examencasus.mjs` met fictieve, constant gehouden I = 5,0 A gedurende 32 min en U = 0,70 V; F = 96 485 C/mol, molaire massa H₂ = 2,016 g/mol, faradisch rendement 100%.
+- Leerling berekent in vier afzonderlijke tussenstappen lading Q = 9600 C; n(e⁻) = 9600/96485 mol; m(H₂) = 9600/96485/2×2,016 g; E = 0,70×9600/1000 = 6,72 kJ.
+- Invoer accepteert decimale komma, numerieke correctie heeft ±1% marge; feedback per denkstap.
+- HTML toont deze casus alleen bij selectie van de PEM-brandstofcel. Onafhankelijke Node-test toegevoegd.
+
+**Nog niet gecontroleerd:** werkelijke Node-uitvoering, browserscreenshots, mobiel en chemische acceptatie door docent. Deze oefencasus is geen gevalideerde echte examenopgave of model van praktijkrendement. Geen merge of publicatie.
