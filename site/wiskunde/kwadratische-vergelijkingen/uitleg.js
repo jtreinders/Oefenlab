@@ -10,3 +10,54 @@ const onderwerpUitleg = {
   "grafiek": "<p>Bij een nulpunt is y = 0: de grafiek raakt of snijdt daar de x-as. De bijbehorende x-waarde is een oplossing van ax² + bx + c = 0. Een snijpunt met de lijn y = k vind je door ax² + bx + c = k op te lossen. Dat is niet altijd een nulpunt van de oorspronkelijke parabool.</p><article class=\"voorbeeld\"><h3>Nulpunten: y = x² − x − 6</h3><ol><li>Stel y = 0: x² − x − 6 = 0. Op de x-as is de y-coördinaat namelijk 0.</li><li>Ontbind: (x − 3)(x + 2) = 0. De getallen −3 en 2 hebben som −1 en product −6.</li><li>Dus x = 3 of x = −2. De snijpunten met de x-as zijn (3, 0) en (−2, 0).</li><li>De discriminant is 1 + 24 = 25 > 0. Dat bevestigt twee nulpunten.</li></ol></article><article class=\"voorbeeld\"><h3>Snijden met een lijn: y = x² en y = 4</h3><ol><li>In een snijpunt zijn de y-waarden gelijk: x² = 4.</li><li>Trek wortels: x = 2 of x = −2. Beide x-waarden geven hoogte 4.</li><li>De snijpunten zijn (2, 4) en (−2, 4). Dit zijn geen nulpunten van y = x².</li><li>Verschuif de lijn naar y = 0: één raakpunt. Bij y = −1 zijn er geen snijpunten, want x² kan niet negatief zijn.</li></ol></article><aside class=\"feedback\"><strong>Veelgemaakte fout</strong><p>Lees een grafische schatting niet als een exact antwoord. Los de vergelijking op voor exacte waarden. Bij snijden met y = k breng je k naar links: ax² + bx + c − k = 0.</p></aside>",
   "context": "<p>Vertaal een situatie eerst naar een vergelijking. Los die algebraïsch op. Controleer daarna het domein: welke waarden mogen in de situatie voorkomen? Schrijf tot slot het antwoord met de gevraagde eenheid en nauwkeurigheid.</p><article class=\"voorbeeld\"><h3>Een terras van 40 m²</h3><ol><li>De korte zijde is x meter. De lange zijde is x + 3 meter. De oppervlakte is lengte maal breedte: x(x + 3) = 40.</li><li>Werk uit en trek 40 af: x² + 3x − 40 = 0. Ontbind: (x + 8)(x − 5) = 0.</li><li>De algebraïsche oplossingen zijn x = −8 en x = 5. Beide maken de vergelijking waar.</li><li>Een lengte moet positief zijn. Verwerp −8. De korte zijde is 5 m; de lange zijde is 8 m. Controle: 5 · 8 = 40 m².</li></ol></article><article class=\"voorbeeld\"><h3>Een tijdstip exact en afgerond</h3><ol><li>Een hoogtemodel is h(x) = −5x² + 20x, met x ≥ 0 de tijd in seconden. Gevraagd is h = 10 meter.</li><li>Stel −5x² + 20x = 10. Deel door −5 en splits af: x² − 4x = −2, dus (x − 2)² = 2.</li><li>De tijden zijn exact x = 2 − √2 en x = 2 + √2. Beide zijn positief en dus geldig.</li><li>Als twee decimalen worden gevraagd, rond je pas nu af: 0,59 s en 3,41 s. Een exacte wortel is in een exacte opgave een correct antwoord; een afgeronde opgave vraagt om de decimale benadering.</li></ol></article><aside class=\"feedback\"><strong>Veelgemaakte fout</strong><p>Verwerp een negatieve oplossing niet voordat je de algebra hebt afgerond. Ze kan wiskundig correct zijn. Controleer daarna de context. Een lengte krijgt m; een oppervlakte krijgt m². Rond pas in de laatste stap af.</p></aside>"
 };
+
+// Symbolische vergelijkingen gebruiken dezelfde formuleopmaak als de oefeningen.
+onderwerpUitleg.discriminant += (() => {
+  const formule = (links, rechts) => '<p class="formula">' + KwadratischeFormule.vergelijking(links, rechts) + '</p>';
+  return `<details class="discriminant-bewijs">
+<summary>Waar komt de discriminant vandaan?</summary>
+<p>We leiden de discriminant af door een kwadraat af te splitsen. Daarna volgt de abc-formule. Alle letters stellen reële getallen voor. In de breuken hieronder deel je de hele teller door de hele noemer.</p>
+<ol>
+<li><h3>Begin met de algemene vergelijking</h3>
+${formule('ax² + bx + c', '0')}
+<p>Hierbij is a ≠ 0. Anders is de vergelijking niet kwadratisch. De letters a, b en c zijn de coëfficiënten, inclusief hun teken.</p></li>
+<li><h3>Deel door a</h3>
+<p>Omdat a ≠ 0, mogen we alle termen door a delen. De oplossingen blijven gelijk.</p>
+${formule('x² + (b/a)x + c/a', '0')}
+<p>Trek daarna aan beide kanten c/a af:</p>
+${formule('x² + (b/a)x', '−c/a')}</li>
+<li><h3>Vul aan tot een volledig kwadraat</h3>
+<p>Werk twee gelijke haakjes uit:</p>
+${formule('(x + p)²', 'x² + 2px + p²')}
+<p>De term met x moet (b/a)x zijn. Daarom kiezen we 2p = b/a, dus p = b/(2a). Het ontbrekende stukje is p² = (b/(2a))². Voeg dit aan beide kanten toe om de gelijkheid te bewaren:</p>
+${formule('x² + (b/a)x + (b/(2a))²', '−c/a + (b/(2a))²')}
+<p>Links staat nu een volledig kwadraat:</p>
+${formule('(x + b/(2a))²', '−c/a + b²/(4a²)')}</li>
+<li><h3>Maak de breuken gelijknamig</h3>
+<p>De gemeenschappelijke noemer is 4a². Vermenigvuldig teller en noemer van −c/a met 4a. Dat mag, want 4a ≠ 0.</p>
+${formule('−c/a', '−4ac/(4a²)')}
+${formule('−4ac/(4a²) + b²/(4a²)', '(b² − 4ac)/(4a²)')}
+<p>Zo ontstaat b² − 4ac. Deze teller noemen we de discriminant: D = b² − 4ac. De vergelijking is nu:</p>
+${formule('(x + b/(2a))²', 'D/(4a²)')}</li>
+<li><h3>Bewijs het aantal reële oplossingen</h3>
+<p>Omdat a ≠ 0, is 4a² altijd positief. De rechterkant heeft dus hetzelfde teken als D. Noem x + b/(2a) even u. Elke waarde van u geeft precies één x, want x = u − b/(2a).</p>
+<ul>
+<li><strong>D &lt; 0:</strong> u² zou negatief moeten zijn. Een kwadraat van een reëel getal is nooit negatief. Er zijn geen reële oplossingen.</li>
+<li><strong>D = 0:</strong> u² = 0 kan alleen bij u = 0. Dus x = −b/(2a): precies één reële oplossing.</li>
+<li><strong>D &gt; 0:</strong> noem √(D/(4a²)) even r. Dan is r &gt; 0. Uit u² = r² volgt (u − r)(u + r) = 0. Volgens de nulproductregel is u = r of u = −r. Dit zijn precies twee verschillende waarden, omdat r positief is. Dus zijn er precies twee verschillende reële oplossingen voor x.</li>
+</ul>
+<p>In de grafiek van y = ax² + bx + c betekent dit: bij D &gt; 0 twee snijpunten met de x-as, bij D = 0 raakt de parabool de x-as en bij D &lt; 0 zijn er geen snijpunten. Bij D = 0 kun je namelijk schrijven y = a(x + b/(2a))²: de top ligt op de x-as.</p></li>
+<li><h3>Leid de abc-formule af</h3>
+<p>Neem nu D ≥ 0. Let op het teken van a: √(a²) = |a|. De absolute waarde |a| is a als a positief is, en −a als a negatief is. Daarom geldt:</p>
+${formule('√(4a²)', '2|a|')}
+${formule('√(D/(4a²))', '√D/(2|a|)')}
+<p>Worteltrekken geeft dus beide mogelijkheden (± betekent plus of min):</p>
+${formule('x + b/(2a)', '±√D/(2|a|)')}
+${formule('x', '−b/(2a) ± √D/(2|a|)')}
+<p>Bij a &gt; 0 is |a| = a. Bij a &lt; 0 is |a| = −a: de wortelterm krijgt dan een extra minteken als we de noemer als 2a schrijven. Dat verwisselt alleen de plus- en minmogelijkheid. Omdat we beide nemen, blijft de verzameling oplossingen gelijk.</p>
+<p>Voeg de breuken samen. Voor zowel positieve als negatieve a volgt de abc-formule:</p>
+${formule('x', '(−b ± √D)/(2a)')}
+<p>Dit geldt bij a ≠ 0 en D ≥ 0. Bij D = 0 vallen de twee uitkomsten samen. Alle gebruikte bewerkingen zijn omkeerbaar; daardoor vinden we precies alle oplossingen van de oorspronkelijke vergelijking.</p></li>
+</ol>
+</details>`;
+})();
