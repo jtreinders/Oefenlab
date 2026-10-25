@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrochemielab – Daniellcel prototype</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#16233b;font:17px/1.5 Arial,sans-serif}main{max-width:1100px;margin:auto;padding:24px 16px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}.panel{background:white;border:1px solid #c9d4e5;border-radius:12px;padding:18px;min-width:0}h1{margin:0 0 8px}h2{margin:0 0 12px;font-size:1.25rem}.sub{color:#55647e}.tabs,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{font:inherit;border-radius:8px;border:2px solid #c9d4e5;background:white;padding:8px 12px;min-height:44px;color:#16233b;cursor:pointer}button[aria-selected=true],.primary{background:#6d28d9;border-color:#6d28d9;color:white}button:focus-visible,input:focus-visible{outline:3px solid #6d28d9;outline-offset:2px}button:disabled{opacity:.45;cursor:default}svg{width:100%;height:auto}.feedback{background:#eaf3ff;border-left:4px solid #2766ad;padding:12px;border-radius:6px}.choices label{display:flex;gap:10px;align-items:center;padding:10px 4px}.choices input{width:22px;height:22px}.hidden{display:none!important}.step{font-weight:bold;color:#6d28d9}figure{margin:0}figcaption{font-size:.9rem;color:#55647e}@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main><h1>Elektrochemielab — de Daniellcel</h1><p class="sub">Prototype voor 6 vwo. Onderzoek de elektroden, halfreacties, zoutbrug en standaardbronspanning.</p>
+<div class="tabs" role="tablist" aria-label="Werkvorm"><button data-mode="uitleg" role="tab" aria-selected="true">Uitleg</button><button data-mode="oefenen" role="tab" aria-selected="false">Oefenen</button><button data-mode="vrij" role="tab" aria-selected="false">Vrij proberen</button></div>
+<div class="layout"><section class="panel"><h2>Model van de Daniellcel</h2><figure><svg viewBox="0 0 640 350" role="img" aria-labelledby="diagramTitle diagramDesc"><title id="diagramTitle">Daniellcel met zink, koper en een zoutbrug</title><desc id="diagramDesc">Een zinkelektrode staat in Zn²⁺-oplossing links en een koperelektrode in Cu²⁺-oplossing rechts. Bij een aangesloten draad gaan elektronen van zink naar koper. Een KCl-zoutbrug voert chloride-ionen richting zink en kaliumionen richting koper.</desc>
+<path d="M110 95V34H275M365 34H530V95" fill="none" stroke="#405068" stroke-width="5"/><circle cx="320" cy="34" r="35" fill="white" stroke="#405068" stroke-width="3"/><text x="320" y="28" font-size="20" text-anchor="middle">V</text><text id="voltmeter" x="320" y="48" font-size="13" text-anchor="middle">—</text>
+<path d="M40 125V300Q40 315 55 315H243Q258 315 258 300V125" fill="#e2f0fb" stroke="#64748b" stroke-width="4"/><path d="M382 125V300Q382 315 397 315H585Q600 315 600 300V125" fill="#c8eaf4" stroke="#64748b" stroke-width="4"/>
+<rect x="89" y="87" width="42" height="185" fill="#a2afb4" stroke="#556"/><rect x="509" y="87" width="42" height="185" fill="#ce855a" stroke="#874b2a"/>
+<text x="110" y="178" font-size="20" text-anchor="middle">Zn</text><text x="530" y="178" font-size="20" text-anchor="middle">Cu</text><text x="154" y="289" text-anchor="middle">Zn²⁺(aq)</text><text x="477" y="289" text-anchor="middle">Cu²⁺(aq)</text>
+<path id="bridge" d="M234 230V135Q234 110 260 110H378Q406 110 406 135V230" stroke="#9a4ad1" opacity=".2" stroke-width="21" stroke-linecap="round" fill="none"/>
+<g id="electrons" opacity="0"><circle cx="184" cy="34" r="9" fill="#efa51b"/><circle cx="235" cy="34" r="9" fill="#efa51b"/><circle cx="410" cy="34" r="9" fill="#efa51b"/></g>
+<g id="ions" opacity="0"><text x="250" y="108" font-size="15" fill="#7527ad">Cl⁻ ←</text><text x="345" y="108" font-size="15" fill="#0b68ae">→ K⁺</text></g>
+<text x="130" y="342" text-anchor="middle">anode (−)</text><text x="518" y="342" text-anchor="middle">kathode (+)</text></svg>
+<figcaption>Schematisch model, niet op schaal. Elektronen bewegen door de draad; ionen via de zoutbrug.</figcaption></figure>
+<div class="actions"><button id="wire" aria-pressed="false">Draad aansluiten</button><button id="salt" aria-pressed="false">Zoutbrug aansluiten</button><button id="play" disabled>▶ Afspelen</button><button id="reset">↺ Herstellen</button></div>
+<p id="status" class="feedback" aria-live="polite"></p></section>
+<section class="panel" id="uitleg"><p class="step" id="counter"></p><h2 id="heading"></h2><p id="description"></p><p class="feedback" id="formula"></p><div class="actions"><button id="prev">Vorige</button><button id="next" class="primary">Volgende</button></div></section>
+<section class="panel hidden" id="oefenen"><p class="step" id="qcounter"></p><h2 id="qtitle"></h2><p id="qtext"></p><form id="form"><div id="options" class="choices"></div><div class="actions"><button class="primary" type="submit">Controleer</button><button id="hint" type="button">Hint</button><button id="advance" type="button" disabled>Volgende vraag</button></div></form><p id="feedback" class="feedback" aria-live="polite"></p></section>
+<section class="panel hidden" id="vrij"><h2>De reacties</h2><p>Oxidatie: Zn(s) → Zn²⁺(aq) + 2 e⁻</p><p>Reductie: Cu²⁺(aq) + 2 e⁻ → Cu(s)</p><p>Totaal: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</p><p id="voltage"></p><p>Bij ontladen neemt de massa van de zinkelektrode af en van de koperelektrode toe. Cl⁻ migreert naar de zinkhalfcel en K⁺ naar de koperhalfcel.</p></section></div></main>
+<script type="module">
+import {daniellCell,circuitState,formatVoltage,balance} from "./redoxkern.mjs";
+const $=id=>document.getElementById(id),cell=daniellCell();
+if(!balance(cell.total).valid)throw Error("Reactie niet gebalanceerd.");
+let wire=false,salt=false,playing=false,frame=0,step=0,q=0,answered=false,tries=0,selection=null;
+const steps=[
+["Twee halfcellen","Links staat zink in een Zn²⁺-oplossing; rechts staat koper in een Cu²⁺-oplossing.","Zn²⁺/Zn en Cu²⁺/Cu"],
+["De zoutbrug","Sluit de KCl-zoutbrug aan. Door ionentransport wordt ladingsophoping tegengegaan.","Er gaan géén elektronen door de zoutbrug."],
+["De halfreacties","Aan de zinkelektrode vindt oxidatie plaats en aan de koperelektrode reductie.","Zn → Zn²⁺ + 2 e⁻ ; Cu²⁺ + 2 e⁻ → Cu"],
+["Anode en kathode","De zinkanode is negatief, de koperkathode positief. Dat geldt voor deze stroomleverende cel.","Anode = oxidatie; kathode = reductie."],
+["Elektronenstroom","Sluit de draad aan. Elektronen lopen van Zn via de uitwendige stroomkring naar Cu.","De conventionele stroomrichting is tegengesteld."],
+["Ionentransport","Cl⁻ migreert in de zoutbrug naar zink, K⁺ naar koper.","In de zinkhalfcel ontstaan Zn²⁺-ionen."],
+["Massa en concentratie","Zink lost op en de zinkelektrode verliest massa. Koper slaat neer en de koperelektrode wint massa.","[Zn²⁺] neemt toe; [Cu²⁺] neemt af."],
+["De bronspanning","Reken met standaardreductiepotentialen. De uitkomst geldt onder standaardomstandigheden.","E° = 0,34 − (−0,76) = 1,10 V"],
+["Begrijpen","Waarom stopt de doorgaande stroom zonder zoutbrug?","Zonder ionentransport ontstaat ladingsophoping."]
+];
+function showStep(){const s=steps[step];$("counter").textContent="Stap "+(step+1)+" van "+steps.length;$("heading").textContent=s[0];$("description").textContent=s[1];$("formula").textContent=s[2];$("prev").disabled=step===0;$("next").disabled=step===steps.length-1}
+$("prev").onclick=()=>{step--;showStep()};$("next").onclick=()=>{step++;showStep()};
+function stop(){playing=false;cancelAnimationFrame(frame);$("play").textContent="▶ Afspelen"}
+function showCircuit(){let closed=circuitState({wireConnected:wire,bridgeConnected:salt}).continuousCurrent;
+$("wire").textContent=wire?"Draad losmaken":"Draad aansluiten";$("salt").textContent=salt?"Zoutbrug losmaken":"Zoutbrug aansluiten";$("wire").setAttribute("aria-pressed",String(wire));$("salt").setAttribute("aria-pressed",String(salt));$("bridge").setAttribute("opacity",salt?"1":".2");$("ions").setAttribute("opacity",closed?"1":"0");$("electrons").setAttribute("opacity",closed?"1":"0");$("voltmeter").textContent=closed?formatVoltage(cell.E0):"—";$("play").disabled=!closed;
+$("status").textContent=closed?"De cel is gesloten: redoxreactie en transport zijn mogelijk. De meter toont de standaardbronspanning.":wire?"De draad is verbonden maar de zoutbrug ontbreekt.":salt?"De zoutbrug is verbonden maar de draad ontbreekt.":"Sluit draad en zoutbrug aan.";
+if(!closed)stop()}
+$("wire").onclick=()=>{wire=!wire;showCircuit()};$("salt").onclick=()=>{salt=!salt;showCircuit()};
+let x=0;function animate(){if(!playing)return;x=(x+1.1)%220;const circles=$("electrons").querySelectorAll("circle");circles.forEach((c,i)=>{c.setAttribute("cx",String(110+(x+i*85)%425))});frame=requestAnimationFrame(animate)}
+$("play").onclick=()=>{if(playing)stop();else{playing=true;$("play").textContent="⏸ Pauzeren";frame=requestAnimationFrame(animate)}};
+$("reset").onclick=()=>{stop();wire=false;salt=false;step=0;x=0;showStep();showCircuit()};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){$("play").disabled=true;$("play").title="Animatie uitgeschakeld wegens minder beweging"}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+const questions=[
+["Oxidatie","Welke stof staat elektronen af?",["Zn(s)","Cu(s)","Cu²⁺(aq)"],0,"Oxidatie is elektronen afstaan.","Zn → Zn²⁺ + 2 e⁻."],
+["Reductie","Aan welke elektrode vindt reductie plaats?",["Zink","Koper","Zoutbrug"],1,"Reductie is aan de kathode.","Cu²⁺ neemt elektronen op."],
+["Elektronen","In welke richting gaan elektronen door de draad?",["Van Zn naar Cu","Van Cu naar Zn","Van zoutbrug naar Cu"],0,"Zink staat elektronen af.","Elektronen bewegen van zink naar koper."],
+["Zoutbrug","Welk ion migreert naar de zinkhalfcel?",["K⁺","Cl⁻","e⁻"],1,"Bij de zinkelektrode ontstaat positieve lading.","Cl⁻ compenseert positieve lading."],
+["Elektrodemassa","Wat gebeurt er met de koperelektrode bij ontladen?",["Hij wordt zwaarder","Hij wordt lichter","Hij blijft altijd even zwaar"],0,"Cu²⁺ wordt Cu(s).","Koper slaat neer aan de elektrode."],
+["Polariteit","Welke elektrode is negatief?",["Koper","Zink","Zoutbrug"],1,"Oxidatie aan de anode.","De zinkanode is negatief."],
+["Spanning","Bereken E°cel voor Zn/Cu.",["0,42 V","1,10 V","−1,10 V"],1,"E°kathode − E°anode.","0,34 − (−0,76) = 1,10 V."]
+];
+function showQ(){const item=questions[q];$("qcounter").textContent="Vraag "+(q+1)+" van "+questions.length;$("qtitle").textContent=item[0];$("qtext").textContent=item[1];$("options").replaceChildren();item[2].forEach((label,i)=>{const row=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=String(i);radio.checked=selection===i;radio.disabled=answered;radio.onchange=()=>selection=i;row.append(radio,document.createTextNode(label));$("options").append(row)});$("advance").disabled=!answered;$("feedback").textContent=answered?"Goed: "+item[5]:"Kies een antwoord."}
+$("form").onsubmit=e=>{e.preventDefault();if(answered)return;const item=questions[q];if(selection===null){$("feedback").textContent="Kies eerst een antwoord.";return}tries++;if(selection===item[3]){answered=true;showQ()}else{$("feedback").textContent=tries>1?item[4]:"Nog niet correct. Probeer opnieuw."}};
+$("hint").onclick=()=>{$("feedback").textContent=questions[q][4]};
+$("advance").onclick=()=>{if(q===questions.length-1){$("feedback").textContent="Oefenreeks voltooid.";return}q++;answered=false;selection=null;tries=0;showQ()};
+document.querySelectorAll("[data-mode]").forEach(btn=>btn.onclick=()=>{document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));for(const id of ["uitleg","oefenen","vrij"])$(id).classList.toggle("hidden",id!==btn.dataset.mode)});
+$("voltage").textContent="E° = 0,34 − (−0,76) = "+formatVoltage(cell.E0)+" (standaardomstandigheden).";
+showStep();showQ();showCircuit();
+</script></body></html>
