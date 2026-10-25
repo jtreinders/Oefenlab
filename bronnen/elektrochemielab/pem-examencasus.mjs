@@ -1,3 +1,4 @@
+import {parseDutchNumber} from "./energiekern.mjs";
 export const EXAM_CASE = Object.freeze({
   current: 5.0, minutes: 32, voltage: 0.70, faraday: 96485, molarMassH2: 2.016,
   steps: [
@@ -10,9 +11,8 @@ export const EXAM_CASE = Object.freeze({
 export function assessExamAnswer(key,raw){
   const item=EXAM_CASE.steps.find(x=>x.key===key);
   if(!item)throw new RangeError("Onbekende vraag.");
-  const cleaned=String(raw).trim().replace(",",".");
-  const numeric=Number(cleaned);
-  if(!cleaned||!Number.isFinite(numeric)||numeric<=0)return {correct:false,feedback:"Vul een positief getal in; gebruik eventueel een komma."};
+  const numeric=typeof raw==="string"?parseDutchNumber(raw):null;
+  if(numeric===null||numeric<=0)return {correct:false,feedback:"Vul een positief getal in; gebruik eventueel een komma."};
   const correct=Math.abs(numeric-item.expected)<=0.01*item.expected;
   return {correct,feedback:correct?"Correct: je berekening valt binnen 1% van de modeluitkomst.":item.hint};
 }
