@@ -101,4 +101,4 @@ $("voltageForm").onsubmit=e=>{e.preventDefault();
  $("voltageFeedback").textContent=result.correct?"Alle vijf tussenstappen zijn correct. E°cel = 1,10 V.":Object.entries(result.parts).filter(([,correct])=>!correct).map(([key])=>result.feedback[key]).join(" ");
 };
 showStep();showQ();showCircuit();
-</script></body></html>
+</script><script type="module" src="./module-nav.mjs"></script></body></html>
