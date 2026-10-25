@@ -107,7 +107,7 @@ function mountHome(){
    target.append(section);
   }
   if(!count)target.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."));
-  const counter=$("result-count");if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden");
+  const counter=$("result-count");if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden")+(vak.value==="all"?"":" bij "+(visibleSubjects.find(s=>s.id===vak.value)?.naam||"dit vak"));
   document.querySelectorAll("[data-filter-vak]").forEach(a=>{const active=vak.value===a.dataset.filterVak;a.classList.toggle("is-active",active);if(active)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
  };
  [q,level,kind].forEach(x=>x.addEventListener(x===q?"input":"change",()=>{remember();render()}));
