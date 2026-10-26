@@ -95,7 +95,7 @@ window.ONDERDELEN = [
     titel: "Rekenhuis", soort: "Spel", niveau: "Voorkennis",
     kwaliteitsstatus: "proefversie",
     tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
-    plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
+    plaatje: "img/rekenhuis.jpg", bestand: "rekenen/start/index.html"
   },
 
   /* ================= Wiskunde ================= */
