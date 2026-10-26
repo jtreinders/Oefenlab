@@ -50,3 +50,10 @@ Direct uitgevoerde controles voor extra CO₂ = 0, 1, 5, 15 en 30 mmol/L: massa-
 - Directe numerieke verificatie bij 0; 0,1; 1; 10; 30 mmol/L extra CO₂: berekende Q/K′z meteen na toevoeging circa 1,000; 0,923; 0,546; 0,107; 0,039. Na evenwichtsherstel telkens 1 binnen afronding.
 - Onbedoelde letterlijke backslash-n in de eerste UI-wijziging aangetroffen en onmiddellijk in bron en distributie hersteld.
 - Geen Node-/Chromium-/volledige buildruns uitgevoerd. PR blijft een concept; boekafstemming en acceptatie staan open.
+
+## Zesde ronde – acceptatiecontrole voorbereid (26 oktober 2026)
+- Actuele branch gecontroleerd en bron/runtime-bytes vergeleken voor alle 18 door `build.py` beheerde HTML-/MJS-bestanden: alle gelijk, geen ontbrekende of extra beheerde bestanden.
+- Zes site-modules zijn op JavaScript-syntaxis gecontroleerd: geen parserfouten in de rechtstreeks opgehaalde broncode. Dit is **geen** browseracceptatie of Node-testuitvoering.
+- Playwrighttest gerepareerd: `input[type=range]` wordt nu via `value` en een `input`-event bediend in plaats van de niet-ondersteunde `fill()`-methode. Controle op de Q-verklaring en concentratiegrafiek toegevoegd.
+- `bloed-integratie.test.mjs` toegevoegd om ontbrekende bron-/runtimebestanden en vereiste UI-onderdelen bij een volgende wijziging te detecteren.
+- Openstaand: Node-suite uitvoeren, Chromium desktop/tablet/mobiel uitvoeren en screenshots beoordelen, volledig bestaand Buffersleerpad regressietesten, boekpassages visueel controleren, docentacceptatie. PR blijft draft en mag nog niet worden gemerged.
