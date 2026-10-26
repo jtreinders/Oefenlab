@@ -71,7 +71,7 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   const ctx=await context(width),pg=await lab(ctx);await series(pg,correct,{hint:true,resume:true});await confirmed(pg);
   const state=await house(pg);assert.equal(state.earnedCoins,correct*2+5+(correct===10?5:0));assert.equal((await snapshot(pg)).session.results[0].helped,true);
   assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  assert.ok(await pg.getByRole('link',{name:/alle onderdelen/i}).count());
+  assert.ok(await pg.getByRole('link',{name:/Terug naar (Wiskunde|Rekenen)/}).count());
   await shot(pg,`resultaat-${correct}-${width}`);
   const saved=await snapshot(pg);await pg.reload();await confirmed(pg);assert.deepEqual(await house(pg),state);
   await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();await pg.locator('#world .tile').first().waitFor();assert.equal(await pg.locator('#coins').textContent(),String(state.coins));
