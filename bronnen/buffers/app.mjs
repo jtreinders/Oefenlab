@@ -163,21 +163,43 @@ function init(){
 }
 const ns='http://www.w3.org/2000/svg';
 function el(svg,tag,attrs,text){const x=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,String(v)));if(text!==undefined)x.textContent=text;svg.append(x);return x;}
+function indicatorKleur(ph,keuze){
+ const mix=(a,b,t)=>{const aa=a.match(/.{2}/g).map(x=>parseInt(x,16)),bb=b.match(/.{2}/g).map(x=>parseInt(x,16));return '#'+aa.map((v,i)=>Math.round(v+(bb[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('')};
+ const schaal=(onder,boven,a,b)=>mix(a,b,(ph-onder)/(boven-onder));
+ if(keuze==='btb')return schaal(6,7.6,'fbe887','7ab8df');
+ if(keuze==='methyloranje')return schaal(3.1,4.4,'f4aaaa','f7e194');
+ if(keuze==='fenolftaleine')return schaal(8.2,10,'ffffff','eda5c8');
+ if(keuze==='lakmoes')return schaal(4.5,8.3,'f1aaaa','a5bee9');
+ return '#ffffff';
+}
 function drawParticles(r,p){
  const svg=$('deeltjes');svg.replaceChildren();
- el(svg,'rect',{x:5,y:5,width:410,height:195,rx:16,fill:'#f7f5ff',stroke:'#d6c8ed'});
- // All forms share one component scale: polyprotic by-species are explicitly grey.
- const ct=state.nTotal/state.volume,count=56,ac=Math.round(r.acid/ct*count),bc=Math.min(count-ac,Math.round(r.base/ct*count));
- for(let i=0;i<count;i++){
-  const acid=i<ac,base=i>=ac&&i<ac+bc,x=22+(i%14)*29,y=28+Math.floor(i/14)*36;
-  el(svg,acid?'circle':'rect',acid?{cx:x,cy:y,r:9,fill:'#6d28d9'}:{x:x-8,y:y-8,width:16,height:16,fill:base?'#176282':'#687184'});
+ const keuze=$('indicator')?.value||'geen';
+ el(svg,'rect',{x:5,y:5,width:410,height:195,rx:14,fill:indicatorKleur(r.pH,keuze),stroke:'#bec5d2','stroke-width':2});
+ // Willekeurige, vaste posities: illustratieve verhouding, geen echte deeltjesaantallen.
+ const totaal=36,ct=state.nTotal/state.volume;
+ const acid=Math.min(totaal,Math.max(0,Math.round((ct>0?r.acid/ct:0)*totaal)));
+ const base=Math.min(totaal-acid,Math.max(0,Math.round((ct>0?r.base/ct:0)*totaal)));
+ for(let i=0;i<12;i++){
+   const x=24+((i*79)%370),y=24+((i*43)%150),g=el(svg,'g',{transform:`translate(${x} ${y})`});
+   const w=el(g,'g',{'class':'buffer-drift',style:`animation-delay:-${(i%7)*.47}s`});
+   el(w,'circle',{cx:0,cy:0,r:7,fill:'#e0393e',stroke:'#a5222b'});
+   el(w,'circle',{cx:-8,cy:-7,r:3.5,fill:'#fff',stroke:'#475569'});
+   el(w,'circle',{cx:8,cy:6,r:3.5,fill:'#fff',stroke:'#475569'});
  }
- el(svg,'text',{x:18,y:177,fill:'#27204d','font-size':14},`${ac} zuur · ${bc} base · ${count-ac-bc} overige vormen`);
+ for(let i=0;i<totaal;i++){
+   const x=24+((i*67)%370),y=24+((i*31+17)%154);
+   const g=el(svg,'g',{transform:`translate(${x} ${y})`}),w=el(g,'g',{'class':'buffer-drift',style:`animation-delay:-${(i%9)*.34}s`});
+   const color=i<acid?'#7627ad':i<acid+base?'#176282':'#687184';
+   if(i<acid)el(w,'circle',{cx:0,cy:0,r:7.5,fill:color,stroke:'#34304f','stroke-width':1});
+   else el(w,'rect',{x:-7,y:-7,width:14,height:14,rx:3,fill:color,stroke:'#34304f','stroke-width':1});
+ }
+ el(svg,'text',{x:18,y:190,'font-size':12,fill:'#26314b'},`${acid} zuurvorm · ${base} basevorm · ${totaal-acid-base} overige`);
  el(svg,'rect',{x:5,y:208,width:410,height:77,rx:12,fill:'#fff8eb',stroke:'#8a5a00'});
  el(svg,'text',{x:15,y:227,'font-size':14},'Apart vergroot: ionen (geen aantalsverhouding)');
  for(const [x,label,hs] of [[63,'H₃O⁺',3],[264,'OH⁻',1]]){
   el(svg,'circle',{cx:x,cy:253,r:11,fill:'#b3261e'});
-  for(let i=0;i<hs;i++){const angle=i*2*Math.PI/3;el(svg,'circle',{cx:x+12*Math.cos(angle),cy:253+12*Math.sin(angle),r:5,fill:'#fff',stroke:'#555'});}
+  for(let i=0;i<hs;i++){const a=i*2*Math.PI/3;el(svg,'circle',{cx:x+12*Math.cos(a),cy:253+12*Math.sin(a),r:5,fill:'#fff',stroke:'#555'})}
   el(svg,'text',{x:x+24,y:260,'font-size':17},label);
  }
  $('ion-concentraties').textContent=`[H₃O⁺] = ${fmt(r.H)} mol/L · [OH⁻] = ${fmt(r.OH)} mol/L`;
@@ -210,6 +232,7 @@ function compare(){
  const other=$('vergelijk-paar').value,same=evaluate(state),second=evaluate({...state,pair:other});
  $('vergelijk-uitkomst').textContent=`${PAIRS[state.pair].name}: pKz ${fmt(PAIRS[state.pair].pKa)}, pH ${fmt(same.pH)}. ${PAIRS[other].name}: pKz ${fmt(PAIRS[other].pKa)}, pH ${fmt(second.pH)}.`;
 }
+$('indicator')?.addEventListener('change',()=>update('Indicator aangepast.'));
 function update(note){
  if(!state)return;
  const r=evaluate(state),p=PAIRS[state.pair],hz=r.acid,z=r.base,ka=10**-p.pKa,ref=REFERENCES[state.pair];
