@@ -77,3 +77,10 @@ Codex werkt parallel aan Amfolyten PR #202: verander die PR en `site/scheikunde/
 - Rekenkern gekopieerd naar `bronnen/enzymen/kinetiek.mjs`; vijf Node-testgevallen in `bronnen/enzymen/kinetiek.test.mjs`.
 - Dit model gebruikt standaard aannames van eenvoudige Michaelis-Menten-kinetiek en voorspelt niet automatisch de effecten van temperatuur, pH, productremming of alle mogelijke enzymmechanismen. De waarden zijn niet afkomstig uit het leerboek of metingen.
 - **Open:** volledige tests nog uitvoeren; animatie verfijnen tot vloeiende binding en vrijgave; uitgebreider rekenleerpad, browser-/toegankelijkheidscontrole, zelfstandig onderwijskundig oordeel. PR blijft draft, geen tegel, geen publicatie.
+
+## H17 – ontwikkelronde omgevingsfactoren (26 oktober 2026)
+- Nieuwe illustratieve rekenmodule `omgeving.mjs` in `bronnen/enzymen/` en `site/scheikunde/enzymen/` met onafhankelijke temperatuur- en pH-factoren. Instelbaar referentieoptimum: 37 °C, pH 7,0. De getoonde Gaussvorm is een ontworpen didactische curve, geen algemene natuurwet of exacte denaturatiekinetiek.
+- `omgeving-ui.mjs` en een eigen paneel in `index.html` toegevoegd. Leerlingen kunnen temperatuur en pH onafhankelijk regelen. De bestaande beginsnelheid uit Michaelis–Menten wordt vermenigvuldigd met de **illustratieve** relatieve factor; referentiesituatie en geselecteerde omstandigheden worden als getallen getoond.
+- UI gekoppeld aan bestaande tabs en de sliders voor [S] en [E]. De bestaande modules blijven behouden.
+- `omgeving.test.mjs`: tests toegevoegd voor optimum, afwijkingen, randwaarden en ongeldige waarden. Rechtstreeks gecontroleerd op 1.479 combinaties met begrensde eindige factoren; drie site-JavaScriptmodules op syntaxis gecontroleerd.
+- Open: Node-testreeks en Chromium/browseracceptatie daadwerkelijk uitvoeren; screenshotreview, leerboekafstemming en docentacceptatie. **Geen merge/publicatie** voordat alle vereiste tests groen zijn. Volgende inhoudelijke ronde: induced-fit-visualisatie, daarna wetenschappelijk verantwoorde remmingsmodellen en grafiekinterpretatie.
