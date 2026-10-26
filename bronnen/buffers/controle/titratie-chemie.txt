@@ -1,0 +1,12 @@
+✔ Onafhankelijk pH-bisectie-orakel, massabalans, ladingsbalans en Kw: 270 toestanden (11.198314ms)
+✔ Referentiepunten: begin, kleine toevoeging, half-equivalentie, equivalentie, overmaat (0.417666ms)
+✔ Grafiekdata, marker en vergelijking delen hetzelfde model en eenheden (9.349799ms)
+✔ Ongeldige invoer wordt geweigerd (0.57611ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27.962985

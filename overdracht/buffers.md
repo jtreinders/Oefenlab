@@ -222,3 +222,9 @@ na de inhoudelijke acceptatie worden genomen.
 
 Niet getest: fysieke telefoons/tablets/digiborden, schermlezer, Firefox/WebKit,
 praktijkmetingen of leerlingacceptatie. Geen volledige WCAG-audit uitgevoerd.
+
+## Uitbreiding bufferpracticum (26 oktober 2026)
+
+Zie [buffers-titreren.md](buffers-titreren.md) voor het afzonderlijke titratiepracticum,
+hergebruik, model, controles en beperkingen. Bestaande functionaliteit blijft behouden.
+Geen merge of publicatie vóór docentbeoordeling.
