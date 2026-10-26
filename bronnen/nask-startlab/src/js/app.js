@@ -127,14 +127,17 @@ $("#content").addEventListener("explain-goal", (e) => {
 });
 // terug.js maakt de enige link naar de startpagina. Verplaats die naar de voettekst.
 const moveBack = () => {
+  // terug.js zet als titel "Terug naar <vak>" (eerder "Alle onderdelen"); beide worden herkend.
   const link = [...document.querySelectorAll("a")].find(
     (a) =>
+      (a.title || "").startsWith("Terug naar ") ||
       a.title === "Alle onderdelen" ||
       a.getAttribute("aria-label") === "Terug naar alle onderdelen",
   );
   if (link) {
+    const tekst = link.title || "Alle onderdelen";
     link.removeAttribute("style");
-    link.textContent = "← Alle onderdelen";
+    link.textContent = "← " + tekst;
     link.removeAttribute("aria-label");
     $("#back").append(link);
   }
