@@ -5,6 +5,11 @@ Eigen branch `codex/integrale-herstelronde-20261026`. Geen productiebestanden,
 historische fixtures, workflows, hostinginstellingen, secrets of sleutels gewijzigd.
 Geen handmatige of versnelde publicatie.
 
+Bewijs: [tests en grenzen](integrale-herstelronde-20261026/tests.md),
+[testuitvoer](integrale-herstelronde-20261026/testresultaten.txt),
+[workflowlogfragmenten](integrale-herstelronde-20261026/workflowdiagnose.txt) en
+[live HTTP-meting](integrale-herstelronde-20261026/live-vergelijking.json).
+
 ## Vooronderzoek en reeds uitgevoerde wijzigingen
 
 AGENTS.md, actuele runtime, overdrachten 4A/4B, fase 3A, Rekenhuis 5G-2,
@@ -113,6 +118,10 @@ bereikt. Dit bewijst geen onjuiste sleutel, geen fout in de ZIP en ook geen
 specifieke firewalloorzaak. DNS faalt niet met een naamresolutiefout, maar een
 hostnaam kan nog steeds naar een onjuist of onbereikbaar adres verwijzen.
 
+De ZIP-job op de gecontroleerde mergecommit `c73e1ba` is geslaagd in
+[run 40315691874](https://github.com/jtreinders/Oefenlab/actions/runs/40315691874).
+Een geslaagde ZIP-generatie staat los van SFTP-bereikbaarheid en live acceptatie.
+
 **Configuratie:** `.github/scripts/sftp_publiceer_site.py` leest `SSH_HOST` en
 `SSH_USER` uit secrets. Er wordt geen poort doorgegeven aan Paramiko: dus poort
 22. `DEPLOY_PATH` is een repositoryvariabele; de publicatiefunctie begrenst het
@@ -178,8 +187,30 @@ parallelle meting. De bestaande historische productiecontrole is niet overschrev
 
 ## Besluitvorming
 
-Technische GO/NO-GO en definitieve testaantallen staan in het testverslag.
-Didactische leerlingacceptatie voor 42: **NO-GO**, beoordeling/observaties ontbreken.
-Automatische publicatie MijnDomein: **NO-GO**, de verbinding is niet hersteld en
-de actuele commit is niet live geverifieerd. Externe blokkades worden niet met
-een codewijziging of ongefundeerde succesclaim afgesloten.
+| Onderdeel | Besluit en grens |
+| --- | --- |
+| Technische betrouwbaarheid Rekenlab 2.5.0 | **GO** op de gecontroleerde code: 42 doelen, oude cohorten, onafhankelijke orakels en volledige lokale regressies groen. Geen claim dat 2.5.0 al live staat. |
+| Technische betrouwbaarheid Rekenhuis | **GO** op de gecontroleerde code: modellen, volledige Chromium-ingangen, WebKit-koppeling en vijf tuinbreedtes groen. De aangetoonde problemen betreffen testvolgorde; voortgangs-/beloningscode blijft behouden. |
+| Didactische leerlingacceptatie 42 | **NO-GO** voor brede acceptatie: D01–D07, fysieke apparaten en leerlingobservaties nog open; apart voorstel aanwezig. |
+| Automatische publicatie MijnDomein | **NO-GO**: verbinding niet hersteld en actuele commit niet live geverifieerd. Configuratie/provideronderzoek en latere live controle nodig. |
+
+Technische GO geldt voor de onderzochte routes en ondersteunde opslagcontracten,
+niet voor formele normering, fysieke apparaten of volledige Safari-acceptatie.
+De [testmatrix](integrale-herstelronde-20261026/tests.md) en definitieve uitvoer
+vermelden alle aantallen, eerste fouten en hertests. Externe blokkades worden niet
+met een codewijziging of ongefundeerde succesclaim afgesloten.
+
+## GitHub-oplevering
+
+[PR #221](https://github.com/jtreinders/Oefenlab/pull/221), eigen branch
+`codex/integrale-herstelronde-20261026`, basis main `c73e1ba`. Eerst concept,
+gereedmelding na alle lokale suites. Geen force-push of wijziging van een andere
+branch. De drie testbestanden zijn het enige gewijzigde uitvoerbare gedrag;
+de overige bestanden zijn nieuwe overdracht en bewijs. Historische beelden,
+fixtures, #191 en #220 blijven intact.
+
+De [actuele PR-controles](https://github.com/jtreinders/Oefenlab/pull/221/checks)
+en de tijdlijn leggen CI en eventuele merge vast. Merge blijft uitsluitend
+toegestaan na groene relevante checks, hercontrole van actuele main/diff en
+afwezigheid van conflicten of onbekende regressies. Publicatie-infrastructuur en
+didactische besluiten vallen buiten deze merge; hun NO-GO blijft staan.

@@ -80,9 +80,12 @@ schrijven, worden hersteld; geen fixture of eerder rapport wordt overschreven.
 | Algemene browsertest | 93 pagina's in orde; alleen twee bekende Schakelingenlab-scrollwaarschuwingen |
 | Brede Rekenlab-browserproef | 407 + 60 gevallen geslaagd in Chromium |
 | Mobiele basis en 4B | Chromium en WebKit: 375/390/430/1280; per engine 80 extra 4B-gevallen en acht volledige reeksen |
-| Taal/antwoordvormen | 80 invoerproeven over beide engines en vier breedtes geslaagd; aanvullende verhoudingstest apart in uitvoer |
+| Taal/antwoordvormen en 4A | 80 invoerproeven; 320 verhoudingsgevallen en 16 volledige reeksen over beide engines en vier breedtes geslaagd |
 | Rekenhuis-basisbrowserproef | Volledige Chromium-ingang geslaagd, inclusief vijf tuinbreedtes en deterministische eerste opslag |
-| Aanvullende suites | Definitieve uitvoer en aantallen in testresultaten.txt |
+| Rekenhuis WebKit | Volledige 5A-koppelingssuite en dezelfde tuin-/opstartproef op vijf breedtes geslaagd |
+| Rekenhuis extra | 5B-opslagfouten/readback, 5C-leerlinghulp/docentexport en 5G-album/migratie/tabs geslaagd |
+| Rekenlab-feedback | 390/1280, zeven antwoordcategorieën en zeven moduleproeven geslaagd |
+| Decimalen | 704 browsergevallen en 16 volledige reeksen geslaagd in Chromium en WebKit op vier breedtes |
 
 Deze tabel claimt geen echte leerlingacceptatie en geen publicatiesucces.
 De read-only [live vergelijking](live-vergelijking.json) faalt als gelijkheidscontrole:

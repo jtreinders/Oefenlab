@@ -1,0 +1,20 @@
+house
+2026-10-26T10:23:20.3299163Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2026-10-26T10:23:20.3425823Z     at module.exports (/home/runner/work/Oefenlab/Oefenlab/bronnen/rekenhuis/tests/browser-garden-quality.cjs:32:10)
+2026-10-26T10:23:20.3457185Z   expected: null,
+
+pub1
+2026-10-26T08:23:43.9413766Z   PUBLICATIE_MODUS: publiceren
+2026-10-26T08:24:14.0571027Z Verbinding mislukt (poging 1 van 4): TimeoutError: timed out
+2026-10-26T08:25:04.0881912Z Verbinding mislukt (poging 2 van 4): TimeoutError: timed out
+2026-10-26T08:26:14.1192293Z Verbinding mislukt (poging 3 van 4): TimeoutError: timed out
+2026-10-26T08:27:44.1499601Z     sock.connect(addr)
+2026-10-26T08:27:44.1500157Z TimeoutError: timed out
+
+pub2
+2026-10-26T10:37:59.3729546Z   PUBLICATIE_MODUS: proefrun
+2026-10-26T10:38:29.5108041Z Verbinding mislukt (poging 1 van 4): TimeoutError: timed out
+2026-10-26T10:39:19.5397619Z Verbinding mislukt (poging 2 van 4): TimeoutError: timed out
+2026-10-26T10:40:29.5531351Z Verbinding mislukt (poging 3 van 4): TimeoutError: timed out
+2026-10-26T10:41:59.5660450Z     sock.connect(addr)
+2026-10-26T10:41:59.5661001Z TimeoutError: timed out
