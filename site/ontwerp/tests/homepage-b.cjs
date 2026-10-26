@@ -41,9 +41,10 @@ function contrast(foreground, background) {
   const expectedTitles = list => list.map(x => x.titel).sort();
   async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(expected)); }
   // Verborgen compatibiliteitsvelden zijn niet meer rechtstreeks klikbaar in Playwright.
-  // Gebruik de zichtbare vaktegels en wijzig het verborgen typeveld alleen via de DOM.
+  // Gebruik de zichtbare vaktegels; Rekenen navigeert naar Reken & Bouw.
+  // Het bestaande Rekenen-filter en typeveld blijven via de DOM toetsbaar.
   const selectFilter = async (id, value) => {
-    if (id === 'subject') {
+    if (id === 'subject' && value !== 'rekenen') {
       const selector = '[data-filter-vak="' + value + '"]';
       await page.locator(selector).click();
     } else {
@@ -101,17 +102,35 @@ function contrast(foreground, background) {
   });
   await test('B2-vaktegels: zichtbare selectie, toegankelijke naam en vinkje', async () => {
     await reset();
-    const rekenen = page.locator('[data-filter-vak="rekenen"]');
-    assert.equal(await rekenen.getAttribute('aria-label'), 'Toon vak Rekenen');
-    await rekenen.click();
-    assert.equal(await rekenen.getAttribute('aria-current'), 'true');
-    assert.ok(await rekenen.evaluate(e => e.classList.contains('is-active')));
-    assert.equal(await rekenen.evaluate(e => getComputedStyle(e, '::after').content), '"✓"');
+    const wiskunde = page.locator('[data-filter-vak="wiskunde"]');
+    assert.equal(await wiskunde.getAttribute('aria-label'), 'Toon vak Wiskunde');
+    await wiskunde.click();
+    assert.equal(await wiskunde.getAttribute('aria-current'), 'true');
+    assert.ok(await wiskunde.evaluate(e => e.classList.contains('is-active')));
+    assert.equal(await wiskunde.evaluate(e => getComputedStyle(e, '::after').content), '"✓"');
     const alles = page.locator('[data-filter-vak="all"]');
     await alles.click();
     assert.equal(await alles.getAttribute('aria-current'), 'true');
-    assert.equal(await rekenen.getAttribute('aria-current'), null);
+    assert.equal(await wiskunde.getAttribute('aria-current'), null);
     await checkTitles(catalog);
+  });
+  await test('Rekenen-tegel opent Reken & Bouw met muis en Enter', async () => {
+    for (const input of ['click', 'Enter']) {
+      await page.goto(url);
+      const rekenen = page.getByRole('link', { name:'Open Reken & Bouw', exact:true });
+      assert.equal(await rekenen.innerText(), 'Rekenen');
+      assert.equal(await rekenen.getAttribute('href'), 'rekenen/start/index.html');
+      assert.equal(await rekenen.getAttribute('data-filter-vak'), null);
+      assert.equal(await rekenen.getAttribute('aria-current'), null);
+      if (input === 'click') await rekenen.click(); else await rekenen.press('Enter');
+      await page.waitForURL(base+'/rekenen/start/index.html');
+      assert.equal(await page.locator('h1').innerText(), 'Reken & Bouw');
+      for (const [name, destination] of [['Start rekenen','wiskunde/rekenlab/index.html'],['Naar mijn huis','wiskunde/rekenhuis/index.html']]) {
+        assert.equal(await page.getByRole('link', { name, exact:false }).evaluate(a=>a.href), base+'/'+destination);
+      }
+      await page.goBack();
+      await checkTitles(catalog);
+    }
   });
   await test('Zoeken: alle titels, hoofdletters, witruimte en lege resultaten', async () => {
     for (const item of catalog) {
@@ -195,8 +214,8 @@ function contrast(foreground, background) {
   await test('Vaklinks met Enter: andere filters wissen en focus naar resultaten', async () => {
     await reset();
     await page.locator('#q').fill('onbestaand');
-    await page.locator('#subject-nav a[data-filter-vak="rekenen"]').press('Enter');
-    await checkTitles(catalog.filter(x=>subjectOf(x)==='rekenen'));
+    await page.locator('#subject-nav a[data-filter-vak="wiskunde"]').press('Enter');
+    await checkTitles(catalog.filter(x=>subjectOf(x)==='wiskunde'));
     assert.equal(await page.locator('#q').inputValue(),'');
     assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H2');
     assert.equal(await page.locator('#subject-nav [aria-current="true"]').count(),1);
@@ -315,14 +334,15 @@ function contrast(foreground, background) {
           if(mode==='200% CSS-zoom')await page.evaluate(()=>{document.documentElement.style.zoom='2'});
           await checkOverflow(label+' / Alles');
           for(const id of new Set(catalog.map(subjectOf))){
-            await page.locator(`[data-filter-vak="${id}"]`).click();
+            await selectFilter('subject',id);
             await checkTitles(catalog.filter(x=>subjectOf(x)===id));
             await checkOverflow(label+' / '+id);
           }
-          await page.locator('[data-filter-vak="rekenen"]').focus();
+          await page.locator('[data-filter-vak="wiskunde"]').focus();
           await page.keyboard.press('Enter');
-          assert.equal(await page.locator('[data-filter-vak="rekenen"]').getAttribute('aria-current'),'true');
-          assert.equal(await page.evaluate(()=>document.activeElement.id),'result-vak-rekenen');
+          assert.equal(await page.locator('[data-filter-vak="wiskunde"]').getAttribute('aria-current'),'true');
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'result-vak-wiskunde');
+          await selectFilter('subject','rekenen');
           await page.locator('#q').fill('Rekenhuis');
           await page.locator('#q').press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.id),'level');
@@ -369,7 +389,7 @@ function contrast(foreground, background) {
     assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
     if(finalHome){
       assert.equal(await page.getByRole('navigation',{name:'Kies een vak'}).count(),1);
-      assert.equal(await page.getByRole('link',{name:'Toon vak Rekenen'}).count(),1);
+      assert.equal(await page.getByRole('link',{name:'Open Reken & Bouw'}).count(),1);
       assert.equal(await page.locator('#subject:visible,#kind:visible').count(),0);
       await page.locator('#q').focus();
       await page.keyboard.press('Tab');
@@ -449,7 +469,11 @@ function contrast(foreground, background) {
     const phone=await mobile.newPage();
     const errors=[];phone.on('pageerror',e=>errors.push(e.message));
     await phone.goto(url);
-    await phone.locator('[data-filter-vak="rekenen"]').tap();
+    await phone.getByRole('link',{name:'Open Reken & Bouw',exact:true}).tap();
+    await phone.waitForURL(base+'/rekenen/start/index.html');
+    assert.equal(await phone.locator('h1').innerText(),'Reken & Bouw');
+    await phone.goBack();
+    await phone.goto(url+'#vak-rekenen');
     assert.equal(await phone.locator('#subject').inputValue(),'rekenen');
     await phone.locator('#level').selectOption('$jaar-2');
     await phone.locator('#reset-filters').tap();
