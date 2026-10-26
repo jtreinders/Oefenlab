@@ -1,1 +1,0 @@
-Browsertests geslaagd: 226 schermen/vragen, alle 18 leerdoelen, 2D/3D, 7 practicathema’s, opslag en WebGL-fallback.

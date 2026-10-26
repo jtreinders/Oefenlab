@@ -1,1 +1,0 @@
-Animatietests geslaagd: afspelen, pauze, hervatten, opnieuw, wisselen 2D/3D met behoud van toestand, uitleg pauzeren.

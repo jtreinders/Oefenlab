@@ -1,1 +1,0 @@
-Stoffenonderzoekslab: uitsluitend gelezen; bestaande bronkopieën en alle .js-varianten exact gelijk aan buildverwachting. Geen bestanden van dat lab geschreven.

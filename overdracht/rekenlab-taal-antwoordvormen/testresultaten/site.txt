@@ -1,4 +1,0 @@
-...............................................................
-LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 582 px (horizontaal scrollen)
-LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 631 px (horizontaal scrollen)
-63 pagina's in orde, 2 punt(en) om op te letten.
