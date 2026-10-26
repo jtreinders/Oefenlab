@@ -39,3 +39,6 @@ Nieuwe werkvorm **Vervoer** toegevoegd met dezelfde nuttige energievraag voor wa
 
 ## Visuele vervoervergelijking
 Afzonderlijke horizontale balkdiagrammen toegevoegd voor brandstofmassa (kg) en opslagvolume (L). Per grootheid een eigen schaal, dezelfde uitkomsten als de tabel en rekenkern. Responsieve weergave met tekstwaarden. Werkelijke browser- en toegankelijkheidscontroles nog open; geen livepublicatie.
+
+## Acceptatieronde PR #227
+Onafhankelijke vervoerkern daadwerkelijk met 180, 360 en 720 MJ doorgerekend in JavaScript; massa, volume en chemische energie schalen correct. Nieuwe Playwright-Chromium-test `energie-vervoer-browser.py` toegevoegd voor 1440/768/390 px, invoerwijziging, diagrammen, tabbediening, paginabrede overflow en JavaScript-consolefouten. **Browser-script nog niet uitgevoerd**; niet mergeklaar totdat ook volledige Node- en browsercontroles aantoonbaar groen zijn. Geen livewijzigingen.
