@@ -33,3 +33,6 @@ De methode is nu **visueel geraadpleegd** via de aangeleverde PDF (de PDF bevat 
 - **Gedrukte p. 129, PDF-p. 130:** opgaven over mengbrandstoffen, waterstofmassa, voertuigen en de energieketen; geschikte bron van zelfstandige, analoog opgebouwde oefenvormen. Geen letterlijke overname van opgavetekst of afbeelding.
 
 **Belangrijk:** de gekozen A/B/C-opslagcasussen zijn nadrukkelijk fictief, niet de meetwaarden uit de methode. Een interactieve vergelijking met werkelijke energiedragers vraagt aparte validatie van systeemgrenzen en energie-inhoud. Geen afbeeldingen uit het boek kopiëren; eigen visualisaties ontwerpen.
+
+## Zelfstandige visualisatie vervoer, geïnspireerd op voorbeeld 18.4
+Nieuwe werkvorm **Vervoer** toegevoegd met dezelfde nuttige energievraag voor waterstof en benzine, fictieve waarden van chemische energie-inhoud, dichtheid en afzonderlijke rendementen. Onafhankelijke kern `energie-vervoer.mjs` controleert of de chemische energievraag, massa en volume consistent zijn en weigert ongeldige waarden. Leerling kan de nuttige energievraag wijzigen en ziet de tabel bijwerken. De fictieve dichtheid van waterstof is géén tankspecificatie en geldt uitsluitend voor deze rekenoefening. Nog niet volledig Node- en browsergetest, dus PR blijft in review en niet voor publicatie.
