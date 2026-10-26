@@ -64,12 +64,12 @@ export function wolk(c, o = {}) {
     c.restore();
     c.save();
     c.clip(p);
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 38; i++) {
       const x = (r() - 0.5) * w,
         y = (r() - 0.6) * h,
-        rr = 18 + r() * 35,
+        rr = (12 + r() * 32) * (type === "laag" ? 0.8 : 1),
         g = c.createRadialGradient(x, y, 1, x, y, rr);
-      g.addColorStop(0, i % 3 ? "#ffffff50" : "#587b8a25");
+      g.addColorStop(0, i % 4 ? "#ffffff42" : "#587b8a1c");
       g.addColorStop(1, "#ffffff00");
       ovaal(c, x, y, rr, rr, g);
     }
