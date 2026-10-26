@@ -44,4 +44,26 @@ silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 ver
 readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
 Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
 
-Nog lopend bij conceptopening: volledige Rekenhuis-modelsuite en algemene sitebrowsertest. Niet mergen voordat eindresultaten vaststaan.
+=== Rekenhuis-modelsuite ===
+✔ bronnen/rekenhuis/tests/model.test.mjs (304816.440687ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304867.651128
+
+De afgeronde Rekenhuis-modelaanroep eindigde met exitcode 0. Dubbel gestarte modelprocessen zijn gestopt; hun afgebroken uitvoer is geen productregressie en niet opgenomen als geslaagde test. De Node 24-runner rapporteert hier per testmodule, niet per interne testcasus.
+
+=== Verplichte homepage-CI: scopeblokkade ===
+Het bestaande site/ontwerp/tests/homepage-b.cjs verwacht expliciet [data-filter-vak="rekenen"], aria-label "Toon vak Rekenen", filterselectie en focus op het resultaat. Deze opdracht vereist juist navigatie naar de nieuwe startpagina. De werkelijke bestaande regressietest bevestigt timeout op de verdwenen filtertegel. De overige vakfilters en historische rekenen-hashes slagen in de nieuwe aanvullende controle. Geen bestaande CI-test gewijzigd of controle versoepeld. Toestemming gevraagd voor gerichte aanpassing van dat bestaande testbestand buiten de expliciete bestandsafbakening. Tot dat is opgelost blijft de PR concept en wordt niet gemergd.
+
+=== Algemene sitebrowsertest ===
+..............................................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+94 pagina's in orde, 2 punt(en) om op te letten.
+
+Uitgevoerd met een tijdelijke kopie van tools/browsertest.py: uitsluitend ROOT en executable_path=/usr/bin/chromium ingesteld voor deze omgeving. Het repositoryscript is niet gewijzigd. Exitcode 0. De twee Schakelingenlab-waarschuwingen zijn bestaande uitzonderingen uit AGENTS.md.

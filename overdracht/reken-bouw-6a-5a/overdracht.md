@@ -1,6 +1,6 @@
 # Reken & Bouw — fase 6A-5A
 
-Zelfstandige branch `codex/reken-bouw-6a-5a`, vanaf actuele main `c8b4c5c`.
+Zelfstandige branch `codex/reken-bouw-6a-5a`, vanaf actuele main `c8b4c5c`. [Concept-PR #223](https://github.com/jtreinders/Oefenlab/pull/223).
 Scope door de eigenaar goedgekeurd in de opdracht. Geen handmatige publicatie.
 
 ## Gedrag en bestanden
@@ -33,3 +33,7 @@ Geen parallelle branch gewijzigd, gemergd of overschreven. Geen berichten naar a
 Zie `testresultaten.txt`. `browsertest.py` is de reproduceerbare specifieke paginatest (lokale server op poort 8000, Python Playwright en `/usr/bin/chromium`). Schermafbeeldingen zijn synthetisch en bevatten geen leerlinggegevens.
 
 Geen fysieke telefoon, schermlezer, leerlingproef of live-publicatie getest. Een automatische toegankelijkheidsscan en toetsenbordproef zijn geen volledige handmatige WCAG-audit. Introductievoorkeur geldt per browser/apparaat en kan door wissen van browseropslag verdwijnen. Dit raakt de bestaande spelopslag niet.
+
+## Open punt voor vrijgave
+
+De verplichte homepage-B2-test eist nog het oude filtergedrag voor de Rekenen-tegel. Gerichte aanpassing van `site/ontwerp/tests/homepage-b.cjs` valt buiten de expliciet toegestane bestanden; daarvoor is toestemming gevraagd. Geen bestaande test aangepast, overgeslagen of uitgezet. PR blijft concept en wordt niet gemergd zolang deze tegenstelling niet is opgelost.
