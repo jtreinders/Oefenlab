@@ -126,3 +126,38 @@ uitgesloten zijn. Zolang die controle onzeker blijft, blijft de bugfix-PR concep
 volgens AGENTS.md: “Een ontbrekende test, onduidelijke scope of onbekend risico
 betekent: niet mergen, eerst melden.” De noodzakelijke codecorrectie, bestaande
 regressies en het volledige eerdere live bewijs zijn wel gereed.
+
+
+### Definitieve PR-status
+
+Bugfix-PR: [#224](https://github.com/jtreinders/Oefenlab/pull/224), branch
+`fix/buffers-startdiagnose-bron`. **Concept, niet gemerged, niets gepubliceerd.**
+Er is daarom geen GitHub-CI als geslaagd geclaimd; concepten starten volgens
+de bestaande repositoryafspraak geen controles.
+
+Derde extra live navigatieronde met verse browser per formaat: desktop slaagt;
+tablet laadt Buffers, maar de vervolgcontrole loopt bij `wait_for_url` naar de
+startpagina vast op de load-status (DOMContentLoaded was al afgevuurd).
+Mobiel wordt in die extra ronde niet meer bereikt. De eerder volledige
+bestaande live suite heeft mobiel/tablet/desktop wel geheel getest en slaagt.
+Telling van deze aanvullende pogingen: **3 mislukte navigatieruns**, naast
+de eerder genoemde **2 mislukte lokale starts** door gescheiden serversandboxen.
+Deze resultaten worden niet verborgen achter de groene modelsuite of de
+succesvolle oorspronkelijke live regressies. De bronreparatie is reviewbaar;
+volledige betrouwbare live navigatie is nog niet opnieuw vrijgegeven.
+
+De diagnostische documentherhaling zonder applicatiewijziging slaagt weer
+(`document-herhaling.json`); de mislukte run bleef op about:blank met alleen de
+HTML-aanvraag open (`document-timeout.json`). Hiermee is geen resterende
+JavaScript-bug of specifiek cachedefect vastgesteld. De precieze oorzaak van de
+latere document-/load-time-outs blijft onbekend. Geen speculatieve hosting-,
+cache-, workflow- of inhoudswijziging toegepast.
+
+PR #218 was reeds gemerged en het bloedbufferpracticum is op alle drie
+schermformaten lokaal en live technisch getest. Er is geen afzonderlijke
+ontwikkelbranchfix of nieuwe merge van #218 nodig. De algemene live
+verbindingsbeperking blijft wel van toepassing op verdere publicatievrijgave.
+
+Laatste main-hercontrole vóór aanmaken van de PR: nog `c8b4c5c`.
+De definitieve diff bevat uitsluitend de vijf beschreven Buffersbestanden en
+het nieuwe controledossier. `git diff origin/main --check` is geslaagd.
