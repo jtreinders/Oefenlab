@@ -36,3 +36,10 @@ Direct uitgevoerde controles voor extra CO₂ = 0, 1, 5, 15 en 30 mmol/L: massa-
 - Bronmodeltests in `bronnen/buffers/bloed-oefenen.test.mjs` geschreven maar nog niet onafhankelijk als Node-suite uitgevoerd.
 - Uitbreiding is op 6-vwo-begripsniveau gebaseerd op eigen uitleg; het opgegeven leerboek is als PDF gevonden maar de relevante leerboekpagina's zijn nog niet visueel betrouwbaar vastgesteld. Er is daarom geen letterlijke boektekst gebruikt of ongefundeerde paragraafclaim gedaan.
 - Concept blijft draft: chemische docentacceptatie, verifiëren boekpagina's, Node/Chromium/regressies en synchronisatie met bestaande Buffers-bouwketen staan open. Niet mergen.
+
+## Vierde ronde – bouw- en regressievoorbereiding (26 oktober 2026)
+- Fout ontdekt en hersteld: `bronnen/buffers/index.html` liep achter op de nieuwe site en drie nieuwe runtimebestanden ontbraken in de brondistributie. Nu bevatten `bronnen/buffers/` en `site/scheikunde/buffers/` dezelfde nieuwe HTML-/MJS-modules; ongebruikte vorige `bloed-ui.mjs` verwijderd.
+- `bronnen/buffers/build.py` herkent alle HTML-pagina's plus MJS-modules en laat de reeds bestaande, apart beheerde JS-compatibiliteitsbestanden intact.
+- 147 **direct uitgevoerde modelcontroles** op de actuele modules geslaagd: 61 balans/evenwichtsgevallen, 60 pH-monotoniciteitsgevallen, 21 Hb-Bohr-punten, vijf oefenantwoorden. Dit is geen volledige Node-testuitvoering.
+- `bronnen/buffers/bloed-browser.py` toegevoegd voor Chromium desktop/tablet/mobiel; test de initiële pH, CO₂-regelaar, hint, stapvoortgang, Hb-plot, JS-fouten en horizontale overloop. Nog niet gedraaid.
+- Volgende stap: `python3 bronnen/buffers/build.py --check`, `node --test bronnen/buffers/*.test.mjs`, `python3 bronnen/buffers/bloed-browser.py` én bestaande Buffers-/site-regressies uitvoeren. Daarna visuele acceptatie en concrete leerboekpagina's beoordelen. PR blijft draft, niet mergen.
