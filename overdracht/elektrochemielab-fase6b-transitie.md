@@ -21,3 +21,11 @@ De open argumentatierubric test alleen aanwezigheid van vier onderdelen. Deze ka
 - Uitbreiding met open examengerichte opgaven, foutanalyse, visuele kwaliteit en responsiviteit.
 - `node --test`, repositorycontrole en browsertests daadwerkelijk uitvoeren.
 - Geen productiepublicatie voordat alle eerdere PR-afhankelijkheden zijn verwerkt.
+
+
+## Vervolg: interactieve waterstofketen (oktober 2026)
+- Onafhankelijke kern `waterstofketen.mjs`: elektriciteit → elektrolyse → opslag/transport → brandstofcel → elektromotor, naast een rechtstreeks elektrische accuroute.
+- Gegeven rendementen zijn fictieve didactische waarden: 70%, 90%, 50%, 90% versus 80% voor een samengevoegde accuroute. Bij 100 MJ input resteert 28,35 respectievelijk 80 MJ. Dit zijn **geen praktijk- of actuele duurzaamheidsclaims**.
+- De energieverliezen per stap worden fysisch consistent berekend, verliezen verdwijnen niet maar vertegenwoordigen niet-nuttige omzettingen; CO₂, infrastructuur, productie en grondstoffen blijven buiten het model.
+- UI in `transitie-prototype.html`: leerling wijzigt invoer en staprendementen, ziet twee reeksen energiebalken en verlies per stap; toegankelijkheid via tekstuele waarden en foutfeedback.
+- Regressietest `waterstofketen.test.mjs` toegevoegd. Browseracceptatie en volledige Node-tests nog niet uitgevoerd; geen publicatie.
