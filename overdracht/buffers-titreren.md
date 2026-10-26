@@ -1,7 +1,7 @@
 # Bufferpracticum – Titreren
 
 26 oktober 2026. Uitbreiding op main `cdc1f4c35a7747be7821f52646ec9d4b734cedd3`.
-Branch `codex/bufferpracticum-titreren`. Niet mergen of publiceren vóór docentbeoordeling.
+Branch `codex/bufferpracticum-titreren`. [PR #217](https://github.com/jtreinders/Oefenlab/pull/217). Niet mergen of publiceren vóór docentbeoordeling.
 
 ## Inhoud en afbakening
 
@@ -100,9 +100,16 @@ Zie `bronnen/buffers/controle/titratie-*` voor uitvoer en drie screenshots.
 - Repositorycontrole en audit van controleregels geslaagd.
 - Bouwcontrole en `git diff --check` geslaagd.
 
-Algemene site-browsertest en GitHub-CI worden voor de definitieve oplevering
-apart vastgelegd. De standaard Playwright-browser ontbrak lokaal; dezelfde
-ongewijzigde algemene browsertest wordt met systeem-Chromium gestart.
+Algemene site-browsertest: **93 pagina's in orde**, uitsluitend de twee in
+AGENTS.md bekende horizontale-scrollwaarschuwingen bij Schakelingenlab. Geen
+nieuwe fouten. De standaard Playwright-browser ontbrak lokaal; dezelfde
+ongewijzigde algemene browsertest is met systeem-Chromium uitgevoerd via een
+tijdelijke runpy-wrapper die alleen executable_path toevoegt.
+
+Actuele main opnieuw opgehaald: nog steeds cdc1f4c; PR is conflictvrij. GitHub-CI
+volgt na Ready for review; raadpleeg de actuele checks van PR #217. Er is geen
+nieuwe workflow toegevoegd of publicatie gestart. De lokale resultaten claimen
+geen nog niet afgeronde CI-run.
 
 ## Tweede ronde
 
