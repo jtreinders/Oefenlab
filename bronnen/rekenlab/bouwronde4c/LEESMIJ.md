@@ -1,6 +1,6 @@
 # Bouwronde 4C — zelfstandige conceptgeneratoren
 
-Gebaseerd op main `6bf4fe6` en het ontwerp in PR #222. Alleen deze map wordt toegevoegd. Productie blijft 42 actieve vaardigheden en versie 2.5.0. `rk.v.008` blijft inactief. Geen productieadapter, browserdistributie, registratie, opslagmigratie of publicatie.
+Gestart op main `6bf4fe6`; bijgewerkt naar main `d02137d`, inclusief het ontwerp uit PR #222. Alleen deze map wordt toegevoegd. Productie blijft 42 actieve vaardigheden en versie 2.5.0. `rk.v.008` blijft inactief. Geen productieadapter, browserdistributie, registratie, opslagmigratie of publicatie.
 
 ```js
 import {generate,publicQuestion,feedback,hint,explain} from './index.mjs';

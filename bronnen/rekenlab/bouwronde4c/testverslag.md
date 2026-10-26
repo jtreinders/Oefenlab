@@ -1,6 +1,6 @@
 # Testverslag bouwronde 4C
 
-Getest op 26 oktober 2026 vanaf main `6bf4fe6`. Uitsluitend bronbestanden onder `bronnen/rekenlab/bouwronde4c/`. De ontwerpbron is PR #222; geen wijzigingen op de branch van #223.
+Getest op 26 oktober 2026 vanaf main `6bf4fe6`, daarna herhaald op bijgewerkte main `d02137d` (inclusief #222). Uitsluitend bronbestanden onder `bronnen/rekenlab/bouwronde4c/`. De ontwerpbron is PR #222; geen wijzigingen op de branch van #223.
 
 | Controle | Resultaat |
 | --- | --- |
@@ -13,7 +13,7 @@ Getest op 26 oktober 2026 vanaf main `6bf4fe6`. Uitsluitend bronbestanden onder 
 | Dekkingsbereik | Alle 130 combinaties, ook via automatische structuurkeuze |
 | Bestaande Rekenlab-modelsuite | 255 tests geslaagd, 0 fouten |
 | Bestaande Rekenhuis-modelsuite | 82 tests geslaagd, 0 fouten |
-| Repositorycontrole | 111 HTML-bestanden gecontroleerd; Alles in orde |
+| Repositorycontrole | 112 HTML-bestanden gecontroleerd; Alles in orde |
 
 Volledige uitvoer: `testresultaten.txt`, `regressieresultaten.txt`, `rekenhuis-resultaten.txt`, `controle-resultaten.txt`.
 
