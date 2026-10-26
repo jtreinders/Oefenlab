@@ -31,12 +31,12 @@ def main():
                         page.locator("#scenario").select_option(value)
                         assert "Bergprofiel" in page.locator("#uitleg").inner_text()
                     page.locator("#zon").uncheck()
-                    page.locator("#nevel").fill("40")
-                    page.locator("#nevel").fill("0")
+                    page.locator("#nevel").focus(); page.keyboard.press("End")
+                    page.locator("#nevel").focus(); page.keyboard.press("Home")
                     page.locator("#zon").check()
                 else:
                     page.locator("#zon").uncheck()
-                    page.locator("#nevel").fill("40")
+                    page.locator("#nevel").focus(); page.keyboard.press("End")
                     page.locator("#zon").check()
                 assert not errors, f"JS-fouten: {errors}"
                 assert not missing, f"HTTP-fouten: {missing}"
