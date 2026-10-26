@@ -1,6 +1,8 @@
 # Weerlab — grafische bouwstenen (fase 2b, stap 3)
 
-Concept voor visuele beoordeling. Basis: actuele `main` `6bf4fe6`, inclusief PR #177 en #183.
+Stap 3 is via PR #226 op 26 oktober 2026 naar `main` gemerged door `jtreinders`.
+De oorspronkelijke basis was `6bf4fe6`, inclusief PR #177 en #183.
+De herstelcontrole hieronder vertrekt vanaf `main` `07f6809`.
 Uitsluitend deze map is toegevoegd. Geen wijziging aan rekenkern, productiebeeld,
 `site/`, bouwscript of workflows. Dit is een bibliotheek met een werkbank; geen nieuwe app.
 Stap 4 (decorlaag) en stap 5 (hertekenen van de app) zijn niet uitgevoerd.
@@ -140,12 +142,12 @@ breedtes, beide bewegingsvoorkeuren, model- en proceskeuzes, focus, doelgroottes
 Canvas-uitval, overloop, console, ontbrekende bestanden en externe verzoeken.
 Screenshots en metingen worden door die test bijgewerkt.
 
-## Resultaten van deze oplevering
+## Resultaten van de oorspronkelijke oplevering
 
 - Eigen browsercontrole: geslaagd op 1280 en 390 px, normale en verminderde
   beweging; geen consolefouten, ontbrekende bestanden of externe verzoeken.
-- Canvas-opbouw: medianen 13,7–30,15 ms, maxima 26,4–50,1 ms in de vastgelegde
-  laatste run. De sitebrede browsercontrole liep tegelijk: dit is een indicatie
+- Canvas-opbouw: medianen 13,7–30,15 ms, maxima 26,4–50,1 ms in de toenmalige
+  run (vóór de verfijningscommits). De sitebrede browsercontrole liep tegelijk: dit is een indicatie
   onder gedeelde desktopbelasting, geen vast prestatiebudget voor een telefoon.
 - Adaptertest: 48 scenario's geslaagd. Bestaande kern: 1241 controles en
   216 rastergevallen geslaagd. Structuurcontrole en `tools/controleer.py`: in orde.
@@ -157,10 +159,37 @@ Screenshots en metingen worden door die test bijgewerkt.
   Dezelfde controle is aanvullend gestart met `/usr/bin/chromium`, via een tijdelijke
   launcher buiten de repository; geen wijziging aan test of workflows.
 
-Nog te beoordelen vóór eventuele merge: visuele kwaliteit van de bouwstenen op een
-werkelijk digibord en telefoon. De PR blijft concept; deze opdracht geeft geen
-merge-akkoord en geen startsein voor stap 4 of 5.
+Bij de oorspronkelijke oplevering bleef de PR concept voor visuele beoordeling.
+PR #226 is inmiddels door de eigenaar gemerged. Een echte telefoon en een werkelijk
+digibord blijven nog te controleren; stap 4 en 5 zijn niet gestart.
 
 De aanvullende sitebrede run is afgerond: **94 pagina's in orde**. Alleen de twee
 bekende mobiele overloopwaarschuwingen van Schakelingenlab/practicum blijven staan.
 Geen fouten. De eigen bibliotheekcontrole en deze regressie wijzigen geen productiecode.
+
+
+## Herstelcontrole na de merge van #226
+
+De drie aanvullende verfijningscommits maakten wolken, neerslag en bergtextuur
+zachter. Daarbij ontbrak in `lib/terrein.mjs` een sluitend aanhalingsteken achter
+`#304c4126`. Hierdoor kon de demo niet starten, terwijl de algemene controle groen
+was: die controle omvat de modules van deze werkbank niet.
+
+De herstelbranch voegt uitsluitend dat aanhalingsteken toe en behoudt alle
+verfijningen. `test-browser.py` controleert nu vóór de browserstart met `node --check`
+alle `.mjs`-bestanden in deze map. De zes screenshots en `browser-resultaten.json`
+zijn bijgewerkt; de vergelijking hierboven toont daardoor de verfijnde versie.
+
+- Syntaxcontrole en eigen browsercontrole slagen op 1280 en 390 px, met normale
+  en verminderde beweging, toetsenbediening, focus en Canvas-uitval. Geen overloop,
+  consolefouten, ontbrekende bestanden of externe verzoeken.
+- Adaptertest: 48 scenario's; bestaande kern: 1241 controles / 216 rastergevallen.
+  Structuurcontrole en repositorycontrole slagen (113 HTML-bestanden).
+- Nieuwe desktopmeting: medianen 12,35–28,9 ms, hoogste meting 59,5 ms.
+  Dit blijft een indicatieve meting op een gedeelde desktop, geen telefoonbudget.
+- De oorspronkelijke sitebrede run en de bekende favicon-melding staan hierboven
+  als historische resultaten. Ze zijn voor deze geïsoleerde syntaxisreparatie
+  niet opnieuw uitgevoerd; `site/` en de kern zijn ongewijzigd.
+
+De herstel-PR blijft concept voor beoordeling en wordt niet automatisch gemerged.
+Geen uitvoering van stap 4 of 5.
