@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {generate,publicQuestion} from '../../../site/wiskunde/rekenlab/generators.mjs';
-import {skills,ratioIds,coveragePolicies,defaults} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,ratioIds,v24Variants,coveragePolicies,defaults} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
@@ -32,7 +32,7 @@ test('4A historie: 227.500 volledige 2.3.0-opgaven en 36 saves exact gelijk aan 
 });
 
 test('4A runtime: 80.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek',()=>{
- assert.equal(Object.keys(skills).length,40);let count=0;
+ assert.equal(Object.keys(v24Variants).length,40);let count=0;
  for(const id of ratioIds)for(let tier=1;tier<=5;tier++){
   const structures=new Set();
   for(const variant of skills[id].variants)for(let seed=0;seed<2000;seed++){
