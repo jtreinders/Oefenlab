@@ -1,0 +1,755 @@
+{
+  "status": "design_review_required",
+  "facets": [
+    {
+      "id": "fx.plan",
+      "anchorIds": [
+        "PO15A",
+        "VO14A",
+        "EP-K3"
+      ],
+      "exampleSkillIds": [
+        "rk.g.021",
+        "rk.b.037"
+      ],
+      "evidenceRequirement": "Aanpak kiezen, uitvoeren en reflecteren; deels procesobservatie nodig.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.model",
+      "anchorIds": [
+        "PO15B",
+        "VO14B"
+      ],
+      "exampleSkillIds": [
+        "rk.g.020",
+        "rk.b.036",
+        "rk.b.037"
+      ],
+      "evidenceRequirement": "Situatie modelleren en aannames beoordelen; geen volledige modelleercompetentie uit een keuzeantwoord.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.algorithm",
+      "anchorIds": [
+        "PO15C",
+        "VO14D"
+      ],
+      "exampleSkillIds": [
+        "rk.b.034"
+      ],
+      "evidenceRequirement": "Algoritme ook laten bedenken/beschrijven; huidig antwoordcontract bewijst dat niet.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.reason",
+      "anchorIds": [
+        "VO14C"
+      ],
+      "exampleSkillIds": [
+        "rk.g.018",
+        "rk.m.016",
+        "rk.b.037"
+      ],
+      "evidenceRequirement": "Bewering onderbouwen met redenering of tegenvoorbeeld; docentbeoordeling/nieuwe invoer later.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.language",
+      "anchorIds": [
+        "PO16A",
+        "VO15A",
+        "EP-K2"
+      ],
+      "exampleSkillIds": [
+        "rk.g.002",
+        "rk.g.024",
+        "rk.b.014"
+      ],
+      "evidenceRequirement": "Wiskundetaal en representatie door alle domeinen; samenwerken vraagt aanvullende observatie, geen afzonderlijk volledig geteste runtimevaardigheid.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.tool",
+      "anchorIds": [
+        "PO16B",
+        "VO15B"
+      ],
+      "exampleSkillIds": [
+        "rk.g.051",
+        "rk.g.052",
+        "rk.m.027"
+      ],
+      "evidenceRequirement": "Instrumentkeuze en fysieke bediening vragen aanvullende observatie.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.attitude",
+      "anchorIds": [
+        "PO17A",
+        "VO16A"
+      ],
+      "exampleSkillIds": [],
+      "evidenceRequirement": "School- en onderwijsaanbod, gesprek/observatie; geen automatische mastery of beloning.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.context",
+      "anchorIds": [
+        "PO18A",
+        "VO17A",
+        "EP-K8",
+        "EP-V4"
+      ],
+      "exampleSkillIds": [
+        "rk.g.021",
+        "rk.v.023",
+        "rk.m.024"
+      ],
+      "evidenceRequirement": "Transfer naar dagelijkse/beroepscontext; contextverhaal alleen bewijst geen transfer.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.crosscurricular",
+      "anchorIds": [
+        "PO18B",
+        "VO17B"
+      ],
+      "exampleSkillIds": [],
+      "evidenceRequirement": "Afstemming met andere vakken en docenten; geen extra reken-ID per vakcontext.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.project",
+      "anchorIds": [
+        "EP-V1",
+        "EP-V2",
+        "EP-V3"
+      ],
+      "exampleSkillIds": [
+        "rk.b.038"
+      ],
+      "evidenceRequirement": "GT-verdieping, projecten en zelfstandig informatie verwerken vragen bredere docenttaken; geen volledige dekking door korte opgaven.",
+      "status": "proposed_process_or_school_evidence"
+    },
+    {
+      "id": "fx.career",
+      "anchorIds": [
+        "EP-K1"
+      ],
+      "exampleSkillIds": [],
+      "evidenceRequirement": "Loopbaanoriëntatie en beroepsbetekenis bespreken; geen automatische beheersingsscore uit een rekenantwoord.",
+      "status": "proposed_process_or_school_evidence"
+    }
+  ],
+  "coverage": [
+    {
+      "anchorId": "PO10A",
+      "candidateSkillIds": [
+        "rk.g.001",
+        "rk.g.002",
+        "rk.g.003",
+        "rk.g.004",
+        "rk.g.005",
+        "rk.g.006",
+        "rk.g.007",
+        "rk.g.008",
+        "rk.g.009",
+        "rk.g.010",
+        "rk.g.011",
+        "rk.g.012",
+        "rk.g.013",
+        "rk.g.014",
+        "rk.g.015",
+        "rk.g.016",
+        "rk.g.017",
+        "rk.g.018",
+        "rk.g.019",
+        "rk.g.020",
+        "rk.g.022",
+        "rk.g.036",
+        "rk.g.037",
+        "rk.g.038",
+        "rk.g.039",
+        "rk.g.040",
+        "rk.g.041",
+        "rk.g.042",
+        "rk.g.050",
+        "rk.g.051"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO10B",
+      "candidateSkillIds": [
+        "rk.g.024",
+        "rk.g.025",
+        "rk.g.026",
+        "rk.g.027",
+        "rk.g.028",
+        "rk.g.029",
+        "rk.g.030",
+        "rk.g.031",
+        "rk.g.032",
+        "rk.g.033",
+        "rk.g.043",
+        "rk.g.054",
+        "rk.v.006"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO10C",
+      "candidateSkillIds": [
+        "rk.g.043",
+        "rk.v.001",
+        "rk.v.002",
+        "rk.v.003",
+        "rk.v.004",
+        "rk.v.006",
+        "rk.v.007",
+        "rk.v.008",
+        "rk.v.009",
+        "rk.v.010",
+        "rk.v.011",
+        "rk.v.012",
+        "rk.v.013",
+        "rk.v.014",
+        "rk.v.019",
+        "rk.v.022"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO11A",
+      "candidateSkillIds": [
+        "rk.v.024",
+        "rk.m.001",
+        "rk.m.002",
+        "rk.m.003",
+        "rk.m.004",
+        "rk.m.005",
+        "rk.m.006",
+        "rk.m.007",
+        "rk.m.008",
+        "rk.m.009",
+        "rk.m.011",
+        "rk.m.012",
+        "rk.m.014",
+        "rk.m.016",
+        "rk.m.017",
+        "rk.m.020",
+        "rk.m.021",
+        "rk.m.022",
+        "rk.m.023",
+        "rk.m.041"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO12A",
+      "candidateSkillIds": [
+        "rk.b.001",
+        "rk.b.002",
+        "rk.b.003",
+        "rk.b.020",
+        "rk.b.021",
+        "rk.b.022",
+        "rk.b.023",
+        "rk.b.025",
+        "rk.b.026"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO13A",
+      "candidateSkillIds": [
+        "rk.b.004",
+        "rk.b.005",
+        "rk.b.011",
+        "rk.b.033"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO14A",
+      "candidateSkillIds": [
+        "rk.v.019",
+        "rk.m.025",
+        "rk.m.026",
+        "rk.m.030",
+        "rk.m.031",
+        "rk.m.032",
+        "rk.m.033",
+        "rk.m.034"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO15A",
+      "candidateSkillIds": [
+        "rk.g.017",
+        "rk.g.021",
+        "rk.g.053",
+        "rk.m.016"
+      ],
+      "facetIds": [
+        "fx.plan"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO15B",
+      "candidateSkillIds": [
+        "rk.g.020",
+        "rk.g.021"
+      ],
+      "facetIds": [
+        "fx.model"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO15C",
+      "candidateSkillIds": [
+        "rk.b.034"
+      ],
+      "facetIds": [
+        "fx.algorithm"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO16A",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.language"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO16B",
+      "candidateSkillIds": [
+        "rk.g.050",
+        "rk.g.051",
+        "rk.m.008"
+      ],
+      "facetIds": [
+        "fx.tool"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO17A",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.attitude"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO18A",
+      "candidateSkillIds": [
+        "rk.v.023",
+        "rk.m.024"
+      ],
+      "facetIds": [
+        "fx.context"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "PO18B",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.crosscurricular"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO10A",
+      "candidateSkillIds": [
+        "rk.g.019",
+        "rk.g.022",
+        "rk.g.023",
+        "rk.g.034",
+        "rk.g.035",
+        "rk.g.044",
+        "rk.g.045",
+        "rk.g.046",
+        "rk.g.047",
+        "rk.g.048",
+        "rk.v.005",
+        "rk.v.015",
+        "rk.v.016",
+        "rk.v.024",
+        "rk.v.025",
+        "rk.m.015"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO10B",
+      "candidateSkillIds": [
+        "rk.b.035",
+        "rk.b.036"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO11A",
+      "candidateSkillIds": [
+        "rk.b.003",
+        "rk.b.021",
+        "rk.b.022",
+        "rk.b.023",
+        "rk.b.024",
+        "rk.b.025",
+        "rk.b.026",
+        "rk.b.027",
+        "rk.b.028",
+        "rk.b.029",
+        "rk.b.039"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO11B",
+      "candidateSkillIds": [
+        "rk.b.030",
+        "rk.b.031",
+        "rk.b.032"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO12A",
+      "candidateSkillIds": [
+        "rk.v.005",
+        "rk.b.004",
+        "rk.b.005",
+        "rk.b.006",
+        "rk.b.007",
+        "rk.b.008",
+        "rk.b.009",
+        "rk.b.010",
+        "rk.b.011",
+        "rk.b.012",
+        "rk.b.013",
+        "rk.b.014",
+        "rk.b.033"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO13A",
+      "candidateSkillIds": [
+        "rk.v.020",
+        "rk.m.013",
+        "rk.m.014",
+        "rk.m.027",
+        "rk.m.028",
+        "rk.m.029",
+        "rk.m.030",
+        "rk.m.031",
+        "rk.m.032",
+        "rk.m.034",
+        "rk.m.035",
+        "rk.m.036",
+        "rk.m.039",
+        "rk.m.042"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO14A",
+      "candidateSkillIds": [
+        "rk.b.037"
+      ],
+      "facetIds": [
+        "fx.plan"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO14B",
+      "candidateSkillIds": [
+        "rk.b.037"
+      ],
+      "facetIds": [
+        "fx.model"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO14C",
+      "candidateSkillIds": [
+        "rk.b.037"
+      ],
+      "facetIds": [
+        "fx.reason"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO14D",
+      "candidateSkillIds": [
+        "rk.b.034"
+      ],
+      "facetIds": [
+        "fx.algorithm"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO15A",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.language"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO15B",
+      "candidateSkillIds": [
+        "rk.g.052",
+        "rk.m.010",
+        "rk.m.027"
+      ],
+      "facetIds": [
+        "fx.tool"
+      ],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO16A",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.attitude"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO17A",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.context"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "VO17B",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.crosscurricular"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "CE-BB-K4",
+      "candidateSkillIds": [
+        "rk.b.006",
+        "rk.b.007",
+        "rk.b.008",
+        "rk.b.009",
+        "rk.b.010",
+        "rk.b.012",
+        "rk.b.013",
+        "rk.b.014",
+        "rk.b.015"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "CE-KB-K4",
+      "candidateSkillIds": [
+        "rk.v.017",
+        "rk.b.015",
+        "rk.b.016",
+        "rk.b.017",
+        "rk.b.018",
+        "rk.b.019",
+        "rk.b.038"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "CE-GT-K4",
+      "candidateSkillIds": [
+        "rk.v.017",
+        "rk.b.015",
+        "rk.b.016",
+        "rk.b.017",
+        "rk.b.018",
+        "rk.b.019",
+        "rk.b.038"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "CE-ALL-K5",
+      "candidateSkillIds": [
+        "rk.g.049",
+        "rk.g.052",
+        "rk.g.053",
+        "rk.v.026",
+        "rk.m.010"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "CE-ALL-K6",
+      "candidateSkillIds": [
+        "rk.v.020",
+        "rk.v.021",
+        "rk.m.013",
+        "rk.m.015",
+        "rk.m.018",
+        "rk.m.019",
+        "rk.m.028",
+        "rk.m.029",
+        "rk.m.037",
+        "rk.m.038",
+        "rk.m.039",
+        "rk.m.040",
+        "rk.m.042"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-K7",
+      "candidateSkillIds": [
+        "rk.b.039",
+        "rk.b.040"
+      ],
+      "facetIds": [],
+      "status": "partial_design_coverage",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-K8",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.context"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-V2",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.project"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-V3",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.project"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-K1",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.career"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-K2",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.language"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-K3",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.plan"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-V1",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.project"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    },
+    {
+      "anchorId": "EP-V4",
+      "candidateSkillIds": [],
+      "facetIds": [
+        "fx.context"
+      ],
+      "status": "process_or_school_evidence_required",
+      "note": "Een bronanker is een ruim kader; dit is geen claim dat alle onderdelen van dat doel aantoonbaar beheerst of volledig geïmplementeerd zijn."
+    }
+  ]
+}

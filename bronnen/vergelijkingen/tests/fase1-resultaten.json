@@ -1,0 +1,420 @@
+{
+  "seed": 427170179,
+  "casesPerGenerator": 10000,
+  "note": "Generatorcontroles; antwoord-UI en browser apart getest. Niveaus cyclisch k/t/h; balans apart per niveau.",
+  "results": [
+    {
+      "generator": "klopt",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2417,
+      "maxMs": 51.039716
+    },
+    {
+      "generator": "bedek",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2086,
+      "maxMs": 40.46393199999966
+    },
+    {
+      "generator": "zoek",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1338,
+      "maxMs": 54.92236899999989
+    },
+    {
+      "generator": "l2",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2867,
+      "maxMs": 62.57760899999994
+    },
+    {
+      "generator": "l3",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 3598,
+      "maxMs": 52.34214200000133
+    },
+    {
+      "generator": "l4",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 6004,
+      "maxMs": 44.66672599999947
+    },
+    {
+      "generator": "over",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 4212,
+      "maxMs": 52.64526599999954
+    },
+    {
+      "generator": "breuk",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 4417,
+      "maxMs": 81.15821400000277
+    },
+    {
+      "generator": "teken",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 3573,
+      "maxMs": 56.62385699999868
+    },
+    {
+      "generator": "weg",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2307,
+      "maxMs": 56.54206999999951
+    },
+    {
+      "generator": "som",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 5126,
+      "maxMs": 62.90574499999639
+    },
+    {
+      "generator": "min",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 4998,
+      "maxMs": 55.1275589999932
+    },
+    {
+      "generator": "verhaal2",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2772,
+      "maxMs": 45.8080489999993
+    },
+    {
+      "generator": "verhaal3",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1797,
+      "maxMs": 44.417035999998916
+    },
+    {
+      "generator": "evenduur",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1706,
+      "maxMs": 54.12840899999719
+    },
+    {
+      "generator": "verhaal4",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2575,
+      "maxMs": 53.381094999997
+    },
+    {
+      "generator": "klemverg",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1128,
+      "maxMs": 47.1505629999956
+    },
+    {
+      "generator": "klem",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1070,
+      "maxMs": 55.15098500000022
+    },
+    {
+      "generator": "klemkaal",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 210,
+      "maxMs": 48.030375000002095
+    },
+    {
+      "generator": "klemgraf",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1110,
+      "maxMs": 38.24059700000362
+    },
+    {
+      "generator": "gLezen",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1185,
+      "maxMs": 54.120020000002114
+    },
+    {
+      "generator": "gTeken",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 994,
+      "maxMs": 61.909474000000046
+    },
+    {
+      "generator": "gKaart",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 520,
+      "maxMs": 56.88638399999763
+    },
+    {
+      "generator": "gBereken",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1798,
+      "maxMs": 55.268442000000505
+    },
+    {
+      "generator": "lGrafiek",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1202,
+      "maxMs": 62.42690699999366
+    },
+    {
+      "generator": "lTabel",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1390,
+      "maxMs": 51.69520400000329
+    },
+    {
+      "generator": "lStijg",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1139,
+      "maxMs": 38.241307999996934
+    },
+    {
+      "generator": "lTeken",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 401,
+      "maxMs": 36.105475999997
+    },
+    {
+      "generator": "lPunt",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 850,
+      "maxMs": 64.37526900000375
+    },
+    {
+      "generator": "lMissend",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 535,
+      "maxMs": 53.70863500000269
+    },
+    {
+      "generator": "lRc",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 965,
+      "maxMs": 38.44007799999963
+    },
+    {
+      "generator": "lOpstellen",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1312,
+      "maxMs": 40.476828999991994
+    },
+    {
+      "generator": "lEven",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 848,
+      "maxMs": 37.26971899998898
+    },
+    {
+      "generator": "raadsel:false",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1541,
+      "maxMs": 55.89409100000921
+    },
+    {
+      "generator": "raadsel:true",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2725,
+      "maxMs": 64.59504800000286
+    },
+    {
+      "generator": "verhaal:dal",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 2315,
+      "maxMs": 48.910902999996324
+    },
+    {
+      "generator": "mixPart",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 1511,
+      "maxMs": 57.540259999994305
+    },
+    {
+      "generator": "balans:balans:1",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 201
+    },
+    {
+      "generator": "balans:balans:2",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 261
+    },
+    {
+      "generator": "balans:balans:3",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 206
+    },
+    {
+      "generator": "balans:balans:4",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 225
+    },
+    {
+      "generator": "balans:balans:5",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 186
+    },
+    {
+      "generator": "balans:notatie:1",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 132
+    },
+    {
+      "generator": "balans:notatie:2",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 177
+    },
+    {
+      "generator": "balans:notatie:3",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 205
+    },
+    {
+      "generator": "balans:notatie:4",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 187
+    },
+    {
+      "generator": "balans:notatie:5",
+      "count": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "exceptions": [],
+      "ms": 285
+    }
+  ]
+}

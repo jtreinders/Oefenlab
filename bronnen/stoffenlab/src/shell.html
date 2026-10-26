@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stoffenlab</title>
+<meta name="description" content="Oefen met stoffen, mengsels, scheiden, dichtheid, fasen en gassen, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap">
+<style>
+/*CSS*/
+</style>
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Stoffenlab <small>stoffen, mengsels &amp; fasen</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <span class="grow"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo">vmbo</button><button type="button" data-n="havo">havo/vwo</button></div></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-oefen" aria-selected="true">Oefenen</button>
+      <button role="tab" id="tab-verken" aria-selected="false">Vrij proberen</button>
+      <button role="tab" id="tab-uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Afbeelding">
+      <button class="vplay" id="vplay" type="button" hidden></button>
+      <div class="ol-uitleg-frame"><div id="view"></div>
+      <div class="caption" id="caption"></div></div>
+    </aside>
+  </div>
+</div>
+<script>
+/*JS*/
+$('#vplay').onclick=onVplay;
+paintNiv(); render();
+window.SL={GEN,LEVELS,num,sci};
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){STAP.i=0;renderUitleg();}else render();};
+</script>
+</body>
+</html>

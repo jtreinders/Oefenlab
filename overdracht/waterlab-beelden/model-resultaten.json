@@ -1,0 +1,11 @@
+{
+  "result": "geslaagd",
+  "rigidBondChecks": 57600,
+  "nearestModelDistances": {
+    "ice": 1.2249999999999999,
+    "liquid": 0.8113125524249974,
+    "gas": 1.4653034712955515
+  },
+  "goals": 10,
+  "families": 30
+}

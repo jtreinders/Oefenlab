@@ -1,0 +1,421 @@
+{
+  "catalog": 37,
+  "tests": [
+    {
+      "name": "Catalogus: elk onderdeel precies eenmaal en bij het juiste vak",
+      "passed": true
+    },
+    {
+      "name": "Vakfilter: alle vakken, Rekenen apart, geen leeg Nederlands",
+      "passed": true
+    },
+    {
+      "name": "Zoeken: alle titels, hoofdletters, witruimte en lege resultaten",
+      "passed": true
+    },
+    {
+      "name": "Niveau en type: elk letterlijk label, elk type en combinaties",
+      "passed": true
+    },
+    {
+      "name": "Brede niveaugroepen, onbekende labels en oorspronkelijke metadata",
+      "passed": true
+    },
+    {
+      "name": "Vakfilter schrijft deelbaar URL-fragment; terug en vooruit",
+      "passed": true
+    },
+    {
+      "name": "Vaklinks met Enter: andere filters wissen en focus naar resultaten",
+      "passed": true
+    },
+    {
+      "name": "Directe nieuwe en oude vakfragmenten bij laden",
+      "passed": true
+    },
+    {
+      "name": "Ongeldige en fout gecodeerde fragmenten blokkeren de pagina niet",
+      "passed": true
+    },
+    {
+      "name": "Oude Wiskunde-link behoudt Rekenen tijdens zoeken; Alles herstelt catalogus",
+      "passed": true
+    },
+    {
+      "name": "Filterreset wist alles, zet focus op zoeken en bewaart teruggeschiedenis",
+      "passed": true
+    },
+    {
+      "name": "Alle hoofd- en variantlinks behouden hun bestaande bestemming",
+      "passed": true
+    },
+    {
+      "name": "Alle kaartafbeeldingen laden en hebben een uitsnede van 2:1",
+      "passed": false,
+      "error": "Niet geladen: Waterlab\n+ actual - expected\n\n+ [\n+   'Waterlab'\n+ ]\n- []\n"
+    },
+    {
+      "name": "Afbeeldingsfout: leesbare fallback, kaart en link blijven bereikbaar",
+      "passed": true
+    },
+    {
+      "name": "375–430 px, tablet, desktop en 640 px reflow: geen horizontale overloop",
+      "passed": true
+    },
+    {
+      "name": "Lokale fonts zijn werkelijk geladen: Bricolage koppen, Atkinson tekst en bediening",
+      "passed": true
+    },
+    {
+      "name": "Labels, enkele statusmelding, focusrand en toetsenbordroute",
+      "passed": true
+    },
+    {
+      "name": "Tekstcontrast van gebruikte kleuren voldoet aan 4,5:1",
+      "passed": true
+    },
+    {
+      "name": "Proef A en labdemo: gedeeld script blijft werken",
+      "passed": true
+    },
+    {
+      "name": "Ontbrekende catalogus en uitgeschakeld JavaScript geven zichtbare uitleg",
+      "passed": true
+    },
+    {
+      "name": "Geen JavaScript-fouten of externe verzoeken",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "failedResponses": [
+    {
+      "url": "http://127.0.0.1:8016/img/waterlab.jpg",
+      "status": 404
+    }
+  ],
+  "browser": "155.0.4283.62",
+  "images": [
+    {
+      "title": "Rekenhuis",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Vergelijkingen oplossen",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Geodriehoek",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Koershoekmeter",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Vlakke figuren",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Rekenmachinehelpdesk fx-82NL+",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Waterlab",
+      "loaded": false,
+      "error": "locator.evaluate: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#results .tile').filter({ has: getByRole('link', { name: 'Waterlab', exact: true }) }).locator('img')\u001b[22m\n"
+    },
+    {
+      "title": "NaSk Startlab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Schakelingenlab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Practicum elektriciteit",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Verkeerslab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Krachten tekenen",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Krachten samenstellen",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Hefbomen en katrollen",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Druk",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Reflections",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Reflections Kleur",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Animatie Straling",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Gaslab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Materialenlab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Stoffenonderzoekslab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Stoffenlab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Scheidingslab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Deeltjeslab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Formulelab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Reactielab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Meetlab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Massalab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Titreerlab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Boerenlab Sahel",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Boerenlab Groningen",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Spijsverteringslab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Bloedsomlooplab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Ecosysteemlab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Toetslab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Presentatielab",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    },
+    {
+      "title": "Engelse literatuur",
+      "loaded": true,
+      "w": 271,
+      "h": 135.5
+    }
+  ],
+  "viewports": [
+    {
+      "width": 375,
+      "inner": 375,
+      "scroll": 375
+    },
+    {
+      "width": 390,
+      "inner": 390,
+      "scroll": 390
+    },
+    {
+      "width": 414,
+      "inner": 414,
+      "scroll": 414
+    },
+    {
+      "width": 430,
+      "inner": 430,
+      "scroll": 430
+    },
+    {
+      "width": 768,
+      "inner": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1024,
+      "inner": 1024,
+      "scroll": 1024
+    },
+    {
+      "width": 1280,
+      "inner": 1280,
+      "scroll": 1280
+    },
+    {
+      "width": 1920,
+      "inner": 1920,
+      "scroll": 1920
+    },
+    {
+      "width": 640,
+      "inner": 640,
+      "scroll": 640
+    }
+  ],
+  "fonts": {
+    "h1": "\"Bricolage Grotesque\", sans-serif",
+    "h3": "\"Bricolage Grotesque\", sans-serif",
+    "body": "\"Atkinson Hyperlegible\", Verdana, sans-serif",
+    "input": "\"Atkinson Hyperlegible\", Verdana, sans-serif",
+    "nav": "\"Atkinson Hyperlegible\", Verdana, sans-serif",
+    "loaded": [
+      {
+        "family": "Atkinson Hyperlegible",
+        "weight": "400"
+      },
+      {
+        "family": "Atkinson Hyperlegible",
+        "weight": "700"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "800"
+      }
+    ]
+  },
+  "contrast": [
+    {
+      "foreground": "16233b",
+      "background": "ffffff",
+      "ratio": 15.698813607040387
+    },
+    {
+      "foreground": "55647e",
+      "background": "ffffff",
+      "ratio": 5.982225649789226
+    },
+    {
+      "foreground": "16233b",
+      "background": "f3f6fb",
+      "ratio": 14.49243536342502
+    },
+    {
+      "foreground": "55647e",
+      "background": "f3f6fb",
+      "ratio": 5.52252041008455
+    },
+    {
+      "foreground": "16233b",
+      "background": "eaf3ff",
+      "ratio": 14.026308248338694
+    }
+  ]
+}

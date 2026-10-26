@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosysteemlab</title>
+<meta name="description" content="Onderzoek voedselwebben, biomassa en kringlopen in het bos, de Noordzee en weide en sloot.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+</head>
+<body data-vak="biologie" data-hab="bos">
+<style>
+/* Opzet: kop met ronde en knop, daaronder drie kolommen: bediening | voedselweb | wat er gebeurt. Smal: alles onder elkaar. */
+:root{
+  --ink:#16233b; --soft:#55647e; --line:#c9d4e5; --surface:#ffffff;
+  --paper:#f4f7f1; --paper-line:#dfe7dc; --margin:#e7a3a0;
+  --acc:#15803d; --acc-soft:#e3f3e8; --acc-ink:#0f5a2b;
+  --good:#17703f; --good-bg:#e4f3ea; --bad:#b3261e; --bad-bg:#fbe7e5; --warn:#8a5a00; --warn-bg:#fbf1da;
+  --lv-prod:#e3f1da; --lv-herb:#fbf1d3; --lv-carn:#fde6d6; --lv-top:#f6dfe6; --lv-red:#ece6dc;
+  --c-prod:#2e7d32; --c-herb:#d08a00; --c-carn:#2563a8; --c-top:#a3306f;
+  --seg-bio:#3f8f46; --seg-det:#8a6a3f; --seg-gas:#7fb3d5; --seg-nit:#7d5ba6; --seg-exp:#9aa3b2;
+  --f-title:"Kalam","Comic Neue","Segoe Print",cursive;
+  --f-body:"Atkinson Hyperlegible","Atkinson Hyperlegible Next",Verdana,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"Share Tech Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+body[data-hab="noordzee"]{ --paper:#eff4f7; --paper-line:#d9e4ec; --acc:#1d5f8a; --acc-soft:#e1edf5; --acc-ink:#134566; }
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--f-body)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}
+.title{font-family:var(--f-title);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--acc);background:var(--acc);color:#fff;font-weight:700;cursor:pointer;line-height:1.2}
+.btn:hover{filter:brightness(1.07)}
+.btn-ghost{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;line-height:1.2}
+.btn-ghost:hover{border-color:var(--acc)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2{margin:0;font-size:1.05rem;line-height:1.3;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card h2 small{font-weight:400;color:var(--soft);font-size:.82rem}
+.muted{color:var(--soft)}
+.small{font-size:.88rem;line-height:1.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- startscherm ---------- */
+#start{display:flex;flex-direction:column;gap:22px;max-width:1100px;margin:0 auto}
+.start-head{display:flex;flex-direction:column;gap:6px;padding-top:8px}
+.start-head .title{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--acc-ink)}
+.start-head p{margin:0;max-width:62ch;color:var(--soft)}
+.step-label{font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0}
+.habs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hab-card{position:relative;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.hab-card svg{display:block;width:100%;height:auto;max-width:100%}
+.hab-card .hab-txt{padding:12px 16px 14px;display:flex;flex-direction:column;gap:2px}
+.hab-card b{font-family:var(--f-title);font-size:1.6rem;line-height:1.1}
+.hab-card[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink) inset}
+.hab-card[aria-pressed="true"] .hab-txt::after{content:"\2713  gekozen";font-weight:700;font-size:.9rem;color:var(--ink)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.mode-btn{text-align:left;border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.mode-btn b{font-size:1.08rem}
+.mode-btn[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft)}
+.start-cx{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.start-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.credit{font-size:.85rem;color:var(--soft);margin:0}
+
+/* ---------- sliders ---------- */
+.slider{display:flex;flex-direction:column;gap:2px}
+.slider label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.95rem}
+.slider label output{font-family:var(--f-mono);font-weight:400;font-variant-numeric:tabular-nums}
+.slider input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.slider .hint{font-size:.82rem;color:var(--soft);line-height:1.35}
+
+/* ---------- spel ---------- */
+#game{display:flex;flex-direction:column;gap:14px}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:8px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
+.topbar .title{font-size:2rem;color:var(--acc-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);font-size:.85rem;font-weight:700}
+.chip.plain{background:var(--surface);border:1px solid var(--line);color:var(--soft);font-weight:400}
+.ronde{display:flex;align-items:baseline;gap:6px}
+.ronde b{font-family:var(--f-mono);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn-next{font-size:1.05rem;padding:10px 22px}
+.grid{display:grid;grid-template-columns:290px minmax(0,1fr) 370px;gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:1280px){.grid{grid-template-columns:280px minmax(0,1fr)} .col-right{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)} .col-right{display:flex}}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.ev{min-height:44px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 8px;cursor:pointer;text-align:left;font-size:.9rem;font-weight:700;line-height:1.2}
+.ev .ic{font-size:1.15rem}
+.ev[aria-pressed="true"]{border-color:var(--bad);background:var(--bad-bg)}
+.ev-desc{font-size:.88rem;line-height:1.4;margin:0;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:#5c3c00;border-left:4px solid var(--warn)}
+.active-mods{display:flex;flex-wrap:wrap;gap:6px}
+
+/* voedselweb */
+.web-box{overflow-x:auto}
+#web{display:block;width:100%;min-width:640px;height:auto}
+#web .row-lbl{font:700 16px var(--f-body);fill:var(--soft);letter-spacing:.05em;paint-order:stroke;stroke:var(--surface);stroke-width:5px}
+#web .edge{fill:none;stroke:#8c97ab;opacity:.55;transition:opacity .2s}
+#web .edge.e-prey{stroke:var(--good);opacity:1}
+#web .edge.e-pred{stroke:var(--bad);opacity:1}
+#web .edge.dim{opacity:.08}
+#web .edge.e-det{stroke:var(--seg-det);stroke-dasharray:4 5;opacity:.6}
+#web .node{cursor:pointer}
+#web .node rect.box{stroke:var(--ink);stroke-width:1.5}
+#web .node text{fill:var(--ink)}
+#web .node .nm{font:700 19px var(--f-body)}
+#web .node .pc{font:17px var(--f-mono)}
+#web .node .bar-bg{fill:#ffffff;stroke:#9aa5b8;stroke-width:1}
+#web .node .bar{fill:var(--ink)}
+#web .node .tick{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 2}
+#web .node.sel rect.box{stroke-width:4}
+#web .node.prey rect.box{stroke:var(--good);stroke-width:4}
+#web .node.pred rect.box{stroke:var(--bad);stroke-width:4}
+#web .node.dim{opacity:.35}
+#web .node.ext rect.box{fill:#eceef2;stroke:#8c97ab;stroke-dasharray:5 4}
+#web .node.ext .nm{text-decoration:line-through;fill:#5d6779}
+#web .node:focus-visible rect.box{stroke-width:4;stroke:var(--ink)}
+#web .node:focus{outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--soft);align-items:center}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.info{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.info h3{margin:0;font-size:1.15rem}
+.info p{margin:0;max-width:68ch}
+.pill-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:.85rem;cursor:pointer;min-height:32px}
+.pill.prey{border-color:var(--good);background:var(--good-bg)}
+.pill.pred{border-color:var(--bad);background:var(--bad-bg)}
+.lvl-tag{font-size:.8rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--ink)}
+
+/* logboek op schriftpapier */
+.logbook{background:repeating-linear-gradient(#fff 0 25px,#dbe5f1 25px 26px);border-left:3px double var(--margin);padding:0 10px 4px 14px;min-height:120px}
+.logbook h3{font-family:var(--f-title);font-size:1.2rem;margin:0;line-height:26px}
+.logbook ul{list-style:none;margin:0;padding:0}
+.logbook li{line-height:26px;font-size:.92rem}
+.logbook li .up{color:var(--good);font-weight:700}
+.logbook li .down{color:var(--bad);font-weight:700}
+.logbook li .ext{color:var(--bad);font-weight:700}
+.older summary{cursor:pointer;font-size:.88rem;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.older .logbook{margin-top:6px}
+
+/* grafiek */
+.chart-wrap{position:relative}
+#chart{display:block;width:100%;height:240px}
+.chart-tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.8rem;line-height:1.35;box-shadow:0 4px 14px rgba(22,35,59,.12);white-space:nowrap;z-index:2}
+.chart-tip b{font-family:var(--f-mono)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:4px 12px;border:2px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-size:.85rem}
+.seg button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);font-weight:700}
+.chart-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+
+/* piramide */
+#pyr{display:block;width:100%;height:auto}
+
+/* kringloop */
+.stack{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
+.stack span{display:block;height:100%;min-width:2px}
+.cyc-legend{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;font-size:.84rem;align-items:center}
+.cyc-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cyc-legend .v{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.balance{font-size:.84rem;padding:8px 10px;border-radius:8px;background:var(--good-bg);color:var(--good);border-left:4px solid var(--good)}
+.balance.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.flow10{display:flex;height:22px;border-radius:5px;overflow:hidden;gap:2px}
+.flow10 span{display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.gauge{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#c0392b 0 15%,#e7a33c 15% 50%,#5aa469 50% 100%)}
+.gauge .needle{position:absolute;top:-4px;width:4px;height:26px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.gauge-lbl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--soft)}
+
+/* prestaties */
+.badges{display:flex;flex-direction:column;gap:6px}
+.badge{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;border:1px dashed var(--line);color:var(--soft)}
+.badge .bi{font-size:1.4rem;filter:grayscale(1);opacity:.45;text-align:center}
+.badge b{display:block;font-size:.92rem;color:var(--soft)}
+.badge span{font-size:.8rem;line-height:1.3;display:block}
+.badge.on{border:2px solid var(--warn);background:var(--warn-bg);color:#5c3c00}
+.badge.on .bi{filter:none;opacity:1}
+.badge.on b{color:var(--ink)}
+
+/* toast + uitleg */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20;max-width:min(92vw,520px)}
+.toast .ti{font-size:2rem}
+.toast b{display:block;font-size:1.05rem}
+.toast.show{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+dialog#uitleg{border:none;border-radius:14px;padding:0;max-width:min(860px,94vw);width:100%;color:var(--ink);background:var(--surface)}
+dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
+.dlg-head{position:sticky;top:0;background:var(--surface);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);z-index:1}
+.dlg-head .title{font-size:1.8rem}
+.dlg-body{padding:6px 20px 24px;display:flex;flex-direction:column;gap:6px}
+.dlg-body section{max-width:70ch}
+.dlg-body h3{margin:14px 0 4px;font-size:1.1rem}
+.dlg-body p,.dlg-body li{margin:0 0 .5em}
+.dlg-body svg{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="app-heading"><h1 class="title">Ecosysteemlab</h1><p>Ontdek hoe soorten, voedsel en leefomgeving samenhangen.</p></header>
+<nav class="app-tabs" aria-label="Onderdelen"><button type="button" data-tab="oefenen" aria-pressed="true">Oefenen</button><button type="button" data-tab="vrij" aria-pressed="false">Vrij proberen</button><button type="button" data-tab="uitleg" aria-pressed="false">Uitleg</button></nav>
+<section id="practice" aria-labelledby="practiceTitle"><h2 id="practiceTitle">Onderzoek het ecosysteem</h2><p>Kies een onderzoek. Voorspel eerst wat er gebeurt, voer de proef uit en verklaar de uitkomst.</p><div id="missions" class="missions"></div><section id="assignment" class="card" hidden></section></section>
+<div id="simHost" hidden>
+
+  <!-- ======= START ======= -->
+  <main id="start">
+    <header class="start-head">
+      <h2 class="title">Kies je ecosysteem</h2>
+      <p>Onderzoek soorten en voedselrelaties in een leefgebied. In de complexe stand volg je ook stoffen en reducenten. Verander licht, water en de invloed van de mens, laat rampen gebeuren en ontdek hoe alles in het voedselweb met elkaar samenhangt.</p>
+    </header>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="step-label">1 · Kies een leefgebied</p>
+      <div class="habs"><button class="hab-card" type="button" data-hab="weide" aria-pressed="false"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#e8efdd"/><path d="M0 84H220L280 150H0Z" fill="#a2bb78"/><path d="M220 90H400V150H280Z" fill="#a6c9c8"/><path d="M240 94V40Q260 20 271 40L252 44V70L272 88Z" fill="#81928e"/><path d="M250 85v40m8-36 18 28" stroke="#6f6958" stroke-width="3"/><g fill="#dbadbd"><circle cx="60" cy="95" r="8"/><circle cx="125" cy="115" r="8"/><circle cx="180" cy="87" r="7"/></g></svg><span class="hab-txt"><b>Weide en sloot</b><span class="muted small">Mest, bloemen, gras en slootwater. De reiger verbindt land en water. Altijd met kringlopen.</span></span></button>
+        <button class="hab-card" type="button" data-hab="bos" aria-pressed="true">
+          <svg viewBox="0 0 400 150" aria-hidden="true">
+            <rect width="400" height="150" fill="#dcefd6"/>
+            <path d="M0 118 Q100 104 200 116 T400 112 V150 H0Z" fill="#9fcb86"/>
+            <rect x="62" y="70" width="12" height="52" fill="#6b4a2b"/><circle cx="68" cy="58" r="34" fill="#3f8f46"/><circle cx="48" cy="72" r="22" fill="#2f7d32"/>
+            <rect x="300" y="64" width="14" height="58" fill="#6b4a2b"/><circle cx="307" cy="50" r="38" fill="#2f7d32"/><circle cx="335" cy="68" r="24" fill="#3f8f46"/>
+            <rect x="178" y="84" width="9" height="36" fill="#6b4a2b"/><circle cx="182" cy="74" r="24" fill="#4f9f4f"/>
+            <g fill="#8a5a2b"><path d="M226 112 l6 -22 l4 0 l2 -8 l3 8 l4 0 l6 22z"/></g>
+            <path d="M228 96 q-12 -14 -2 -24 M242 96 q12 -14 2 -24" stroke="#6b4a2b" stroke-width="3" fill="none"/>
+            <circle cx="118" cy="122" r="5" fill="#4a3d8f"/><circle cx="127" cy="125" r="5" fill="#4a3d8f"/>
+            <path d="M372 126 q8 -10 18 -2 l-4 6 z" fill="#c2410c"/>
+          </svg>
+          <span class="hab-txt"><b>Het bos</b><span class="muted small">Nederlands loofbos zoals op de Veluwe: eiken, edelherten, vossen en wolven.</span></span>
+        </button>
+        <button class="hab-card" type="button" data-hab="noordzee" aria-pressed="false">
+          <svg viewBox="0 0 400 150" aria-hidden="true">
+            <rect width="400" height="150" fill="#cfe3ef"/>
+            <path d="M0 34 Q25 26 50 34 T100 34 T150 34 T200 34 T250 34 T300 34 T350 34 T400 34 V150 H0Z" fill="#7fb3d5"/>
+            <path d="M0 122 Q120 110 230 120 T400 116 V150 H0Z" fill="#d9c79a"/>
+            <g fill="#365f7c"><path d="M80 70 q20 -12 40 0 q-20 12 -40 0z"/><path d="M120 70 l12 -8 v16z"/>
+            <path d="M150 88 q14 -9 28 0 q-14 9 -28 0z"/><path d="M178 88 l9 -6 v12z"/></g>
+            <ellipse cx="300" cy="60" rx="34" ry="13" fill="#6d7d86"/><circle cx="330" cy="55" r="9" fill="#6d7d86"/>
+            <g fill="#2f3b44"><ellipse cx="60" cy="125" rx="9" ry="4"/><ellipse cx="76" cy="128" rx="9" ry="4"/><ellipse cx="68" cy="122" rx="9" ry="4"/></g>
+            <path d="M340 120 l6 -12 l6 12 l-12 -6 l12 0z" fill="#e08a3c"/>
+            <path d="M240 122 q-4 -30 6 -50 M252 122 q4 -24 -4 -44" stroke="#5f8a3a" stroke-width="4" fill="none"/>
+          </svg>
+          <span class="hab-txt"><b>De Noordzee</b><span class="muted small">Kustzee met de Waddenzee: plankton, mosselbanken, haring, kabeljauw en zeehonden.</span></span>
+        </button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="step-label">2 · Kies een spelvorm</p>
+      <div class="modes">
+        <button class="mode-btn" type="button" data-mode="simpel" aria-pressed="true"><b>Simpel</b><span class="small muted">Alleen het voedselweb: wie eet wie, hoeveel biomassa en wat gebeurt er als iets verandert.</span></button>
+        <button class="mode-btn" type="button" data-mode="complex" aria-pressed="false"><b>Complex</b><span class="small muted">Ook de koolstof- en stikstofkringloop, met reducenten en dode resten. Er gaat geen atoom verloren.</span></button>
+      </div>
+    </div>
+    <div id="startCx" hidden style="display:flex;flex-direction:column;gap:8px">
+      <p class="step-label">3 · Beginvoorraad</p>
+      <div class="start-cx card">
+        <div class="slider"><label for="sCo2">CO₂ bij de start <output id="sCo2o">100%</output></label>
+          <input id="sCo2" type="range" min="50" max="200" step="10" value="100">
+          <span class="hint" id="sCo2h"></span></div>
+        <div class="slider"><label for="sN">Stikstof (nitraat) bij de start <output id="sNo">100%</output></label>
+          <input id="sN" type="range" min="25" max="300" step="25" value="100">
+          <span class="hint" id="sNh"></span></div>
+      </div>
+    </div>
+    <div class="start-foot">
+      <button class="btn btn-next" id="btnStart" type="button">Start het spel</button>
+      <button class="btn-ghost" type="button" data-open-uitleg>Hoe werkt het?</button>
+    </div>
+    <p class="credit">Gemaakt door Jan Tiemen Reinders · De getallen zijn modelwaarden: ze laten zien hoe een ecosysteem werkt, het zijn geen metingen.</p>
+  </main>
+
+  <!-- ======= SPEL ======= -->
+  <main id="game" hidden>
+    <header class="topbar">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 class="title">Jouw ecosysteem</h2>
+        <div class="chips"><span class="chip" id="chipHab">Het bos</span><span class="chip plain" id="chipMode">Simpel</span><span class="chip plain" id="chipAlive">15 soorten</span></div>
+      </div>
+      <div class="top-actions">
+        <div class="ronde"><span class="muted">Ronde</span><b id="rondeNr">0</b></div>
+        <button class="btn btn-next" id="btnNext" type="button">Volgende ronde ▶</button>
+        <button class="btn-ghost" type="button" data-open-uitleg>Uitleg</button>
+        <button class="btn-ghost" type="button" id="btnNew">Nieuw spel</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="col col-left">
+        <section class="card" aria-labelledby="hEnv">
+          <h2 id="hEnv">Omgeving <small>geldt vanaf de volgende ronde</small></h2>
+          <div class="slider"><label for="cZon">Zonlicht <output id="cZono">100%</output></label>
+            <input id="cZon" type="range" min="0" max="200" step="10" value="100"><span class="hint" id="cZonh"></span></div>
+          <div class="slider"><label for="cRegen"><span id="cRegenL">Neerslag</span> <output id="cRegeno">100%</output></label>
+            <input id="cRegen" type="range" min="0" max="200" step="10" value="100"><span class="hint" id="cRegenh"></span></div>
+          <div class="slider"><label for="cMens"><span id="cMensL">Houtkap en jacht</span> <output id="cMenso">0%</output></label>
+            <input id="cMens" type="range" min="0" max="100" step="10" value="0"><span class="hint" id="cMensh"></span></div>
+        </section>
+        <section class="card" id="meadowControls" hidden><h2>Maaien en oeverbeheer</h2><div class="slider"><label for="cMow">Maaibeheer <output id="cMowo">0%</output></label><input type="range" id="cMow" min="0" max="100" step="10" value="0"><span class="hint">Meer maaien voert biomassa en voedingsstoffen af, maar raakt ook pinksterbloemen. 100% is de hoogste beheerintensiteit in dit model.</span></div><label class="buffer-label"><input id="cBuffer" type="checkbox"> Onbemeste oeverstrook</label><p class="small muted">Vermindert in dit model de transportsnelheid naar de sloot met 75% bij dezelfde bodemvoorraad. De vastgehouden stikstof blijft in het land; deze verdwijnt niet.</p></section>
+        <section class="card" aria-labelledby="hEv">
+          <h2 id="hEv">Gebeurtenis <small>max. 1 per ronde</small></h2>
+          <div class="events" id="events"></div>
+          <p class="ev-desc" id="evDesc" hidden></p>
+          <div class="active-mods" id="activeMods"></div>
+        </section>
+        <section class="card" aria-labelledby="hAch">
+          <h2 id="hAch">Prestaties <small id="achCount">0 van 5</small></h2>
+          <div class="badges" id="badges"></div>
+        </section>
+      </div>
+
+      <div class="col col-mid">
+        <details id="landscape" class="card" open><summary>Leefomgeving <span class="small muted">· klik op een soort</span></summary><button type="button" id="motionToggle" class="btn-ghost" aria-pressed="true">Overgangen uitzetten</button><div id="scene"></div><p id="sceneStatus" class="small" aria-live="polite"></p><p class="small muted">Schematische weergave; aantallen en afmetingen zijn niet op schaal. De kleuren en begroeiing volgen de berekende toestand.</p></details>
+        <section class="card" aria-labelledby="hWeb">
+          <h2 id="hWeb">Voedselweb <small>klik op een soort</small></h2>
+          <div id="speciesList" class="species-list" aria-label="Kies een soort"></div><details class="web-details" open><summary>Voedselweb met pijlen</summary><div class="web-box"><svg id="web" viewBox="0 0 1000 560" role="group" aria-label="Voedselweb"></svg></div>
+          <div class="legend">
+            <span><i style="border-color:#8c97ab"></i>pijl wijst naar wie eet (de energie stroomt mee)</span>
+            <span><i style="border-color:var(--good)"></i>prooi van de gekozen soort</span>
+            <span><i style="border-color:var(--bad)"></i>vijand</span>
+            <span>dikkere pijl = sterkere voedselstroom t.o.v. normaal · balk = biomassa t.o.v. de start</span>
+          </div>
+          </details><div class="info" id="info" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-labelledby="hChart">
+          <h2 id="hChart">Verloop <small>biomassa in % van de start</small></h2>
+          <div class="seg" role="group" aria-label="Wat laat de grafiek zien">
+            <button type="button" data-chart="groep" aria-pressed="true">Per groep</button>
+            <button type="button" data-chart="soort" aria-pressed="false">Gekozen soort met prooien en vijanden</button>
+          </div>
+          <div class="chart-wrap"><canvas id="chart" aria-label="Lijngrafiek van de biomassa per ronde"></canvas><div class="chart-tip" id="chartTip" hidden></div></div>
+          <div class="chart-legend" id="chartLegend"></div><details><summary>Waarden als tabel</summary><div id="chartTable" class="table-scroll"></div></details>
+        </section>
+      </div>
+
+      <div class="col col-right">
+        <section class="card" id="meadowCard" hidden><h2>Van weide naar sloot</h2><div id="meadowStats"></div><label class="buffer-label"><input id="flowLayer" type="checkbox"> Toon stikstoftransport in de tekening</label><p class="small muted">Modelvoorraden per gezamenlijke hectare weide en sloot. Beschikbare stikstof omvat ammonium en nitraat; fosfaat is niet apart berekend.</p></section><section class="card" aria-labelledby="hLog">
+          <h2 id="hLog">Wat gebeurde er?</h2>
+          <div class="logbook" id="logNow"></div>
+          <details class="older" id="logOld" hidden><summary>Eerdere rondes</summary><div class="logbook" id="logOldBody"></div></details>
+        </section>
+        <section class="card" aria-labelledby="hEn">
+          <h2 id="hEn">Waar blijft het voedsel? <small>afgelopen ronde</small></h2>
+          <div id="flow10"></div>
+        </section>
+        <section class="card" aria-labelledby="hPyr">
+          <h2 id="hPyr">Biomassa per groep</h2>
+          <svg id="pyr" viewBox="0 0 360 230" role="img" aria-label="Biomassa per groep op een logaritmische schaal"></svg>
+          <p class="small muted" style="margin:0">Logaritmische schaal: elke streep naar rechts is 10 keer zoveel. De stippellijn is de start.</p>
+        </section>
+        <section class="card" id="cycCard" aria-labelledby="hCyc" hidden>
+          <h2 id="hCyc">Kringlopen</h2>
+          <div id="cyc"></div>
+        </section>
+        <section class="card" id="o2Card" aria-labelledby="hO2" hidden>
+          <h2 id="hO2">Zuurstof op de zeebodem <small id="o2Val"></small></h2>
+          <div class="gauge" aria-hidden="true"><div class="needle" id="o2Needle"></div></div>
+          <div class="gauge-lbl"><span>0%</span><span>dode zone &lt;15</span><span>tekort &lt;50</span><span>100%</span></div>
+          <p class="small muted" style="margin:0" id="o2Txt"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+</div><div class="toast" id="toast" role="status" hidden></div>
+
+<section id="uitleg" hidden aria-labelledby="uitlegTitel" class="explain-page card">
+  <div class="dlg-head"><h2 class="title" id="uitlegTitel">Hoe werkt het?</h2><button class="btn-ghost" type="button" id="closeUitleg">Terug naar de app</button></div>
+  <div class="dlg-body">
+    <section>
+      <h3>Het spel</h3>
+      <p>Elke ronde is één jaar. Je kunt de omgeving veranderen met de schuifjes en per ronde één gebeurtenis kiezen. Klik daarna op <b>Volgende ronde</b>. Het logboek noemt de grootste veranderingen en waarschijnlijke verklaringen op basis van het model.</p>
+      <p>In dit model verdwijnt een soort uit het gebied als er minder dan 2% van over is (bij planten 1%). Dat noemen we hier lokaal uitsterven. De drempel is een modelkeuze. Terugkeer van buitenaf wordt niet berekend; herstel kan alleen zolang de soort nog aanwezig is.</p>
+    </section>
+    <section>
+      <h3>Het voedselweb lezen</h3>
+      <p>De soorten staan in overzichtelijke groepen. Alleseters kunnen op meer dan één voedselniveau eten: onderaan de <b>producenten</b> (planten en algen), daarboven de <b>herbivoren</b> (planteneters), dan de <b>kleine carnivoren en alleseters</b> en bovenaan de <b>toppredatoren</b>. In de complexe spelvorm staan de <b>reducenten</b> eronder.</p>
+      <p>Een pijl wijst van het voedsel naar wie het eet. Zo zie je welke kant de energie op stroomt. Soms slaat een pijl een rij over: de vos eet ook bosbessen, de koolmees ook zaden van de eik.</p>
+    </section>
+    <section>
+      <h3>Waar blijft het voedsel? De 10%-regel</h3>
+      <p>Bij elke stap in een voedselketen wordt een deel van de energie doorgegeven in nieuwe biomassa. Veel energie komt vrij als warmte bij de verbranding. Ook wordt niet alles opgegeten of verteerd. De 10%-regel is een vuistregel voor energieoverdracht tussen voedselniveaus, geen vaste bovengrens.</p>
+      <p>Dit model rekent met koolstof. Van de gegeten koolstof wordt bij zoogdieren en vogels 4% nieuwe biomassa en bij de andere dieren 10%. Dit zijn vereenvoudigde modelkeuzes, geen universele percentages. De rest gaat naar CO₂ of ontlasting. Warmte is energie en heeft hier geen massa in gram.</p>
+      <p><b>Biomassa is niet hetzelfde als aantal dieren.</b> De waarden zijn kg koolstof per hectare (kg C/ha), niet het totale lichaamsgewicht. Een biomassapiramide kan in water omgekeerd zijn: weinig algenbiomassa kan door snelle groei veel consumenten onderhouden. Een energiepiramide is wel altijd rechtop.</p>
+    </section>
+    <section>
+      <h3>Verzadiging en honger</h3>
+      <p>Een roofdier kan niet onbeperkt eten. Als er veel prooi is, eet het tot het vol zit (verzadiging). De voedselopname per dier groeit dan nauwelijks verder mee. Is er weinig prooi, dan krijgt het honger. Bij ernstige honger gaan tot 2,5 keer zoveel dieren dood als normaal.</p>
+      <p>Een dier met meer soorten voedsel eet vooral wat er veel is. Wordt één prooi zeldzaam, dan schakelt het over op een andere.</p>
+    </section>
+    <section>
+      <h3>Planten en de schuifjes</h3>
+      <ul>
+        <li><b>Zonlicht</b> bepaalt hoe snel planten en algen groeien (fotosynthese). Boven 100% helpt extra licht steeds minder.</li>
+        <li><b>Neerslag</b> bepaalt in het bos hoeveel planten er maximaal kunnen groeien (de draagkracht). Bij droogte sterven ook veel slakken.</li>
+        <li><b>Zoetwaterinstroom</b> in de Noordzee: veel rivierwater maakt de zee minder zout. Zeesterren en zee-egels kunnen daar slecht tegen. In de complexe spelvorm voeren rivieren dan ook extra nitraat aan.</li>
+        <li><b>Houtkap en jacht</b> haalt hout, herten en vossen weg. <b>Visserij</b> haalt haring, kabeljauw, zandspiering en mosselen weg.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Kringlopen (complexe spelvorm)</h3>
+      <p>Planten nemen CO₂ op uit de lucht (of het water) en nitraat uit de bodem. Dieren eten de planten. Bij ademhaling komt de koolstof weer vrij als CO₂. Dode resten en ontlasting worden afgebroken door schimmels en bacteriën. Daarbij komen CO₂ en nitraat vrij, die de planten weer gebruiken.</p>
+      <p>Het model houdt een vereenvoudigde stoffenboekhouding bij: er komt geen koolstof of stikstof bij en er verdwijnt niets. Alleen wat de mens weghaalt (hout, vis), wat er van buiten bij komt (kunstmest, insecten) en stikstof die uitspoelt of als stikstofgas ontsnapt, wordt apart bijgehouden. Het blokje <b>Kringlopen</b> rekent elke ronde na dat de som klopt.</p>
+      <p>Bij te weinig actieve reducenten stapelen de dode resten zich op, kan nitraat schaars worden en neemt de plantengroei af. Te veel stikstof is ook niet goed: in dit model remt een overschot de bosbes rechtstreeks. Concurrentie met gras wordt niet afzonderlijk berekend.</p>
+    </section>
+    <section>
+      <h3>Zuurstof en de dode zone (Noordzee)</h3>
+      <p>Als er heel veel algen groeien (bijvoorbeeld door kunstmest uit de rivieren), sterven die ook massaal. Bacteriën breken ze af en verbruiken daarbij zuurstof. Op de bodem kan de zuurstof dan bijna op raken: een dode zone. Zeesterren, zee-egels en krabben gaan als eerste dood. Mosselen kunnen hun schelp sluiten en houden het langer vol.</p>
+    </section>
+    <section>
+      <h3>Weide en sloot</h3><p>Dierlijke mest bevat organisch materiaal en stikstof. Een deel van de stikstof is direct beschikbaar, de rest komt geleidelijk vrij bij afbraak. Regen verplaatst een deel van het overschot uit de bodem naar de sloot. Een onbemeste oeverstrook remt dit transport; de stoffen blijven wel in het systeem.</p><p>Meer gras kan pinksterbloemen beschaduwen. De rupsen van het oranjetipje hebben in dit model alleen pinksterbloem als waardplant. Meer algen en kroos nemen licht weg bij hoornblad. Afbraak van organisch materiaal verbruikt zuurstof in het water. De reiger kan vis, kikkers en muizen eten en verbindt zo beide voedselwebben.</p><p>Maaien en afvoeren verwijdert koolstof en stikstof. Het opent het grasdek, maar raakt ook bloeiende planten. Maaimomenten, broedseizoenen en levensstadia zijn niet afzonderlijk gemodelleerd. Regenwormen zijn afvaleters; bacteriën en schimmels zijn reducenten.</p><p>Fosfaat wordt voldoende beschikbaar verondersteld. De uitkomsten zijn een didactisch model, geen bemestingsadvies. Ook zonder ingrepen kunnen soorten en voorraden veranderen door voedselrelaties en stoftransport; het is geen exact evenwicht zoals de standaardstand van bos en Noordzee.</p></section><section><h3>Over het model</h3>
+      <p>Het spel rekent met een uitgebreid Lotka-Volterra-model: groei van planten met een draagkracht, eten volgens een Holling-type-II-respons (verzadiging), vaste omzettingspercentages en concurrentie binnen de soort. In elk jaar zitten veel kleine rekenstapjes. De standaardbegintoestand is een evenwicht: als je niets verandert, blijft alles gelijk. Met aangepaste beginvoorraden in de complexe stand kan het systeem ook zonder verdere ingreep veranderen. De getallen zijn bedacht om te laten zien hoe het werkt. Het zijn geen metingen uit een echt bos of een echte zee.</p>
+    </section>
+  </div>
+</section>
+<style>/* Aanvullingen gebruiken de gedeelde Oefenlab-kleuren. */
+:root{--ink:var(--ol-ink,#16233b);--soft:var(--ol-soft,#55647e);--line:var(--ol-line,#c9d4e5);--surface:var(--ol-surface,#fff);--good:var(--ol-good,#17703f);--bad:var(--ol-bad,#b3261e)}
+body[data-hab]{--acc:var(--vak,#15803d);--acc-soft:var(--vak-soft,#e3f3e8);--acc-ink:#0f5a2b}
+p{max-width:68ch}button{min-height:44px}button:disabled{opacity:.55;cursor:not-allowed}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}fieldset{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}fieldset:disabled{opacity:.65}legend{padding:0 5px}textarea{font:inherit;border:1px solid var(--line);border-radius:6px;padding:10px;max-width:100%;width:100%}
+.app-heading{margin:0 0 18px}.app-heading p{color:var(--soft);margin:8px 0}.app-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}.app-tabs button{padding:9px 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:700}.app-tabs button[aria-pressed=true]{background:var(--acc);color:white;border-color:var(--acc)}
+.missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.mission{display:flex;flex-direction:column;text-align:left;gap:8px;padding:16px;border:1px solid var(--line);background:var(--surface);border-radius:10px}.mission b{font-size:1.08rem}.mission[aria-pressed=true]{border:2px solid var(--acc);background:var(--acc-soft)}#assignment{margin-bottom:24px;scroll-margin-top:12px;max-width:1000px}.assignment-head,.action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.action-row{justify-content:flex-start}.choices{display:flex;gap:10px;flex-wrap:wrap}.choices.vertical{flex-direction:column}.choices label{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);border-radius:6px;cursor:pointer}.choices input{width:19px;height:19px;flex-shrink:0;accent-color:var(--acc)}.research-feedback,.result{background:var(--acc-soft);border-left:4px solid var(--acc);padding:12px 16px;border-radius:4px}.result p{margin-bottom:0}
+body[data-tab=oefenen] #game .col-left,body[data-tab=oefenen] #btnNext,body[data-tab=oefenen] #btnNew{display:none}body[data-tab=oefenen] #game .grid{grid-template-columns:minmax(0,2fr) minmax(270px,1fr)}body[data-tab=oefenen] #game .col-mid{grid-column:1}body[data-tab=oefenen] #game .col-right{grid-column:2;grid-row:1;display:flex;flex-direction:column}
+#scene svg{width:100%;display:block;border-radius:8px}.scene-species{cursor:pointer}.scene-species:focus{outline:none}.scene-species:focus-visible>rect{stroke:var(--ink);stroke-width:3;fill-opacity:.4}.scene-species:hover>rect{fill-opacity:.35}.detail-icon{width:116px;height:88px;float:right;margin:0 0 10px 14px}.species-list{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.species-choice{display:flex;gap:7px;align-items:center;text-align:left;padding:7px;border-radius:8px;background:white;border:1px solid var(--line);font-size:14px}.species-choice[aria-pressed=true]{border:2px solid var(--acc);background:var(--acc-soft)}.species-choice small{display:block;color:var(--soft)}.species-icon{width:46px;height:40px;flex-shrink:0}.web-details>summary{display:none}.web-details .web-box{margin-bottom:8px}.table-scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px}caption{text-align:left;color:var(--soft);margin-bottom:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px;white-space:nowrap}.explain-page{max-width:1000px;margin:20px auto;padding:20px}.explain-page .dlg-head{position:static}.explain-page .dlg-body{max-height:none;overflow:visible;padding:12px 0}#saveNote{margin:20px 16px}.seg button{min-height:44px}.pill{min-height:44px}.flow10{height:32px}.node .nm{font-size:13px}
+@media(max-width:1000px){body[data-tab=oefenen] #game .grid{grid-template-columns:1fr}body[data-tab=oefenen] #game .col-right{grid-column:1;grid-row:auto}.missions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.missions{grid-template-columns:1fr}.app-tabs{gap:5px}.app-tabs button{padding:8px 11px;flex:1}.species-list{display:grid}.web-details>summary{display:block}.web-box{overflow:auto}#web{min-width:640px;max-width:none}.detail-icon{width:84px;height:64px}.app-heading .title{font-size:2rem}.card{padding:12px}.top-actions{gap:7px}.choices{flex-direction:column}#landscape{padding-bottom:6px}.explain-page{margin:16px}.assignment-head{align-items:flex-start}.action-row button{flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.example-chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:var(--acc-soft);border-radius:8px}.worked-example{padding-bottom:16px;border-bottom:1px solid var(--line)}#motionToggle{align-self:flex-start;font-size:.85rem}.scene-enter{animation:scene-in .35s ease-out}@keyframes scene-in{from{opacity:.55}to{opacity:1}}
+.meadow-dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;font-size:.9rem}.meadow-dl dt{margin:0}.meadow-dl dd{margin:0;font-weight:700}.buffer-label{display:flex;align-items:center;gap:10px;min-height:44px}.buffer-label input{width:20px;height:20px;accent-color:var(--acc)}.plan-controls{display:flex;gap:12px;flex-wrap:wrap}.plan-controls label{display:flex;flex-direction:column;gap:7px}.plan-controls .buffer-label{flex-direction:row}.plan-controls select{min-height:44px;padding:6px;border:1px solid var(--line);border-radius:6px;max-width:100%}.result table{table-layout:fixed;max-width:100%}.result th,.result td{white-space:normal;overflow-wrap:anywhere}
+</style><script>
+/* Kleine, lokale vectorillustraties; schematisch, niet anatomisch op schaal. */
+var ECO_ART=(function(){
+const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#172b33"/>`;
+const leaf=(x,y,c='#497f43')=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="${c}" transform="rotate(-30 ${x} ${y})"/>`;
+const legs='<path d="M24 39v12m10-12v12m15-12v12m8-12v12" fill="none" stroke="currentColor" stroke-width="4"/>';
+function mammal(c,tail,ears,neck=''){return `<g style="color:${c}" fill="${c}">${tail}<ellipse cx="36" cy="35" rx="22" ry="12"/>${legs}${neck}<path d="M51 31L57 18 70 20 79 30 66 34Z"/>${ears}</g>${eye(66,25)}<circle cx="78" cy="30" r="2" fill="#172b33"/>`;}
+const art={
+eik:'<path d="M41 57V27m0 15L25 29m16 7 18-13" stroke="#78553b" stroke-width="7" fill="none"/><path d="M15 30C2 15 19 4 30 9 42-7 62 3 61 13 84 12 83 35 65 38 50 47 27 44 15 30Z" fill="#48763e"/>',
+struik:'<path d="M38 57V30m0 18L16 26m22 12 22-12" stroke="#795636" stroke-width="3"/><path d="M7 39Q1 18 23 20 25 4 43 17 68 6 69 28 87 39 63 49H25Z" fill="#628344"/>',
+gras:'<path d="M6 56Q8 28 18 15L18 55Q23 20 36 4L30 55Q43 25 50 17L43 56Q58 19 70 10L56 56Q70 36 78 32" stroke="#5c8a42" stroke-width="4" fill="none"/>',
+bosbes:'<path d="M40 59V11M40 43 16 30m24 4 22-15" stroke="#617b3f" stroke-width="3"/>'+leaf(21,27)+leaf(58,20)+leaf(38,13)+leaf(57,43)+'<g fill="#414d81"><circle cx="22" cy="40" r="6"/><circle cx="33" cy="46" r="6"/><circle cx="58" cy="32" r="6"/></g>',
+vos:mammal('#bb6b35','<path d="M18 35Q-8 12 5 49Q14 55 28 41Z"/><path d="M5 49Q0 40 1 33L13 45Z" fill="#f5e8cf"/>','<path d="M55 23L55 8 64 21 67 10 71 24Z"/>'),
+wolf:mammal('#7c7c70','<path d="M21 33Q5 29 1 47L8 48 29 38Z"/>','<path d="M55 23L57 9 64 20 69 11 71 25Z"/>'),
+konijn:'<ellipse cx="34" cy="39" rx="23" ry="15" fill="#a18b71"/><circle cx="57" cy="30" r="12" fill="#a18b71"/><ellipse cx="54" cy="12" rx="5" ry="14" fill="#a18b71"/><ellipse cx="64" cy="12" rx="4" ry="14" fill="#a18b71"/><circle cx="11" cy="38" r="6" fill="#f4eddb"/><path d="M27 51h21m7-9 16 5" stroke="#897257" stroke-width="5"/>'+eye(61,28),
+muis:'<path d="M20 42Q-5 61 5 20" stroke="#c59888" stroke-width="3" fill="none"/><ellipse cx="39" cy="39" rx="22" ry="13" fill="#9a7d61"/><path d="M48 27Q65 22 76 40L52 45Z" fill="#9a7d61"/><circle cx="55" cy="26" r="8" fill="#bc9984"/>'+eye(65,34),
+hert:mammal('#9c6b3e','','','<path d="M49 35L55 15 63 15 61 38Z"/><path d="M57 20L51 5m4 7-8-2m14 9L69 4m-4 7 9-3" stroke="#6b5137" stroke-width="2" fill="none"/>'),
+wezel:'<path d="M23 40Q2 27 2 42" stroke="#96623c" stroke-width="7" fill="none"/><ellipse cx="39" cy="38" rx="24" ry="8" fill="#96623c"/><circle cx="65" cy="32" r="9" fill="#96623c"/><ellipse cx="44" cy="42" rx="20" ry="4" fill="#f0dec2"/><path d="M24 43v8m33-8v8" stroke="#96623c" stroke-width="4"/>'+eye(69,30),
+egel:'<path d="M7 45L8 29 15 31 17 19 24 22 29 12 35 18 43 13 48 21 55 20 59 34 74 43 57 48Z" fill="#79654d"/><path d="M56 33L78 43 58 48Z" fill="#bca082"/>'+eye(65,40),
+rups:'<g fill="#7b9a42" stroke="#526a36" stroke-width="1.5"><circle cx="15" cy="39" r="9"/><circle cx="28" cy="35" r="10"/><circle cx="42" cy="35" r="10"/><circle cx="56" cy="34" r="10"/><circle cx="69" cy="28" r="10"/></g><path d="M16 47v5m15-9v8m15-8v8m15-10v7" stroke="#526a36" stroke-width="2"/>'+eye(73,25),
+slak:'<path d="M8 48H68Q76 43 72 32L66 32V43H16Z" fill="#a58b66"/><circle cx="34" cy="32" r="18" fill="#b69662" stroke="#74583d" stroke-width="2"/><path d="M40 33Q40 20 27 24T29 40Q40 43 46 34M67 34L63 22m10 12 5-12" stroke="#74583d" stroke-width="2" fill="none"/>',
+mees:'<path d="M26 39L7 49 15 30Z" fill="#536874"/><ellipse cx="43" cy="35" rx="20" ry="15" fill="#d5ba54"/><path d="M30 25Q57 22 56 40L25 39Z" fill="#60756b"/><circle cx="62" cy="23" r="12" fill="#293d3b"/><ellipse cx="65" cy="26" rx="6" ry="4" fill="#e9ead6"/><path d="M73 22L81 26 73 28Z" fill="#495b55"/><path d="M40 47v9m12-10v9" stroke="#665b45" stroke-width="2"/>'+eye(66,20),
+uil:'<ellipse cx="41" cy="36" rx="22" ry="22" fill="#8a6950"/><circle cx="41" cy="22" r="20" fill="#ad8d6b"/><circle cx="32" cy="23" r="10" fill="#dbccb0"/><circle cx="50" cy="23" r="10" fill="#dbccb0"/><path d="M38 29L42 37 46 29Z" fill="#786343"/><path d="M30 52v7m22-7v7" stroke="#66513d" stroke-width="3"/>'+eye(32,23)+eye(50,23),
+zeegras:'<path d="M15 59Q3 32 16 8M24 59Q31 25 25 3M38 59Q25 27 42 8M48 59Q60 21 55 3M61 59Q58 35 74 15" stroke="#4d7e58" stroke-width="4" fill="none"/>',
+wier:'<path d="M40 59Q52 31 39 5M42 45Q13 50 22 24M44 34Q70 40 64 13M40 25Q18 28 29 3" stroke="#7d8740" stroke-width="8" fill="none"/>',
+slikalg:'<path d="M4 48Q31 30 79 47V57H4Z" fill="#8c8b54"/><g fill="#b1a86b"><ellipse cx="19" cy="44" rx="7" ry="3"/><ellipse cx="40" cy="48" rx="8" ry="4"/><ellipse cx="62" cy="44" rx="6" ry="3"/></g>',
+fyto:'<g stroke="#4f8058" fill="#a7bd73" stroke-width="2"><ellipse cx="24" cy="27" rx="12" ry="20"/><ellipse cx="58" cy="36" rx="13" ry="18"/><path d="M24 8v38M12 25h24M58 20v32M45 36h26"/></g>',
+zoo:'<g fill="none" stroke="#a56f59" stroke-width="2"><path d="M39 18Q12-5 5 5M42 18Q70-4 79 9M33 25 17 22m31 3 18-3M33 34 15 36m33-2 18 3M36 43 22 51m24-8 16 10M40 48l-6 12m7-12 7 12"/><ellipse cx="40" cy="31" rx="10" ry="20" fill="#d6aa8f"/></g>'+eye(37,19),
+mossel:'<path d="M15 51Q4 26 48 9Q71 2 69 24Q60 56 15 51Z" fill="#344e61" stroke="#213747" stroke-width="2"/><path d="M19 46Q41 40 61 15M24 49Q47 43 65 24" stroke="#788398" stroke-width="2" fill="none"/>',
+wadslak:'<path d="M16 51H69L75 43 63 43Z" fill="#a9987f"/><path d="M24 45L39 5 60 44Z" fill="#91836d" stroke="#665e52" stroke-width="2"/><path d="M33 20h13m-18 9h22m-25 9h31" stroke="#c2b196" stroke-width="2"/>',
+zeeegel:'<g stroke="#6d4b62" stroke-width="3">'+Array.from({length:16},(_,i)=>{let a=i*Math.PI/8;return `<path d="M40 32L${40+28*Math.cos(a)} ${32+28*Math.sin(a)}"/>`;}).join('')+'<circle cx="40" cy="32" r="20" fill="#916d82"/></g>',
+zeester:'<path d="M40 4L48 25 75 23 55 38 62 59 40 46 18 59 25 37 5 23 32 25Z" fill="#bf8056" stroke="#926041" stroke-width="2"/><g fill="#e3b891"><circle cx="40" cy="28" r="2"/><circle cx="31" cy="36" r="2"/><circle cx="49" cy="36" r="2"/></g>',
+krab:'<g stroke="#856a4e" stroke-width="3" fill="none"><path d="M25 30L9 20 5 6m49 24 17-10 5-14M25 37 5 33m19 11L7 49m20-2-10 12M55 37l21-4M56 44l18 5m-20-2 10 12"/></g><ellipse cx="40" cy="37" rx="23" ry="15" fill="#9b825c"/><path d="M5 7L15 3 14 16 7 20ZM75 7L65 3 66 16 73 20Z" fill="#9b825c"/>'+eye(32,24)+eye(48,24),
+zeehond:'<ellipse cx="38" cy="38" rx="29" ry="13" fill="#8b9694"/><circle cx="67" cy="29" r="11" fill="#8b9694"/><path d="M16 41L1 29 5 48 19 45M45 42l15 14-23-6" fill="#697b7b"/><g fill="#657775"><ellipse cx="25" cy="34" rx="3" ry="2"/><ellipse cx="39" cy="40" rx="3" ry="2"/></g>'+eye(71,27),
+rotgans:'<ellipse cx="36" cy="37" rx="24" ry="13" fill="#8b8b7c"/><path d="M54 38L57 13Q60 2 69 10L72 20 65 23 65 40Z" fill="#333e3d"/><path d="M56 27l11 2" stroke="#eee9d9" stroke-width="3"/><path d="M28 49v8m18-8v8" stroke="#454942" stroke-width="3"/>'+eye(65,13),
+};
+function fish(c,thin=false,cod=false){return `<path d="M13 32Q${thin?'42 19':'42 7'} 74 30Q${thin?'42 44':'42 58'} 13 32L2 17V47Z" fill="${c}" stroke="#4b6970" stroke-width="1.5"/><path d="M29 23L39 ${thin?17:10} 49 22M34 41l10 9 7-11" fill="${c}"/><path d="M59 23Q55 31 59 40" stroke="#607678" fill="none"/>${cod?'<path d="M67 37l-3 9" stroke="#607678" stroke-width="2"/><g fill="#64756b"><circle cx="30" cy="30" r="2"/><circle cx="43" cy="25" r="2"/><circle cx="45" cy="35" r="2"/></g>':''}${eye(66,29)}`;}
+art.haring=fish('#a3babe');art.spiering=fish('#b8c4ad',true);art.kabeljauw=fish('#9b9f7d',false,true);
+art.schimmel='<path d="M30 57V28h10v29Z" fill="#d6c8ae"/><path d="M8 32Q35-5 63 32Z" fill="#a17d60"/><path d="M56 58V39h6v19Z" fill="#d6c8ae"/><path d="M44 42Q60 19 77 42Z" fill="#b9916c"/>';
+art.bacterie='<g fill="#8a9c86" stroke="#586e5b" stroke-width="2"><rect x="8" y="12" width="34" height="13" rx="7" transform="rotate(25 25 19)"/><rect x="40" y="36" width="33" height="13" rx="7" transform="rotate(-25 55 42)"/></g>';
+function shape(id){return art[id]||art.gras;}
+function icon(id,cls='species-icon'){return `<svg class="${cls}" viewBox="0 0 84 64" aria-hidden="true">${shape(id)}</svg>`;}
+return {shape,icon,ids:Object.keys(art),add:function(id,svg){art[id]=svg;}};
+})();
+
+</script>
+<script>
+// ===== Ecosysteemlab – soorten en voedselwebben =====
+// Biomassa in kg koolstof per hectare (modelwaarden, niet exact gemeten).
+// diet: aandeel van elke prooi in het voedsel bij evenwicht.
+// mu: sterftekans per jaar (dieren), m: jaarlijkse afval/omzet (producenten)
+// e: modelkeuze voor gegeten koolstof die biomassa wordt (10%, warmbloedigen 4%)
+// f: deel dat onverteerd als ontlasting naar de dode resten gaat
+// nc: stikstof per koolstof (N:C) in het lichaam
+var ECO_DATA = (function(){
+  var WARM = 0.04, KOUD = 0.10;
+  var bos = {
+    id:'bos', naam:'Het bos', sub:'Een Nederlands loofbos, zoals op de Veluwe',
+    neerslagNaam:'Neerslag', mensNaam:'Houtkap en jacht',
+    top:['vos','wolf'],
+    species:[
+      {id:'eik', naam:'Eik', groep:'producent', B:8000, m:0.08, kappa:0.8, nc:0.035, info:'Grote boom. Groeit langzaam en legt veel koolstof vast in hout. Bladeren en eikels zijn voedsel voor rupsen, muizen en herten.'},
+      {id:'struik', naam:'Struikgewas', groep:'producent', B:300, m:0.08, kappa:0.3, nc:0.04, info:'Braam, hazelaar en lijsterbes. Herten en konijnen knabbelen eraan.'},
+      {id:'gras', naam:'Grassen & kruiden', groep:'producent', B:200, m:0.3, kappa:0.3, nc:0.05, info:'Groeien snel op open plekken. Belangrijk voedsel voor konijnen, herten en slakken. Profiteren van extra stikstof.'},
+      {id:'bosbes', naam:'Bosbes', groep:'producent', B:200, m:0.15, kappa:0.4, nc:0.04, nGevoelig:true, info:'Lage struik onder de bomen. Kan achteruitgaan bij veel stikstof. Het model vereenvoudigt dit tot een directe groeiremming.'},
+      {id:'muis', naam:'Bosmuis', groep:'herbivoor', B:2.0, mu:1.2, e:WARM, f:0.3, nc:0.2, diet:{bosbes:0.4, eik:0.4, gras:0.2}, info:'Eet zaden, eikels en bessen. Voedsel voor bosuil, wezel en vos.'},
+      {id:'hert', naam:'Edelhert', groep:'herbivoor', B:12.0, mu:0.08, s:0.15, e:WARM, f:0.4, nc:0.2, diet:{struik:0.5, gras:0.35, bosbes:0.1, eik:0.05}, jacht:0.12, info:'Grote grazer. Zonder wolf kan het aantal herten zo groeien dat jonge bomen en struiken worden kaalgegeten.'},
+      {id:'konijn', naam:'Konijn', groep:'herbivoor', B:3.0, mu:0.5, e:WARM, f:0.4, nc:0.2, diet:{gras:0.8, struik:0.2}, info:'Eet vooral gras. Belangrijkste prooi van de vos.'},
+      {id:'rups', naam:'Rupsen', groep:'herbivoor', B:3.0, mu:1.5, e:KOUD, f:0.4, nc:0.2, diet:{eik:0.7, struik:0.3}, info:'Eten bladeren van eik en struiken. Koolmezen voeren hun jongen met rupsen.'},
+      {id:'slak', naam:'Slakken', groep:'herbivoor', B:4.0, mu:0.8, e:KOUD, f:0.4, nc:0.2, diet:{gras:0.6, bosbes:0.2, struik:0.2}, droogtegevoelig:true, info:'Eten kruiden en bladeren. Hebben vocht nodig: bij droogte sterven er veel.'},
+      {id:'mees', naam:'Koolmees', groep:'carnivoor', B:0.25, mu:0.5, e:WARM, f:0.25, nc:0.2, diet:{rups:0.85, eik:0.15}, info:'Eet vooral rupsen, in de winter ook zaden. Een alleseter.'},
+      {id:'egel', naam:'Egel', groep:'carnivoor', B:0.35, mu:0.35, e:WARM, f:0.25, nc:0.2, diet:{slak:0.65, rups:0.35}, info:'Zoekt \'s nachts naar slakken, kevers en rupsen.'},
+      {id:'uil', naam:'Bosuil', groep:'carnivoor', B:0.06, mu:0.15, e:WARM, f:0.2, nc:0.2, diet:{muis:0.75, mees:0.15, konijn:0.1}, gifgevoelig:true, info:'Jaagt \'s nachts, vooral op muizen. Gif hoopt zich op in uilen (bioaccumulatie).'},
+      {id:'wezel', naam:'Wezel', groep:'carnivoor', B:0.05, mu:0.5, e:WARM, f:0.2, nc:0.2, diet:{muis:0.85, mees:0.15}, info:'Kleinste roofdier van Nederland. Past door muizengangen.'},
+      {id:'vos', naam:'Vos', groep:'top', B:0.12, mu:0.25, e:WARM, f:0.2, nc:0.2, diet:{konijn:0.5, muis:0.3, egel:0.1, bosbes:0.1}, jacht:0.3, gifgevoelig:true, info:'Eet konijnen en muizen, maar ook bessen: een alleseter aan de top.'},
+      {id:'wolf', naam:'Wolf', groep:'top', B:0.15, mu:0.2, e:WARM, f:0.2, nc:0.2, diet:{hert:0.85, konijn:0.1, vos:0.05}, gifgevoelig:true, info:'Sinds 2019 weer op de Veluwe. Jaagt vooral op herten en houdt zo hun aantal in toom.'},
+      {id:'schimmel', naam:'Schimmels & bodembacteriën', groep:'reducent', nc:0.2, info:'Breken dode resten (detritus) af. Daarbij komen CO\u2082 en mineralen (nitraat) vrij, die planten weer opnemen.'}
+    ],
+    houtkap:{eik:0.08, struik:0.08},
+    events:[
+      {id:'kap', naam:'Boskap', icoon:'\u{1FA93}', tekst:'Een groot stuk bos wordt gekapt. Eiken \u221240%, struiken \u221230%. Het hout wordt afgevoerd.'},
+      {id:'ziekte', naam:'Infectieziekte', icoon:'\u{1F9A0}', tekst:'Myxomatose bij konijnen (\u221270%) en schurft bij vossen (\u221240%).'},
+      {id:'droogte', naam:'Droogte', icoon:'\u2600\uFE0F', tekst:'Twee droge jaren. Gras en bosbes groeien slecht, slakken \u221260%.'},
+      {id:'gif', naam:'Gifdumping', icoon:'\u2620\uFE0F', tekst:'Gif in de bodem. Bodemleven \u221290%. Gif hoopt zich op in de voedselketen: roofdieren aan de top \u221250%.'},
+      {id:'rupsen', naam:'Rupsenplaag', icoon:'\u{1F41B}', tekst:'Na een warme lente vliegen er veel motten binnen: rupsen \u00d73. De mezen zijn te laat met broeden en eten minder rupsen.'}
+    ]
+  };
+  var zee = {
+    id:'noordzee', naam:'De Noordzee', sub:'Kustzee met Waddenzee, zandbanken en mosselbanken',
+    neerslagNaam:'Zoetwaterinstroom (rivieren)', mensNaam:'Visserij',
+    top:['kabeljauw','zeehond'],
+    species:[
+      {id:'fyto', naam:'Fytoplankton', groep:'producent', B:60, m:3.0, kappa:0.5, nc:0.15, info:'Microscopisch kleine algen die in het water zweven. Groeien razendsnel als er genoeg licht en voedingsstoffen zijn.'},
+      {id:'wier', naam:'Zeewier', groep:'producent', B:150, m:0.6, kappa:0.6, nc:0.06, info:'Blaaswier en suikerwier op dijken, stenen en mosselbanken. Voedsel voor zee-egels.'},
+      {id:'zeegras', naam:'Zeegras', groep:'producent', B:80, m:0.8, kappa:0.6, nc:0.05, info:'Echte plant (geen wier) op het wad. Rotganzen en wadslakjes eten ervan.'},
+      {id:'slikalg', naam:'Slikalgen', groep:'producent', B:40, m:2.0, kappa:0.5, nc:0.13, info:'Kiezelwieren die als een bruin laagje op het slik groeien. Voedsel voor wadslakjes.'},
+      {id:'zoo', naam:'Zo\u00f6plankton', groep:'herbivoor', B:15, mu:3.0, e:KOUD, f:0.3, nc:0.2, diet:{fyto:1.0}, plastic:true, info:'Kleine kreeftachtigen (roeipootkreeftjes) die fytoplankton eten. Voedsel voor haring en zandspiering.'},
+      {id:'mossel', o2:0.35, naam:'Mossel', groep:'herbivoor', B:40, mu:0.3, e:KOUD, f:0.4, nc:0.2, diet:{fyto:0.85, slikalg:0.15}, bodem:true, kalk:true, plastic:true, vangst:0.2, info:'Filtert fytoplankton uit het water. Een mossel filtert tot 2 liter per uur.'},
+      {id:'wadslak', o2:0.6, naam:'Wadslakje', groep:'herbivoor', B:6, mu:1.0, e:KOUD, f:0.4, nc:0.2, diet:{slikalg:0.7, zeegras:0.3}, bodem:true, kalk:true, info:'Piepklein slakje op het wad. Graast slikalgen en het laagje op zeegras.'},
+      {id:'zeeegel', o2:1, naam:'Zee-egel', groep:'herbivoor', B:8, mu:0.3, e:KOUD, f:0.4, nc:0.2, diet:{wier:0.9, zeegras:0.1}, bodem:true, kalk:true, zoutgevoelig:true, info:'Graast zeewier. Zonder vijanden kan hij wiervelden kaal eten.'},
+      {id:'rotgans', naam:'Rotgans', groep:'herbivoor', B:0.3, mu:0.25, e:WARM, f:0.55, nc:0.2, diet:{zeegras:0.7, wier:0.3}, olie:true, info:'Overwintert op het wad en eet zeegras en zeesla.'},
+      {id:'haring', naam:'Haring', groep:'carnivoor', B:5, mu:0.5, e:KOUD, f:0.2, nc:0.2, diet:{zoo:1.0}, vangst:0.35, info:'Scholenvis die zo\u00f6plankton eet. Belangrijke prooi en belangrijke vangst.'},
+      {id:'spiering', naam:'Zandspiering', groep:'carnivoor', B:4, mu:0.6, e:KOUD, f:0.2, nc:0.2, diet:{zoo:1.0}, warmtegevoelig:true, vangst:0.4, info:'Klein visje dat zich in het zand ingraaft. Voedsel voor kabeljauw, zeehonden en zeevogels.'},
+      {id:'zeester', o2:1, naam:'Zeester', groep:'carnivoor', B:4, mu:0.3, e:KOUD, f:0.2, nc:0.2, diet:{mossel:0.8, zeeegel:0.1, wadslak:0.1}, bodem:true, zoutgevoelig:true, info:'Trekt mosselschelpen open met zijn zuignapjes.'},
+      {id:'krab', o2:0.9, naam:'Strandkrab', groep:'carnivoor', B:3, mu:0.5, e:KOUD, f:0.2, nc:0.2, diet:{wadslak:0.4, mossel:0.4, zeeegel:0.2}, bodem:true, plastic:true, info:'Eet slakjes, jonge mosselen en kleine zee-egels.'},
+      {id:'kabeljauw', o2:0.4, naam:'Kabeljauw', groep:'top', B:3, mu:0.25, e:KOUD, f:0.2, nc:0.2, diet:{haring:0.35, spiering:0.35, krab:0.2, zeeegel:0.1}, warmtegevoelig:true, vangst:0.35, info:'Grote roofvis. Trekt bij warmer water naar het noorden. Houdt krabben en zee-egels in toom.'},
+      {id:'zeehond', naam:'Gewone zeehond', groep:'top', B:0.3, mu:0.12, e:WARM, f:0.2, nc:0.2, diet:{haring:0.35, kabeljauw:0.3, spiering:0.35}, olie:true, info:'Rust op zandplaten in de Waddenzee en jaagt op vis.'},
+      {id:'bacterie', naam:'Mariene bacteri\u00ebn', groep:'reducent', nc:0.2, info:'Breken dode resten af op de bodem. Daarbij gebruiken ze zuurstof. Bij veel dode algen kan de zuurstof op raken.'}
+    ],
+    events:[
+      {id:'olie', naam:'Olieramp', icoon:'\u{1F6E2}\uFE0F', tekst:'Een tanker lekt olie. Rotganzen \u221260%, zeehonden \u221240%, plankton en zeegras \u221230 tot \u221240%.'},
+      {id:'warm', naam:'Hittegolf in zee', icoon:'\u{1F321}\uFE0F', tekst:'Het zeewater wordt 3 jaar lang warmer. Kabeljauw trekt naar het noorden, zandspiering en zeewier krijgen het moeilijk.'},
+      {id:'overbevissing', naam:'Overbevissing', icoon:'\u{1F3A3}', tekst:'Een topjaar voor de vloot: haring \u221260%, kabeljauw \u221260%, zandspiering \u221250%.'},
+      {id:'eutro', naam:'Eutrofi\u00ebring', icoon:'\u{1F33E}', tekst:'Rivieren voeren veel kunstmest aan. Het fytoplankton bloeit. Als de algen sterven, verbruiken bacteri\u00ebn zuurstof.'},
+      {id:'plastic', naam:'Microplastics', icoon:'\u{1F9F4}', tekst:'Plastic deeltjes in het water. Zo\u00f6plankton, mosselen en krabben krijgen plastic binnen in plaats van voedsel.'}
+    ]
+  };
+  return {bos:bos, noordzee:zee};
+})();
+if (typeof module !== 'undefined') module.exports = ECO_DATA;
+
+/* Didactische weide met sloot. Oppervlakken zijn samengenomen tot één modelhectare.
+   Geen agronomische adviesdoseringen. Eén voorraad per compartiment, fosfaat niet afzonderlijk. */
+ECO_DATA.weide={id:'weide',naam:'Weide en sloot',sub:'Vochtige bloemenweide met een ondiepe sloot',neerslagNaam:'Neerslag',mensNaam:'Dierlijke mest',top:['reiger'],species:[
+{id:'raaigras',naam:'Engels raaigras',groep:'producent',zone:'land',B:350,m:.5,kappa:.4,nc:.045,info:'Gras dat bij voldoende water en licht sterk kan groeien met extra beschikbare stikstof. Een dicht grasdek neemt licht weg bij andere planten.'},
+{id:'pinkster',naam:'Pinksterbloem',groep:'producent',zone:'land',B:80,m:.45,kappa:.5,nc:.05,info:'Plant van vochtige graslanden. De rupsen van het oranjetipje eten ervan. Een hoger en dichter grasdek neemt licht en groeiruimte weg; stikstof wordt hier niet rechtstreeks als gif gemodelleerd.'},
+{id:'slootalg',naam:'Slootalgen',groep:'producent',zone:'water',B:35,m:2,kappa:.45,nc:.13,info:'Kleine zwevende algen. Beschikbare voedingsstoffen kunnen hun groei versnellen. Veel algen houden licht tegen. Bij afbraak van dode algen gebruiken bacteriën zuurstof.'},
+{id:'kroos',naam:'Klein kroos',groep:'producent',zone:'water',B:20,m:.8,kappa:.4,nc:.07,info:'Drijvende plantjes. Een dicht kroosdek neemt licht weg voor planten en algen onder water en belemmert de uitwisseling van zuurstof met de lucht.'},
+{id:'hoornblad',naam:'Grof hoornblad',groep:'producent',zone:'water',B:90,m:.6,kappa:.5,nc:.06,info:'Ondergedoken waterplant die voedingsstoffen uit het water opneemt. Extra voeding kan groei helpen, maar bij troebel water of een dicht kroosdek ontbreekt licht.'},
+{id:'veldmuis',naam:'Veldmuis',groep:'herbivoor',zone:'land',B:3,mu:.8,e:.04,f:.35,nc:.2,diet:{raaigras:.9,pinkster:.1},info:'Eet in dit model vooral gras en een klein aandeel kruiden. Kan daardoor een afname van pinksterbloemen deels opvangen. Prooi van de blauwe reiger.'},
+{id:'oranjetip',naam:'Oranjetipje (rups)',groep:'herbivoor',zone:'land',B:.6,mu:1,e:.1,f:.4,nc:.2,diet:{pinkster:1},info:'De rups eet in dit model alleen pinksterbloem: de enige aanwezige waardplant. Buiten dit weiland gebruikt de soort ook andere kruisbloemigen. De volwassen vlinder drinkt nectar; de levenscyclus wordt niet apart berekend.'},
+{id:'sprinkhaan',naam:'Graseters (insecten)',groep:'herbivoor',zone:'land',B:1.4,mu:1,e:.1,f:.4,nc:.2,diet:{raaigras:1},info:'Modelgroep van grasetende insecten, afgebeeld als sprinkhaan. Profiteert van meer eetbaar gras. Kikkers en reigers kunnen deze insecten eten.'},
+{id:'watervlo',naam:'Watervlooien',groep:'herbivoor',zone:'water',B:7,mu:1.5,e:.1,f:.3,nc:.2,diet:{slootalg:1},o2:.5,info:'Filteren kleine algen uit het water. Ze kunnen algenbloei afremmen, maar worden zelf gegeten door kleine vissen.'},
+{id:'poelslak',naam:'Poelslak',groep:'herbivoor',zone:'water',B:5,mu:.6,e:.1,f:.4,nc:.2,diet:{hoornblad:.7,kroos:.3},o2:.15,info:'Eet plantaardig materiaal; in dit model hoornblad en kroos. De werkelijke soort eet ook aanslag en dood materiaal. Als longslak kan hij aan het oppervlak lucht opnemen.'},
+{id:'regenworm',naam:'Regenwormen',groep:'detritivoor',zone:'land',B:8,mu:.5,e:.1,f:.4,nc:.2,diet:{},info:'Afvaleters: nemen dood organisch materiaal op. Bacteriën en schimmels blijven nodig voor de afbraak. Regenwormen zijn dus geen planteneters en geen vervanging voor reducenten.'},
+{id:'stekelbaars',naam:'Driedoornige stekelbaars',groep:'carnivoor',zone:'water',B:1.4,mu:.5,e:.1,f:.25,nc:.2,diet:{watervlo:1},o2:1,info:'Kleine vis. In dit vereenvoudigde voedselweb eet hij watervlooien. De blauwe reiger kan hem eten. Heeft zuurstof in het water nodig.'},
+{id:'kikker',naam:'Groene kikker',groep:'carnivoor',zone:'land',B:.7,mu:.35,e:.1,f:.25,nc:.2,diet:{sprinkhaan:.45,regenworm:.4,oranjetip:.15},info:'Volwassen kikkers eten kleine dieren rond de sloot, waaronder insecten en wormen. Het model rekent niet apart met eieren en kikkervisjes.'},
+{id:'reiger',naam:'Blauwe reiger',groep:'top',zone:'water',B:.18,mu:.2,e:.04,f:.2,nc:.2,diet:{stekelbaars:.45,kikker:.2,veldmuis:.3,sprinkhaan:.05},info:'Verbindt sloot en weide: eet vis, kikkers, muizen en grote insecten. Hij kan deels overschakelen naar andere prooien, maar zijn voedselopname is begrensd.'},
+{id:'weidered',naam:'Bacteriën en schimmels',groep:'reducent',nc:.2,info:'Breken organisch materiaal en mest af. Het model houdt bodem- en slootreducenten afzonderlijk bij. Bij afbraak in de sloot wordt zuurstof verbruikt.'}
+],events:[
+{id:'mestpiek',naam:'Extra mestgift',icoon:'＋',tekst:'Een eenmalige extra gift dierlijke mest: organische koolstof, organische stikstof en direct beschikbare stikstof. Dit zijn modelhoeveelheden, geen bemestingsadvies.'},
+{id:'plensbui',naam:'Plensbuien',icoon:'☂',tekst:'Twee jaar meer afspoeling van overtollige beschikbare stikstof naar de sloot. Een onbemeste oeverstrook vermindert dit transport.'},
+{id:'kroosoogst',naam:'Kroos verwijderen',icoon:'↗',tekst:'70% van het aanwezige kroos wordt uit het gebied afgevoerd, inclusief de koolstof en stikstof erin.'},
+{id:'hooien',naam:'Hooien en afvoeren',icoon:'✂',tekst:'De helft van het gras en 30% van de pinksterbloembiomassa wordt gemaaid en afgevoerd. Het grasdek wordt opener, maar de maaislag raakt ook de bloemen.'}
+]};
+
+</script>
+<script>
+// ===== Ecosysteemlab – rekenhart (geen DOM, ook te draaien in node) =====
+var ECO_ENGINE = (function(){
+  'use strict';
+  var SUB = 40; var CFG = {sTop:0.5, sCarn:0.5, sHerb:0.5, sat:0.3};            // deelstappen per ronde (1 ronde = 1 jaar)
+  var SAT0 = 0.5;          // verzadiging (Holling II) bij evenwicht (wordt CFG.sat)
+  var CUE = 0.3;           // deel van opgenomen detritus dat bacterie wordt
+  var NC_DEC = 0.2;
+
+  function clamp(x,a,b){ return x<a?a:(x>b?b:x); }
+
+  // ---------- 1. parameters afleiden uit het evenwicht ----------
+  function design(hab){
+    SAT0 = CFG.sat;
+    var sp = hab.species.filter(function(s){ return s.groep!=='reducent'; });
+    var n = sp.length, idx = {};
+    sp.forEach(function(s,i){ idx[s.id]=i; });
+    var P = sp.map(function(s){
+      return {id:s.id, naam:s.naam, groep:s.groep, B0:s.B, nc:s.nc, prod:s.groep==='producent',
+              e:s.e, f:s.f, diet:[], preds:[], s:s};
+    });
+    sp.forEach(function(s,i){
+      if (!s.diet) return;
+      Object.keys(s.diet).forEach(function(pid){
+        var j = idx[pid];
+        P[i].diet.push({j:j, share:s.diet[pid], w:s.diet[pid]/sp[j].B});
+        P[j].preds.push(i);
+      });
+    });
+    // volgorde: eerst soorten waarvan alle predatoren al verwerkt zijn
+    var done = new Array(n).fill(false), order = [];
+    while (order.length<n){
+      var moved=false;
+      for (var i=0;i<n;i++){
+        if (done[i]) continue;
+        if (P[i].preds.every(function(k){ return done[k]; })){ done[i]=true; order.push(i); moved=true; }
+      }
+      if (!moved) throw new Error('kring in voedselweb');
+    }
+    var pred = new Array(n).fill(0);
+    order.forEach(function(i){
+      var p = P[i], B = p.B0;
+      p.predEq = pred[i];
+      if (p.prod){
+        var kap = p.s.kappa;
+        p.m = p.s.m; p.K = B/kap;
+        p.gross = pred[i] + p.m*B;
+        p.r = p.gross/(B*(1-kap));
+      } else {
+        var mu = p.s.mu, sSelf = p.s.s!==undefined ? p.s.s : (p.groep==='top'?CFG.sTop:(p.groep==='carnivoor'?CFG.sCarn:CFG.sHerb));
+        p.mu = mu; p.mLin = (1-sSelf)*mu; p.q = sSelf*mu/B;
+        p.I = (pred[i] + mu*B)/p.e;
+        p.cmax = p.I/(B*SAT0); p.H = (1-SAT0)/SAT0;   // F*=1
+        p.diet.forEach(function(d){ pred[d.j] += p.I*d.share; });
+      }
+    });
+    // detritusstroom bij evenwicht
+    var DinC=0, DinN=0, respC=0, upN=0, exN=0, gross=0;
+    P.forEach(function(p){
+      if (p.prod){ DinC += p.m*p.B0; DinN += p.m*p.B0*p.nc; upN += p.gross*p.nc; gross += p.gross; }
+      else {
+        var IN = 0; p.diet.forEach(function(d){ IN += p.I*d.share*P[d.j].nc; });
+        if(p.groep==='detritivoor') IN=p.I*0.09;
+        DinC += p.f*p.I + p.mu*p.B0;
+        DinN += p.f*IN + p.mu*p.B0*p.nc;
+        respC += (1-p.e-p.f)*p.I;
+        exN += (1-p.f)*IN - p.e*p.I*p.nc;
+        if ((1-p.f)*IN - p.e*p.I*p.nc < 0) throw new Error('stikstoftekort bij '+p.id);
+      }
+    });
+    var U = DinC/(1-CUE);
+    var resid = hab.id==='bos'?2.0:0.4;
+    var Det = U*resid, Bd = Det*0.03;
+    var dec = {id:hab.species[n].id, naam:hab.species[n].naam, B0:Bd, nc:NC_DEC,
+      U:U, cmax:U/(Bd*SAT0), H:Det*(1-SAT0)/SAT0, mu:CUE*U/Bd};
+    dec.mLin = 0.7*dec.mu; dec.q = 0.3*dec.mu/Bd;
+    var detNC = (DinN + CUE*U*NC_DEC)/U;
+    var co2 = gross*(hab.id==='bos'?1.0:2.0);
+    var nit = upN*(hab.id==='bos'?0.5:0.3);
+    var maxRate = 0;
+    P.forEach(function(p){
+      var rate = p.predEq/p.B0 + (p.prod ? p.m + p.r : p.mu);
+      if (rate>maxRate) maxRate = rate;
+    });
+    maxRate = Math.max(maxRate, dec.cmax*SAT0);
+    var sub = Math.min(3000, Math.max(40, Math.ceil(maxRate/0.08)));
+    return {hab:hab, P:P, n:n, idx:idx, order:order, dec:dec, sub:sub,
+      eq:{DinC:DinC, U:U, Det:Det, detNC:detNC, co2:co2, nit:nit, gross:gross, upN:upN, exN:exN, respC:respC+(1-CUE)*U, minN:DinN}};
+  }
+
+  // ---------- 2. beginstand ----------
+  function newGame(habId, mode, opts){
+    opts = opts||{};
+    var model = design(ECO_DATA[habId]);
+    var st = {
+      hab:habId, mode:mode, ronde:0, model:model,
+      B: model.P.map(function(p){ return p.B0; }),
+      extinct: model.P.map(function(){ return false; }),
+      Bd: mode==='complex'?model.dec.B0:0,
+      det: model.eq.Det, detN: model.eq.Det*model.eq.detNC,
+      co2: model.eq.co2*(opts.co2||1), nit: model.eq.nit*(opts.n||1),
+      exportC:0, exportN:0, importC:0, importN:0,
+      o2: 80,
+      mods: [],
+      controls:{zon:1, regen:1, mens:0},
+      history:[], log:[], achievements:{}, eventsUsed:[], extinctLog:[]
+    };
+    st.start = {co2:st.co2, nit:st.nit};
+    st.total0 = totals(st);
+    pushHistory(st, null);
+    return st;
+  }
+
+  function totals(st){
+    var m = st.model, C=0, N=0;
+    m.P.forEach(function(p,i){ C+=st.B[i]; N+=st.B[i]*p.nc; });
+    var bioC=C, bioN=N;
+    C += st.Bd; N += st.Bd*NC_DEC; bioC+=st.Bd; bioN+=st.Bd*NC_DEC;
+    C += st.det + st.co2; N += st.detN + st.nit;
+    return {C:C+st.exportC-st.importC, N:N+st.exportN-st.importN, bioC:bioC, bioN:bioN,
+      det:st.det, detN:st.detN, co2:st.co2, nit:st.nit, expC:st.exportC, expN:st.exportN, impC:st.importC, impN:st.importN};
+  }
+
+  // ---------- 3. modificaties door omgeving en events ----------
+  function envFactors(st){
+    var m = st.model, hab = m.hab, c = st.controls, cx = st.mode==='complex';
+    var n = m.n;
+    var F = {r:new Array(n).fill(1), K:new Array(n).fill(1), mu:new Array(n).fill(1),
+             cm:new Array(n).fill(1), pm:new Array(n).fill(1), harvest:new Array(n).fill(0), nImport:0, dec:1};
+    // licht: lineair tot 100%, daarboven verzadiging
+    var licht = c.zon<=1 ? c.zon : 1+0.4*(c.zon-1);
+    var regen = c.regen;
+    m.P.forEach(function(p,i){
+      var s = p.s;
+      if (p.prod) F.r[i] *= licht;
+      if (hab.id==='bos'){
+        if (p.prod) F.K[i] *= regen<=1 ? 0.2+0.8*regen : 1+0.1*(regen-1);
+        if (s.droogtegevoelig) F.mu[i] *= regen<1 ? 1+3*(1-regen) : 1-0.2*(regen-1);
+        if (s.jacht) F.harvest[i] += s.jacht*c.mens;
+        if (hab.houtkap[s.id]) F.harvest[i] += hab.houtkap[s.id]*c.mens;
+      } else {
+        if (s.id==='fyto') F.K[i] *= regen<=1 ? 0.85+0.15*regen : (cx?1:1+0.3*(regen-1));
+        if (s.zoutgevoelig) F.mu[i] *= 1+1.5*Math.max(0,regen-1);
+        if (s.vangst) F.harvest[i] += s.vangst*c.mens;
+      }
+    });
+    if (hab.id==='noordzee' && cx && regen>1) F.nImport += (regen-1)*0.6*m.eq.upN;   // rivieren voeren nitraat aan
+    // events met looptijd
+    st.mods.forEach(function(md){
+      Object.keys(md.eff).forEach(function(key){
+        Object.keys(md.eff[key]).forEach(function(id){
+          var i = m.idx[id]; if (i===undefined) return;
+          F[key][i] *= md.eff[key][id];
+        });
+      });
+      if (md.nImport) F.nImport += md.nImport;
+      if (md.dec) F.dec *= md.dec;
+    });
+    return F;
+  }
+
+  function evDef(st, id){
+    var m = st.model, cx = st.mode==='complex';
+    // directe schade: {id: fractie die verdwijnt}, naar: 'det' of 'export'
+    var D = {
+      kap:{kill:{eik:0.4, struik:0.3}, naar:'export'},
+      ziekte:{kill:{konijn:0.7, vos:0.4}},
+      droogte:{kill:{slak:0.6}, mod:{rondes:2, eff:{K:{gras:0.5, bosbes:0.6}, mu:{slak:1.5}}}},
+      gif:{kill:{uil:0.5, vos:0.5, wolf:0.5, egel:0.3}, dec:0.9, mod:{rondes:3, eff:{}, dec:0.3}},
+      rupsen:{boost:{rups:3}, mod:{rondes:2, eff:{mu:{rups:0.5}, pm:{rups:0.4}}}},
+      olie:{kill:{rotgans:0.6, zeehond:0.4, zoo:0.4, fyto:0.3, zeegras:0.3}},
+      warm:{kill:{kabeljauw:0.4, spiering:0.3, wier:0.2}, naarKill:{kabeljauw:'export'}, mod:{rondes:3, eff:{mu:{kabeljauw:1.8, spiering:1.6, mossel:1.3}, K:{wier:0.7}}}},
+      overbevissing:{kill:{haring:0.6, kabeljauw:0.6, spiering:0.5}, naar:'export'},
+      eutro:{mod:{rondes:2, eff:cx?{}:{K:{fyto:2.2}, r:{fyto:1.3}}, nImport:cx?1.5*m.eq.upN:0}, nPulse:cx?1.0*m.eq.nit:0},
+      plastic:{kill:{zoo:0.3, mossel:0.3, krab:0.2}, mod:{rondes:3, eff:{cm:{zoo:0.7, mossel:0.7, krab:0.85}}}}
+    };
+    return D[id];
+  }
+
+  function applyEvent(st, id, R){
+    var m = st.model, d = evDef(st, id); if (!d) return;
+    var cx = st.mode==='complex';
+    if (d.kill) Object.keys(d.kill).forEach(function(sid){
+      var i = m.idx[sid]; if (i===undefined || st.extinct[i]) return;
+      var x = st.B[i]*d.kill[sid], p=m.P[i];
+      st.B[i] -= x; R.event[i] += x;
+      var naar = (d.naarKill && d.naarKill[sid]) || d.naar || 'det';
+      if (naar==='export'){
+        if (id==='kap'){ st.exportC += 0.7*x; st.exportN += 0.7*x*p.nc; st.det += 0.3*x; st.detN += 0.3*x*p.nc; }
+        else { st.exportC += x; st.exportN += x*p.nc; }
+      } else { st.det += x; st.detN += x*p.nc; }
+    });
+    if (d.boost) Object.keys(d.boost).forEach(function(sid){
+      var i = m.idx[sid]; if (st.extinct[i]) return;
+      var x = st.B[i]*(d.boost[sid]-1), p=m.P[i];
+      st.B[i] += x; st.importC += x; st.importN += x*p.nc; R.eventGain[i]+=x;
+    });
+    if (d.dec && cx){
+      var x = st.Bd*d.dec; st.Bd -= x; st.det += x; st.detN += x*NC_DEC; R.decEvent = x;
+    }
+    if (d.nPulse){ st.nit += d.nPulse; st.importN += d.nPulse; }
+    if (d.mod) st.mods.push({id:id, rondes:d.mod.rondes, eff:d.mod.eff||{}, nImport:d.mod.nImport||0, dec:(cx&&d.mod.dec)||0});
+  }
+
+  // ---------- 4. één ronde (jaar) doorrekenen ----------
+  function nextRound(st, eventId){
+    var m = st.model, P = m.P, n = m.n, cx = st.mode==='complex';
+    var R = {pred:[], loss:{}, event:new Array(n).fill(0), eventGain:new Array(n).fill(0),
+      eaten:[], gain:new Array(n).fill(0), death:new Array(n).fill(0), hunger:new Array(n).fill(0),
+      harvest:new Array(n).fill(0), predBy:[], satAvg:new Array(n).fill(0), flow:[], decEvent:0,
+      start:st.B.slice(), o2min:st.o2, fNavg:0, eatC:0, growC:0, faeC:0, respCons:0, fixC:0, decResp:0, decUp:0, harvC:0};
+    for (var a=0;a<n;a++){ R.predBy.push(new Array(n).fill(0)); }
+    if (eventId){ applyEvent(st, eventId, R); st.eventsUsed.push({ronde:st.ronde+1, id:eventId}); }
+    R.activeMods = st.mods.map(function(md){ return {id:md.id, eff:md.eff}; });
+    var F = envFactors(st);
+    var SUBS = m.sub, dt = 1/SUBS;
+    var fC = 1, fN = 1;
+    var hab = m.hab, isBos = hab.id==='bos';
+    var DinFlux = 0, decResp = 0, dinPrev = 0;
+
+    for (var k=0;k<SUBS;k++){
+      // nutriënt- en CO2-factoren
+      if (cx){
+        var nn = st.nit/(st.nit+m.eq.nit), nn0 = 0.5;
+        fN = nn/nn0;                        // 0..2, 1 bij evenwicht
+        var kc = isBos?0.5:0.1;
+        fC = (st.co2/(st.co2+kc*m.eq.co2)) / (1/(1+kc));
+        if (F.nImport){ var imp = F.nImport*dt; st.nit += imp; st.importN += imp; }
+      }
+      R.fNavg += fN/SUBS;
+      var verzuring = cx && !isBos ? Math.max(0, st.co2/m.eq.co2 - 1) : 0;
+      var o2eff = !isBos ? clamp((50-st.o2)/50,0,1) : 0;
+      var anox = !isBos ? clamp((15-st.o2)/15,0,1) : 0;
+
+      var out = new Array(n).fill(0);
+      var cons = []; // [i][dietIndex]
+      var natD = new Array(n).fill(0), harv = new Array(n).fill(0);
+      // consumenten: gewenste opname
+      for (var i=0;i<n;i++){
+        var p = P[i];
+        if (p.prod || st.extinct[i] || st.B[i]<=0){ cons.push(null); continue; }
+        var Fsum = 0;
+        p.diet.forEach(function(d){ if (!st.extinct[d.j]) Fsum += d.w*F.pm[d.j]*st.B[d.j]; });
+        var sat = Fsum/(Fsum+p.H);
+        R.satAvg[i] += sat/SUBS;
+        var want = dt*p.cmax*F.cm[i]*st.B[i]*sat;
+        var row = p.diet.map(function(d){
+          if (st.extinct[d.j] || Fsum<=0) return 0;
+          var c = want*(d.w*F.pm[d.j]*st.B[d.j])/Fsum;
+          out[d.j] += c; return c;
+        });
+        cons.push(row);
+        var ratio = sat/SAT0;
+        var hm = 1 + 1.5*clamp((0.6-ratio)/0.6, 0, 1);   // honger: tot 2,5x sterfte
+        R.hunger[i] += (hm-1)/SUBS;
+        var mm = F.mu[i];
+        if (p.s.kalk) mm *= 1+1.0*verzuring;
+        if (p.s.o2) mm *= 1+(4*o2eff+40*anox)*p.s.o2;
+        natD[i] = dt*(p.mLin*hm*mm + p.q*st.B[i])*st.B[i];
+        harv[i] = dt*F.harvest[i]*st.B[i];
+        out[i] += natD[i] + harv[i];
+      }
+      // producenten: afval en terugsterven, oogst (houtkap)
+      var grossP = new Array(n).fill(0);
+      var needC = 0, needN = 0;
+      for (var j=0;j<n;j++){
+        var q = P[j];
+        if (!q.prod || st.extinct[j] || st.B[j]<=0) continue;
+        var Kf = F.K[j], rf = F.r[j];
+        if (cx){
+          var fn = fN;
+          if (q.s.nGevoelig) fn = Math.min(fN,1)*(1-0.45*Math.max(0,fN-1));
+          Kf *= Math.max(0.25, Math.min(fn, 2.5));
+          rf *= Math.min(fn, 1.6)*fC;
+        }
+        var Keff = q.K*Kf;
+        natD[j] = dt*q.m*st.B[j];
+        if (st.B[j] > Keff) natD[j] += dt*0.8*(st.B[j]-Keff);
+        harv[j] = dt*F.harvest[j]*st.B[j];
+        out[j] += natD[j] + harv[j];
+        var g = dt*q.r*rf*st.B[j]*Math.max(0, 1-st.B[j]/Keff);
+        grossP[j] = g; needC += g; needN += g*q.nc;
+      }
+      // begrenzen: niemand verliest meer dan 50% per deelstap
+      var scale = new Array(n).fill(1);
+      for (var j2=0;j2<n;j2++){ if (out[j2] > 0.5*st.B[j2] && out[j2]>0) scale[j2] = 0.5*st.B[j2]/out[j2]; }
+      // CO2 en N beperken plantengroei (alleen complex)
+      var limP = 1;
+      if (cx){
+        if (needC > 0.5*st.co2) limP = Math.min(limP, 0.5*st.co2/needC);
+        if (needN > 0.9*st.nit) limP = Math.min(limP, 0.9*st.nit/Math.max(needN,1e-12));
+      }
+      // boeken: begrazing/predatie
+      var dB = new Array(n).fill(0);
+      for (var i2=0;i2<n;i2++){
+        var row2 = cons[i2]; if (!row2) continue;
+        var p2 = P[i2], I = 0, IN = 0;
+        p2.diet.forEach(function(d,di){
+          var c = row2[di]*scale[d.j];
+          I += c; IN += c*P[d.j].nc; dB[d.j] -= c;
+          R.predBy[d.j][i2] += c;
+        });
+        var G = p2.e*I;
+        if ((1-p2.f)*IN < G*p2.nc) G = (1-p2.f)*IN/p2.nc;   // stikstof beperkt groei
+        var fae = p2.f*I, faeN = p2.f*IN;
+        var resp = I - G - fae;
+        var exN = IN - faeN - G*p2.nc;
+        dB[i2] += G; R.gain[i2] += G;
+        R.eatC += I; R.growC += G; R.faeC += fae; R.respCons += resp;
+        st.det += fae; st.detN += faeN; DinFlux += fae;
+        st.co2 += resp; st.nit += exN;
+      }
+      // sterfte en oogst
+      for (var i3=0;i3<n;i3++){
+        if (st.extinct[i3]) continue;
+        var p3 = P[i3];
+        var d3 = natD[i3]*scale[i3], h3 = harv[i3]*scale[i3];
+        dB[i3] -= d3 + h3;
+        R.death[i3] += d3; R.harvest[i3] += h3;
+        st.det += d3; st.detN += d3*p3.nc; DinFlux += d3;
+        st.exportC += h3; st.exportN += h3*p3.nc; R.harvC += h3;
+        if (p3.prod){
+          var g3 = grossP[i3]*limP;
+          dB[i3] += g3; R.gain[i3] += g3; R.fixC += g3;
+          if (cx){ st.co2 -= g3; st.nit -= g3*p3.nc; }
+        }
+      }
+      for (var i4=0;i4<n;i4++){ st.B[i4] = Math.max(0, st.B[i4]+dB[i4]); }
+      // reducenten
+      if (cx){
+        var D = m.dec;
+        var Ud = dt*D.cmax*F.dec*st.Bd*st.det/(st.det+D.H);
+        if (Ud > 0.5*st.det) Ud = 0.5*st.det;
+        var dnc = st.det>0 ? st.detN/st.det : 0;
+        var UN = Ud*dnc, Gd = CUE*Ud;
+        var minN = UN - Gd*NC_DEC;
+        if (minN < 0 && -minN > 0.9*st.nit){         // te weinig stikstof: groei geremd
+          Gd = (UN + 0.9*st.nit)/NC_DEC; minN = UN - Gd*NC_DEC;
+        }
+        var respD = Ud - Gd;
+        var deathD = dt*(D.mLin + D.q*st.Bd)*st.Bd;
+        st.det -= Ud; st.detN -= UN;
+        st.Bd += Gd - deathD;
+        st.det += deathD; st.detN += deathD*NC_DEC;
+        st.co2 += respD; st.nit += minN;
+        decResp += respD; R.decResp += respD; R.decUp += Ud;
+        // overschot nitraat verdwijnt: uitspoeling (bos) of denitrificatie tot N2 (zee, sneller bij weinig zuurstof)
+        if (st.nit > m.eq.nit){
+          var rate = isBos ? 0.15 : 0.3*(1+2*clamp((50-st.o2)/50,0,1));
+          var lost = dt*rate*(st.nit-m.eq.nit);
+          st.nit -= lost; st.exportN += lost; st.lostN = (st.lostN||0) + lost;
+        }
+        // sporen: bodemleven herstelt vanuit dode resten
+        var floor = 0.003*D.B0;
+        if (st.Bd < floor){
+          var add = Math.min(floor-st.Bd, 0.1*st.det);
+          st.Bd += add; st.det -= add; st.detN -= add*dnc;
+          st.nit -= add*(NC_DEC-dnc);
+        }
+      }
+      // zuurstof op de bodem (Noordzee)
+      if (!isBos){
+        var verbruik;
+        if (cx) verbruik = (respD/dt)/((1-CUE)*m.eq.U);
+        else verbruik = ((DinFlux-dinPrev)/dt)/m.eq.DinC;
+        dinPrev = DinFlux;
+        st.o2 += dt*(2*(100-st.o2) - 40*Math.pow(Math.max(0,verbruik),1.7));
+        st.o2 = clamp(st.o2, 0, 100);
+        if (st.o2 < R.o2min) R.o2min = st.o2;
+      }
+    }
+    // looptijd events
+    st.mods.forEach(function(md){ md.rondes--; });
+    st.mods = st.mods.filter(function(md){ return md.rondes>0; });
+    st.ronde++;
+    // uitsterven
+    var newExt = [];
+    P.forEach(function(p,i){
+      if (st.extinct[i]) return;
+      if (st.B[i] < p.B0*(p.prod?0.01:0.02)){
+        st.det += st.B[i]; st.detN += st.B[i]*p.nc; st.B[i]=0; st.extinct[i]=true;
+        newExt.push(i); st.extinctLog.push({ronde:st.ronde, i:i});
+      }
+    });
+    R.newExt = newExt; R.eventId = eventId||null;
+    R.flowNow = R.predBy;
+    R.F = F;
+    pushHistory(st, R);
+    R.unlocked = checkAchievements(st, R);
+    R.uitleg = explain(st, R);
+    st.lastReport = R;
+    return R;
+  }
+
+  function pushHistory(st, R){
+    st.history.push({ronde:st.ronde, B:st.B.slice(), Bd:st.Bd, o2:st.o2, tot:totals(st), event:R?R.eventId:null});
+  }
+
+
+  // ---------- 5. prestaties ----------
+  var ACH = [
+    {id:'ranger', naam:'Echte Ranger', icoon:'\u{1F3C5}', tekst:'15 rondes zonder uitsterven, met minstens één verstoring en vijf rondes herstel daarna.'},
+    {id:'cascade', naam:'Voedselweb verschuift', icoon:'\u{1F30A}', tekst:'Een toppredator is verdwenen; een consument staat op minstens 140% en een andere soort op hooguit 50%. Onderzoek zelf het verband.'},
+    {id:'dodezone', naam:'Dode zone', icoon:'\u{1F480}', tekst:'De zuurstof op de zeebodem raakt (bijna) op door een algenbloei. Alleen in de Noordzee.'},
+    {id:'apocalyps', naam:'Apocalyps', icoon:'\u{1F311}', tekst:'Het ecosysteem stort in: er zijn minder dan 3 soorten over.'},
+    {id:'crisis', naam:'Crisismanager', icoon:'\u{1F6E1}️', tekst:'3 rondes achter elkaar een ander event, zonder dat er een soort uitsterft (ook niet de ronde erna).'}
+  ];
+  function checkAchievements(st, R){
+    var m = st.model, got = [], A = st.achievements;
+    function un(id){ if (!A[id]){ A[id] = st.ronde; got.push(id); } }
+    if (st.ronde>=15 && st.extinctLog.length===0 && st.eventsUsed.some(function(ev){return ev.ronde<=st.ronde-5;})) un('ranger');
+    if (m.hab.id==='noordzee' && R.o2min<=5) un('dodezone');
+    if (alive(st) < 3) un('apocalyps');
+    var topIdx = m.hab.top.map(function(id){ return m.idx[id]; });
+    if (topIdx.some(function(i){ return st.extinct[i]; })){
+      var up = false, down = false;
+      m.P.forEach(function(p,i){
+        if (st.extinct[i] || p.groep==='top') return;
+        var x = st.B[i]/p.B0;
+        if (!p.prod && x>=1.4) up = true;
+        if (x<=0.5) down = true;
+      });
+      if (up && down) un('cascade');
+    }
+    // crisis: events in rondes r-3, r-2, r-1 verschillend; geen uitsterven in r-3..r
+    var r = st.ronde;
+    var evs = [r-3,r-2,r-1].map(function(x){ var f = st.eventsUsed.filter(function(e){return e.ronde===x;})[0]; return f?f.id:null; });
+    if (evs.every(function(x){return x;}) && evs[0]!==evs[1] && evs[1]!==evs[2] && evs[0]!==evs[2]){
+      if (!st.extinctLog.some(function(e){ return e.ronde>=r-3 && e.ronde<=r; })) un('crisis');
+    }
+    return got;
+  }
+
+  // ---------- 6. uitleg: waarom veranderde een soort? ----------
+  function eqCons(m){
+    if (m._eqc) return m._eqc;
+    var C = m.P.map(function(){ return new Array(m.n).fill(0); });
+    m.P.forEach(function(p,k){ if (!p.prod) p.diet.forEach(function(d){ C[d.j][k] = p.I*d.share; }); });
+    m._eqc = C; return C;
+  }
+  function pct(x){ return Math.round(x*100); }
+  function explain(st, R){
+    var m = st.model, P = m.P, C0 = eqCons(m), hab = m.hab, cx = st.mode==='complex';
+    var res = [];
+    P.forEach(function(p,i){
+      var b0 = R.start[i], b1 = st.B[i];
+      if (b0<=0) return;
+      var ch = b1/b0 - 1;
+      var avg = Math.max((b0+b1)/2, 1e-9);
+      var redenen = [];
+      if (R.newExt.indexOf(i)>=0) redenen.push({s:9, t:'is uitgestorven'});
+      var evNaam = function(id){ var f = hab.events.filter(function(x){return x.id===id;})[0]; return f?f.naam.toLowerCase():id; };
+      if (R.event[i]>0) redenen.push({s:R.event[i]/b0*3, t:'getroffen door '+evNaam(R.eventId)});
+      if (R.eventGain[i]>0) redenen.push({s:R.eventGain[i]/b0, t:evNaam(R.eventId)+': veel rupsen erbij'});
+      (R.activeMods||[]).forEach(function(md){
+        if (md.id===R.eventId && R.event[i]>0) return;
+        var slecht = false, goed = false;
+        Object.keys(md.eff).forEach(function(key){
+          var v = md.eff[key][p.id]; if (v===undefined) return;
+          var bad = (key==='mu') ? v>1 : v<1;
+          if (key==='pm') bad = false;          // minder predatie is gunstig
+          if (key==='pm' || (key==='mu' && v<1)) goed = true; else if (bad) slecht = true;
+        });
+        if (slecht && ch<0) redenen.push({s:0.8, t:'gevolgen van '+evNaam(md.id)});
+        if (goed && ch>0) redenen.push({s:0.8, t:'gevolgen van '+evNaam(md.id)});
+      });
+      if (R.harvest[i]>0.02*avg && ch<0.02) redenen.push({s:R.harvest[i]/avg*2, t: hab.id==='bos'?(p.prod?'houtkap':'jacht'):'visserij'});
+      // predatie t.o.v. normaal
+      var meer = null, minder = null;
+      P.forEach(function(q,k){
+        var nu = R.predBy[i][k]/avg, norm = C0[i][k]/p.B0;
+        if (norm<=0) return;
+        var d = nu - norm;
+        if (d>0 && (!meer || d>meer.d)) meer = {k:k, d:d};
+        if (d<0 && (!minder || d<minder.d)) minder = {k:k, d:d};
+      });
+      var tot0 = (p.prod? p.gross : p.I*p.e) / p.B0 || 1;
+      if (meer && ch<0) redenen.push({s:meer.d/tot0, t: (p.prod?'meer opgegeten door ':'meer opgegeten door ')+P[meer.k].naam.toLowerCase()});
+      if (minder && ch>0) redenen.push({s:-minder.d/tot0, t: st.extinct[minder.k] ? (P[minder.k].naam+' is er niet meer om ze op te eten') : 'minder opgegeten door '+P[minder.k].naam.toLowerCase()});
+      if (!p.prod){
+        var satR = R.satAvg[i]/SAT0;
+        if (R.hunger[i]>0.1 && ch<0) redenen.push({s:R.hunger[i]*1.5, t:'honger: te weinig voedsel'});
+        else if (satR<0.85 && ch<0) redenen.push({s:(1-satR), t:'minder voedsel'});
+        if (satR>1.15 && ch>0) redenen.push({s:(satR-1), t:'meer voedsel'});
+        if (p.s.o2 && R.o2min<40 && ch<0) redenen.push({s:(40-R.o2min)/20*p.s.o2, t:'zuurstoftekort op de bodem'});
+        if (p.s.droogtegevoelig && st.controls.regen<0.7 && ch<0) redenen.push({s:(1-st.controls.regen), t:'droogte'});
+        if (p.s.zoutgevoelig && st.controls.regen>1.3 && ch<0) redenen.push({s:(st.controls.regen-1), t:'het water wordt te zoet'});
+        if (p.s.kalk && cx && st.co2>1.3*m.eq.co2 && ch<0) redenen.push({s:(st.co2/m.eq.co2-1)*0.6, t:'verzuring (veel CO₂ lost op in zeewater)'});
+      } else {
+        if (st.controls.zon<0.8 && ch<0) redenen.push({s:1-st.controls.zon, t:'te weinig licht'});
+        if (st.controls.zon>1.2 && ch>0) redenen.push({s:(st.controls.zon-1)*0.5, t:'meer licht'});
+        if (hab.id==='bos' && st.controls.regen<0.7 && ch<0) redenen.push({s:1-st.controls.regen, t:'te weinig water'});
+        if (cx && R.fNavg<0.8 && ch<0) redenen.push({s:(1-R.fNavg), t:'te weinig stikstof (nitraat) in de '+(hab.id==='bos'?'bodem':'zee')});
+        if (cx && R.fNavg>1.2 && ch>0) redenen.push({s:(R.fNavg-1), t:'veel stikstof (nitraat): extra groei'});
+        if (cx && R.fNavg>1.2 && ch<0 && p.s.nGevoelig) redenen.push({s:(R.fNavg-1), t:'veel stikstof remt bosbes in dit model'});
+        if (cx && st.co2 < 0.6*m.eq.co2 && ch<0) redenen.push({s:1-st.co2/m.eq.co2, t:'te weinig CO₂ voor fotosynthese'});
+      }
+      redenen.sort(function(a,b){ return b.s-a.s; });
+      res.push({i:i, ch:ch, redenen:redenen.slice(0,2).map(function(r){return r.t;})});
+    });
+    if (cx && R.decEvent) res.push({i:-1, ch:-0.9, redenen:['bodemleven vergiftigd: dode resten stapelen zich op']});
+    res.sort(function(a,b){ return Math.abs(Math.log(1+b.ch))-Math.abs(Math.log(1+a.ch)); });
+    return res;
+  }
+
+  function alive(st){ return st.extinct.filter(function(x){return !x;}).length; }
+
+  return {ACH:ACH, CFG:CFG, newGame:newGame, explain:explain, nextRound:nextRound, totals:totals, design:design, alive:alive, evDef:evDef, get SAT0(){return CFG.sat;}};
+})();
+if (typeof module !== 'undefined') module.exports = ECO_ENGINE;
+
+/* Apart stoffenmodel zodat bos/zee ongewijzigd blijven. Alle C/N-stromen worden geboekt.
+ * Eén ronde = jaar, 600 substeps. Fosfaat voldoende verondersteld, NH4/NO3 samen.
+ */
+(function(E){
+'use strict';
+const baseNew=E.newGame,baseNext=E.nextRound,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const CUE=.3,NC=.2;
+function sync(s){s.det=s.land.det+s.water.det;s.detN=s.land.detN+s.water.detN;s.nit=s.land.nit+s.water.nit;s.Bd=s.land.Bd+s.water.Bd;}
+function poolFor(s,p){return s[p.s.zone||'land'];}
+function setup(s){const m=s.model;const zones={land:{input:0,inputN:0,wormI:0,up:0},water:{input:0,inputN:0,wormI:0,up:0}};
+ m.P.forEach(p=>{let z=zones[p.s.zone];if(p.prod){z.input+=p.m*p.B0;z.inputN+=p.m*p.B0*p.nc;z.up+=p.gross*p.nc;}else{let inputN=p.diet.reduce((v,d)=>v+p.I*d.share*m.P[d.j].nc,0);if(p.s.groep==='detritivoor'){z.wormI+=p.I;inputN=p.I*.09;}z.input+=p.f*p.I+p.mu*p.B0;z.inputN+=p.f*inputN+p.mu*p.B0*p.nc;}});
+ for(const name of ['land','water']){const z=zones[name],use=Math.max(1,(z.input-z.wormI)/(1-CUE)),det=use*(name==='land'?1.5:.6),Bd=det*.03;const nc=Math.max(.07,Math.min(.14,(z.inputN+CUE*use*NC)/(use+z.wormI)));
+ s[name]={det,detN:det*nc,nit:Math.max(10,z.up*.5),Bd};m[name]={det0:det,Bd0:Bd,nit0:s[name].nit,use,mu:CUE*use/Bd,cmax:use/(Bd*.3),H:det*(.7/.3)};}
+ s.meadowTotals={runoff:0,grassYield:0,minO2:80};s.controls={zon:1,regen:1,mens:0,maaien:0,buffer:false};s.meadowReport={runoff:0,mowC:0,mestN:0,mestC:0,mineralLand:0,mineralWater:0,shadeLand:1,shadeWater:1};sync(s);m.dec.B0=s.Bd;m.eq.Det=s.det;m.eq.nit=s.nit;s.start={nit:s.nit,co2:s.co2};s.total0=E.totals(s);s.history=[];history(s,null);
+}
+function history(s,R){s.history.push({ronde:s.ronde,B:s.B.slice(),Bd:s.Bd,o2:s.o2,tot:E.totals(s),event:R?R.eventId:null,landN:s.land.nit,waterN:s.water.nit,runoff:R?R.meadow.runoff:0,mowC:R?R.meadow.mowC:0});}
+E.newGame=function(h,mode,opts){const s=baseNew(h,h==='weide'?'complex':mode,opts);if(h==='weide'){setup(s);const f=opts&&opts.n||1;s.land.nit*=f;s.water.nit*=f;sync(s);s.total0=E.totals(s);s.history=[];history(s,null);}return s;};
+function manure(s,amount,R){const c=400*amount,n=32*amount;s.land.det+=c;s.land.detN+=n*.7;s.land.nit+=n*.3;s.importC+=c;s.importN+=n;R.meadow.mestN+=n;R.meadow.mestC+=c;}
+function remove(s,id,f,R){let i=s.model.idx[id],p=s.model.P[i],x=s.B[i]*f;s.B[i]-=x;s.exportC+=x;s.exportN+=x*p.nc;R.harvest[i]+=x;R.harvC+=x;R.meadow.mowC+=p.s.zone==='land'?x:0;}
+E.nextRound=function(s,event){if(s.hab!=='weide')return baseNext(s,event);
+const m=s.model,P=m.P,n=m.n,dt=1/600,R={eventId:event||null,event:Array(n).fill(0),eventGain:Array(n).fill(0),gain:Array(n).fill(0),death:Array(n).fill(0),harvest:Array(n).fill(0),hunger:Array(n).fill(0),satAvg:Array(n).fill(0),predBy:Array.from({length:n},()=>Array(n).fill(0)),start:s.B.slice(),o2min:s.o2,newExt:[],unlocked:[],uitleg:[],eatC:0,growC:0,faeC:0,respCons:0,fixC:0,decResp:0,decUp:0,harvC:0,F:{pm:Array(n).fill(1)},meadow:{runoff:0,mowC:0,mestN:0,mestC:0,mineralLand:0,mineralWater:0,shadeLand:1,shadeWater:1}};
+if(event){s.eventsUsed.push({ronde:s.ronde+1,id:event});if(event==='mestpiek')manure(s,2,R);if(event==='plensbui')s.mods.push({id:event,rondes:2,eff:{}});if(event==='kroosoogst')remove(s,'kroos',.7,R);if(event==='hooien'){remove(s,'raaigras',.5,R);remove(s,'pinkster',.3,R);}}
+const wet=s.mods.some(x=>x.id==='plensbui')?2:1;
+for(let k=0;k<600;k++){
+ manure(s,s.controls.mens*dt,R);
+ const runoff=Math.min(s.land.nit*.2,dt*.7*s.controls.regen*wet*(s.controls.buffer?.25:1)*Math.max(0,s.land.nit-m.land.nit0));s.land.nit-=runoff;s.water.nit+=runoff;R.meadow.runoff+=runoff;
+ const rr=id=>s.B[m.idx[id]]/P[m.idx[id]].B0;
+ const shadeL=Math.exp(-1.8*Math.max(0,rr('raaigras')-1)),shadeW=Math.exp(-.75*Math.max(0,rr('slootalg')-1)-1.1*Math.max(0,rr('kroos')-1));R.meadow.shadeLand+=shadeL*dt;R.meadow.shadeWater+=shadeW*dt;
+ const dB=Array(n).fill(0),remaining=s.B.map(b=>.35*b);
+ for(let i=0;i<n;i++){
+ const p=P[i];if(p.prod||s.extinct[i])continue;const z=poolFor(s,p),worm=p.groep==='detritivoor';let fsum=worm?z.det/m.land.det0:p.diet.reduce((v,d)=>v+d.w*s.B[d.j],0);const sat=fsum/(fsum+p.H),want=dt*p.cmax*s.B[i]*sat;R.satAvg[i]+=sat*dt;let intake=0,IN=0;
+ if(worm){intake=Math.min(want,z.det*.2);IN=intake*z.detN/Math.max(z.det,1e-12);z.det-=intake;z.detN-=IN;}
+ else p.diet.forEach(d=>{const c=Math.min(remaining[d.j],fsum>0?want*d.w*s.B[d.j]/fsum:0);remaining[d.j]-=c;dB[d.j]-=c;intake+=c;IN+=c*P[d.j].nc;R.predBy[d.j][i]+=c;});
+ const growth=Math.min(p.e*intake,(1-p.f)*IN/p.nc),fae=p.f*intake,resp=intake-growth-fae,exN=IN*(1-p.f)-growth*p.nc;dB[i]+=growth;R.gain[i]+=growth;z.det+=fae;z.detN+=p.f*IN;z.nit+=exN;s.co2+=resp;R.eatC+=intake;R.growC+=growth;R.faeC+=fae;R.respCons+=resp;
+ const hunger=1+1.5*clamp((.6-sat/.3)/.6,0,1);R.hunger[i]+=(hunger-1)*dt;const o2=p.s.o2?1+p.s.o2*(4*clamp((50-s.o2)/50,0,1)+35*clamp((15-s.o2)/15,0,1)):1;
+ const death=Math.min(remaining[i],dt*(p.mLin*hunger*o2+p.q*s.B[i])*s.B[i]);remaining[i]-=death;dB[i]-=death;z.det+=death;z.detN+=death*p.nc;R.death[i]+=death;
+ }
+ for(let i=0;i<n;i++){
+ const p=P[i];if(!p.prod||s.extinct[i])continue;const z=poolFor(s,p),z0=m[p.s.zone],fn=2*z.nit/(z.nit+z0.nit0),fc=1.3*s.co2/(s.co2+.3*m.eq.co2);let light=s.controls.zon<=1?s.controls.zon:1+.4*(s.controls.zon-1),kf=1;
+ if(p.id==='pinkster'){light*=shadeL;kf=shadeL;}
+ if(p.id==='hoornblad'){light*=shadeW;kf=shadeW;}
+ if(p.id==='slootalg')light*=Math.exp(-.9*Math.max(0,rr('kroos')-1));
+ if(p.s.zone==='land')kf*=.25+.75*Math.min(s.controls.regen,1.2);
+ const response=p.id==='raaigras'?Math.pow(fn,1.5):fn;const K=p.K*Math.max(.1,kf*response),want=dt*p.r*light*response*fc*s.B[i]*Math.max(0,1-s.B[i]/K);
+ const grow=Math.max(0,Math.min(want,s.co2*.15,z.nit*.15/p.nc));dB[i]+=grow;s.co2-=grow;z.nit-=grow*p.nc;R.gain[i]+=grow;R.fixC+=grow;
+ const death=Math.min(remaining[i],dt*(p.m*s.B[i]+.8*Math.max(0,s.B[i]-K)));remaining[i]-=death;dB[i]-=death;z.det+=death;z.detN+=death*p.nc;R.death[i]+=death;
+ if(p.s.zone==='land'){const cut=Math.min(remaining[i],dt*s.controls.maaien*(p.id==='raaigras'?.65:.9)*s.B[i]);remaining[i]-=cut;dB[i]-=cut;s.exportC+=cut;s.exportN+=cut*p.nc;R.harvest[i]+=cut;R.harvC+=cut;R.meadow.mowC+=cut;}
+ }
+ s.B=s.B.map((b,i)=>Math.max(0,b+dB[i]));
+ let waterResp=0;
+ for(const name of ['land','water']){const z=s[name],q=m[name],uptake=Math.min(z.det*.2,dt*q.cmax*z.Bd*z.det/(z.det+q.H)),nc=z.detN/Math.max(z.det,1e-12),un=uptake*nc,growth=Math.max(0,Math.min(CUE*uptake,(un+.15*z.nit)/NC)),minN=un-growth*NC,resp=uptake-growth,death=Math.min(z.Bd*.2,dt*q.mu*(.7+.3*z.Bd/q.Bd0)*z.Bd);z.det-=uptake;z.detN-=un;z.Bd+=growth-death;z.det+=death;z.detN+=death*NC;z.nit+=minN;s.co2+=resp;R.decResp+=resp;R.decUp+=uptake;R.meadow[name==='land'?'mineralLand':'mineralWater']+=minN;if(name==='water')waterResp=resp;
+ // Small, explicit export of excess mineral nitrogen. Never deletes atoms.
+ const loss=dt*.04*Math.max(0,z.nit-q.nit0);z.nit-=loss;s.exportN+=loss;
+ }
+ const demand=waterResp/dt/((1-CUE)*m.water.use),cover=Math.exp(-.65*Math.max(0,rr('kroos')-1));s.o2=clamp(s.o2+dt*(2*cover*(100-s.o2)-40*Math.pow(Math.max(0,demand),1.4)),0,100);R.o2min=Math.min(R.o2min,s.o2);
+}
+R.meadow.shadeLand-=1;R.meadow.shadeWater-=1;s.mods.forEach(x=>x.rondes--);s.mods=s.mods.filter(x=>x.rondes>0);s.ronde++;
+P.forEach((p,i)=>{if(!s.extinct[i]&&s.B[i]<p.B0*(p.prod?.01:.02)){const z=poolFor(s,p);z.det+=s.B[i];z.detN+=s.B[i]*p.nc;s.B[i]=0;s.extinct[i]=true;R.newExt.push(i);s.extinctLog.push({ronde:s.ronde,i});}if(R.start[i]<=0)return;const ch=s.B[i]/R.start[i]-1;let why=[];if(R.newExt.includes(i))why.push('lokaal uitgestorven');if(R.harvest[i]>0&&ch<0)why.push('biomassa gemaaid of geoogst en afgevoerd');if(p.id==='pinkster'&&R.meadow.shadeLand<.85&&ch<0)why.push('het dichtere grasdek neemt licht en groeiruimte weg');if(p.id==='hoornblad'&&R.meadow.shadeWater<.85&&ch<0)why.push('algen en kroos nemen licht weg');if(!p.prod&&ch<0&&R.satAvg[i]<.27)why.push('minder beschikbaar voedsel');if(p.s.o2&&ch<0&&R.o2min<50)why.push('zuurstoftekort in de sloot');if(p.prod&&ch>0&&R.meadow.mestN>0)why.push('meer voedingsstoffen kunnen de groei versterken');R.uitleg.push({i,ch,redenen:why.slice(0,2)});});R.uitleg.sort((a,b)=>Math.abs(b.ch)-Math.abs(a.ch));
+s.meadowTotals.runoff+=R.meadow.runoff;s.meadowTotals.grassYield+=R.harvest[m.idx.raaigras];s.meadowTotals.minO2=Math.min(s.meadowTotals.minO2,R.o2min);s.meadowReport=R.meadow;sync(s);s.lastReport=R;history(s,R);
+return R;
+};
+// Restore dynamic model constants after JSON saves, without resetting the live stocks.
+E.restoreMeadow=function(s){const tmp=E.newGame('weide','complex',{});s.model=tmp.model;return s;};
+})(ECO_ENGINE);
+
+</script>
+<script>
+// ===== Ecosysteemlab – interface =====
+(function(){
+  'use strict';
+  var E = ECO_ENGINE;
+  var $ = function(id){ return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var G = {hab:'bos', mode:'simpel', st:null, sel:null, chart:'groep', pendingEvent:null};
+
+  var ROWS = {
+    weide:[['reiger'],['kikker','stekelbaars'],['veldmuis','oranjetip','sprinkhaan','watervlo','poelslak'],['raaigras','pinkster','slootalg','kroos','hoornblad'],['regenworm']],
+    bos:[['vos','wolf'],['egel','mees','wezel','uil'],['slak','rups','muis','konijn','hert'],['gras','bosbes','eik','struik']],
+    noordzee:[['kabeljauw','zeehond'],['zeester','krab','haring','spiering'],['rotgans','zeeegel','wadslak','mossel','zoo'],['zeegras','wier','slikalg','fyto']]
+  };
+  var ROW_Y = [62, 200, 338, 476], DEC_Y = 600, NW = 168, NH = 74;
+  var LVL = {producent:'Producent', herbivoor:'Herbivoor', carnivoor:'Kleine carnivoor / alleseter', top:'Toppredator', reducent:'Reducent', detritivoor:'Afvaleter'};
+  var LVL_BG = {producent:'var(--lv-prod)', herbivoor:'var(--lv-herb)', carnivoor:'var(--lv-carn)', top:'var(--lv-top)', reducent:'var(--lv-red)', detritivoor:'var(--lv-red)'};
+  var GROUPS = [
+    {key:'producent', naam:'Producenten', col:'#2e7d32'},
+    {key:'herbivoor', naam:'Herbivoren', col:'#d08a00'},
+    {key:'carnivoor', naam:'Kleine carnivoren', col:'#2563a8'},
+    {key:'top', naam:'Toppredatoren', col:'#a3306f'}, {key:'detritivoor',naam:'Afvaleters',col:'#8a6a3f'}
+  ];
+
+  function fmt(x){
+    if (x>=1000) return Math.round(x).toLocaleString('nl-NL');
+    if (x>=100) return Math.round(x).toString();
+    if (x>=10) return x.toFixed(1).replace('.',',');
+    if (x>=1) return x.toFixed(2).replace('.',',');
+    return x.toFixed(3).replace('.',',');
+  }
+  function pctTxt(x){ return Math.round(x*100)+'%'; }
+  function el(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function h(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // ================= START =================
+  function setPressed(sel, attr, val){
+    document.querySelectorAll(sel).forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute(attr)===val ? 'true':'false'); });
+  }
+  function startHints(){
+    var c = +$('sCo2').value, n = +$('sN').value;
+    $('sCo2o').textContent = c+'%'; $('sNo').textContent = n+'%';
+    var land = G.hab!=='noordzee';
+    if(G.hab==='weide'){G.mode='complex';setPressed('.mode-btn','data-mode',G.mode);$('startCx').hidden=false;}document.querySelector('[data-mode=simpel]').disabled=G.hab==='weide';
+    $('sCo2h').textContent = c>120 ? (land?'Veel CO₂: planten groeien tot 20% sneller.':'Veel CO₂ lost op in zeewater: het water verzuurt. Slecht voor schelpdieren en zee-egels.')
+      : c<80 ? 'Weinig CO₂: planten kunnen minder fotosynthese doen.' : 'Normale hoeveelheid.';
+    $('sNh').textContent = n>150 ? (land?'Veel stikstof: grassen groeien hard, de bosbes kan er niet tegen.':'Veel nitraat: kans op algenbloei en zuurstoftekort.')
+      : n<75 ? 'Weinig stikstof: planten groeien langzamer tot er nitraat uit dode resten vrijkomt.' : 'Normale hoeveelheid.';
+    if(G.hab==='weide'){$('sCo2h').textContent='Beginvoorraad koolstof in het model. Geen berekening van verzuring.';$('sNh').textContent='Beginvoorraad beschikbare stikstof in bodem én sloot. Mest voeg je tijdens het spel toe.';}
+  }
+  function initStart(){
+    document.querySelectorAll('.hab-card').forEach(function(b){ b.addEventListener('click', function(){
+      G.hab = b.dataset.hab; setPressed('.hab-card','data-hab',G.hab); document.body.dataset.hab = G.hab; startHints();
+    }); });
+    document.querySelectorAll('.mode-btn').forEach(function(b){ b.addEventListener('click', function(){
+      G.mode = b.dataset.mode; setPressed('.mode-btn','data-mode',G.mode); $('startCx').hidden = G.mode!=='complex';
+    }); });
+    $('sCo2').addEventListener('input', startHints); $('sN').addEventListener('input', startHints);
+    $('btnStart').addEventListener('click', function(){
+      startGame(G.hab, G.mode, {co2:+$('sCo2').value/100, n:+$('sN').value/100});
+    });
+    startHints();
+  }
+
+  // ================= SPEL =================
+  function startGame(hab, mode, opts){
+    G.st = E.newGame(hab, mode, mode==='complex'?opts:{});mode=G.st.mode;G.hab=hab;G.mode=mode;
+    G.sel = null; G.pendingEvent = null;
+    document.body.dataset.hab = hab;
+    var H = ECO_DATA[hab];
+    $('start').hidden = true; $('game').hidden = false;
+    $('chipHab').textContent = H.naam;
+    $('chipMode').textContent = mode==='complex' ? 'Complex: met kringlopen' : 'Simpel: voedselweb';
+    $('cRegenL').textContent = H.neerslagNaam;
+    $('cMensL').textContent = H.mensNaam;
+    $('cZon').value = 100; $('cRegen').value = 100; $('cMens').value = 0;
+    $('cycCard').hidden = mode!=='complex';
+    $('o2Card').hidden = hab==='bos';$('meadowControls').hidden=hab!=='weide';$('meadowCard').hidden=hab!=='weide';$('cMow').value=0;$('cBuffer').checked=false;$('hO2').firstChild.textContent=hab==='weide'?'Zuurstof in de sloot ':'Zuurstof op de zeebodem ';$('hAch').closest('section').hidden=hab==='weide';
+    buildEvents(); buildWeb(); controlsChanged();
+    renderAll();
+    window.scrollTo(0,0);
+  }
+
+  function controlsChanged(){
+    var st = G.st, c = st.controls, H = ECO_DATA[st.hab];
+    c.zon = +$('cZon').value/100; c.regen = +$('cRegen').value/100; c.mens = +$('cMens').value/100;
+    $('cZono').textContent = pctTxt(c.zon); $('cRegeno').textContent = pctTxt(c.regen); $('cMenso').textContent = pctTxt(c.mens);
+    $('cZonh').textContent = c.zon===0 ? 'Donker: geen fotosynthese, planten en algen groeien niet.' : c.zon<0.7 ? 'Weinig licht: planten groeien langzaam.' : c.zon>1.3 ? 'Veel licht: snellere groei, maar steeds minder extra.' : 'Normaal.';
+    if(st.hab==='weide'){c.maaien=+$('cMow').value/100;c.buffer=$('cBuffer').checked;$('cMowo').textContent=Math.round(c.maaien*100)+'%';$('cRegenh').textContent='Regen beïnvloedt de plantengroei en het transport van overtollige stikstof naar de sloot.';$('cMensh').textContent=c.mens===0?'Geen extra mest.':'Jaarlijkse modelgift: '+Math.round(32*c.mens)+' kg N en '+Math.round(400*c.mens)+' kg C per modelhectare. Geen bemestingsadvies.';return;}
+    if (st.hab==='bos'){
+      $('cRegenh').textContent = c.regen<0.3 ? 'Extreme droogte: veel minder planten mogelijk, slakken sterven.' : c.regen<0.8 ? 'Droog: minder plantengroei, slakken krijgen het zwaar.' : c.regen>1.3 ? 'Nat: iets meer planten, goed voor slakken.' : 'Normaal.';
+      $('cMensh').textContent = c.mens===0 ? 'Natuurgebied: geen houtkap en geen jacht.' : 'Elk jaar: '+Math.round(8*c.mens)+'% van het hout gekapt, '+Math.round(12*c.mens)+'% van de herten en '+Math.round(30*c.mens)+'% van de vossen afgeschoten.';
+    } else {
+      $('cRegenh').textContent = c.regen<0.6 ? 'Weinig rivierwater: iets minder voedingsstoffen.' : c.regen>1.3 ? 'Veel zoet water: zeesterren en zee-egels lijden onder het lage zoutgehalte.'+(st.mode==='complex'?' Rivieren voeren extra nitraat aan.':'') : 'Normaal.';
+      $('cMensh').textContent = c.mens===0 ? 'Geen visserij.' : 'Elk jaar gevangen: '+Math.round(35*c.mens)+'% haring, '+Math.round(35*c.mens)+'% kabeljauw, '+Math.round(40*c.mens)+'% zandspiering, '+Math.round(20*c.mens)+'% mosselen.';
+    }
+  }
+
+  function buildEvents(){
+    var box = $('events'); box.innerHTML='';
+    ECO_DATA[G.st.hab].events.forEach(function(ev){
+      var b = h('button','ev','<span class="ic" aria-hidden="true">'+ev.icoon+'</span><span>'+esc(ev.naam)+'</span>');
+      b.type='button'; b.dataset.ev = ev.id; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        G.pendingEvent = G.pendingEvent===ev.id ? null : ev.id;
+        renderEvents();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderEvents(){
+    var H = ECO_DATA[G.st.hab];
+    document.querySelectorAll('.ev').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ev===G.pendingEvent?'true':'false'); });
+    var d = $('evDesc');
+    if (G.pendingEvent){
+      var ev = H.events.filter(function(e){return e.id===G.pendingEvent;})[0];
+      d.hidden = false; d.innerHTML = '<b>'+esc(ev.naam)+':</b> '+esc(ev.tekst)+' <br><i>Gebeurt als je op Volgende ronde klikt.</i>';
+    } else d.hidden = true;
+    var am = $('activeMods'); am.innerHTML='';
+    G.st.mods.forEach(function(md){
+      var ev = H.events.filter(function(e){return e.id===md.id;})[0];
+      am.appendChild(h('span','chip plain', esc(ev.naam)+': nog '+md.rondes+(md.rondes===1?' ronde':' rondes')));
+    });
+  }
+
+  // ----- voedselweb -----
+  function nodePos(st){
+    var m = st.model, pos = {};
+    ROWS[st.hab].forEach(function(row, r){
+      row.forEach(function(id, k){ pos[m.idx[id]] = {x:(k+0.5)*1000/row.length, y:ROW_Y[r]}; });
+    });
+    return pos;
+  }
+  function buildWeb(){
+    var st = G.st, m = st.model, svg = $('web'), cx = st.mode==='complex';
+    svg.innerHTML = '';ROW_Y=st.hab==='weide'?[62,180,298,416,534]:[62,200,338,476];DEC_Y=st.hab==='weide'?652:600;
+    svg.setAttribute('viewBox', '0 0 1000 '+(st.hab==='weide'?720:(cx?660:540)));
+    var defs = el('defs',{},svg);
+    [['a-n','#8c97ab'],['a-g','#17703f'],['a-r','#b3261e'],['a-d','#8a6a3f']].forEach(function(a){
+      var mk = el('marker',{id:a[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},defs);
+      el('path',{d:'M0 0 L10 5 L0 10 z',fill:a[1]},mk);
+    });
+    var pos = nodePos(st); G.pos = pos;
+    var labels = ['TOPPREDATOREN','KLEINE CARNIVOREN & ALLESETERS','HERBIVOREN','PRODUCENTEN'];if(st.hab==='weide')labels.push('AFVALETERS · eten dode resten');
+    var gE = el('g',{id:'edges'},svg);
+    var gL = el('g',{},svg);
+    labels.forEach(function(t,r){ var tx = el('text',{x:14,y:ROW_Y[r]-NH/2-12,'class':'row-lbl'},gL); tx.textContent=t; });
+    if (cx){ var tr = el('text',{x:14,y:DEC_Y-NH/2-12,'class':'row-lbl'},gL); tr.textContent='REDUCENTEN · eten de dode resten van iedereen'; }
+    // pijlen
+    G.edges = [];
+    m.P.forEach(function(p,k){
+      if (p.prod) return;
+      p.diet.forEach(function(d){
+        var a = pos[d.j], b = pos[k], path;
+        if (Math.abs(a.y-b.y)<1){
+          var left = a.x<b.x;
+          var x1 = a.x+(left?NW/2:-NW/2), x2 = b.x+(left?-NW/2:NW/2);
+          path = 'M'+x1+' '+(a.y-10)+' C'+(x1+(left?40:-40))+' '+(a.y-60)+','+(x2+(left?-40:40))+' '+(b.y-60)+','+x2+' '+(b.y-10);
+        } else {
+          var y1 = a.y-NH/2, y2 = b.y+NH/2+2, my=(y1+y2)/2;
+          var xo = (d.j%3-1)*8;
+          path = 'M'+(a.x+xo)+' '+y1+' C'+(a.x+xo)+' '+my+','+b.x+' '+my+','+b.x+' '+y2;
+        }
+        var pe = el('path',{d:path,'class':'edge','marker-end':'url(#a-n)'},gE);
+        G.edges.push({el:pe, prey:d.j, pred:k});
+      });
+    });
+    if (cx){
+      G.detEdges = [];
+      m.P.forEach(function(p,i){
+        var a = pos[i];
+        var pe = el('path',{d:'M'+a.x+' '+(a.y+NH/2)+' L500 '+(DEC_Y-NH/2-2),'class':'edge e-det','marker-end':'url(#a-d)'},gE);
+        pe.style.display='none'; G.detEdges.push(pe);
+      });
+    }
+    // knopen
+    G.nodes = [];
+    var all = m.P.map(function(p,i){ return {i:i, p:p, x:pos[i].x, y:pos[i].y}; });
+    if (cx) all.push({i:'dec', p:{naam:m.dec.naam, groep:'reducent'}, x:500, y:DEC_Y});
+    all.forEach(function(o){
+      var g = el('g',{'class':'node',tabindex:0,role:'button',transform:'translate('+o.x+','+o.y+')'},svg);
+      el('rect',{'class':'box',x:-NW/2,y:-NH/2,width:NW,height:NH,rx:10,fill:LVL_BG[o.p.groep]},g);
+      var icon=el('g',{transform:'translate(-78,-28) scale(.40)','aria-hidden':'true'},g); icon.innerHTML=ECO_ART.shape(o.i==='dec'?m.dec.id:o.p.id);
+      var nm = el('text',{'class':'nm','text-anchor':'middle',x:18,y:-NH/2+24},g); nm.textContent = ({'Schimmels & bodembacteriën':'Schimmels & bacteriën','Gewone zeehond':'Zeehond'})[o.p.naam] || o.p.naam; if (nm.textContent.length>11) nm.setAttribute('style','font-size:'+(nm.textContent.length>16?11:13)+'px');
+      el('rect',{'class':'bar-bg',x:-62,y:-4,width:124,height:12,rx:3},g);
+      var bar = el('rect',{'class':'bar',x:-62,y:-4,width:62,height:12,rx:3},g);
+      el('line',{'class':'tick',x1:0,x2:0,y1:-7,y2:11},g);
+      var pc = el('text',{'class':'pc','text-anchor':'middle',y:NH/2-8},g);
+      var t = el('title',{},g);
+      g.addEventListener('click', function(){ select(o.i); });
+      g.addEventListener('keydown', function(e){ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); select(o.i); } });
+      G.nodes.push({i:o.i, g:g, bar:bar, pc:pc, title:t});
+    });
+  }
+
+  function lastFlow(){
+    var st = G.st;
+    return st.lastReport ? st.lastReport.predBy : null;
+  }
+  function eqC(){
+    var m = G.st.model;
+    if (m._eqc2) return m._eqc2;
+    var C = m.P.map(function(){ return new Array(m.n).fill(0); });
+    m.P.forEach(function(p,k){ if (!p.prod) p.diet.forEach(function(d){ C[d.j][k] = p.I*d.share; }); });
+    return (m._eqc2 = C);
+  }
+
+  function renderWeb(){
+    var st = G.st, m = st.model, sel = G.sel, prev = st.history.length>1 ? st.history[st.history.length-2].B : null;
+    var flow = lastFlow(), C0 = eqC();
+    var preyOf = {}, predOf = {};
+    if (sel!==null && sel!=='dec'){
+      m.P[sel].diet.forEach(function(d){ preyOf[d.j]=true; });
+      m.P.forEach(function(q,k){ q.diet.forEach(function(d){ if (d.j===sel) predOf[k]=true; }); });
+    }
+    G.nodes.forEach(function(n){
+      var cls = 'node';
+      var ratio, ext, naam, abs, trend='';
+      if (n.i==='dec'){ ratio = st.Bd/m.dec.B0; ext=false; naam=m.dec.naam; abs=st.Bd; }
+      else {
+        var p = m.P[n.i]; ratio = st.B[n.i]/p.B0; ext = st.extinct[n.i]; naam=p.naam; abs=st.B[n.i];
+        if (prev && !ext && prev[n.i]>0){ var ch = st.B[n.i]/prev[n.i]-1; trend = ch>0.03?' ▲':(ch<-0.03?' ▼':''); }
+      }
+      if (ext) cls += ' ext';
+      if (sel!==null){
+        if (n.i===sel) cls += ' sel';
+        else if (preyOf[n.i]) cls += ' prey';
+        else if (predOf[n.i]) cls += ' pred';
+        else if (sel==='dec') cls += '';
+        else cls += ' dim';
+      }
+      n.g.setAttribute('class', cls);
+      n.bar.setAttribute('width', ext?0:Math.max(0.5, Math.min(ratio,2)/2*124));
+      n.pc.textContent = ext ? 'uitgestorven' : pctTxt(ratio)+trend;
+      n.title.textContent = naam+': '+(ext?'uitgestorven':fmt(abs)+' kg C/ha ('+pctTxt(ratio)+' van de start)');
+      n.g.setAttribute('aria-label', naam+', '+(ext?'uitgestorven':pctTxt(ratio)+' van de start'));
+    });
+    G.edges.forEach(function(e){
+      var w = 1.4;
+      var dead = st.extinct[e.prey] || st.extinct[e.pred];
+      if (flow && !dead){ var r = flow[e.prey][e.pred]/Math.max(C0[e.prey][e.pred],1e-12); w = 0.8 + 1.6*Math.sqrt(Math.min(r,6)); }
+      if (dead) w = 0.6;
+      var cls = 'edge', mk='a-n';
+      if (sel!==null && sel!=='dec'){
+        if (e.pred===sel){ cls += ' e-prey'; mk='a-g'; }
+        else if (e.prey===sel){ cls += ' e-pred'; mk='a-r'; }
+        else cls += ' dim';
+      } else if (sel==='dec') cls += ' dim';
+      if (dead) cls += ' dim';
+      e.el.setAttribute('class', cls); e.el.setAttribute('marker-end','url(#'+mk+')');
+      e.el.setAttribute('stroke-width', w.toFixed(2));
+    });
+    if (G.detEdges) G.detEdges.forEach(function(pe){ pe.style.display = sel==='dec' ? '' : 'none'; });
+  }
+
+  function select(i){ G.sel = (G.sel===i) ? null : i; renderWeb(); renderInfo(); renderChart(); }
+
+  function renderInfo(){
+    var st = G.st, m = st.model, box = $('info'), i = G.sel, cx = st.mode==='complex';
+    if (i===null){
+      box.innerHTML = '<p class="muted">Klik op een soort om te zien wat hij eet, door wie hij gegeten wordt en hoe het met hem gaat. Prooien lichten groen op, vijanden rood.</p>';
+      return;
+    }
+    var html;
+    if (i==='dec'){
+      var d = ECO_DATA[st.hab].species.filter(function(s){return s.groep==='reducent';})[0];
+      html = '<h3>'+esc(d.naam)+' <span class="lvl-tag" style="background:var(--lv-red)">Reducent</span></h3><p>'+esc(d.info)+'</p>'+
+        '<p><b>Biomassa nu:</b> '+fmt(st.Bd)+' kg C/ha ('+pctTxt(st.Bd/m.dec.B0)+' van de start). <b>Dode resten:</b> '+fmt(st.det)+' kg C/ha ('+pctTxt(st.det/m.eq.Det)+').</p>'+
+        '<p class="small muted">Eet de dode resten (detritus) en ontlasting van alle soorten. De bruine stippellijnen laten zien waar die vandaan komen.</p>';
+      box.innerHTML = ECO_ART.icon(m.dec.id,'detail-icon')+html; return;
+    }
+    var p = m.P[i], sp = p.s, ext = st.extinct[i];
+    html = '<h3>'+esc(p.naam)+' <span class="lvl-tag" style="background:'+LVL_BG[p.groep]+'">'+LVL[p.groep]+'</span></h3>';
+    html += '<p>'+esc(sp.info)+'</p>';
+    html += '<p><b>Biomassa nu:</b> '+(ext?'uitgestorven':fmt(st.B[i])+' kg C/ha ('+pctTxt(st.B[i]/p.B0)+' van de start)')+'</p>';
+    var eats = '';
+    if (p.prod) eats = '<span class="small">zonlicht (fotosynthese)'+(cx?', CO₂ en nitraat':'')+'</span>';
+    else if(p.groep==='detritivoor') eats='<span class="small">Dode plantenresten en organisch materiaal in de bodem (detritus).</span>';
+    else {
+      var pm=st.lastReport?st.lastReport.F.pm:st.B.map(function(){return 1;}); var Fs = 0; p.diet.forEach(function(d){ if(!st.extinct[d.j]) Fs += d.w*st.B[d.j]*pm[d.j]; });
+      p.diet.slice().sort(function(a,b){ return b.w*st.B[b.j]*pm[b.j]-a.w*st.B[a.j]*pm[a.j]; }).forEach(function(d){
+        var aand = Fs>0 && !st.extinct[d.j] ? Math.round(100*d.w*st.B[d.j]*pm[d.j]/Fs) : 0;
+        eats += '<button type="button" class="pill prey" data-sel="'+d.j+'">'+esc(m.P[d.j].naam)+' · '+(st.extinct[d.j]?'weg':aand+'%')+'</button>';
+      });
+    }
+    var by = '';
+    m.P.forEach(function(q,k){ q.diet.forEach(function(d){ if (d.j===i) by += '<button type="button" class="pill pred" data-sel="'+k+'">'+esc(q.naam)+(st.extinct[k]?' · weg':'')+'</button>'; }); });
+    if (!by) by = '<span class="small muted">niemand: dit is de top van het voedselweb'+(p.id==='rotgans'?' (op het land eet de vos weleens een rotgans)':'')+'</span>';
+    html += '<div class="pill-list"><b class="small">'+(p.prod?'Gebruikt:':'Eet:')+'</b> '+eats+'</div>';
+    html += '<div class="pill-list"><b class="small">Wordt gegeten door:</b> '+by+'</div>';
+    if (!p.prod && st.lastReport && !ext){
+      var sat = st.lastReport.satAvg[i]/E.SAT0;
+      html += '<p class="small muted">Vorige ronde: '+(sat>1.15?'meer voedsel dan normaal':sat<0.6?'honger, te weinig voedsel':sat<0.9?'iets minder voedsel dan normaal':'normaal voedsel')+'.</p>';
+    }
+    box.innerHTML = ECO_ART.icon(p.id,'detail-icon')+html;
+    box.querySelectorAll('[data-sel]').forEach(function(b){ b.addEventListener('click', function(){ G.sel = +b.dataset.sel; renderWeb(); renderInfo(); renderChart(); }); });
+  }
+
+  // ----- logboek -----
+  function logItems(st, R){
+    var m = st.model, H = ECO_DATA[st.hab], out = [];
+    if (R.eventId){ var ev = H.events.filter(function(e){return e.id===R.eventId;})[0]; out.push('<li><b>'+ev.icoon+' '+esc(ev.naam)+'</b></li>'); }
+    R.newExt.forEach(function(i){ out.push('<li><span class="ext">✗ '+esc(m.P[i].naam)+' is uitgestorven.</span></li>'); });
+    var n = 0;
+    R.uitleg.forEach(function(u){
+      if (n>=5) return;
+      if (u.i===-1){ out.push('<li><span class="down">▼ Bodemleven</span>: '+esc(u.redenen[0])+'</li>'); n++; return; }
+      if (R.newExt.indexOf(u.i)>=0) return;
+      if (Math.abs(u.ch)<0.04) return;
+      var p = m.P[u.i], up = u.ch>0;
+      var red = u.redenen.filter(function(r){return r!=='is uitgestorven';});
+      out.push('<li><span class="'+(up?'up':'down')+'">'+(up?'▲ ':'▼ ')+esc(p.naam)+' '+(up?'+':'−')+Math.abs(Math.round(u.ch*100))+'%</span>'+(red.length?': '+esc(red.join(' en ')):'')+'</li>');
+      n++;
+    });
+    if (out.length===0) out.push('<li class="muted">Rustig jaar: geen soort veranderde meer dan 4%.</li>');
+    return out.join('');
+  }
+  function renderLog(){
+    var st = G.st, now = $('logNow');
+    if (!st.lastReport){
+      now.innerHTML = '<h3>Ronde 0</h3><ul><li class="muted">'+(st.hab==='weide'?'Dit is de beginstand. Vergelijk een ingreep met een proef zonder die ingreep.':'Het ecosysteem is in evenwicht.')+'</li><li class="muted">Verander iets en klik op Volgende ronde.</li></ul>';
+      $('logOld').hidden = true; return;
+    }
+    now.innerHTML = '<h3>Ronde '+st.ronde+'</h3><ul>'+logItems(st, st.lastReport)+'</ul>';
+    var old = G.oldLog || [];
+    $('logOld').hidden = old.length===0;
+    $('logOldBody').innerHTML = old.slice().reverse().map(function(o){ return '<h3>Ronde '+o.r+'</h3><ul>'+o.html+'</ul>'; }).join('');
+  }
+
+  // ----- 10%-regel -----
+  function renderFlow(){
+    var st = G.st, R = st.lastReport, box = $('flow10');
+    if (!R || R.eatC<=0){
+      box.innerHTML = '<p class="small muted" style="margin:0">Na de eerste ronde zie je hier wat er met al het gegeten voedsel gebeurt.</p>'; return;
+    }
+    var g = R.growC/R.eatC, f = R.faeC/R.eatC, r = R.respCons/R.eatC;
+    var html = '<div class="flow10" role="img" aria-label="Van al het gegeten voedsel werd '+Math.round(g*100)+' procent lichaam">'+
+      '<span style="width:'+(g*100)+'%;background:#3f8f46">'+Math.round(g*100)+'%</span>'+
+      '<span style="width:'+(r*100)+'%;background:#4f8db8">'+Math.round(r*100)+'% ademhaling</span>'+
+      '<span style="width:'+(f*100)+'%;background:#8a6a3f">'+Math.round(f*100)+'% ontlasting</span></div>';
+    html += '<p class="small" style="margin:0">In het gegeten voedsel van alle dieren samen zat '+fmt(R.eatC)+' kg C/ha. Daarvan werd maar <b>'+Math.round(g*100)+'%</b> koolstof in nieuwe biomassa. De rest kwam vrij als CO₂ of ging naar ontlasting. Bij verbranding kwam ook energie vrij als warmte.</p>';
+    if (st.mode==='complex') html += '<p class="small muted" style="margin:0">Netto plantengroei legde '+fmt(R.fixC)+' kg C/ha vast. Ademhaling van dieren en reducenten gaf '+fmt(R.respCons+R.decResp)+' kg C/ha terug als CO₂.</p>';
+    box.innerHTML = html;
+  }
+
+  // ----- piramide -----
+  function levelSums(st, B){
+    var m = st.model, s = {producent:0, herbivoor:0, carnivoor:0, top:0,detritivoor:0};
+    m.P.forEach(function(p,i){ s[p.groep] += B[i]; });
+    return s;
+  }
+  function renderPyr(){
+    var st = G.st, svg = $('pyr'); svg.innerHTML='';
+    var now = levelSums(st, st.B), s0 = levelSums(st, st.history[0].B);
+    var lv = [['top','Toppredatoren','var(--lv-top)'],['carnivoor','Kleine carnivoren','var(--lv-carn)'],['herbivoor','Herbivoren','var(--lv-herb)'],['producent','Producenten','var(--lv-prod)']];
+    if(st.hab==='weide')lv.push(['detritivoor','Afvaleters','var(--lv-red)']);svg.setAttribute('viewBox','0 0 360 '+(st.hab==='weide'?285:230));
+    var lo = -2, hi = 4.3, X0 = 126, W = 214;
+    function wx(v){ if (v<=0) return 0; var l = Math.log10(v); return Math.max(0, Math.min(1,(l-lo)/(hi-lo)))*W; }
+    for (var t=lo; t<=4; t++){
+      var x = X0 + (t-lo)/(hi-lo)*W;
+      el('line',{x1:x,x2:x,y1:6,y2:lv.length*47+8,stroke:'#dfe5ef','stroke-width':1},svg);
+      var tl = el('text',{x:x,y:lv.length*47+24,'text-anchor':'middle','font-size':11,fill:'#55647e'},svg); tl.textContent = t<0 ? (t===-2?'0,01':'0,1') : (Math.pow(10,t)).toLocaleString('nl-NL');
+    }
+    var tt = el('text',{x:X0+W/2,y:lv.length*47+39,'text-anchor':'middle','font-size':11,fill:'#55647e'},svg); tt.textContent='kg C per hectare';
+    lv.forEach(function(L,k){
+      var y = 10 + k*47, w = wx(now[L[0]]), w0 = wx(s0[L[0]]);
+      el('rect',{x:X0,y:y,width:Math.max(w,1),height:34,rx:4,fill:L[2],stroke:'#16233b','stroke-width':1.2},svg);
+      el('rect',{x:X0,y:y,width:w0,height:34,rx:4,fill:'none',stroke:'#16233b','stroke-dasharray':'4 3','stroke-width':1},svg);
+      var a = el('text',{x:0,y:y+15,'font-size':12.5,'font-weight':700,fill:'#16233b'},svg); a.textContent = L[1];
+      var b = el('text',{x:0,y:y+30,'font-size':12,fill:'#55647e','font-family':'var(--f-mono)'},svg); b.textContent = fmt(now[L[0]])+' kg C/ha';
+    });
+  }
+
+  // ----- kringlopen -----
+  function renderCyc(){
+    var st = G.st; if (st.mode!=='complex') return;
+    var t = E.totals(st), t0 = st.total0, m = st.model, land = st.hab!=='noordzee';
+    function stack(parts, total){
+      return '<div class="stack">'+parts.map(function(p){ return '<span style="flex:'+Math.max(p.v,0)/total+' 1 0;background:'+p.c+'" title="'+esc(p.n)+'"></span>'; }).join('')+'</div>';
+    }
+    function legend(parts, unit){
+      return '<div class="cyc-legend">'+parts.map(function(p){ return '<i style="background:'+p.c+'"></i><span>'+p.n+'</span><span class="v">'+fmt(p.v)+' '+unit+'</span>'; }).join('')+'</div>';
+    }
+    var cP = [
+      {n:'Levende biomassa', v:t.bioC, c:'var(--seg-bio)'},
+      {n:'Dode resten (detritus)', v:t.det, c:'var(--seg-det)'},
+      {n:'CO₂ in '+(land?'de lucht':'het water'), v:t.co2, c:'var(--seg-gas)'},
+      {n:'Afgevoerd / weggetrokken', v:t.expC, c:'var(--seg-exp)'}];
+    var nP = [
+      {n:'Levende biomassa', v:t.bioN, c:'var(--seg-bio)'},
+      {n:'Dode resten (detritus)', v:t.detN, c:'var(--seg-det)'},
+      {n:'Nitraat in '+(land?'de bodem':'het water'), v:t.nit, c:'var(--seg-nit)'},
+      {n:'Afgevoerd of ontsnapt', v:t.expN, c:'var(--seg-exp)'}];
+    if(st.hab==='weide'){cP[2].n='CO₂-voorraad in het model';nP.splice(2,1,{n:'Beschikbare stikstof in bodem',v:st.land.nit,c:'var(--seg-nit)'},{n:'Beschikbare stikstof in sloot',v:st.water.nit,c:'#397c87'});}
+    var totC = cP.reduce(function(a,p){return a+p.v;},0), totN = nP.reduce(function(a,p){return a+p.v;},0);
+    var dC = Math.abs(t.C/t0.C-1), dN = Math.abs(t.N/t0.N-1);
+    var ok = dC<1e-6 && dN<1e-6;
+    var html = '<b class="small">Koolstof (C)</b>'+stack(cP,totC)+legend(cP,'kg C/ha')+
+      '<b class="small">Stikstof (N)</b>'+stack(nP,totN)+legend(nP,'kg N/ha');
+    html += '<div class="balance'+(ok?'':' bad')+'">'+(ok?'✓ ':'✗ ')+'<b>Massabalans '+(ok?'klopt':'klopt niet')+'.</b> '+
+      'Koolstof: begin '+fmt(t0.C)+(t.impC>0?' + aangevoerd '+fmt(t.impC):'')+' = nu '+fmt(totC)+' kg C/ha. '+
+      'Stikstof: begin '+fmt(t0.N)+(t.impN>0?' + aangevoerd '+fmt(t.impN):'')+' = nu '+fmt(totN)+' kg N/ha.</div>';
+    if (st.nit < 0.5*m.eq.nit) html += '<p class="small" style="margin:0;color:var(--bad)"><b>Stikstoftekort:</b> planten groeien slechter.</p>';
+    if (st.det > 1.6*m.eq.Det) html += '<p class="small" style="margin:0;color:var(--bad)"><b>Dode resten stapelen zich op:</b> er zijn te weinig reducenten.</p>';
+    $('cyc').innerHTML = html;
+  }
+
+  function renderO2(){
+    var st = G.st; if (st.hab==='bos') return;
+    var R = st.lastReport, mn = R ? R.o2min : st.o2;
+    $('o2Needle').style.left = st.o2+'%';
+    $('o2Val').textContent = Math.round(st.o2)+'%';
+    $('o2Txt').textContent = (R ? 'Laagste waarde vorige ronde: '+Math.round(mn)+'%. ' : '') +
+      (mn<15 ? (st.hab==='weide'?'Ernstig zuurstoftekort: waterdieren lopen gevaar.':'Dode zone: bodemdieren sterven massaal.') : mn<50 ? (st.hab==='weide'?'Zuurstoftekort: vissen en andere waterdieren kunnen in de problemen komen.':'Zuurstoftekort: zeesterren, zee-egels en krabben krijgen het moeilijk.') : 'Genoeg zuurstof.');
+  }
+
+  // ----- prestaties -----
+  function renderBadges(){
+    var st = G.st, box = $('badges'); box.innerHTML='';
+    var n = 0;
+    E.ACH.forEach(function(a){
+      if (a.id==='dodezone' && st.hab!=='noordzee') return;
+      n++;
+      var on = st.achievements[a.id];
+      var d = h('div','badge'+(on?' on':''),'<span class="bi" aria-hidden="true">'+a.icoon+'</span><span><b>'+esc(a.naam)+(on?' ✓ <small>(ronde '+on+')</small>':'')+'</b><span>'+esc(a.tekst)+'</span></span>');
+      box.appendChild(d);
+    });
+    var got = Object.keys(st.achievements).length;
+    $('achCount').textContent = got+' van '+n;
+  }
+  var toastQ = [], toastBusy = false;
+  function toast(a){
+    toastQ.push(a); if (!toastBusy) nextToast();
+  }
+  function nextToast(){
+    var a = toastQ.shift(); if (!a){ toastBusy=false; return; }
+    toastBusy = true;
+    var t = $('toast');
+    t.innerHTML = '<span class="ti" aria-hidden="true">'+a.icoon+'</span><span><b>Prestatie: '+esc(a.naam)+'</b>'+esc(a.tekst)+'</span>';
+    t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    setTimeout(function(){ t.hidden = true; nextToast(); }, 4500);
+  }
+
+  // ----- grafiek -----
+  function seriesData(){
+    var st = G.st, m = st.model, hist = st.history, out = [];
+    if (G.chart==='soort' && G.sel!==null && G.sel!=='dec'){
+      var i = G.sel;
+      var mk = function(j, col, w, dash){ return {naam:m.P[j].naam, col:col, w:w, dash:dash, v:hist.map(function(hh){ return 100*hh.B[j]/m.P[j].B0; })}; };
+      out.push(mk(i,'#16233b',3,null));
+      m.P[i].diet.forEach(function(d){ out.push(mk(d.j,'#17703f',2,[6,4])); });
+      m.P.forEach(function(q,k){ q.diet.forEach(function(d){ if (d.j===i) out.push(mk(k,'#b3261e',2,[2,3])); }); });
+      return out;
+    }
+    if (G.chart==='soort' && G.sel==='dec'){
+      return [{naam:m.dec.naam, col:'#16233b', w:3, v:hist.map(function(hh){ return 100*hh.Bd/m.dec.B0; })}];
+    }
+    GROUPS.forEach(function(g){
+      var ids = []; m.P.forEach(function(p,i){ if (p.groep===g.key) ids.push(i); });if(!ids.length)return;
+      out.push({naam:g.naam, col:g.col, w:2, v:hist.map(function(hh){
+        var s=0; ids.forEach(function(i){ s += hh.B[i]; }); var begin=0; ids.forEach(function(i){begin+=m.P[i].B0;}); return 100*s/begin;
+      })});
+    });
+    return out;
+  }
+  function renderChart(){
+    var cv = $('chart'), ctx = cv.getContext('2d');
+    var W = cv.clientWidth, H = 240, dpr = window.devicePixelRatio||1;
+    if (!W) return;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var data = seriesData(), st = G.st, n = st.history.length;
+    var maxV = 150; data.forEach(function(s){ s.v.forEach(function(v){ if (v>maxV) maxV=v; }); });
+    var step = maxV>400?100:50; maxV = Math.ceil(maxV/step)*step;
+    var L = 44, R = 110, T = 18, B = 26;
+    var nx = Math.max(10, n-1);
+    var X = function(r){ return L + r/nx*(W-L-R); }, Y = function(v){ return T + (1-v/maxV)*(H-T-B); };
+    G.chartGeo = {X:X, Y:Y, L:L, R:R, W:W, nx:nx, data:data};
+    ctx.font = '12px '+getComputedStyle(document.body).fontFamily;
+    ctx.fillStyle = '#55647e'; ctx.strokeStyle = '#e4e9f1'; ctx.lineWidth = 1;
+    for (var v=0; v<=maxV; v+=step){
+      ctx.beginPath(); ctx.moveTo(L,Y(v)); ctx.lineTo(W-R,Y(v)); ctx.stroke();
+      ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillText(v+'%', L-6, Y(v));
+    }
+    ctx.strokeStyle = '#16233b'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(L,Y(100)); ctx.lineTo(W-R,Y(100)); ctx.stroke(); ctx.setLineDash([]);
+    var xs = nx>40?10:(nx>20?5:(nx>10?2:1));
+    ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillStyle='#55647e';
+    for (var r=0; r<=nx; r+=xs) ctx.fillText(r, X(r), H-B+6);
+    // events
+    st.eventsUsed.forEach(function(e){
+      var ev = ECO_DATA[st.hab].events.filter(function(x){return x.id===e.id;})[0];
+      ctx.strokeStyle = 'rgba(179,38,30,.45)'; ctx.setLineDash([2,3]);
+      ctx.beginPath(); ctx.moveTo(X(e.ronde-0.5),T); ctx.lineTo(X(e.ronde-0.5),H-B); ctx.stroke(); ctx.setLineDash([]);
+      ctx.textBaseline='top'; ctx.fillText(ev.icoon, X(e.ronde-0.5), 0);
+    });
+    // lijnen
+    var ends = [];
+    data.forEach(function(s){
+      ctx.strokeStyle = s.col; ctx.lineWidth = s.w; ctx.setLineDash(s.dash||[]);
+      ctx.beginPath();
+      s.v.forEach(function(v,k){ var px=X(k), py=Y(Math.min(v,maxV)); if(k===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); });
+      ctx.stroke(); ctx.setLineDash([]);
+      var lv = s.v[s.v.length-1];
+      ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(X(n-1), Y(lv), 3.5, 0, 6.3); ctx.fill();
+      ends.push({y:Y(lv), s:s, v:lv});
+    });
+    // directe labels (alleen bij weinig lijnen), uit elkaar geschoven
+    if (data.length<=5){
+      ends.sort(function(a,b){return a.y-b.y;});
+      for (var k=1;k<ends.length;k++) if (ends[k].y-ends[k-1].y<15) ends[k].y = ends[k-1].y+15;
+      ctx.textAlign='left'; ctx.textBaseline='middle';
+      ends.forEach(function(e){ ctx.fillStyle='#16233b'; var nm = e.s.naam.length>14?e.s.naam.slice(0,13)+'…':e.s.naam; ctx.fillText(nm+' '+Math.round(e.v)+'%', X(n-1)+8, Math.min(Math.max(e.y,T),H-B)); });
+    }
+    $('chartLegend').innerHTML = data.map(function(s){ return '<span><i style="background:'+s.col+'"></i>'+esc(s.naam)+'</span>'; }).join('') +
+      (G.chart==='soort' && G.sel===null ? '<span class="muted">Kies eerst een soort in het voedselweb.</span>' : '') +
+      (G.chart==='soort' && G.sel!==null && G.sel!=='dec' ? '<span class="muted">zwart = gekozen soort, groen gestreept = prooi, rood gestippeld = vijand</span>':'');
+  }
+  function chartHover(e){
+    var g = G.chartGeo; if (!g) return;
+    var rect = $('chart').getBoundingClientRect(), x = e.clientX-rect.left;
+    var r = Math.round((x-g.L)/(g.W-g.L-g.R)*g.nx);
+    var tip = $('chartTip');
+    if (r<0 || r>G.st.history.length-1){ tip.hidden = true; return; }
+    tip.hidden = false;
+    tip.innerHTML = '<b>Ronde '+r+'</b><br>'+g.data.map(function(s){ return '<span style="color:'+s.col+'">●</span> '+esc(s.naam)+': <b>'+Math.round(s.v[r])+'%</b>'; }).join('<br>');
+    var left = g.X(r)+12; if (left+tip.offsetWidth > rect.width) left = g.X(r)-tip.offsetWidth-12;
+    tip.style.left = Math.max(0,left)+'px'; tip.style.top = '10px';
+  }
+
+  // ----- alles -----
+  function renderAll(){
+    var st = G.st;
+    $('rondeNr').textContent = st.ronde;
+    $('chipAlive').textContent = E.alive(st)+' van '+st.model.n+' soorten';
+    renderEvents(); renderWeb(); renderInfo(); renderLog(); renderFlow(); renderPyr(); renderCyc(); renderO2(); renderBadges(); renderChart();
+    if(window.ECO_APP) window.ECO_APP.changed();
+  }
+
+  function nextRound(){
+    var st = G.st;
+    if (st.lastReport){ (G.oldLog = G.oldLog||[]).push({r:st.ronde, html:logItems(st, st.lastReport)}); if (G.oldLog.length>40) G.oldLog.shift(); }
+    var R = E.nextRound(st, G.pendingEvent);
+    G.pendingEvent = null;
+    renderAll();
+    R.unlocked.forEach(function(id){ toast(E.ACH.filter(function(a){return a.id===id;})[0]); });
+  }
+
+  var newArmed = null;
+  function init(){
+    initStart();
+    ['cZon','cRegen','cMens','cMow','cBuffer'].forEach(function(id){ $(id).addEventListener('input', function(){controlsChanged();if(window.ECO_APP)window.ECO_APP.changed();}); });
+    $('btnNext').addEventListener('click', nextRound);
+    $('btnNew').addEventListener('click', function(){
+      var b = $('btnNew');
+      if (!newArmed){ b.textContent = 'Zeker? Klik nog een keer'; newArmed = setTimeout(function(){ b.textContent='Nieuw spel'; newArmed=null; }, 3000); return; }
+      clearTimeout(newArmed); newArmed = null; b.textContent = 'Nieuw spel';
+      G.oldLog = []; if(window.ECO_APP)window.ECO_APP.clearFree(); $('game').hidden = true; $('start').hidden = false; document.body.dataset.hab = G.hab; window.scrollTo(0,0);
+    });
+    document.querySelectorAll('[data-chart]').forEach(function(b){ b.addEventListener('click', function(){
+      G.chart = b.dataset.chart; setPressed('[data-chart]','data-chart',G.chart); renderChart();
+    }); });
+    document.querySelectorAll('[data-open-uitleg]').forEach(function(b){ b.addEventListener('click', function(){ window.ECO_APP.tab('uitleg'); }); });
+    $('closeUitleg').addEventListener('click', function(){ window.ECO_APP.tab(window.ECO_APP.previous||'vrij'); });
+    
+    $('chart').addEventListener('mousemove', chartHover);
+    $('chart').addEventListener('mouseleave', function(){ $('chartTip').hidden = true; });
+    window.addEventListener('resize', function(){ if (G.st) renderChart(); });
+  }
+  window.ECO_UI={G:G,start:startGame,render:renderAll,web:buildWeb,events:buildEvents,controls:controlsChanged,hints:startHints,select:select,next:nextRound};
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+<script>
+var ECO_MEADOW_VIEW=(function(A){
+const aliases={raaigras:'gras',pinkster:'bosbes',slootalg:'fyto',hoornblad:'zeegras',veldmuis:'muis',oranjetip:'rups',watervlo:'zoo',poelslak:'slak',stekelbaars:'spiering',weidered:'bacterie'};
+Object.keys(aliases).forEach(id=>A.add(id,A.shape(aliases[id])));
+A.add('pinkster','<path d="M41 59V13m0 28L22 32m19-1 17-9" stroke="#568055" stroke-width="3"/><g fill="#d0a3c3" stroke="#aa7e9f" stroke-width="1"><circle cx="35" cy="11" r="6"/><circle cx="46" cy="11" r="6"/><circle cx="35" cy="22" r="6"/><circle cx="46" cy="22" r="6"/></g><circle cx="40" cy="17" r="3" fill="#d8bd61"/>');
+A.add('kroos','<g fill="#6d9a52" stroke="#497a49" stroke-width="1.5"><ellipse cx="20" cy="24" rx="13" ry="9"/><ellipse cx="43" cy="34" rx="14" ry="9"/><ellipse cx="64" cy="20" rx="12" ry="9"/></g><path d="M20 33v20m23-10v14m21-28v20" stroke="#a6bba0" stroke-width="1.5"/>');
+A.add('hoornblad','<g stroke="#497e52" fill="none" stroke-width="2"><path d="M20 59L31 3M46 59L60 4M24 39L8 25m17 14 18-17M28 23L15 9m13 14L45 8M51 35L39 22m12 13 22-15M55 18L46 4m9 14L72 6"/></g>');
+A.add('regenworm','<path d="M5 40Q16 13 37 35T77 25" fill="none" stroke="#ad8074" stroke-width="11" stroke-linecap="round"/><path d="M20 27l-2 10m13-8-3 10m16-1-5 8m17-6-4 10m15-13 4 8" fill="none" stroke="#855d56" stroke-width="2"/>');
+A.add('sprinkhaan','<ellipse cx="42" cy="35" rx="24" ry="7" fill="#849052"/><path d="M25 35L9 16 4 49M54 35L65 17 77 49M22 38v17m35-18v16M64 30L77 9m-13 22L68 6" stroke="#667547" stroke-width="3" fill="none"/><circle cx="65" cy="31" r="7" fill="#849052"/><circle cx="68" cy="29" r="2" fill="#253b36"/>');
+A.add('kikker','<ellipse cx="42" cy="37" rx="22" ry="12" fill="#708750"/><path d="M26 33L9 47 26 51M54 33L75 47 59 51" stroke="#708750" stroke-width="9" fill="none"/><circle cx="36" cy="24" r="7" fill="#8b9f63"/><circle cx="53" cy="24" r="7" fill="#8b9f63"/><g fill="#283e35"><circle cx="36" cy="23" r="2"/><circle cx="53" cy="23" r="2"/></g>');
+A.add('reiger','<path d="M32 39L22 57m19-17 11 17" stroke="#856d49" stroke-width="2.8"/><ellipse cx="31" cy="34" rx="19" ry="11" fill="#8c9e9f"/><path d="M42 37Q61 29 48 15Q40 6 54 6" stroke="#bcc8c7" stroke-width="7" fill="none"/><path d="M55 4L77 9 55 11Z" fill="#b89c57"/><path d="M45 7L34 10" stroke="#364e58" stroke-width="3"/><circle cx="53" cy="6" r="1.4" fill="#203641"/>');
+const missions=[
+{id:'mestgras',hab:'weide',mode:'complex',name:'7 · Mest laat gras groeien',level:'Weide · voedingsstoffen',target:'raaigras',rounds:3,ctl:{mens:.6},intro:'Geef drie jaar dierlijke mest. Een deel van de stikstof komt pas beschikbaar na afbraak. Volg het Engels raaigras.',predict:'Wat verwacht je bij de grasbiomassa?',why:'Waarom kan mest de grasgroei versterken?',answers:['Mest levert stikstof die planten kunnen opnemen; een deel komt pas vrij bij afbraak.','Mest vervangt zonlicht.','Alle stikstof uit mest is direct een nieuwe grasplant.'],correct:0,hint:'Vergelijk de mestgift met beschikbare stikstof in de bodem. Kijk ook naar de reducenten.'},
+{id:'specialist',hab:'weide',mode:'complex',name:'8 · Bloemen en specialisten',level:'Weide · concurrentie',target:'oranjetip',rounds:6,ctl:{mens:.6},intro:'Bemest zes jaar. Volg gras → schaduw → pinksterbloem → rupsen van het oranjetipje. Vergelijk met de veldmuis, die vooral gras eet.',predict:'Wat verwacht je bij de rupsen van het oranjetipje?',why:'Waarom kan het oranjetipje achteruitgaan terwijl gras toeneemt?',answers:['De rupsen eten alleen gras.','Stikstof doodt in dit model onmiddellijk alle rupsen.','Het dichtere grasdek verdringt pinksterbloemen; de rups kan hier niet naar een andere waardplant overschakelen.'],correct:2,hint:'Vergelijk de voedselkeuze van de rups met die van de veldmuis.'},
+{id:'oever',hab:'weide',mode:'complex',name:'9 · Bescherm de sloot',level:'Land en water · vergelijken',target:'hoornblad',rounds:6,ctl:{mens:.6,regen:1.5,buffer:true},compare:'buffer',intro:'Geef mest bij veel regen, met een onbemeste oeverstrook. Er loopt tegelijk een identieke proef zonder oeverstrook. Vergelijk hoeveel stikstof naar de sloot gaat.',predict:'Wat verwacht je bij hoornblad in jouw proef ten opzichte van zijn beginwaarde?',why:'Wat doet de oeverstrook in dit model?',answers:['Hij vernietigt alle stikstofatomen.','Hij remt het transport naar de sloot; meer stikstof blijft op het land.','Hij verandert stikstof rechtstreeks in zuurstof.'],correct:1,hint:'Vergelijk de totale stikstoftransporten. Minder afspoeling betekent niet dat de stikstof verdwenen is.'},
+{id:'beheer',hab:'weide',mode:'complex',name:'10 · Opbrengst én natuur',level:'Beheeruitdaging',target:'pinkster',rounds:6,challenge:true,compare:'mest',intro:'Kies bemesting, maaibeheer en een oeverstrook. Doel na zes jaar: minstens 10% meer geoogste grasbiomassa dan dezelfde proef zonder mest; pinksterbloem minstens 50%, hoornblad minstens 70%, zuurstof nooit onder 50%. Deze drempels zijn speldoelen, geen ecologische normen.',predict:'Wat verwacht je bij pinksterbloem na zes jaar?',why:'Welke afweging hoort bij dit beheer?',answers:['Maximale bemesting helpt altijd elke soort.','Maaien haalt alleen koolstof weg en nooit stikstof.','Bemesting, lichtconcurrentie, afvoer door maaien en transport naar de sloot werken samen.'],correct:2,hint:'Probeer weinig mest, beperkt maaien en een oeverstrook. Vergelijk de uitkomst met de onbemeste proef. Je kunt opnieuw beginnen.'}
+];
+function draw(s,button,arrows){let m=s.model,ratio=id=>s.B[m.idx[id]]/m.P[m.idx[id]].B0;let grass=ratio('raaigras'),flowers=ratio('pinkster'),alg=ratio('slootalg'),duck=ratio('kroos'),weed=ratio('hoornblad');let art='<rect width="1000" height="245" fill="#e9efdf"/><path d="M0 122Q280 109 480 128L550 245H0Z" fill="#b2c38d"/><path d="M485 140H1000V245H550Z" fill="'+(alg>1.5?'#92ad94':'#a7c7c4')+'"/><path d="M550 229Q790 207 1000 230V245H550Z" fill="#b3ab87"/>';
+for(let i=0;i<Math.min(28,Math.round(grass*13));i++)art+=`<g transform="translate(${12+i*37%470} ${160+(i%3)*15}) scale(.48)">${A.shape('raaigras')}</g>`;
+for(let i=0;i<Math.min(12,Math.round(flowers*8));i++)art+=`<g transform="translate(${25+i*57} ${125+(i%2)*18}) scale(.65)">${A.shape('pinkster')}</g>`;
+for(let i=0;i<Math.min(14,Math.round(weed*8));i++)art+=`<g transform="translate(${570+i*30} 190) scale(.65)">${A.shape('hoornblad')}</g>`;
+for(let i=0;i<Math.min(14,Math.round(duck*4));i++)art+=`<g transform="translate(${560+i*29} 128) scale(.55 .4)">${A.shape('kroos')}</g>`;
+art+=button('reiger',440,75,100)+button('veldmuis',95,178,60)+button('kikker',375,181,65)+button('regenworm',245,204,65)+button('oranjetip',150,144,48)+button('stekelbaars',750,172,70)+button('pinkster',295,130,60);
+if(s.controls.buffer)art+='<path d="M461 134L513 240" stroke="#6e945c" stroke-width="15"/><text x="355" y="118" font-size="14" fill="#395a37">Onbemeste oeverstrook</text>';
+if(arrows){const n=s.meadowReport.runoff;art+=`<path d="M300 75Q480 45 650 104" stroke="#785998" stroke-width="4" fill="none"/><path d="M650 104L631 99 642 88Z" fill="#785998"/><rect x="325" y="40" width="330" height="25" rx="5" fill="#fff"/><text x="335" y="58" font-size="14" fill="#5d4078">Stikstof naar sloot: ${n.toFixed(1)} kg N/ha per ronde</text>`;}
+const text=`Gras ${Math.round(grass*100)}% · pinksterbloem ${Math.round(flowers*100)}% · kroos ${Math.round(duck*100)}% · hoornblad ${Math.round(weed*100)}% van de start. Zuurstof in sloot ${Math.round(s.o2)}%. Stikstoftransport is alleen zichtbaar als uitleglaag.`;return {art,text};}
+function stats(s,box){const r=s.meadowReport;box.innerHTML=`<dl class="meadow-dl"><dt>Beschikbaar in bodem</dt><dd>${s.land.nit.toFixed(1)} kg N/ha</dd><dt>Beschikbaar in sloot</dt><dd>${s.water.nit.toFixed(1)} kg N/ha</dd><dt>Mestgift deze ronde</dt><dd>${r.mestN.toFixed(1)} kg N/ha</dd><dt>Naar sloot deze ronde</dt><dd>${r.runoff.toFixed(1)} kg N/ha</dd><dt>Naar sloot sinds start</dt><dd>${s.meadowTotals.runoff.toFixed(1)} kg N/ha</dd><dt>Geoogst gras sinds start</dt><dd>${s.meadowTotals.grassYield.toFixed(1)} kg C/ha</dd></dl><p class="small">Afvoer door maaien bevat ook stikstof. Kijk bij Kringlopen voor de volledige stoffenbalans.</p>`;}
+function goals(s,ref){const m=s.model,ratio=id=>s.B[m.idx[id]]/m.P[m.idx[id]].B0;return [{text:'Minstens 10% meer geoogst gras dan zonder mest',ok:ref.meadowTotals.grassYield>0&&s.meadowTotals.grassYield>=1.1*ref.meadowTotals.grassYield},{text:'Pinksterbloem minstens 50% van de start',ok:ratio('pinkster')>=.5},{text:'Hoornblad minstens 70% van de start',ok:ratio('hoornblad')>=.7},{text:'Zuurstof bleef minstens 50%',ok:s.meadowTotals.minO2>=50}];}
+return {missions,draw,stats,goals};
+})(ECO_ART);
+
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),U=ECO_UI,E=ECO_ENGINE,A=ECO_ART;
+const missions=[
+{id:'droog',hab:'bos',mode:'simpel',name:'1 · Een droog bos',level:'Start · directe gevolgen',target:'gras',rounds:3,ctl:{regen:.3},intro:'Er valt drie jaar weinig regen. Onderzoek de grassen en kruiden.',predict:'Wat verwacht je van de biomassa van grassen en kruiden?',why:'Waarom verandert de plantengroei bij weinig regen?',answers:['Er is minder water beschikbaar.','Planten hebben geen licht meer nodig.','Alle planten worden door wolven opgegeten.'],correct:0,hint:'Planten hebben naast licht ook water nodig. Bekijk het schuifje Neerslag.'},
+{id:'kap',hab:'bos',mode:'simpel',name:'2 · Boskap werkt door',level:'Voedselketen',target:'mees',rounds:3,event:'kap',intro:'Een deel van de eiken en struiken wordt gekapt. Volg eik → rups → koolmees.',predict:'Wat verwacht je na drie rondes bij de koolmees?',why:'Via welke voedselrelatie kan boskap de koolmees beïnvloeden?',answers:['Koolmezen eten wolven.','Rupsen eten bladeren; koolmezen eten rupsen.','Koolmezen gebruiken nitraat voor fotosynthese.'],correct:1,hint:'Selecteer de koolmees en bekijk zijn voedsel. Volg daarna de pijl terug naar de producent.'},
+{id:'rups',hab:'bos',mode:'simpel',name:'3 · Een rupsenplaag',level:'Meerdere relaties',target:'struik',rounds:2,event:'rupsen',intro:'Er komen veel rupsen bij. In de eerste twee jaren worden rupsen ook minder gevangen. Bekijk de gevolgen voor het struikgewas.',predict:'Wat verwacht je bij het struikgewas?',why:'Waarom kan het struikgewas afnemen tijdens deze plaag?',answers:['Rupsen breken alleen dode resten af.','Meer rupsen geven struiken vanzelf meer licht.','Meer rupsen kunnen samen meer bladeren eten.'],correct:2,hint:'Klik op Rupsen. Welke producenten staan bij Eet?'},
+{id:'vis',hab:'noordzee',mode:'simpel',name:'4 · Een jaar overbevissing',level:'Start · directe gevolgen',target:'haring',rounds:1,event:'overbevissing',intro:'De vloot vangt in één jaar veel haring, kabeljauw en zandspiering. Bekijk eerst de haring.',predict:'Wat verwacht je bij de haring na dit jaar?',why:'Waar komt de koolstof uit de gevangen vissen terecht?',answers:['De gevangen vissen worden uit het gebied afgevoerd.','Alle koolstof verdwijnt uit de natuur.','Alle gevangen vis wordt direct fytoplankton.'],correct:0,hint:'Een vangst verplaatst stoffen naar buiten het onderzochte ecosysteem.'},
+{id:'algen',hab:'noordzee',mode:'complex',name:'5 · Algen en zuurstof',level:'Kringlopen',target:'fyto',rounds:3,event:'eutro',intro:'Rivieren voeren extra nitraat aan. Volg de algen, reducenten en de laagste zuurstofwaarde per ronde.',predict:'Wat verwacht je bij de algen na de eerste ronde?',predictRound:1,why:'Waardoor kan na een algenbloei zuurstoftekort ontstaan?',answers:['Nitraat is hetzelfde als zuurstof.','Bacteriën verbruiken zuurstof bij het afbreken van dode algen.','Zeehonden gebruiken zuurstof uit de bodem.'],correct:1,hint:'Let op het blok Zuurstof en op de rol van mariene bacteriën.'},
+{id:'licht',hab:'noordzee',mode:'complex',name:'6 · Minder zonlicht',level:'Zelf verklaren',target:'fyto',rounds:3,ctl:{zon:.3},intro:'Verander alleen het zonlicht. Onderzoek hoe minder licht doorwerkt in het voedselweb.',predict:'Wat verwacht je bij fytoplankton na drie rondes?',why:'Welke verklaring past bij de ingreep?',answers:['Algen groeien zonder energiebron.','Vissen maken zelf voedsel door fotosynthese.','Minder licht remt de fotosynthese van algen.'],correct:2,hint:'Begin bij de producenten en volg daarna hun consumenten.'}
+].concat(ECO_MEADOW_VIEW.missions);
+let active='oefenen',previous='vrij',free=null,pr=null,busy=false,done={},savedScene=null,motion=true;
+const storage='ecosysteemlab_v2';
+function pack(st){if(!st)return null;const {model,...rest}=st;return rest;}
+function unpack(st){if(!st||!ECO_DATA[st.hab]||!['simpel','complex'].includes(st.mode))return null;const fresh=E.newGame(st.hab,st.mode);if(!Array.isArray(st.B)||st.B.length!==fresh.B.length||!st.B.every(x=>Number.isFinite(x)&&x>=0))return null;return Object.assign(fresh,st,{model:fresh.model});}
+function snapshot(){return {st:U.G.st,sel:U.G.sel,oldLog:U.G.oldLog||[],pendingEvent:U.G.pendingEvent};}
+function persist(){if(busy)return;try{if(active==='vrij'&&U.G.st)free=snapshot();if(active==='oefenen'&&pr)pr.snap=snapshot();localStorage.setItem(storage,JSON.stringify({v:2,active,done,free:free?{...free,st:pack(free.st)}:null,pr:pr?{...pr,reference:pack(pr.reference),snap:{...pr.snap,st:pack(pr.snap.st)}}:null}));}catch(e){$('saveNote').textContent='Opslaan is niet beschikbaar. Je kunt wel blijven spelen.';}}
+function restore(snap){if(!snap||!snap.st){document.querySelectorAll('.hab-card').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hab===U.G.hab));document.querySelectorAll('.mode-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===U.G.mode));$('startCx').hidden=U.G.mode!=='complex';document.body.dataset.hab=U.G.hab;U.hints();$('start').hidden=false;$('game').hidden=true;U.G.st=null;return;}busy=true;const st=snap.st;U.G.hab=st.hab;U.G.mode=st.mode;U.start(st.hab,st.mode,{});Object.assign(U.G,{st,sel:snap.sel,oldLog:snap.oldLog||[],pendingEvent:snap.pendingEvent});document.body.dataset.hab=st.hab;$('cZon').value=st.controls.zon*100;$('cRegen').value=st.controls.regen*100;$('cMens').value=st.controls.mens*100;$('cMow').value=(st.controls.maaien||0)*100;$('cBuffer').checked=!!st.controls.buffer;U.events();U.web();U.controls();U.render();busy=false;scene();}
+function tab(name){if(active==='vrij'&&U.G.st)free=snapshot();if(active==='oefenen'&&pr)pr.snap=snapshot();if(name==='uitleg')previous=active;active=name;document.body.dataset.tab=name;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===name));$('practice').hidden=name!=='oefenen';$('uitleg').hidden=name!=='uitleg';$('simHost').hidden=name==='uitleg'||(name==='oefenen'&&!pr);if(name==='vrij')restore(free);if(name==='oefenen'&&pr)restore(pr.snap);if(name==='oefenen')renderPractice();persist();}
+function menu(){ $('missions').innerHTML=missions.map(m=>`<button type="button" class="mission" data-mission="${m.id}" aria-pressed="${!!pr&&pr.id===m.id}"><span class="small muted">${ECO_DATA[m.hab].naam} · ${m.level}</span><b>${m.name}</b><span>${m.rounds} ${m.rounds===1?'ronde':'rondes'}${done[m.id]?' · ✓ Afgerond':''}</span></button>`).join('');$('missions').querySelectorAll('button').forEach(b=>b.onclick=()=>begin(b.dataset.mission));}
+function begin(id){const m=missions.find(x=>x.id===id);if(!m)return;busy=true;pr={id,prediction:'',answer:'',checked:false,note:'',snap:null,reference:null,plan:{mens:.1,maaien:.2,buffer:true}};U.G.oldLog=[];U.start(m.hab,m.mode,{});pr.snap=snapshot();busy=false;$('simHost').hidden=false;renderPractice();scene();persist();}
+function direction(a,b){const d=a/b-1;return Math.abs(d)<.04?'gelijk':d>0?'meer':'minder';}
+function renderPractice(){menu();const box=$('assignment');box.hidden=!pr;if(!pr)return;const m=missions.find(x=>x.id===pr.id),st=pr.snap.st,r=st.ronde,finished=r>=m.rounds;
+box.innerHTML=`<div class="assignment-head"><span class="chip">${ECO_DATA[m.hab].naam} · ${m.mode==='complex'?'met kringlopen':'voedselweb'}</span><b>Ronde ${r} van ${m.rounds}</b></div><h3>${m.name}</h3><p>${m.intro}</p>${m.challenge?planForm(r):''}<fieldset ${r?'disabled':''}><legend><b>1 · Voorspel</b> — ${m.predict}</legend><div class="choices">${[['meer','Neemt toe'],['gelijk','Blijft ongeveer gelijk'],['minder','Neemt af']].map(([v,t])=>`<label><input type="radio" name="prediction" value="${v}" ${pr.prediction===v?'checked':''}>${t}</label>`).join('')}</div></fieldset><div><b>2 · Onderzoek</b><p>${r===0?'Je voorspelling mag afwijken van de uitkomst. De proef verandert alleen de beschreven instellingen.':finished?'De proef is klaar. Vergelijk je voorspelling met de gemeten verandering.':'Bekijk het voedselweb en het logboek. Ga daarna één ronde verder.'}</p><button type="button" id="researchNext" class="btn" ${!pr.prediction||finished?'disabled':''}>${r===0?'Voer de eerste ronde uit':'Volgende onderzoeksronde'}</button></div>${r?resultTable(st,m):''}${r&&pr.reference?comparison(st,m):''}<fieldset ${!finished?'disabled':''}><legend><b>3 · Verklaar</b> — ${m.why}</legend><div class="choices vertical">${m.answers.map((t,i)=>`<label><input type="radio" name="reason" value="${i}" ${pr.answer===String(i)?'checked':''}>${t}</label>`).join('')}</div></fieldset><label for="researchNote">Jouw conclusie <span class="small muted">(optioneel, wordt niet automatisch beoordeeld)</span></label><textarea id="researchNote" rows="2" maxlength="1000" placeholder="Ik verwachtte … Ik zag … Dat komt doordat …"></textarea><div class="action-row"><button type="button" id="checkResearch" class="btn" ${!finished?'disabled':''}>Controleer</button><button type="button" id="hintResearch" class="btn-ghost">Hint</button><button type="button" id="resetResearch" class="btn-ghost">Opnieuw</button><button type="button" id="nextResearch" class="btn-ghost" ${!pr.checked?'disabled':''}>Volgende</button></div><div id="researchFeedback" role="status" class="research-feedback" ${pr.checked?'':'hidden'}>${pr.checked?'✓ <b>Goed verklaard.</b> Je hebt dit onderzoek afgerond.':''}</div>`;
+$('researchNote').value=pr.note;
+if(m.challenge){['planMest','planMow','planBuffer'].forEach(id=>$(id).onchange=()=>{pr.plan={mens:+$('planMest').value,maaien:+$('planMow').value,buffer:$('planBuffer').checked};persist();});}
+box.querySelectorAll('[name=prediction]').forEach(input=>input.onchange=()=>{pr.prediction=input.value;$('researchNext').disabled=false;persist();});
+box.querySelectorAll('[name=reason]').forEach(input=>input.onchange=()=>{pr.answer=input.value;pr.checked=false;$('researchFeedback').hidden=true;$('nextResearch').disabled=true;persist();});
+$('researchNote').oninput=()=>{pr.note=$('researchNote').value;persist();};
+$('researchNext').onclick=()=>{if(!pr.prediction||st.ronde>=m.rounds)return;busy=true;if(st.ronde===0){if(m.ctl)Object.assign(st.controls,m.ctl);if(m.challenge)Object.assign(st.controls,pr.plan);if(m.compare){pr.reference=E.newGame(m.hab,m.mode,{});Object.assign(pr.reference.controls,st.controls);if(m.compare==='buffer')pr.reference.controls.buffer=false;else pr.reference.controls.mens=0;}U.G.pendingEvent=m.event||null;}U.next();if(pr.reference)E.nextRound(pr.reference);pr.snap=snapshot();busy=false;scene();renderPractice();persist();$('assignment').scrollIntoView({block:'start',behavior:'instant'});};
+$('resetResearch').onclick=()=>begin(m.id);
+$('hintResearch').onclick=()=>feedback('! <b>Hint.</b> '+m.hint);
+$('checkResearch').onclick=()=>{if(pr.answer===''){feedback('! <b>Kies een verklaring.</b> Bekijk daarna opnieuw de uitkomst.');return;}if(+pr.answer===m.correct){if(m.challenge&&!ECO_MEADOW_VIEW.goals(st,pr.reference).every(g=>g.ok)){feedback('! <b>Verklaring goed, beheerdoelen nog niet gehaald.</b> Bekijk de vier doelen. Kies Opnieuw en pas je beheer aan.');return;}pr.checked=true;done[m.id]=true;feedback('✓ <b>Goed verklaard.</b> '+m.answers[m.correct]+' Een afwijkende voorspelling is niet fout: het onderzoek helpt je die bij te stellen.');$('nextResearch').disabled=false;menu();persist();}else feedback('✗ <b>Nog niet.</b> '+m.hint+' Kies een verklaring die bij deze ingreep past.');};
+$('nextResearch').onclick=()=>{if(pr.checked)begin(missions[(missions.indexOf(m)+1)%missions.length].id);};
+}
+function planForm(r){return `<fieldset ${r?'disabled':''}><legend>Jouw beheerplan</legend><div class="plan-controls"><label>Mestgift<select id="planMest">${[[0,'Geen'],[.05,'5%'],[.1,'10%'],[.2,'20%'],[.4,'40%'],[.8,'80%']].map(([v,t])=>`<option value="${v}" ${pr.plan.mens===v?'selected':''}>${t} van de maximale modelgift</option>`).join('')}</select></label><label>Maaibeheer<select id="planMow">${[[0,'Geen'],[.1,'10%'],[.2,'20%'],[.3,'30%'],[.5,'50%']].map(([v,t])=>`<option value="${v}" ${pr.plan.maaien===v?'selected':''}>${t}</option>`).join('')}</select></label><label class="buffer-label"><input id="planBuffer" type="checkbox" ${pr.plan.buffer?'checked':''}>Onbemeste oeverstrook</label></div></fieldset>`;}
+function comparison(st,m){const ref=pr.reference;let html=`<div class="result"><b>Vergelijking met ${m.compare==='buffer'?'dezelfde proef zonder oeverstrook':'hetzelfde maaibeheer zonder mest'}</b><table><thead><tr><th>Meting na ${st.ronde} rondes</th><th>Jouw proef</th><th>Vergelijkingsproef</th></tr></thead><tbody><tr><th>Naar de sloot (kg N/ha)</th><td>${st.meadowTotals.runoff.toFixed(1)}</td><td>${ref.meadowTotals.runoff.toFixed(1)}</td></tr><tr><th>Geoogst gras (kg C/ha)</th><td>${st.meadowTotals.grassYield.toFixed(1)}</td><td>${ref.meadowTotals.grassYield.toFixed(1)}</td></tr><tr><th>Hoornblad (% van start)</th><td>${Math.round(st.B[st.model.idx.hoornblad]/st.model.P[st.model.idx.hoornblad].B0*100)}%</td><td>${Math.round(ref.B[ref.model.idx.hoornblad]/ref.model.P[ref.model.idx.hoornblad].B0*100)}%</td></tr></tbody></table>`;if(m.challenge)html+='<ul>'+ECO_MEADOW_VIEW.goals(st,ref).map(g=>'<li>'+(g.ok?'✓ ':'✗ ')+g.text+'</li>').join('')+'</ul>';return html+'</div>';}
+
+function feedback(html){$('researchFeedback').hidden=false;$('researchFeedback').innerHTML=html;}
+function resultTable(st,m){const round=m.predictRound||m.rounds,obs=st.history.find(h=>h.ronde===Math.min(st.ronde,round)),i=st.model.idx[m.target],base=st.model.P[i].B0,found=direction(obs.B[i],base);return `<div class="result"><b>Waarneming bij ${st.model.P[i].naam}</b><p>Ronde ${obs.ronde}: ${Math.round(obs.B[i]/base*100)}% van de beginbiomassa. ${obs.ronde===round?'Je voorspelde: '+({meer:'toename',gelijk:'ongeveer gelijk',minder:'afname'}[pr.prediction])+'. De uitkomst is '+({meer:'een toename',gelijk:'ongeveer gelijk',minder:'een afname'}[found])+'.':'Dit is een tussenstand.'}</p>${m.id==='algen'?`<p>Laagste zuurstofwaarde deze ronde: <b>${Math.round(st.lastReport.o2min)}%</b>. Kijk ook naar eerdere rondes: een korte daling kan aan het einde van een ronde al deels hersteld zijn.</p>`:''}</div>`;}
+function ratio(id){const st=U.G.st;return st.B[st.model.idx[id]]/st.model.P[st.model.idx[id]].B0;}
+function speciesButton(id,x,y,size=64){const st=U.G.st,i=st.model.idx[id],p=st.model.P[i],r=ratio(id);if(!r)return '';return `<g role="button" tabindex="0" class="scene-species" data-species="${i}" aria-label="${p.naam}: ${Math.round(r*100)} procent van de start" transform="translate(${x} ${y})"><title>${p.naam} · ${Math.round(r*100)}%</title><rect x="-3" y="-3" width="${size+6}" height="${size*.76+6}" rx="8" fill="#fff" fill-opacity=".04"/><g transform="scale(${size/84})" opacity="${Math.max(.3,Math.min(1,r))}">${A.shape(id)}</g></g>`;}
+function scene(){if(!U.G.st||busy)return;const focused=document.activeElement;const restoreFocus=focused&&focused.dataset.species!==undefined?{id:focused.dataset.species,parent:focused.closest('#scene')?'scene':'speciesList'}:null;const st=U.G.st,isBos=st.hab==='bos';let art='',txt='';
+if(isBos){const trees=ratio('eik'),grass=ratio('gras');art='<rect width="1000" height="245" fill="#e7f0e2"/><path d="M0 152Q260 115 520 151T1000 137V245H0Z" fill="#c4d3a7"/>';
+for(let i=0;i<9;i++){let x=25+i*107;if(i<Math.round(Math.min(trees,1)*9)){let scale=1;art+=`<path d="M${x+41} 169v-70" stroke="#78553b" stroke-width="7"/>`;art+=`<g role="button" tabindex="0" class="scene-species" data-species="${st.model.idx.eik}" aria-label="Eik" transform="translate(${x} ${112-50*scale}) scale(${scale})"><title>Eik</title><rect width="84" height="64" fill="white" fill-opacity="0"/>${A.shape('eik')}</g>`;}else art+=`<path d="M${x+31} 167h20v10h-20Z" fill="#967454"/>`;}
+art+=`<path d="M0 212Q250 185 500 219T1000 204V245H0Z" fill="${grass<.6?'#baa36d':'#9fb984'}"/>`;
+for(let i=0;i<Math.round(Math.min(grass,2)*16);i++)art+=`<g transform="translate(${i*61%950} 202) scale(.45)">${A.shape('gras')}</g>`;
+art+=speciesButton('hert',220,125,84)+speciesButton('vos',670,169,75)+speciesButton('wolf',830,157,84)+speciesButton('konijn',400,176,64)+speciesButton('mees',128,78,52)+speciesButton('uil',890,68,55)+speciesButton('bosbes',510,172,60)+speciesButton('rups',540,143,45);
+txt=`Eiken ${Math.round(trees*100)}% · grassen en kruiden ${Math.round(grass*100)}% van de start. ${grass<.6?'De lage begroeiing is sterk afgenomen.':''} ${trees<.6?'Er staan minder boomkronen.':''}`;
+}else if(st.hab==='weide'){const meadow=ECO_MEADOW_VIEW.draw(st,speciesButton,$('flowLayer').checked);art=meadow.art;txt=meadow.text;ECO_MEADOW_VIEW.stats(st,$('meadowStats'));}else{const algae=ratio('fyto'),veg=ratio('zeegras'),oxygen=st.o2;art='<rect width="1000" height="245" fill="#e7eff0"/><path d="M0 52Q55 42 110 52T220 52T330 52T440 52T550 52T660 52T770 52T880 52T1000 52V245H0Z" fill="'+(algae>1.6?'#8ba995':'#a9ccd0')+'"/><path d="M0 52Q80 26 192 58L238 76H0Z" fill="#d9c9a3"/><path d="M0 214Q300 187 590 217T1000 203V245H0Z" fill="#c7ba97"/>';
+for(let i=0;i<Math.round(Math.min(veg,2)*9);i++)art+=`<g transform="translate(${260+i*38} 168) scale(.65)">${A.shape('zeegras')}</g>`;
+for(let i=0;i<Math.round(Math.min(ratio('wier'),2)*4);i++)art+=`<g transform="translate(${750+i*43} 155) scale(.8)">${A.shape('wier')}</g>`;
+art+=speciesButton('zeehond',64,12,75)+speciesButton('rotgans',155,13,55)+speciesButton('kabeljauw',600,93,95)+speciesButton('haring',360,88,65)+speciesButton('spiering',480,133,65)+speciesButton('mossel',93,193,50)+speciesButton('krab',190,188,53)+speciesButton('zeester',660,190,48)+speciesButton('zeeegel',835,192,45);
+art+='<rect x="12" y="82" width="180" height="96" rx="9" fill="#f7faf4" stroke="#71877b"/><text x="23" y="99" fill="#344f49" font-size="13">Plankton · sterk vergroot</text>'+speciesButton('fyto',25,108,65)+speciesButton('zoo',108,108,65);
+if(oxygen<50)art+=`<rect x="230" y="198" width="740" height="35" rx="8" fill="none" stroke="#976131" stroke-width="2" stroke-dasharray="6 4"/><rect x="700" y="211" width="273" height="24" fill="#fff5df"/><text x="709" y="228" font-size="14" fill="#78501c">Meetwaarde: weinig zuurstof (${Math.round(oxygen)}%)</text>`;
+txt=`Fytoplankton ${Math.round(algae*100)}% · zeegras ${Math.round(veg*100)}% van de start. Zuurstof nu ${Math.round(oxygen)}%${st.lastReport?', minimum afgelopen ronde '+Math.round(st.lastReport.o2min)+'%':''}. ${algae>1.6?'De algen maken het water groener.':''} Zuurstoftekort, verzuring en microplastics zijn niet rechtstreeks zichtbaar.`;
+}
+$('scene').innerHTML=`<svg viewBox="0 0 1000 245" role="group" aria-label="${isBos?'Boslandschap':st.hab==='weide'?'Weide en sloot':'Doorsnede van de Noordzeekust'}">${art}</svg>`;$('sceneStatus').textContent=txt;const sceneKey=st.hab+':'+st.ronde+':'+active;if(motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&savedScene!==null&&savedScene!==sceneKey)$('scene').firstChild.classList.add('scene-enter');savedScene=sceneKey;
+$('speciesList').innerHTML=st.model.P.map((p,i)=>`<button type="button" class="species-choice" data-species="${i}" aria-pressed="${U.G.sel===i}">${A.icon(p.id)}<span>${p.naam}<small>${st.extinct[i]?'lokaal uitgestorven':Math.round(st.B[i]/p.B0*100)+'%'}</small></span></button>`).join('');
+if(st.mode==='complex')$('speciesList').innerHTML+=`<button type="button" class="species-choice" data-species="dec">${A.icon(st.model.dec.id)}<span>Reducenten<small>${Math.round(st.Bd/st.model.dec.B0*100)}%</small></span></button>`;
+['scene','speciesList'].forEach(id=>$(id).querySelectorAll('[data-species]').forEach(node=>{const choose=()=>{U.select(node.dataset.species==='dec'?'dec':+node.dataset.species);scene();persist();};node.onclick=choose;if(node.tagName.toLowerCase()==='g')node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};}));
+if(restoreFocus){const replacement=$(restoreFocus.parent).querySelector('[data-species="'+restoreFocus.id+'"]');if(replacement)replacement.focus({preventScroll:true});}
+const ids=U.G.sel!==null&&U.G.sel!=='dec'?[U.G.sel]:st.model.P.map((p,i)=>i);
+$('chartTable').innerHTML='<table><caption>Biomassa in % van de start · laatste tien meetmomenten</caption><thead><tr><th>Soort</th>'+st.history.slice(-10).map(h=>'<th>R'+h.ronde+'</th>').join('')+'</tr></thead><tbody>'+ids.map(i=>'<tr><th>'+st.model.P[i].naam+'</th>'+st.history.slice(-10).map(h=>'<td>'+Math.round(h.B[i]/st.model.P[i].B0*100)+'%</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function init(){$('flowLayer').onchange=scene;$('motionToggle').onclick=()=>{motion=!motion;$('motionToggle').textContent=motion?'Overgangen uitzetten':'Overgangen aanzetten';$('motionToggle').setAttribute('aria-pressed',motion);if(!motion)$('scene').querySelectorAll('.scene-enter').forEach(n=>n.classList.remove('scene-enter'));};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('uitleg').querySelector('.dlg-body').insertAdjacentHTML('afterbegin','<section class="worked-example"><h3>Voorbeeld: boskap werkt door</h3><div class="example-chain">'+A.icon('eik')+'<b>Eik →</b>'+A.icon('rups')+'<b>Rups →</b>'+A.icon('mees')+'<b>Koolmees</b></div><p>Na boskap is er minder blad beschikbaar. Dat kan leiden tot minder rupsen en daarna minder voedsel voor koolmezen. De uitkomst hangt ook af van ander voedsel en andere predatoren. Onderzoek 2 laat je dit volgen.</p><p><b>Zo lees je 49%:</b> de biomassa is 49% van de beginwaarde, dus 51% lager. Dit zegt niet dat er precies 51% minder dieren zijn.</p></section>');$('uitleg').insertAdjacentHTML('beforeend','<p class="small muted">Bron voor de uitleg over energieoverdracht: OpenStax, Biology 2e, §46.2. De populaties en effectgroottes zijn vereenvoudigde modelwaarden, geen voorspellingen voor een echt gebied.</p>');
+$('simHost').insertAdjacentHTML('beforeend','<p id="saveNote" class="small muted">Je spel en onderzoeksvoortgang worden alleen op dit apparaat bewaard.</p>');
+$('btnStart').addEventListener('click',()=>{U.G.oldLog=[];free=snapshot();scene();persist();});
+// Keep selection, chart and pending event snapshots current after the original handlers.
+document.addEventListener('click',e=>{if(e.target.closest('.node,[data-sel],[data-chart],.ev')){scene();persist();}});
+if(matchMedia('(max-width:650px)').matches){document.querySelector('.web-details').open=false;$('landscape').open=false;}
+try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(saved&&saved.v===2){done=saved.done||{};if(saved.free){saved.free.st=unpack(saved.free.st);if(saved.free.st)free=saved.free;}if(saved.pr&&missions.some(m=>m.id===saved.pr.id)){saved.pr.snap.st=unpack(saved.pr.snap.st);if(saved.pr.reference)saved.pr.reference=unpack(saved.pr.reference);if(saved.pr.snap.st)pr=saved.pr;}if(['oefenen','vrij','uitleg'].includes(saved.active))active=saved.active;}}catch(e){}
+const initial=active;active='uitleg';tab(initial);menu();
+}
+window.ECO_APP={tab,get previous(){return previous;},changed(){if(!busy){scene();persist();}},clearFree(){free=null;U.G.st=null;persist();},missions,begin,get state(){return {active,free,pr,done};}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

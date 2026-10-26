@@ -1,0 +1,1132 @@
+{
+  "status": "new_proposed_catalogue_not_recovered_historical_list",
+  "families": [
+    {
+      "id": "gf.g.01",
+      "label": "Getalnotatie en plaatswaarde",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "notatie",
+        "plaatswaarde",
+        "ontbinden"
+      ],
+      "skillIds": [
+        "rk.g.001",
+        "rk.g.002",
+        "rk.g.003",
+        "rk.g.006",
+        "rk.g.049"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.g.02",
+      "label": "Getalrelaties en getallenlijn",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "sequence",
+        "choice"
+      ],
+      "structuralVariants": [
+        "vergelijken",
+        "ordenen",
+        "lijnpositie"
+      ],
+      "skillIds": [
+        "rk.g.004",
+        "rk.g.005"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.g.03",
+      "label": "Optel- en aftrekfeiten",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number"
+      ],
+      "structuralVariants": [
+        "aanvullen",
+        "verschil",
+        "inverse"
+      ],
+      "skillIds": [
+        "rk.g.007"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.g.04",
+      "label": "Gehele optel- en aftrekprocedures",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "splitsen",
+        "compenseren",
+        "kolomsgewijs"
+      ],
+      "skillIds": [
+        "rk.g.008",
+        "rk.g.009"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.g.05",
+      "label": "Tafel- en inverse verbanden",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number"
+      ],
+      "structuralVariants": [
+        "anker",
+        "gemengd",
+        "ontbrekende-factor"
+      ],
+      "skillIds": [
+        "rk.g.010",
+        "rk.g.011",
+        "rk.g.013",
+        "rk.g.015"
+      ],
+      "runtimeBindings": [
+        "a.divide",
+        "a.missing",
+        "a.mul"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.06",
+      "label": "Product- en deelprocedures",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number"
+      ],
+      "structuralVariants": [
+        "splitsen",
+        "schalen",
+        "standaardprocedure"
+      ],
+      "skillIds": [
+        "rk.g.012",
+        "rk.g.014",
+        "rk.g.022",
+        "rk.g.023"
+      ],
+      "runtimeBindings": [
+        "a.divide",
+        "a.mul"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.07",
+      "label": "Delen en restbetekenis",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "remainder",
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "rest",
+        "volle-groepen",
+        "extra-container"
+      ],
+      "skillIds": [
+        "rk.g.016",
+        "rk.g.017"
+      ],
+      "runtimeBindings": [
+        "a.remainder"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.08",
+      "label": "Bewerkingsstructuren",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "prioriteit",
+        "haakjes",
+        "meerstaps"
+      ],
+      "skillIds": [
+        "rk.g.018",
+        "rk.g.019"
+      ],
+      "runtimeBindings": [
+        "a.order"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.09",
+      "label": "Breukmodellen",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "fraction",
+        "choice"
+      ],
+      "structuralVariants": [
+        "deel-geheel",
+        "getallenlijn",
+        "boven-een"
+      ],
+      "skillIds": [
+        "rk.g.024",
+        "rk.g.025",
+        "rk.g.026",
+        "rk.g.054"
+      ],
+      "runtimeBindings": [
+        "b.recognize"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.10",
+      "label": "Breukequivalentie",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "fraction",
+        "number"
+      ],
+      "structuralVariants": [
+        "uitbreiden",
+        "vereenvoudigen",
+        "ontbrekende-component"
+      ],
+      "skillIds": [
+        "rk.g.027",
+        "rk.g.028"
+      ],
+      "runtimeBindings": [
+        "b.equivalent",
+        "b.simplify"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.11",
+      "label": "Breukvergelijkingen",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "choice",
+        "sequence"
+      ],
+      "structuralVariants": [
+        "gelijke-noemer",
+        "gelijke-teller",
+        "ijkpunt"
+      ],
+      "skillIds": [
+        "rk.g.029",
+        "rk.g.030"
+      ],
+      "runtimeBindings": [
+        "b.compare",
+        "b.order"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.12",
+      "label": "Breukbewerkingen",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "fraction"
+      ],
+      "structuralVariants": [
+        "gelijknamig",
+        "ongelijknamig",
+        "operator"
+      ],
+      "skillIds": [
+        "rk.g.031",
+        "rk.g.032",
+        "rk.g.033",
+        "rk.g.034",
+        "rk.g.035"
+      ],
+      "runtimeBindings": [
+        "b.add",
+        "b.subtract"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.g.13",
+      "label": "Decimaal rekenen",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number"
+      ],
+      "structuralVariants": [
+        "plaatswaarde",
+        "decimale-bewerking",
+        "afronden"
+      ],
+      "skillIds": [
+        "rk.g.036",
+        "rk.g.037",
+        "rk.g.038",
+        "rk.g.039",
+        "rk.g.040",
+        "rk.g.041",
+        "rk.g.042",
+        "rk.g.043"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.g.14",
+      "label": "Getekende getallen machten wortels",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "teken",
+        "macht",
+        "wortel"
+      ],
+      "skillIds": [
+        "rk.g.044",
+        "rk.g.045",
+        "rk.g.046",
+        "rk.g.047",
+        "rk.g.048"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.g.15",
+      "label": "Rekenkeuze en controle",
+      "domain": "Getallen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "modelkeuze",
+        "schatting",
+        "plausibiliteit"
+      ],
+      "skillIds": [
+        "rk.g.020",
+        "rk.g.021",
+        "rk.g.050",
+        "rk.g.051",
+        "rk.g.052",
+        "rk.g.053"
+      ],
+      "runtimeBindings": [
+        "a.context"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.v.01",
+      "label": "Verhoudingsbetekenis",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "fraction",
+        "choice"
+      ],
+      "structuralVariants": [
+        "deel-geheel",
+        "deel-deel",
+        "absoluut-relatief"
+      ],
+      "skillIds": [
+        "rk.v.001",
+        "rk.v.002",
+        "rk.v.018"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.v.02",
+      "label": "Verhoudingstabellen",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "table",
+        "number"
+      ],
+      "structuralVariants": [
+        "schaalfactor",
+        "eenheidsroute",
+        "tussenwaarde"
+      ],
+      "skillIds": [
+        "rk.v.003",
+        "rk.v.004",
+        "rk.v.005"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.v.03",
+      "label": "Schaal en gelijkvormigheid",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "schaallengte",
+        "werkelijke-lengte",
+        "factor"
+      ],
+      "skillIds": [
+        "rk.v.019",
+        "rk.v.020",
+        "rk.v.021"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.v.04",
+      "label": "Breukoperator en inverse",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "fraction"
+      ],
+      "structuralVariants": [
+        "deel",
+        "geheel",
+        "factor-boven-een"
+      ],
+      "skillIds": [
+        "rk.v.006",
+        "rk.v.007",
+        "rk.v.008"
+      ],
+      "runtimeBindings": [
+        "b.quantity"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.v.05",
+      "label": "Procentrelaties",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "fraction",
+        "choice"
+      ],
+      "structuralVariants": [
+        "percentage",
+        "deel",
+        "basis"
+      ],
+      "skillIds": [
+        "rk.v.009",
+        "rk.v.010",
+        "rk.v.011",
+        "rk.v.012",
+        "rk.v.013"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.v.06",
+      "label": "Procentuele verandering",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "toename",
+        "afname",
+        "terugrekenen"
+      ],
+      "skillIds": [
+        "rk.v.014",
+        "rk.v.015",
+        "rk.v.016",
+        "rk.v.017"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.v.07",
+      "label": "Samengestelde grootheden",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "table"
+      ],
+      "structuralVariants": [
+        "prijs-per",
+        "afstand-tijd",
+        "tarief"
+      ],
+      "skillIds": [
+        "rk.v.024",
+        "rk.v.025"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.v.08",
+      "label": "Verhoudingsbeslissingen",
+      "domain": "Verhoudingen",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "aanbieding",
+        "mengsel",
+        "wisselkoers"
+      ],
+      "skillIds": [
+        "rk.v.022",
+        "rk.v.023",
+        "rk.v.026"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.01",
+      "label": "Eenheden en maatrelaties",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "lengte",
+        "oppervlakte",
+        "inhoud"
+      ],
+      "skillIds": [
+        "rk.m.001",
+        "rk.m.003",
+        "rk.m.004",
+        "rk.m.005",
+        "rk.m.006",
+        "rk.m.007",
+        "rk.m.041"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.02",
+      "label": "Meetinstrumenten en onzekerheid",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "schaal",
+        "referentie",
+        "meetmarge"
+      ],
+      "skillIds": [
+        "rk.m.002",
+        "rk.m.008",
+        "rk.m.009",
+        "rk.m.010"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.03",
+      "label": "Omtrek en oppervlakte",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "rechthoek",
+        "ontleden",
+        "inverse-maat"
+      ],
+      "skillIds": [
+        "rk.m.011",
+        "rk.m.012",
+        "rk.m.013",
+        "rk.m.014",
+        "rk.m.015",
+        "rk.m.016"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.04",
+      "label": "Ruimtelijke inhoud en huid",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "balk",
+        "prisma",
+        "samengesteld"
+      ],
+      "skillIds": [
+        "rk.m.017",
+        "rk.m.018",
+        "rk.m.019"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.05",
+      "label": "Tijd kalender en duur",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "klok",
+        "duur",
+        "kalender"
+      ],
+      "skillIds": [
+        "rk.m.020",
+        "rk.m.021",
+        "rk.m.022"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.06",
+      "label": "Geld en begroting",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "betalen",
+        "teruggeven",
+        "budget"
+      ],
+      "skillIds": [
+        "rk.m.023",
+        "rk.m.024"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.07",
+      "label": "Vlakke vormen en hoeken",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "choice",
+        "number"
+      ],
+      "structuralVariants": [
+        "eigenschap",
+        "hoek",
+        "constructie"
+      ],
+      "skillIds": [
+        "rk.m.025",
+        "rk.m.026",
+        "rk.m.027",
+        "rk.m.028",
+        "rk.m.029",
+        "rk.m.042"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.08",
+      "label": "Ruimtelijke representaties",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "choice",
+        "number"
+      ],
+      "structuralVariants": [
+        "aanzicht",
+        "uitslag",
+        "kijklijn"
+      ],
+      "skillIds": [
+        "rk.m.030",
+        "rk.m.031",
+        "rk.m.032"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.09",
+      "label": "Transformaties en plaatsbepaling",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "choice",
+        "coordinates"
+      ],
+      "structuralVariants": [
+        "spiegelen",
+        "draaien",
+        "route"
+      ],
+      "skillIds": [
+        "rk.m.033",
+        "rk.m.034",
+        "rk.m.035",
+        "rk.m.036"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.10",
+      "label": "Rechthoekige driehoeken",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "Pythagoras",
+        "verhouding",
+        "hoek"
+      ],
+      "skillIds": [
+        "rk.m.037",
+        "rk.m.038"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.m.11",
+      "label": "Cirkels en ronde lichamen",
+      "domain": "Meten en meetkunde",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number"
+      ],
+      "structuralVariants": [
+        "omtrek",
+        "oppervlakte",
+        "inhoud"
+      ],
+      "skillIds": [
+        "rk.m.039",
+        "rk.m.040"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.b.01",
+      "label": "Tabellen en datasets",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "table",
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "aflezen",
+        "vergelijken",
+        "verwerken"
+      ],
+      "skillIds": [
+        "rk.b.001",
+        "rk.b.002",
+        "rk.b.003",
+        "rk.b.004",
+        "rk.b.039"
+      ],
+      "runtimeBindings": [
+        "c.fill",
+        "c.read"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.b.02",
+      "label": "Coördinaten en assen",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "coordinates",
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "aflezen",
+        "plaatsen",
+        "schaal"
+      ],
+      "skillIds": [
+        "rk.b.005",
+        "rk.b.006",
+        "rk.b.007"
+      ],
+      "runtimeBindings": [
+        "c.graph",
+        "c.point"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.b.03",
+      "label": "Lineaire representaties",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "table",
+        "graph",
+        "choice"
+      ],
+      "structuralVariants": [
+        "evenredig",
+        "startwaarde",
+        "dalend"
+      ],
+      "skillIds": [
+        "rk.b.008",
+        "rk.b.009",
+        "rk.b.010",
+        "rk.b.011",
+        "rk.b.012",
+        "rk.b.013",
+        "rk.b.014",
+        "rk.b.015"
+      ],
+      "runtimeBindings": [
+        "c.fill",
+        "c.formula",
+        "c.graph",
+        "c.interpret"
+      ],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "provisional_partial_reuse"
+    },
+    {
+      "id": "gf.b.04",
+      "label": "Niet-lineaire representaties",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "table",
+        "choice"
+      ],
+      "structuralVariants": [
+        "exponentieel",
+        "machten",
+        "inverse"
+      ],
+      "skillIds": [
+        "rk.b.016",
+        "rk.b.017",
+        "rk.b.018",
+        "rk.b.019"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.b.05",
+      "label": "Diagrammen en datakritiek",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "staaf",
+        "cirkel",
+        "misleiding"
+      ],
+      "skillIds": [
+        "rk.b.020",
+        "rk.b.021",
+        "rk.b.022",
+        "rk.b.023",
+        "rk.b.024",
+        "rk.b.025"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.b.06",
+      "label": "Statistische samenvattingen",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "centrum",
+        "spreiding",
+        "context"
+      ],
+      "skillIds": [
+        "rk.b.026",
+        "rk.b.027",
+        "rk.b.028",
+        "rk.b.029"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.b.07",
+      "label": "Kans en verwachting",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "fraction",
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "uitkomsten",
+        "waarschijnlijkheid",
+        "verwachting"
+      ],
+      "skillIds": [
+        "rk.b.030",
+        "rk.b.031",
+        "rk.b.032"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.b.08",
+      "label": "Patronen en algoritmes",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "sequence",
+        "choice"
+      ],
+      "structuralVariants": [
+        "rij",
+        "figuur",
+        "regel"
+      ],
+      "skillIds": [
+        "rk.b.033",
+        "rk.b.034"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.b.09",
+      "label": "Vergelijkingen en modelcontrole",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "balans",
+        "opstellen",
+        "controleren"
+      ],
+      "skillIds": [
+        "rk.b.035",
+        "rk.b.036",
+        "rk.b.037",
+        "rk.b.038"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": false,
+      "runtimeBindingStatus": "none"
+    },
+    {
+      "id": "gf.b.10",
+      "label": "Netwerken en grafen",
+      "domain": "Verbanden",
+      "status": "proposed",
+      "origin": "new_design_not_historical_35",
+      "answerKinds": [
+        "number",
+        "choice"
+      ],
+      "structuralVariants": [
+        "knoop",
+        "verbinding",
+        "route"
+      ],
+      "skillIds": [
+        "rk.b.040"
+      ],
+      "runtimeBindings": [],
+      "newPresentationReviewRequired": true,
+      "runtimeBindingStatus": "none"
+    }
+  ]
+}

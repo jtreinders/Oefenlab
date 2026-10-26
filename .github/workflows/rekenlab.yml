@@ -1,0 +1,57 @@
+name: Rekenlab proefversie
+# Zuinig met minuten: draait bij een pull request alleen als deze app (of iets gedeelds) verandert,
+# niet zolang de pull request een concept is, en elke avond in "Nachtcontrole en publicatie".
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'bronnen/rekenlab/**'
+      - 'site/wiskunde/rekenlab/**'
+      - 'site/gedeeld/**'
+      - 'site/terug.js'
+      - '.github/workflows/rekenlab.yml'
+  workflow_dispatch:
+  workflow_call:
+concurrency:
+  group: rekenlab-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  rekenlab:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rekenen, adaptiviteit en sessies
+        run: node --test bronnen/rekenlab/tests/model.test.mjs
+      - name: Statische Rekenlab-bronnen controleren
+        run: |
+          python bronnen/rekenlab/bouwronde1a/bouw.py --check
+          python bronnen/rekenlab/bouw-browser.py --check
+      - name: Browser klaarzetten
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rekenlab" --no-audit --no-fund playwright@1.47.0
+          node "$RUNNER_TEMP/rekenlab/node_modules/playwright/cli.js" install --with-deps chromium webkit
+      - name: Vier modules en bediening testen
+        env:
+          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
+          PYTHON: python3
+        run: node bronnen/rekenlab/tests/browser.cjs
+      - name: Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)
+        env:
+          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
+          PYTHON: python3
+        run: node bronnen/rekenlab/tests/browser-mobile.cjs
+      - name: Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)
+        env:
+          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
+          PYTHON: python3
+        run: node bronnen/rekenlab/tests/browser-language.cjs

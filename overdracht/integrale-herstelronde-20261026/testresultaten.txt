@@ -1,0 +1,194 @@
+Definitief lokaal testbewijs 26 oktober 2026 — basis c73e1ba
+Alle onderstaande ingangen afgerond met exitcode 0.
+Testscenario’s zijn synthetisch; geen leerlinggegevens.
+Productcode en historische fixtures ongewijzigd.
+32 bronbestanden / 50 Rekenlab-browsermodules / 39 Rekenhuis-browsermodules: bouw --check geslaagd.
+python3 tools/controleer.py: 110 html-bestanden, Alles in orde.
+git diff --check: geslaagd.
+Eerdere testfouten en omgevingsbeperkingen: zie tests.md en het eindrapport.
+
+node --test bronnen/rekenlab/tests/model.test.mjs
+✔ 4B ondersteuning en inhoudelijk bewijs: lager niveau, hints en één structuur zijn onvoldoende (1.765119ms)
+✔ 4B gemengde reeks: tien eerste antwoorden, idempotent, contract 1.0 en geen b.quantity-credit (6.015612ms)
+✔ 4B herhaalde conceptuele fout: concrete feedback en geen verzonnen voorkennisroute (1.588558ms)
+✔ 4B gesloten cohort: uitsluitend .005 en .007, geen .006/.008 of oude-versievragen (0.383487ms)
+ℹ tests 255
+ℹ suites 0
+ℹ pass 255
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173997.022128
+
+node --test bronnen/rekenlab/bouwronde4b/tests/generatoren.test.mjs
+✔ parameters, mapping en expliciete activeringsgrens (4.569694ms)
+✔ inhoudelijke overlapgrenzen tegenover bestaande makers (198.67518ms)
+✔ volledige dekking en getelde uitvoering (2.01645ms)
+✔ domeingrenzen en publieke structuurafscherming (5174.92915ms)
+ℹ tests 105
+ℹ suites 0
+ℹ pass 105
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69670.676067
+
+node --test bronnen/rekenhuis/tests/model.test.mjs
+✔ plaatsen, bezetting, rand, draaien, verplaatsen en opbergen (0.504606ms)
+✔ opslag, export/import, dubbele resultaten na herstel en beschadiging (3.061876ms)
+✔ actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets (1.127657ms)
+✔ plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata (2.237162ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98872.651539
+
+node bronnen/rekenlab/tests/browser.cjs
+PASS 1b: 60 aanvullende tier/variant/schermgevallen, toetsenbord/muis/touch, leesbare tekstalternatieven, hintlagen, privé-workerdata, groepnotatie en v2.1-herstel.
+PASS: 407 vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.
+
+REKENLAB_ENGINE=chromium node bronnen/rekenlab/tests/browser-mobile.cjs
+PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 375px: 20 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 20 vaardigheid/tier/variantgevallen
+PASS chromium 430px: 20 vaardigheid/tier/variantgevallen
+PASS chromium 1280px: 20 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 80 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+REKENLAB_ENGINE=webkit node bronnen/rekenlab/tests/browser-mobile.cjs
+PASS webkit 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 375px: 20 vaardigheid/tier/variantgevallen
+PASS webkit 390px: 20 vaardigheid/tier/variantgevallen
+PASS webkit 430px: 20 vaardigheid/tier/variantgevallen
+PASS webkit 1280px: 20 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 80 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+node bronnen/rekenlab/tests/browser-language.cjs (beide engines)
+PASS 80 invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS chromium 375px: 40 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 40 vaardigheid/tier/variantgevallen
+PASS chromium 430px: 40 vaardigheid/tier/variantgevallen
+PASS chromium 1280px: 40 vaardigheid/tier/variantgevallen
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 375px: 40 vaardigheid/tier/variantgevallen
+PASS webkit 390px: 40 vaardigheid/tier/variantgevallen
+PASS webkit 430px: 40 vaardigheid/tier/variantgevallen
+PASS webkit 1280px: 40 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 320 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+node bronnen/rekenlab/tests/browser-decimals.cjs (beide engines)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS chromium 375px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 430px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 1280px: 160 vaardigheid/tier/variantgevallen
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 375px: 64 vaardigheid/tier/variantgevallen
+PASS webkit 390px: 64 vaardigheid/tier/variantgevallen
+PASS webkit 430px: 64 vaardigheid/tier/variantgevallen
+PASS webkit 1280px: 160 vaardigheid/tier/variantgevallen
+PASS decimalen: 704 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+python3 bronnen/rekenlab/tests/browser-feedback.py
+Chromium: 390 en 1280 px, 7 antwoordcategorieën en 7 moduleproeven, hints, toetsenbord, voortgang en netwerk in orde.
+
+node bronnen/rekenhuis/tests/browser.cjs
+4C 390px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 768px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 1280px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C vergelijkingspagina: toetsenbord, drie versies, vier aanzichten, geen savewijziging; beeldadapter blijft binnen oorspronkelijke kavel en behoudt hitgebied.
+Opstart: munten vóór eerste opslag, bevestigde save en bytegelijk herstel zonder vaste wachttijd
+4D 375px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 390px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 430px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D: geblokkeerde opslag blijft speelbaar en exporteerbaar
+Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
+
+node bronnen/rekenhuis/tests/browser-phase5a.cjs (Chromium)
+chromium 1280px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+Echte beheersing over zes reeksen: één bonus, herhaalde beheersing geen tweede bonus
+Afgebroken reeks ontvangt geen munten
+quota: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+locks: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+corrupt: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+Meerdere tabbladen en stale huis-tab: geen dubbele bonnen of overschreven beloning
+Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol
+Twee echte ontvangers tegelijk: exact één betaling
+Geen consolefouten, externe verzoeken, 404 of runtime-.mjs; fout MIME bewust actief.
+
+REKENHUIS_WEBKIT=1 node bronnen/rekenhuis/tests/browser-phase5a.cjs
+webkit 1280px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+webkit 1280px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+webkit 1280px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+Echte beheersing over zes reeksen: één bonus, herhaalde beheersing geen tweede bonus
+Afgebroken reeks ontvangt geen munten
+quota: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+locks: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+corrupt: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+Meerdere tabbladen en stale huis-tab: geen dubbele bonnen of overschreven beloning
+Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol
+Twee echte ontvangers tegelijk: exact één betaling
+Geen consolefouten, externe verzoeken, 404 of runtime-.mjs; fout MIME bewust actief.
+
+WebKit: browser-garden-quality.cjs via tijdelijke lokale launcher
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Opstart: munten vóór eerste opslag, bevestigde save en bytegelijk herstel zonder vaste wachttijd
+4D 375px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 390px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 430px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D: geblokkeerde opslag blijft speelbaar en exporteerbaar
+
+node bronnen/rekenhuis/tests/browser-phase5b.cjs
+{"mode":"blocked","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend.","receipts":[{"requestId":"b813ef82-b087-4cd6-95f6-01357bfd7b89","sessionId":"2103559c-4634-4b15-8b6d-c6105ad7e547","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."},{"requestId":"49d08ca3-6034-4e07-aaad-00004b3a8ba4","sessionId":"2103559c-4634-4b15-8b6d-c6105ad7e547","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"2103559c-4634-4b15-8b6d-c6105ad7e547","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"27ee575b-400c-42b5-802c-4d018777468e","sessionId":"2103559c-4634-4b15-8b6d-c6105ad7e547","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"2103559c-4634-4b15-8b6d-c6105ad7e547","total":30}]},"locks":{"held":[],"pending":[]}}
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"silent","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"fff17a6f-a29a-4124-a652-d064313bc993","sessionId":"35430b38-8654-46f9-bd41-1207b11dc5c6","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend.","receipts":[{"requestId":"fff17a6f-a29a-4124-a652-d064313bc993","sessionId":"35430b38-8654-46f9-bd41-1207b11dc5c6","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"aac910f5-3f0d-47a4-819c-7d5d65eb48c7","sessionId":"35430b38-8654-46f9-bd41-1207b11dc5c6","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"35430b38-8654-46f9-bd41-1207b11dc5c6","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"405505c7-2c30-49b7-9a55-56ace7c18dc4","sessionId":"35430b38-8654-46f9-bd41-1207b11dc5c6","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"35430b38-8654-46f9-bd41-1207b11dc5c6","total":30}]},"locks":{"held":[],"pending":[]}}
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"readback","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"dbce70b6-5a09-4983-b3f8-0482a8196d63","sessionId":"5dcc2333-5fc8-478f-ac94-067a25ec7fae","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"5dcc2333-5fc8-478f-ac94-067a25ec7fae","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"dbce70b6-5a09-4983-b3f8-0482a8196d63","sessionId":"5dcc2333-5fc8-478f-ac94-067a25ec7fae","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"14c36420-91c9-4654-9180-de768ac7573d","sessionId":"5dcc2333-5fc8-478f-ac94-067a25ec7fae","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"5dcc2333-5fc8-478f-ac94-067a25ec7fae","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"cd3e5f66-08e1-40f0-a14d-4fc74682b22f","sessionId":"5dcc2333-5fc8-478f-ac94-067a25ec7fae","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"5dcc2333-5fc8-478f-ac94-067a25ec7fae","total":30}]},"locks":{"held":[],"pending":[]}}
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+node bronnen/rekenhuis/tests/browser-phase5c.cjs
+390px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+768px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+1280px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+Docentexport werkt ook bij geblokkeerde opslag.
+
+node bronnen/rekenhuis/tests/browser-phase5g.cjs
+5G album/migratie/export/import/tabs/herladen 390px: OK
+5G album/migratie/export/import/tabs/herladen 768px: OK
+5G album/migratie/export/import/tabs/herladen 1280px: OK
+
+python3 tools/browsertest.py
+.............................................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 582 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 631 px (horizontaal scrollen)
+93 pagina's in orde, 2 punt(en) om op te letten.

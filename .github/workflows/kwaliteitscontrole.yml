@@ -1,0 +1,62 @@
+name: Leerinhoud en laadherstel
+# Zuinig met minuten: draait bij een pull request alleen als deze app (of iets gedeelds) verandert,
+# niet zolang de pull request een concept is, en elke avond in "Nachtcontrole en publicatie".
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'bronnen/stoffenonderzoekslab/**'
+      - 'site/natuurkunde/stoffenonderzoekslab/**'
+      - 'bronnen/nask-startlab/**'
+      - 'site/natuurkunde/nask-startlab/**'
+      - 'controles/afbeeldingen/**'
+      - 'site/img/**'
+      - 'site/scheikunde/stoffenlab.html'
+      - 'bronnen/tests/kooktraject-browser.py'
+      - 'tools/controleer.py'
+      - 'site/gedeeld/**'
+      - 'site/terug.js'
+      - '.github/workflows/kwaliteitscontrole.yml'
+  workflow_dispatch:
+  workflow_call:
+concurrency:
+  group: kwaliteitscontrole-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  regressies:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Browsergereedschap installeren
+        run: |
+          pip install playwright==1.56.0
+          npm install --prefix "$RUNNER_TEMP/oefenlab-tests" playwright@1.56.0
+          python3 -m playwright install --with-deps chromium
+      - name: Bouw, modellen en catalogus controleren
+        run: |
+          python3 tools/controleer.py
+          python3 bronnen/nask-startlab/build.py --check
+          python3 bronnen/stoffenonderzoekslab/build.py
+          git diff --exit-code -- site/natuurkunde/stoffenonderzoekslab/
+          node bronnen/stoffenonderzoekslab/tests/model.mjs
+          python3 controles/afbeeldingen/controleer.py
+          node controles/afbeeldingen/selectie.test.mjs
+      - name: Leerpad, uitleg, fasen en hostingfouten in Chromium
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/oefenlab-tests/node_modules"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/oefenlab-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          node bronnen/stoffenonderzoekslab/tests/loading.cjs
+          node bronnen/stoffenonderzoekslab/tests/browser.cjs
+          node bronnen/stoffenonderzoekslab/tests/animation.cjs
+          python3 bronnen/nask-startlab/tests/uitlegcontroles.py
+          python3 bronnen/tests/kooktraject-browser.py

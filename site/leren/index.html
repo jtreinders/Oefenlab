@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zo leer je dit</title>
+<meta name="description" content="Leer de stof van een lab met slimme leerstrategieën: braindump, flashcards, een oefentoets en begeleid inoefenen. Maak ook een planning voor je toets.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<style>
+/* Alleen wat oefenlab.css niet heeft. Kleuren komen uit de variabelen van oefenlab.css. */
+.z-back{color:inherit}
+.z-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.z-grid{grid-template-columns:minmax(0,1fr)}}
+.z-ld{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.z-ld li{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid var(--ol-line);border-radius:8px}
+.z-ld .ol-check{align-items:flex-start;min-height:0;padding:6px 0}
+.z-ld .ol-check input{margin-top:2px;flex:none}
+.z-status{font-size:.9rem;color:var(--ol-soft);padding-left:30px}
+.z-status b{color:var(--ol-ink)}
+.z-strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.z-strat button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:44px;padding:12px 14px;border:2px solid var(--ol-line);border-radius:10px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.z-strat button:hover{border-color:var(--vak)}
+.z-strat button[aria-pressed="true"]{border-color:var(--vak);background:var(--vak-soft)}
+.z-strat button:disabled{opacity:.5;cursor:default}
+.z-strat b{font-size:1.05rem}
+.z-strat span{font-size:.92rem;color:var(--ol-soft)}
+.z-card{border:2px solid var(--ol-line);border-radius:12px;padding:24px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--ol-surface)}
+.z-card .z-side{font-size:.85rem;color:var(--ol-soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.z-card .z-front{font-size:1.3rem;font-weight:700}
+.z-card .z-backside{font-size:1.15rem;padding-top:10px;border-top:1px dashed var(--ol-line)}
+.z-text{width:100%;min-height:180px;font:inherit;padding:10px;border:2px solid var(--ol-line);border-radius:8px;resize:vertical;background:var(--ol-surface);color:var(--ol-ink)}
+.z-timer{font:700 1.5rem var(--ol-mono);font-variant-numeric:tabular-nums}
+.z-q{font-size:1.1rem}
+.z-q p{margin:0 0 .5em}
+.z-opts{display:flex;flex-direction:column;gap:6px}
+.z-opts .ol-check{padding:4px 10px;border:1px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.z-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.z-pair select,.z-sel{min-height:44px;font:inherit;padding:6px 8px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);max-width:100%}
+.z-jo{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ol-line)}
+.z-jo span{flex:1 1 240px}
+.z-plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.z-plan>li{border:1px solid var(--ol-line);border-radius:10px;padding:12px 14px;background:var(--ol-surface);display:flex;flex-direction:column;gap:6px}
+.z-plan .z-date{font-weight:700}
+.z-plan>li.is-klaar{background:var(--ol-good-bg)}
+.z-plan ul{margin:0;padding-left:1.2em}
+.z-days{display:flex;flex-wrap:wrap;gap:6px}
+.z-field{display:flex;flex-direction:column;gap:4px}
+.z-field input[type=date],.z-field input[type=time]{min-height:44px;font:inherit;padding:6px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink)}
+.z-fields{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+.z-kal{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.z-kal th,.z-kal td{border:1px solid var(--ol-line);padding:6px 10px;text-align:left}
+.z-labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.z-labs a{display:block;padding:14px 16px;border:2px solid var(--ol-line);border-radius:10px;background:var(--ol-surface);color:var(--ol-ink);text-decoration:none;font-weight:700}
+.z-labs a:hover{border-color:var(--vak)}
+.z-labs a span{display:block;font-weight:400;color:var(--ol-soft);font-size:.92rem}
+.z-uitleg h3{margin:1.2em 0 .3em;font-size:1.05rem}
+.z-uitleg h3:first-child{margin-top:0}
+.z-progress{color:var(--ol-soft);font-variant-numeric:tabular-nums}
+/* labvenster: het lab opent over de leerpagina, met een vaste balk bovenaan */
+.z-venster{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:var(--ol-bg)}
+.z-vbalk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 16px;background:var(--ol-surface);border-bottom:2px solid var(--vak)}
+.z-vtekst{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.z-vtekst b{font-size:1rem}
+.z-vtekst span{font-size:.92rem;color:var(--ol-soft)}
+.z-vknoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.z-vknoppen a{font-size:.92rem;color:var(--ol-ink)}
+.z-venster iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff}
+body.z-open{overflow:hidden}
+@media (max-width:600px){.z-vbalk{padding:8px 10px}.z-vtekst span{display:none}.z-vnieuw{display:none}}
+@media print{
+  body{background:#fff}
+  .ol-head nav,.z-noprint,.z-venster,#p-oefenen,#p-uitleg{display:none!important}
+  #p-planning{display:block!important}
+  .ol-card{border:0;padding:0}
+}
+</style>
+</head>
+<body data-vak="scheikunde">
+<main class="ol-wrap" id="app">
+  <header class="ol-head">
+    <div>
+      <p class="ol-muted z-noprint" id="z-backline" hidden><a class="z-back" id="z-back" href="#">← Terug naar het lab</a></p>
+      <h1 class="ol-title" id="z-title">Zo leer je dit</h1>
+      <p class="ol-lead" id="z-lead">Kies het lab waarvan je de stof wilt leren.</p>
+    </div>
+    <nav class="ol-tabs" role="tablist" aria-label="Onderdelen" id="z-tabs" hidden>
+      <button class="ol-tab" role="tab" id="tab-oefenen" aria-controls="p-oefenen" aria-selected="true">Oefenen</button>
+      <button class="ol-tab" role="tab" id="tab-planning" aria-controls="p-planning" aria-selected="false" tabindex="-1">Planning</button>
+      <button class="ol-tab" role="tab" id="tab-uitleg" aria-controls="p-uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+
+  <!-- ============ LABKEUZE (zonder ?lab=) ============ -->
+  <section id="p-kies" class="ol-card" hidden>
+    <h2 class="ol-h2">Kies een lab</h2>
+    <div id="z-labs"></div>
+  </section>
+
+  <!-- ============ OEFENEN ============ -->
+  <section id="p-oefenen" role="tabpanel" aria-labelledby="tab-oefenen" class="z-grid" hidden>
+    <div class="ol-card">
+      <h2 class="ol-h2">1. Kies wat je wilt leren</h2>
+      <p class="ol-muted" style="margin:0">Dit zijn de leerdoelen. Vink er één of meer aan.</p>
+      <ul class="z-ld" id="z-ldlist"></ul>
+      <div class="ol-row">
+        <button type="button" class="ol-btn-ghost" id="z-all">Alles aanvinken</button>
+        <button type="button" class="ol-btn-ghost" id="z-none">Niets</button>
+      </div>
+    </div>
+    <div class="ol-card">
+      <h2 class="ol-h2">2. Kies hoe je leert</h2>
+      <div class="z-strat" id="z-strat" role="group" aria-label="Leerstrategie"></div>
+      <div id="z-work" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ PLANNING ============ -->
+  <section id="p-planning" role="tabpanel" aria-labelledby="tab-planning" hidden>
+    <div class="ol-card">
+      <h2 class="ol-h2">Maak een planning voor je toets</h2>
+      <p class="ol-text" style="margin:0">Leer liever vaak een kwartier dan één keer twee uur. De planning verdeelt de leerdoelen over korte sessies. Elke sessie heeft een vaste leerstrategie.</p>
+      <div class="z-fields z-noprint">
+        <div class="z-field"><label class="ol-label" for="z-date">Datum van de toets</label><input type="date" id="z-date"></div>
+        <div class="z-field"><label class="ol-label" for="z-time">Hoe laat leer je?</label><input type="time" id="z-time" value="16:00"></div>
+        <div class="z-field"><span class="ol-label" id="z-minlbl">Minuten per keer</span>
+          <div class="ol-seg" id="z-min" role="group" aria-labelledby="z-minlbl">
+            <button type="button" data-v="15" aria-pressed="false">15</button><button type="button" data-v="20" aria-pressed="true">20</button><button type="button" data-v="30" aria-pressed="false">30</button>
+          </div></div>
+      </div>
+      <div class="z-field z-noprint"><span class="ol-label" id="z-dayslbl">Op welke dagen kun je leren?</span>
+        <div class="ol-seg z-days" id="z-days" role="group" aria-labelledby="z-dayslbl"></div></div>
+      <div class="ol-row z-noprint">
+        <button type="button" class="ol-btn" id="z-make">Maak planning</button>
+      </div>
+      <div id="z-planfb"></div>
+      <div id="z-planout"></div>
+    </div>
+  </section>
+
+  <!-- ============ UITLEG ============ -->
+  <section id="p-uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
+    <div class="ol-card z-uitleg">
+      <div class="ol-text">
+        <h3>Wat werkt bij leren?</h3>
+        <p>Onderzoekers hebben veel manieren van leren met elkaar vergeleken. Twee dingen werken het best: <b>jezelf overhoren</b> en <b>je leren spreiden</b> over meerdere dagen.</p>
+        <p>Jezelf overhoren betekent: iets uit je hoofd ophalen, zonder te spieken. Dat voelt moeilijker dan lezen. Juist die moeite zorgt dat je het onthoudt.</p>
+        <p>Spreiden betekent: vaak een korte tijd leren, met dagen ertussen. Je vergeet een beetje. Daarna haal je het weer op. Zo blijft het beter hangen dan als je alles op één avond leert.</p>
+
+        <h3>Wat werkt minder?</h3>
+        <p>Herlezen, markeren en samenvatten voelen fijn. De tekst wordt bekend en je denkt: dat ken ik. Maar bekend is niet hetzelfde als kennen. In de toets moet je het zelf ophalen, en dat oefen je met lezen niet.</p>
+        <p>Leren volgens je eigen "leerstijl" (alleen kijken of alleen luisteren) helpt ook niet. Daar is geen bewijs voor.</p>
+
+        <h3>Braindump</h3>
+        <p>Je schrijft alles op wat je over een onderwerp weet. Je kijkt niet in je boek. Daarna vergelijk je met de lijst. Zo zie je precies wat je nog niet weet. Dat leer je daarna met flashcards.</p>
+
+        <h3>Flashcards</h3>
+        <p>Op de voorkant staat een begrip, op de achterkant de uitleg. Je bedenkt eerst zelf het antwoord. Daarna draai je de kaart om. Kaarten die je goed weet, komen pas na een paar dagen terug. Kaarten die je niet weet, komen snel terug.</p>
+
+        <h3>Oefentoets</h3>
+        <p>Je maakt vragen zoals in een echte toets. Voor je nakijkt, geef je aan hoe zeker je bent. Leerlingen denken vaak dat ze iets al kunnen, terwijl dat nog niet zo is. Na de toets zie je of je inschatting klopte.</p>
+
+        <h3>Begeleid inoefenen</h3>
+        <p>Voor rekenen en andere vaardigheden. Je kijkt eerst naar een voorbeeld. Dan oefen je met hulp. Daarna oefen je zonder hulp, tot je drie opgaven achter elkaar goed hebt.</p>
+
+        <h3>Planning</h3>
+        <p>Begin op tijd. Vier keer twintig minuten werkt beter dan één keer tachtig minuten. Zet je sessies in je agenda en vink ze af als je klaar bent.</p>
+
+        <p class="ol-muted" style="margin-top:1.5em;font-size:.92rem">Bronnen: Dunlosky e.a. (2013), Improving students' learning with effective learning techniques. Pashler e.a. (2008), Learning styles: concepts and evidence. Dunlosky &amp; Rawson (2012), over het overschatten van wat je al kunt.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ LABVENSTER ============ -->
+<div class="z-venster" id="z-venster" role="dialog" aria-modal="true" aria-labelledby="z-vtitel" hidden>
+  <div class="z-vbalk">
+    <div class="z-vtekst"><b id="z-vtitel">Lab</b><span id="z-vtaak"></span></div>
+    <div class="z-vknoppen">
+      <button type="button" class="ol-btn" id="z-vklaar">Terug naar je leersessie</button>
+      <button type="button" class="ol-btn-ghost" id="z-vterug" hidden>Terug</button>
+      <a class="z-vnieuw" id="z-vnieuw" href="#" target="_blank" rel="noopener">Open in een nieuw tabblad</a>
+    </div>
+  </div>
+  <iframe id="z-vframe" title="Lab"></iframe>
+</div>
+
+<script src="labs.js"></script>
+<script src="leren.js"></script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

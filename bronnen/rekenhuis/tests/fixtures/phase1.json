@@ -1,0 +1,14 @@
+{
+ "schemaVersion":1,"profile":{"id":"phase-one-fixture"},"coins":0,"startCoins":25,"earnedCoins":50,"spentCoins":75,
+ "boosters":{"stock":{"double":0,"triple":0},"active":{"type":"triple","remaining":1}},
+ "inventory":[
+  {"id":"old-desk","catalogId":"desk","placement":{"roomId":"room-1","x":0,"y":0,"rotation":0}},
+  {"id":"old-bed","catalogId":"bed","placement":{"roomId":"room-1","x":2,"y":0,"rotation":1}},
+  {"id":"old-plant","catalogId":"plant","placement":{"roomId":"room-1","x":5,"y":5,"rotation":0}},
+  {"id":"old-cabinet","catalogId":"cabinet","placement":{"roomId":"room-1","x":0,"y":2,"rotation":1}},
+  {"id":"old-lamp","catalogId":"lamp","placement":{"roomId":"room-1","x":4,"y":0,"rotation":0}},
+  {"id":"old-chair","catalogId":"chair","placement":{"roomId":"room-1","x":2,"y":2,"rotation":0}}
+ ],
+ "world":{"plots":[{"id":"plot-1"}],"floors":[{"id":"floor-1","plotId":"plot-1"}],"rooms":[{"id":"room-1","floorId":"floor-1","width":6,"depth":6}]},
+ "receipts":[{"sessionId":"old-session","eventId":"old-session:completed","answers":20,"extra":20,"completion":5,"perfect":5,"mastery":0,"total":50}],"mastered":[]
+}

@@ -1,0 +1,307 @@
+Datum: 22 oktober 2026. Linux-host; Chromium-vensteremulatie, geen fysiek apparaat.
+
+=== Rekenhuis 53 modeltests na synchronisatie met bf43fdd ===
+✔ fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek (6.696524ms)
+✔ twintig binnencatalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s (5.521426ms)
+✔ beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde (3.053094ms)
+✔ vloerkleed, meubels en wandlagen: mengen mag, botsingen binnen een laag niet (0.578702ms)
+✔ renderer tekent achterste meubels vóór voorste meubels en gronddecoratie onder meubels (0.526747ms)
+✔ isometrische omrekening en begrensde camera zijn onafhankelijk van afbeeldingen (0.698129ms)
+✔ beschadigde ontwerpkeuze of camera wordt vóór import afgewezen (1.939032ms)
+✔ bouwprijzen, eenmalige betaling en startmunten buiten het bouwlevel (11.447442ms)
+✔ vier bouwrichtingen sluiten aan; kamerbotsingen worden voor betaling geweigerd (29.672301ms)
+✔ deuren en brede doorgangen houden een vrije tegel aan beide kanten (14.758984ms)
+✔ meubels en afwerkingen blijven per kamer; opbergen laat kamerwissel toe (4.110785ms)
+✔ verdiepingen worden éénmaal gekocht en hebben kamers en trapverbindingen (7.578532ms)
+✔ fase-1- en fase-2-bestanden behouden munten, boosters, meubels, voorbeelden en camera’s (3.049632ms)
+✔ voorbeelden blijven 6×6 en onafhankelijk van betaalde kamers en doorgangen (4.434197ms)
+✔ huisimport weigert losse kamers, overlap, foute deuren, trappen en bouwbonnen (17.504411ms)
+✔ overzichtgrenzen en cameraruimte groeien met het huis; andere verdiepingen blijven apart (5.291583ms)
+✔ zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten (6.853634ms)
+✔ buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen (14.752802ms)
+✔ voetafdrukken, huiszone en kavelgrenzen worden onafhankelijk van afbeeldingen bewaakt (16.985667ms)
+✔ tuinpaden mogen onder gewone tuinmeubels, nooit onder een bouwproject (14.826788ms)
+✔ buitenkavel kopen: vier richtingen, prijs, aansluiten, dubbel plan en onvoldoende saldo (68.002096ms)
+✔ grote projecten passen alleen op sportgrond en mogen niet over de perceelrand steken (94.263238ms)
+✔ ieder project heeft zichtbare betaalde fasen en een afzonderlijke voortgang, zonder dubbele betaling (163.057297ms)
+✔ afgewezen fase zonder saldo of met oud actienummer wijzigt geen project (493.825686ms)
+✔ project verplaatsen en draaien bewaart de bouwfase en reserveert de volledige eindmaat (29.833022ms)
+✔ huisuitbreiding en tuin houden wederzijds ruimte vrij zonder bestaande functies te blokkeren (36.324333ms)
+✔ fase 1, 2 en 3 migreren verliesvrij; bovenverdieping, bouwlevel en boosters blijven behouden (18.794458ms)
+✔ beschadigde kavels, locaties, fasen, betalingen en camera worden vóór import geweigerd (67.648747ms)
+✔ wereldkader en camera groeien mee; dieptevolgorde en grondlagen blijven geometrisch (10.462315ms)
+✔ 72 proefassets behouden bronmaat, vloeranker en oorspronkelijke geometrie; alle verwijzingen zijn lokaal (20.591145ms)
+✔ proef beperkt zich tot Cozy-startkamer en eerste tuin; de spelstaat verandert niet (0.689663ms)
+✔ voorgestelde tekst-/knopcombinaties halen minimaal 4,5:1 contrast (0.26639ms)
+✔ het originele, door de opdrachtgever aangeleverde referentiebestand is ongewijzigd vastgelegd (2.0577ms)
+✔ los beoordelingsbestand bevat één valide kamer en tuin, zonder nieuwe gebieden of proefopslagvelden (2.542119ms)
+✔ 4C presenteert dezelfde boom met vier lokale, controleerbare aanzichten en hetzelfde grondcontact (4.973702ms)
+✔ 4C-beeldadapter gebruikt wereldanker, verandert geen hitgebied en is idempotent via padherkenning (0.213324ms)
+✔ beoordelingsscènes plaatsen 1/4/16/32 bomen legaal en bewaren normale schema-4-voortgang (13.013819ms)
+✔ 4D bewaart acht artikelcontracten, normale beeldpaden en 4C-boommetadata (1.222558ms)
+✔ 4D-proefopslag raakt gewone voortgang niet, ook niet bij import of beschadigde proef (9.043226ms)
+✔ alle acht proefartikelen draaien, verplaatsen en opbergen met ongewijzigde botsingen en saves (29.221861ms)
+✔ nieuwe beelden hebben gecontroleerde bytes, bronankers, vier richtingen en afgesproken budget (12.012479ms)
+✔ 99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3 (8.632931ms)
+✔ alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand (12.568397ms)
+✔ startmunten tellen niet als verdiend; niveaus en bonussen (0.661096ms)
+✔ ×2 en ×3 vermenigvuldigen uitsluitend passende/hogere goede antwoorden (1.77663ms)
+✔ gemengde reeks, hint, dubbele sessie en eerste beheersing (1.082877ms)
+✔ afgebroken en ongeldige resultaten; misvormde invoer wijzigt niets (2.450108ms)
+✔ echte Practice.summary zonder wijzigingen aan rekengenerator (5.764779ms)
+✔ aankopen, saldo, onbekende producten en unieke inventaris (0.222581ms)
+✔ plaatsen, bezetting, rand, draaien, verplaatsen en opbergen (0.204897ms)
+✔ opslag, export/import, dubbele resultaten na herstel en beschadiging (2.624062ms)
+✔ actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets (1.632974ms)
+✔ plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata (1.801278ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1433.623729
+
+=== Actuele Rekenlab-modelsuite: 114 tests na synchronisatie ===
+G2 matrix: 43000 unieke parametersets; nogmaals gegenereerd voor reproduceerbaarheid.
+✔ 20.000 opgaven: onafhankelijk orakel, alle tiers/varianten, herhaalbaarheid en antwoordvormen (504.977544ms)
+✔ exacte rationale invoer, equivalente breuken en notatie zijn afzonderlijk (0.543246ms)
+✔ grafiek: waarden, schaal, unieke punten en hele lijn apart beoordelen (1.095435ms)
+✔ adaptiviteit: stabiel, per vaardigheid, hints, herhaling en drempels (19.438659ms)
+✔ sessie: tien antwoorden, gemengd, afbreken, hints, export en idempotentie (3.883048ms)
+✔ voorvaardigheid en terugkeer; vermoeden pas na herhaling; herstel pending (1.220377ms)
+✔ eerste beheersing komt over sessies en herhaalde verwerking slechts één keer (5.364291ms)
+✔ versiegrens, relatie bij uitgifte en ondersteuning over een sessiegrens (1.922395ms)
+✔ G1: 1.200 zelfstandige successen houden variatie en beheersing, ook na hervatten (95.034246ms)
+✔ G1: oude historie van honderd antwoorden kiest na migratie de volgende variant (1.16896ms)
+✔ G1: ondersteuningsmodus bouwt via zelfstandige herchecks op tot tier 5 (13.856565ms)
+✔ G1: hints bewijzen geen voorkennis of geslaagde zelfstandige hercheck (1.796518ms)
+✔ G1: lagere tiers leveren geen doel-tier-beheersing of promotie (0.443594ms)
+✔ G1: voorvaardigheid keert na twee zelfstandige successen terug op eigen niveau (1.026738ms)
+✔ G1: blijvend falende voorvaardigheid is begrensd en veroorzaakt geen recursieve keten (9.091224ms)
+✔ G1: hints op voorvaardigheid tellen niet als succes; na begrensde hulp toch hercheck (0.864501ms)
+✔ G1: routes en hercheck over reeksgrens, afbreken, selectie wisselen en hervatten (2.628171ms)
+✔ G1: oude opgeslagen hulproute en terugkeermarkering blijven bruikbaar (0.706836ms)
+✔ G1: twee verschillende hulproutes overschrijven elkaar niet (1.814144ms)
+✔ G1: afgebroken lagere-tier-opgave verbruikt geen succes of hercheck (0.691106ms)
+✔ G1: sterke tafels en blijvend zwakke breuken krijgen beide opgaven in iedere reeks (21.519015ms)
+✔ G1: herhaling krijgt voorrang zonder de overige geselecteerde vaardigheden te verdringen (7.80927ms)
+✔ G1: tien één-opgave-afbrekingen beginnen niet telkens bij dezelfde vaardigheid (2.923315ms)
+✔ G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakelijke herhaling (20.640936ms)
+✔ G2: 43.000 nieuwe opgaven, onafhankelijk orakel, alle tiers/varianten en gespreide seeds (2217.923415ms)
+✔ G2: 20.000 oude opgaven zijn exact gelijk aan de vóór G2 vastgelegde SHA-256 (81.18056ms)
+✔ G2: oude actieve opgaven behouden versie en oude sessie blijft versie 1 (1.036004ms)
+✔ G2 H: ook het afronden van een oude sessie verleent geen nieuwe claim zonder inhoudsdekking (0.638389ms)
+✔ G2: bestaande beheersing heeft een begrensde overgang, eerste feit blijft gelijk (5.992733ms)
+✔ G2: overgang is geen permanente vrijstelling voor vrijwel identiek nieuw bewijs (1.073053ms)
+✔ G2: tafeltiers zijn cumulatief; hogere tiers registreren toepassen/splitsen (7.898915ms)
+✔ G2: tierdescriptoren begrenzen voorkennis en veranderen meer dan getalgrootte (29.880682ms)
+✔ G2: ongebruikte of cosmetische gegevens maken geen nieuwe inhoudssleutel (14.801017ms)
+✔ G2: volgordepatronen zijn onjuist en slaan op de zichtbare som (81.11196ms)
+✔ G2: onbekende factor diagnosticeert geen som van de verborgen en bekende factor (0.219067ms)
+✔ G2: rest nul, volle groepjes, losse rest en extra busje worden onderscheiden (9.06566ms)
+✔ G2: herkenbare breukfouten zijn vermoedens, met taakgebonden vervolg (2.443824ms)
+✔ G2: 1/2 + 1/4 = 2/6 leidt pas na een tweede verwante fout tot een vermoeden (3.874983ms)
+✔ G2: additie wisselt operandvolgorde en equivalente antwoorden blijven geldig (9.942049ms)
+✔ G2: andere notatie is niet automatisch een vermoeden van onvolledig vereenvoudigen (0.166179ms)
+✔ G2: negatieve/decimale coördinaten en constructie over het echte x-interval (1.716909ms)
+✔ G2 H: één tafelfeit in twee presentaties bewijst geen beheersing (3.108414ms)
+✔ G2 H: inhoudsbeleid geldt per vaardigheid en is configureerbaar (1.513235ms)
+✔ G2 D: tafel-7-hiaten blijven gericht bereikbaar, zonder andere doelen te verdringen (18.00977ms)
+✔ G2 D: gerichte basisherhaling vervangt geen G1-voorvaardigheidshercheck op eigen niveau (0.38416ms)
+✔ G2: iedere vaardigheid kan met echt gevarieerde opgaven beheersing aantonen (2.672159ms)
+✔ G2: uitvoer blijft door de bestaande ongewijzigde Rekenhuis-validator geaccepteerd (0.98406ms)
+✔ G3: oude streak twee plus één nieuw antwoord vernieuwt geen herhaling (2.636091ms)
+✔ G3: vóór/op/na interval en per-vaardigheidsinterval zijn exact configureerbaar (6.772715ms)
+✔ G3: nieuwe gevarieerde herhaling sluit af en start volgende interval bij bewijsdatum (2.285176ms)
+✔ G3: gedeeltelijk resultaat, fout en hint blijven bewaard na sessiegrens en herstel (4.031649ms)
+✔ G3: verlies, tierverlaging en herwinnen behouden herhaling en historisch eerste feit (3.885433ms)
+✔ G3: lagere ondersteuning kan geen hogere herhalingscontrole afronden (3.842391ms)
+✔ G3: hogere tier vraagt nieuw bewijs, promotie en controle zijn losgekoppeld (2.069985ms)
+✔ G3: vóór de controle uitgegeven opgave telt niet als nieuw herhalingsbewijs (2.566422ms)
+✔ G3: één vrijwel identiek feit blijft onvoldoende herhalingsbewijs (2.540377ms)
+✔ G3: gemengde reeksen, afbreken en herstel blijven eerlijk bij mislukte herhaling (20.362051ms)
+✔ G3: actieve export-ID volgt inhoud; herhalen, herstel en verbeteringen veranderen haar niet (0.796942ms)
+✔ G3: definitieve resultaat-ID verschilt van voltooiingsmarker en blijft stabiel (1.534011ms)
+✔ G3: dubbele indiening na herladen verandert bewijs of gebeurtenissen niet (2.679168ms)
+✔ G3: ID-hergebruik, ongeldige parameters en vreemde verbeterpogingen worden afgewezen (0.544277ms)
+✔ G3: beschadigde sessie verwijdert geen geldige historie of eerste feiten (2.402371ms)
+✔ G3: ongeldige vaardigheid/planner/review wordt afzonderlijk geïsoleerd (2.535197ms)
+✔ G3: herstel benut aanwezige eerste gebeurtenis en verzint ontbrekend historisch feit niet (4.47007ms)
+✔ G3: bestaande G1/G2-sessies en definitieve oude IDs blijven bruikbaar (2.40473ms)
+✔ G3: contract 1.0, afgebroken reeksen en semantische tegenvoorbeelden (2.045509ms)
+✔ G3: verschillende controle-eisen en meerdere herhalingscycli blijven gescheiden (2.436759ms)
+✔ G3: ongeldige versies en tegenstrijdige feiten beschadigen de bestaande ledger niet (2.632111ms)
+✔ G3: onbekende en geërfde skillnamen worden niet als geldige vaardigheid behandeld (2.442379ms)
+✔ G3: geldige oude hulproutes migreren; defecte oude routes wissen geen historie (2.187663ms)
+✔ 1a: precies zes goedgekeurde IDs/varianten/tiers; overige bank niet actief (0.259766ms)
+✔ 1a: 12.000 generatorgevallen met onafhankelijk orakel, randen, seedreplay en volledige structuurdekking (1700.906277ms)
+✔ 1a: v2 43.000 historische tuples blijven exact gelijk; actieve oude sessies blijven v2 (501.215192ms)
+✔ 1a H: herhaalde inhoud, hints, cosmetische keys en een tien-reeks geven geen beheersing (7.523252ms)
+✔ 1a: gemengde sessieseeds bereiken volledig bewijs en bewaren één historisch eerste feit (892.128468ms)
+✔ 1a G1/G3: ongelijke tiers, begrensde hulp/terugkeer, tien eerste antwoorden en stabiele exports (65.345294ms)
+✔ 1a: canonieke inhoud negeert presentatie en onbekendpositie; alle kleine getalfamilies bereikbaar (603.349016ms)
+✔ 1a: afrondingsranden en getalnotatie blijven exact via de gebruikte maker/corrector (0.724348ms)
+✔ 1a: G3-herhaling over sessies en herstel houdt huidig bewijs en eerste feiten gescheiden (76.442445ms)
+✔ 1a: alle 26 geselecteerde vaardigheden blijven bereikbaar bij verschillende tiers en herhalingsprioriteit (9.312479ms)
+✔ 1a: statische distributie is exact gelijk aan de canonieke bronbestanden (0.864061ms)
+✔ 1a: alle 231 geordende kleine families in zes antwoordrollen, brute-force unieke oplossing (550.364218ms)
+✔ Getalnamen volgen de Taalunie-spelling (vaste voorbeelden) (0.572104ms)
+✔ Getalnamen: eigen ontleder leest elke naam terug (0–200 000 en steekproef tot 1 miljard), namen zijn uniek (1202.033014ms)
+✔ Alle vaardigheden, tiers en varianten: orakel, controle, determinisme, foutpatronen (250 seeds per combinatie) (2444.602903ms)
+✔ Tierdescriptoren: getalgebied en valkuilen zitten echt in de opgaven (134.824998ms)
+✔ Dekking per tier voldoet aan het bestaande beheersingsbeleid (≥4 inhouden, ≥2 structuren) en seeds spreiden (25.94265ms)
+✔ Notatie: punt als duizendtalscheiding wordt herkend als notatiefout, niet als goed (0.274101ms)
+✔ Ongeldige invoer wordt geweigerd (0.178974ms)
+✔ Ontwerpindex niet geladen: alleen de acht goedgekeurde nieuwe runtime-IDs bestaan (0.913445ms)
+✔ Alle vaardigheden × 5 tiers × alle varianten × 300 seeds: orakel, controle, foutpatronen, uitleg, geen lekken (2965.357777ms)
+ℹ aantallen: {"opgaven":25500,"orakel":25500,"controles":25500,"foutpatronen":66870,"foutAntwoorden":51959,"lekcontroles":25500}
+✔ Tiers: getalstructuur, overschrijdingen, nullen en niet-negatieve uitkomsten (1119.961211ms)
+ℹ structuurcontroles: 60000
+✔ Tussenstappen: precies nul of één foute stap, keten consistent, verschillende fouttypen komen voor (68.936393ms)
+ℹ tussenstapopgaven: 6000; verdeling: {"rk.g.008:place-value-mixing":669,"rk.g.008:geen":731,"rk.g.008:carry-forgotten":1600,"rk.g.009:place-value-mixing":1072,"rk.g.009:geen":882,"rk.g.009:smaller-from-larger":228,"rk.g.009:compensation-direction":585,"rk.g.009:zero-skipped":154,"rk.g.009:borrow-not-reduced":79}
+✔ Variatie: dekking per tier volgens het bestaande beleid en spreiding tussen seeds (27.148726ms)
+✔ Inhoudssleutel = getalfamilie: omwisselen, inverse en plaats van de onbekende geven geen nieuwe inhoud (55.544154ms)
+ℹ familiecontroles: 7600; sleutels: 106
+✔ Vertaling naar fase-38-kernstructuren: alleen toegestane waarden, consistent met de getallen (53.299979ms)
+✔ Ongeldige invoer wordt geweigerd (0.206483ms)
+✔ Bestaande vaardigheden blijven werken: 20 productievaardigheden en 5 getalbegripgeneratoren (57.436944ms)
+ℹ regressie-opgaven: 6200
+✔ Ontwerpindex niet geladen: app gebruikt de versievaste productie-adapter (1.178023ms)
+✔ 1b: 10.000 cases, alle tiers/varianten, onafhankelijk orakel, afbakening en privé-antwoorden (809.588129ms)
+✔ 1b: woordvormen tegen vaste referenties; dezelfde waarde is geen nieuwe inhoud in andere presentatie (18.416282ms)
+✔ 1b: spaties strikt als duizendtalscheiding; breuken en decimaalpunt behouden hun betekenis (9.307412ms)
+✔ 1b: 55.000 oude 2.1-tuples blijven exact gelijk; 2.2 houdt alle bestaande vraaginhoud gelijk (1151.732439ms)
+✔ 1b: hintlagen/telhulp zijn ondersteuning; uitleg pas na beoordeling en hervatten behoudt hintniveau (1.793926ms)
+✔ 1b H: dezelfde inhoud en succes met hulp leveren geen voortijdige beheersing (3.279952ms)
+✔ 1b: gemengde nieuwe/26 oude skills, onderbrekingen, verlies/herwinnen, herhaling en eerste feiten (107.384034ms)
+✔ 1b: tien nieuwe bronbestanden blijven exact gelijk aan statische distributie (0.622803ms)
+✔ 10 : 5: concrete diagnose, zonder gewijzigde score of kandidaat (0.346648ms)
+✔ bestaande foutpatronen sturen feedback in alle rekenmodules (0.159666ms)
+✔ getal, breuk en keuze: leeg, notatie en rekenfout (0.113912ms)
+✔ tabel en reeks: ontbrekend, onleesbaar, gedeeltelijk en fout (0.173888ms)
+✔ grafiek: behoud juiste onderdelen en benoem eerstvolgende stap (0.144436ms)
+✔ verbeteren en gerichte hints veranderen eerste bewijs en contract niet (0.349484ms)
+✔ fout antwoord onthult geen gegenereerde uitwerking (0.153864ms)
+ℹ tests 114
+ℹ suites 0
+ℹ pass 114
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18117.618177
+
+=== Volledige Rekenhuis-browsermatrix fase 1–4D ===
+Touchknoppen: elke tik koopt precies één voorwerp
+390px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+768px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+1280px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+390px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+768px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+1280px: echt muis-slepen, ongeldige drop, draaien, camera en opbergen in orde
+Stijlfilters, twee collecties combineren en herstel zonder munt-/objectverlies in orde
+Werkelijke fase-1-JSON via localStorage: alles behouden, ook actieve ×3-booster
+Gelijke meubels houden eigen toetsenbordfocus
+Geblokkeerde opslag: spelen en exporteren
+Gelijktijdig tabblad overschrijft geen voortgang
+Verlichting, pauze en reduced motion
+36 geplaatste meubels × 10 renders: 29 ms
+Fase 3: onvoldoende munten blokkeert bouwen
+Fase 3 390px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 768px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 1280px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase-2-JSON: opslagmigratie en echte bestandsimport behouden meubels, actief ×3 en bewerkte voorbeelden
+Breed huis: touchcamera kan verder dan de oude kamergrens en bewaart/herstelt de positie
+Fase 3 prestatie: 12 kamers, 24 meubels × 10 renders: 59 ms
+Fase 4: nieuw profiel, 25 munten, 16 tuinartikelen en onvoldoende saldo
+Fase 4 390px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 768px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 1280px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, muis, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 3: bestandsimport behoudt huis, verdieping, meubels, munten en boosters; huis selecteren vanuit tuin
+Fase 4 prestatie: 168 artikelen, zes projecten, vier kamers en twee kavels × 10 renders: 81 ms
+4B 390px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 768px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 1280px: proefassets, muis-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B begrenzing: één tuin, één Cozy-startkamer; andere kamers, Hardcore Gaming en sportbeelden ongewijzigd
+4C 390px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 768px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 1280px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C vergelijkingspagina: toetsenbord, drie versies, vier aanzichten, geen savewijziging; beeldadapter blijft binnen oorspronkelijke kavel en behoudt hitgebied.
+4D 390px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D: geblokkeerde opslag blijft speelbaar en exporteerbaar
+Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
+
+=== Repositorycontrole na synchronisatie ===
+onderdelen.js: 36 onderdelen in 8 vakken
+78 html-bestanden gecontroleerd
+Alles in orde.
+
+=== Audit negatieve controlevoorbeelden ===
+PASS nieuwe stijluitzondering en onbekend onderwerp worden afgekeurd
+
+=== Algemene sitebrowsercontrole na synchronisatie — ongewijzigde tool via tijdelijk systeem-Chromium-launcher ===
+...............................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+63 pagina's in orde, 2 punt(en) om op te letten.
+
+=== Definitieve afzonderlijke prestatiereeks na bron-/ankercontrole ===
+{"width":390,"dpr":2,"profile":"standard","count":8,"run":0,"decodeMs":22.5,"uniqueUrls":8,"renderMs":{"median":2.5,"p95":4.899999999906868},"frameIntervalMs":{"median":16.699999999999818,"p95":16.700000000000273}}
+{"width":390,"dpr":2,"profile":"standard","count":8,"run":1,"decodeMs":0.19999999995343387,"uniqueUrls":8,"renderMs":{"median":2.199999999953434,"p95":3},"frameIntervalMs":{"median":16.699999999999818,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"standard","count":8,"run":2,"decodeMs":0.4000000001396984,"uniqueUrls":8,"renderMs":{"median":2.1000000000931323,"p95":2.5},"frameIntervalMs":{"median":16.699999999999818,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"standard","count":16,"run":0,"decodeMs":22.899999999906868,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":6.399999999906868},"frameIntervalMs":{"median":16.69999999999891,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"standard","count":16,"run":1,"decodeMs":0.39999999990686774,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":3.5999999998603016},"frameIntervalMs":{"median":16.69999999999891,"p95":16.799999999999272}}
+{"width":390,"dpr":2,"profile":"standard","count":16,"run":2,"decodeMs":0.2999999998137355,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":3.6000000000931323},"frameIntervalMs":{"median":16.69999999999891,"p95":16.799999999999272}}
+{"width":390,"dpr":2,"profile":"standard","count":32,"run":0,"decodeMs":85.89999999990687,"uniqueUrls":32,"renderMs":{"median":2.800000000046566,"p95":3.4000000001396984},"frameIntervalMs":{"median":16.69999999999891,"p95":16.799999999999272}}
+{"width":390,"dpr":2,"profile":"standard","count":32,"run":1,"decodeMs":0.5,"uniqueUrls":32,"renderMs":{"median":2.699999999953434,"p95":5},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"standard","count":32,"run":2,"decodeMs":0.7000000001862645,"uniqueUrls":32,"renderMs":{"median":2.800000000046566,"p95":4},"frameIntervalMs":{"median":16.700000000000728,"p95":16.799999999999272}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":8,"run":0,"decodeMs":30.0999999998603,"uniqueUrls":8,"renderMs":{"median":2.2000000001862645,"p95":3.5},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":8,"run":1,"decodeMs":0.6999999999534339,"uniqueUrls":8,"renderMs":{"median":2.199999999953434,"p95":2.800000000046566},"frameIntervalMs":{"median":16.700000000000728,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":8,"run":2,"decodeMs":1.6000000000931323,"uniqueUrls":8,"renderMs":{"median":2.2000000001862645,"p95":3},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":16,"run":0,"decodeMs":45.800000000046566,"uniqueUrls":16,"renderMs":{"median":2.2000000001862645,"p95":2.5999999998603016},"frameIntervalMs":{"median":16.700000000000728,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":16,"run":1,"decodeMs":0.5999999998603016,"uniqueUrls":16,"renderMs":{"median":2.300000000046566,"p95":2.7000000001862645},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000000728}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":16,"run":2,"decodeMs":1.3000000000465661,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":4.800000000046566},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000004366}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":32,"run":0,"decodeMs":93.69999999995343,"uniqueUrls":32,"renderMs":{"median":2.699999999953434,"p95":2.9000000001396984},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999995634}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":32,"run":1,"decodeMs":1.3000000000465661,"uniqueUrls":32,"renderMs":{"median":2.7999999998137355,"p95":4.900000000139698},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000004366}}
+{"width":390,"dpr":2,"profile":"garden-4d","count":32,"run":2,"decodeMs":1.5,"uniqueUrls":32,"renderMs":{"median":2.699999999953434,"p95":3.4000000001396984},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000004366}}
+{"width":768,"dpr":2,"profile":"standard","count":8,"run":0,"decodeMs":19.300000000046566,"uniqueUrls":8,"renderMs":{"median":2.5,"p95":6.199999999953434},"frameIntervalMs":{"median":16.699999999999818,"p95":16.700000000000273}}
+{"width":768,"dpr":2,"profile":"standard","count":8,"run":1,"decodeMs":0.19999999995343387,"uniqueUrls":8,"renderMs":{"median":2.1000000000931323,"p95":2.6000000000931323},"frameIntervalMs":{"median":16.699999999999818,"p95":16.799999999999727}}
+{"width":768,"dpr":2,"profile":"standard","count":8,"run":2,"decodeMs":3,"uniqueUrls":8,"renderMs":{"median":2.199999999953434,"p95":3},"frameIntervalMs":{"median":16.699999999999818,"p95":16.800000000000182}}
+{"width":768,"dpr":2,"profile":"standard","count":16,"run":0,"decodeMs":21.199999999953434,"uniqueUrls":16,"renderMs":{"median":2.5,"p95":5.599999999860302},"frameIntervalMs":{"median":16.69999999999891,"p95":16.700000000000728}}
+{"width":768,"dpr":2,"profile":"standard","count":16,"run":1,"decodeMs":0.30000000004656613,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":3.1000000000931323},"frameIntervalMs":{"median":16.69999999999891,"p95":16.700000000000728}}
+{"width":768,"dpr":2,"profile":"standard","count":16,"run":2,"decodeMs":0.2999999998137355,"uniqueUrls":16,"renderMs":{"median":2.2999999998137355,"p95":2.6000000000931323},"frameIntervalMs":{"median":16.69999999999891,"p95":16.700000000000728}}
+{"width":768,"dpr":2,"profile":"standard","count":32,"run":0,"decodeMs":32.10000000009313,"uniqueUrls":32,"renderMs":{"median":2.6000000000931323,"p95":3.1000000000931323},"frameIntervalMs":{"median":16.69999999999891,"p95":16.799999999999272}}
+{"width":768,"dpr":2,"profile":"standard","count":32,"run":1,"decodeMs":0.5,"uniqueUrls":32,"renderMs":{"median":2.7999999998137355,"p95":3.5999999998603016},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999999272}}
+{"width":768,"dpr":2,"profile":"standard","count":32,"run":2,"decodeMs":0.39999999990686774,"uniqueUrls":32,"renderMs":{"median":2.800000000046566,"p95":5.699999999953434},"frameIntervalMs":{"median":16.700000000000728,"p95":16.799999999999272}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":8,"run":0,"decodeMs":3.5,"uniqueUrls":8,"renderMs":{"median":2.199999999953434,"p95":4.599999999860302},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999999272}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":8,"run":1,"decodeMs":0.6999999999534339,"uniqueUrls":8,"renderMs":{"median":2.300000000046566,"p95":3.699999999953434},"frameIntervalMs":{"median":16.700000000000728,"p95":16.799999999999272}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":8,"run":2,"decodeMs":0.8000000000465661,"uniqueUrls":8,"renderMs":{"median":2.199999999953434,"p95":3},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000000728}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":16,"run":0,"decodeMs":50.5,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":3.199999999953434},"frameIntervalMs":{"median":16.700000000000728,"p95":16.700000000000728}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":16,"run":1,"decodeMs":0.6999999999534339,"uniqueUrls":16,"renderMs":{"median":2.5,"p95":4.5},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000000728}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":16,"run":2,"decodeMs":9.300000000046566,"uniqueUrls":16,"renderMs":{"median":2.300000000046566,"p95":4.400000000139698},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000004366}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":32,"run":0,"decodeMs":82.10000000009313,"uniqueUrls":32,"renderMs":{"median":2.6000000000931323,"p95":2.9000000001396984},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999995634}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":32,"run":1,"decodeMs":1.5999999998603016,"uniqueUrls":32,"renderMs":{"median":2.800000000046566,"p95":11.599999999860302},"frameIntervalMs":{"median":16.69999999999709,"p95":33.200000000004366}}
+{"width":768,"dpr":2,"profile":"garden-4d","count":32,"run":2,"decodeMs":1.6999999999534339,"uniqueUrls":32,"renderMs":{"median":2.699999999953434,"p95":5},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000004366}}
+{"width":1280,"dpr":1,"profile":"standard","count":8,"run":0,"decodeMs":22.800000000046566,"uniqueUrls":8,"renderMs":{"median":2.5,"p95":4.199999999953434},"frameIntervalMs":{"median":16.699999999999818,"p95":16.799999999999727}}
+{"width":1280,"dpr":1,"profile":"standard","count":8,"run":1,"decodeMs":0.30000000004656613,"uniqueUrls":8,"renderMs":{"median":2.4000000001396984,"p95":4.2999999998137355},"frameIntervalMs":{"median":16.699999999999818,"p95":16.800000000000182}}
+{"width":1280,"dpr":1,"profile":"standard","count":8,"run":2,"decodeMs":0.39999999990686774,"uniqueUrls":8,"renderMs":{"median":2.1000000000931323,"p95":2.699999999953434},"frameIntervalMs":{"median":16.699999999999818,"p95":16.700000000000728}}
+{"width":1280,"dpr":1,"profile":"standard","count":16,"run":0,"decodeMs":20.399999999906868,"uniqueUrls":16,"renderMs":{"median":2.7999999998137355,"p95":4.399999999906868},"frameIntervalMs":{"median":16.69999999999891,"p95":16.80000000000109}}
+{"width":1280,"dpr":1,"profile":"standard","count":16,"run":1,"decodeMs":0.39999999990686774,"uniqueUrls":16,"renderMs":{"median":2.300000000046566,"p95":2.7999999998137355},"frameIntervalMs":{"median":16.69999999999891,"p95":16.700000000000728}}
+{"width":1280,"dpr":1,"profile":"standard","count":16,"run":2,"decodeMs":0.30000000004656613,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":6.699999999953434},"frameIntervalMs":{"median":16.69999999999891,"p95":16.700000000000728}}
+{"width":1280,"dpr":1,"profile":"standard","count":32,"run":0,"decodeMs":53.0999999998603,"uniqueUrls":32,"renderMs":{"median":3.300000000046566,"p95":11.899999999906868},"frameIntervalMs":{"median":16.700000000000728,"p95":33.399999999999636}}
+{"width":1280,"dpr":1,"profile":"standard","count":32,"run":1,"decodeMs":0.5,"uniqueUrls":32,"renderMs":{"median":3,"p95":4.5},"frameIntervalMs":{"median":16.700000000000728,"p95":16.80000000000291}}
+{"width":1280,"dpr":1,"profile":"standard","count":32,"run":2,"decodeMs":0.39999999990686774,"uniqueUrls":32,"renderMs":{"median":2.800000000046566,"p95":6.599999999860302},"frameIntervalMs":{"median":16.700000000000728,"p95":33.400000000001455}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":8,"run":0,"decodeMs":1,"uniqueUrls":8,"renderMs":{"median":2.3999999999068677,"p95":2.9000000001396984},"frameIntervalMs":{"median":16.700000000000728,"p95":16.700000000000728}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":8,"run":1,"decodeMs":0.9000000001396984,"uniqueUrls":8,"renderMs":{"median":2.2000000001862645,"p95":2.8999999999068677},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999999272}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":8,"run":2,"decodeMs":0.8000000000465661,"uniqueUrls":8,"renderMs":{"median":2.2000000001862645,"p95":5.600000000093132},"frameIntervalMs":{"median":16.700000000000728,"p95":16.700000000000728}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":16,"run":0,"decodeMs":45.10000000009313,"uniqueUrls":16,"renderMs":{"median":2.300000000046566,"p95":3.699999999953434},"frameIntervalMs":{"median":16.700000000000728,"p95":16.700000000000728}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":16,"run":1,"decodeMs":0.6999999999534339,"uniqueUrls":16,"renderMs":{"median":2.3999999999068677,"p95":5.2999999998137355},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999999272}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":16,"run":2,"decodeMs":2.5,"uniqueUrls":16,"renderMs":{"median":2.300000000046566,"p95":2.5999999998603016},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999995634}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":32,"run":0,"decodeMs":89.69999999995343,"uniqueUrls":32,"renderMs":{"median":2.8999999999068677,"p95":3.300000000046566},"frameIntervalMs":{"median":16.69999999999709,"p95":16.700000000004366}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":32,"run":1,"decodeMs":1.3000000000465661,"uniqueUrls":32,"renderMs":{"median":2.800000000046566,"p95":7},"frameIntervalMs":{"median":16.69999999999709,"p95":16.80000000000291}}
+{"width":1280,"dpr":1,"profile":"garden-4d","count":32,"run":2,"decodeMs":1.1000000000931323,"uniqueUrls":32,"renderMs":{"median":2.699999999953434,"p95":3.300000000046566},"frameIntervalMs":{"median":16.69999999999709,"p95":16.799999999995634}}
+Koude tabletlaadproef 2228 ms

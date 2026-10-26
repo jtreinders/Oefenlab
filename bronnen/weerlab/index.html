@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weerlab</title>
+<meta name="description" content="Volg de lucht van zee over een berg. Ontdek waar regen valt en waarom het achter de berg droog is.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-vak="aardrijkskunde">
+<main class="ol-wrap wrap">
+  <header class="wl-kop">
+    <div>
+      <p class="wl-eyebrow">Aardrijkskunde · Weer en klimaat</p>
+      <h1 class="ol-title">Weerlab</h1>
+      <p class="ol-lead">Waar valt de regen? Volg de lucht van zee over de berg.</p>
+    </div>
+    <details class="wl-hulp">
+      <summary>Hulp</summary>
+      <p>Begin bij Uitleg. Klik op Volgende stap. Klik op een onderdeel van het landschap voor meer uitleg. Bij Vrij proberen verander je zelf de berg en de wind. Alles werkt ook met Tab, Enter en de pijltjestoetsen.</p>
+    </details>
+  </header>
+
+  <div class="ol-tabs" role="tablist" aria-label="Werkvorm">
+    <button type="button" class="ol-tab" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="true" aria-controls="paneel">Uitleg</button>
+    <button type="button" class="ol-tab" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="false" aria-controls="paneel" tabindex="-1">Vrij proberen</button>
+  </div>
+
+  <div class="wl-werkplek">
+    <section class="ol-card wl-beeld" aria-label="Landschap in doorsnede">
+      <svg id="landschap" viewBox="0 0 1000 440" aria-labelledby="landschap-titel landschap-uitleg"><title id="landschap-titel">Doorsnede van zee, berg en binnenland</title><desc id="landschap-uitleg">Klik op een onderdeel voor uitleg.</desc></svg>
+      <p class="wl-status" role="status" id="status"></p>
+    </section>
+
+    <aside class="ol-card wl-paneel" id="paneel" role="tabpanel" aria-labelledby="tab-uitleg" tabindex="-1"></aside>
+
+    <section class="ol-card wl-bediening" aria-label="Bediening">
+      <div class="wl-groep">
+        <span class="ol-label" id="onderdelen-label">Kies een onderdeel</span>
+        <div class="ol-seg" role="group" aria-labelledby="onderdelen-label" id="onderdelen"></div>
+      </div>
+      <div class="wl-groep">
+        <span class="ol-label" id="lagen-label">Wat wil je zien?</span>
+        <div class="ol-seg wl-lagen" role="group" aria-labelledby="lagen-label">
+          <button type="button" data-laag="stromen" aria-pressed="true">Waterstromen</button>
+          <button type="button" data-laag="wolken" aria-pressed="true">Wolken en neerslag</button>
+          <button type="button" data-laag="temp" aria-pressed="false">Temperatuur en vocht</button>
+          <button type="button" data-laag="grond" aria-pressed="false">Grondwater</button>
+        </div>
+      </div>
+      <div class="wl-schuiven" id="schuiven" hidden>
+        <div class="wl-schuif">
+          <label for="berg"><span>Berghoogte</span> <output id="berg-uit" for="berg">1500 m</output></label>
+          <input type="range" id="berg" min="0" max="3000" step="100" value="1500">
+        </div>
+        <div class="wl-schuif">
+          <span class="ol-label" id="wind-label">Wind</span>
+          <div class="ol-seg" role="group" aria-labelledby="wind-label">
+            <button type="button" data-wind="aanlandig" aria-pressed="true">Van zee naar land</button>
+            <button type="button" data-wind="aflandig" aria-pressed="false">Van land naar zee</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="wl-voet">
+    <p class="ol-muted">Dit is een model. Lucht gaat hier óver de berg, niet eromheen. Je keuzes blijven alleen in deze browser.</p>
+  </footer>
+</main>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#landschap"></script>
+<script type="module" src="start.mjs"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* =====================================================================
+   Zo leer je dit – welke labs meedoen en welke leerdoelen erbij horen.
+
+   De leerdoelen en vragen zelf staan in de vragenbanken van het Toetslab
+   (toetslab/banken/*.vragen.js). Hier staat alleen welke leerdoelen bij
+   welk lab horen. Zo is er maar één plek met leerdoelen.
+
+   Per lab:
+     id        korte naam, komt in de link: leren/index.html?lab=stoffenlab
+     titel     naam van het lab
+     vak       wiskunde | natuurkunde | scheikunde | biologie
+     bestand   het lab, gezien vanuit deze map
+     oefen     (mag weg) hoe je in dat lab naar Oefenen gaat:
+               'tab'  = de link naar Uitleg eindigt op tab=uitleg; vervang door tab=oefen
+               'hash' = voeg #oefen toe
+     banken    [{ bank: id van de vragenbank, ld: [leerdoelen uit die bank] }]
+     uitleg    (mag weg) link per leerdoel als de bank er geen heeft
+   ===================================================================== */
+window.LEREN_LABS = [
+
+  /* ---------- scheikunde ---------- */
+  { id: 'stoffenlab', titel: 'Stoffenlab', vak: 'scheikunde', bestand: '../scheikunde/stoffenlab.html', oefen: 'tab',
+    banken: [{ bank: 'stoffen-en-mengsels', ld: ['eig', 'veilig', 'rho', 'deeltjes', 'fasen', 'zuiver', 'traject', 'mengsels', 'reactie'] }] },
+
+  { id: 'scheidingslab', titel: 'Scheidingslab', vak: 'scheikunde', bestand: '../scheikunde/scheidingslab.html',
+    banken: [{ bank: 'stoffen-en-mengsels', ld: ['zuiver', 'mengsels', 'scheiden'] }] },
+
+  { id: 'deeltjeslab', titel: 'Deeltjeslab', vak: 'scheikunde', bestand: '../scheikunde/deeltjeslab.html', oefen: 'tab',
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['elem', 'ps', 'atoom', 'ion', 'soort'] }] },
+
+  { id: 'meetlab', titel: 'Meetlab', vak: 'scheikunde', bestand: '../scheikunde/meetlab.html', oefen: 'tab',
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['reken'] }, { bank: 'stoffen-en-mengsels', ld: ['procent'] }] },
+
+  { id: 'formulelab', titel: 'Formulelab', vak: 'scheikunde', bestand: '../scheikunde/formulelab.html',
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['zout', 'molnaam'] }] },
+
+  { id: 'reactielab', titel: 'Reactielab', vak: 'scheikunde', bestand: '../scheikunde/reactielab.html', oefen: 'tab',
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }] },
+
+  { id: 'massalab', titel: 'Massalab', vak: 'scheikunde', bestand: '../scheikunde/massalab.html',
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }] },
+
+  /* ---------- biologie ---------- */
+  { id: 'bloedsomlooplab', titel: 'Bloedsomlooplab', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
+    banken: [{ bank: 'hart-en-bloedvaten', ld: ['omloop', 'hart', 'bloed', 'transport', 'afweer'] }] },
+
+  { id: 'spijsverteringslab', titel: 'Spijsverteringslab', vak: 'biologie', bestand: '../biologie/spijsvertering/spijsverteringslab.html', oefen: 'hash',
+    banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
+
+  /* ---------- natuurkunde ---------- */
+  { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',
+    banken: [{ bank: 'krachten', ld: ['begrip', 'pijlen', 'schalen'] }] },
+
+  { id: 'krachten-samenstellen', titel: 'Krachten samenstellen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-samenstellen.html',
+    banken: [{ bank: 'krachten', ld: ['resultante'] }] },
+
+  { id: 'hefbomen-katrollen', titel: 'Hefbomen en katrollen', vak: 'natuurkunde', bestand: '../natuurkunde/hefbomen-katrollen.html',
+    banken: [{ bank: 'krachten', ld: ['momenten', 'katrollen'] }] },
+
+  { id: 'druk', titel: 'Druk', vak: 'natuurkunde', bestand: '../natuurkunde/druk.html',
+    banken: [{ bank: 'krachten', ld: ['druk'] }] },
+
+  /* ---------- wiskunde ---------- */
+  { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
+    banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'haakjes', 'balans', 'tabellen', 'grafieken', 'snijpunt', 'inklemmen', 'context'] }],
+    uitleg: { haakjes: '../wiskunde/vergelijkingen/index.html' } },
+
+  { id: 'vlakke-figuren', titel: 'Vlakke figuren', vak: 'wiskunde', bestand: '../wiskunde/vlakke-figuren/index.html',
+    banken: [{ bank: 'vlakke-figuren', ld: ['namen', 'hoeken', 'maten', 'samen', 'ontbreekt', 'schaal'] }],
+    uitleg: { maten: '../wiskunde/vlakke-figuren/index.html', samen: '../wiskunde/vlakke-figuren/index.html',
+              ontbreekt: '../wiskunde/vlakke-figuren/index.html', schaal: '../wiskunde/vlakke-figuren/index.html' } }
+];

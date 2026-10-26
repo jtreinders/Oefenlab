@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoffenonderzoekslab</title>
+<meta name="description" content="Onderzoek stoffen en mengsels, meet massa en volume en ontdek dichtheid met veilige virtuele experimenten.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../afbeeldingen/bibliotheek.css">
+<script type="importmap">{"imports":{"three":"../../gedeeld/three/three.module.min.js"}}</script>
+</head>
+<body data-vak="scheikunde">
+<a class="skip" href="#content">Direct naar de activiteit</a>
+<main class="wrap ol-wrap">
+ <header class="ol-head"><div><p class="eyebrow">Onderzoeken · meten · verklaren</p><h1 class="ol-title">Stoffenonderzoekslab</h1><p class="ol-lead">Ontdek wat stoffen bijzonder maakt. Voorspel, doe een proef en leg uit wat je ziet.</p></div><span class="badge">Leerjaar 1 / 2 · vmbo-KGT</span></header>
+ <p id="loadStatus" class="ol-card" role="status">Het leerpad wordt geladen…</p>
+ <noscript><p class="ol-card">Zet JavaScript aan om het leerpad en de proeven te gebruiken.</p></noscript>
+ <div class="layout" id="lab" hidden>
+  <aside class="ol-card"><h2 class="ol-h2">Jouw leerpad</h2><nav id="modules" aria-label="Modules"></nav><div id="progress"></div><details><summary>Je voortgang</summary><div id="goals"></div><p>Voortgang blijft op dit apparaat. Een ✓ betekent: minstens twee inhoudelijk verschillende vragen bij dit doel in de eerste poging goed, zonder hint. De laatste zelfstandige poging moet goed zijn. Dit is geen toetsgarantie. Eerdere resultaten blijven bewaard.</p></details></aside>
+  <section class="workspace" id="content" tabindex="-1"><h2 id="heading" class="ol-h2"></h2>
+   <div class="ol-tabs" role="tablist" aria-label="Werkwijze" id="tabs"></div>
+   <div class="experiment-layout">
+    <section id="activity" class="ol-card" role="tabpanel"></section>
+    <section class="ol-card scene-card" aria-label="Proefopstelling">
+     <div class="ol-row scene-toolbar"><div class="ol-seg" aria-label="Weergave"><button id="dim2" aria-pressed="true">2D</button><button id="dim3" aria-pressed="false">3D</button></div><button class="ol-btn-ghost" id="miniPlay" aria-label="Animatie afspelen">▷</button></div>
+     <div id="scene2"></div><div id="scene3" hidden></div>
+     <div id="threeControls" class="ol-row" hidden><button class="ol-btn-ghost" id="turn">Draaien</button><button class="ol-btn-ghost" id="zoomIn">Inzoomen</button><button class="ol-btn-ghost" id="zoomOut">Uitzoomen</button></div>
+     <p id="viewStatus" class="ol-muted" role="status"></p><div id="measurements" class="measurements" aria-label="Meetgegevens"></div>
+     <div class="ol-row" id="playControls"><button class="ol-btn-ghost" id="play">Start</button><button class="ol-btn-ghost" id="pause">Pauze</button><button class="ol-btn-ghost" id="reset">Opnieuw</button><button class="ol-btn-ghost" id="speed">Tijd ×1</button></div>
+     <p class="ol-muted">Een veilige computersimulatie. Voer deze proeven niet zelf uit met onbekende stoffen.</p>
+    </section>
+   </div>
+  </section>
+ </div>
+ <footer class="ol-card"><div class="ol-row"><a href="../../scheikunde/stoffenlab.html">Verder in het Stoffenlab</a><a href="../../scheikunde/scheidingslab.html">Verder in het Scheidingslab</a><a href="../../scheikunde/meetlab.html">Verder in het Meetlab</a><a href="../../scheikunde/massalab.html">Verder in het Massalab</a></div><p>Eigen uitleg, opgaven en modellen. Vereenvoudigde modellen helpen je begrijpen wat er gebeurt.</p></footer>
+</main>
+<script src="start.js" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

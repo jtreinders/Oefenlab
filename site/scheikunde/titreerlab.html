@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titreerlab</title>
+<meta name="description" content="Indicatoren opzoeken (Binas tabel 36) en titreren: zoutzuur met natronloog, ook een onbekend zuur met verdunning.">
+<link rel="stylesheet" href="../gedeeld/lettertypen.css">
+<style>
+/* Layout: werkblad links (vraag + stappen), 3D-deeltjesvenster rechts (sticky); op telefoon gestapeld */
+:root{
+  --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
+  --green:#17703f; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
+  --cat:#8cc4ec; --cat-ink:#164d73; --an:#a9da8e; --an-ink:#2b5f1c;
+  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#c3303a; --badwash:#fbe5e4;
+  --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
+  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
+  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
+  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
+  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
+  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
+  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+sub,sup{font-size:.68em;line-height:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:14px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:14px}
+.logo{font-family:var(--font-hand);font-weight:700;font-size:2.1rem;line-height:1;margin:0;
+  background:linear-gradient(transparent 62%,var(--wash) 62%);padding:0 .15em}
+.logo small{font-weight:400;font-size:.5em;color:var(--green);margin-left:.4em}
+nav.tabs{display:flex;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-left:auto}
+nav.tabs button{border:0;background:transparent;padding:.35em 1em;border-radius:999px;cursor:pointer;font-weight:700}
+nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 var(--line)}
+.score{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.left{min-width:0;display:grid;gap:14px}
+.viewer-card{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);background:var(--card);border:2px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}.viewer-card{position:relative;top:0;order:-1}}
+#stage{position:relative;height:min(62vh,520px);min-height:260px;touch-action:none}
+@media (max-width:880px){#stage{height:300px}}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+.stage-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:20px;
+  font-family:var(--font-hand);color:var(--muted);font-size:1.25rem}
+.stage-msg b{display:block;font-size:4rem;line-height:1;color:var(--line)}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid var(--line);align-items:center}
+.vbar .grow{flex:1 1 auto}
+.chipbtn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.2em .8em;cursor:pointer;font-size:.9rem}
+.chipbtn[aria-pressed="true"]{background:var(--wash);border-color:var(--green);color:var(--green);font-weight:700}
+.caption{padding:10px 14px 14px;border-top:2px dashed var(--line);font-size:.95rem;min-height:3em}
+.caption .f{font-size:1.3rem;font-weight:700}
+.caption .hand{font-family:var(--font-hand);color:var(--green);font-size:1.1rem}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);padding:0 14px 10px}
+.dot{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.1em;margin-right:.3em;border:1.5px solid var(--ink)}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px}
+h2,h3{font-family:var(--font-hand);font-weight:700;text-wrap:balance;margin:0}
+h2{font-size:1.7rem}
+h3{font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.hand{font-family:var(--font-hand);color:var(--green);font-size:1.12rem;line-height:1.35}
+.num{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--red);color:var(--red-ink);
+  font-family:var(--font-body);font-size:.85em;flex:none}
+.step.done .num{background:var(--good)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:.92rem}
+.qhead .grow{flex:1}
+.tag{background:var(--wash);color:var(--green);border-radius:999px;padding:.05em .7em;font-weight:700;font-size:.85rem}
+.link{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.prompt{padding:18px 18px 20px;background:var(--wash);border-radius:var(--r);text-align:center}
+.prompt .ask{font-family:var(--font-hand);color:var(--green);font-size:1.2rem}
+.prompt .big{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.step{display:grid;gap:10px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{flex:1 1 180px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-weight:700;font-size:1.05rem}
+.choice small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.choice:hover:not(:disabled){border-color:var(--green)}
+.choice.ok{border-color:var(--good);background:var(--wash)}
+.choice.no{border-color:var(--bad);background:var(--badwash)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:10px 12px;font-size:.98rem}
+.fb:empty{display:none}
+.fb.good{background:var(--wash);color:var(--ink);border-left:5px solid var(--good)}
+.fb.bad{background:var(--badwash);border-left:5px solid var(--bad)}
+.elchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.elchip{border:1.5px solid var(--ink);border-radius:6px;padding:0 .45em;font-weight:700;font-size:.9rem}
+.elchip.m{background:var(--metal)} .elchip.n{background:var(--nonmetal)}
+.palette{display:grid;gap:8px}
+.palette .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.palette .lbl{font-size:.82rem;color:var(--muted);width:100%;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.pc{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+.pc .add{border:0;cursor:pointer;padding:.25em .7em;font-weight:700;background:transparent;min-width:3.2em}
+.pc.c .add{background:var(--cat);color:var(--ink)}
+.pc.a .add{background:var(--an);color:var(--ink)}
+.pc.at .add{background:var(--wash)}
+.pc .cnt{display:none;align-items:center;padding:0 .5em;font-weight:700;font-variant-numeric:tabular-nums;border-left:2px solid var(--ink)}
+.pc .min{display:none;border:0;border-left:2px solid var(--ink);background:var(--card);cursor:pointer;padding:0 .55em;font-weight:700}
+.pc.has .cnt,.pc.has .min{display:inline-flex}
+.charge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.charge .q{font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.05em .6em;border-radius:8px;border:2px solid var(--line)}
+.charge .q.zero{border-color:var(--good);color:var(--good)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:.45em 1.1em;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.inrow{display:flex;gap:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-width:0;font:inherit;font-size:1.25rem;padding:.4em .6em;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.inrow input:focus{border-color:var(--green);outline:none}
+.preview{font-size:1.35rem;min-height:1.6em;color:var(--muted)}
+.preview b{color:var(--ink)}
+.small{font-size:.88rem;color:var(--muted)}
+.settings{display:grid;gap:14px}
+.settings fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+.settings legend{font-weight:700;margin-bottom:4px}
+.settings label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.settings input[type=checkbox],.settings input[type=radio]{width:1.15em;height:1.15em;margin-top:.2em;accent-color:var(--green)}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
+.path li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px}
+.path li.next{border-color:var(--green);background:var(--wash)}
+.path li.mastered .lvnum{background:var(--good)}
+.lvnum{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--red);color:var(--red-ink);font-weight:700;font-size:1.05rem}
+.lvtxt{min-width:0}
+.lvtxt .ex{font-family:var(--font-hand);color:var(--green);font-size:1.05rem}
+.lvact{display:grid;gap:4px;justify-items:end;text-align:right}
+@media (max-width:520px){.path li{grid-template-columns:auto minmax(0,1fr)}.lvact{grid-column:1/-1;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
+details.card>summary{cursor:pointer;list-style-position:outside}
+.kind{margin-top:6px;font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sup{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--green);font-size:.85rem}
+.sup i{width:.6em;height:.6em;border-radius:50%;border:1.5px solid var(--green);display:inline-block}
+.sup i.on{background:var(--green)}
+.calc{display:grid;gap:10px}
+.cl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.cl .ln{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:var(--wash);color:var(--green);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.25em .9em;font-weight:700;font-size:1.1rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.ok{border-color:var(--good);background:var(--wash)} .opt.no{border-color:var(--bad);background:var(--badwash)}
+.opt:disabled{cursor:default}
+.hintbtn{color:var(--green);font-weight:700}
+.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.sumgrid div{background:var(--wash);border-radius:12px;padding:10px}
+.sumgrid b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.reslist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.reslist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:4px 0;flex-wrap:wrap}
+.reslist .mk{font-weight:700;width:1.2em}
+.mk.ok{color:var(--good)} .mk.no{color:var(--bad)}
+/* uitleg */
+.uitleg{display:grid;gap:14px}
+.uitleg table{border-collapse:collapse;width:100%;font-size:.95rem}
+.uitleg td,.uitleg th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+.uitleg th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tbl{overflow-x:auto}
+.decide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.decide>div{border-radius:12px;padding:12px;border:2px solid var(--line)}
+.decide .z{background:color-mix(in srgb,var(--cat) 30%,var(--card))}
+.decide .m{background:color-mix(in srgb,var(--nonmetal) 35%,var(--card))}
+.see{border:0;background:none;color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.ps{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));gap:2px;min-width:620px}
+.ps div{border:1px solid var(--ink);border-radius:3px;font-size:.72rem;text-align:center;padding:2px 0;line-height:1.15}
+.ps div b{display:block;font-size:.95rem}
+.ps .m{background:var(--metal)} .ps .n{background:var(--nonmetal)}
+.ps .x{opacity:.45}
+.ps .gap{border:0}
+.ions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ions ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ions li{display:flex;gap:10px}
+.ions li span:first-child{min-width:4.2em;font-weight:700}
+select{font:inherit;padding:.4em .6em;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);max-width:100%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- Reactielab ---- */
+.eqbig{font-size:clamp(1.3rem,3.6vw,2rem)}
+.arr{margin:0 .35em;color:var(--red);font-weight:700}
+.cf{color:var(--red)}
+.eqedit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 6px;font-size:1.35rem;padding:6px 0}
+.term{display:inline-flex;align-items:center;gap:3px;border:2px solid var(--line);border-radius:12px;padding:4px 6px;background:var(--paper)}
+.term .co{min-width:1.3em;text-align:center;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.term .co.one{color:var(--muted);opacity:.55}
+.term .tf{font-weight:700;margin-left:2px}
+.stp{border:0;background:var(--wash);color:var(--green);border-radius:8px;width:1.55em;height:1.55em;font-weight:700;cursor:pointer;font-size:.9em;line-height:1}
+.stp:disabled{opacity:.35;cursor:default}
+.pl{font-weight:700;color:var(--muted)}
+.ctab{border-collapse:collapse;width:100%;font-size:.98rem}
+.ctab th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
+.ctab td{padding:4px 8px;border-bottom:1px solid var(--line)}
+.ctab .num2{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem}
+.ctab .mk.ok{color:var(--good);font-weight:700} .ctab .mk.no{color:var(--bad);font-weight:700}
+.cin{width:4.5em;font:inherit;font-size:1.1rem;padding:.2em .4em;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.cin.ok{border-color:var(--good)} .cin.no{border-color:var(--bad);background:var(--badwash)}
+.tip{font-size:.95rem}.tip:empty{display:none}
+.tip{background:var(--wash);border-radius:10px;padding:8px 12px}
+.forms{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr);gap:10px;align-items:center}
+.frow .fname{font-weight:700}
+.frow .opts{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.25em .9em;font-weight:700;font-size:1.1rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.ok{border-color:var(--good);background:var(--wash)} .opt.no{border-color:var(--bad);background:var(--badwash)}
+.opt:disabled{cursor:default}
+.hintbtn{color:var(--green);font-weight:700}
+.kind{margin-top:6px;font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sup{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--green);font-size:.85rem}
+.sup i{width:.6em;height:.6em;border-radius:50%;border:1.5px solid var(--green);display:inline-block}
+.sup i.on{background:var(--green)}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.path li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px}
+.path li.next{border-color:var(--green);background:var(--wash)}
+.path li.mastered .lvnum{background:var(--good)}
+.lvnum{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--red);color:var(--red-ink);font-weight:700;font-size:1.05rem}
+.lvtxt{min-width:0}.lvtxt .ex{font-family:var(--font-hand);color:var(--green);font-size:1.05rem}
+.lvact{display:grid;gap:4px;justify-items:end;text-align:right}
+@media (max-width:520px){.path li{grid-template-columns:auto minmax(0,1fr)}.lvact{grid-column:1/-1;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
+details.card>summary{cursor:pointer}
+.chk{display:flex;gap:8px;align-items:center}
+.v2d,.v3d{position:absolute;inset:0}
+.v2d svg{width:100%;height:100%;display:block}
+.v2d .arrowg line{stroke:var(--ink)} .v2d .arrowg path{fill:var(--ink)} .v2d .plus{fill:var(--ink)}
+.v2d .mol.rm{cursor:pointer}
+.v2d .mol.rm:hover{filter:brightness(1.08) drop-shadow(0 0 .08px var(--red))}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.1);opacity:0}to{transform:scale(1);opacity:1}}
+#stage.drop{outline:3px dashed var(--green);outline-offset:-6px}
+.shelf{display:grid;gap:8px;padding:10px;border-top:2px solid var(--line);background:var(--wash)}
+.shelfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.shelfrow .lbl{width:100%;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.tile{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden;cursor:grab}
+.tile .tadd{display:flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;padding:4px 10px 4px 6px;font-weight:700;font-size:1.05rem}
+.tile .tadd svg{width:48px;height:36px}
+.tile .tmin{border:0;border-left:2px solid var(--ink);background:var(--card);cursor:pointer;padding:0 .7em;font-weight:700;font-size:1.1rem}
+.tile:hover{border-color:var(--green)}
+.mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.mini svg{width:70px;height:52px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:.2em .9em;cursor:pointer;font-weight:700;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--paper)}
+.playbtn{border:2px solid var(--red);background:var(--red);color:var(--red-ink);border-radius:999px;padding:.2em .9em;font-weight:700;cursor:pointer;font-size:.9rem}
+.playbtn:disabled{background:var(--card);color:var(--muted);border-color:var(--line);cursor:default}
+
+.st{color:var(--muted);font-weight:400;font-size:.62em;vertical-align:.1em}
+.wsblock{display:grid;gap:6px}
+.wshead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.7em,1fr));gap:6px}
+.wsb{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.35em 0;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.wsb:hover{border-color:var(--green)}
+.wsb.ok{background:var(--good);border-color:var(--good);color:var(--paper)}
+.wsb.fix{border-color:var(--red);background:var(--badwash)}
+.wslegend{display:flex;gap:14px;flex-wrap:wrap}
+.wsdot{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.35em;vertical-align:-.05em;border:2px solid var(--line)}
+.wsdot.ok{background:var(--good);border-color:var(--good)} .wsdot.fix{background:var(--badwash);border-color:var(--red)}
+
+/* ---- Titreerlab ---- */
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-top:6px}
+#right .card{padding:12px}
+.appcard{display:grid;gap:10px}
+.appgrid{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:start}
+@media (max-width:520px){.appgrid{grid-template-columns:minmax(0,1fr) 110px}}
+#app{width:100%;max-height:min(70vh,560px);display:block}
+#app .stand{fill:#9aa1a8}
+#app .glass{fill:rgba(200,225,240,.18);stroke:var(--ink);stroke-width:1.5}
+#app .naoh{fill:#d7ecf7}
+#app .kraan{fill:#e8e2d0;stroke:var(--ink);stroke-width:1.2}
+#app .tk{stroke:var(--ink);stroke-width:.8}
+#app .tl{font-size:9px;fill:var(--ink);font-family:var(--font-body)}
+#app .flask{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+#app .lbl{font-size:12px;fill:var(--ink);font-weight:700;font-family:var(--font-body)}
+#app .small2{font-weight:400;fill:var(--muted);font-size:10.5px}
+.side{display:grid;gap:6px;position:sticky;top:10px}
+.zlabel{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.zoom{width:100%;height:auto;display:block;background:var(--paper);border:2px solid var(--line);border-radius:10px}
+.zoom .znaoh{fill:#cfe7f4}.zoom .zmen{fill:none;stroke:#2b5c7a;stroke-width:2}
+.zoom .zglass{fill:none;stroke:var(--ink);stroke-width:1.5}
+.zoom .ztk{stroke:var(--ink);stroke-width:1}.zoom .ztl{font-size:11px;fill:var(--ink);font-family:var(--font-body);font-weight:700}
+.meter{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl .btn{display:grid;line-height:1.15;text-align:center;touch-action:none;user-select:none}
+.ctl .btn small{font-weight:400;font-size:.75rem;opacity:.85}
+.ctl .btn.on{background:var(--red);border-color:var(--red)}
+.curvecard{display:grid;gap:4px;margin-top:4px}
+.curve{width:100%;height:auto;display:block}
+.curve .cline{fill:none;stroke:var(--ink);stroke-width:2}
+.curve .grid{stroke:var(--line);stroke-width:.8}.curve .ax{stroke:var(--ink)}
+.curve .axl{font-size:9.5px;fill:var(--muted);font-family:var(--font-body)}
+.curve .you{stroke:var(--red);stroke-width:1.5;stroke-dasharray:4 3}
+.hintbox{display:grid;gap:4px}
+.hintbox .hints{margin:0;padding-left:1.3em;display:grid;gap:4px;font-family:var(--font-hand);color:var(--green);font-size:1.08rem}
+.hintbox .hints:empty{display:none}
+.hintbtn{color:var(--green);font-weight:700;justify-self:start}
+.nin{font:inherit;font-size:1.05rem;padding:.25em .45em;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;max-width:100%}
+.nin.ok{border-color:var(--good)}.nin.no{border-color:var(--bad);background:var(--badwash)}
+.nin:focus{outline:none;border-color:var(--green)}
+.iu{display:inline-flex;align-items:center;gap:6px}
+.inrow2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inrow2 label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.calc{display:grid;gap:8px}.calc label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.calc2{display:grid;gap:6px}.calc2 label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pick .lbl2{width:5.5em;font-weight:700}
+.choice.small3{flex:0 0 auto;padding:.35em .8em;font-size:.95rem}
+.choice.sel{border-color:var(--green);background:var(--wash)}
+.indpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.indbtn{display:grid;gap:4px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 8px;cursor:pointer;text-align:left;font-weight:700;font-size:.9rem}
+.indbtn svg{width:100%;height:10px;border-radius:3px;border:1px solid var(--ink)}
+.indbtn.sel{border-color:var(--green);background:var(--wash)}
+.indbtn:disabled{cursor:default;opacity:.75}.indbtn.sel:disabled{opacity:1}
+.phrow{display:flex;align-items:center;gap:10px;font-weight:700}
+.phrow input[type=range]{flex:1;accent-color:var(--green)}
+.indtab{min-width:520px;display:grid;gap:6px}
+.irow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 11em;gap:10px;align-items:center}
+.irow .iname{font-weight:700;font-size:.92rem}
+.ibar{position:relative;height:22px}
+.ibar svg{width:100%;height:100%;display:block;border:1.5px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(80,140,200,.15) 6px 7px)}
+.ibar .cursor{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--red);border-radius:2px}
+.irow .icol{font-size:.88rem;display:flex;align-items:center;gap:6px}
+.irow.head .axis{position:relative;height:16px;font-size:.75rem;color:var(--muted)}
+.irow.head .axis span{position:absolute;transform:translateX(-50%)}
+.sw{display:inline-block;width:1em;height:1em;border:1.5px solid var(--ink);border-radius:3px;flex:none}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px}
+.tube{margin:0;display:grid;justify-items:center;gap:2px;text-align:center;font-size:.78rem}
+.tube svg{width:34px;height:100px}
+.tube .tglass{fill:none;stroke:var(--ink);stroke-width:1.4}
+.foot{margin-top:18px;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.88rem}
+
+@media (max-width:520px){nav.tabs{margin-left:0;width:100%;overflow-x:auto}nav.tabs button{padding:.35em .7em;font-size:.9rem;white-space:nowrap}}
+
+#app .stream{stroke:#8cc3e2;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:7 5;animation:flow .35s linear infinite;fill:none}
+@keyframes flow{to{stroke-dashoffset:-12}}
+#app .dropl{fill:#9fd0ea;stroke:#2b5c7a;stroke-width:.9}
+#app .ripple{fill:none;stroke:#ffffff;stroke-width:1.6}
+.pinset{display:grid;gap:4px}
+.pinset .pbox{max-width:360px}
+.pbox{width:100%;height:auto;display:block;border-radius:6px}
+.plegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem}
+.pk{display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1.4px solid #1d211c;margin-right:4px;vertical-align:-.1em}
+.pk.w{background:#e8343c;box-shadow:5px -3px 0 -2px #fff,5px -3px 0 -1px #1d211c}
+.pk.h{background:#fff;width:.55em;height:.55em}
+.pk.cl{background:#7a2d8f}.pk.na{background:#2d9a48}.pk.ac{background:#2aa6d6}
+.pk.oh{background:#e8343c}
+.phscale{position:relative;display:grid;grid-template-columns:repeat(3,1fr);font-size:.82rem;text-align:center;border-radius:8px;overflow:hidden;border:1.5px solid var(--ink);margin-top:4px}
+.phscale span{padding:4px 2px;font-weight:700;color:#1d211c}
+.phscale .ph-l{background:#f2a3a6}.phscale .ph-n{background:#cfe8c9}.phscale .ph-h{background:#a9b6e8}
+.phscale i{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#1d211c;transition:left .4s}
+
+.hseg button{padding:.15em .7em;font-size:.85rem}
+.pinhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* ---- Audit oktober 2026: leesbaarheid, contrast, knoppen, focus ---- */
+html{font-size:106.25%}
+body{font-size:1rem;line-height:1.5}
+h2,h3{font-family:var(--font-body)}
+.hand,.caption .hand,.prompt .ask,.lvtxt .ex,.stage-msg,.hintbox .hints{font-family:var(--font-body)!important;font-style:normal}
+.hand,.hintbox .hints{font-size:1rem!important;line-height:1.5!important}
+.prompt .ask{font-size:1.05rem;font-weight:700}
+.small{font-size:.9rem}
+.card p,.card li,.fb,.hand{max-width:68ch}
+.btn,.choice,.opt,.chipbtn,nav.tabs button,.seg button,.indbtn,.wsb,.pc .add,.tile .tadd,.playbtn,select{min-height:44px}
+.pc .min,.tile .tmin{min-width:40px}
+.stp{min-width:44px;min-height:44px;font-size:1.05em}
+select{width:100%;max-width:100%;min-width:0}
+.left>*,.card{min-width:0}
+button.link{min-height:44px;display:inline-flex;align-items:center}
+.hints button.link,button.fillbtn,button.see{min-height:32px}
+:focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px!important}
+.fb.info{background:var(--wash);border-left:5px solid var(--line)}
+.fb.good::before{content:"✓ ";font-weight:700;color:var(--good)}
+.fb.bad::before{content:"✗ ";font-weight:700;color:var(--bad)}
+/* ---- Stap voor stap ---- */
+.walk{display:grid;gap:12px;border-color:var(--green)!important}
+.walkhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.walkhead h2{margin:0}
+.wex{display:flex;flex-wrap:wrap;gap:6px}
+.wprog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-weight:700;color:var(--muted)}
+.wdots{display:flex;gap:6px;flex-wrap:wrap}
+.wdots button{width:16px;height:16px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--green);background:transparent;cursor:pointer}
+.wdots button.done{background:var(--green)}
+.wdots button.on{background:var(--green);box-shadow:0 0 0 4px var(--wash)}
+.wstep{min-height:8.5em;background:var(--wash);border-radius:12px;padding:12px 16px;display:grid;gap:6px;align-content:start}
+.wstep h3{margin:0}
+.wstep p{margin:0}
+.wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
+.wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
+
+.tube{font-size:.85rem}
+.zlabel{font-size:.85rem}
+.pulse{animation:pulse 1.2s ease-in-out 3}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px var(--red)}}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vseg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.vseg button{border:0;background:var(--card);padding:.2em 1em;cursor:pointer;font-weight:700;min-height:44px}
+.vseg button[aria-pressed="true"]{background:var(--green);color:#fff}
+.settings2{display:grid;gap:10px}
+.settings2 .pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.curve .pts{fill:none;stroke:var(--red);stroke-width:2.2}
+.curve .dot{fill:var(--red)}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;outline:3px solid var(--red)}}
+</style>
+
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#right" data-animatie-restart="#vnew"></script></head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Titreerlab <small>zuren &amp; basen</small></h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>
+      <button role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>
+      <button role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" id="right" style="border:0;background:transparent"></aside>
+  </div>
+  <label class="foot"><input type="checkbox" id="meterToggle"> pH-meter tonen bij de buret (voor de docent)</label>
+</div>
+<script>
+/* ============================================================
+   TITREERLAB — indicatoren (Binas tabel 36) en titreren
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const nl=(x,d=2)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',');
+const num=s=>{ s=String(s??'').trim().replace(',','.').replace(/[^\d.\-eE]/g,''); return s===''||s==='.'?NaN:+s; };
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- indicatoren: omslagtrajecten zoals in Binas tabel 36 ---------- */
+const KLEUR={rood:[216,38,43],geel:[243,212,23],oranje:[239,142,31],blauw:[31,45,120],paars:[125,42,126],groen:[47,143,58],kleurloos:null};
+const IND=[
+ {id:'thymolblauw',name:'thymolblauw',stops:[[0,'rood'],[1.2,'rood'],[2.8,'geel'],[8.0,'geel'],[9.6,'blauw'],[14,'blauw']]},
+ {id:'dimethylgeel',name:'dimethylgeel',stops:[[0,'rood'],[2.9,'rood'],[4.0,'geel'],[14,'geel']]},
+ {id:'methyloranje',name:'methyloranje',stops:[[0,'rood'],[3.2,'rood'],[4.4,'oranje'],[14,'oranje']]},
+ {id:'methylrood',name:'methylrood',stops:[[0,'rood'],[4.8,'rood'],[6.0,'geel'],[14,'geel']]},
+ {id:'broomfenolrood',name:'broomfenolrood',stops:[[0,'geel'],[5.2,'geel'],[6.8,'paars'],[14,'paars']]},
+ {id:'lakmoes',name:'lakmoes',stops:[[0,'rood'],[5.6,'rood'],[8.0,'blauw'],[14,'blauw']]},
+ {id:'broomthymolblauw',name:'broomthymolblauw',stops:[[0,'geel'],[6.0,'geel'],[7.6,'blauw'],[14,'blauw']]},
+ {id:'fenolrood',name:'fenolrood',stops:[[0,'geel'],[6.8,'geel'],[8.0,'rood'],[14,'rood']]},
+ {id:'fenolftaleine',name:'fenolftaleïne',stops:[[0,'kleurloos'],[8.2,'kleurloos'],[10.0,'paars'],[14,'paars']]},
+ {id:'rodekoolsap',name:'rodekoolsap',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.3,'paars'],[7.2,'blauw'],[10.5,'blauw'],[11.0,'groen'],[12.4,'groen'],[13.0,'geel'],[14,'geel']]},
+];
+const INDM=Object.fromEntries(IND.map(i=>[i.id,i]));
+function trajecten(ind){ const t=[]; for(let i=0;i<ind.stops.length-1;i++){ const [a,ca]=ind.stops[i],[b,cb]=ind.stops[i+1]; if(ca!==cb) t.push([a,b,ca,cb]); } return t; }
+/* kleur bij een pH: {rgb, alpha, label} */
+function colorAt(ind,pH){
+  const S=ind.stops; pH=Math.max(0,Math.min(14,pH));
+  for(let i=0;i<S.length-1;i++){ const [a,ca]=S[i],[b,cb]=S[i+1];
+    if(pH>=a&&pH<=b){ if(ca===cb) return mk(ca,ca,0,ca);
+      const t=(pH-a)/(b-a); return mk(ca,cb,t,`mengkleur van ${ca} en ${cb}`); } }
+  return mk(S[S.length-1][1],S[S.length-1][1],0,S[S.length-1][1]);
+  function mk(c1,c2,t,label){ const A=KLEUR[c1],B=KLEUR[c2];
+    if(!A&&!B) return {rgb:[255,255,255],alpha:0,label};
+    const a1=A?1:0,a2=B?1:0, rgb=[0,1,2].map(k=>Math.round((A||B)[k]*(1-t)+(B||A)[k]*t)); return {rgb,alpha:a1*(1-t)+a2*t,label}; }
+}
+const css=c=>`rgba(${c.rgb.join(',')},${c.alpha.toFixed(3)})`;
+function gradientStops(ind){ return ind.stops.map(([p,c])=>{ const k=KLEUR[c]; return `<stop offset="${(p/14*100).toFixed(2)}%" stop-color="${k?`rgb(${k.join(',')})`:'#ffffff'}" stop-opacity="${k?1:0}"/>`; }).join(''); }
+
+/* ---------- chemie van de titratie: sterk zuur + sterke base ---------- */
+const KW=1e-14, WATER=20; // mL water dat je bij de erlenmeyer doet
+function pHof(T,vB){ const nH=T.cA*T.vA, nOH=T.cB*vB, V=(T.vA+WATER+vB)/1000; const d=(nH-nOH)/1000/V; const H=(d+Math.sqrt(d*d+4*KW))/2; return -Math.log10(H); }
+const veq=T=>T.cA*T.vA/T.cB;
+
+/* ============================================================
+   APPARATUUR: buret, erlenmeyer, vergrootglas
+   ============================================================ */
+const BUR={top:40,ml:5.4,cap:50};  // y van 0 mL, px per mL
+const yOf=v=>BUR.top+v*BUR.ml;
+function apparatusSVG(){
+  let ticks=''; for(let v=0;v<=50;v++){ const y=yOf(v), long=v%5===0;
+    ticks+=`<line x1="${long?124:130}" y1="${y}" x2="136" y2="${y}" class="tk"/>`; if(v%10===0) ticks+=`<text x="120" y="${y+3.5}" class="tl" text-anchor="end">${v}</text>`; }
+  return `<svg viewBox="0 0 300 560" id="app" role="img" aria-label="Buret boven een erlenmeyer">
+    <defs><clipPath id="flaskClip"><path d="M130 400 L130 440 L82 530 Q80 540 92 542 L208 542 Q220 540 218 530 L170 440 L170 400 Z"/></clipPath>
+      <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="blobG"><stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect x="40" y="10" width="8" height="545" class="stand"/><rect x="20" y="545" width="200" height="10" rx="3" class="stand"/>
+    <rect x="44" y="200" width="98" height="8" rx="2" class="stand"/>
+    <rect x="138" y="${BUR.top-10}" width="24" height="${BUR.cap*BUR.ml+20}" rx="3" class="glass"/>
+    <rect id="burLiq" x="140" y="${BUR.top}" width="20" height="10" class="naoh"/>
+    <path id="tipLiq" d="M140 ${yOf(50)+10} L160 ${yOf(50)+10} L152 ${yOf(50)+34} L152 ${yOf(50)+62} L148 ${yOf(50)+62} L148 ${yOf(50)+34} Z" class="naoh"/>
+    <path d="M138 ${yOf(50)+10} L162 ${yOf(50)+10} L153 ${yOf(50)+34} L153 ${yOf(50)+64} L147 ${yOf(50)+64} L147 ${yOf(50)+34} Z" class="glass" fill="none"/>
+    <g transform="translate(150 ${yOf(50)+42})"><g id="kraan"><rect x="-14" y="-4" width="28" height="8" rx="3" class="kraan"/><circle r="5" class="kraan"/></g></g>
+    ${ticks}
+    <path id="stream" d="M150 ${yOf(50)+64} L150 480" class="stream" opacity="0"/>
+    <g id="drops"></g>
+    <ellipse id="ripple" cx="150" cy="480" rx="0" ry="0" class="ripple" opacity="0"/>
+    <g clip-path="url(#flaskClip)"><rect id="flaskLiq" x="70" y="480" width="160" height="70" fill="#eef4f8"/>
+      <circle id="blob" cx="150" cy="490" r="0" fill="none" opacity="0" filter="url(#blur)"/></g>
+    <path d="M130 400 L130 440 L82 530 Q80 540 92 542 L208 542 Q220 540 218 530 L170 440 L170 400" class="flask"/>
+    <path d="M127 400 L173 400" class="flask"/>
+    <text x="232" y="${yOf(0)+4}" class="lbl">buret</text><text x="232" y="${yOf(0)+18}" class="lbl small2">natronloog</text>
+    <text x="226" y="500" class="lbl">erlenmeyer</text><text x="226" y="514" class="lbl small2" id="flaskLbl">zoutzuur</text>
+  </svg>`;
+}
+function zoomSVG(level){
+  const H=170, c=H/2, px=60; let s='';
+  for(let k=Math.floor((level-1.6)*10);k<=Math.ceil((level+1.6)*10);k++){ const v=k/10; if(v<0||v>50) continue; const y=c+(v-level)*px;
+    const long=k%10===0, mid=k%5===0; s+=`<line x1="${long?18:mid?30:38}" y1="${y.toFixed(1)}" x2="62" y2="${y.toFixed(1)}" class="ztk"/>`;
+    if(long) s+=`<text x="14" y="${(y+4).toFixed(1)}" text-anchor="end" class="ztl">${v.toFixed(0)}</text>`; }
+  const y0=c, dip=7;
+  return `<svg viewBox="-30 0 130 ${H}" class="zoom" aria-label="Vergroting van de meniscus">
+    <defs><clipPath id="zc"><rect x="0" y="0" width="80" height="${H}"/></clipPath></defs>
+    <g clip-path="url(#zc)"><path d="M0 ${y0-dip} Q40 ${y0+dip*0.9} 80 ${y0-dip} L80 ${H} L0 ${H} Z" class="znaoh"/>
+    <path d="M0 ${y0-dip} Q40 ${y0+dip*0.9} 80 ${y0-dip}" class="zmen"/></g>
+    <rect x="0" y="0" width="80" height="${H}" class="zglass"/>${s}</svg>`;
+}
+
+/* ---------- titratie-object met animatie ---------- */
+function newTitration(o){ return Object.assign({cA:0.100,vA:10,cB:0.100,begin:0,vB:0,ind:null,log:[],dropSerial:0,dropRemainder:0,flow:false,over:false,empty:false},o); }
+let T=null, blobT=0, blobTau=0.5, lastTick=window.OefenlabAnimatie.now();
+function level(){ return T.begin+T.vB; }
+function drawApp(){
+  if(!T) return;
+  const L=Math.min(50.2,level()); const ly=yOf(L);
+  const bl=$('#burLiq'); bl.setAttribute('y',ly.toFixed(2)); bl.setAttribute('height',(yOf(50)+10-ly).toFixed(2));
+  const pH=pHof(T,T.vB); const c=T.ind?colorAt(INDM[T.ind],pH):{rgb:[238,244,248],alpha:0,label:'kleurloos'};
+  const base=[238,244,248], rgb=c.rgb.map((v,k)=>Math.round(base[k]*(1-c.alpha*0.85)+v*c.alpha*0.85));
+  const vol=T.vA+WATER+T.vB, h=Math.min(95,30+vol*0.9);
+  const fl=$('#flaskLiq'); fl.setAttribute('y',(542-h).toFixed(1)); fl.setAttribute('height',h.toFixed(1)); fl.setAttribute('fill',`rgb(${rgb.join(',')})`);
+  $('#blob').setAttribute('cy',(542-h+6).toFixed(1));
+  const z=$('#zoomwrap'); if(z) z.innerHTML=zoomSVG(L);
+  const m=$('#phmeter'); if(m) m.textContent=showMeter?'pH '+nl(pH,2):'';
+  flaskBoxSync();
+}
+function addVolume(dv){
+  if(!T||T.locked) return;
+  if(level()>=50){ T.empty=true; onEmpty(); return; }
+  dv=Math.min(dv,50-level());const beforeV=T.vB; const before=pHof(T,T.vB); T.vB=Math.round((T.vB+dv)*1000)/1000;
+  T.dropRemainder+=T.vB-beforeV;const emitted=Math.floor((T.dropRemainder+1e-8)/0.05);T.dropSerial+=emitted;T.dropRemainder-=emitted*0.05;
+  T.log.push([T.vB,pHof(T,T.vB)]);
+  // de NaOH kleurt eerst plaatselijk; hoe dichter bij het eindpunt, hoe langer de kleur blijft
+  const exA=Math.max(0,T.cA*T.vA-T.cB*T.vB), rel=exA/(T.cA*T.vA);
+  blobTau=reduced?0.05:0.35+2.8/(1+rel*60); blobT=blobTau;
+  if(T.ind){ const c=colorAt(INDM[T.ind],12.5); $('#blob').setAttribute('fill', c.alpha>0?`rgba(${c.rgb.join(',')},.95)`:'none'); }
+  if(!T.flow){ if(dv>=0.3){ streamT=.45; for(let k=0;k<3;k++) dropAnim(450+k*120); } else dropAnim(); }
+  drawApp(); if(typeof tab!=='undefined'&&tab==='vrij') drawLive(); if(level()>=50){ T.empty=true; onEmpty(); }
+}
+/* een druppel groeit aan de punt, valt, en geeft een kringetje in de erlenmeyer */
+let kraanOpen=0, streamT=0;
+function dropAnim(delay=0){ const g=$('#drops'),flask=$('#flaskLiq'); if(!g||!flask||reduced) return;
+  const y1=yOf(50)+64, y2=()=>+flask.getAttribute('y');
+  const d=document.createElementNS('http://www.w3.org/2000/svg','path'); d.setAttribute('class','dropl'); d.setAttribute('d','M0 -5 Q4 1 0 4 Q-4 1 0 -5 Z'); d.setAttribute('transform',`translate(150 ${y1}) scale(0)`); g.appendChild(d);
+  kraanOpen=Math.max(kraanOpen,.35+delay/1000);
+  const t0=window.OefenlabAnimatie.now()+delay;
+  const st=t=>{ if(!g.isConnected||!flask.isConnected){d.remove();return;} const e=t-t0; if(e<0){ window.OefenlabAnimatie.frame(st); return; }
+    if(e<160){ const k=e/160; d.setAttribute('transform',`translate(150 ${y1+k*2}) scale(${(.3+.9*k).toFixed(2)})`); }
+    else { const k=Math.min(1,(e-160)/230); const y=y1+2+(y2()-y1-2)*k*k; d.setAttribute('transform',`translate(150 ${y.toFixed(1)}) scale(1.2,${(1.2+.5*k).toFixed(2)})`);
+      if(k>=1){ d.remove(); ripple(); return; } }
+    window.OefenlabAnimatie.frame(st); };
+  window.OefenlabAnimatie.frame(st); }
+let rippleT=0; function ripple(){ rippleT=0.5; }
+function loop(t){ const dt=Math.min(.1,(t-lastTick)/1000); lastTick=t;
+  if(T&&T.flow&&!T.locked) addVolume(2.0*dt);
+  // kraan, straal en kringetje
+  const flowing=T&&T.flow&&!T.locked; if(flowing) kraanOpen=.15; kraanOpen=Math.max(0,kraanOpen-dt); streamT=Math.max(0,streamT-dt);
+  const kr=$('#kraan'); if(kr) kr.setAttribute('transform',`rotate(${kraanOpen>0||streamT>0?90:0})`);
+  const sm=$('#stream'); if(sm){ const on=flowing||streamT>0; sm.setAttribute('opacity',on?1:0); if(on){ const yS=+$('#flaskLiq').getAttribute('y'); sm.setAttribute('d',`M150 ${yOf(50)+64} L150 ${yS}`); rippleT=Math.max(rippleT,.3); } }
+  const rp=$('#ripple'); if(rp){ if(rippleT>0){ rippleT-=dt; const k=1-Math.max(0,rippleT)/0.5, yS=+$('#flaskLiq').getAttribute('y'); rp.setAttribute('cy',(yS+1).toFixed(1)); rp.setAttribute('rx',(4+16*k).toFixed(1)); rp.setAttribute('ry',(1.5+3*k).toFixed(1)); rp.setAttribute('opacity',(1-k).toFixed(2)); } else rp.setAttribute('opacity',0); }
+  if(typeof flaskBox!=='undefined'&&flaskBox) flaskBox.step(dt);
+  if(typeof UBOX!=='undefined') UBOX.forEach(bx=>bx.step(dt));
+  const b=$('#blob'); if(b){ if(blobT>0){ blobT-=dt; const k=Math.max(0,blobT/blobTau); b.setAttribute('r',(22+30*(1-k)).toFixed(1)); b.setAttribute('opacity',(0.9*k).toFixed(2)); } else b.setAttribute('opacity',0); }
+  window.OefenlabAnimatie.frame(loop); }
+window.OefenlabAnimatie.frame(loop);
+let showMeter=false;
+function onEmpty(){ T.flow=false; const e=$('#ctlmsg'); if(e){ e.className='fb bad'; e.innerHTML='De buret is leeg (50 mL). '+(T.mode===2?'Kies een grotere verdunning of titreer minder zuur, en begin opnieuw.':'Begin opnieuw.'); } }
+
+
+/* ============================================================
+   DEELTJESMODEL (in de stijl van de uitleg van de docent)
+   watermolecuul = rood met twee witte H'tjes, H⁺ = klein wit bolletje,
+   Cl⁻ = paars, Na⁺ = groen, OH⁻ = rood met één H, azijnzuur = blauw duo
+   ============================================================ */
+let UBOX=[], flaskBox=null, HMODE='h', HUPD=[];
+const HL=()=>HMODE==='h'?'H⁺':'H₃O⁺';
+function hToggle(){ return `<span class="seg hseg" role="group" aria-label="Weergave van het zure deeltje"><button type="button" data-h="h" aria-pressed="${HMODE==='h'}">H⁺</button><button type="button" data-h="h3o" aria-pressed="${HMODE==='h3o'}">H₃O⁺</button></span>`; }
+function wireHToggles(root){ root.querySelectorAll('.hseg button').forEach(b=>b.onclick=()=>{ HMODE=b.dataset.h; try{localStorage.setItem('titreerlab-hmode',HMODE);}catch(e){}
+  document.querySelectorAll('.hseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===HMODE)); document.querySelectorAll('.hlbl').forEach(x=>x.textContent=HL()); HUPD.forEach(f=>f()); }); }
+try{ if(localStorage.getItem('titreerlab-hmode')==='h3o') HMODE='h3o'; }catch(e){}
+const PR={w:7,cl:10,na:7.5,ac:6.5};
+class Box{
+  constructor(canvas,{w=300,h=150}={}){ this.cv=canvas; this.W=w; this.H=h; this.P=[]; const dpr=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=w*dpr; canvas.height=h*dpr; canvas.style.aspectRatio=`${w}/${h}`; this.ctx=canvas.getContext('2d'); this.ctx.scale(dpr,dpr); this.rng=Math.random; this.speed=1; }
+  add(type,x,y){ const p={type,x:x??(14+this.rng()*(this.W-28)),y:y??(14+this.rng()*(this.H-28)),vx:(this.rng()-.5)*18,vy:(this.rng()-.5)*18,a:this.rng()*6.28,va:(this.rng()-.5)*1.2,ring:0,target:null}; this.P.push(p); return p; }
+  count(t){ return this.P.filter(p=>p.type===t).length; }
+  remove(p){ this.P.splice(this.P.indexOf(p),1); }
+  step(dt){ if(!this.cv.isConnected) return;
+    for(const p of this.P){
+      if(!reduced){ p.vx+=(this.rng()-.5)*60*dt; p.vy+=(this.rng()-.5)*60*dt; const v=Math.hypot(p.vx,p.vy), m=22*this.speed; if(v>m){ p.vx*=m/v; p.vy*=m/v; }
+        if(p.target){ const t=p.target; const dx=t.x-p.x, dy=t.y-p.y, d=Math.hypot(dx,dy)||1; p.vx=dx/d*70; p.vy=dy/d*70; if(d<9){ this.onMeet&&this.onMeet(p,t); continue; } }
+        p.x+=p.vx*dt; p.y+=p.vy*dt; p.a+=p.va*dt; }
+      if(p.x<10){p.x=10;p.vx=Math.abs(p.vx);} if(p.x>this.W-10){p.x=this.W-10;p.vx=-Math.abs(p.vx);}
+      if(p.y<10){p.y=10;p.vy=Math.abs(p.vy);} if(p.y>this.H-10){p.y=this.H-10;p.vy=-Math.abs(p.vy);}
+      p.ring=Math.max(0,p.ring-dt*0.35); }
+    this.draw(); }
+  draw(){ const c=this.ctx; c.clearRect(0,0,this.W,this.H); c.fillStyle='#ffffff'; c.fillRect(0,0,this.W,this.H);
+    c.strokeStyle='#1d211c'; c.lineWidth=2.5; c.strokeRect(1.5,1.5,this.W-3,this.H-3);
+    const ball=(x,y,r,fill,stroke)=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fillStyle=fill; c.fill(); c.lineWidth=1.4; c.strokeStyle=stroke||'#1d211c'; c.stroke(); };
+    const hball=(x,y)=>{ c.beginPath(); c.arc(x,y,2.8,0,7); c.fillStyle='#fff'; c.fill(); c.lineWidth=1.3; c.strokeStyle='#1d211c'; c.stroke(); };
+    const h3o=new Map(); // watermolecuul -> H+ dat eraan hangt
+    if(HMODE==='h3o'){ const waters=this.P.filter(p=>p.type==='h2o'); const used=new Set();
+      this.P.filter(p=>p.type==='h').forEach(h=>{ let best=null,bd=1e9; waters.forEach(w=>{ if(used.has(w)) return; const d=(w.x-h.x)**2+(w.y-h.y)**2; if(d<bd){bd=d;best=w;} }); if(best){ used.add(best); h3o.set(best,h); } }); }
+    const hidden=new Set(h3o.values());
+    for(const p of this.P){ if(hidden.has(p)) continue; const {x,y,a}=p; const off=(ang,d)=>[x+Math.cos(a+ang)*d,y+Math.sin(a+ang)*d];
+      if(h3o.has(p)){ ball(x,y,PR.w,'#e8343c'); hball(...off(-1.05,PR.w+2)); hball(...off(1.05,PR.w+2)); hball(...off(Math.PI,PR.w+2));
+        c.fillStyle='#1d211c'; c.font='700 10px system-ui,sans-serif'; c.fillText('+',x+PR.w+3,y-PR.w+2);
+        const r=h3o.get(p).ring; if(r>0){ c.beginPath(); c.arc(x,y,14,0,7); c.lineWidth=2.2; c.strokeStyle=`rgba(240,180,20,${Math.min(1,r*1.4)})`; c.stroke(); } continue; }
+      switch(p.type){
+        case 'h2o': ball(x,y,PR.w,'#e8343c'); hball(...off(-0.9,PR.w+2)); hball(...off(0.9,PR.w+2)); break;
+        case 'h': hball(x,y); break;
+        case 'cl': ball(x,y,PR.cl,'#7a2d8f','#4d1a5c'); break;
+        case 'hcl': ball(x,y,PR.cl,'#7a2d8f','#4d1a5c'); hball(...off(0,PR.cl+2)); break;
+        case 'na': ball(x,y,PR.na,'#2d9a48','#1c6a30'); break;
+        case 'oh': ball(x,y,PR.w,'#e8343c'); hball(...off(0,PR.w+2)); break;
+        case 'naoh': ball(...off(Math.PI,PR.na),PR.na,'#2d9a48','#1c6a30'); ball(x,y,PR.w,'#e8343c'); hball(...off(0,PR.w+2)); break;
+        case 'hac': ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f'); ball(x,y,PR.ac,'#2aa6d6','#17708f'); hball(...off(0,PR.ac+2.5)); break;
+        case 'ac': ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f'); ball(x,y,PR.ac,'#2aa6d6','#17708f'); break; }
+      if(p.ring>0){ c.beginPath(); c.arc(x,y,14,0,7); c.lineWidth=2.2; c.strokeStyle=`rgba(240,180,20,${Math.min(1,p.ring*1.4)})`; c.stroke(); } }
+  }
+  /* molecuul splitst: het H'tje gaat los als H⁺ */
+  release(fromType,toType){ const m=this.P.find(p=>p.type===fromType); if(!m) return false; const r=fromType==='hcl'?PR.cl+2:fromType==='hac'?PR.ac+2.5:PR.w+2;
+    const h=this.add('h',m.x+Math.cos(m.a)*r,m.y+Math.sin(m.a)*r); h.vx=Math.cos(m.a)*40; h.vy=Math.sin(m.a)*40; h.ring=1; m.type=toType; return true; }
+}
+function boxCanvas(id){ return `<canvas class="pbox" id="${id}" role="img" aria-label="Deeltjesmodel"></canvas>`; }
+const legendHTML=items=>`<div class="plegend">${items.map(([cls,t])=>`<span><i class="pk ${cls}"></i>${t}</span>`).join('')}</div>`;
+
+/* klein venster naast de buret: wat zit er nu in de erlenmeyer? */
+function flaskBoxSync(){
+  if(!flaskBox||!T) return; const nH0=T.cA*T.vA; if(!nH0){ return; }
+  const N=8, nOH=T.cB*T.vB, H=Math.max(0,Math.round(N*(nH0-nOH)/nH0)), OH=Math.min(10,Math.max(0,Math.round(N*(nOH-nH0)/nH0))), Na=Math.min(18,Math.round(N*nOH/nH0));
+  const b=flaskBox; const fix=(t,n,onRemove)=>{ while(b.count(t)<n) { const p=b.add(t); if(t==='na'||t==='oh'){ p.y=12; p.vy=30; } } while(b.count(t)>n){ const p=b.P.filter(q=>q.type===t).pop(); onRemove?onRemove(p):b.remove(p); } };
+  fix('na',Na); fix('oh',OH);
+  // H⁺ dat verdwijnt: wordt samen met OH⁻ een watermolecuul (geel kringetje)
+  fix('h',H,p=>{ p.type='h2o'; p.ring=1; });
+  const lbl=$('#fbcount'); if(lbl) lbl.innerHTML=`${HL()}: <b>${H}</b> · OH⁻: <b>${OH}</b> · Na⁺: <b>${Na}</b>`;
+}
+function initFlaskBox(){
+  const cv=$('#flaskbox'); if(!cv) { flaskBox=null; return; }
+  flaskBox=new Box(cv,{w:340,h:150}); flaskBox.speed=.8;
+  for(let i=0;i<14;i++) flaskBox.add('h2o'); for(let i=0;i<8;i++) flaskBox.add('cl');
+  flaskBoxSync();
+}
+
+/* ---------- bedieningsknoppen ---------- */
+function controlsHTML(){ return `<div class="ctl">
+  <button class="btn sec" id="cDrop" type="button">1 druppel <small>0,05 mL</small></button>
+  <button class="btn sec" id="cShot" type="button">scheutje <small>0,5 mL</small></button>
+  <button class="btn" id="cFlow" type="button">kraan open <small>houd ingedrukt</small></button></div>
+  <div class="fb" id="ctlmsg"></div>`; }
+function wireControls(){
+  $('#cDrop').onclick=()=>addVolume(0.05);
+  $('#cShot').onclick=()=>addVolume(0.5);
+  const f=$('#cFlow'), on=e=>{ e.preventDefault(); if(T&&!T.locked){ T.flow=true; f.classList.add('on'); } }, off=()=>{ if(T) T.flow=false; f.classList.remove('on'); };
+  f.addEventListener('pointerdown',on); f.addEventListener('pointerup',off); f.addEventListener('pointerleave',off); f.addEventListener('pointercancel',off);
+  f.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter') on(e); }); f.addEventListener('keyup',off);
+}
+function setControls(on){ ['#cDrop','#cShot','#cFlow'].forEach(s=>{ const b=$(s); if(b) b.disabled=!on; }); }
+
+/* ============================================================
+   HINTS PER STAP
+   ============================================================ */
+function hintBox(id,hints){ return `<div class="hintbox" data-hid="${id}"><button class="link hintbtn" type="button">Hint</button><ol class="hints"></ol></div>`; }
+function wireHints(root,map){ root.querySelectorAll('.hintbox').forEach(b=>{ const hs=map[b.dataset.hid]; let i=0; const btn=b.querySelector('button'), ol=b.querySelector('ol');
+  btn.onclick=()=>{ if(i>=hs.length&&hs.repeatLast){ i=hs.length-1; }
+    if(i<hs.length){ const h=typeof hs[i]==='function'?hs[i]():hs[i]; ol.insertAdjacentHTML('beforeend',`<li>${h}</li>`); i++; HINTS_USED++;
+      ol.querySelectorAll('.fillbtn').forEach(f=>f.onclick=()=>{ const el=document.getElementById(f.dataset.t); if(el&&!el.disabled){ el.value=f.dataset.v; el.dispatchEvent(new Event('input')); el.focus(); } }); } btn.textContent=i<hs.length?`Nog een hint (${i}/${hs.length})`:'Geen hints meer'; btn.disabled=i>=hs.length&&!hs.repeatLast; if(hs.repeatLast&&i>=hs.length) btn.textContent='Toon de stand'; }; }); }
+let HINTS_USED=0;
+/* laatste hint bij aflezen: de stand zelf, met een knop om hem in te vullen */
+const fillHint=(target,getVal)=>()=>{ const v=nl(getVal()); return `De stand is <b>${v} mL</b>. <button class="link fillbtn" type="button" data-t="${target}" data-v="${v}">Vul dit in</button>`; };
+function fb(id,k,m){ const e=$(id); if(e){ e.className='fb '+k; e.innerHTML=m; } }
+const inp=(id,{w='6em',ph='',unit=''}={})=>`<span class="iu"><input class="nin" id="${id}" inputmode="decimal" autocomplete="off" style="width:${w}" placeholder="${ph}" aria-label="${esc(ph||id)}">${unit?` <span>${unit}</span>`:''}</span>`;
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+const rel=(a,b,r)=>Number.isFinite(a)&&Math.abs(a-b)<=Math.abs(b)*r+1e-9;
+function step(id,n,title,body,{hintId=null}={}){ return `<section class="card step" id="${id}"><h3><span class="num">${n}</span><span>${title}</span></h3>${body}</section>`; }
+function done(id){ const s=$('#'+id); if(!s) return; s.classList.add('done'); s.querySelectorAll('input,button.chk,.choice,.indbtn').forEach(x=>x.disabled=true); }
+function reveal(id){ const s=$('#'+id); if(s){ s.hidden=false; s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'}); } }
+
+/* ============================================================
+   TAB 1: INDICATOREN OPZOEKEN
+   ============================================================ */
+let lookPH=7.0;
+function renderIndicatoren(){
+  showApparatus(false);
+  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><h2>Indicatoren opzoeken</h2>
+    <p class="hand" style="margin:.2em 0 0">Dit werkt zoals Binas tabel 36. Schuif met de pH. Lees bij elke indicator de kleur af. Waar de kleur verloopt, ligt het omslagtraject. Daar zie je een mengkleur.</p></div>
+    <label class="phrow" for="phs"><span>pH</span><input type="range" id="phs" min="0" max="14" step="0.1" value="${lookPH}"><input class="nin" id="phn" inputmode="decimal" value="${nl(lookPH,1)}" style="width:4.2em" aria-label="pH invullen"></label>
+    <div class="tbl"><div class="indtab" id="indtab"></div></div>
+    <p class="small" style="margin:0">Let op: rodekoolsap en thymolblauw hebben meer dan één omslagtraject. Oefenen met aflezen? Kies Oefenen → Kleur van een indicator aflezen.</p></section>`;
+  const draw=()=>{ $('#indtab').innerHTML=indTableHTML(lookPH); };
+  $('#phs').oninput=()=>{ lookPH=+$('#phs').value; $('#phn').value=nl(lookPH,1); draw(); };
+  $('#phn').onchange=()=>{ const v=num($('#phn').value); if(Number.isFinite(v)){ lookPH=Math.max(0,Math.min(14,v)); $('#phs').value=lookPH; $('#phn').value=nl(lookPH,1); draw(); } };
+  draw();
+  $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>Reageerbuizen bij pH ${nl(lookPH,1)}</span></h3><div class="tubes" id="tubes"></div><p class="small" style="margin:0">Elke buis bevat een oplossing met deze pH en een paar druppels indicator.</p></div>`;
+  const tubes=()=>{ $('#right h3 span').textContent=`Reageerbuizen bij pH ${nl(lookPH,1)}`; $('#tubes').innerHTML=IND.map(i=>{ const c=colorAt(i,lookPH); return `<figure class="tube"><svg viewBox="0 0 30 90" aria-hidden="true"><path d="M4 2 L4 74 Q4 87 15 87 Q26 87 26 74 L26 2" class="tglass"/><path d="M5 30 L5 74 Q5 86 15 86 Q25 86 25 74 L25 30 Z" fill="${css(c.alpha?c:{rgb:[238,244,248],alpha:1})}"/></svg><figcaption>${i.name}<br><b>${c.label}</b></figcaption></figure>`; }).join(''); };
+  tubes(); $('#phs').addEventListener('input',tubes); $('#phn').addEventListener('change',tubes);
+}
+function indTableHTML(p){
+  const x0=0,W=100; const ticks=[0,2,4,6,8,10,12,14].map(v=>`<span style="left:${v/14*100}%">${v}</span>`).join('');
+  return `<div class="irow head"><span></span><div class="axis">${ticks}</div><span>kleur</span></div>`+IND.map(i=>{ const c=colorAt(i,p);
+    return `<div class="irow"><span class="iname">${i.name}</span><div class="ibar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g-${i.id}">${gradientStops(i)}</linearGradient></defs><rect x="0" y="0" width="100" height="10" fill="url(#g-${i.id})"/>${trajecten(i).map(([a,b])=>`<rect x="${a/14*100}" y="0" width="${(b-a)/14*100}" height="10" fill="none" stroke="#1d211c" stroke-width=".25" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+      <i class="cursor" style="left:${p/14*100}%"></i></div><span class="icol"><i class="sw" style="background:${css(c.alpha?c:{rgb:[255,255,255],alpha:1})}"></i>${c.label}</span></div>`; }).join('')+
+    `<p class="small" style="margin:6px 0 0">Omslagtrajecten: ${IND.map(i=>`${i.name} ${trajecten(i).map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}`).join(' · ')}</p>`;
+}
+let QZ=null;
+function newQuiz(){
+  // kies een pH buiten de omslagtrajecten, zodat er één duidelijke kleur is
+  let ind,p,c; for(let g=0;g<50;g++){ ind=IND[Math.random()*IND.length|0]; p=Math.round(Math.random()*140)/10; c=colorAt(ind,p); if(!c.label.startsWith('mengkleur')) break; }
+  const opts=[...new Set(['rood','geel','oranje','blauw','paars','groen','kleurloos'])];
+  QZ={ind,p,ans:c.label,n:(QZ?QZ.n:0),ok:(QZ?QZ.ok:0)};
+  $('#quiz').innerHTML=`<p style="margin:0">Welke kleur heeft <b>${ind.name}</b> bij <b>pH ${nl(p,1)}</b>? <span class="small">Zoek het op in de tabel hierboven.</span></p>
+    <div class="choices">${opts.map(o=>`<button class="choice small3" data-v="${o}">${o}</button>`).join('')}</div><div class="fb" id="qfb"></div>
+    <div class="actions"><button class="btn sec" id="qnext" hidden>Volgende vraag</button><span class="small">${QZ.n?`${QZ.ok} van ${QZ.n} goed`:''}</span></div>`;
+  $('#quiz').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ const ok=b.dataset.v===QZ.ans; QZ.n++; if(ok) QZ.ok++;
+    b.classList.add(ok?'ok':'no'); $('#quiz').querySelectorAll('.choice').forEach(x=>{x.disabled=true; if(x.dataset.v===QZ.ans) x.classList.add('ok');});
+    fb('#qfb',ok?'good':'bad',(ok?'<b>Goed!</b> ':'<b>Niet goed.</b> ')+`${ind.name} is ${QZ.ans} bij pH ${nl(p,1)}. Omslagtraject: ${trajecten(ind).map(([a,b,x,y])=>`${nl(a,1)}–${nl(b,1)} (${x} → ${y})`).join(' en ')}.`);
+    $('#qnext').hidden=false; $('#qnext').onclick=newQuiz; });
+}
+
+/* ============================================================
+   TAB 2 EN 3: TITREREN
+   ============================================================ */
+function showApparatus(on,opt={}){
+  if(!on){ T&&(T.flow=false); return; }
+  $('#right').innerHTML=`<div class="card appcard"><div class="appgrid"><div class="appwrap">${apparatusSVG()}</div>
+    <div class="side"><div class="zlabel">Vergroting buret</div><div id="zoomwrap"></div><div class="small">Lees af bij de onderkant van de meniscus, in twee decimalen.</div><div id="phmeter" class="meter"></div></div></div>
+    <div class="pinset"><div class="pinhead"><span class="zlabel">In de erlenmeyer (deeltjes)</span>${hToggle()}</div>${boxCanvas('flaskbox')}${legendHTML([['w','water'],['h','<span class="hlbl">'+HL()+'</span>'],['cl','Cl⁻'],['na','Na⁺'],['oh','OH⁻']])}<div class="small" id="fbcount"></div></div>
+    ${opt.controls===false?'':controlsHTML()}<div id="curve"></div></div>`;
+  if(opt.controls!==false) wireControls(); wireHToggles($('#right')); HUPD=[flaskBoxSync]; drawApp(); initFlaskBox();
+}
+function indPicker(id){ return `<div class="indpick" id="${id}">${IND.map(i=>`<button type="button" class="indbtn" data-i="${i.id}"><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="p-${id}-${i.id}">${gradientStops(i)}</linearGradient></defs><rect width="100" height="8" fill="url(#p-${id}-${i.id})"/></svg><span>${i.name}</span></button>`).join('')}</div>`; }
+function wirePicker(id,cb){ $('#'+id).querySelectorAll('.indbtn').forEach(b=>b.onclick=()=>{ $('#'+id).querySelectorAll('.indbtn').forEach(x=>x.classList.toggle('sel',x===b)); cb(b.dataset.i); }); }
+function indAdvice(id){ const i=INDM[id], tr=trajecten(i);
+  const inJump=tr.filter(([a,b])=>a>=3.0&&b<=10.5), early=tr.filter(([a,b])=>b<3.0);
+  if(id==='rodekoolsap') return {ok:false,msg:'Rodekoolsap heeft veel omslagen. Bij het eindpunt is de kleur dan moeilijk te zien. Kies liever een indicator met één duidelijk omslagtraject.'};
+  if(early.length) return {ok:'let op',msg:`${i.name} heeft ook een omslag bij pH ${nl(early[0][0],1)}–${nl(early[0][1],1)}. Die zie je al aan het begin; die omslag is niet het eindpunt.`};
+  if(inJump.length) return {ok:true,msg:`Het omslagtraject van ${i.name} (pH ${tr.map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}) ligt in de sprong rond het eindpunt (pH 4 tot 10). Goede keuze.`};
+  return {ok:false,msg:`Het omslagtraject van ${i.name} ligt niet in de sprong.`};
+}
+/* pH waarbij de kleur bij het eindpunt zichtbaar omslaat: begin van de omslag in de sprong */
+function endPH(id){ const tr=trajecten(INDM[id]).filter(([a,b])=>b>3.0); if(!tr.length) return 7; const [a,b]=tr[0]; return a+0.25*(b-a); }
+function endColor(id){ const i=INDM[id]; const c=colorAt(i,10.5); return c.label; }
+
+/* ---------- titratie 1: vaste hoeveelheden ---------- */
+let S1=null;
+const H1={
+ ind:['Bij het eindpunt springt de pH bij één druppel van ongeveer 4 naar ongeveer 10.','Kies een indicator waarvan het omslagtraject (Binas tabel 36) tussen pH 4 en 10 ligt.','Bijvoorbeeld broomthymolblauw (6,0–7,6) of fenolftaleïne (8,2–10,0).'],
+ begin:['Kijk in de vergroting naast de buret.','Lees af bij de onderkant van de gebogen vloeistofrand (de meniscus).','De getallen worden naar beneden groter. Elk streepje is 0,1 mL; schat de tweede decimaal.',fillHint('b1',()=>T.begin)],
+ titr:['Je verwacht ongeveer 10 mL nodig te hebben: evenveel mol NaOH als HCl.','Laat eerst snel ongeveer 8 à 9 mL lopen. Werk daarna met scheutjes en de laatste milliliter druppel voor druppel.','Het eindpunt is bereikt als de kleur na zwenken blijft. Een kleur die weer verdwijnt, is nog geen eindpunt.'],
+ eind:['Lees de buret opnieuw af in de vergroting.','Onderkant van de meniscus, twee decimalen.',fillHint('e1',()=>level())],
+ verbr:['Verbruik = eindstand − beginstand.'],
+ mol:['Hoeveelheid NaOH (mmol) = concentratie (mol/L) × volume (mL).','H⁺ + OH⁻ → H₂O: 1 mmol OH⁻ reageert met 1 mmol H⁺.','Concentratie zoutzuur = mmol H⁺ / mL zoutzuur.'],
+};
+function _renderT1(){
+  showApparatus(true);
+  if(!S1) S1={phase:'ind',begin:Math.round((0.2+Math.random()*1.6)*100)/100};
+  T=newTitration({cA:0.100,vA:10.00,cB:0.100,begin:S1.begin,mode:1,locked:true}); if(S1.ind) T.ind=S1.ind;
+  $('#flaskLbl').textContent='10,00 mL zoutzuur'; initFlaskBox();
+  $('#left').innerHTML=`<div class="prompt"><div class="ask">Titratie 1 · oefenen met vaste hoeveelheden</div>
+    <div class="facts"><span>erlenmeyer: <b>10,00 mL zoutzuur</b>, 0,100 mol/L, + 20 mL water</span><span>buret: <b>natronloog</b>, 0,100 mol/L</span></div></div>
+  ${step('s1','1','Kies een indicator',`<p style="margin:0">Je doet een paar druppels indicator bij het zoutzuur. Welke kies je?</p>${indPicker('ip1')}${hintBox('ind',H1.ind)}<div class="fb" id="f1"></div>`)}
+  ${step('s2','2','Lees de beginstand van de buret af',`<p style="margin:0">De buret is gevuld met natronloog. Lees de stand af in de vergroting rechts.</p><div class="inrow2">${inp('b1',{ph:'beginstand',unit:'mL'})}<button class="btn chk" id="c2" type="button">Controleer</button></div>${hintBox('begin',H1.begin)}<div class="fb" id="f2"></div>`)}
+  ${step('s3','3','Titreer tot het eindpunt',`<p style="margin:0">Gebruik de knoppen onder de buret. Zwenk in gedachten mee: een kleur die weer verdwijnt, is nog geen eindpunt.</p><div class="actions"><button class="btn" id="c3" type="button">Het eindpunt is bereikt</button><button class="btn sec" id="r3" type="button">Opnieuw beginnen</button></div>${hintBox('titr',H1.titr)}<div class="fb" id="f3"></div>`)}
+  ${step('s4','4','Lees de eindstand af',`<div class="inrow2">${inp('e1',{ph:'eindstand',unit:'mL'})}<button class="btn chk" id="c4" type="button">Controleer</button></div>${hintBox('eind',H1.eind)}<div class="fb" id="f4"></div>`)}
+  ${step('s5','5','Bereken het verbruik',`<div class="inrow2">${inp('v1',{ph:'verbruik',unit:'mL'})}<button class="btn chk" id="c5" type="button">Controleer</button></div>${hintBox('verbr',H1.verbr)}<div class="fb" id="f5"></div>`)}
+  ${step('s6','6','Controleer de concentratie van het zoutzuur',`<p style="margin:0">Bereken met jouw verbruik de concentratie van het zoutzuur. Komt er 0,100 mol/L uit?</p>
+    <div class="calc"><label>mmol OH⁻ ${inp('m1',{ph:'mmol OH⁻'})}</label><label>mmol H⁺ ${inp('m2',{ph:'mmol H⁺'})}</label><label>concentratie zoutzuur ${inp('m3',{ph:'mol/L',unit:'mol/L'})}</label></div>
+    <button class="btn chk" id="c6" type="button">Controleer</button>${hintBox('mol',H1.mol)}<div class="fb" id="f6"></div>`)}
+  <div id="t1end"></div>`;
+  ['s2','s3','s4','s5','s6'].forEach(s=>$('#'+s).hidden=true);
+  wireHints($('#left'),H1);
+  setControls(false);
+  wirePicker('ip1',id=>{ S1.ind=id; T.ind=id; drawApp(); const a=indAdvice(id);
+    fb('#f1',a.ok===true?'good':'bad',`${a.msg} Kleur nu: <b>${colorAt(INDM[id],pHof(T,0)).label}</b>. Bij het eindpunt: <b>${endColor(id)}</b>.`);
+    if(a.ok!==false||true){ reveal('s2'); } });
+  $('#c2').onclick=()=>{ const v=num($('#b1').value); if(near(v,S1.begin,0.03)){ S1.b=v; fb('#f2','good',`<b>Goed afgelezen:</b> ${nl(S1.begin)} mL.`); done('s2'); done('s1'); T.locked=false; setControls(true); reveal('s3'); }
+    else fb('#f2','bad',Number.isFinite(v)&&near(v,S1.begin,0.15)?'Bijna. Lees nauwkeuriger af: elk streepje is 0,1 mL.':'Nog niet goed. Kijk in de vergroting: lees af bij de onderkant van de meniscus.'); };
+  $('#r3').onclick=()=>{ S1={phase:'ind',begin:Math.round((0.2+Math.random()*1.6)*100)/100,ind:S1.ind}; renderT1(); };
+  $('#c3').onclick=()=>{ const V=T.vB, E=veq(T), d=V-E, drops=Math.round(Math.abs(d)/0.05);
+    const pH=pHof(T,V), c=colorAt(INDM[T.ind],pH);
+    if(pH<endPH(T.ind)){ const early=trajecten(INDM[T.ind]).some(([a,b])=>b<3)&&pH>2.8; fb('#f3','bad',early?`De kleur is omgeslagen, maar dit is de <b>eerste</b> omslag van ${INDM[T.ind].name} (pH 1,2–2,8). Het eindpunt komt pas bij de tweede omslag. Titreer verder.`:`Nog niet: de kleur is nog niet blijvend omgeslagen (nu: ${c.label}). Titreer voorzichtig verder.`); return; }
+    if(d> 0.10){ fb('#f3','bad',`Je bent <b>${drops} druppels te ver</b> gegaan. Bij het eindpunt is één druppel al genoeg om de kleur te laten omslaan. Begin opnieuw en titreer de laatste milliliter druppel voor druppel.`); T.locked=true; T.flow=false; setControls(false); return; }
+    T.locked=true; T.flow=false; setControls(false); done('s3'); fb('#f3','good',`<b>Mooi!</b> De kleur is blijvend omgeslagen naar ${c.label}.`); reveal('s4'); };
+  $('#c4').onclick=()=>{ const v=num($('#e1').value), L=level(); if(near(v,L,0.03)){ S1.e=v; done('s4'); fb('#f4','good',`<b>Goed afgelezen:</b> ${nl(L)} mL.`); reveal('s5'); }
+    else fb('#f4','bad',near(v,L,0.15)?'Bijna. Lees nauwkeuriger af: elk streepje is 0,1 mL.':'Nog niet goed. Lees af in de vergroting, bij de onderkant van de meniscus.'); };
+  $('#c5').onclick=()=>{ const v=num($('#v1').value), want=S1.e-S1.b; if(near(v,want,0.015)){ S1.v=v; done('s5'); fb('#f5','good',`<b>Klopt:</b> ${nl(S1.e)} − ${nl(S1.b)} = ${nl(want)} mL.`); reveal('s6'); }
+    else fb('#f5','bad',near(v,S1.b-S1.e,0.015)?'Andersom: eindstand min beginstand.':'Verbruik = eindstand − beginstand.'); };
+  $('#c6').onclick=()=>{ const n=0.100*S1.v, a=num($('#m1').value), b=num($('#m2').value), c=num($('#m3').value); let msg=null;
+    if(!rel(a,n,0.015)) msg=rel(a,n/1000,0.02)?'Reken in mmol: 0,100 mol/L × '+nl(S1.v)+' mL = … mmol.':'mmol OH⁻ = 0,100 × verbruik (mL).';
+    else if(!rel(b,n,0.015)) msg='De verhouding H⁺ : OH⁻ is 1 : 1.';
+    else if(!rel(c,n/10,0.015)) msg=rel(c,n*10,0.02)?'Deel door het volume zoutzuur (10,00 mL), niet vermenigvuldigen.':'Concentratie = mmol H⁺ / 10,00 mL.';
+    if(msg){ fb('#f6','bad',msg); return; }
+    done('s6'); fb('#f6','good',`<b>Klopt:</b> ${nl(n,3)} mmol / 10,00 mL = ${nl(n/10,4)} mol/L. ${Math.abs(n/10-0.1)<0.0011?'Dat is (bijna) precies 0,100 mol/L: je hebt nauwkeurig getitreerd.':''}`);
+    PROGT.t1='gedaan'; saveJ('titreerlab-voortgang',PROGT);
+    $('#t1end').innerHTML=`<div class="actions"><button class="btn" id="go2" type="button">Door naar titratie 2: onbekend zuur →</button><button class="btn sec" id="again1" type="button">Titratie 1 nog een keer</button></div>`;
+    $('#go2').onclick=()=>{ OEF='t2'; renderOefen(); }; $('#again1').onclick=()=>{ S1=null; renderT1(); };
+    drawCurve(); };
+}
+
+/* ---------- titratie 2: onbekend zuur ---------- */
+let S2=null;
+const PIPET=[1,2,5,10,25], KOLF=[50,100,250,500], TPIP=[5,10,20,25];
+const H2={
+ verd:['Je weet niet hoe sterk het zoutzuur is: het kan tot ongeveer 2 mol/L zijn. Dat is ongeveer 20× zo sterk als de natronloog.','Verdunnen: met een pipet een klein volume in een maatkolf, aanvullen met water tot de streep.','Verdunningsfactor = volume maatkolf / volume pipet. Een factor 10 tot 25 is een goed begin, bijvoorbeeld 10 mL in 100 mL.'],
+ tpip:['Hoe meer zuur je titreert, hoe meer natronloog je nodig hebt.','Een verbruik tussen 10 en 40 mL is ideaal: groot genoeg voor een nauwkeurige meting, en de buret (50 mL) raakt niet leeg.'],
+ ind:H1.ind,
+ lees:['Kijk in de vergroting naast de buret: lees af bij de onderkant van de meniscus.','Elk streepje is 0,1 mL; schat de tweede decimaal. De getallen worden naar beneden groter.',
+   ()=>{ const begin=!$('#bb').disabled; const v=nl(begin?T.begin:level()); const t=begin?'bb':'ee'; return `De ${begin?'beginstand':'eindstand'} is <b>${v} mL</b>. <button class="link fillbtn" type="button" data-t="${t}" data-v="${v}">Vul dit in</button>`; }],
+ titr:['Weet je niet hoeveel je nodig hebt? Doe dan eerst een snelle oriënterende titratie met de kraan open. Daarna een nauwkeurige.','Zet de laatste 1 à 2 mL druppel voor druppel toe.','Is de buret leeg of het verbruik heel klein? Kies dan een andere verdunning of pipet.'],
+ eind:H1.eind,
+ c1:['Verbruik = eindstand − beginstand.'],
+ c2:['mmol OH⁻ = 0,100 mol/L × verbruik (mL).'],
+ c3:['H⁺ + OH⁻ → H₂O: evenveel mmol H⁺ als OH⁻.'],
+ c4:['Concentratie verdund zoutzuur = mmol H⁺ / mL getitreerd zoutzuur (jouw pipet).'],
+ c5:['Verdunningsfactor = volume maatkolf / volume pipet.'],
+ c6:['De oorspronkelijke oplossing was sterker: vermenigvuldig met de verdunningsfactor.'],
+};
+H2.lees.repeatLast=true;
+function _renderT2(){
+  showApparatus(true);
+  if(!S2) S2={c0:Math.round((0.40+Math.random()*1.6)*1000)/1000,phase:'verd',runs:[]};
+  T=newTitration({cA:0,vA:10,cB:0.100,begin:1,mode:2,locked:true}); drawApp(); setControls(false);
+  $('#flaskLbl').textContent='leeg';
+  $('#left').innerHTML=`<div class="prompt"><div class="ask">Titratie 2 · onderzoek een onbekend zuur</div>
+    <div class="facts"><span>fles: <b>zoutzuur</b>, concentratie onbekend</span><span>buret: <b>natronloog</b>, 0,100 mol/L (50 mL)</span></div></div>
+  ${step('u1','1','Verdun het zoutzuur',`<p style="margin:0">Kies een pipet en een maatkolf. Je pipetteert het zoutzuur in de maatkolf en vult aan met water tot de streep.</p>
+    <div class="pick"><span class="lbl2">pipet</span>${PIPET.map(v=>`<button class="choice small3" data-p="${v}">${v} mL</button>`).join('')}</div>
+    <div class="pick"><span class="lbl2">maatkolf</span>${KOLF.map(v=>`<button class="choice small3" data-k="${v}">${v} mL</button>`).join('')}</div>
+    <div class="actions"><button class="btn chk" id="cu1" type="button">Verdunnen</button></div>${hintBox('verd',H2.verd)}<div class="fb" id="g1"></div>`)}
+  ${step('u2','2','Hoeveel verdund zoutzuur titreer je?',`<p style="margin:0">Kies een pipet waarmee je verdund zoutzuur in de erlenmeyer doet (+ 20 mL water).</p>
+    <div class="pick">${TPIP.map(v=>`<button class="choice small3" data-t="${v}">${v} mL</button>`).join('')}</div>${hintBox('tpip',H2.tpip)}<div class="fb" id="g2"></div>`)}
+  ${step('u3','3','Kies een indicator',`${indPicker('ip2')}${hintBox('ind',H2.ind)}<div class="fb" id="g3"></div>`)}
+  ${step('u4','4','Titreer',`<div class="inrow2"><label>beginstand ${inp('bb',{ph:'beginstand',unit:'mL'})}</label><button class="btn chk" id="cbb" type="button">Lees af</button></div>
+    <div class="actions"><button class="btn" id="cu4" type="button" disabled>Het eindpunt is bereikt</button><button class="btn sec" id="ru4" type="button">Nieuwe titratie</button><button class="link" id="rv4" type="button">Andere verdunning kiezen</button></div>
+    <div class="inrow2" id="eindrow" hidden><label>eindstand ${inp('ee',{ph:'eindstand',unit:'mL'})}</label><button class="btn chk" id="cee" type="button">Lees af</button></div>
+    ${hintBox('lees',H2.lees)}${hintBox('titr',H2.titr)}<div class="fb" id="g4"></div><div id="runs"></div>`)}
+  ${step('u5','5','Bereken de concentratie van het zoutzuur in de fles',`<p class="small" style="margin:0">Gebruik het verbruik van je beste titratie.</p>
+    <div class="calc2">
+      <label><b>a</b> verbruik natronloog ${inp('k1',{unit:'mL'})}</label>${hintBox('c1',H2.c1)}
+      <label><b>b</b> mmol OH⁻ ${inp('k2',{unit:'mmol'})}</label>${hintBox('c2',H2.c2)}
+      <label><b>c</b> mmol H⁺ ${inp('k3',{unit:'mmol'})}</label>${hintBox('c3',H2.c3)}
+      <label><b>d</b> concentratie verdund zoutzuur ${inp('k4',{unit:'mol/L'})}</label>${hintBox('c4',H2.c4)}
+      <label><b>e</b> verdunningsfactor ${inp('k5',{w:'4.5em'})}</label>${hintBox('c5',H2.c5)}
+      <label><b>f</b> concentratie zoutzuur in de fles ${inp('k6',{unit:'mol/L'})}</label>${hintBox('c6',H2.c6)}
+    </div><button class="btn chk" id="cu5" type="button">Controleer</button><div class="fb" id="g5"></div>`)}
+  <div id="t2end"></div>`;
+  ['u2','u3','u4','u5'].forEach(s=>$('#'+s).hidden=true);
+  wireHints($('#left'),H2);
+  let P=null,K=null;
+  $('#u1').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ P=+b.dataset.p; $('#u1').querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('sel',x===b)); });
+  $('#u1').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ K=+b.dataset.k; $('#u1').querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('sel',x===b)); });
+  $('#cu1').onclick=()=>{ if(!P||!K){ fb('#g1','bad','Kies een pipet én een maatkolf.'); return; } if(P>=K){ fb('#g1','bad','Het volume van de pipet moet kleiner zijn dan dat van de maatkolf.'); return; }
+    S2.P=P;S2.K=K;S2.c1=S2.c0*P/K; done('u1'); fb('#g1','good',`Je pipetteert ${P} mL zoutzuur in een maatkolf van ${K} mL en vult aan met water tot de streep. De oplossing is nu ${K/P} keer zo verdund.`); reveal('u2'); };
+  $('#u2').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ S2.vt=+b.dataset.t; $('#u2').querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b)); fb('#g2','good',`Je doet ${S2.vt} mL verdund zoutzuur in de erlenmeyer.`); reveal('u3'); if(S2.ind) startRun(); });
+  wirePicker('ip2',id=>{ S2.ind=id; const a=indAdvice(id); fb('#g3',a.ok===true?'good':'bad',a.msg); reveal('u4'); startRun(); });
+  $('#ru4').onclick=()=>{ if(!S2.vt||!S2.ind) return; startRun(); };
+  $('#rv4').onclick=()=>{ S2={c0:S2.c0,phase:'verd',runs:[]}; renderT2(); };
+  $('#cbb').onclick=()=>{ const v=num($('#bb').value); if(near(v,T.begin,0.03)){ S2.cur={b:v}; $('#bb').disabled=true; $('#cbb').disabled=true; T.locked=false; setControls(true); $('#cu4').disabled=false; fb('#g4','good','Goed afgelezen. Titreer nu.'); }
+    else fb('#g4','bad',near(v,T.begin,0.15)?'Bijna: lees nauwkeuriger af.':'Lees af bij de onderkant van de meniscus in de vergroting.'); };
+  $('#cu4').onclick=()=>{ const V=T.vB,E=veq(T),d=V-E;
+    if(T.empty){ fb('#g4','bad','De buret is leeg geraakt. Kies een grotere verdunning of een kleinere pipet en begin opnieuw.'); return; }
+    if(pHof(T,V)<endPH(S2.ind)){ const pH=pHof(T,V); fb('#g4','bad',`Nog niet: de kleur is nog niet blijvend omgeslagen (nu: ${colorAt(INDM[S2.ind],pH).label}).`); return; }
+    T.locked=true; T.flow=false; setControls(false); $('#cu4').disabled=true; S2.cur.over=d>0.10; S2.cur.drops=Math.round(d/0.05);
+    fb('#g4',S2.cur.over?'bad':'good',S2.cur.over?`De kleur is omgeslagen, maar je bent ${S2.cur.drops} druppels te ver gegaan. Lees toch af; je kunt daarna een nieuwe, nauwkeurigere titratie doen.`:'<b>Mooi!</b> De kleur is blijvend omgeslagen. Lees de eindstand af.');
+    $('#eindrow').hidden=false; $('#ee').value=''; $('#ee').disabled=false; $('#cee').disabled=false; };
+  $('#cee').onclick=()=>{ const v=num($('#ee').value), L=level(); if(!near(v,L,0.03)){ fb('#g4','bad',near(v,L,0.15)?'Bijna: lees nauwkeuriger af.':'Lees af bij de onderkant van de meniscus.'); return; }
+    const run={b:S2.cur.b,e:v,v:v-S2.cur.b,over:S2.cur.over,ok:!S2.cur.over}; S2.runs.push(run); $('#ee').disabled=true; $('#cee').disabled=true;
+    const tip=run.v<8?' Je verbruik is klein: dan is de afleesfout relatief groot. Overweeg minder te verdunnen of een grotere pipet.':run.v>45?' Je verbruik is groot: de buret raakt bijna leeg.':'';
+    fb('#g4',run.over?'bad':'good',`Verbruik: ${nl(run.v)} mL.${tip} ${run.over?'Doe nog een titratie zonder door te schieten.':'Je kunt nu gaan rekenen (stap 5), of eerst nog een controletitratie doen.'}`);
+    drawRuns(); drawCurve(); if(run.ok) reveal('u5'); };
+  $('#cu5').onclick=checkCalc2;
+}
+function startRun(){
+  if(!S2.vt||!S2.ind) return;
+  T=newTitration({cA:S2.c1,vA:S2.vt,cB:0.100,begin:Math.round((0.2+Math.random()*1.6)*100)/100,mode:2,locked:true,ind:S2.ind});
+  $('#flaskLbl').textContent=`${S2.vt} mL verdund zoutzuur`; initFlaskBox(); drawApp(); setControls(false); $('#curve').innerHTML='';
+  ['#bb','#cbb'].forEach(s=>{ $(s).disabled=false; }); $('#bb').value=''; $('#cu4').disabled=true; $('#eindrow').hidden=true; $('#ctlmsg').className='fb'; $('#ctlmsg').innerHTML='';
+  fb('#g4','', 'Nieuwe titratie: lees eerst de beginstand af.'); $('#g4').className='fb';
+}
+function drawRuns(){ $('#runs').innerHTML=S2.runs.length?`<div class="tbl"><table class="ctab"><thead><tr><th>titratie</th><th>begin (mL)</th><th>eind (mL)</th><th>verbruik (mL)</th><th></th></tr></thead><tbody>${S2.runs.map((r,i)=>`<tr><td>${i+1}</td><td class="num2">${nl(r.b)}</td><td class="num2">${nl(r.e)}</td><td class="num2">${nl(r.v)}</td><td class="small">${r.over?'doorgeschoten':'goed'}</td></tr>`).join('')}</tbody></table></div>`:''; }
+function checkCalc2(){
+  const good=S2.runs.filter(r=>r.ok); const vals=['k1','k2','k3','k4','k5','k6'].map(k=>num($('#'+k).value));
+  const [v,nOH,nH,c1,f,c0]=vals; let msg=null, mark=(k,ok)=>{ const e=$('#'+k); e.classList.toggle('ok',ok); e.classList.toggle('no',!ok); };
+  const okV=good.some(r=>near(v,r.v,0.02)); mark('k1',okV); if(!okV) msg=good.length?'Vul het verbruik in van een titratie zonder doorschieten (zie de tabel).':'Doe eerst een titratie zonder door te schieten.';
+  const eN=0.100*v, okN=rel(nOH,eN,0.015); mark('k2',okN); if(!msg&&!okN) msg=rel(nOH,eN/1000,0.02)?'Reken in mmol: 0,100 × '+nl(v)+' = … mmol.':'mmol OH⁻ = 0,100 mol/L × verbruik (mL).';
+  const okH=rel(nH,eN,0.015); mark('k3',okH); if(!msg&&!okH) msg='H⁺ : OH⁻ = 1 : 1, dus evenveel mmol.';
+  const eC1=eN/S2.vt, okC1=rel(c1,eC1,0.015); mark('k4',okC1); if(!msg&&!okC1) msg=rel(c1,eN*S2.vt,0.02)?`Deel door ${S2.vt} mL in plaats van vermenigvuldigen.`:`Concentratie = mmol H⁺ / ${S2.vt} mL (het volume dat je getitreerd hebt).`;
+  const eF=S2.K/S2.P, okF=rel(f,eF,0.001); mark('k5',okF); if(!msg&&!okF) msg=rel(f,1/eF,0.01)?'Andersom: volume maatkolf / volume pipet.':`Verdunningsfactor = ${S2.K} mL / ${S2.P} mL.`;
+  const eC0=eC1*eF, okC0=rel(c0,eC0,0.015); mark('k6',okC0); if(!msg&&!okC0) msg=rel(c0,eC1/eF,0.02)?'De oplossing in de fles was sterker dan de verdunde: vermenigvuldig met de verdunningsfactor.':'Concentratie in de fles = concentratie verdund × verdunningsfactor.';
+  if(msg){ fb('#g5','bad',msg); return; }
+  done('u5'); const err=(c0-S2.c0)/S2.c0*100;
+  const adv=[]; if(v<8) adv.push('Je verbruik was klein. Met minder verdunning of een grotere pipet wordt je meting nauwkeuriger.'); if(v>45) adv.push('Je verbruik was erg groot; de buret raakte bijna leeg.');
+  fb('#g5','good',`<b>Klopt!</b> Volgens jouw meting is de concentratie ${nl(c0,3)} mol/L. De echte concentratie was <b>${nl(S2.c0,3)} mol/L</b>: een afwijking van ${nl(Math.abs(err),1)}%. ${Math.abs(err)<1.5?'Heel nauwkeurig!':'Kijk of je bij het eindpunt druppel voor druppel hebt gewerkt.'} ${adv.join(' ')}`);
+  PROGT.t2=Math.min(PROGT.t2??99,Math.abs(err)); saveJ('titreerlab-voortgang',PROGT);
+  $('#t2end').innerHTML=`<div class="actions"><button class="btn" id="new2" type="button">Nieuw onbekend zuur</button></div>`; $('#new2').onclick=()=>{ S2=null; renderT2(); };
+}
+
+/* ---------- titratiecurve achteraf ---------- */
+function drawCurve(){
+  if(!T||!T.ind) return; const E=veq(T), Vmax=Math.max(E*1.6,T.vB+1), W=320,H=190,ml=34,mb=28,mt=10,mr=10;
+  const X=v=>ml+v/Vmax*(W-ml-mr), Y=p=>mt+(14-p)/14*(H-mt-mb);
+  let d=''; for(let i=0;i<=400;i++){ const v=Vmax*i/400; d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(pHof(T,v)).toFixed(1); }
+  const bands=trajecten(INDM[T.ind]).map(([a,b,c1,c2])=>{ const k=KLEUR[c2]||KLEUR[c1]; return `<rect x="${ml}" y="${Y(b)}" width="${W-ml-mr}" height="${Y(a)-Y(b)}" fill="rgb(${k.join(',')})" opacity=".18"/>`; }).join('');
+  const gx=[0,Math.round(Vmax/4),Math.round(Vmax/2),Math.round(3*Vmax/4)].map(v=>`<line x1="${X(v)}" y1="${H-mb}" x2="${X(v)}" y2="${H-mb+4}" class="ax"/><text x="${X(v)}" y="${H-mb+15}" text-anchor="middle" class="axl">${v}</text>`).join('');
+  const gy=[0,2,4,6,8,10,12,14].map(p=>`<line x1="${ml-4}" y1="${Y(p)}" x2="${W-mr}" y2="${Y(p)}" class="grid"/><text x="${ml-7}" y="${Y(p)+3.5}" text-anchor="end" class="axl">${p}</text>`).join('');
+  $('#curve').innerHTML=`<div class="curvecard"><div class="small"><b>Titratiecurve</b> (pH tegen toegevoegde natronloog). De gekleurde band is het omslagtraject van ${INDM[T.ind].name}.</div>
+   <svg viewBox="0 0 ${W} ${H}" class="curve" role="img" aria-label="Titratiecurve">${gy}${bands}${gx}<path d="${d}" class="cline"/>
+   <line x1="${X(T.vB)}" y1="${mt}" x2="${X(T.vB)}" y2="${H-mb}" class="you"/><text x="${X(T.vB)+4}" y="${mt+10}" class="axl">jij: ${nl(T.vB)} mL</text>
+   <text x="${(W+ml)/2}" y="${H-2}" text-anchor="middle" class="axl">natronloog toegevoegd (mL)</text><text x="4" y="${Y(7)}" class="axl" transform="rotate(-90 8 ${Y(7)})">pH</text></svg></div>`;
+}
+
+/* ============================================================
+   UITLEG
+   ============================================================ */
+function renderUitleg(){
+  showApparatus(true,{controls:false});
+  UBOX=[];
+  $('#left').innerHTML=`<div class="uitleg">${walkHTML(TL_WALK(),'Stap voor stap: zo titreer je')}
+  <section class="card" style="display:grid;gap:10px"><h2>Wat gebeurt er met de deeltjes?</h2>
+   <p style="margin:0">Bij titreren zitten de <b>H⁺-ionen</b> in de erlenmeyer en de <b>OH⁻-ionen</b> in de buret. Een H⁺-ion blijft in water niet los: het hangt aan een watermolecuul. Dat heet een <b>H₃O⁺-ion</b>. Met de knop <b>H⁺ | H₃O⁺</b> naast elke bak kies je hoe je het ziet.</p>
+   ${legendHTML([['w','watermolecuul'],['h','<span class="hlbl">'+HL()+'</span>-ion'],['cl','Cl⁻-ion'],['ac','azijnzuur zonder H (Ac⁻)'],['na','Na⁺-ion'],['oh','OH⁻-ion']])}</section>
+  <section class="card" style="display:grid;gap:10px"><h2>Een sterk zuur geeft al zijn H⁺-ionen af in water</h2>
+   <p style="margin:0">Zoutzuur: HCl-moleculen in water. <b>Alle</b> H⁺-deeltjes komen los. Er blijven Cl⁻-ionen over.</p>
+   ${boxCanvas('bx1')}<div class="actions"><button class="btn" id="bx1go" type="button">Los op in water</button><button class="btn sec" id="bx1r" type="button">Opnieuw</button>${hToggle()}<span class="small" id="bx1c"></span></div></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Een zwak zuur geeft een deel van de H⁺-ionen af</h2>
+   <p style="margin:0">Azijnzuur (CH₃COOH, kort: HAc). Het blauwe duo staat voor het deel zonder H. <b>Sommige</b> H⁺-ionen komen los, sommige niet.</p>
+   ${boxCanvas('bx2')}<div class="actions"><button class="btn" id="bx2go" type="button">Los op in water</button><button class="btn sec" id="bx2r" type="button">Opnieuw</button>${hToggle()}<span class="small" id="bx2c"></span></div></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Natronloog: OH⁻-ionen</h2>
+   <p style="margin:0">Natronloog is NaOH in water: Na⁺-ionen en OH⁻-ionen. De OH⁻-ionen kunnen een H⁺ opnemen, bijvoorbeeld van een H₂O-molecuul. (Op het vmbo maken we geen onderscheid tussen sterke en zwakke basen.)</p>
+   ${boxCanvas('bx3')}<div class="actions"><button class="btn" id="bx3go" type="button">Los op in water</button><button class="btn sec" id="bx3r" type="button">Opnieuw</button>${hToggle()}</div></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Neutralisatie: H⁺ + OH⁻ → H₂O</h2>
+   <p style="margin:0">Doe natronloog bij zoutzuur. Elk OH⁻-ion pakt een H⁺-ion: er ontstaat een watermolecuul (geel kringetje). Met H₃O⁺ geschreven: H₃O⁺ + OH⁻ → 2 H₂O. Zijn alle H⁺-ionen op en is er nog geen OH⁻ over? Dan is de oplossing neutraal: pH 7. Dat is het <b>eindpunt</b> van de titratie.</p>
+   ${boxCanvas('bx4')}<div class="actions"><button class="btn" id="bx4go" type="button">Voeg natronloog toe</button><button class="btn sec" id="bx4r" type="button">Opnieuw</button>${hToggle()}</div>
+   <div class="phscale"><span class="ph-l">lage pH (zuur)</span><span class="ph-n">pH 7 (neutraal)</span><span class="ph-h">hoge pH (basisch)</span><i id="bx4m"></i></div><div class="small" id="bx4c"></div></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Titreren</h2>
+   <p style="margin:0">Bij een titratie bepaal je de concentratie van een oplossing. Je laat een oplossing met bekende concentratie (hier natronloog) uit een buret bij de oplossing druppelen, tot alles heeft gereageerd: het <b>eindpunt</b>. Een indicator laat zien wanneer dat is.</p>
+   <p style="margin:0">Zoutzuur en natronloog: <b>H⁺ + OH⁻ → H₂O</b>. Bij het eindpunt is er evenveel OH⁻ toegevoegd als er H⁺ was.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Stappenplan</h2><ol class="steps">
+   <li>Pipetteer een bekend volume zuur in een erlenmeyer, doe er wat water en een paar druppels indicator bij.</li>
+   <li>Vul de buret met natronloog en lees de beginstand af (onderkant meniscus, twee decimalen).</li>
+   <li>Titreer: eerst vlot, de laatste milliliter druppel voor druppel, en blijf zwenken.</li>
+   <li>Stop als de kleur blijvend omslaat. Lees de eindstand af.</li>
+   <li>Verbruik = eindstand − beginstand. Doe liefst een controletitratie.</li></ol></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Rekenen</h2>
+   <ol class="steps"><li>mmol OH⁻ = concentratie natronloog (mol/L) × verbruik (mL)</li><li>mmol H⁺ = mmol OH⁻</li><li>concentratie zuur = mmol H⁺ / volume getitreerd zuur (mL)</li><li>verdund? × verdunningsfactor (volume maatkolf / volume pipet)</li></ol>
+   <p style="margin:0">Voorbeeld: 10,00 mL in 100,0 mL (factor 10). Van de verdunde oplossing titreer je 20,00 mL; verbruik 16,40 mL natronloog 0,100 mol/L. 0,100 × 16,40 = 1,640 mmol OH⁻ = 1,640 mmol H⁺. 1,640 / 20,00 = 0,0820 mol/L. × 10 = <b>0,820 mol/L</b>.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Een indicator kiezen</h2>
+   <p style="margin:0">Kies een indicator waarvan het omslagtraject (Binas tabel 36) in de sprong ligt. Bij een sterk zuur en een sterke base zijn dat bijvoorbeeld methylrood, broomthymolblauw, fenolrood en fenolftaleïne. Thymolblauw heeft twee omslagen: de eerste (pH 1,2–2,8) zie je al aan het begin. Rodekoolsap heeft zoveel kleuren dat het eindpunt slecht te zien is.</p>
+   <p style="margin:0">Waarom een sprong? Rond het eindpunt verandert de pH met één druppel van ongeveer 4 naar 10. Elke indicator met een omslagtraject in dat gebied slaat bij het eindpunt om. Je ziet het in de grafiek rechts.</p></section></div>`;
+  wireUitlegBoxes();
+  const keep=HUPD; wireWalk(TL_WALK()); HUPD=keep.concat([flaskBoxSync]);
+}
+function wireUitlegBoxes(){
+  const mk=(id,fill)=>{ const b=new Box($('#'+id),{w:420,h:170}); fill(b); UBOX.push(b); return b; };
+  const water=(b,n)=>{ for(let i=0;i<n;i++) b.add('h2o'); };
+  // 1 zoutzuur
+  const f1=b=>{ b.P=[]; water(b,16); for(let i=0;i<6;i++) b.add('hcl'); };
+  const b1=mk('bx1',f1); const c1=()=>$('#bx1c').textContent=`losse ${HL()}: ${b1.count('h')} van 6`; c1();
+  $('#bx1go').onclick=()=>{ let k=0; const go=()=>{ if(b1.release('hcl','cl')){ c1(); if(++k<6) window.OefenlabAnimatie.timeout(go,reduced?0:250); } }; go(); };
+  $('#bx1r').onclick=()=>{ f1(b1); c1(); };
+  // 2 azijnzuur: ongeveer 1 op de 3 geeft H⁺ af (in het echt nog veel minder)
+  const f2=b=>{ b.P=[]; water(b,16); for(let i=0;i<6;i++) b.add('hac'); };
+  const b2=mk('bx2',f2); const c2=()=>$('#bx2c').textContent=`losse ${HL()}: ${b2.count('h')} van 6`; c2();
+  $('#bx2go').onclick=()=>{ let k=0; const go=()=>{ if(b2.release('hac','ac')){ c2(); if(++k<2) window.OefenlabAnimatie.timeout(go,reduced?0:350); } }; if(b2.count('h')<2) go(); };
+  $('#bx2r').onclick=()=>{ f2(b2); c2(); };
+  // 3 natronloog
+  const f3=b=>{ b.P=[]; water(b,14); for(let i=0;i<5;i++) b.add('naoh'); };
+  const b3=mk('bx3',f3);
+  $('#bx3go').onclick=()=>{ b3.P.filter(p=>p.type==='naoh').forEach((m,i)=>window.OefenlabAnimatie.timeout(()=>{ if(m.type!=='naoh') return; m.type='oh'; const n=b3.add('na',m.x-12,m.y); n.vx=-30; m.ring=1; },reduced?0:i*220)); };
+  $('#bx3r').onclick=()=>f3(b3);
+  // 4 neutralisatie
+  const f4=b=>{ b.P=[]; water(b,16); for(let i=0;i<5;i++){ b.add('cl'); b.add('h').ring=0; } };
+  const b4=mk('bx4',f4);
+  b4.onMeet=(oh,h)=>{ b4.remove(h); oh.target=null; oh.type='h2o'; oh.ring=1.2; c4(); };
+  const c4=()=>{ const H=b4.count('h'), OH=b4.P.filter(p=>p.type==='oh').length;
+    const ph=H>0?Math.max(1,7-H*1.1):OH>0?Math.min(13,7+OH*1.1):7;
+    $('#bx4m').style.left=`${(ph/14*100).toFixed(1)}%`;
+    $('#bx4c').innerHTML=`${HL()}: <b>${H}</b> · OH⁻: <b>${OH}</b> · ${H>0?'nog zuur':OH>0?'basisch: er is OH⁻ over':'<b>neutraal: eindpunt bereikt</b>'}`; };
+  c4(); HUPD=[c1,c2,c4]; wireHToggles($('#left'));
+  $('#bx4go').onclick=()=>{ const n=b4.add('na',30+Math.random()*360,12); n.vy=30; const oh=b4.add('oh',30+Math.random()*360,14); oh.vy=30;
+    const free=b4.P.filter(p=>p.type==='h'&&!b4.P.some(q=>q.target===p)); if(free.length){ const h=free[Math.random()*free.length|0]; if(reduced) b4.onMeet(oh,h); else oh.target=h; } c4(); };
+  $('#bx4r').onclick=()=>{ f4(b4); c4(); };
+}
+
+
+/* ============================================================
+   STAP VOOR STAP (geanimeerde uitleg, gedeeld door alle labs)
+   ============================================================ */
+const WALK={timer:null,token:0,stop:null};
+function walkHTML(examples,title='Stap voor stap'){
+  return `<section class="card walk" id="walk"><div class="walkhead"><h2>${title}</h2>
+   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>
+   <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
+   <div class="wstep" id="wstep" aria-live="polite"></div>
+   <div class="actions"><button class="btn sec" type="button" id="wprev">← Vorige</button><button class="btn" type="button" id="wnext">Volgende →</button><button class="btn sec" type="button" id="wplay">▶ Speel alles af</button></div></section>`;
+}
+function wireWalk(examples){
+  let ex=0, i=0;
+  const stop=()=>{ window.OefenlabAnimatie.clear(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
+  const go=k=>{ const st=examples[ex].steps; i=Math.max(0,Math.min(st.length-1,k)); WALK.token++;
+    document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
+    document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
+    document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
+    document.getElementById('wstep').innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;
+    document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
+    try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
+  const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
+    WALK.timer=window.OefenlabAnimatie.timeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
+  document.getElementById('wprev').onclick=()=>{ stop(); go(i-1); };
+  document.getElementById('wnext').onclick=()=>{ stop(); go(i+1); };
+  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
+  document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
+  WALK.stop=()=>{ stop(); WALK.token++; };
+  OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
+  go(0);
+}
+/* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
+function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
+
+/* ============================================================
+   OEFENEN: overzicht, kleur aflezen (10 vragen), titratie 1 en 2
+   ============================================================ */
+const loadJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
+const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+let PROGT=loadJ('titreerlab-voortgang',{}), OEF=null;
+const backHTML=`<div class="subnav"><button class="link" type="button" id="backOef">← Alle oefeningen</button></div>`;
+function addBack(){ $('#left').insertAdjacentHTML('afterbegin',backHTML); $('#backOef').onclick=()=>{ if(T){T.flow=false;T.locked=true;} OEF=null; renderOefen(); }; }
+function renderT1(){ _renderT1(); addBack(); }
+function renderT2(){ _renderT2(); addBack(); }
+function renderOefen(){
+  if(OEF==='quiz') return renderQuiz();
+  if(OEF==='t1') return renderT1();
+  if(OEF==='t2') return renderT2();
+  showApparatus(false);
+  const items=[
+    ['quiz','Kleur van een indicator aflezen','Zoek in Binas tabel 36 op welke kleur een indicator heeft. 10 vragen.',PROGT.quiz!=null?`beste: ${PROGT.quiz} van 10`:'nog niet gedaan'],
+    ['t1','Titreren met vaste hoeveelheden','Titreer 10,00 mL zoutzuur met natronloog. Leer voorzichtig titreren en de buret aflezen.',PROGT.t1?'gedaan':'nog niet gedaan'],
+    ['t2','Een onbekend zuur','Kies zelf een verdunning en een hoeveelheid. Bereken de concentratie van het zuur in de fles.',PROGT.t2!=null?`beste afwijking: ${nl(PROGT.t2,1)}%`:'nog niet gedaan']];
+  const next=items.find(i=>i[3]==='nog niet gedaan')||items[2];
+  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><h2>Oefenen</h2>
+    <p style="margin:.2em 0 0">Werk van boven naar beneden. Bij elke stap zit een hintknop. Wil je eerst rustig kijken? Kies dan Uitleg of Vrij proberen.</p></div>
+    <ol class="path">${items.map(([k,t,d,p],n)=>`<li class="${p!=='nog niet gedaan'?'mastered':''} ${next[0]===k?'next':''}"><span class="lvnum">${p!=='nog niet gedaan'?'✓':n+1}</span>
+      <div class="lvtxt"><b>${t}</b><div class="small">${d}</div></div>
+      <div class="lvact"><button class="btn ${next[0]===k?'':'sec'}" type="button" data-sub="${k}">${p!=='nog niet gedaan'?'Opnieuw':'Start'}</button><span class="small">${p}</span></div></li>`).join('')}</ol>
+    <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ OEF=b.dataset.sub; if(OEF==='t1') S1=null; if(OEF==='t2') S2=null; if(OEF==='quiz') QZ=null; renderOefen(); });
+  $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>Binas tabel 36: zuur-base-indicatoren</span></h3><div class="tbl"><div class="indtab">${indTableStatic()}</div></div></div>`;
+}
+function indTableStatic(){
+  const ticks=[0,2,4,6,8,10,12,14].map(v=>`<span style="left:${v/14*100}%">${v}</span>`).join('');
+  return `<div class="irow head" style="grid-template-columns:9.5em minmax(0,1fr)"><span></span><div class="axis">${ticks}</div></div>`+IND.map(i=>`<div class="irow" style="grid-template-columns:9.5em minmax(0,1fr)"><span class="iname">${i.name}</span><div class="ibar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gs-${i.id}">${gradientStops(i)}</linearGradient></defs><rect x="0" y="0" width="100" height="10" fill="url(#gs-${i.id})"/>${trajecten(i).map(([a,b])=>`<rect x="${a/14*100}" y="0" width="${(b-a)/14*100}" height="10" fill="none" stroke="#1d211c" stroke-width=".25" vector-effect="non-scaling-stroke"/>`).join('')}</svg></div></div>`).join('')+
+    `<p class="small" style="margin:6px 0 0">Omslagtrajecten: ${IND.map(i=>`${i.name} ${trajecten(i).map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}`).join(' · ')}</p>`;
+}
+/* kleur aflezen: 10 vragen, met ook vragen naar het omslagtraject */
+function renderQuiz(){
+  showApparatus(false);
+  $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>Binas tabel 36: zuur-base-indicatoren</span></h3><div class="tbl"><div class="indtab">${indTableStatic()}</div></div><p class="small" style="margin:0">Zoek het antwoord op in deze tabel.</p></div>`;
+  if(!QZ) QZ={n:0,ok:0};
+  if(QZ.n>=10){ PROGT.quiz=Math.max(PROGT.quiz??0,QZ.ok); saveJ('titreerlab-voortgang',PROGT);
+    $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Resultaat</h2><div class="sumgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${QZ.ok}</b>goed</div><div><b>${10-QZ.ok}</b>fout</div></div>
+      <div class="fb ${QZ.ok>=8?'good':'bad'}">${QZ.ok>=8?'<b>Goed gedaan!</b> Ga door met titreren.':'Oefen nog een keer. Kijk goed waar het omslagtraject begint en eindigt.'}</div>
+      <div class="actions"><button class="btn" type="button" id="qagain">Nog een keer</button><button class="btn sec" type="button" id="qnextpart">Naar titreren</button></div></section>`;
+    addBack(); $('#qagain').onclick=()=>{ QZ=null; renderQuiz(); }; $('#qnextpart').onclick=()=>{ OEF='t1'; S1=null; renderOefen(); }; return; }
+  const kind=QZ.n%3===2?'range':'color';
+  let q;
+  if(kind==='color'){ let ind,p,c; for(let g=0;g<60;g++){ ind=IND[Math.random()*IND.length|0]; p=Math.round(Math.random()*140)/10; c=colorAt(ind,p); if(!c.label.startsWith('mengkleur')) break; }
+    q={ask:`Welke kleur heeft <b>${ind.name}</b> bij <b>pH ${nl(p,1)}</b>?`,opts:['rood','geel','oranje','blauw','paars','groen','kleurloos'],ans:c.label,
+       why:`${ind.name} is ${c.label} bij pH ${nl(p,1)}. Omslagtraject: ${trajecten(ind).map(([a,b,x,y])=>`${nl(a,1)}–${nl(b,1)} (${x} → ${y})`).join(' en ')}.`}; }
+  else { const pool=IND.filter(i=>trajecten(i).length===1); const ind=pool[Math.random()*pool.length|0]; const r=i=>{ const [a,b]=trajecten(i)[0]; return `${nl(a,1)} – ${nl(b,1)}`; };
+    const others=pool.filter(i=>i!==ind).sort(()=>Math.random()-.5).slice(0,3).map(r); const opts=[r(ind),...others].sort(()=>Math.random()-.5);
+    q={ask:`Wat is het <b>omslagtraject</b> van <b>${ind.name}</b>? (pH)`,opts,ans:r(ind),why:`Het omslagtraject van ${ind.name} is pH ${r(ind)}: daar verloopt de kleur van ${trajecten(ind)[0][2]} naar ${trajecten(ind)[0][3]}.`}; }
+  $('#left').innerHTML=`<div class="prompt"><div class="ask">Kleur van een indicator aflezen · vraag ${QZ.n+1} van 10</div><div style="font-size:1.25rem;margin-top:6px">${q.ask}</div></div>
+    <section class="card" style="display:grid;gap:10px"><div class="choices">${q.opts.map(o=>`<button class="choice small3" type="button" data-v="${o}">${o}</button>`).join('')}</div><div class="fb" id="qfb"></div>
+    ${hintBox('qh',['Zoek de indicator op in de tabel rechts.','De onderste getallen zijn de pH. Zoek de plek op de balk die bij de pH hoort.','In een omkaderd stuk verloopt de kleur: dat is het omslagtraject.'])}
+    <div class="actions"><button class="btn" type="button" id="qnext" hidden>Volgende vraag →</button><span class="small">${QZ.ok} van ${QZ.n} goed</span></div></section>`;
+  addBack(); wireHints($('#left'),{qh:['Zoek de indicator op in de tabel rechts.','De onderste getallen zijn de pH. Zoek de plek op de balk die bij de pH hoort.','In een omkaderd stuk verloopt de kleur: dat is het omslagtraject.']});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ const ok=b.dataset.v===q.ans; QZ.n++; if(ok) QZ.ok++;
+    $('#left').querySelectorAll('.choice').forEach(x=>{ x.disabled=true; if(x.dataset.v===q.ans) x.classList.add('ok'); }); if(!ok) b.classList.add('no');
+    fb('#qfb',ok?'good':'bad',(ok?'<b>Goed!</b> ':'<b>Niet goed.</b> ')+q.why); $('#qnext').hidden=false; $('#qnext').onclick=renderQuiz; $('#qnext').focus(); });
+}
+
+/* ============================================================
+   VRIJ PROBEREN: indicatoren opzoeken en vrij titreren
+   ============================================================ */
+let VRIJ='ind', VT={ind:'broomthymolblauw',cA:0.100,vA:10};
+function renderVrij(){
+  const head=`<section class="card" style="display:grid;gap:10px"><h2>Vrij proberen</h2><p style="margin:0">Hier zijn geen opgaven en geen score. Probeer zelf wat er gebeurt.</p>
+    <span class="vseg" role="group" aria-label="Kies"><button type="button" data-v="ind" aria-pressed="${VRIJ==='ind'}">Indicatoren opzoeken</button><button type="button" data-v="tit" aria-pressed="${VRIJ==='tit'}">Vrij titreren</button></span></section>`;
+  if(VRIJ==='ind'){ renderIndicatoren(); $('#left').insertAdjacentHTML('afterbegin',head); }
+  else renderVrijTitreren(head);
+  $('#left').querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{ VRIJ=b.dataset.v; renderVrij(); });
+}
+function renderVrijTitreren(head){
+  showApparatus(true);
+  $('#left').innerHTML=head+`<section class="card settings2"><h2>Vrij titreren</h2>
+    <p style="margin:0">Kies een indicator en een hoeveelheid zoutzuur. Titreer zo snel of zo voorzichtig als je wilt. De pH-meter en de grafiek laten zien wat er gebeurt.</p>
+    <div class="pick"><b style="width:100%">Zoutzuur</b>${[0.05,0.1,0.2].map(c=>`<button class="choice small3 ${VT.cA===c?'sel':''}" type="button" data-c="${c}">${nl(c,3)} mol/L</button>`).join('')}</div>
+    <div class="pick"><b style="width:100%">Hoeveelheid zoutzuur</b>${[5,10,20].map(v=>`<button class="choice small3 ${VT.vA===v?'sel':''}" type="button" data-va="${v}">${v} mL</button>`).join('')}</div>
+    <b>Indicator</b>${indPicker('ipv')}
+    <label class="chk"><input type="checkbox" id="vmeter" ${showMeter?'checked':''}> pH-meter tonen</label>
+    <div class="actions"><button class="btn sec" type="button" id="vnew">Opnieuw vullen</button></div>
+    <div class="fb info" id="vinfo"></div></section>`;
+  const start=()=>{ T=newTitration({cA:VT.cA,vA:VT.vA,cB:0.100,begin:0.50,ind:VT.ind,locked:false,mode:3}); T.log=[[0,pHof(T,0)]];
+    $('#flaskLbl').textContent=`${VT.vA} mL zoutzuur`; initFlaskBox(); drawApp(); setControls(true); drawLive(); const m=$('#ctlmsg'); if(m){ m.className='fb'; m.innerHTML=''; }
+    $('#vinfo').innerHTML=`Verwacht eindpunt: ${nl(VT.cA*VT.vA,3)} mmol H⁺ vraagt ${nl(VT.cA*VT.vA/0.1,2)} mL natronloog (0,100 mol/L).`; };
+  $('#left').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ VT.cA=+b.dataset.c; renderVrij(); });
+  $('#left').querySelectorAll('[data-va]').forEach(b=>b.onclick=()=>{ VT.vA=+b.dataset.va; renderVrij(); });
+  wirePicker('ipv',id=>{ VT.ind=id; if(T){ T.ind=id; drawApp(); drawLive(); } });
+  const sel=$('#ipv [data-i="'+VT.ind+'"]'); if(sel) sel.classList.add('sel');
+  $('#vmeter').onchange=e=>{ showMeter=e.target.checked; $('#meterToggle').checked=showMeter; drawApp(); };
+  $('#vnew').onclick=start;
+  if(!showMeter){ showMeter=true; $('#vmeter').checked=true; $('#meterToggle').checked=true; }
+  start();
+}
+/* grafiek van de metingen tot nu toe */
+function drawLive(){
+  const box=$('#curve'); if(!box||!T) return;
+  const E=veq(T), Vmax=Math.max(E*2,T.vB+2), W=320,H=190,ml=34,mb=28,mt=10,mr=10;
+  const X=v=>ml+Math.min(v,Vmax)/Vmax*(W-ml-mr), Y=p=>mt+(14-p)/14*(H-mt-mb);
+  const pts=T.log.map(([v,p])=>`${X(v).toFixed(1)},${Y(p).toFixed(1)}`).join(' ');
+  const bands=T.ind?trajecten(INDM[T.ind]).map(([a,b,c1,c2])=>{ const k=KLEUR[c2]||KLEUR[c1]; return `<rect x="${ml}" y="${Y(b)}" width="${W-ml-mr}" height="${Y(a)-Y(b)}" fill="rgb(${k.join(',')})" opacity=".18"/>`; }).join(''):'';
+  const step=Vmax>30?10:Vmax>12?5:2, gx=[]; for(let v=0;v<=Vmax;v+=step) gx.push(`<line x1="${X(v)}" y1="${H-mb}" x2="${X(v)}" y2="${H-mb+4}" class="ax"/><text x="${X(v)}" y="${H-mb+15}" text-anchor="middle" class="axl">${v}</text>`);
+  const gy=[0,2,4,6,8,10,12,14].map(p=>`<line x1="${ml-4}" y1="${Y(p)}" x2="${W-mr}" y2="${Y(p)}" class="grid"/><text x="${ml-7}" y="${Y(p)+3.5}" text-anchor="end" class="axl">${p}</text>`).join('');
+  const last=T.log[T.log.length-1]||[0,pHof(T,0)];
+  box.innerHTML=`<div class="curvecard"><div class="small"><b>Jouw metingen</b>: pH tegen toegevoegde natronloog.${T.ind?` De gekleurde band is het omslagtraject van ${INDM[T.ind].name}.`:''}</div>
+    <svg viewBox="0 0 ${W} ${H}" class="curve" role="img" aria-label="Grafiek van de pH tijdens het titreren">${gy}${bands}${gx.join('')}<polyline points="${pts}" class="pts"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="3.5" class="dot"/>
+    <text x="${(W+ml)/2}" y="${H-2}" text-anchor="middle" class="axl">natronloog toegevoegd (mL)</text><text x="4" y="${Y(7)}" class="axl" transform="rotate(-90 8 ${Y(7)})">pH</text></svg></div>`;
+}
+
+/* ---------- stap-voor-stap: zo titreer je ---------- */
+function tWalkState(o){ T=newTitration(Object.assign({cA:0.100,vA:10,cB:0.100,begin:0.50,ind:'broomthymolblauw',locked:true,mode:1},o)); T.log=[[0,pHof(T,0)]]; $('#flaskLbl').textContent=T.vA>0?'10,00 mL zoutzuur':'leeg'; initFlaskBox(); drawApp(); }
+function vEnd(){ const t=newTitration({cA:0.1,vA:10,cB:0.1}); let v=9; while(pHof(t,v)<endPH('broomthymolblauw')) v=Math.round((v+0.05)*100)/100; return v; }
+function pulseZoom(){ const z=$('#zoomwrap'); if(!z) return; z.classList.remove('pulse'); void z.offsetWidth; z.classList.add('pulse'); }
+function TL_WALK(){
+  const ve=vEnd(), eind=0.50+ve, n=0.1*ve, c=n/10;
+  return [{label:'Zo titreer je',steps:[
+    {t:'1. Pipetteer het zuur',h:'<p>Met een pipet doe je precies <b>10,00 mL zoutzuur</b> in de erlenmeyer. Doe er ongeveer 20 mL water bij. Dat water verandert de hoeveelheid H⁺ niet.</p>',
+     go:tok=>{ tWalkState({vA:0,ind:null}); let v=0; const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } v=Math.min(10,v+0.5); T.vA=v; drawApp(); if(v>=10){ window.OefenlabAnimatie.clear(iv); $('#flaskLbl').textContent='10,00 mL zoutzuur'; initFlaskBox(); } },reduced?1:60); }},
+    {t:'2. Doe er een paar druppels indicator bij',h:'<p>Hier: <b>broomthymolblauw</b>. In zuur is die <b>geel</b>. Het omslagtraject (pH 6,0–7,6) ligt in de sprong rond het eindpunt.</p>',
+     go:()=>{ tWalkState({}); drawCurve(); }},
+    {t:'3. Lees de beginstand af',h:'<p>De buret is gevuld met natronloog (0,100 mol/L). Lees af bij de <b>onderkant van de meniscus</b>, in twee decimalen:</p><p class="wbig">0,50 mL</p>',
+     go:()=>{ tWalkState({}); drawCurve(); pulseZoom(); }},
+    {t:'4. Titreer eerst vlot',h:'<p>Draai de kraan open. Je verwacht ongeveer 10 mL nodig te hebben. Laat eerst ongeveer <b>9 mL</b> snel lopen en zwenk de erlenmeyer.</p><p>Elke OH⁻ pakt een H⁺: er ontstaat water. Kijk rechts in de deeltjes.</p>',dur:7,
+     go:tok=>{ tWalkState({locked:false}); T.flow=true; const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); if(T) T.flow=false; return; } drawCurve(); if(T.vB>=9){ T.flow=false; T.locked=true; window.OefenlabAnimatie.clear(iv); } },100); if(reduced){ T.flow=false; T.vB=9; T.locked=true; drawApp(); drawCurve(); } }},
+    {t:'5. De laatste milliliter: druppel voor druppel',h:'<p>Nu één druppel tegelijk, en zwenken na elke druppel. Waar de druppel valt, kleurt de oplossing even blauw. Die kleur verdwijnt steeds langzamer: je bent dicht bij het eindpunt.</p>',dur:13,
+     go:tok=>{ tWalkState({locked:false}); T.vB=9; T.log.push([9,pHof(T,9)]); drawApp(); drawCurve();
+       const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } if(pHof(T,T.vB)>=endPH('broomthymolblauw')){ window.OefenlabAnimatie.clear(iv); T.locked=true; return; } addVolume(0.05); drawCurve(); },reduced?5:550); }},
+    {t:'6. Eindpunt: de kleur blijft',h:'<p>Na één druppel blijft de oplossing <b>blauw</b>, ook na zwenken. Stop! Dit is het eindpunt. In de grafiek zie je de sprong: één druppel en de pH schiet omhoog.</p>',
+     go:()=>{ tWalkState({}); T.vB=ve; drawApp(); drawCurve(); }},
+    {t:'7. Lees de eindstand af en reken',h:`<p>Eindstand: <b>${nl(eind)} mL</b>. Verbruik = ${nl(eind)} − 0,50 = <b>${nl(ve)} mL</b>.</p>
+      <p>mmol OH⁻ = 0,100 × ${nl(ve)} = ${nl(n,3)} mmol = mmol H⁺</p><p>concentratie zoutzuur = ${nl(n,3)} / 10,00 = <b>${nl(c,4)} mol/L</b></p>`,dur:7,
+     go:()=>{ tWalkState({}); T.vB=ve; drawApp(); drawCurve(); pulseZoom(); }},
+  ]}];
+}
+
+/* ---------- tabbladen ---------- */
+let tab='oefen';
+function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t)); if(T){ T.flow=false; T.locked=true; }
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[t](); window.scrollTo({top:0}); }
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('#meterToggle').onchange=e=>{ showMeter=e.target.checked; drawApp(); };
+setTab('oefen');
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){OefenlabAnimatie.walkRestart?.();}else if(document.querySelector('#vnew'))document.querySelector('#vnew').click();else if(T){T.vB=0;T.log=[];T.dropSerial=0;T.dropRemainder=0;T.flow=false;drawApp();}};
+window.TL={scene:()=>({level:level(),volume:T.vA+WATER+T.vB,color:$('#flaskLiq')?.getAttribute('fill'),serial:T.dropSerial||0,identity:T}),getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
+
+</script>
+
+<script src="../terug.js" defer></script>
+<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="titreren"></script>
+</body>
+</html>

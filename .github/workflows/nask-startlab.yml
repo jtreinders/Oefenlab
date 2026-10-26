@@ -1,0 +1,48 @@
+name: NaSk Startlab
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'bronnen/nask-startlab/**'
+      - 'site/natuurkunde/nask-startlab/**'
+      - '.github/workflows/nask-startlab.yml'
+  push:
+    branches: ['feature/nask-startlab']
+    paths:
+      - 'bronnen/nask-startlab/**'
+      - 'site/natuurkunde/nask-startlab/**'
+      - '.github/workflows/nask-startlab.yml'
+permissions:
+  contents: read
+jobs:
+  leerdoelen-en-browser:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Leerdoelen en overeenstemming bron/site controleren
+        run: python3 bronnen/nask-startlab/build.py --check
+      - name: Browser installeren
+        run: |
+          pip install playwright==1.47.0
+          python3 -m playwright install --with-deps chromium
+      - name: App en 2D/3D in de browser testen
+        run: |
+          python3 -m http.server 8770 --bind 127.0.0.1 --directory site >/tmp/nask-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          python3 bronnen/nask-startlab/tests/browser.py
+      - name: Schermafbeeldingen bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nask-startlab-beelden
+          path: /tmp/nask-startlab-tests/
+          if-no-files-found: ignore

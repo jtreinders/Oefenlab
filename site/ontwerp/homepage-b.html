@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ontwerpstudie B van Oefenlab: kies een vak en zoek oefeningen, simulaties en leerpaden.">
+  <title>Oefenlab — homepage B (ontwerpstudie)</title>
+  <link rel="stylesheet" href="../gedeeld/lettertypen.css">
+  <link rel="stylesheet" href="../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="ontwerp-proef.css">
+  <meta name="robots" content="noindex,follow">
+</head>
+<body class="homepage-b">
+<main class="wrap stack">
+  <p class="muted">Ontwerpstudie B — geen productiepagina</p>
+  <h1>Wat wil je oefenen?</h1>
+  <p>Kies een vak of zoek direct een onderwerp. Rekenen is in deze proef een zelfstandig vak. Bekijk de toepassingen met hun vertrouwde afbeeldingen.</p>
+  <nav class="grid subject-grid" id="subject-nav" aria-label="Kies een vak"></nav>
+  <nav class="row comparison-links" aria-label="Andere ontwerpstudies">
+    <a href="homepage-a.html">Vergelijk variant A</a>
+    <a href="lab-navigatie.html">Bekijk labnavigatie</a>
+  </nav>
+  <noscript><p class="card">Zet JavaScript aan om de vakken, oefeningen en filters te gebruiken.</p></noscript>
+  <div class="card stack" role="search" aria-label="Zoek en filter oefeningen">
+    <label>Zoek een oefening
+      <input class="field" id="q" type="search" placeholder="Bijvoorbeeld krachten of formules" aria-controls="results">
+    </label>
+    <div class="grid">
+      <div><label for="subject">Vak</label>
+        <select class="field" id="subject" aria-controls="results"><option value="all">Alle vakken</option></select>
+      </div>
+      <div><label for="level">Niveaulabel</label>
+        <select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle niveaulabels</option></select>
+      </div>
+      <div><label for="kind">Type</label>
+        <select class="field" id="kind" aria-controls="results"><option value="all">Alle soorten</option></select>
+      </div>
+    </div>
+    <p class="muted filter-help" id="level-help">Niveaulabels zijn overgenomen uit de catalogus. Je filtert op het volledige label; onderdelen zonder label vallen buiten die keuze.</p>
+  </div>
+  <div class="row between">
+    <p id="result-count" role="status" aria-atomic="true"></p>
+    <button id="reset-filters" class="secondary" type="button" aria-controls="results">Wis filters</button>
+  </div>
+  <div class="stack" id="results"></div>
+</main>
+<script src="../onderdelen.js"></script>
+<script src="ontwerp-proef.js"></script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Inventarisatie vóór herstel
+
+Uitgangspunt: main `129757a`. De vorige overdracht is gelezen; onderstaande classificatie vervangt de keuze om overal een extra kijkpaneel toe te voegen.
+
+| Bestand | 2D | 3D vooraf | Gedeeld kader vooraf | Animatie / bediening | Hoofdstukcodes (bronindicatie) | Keuze en reden |
+|---|---|---|---|---|---|---|
+| `natuurkunde/druk.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | ja; inhoudelijk verwijderen | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `natuurkunde/gaslab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `natuurkunde/hefbomen-katrollen.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | ja; inhoudelijk verwijderen | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `natuurkunde/index.html` | ja | nee | bestaand / n.v.t. | Statisch / navigatie | visueel controleren | Alleen 2D: navigatie, toegang of bestaande oefening. |
+| `natuurkunde/krachten/index.html` | ja | nee | bestaand / n.v.t. | Statisch / navigatie | visueel controleren | Alleen 2D: navigatie, toegang of bestaande oefening. |
+| `natuurkunde/krachten/krachten-samenstellen.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/krachten/krachten-tekenen.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: uitsluitend echte boot en helling; overige tekenopgaven blijven 2D. |
+| `natuurkunde/krachten-samenstellen.html` | ja | nee | bestaand / n.v.t. | Statisch / navigatie | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/krachten-tekenen.html` | ja | nee | bestaand / n.v.t. | Statisch / navigatie | visueel controleren | Verbeteren: uitsluitend echte boot en helling; overige tekenopgaven blijven 2D. |
+| `natuurkunde/materialenlab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `natuurkunde/reflections-en.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/reflections-kleur-en.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/reflections-kleur.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/reflections.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/schakelingenlab/practicum.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/schakelingenlab/schakelingenlab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/schakelingenlab.html` | ja | nee | bestaand / n.v.t. | Statisch / navigatie | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/straling/animatie.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | ja; inhoudelijk verwijderen | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/straling/index.html` | ja | nee | bestaand / n.v.t. | Statisch / navigatie | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `natuurkunde/verkeerslab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `scheikunde/deeltjeslab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `scheikunde/formulelab.html` | ja | bestaand | bestaand / n.v.t. | Bewegend; pauze/herstart controleren | visueel controleren | Behouden: bestaande molecuulmodellen, bestaande 2D/3D-keuze. |
+| `scheikunde/index.html` | ja | nee | bestaand / n.v.t. | Statisch / navigatie | visueel controleren | Alleen 2D: navigatie, toegang of bestaande oefening. |
+| `scheikunde/massalab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | ja; inhoudelijk verwijderen | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `scheikunde/meetlab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verwijderen / Alleen 2D: vlak spel, meetwerk, schakelschema of onafhankelijke extra demonstratie; oorspronkelijke inhoud blijft. |
+| `scheikunde/reactielab.html` | ja | bestaand | bestaand / n.v.t. | Bewegend; pauze/herstart controleren | ja; inhoudelijk verwijderen | Behouden: bestaande molecuulmodellen, bestaande 2D/3D-keuze. |
+| `scheikunde/scheidingslab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `scheikunde/stoffenlab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |
+| `scheikunde/titreerlab.html` | ja | extra kijkpaneel | nee | Bewegend; pauze/herstart controleren | visueel controleren | Verbeteren: zelfde kader, dezelfde brondata; alleen inhoudelijke ruimtelijke modellen, geen SVG-extrusie. |

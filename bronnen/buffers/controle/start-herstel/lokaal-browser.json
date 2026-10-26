@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-26T16:12:56.152910+00:00",
+  "browser": "Chromium 154.0.8037.57",
+  "url": "http://127.0.0.1:8766/scheikunde/buffers/",
+  "checks": [
+    "desktop: drie hoofdonderdelen, screenshots, toetsenbord, uitleg, breedte en lokaal lettertype",
+    "desktop: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole",
+    "desktop: alle vier contexten en dertien tussenstappen voltooid",
+    "desktop: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring",
+    "desktop: adaptieve niveaus omhoog/omlaag, zelfstandige eindopgave en voortgang na herladen",
+    "desktop: alle acht paren, zuur/base/verdunnen/reset/uitputting, grafiekmarker en deeltjes",
+    "desktop: gekoppelde sliders tot 1 mol/L, invoerfouten, vergelijking, koolzuurtekst, reduced motion en teruglink",
+    "desktop: geen JavaScript-/consolefouten, ontbrekende bestanden of externe aanvragen",
+    "mobiel: drie hoofdonderdelen, screenshots, toetsenbord, uitleg, breedte en lokaal lettertype",
+    "mobiel: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole",
+    "mobiel: alle vier contexten en dertien tussenstappen voltooid",
+    "mobiel: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring",
+    "mobiel: adaptieve niveaus omhoog/omlaag, zelfstandige eindopgave en voortgang na herladen",
+    "mobiel: alle acht paren, zuur/base/verdunnen/reset/uitputting, grafiekmarker en deeltjes",
+    "mobiel: gekoppelde sliders tot 1 mol/L, invoerfouten, vergelijking, koolzuurtekst, reduced motion en teruglink",
+    "mobiel: geen JavaScript-/consolefouten, ontbrekende bestanden of externe aanvragen",
+    "tablet: drie hoofdonderdelen, screenshots, toetsenbord, uitleg, breedte en lokaal lettertype",
+    "tablet: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole",
+    "tablet: alle vier contexten en dertien tussenstappen voltooid",
+    "tablet: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring",
+    "tablet: adaptieve niveaus omhoog/omlaag, zelfstandige eindopgave en voortgang na herladen",
+    "tablet: alle acht paren, zuur/base/verdunnen/reset/uitputting, grafiekmarker en deeltjes",
+    "tablet: gekoppelde sliders tot 1 mol/L, invoerfouten, vergelijking, koolzuurtekst, reduced motion en teruglink",
+    "tablet: geen JavaScript-/consolefouten, ontbrekende bestanden of externe aanvragen",
+    "geblokkeerde localStorage: uitleg, oefenen en experiment blijven bruikbaar"
+  ],
+  "passed": true,
+  "limitations": [
+    "Geen fysieke apparaten, schermlezer, Firefox of WebKit",
+    "Statische visualisaties; er is geen bewegende animatie en dus geen pauzeknop nodig"
+  ]
+}

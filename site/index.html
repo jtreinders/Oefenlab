@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Oefen rekenen, wiskunde en andere schoolvakken met interactieve oefeningen, simulaties en oefentoetsen voor het voortgezet onderwijs. Zonder account.">
+  <title>Oefenlab – oefeningen en simulaties voor het voortgezet onderwijs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316233b'/%3E%3Cpath d='M6 22h20M6 16h20M6 10h20M10 6v20M16 6v20M22 6v20' stroke='%2333466b' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="homepage.css">
+  <link rel="canonical" href="https://jtreinders.nl/">
+</head>
+<body class="homepage-b">
+<a class="skip-link" href="#q">Ga naar zoeken</a>
+<header class="home-header"><div class="wrap"><h1 id="titel">Oefenlab</h1><p id="ondertitel"></p></div></header>
+<main class="wrap stack" id="inhoud">
+  <h2>Wat wil je oefenen?</h2>
+  <p>Kies een vak of zoek direct een onderwerp.</p>
+  <nav class="grid subject-grid" id="subject-nav" aria-label="Kies een vak"></nav>
+  <noscript><p class="card">Zet JavaScript aan om de vakken, oefeningen en filters te gebruiken.</p></noscript>
+  <div class="card stack" role="search" aria-label="Zoek en filter oefeningen">
+    <label>Zoek een oefening
+      <input class="field" id="q" type="search" placeholder="Bijvoorbeeld krachten of formules" aria-controls="results">
+    </label>
+    <!-- Vakkeuze verloopt via de vaktegels. Verborgen velden behouden de bestaande
+         filter- en geschiedenislogica zonder een tweede zichtbare bediening. -->
+    <select id="subject" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle vakken</option></select>
+    <select id="kind" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle soorten</option></select>
+    <div>
+      <label for="level">Niveau</label>
+      <select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle niveaus</option></select>
+    </div>
+    <details class="filter-help">
+      <summary>Hoe werkt het niveaufilter?</summary>
+      <p class="muted" id="level-help">Kies een schoolniveau, leerjaar of oorspronkelijk label. Bij schoolniveau en leerjaar blijven onderdelen zonder die gegevens zichtbaar. Het label op de kaart laat zien wat bekend is. Een exact label toont alleen dat label.</p>
+    </details>
+  </div>
+  <div class="row between">
+    <p id="result-count" role="status" aria-atomic="true"></p>
+    <button id="reset-filters" class="secondary" type="button" aria-controls="results">Wis filters</button>
+  </div>
+  <div class="stack" id="results"></div>
+</main>
+<footer class="wrap muted" aria-label="Website-informatie"><p>© 2026 Oefenlab · <a href="over-oefenlab.html">Over Oefenlab</a> · <a href="voor-docenten.html">Voor docenten</a> · <a href="disclaimer.html">Disclaimer &amp; privacy</a> · <a href="mailto:info@jtreinders.nl">Contact</a> <span id="siteversie"></span></p><p id="voettekst"></p></footer>
+<script src="onderdelen.js"></script>
+<script src="homepage-niveaus.js"></script>
+<script src="homepage.js"></script>
+
+</body>
+</html>

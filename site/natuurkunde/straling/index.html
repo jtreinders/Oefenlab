@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Animatie Straling</title>
+<style>
+  :root { --papier:#f3f6fb; --ruit:#dde6f3; --vlak:#fff; --inkt:#16233b; --zacht:#55647e; --lijn:#c9d4e5; --kleur:#c2410c; --fout:#b3261e; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+    color: var(--inkt); font: 1.0625rem/1.5 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--papier);
+    background-image: linear-gradient(var(--ruit) 1px, transparent 1px), linear-gradient(90deg, var(--ruit) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  main { width: 100%; max-width: 460px; }
+  .terug { display: inline-block; margin-bottom: 12px; color: inherit; opacity: .75; font-size: 14px; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .blok { background: var(--vlak); border: 1px solid var(--lijn); border-top: 6px solid var(--kleur); border-radius: 12px; padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; }
+  p { margin: 0 0 16px; color: var(--zacht); }
+  label { display: block; font-weight: 700; margin-bottom: 8px; }
+  .rij { display: flex; gap: 8px; flex-wrap: wrap; }
+  input { flex: 1 1 140px; min-width: 0; font: inherit; font-size: 1.25rem; padding: 10px 12px; border: 2px solid var(--lijn); border-radius: 10px; color: var(--inkt); background: #fff; }
+  input.fout { border-color: var(--fout); }
+  button { font: inherit; font-weight: 700; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--kleur); color: #fff; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
+  .melding { min-height: 1.5em; margin: 10px 0 0; color: var(--fout); font-weight: 600; }
+  .contact { margin: 16px 0 0; font-size: .95rem; }
+  .contact a { color: var(--inkt); }
+  .code { margin: 16px 0 0; padding: 12px; background: var(--papier); border-radius: 8px; color: var(--inkt); overflow-wrap: anywhere; }
+  .code b { font-family: ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <a class="terug" href="../../index.html#natuurkunde">&larr; Alle onderdelen</a>
+  <div class="blok">
+    <h1>Animatie Straling</h1>
+    <p>Deze animatie is alleen voor eigen leerlingen. Je docent geeft je de toegangscode.</p>
+    <form id="formulier" autocomplete="off">
+      <label for="antwoord" id="vraag"></label>
+      <div class="rij">
+        <input id="antwoord" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="melding">
+        <button type="submit">Open de animatie</button>
+      </div>
+      <p class="melding" id="melding" role="alert"></p>
+    </form>
+    <p class="contact">Geen code? Vraag het je docent. Andere vragen: <a href="mailto:info@jtreinders.nl">info@jtreinders.nl</a>.</p>
+    <p class="code" id="code" hidden></p>
+  </div>
+</main>
+<script src="vraag.js"></script>
+<script>
+(function () {
+  var V = window.STRALING_VRAAG, maakCode = window.STRALING_CODE;
+  var invoer = document.getElementById('antwoord'), melding = document.getElementById('melding');
+  document.getElementById('vraag').textContent = V.vraag;
+
+  // voor de docent: index.html#maak=ANTWOORD laat de code van dat antwoord zien
+  var m = null;
+  function toonCode() {
+    m = /^#maak=(.+)$/.exec(location.hash);
+    var c = document.getElementById('code');
+    c.hidden = !m;
+    if (!m) return;
+    c.innerHTML = 'Code voor dit antwoord: <b></b><br>Zet deze code in vraag.js bij "code".';
+    c.querySelector('b').textContent = maakCode(decodeURIComponent(m[1]));
+  }
+  toonCode();
+  window.addEventListener('hashchange', toonCode);
+
+  document.getElementById('formulier').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!invoer.value.trim()) { melding.textContent = 'Vul de toegangscode in.'; invoer.focus(); return; }
+    var code = maakCode(invoer.value);
+    if (code !== V.code) {
+      invoer.classList.add('fout');
+      melding.textContent = 'Deze code klopt niet. Controleer de code en probeer het opnieuw.';
+      invoer.select();
+      return;
+    }
+    try { sessionStorage.setItem('straling-toegang', code); } catch (err) {}
+    location.href = 'animatie.html#' + code;
+  });
+  invoer.addEventListener('input', function () { invoer.classList.remove('fout'); melding.textContent = ''; });
+  if (!m) invoer.focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+// Beide generatorversies en de ongewijzigde G1-regressies worden in CI gedraaid.
+import './legacy-model.test.mjs';
+import './g1-regressions.test.mjs';
+import './g2-regressions.test.mjs';
+import './g3-regressions.test.mjs';
+
+import './integers-regressions.test.mjs';
+import '../getalbegrip/tests/getalbegrip.test.mjs';
+import '../optellen-aftrekken/tests/optellen-aftrekken.test.mjs';
+import './reading-regressions.test.mjs';
+
+import './feedback.test.mjs';
+
+import './language.test.mjs';
+
+import '../bouwronde2a/tests/kommagetallen.test.mjs';
+import '../bouwronde2b/tests/generatoren.test.mjs';
+import './decimals-regressions.test.mjs';
+
+import '../bouwronde4a/tests/generatoren.test.mjs';
+import './ratios-regressions.test.mjs';
+
+import './ratios4b-compat.test.mjs';
+import './ratios4b-regressions.test.mjs';

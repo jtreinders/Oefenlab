@@ -1,0 +1,21 @@
+@import url("lettertypen.css");
+.ol-ruimte{font:17px/1.5 var(--ol-font,"Atkinson Hyperlegible",system-ui,sans-serif);color:var(--ol-ink,#16233b);background:var(--ol-surface,#fff);border:1px solid var(--ol-line,#c9d4e5);border-radius:10px;margin:12px 0;padding:12px;min-width:0;text-align:left;color-scheme:light}
+.ol-ruimte *{box-sizing:border-box}.ol-ruimte [hidden]{display:none!important}
+.ol-ruimte-balk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ol-ruimte-balk strong{margin-right:auto}
+.ol-ruimte button{font:inherit;min-height:44px;min-width:44px;padding:6px 12px;background:#fff;border:2px solid var(--ol-line,#c9d4e5);border-radius:8px;color:var(--ol-ink,#16233b);cursor:pointer}
+.ol-ruimte button[aria-pressed=true]{background:var(--vak,#c2410c);border-color:var(--vak,#c2410c);color:#fff}.ol-ruimte button:disabled{opacity:.55;cursor:wait}
+.ol-ruimte :focus-visible{outline:3px solid var(--ol-ink,#16233b);outline-offset:2px}
+.ol-ruimte-beeld{height:380px;width:100%;min-width:0;background:#f3f6fb;border-radius:8px;overflow:hidden;margin:10px 0;position:relative}
+.ol-ruimte-beeld canvas{display:block;width:100%;height:100%;max-width:100%;touch-action:none}
+.ol-ruimte .ol-ruimte-info{margin:8px 0;max-width:68ch;font-size:15px;line-height:1.5;color:var(--ol-soft,#55647e)}
+.ol-ruimte label{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px}.ol-ruimte input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--vak,#c2410c)}
+.ol-ruimte select{font:inherit;min-height:44px;max-width:100%;background:#fff;color:#16233b;border:2px solid #c9d4e5;border-radius:8px}
+@media(max-width:600px){.ol-ruimte-balk{gap:5px}.ol-ruimte button{padding:6px 9px}}
+/* Eén bronbeeld met een 3D-laag op exact dezelfde plaats. De bronomvang en invoer blijven behouden. */
+.ol-ruimte{margin:0;padding:0;border:0;background:transparent;position:relative}
+.ol-ruimte-keuze{justify-content:flex-end;padding:4px 0}
+.ol-ruimte-content{position:relative;min-width:0}
+.ol-ruimte [data-ruimte-hidden]{visibility:hidden!important;pointer-events:none!important}
+.ol-ruimte-beeld{position:absolute!important;margin:0!important;border:1px solid var(--ol-line,#c9d4e5);border-radius:8px;z-index:2;min-width:0}
+.ol-ruimte [data-panel]{padding:6px 0}
+.ol-ruimte [data-panel] .ol-ruimte-info{font-size:14px;margin:5px 0}

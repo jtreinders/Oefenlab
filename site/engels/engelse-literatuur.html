@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engelse literatuur oefenen</title>
+<meta name="description" content="Oefenen voor de toets Engelse literatuur vwo 6: tijdlijn, stromingen, auteurs, flashcards, open vragen en quiz.">
+<style>
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --ink:#1f1d1a; --muted:#6b655c; --line:#e3ddd3;
+  --accent:#8a2b2b; --accent-soft:#f3e3e0; --good:#2f7a4a; --good-soft:#e1f1e6;
+  --mid:#a66b00; --mid-soft:#f8ecd2; --bad:#b33a3a; --bad-soft:#f7e0e0;
+  --chip:#efe9df; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#161513; --card:#211f1c; --ink:#efebe4; --muted:#a39c90; --line:#35322d;
+    --accent:#e08a7e; --accent-soft:#3a2522; --good:#7fcf9a; --good-soft:#1f3326;
+    --mid:#e6b45a; --mid-soft:#3a2f18; --bad:#ef8a8a; --bad-soft:#3d2222;
+    --chip:#2c2925; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161513; --card:#211f1c; --ink:#efebe4; --muted:#a39c90; --line:#35322d;
+  --accent:#e08a7e; --accent-soft:#3a2522; --good:#7fcf9a; --good-soft:#1f3326;
+  --mid:#e6b45a; --mid-soft:#3a2f18; --bad:#ef8a8a; --bad-soft:#3d2222;
+  --chip:#2c2925; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 96px}
+header{padding:8px 0 4px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;line-height:1.2;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.92rem;margin:0}
+h2{font-family:Georgia,serif;font-size:1.3rem;margin:22px 0 8px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{display:flex;max-width:760px;width:100%}
+nav.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:9px 2px 10px;font:inherit;font-size:.74rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav.tabs button .ic{font-size:1.25rem;line-height:1}
+nav.tabs button.on{color:var(--accent);font-weight:600}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#1a1110}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#1a1110}}
+.btn.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn.mid{background:var(--mid-soft);border-color:var(--mid);color:var(--mid)}
+.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.grow > .btn{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip.on{color:#1a1110}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.on{color:#1a1110}}
+.tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.model{background:var(--accent-soft);border-radius:10px;padding:12px;margin-top:10px}
+.model b{color:var(--accent)}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar > i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.flash{perspective:1000px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.flash .face{min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.flash .term{font-family:Georgia,serif;font-size:1.6rem;line-height:1.25}
+.flash .def{font-size:1.02rem}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.tl{border-left:3px solid var(--accent);margin:8px 0 8px 6px;padding-left:14px}
+.tl .p{margin:0 0 14px}
+.tl .p b{display:block}
+.tl .when{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.03em}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed}
+table.cmp col.k{width:26%}
+table.cmp td,table.cmp th{overflow-wrap:anywhere;hyphens:auto}
+table.cmp tbody th{font-size:.68rem}
+table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:left}
+table.cmp th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0;box-shadow:var(--shadow)}
+details summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary .t{font-weight:700}
+details summary .w{font-size:.85rem;color:var(--muted)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .bd{padding:10px 16px 14px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:.93rem}
+.kv dt{color:var(--muted);font-size:.82rem;padding-top:2px}
+.kv dd{margin:0}
+blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--line);font-style:italic;color:var(--muted)}
+.warn{background:var(--mid-soft);border:1px solid var(--mid);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.score{font-size:2.2rem;font-family:Georgia,serif}
+.hidden{display:none!important}
+@media (max-width:420px){.kv{grid-template-columns:1fr}.kv dt{padding-top:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <span class="tag">vwo 6 · Engels</span>
+      <button class="theme" id="themeBtn" type="button">◐ thema</button>
+    </div>
+    <h1>Engelse literatuur</h1>
+    <p class="sub">Van de Angelsaksen tot het postmodernisme: overzicht, flashcards, open vragen en quiz.</p>
+  </header>
+
+  <main id="view"></main>
+</div>
+
+<nav class="tabs"><div class="in">
+  <button data-tab="start" class="on"><span class="ic">⌂</span>Start</button>
+  <button data-tab="overzicht"><span class="ic">☰</span>Overzicht</button>
+  <button data-tab="flash"><span class="ic">▣</span>Begrippen</button>
+  <button data-tab="open"><span class="ic">✎</span>Open vragen</button>
+  <button data-tab="quiz"><span class="ic">✓</span>Quiz</button>
+</div></nav>
+
+<script>
+/* ---------- opslag (veilig) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("englit_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("englit_"+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- thema ---------- */
+(function(){
+  const t = store.get("theme", null);
+  if(t) document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("themeBtn").onclick = () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const nxt = dark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nxt);
+    store.set("theme", nxt);
+  };
+})();
+
+/* ---------- DATA: auteurs ---------- */
+const AUTEURS = [
+ {n:"Joseph Conrad", w:"Heart of Darkness", j:"1899 (boek 1902)", s:"Modernisme",
+  over:"Marlow vertelt op een boot op de Thames over zijn reis naar Belgisch Congo, naar de ivoorhandelaar Kurtz. Kurtz blijkt alle beschaving verloren te hebben en gedraagt zich als een beest/dictator van de jungle. Hij sterft op de terugweg met de woorden “The horror, the horror!”",
+  tech:"Raamvertelling (buitenverhaal: boot op de Thames in donker Londen; binnenverhaal: tocht naar Kurtz).",
+  mod:"Laat de duistere psyche van de mens zien (rond 1900: Freud) en de wreedheid van het kolonialisme. Wordt gezien als het eerste modernistische boek.",
+  extra:["Titel letterlijk: de donkere jungle van Afrika. Figuurlijk: het duistere hart van Kurtz/van de mens.","De keurige boekhouder in witte kleding = de moderne mens: alleen bezig met cijfers en handel, haat de ‘savages’, ergert zich aan een stervende man.","Binnenverhaal zegt iets over buitenverhaal: waar zit het duistere hart eigenlijk: in de jungle of in Londen/het Westen?"],
+  cit:"“The horror, the horror!”"},
+ {n:"Wilfred Owen", w:"Dulce et Decorum Est (gedicht)", j:"geschreven 1917", s:"Modernisme",
+  over:"Uitgeputte soldaten lopen terug naar hun rustplaats; er volgt een gasaanval (chloorgas). Eén soldaat krijgt zijn gasmasker niet op tijd op en sterft gruwelijk. Owen schreef dit zelf in de loopgraven.",
+  tech:"Onomatopee (klanknabootsing): plofklanken (bent, beggars, blood, coughing) en sisklanken (sacks, sludge, stumbling, sea, sight) bootsen oorlogsgeluid na.",
+  mod:"Pessimistisch wereldbeeld: oorlog is niet heldhaftig maar gruwelijk; de mens wordt letterlijk en figuurlijk opgeblazen.",
+  extra:["‘Misty panes’ = beslagen glazen van het gasmasker; ‘green sea’ = het geelgroene chloorgas.","‘My friend’ = Jessie Pope, die patriottische gedichten schreef die de oorlog verheerlijkten.","‘Children ardent for some desperate glory’ = jonge mannen die door stoere verhalen het leger in gaan.","‘The old Lie: Dulce et decorum est pro patria mori’ = het is zoet en eervol voor het vaderland te sterven.","Remembrance Day: 11 november (wapenstilstand 11-11-1918, 11 uur), 2 minuten stilte; poppies (klaprozen) bloeiden als eerste weer op de slagvelden in Vlaanderen."],
+  cit:"“The old Lie: Dulce et decorum est / Pro patria mori.”"},
+ {n:"Ernest Hemingway", w:"A Farewell to Arms", j:"1929", s:"Modernisme · Lost Generation",
+  over:"Gebaseerd op zijn eigen ervaring als ambulancechauffeur aan het Italiaanse front in 1918 (hij was 18). Hoofdpersoon Henry raakt gewond door een mortiergranaat; zijn maat Passini sterft.",
+  tech:"Hard-boiled schrijfstijl: emotieloos, kort en zakelijk; geen bijwoorden/bijvoeglijke naamwoorden/bijzinnen die emotie versterken; geen bespiegelingen, geen uitleg, geen lange dialogen.",
+  mod:"Experimenteren met vorm (taal ontdaan van emotie); de lezer krijgt zelf de emotie door de kale feiten.",
+  extra:["Journalist; zocht gevaarlijke dingen op; won de Nobelprijs.","Lost Generation: Amerikaanse schrijvers tussen WO I en WO II, vaak in Parijs/Londen. Redenen: hoop verloren door de oorlog, racisme ontvluchten, censuur ontsnappen/artistieke vrijheid, genoeg van materialisme van de rijken, American Dream in diggelen, geen geloof meer in de traditionele manier van leven."],
+  cit:"“That was a big trench mortar.” “Yes, sir.”"},
+ {n:"F. Scott Fitzgerald", w:"The Great Gatsby", j:"1925", s:"Modernisme",
+  over:"In de Jazz Age (New York, jaren 20) geeft de rijke Jay Gatsby uitbundige feesten om zijn oude liefde Daisy terug te winnen. Daisy blijft bij haar man Tom en laat Gatsby opdraaien voor het auto-ongeluk. Op zijn begrafenis komt bijna niemand. Verteller: Nick Carraway.",
+  tech:"Setting als symbool: West Egg (nieuw, vaak illegaal geld) vs. East Egg (oud geld, ‘beschaving’); lege boeken zonder tekst in Gatsby’s bibliotheek.",
+  mod:"Het failliet van de American Dream: morele leegte, materialisme i.p.v. intellectuele/spirituele ontwikkeling, egoïsme i.p.v. altruïsme; rijk maar eenzaam.",
+  extra:["Roaring Twenties: feesten, flappers (Charleston), jazz, maffia/Al Capone, eerst kopen later betalen, eindigt met de beurscrash 1929 en de Great Depression.","Prohibition (drooglegging, 1920–1933): grondwettelijk alcoholverbod; speakeasies = illegale dranklokalen; bootleggers = drankmokkelaars.","Oorspronkelijke American Dream (19e eeuw): vrij zijn om jezelf te ontwikkelen en gelukkig te worden, ongeacht afkomst. In de 20e eeuw: geld verdienen op welke manier dan ook.","Gatsby verdiende zijn geld met illegale drankhandel en gestolen aandelen.","Nick: “I left him standing there in the moonlight — watching over nothing.”"],
+  cit:"“…watching over nothing.”"},
+ {n:"George Orwell", w:"1984", j:"geschreven 1948, verschenen 1949", s:"Modernisme · dystopie",
+  over:"Winston leeft in Oceanië, een totalitaire staat geleid door de Partij met Big Brother als gezicht. Iedereen wordt bespied via camera’s/schermen. In de haatsessie raakt de hele groep, ook tegen hun wil, in woede tegen staatsvijand Emmanuel Goldstein.",
+  tech:"Dystopie: een denkbeeldige samenleving met alleen akelige kenmerken (tegenovergestelde van utopie).",
+  mod:"Toont het failliet van de beschaving en de zwarte kant van de machthebber; aanklacht tegen Stalin en nazi-Duitsland. Objectief: hij wil het universele inzicht oproepen dat ieder mens vrij wil denken.",
+  extra:["Thema: het sluipende proces van machtsovername door manipulatieve technieken: taal aanpassen, een vijand creëren, waarheid tot leugen verheffen, camera’s, brainwash.","Goldstein = gemeenschappelijke vijand, zodat het volk achter de Partij gaat staan.","Newspeak: aangepaste taal waarin kritische woorden geschrapt of veranderd zijn. Oldthink: denken aan de vrijheid van vroeger. Crimethink: verboden gedachten. Thought Police: denkpolitie.","Ministry of Love = martelen; Ministry of Truth = waarheid/woorden herschrijven; Ministry of Peace = oorlogsvoering.","Doublethink: ‘War is peace’, ‘Freedom is slavery’.","Orwellian = deceptive and manipulative use of language."],
+  cit:"“Big Brother is watching you.”"},
+ {n:"William Golding", w:"Lord of the Flies", j:"1954", s:"Modernisme · allegorie",
+  over:"Jongens stranden op een eiland, eerst één groep, later twee. Ralph en Piggy willen orde en democratie; Jack krijgt steeds meer kinderen achter zich en wordt een ‘beest’. Piggy wordt gedood door een rotsblok (dat Roger naar beneden duwt) en de schelp breekt.",
+  tech:"Allegorie: je vertelt de werkelijke boodschap in andere beelden, en dat door het héle boek heen.",
+  mod:"Overtuiging van Golding: primitieve driften (geweld, machtswellust) zitten van nature in de mens; als de druk van de beschaving wegvalt, wint de primitieve kant.",
+  extra:["Ralph en Piggy = beschaving, wijsheid, gezond verstand; Jack (en Roger) = recht van de sterkste, egoïsme.","De conch (schelp) = orde/democratie: wie hem vasthoudt mag praten. De bril van Piggy = helder zien en oordelen. Beide gaan kapot → einde van de beschaving.","Jack maakt de kinderen bang met een gemeenschappelijke vijand (the beast) en biedt bescherming. Ralph: “Use your common sense. There is no beast!”","Beelzebub = ‘heer van de vliegen’ (de duivel).","Rutger Bregman (De meeste mensen deugen, 2019): in 1965 strandden zes jongens uit Tonga echt op het eiland ‘Ata. Ze werkten perfect samen (moestuin, vuur, rooster, ruzies oplossen). Dat weerlegt Golding."],
+  cit:"“I believe man suffers from an appalling ignorance of his own nature.”"},
+ {n:"J.D. Salinger", w:"The Catcher in the Rye", j:"1951", s:"Modernisme · coming-of-age",
+  over:"De 16-jarige Holden Caulfield zwerft door New York en worstelt met zijn identiteit. Hij vindt volwassenen ‘phony’ (nep). Zijn broertje Allie is aan leukemie overleden; zijn zusje Phoebe is nog heel kinderlijk. Aan het eind vertelt hij dat hij in een inrichting zit.",
+  tech:"Spreektaal van de jeugd uit de jaren 50 (“and all”, “I don’t give a damn”, “this guy”); retrospectief verteld (je kijkt vanuit het nu terug op wat er gebeurd is).",
+  mod:"Universeel thema: zoeken naar identiteit; verlies van onschuld.",
+  extra:["Letterlijk: Holden wil de kinderen vangen die vanuit het roggeveld in de afgrond vallen. Figuurlijk: hij wil ze redden van de volwassen wereld.","Phoebe: gezagsgetrouw, leeft in de paradijselijke wereld van het kind. Holden: stelt gezag ter discussie, zit niet lekker in zijn vel.","Achtergrond: Salinger maakte antisemitisme in Wenen mee, vocht in WO II (Normandië) en raakte getraumatiseerd; atoombom. Hij leefde later als kluizenaar."],
+  cit:"“People are always ruining things for you.”"},
+ {n:"Salman Rushdie", w:"Midnight’s Children (1981) · The Satanic Verses (1988)", j:"1981 / 1988", s:"Postmodernisme · magisch realisme",
+  over:"Midnight’s Children: verhaal van Saleem; fragment over zijn opa dokter Aadam Aziz (in het Westen opgeleid) die de dochter van de conservatieve Ghani moet onderzoeken, die niet aan mannen getoond mag worden. The Satanic Verses leverde hem een fatwa op.",
+  tech:"Magisch realisme: fantasie/wonderlijke gebeurtenissen versmelten met de werkelijkheid (bv. twee acteurs vallen uit een vliegtuig en worden engel Gibreel en duivel Shaitan).",
+  mod:"Postmodern: via magisch realisme satirisch commentaar op de sociale en politieke geschiedenis van India.",
+  extra:["Dr. Aziz: westers opgeleid, andere denkbeelden (“you Europe-returned chappies forget certain things”), raakt licht wanhopig.","Ghani: beschermend, zeer conservatief, maar vindingrijk en humoristisch.","De scène maakt de Indiase cultuur niet belachelijk; ze toont het verschil tussen Westerse en Indiase cultuur. De ironie gaat vooral over de medische stand van zaken.","Fatwa: juridisch advies in de islam door een wetsgeleerde, niet per se bindend; voor Rushdie was het een doodvonnis.","Verschil met Orwell: Orwell gebruikt ook fantasie, maar laat de echte werkelijkheid buiten het boek."],
+  cit:""},
+ {n:"Zadie Smith", w:"White Teeth", j:"2000", s:"Postmodernisme · hysterisch realisme",
+  over:"Multi-etnisch portret van Londen met eerste- en tweede-generatie immigranten. Openingsscène: Archie probeert in zijn auto een eind aan zijn leven te maken en wordt toevallig ‘gered’ door Mo, die hem van zijn terrein stuurt.",
+  tech:"Hysterisch realisme: uitgebreide, licht absurde verhaallijnen en personages contrasteren met een precieze weergave van sociale verschijnselen (assimilatie, immigratie).",
+  mod:"Postmodern: veelheid aan stemmen en verhalen; de werkelijkheid als absurd, iedereen staat via media met iedereen in contact.",
+  extra:["Archie wordt door toeval (accident) gered, niet door een weloverwogen reddingsactie.","Mo: “This place kosher… we’re not licensed for…” → zakelijk; wil zijn werk doen volgens de regels van zijn geloof en de Engelse autoriteiten. Humor over halal/kosher, cultuur niet belachelijk gemaakt.","“You want Lonely Street. This Cricklewood Lane.” Lonely Street is figuurlijk; Cricklewood Lane is een straat waar handel wordt gedreven.","Multi-etnisch Londen door: slavenhandel (Afrika), aardappelhongersnood ~1840 (Ierland), kolonie India (o.a. WO I), arbeiders uit Polen/Italië, Caribisch gebied (Jamaica) na WO II.","Titel: iedereen heeft witte tanden (gelijkheid), maar tanden zijn ook uniek (identiteit, forensisch onderzoek).","Optimistisch over tolerantie: Mo helpt Archie toch en ziet de mens, niet de andere cultuur."],
+  cit:""}
+];
+
+/* ---------- DATA: begrippen ---------- */
+const BEGRIPPEN = [
+ ["Fusion","Inpassing van christelijke normen en waarden in de oorspronkelijke heidense traditie en krijgerscultuur (Oud-Engelse literatuur, opgeschreven door monniken)."],
+ ["Anglo-Saxon Chronicle(s)","Kroniek bijgehouden door monniken; ooggetuigenverslagen uit de ‘donkere’ jaren."],
+ ["Scop","Angelsaksische dichter/verteller die met een harp verhalen voordroeg over helden (krijgerscultuur)."],
+ ["Beowulf","Wereldberoemd Oud-Engels heldendicht, opgeschreven rond 700 n.Chr."],
+ ["Oud-, Midden-, Modern Engels","Oud-Engels 450–1100 · Midden-Engels 1100–1500 · Modern Engels 1500–nu (vanaf Shakespeare)."],
+ ["Battle of Hastings","1066: de Fransen (Normandiërs) veroveren Engeland; Frans wordt de taal van het hof, Engels die van de gewone man."],
+ ["Canterbury Tales","Geschreven door Geoffrey Chaucer (1390): weer literatuur in (Midden-)Engels."],
+ ["Morality plays","Laatmiddeleeuwse toneelstukken, opgevoerd op een wagen op een binnenplaats van een herberg of in een kasteelzaal."],
+ ["Globe Theatre","Shakespeares eigen permanente theater; alle rangen en standen kwamen. Groundlings stonden in de pit (modder, open lucht), rijkeren zaten op de galerijen."],
+ ["Groundlings","De armen die in de open lucht in ‘the pit’ voor het podium stonden in het Globe Theatre."],
+ ["Sonnet","Bekendste dichtvorm uit de Renaissance (14 regels)."],
+ ["Blank verse","Gedichten zonder eindrijm."],
+ ["Novel","Nieuw genre in de 18e eeuw: verzonnen verhalen over de werkelijkheid, gepresenteerd als waargebeurd (Defoe, Robinson Crusoe 1719)."],
+ ["Satire","Spot met de samenleving om misstanden te tonen (bv. Swift, Gulliver’s Travels 1726)."],
+ ["Gothic novel","18e-eeuws genre (periode sentimentalisme) dat uitsluitend de emotie angst beschrijft."],
+ ["Mock epic","Gedichten in klassieke epische stijl die spotten met mensen die niet voldoen aan de normen van redelijkheid en wit."],
+ ["Wit","Spitsvondigheid: het vermogen iets intelligents te zeggen dat ook grappig is."],
+ ["Comedy of manners","Toneelkomedie die satirisch de omgangsregels, het gedrag en de huwelijksmoraal van de hogere klasse bespot."],
+ ["Rationalisme → sentimentalisme","18e eeuw: 1700–1750 nadruk op de rede; 1750–1800 nadruk op emotie."],
+ ["Transcendentalisten","Amerikaanse intellectuelen (19e eeuw): geloofden in de goedheid van de mens, eenheid van mens en natuur, en zelfontplooiing."],
+ ["Dime novels","Goedkope stuiverromans (eind 19e eeuw), lopendebandwerk, vaak over het Wilde Westen."],
+ ["Modernisme","Stroming ± 1900–1980: veranderende kijk op mens en wereld, van positief/optimistisch naar negatief/pessimistisch; aandacht verschuift van uiterlijk naar innerlijk (psyche)."],
+ ["Autonoom (kunstenaar)","Laat zich niet meer leiden door regels van religie, politiek, taal, wetenschap/ratio of esthetiek, maar doet wat hij zelf vindt."],
+ ["Objectief (kunstenaar)","Zoekt universele waarheden die voor iedereen gelden, niet zijn eigen gevoel."],
+ ["Expressionisme","Geen realistische weergave maar abstracte beelden en gevoelens in krachtige taal; karakter/ziel belangrijker dan uiterlijk; nieuwe woorden; emoties centraal; vrij vers."],
+ ["Dadaïsme","‘Dada’ = babybrabbeltaal; terug naar kinderlijke creativiteit om de zinloosheid van de wereld te benadrukken; collage als kunstvorm."],
+ ["Surrealisme","Het onderbewustzijn speelt de hoofdrol: fantasie, intuïtie, dromen, gedachtestromen (vgl. de smeltende klokken: ‘wat is tijd?’)."],
+ ["Stream of consciousness","Schrijftechniek die menselijk denken nabootst: een ononderbroken stroom van gedachten, gevoelens en herinneringen; onderbroken zinnen, weinig interpunctie."],
+ ["Hard-boiled writing","Emotieloze, korte, zakelijke stijl zonder versieringen, bespiegelingen of lange dialogen (Hemingway)."],
+ ["Kubisme","Kunststroming waarin mensen/dingen abstracte, gefragmenteerde figuren worden."],
+ ["Nieuwe Zakelijkheid","Emotieloze, functionele, eenvoudige vormgeving (o.a. architectuur)."],
+ ["Raamvertelling","Een verhaal in een verhaal (Heart of Darkness)."],
+ ["Onomatopee","Klanknabootsing: een woord (of klank) bootst het geluid na dat het beschrijft (Owen: plof- en sisklanken)."],
+ ["Lost Generation","Amerikaanse schrijvers tussen WO I en WO II (o.a. in Parijs), getekend door de oorlog en zonder vertrouwen in oude waarden."],
+ ["Prohibition","Drooglegging in de VS (1920–1933): verbod op productie, invoer, transport en verkoop van alcohol."],
+ ["Speakeasies","Illegale dranklokalen tijdens de Prohibition."],
+ ["Jazz Age / Roaring Twenties","De jaren 20 in Amerika (tot de beurscrash van 1929): feesten, jazz, flappers, maffia, overmatige consumptie."],
+ ["American Dream","Oorspronkelijk: vrij zijn om jezelf te ontwikkelen en gelukkig te worden, ongeacht afkomst. In de 20e eeuw: rijk worden op welke manier dan ook."],
+ ["Ku Klux Klan","Racistische organisatie van witte Amerikanen die (vooral in het Zuiden) in witte pakken de zwarte bevolking aanviel."],
+ ["Dystopie","Denkbeeldige samenleving met alleen akelige kenmerken waarin je niet zou willen leven (tegenovergestelde van een utopie)."],
+ ["Newspeak","In 1984: de aangepaste taal waaruit woorden die de Partij kunnen schaden geschrapt of veranderd zijn."],
+ ["Doublethink","In 1984: twee tegenstrijdige dingen tegelijk geloven: ‘War is peace’, ‘Freedom is slavery’."],
+ ["Thought Police","Denkpolitie in 1984 die gedachten en uitspraken controleert; straft crimethink."],
+ ["Orwellian","Misleidend en manipulatief gebruik van taal (door een staat)."],
+ ["Allegorie","Beeldspraak waarbij de werkelijke boodschap via andere beelden wordt verteld, door het hele boek heen (Lord of the Flies)."],
+ ["Coming-of-age novel","Roman over het volwassen worden en zoeken naar identiteit (The Catcher in the Rye)."],
+ ["Retrospectief","Vanuit het nu terugkijken op wat er gebeurd is."],
+ ["Phony","Holdens woord voor onecht, nep (zo vindt hij volwassenen)."],
+ ["Faction","Versmelting van feit en fictie: waargebeurde gebeurtenissen verteld met romantechnieken."],
+ ["Postmodernisme","Vanaf ± 1980: geen objectieve, universele waarheid; werkelijkheid is chaotisch/absurd; literaire grenzen vervagen (strip, thriller, SF, popteksten); stijlen en media door elkaar."],
+ ["Magisch realisme","Fantasie en wonderlijke gebeurtenissen versmelten met de echte werkelijkheid (Rushdie)."],
+ ["Hysterisch realisme","Lange, licht absurde verhaallijnen en veel personages contrasteren met precies onderzoek naar sociale verschijnselen (Zadie Smith)."],
+ ["Fatwa","Juridisch advies in de islam door een wetsgeleerde; niet per se bindend. Voor Rushdie een doodvonnis."],
+ ["The Troubles","Het gewelddadige conflict tussen katholieken en protestanten in Noord-Ierland."],
+ ["Remembrance Day","11 november: herdenking van gevallen soldaten (wapenstilstand 1918); 2 minuten stilte, poppies."],
+ ["Seismograaf (kunstenaar als)","Kunstenaars voelen ontwikkelingen vooraf aan. Heine: “Dort wo man Bücher verbrennt, verbrennt man auch am Ende Menschen.”"]
+];
+
+/* ---------- DATA: open vragen ---------- */
+const OPEN = [
+ // Geschiedenis
+ ["Geschiedenis","Hoe is de Oud-Engelse literatuur bewaard gebleven en in welke taal?","Door geleerde monniken die volksverhalen opschreven in manuscripten en kronieken (o.a. de Anglo-Saxon Chronicle). Niet in het Latijn, maar in het Oud-Engels, de taal van de Angelsaksen."],
+ ["Geschiedenis","Wat is ‘fusion’ en waarom weten we niet precies hoe de oorspronkelijke Angelsaksische verhalen klonken?","Fusion = inpassing van christelijke normen en waarden in de heidense traditie en krijgerscultuur (eer, broederschap, gemeenschapszin). Omdat christelijke monniken de verhalen opschreven, weten we niet hoeveel van het heidense origineel over is."],
+ ["Geschiedenis","Wat veranderde er na 1066 voor de Engelse taal en literatuur?","Na de Battle of Hastings domineerden de Fransen: Frans werd de taal van hof en literatuur (bv. koning Arthur eerst in het Frans), Engels de taal van de gewone man. Feodaal stelsel. Pas in 1390 schreef Chaucer weer in (Midden-)Engels: de Canterbury Tales."],
+ ["Geschiedenis","Waarom was het Globe Theatre bijzonder en hoe was het ingedeeld?","Permanent theater van Shakespeare waar alle rangen en standen kwamen; plek om religieuze, morele en politieke kwesties op vermakelijke wijze te bespreken. Groundlings (armen) stonden in de pit in de open lucht; rijkere burgers zaten op de galerijen; de rijksten naast het podium (om gezien te worden)."],
+ ["Geschiedenis","Noem drie kenmerken van Shakespeares werk en drie uitdrukkingen die van hem komen.","Tragedies, komedies en historische stukken (en sonnetten); kwesties van morele, politieke en religieuze aard; populair, herkenbare karaktertrekken. Uitdrukkingen o.a.: a laughing stock, as dead as a doornail, mum’s the word, vanish into thin air, in stitches, a sorry sight, in a pickle, fair play, break the ice, love is blind, a heart of gold."],
+ ["Geschiedenis","Welk nieuw genre ontstond in de 18e eeuw en waarom?","De novel (roman): de welvarende middenklasse wilde lezen over de alledaagse werkelijkheid. Schrijvers als Defoe (Robinson Crusoe, 1719) presenteerden verzonnen verhalen als waargebeurd. Swift schreef de satire Gulliver’s Travels (1726)."],
+ ["Geschiedenis","Welke twee genres speelden in op het 18e-eeuwse sentimentalisme? Leg uit.","Gothic novel: beschrijft uitsluitend de emotie angst. Mock epic: gedichten in klassieke epische stijl die spotten met mensen die niet voldoen aan de normen van redelijkheid en wit (spitsvondigheid)."],
+ ["Geschiedenis","Koppel de 19e-eeuwse schrijvers aan hun onderwerp: Scott, Austen, Dickens, Brontës, Wilde.","Walter Scott: idealiseerde de Middeleeuwen (Ivanhoe). Jane Austen: gevaar van emotie en intuïtie in man-vrouwrelaties (Pride and Prejudice). Dickens: kindonvriendelijke samenleving (Oliver Twist). Brontës: positie van de vrouw (Jane Eyre, Wuthering Heights). Wilde: huichelachtige Victoriaanse samenleving (The Importance of Being Earnest)."],
+ ["Geschiedenis","Wat geloofden de transcendentalisten, en wat waren dime novels?","Transcendentalisten (VS): goedheid van de mens, eenheid van mens en natuur, het goddelijke ervaren via individuele zelfontplooiing. Dime novels: goedkope stuiverromans (eind 19e eeuw), lopendebandwerk over het avontuurlijke Westen."],
+ // Stromingen
+ ["Stromingen","Wat veranderde er door de Eerste Wereldoorlog in kunst en literatuur?","Het positieve mens- en wereldbeeld werd pessimistisch. De aandacht verschoof van het fysieke (omgeving, uiterlijk) naar de psyche: innerlijke, soms perverse drijfveren en de verscheurdheid van de mens."],
+ ["Stromingen","Leg uit dat kunstenaars soms ‘seismografen’ zijn, met het citaat van Heine.","Heine: “Dort wo man Bücher verbrennt, verbrennt man auch am Ende Menschen.” Kunstenaars voelen het aankomen: na de boekverbrandingen van 1933 (Hitler/Goebbels) volgde de vernietiging van mensen in de concentratiekampen."],
+ ["Stromingen","Wat verandert er in het modernisme t.a.v. het individu en t.a.v. de werkelijkheid?","Individu: niet meer heel, mooi of in harmonie, maar vervormd, gefragmenteerd, in meerdere identiteiten uiteengevallen. Werkelijkheid: niets is wat het lijkt; de werkelijkheid valt uiteen in meerdere werkelijkheden naast elkaar."],
+ ["Stromingen","Geef vier kenmerken van het literair expressionisme.","1 geen realistische weergave maar abstracte beelden en gevoelens in krachtige, kleurrijke taal; 2 karakter/ziel belangrijker dan uiterlijk; 3 nieuwe woorden worden gecreëerd; 4 emoties staan centraal; (5 vrij vers: geen rijm, geen regelmaat)."],
+ ["Stromingen","Waar komt de naam dadaïsme vandaan en wat houdt het in?","‘Dada’ komt uit babybrabbeltaal. Dadaïsten wilden terug naar kinderlijke creativiteit om de zinloosheid van de wereld te benadrukken. Collage was populair: alle werkelijkheden gecombineerd tot een nieuwe werkelijkheid."],
+ ["Stromingen","Wat hield het literair surrealisme in?","Het onderbewustzijn speelt een hoofdrol: fantasie, intuïtie, dromen, beelden- en gedachtestromen (vgl. stream of consciousness)."],
+ ["Stromingen","Leg stream of consciousness uit.","De schrijver bootst het denken na met een ononderbroken stroom van ideeën, gevoelens, observaties en herinneringen. De verteller richt zich zelden tot de lezer; gedachten worden niet afgemaakt, zinnen onderbroken, interpunctie weggelaten, tekst gefragmenteerd."],
+ ["Stromingen","Wat zijn de vier hoofdkenmerken van het modernisme?","A Kunstenaar/kunstwerk is autonoom (niet meer geleid door religie, politiek, taal, ratio, esthetiek). B Objectief: zoekt universele waarheden. C Schetst een problematische werkelijkheid en zoekt de oorzaken. D De vorm staat in dienst van die zoektocht (universele thema’s, observerende/twijfelende hoofdpersoon, experimenteren met vorm)."],
+ ["Stromingen","Leg met Conrad, Owen en Orwell uit dat de modernist een problematische werkelijkheid schetst en de oorzaken zoekt.","Na Freud, Einstein, kolonialisme en WO I wordt de werkelijkheid chaotisch en afschuwelijk. Conrad: zwarte kant van de mens in Kurtz, los van de beschaving in de jungle. Owen: afslachting van een soldaat die gelokt werd met ‘dulce et decorum est’. Orwell: de machthebber (Big Brother) die alles beheerst via nepnieuws, camera’s, denkpolitie, marteling, propaganda."],
+ ["Stromingen","Noem de terugkerende vormkenmerken van modernistische werken, met voorbeelden.","1 Universele thema’s: dood (Dulce et Decorum Est), identiteit (Holden), de psyche (Kurtz, Jack, machthebbers in 1984). 2 Een observerende hoofdpersoon die niet oordeelt (Marlow, verteller in LotF, Henry in A Farewell to Arms). 3 Experimenteren met vorm: dada, stream of consciousness, hard-boiled, kubisme, Nieuwe Zakelijkheid."],
+ ["Stromingen","Wat waren kenmerken van de jaren 60 en hoe zie je dat terug in de literatuur van de jaren 60–80?","Jaren 60: verzet tegen materialisme, gezag, burgerlijkheid, wapenwedloop, Vietnam; rock-’n-roll, flower power, drugs, oosterse mystiek, seksuele revolutie, vrouwenemancipatie, underground. Literatuur: afwijzen van gevestigde normen, intens leven, aandacht voor dagelijkse werkelijkheid, realistische/psychologische roman, democratisering (gewone taal, strips, SF, fantasy, pockets), aandacht voor vrouwelijke schrijvers."],
+ ["Stromingen","Wat waren The Troubles, welke twee moorden kenmerkten de jaren 60 in Amerika, en wat is faction?","The Troubles: gewelddadige strijd tussen katholieken en protestanten in Noord-Ierland. Moorden: John F. Kennedy en Martin Luther King. Faction: versmelting van feit en fictie; waargebeurde gebeurtenissen verteld met romantechnieken."],
+ ["Stromingen","Postmodernisme: wat betekent ‘literaire grenzen vervagen’ en hoe wordt de versplintering vormgegeven?","Genres die vroeger geen literatuur waren worden serieus genomen: strips, detectives, thrillers, SF, fantasy, popteksten. Versplintering: verschillende stijlen door elkaar, elementen uit film, tv, muziek en literaire taal."],
+ ["Stromingen","Wat zijn de hoofdkenmerken van het postmodernisme en hoe laten schrijvers die zien?","A Geen objectieve, universele werkelijkheid: iedereen leeft in zijn eigen subjectieve wereld, niemand heeft de waarheid. B De werkelijkheid is chaotisch/absurd: verschillende stemmen en perspectieven, teksten uit andere tijden en media, geen chronologie, verschillende talen, langs elkaar heen praten, stiltes."],
+ // Auteurs
+ ["Conrad","Waar gaat Heart of Darkness letterlijk over? Geef ook een letterlijke en figuurlijke interpretatie van de titel.","Marlow vertelt op een boot op de Thames over zijn reis naar Belgisch Congo om ivoorhandelaar Kurtz te ontmoeten. Kurtz blijkt alle beschaving verloren en zich als een beest te gedragen; hij sterft op de boot terug (“The horror, the horror!”). Titel letterlijk: de donkere jungle. Figuurlijk: het duistere hart van Kurtz en van de mens in het algemeen."],
+ ["Conrad","Wat is het modernistische doel van Conrad?","De psyche van de mens tonen: de diepere slechte, perverse drijfveren. Rond 1900 was Freud bekend; dat literatuur hierover ging, was nieuw."],
+ ["Conrad","Waarom beschrijft Marlow de boekhouder bewonderend, en wat wil Conrad daarmee bij de lezer bereiken?","Wij moeten het juist vreemd vinden: een man in hagelwitte kleding in een stoffige chaos, die de ‘wilden’ haat en zich ergert aan een stervende man omdat die lawaai maakt. 1 De lezer wordt argwanend over de boekhouder (de moderne mens). 2 De lezer gaat zich afvragen wat het Westen daar doet: de westerling verliest zijn medemenselijkheid door alleen op cijfers en handel te letten."],
+ ["Conrad","Wat bedoelt Kurtz met “The horror, the horror”?","Kurtz is ver van beschaving en moraal een beest geworden en beseft op de terugweg wat hij heeft gedaan. Op een hoger niveau: wat heeft het Westen gedaan in de koloniën? Onder het mom van welvaart, beschaving en religie ging het alleen om eigenbelang."],
+ ["Conrad","Heart of Darkness is een raamvertelling. Welke twee verhalen zijn er en wat zegt het binnenverhaal over het buitenverhaal?","Buitenverhaal: Marlow op de boot op de Thames in het donkere Londen. Binnenverhaal: de tocht naar Kurtz. Gezien de wandaden van westerlingen vraag je je af waar het duistere hart zit: in de jungle of in Londen/het Westen."],
+ ["Owen","Verklaar ‘misty panes’ en ‘the green sea’. Wie is ‘my friend’ en wie zijn de ‘children ardent for some desperate glory’?","Misty panes = beslagen/vieze glazen van het gasmasker. Green sea = het geelgroene chloorgas. My friend = Jessie Pope, die oorlogsverheerlijkende gedichten schreef. De kinderen = jonge mannen die door stoere verhalen het leger in willen."],
+ ["Owen","Hoe laat het gedicht zien dat ‘Dulce et decorum est pro patria mori’ een leugen is, en waarom is het modernistisch?","Er is niets heldhaftigs aan: het toont gruwelijke beelden van een stervende medesoldaat na een gasaanval. Modernistisch: pessimistisch wereldbeeld van vernieling, haat en lijden; de mens wordt letterlijk en figuurlijk opgeblazen."],
+ ["Owen","Welke stijlfiguur gebruikt Owen om oorlogsgeluid na te bootsen? Geef voorbeelden.","Onomatopee (klanknabootsing). Plofklanken: bent, beggars, knock, coughing, blood, choking. Sisklanken: sacks, sludge, stumbling, sea, sight, sick of sin."],
+ ["Owen","Beschrijf de situatie in de loopgraven en leg Remembrance Day/poppies uit.","Snipers en No man’s land; ziektes door ratten; luizen en neten in kleren en baarden; zwerende voeten door kou, nattigheid en geen sanitair; trench fever; ondraaglijke stank. Remembrance Day: 11 november (wapenstilstand 1918, 11e dag, 11e maand, 11 uur), 2 minuten stilte. Poppies: bloeiden als eerste weer op de slagvelden in Vlaanderen; symbool van herinnering; verkocht voor veteranen."],
+ ["Hemingway","Is er in het fragment uit A Farewell to Arms iets heldhaftigs aan hoe Henry gewond raakt? Wie hoort hij schreeuwen?","Nee, het is een exacte weergave van de feiten; geen woord is bedoeld om extra emotie op te roepen. Hij hoort zichzelf schreeuwen. (Warme, natte benen = zijn eigen bloed. Emotie: angst, genoemd in de laatste zin.)"],
+ ["Hemingway","Noem kenmerken van de hard-boiled schrijfstijl.","Kort, bondig, zakelijk; emotieloos; geen bespiegelingen, geen verheldering/uitleg, geen versieringen (bijwoorden, bijvoeglijke naamwoorden, bijzinnen die emotie opblazen), geen lange dialogen (“That was a big trench mortar.” “Yes, sir.”)."],
+ ["Hemingway","Maak hard-boiled: “…then I heard close to me someone moaning in severe pain: ‘Mamma mia!’ With great effort I pulled and twisted… With a great shock I saw it was Passini. When I touched him he screamed fiercefully.”","…then I heard close to me someone saying: “Mamma mia! Oh, Mamma mia!” I pulled and twisted and got my legs loose finally and turned around and touched him. It was Passini. When I touched him he screamed. (Alles wat emotie versterkt is weg: ‘moaning in severe pain’, ‘with great effort’, ‘with a great shock’, ‘fiercefully’, ‘terrified’, ‘horrible’, ‘creepily’.)"],
+ ["Hemingway","Leg de term Lost Generation uit en noem redenen waarom deze schrijvers naar Europa gingen.","Amerikaanse literaire beweging tussen WO I en II, vaak in Parijs; geraakt door de oorlog: wat zijn eer, vaderlandsliefde en geloof nog waard? Redenen: hoop verloren door de oorlog, racisme en rassenrellen ontvluchten, censuur ontsnappen/artistieke vrijheid, genoeg van materialisme van de rijken, American Dream in diggelen, geen geloof in de traditionele manier van leven."],
+ ["Fitzgerald","Wat zijn de kenmerken van de Jazz Age / Roaring Twenties? Wat zijn speakeasies en wat was de Prohibition?","Onbegrensd consumeren (eerst kopen, later betalen), feesten, illegale drank, maffia/Al Capone, jazz, flappers die de Charleston dansen, afbraak van de moraal; eindigt met de beurscrash 1929 en de Great Depression. Speakeasies: illegale dranklokalen. Prohibition: grondwettelijk alcoholverbod 1920–1933."],
+ ["Fitzgerald","Leg met voorbeelden uit dat Gatsby’s welvarende leven schone schijn is.","Hij is eenzaam in zijn grote huis, zonder echte vrienden; lege boeken in zijn kast; rijkdom en feesten alleen om Daisy te winnen, maar zij blijft bij Tom en laat hem opdraaien voor het ongeluk; bijna niemand op zijn begrafenis; geld verdiend met illegale drankhandel en gestolen aandelen; hij woont in West Egg (nieuw geld, minder moraal) en niet in East Egg (oud geld)."],
+ ["Fitzgerald","Hoe verschilt Gatsby’s American Dream van de oorspronkelijke uit de 19e eeuw?","Oorspronkelijk: vrijheid en kansen om jezelf te ontwikkelen en gelukkig te worden, ongeacht afkomst (in de praktijk alleen voor witte Amerikanen). In de 20e eeuw: geld verdienen op welke manier dan ook; moraal en zelfontplooiing doen er niet meer toe."],
+ ["Fitzgerald","Wat zegt het keukentafelfragment over Tom & Daisy, over Daisy, over Gatsby en over Nick?","Tom en Daisy zijn nog vertrouwd en intiem (hand vast) en zweren samen: Gatsby krijgt de schuld. Daisy houdt niet echt van Gatsby, is onbetrouwbaar. Gatsby is blind voor haar bedrog en eenzaam (staart ’s nachts naar de overkant). Nick doorziet het: “I left him standing there in the moonlight — watching over nothing.”"],
+ ["Orwell","Wat gebeurt er tijdens de haatsessie en waarom is Goldstein zo belangrijk?","De groep kijkt naar staatsvijand Goldstein op een scherm. Eerst rustig, maar ze steken elkaar aan tot iedereen, ook tegen zijn wil, woedend is (“It was impossible to avoid joining in”, “even against one’s own will”). Goldstein is de gemeenschappelijke vijand waardoor het volk achter de Partij gaat staan: een truc die leiders nog steeds gebruiken."],
+ ["Orwell","Leg uit: Big Brother is watching you, dystopie, newspeak, oldthink, crimethink, thought police.","Big Brother = gezicht van de Partij, houdt iedereen in de gaten via camera’s en infiltranten (symbool: Stalin). Dystopie = samenleving met alleen akelige kenmerken. Newspeak = aangepaste taal zonder kritische woorden. Oldthink = denken aan de vrijheid van vroeger. Crimethink = verboden gedachten. Thought police = denkpolitie die gedachten en uitspraken controleert."],
+ ["Orwell","In welk opzicht is Orwell modernistisch en waarvoor wil hij ons waarschuwen?","Hij schrijft over het failliet van de beschaving en het afbrokkelen van het mooie mensbeeld; aanklacht tegen Stalin en nazi-Duitsland; mensen worden robots. Waarschuwing: het sluipende, slinkse proces waarin leiders steeds meer macht pakken en misbruiken; vrijheden worden één voor één afgepakt."],
+ ["Orwell","Hoe geloofwaardig is Orwells visie (1948) nu? Betrek de macht van het scherm/de camera.","Eigen mening, maar onderbouw met: macht van Google/sociale media, camera’s overal, opsporingsnetwerken, nepnieuws en beïnvloeding van verkiezingen, surveillance in China. Het scherm dat jou bekijkt lijkt heel actueel."],
+ ["Golding","Welke overtuiging werkt Golding uit in Lord of the Flies, en met welke techniek?","Primitieve driften (geweld, machtswellust, barbarij) zitten van nature in de mens naast fatsoen; de primitieve kant wint uiteindelijk. Techniek: allegorie: de werkelijke boodschap verteld in andere beelden, door het hele boek heen."],
+ ["Golding","Hoe verwerkt Golding zijn overtuiging in het verhaal? Hoe maakt Jack de kinderen bang?","Strijd tussen de sociale kant (Ralph en Piggy) en de primitieve ‘recht van de sterkste’-kant (Jack). Het instinct om eigen verlangens te bevredigen blijkt sterker. Jack creëert een gemeenschappelijke vijand (the beast) en belooft bescherming met zijn jagersgroep. Ralph: “Use your common sense. There is no beast!”"],
+ ["Golding","Wat betekenen de conch en de bril van Piggy, en wat gebeurt ermee?","Conch (schelp) = beschaving, orde, democratie: wie hem vasthoudt mag praten. Bril = helder zien en oordelen, verstand. De schelp verliest steeds meer waarde; als Piggy door een rotsblok wordt gedood, breekt de schelp in duizend stukjes en is het laatste restje beschaving weg. De bril wordt van zijn gezicht geslagen: einde van helder zien."],
+ ["Golding","Wordt Goldings overtuiging bevestigd of weerlegd door het echte verhaal van ‘Ata (Bregman)?","Weerlegd. Zes jongens uit Tonga strandden in 1965 ruim een jaar op ‘Ata en werkten perfect samen: moestuin, wateropvang in boomstammen, sportschool, badmintonveld, kippenhok, permanent vuur, werken in duo’s volgens rooster, ruzies oplossen (uit elkaar en daarna sorry), muziek en gebed, verzorging van een jongen met een gebroken been."],
+ ["Salinger","Wat is het letterlijke en figuurlijke gevaar waartegen Holden als ‘catcher in the rye’ de kinderen wil beschermen?","Letterlijk: kinderen die vanuit het roggeveld in de afgrond vallen. Figuurlijk: de volwassen wereld (die nep en niet meer leuk is); hij wil hun onschuld redden."],
+ ["Salinger","Beschrijf Holdens taalgebruik en de vertelwijze.","Jongens-/spreektaal uit de jaren 50: direct, natuurlijk, recht voor zijn raap; past bij zijn leeftijd en gevoel (“and all”, “I don’t give a damn”, “this guy”). Retrospectief verteld."],
+ ["Salinger","Beschrijf het contrast tussen Holden en Phoebe.","Phoebe: gezagsgetrouw, leeft in de paradijselijke kinderwereld, geen problemen met zichzelf, vraagt zich af wat vader ervan vindt. Holden: stelt gezag ter discussie, vindt volwassenen phony, weet niet wat hij met zichzelf aan moet, stoot volwassenen af maar zoekt ook hulp (Mr Antolini), zit niet lekker in zijn vel."],
+ ["Salinger","Wat speelt er in The Catcher in the Rye behalve puberproblemen? Kijk naar de publicatiedatum en de schrijver.","Gepubliceerd in 1951. Salinger werd volwassen in en rond WO II: antisemitisme in Wenen, invasie in Normandië, trauma; hij zag wat volwassenen elkaar aandoen, en de atoombommen op Hiroshima en Nagasaki. Het verlies van onschuld gaat dus ook over een hele generatie."],
+ ["Rushdie","Welk beeld krijg je van dokter Aziz en van Ghani in het fragment uit Midnight’s Children?","Aziz: in het Westen opgeleide dokter met andere denkbeelden (“you Europe-returned chappies forget certain things”), raakt licht wanhopig (“a frantic note crept into Aziz’s voice”). Ghani: beschermend, zeer conservatief, maar vindingrijk (vindt een oplossing om zijn dochter toch te laten onderzoeken) en humoristisch."],
+ ["Rushdie","Wat is magisch realisme en waarom gebruikt Rushdie het?","Fantasie en wonderlijke gebeurtenissen versmelten met de werkelijkheid. Zo kan Rushdie satirisch commentaar geven op de sociale en politieke situatie/geschiedenis van India. (Orwell gebruikt ook fantasie, maar laat de echte werkelijkheid buiten het boek.)"],
+ ["Rushdie","Wat is een fatwa en wat is de discussie rond The Satanic Verses?","Fatwa: juridisch advies in de islam door een wetsgeleerde, niet per se bindend; voor Rushdie een doodvonnis. Critici: hij riep het over zichzelf af. Tegenargument: in het vrije Westen moet je alles kunnen zeggen zonder daarvoor met je leven te betalen; ga in gesprek. Rushdie: hij viel niet de profeet aan maar volgelingen die de leer misbruiken; als hij alleen politiek correct mag schrijven, kan hij net zo goed stoppen."],
+ ["Smith","Hoe wordt Archie gered, en welke argumenten gebruikt Mo?","Door toeval: Mo treft hem in zijn auto en stuurt hem weg, en redt zo onbedoeld zijn leven. Mo: ‘This place kosher’ (verwijzing naar halal/uitgebloed vlees) en ‘we’re not licensed for…’ Mo is zakelijk: hij wil zijn werk doen volgens de regels van zijn geloof en de Engelse autoriteiten."],
+ ["Smith","Wat is hysterisch realisme en hoe zie je het in White Teeth?","Uitgebreide, licht absurde verhaallijnen en personages contrasteren met een precieze weergave van sociale verschijnselen. In White Teeth: absurde toevallige ontmoetingen tegenover een nauwkeurig beeld van eerste- en tweede-generatie immigranten in Londen (assimilatie). Ook: via media staat iedereen met iedereen in contact, wat het leven absurd maakt."],
+ ["Smith","Hoe is het multi-etnische Londen ontstaan, en wat kan de titel White Teeth betekenen?","Slavenhandel (Afrika), aardappelhongersnood (Ierland, 1840), India als kolonie (o.a. WO I), arbeiders uit Polen en Italië, Caribisch gebied (Jamaica) na WO II. Titel: iedereen heeft witte tanden (gelijkheid), maar tanden zijn ook uniek en worden gebruikt voor identificatie (identiteit)."],
+ ["Smith","Hoe zie je tolerantie en verbroedering terug in het fragment?","Mo helpt Archie toch en geeft advies, terwijl hij ook boos, onverschillig had kunnen zijn of de politie had kunnen bellen. Hij ziet de mens Archie, niet iemand uit een andere cultuur."]
+];
+
+/* ---------- DATA: quiz (meerkeuze) ---------- */
+const QUIZ = [
+ ["Wie schreef de Canterbury Tales (1390)?",["Geoffrey Chaucer","William Shakespeare","Daniel Defoe","Walter Scott"],0],
+ ["Wat gebeurde er in 1066?",["Battle of Hastings: de Fransen veroveren Engeland","Beowulf wordt opgeschreven","Het Globe Theatre wordt gebouwd","Chaucer schrijft in het Engels"],0],
+ ["Welke periode is Midden-Engels?",["1100–1500","450–1100","1500–heden","700–1066"],0],
+ ["Wat is ‘fusion’?",["Christelijke waarden ingepast in heidense krijgerscultuur","Mengen van Frans en Engels","Feit en fictie door elkaar","Stijlen uit film en literatuur door elkaar"],0],
+ ["Waar stonden de groundlings in het Globe Theatre?",["In de pit, in de open lucht","Op de galerijen","Naast het podium","Op een wagen"],0],
+ ["Wat is blank verse?",["Gedichten zonder eindrijm","Gedichten van 14 regels","Gedichten zonder regelmaat én zonder rijm","Spotgedichten in epische stijl"],0],
+ ["Welk genre beschreef uitsluitend de emotie angst?",["Gothic novel","Mock epic","Comedy of manners","Dime novel"],0],
+ ["‘Wit’ betekent…",["spitsvondigheid: iets intelligents én grappigs zeggen","wijsheid","satire","rationalisme"],0],
+ ["Wie schreef over de positie van de vrouw in Jane Eyre en Wuthering Heights?",["De zussen Brontë","Jane Austen","Charles Dickens","Oscar Wilde"],0],
+ ["Wie bekritiseerde de huichelachtige Victoriaanse samenleving?",["Oscar Wilde in The Importance of Being Earnest","Dickens in Oliver Twist","Walter Scott in Ivanhoe","Keats in Ode to Autumn"],0],
+ ["Wat geloofden de transcendentalisten?",["In de goedheid van de mens en eenheid met de natuur","Dat de mens van nature slecht is","Dat literatuur goedkoop moest zijn","Dat de rede belangrijker is dan emotie"],0],
+ ["Het modernisme laat een verschuiving zien van…",["optimistisch naar pessimistisch; van uiterlijk naar innerlijk","pessimistisch naar optimistisch","innerlijk naar uiterlijk","religieus naar nog religieuzer"],0],
+ ["Een autonome kunstenaar…",["laat zich niet leiden door regels van religie, politiek, taal of esthetiek","schrijft alleen over zichzelf","werkt in opdracht van de kerk","volgt de regels van de ratio"],0],
+ ["Welke stroming komt van babybrabbeltaal?",["Dadaïsme","Surrealisme","Expressionisme","Kubisme"],0],
+ ["Bij welke stroming staat het onderbewustzijn centraal?",["Surrealisme","Nieuwe Zakelijkheid","Hard-boiled","Faction"],0],
+ ["Welke schilder maakte volgens de les het eerste moderne schilderij (de mens in stress)?",["Edvard Munch","Ilya Repin","Renoir","Picasso"],0],
+ ["Welk boek geldt als het eerste modernistische boek?",["Heart of Darkness","The Great Gatsby","1984","Robinson Crusoe"],0],
+ ["Heart of Darkness is een…",["raamvertelling","allegorie","dystopie","coming-of-age novel"],0],
+ ["Wie vertegenwoordigt in het Conrad-fragment de moderne mens?",["De boekhouder","Marlow","Kurtz","De stervende man"],0],
+ ["‘The green sea’ in Dulce et Decorum Est is…",["chloorgas","de zee bij Vlaanderen","het groene gras van No man’s land","het gasmasker"],0],
+ ["Wie is ‘my friend’ in Dulce et Decorum Est?",["Jessie Pope","Wilfred Owen zelf","de gestorven soldaat","George V"],0],
+ ["Welke stijlfiguur gebruikt Owen met plof- en sisklanken?",["Onomatopee","Allegorie","Stream of consciousness","Ironie"],0],
+ ["Waarom draagt men poppies op Remembrance Day?",["Ze bloeiden als eerste weer op de slagvelden in Vlaanderen","Ze zijn rood als de Britse vlag","Owen schreef er een gedicht over","Ze groeiden in de loopgraven"],0],
+ ["Hemingway was in 1918…",["ambulancechauffeur aan het Italiaanse front","journalist in Parijs","soldaat in de loopgraven in Vlaanderen","in Congo"],0],
+ ["Wat hoort NIET bij hard-boiled writing?",["veel bijvoeglijke naamwoorden die emotie versterken","korte zakelijke zinnen","geen bespiegelingen","geen lange dialogen"],0],
+ ["Wat waren speakeasies?",["Illegale dranklokalen","Radioprogramma’s","Jazzclubs voor rijken","Toespraken van politici"],0],
+ ["Waar woont Gatsby?",["West Egg (nieuw, soms illegaal geld)","East Egg (oud geld)","Manhattan","Chicago"],0],
+ ["Wat symboliseren de lege boeken in Gatsby’s bibliotheek?",["Materialisme zonder inhoud","Zijn liefde voor lezen","De censuur","De Prohibition"],0],
+ ["Wat doet het Ministry of Love in 1984?",["Martelen","Woorden herschrijven","Oorlog voeren","Huwelijken regelen"],0],
+ ["‘War is peace’ is een voorbeeld van…",["doublethink","oldthink","crimethink","thought police"],0],
+ ["Waarom is Goldstein belangrijk voor de Partij?",["Gemeenschappelijke vijand: volk gaat achter de Partij staan","Hij is de leider van de Partij","Hij bedacht newspeak","Hij is Winstons vriend"],0],
+ ["Wat symboliseert de conch in Lord of the Flies?",["Orde en democratie","Het beest","Jacht en geweld","Redding"],0],
+ ["Wie vertegenwoordigt in Lord of the Flies de primitieve kant?",["Jack","Ralph","Piggy","De verteller"],0],
+ ["Lord of the Flies is een allegorie. Dat betekent…",["de boodschap wordt door het hele boek in andere beelden verteld","het verhaal is waargebeurd","er komt een verhaal in een verhaal voor","fantasie en werkelijkheid lopen door elkaar"],0],
+ ["Wat weerlegt het verhaal van de jongens op ‘Ata (Bregman)?",["Goldings idee dat de primitieve kant wint","Orwells waarschuwing","De American Dream","Het magisch realisme"],0],
+ ["Wie is Phoebe?",["Holdens zusje","Holdens vriendin","Holdens moeder","Gatsby’s geliefde"],0],
+ ["Wat bedoelt Holden met ‘phony’?",["Onecht, nep","Eenzaam","Grappig","Kinderlijk"],0],
+ ["Welk genre hoort bij Salman Rushdie?",["Magisch realisme","Hysterisch realisme","Hard-boiled","Faction"],0],
+ ["Welk genre hoort bij White Teeth van Zadie Smith?",["Hysterisch realisme","Magisch realisme","Gothic novel","Stream of consciousness"],0],
+ ["Wat is faction?",["Versmelting van feit en fictie","Fictie over facties in Noord-Ierland","Een sciencefictiongenre","Spot met de hogere klasse"],0],
+ ["‘Literaire grenzen vervagen’ (postmodernisme) betekent…",["strips, thrillers, SF en popteksten worden serieus genomen","Engelse en Amerikaanse literatuur worden één","schrijvers gebruiken geen leestekens meer","boeken worden goedkoper"],0],
+ ["Wat zijn The Troubles?",["Het gewelddadige conflict tussen katholieken en protestanten in Noord-Ierland","De beurscrash van 1929","De moorden op JFK en MLK","De studentenprotesten van de jaren 60"],0],
+ ["Welke combinatie van auteur, werk en jaar klopt?",["Salinger – The Catcher in the Rye – 1951","Golding – 1984 – 1949","Orwell – Lord of the Flies – 1954","Fitzgerald – A Farewell to Arms – 1929"],0],
+ ["Welke auteur hoort bij het postmodernisme?",["Zadie Smith","Joseph Conrad","Wilfred Owen","Ernest Hemingway"],0]
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+let tab = "start";
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => go(b.dataset.tab));
+function go(t){
+  tab = t;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  window.scrollTo(0,0);
+  ({start:viewStart, overzicht:viewOverzicht, flash:viewFlash, open:viewOpen, quiz:viewQuiz})[t]();
+}
+
+/* ---------- START ---------- */
+function viewStart(){
+  const fl = store.get("flash", {}), op = store.get("open", {}), qb = store.get("quizBest", null);
+  const flKnown = Object.values(fl).filter(v => v === 2).length;
+  const opGood = Object.values(op).filter(v => v === 2).length;
+  $("#view").innerHTML = `
+  <div class="card">
+    <h2 style="margin-top:0">Zo leer je dit het best</h2>
+    <ol>
+      <li><b>Lees eerst het Overzicht</b>: de tijdlijn en het verschil tussen modernisme en postmodernisme. Dat is de rode draad door alle auteurs.</li>
+      <li><b>Begrippen</b>: oefen tot je ze allemaal ‘wist het’ hebt. Die gaan snel.</li>
+      <li><b>Open vragen</b>: dit lijkt het meest op de toets. Schrijf (of zeg hardop) eerst je eigen antwoord, kijk dan pas. Wees streng voor jezelf.</li>
+      <li><b>Quiz</b> als snelle check aan het eind.</li>
+      <li>Liever <b>4× een half uur</b> verspreid over een paar dagen dan één lange avond.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Jouw voortgang</h3>
+    <p class="small muted">Begrippen gekend: ${flKnown} / ${BEGRIPPEN.length}</p>
+    <div class="bar"><i style="width:${Math.round(100*flKnown/BEGRIPPEN.length)}%"></i></div>
+    <p class="small muted">Open vragen goed: ${opGood} / ${OPEN.length}</p>
+    <div class="bar"><i style="width:${Math.round(100*opGood/OPEN.length)}%"></i></div>
+    <p class="small muted">Beste quizscore: ${qb === null ? "nog niet gedaan" : qb + "%"}</p>
+    <div class="row" style="margin-top:10px"><button class="btn" id="reset">Voortgang wissen</button></div>
+  </div>
+  <div class="warn"><b>Let op, veelgemaakte fouten:</b> het is <i>Heart</i> of Darkness en <i>Kurtz</i> · Hastings = <i>1066</i> · in Dulce et Decorum Est is Owen zelf de ooggetuige · de <i>conch</i> (schelp) breekt als Piggy sterft door het rotsblok van Roger · Holdens <i>broertje</i> Allie stierf aan leukemie.</div>
+  `;
+  $("#reset").onclick = () => { if(confirm("Alle voortgang wissen?")){ store.set("flash",{}); store.set("open",{}); store.set("quizBest",null); viewStart(); } };
+}
+
+/* ---------- OVERZICHT ---------- */
+function viewOverzicht(){
+  const sub = store.get("ovSub","tijd");
+  $("#view").innerHTML = `
+    <div class="chips" id="ovchips">
+      <button class="chip" data-s="tijd">Tijdlijn tot 1900</button>
+      <button class="chip" data-s="strom">Stromingen</button>
+      <button class="chip" data-s="aut">Auteurs</button>
+    </div>
+    <div id="ovbody"></div>`;
+  const render = s => {
+    store.set("ovSub", s);
+    document.querySelectorAll("#ovchips .chip").forEach(c => c.classList.toggle("on", c.dataset.s === s));
+    $("#ovbody").innerHTML = s === "tijd" ? TIJD : s === "strom" ? STROM : AUT();
+  };
+  document.querySelectorAll("#ovchips .chip").forEach(c => c.onclick = () => render(c.dataset.s));
+  render(sub);
+}
+const TIJD = `
+<div class="card"><div class="tl">
+ <div class="p"><span class="when">450–1100 · Oud-Engels</span><b>Angelsaksen en monniken</b>
+  Monniken schrijven volksverhalen op, niet in het Latijn maar in het Oud-Engels. Anglo-Saxon Chronicle (ooggetuigenverslagen). De <i>scop</i> draagt met harp verhalen voor over helden en krijgerscultuur. Beowulf (± 700). <b style="display:inline">Fusion</b>: christelijke normen ingepast in heidense traditie.</div>
+ <div class="p"><span class="when">1066–1500 · Middeleeuwen / Midden-Engels</span><b>Franse overheersing</b>
+  Battle of Hastings 1066: Frans aan het hof, Engels voor de gewone man; feodaal stelsel. Koning Arthur eerst in het Frans. 1390: Geoffrey Chaucer, <i>Canterbury Tales</i>, in het Engels. Morality plays op wagens.</div>
+ <div class="p"><span class="when">1500–1700 · Renaissance &amp; Barok · Modern Engels</span><b>Shakespeare</b>
+  Hamlet (1602, “To be or not to be”), Romeo and Juliet. Tragedies, komedies, historische stukken, sonnetten; morele, politieke en religieuze kwesties; herkenbare karakters. Globe Theatre (permanent theater, alle standen; groundlings in de pit, rijken op galerijen). Uitdrukkingen: <i>a laughing stock, dead as a doornail, mum’s the word, vanish into thin air, in stitches, in a pickle, fair play, break the ice, love is blind</i>. Sonnet en blank verse (geen eindrijm).</div>
+ <div class="p"><span class="when">18e eeuw</span><b>De roman ontstaat</b>
+  Welvarende middenklasse wil lezen over het alledaagse → <i>novel</i>: Defoe, Robinson Crusoe (1719); Swift, Gulliver’s Travels (1726, satire). 1700–1750 nadruk op ratio; 1750–1800 op emotie (sentimentalisme) → <i>gothic novel</i> (angst) en <i>mock epic</i> (spot met wie niet voldoet aan redelijkheid en <i>wit</i>). <i>Comedies of manners</i>: satire op de hogere klasse.</div>
+ <div class="p"><span class="when">19e eeuw</span><b>Romantiek en Victoriaanse tijd</b>
+  Walter Scott (Ivanhoe, Middeleeuwen geïdealiseerd) · Jane Austen (Pride and Prejudice: gevaar van emotie/intuïtie in relaties) · Brontës (Jane Eyre, Wuthering Heights: positie van de vrouw) · Dickens (Oliver Twist: kindonvriendelijke samenleving) · romantische dichters Wordsworth, Coleridge, Keats (Ode to Autumn, 1819) · Oscar Wilde (The Importance of Being Earnest: huichelachtige Victorianen).<br>
+  <b style="display:inline">Amerika</b> (literatuur komt pas nu op): transcendentalisten (goedheid mens, eenheid met natuur, zelfontplooiing) · Edgar Allan Poe (griezelverhalen, onderbewustzijn) · Mark Twain, Huckleberry Finn (1884) · dime novels (stuiverromans, lopendebandwerk).</div>
+</div></div>`;
+const STROM = `
+<div class="card">
+ <h3 style="margin-top:0">Modernisme vs. postmodernisme</h3>
+ <table class="cmp"><colgroup><col class="k"><col><col></colgroup><thead><tr><th></th><th>Modernisme (± 1900–1980)</th><th>Postmodernisme (vanaf 1980)</th></tr></thead><tbody>
+  <tr><th>Aanleiding</th><td>WO I, Freud, Einstein, kolonialisme</td><td>Versplinterde, diverse wereld; media</td></tr>
+  <tr><th>Mensbeeld</th><td>Van rijk, mooi, goed, optimistisch → arm, angstig, slecht, pessimistisch, gefragmenteerd; van uiterlijk naar innerlijk</td><td>Iedereen leeft in zijn eigen subjectieve wereld</td></tr>
+  <tr><th>Werkelijkheid</th><td>Problematisch; de kunstenaar zoekt de oorzaken</td><td>Chaotisch, absurd; niemand heeft de waarheid</td></tr>
+  <tr><th>Waarheid</th><td>Objectief: zoek universele waarheden</td><td>Geen objectieve, universele werkelijkheid</td></tr>
+  <tr><th>Kunstenaar</th><td>Autonoom (vrij van religie, politiek, taal, ratio, esthetiek)</td><td>Grenzen vervagen: strip, thriller, SF, popteksten</td></tr>
+  <tr><th>Vorm</th><td>Universele thema’s, observerende hoofdpersoon, experimenteren met vorm</td><td>Stemmen, perspectieven, media en stijlen door elkaar; geen chronologie</td></tr>
+  <tr><th>Auteurs</th><td>Conrad, Owen, Hemingway, Fitzgerald, Orwell, Golding, Salinger</td><td>Rushdie (magisch realisme), Zadie Smith (hysterisch realisme)</td></tr>
+ </tbody></table>
+</div>
+<div class="card">
+ <h3 style="margin-top:0">Stromingen en technieken binnen het modernisme</h3>
+ <ul>
+  <li><b>Kunst als voorloper</b>: Ilya Repin toont voor het eerst armoede (niet alles is mooi); Edvard Munch maakt het eerste moderne schilderij (de mens in stress).</li>
+  <li><b>Expressionisme</b>: abstracte beelden en gevoelens in krachtige taal; ziel boven uiterlijk; nieuwe woorden; emotie centraal; vrij vers.</li>
+  <li><b>Dadaïsme</b>: ‘dada’ = babybrabbeltaal; kinderlijke creativiteit om de zinloosheid te tonen; collage.</li>
+  <li><b>Surrealisme</b>: onderbewustzijn, dromen, fantasie (‘wat is tijd?’).</li>
+  <li><b>Stream of consciousness</b>: ononderbroken gedachtestroom, onaf, weinig interpunctie.</li>
+  <li><b>Hard-boiled writing</b>: emotieloos, kort, zakelijk (Hemingway).</li>
+  <li><b>Kubisme</b>: mensen als abstracte figuren. <b>Nieuwe Zakelijkheid</b>: functioneel, emotieloos.</li>
+ </ul>
+</div>
+<div class="card">
+ <h3 style="margin-top:0">Tijdsbeeld 20e eeuw</h3>
+ <ul>
+  <li><b>Heine als seismograaf</b>: “Dort wo man Bücher verbrennt, verbrennt man auch am Ende Menschen.” (boekverbrandingen 1933 → concentratiekampen)</li>
+  <li><b>Jaren 20 (VS)</b>: Prohibition 1920–33, speakeasies, jazz age, Ku Klux Klan, beurscrash 1929.</li>
+  <li><b>Jaren 60</b>: rock-’n-roll, flower power, drugs, oosterse mystiek, seksuele revolutie, vrouwenemancipatie, underground; moorden op JFK en Martin Luther King.</li>
+  <li><b>Literatuur 60–80</b>: afwijzen van gevestigde normen, intens leven, dagelijkse werkelijkheid, realistische/psychologische roman, democratisering (gewone taal, strips, SF, pockets), meer vrouwelijke schrijvers.</li>
+  <li><b>The Troubles</b>: Noord-Ierland, katholieken vs. protestanten. <b>Faction</b>: feit + fictie.</li>
+ </ul>
+</div>`;
+function AUT(){
+  return AUTEURS.map(a => `
+  <details><summary><span><span class="t">${esc(a.n)}</span><br><span class="w">${esc(a.w)}</span></span><span class="tag">${esc(a.s.split(" · ")[0])}</span></summary>
+   <div class="bd">
+    <dl class="kv">
+     <dt>Jaar</dt><dd>${esc(a.j)}</dd>
+     <dt>Stroming</dt><dd>${esc(a.s)}</dd>
+     <dt>Waar gaat het over</dt><dd>${esc(a.over)}</dd>
+     <dt>Techniek</dt><dd>${esc(a.tech)}</dd>
+     <dt>Waarom (post)modern</dt><dd>${esc(a.mod)}</dd>
+    </dl>
+    ${a.cit ? `<blockquote>${esc(a.cit)}</blockquote>` : ""}
+    <h3>Onthouden</h3><ul>${a.extra.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+   </div></details>`).join("");
+}
+
+/* ---------- FLASHCARDS ---------- */
+let flDeck = [], flI = 0, flFlip = false, flReverse = false;
+function viewFlash(){
+  const st = store.get("flash", {});
+  const onlyUnknown = store.get("flOnly", true);
+  const idx = BEGRIPPEN.map((_,i)=>i).filter(i => !onlyUnknown || st[i] !== 2);
+  flDeck = shuffle(idx); flI = 0; flFlip = false;
+  const known = Object.values(st).filter(v => v === 2).length;
+  $("#view").innerHTML = `
+   <h2>Begrippen</h2>
+   <p class="small muted">Tik op de kaart om te draaien. ${known} van ${BEGRIPPEN.length} gekend.</p>
+   <div class="bar"><i style="width:${Math.round(100*known/BEGRIPPEN.length)}%"></i></div>
+   <div class="chips">
+     <button class="chip ${onlyUnknown?"on":""}" id="flOnly">Alleen nog niet gekend</button>
+     <button class="chip ${flReverse?"on":""}" id="flRev">Omgekeerd (uitleg → begrip)</button>
+   </div>
+   <div id="flcard"></div>`;
+  $("#flOnly").onclick = () => { store.set("flOnly", !onlyUnknown); viewFlash(); };
+  $("#flRev").onclick = () => { flReverse = !flReverse; viewFlash(); };
+  drawFlash();
+}
+function drawFlash(){
+  const box = $("#flcard");
+  if(!flDeck.length){
+    box.innerHTML = `<div class="card" style="text-align:center"><div class="score">🎉</div><p><b>Alles gekend!</b></p><p class="small muted">Zet “Alleen nog niet gekend” uit om alles nog eens te herhalen.</p></div>`;
+    return;
+  }
+  if(flI >= flDeck.length){ viewFlash(); return; }
+  const [t,d] = BEGRIPPEN[flDeck[flI]];
+  const front = flReverse ? `<div class="def">${esc(d)}</div>` : `<div class="term">${esc(t)}</div>`;
+  const back = flReverse ? `<div class="term">${esc(t)}</div>` : `<div class="term" style="font-size:1.1rem;margin-bottom:8px">${esc(t)}</div><div class="def">${esc(d)}</div>`;
+  box.innerHTML = `
+   <div class="card flash" id="fc"><div class="face">${flFlip ? back : front}${flFlip?"":`<p class="small muted" style="margin-top:14px">tik om te draaien</p>`}</div></div>
+   <p class="small muted" style="text-align:center">Kaart ${flI+1} van ${flDeck.length}</p>
+   <div class="row grow ${flFlip?"":"hidden"}" id="flBtns">
+     <button class="btn bad" id="flNo">Nog niet</button>
+     <button class="btn good" id="flYes">Wist ik!</button>
+   </div>`;
+  $("#fc").onclick = () => { flFlip = !flFlip; drawFlash(); };
+  if(flFlip){
+    const mark = v => { const st = store.get("flash",{}); st[flDeck[flI]] = v; store.set("flash", st);
+      if(v !== 2) flDeck.push(flDeck[flI]); // komt later terug
+      flI++; flFlip = false; drawFlash(); };
+    $("#flNo").onclick = () => mark(1);
+    $("#flYes").onclick = () => mark(2);
+  }
+}
+
+/* ---------- OPEN VRAGEN ---------- */
+const CATS = ["Alles","Geschiedenis","Stromingen","Conrad","Owen","Hemingway","Fitzgerald","Orwell","Golding","Salinger","Rushdie","Smith"];
+let opList = [], opI = 0, opShown = false;
+function viewOpen(){
+  const cat = store.get("opCat","Alles");
+  const only = store.get("opOnly", false);
+  const st = store.get("open", {});
+  opList = shuffle(OPEN.map((_,i)=>i).filter(i => (cat==="Alles" || OPEN[i][0]===cat) && (!only || st[i] !== 2)));
+  opI = 0; opShown = false;
+  $("#view").innerHTML = `
+   <h2>Open vragen</h2>
+   <p class="small muted">Dit lijkt het meest op de toets. Bedenk eerst zelf je antwoord en kijk dan pas.</p>
+   <div class="chips" id="cats">${CATS.map(c => `<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>
+   <div class="chips"><button class="chip ${only?"on":""}" id="opOnly">Alleen nog niet goed</button></div>
+   <div id="opbox"></div>`;
+  document.querySelectorAll("#cats .chip").forEach(c => c.onclick = () => { store.set("opCat", c.dataset.c); viewOpen(); });
+  $("#opOnly").onclick = () => { store.set("opOnly", !only); viewOpen(); };
+  drawOpen();
+}
+function drawOpen(){
+  const box = $("#opbox");
+  if(!opList.length){ box.innerHTML = `<div class="card" style="text-align:center"><div class="score">🎉</div><p><b>Alle vragen in dit onderdeel goed!</b></p><p class="small muted">Kies een ander onderdeel of zet het filter uit.</p></div>`; return; }
+  if(opI >= opList.length){
+    const st = store.get("open",{});
+    const good = opList.filter(i => st[i]===2).length;
+    box.innerHTML = `<div class="card" style="text-align:center"><p class="muted">Ronde klaar</p><div class="score">${good} / ${opList.length}</div><p class="small muted">goed beantwoord</p><button class="btn primary" id="again">Nieuwe ronde</button></div>`;
+    $("#again").onclick = viewOpen; return;
+  }
+  const [c,q,a] = OPEN[opList[opI]];
+  const draft = store.get("draft_"+opList[opI], "");
+  box.innerHTML = `
+   <div class="card">
+     <span class="tag">${esc(c)} · vraag ${opI+1}/${opList.length}</span>
+     <p style="font-weight:600;margin-top:6px">${esc(q)}</p>
+     <textarea id="ans" placeholder="Typ hier je antwoord (of zeg het hardop)…">${esc(draft)}</textarea>
+     <div class="row" style="margin-top:10px">
+       <button class="btn primary ${opShown?"hidden":""}" id="show">Toon modelantwoord</button>
+       <button class="btn ${opShown?"hidden":""}" id="skip">Overslaan</button>
+     </div>
+     <div class="${opShown?"":"hidden"}">
+       <div class="model"><b>Modelantwoord</b><br>${esc(a)}</div>
+       <p class="small muted" style="margin:12px 0 6px">Hoe ging het? Wees eerlijk; foute vragen komen terug.</p>
+       <div class="row grow">
+         <button class="btn bad" data-v="0">Fout</button>
+         <button class="btn mid" data-v="1">Half</button>
+         <button class="btn good" data-v="2">Goed</button>
+       </div>
+     </div>
+   </div>`;
+  $("#ans").oninput = e => store.set("draft_"+opList[opI], e.target.value);
+  if(!opShown){
+    $("#show").onclick = () => { opShown = true; drawOpen(); };
+    $("#skip").onclick = () => { opI++; drawOpen(); };
+  } else {
+    box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+      const v = +b.dataset.v, id = opList[opI];
+      const st = store.get("open",{}); st[id] = v; store.set("open", st);
+      store.set("draft_"+id, "");
+      if(v < 2 && !opList.slice(opI+1).includes(id)) opList.splice(Math.min(opList.length, opI+4), 0, id);
+      opI++; opShown = false; drawOpen();
+    });
+  }
+}
+
+/* ---------- QUIZ ---------- */
+let qz = [], qi = 0, qScore = 0, qAnswered = false;
+function viewQuiz(){
+  qz = shuffle(QUIZ).slice(0, 15).map(([q,opts,c]) => {
+    const o = shuffle(opts.map((t,i)=>({t, ok:i===c})));
+    return {q, o};
+  });
+  qi = 0; qScore = 0; qAnswered = false;
+  $("#view").innerHTML = `<h2>Snelquiz</h2><p class="small muted">15 willekeurige meerkeuzevragen uit alle stof (er zijn er ${QUIZ.length}).</p><div id="qbox"></div>`;
+  drawQuiz();
+}
+function drawQuiz(){
+  const box = $("#qbox");
+  if(qi >= qz.length){
+    const pct = Math.round(100*qScore/qz.length);
+    const best = store.get("quizBest", null);
+    if(best === null || pct > best) store.set("quizBest", pct);
+    box.innerHTML = `<div class="card" style="text-align:center"><p class="muted">Klaar!</p><div class="score">${qScore} / ${qz.length}</div><p>${pct >= 80 ? "Sterk! Ga door met de open vragen." : pct >= 55 ? "Aardig op weg. Herhaal de onderdelen waar je twijfelde." : "Lees het Overzicht nog eens en probeer opnieuw."}</p><button class="btn primary" id="qa">Nieuwe quiz</button></div>`;
+    $("#qa").onclick = viewQuiz; return;
+  }
+  const item = qz[qi];
+  box.innerHTML = `
+   <div class="card">
+    <span class="tag">Vraag ${qi+1}/${qz.length} · score ${qScore}</span>
+    <div class="bar"><i style="width:${Math.round(100*qi/qz.length)}%"></i></div>
+    <p style="font-weight:600">${esc(item.q)}</p>
+    ${item.o.map((o,i) => `<button class="btn opt" data-i="${i}">${esc(o.t)}</button>`).join("")}
+    <div class="row hidden" id="qnext" style="margin-top:8px"><button class="btn primary" id="qn">Volgende →</button></div>
+   </div>`;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if(qAnswered) return; qAnswered = true;
+    const o = item.o[+b.dataset.i];
+    if(o.ok) qScore++; else b.classList.add("wrong");
+    box.querySelectorAll(".opt").forEach((bb,j) => { if(item.o[j].ok) bb.classList.add("right"); bb.disabled = true; });
+    $("#qnext").classList.remove("hidden");
+    $("#qn").onclick = () => { qi++; qAnswered = false; drawQuiz(); };
+  });
+}
+
+go("start");
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

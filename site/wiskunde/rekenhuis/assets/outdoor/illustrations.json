@@ -1,0 +1,708 @@
+[
+  {
+    "id": "garden-tree",
+    "width": 2,
+    "depth": 2,
+    "height": 160,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-tree-0.svg",
+        "assets/outdoor/garden-tree-1.svg",
+        "assets/outdoor/garden-tree-2.svg",
+        "assets/outdoor/garden-tree-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-shrub",
+    "width": 1,
+    "depth": 1,
+    "height": 42,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-shrub-0.svg",
+        "assets/outdoor/garden-shrub-1.svg",
+        "assets/outdoor/garden-shrub-2.svg",
+        "assets/outdoor/garden-shrub-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-flowers",
+    "width": 2,
+    "depth": 1,
+    "height": 20,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-flowers-0.svg",
+        "assets/outdoor/garden-flowers-1.svg",
+        "assets/outdoor/garden-flowers-2.svg",
+        "assets/outdoor/garden-flowers-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-bench",
+    "width": 2,
+    "depth": 1,
+    "height": 55,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-bench-0.svg",
+        "assets/outdoor/garden-bench-1.svg",
+        "assets/outdoor/garden-bench-2.svg",
+        "assets/outdoor/garden-bench-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-table",
+    "width": 2,
+    "depth": 2,
+    "height": 52,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-table-0.svg",
+        "assets/outdoor/garden-table-1.svg",
+        "assets/outdoor/garden-table-2.svg",
+        "assets/outdoor/garden-table-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-swing",
+    "width": 3,
+    "depth": 2,
+    "height": 150,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-swing-0.svg",
+        "assets/outdoor/garden-swing-1.svg",
+        "assets/outdoor/garden-swing-2.svg",
+        "assets/outdoor/garden-swing-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-trampoline",
+    "width": 3,
+    "depth": 3,
+    "height": 90,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-trampoline-0.svg",
+        "assets/outdoor/garden-trampoline-1.svg",
+        "assets/outdoor/garden-trampoline-2.svg",
+        "assets/outdoor/garden-trampoline-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-pond",
+    "width": 3,
+    "depth": 3,
+    "height": 12,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-pond-0.svg",
+        "assets/outdoor/garden-pond-1.svg",
+        "assets/outdoor/garden-pond-2.svg",
+        "assets/outdoor/garden-pond-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-fountain",
+    "width": 2,
+    "depth": 2,
+    "height": 100,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-fountain-0.svg",
+        "assets/outdoor/garden-fountain-1.svg",
+        "assets/outdoor/garden-fountain-2.svg",
+        "assets/outdoor/garden-fountain-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-path",
+    "width": 1,
+    "depth": 1,
+    "height": 2,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-path-0.svg",
+        "assets/outdoor/garden-path-1.svg",
+        "assets/outdoor/garden-path-2.svg",
+        "assets/outdoor/garden-path-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-fence",
+    "width": 1,
+    "depth": 1,
+    "height": 55,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-fence-0.svg",
+        "assets/outdoor/garden-fence-1.svg",
+        "assets/outdoor/garden-fence-2.svg",
+        "assets/outdoor/garden-fence-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-umbrella",
+    "width": 2,
+    "depth": 2,
+    "height": 130,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-umbrella-0.svg",
+        "assets/outdoor/garden-umbrella-1.svg",
+        "assets/outdoor/garden-umbrella-2.svg",
+        "assets/outdoor/garden-umbrella-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-lounger",
+    "width": 1,
+    "depth": 2,
+    "height": 65,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-lounger-0.svg",
+        "assets/outdoor/garden-lounger-1.svg",
+        "assets/outdoor/garden-lounger-2.svg",
+        "assets/outdoor/garden-lounger-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-shed",
+    "width": 3,
+    "depth": 3,
+    "height": 140,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-shed-0.svg",
+        "assets/outdoor/garden-shed-1.svg",
+        "assets/outdoor/garden-shed-2.svg",
+        "assets/outdoor/garden-shed-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-light",
+    "width": 1,
+    "depth": 1,
+    "height": 120,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-light-0.svg",
+        "assets/outdoor/garden-light-1.svg",
+        "assets/outdoor/garden-light-2.svg",
+        "assets/outdoor/garden-light-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      },
+      "animation": {
+        "kind": "light",
+        "duration": 1200
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "garden-vegetables",
+    "width": 2,
+    "depth": 2,
+    "height": 25,
+    "visual": {
+      "views": [
+        "assets/outdoor/garden-vegetables-0.svg",
+        "assets/outdoor/garden-vegetables-1.svg",
+        "assets/outdoor/garden-vegetables-2.svg",
+        "assets/outdoor/garden-vegetables-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": null
+  },
+  {
+    "id": "sport-basketball",
+    "width": 6,
+    "depth": 4,
+    "height": 100,
+    "visual": {
+      "views": [
+        "assets/outdoor/sport-basketball-stage3-0.svg",
+        "assets/outdoor/sport-basketball-stage3-1.svg",
+        "assets/outdoor/sport-basketball-stage3-2.svg",
+        "assets/outdoor/sport-basketball-stage3-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": [
+      {
+        "name": "Grond voorbereiden",
+        "price": 250,
+        "views": [
+          "assets/outdoor/sport-basketball-stage1-0.svg",
+          "assets/outdoor/sport-basketball-stage1-1.svg",
+          "assets/outdoor/sport-basketball-stage1-2.svg",
+          "assets/outdoor/sport-basketball-stage1-3.svg"
+        ]
+      },
+      {
+        "name": "Sportvloer en baskets",
+        "price": 700,
+        "views": [
+          "assets/outdoor/sport-basketball-stage2-0.svg",
+          "assets/outdoor/sport-basketball-stage2-1.svg",
+          "assets/outdoor/sport-basketball-stage2-2.svg",
+          "assets/outdoor/sport-basketball-stage2-3.svg"
+        ]
+      },
+      {
+        "name": "Lijnen en afwerking",
+        "price": 250,
+        "views": [
+          "assets/outdoor/sport-basketball-stage3-0.svg",
+          "assets/outdoor/sport-basketball-stage3-1.svg",
+          "assets/outdoor/sport-basketball-stage3-2.svg",
+          "assets/outdoor/sport-basketball-stage3-3.svg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sport-football",
+    "width": 10,
+    "depth": 7,
+    "height": 95,
+    "visual": {
+      "views": [
+        "assets/outdoor/sport-football-stage3-0.svg",
+        "assets/outdoor/sport-football-stage3-1.svg",
+        "assets/outdoor/sport-football-stage3-2.svg",
+        "assets/outdoor/sport-football-stage3-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": [
+      {
+        "name": "Grond voorbereiden",
+        "price": 600,
+        "views": [
+          "assets/outdoor/sport-football-stage1-0.svg",
+          "assets/outdoor/sport-football-stage1-1.svg",
+          "assets/outdoor/sport-football-stage1-2.svg",
+          "assets/outdoor/sport-football-stage1-3.svg"
+        ]
+      },
+      {
+        "name": "Gras en doelen",
+        "price": 1800,
+        "views": [
+          "assets/outdoor/sport-football-stage2-0.svg",
+          "assets/outdoor/sport-football-stage2-1.svg",
+          "assets/outdoor/sport-football-stage2-2.svg",
+          "assets/outdoor/sport-football-stage2-3.svg"
+        ]
+      },
+      {
+        "name": "Lijnen en omheining",
+        "price": 600,
+        "views": [
+          "assets/outdoor/sport-football-stage3-0.svg",
+          "assets/outdoor/sport-football-stage3-1.svg",
+          "assets/outdoor/sport-football-stage3-2.svg",
+          "assets/outdoor/sport-football-stage3-3.svg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sport-tennis",
+    "width": 8,
+    "depth": 5,
+    "height": 70,
+    "visual": {
+      "views": [
+        "assets/outdoor/sport-tennis-stage3-0.svg",
+        "assets/outdoor/sport-tennis-stage3-1.svg",
+        "assets/outdoor/sport-tennis-stage3-2.svg",
+        "assets/outdoor/sport-tennis-stage3-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": [
+      {
+        "name": "Grond voorbereiden",
+        "price": 500,
+        "views": [
+          "assets/outdoor/sport-tennis-stage1-0.svg",
+          "assets/outdoor/sport-tennis-stage1-1.svg",
+          "assets/outdoor/sport-tennis-stage1-2.svg",
+          "assets/outdoor/sport-tennis-stage1-3.svg"
+        ]
+      },
+      {
+        "name": "Baan en net",
+        "price": 1500,
+        "views": [
+          "assets/outdoor/sport-tennis-stage2-0.svg",
+          "assets/outdoor/sport-tennis-stage2-1.svg",
+          "assets/outdoor/sport-tennis-stage2-2.svg",
+          "assets/outdoor/sport-tennis-stage2-3.svg"
+        ]
+      },
+      {
+        "name": "Lijnen en hekwerk",
+        "price": 500,
+        "views": [
+          "assets/outdoor/sport-tennis-stage3-0.svg",
+          "assets/outdoor/sport-tennis-stage3-1.svg",
+          "assets/outdoor/sport-tennis-stage3-2.svg",
+          "assets/outdoor/sport-tennis-stage3-3.svg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sport-pool",
+    "width": 8,
+    "depth": 6,
+    "height": 75,
+    "visual": {
+      "views": [
+        "assets/outdoor/sport-pool-stage4-0.svg",
+        "assets/outdoor/sport-pool-stage4-1.svg",
+        "assets/outdoor/sport-pool-stage4-2.svg",
+        "assets/outdoor/sport-pool-stage4-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": [
+      {
+        "name": "Grond voorbereiden",
+        "price": 400,
+        "views": [
+          "assets/outdoor/sport-pool-stage1-0.svg",
+          "assets/outdoor/sport-pool-stage1-1.svg",
+          "assets/outdoor/sport-pool-stage1-2.svg",
+          "assets/outdoor/sport-pool-stage1-3.svg"
+        ]
+      },
+      {
+        "name": "Zwembad aanleggen",
+        "price": 2600,
+        "views": [
+          "assets/outdoor/sport-pool-stage2-0.svg",
+          "assets/outdoor/sport-pool-stage2-1.svg",
+          "assets/outdoor/sport-pool-stage2-2.svg",
+          "assets/outdoor/sport-pool-stage2-3.svg"
+        ]
+      },
+      {
+        "name": "Terras bouwen",
+        "price": 1400,
+        "views": [
+          "assets/outdoor/sport-pool-stage3-0.svg",
+          "assets/outdoor/sport-pool-stage3-1.svg",
+          "assets/outdoor/sport-pool-stage3-2.svg",
+          "assets/outdoor/sport-pool-stage3-3.svg"
+        ]
+      },
+      {
+        "name": "Ligstoelen en decoratie",
+        "price": 600,
+        "views": [
+          "assets/outdoor/sport-pool-stage4-0.svg",
+          "assets/outdoor/sport-pool-stage4-1.svg",
+          "assets/outdoor/sport-pool-stage4-2.svg",
+          "assets/outdoor/sport-pool-stage4-3.svg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sport-skate",
+    "width": 6,
+    "depth": 5,
+    "height": 95,
+    "visual": {
+      "views": [
+        "assets/outdoor/sport-skate-stage3-0.svg",
+        "assets/outdoor/sport-skate-stage3-1.svg",
+        "assets/outdoor/sport-skate-stage3-2.svg",
+        "assets/outdoor/sport-skate-stage3-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": [
+      {
+        "name": "Grond voorbereiden",
+        "price": 300,
+        "views": [
+          "assets/outdoor/sport-skate-stage1-0.svg",
+          "assets/outdoor/sport-skate-stage1-1.svg",
+          "assets/outdoor/sport-skate-stage1-2.svg",
+          "assets/outdoor/sport-skate-stage1-3.svg"
+        ]
+      },
+      {
+        "name": "Rampen en rails",
+        "price": 1100,
+        "views": [
+          "assets/outdoor/sport-skate-stage2-0.svg",
+          "assets/outdoor/sport-skate-stage2-1.svg",
+          "assets/outdoor/sport-skate-stage2-2.svg",
+          "assets/outdoor/sport-skate-stage2-3.svg"
+        ]
+      },
+      {
+        "name": "Afwerking en zitplek",
+        "price": 400,
+        "views": [
+          "assets/outdoor/sport-skate-stage3-0.svg",
+          "assets/outdoor/sport-skate-stage3-1.svg",
+          "assets/outdoor/sport-skate-stage3-2.svg",
+          "assets/outdoor/sport-skate-stage3-3.svg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sport-stand",
+    "width": 4,
+    "depth": 2,
+    "height": 115,
+    "visual": {
+      "views": [
+        "assets/outdoor/sport-stand-stage3-0.svg",
+        "assets/outdoor/sport-stand-stage3-1.svg",
+        "assets/outdoor/sport-stand-stage3-2.svg",
+        "assets/outdoor/sport-stand-stage3-3.svg"
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      }
+    },
+    "stages": [
+      {
+        "name": "Fundering voorbereiden",
+        "price": 150,
+        "views": [
+          "assets/outdoor/sport-stand-stage1-0.svg",
+          "assets/outdoor/sport-stand-stage1-1.svg",
+          "assets/outdoor/sport-stand-stage1-2.svg",
+          "assets/outdoor/sport-stand-stage1-3.svg"
+        ]
+      },
+      {
+        "name": "Zitrijen bouwen",
+        "price": 450,
+        "views": [
+          "assets/outdoor/sport-stand-stage2-0.svg",
+          "assets/outdoor/sport-stand-stage2-1.svg",
+          "assets/outdoor/sport-stand-stage2-2.svg",
+          "assets/outdoor/sport-stand-stage2-3.svg"
+        ]
+      },
+      {
+        "name": "Dak en afwerking",
+        "price": 150,
+        "views": [
+          "assets/outdoor/sport-stand-stage3-0.svg",
+          "assets/outdoor/sport-stand-stage3-1.svg",
+          "assets/outdoor/sport-stand-stage3-2.svg",
+          "assets/outdoor/sport-stand-stage3-3.svg"
+        ]
+      }
+    ]
+  }
+]

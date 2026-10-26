@@ -1,0 +1,5 @@
+Zelfstandig zuur: juiste eindantwoorden vereist
+Zelfstandig base: juiste eindantwoorden vereist
+Zelfstandig bereiden: juiste eindantwoorden vereist
+Zelfstandig omgekeerd: juiste eindantwoorden vereist
+Startpaginategel: vak, niveau, Proefversie, juiste URL en werkende navigatie

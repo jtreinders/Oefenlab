@@ -1,0 +1,517 @@
+/* =====================================================================
+   DIT IS HET ENIGE BESTAND DAT JE AANPAST ALS JE IETS TOEVOEGT.
+
+   Nieuw onderdeel:
+   1. Zet het html-bestand in de map van het vak (bijvoorbeeld wiskunde/).
+   2. Kopieer onderaan bij ONDERDELEN een blok van { tot } en pas het aan.
+
+   Let op de komma na elke } en de aanhalingstekens om elke tekst.
+   Uitleg over alle mogelijkheden staat in LEESMIJ.txt.
+   ===================================================================== */
+
+window.SITE = {
+  titel: "Oefenlab",
+  ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde en Engels. Alles werkt direct in je browser.",
+  voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boerenlab (Sahel) is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
+};
+
+/* ---------------------------------------------------------------------
+   VAKKEN en hun ONDERWERPEN, in de volgorde van de startpagina.
+
+   - id        vak-id voor navigatie; applicatiepaden hoeven niet in die map te staan
+   - kleur     de kleur van het vak
+   - icoon     het plaatje bij de kaarten van dat onderwerp. Kies uit:
+               balans, hoek, rekenmachine, bliksem, pijl, lichtstraal,
+               straling, kolf, reactie, procent, deeltjes, druppel,
+               plant, blad, wereldbol, grafiek, boek, ster
+
+   Een vak of onderwerp zonder onderdelen wordt niet getoond.
+   --------------------------------------------------------------------- */
+window.VAKKEN = [
+  { id: "wiskunde", naam: "Wiskunde", kleur: "#1d4fd8", onderwerpen: [
+    { id: "vergelijkingen", naam: "Vergelijkingen", icoon: "balans" },
+    { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
+    { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" }
+  ]},
+  { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
+    { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
+  ]},
+  { id: "natuurkunde", naam: "Natuurkunde", kleur: "#155e75", onderwerpen: [
+    { id: "basis", naam: "NaSk basis", icoon: "kolf" },
+    { id: "elektriciteit", naam: "Elektriciteit", icoon: "bliksem" },
+    { id: "beweging",      naam: "Beweging",      icoon: "pijl" },
+    { id: "krachten",      naam: "Krachten",      icoon: "pijl" },
+    { id: "licht",         naam: "Licht",         icoon: "lichtstraal" },
+    { id: "straling",      naam: "Straling",      icoon: "straling" },
+    { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" }
+  ]},
+  { id: "scheikunde", naam: "Scheikunde", kleur: "#0f766e", onderwerpen: [
+    { id: "stoffen",     naam: "Stoffen en mengsels", icoon: "deeltjes" },
+    { id: "formules",    naam: "Formules en namen",   icoon: "kolf" },
+    { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
+    { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
+    { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
+    { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" }
+  ]},
+  { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
+    { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
+    { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
+    { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
+  ]},
+  { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
+    { id: "landbouw", naam: "Landbouw", icoon: "plant" },
+    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" }
+  ]},
+  { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
+    { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
+  ]},
+  { id: "presentatielab", naam: "Presentaties", kleur: "#16233b", onderwerpen: [
+    { id: "presentaties", naam: "Alle vakken", icoon: "boek" }
+  ]},
+  { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
+    { id: "literatuur", naam: "Literatuur (vwo 6)", icoon: "boek" }
+  ]}
+];
+
+/* ---------------------------------------------------------------------
+   ONDERDELEN
+
+   vak, onderwerp   de id's uit de lijst hierboven
+   titel, tekst     wat de leerling op de kaart leest
+   niveau           (mag weg) leerjaar/niveau op de kaart, bijvoorbeeld 3 vmbo
+   soort            klein label op de kaart, bijvoorbeeld:
+                    Leerpad, Oefenen, Simulatie, Spel, Animatie, Hulpmiddel
+   plaatje          (mag weg) uitsnede uit de app, in de map img/, liggend 2:1
+                    (480 x 240 pixels). Zonder plaatje komt het pictogram.
+   bestand          het bestand dat opent als je op de kaart klikt
+   varianten        (mag weg) meerdere versies op één kaart, zoals talen.
+                    De eerste variant opent ook als je op de titel klikt.
+   slot: true       (mag weg) toont een slotje: er is een vraag nodig
+   --------------------------------------------------------------------- */
+window.ONDERDELEN = [
+
+  {
+    vak: "rekenen", onderwerp: "rekenen",
+    titel: "Rekenhuis", soort: "Spel", niveau: "Voorkennis",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
+    plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
+  },
+
+  /* ================= Wiskunde ================= */
+  {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Vergelijkingen oplossen",
+    kwaliteitsstatus: "beta",
+    soort: "Leerpad",
+    niveau: "2 vmbo",
+    tekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies vmbo kader/TL, TL of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
+    plaatje: "img/vergelijkingen.jpg",
+    bestand: "wiskunde/vergelijkingen/index.html",
+    varianten: [
+      { naam: "Leerpad",                  bestand: "wiskunde/vergelijkingen/index.html" },
+      { naam: "Balansmethode los oefenen", bestand: "wiskunde/vergelijkingen/balansmethode.html" }
+    ]
+  },
+  {
+    vak: "wiskunde", onderwerp: "hoeken",
+    titel: "Geodriehoek",
+    kwaliteitsstatus: "beta",
+    soort: "Oefenen",
+    niveau: "2 vmbo",
+    tekst: "Meet hoeken met de geodriehoek. Kies eerst of de hoek scherp of stomp is.",
+    plaatje: "img/geodriehoek.jpg",
+    bestand: "wiskunde/geodriehoek.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "hoeken",
+    titel: "Koershoekmeter",
+    kwaliteitsstatus: "beta",
+    soort: "Oefenen",
+    niveau: "2 vmbo",
+    tekst: "Meet hoeken en koershoeken op een zeekaart en zet zelf een koers uit.",
+    plaatje: "img/koershoekmeter.jpg",
+    bestand: "wiskunde/koershoekmeter.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "figuren",
+    titel: "Vlakke figuren",
+    kwaliteitsstatus: "beta",
+    soort: "Leerpad",
+    niveau: "2 vmbo",
+    tekst: "Zes onderdelen en een herhaling: namen van figuren, hoeken in driehoeken en vierhoeken, driehoeken tekenen, parallellogram, ruit, vlieger en trapezium.",
+    plaatje: "img/vlakke-figuren.jpg",
+    bestand: "wiskunde/vlakke-figuren/index.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Kwadratische vergelijkingen",
+    kwaliteitsstatus: "beta",
+    soort: "Oefenen",
+    niveau: "Havo-vwo",
+    tekst: "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
+    plaatje: "img/kwadratische-vergelijkingen.jpg",
+    bestand: "wiskunde/kwadratische-vergelijkingen/index.html"
+  },
+  {
+    vak: "rekenen", onderwerp: "rekenen",
+    titel: "Rekenmachinehelpdesk fx-82NL+",
+    soort: "Hulpmiddel",
+    niveau: "2 vmbo",
+    tekst: "Vind uitleg over je Casio fx-82NL+. Bekijk de knopstappen en oefen met dertig veelgebruikte handelingen.",
+    plaatje: "img/rekenmachine.jpg",
+    bestand: "wiskunde/rekenmachine.html"
+  },
+
+  /* ================= Natuurkunde ================= */
+  {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "Waterlab",
+    kwaliteitsstatus: "proefversie",
+    soort: "Leerpad",
+    niveau: "1 vmbo-KGT",
+    tekst: "Vergelijk ijs, vloeibaar water en waterdamp met H₂O-moleculen. Leer een thermometer ijken, aflezen en een foute schaal herstellen.",
+    plaatje: "img/waterlab.jpg",
+    bestand: "natuurkunde/waterlab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "NaSk Startlab",
+    soort: "Leerpad",
+    tekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",
+    plaatje: "img/nask-startlab.jpg",
+    bestand: "natuurkunde/nask-startlab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Schakelingenlab",
+    soort: "Simulatie",
+    tekst: "Bouw je eigen schakeling met batterijen, lampjes, weerstanden, sensoren en meters. Je ziet de elektronen stromen.",
+    plaatje: "img/schakelingenlab.jpg",
+    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Practicum elektriciteit",
+    soort: "Oefenen",
+    tekst: "Opdrachten in het Schakelingenlab: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
+    plaatje: "img/practicum.jpg",
+    bestand: "natuurkunde/schakelingenlab/practicum.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Verkeerslab",
+    soort: "Simulatie",
+    tekst: "Test je reactietijd met een auto, trein, fietser of hardloper. Onderzoek wat snelheid, remkracht en massa veranderen aan de reactieafstand en remweg.",
+    plaatje: "img/verkeerslab.jpg",
+    bestand: "natuurkunde/verkeerslab.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Krachten tekenen",
+    soort: "Oefenen",
+    niveau: "3/4 vmbo",
+    tekst: "Teken een kracht als pijl: kies het aangrijpingspunt, de richting en de juiste lengte. Ook met de geodriehoek.",
+    plaatje: "img/krachten-tekenen.jpg",
+    bestand: "natuurkunde/krachten/krachten-tekenen.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Krachten samenstellen",
+    soort: "Oefenen",
+    niveau: "3/4 vmbo",
+    tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart en parallellogram.",
+    plaatje: "img/krachten-samenstellen.jpg",
+    bestand: "natuurkunde/krachten/krachten-samenstellen.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Hefbomen en katrollen",
+    soort: "Oefenen",
+    niveau: "3/4 vmbo",
+    tekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
+    plaatje: "img/hefbomen-katrollen.jpg",
+    bestand: "natuurkunde/hefbomen-katrollen.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Druk",
+    soort: "Oefenen",
+    niveau: "3/4 vmbo",
+    tekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
+    plaatje: "img/druk.jpg",
+    bestand: "natuurkunde/druk.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "licht",
+    titel: "Reflections",
+    soort: "Spel",
+    tekst: "Puzzelspel met laserlicht. Zet spiegels, splitsers en brekers zo neer dat de straal alle lampjes raakt.",
+    plaatje: "img/reflections.jpg",
+    bestand: "natuurkunde/reflections.html",
+    varianten: [
+      { naam: "Nederlands", bestand: "natuurkunde/reflections.html" },
+      { naam: "English",    bestand: "natuurkunde/reflections-en.html" }
+    ]
+  },
+  {
+    vak: "natuurkunde", onderwerp: "licht",
+    titel: "Reflections Kleur",
+    soort: "Spel",
+    tekst: "Wit licht bestaat uit rood, groen en blauw. Meng en filter het met kleurfilters en prisma's.",
+    plaatje: "img/reflections-kleur.jpg",
+    bestand: "natuurkunde/reflections-kleur.html",
+    varianten: [
+      { naam: "Nederlands", bestand: "natuurkunde/reflections-kleur.html" },
+      { naam: "English",    bestand: "natuurkunde/reflections-kleur-en.html" }
+    ]
+  },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
+    titel: "Animatie Straling",
+    soort: "Animatie",
+    niveau: "4 vmbo",
+    tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je hebt een toegangscode van je docent nodig.",
+    plaatje: "img/straling.jpg",
+    bestand: "natuurkunde/straling/index.html",
+    slot: true
+  },
+
+  {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Gaslab",
+    soort: "Leerpad",
+    niveau: "Havo-vwo",
+    tekst: "Gas en druk in het deeltjesmodel. Voor havo/vwo ook de gaswetten en de algemene gaswet.",
+    plaatje: "img/gaslab.jpg",
+    bestand: "natuurkunde/gaslab.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Materialenlab",
+    soort: "Leerpad",
+    niveau: "Havo-vwo",
+    tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
+    plaatje: "img/materialenlab.jpg",
+    bestand: "natuurkunde/materialenlab.html"
+  },
+
+  /* ================= Scheikunde ================= */
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Stoffenonderzoekslab",
+    soort: "Leerpad",
+    tekst: "Onderzoek eigenschappen van stoffen, maak en scheid mengsels, meet massa en volume en ontdek waarom voorwerpen zinken, zweven of drijven.",
+    plaatje: "img/stoffenonderzoekslab.jpg",
+    bestand: "natuurkunde/stoffenonderzoekslab/index.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Stoffenlab",
+    soort: "Leerpad",
+    niveau: "3 vmbo",
+    tekst: "Stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties. Met een leerpad voor vmbo en havo/vwo.",
+    plaatje: "img/stoffenlab.jpg",
+    bestand: "scheikunde/stoffenlab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Scheidingslab",
+    soort: "Leerpad",
+    niveau: "3 vmbo",
+    tekst: "Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.",
+    plaatje: "img/scheidingslab.jpg",
+    bestand: "scheikunde/scheidingslab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Deeltjeslab",
+    soort: "Leerpad",
+    niveau: "4 vmbo",
+    tekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan. Is een stof een metaal, een moleculaire stof of een zout?",
+    plaatje: "img/deeltjeslab.jpg",
+    bestand: "scheikunde/deeltjeslab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "formules",
+    titel: "Formulelab",
+    soort: "Oefenen",
+    niveau: "4 vmbo",
+    tekst: "Oefen de formules en namen van zouten en moleculaire stoffen, van enkelvoudige tot samengestelde ionen.",
+    plaatje: "img/formulelab.jpg",
+    bestand: "scheikunde/formulelab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Reactielab",
+    soort: "Oefenen",
+    niveau: "3 vmbo",
+    tekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen, met steeds minder hulp.",
+    plaatje: "img/reactielab.jpg",
+    bestand: "scheikunde/reactielab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "rekenen",
+    titel: "Meetlab",
+    soort: "Leerpad",
+    niveau: "3/4 vmbo",
+    tekst: "Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien en wetenschappelijke notatie, significante cijfers, volume bepalen en rekenen met percentages en een verhoudingstabel.",
+    plaatje: "img/meetlab.jpg",
+    bestand: "scheikunde/meetlab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "rekenen",
+    titel: "Massalab",
+    soort: "Oefenen",
+    niveau: "3/4 vmbo",
+    tekst: "Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.",
+    plaatje: "img/massalab.jpg",
+    bestand: "scheikunde/massalab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Titreerlab",
+    soort: "Simulatie",
+    niveau: "3/4 vmbo",
+    tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.",
+    plaatje: "img/titreerlab.jpg",
+    bestand: "scheikunde/titreerlab.html"
+  },
+
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Buffers",
+    soort: "Leerpad",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
+    plaatje: "img/buffers.jpg",
+    bestand: "scheikunde/buffers/"
+  },
+
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Amfolyten",
+    soort: "Leerpad",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
+    plaatje: "img/amfolyten.jpg",
+    bestand: "scheikunde/amfolyten/"
+  },
+
+  {
+    vak: "scheikunde", onderwerp: "elektrochemie",
+    titel: "Elektrochemielab · Daniellcel",
+    soort: "Simulatie", niveau: "6 vwo", kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek de Daniellcel: elektronen- en ionentransport, halfreacties en bronspanning.",
+    bestand: "scheikunde/elektrochemielab/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "elektrochemie",
+    titel: "Elektrochemielab · Accu en brandstofcel",
+    soort: "Simulatie", niveau: "6 vwo", kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek accu's, batterijen en PEM-brandstofcellen. Oefen met halfreacties, deeltjesstromen en berekeningen.",
+    bestand: "scheikunde/elektrochemielab/energiebronnen.html"
+  },
+
+  /* ================= Aardrijkskunde ================= */
+  {
+    vak: "aardrijkskunde", onderwerp: "landbouw",
+    titel: "Boerenlab Sahel",
+    kwaliteitsstatus: "proefversie",
+    soort: "Spel",
+    tekst: "Leid 25 jaar een boerenfamilie in Burkina Faso. Kies je gewassen en dieren en overleef droogte en slechte jaren.",
+    plaatje: "img/boerenlab.jpg",
+    bestand: "aardrijkskunde/boerenlab-sahel.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landbouw",
+    titel: "Boerenlab Groningen",
+    kwaliteitsstatus: "proefversie",
+    soort: "Spel",
+    tekst: "Leid 25 jaar een gemengd bedrijf op de Groninger klei, met akkerbouw en melkvee. Vergelijk daarna met de Sahel.",
+    plaatje: "img/boerenlab-groningen.jpg",
+    bestand: "aardrijkskunde/boerenlab-groningen.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "weer",
+    titel: "Weerlab",
+    soort: "Simulatie",
+    niveau: "Onderbouw",
+    tekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
+    plaatje: "img/weerlab.jpg",
+    bestand: "aardrijkskunde/weerlab/index.html"
+  },
+  /* ================= Biologie ================= */
+  {
+    vak: "biologie", onderwerp: "spijsvertering",
+    titel: "Spijsverteringslab",
+    soort: "Simulatie",
+    niveau: "2 vmbo / 2 havo-vwo",
+    tekst: "Volg je eten door het spijsverteringskanaal. Bekijk de organen in 2D of in een 3D-lichaam en oefen wat elk orgaan doet.",
+    plaatje: "img/spijsvertering.jpg",
+    bestand: "biologie/spijsvertering/spijsverteringslab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "bloedsomloop",
+    titel: "Bloedsomlooplab",
+    soort: "Simulatie",
+    niveau: "2 vmbo (BB, kader, TL)",
+    tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
+    plaatje: "img/bloedsomlooplab.jpg",
+    bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ecologie",
+    titel: "Ecosysteemlab",
+    kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
+    plaatje: "img/ecosysteemlab.jpg",
+    bestand: "biologie/ecosysteemlab.html"
+  },
+
+  /* ================= Oefentoetsen (alle vakken) ================= */
+  {
+    vak: "toetslab", onderwerp: "toetsen",
+    titel: "Toetslab",
+    soort: "Oefentoets",
+    tekst: "Maak een oefentoets per onderwerp. Kies je vak, leerjaar en niveau. Na het nakijken zie je per leerdoel wat je nog moet oefenen.",
+    plaatje: "img/toetslab.jpg",
+    bestand: "toetslab/toetslab.html"
+  },
+
+  /* ================= Presentaties (alle vakken) ================= */
+  {
+    vak: "presentatielab", onderwerp: "presentaties",
+    titel: "Presentatielab",
+    soort: "Presentatie",
+    tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
+    plaatje: "img/presentatielab.jpg",
+    bestand: "presentatielab/index.html"
+  },
+  /* ================= Engels (tijdelijk) ================= */
+  {
+    vak: "engels", onderwerp: "literatuur",
+    titel: "Engelse literatuur",
+    soort: "Oefenen",
+    tekst: "Voor vwo 6: van de Angelsaksen tot het postmodernisme. Met een overzicht, begrippen, open vragen en een quiz.",
+    plaatje: "img/engelse-literatuur.jpg",
+    bestand: "engels/engelse-literatuur.html"
+  }
+
+
+  /* ================= Biologie =================
+     Voorbeeld. Haal de schuine strepen en sterretjes weg en zet
+     een komma achter de } van het onderdeel hierboven.
+
+  {
+    vak: "biologie", onderwerp: "spijsvertering",
+    titel: "Naam van het onderdeel",
+    soort: "Oefenen",
+    tekst: "Eén of twee zinnen voor de leerling.",
+    bestand: "biologie/bestandsnaam.html"
+  }
+  */
+];

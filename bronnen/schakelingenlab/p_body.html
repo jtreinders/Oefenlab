@@ -1,0 +1,124 @@
+  /* ---------- practicum ---------- */
+  #task{position:absolute;right:12px;top:12px;bottom:64px;width:352px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    z-index:3;display:flex;flex-direction:column;overflow:hidden}
+  #task .thead{padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+  #task .niveau{font-size:12px;font-weight:600;color:var(--muted)}
+  #task h2{margin:2px 0 0;font-size:18px}
+  #task .soort{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+  #task .tbody{padding:10px 14px;overflow-y:auto;flex:1;font-size:14px;line-height:1.45}
+  #task .doel{background:#F5F8FB;border-left:3px solid var(--accent);padding:6px 10px;border-radius:6px;margin:0 0 10px;font-size:13.5px}
+  #task .opdr{margin:0 0 10px}
+  #task .schemabox{border:1px solid var(--line);border-radius:8px;padding:6px;margin:6px 0 10px;background:#fff}
+  #task .schemabox canvas{width:100%;height:auto;display:block}
+  #task .schemabox .tabs{display:flex;gap:6px;margin-bottom:4px}
+  #task .schemabox .tabs button{padding:3px 10px;min-height:0;font-size:12.5px}
+  #task .schemabox .tabs button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  #task table.mt{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:13px}
+  #task table.mt th{background:#F5F8FB;font-weight:600;padding:4px;font-size:12px}
+  #task table.mt td{padding:3px;text-align:center;border-top:1px solid #EEF2F6}
+  #task table.mt input{width:62px;font:inherit;text-align:right;border:1.5px solid var(--line);border-radius:6px;padding:3px 5px;color:var(--ink);-webkit-user-select:text;user-select:text}
+  #task table.mt input.goed{border-color:#2f9e55;background:#eefaf1}
+  #task table.mt input.fout{border-color:var(--danger);background:#fdf0ee}
+  #task .hints{margin:8px 0}
+  #task .hint{background:#FFF8E6;border:1px solid #F3D48A;border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13.5px}
+  #task .hint b.n{color:#9a6a00}
+  #task .fb{border-radius:8px;padding:8px 11px;margin:8px 0;font-size:14px}
+  #task .fb.ok{background:#EAF7EE;border:1.5px solid #8CCB9F;color:#1d5e33}
+  #task .fb.no{background:#FDF0EE;border:1.5px solid #E5A39B;color:#8f2a20}
+  #task .fb ul{margin:4px 0 0 18px;padding:0}
+  #task .tfoot{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #task .tfoot .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  #task .tfoot .primary:hover{background:#2b67a6}
+  #task .view{display:flex;gap:6px;margin-left:auto}
+  #task .view button{padding:4px 8px;min-height:0;font-size:12px}
+  #task .view button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  #panel{right:376px;width:200px;max-height:none}
+  #panel.hidden{display:none}
+  #meas{right:376px}
+  #edit{max-width:calc(100% - 560px)}
+  /* overzicht */
+  #overview{position:absolute;inset:0 0 48px 0;background:var(--work);z-index:8;overflow-y:auto}
+  #overview[hidden]{display:none}
+  #overview .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 40px}
+  #overview h1{font-size:24px;margin:0 0 4px}
+  #overview .intro{color:var(--muted);margin:0 0 14px;max-width:760px;line-height:1.5}
+  #overview .prog{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:600}
+  #overview .bar{flex:0 0 260px;height:10px;background:#dfe7ef;border-radius:10px;overflow:hidden}
+  #overview .bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
+  #overview h3{margin:22px 0 8px;font-size:15px;color:var(--muted);font-weight:600}
+  #overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+  .lcard{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:11px 12px;cursor:pointer;position:relative;box-shadow:var(--shadow);min-height:104px}
+  .lcard:hover{border-color:var(--accent)}
+  .lcard .t{font-weight:700;font-size:14.5px;padding-right:22px}
+  .lcard .d{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.35}
+  .lcard .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+  .lcard .tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:20px;background:#eef2f6;color:#4b5f74}
+  .lcard .tag.aanb{background:var(--accent);color:#fff}
+  .lcard .vink{position:absolute;right:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#2f9e55;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .lcard.done{border-color:#8CCB9F}
+  @media (max-width:980px){ #task{width:300px} #panel{right:324px} }
+</style>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#cv"></script></head>
+<body>
+<canvas id="cv"></canvas>
+<div id="toolbox"></div>
+<div id="task">
+  <div class="thead"><div class="niveau" id="tNiveau"></div><h2 id="tTitel"></h2><span class="soort" id="tSoort"></span></div>
+  <div class="tbody" id="tBody"></div>
+  <div class="tfoot">
+    <button class="primary" id="btnCheck">✓ Controleer</button>
+    <button id="btnHint">💡 Hint</button>
+    <div class="view"><button id="vReal" class="on" title="Realistische weergave">Echt</button><button id="vSchema" title="Schemaweergave">Schema</button><button id="vSet" title="Meer instellingen">⚙</button></div>
+  </div>
+</div>
+<!-- instellingen (zelfde als in het Schakelingenlab; standaard verborgen) -->
+<div id="panel" class="hidden">
+  <div class="card"><h3>Stroom tonen als</h3><div class="seg">
+    <label><input type="radio" name="flow" value="e" checked><span class="ic">●</span> Elektronen</label>
+    <label><input type="radio" name="flow" value="c"><span class="ic">➜</span> Conventioneel</label>
+    <label><input type="radio" name="flow" value="0"><span class="ic">○</span> Uit</label></div></div>
+  <div class="card"><h3>Weergave</h3><div class="seg row">
+    <label><input type="radio" name="view" value="real" checked> Realistisch</label>
+    <label><input type="radio" name="view" value="schema"> Schema</label></div></div>
+  <div class="card"><h3>Tonen en horen</h3><div class="seg chk">
+    <label><input type="checkbox" id="chkLabels" checked> Namen</label>
+    <label><input type="checkbox" id="chkValues"> Waarden</label>
+    <label><input type="checkbox" id="chkPower"> Vermogen</label>
+    <label><input type="checkbox" id="chkSound" checked> Geluid</label></div></div>
+  <div class="card" id="envCard"><h3>Omgeving</h3>
+    <div class="envrow"><span>🌡 Temperatuur</span><b id="tVal">20 °C</b></div>
+    <input type="range" id="tEnv" min="-10" max="150" step="1" value="20">
+    <div class="envrow"><span>☀ Licht</span><b id="lVal">300 lux</b></div>
+    <input type="range" id="lEnv" min="-1" max="5" step="0.02" value="2.48">
+    <div class="hint" id="lDesc">kamerlicht</div></div>
+</div>
+<div id="meas" hidden>
+  <div class="mhead"><b>Meettabel</b><button id="mClose" title="Sluiten">✕</button></div>
+  <div class="mhint">Lees de meters af of typ zelf waarden in.</div>
+  <div class="mtablewrap"><table id="mTable"><thead><tr><th>#</th><th>U (V)</th><th>I (A)</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="mbtns"><button id="mRead">Meters aflezen</button><button id="mAdd">+ Rij</button><button id="mCopy">Kopieer</button><button id="mClear" class="danger">Wis</button></div>
+  <canvas id="mGraph" width="600" height="400"></canvas>
+</div>
+<div id="edit" hidden></div>
+<div id="warnbox" hidden></div>
+<div id="toast" hidden><span></span><button id="toastUndo">Ongedaan maken</button></div>
+<div id="zoom">
+  <button id="zin" title="Inzoomen">+</button>
+  <button id="zout" title="Uitzoomen">−</button>
+  <button id="zreset" title="Beeld herstellen" style="font-size:16px">⟲</button>
+</div>
+<div id="overview" hidden><div class="wrap" id="ovWrap"></div></div>
+<div id="bar">
+  <button id="btnOverview" title="Alle opdrachten">☰ Alle opdrachten</button>
+  <div class="name" id="barName">Practicum elektriciteit</div>
+  <button id="btnTidy" title="Onderdelen uitlijnen en draden netjes recht leggen">✨ Netjes ordenen</button>
+  <button id="btnMeas" title="Meettabel en (I,U)-diagram">Meettabel</button>
+  <button id="btnClear" class="danger" title="Alles van het werkblad halen">Opnieuw beginnen</button>
+  <button id="btnSave" hidden></button><button id="btnLoad" hidden></button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+</div>
+<!-- De opdrachten staan in een apart bestand, zodat je ze makkelijk kunt aanpassen of aanvullen. -->
+<script src="practicum-levels.js"></script>
+<script>
+window.PRACTICUM = true;
+if (typeof LEVELS === 'undefined') document.write('<p style="padding:30px;font:16px sans-serif">Het bestand <b>practicum-levels.js</b> ontbreekt. Zet het in dezelfde map als deze pagina.</p>');

@@ -1,0 +1,145 @@
+Rekenlab bouwronde 4A — werkelijk uitgevoerde controles
+Datum: 24 oktober 2026
+Basis main: 7f3dc08b1d06a95b471890c795eea410b15ff662
+Alle nieuwe bestanden uitsluitend onder bronnen/rekenlab/bouwronde4a/.
+
+Nieuwe makers: 40 combinaties x 2.000 seeds = 80.000 basisvragen.
+Daarnaast 80.000 identieke reproducties en 80.000 contextwissels.
+Het onafhankelijke orakel controleert ook elke contextwissel.
+Aantallen zijn per definitieve volledige run, geen optelling van ontwikkelruns.
+
+=== Nieuwe makers (node --test --test-isolation=none bronnen/rekenlab/bouwronde4a/tests/generatoren.test.mjs) ===
+Bouwronde 4A: {"questions":80000,"patterns":112000,"misconceptions":44000,"choices":136000,"reproductions":80000,"contextSwitches":80000,"coverageKeys":40}
+✔ rk.v.001 tier 1 relatie: 2000 seeds (128.295851ms)
+✔ rk.v.001 tier 1 referentie: 2000 seeds (109.955519ms)
+✔ rk.v.001 tier 2 relatie: 2000 seeds (105.606396ms)
+✔ rk.v.001 tier 2 referentie: 2000 seeds (105.00589ms)
+✔ rk.v.001 tier 3 relatie: 2000 seeds (99.628041ms)
+✔ rk.v.001 tier 3 referentie: 2000 seeds (102.119354ms)
+✔ rk.v.001 tier 4 relatie: 2000 seeds (108.634872ms)
+✔ rk.v.001 tier 4 referentie: 2000 seeds (107.442413ms)
+✔ rk.v.001 tier 5 relatie: 2000 seeds (103.659314ms)
+✔ rk.v.001 tier 5 referentie: 2000 seeds (103.943925ms)
+✔ rk.v.002 tier 1 gelijke: 2000 seeds (112.888493ms)
+✔ rk.v.002 tier 1 afwijkende: 2000 seeds (107.669107ms)
+✔ rk.v.002 tier 2 gelijke: 2000 seeds (106.579429ms)
+✔ rk.v.002 tier 2 afwijkende: 2000 seeds (104.928265ms)
+✔ rk.v.002 tier 3 gelijke: 2000 seeds (105.188819ms)
+✔ rk.v.002 tier 3 afwijkende: 2000 seeds (104.747008ms)
+✔ rk.v.002 tier 4 gelijke: 2000 seeds (105.143793ms)
+✔ rk.v.002 tier 4 afwijkende: 2000 seeds (109.068545ms)
+✔ rk.v.002 tier 5 gelijke: 2000 seeds (117.721339ms)
+✔ rk.v.002 tier 5 afwijkende: 2000 seeds (111.723455ms)
+✔ rk.v.003 tier 1 vooruit: 2000 seeds (102.610067ms)
+✔ rk.v.003 tier 1 schaalstap: 2000 seeds (100.583779ms)
+✔ rk.v.003 tier 2 vooruit: 2000 seeds (92.827573ms)
+✔ rk.v.003 tier 2 schaalstap: 2000 seeds (95.961654ms)
+✔ rk.v.003 tier 3 vooruit: 2000 seeds (86.802088ms)
+✔ rk.v.003 tier 3 schaalstap: 2000 seeds (102.396852ms)
+✔ rk.v.003 tier 4 vooruit: 2000 seeds (142.742706ms)
+✔ rk.v.003 tier 4 schaalstap: 2000 seeds (118.378037ms)
+✔ rk.v.003 tier 5 vooruit: 2000 seeds (92.283561ms)
+✔ rk.v.003 tier 5 schaalstap: 2000 seeds (89.609187ms)
+✔ rk.v.004 tier 1 direct: 2000 seeds (214.383775ms)
+✔ rk.v.004 tier 1 omgekeerd: 2000 seeds (193.182465ms)
+✔ rk.v.004 tier 2 direct: 2000 seeds (190.750358ms)
+✔ rk.v.004 tier 2 omgekeerd: 2000 seeds (214.345919ms)
+✔ rk.v.004 tier 3 direct: 2000 seeds (188.397809ms)
+✔ rk.v.004 tier 3 omgekeerd: 2000 seeds (201.179175ms)
+✔ rk.v.004 tier 4 direct: 2000 seeds (196.685449ms)
+✔ rk.v.004 tier 4 omgekeerd: 2000 seeds (196.872155ms)
+✔ rk.v.004 tier 5 direct: 2000 seeds (195.762979ms)
+✔ rk.v.004 tier 5 omgekeerd: 2000 seeds (181.159176ms)
+✔ parameters en seedgrenzen (1.086311ms)
+✔ volledige gesloten dekking en werkelijk uitgevoerde aantallen (0.696657ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5197.476381
+
+=== Bestaand Rekenlab-model (zelfde Node-opties, bronnen/rekenlab/tests/model.test.mjs) ===
+✔ 2c G1: alle 36 doelen blijven bereikbaar met sterk verschillende tiers en onderbrekingen (32.254924ms)
+ℹ tests 200
+ℹ suites 0
+ℹ pass 200
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61658.528881
+
+=== Bestaand Rekenhuis-model (zelfde Node-opties, bronnen/rekenhuis/tests/model.test.mjs) ===
+✔ plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata (0.923701ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25409.691959
+
+=== Rekenlab-browser: NODE_PATH=/tmp/rekenlab-test/node_modules REKENLAB_BROWSER=/usr/bin/chromium node bronnen/rekenlab/tests/browser.cjs ===
+PASS 1b: 60 aanvullende tier/variant/schermgevallen, toetsenbord/muis/touch, leesbare tekstalternatieven, hintlagen, privé-workerdata, groepnotatie en v2.1-herstel.
+PASS: 407 vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.
+
+=== Decimalen-browser: REKENLAB_ENGINE=chromium, systeem-Chromium; bronnen/rekenlab/tests/browser-decimals.cjs ===
+PASS chromium 375px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 390px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 430px: 64 vaardigheid/tier/variantgevallen
+PASS chromium 1280px: 160 vaardigheid/tier/variantgevallen
+PASS decimalen: 352 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+
+=== Rekenhuis-browser: REKENHUIS_BROWSER=/usr/bin/chromium; bronnen/rekenhuis/tests/browser-phase5b.cjs ===
+390px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+768px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+1280px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== Algemene controle: python3 tools/controleer.py ===
+onderdelen.js: 39 onderdelen in 9 vakken
+97 html-bestanden gecontroleerd
+Alles in orde.
+
+=== Algemene browsercontrole: tools/browsertest.py via Python-Playwright met systeem-Chromium ===
+.................................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+81 pagina's in orde, 2 punt(en) om op te letten.
+
+=== Distributies en scope ===
+python3 bronnen/rekenlab/bouw-browser.py --check: 41 browsermodules in orde.
+python3 bronnen/rekenlab/bouwronde1a/bouw.py --check: 23 bron-/distributiebestanden in orde.
+python3 bronnen/rekenhuis/bouw-browser.py --check: 33 browsermodules in orde.
+git diff --check: geslaagd.
+Remote main opnieuw opgehaald: nog 7f3dc08.
+Git-diff buiten de nieuwe map: leeg. Site, Rekenhuis, bestaande makers,
+productie 2.3.0, browserdistributies, workflows en tools ongewijzigd.
+
+=== Testomgeving en beperkingen ===
+Node 24.19.0, Playwright 1.47.0, /usr/bin/chromium.
+De eerste browserstart vond geen Node-Playwright; in /tmp geïnstalleerd.
+De eerste Python-browserstart werd door de netwerksandbox geblokkeerd;
+met lokale netwerktoegang bleek de gebundelde browser te ontbreken.
+De geslaagde algemene run gebruikte de ongewijzigde repositorytest via een
+lokale Python-runner die alleen BrowserType.launch executable_path instelt
+op /usr/bin/chromium (plus --no-sandbox). Geen product- of testbestand aangepast.
+De nieuwe Node-suite gebruikt --test-isolation=none, net als eerdere makers.
+Een eerste run zonder die optie eindigde zonder bruikbare detaildiagnose.
+Ontwikkelruns ontdekten en corrigeerden een dubbele keuzeoptie en inhoudelijke
+ambiguïteit bij het referentiegeheel; definitieve volledige run staat hierboven.
+
+Alle browseruitslagen betreffen bestaande productie als regressiecontrole.
+Geen nieuwe leerlinginterface gebouwd of geactiveerd. Geen fysieke apparaten,
+WebKit/Safari/Firefox, schermlezer of echte leerlingproef uitgevoerd in deze ronde.
+Automatische taal-/hintchecks plus docentsteekproef zijn geen B1-gebruikersvalidatie.
+De twee algemene scrollwaarschuwingen betreffen bekende Schakelingenlab-uitzonderingen.
+Geen nieuwe workflow toegevoegd; de makersuite moet expliciet lokaal worden gedraaid
+of later aan de bestaande modelverzamelaar worden toegevoegd.

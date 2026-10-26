@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vergelijkingen oplossen</title>
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<style>
+
+
+/* Layout: werkblad op ruitjespapier. Per les drie tabbladen: Oefenen, Vrij proberen, Uitleg. Volgt licht/donker van het apparaat, geen externe bronnen. */
+:root{
+  --paper:#f3f6fb; --grid:#e0e8f4; --panel:#ffffff; --ink:#16233b; --muted:#55647e; --line:#c9d4e5;
+  --pen:#1d4fd8; --pen-soft:#e2eaff; --on-pen:#ffffff;
+  --good:#17703f; --good-bg:#e1f3e8; --bad:#b3261e; --bad-bg:#fbe5e3; --info-bg:#fff2d1; --hint:#8a5a00; --hint-bg:#fdf3dc; --hl:#ffe9a3;
+  --ui: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --math: "Cambria Math", Cambria, "STIX Two Text", "Times New Roman", Times, serif;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--ui); font-size:17px; line-height:1.5; color:var(--ink); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px; padding-block:18px 48px; padding-inline:16px}
+[hidden]{display:none!important}
+.wrap{max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:16px}
+a{color:var(--pen)}
+.top,.bottom{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between}
+.top a{font-weight:700; text-decoration:none; padding:10px 0; display:inline-block}
+.top .nr{color:var(--muted)}
+.navbtn{display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); text-decoration:none; font-weight:700; color:var(--ink)}
+.navbtn.primary{background:var(--pen); border-color:var(--pen); color:var(--on-pen)}
+header h1{font-size:1.8rem; margin:0; letter-spacing:-.01em; text-wrap:balance; line-height:1.2}
+header p{margin:6px 0 0; color:var(--muted); max-width:62ch}
+.views{display:flex; flex-wrap:wrap; gap:8px}
+.views button{min-height:48px; padding:10px 22px; border:1px solid var(--line); border-radius:12px; background:var(--panel); font-weight:700; font-size:1.05rem}
+.views button[aria-pressed="true"]{background:var(--pen); color:var(--on-pen); border-color:var(--pen)}
+.view{display:flex; flex-direction:column; gap:16px}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px}
+.panel>h2{margin:0 0 12px; font-size:1.15rem}
+.uitleg p,.uitleg li,.intro,.pl-note{max-width:68ch}
+.uitleg p{margin:0 0 10px} .uitleg ul,.uitleg ol{margin:0 0 10px; padding-left:1.3em} .uitleg li{margin-bottom:5px}
+.uitleg .regel{background:var(--pen-soft); border-radius:10px; padding:10px 14px; font-weight:700}
+.uitleg :last-child{margin-bottom:0}
+.math,.big,.pl,.board{font-family:var(--math)}
+i{font-family:var(--math); font-style:italic}
+.uitleg .math{font-size:1.3rem; margin:0 0 6px} .uitleg .math span{font-family:var(--ui); font-size:.95rem; color:var(--muted); margin-left:10px}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.78em; line-height:1.15; margin:0 .12em}
+.fr span:first-child{border-bottom:1.5px solid currentColor; padding:0 .25em}
+.vak{display:inline-block; width:1.5em; height:1.1em; border:2px solid var(--pen); background:var(--pen-soft); border-radius:4px; vertical-align:-.15em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:disabled{opacity:.4; cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.btn{border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:9px 16px; min-height:46px; font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--pen)}
+.btn.primary{background:var(--pen); border-color:var(--pen); color:var(--on-pen)}
+.btn.math{font-size:1.25rem; font-weight:400}
+.link{border:0; background:none; color:var(--pen); text-decoration:underline; padding:10px 0; min-height:44px; font-weight:700}
+.bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px}
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row input[type=text]{font-family:var(--math); font-size:1.25rem; padding:6px 10px; min-height:46px; border:2px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); flex:1 1 220px; min-width:0}
+/* stap voor stap */
+.pl-scroll{overflow-x:auto; padding:6px 0}
+.pl{display:grid; grid-template-columns:auto auto auto auto auto; justify-content:center; column-gap:.35em; font-size:1.6rem; line-height:1.5; font-variant-numeric:tabular-nums}
+.pl .l{text-align:right; white-space:nowrap} .pl .r{white-space:nowrap}
+.pl .fin{color:var(--good); font-weight:700}
+.pl .gap{height:8px}
+.opl,.opr{height:14px; display:flex; align-items:center; gap:3px; color:var(--pen); font-size:1.05rem; white-space:nowrap; min-width:3.4em}
+.opl{justify-content:flex-end}
+.opl svg,.opr svg{width:18px; height:40px; flex:none; overflow:visible}
+.opr svg{transform:scaleX(-1)}
+.ar{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round} .ah{fill:currentColor}
+u.hl{text-decoration:none; background:var(--hl); border-radius:5px; box-shadow:0 0 0 3px var(--hl)}
+.pl-note{margin:10px 0 0; font-size:1.08rem; min-height:3.1em; background:var(--pen-soft); border-radius:10px; padding:10px 14px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0; transform:translateY(-14px)}to{opacity:1; transform:none}}
+.new .ar{stroke-dasharray:46; stroke-dashoffset:46; animation:draw .6s ease-out .15s forwards}
+.new .ah,.new .lab{opacity:0; animation:fade .3s ease-out .65s forwards}
+.neweq{opacity:0; animation:rise .5s ease-out 1s forwards}
+.neweq.quick{animation-delay:.2s}
+/* termen die verhuizen */
+.board{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:1.6rem; padding:8px 0; min-height:70px}
+.chip{border:2px solid var(--line); background:var(--panel); border-radius:12px; padding:4px 12px; min-height:52px; font-family:var(--math); font-size:1.5rem; position:relative}
+.chip:disabled{opacity:1; cursor:default}
+.chip.cx{border-color:#9db4ee} .chip.cn{border-color:#e5c58a}
+.chip.moved{background:var(--hl)}
+.board .is{padding:0 6px} .board .zero{color:var(--muted)}
+.tb-res{font-size:1.6rem; color:var(--good); font-weight:700; min-height:1.5em; margin:6px 0 0}
+/* haakjes */
+.hk-wrap{position:relative; padding-top:64px}
+.hk-svg{position:absolute; left:0; top:0; pointer-events:none; overflow:visible}
+.hk-arc{fill:none; stroke:var(--pen); stroke-width:2.2; stroke-linecap:round}
+.hk-arc.a2{stroke:#b4590a}
+.hk{font-size:1.9rem; line-height:1.15; white-space:nowrap; overflow-x:auto; overflow-y:visible; padding-top:4px}
+.hk .hl{background:var(--hl); border-radius:5px}
+.hk-r1,.hk-r2{opacity:0; transition:opacity .4s}
+.hk-r1.on,.hk-r2.on{opacity:1}
+.hk-note{margin:10px 0 0; font-family:var(--math); font-size:1.2rem; min-height:3em}
+.stps{display:flex; flex-wrap:wrap; gap:10px 20px; margin-bottom:8px}
+.stp{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.stp-l{flex-basis:100%; color:var(--muted); font-size:.95rem}
+.stp output{min-width:2.4em; text-align:center; font-family:var(--math); font-size:1.4rem}
+.stp .btn{width:46px; padding:0; font-size:1.3rem}
+.dpick{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px}
+.dpick button{min-height:44px; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:6px 12px; font-size:1.15rem}
+.dpick button[aria-pressed="true"]{border-color:var(--pen); background:var(--pen-soft)}
+/* invul-machine */
+.im{display:flex; flex-direction:column; gap:8px}
+.im label{font-weight:700}
+.im #imV{flex:0 0 7em}
+.im-out{margin-top:8px; display:flex; flex-direction:column; gap:10px}
+.im-grid{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; align-items:center; font-size:1.3rem}
+.im-grid .k{font-family:var(--ui); font-size:1rem; color:var(--muted)}
+.imbar{grid-column:2; height:12px; border-radius:6px; display:block; min-width:2px; transition:width .3s}
+.imbar.l{background:var(--pen)} .imbar.r{background:#b4590a}
+/* oefenen */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.tabs button{border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:8px 14px; text-align:left; display:flex; flex-direction:column; min-height:56px}
+.tabs button[aria-pressed="true"]{border-color:var(--pen); background:var(--pen-soft)}
+.tabs .t{font-weight:700} .tabs .t em{font-style:normal; font-weight:400; font-size:.85rem; color:var(--muted); margin-left:4px}
+.tabs .c{font-size:.95rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.tabs .done .c{color:var(--good); font-weight:700}
+.intro{margin:0 0 12px; color:var(--muted)} .intro:empty{display:none}
+.som{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; padding:12px 0; border-top:1px dashed var(--line)}
+.som .lbl{font-size:1rem; color:var(--muted); font-weight:700}
+.som .tag{font-size:.9rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 10px}
+.big{font-size:1.75rem; line-height:1.3}
+.steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.steps li{border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.steps li.ok{border-color:transparent; background:var(--good-bg); display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; justify-content:space-between}
+.steps li.ok .q{color:var(--muted); font-size:.98rem} .steps li.ok .a{font-size:1.3rem; color:var(--good)}
+.steps li.cur{border:2px solid var(--pen)}
+.steps .q{margin-bottom:10px; max-width:68ch} .steps li.ok .q{margin:0}
+.in{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.in .row{font-size:1.4rem; display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3em}
+.in input{font-family:var(--math); font-size:1.3rem; width:6.5em; max-width:100%; height:46px; padding:4px 10px; border:2px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink)}
+.mc{display:flex; flex-wrap:wrap; gap:10px}
+.fb{margin-top:10px} .fb:empty{display:none}
+.msg{border-radius:10px; padding:9px 12px; font-size:1rem; max-width:68ch; margin:0}
+.msg.info{background:var(--info-bg)} .msg.bad{background:var(--bad-bg); color:var(--bad)} .msg.ok{background:var(--good-bg); color:var(--good)}
+.hint{display:block; margin-top:6px; background:var(--hint-bg); color:var(--hint); border-radius:8px; padding:6px 10px}
+.end{margin-top:12px; border:2px solid var(--good); background:var(--good-bg); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:10px}
+.muted{color:var(--muted)}
+.appframe{width:100%; border:0; display:block; height:820px; background:transparent}
+.chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-family:var(--math); font-size:1.5rem}
+.chips button{border:2px solid var(--line); background:var(--panel); border-radius:10px; padding:4px 12px; min-height:48px; font-family:var(--math); font-size:1.4rem}
+.chips button:hover{border-color:var(--pen)} .chips button.sel{border-color:var(--pen); background:var(--pen-soft)}
+.kies{flex-basis:100%; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-family:var(--ui); font-size:1rem; margin-top:6px}
+/* startpagina */
+.cards{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); padding:0; margin:0; list-style:none}
+.cards a{display:flex; flex-direction:column; gap:6px; height:100%; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; text-decoration:none; color:var(--ink)}
+.cards a:hover{border-color:var(--pen)}
+.cards .nr{font-family:var(--math); font-size:1.6rem; color:var(--pen); line-height:1}
+.cards h2{margin:0; font-size:1.15rem} .cards p{margin:0; color:var(--muted); font-size:1rem; flex:1}
+.cards .vg{font-size:.95rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.cards .vg.klaar{color:var(--good); font-weight:700}
+.meter{height:6px; border-radius:3px; background:var(--grid); overflow:hidden} .meter i{display:block; height:100%; background:var(--pen)}
+@media (max-width:600px){ .pl{font-size:1.3rem} .board{font-size:1.3rem} .chip{font-size:1.25rem} .hk{font-size:1.5rem} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} .neweq,.new .ah,.new .lab{opacity:1} .new .ar{stroke-dashoffset:0} }
+
+/* knop in het animatieblok */
+.abox{position:relative; border:1px solid var(--line); border-radius:12px; padding:14px 56px 10px 12px; min-height:64px}
+.ovl{position:absolute; top:8px; right:8px; z-index:2; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--pen); display:grid; place-items:center; padding:0; opacity:.92}
+.ovl:hover{opacity:1; border-color:var(--pen)}
+.ovl svg{width:22px; height:22px; fill:currentColor}
+.hk-wrap.abox{padding-top:64px}
+/* teken wisselt bij overbrengen */
+.chip .sg{display:inline-block}
+.chip.flying{z-index:3; box-shadow:0 6px 18px rgba(22,35,59,.25); border-color:var(--pen)}
+@keyframes signpop{0%{transform:scale(1)}35%{transform:scale(2.2); color:#c2410c}100%{transform:scale(1)}}
+.chip.signpop .sg{animation:signpop 1.2s ease-out; color:#c2410c; font-weight:700}
+.bubble{position:absolute; left:50%; bottom:100%; transform:translate(-50%,-6px); white-space:nowrap; font-family:var(--ui); font-size:.85rem; font-weight:700; background:var(--ink); color:var(--panel); border-radius:8px; padding:3px 8px; animation:fade .3s ease-out}
+@media (prefers-reduced-motion: reduce){ .chip.signpop .sg{animation:none} }
+.abox .tbw{padding-top:72px}
+/* niveau */
+.niv{display:flex; flex-wrap:wrap; gap:10px}
+.niv button{min-height:64px; min-width:150px; padding:10px 16px; border:2px solid var(--line); border-radius:12px; background:var(--panel); display:flex; flex-direction:column; align-items:flex-start; text-align:left}
+.niv button b{font-size:1.15rem} .niv button span{font-size:.92rem; color:var(--muted)}
+.niv button[aria-pressed="true"]{border-color:var(--pen); background:var(--pen-soft)}
+.vd{font-family:var(--ui); font-size:.8rem; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px; vertical-align:middle; letter-spacing:0}
+.top .nr a{color:var(--muted)}
+/* verhaal */
+.ctx{display:block; font-family:var(--ui); font-size:1.05rem; line-height:1.55; max-width:68ch}
+.ctx i{font-size:1.1em}
+.som .big .gbox,.som .big .tblw{margin-top:10px; font-family:var(--ui); font-size:1rem}
+.som .big{min-width:0; flex:1 1 100%}
+/* grafiek */
+.gbox{max-width:620px; width:100%}
+.gr{display:block; width:100%; height:auto; touch-action:manipulation; font-family:var(--ui)}
+.gr-grid line{stroke:var(--grid); stroke-width:1}
+.gr-ax line{stroke:var(--muted); stroke-width:1.6}
+.gr text{fill:var(--muted); font-size:15px}
+.gr .tx{text-anchor:middle} .gr .ty{text-anchor:end} .gr .lx{text-anchor:end; fill:var(--ink); font-weight:700} .gr .ly{fill:var(--ink); font-weight:700}
+.gr-hit{fill:transparent; cursor:crosshair}
+.gl{stroke-width:3.2; stroke-linecap:round}
+.gl.s1,.gd.s1{stroke:var(--pen)} .gd.s1{fill:var(--pen)}
+.gl.s2,.gd.s2{stroke:#c2410c} .gd.s2{fill:#c2410c}
+.gn{font-weight:700; text-anchor:end; font-size:16px} .gn.s1{fill:var(--pen)} .gn.s2{fill:#c2410c}
+.gd{stroke-width:2; stroke:var(--panel)!important}
+.gd.snij{fill:#f5b400; stroke:var(--ink)!important; r:9}
+.gt{fill:var(--ink); font-weight:700}
+.gg{stroke:var(--muted); stroke-width:1.6; stroke-dasharray:5 5}
+.gg.tgt{stroke:#c2410c}
+.gs{stroke:#17703f; stroke-width:3; stroke-linecap:round} .gst{fill:#17703f; font-weight:700; font-size:15px}
+
+/* tabel */
+.tblw{overflow-x:auto}
+.tbl{border-collapse:collapse; font-family:var(--math); font-size:1.15rem; margin:4px 0 10px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:center; min-width:3.2em}
+.tbl th{font-family:var(--ui); font-size:.95rem; text-align:left; background:var(--pen-soft)}
+.tbl input{width:4.6em; height:44px; font-family:var(--math); font-size:1.1rem; border:2px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); text-align:center}
+.tbl input.ok{border-color:var(--good)} .tbl input.no{border-color:var(--bad)}
+.klem tr.teveel td:last-child{color:var(--bad); font-family:var(--ui)} .klem tr.teweinig td:last-child{color:var(--hint); font-family:var(--ui)} .klem tr.klopt td{color:var(--good); font-weight:700}
+.klem td:last-child{font-family:var(--ui); font-size:1rem}
+.klem-in{font-size:1.4rem} .klem-in input{font-family:var(--math); font-size:1.3rem; width:6em; height:46px; padding:4px 10px; border:2px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink)}
+.klem-iv{margin:4px 0 0; color:var(--ink)}
+.in .gbox{flex-basis:100%}
+.pl-who{margin:0 0 6px; font-weight:400}
+/* inklem-animatie */
+.kd-eq{font-size:1.35rem; margin:0 0 8px}
+.kd{display:grid; gap:10px; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); align-items:center}
+@media (max-width:640px){ .kd{grid-template-columns:minmax(0,1fr)} }
+.klem tr.nieuw{animation:rise .5s ease-out}
+.klemlijn{width:100%; height:auto}
+.kl-as{stroke:var(--muted); stroke-width:2} .kl-t{stroke:var(--muted); stroke-width:1.5}
+.kl-n{fill:var(--muted); font-size:15px; text-anchor:middle; font-family:var(--ui)} .kl-l{fill:var(--ink); font-size:15px; font-weight:700; text-anchor:middle; font-family:var(--ui)}
+.kl-iv{fill:var(--hl); opacity:.9}
+.kl-d{stroke:var(--panel); stroke-width:2} .kl-d.hoog{fill:var(--bad)} .kl-d.laag{fill:var(--hint)} .kl-d.ok{fill:var(--good)}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.kl-d.nieuw{transform-box:fill-box; transform-origin:center; animation:pop .5s ease-out}
+.gr-tabel{margin-top:6px}
+/* schema formule */
+.schema{font-family:var(--math); font-size:1.35rem; margin-top:8px; display:flex; flex-wrap:wrap; gap:.3em; align-items:center}
+.schema span{border:2px dashed var(--line); border-radius:8px; padding:2px 10px; min-width:2em; text-align:center; transition:background .4s}
+.schema span.on{border-style:solid; border-color:var(--pen); background:var(--pen-soft)}
+.stg{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; border-left:5px solid var(--pen); padding-left:10px}
+.stg.s2{border-left-color:#c2410c}
+.vF{font-size:1.4rem; margin:6px 0}
+@media (prefers-reduced-motion: reduce){ .klem tr.nieuw,.kl-d.nieuw{animation:none} }
+.in > .gbox,.in > .pl-who,.in > .bar{flex-basis:100%}
+.klem-in .btn{font-family:var(--ui); font-size:1rem}
+.gr .gt,.gr .gst,.gr .gn{paint-order:stroke; stroke:var(--panel); stroke-width:5px; stroke-linejoin:round}
+/* Zelf tekenen: dezelfde grafiekstijl, met een toetsenbordroute naast klikken/tikken. */
+.own-table input{width:100%;min-width:0;max-width:8rem;min-height:44px}
+.draw-who{font-weight:700;margin:0}
+.draw-table,.draw-status{margin:.3em 0}
+.in .draw-coordinates{align-items:flex-end;flex-wrap:wrap;font-size:1rem}
+.draw-coordinates label{display:flex;flex-direction:column;gap:4px;max-width:10rem;flex:1 1 7rem}
+.in .draw-coordinates input[type=text]{flex:0 0 auto;width:100%;min-width:0;height:46px;min-height:44px}
+.gr .gd.draw-anchor{fill:var(--panel);stroke:var(--ink);stroke-width:3}
+.in > .draw-who,.in > .draw-table,.in > .draw-status,.in > .draw-coordinates,.in > .tblw{flex-basis:100%}
+/* Procescontrole gebruikt de bestaande invoer-, tabel- en knopstijl. */
+.klem-process{width:100%;min-width:0}
+.in .klem-process .row{font-size:1rem;margin:.5em 0;gap:8px}
+.process-input label{display:flex;align-items:center;gap:8px;max-width:100%}
+.in .process-input input[type=text]{flex:0 0 auto;width:7em;min-width:0;height:46px}
+.klem-process .btn{min-height:44px}
+</style>
+<meta name="description" content="Oefen stap voor stap met vergelijkingen oplossen.">
+<style>
+:root{--paper:var(--ol-bg);--panel:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--pen:var(--vak);--good:var(--ol-good);--bad:var(--ol-bad);--ui:var(--ol-font);color-scheme:light}
+</style>
+  <link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/index.html">
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header><h1>Vergelijkingen oplossen</h1><p>Kies eerst je niveau. Dan zie je alleen de onderdelen die bij jou horen. Elk onderdeel heeft Oefenen, Vrij proberen en Uitleg. Je voortgang wordt op dit apparaat bewaard.</p></header>
+  <section class="panel" aria-labelledby="nivh"><h2 id="nivh">Mijn niveau</h2>
+    <div class="niv" id="niv" role="group" aria-label="Niveau">
+      <button type="button" data-l="k" aria-pressed="false"><b>vmbo kader/TL</b><span>kader en theoretische leerweg</span></button>
+      <button type="button" data-l="t" aria-pressed="false"><b>TL</b><span>theoretische leerweg</span></button>
+      <button type="button" data-l="h" aria-pressed="false"><b>havo</b><span>havo-klas</span></button>
+    </div>
+    <p class="muted" id="nivMsg" aria-live="polite"></p>
+  </section>
+  <ol class="cards" id="cards"></ol>
+  <p><a class="navbtn" href="balansmethode.html">Balansmethode los openen</a></p>
+  <div class="bar"><button type="button" class="btn" id="wis">Voortgang wissen</button><span class="muted" id="wisMsg" role="status"></span></div>
+</div>
+<script>
+var PAGES=[{"f": "1-oplossing.html", "t": "Wat is een vergelijking?", "k": "Variabele, vergelijking en oplossing. Invullen en bedekken.", "id": "p1", "lv": "kth", "extra": false, "parts": [{"id": "klopt", "g": 4, "lv": ""}, {"id": "bedek", "g": 4, "lv": ""}, {"id": "zoek", "g": 5, "lv": ""}]}, {"f": "grafieken.html", "t": "Oplossen met grafieken", "k": "Tabellen en grafieken tekenen, het snijpunt aflezen.", "id": "pg", "lv": "kt", "extra": false, "parts": [{"id": "lezen", "g": 3, "lv": ""}, {"id": "teken", "g": 2, "lv": ""}, {"id": "zelf", "g": 2, "lv": ""}, {"id": "kaart", "g": 3, "lv": ""}, {"id": "bereken", "g": 3, "lv": "th"}]}, {"f": "inklemmen.html", "t": "Inklemmen", "k": "Vergelijking maken bij een verhaal en oplossen door uitproberen.", "id": "pk", "lv": "kth", "extra": false, "parts": [{"id": "verg", "g": 4, "lv": ""}, {"id": "klem", "g": 3, "lv": ""}, {"id": "proces", "g": 3, "lv": ""}, {"id": "graf", "g": 3, "lv": ""}, {"id": "kaal", "g": 3, "lv": ""}, {"id": "mix", "g": 4, "lv": ""}]}, {"f": "2-balans.html", "t": "De balansmethode", "k": "Links en rechts hetzelfde doen, met en zonder balans.", "id": "p2", "lv": "kth", "extra": false, "parts": [{"id": "b1", "g": 3, "lv": ""}, {"id": "b2", "g": 3, "lv": ""}, {"id": "b3", "g": 3, "lv": ""}, {"id": "n1", "g": 3, "lv": ""}, {"id": "verhaal", "g": 4, "lv": ""}, {"id": "mix", "g": 4, "lv": ""}]}, {"f": "3-minnen.html", "t": "Minnen en kommagetallen", "k": "Min-getallen weghalen en kommagetallen voor de letter.", "id": "p3", "lv": "kth", "extra": false, "parts": [{"id": "b5", "g": 3, "lv": ""}, {"id": "n2", "g": 3, "lv": ""}, {"id": "n3", "g": 3, "lv": ""}, {"id": "verhaal", "g": 4, "lv": ""}, {"id": "mix", "g": 4, "lv": ""}]}, {"f": "4-beide-kanten.html", "t": "x aan beide kanten", "k": "Linkerlid en rechterlid, drie vaste stappen, raadsels.", "id": "p4", "lv": "th", "extra": false, "parts": [{"id": "b4", "g": 3, "lv": ""}, {"id": "n4", "g": 3, "lv": ""}, {"id": "verhaal", "g": 4, "lv": ""}, {"id": "mix", "g": 4, "lv": ""}]}, {"f": "5-overbrengen.html", "t": "Termen overbrengen", "k": "Sneller oplossen: een term naar de andere kant, het teken verandert.", "id": "p5", "lv": "th", "extra": true, "parts": [{"id": "teken", "g": 5, "lv": ""}, {"id": "over", "g": 4, "lv": ""}, {"id": "mix", "g": 4, "lv": ""}]}, {"f": "6-haakjes.html", "t": "Vergelijkingen met haakjes", "k": "Haakjes wegwerken, herleiden en dan oplossen.", "id": "p6", "lv": "h", "extra": false, "parts": [{"id": "weg", "g": 5, "lv": ""}, {"id": "som", "g": 3, "lv": ""}, {"id": "min", "g": 3, "lv": ""}, {"id": "mix", "g": 4, "lv": ""}]}, {"f": "lijnen.html", "t": "Formules en lijnen", "k": "Formule bij een grafiek of tabel; lineaire formules.", "id": "pl", "lv": "kth", "extra": false, "parts": [{"id": "grafiek", "g": 4, "lv": "k"}, {"id": "tabel", "g": 4, "lv": "k"}, {"id": "stijg", "g": 3, "lv": "k"}, {"id": "teken", "g": 3, "lv": "th"}, {"id": "zelf", "g": 3, "lv": "th"}, {"id": "punt", "g": 4, "lv": "th"}, {"id": "missend", "g": 3, "lv": "th"}, {"id": "rc", "g": 3, "lv": "h"}, {"id": "opstellen", "g": 3, "lv": "h"}, {"id": "even", "g": 3, "lv": "h"}]}, {"f": "7-door-elkaar.html", "t": "Alles door elkaar", "k": "Sommen uit alle onderdelen door elkaar. Kies zelf de aanpak.", "id": "p7", "lv": "kth", "extra": false, "parts": [{"id": "mix", "g": 8, "lv": ""}]}];
+var PKEY='vergelijkingen-voortgang', LKEY='vergelijkingen-niveau', LNAME={k:'vmbo kader/TL',t:'TL',h:'havo'};
+function loadP(){try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return {}}}
+function getL(){try{return localStorage.getItem(LKEY)}catch(e){return null}}
+var L=getL();
+function draw(){
+  var lv=L||'t', P=loadP(), h='', n=0;
+  document.querySelectorAll('#niv button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
+  document.getElementById('nivMsg').textContent=L?'Je ziet de onderdelen voor '+LNAME[L]+'. Je kunt dit altijd veranderen.':'Je hebt nog geen niveau gekozen. Je ziet nu de onderdelen voor TL.';
+  PAGES.forEach(function(p){
+    if(p.lv.indexOf(lv)<0) return; n++;
+    var parts=p.parts.filter(function(q){return !q.lv||q.lv.indexOf(lv)>=0}), done=0;
+    parts.forEach(function(q){if(((P[p.id]||{})[q.id]||0)>=q.g)done++});
+    var all=parts.length&&done===parts.length;
+    h+='<li><a href="'+p.f+'"><span class="nr">'+n+'</span><h2>'+p.t+(p.extra?' <span class="vd">verdieping</span>':'')+'</h2><p>'+p.k+'</p>'+
+       '<div class="meter"><i style="width:'+Math.round(100*done/Math.max(1,parts.length))+'%"></i></div>'+
+       '<span class="vg'+(all?' klaar':'')+'">'+(all?'✓ Klaar':done+' van '+parts.length+' onderdelen klaar')+'</span></a></li>';
+  });
+  document.getElementById('cards').innerHTML=h;
+}
+document.getElementById('niv').onclick=function(e){var b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem(LKEY,L)}catch(_){}draw()};
+var arm=false;
+document.getElementById('wis').onclick=function(){
+  var m=document.getElementById('wisMsg');
+  if(!arm){arm=true;this.textContent='Zeker weten? Tik nog een keer';return}
+  try{localStorage.removeItem(PKEY)}catch(e){} arm=false;this.textContent='Voortgang wissen';m.textContent='Gewist.';draw();
+};
+draw();
+</script>
+<script src="../../gedeeld/uitleg-animatie.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

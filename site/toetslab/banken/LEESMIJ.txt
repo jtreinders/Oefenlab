@@ -1,0 +1,165 @@
+Vragenbanken voor het Toetslab
+==============================
+Uitbreiding Vlakke figuren, 20 oktober 2026
+------------------------------------------
+Een parametrische bank zet generatief:true. Alleen zulke banken tonen filters
+voor leerjaar en moeilijkheid. De oude banken houden hun bestaande gedrag.
+Per nieuwe template: id, ld, type, p, niv, jaren:[2,3,4], moeilijkheid:1|2|3,
+rtti:'R'|'T1'|'T2'|'I', vaard, ftag, generatorVersie, genereer(seed), valideer(q).
+
+genereer(seed) levert uitsluitend serialiseerbare opgavegegevens (vraagtekst,
+vaste SVG, geometrie, antwoordmodel). valideer(q) controleert onafhankelijk van
+de generator. TOETSLAB.genereer(template,seed) maakt een eigen momentopname,
+bewaart templateId/seed/generatorVersie/generatiePogingen/reserve en controleert
+die vóór gebruik. Maximaal drie gewone pogingen, daarna een gecontroleerd
+reservevoorbeeld met seed 0. Geen geldige opgave: toetsstart met uitleg afbreken.
+De tests vereisen dat alle gewone opgaven in één poging geldig zijn.
+Weergave en nakijken trekken nooit opnieuw willekeurige gegevens.
+
+De 36 families staan in vlakke-figuren.vragen.js. De modelhelpers zitten in de
+gebouwde motor en zijn afgeschermd onder window.ToetslabMeetkunde. Elke familie
+levert bestaande vraagtypen; er is geen afzonderlijk toetssysteem toegevoegd.
+
+Nieuwe getalvragen kunnen maatinvoer:true zetten, met eenheidConversies als
+dimensietabel: bij een antwoord in cm bijvoorbeeld {cm:1,mm:0.1,m:100}.
+Deze invoer accepteert komma/punt, gewone/Unicode-min, positieve breuknoemers
+(1/2), en een gelijkwaardige maat met eenheid. Geen duizendtalscheiding.
+cm², cm2 en cm^2 zijn gelijkwaardig. Onbekende/verkeerd-dimensionale eenheden
+en deling door nul worden afgewezen. tol is altijd expliciet in de doeleenheid.
+Oude getalvragen gebruiken hun bestaande parser en tolerantie.
+
+Bij nieuwe meetkundige berekenvragen controleert de motor verwisselde factoren,
+termen en omgedraaide leden met veeltermnormalisatie. Deling is begrensd tot
+niet-nul constante getallen. Dit is geen algemene vergelijkingenparser.
+Ingevulde gegevens moeten exact kloppen (afrondingsruis maximaal 1e-9).
+Het eindantwoord accepteert de gekozen gelijkwaardige eenheid via dezelfde
+dimensietabel. De oude berekenvragen behouden hun bestaande controle.
+
+Voor de nieuwe bank: maten/hoeken die exact zijn krijgen tol:1e-7; oppervlakte
+en schaalvragen met decimalen maximaal 0.005000001. Cirkelvragen noemen expliciet
+π ≈ 3,14 en afronden op twee decimalen. De factorvragen gebruiken getal zonder
+eenheid. Formules en verklaringen staan in uitleg/model; open vragen blijven
+zelfbeoordeling met expliciete criteria.
+
+De oorspronkelijke documentatie hieronder blijft gelden.
+
+Elke bank is één .js-bestand in deze map, en staat in de lijst in toetslab.html
+(<script src="banken/....js"></script>, ná de motor).
+
+TOETSLAB.add({
+  id:'kort-id', vak:'scheikunde|natuurkunde|biologie|wiskunde|aardrijkskunde',
+  titel:'Onderwerp (geen hoofdstuknummer)', jaren:[2,3],
+  niveaus:['vmbo-bk','vmbo-kgt','vmbo-gt','havo'],
+  omschrijving:'Eén zin.',
+  leerdoelen:[ {id:'x', t:'Je kunt …', lab:['../map/app.html','Oefen dit in …']} ],
+  vragen:[ … ]
+});
+
+Elke vraag: id, ld (leerdoel), type, q (vraag), p (punten, standaard 1),
+  niv (optioneel: alleen voor deze niveaus), ctx (inleiding), fig (afbeelding),
+  hint, uitleg (na nakijken), groep (vragen bij hetzelfde informatieblok blijven bij elkaar).
+Open vragen in het filter "alleen open": open, getal en woord. De rest telt als gesloten.
+
+Soorten:
+  mc       opts:[…], a: index van het goede antwoord (vast:1 = volgorde niet husselen)
+  mm       opts:[…], a:[indexen]  (meer antwoorden goed)
+  jo       rij:[['bewering', true|false], …]  (juist/onjuist)
+  getal    a: getal, tol: marge, eenheid:'g/cm³', fouten:[[waarde,'melding'], …]
+  woord    a:['goed antwoord', 'ook goed', …]  (kleine typfouten mogen)
+           exact:'formule' = hoofdletters tellen en geen typfouten (CO is goed, Co niet; Sn(NO3)3 is fout)
+           exact:'naam'    = geen typfouten, wel spaties/streepjes vrij (ijzer(II)-ion ≠ ijzer(III)-ion)
+           Subscript- en superscriptcijfers (₂, ³⁻) die een leerling plakt, worden gewone cijfers.
+  koppel   paren:[['links','rechts'], …], extra:['afleider', …]
+  volgorde items:[… in de goede volgorde]
+  open     model:'antwoordmodel', punten:[['wat erin moet staan', punten], …]
+           (de leerling kijkt zichzelf na)
+
+Afbeeldingen (fig): 'ghs:corrosief', 'deeltjes:vloeibaar;rood*12,geel*5',
+  'kromme:0,100,mengsel,-20,140,titel', 'img:<data-URL of pad>', 'svg:<svg…>'.
+
+BEREKENVRAGEN (type:'bereken')
+Leerlingen doen drie stappen: 1) formule opschrijven, 2) getallen invullen, 3) uitkomst + eenheid.
+Met de knop "Makkelijker: met tegels" klikken of slepen ze stukjes in plaats van typen.
+Bij elke toets komen automatisch minstens 2 berekenvragen (ongeveer 20%), ook als een leerling alleen open of alleen gesloten vragen kiest.
+Voorbeeld:
+ {id:'r1', ld:'rho', type:'bereken', p:3,
+  q:'Een blokje heeft een massa van 54 g en een volume van 20 cm³. Bereken de dichtheid.',
+  formule:[['ρ','=','m',':','V']],        // de standaardformule; omgedraaid (m : V = ρ) en verwisselde factoren (V × ρ) rekent de app zelf goed
+  extra:['×','+','−'],                    // extra (foute) tegels voor de formule
+  vars:{m:54, V:20},                      // in te vullen grootheden met hun waarde
+  doel:'ρ', a:2.7, tol:.01,               // gevraagde grootheid, antwoord, marge
+  eenheid:'g/cm³', eenheden:['g/cm³','g','cm³'],
+  afl:[74],                               // afleidende getallen bij de invultegels
+  fouten:[[0.37,'Je hebt V : m gedaan.','invullen']], // veelgemaakte fout -> uitleg (+ eventueel foutsoort)
+  uitleg:'ρ = 54 : 20 = 2,7 g/cm³.'}
+Punten: bij p:3 is het 1 punt per stap. Berekeningen van meer stappen: splits ze in vragen met dezelfde groep en ctx.
+
+Gebruik de standaardformules, bijvoorbeeld:
+  massa% = m(deel) : m(totaal) × 100%      m(deel) = massa% : 100 × m(totaal)
+  volume% = V(deel) : V(totaal) × 100%     ρ = m : V
+
+LABELS VOOR FEEDBACK NA DE TOETS
+Na elke toets krijgt de leerling maximaal 3 adviezen op basis van patronen in de fouten (nooit op één fout).
+Per vraag:
+  rtti:'R' | 'T1' | 'T2' | 'I'
+     R  = reproductie (begrip, feit, definitie)
+     T1 = toepassen in een bekende situatie (standaardopgave, berekening zoals geoefend)
+     T2 = toepassen in een nieuwe situatie (contextvraag)
+     I  = inzicht (verklaren, verbanden leggen, proef bedenken)
+     Leeg? Dan kiest de app: berekening T1, open vraag of informatieblok T2, anders R.
+  vaard:'kennen' | 'rekenen' | 'bron' | 'uitleggen'   (meestal niet nodig: de app leidt dit af)
+  ftag: foutsoort als de leerling het fout heeft.
+     Meerkeuze per fout antwoord: ftag:{1:'verwisseling',3:'deeltjesmodel'}  (nummers = plek in opts, vanaf 0)
+     Of voor alle foute antwoorden: ftag:'verwisseling'
+     Foutsoorten: verwisseling, redenering, aflezen, begrip, onvolledig.
+     Bij berekeningen bepaalt de app zelf: formule, invullen, rekenen, eenheid (en omrekenen via fouten:[[getal,'uitleg','omrekenen']]).
+Eigen foutsoort voor een bank (bovenin TOETSLAB.add):
+  foutsoorten:{deeltjesmodel:{t:'kop van het advies',tip:'wat de leerling moet doen'}}
+Regels: foutsoort bij minstens 2 vragen; soort vraag (RTTI, bron, uitleggen, rekenen) bij minstens 3 vragen
+en minstens 25 procentpunt slechter dan de rest. Bij bronvragen kijkt de app of dezelfde onderwerpen zonder bron
+wel goed gaan (dan ligt het aan het lezen, anders aan de leerstof). Elk advies heeft een knop "Oefen 5 vragen hierover".
+Bij het bouwen (build.py) zie je per bank hoeveel vragen een RTTI-label en foutsoort hebben.
+
+VERGELIJKINGEN (fase 3)
+Bank: vergelijkingen.vragen.js, 40 gegenereerde families, TL leerjaar 2–4.
+Zes extra invoertypen via modellen/03–06; behoud het generatiecontract:
+  getal-exact: a als canonieke breuktekst; exacte waarde, geen impliciet afronden.
+  vergelijking-stappen: equivalente vergelijkingen plus eindantwoord; p:3.
+    Alleen eersteModel vraagt een aparte voorgeschreven bewerking (1 procespunt).
+  tabel: xs, a als lijsten exacte getallen; 1 punt per juiste cel (p:4).
+  grafiek: twee werkelijke leerlingpunten; p:3, tolerantieY:0.2 roostereenheid.
+    Een halfrooster helpt bij plaatsen; geen automatisch corrigeren naar de oplossing.
+  puntpaar: horizontale en verticale coördinaat; p:2. Alleen aflezen heeft marge.
+  inklemmen: onder/boven en berekende proeven; p:3 voor insluiten, breedte, bewijs.
+Nieuwe typen zijn open vragen. Meerkeuze en volgorde blijven bestaande typen.
+reken:true laat de minimumreserve ook algebraïsche rekenvragen meetellen.
+Oude banken blijven hun type:'bereken'-reserve gebruiken. Bij alleen gesloten
+vragen telt alleen gesloten rekenwerk mee; er worden geen tekenvragen tussengezet.
+Geen eval of willekeurige algebra-code toestaan; de parser verwerkt uitsluitend
+begrensde lineaire uitdrukkingen. Antwoorden en opgavegegevens zijn JSON-veilig.
+De volledige rubrics en testcommando's staan in de fase-3-overdracht en BOUWEN.md.
+
+KRACHTEN (fase 4)
+Bank: krachten.vragen.js, 56 families, TL leerjaar 2–4; jaar/moeilijkheid/RTTI/punten.
+Modellen 07–10 gebruiken de bestaande RENDER/SCORE/COLLECT en vraagtypen-registers.
+  fysica-getal: a numeriek, eenheid, tol absoluut; komma/punt/breuk/exponent en
+    passende equivalente eenheid toegestaan. Oude getal/bereken-routes blijven gelijk.
+  fysica-velden: velden:[{label,eenheid,a,tol?}], a als waardenlijst; p=veldentelling.
+    Leerlingstaat {waarden:[tekst,...]}; elk veld één punt.
+  kracht-vector: a:[Fx,Fy] in N; leerlingstaat {componenten:[tekst,tekst]}; p:2.
+  kracht-punt: a:{punt:[x,y]}, zone:{soort:'cirkel',x,y,r:.2}; p:1.
+  kracht-pijl: a:{begin:[x,y],eind:[x,y]}, schaal in N/model-cm; p:3.
+    Zone voor beginpunt: straal 0,2 model-cm. Richting én zin: 4 graden.
+    Lengtemarge: 0,1 model-cm. Bij vrij:true mag de vector verschoven worden.
+    Alle ingevulde punten moeten in het werkvlak 0≤x≤12, 0≤y≤10 liggen.
+    Coördinaten zijn model-cm, geen fysieke schermcentimeters. Tekenantwoorden
+    worden niet naar de oplossing gesnapt. Grote handvatten veranderen de marge niet.
+Numerieke invoer zonder eenheid gebruikt de eenheid van het gelabelde veld.
+Andere eenheden moeten dezelfde grootheid aanduiden; onder meer kN/N, g/kg,
+m/cm/mm, m²/cm²/mm², Pa/kPa/N per cm², N·m/Ncm en N/m/N per cm.
+Arbeid in J accepteert ook N·m. Een nulresultante heeft geen richting; genereer
+haar niet als pijl waarvan richting beoordeeld moet worden, maar als begrip/vector.
+Elke instantie bewaart brongegevens voor onafhankelijke controle; het antwoord
+is geen eigen bewijs. Bij takels staat de touwgeometrie centraal, niet een los n.
+De optionele TOETSLAB.ruimInvoerOp-hook ruimt actieve pointer/listenerstaat op bij
+navigeren, nakijken, stoppen en resultaat. Oude renderers gebruiken deze hook niet.

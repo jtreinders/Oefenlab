@@ -1,0 +1,45 @@
+// Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {project} from './world.js';
+const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
+const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
+// Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
+export function roomShell(room,world,prefix='room'){
+ const {width:w,depth:d}=room,dark=room.style==='hardcore-gaming';
+ const floor={oak:'#c6a27b',ash:'#ded3b9',dark:'#696763'}[room.floorFinish]??'#c6a27b';
+ const wall={cream:'#eee7d9',sage:'#c2cbb9',charcoal:'#41464a'}[room.wallFinish]??'#eee7d9',shade={cream:'#d9d1bf',sage:'#a8b5a0',charcoal:'#30363b'}[room.wallFinish]??'#d9d1bf',trim=room.wallFinish==='charcoal'?'#69747b':'#faf7ed';
+ const outline=[p(0,0),p(w,0),p(w,d),p(0,d)],defs=`<defs><clipPath id="${prefix}-floor">${polygon(outline,'white')}</clipPath><linearGradient id="${prefix}-wall" x2="1" y2="1"><stop stop-color="${wall}"/><stop offset="1" stop-color="${shade}"/></linearGradient></defs>`;
+ let svg=defs+polygon([p(0,d),p(w,d),p(w,0),p(w,0,-12),p(w,d,-12),p(0,d,-12)],dark?'#272d32':'#9a7654');
+ const doors=(world.doors??[]).filter(c=>c.from===room.id||c.to===room.id);
+ for(const side of ['west','north']){
+  const n=side==='west'?d:w,edge=side==='west'?room.x:room.y,axis=side==='west'?'x':'y',origin=side==='west'?room.y:room.x;
+  const openings=doors.filter(c=>c.axis===axis&&c.line===edge).map(c=>({...c,start:c.at-origin,end:c.at-origin+c.width})).sort((a,b)=>a.start-b.start);
+  const q=(t,z)=>side==='west'?p(0,t,z):p(t,0,z);
+  const segment=(start,end,bottom=0,top=145)=>polygon([q(start,bottom),q(end,bottom),q(end,top),q(start,top)],`url(#${prefix}-wall)`,'stroke="'+wall+'" stroke-width=".6"');
+  let cursor=0;
+  for(const c of openings){svg+=segment(cursor,c.start)+segment(c.start,c.end,91);svg+=`<path d="M${q(c.start,0)}L${q(c.start,91)}L${q(c.end,91)}L${q(c.end,0)}" stroke="${trim}" stroke-width="5" fill="none"/>`;
+   if(c.kind==='door'){const inset=c.start+.12;svg+=polygon([q(inset,2),q(inset,86),side==='west'?p(.28,c.end-.14,86):p(c.end-.14,.28,86),side==='west'?p(.28,c.end-.14,2):p(c.end-.14,.28,2)],dark?'#4b5157':'#b78c61','stroke="'+trim+'" stroke-width="1"');}
+   cursor=c.end;
+  }
+  svg+=segment(cursor,n);
+  svg+=`<path d="M${q(0,145)}L${q(n,145)}" stroke="${trim}" stroke-width="3"/>`;
+  for(const [a,b]of [[0,...openings.map(c=>c.end)],[...openings.map(c=>c.start),n]].reduce((pairs,arr,i)=>i?pairs.map((pair,j)=>[pair[0],arr[j]]):arr.map(a=>[a]),[]))svg+=`<path d="M${q(a,3)}L${q(b,3)}" stroke="${trim}" stroke-width="6"/>`;
+  // Een raam staat alleen op een ononderbroken buiten-/achterwand, nooit over een deur.
+  const exteriorWest=!world.rooms.some(other=>other.id!==room.id&&other.floorId===room.floorId&&other.x+other.width===room.x&&other.y<room.y+d&&other.y+other.depth>room.y);
+  if(side==='west'&&!openings.length&&exteriorWest){
+   const glass=[q(.75,39),q(3.3,39),q(3.3,117),q(.75,117)];svg+=polygon(glass,'#c7dfd7',`stroke="${trim}" stroke-width="7"`);
+   svg+=polygon([q(.85,43),q(3.2,43),q(3.2,74),q(2.5,88),q(1.7,62),q(1.25,83),q(.85,72)],'#73967a');
+   svg+=`<path d="M${q(2.02,39)}L${q(2.02,117)}M${q(.75,78)}L${q(3.3,78)}" stroke="${trim}" stroke-width="3"/>`;
+  }
+  if(dark)svg+=`<path d="M${q(0,130)}L${q(n,130)}" stroke="#8e2728" stroke-width="2.5"/>`;
+ }
+ svg+=polygon(outline,floor);
+ let boards='';
+ for(let row=0;row<d/.4;row++){const y=row*.4;boards+=`<path d="M${p(0,y)}L${p(w,y)}" stroke="#594736" stroke-opacity=".26" stroke-width=".7"/>`;
+  for(let n=0;n<Math.ceil(w/2);n++){const x=(row*.73+n*2.1)%w;boards+=`<path d="M${p(x,y)}L${p(x,Math.min(d,y+.4))}" stroke="#594736" stroke-opacity=".2" stroke-width=".7"/>`;}
+  for(let line=1;line<4;line++){const a=project(.04,y+line*.08),b=project(w-.04,y+line*.08);boards+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+7} ${(a.y+b.y)/2-2} ${b.x} ${b.y}" stroke="#fff2d2" stroke-opacity=".2" fill="none" stroke-width=".5"/>`;}
+ }
+ svg+=`<g clip-path="url(#${prefix}-floor)">${boards}</g>`;
+ for(const c of doors){const a=c.at-(c.axis==='x'?room.y:room.x),x=c.axis==='x'?(c.line===room.x?0:w-.1):a,y=c.axis==='y'?(c.line===room.y?0:d-.1):a;svg+=polygon([p(x,y),p(x+(c.axis==='y'?c.width:.1),y),p(x+(c.axis==='y'?c.width:.1),y+(c.axis==='x'?c.width:.1)),p(x,y+(c.axis==='x'?c.width:.1))],dark?'#c1c9cc':'#e8d3a8','class="door-threshold"');}
+ svg+=`<path d="M${p(0,d)}L${p(w,d)}L${p(w,0)}" fill="none" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
+ return svg;
+}

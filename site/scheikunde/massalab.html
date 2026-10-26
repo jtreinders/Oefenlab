@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Massalab</title>
+<meta name="description" content="Oefen massa in u, massapercentage en welk zout er ontstaat, stap voor stap.">
+<link rel="stylesheet" href="../gedeeld/lettertypen.css">
+<style>
+/* Layout: werkblad links (vraag + stappen), 3D-deeltjesvenster rechts (sticky); op telefoon gestapeld */
+:root{
+  --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
+  --green:#17703f; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
+  --cat:#8cc4ec; --cat-ink:#164d73; --an:#a9da8e; --an-ink:#2b5f1c;
+  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#c3303a; --badwash:#fbe5e4;
+  --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
+  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
+  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
+  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
+  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
+  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
+  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+sub,sup{font-size:.68em;line-height:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:14px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:14px}
+.logo{font-family:var(--font-hand);font-weight:700;font-size:2.1rem;line-height:1;margin:0;
+  background:linear-gradient(transparent 62%,var(--wash) 62%);padding:0 .15em}
+.logo small{font-weight:400;font-size:.5em;color:var(--green);margin-left:.4em}
+nav.tabs{display:flex;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-left:auto}
+nav.tabs button{border:0;background:transparent;padding:.35em 1em;border-radius:999px;cursor:pointer;font-weight:700}
+nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 var(--line)}
+.score{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.left{min-width:0;display:grid;gap:14px}
+.viewer-card{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);background:var(--card);border:2px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}.viewer-card{position:relative;top:0;order:-1}}
+#stage{position:relative;height:min(62vh,520px);min-height:260px;touch-action:none}
+@media (max-width:880px){#stage{height:300px}}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+.stage-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:20px;
+  font-family:var(--font-hand);color:var(--muted);font-size:1.25rem}
+.stage-msg b{display:block;font-size:4rem;line-height:1;color:var(--line)}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid var(--line);align-items:center}
+.vbar .grow{flex:1 1 auto}
+.chipbtn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.2em .8em;cursor:pointer;font-size:.9rem}
+.chipbtn[aria-pressed="true"]{background:var(--wash);border-color:var(--green);color:var(--green);font-weight:700}
+.caption{padding:10px 14px 14px;border-top:2px dashed var(--line);font-size:.95rem;min-height:3em}
+.caption .f{font-size:1.3rem;font-weight:700}
+.caption .hand{font-family:var(--font-hand);color:var(--green);font-size:1.1rem}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);padding:0 14px 10px}
+.dot{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.1em;margin-right:.3em;border:1.5px solid var(--ink)}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px}
+h2,h3{font-family:var(--font-hand);font-weight:700;text-wrap:balance;margin:0}
+h2{font-size:1.7rem}
+h3{font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.hand{font-family:var(--font-hand);color:var(--green);font-size:1.12rem;line-height:1.35}
+.num{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--red);color:var(--red-ink);
+  font-family:var(--font-body);font-size:.85em;flex:none}
+.step.done .num{background:var(--good)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:.92rem}
+.qhead .grow{flex:1}
+.tag{background:var(--wash);color:var(--green);border-radius:999px;padding:.05em .7em;font-weight:700;font-size:.85rem}
+.link{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.prompt{padding:18px 18px 20px;background:var(--wash);border-radius:var(--r);text-align:center}
+.prompt .ask{font-family:var(--font-hand);color:var(--green);font-size:1.2rem}
+.prompt .big{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.step{display:grid;gap:10px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{flex:1 1 180px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-weight:700;font-size:1.05rem}
+.choice small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.choice:hover:not(:disabled){border-color:var(--green)}
+.choice.ok{border-color:var(--good);background:var(--wash)}
+.choice.no{border-color:var(--bad);background:var(--badwash)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:10px 12px;font-size:.98rem}
+.fb:empty{display:none}
+.fb.good{background:var(--wash);color:var(--ink);border-left:5px solid var(--good)}
+.fb.bad{background:var(--badwash);border-left:5px solid var(--bad)}
+.elchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.elchip{border:1.5px solid var(--ink);border-radius:6px;padding:0 .45em;font-weight:700;font-size:.9rem}
+.elchip.m{background:var(--metal)} .elchip.n{background:var(--nonmetal)}
+.palette{display:grid;gap:8px}
+.palette .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.palette .lbl{font-size:.82rem;color:var(--muted);width:100%;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.pc{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+.pc .add{border:0;cursor:pointer;padding:.25em .7em;font-weight:700;background:transparent;min-width:3.2em}
+.pc.c .add{background:var(--cat);color:var(--ink)}
+.pc.a .add{background:var(--an);color:var(--ink)}
+.pc.at .add{background:var(--wash)}
+.pc .cnt{display:none;align-items:center;padding:0 .5em;font-weight:700;font-variant-numeric:tabular-nums;border-left:2px solid var(--ink)}
+.pc .min{display:none;border:0;border-left:2px solid var(--ink);background:var(--card);cursor:pointer;padding:0 .55em;font-weight:700}
+.pc.has .cnt,.pc.has .min{display:inline-flex}
+.charge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.charge .q{font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.05em .6em;border-radius:8px;border:2px solid var(--line)}
+.charge .q.zero{border-color:var(--good);color:var(--good)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:.45em 1.1em;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.inrow{display:flex;gap:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-width:0;font:inherit;font-size:1.25rem;padding:.4em .6em;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.inrow input:focus{border-color:var(--green);outline:none}
+.preview{font-size:1.35rem;min-height:1.6em;color:var(--muted)}
+.preview b{color:var(--ink)}
+.small{font-size:.88rem;color:var(--muted)}
+.settings{display:grid;gap:14px}
+.settings fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+.settings legend{font-weight:700;margin-bottom:4px}
+.settings label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.settings input[type=checkbox],.settings input[type=radio]{width:1.15em;height:1.15em;margin-top:.2em;accent-color:var(--green)}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
+.path li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px}
+.path li.next{border-color:var(--green);background:var(--wash)}
+.path li.mastered .lvnum{background:var(--good)}
+.lvnum{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--red);color:var(--red-ink);font-weight:700;font-size:1.05rem}
+.lvtxt{min-width:0}
+.lvtxt .ex{font-family:var(--font-hand);color:var(--green);font-size:1.05rem}
+.lvact{display:grid;gap:4px;justify-items:end;text-align:right}
+@media (max-width:520px){.path li{grid-template-columns:auto minmax(0,1fr)}.lvact{grid-column:1/-1;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
+details.card>summary{cursor:pointer;list-style-position:outside}
+.kind{margin-top:6px;font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sup{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--green);font-size:.85rem}
+.sup i{width:.6em;height:.6em;border-radius:50%;border:1.5px solid var(--green);display:inline-block}
+.sup i.on{background:var(--green)}
+.calc{display:grid;gap:10px}
+.cl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.cl .ln{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:var(--wash);color:var(--green);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.25em .9em;font-weight:700;font-size:1.1rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.ok{border-color:var(--good);background:var(--wash)} .opt.no{border-color:var(--bad);background:var(--badwash)}
+.opt:disabled{cursor:default}
+.hintbtn{color:var(--green);font-weight:700}
+.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.sumgrid div{background:var(--wash);border-radius:12px;padding:10px}
+.sumgrid b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.reslist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.reslist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:4px 0;flex-wrap:wrap}
+.reslist .mk{font-weight:700;width:1.2em}
+.mk.ok{color:var(--good)} .mk.no{color:var(--bad)}
+/* uitleg */
+.uitleg{display:grid;gap:14px}
+.uitleg table{border-collapse:collapse;width:100%;font-size:.95rem}
+.uitleg td,.uitleg th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+.uitleg th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tbl{overflow-x:auto}
+.decide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.decide>div{border-radius:12px;padding:12px;border:2px solid var(--line)}
+.decide .z{background:color-mix(in srgb,var(--cat) 30%,var(--card))}
+.decide .m{background:color-mix(in srgb,var(--nonmetal) 35%,var(--card))}
+.see{border:0;background:none;color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.ps{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));gap:2px;min-width:620px}
+.ps div{border:1px solid var(--ink);border-radius:3px;font-size:.72rem;text-align:center;padding:2px 0;line-height:1.15}
+.ps div b{display:block;font-size:.95rem}
+.ps .m{background:var(--metal)} .ps .n{background:var(--nonmetal)}
+.ps .x{opacity:.45}
+.ps .gap{border:0}
+.ions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ions ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ions li{display:flex;gap:10px}
+.ions li span:first-child{min-width:4.2em;font-weight:700}
+select{font:inherit;padding:.4em .6em;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);max-width:100%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- Reactielab ---- */
+.eqbig{font-size:clamp(1.3rem,3.6vw,2rem)}
+.arr{margin:0 .35em;color:var(--red);font-weight:700}
+.cf{color:var(--red)}
+.eqedit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 6px;font-size:1.35rem;padding:6px 0}
+.term{display:inline-flex;align-items:center;gap:3px;border:2px solid var(--line);border-radius:12px;padding:4px 6px;background:var(--paper)}
+.term .co{min-width:1.3em;text-align:center;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.term .co.one{color:var(--muted);opacity:.55}
+.term .tf{font-weight:700;margin-left:2px}
+.stp{border:0;background:var(--wash);color:var(--green);border-radius:8px;width:1.55em;height:1.55em;font-weight:700;cursor:pointer;font-size:.9em;line-height:1}
+.stp:disabled{opacity:.35;cursor:default}
+.pl{font-weight:700;color:var(--muted)}
+.ctab{border-collapse:collapse;width:100%;font-size:.98rem}
+.ctab th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
+.ctab td{padding:4px 8px;border-bottom:1px solid var(--line)}
+.ctab .num2{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem}
+.ctab .mk.ok{color:var(--good);font-weight:700} .ctab .mk.no{color:var(--bad);font-weight:700}
+.cin{width:4.5em;font:inherit;font-size:1.1rem;padding:.2em .4em;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.cin.ok{border-color:var(--good)} .cin.no{border-color:var(--bad);background:var(--badwash)}
+.tip{font-size:.95rem}.tip:empty{display:none}
+.tip{background:var(--wash);border-radius:10px;padding:8px 12px}
+.forms{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr);gap:10px;align-items:center}
+.frow .fname{font-weight:700}
+.frow .opts{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.25em .9em;font-weight:700;font-size:1.1rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.ok{border-color:var(--good);background:var(--wash)} .opt.no{border-color:var(--bad);background:var(--badwash)}
+.opt:disabled{cursor:default}
+.hintbtn{color:var(--green);font-weight:700}
+.kind{margin-top:6px;font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sup{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--green);font-size:.85rem}
+.sup i{width:.6em;height:.6em;border-radius:50%;border:1.5px solid var(--green);display:inline-block}
+.sup i.on{background:var(--green)}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.path li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px}
+.path li.next{border-color:var(--green);background:var(--wash)}
+.path li.mastered .lvnum{background:var(--good)}
+.lvnum{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--red);color:var(--red-ink);font-weight:700;font-size:1.05rem}
+.lvtxt{min-width:0}.lvtxt .ex{font-family:var(--font-hand);color:var(--green);font-size:1.05rem}
+.lvact{display:grid;gap:4px;justify-items:end;text-align:right}
+@media (max-width:520px){.path li{grid-template-columns:auto minmax(0,1fr)}.lvact{grid-column:1/-1;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
+details.card>summary{cursor:pointer}
+.chk{display:flex;gap:8px;align-items:center}
+.v2d,.v3d{position:absolute;inset:0}
+.v2d svg{width:100%;height:100%;display:block}
+.v2d .arrowg line{stroke:var(--ink)} .v2d .arrowg path{fill:var(--ink)} .v2d .plus{fill:var(--ink)}
+.v2d .mol.rm{cursor:pointer}
+.v2d .mol.rm:hover{filter:brightness(1.08) drop-shadow(0 0 .08px var(--red))}
+.pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.1);opacity:0}to{transform:scale(1);opacity:1}}
+#stage.drop{outline:3px dashed var(--green);outline-offset:-6px}
+.shelf{display:grid;gap:8px;padding:10px;border-top:2px solid var(--line);background:var(--wash)}
+.shelfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.shelfrow .lbl{width:100%;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.tile{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden;cursor:grab}
+.tile .tadd{display:flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;padding:4px 10px 4px 6px;font-weight:700;font-size:1.05rem}
+.tile .tadd svg{width:48px;height:36px}
+.tile .tmin{border:0;border-left:2px solid var(--ink);background:var(--card);cursor:pointer;padding:0 .7em;font-weight:700;font-size:1.1rem}
+.tile:hover{border-color:var(--green)}
+.mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.mini svg{width:70px;height:52px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:.2em .9em;cursor:pointer;font-weight:700;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--paper)}
+.playbtn{border:2px solid var(--red);background:var(--red);color:var(--red-ink);border-radius:999px;padding:.2em .9em;font-weight:700;cursor:pointer;font-size:.9rem}
+.playbtn:disabled{background:var(--card);color:var(--muted);border-color:var(--line);cursor:default}
+
+.st{color:var(--muted);font-weight:400;font-size:.62em;vertical-align:.1em}
+.wsblock{display:grid;gap:6px}
+.wshead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.7em,1fr));gap:6px}
+.wsb{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.35em 0;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.wsb:hover{border-color:var(--green)}
+.wsb.ok{background:var(--good);border-color:var(--good);color:var(--paper)}
+.wsb.fix{border-color:var(--red);background:var(--badwash)}
+.wslegend{display:flex;gap:14px;flex-wrap:wrap}
+.wsdot{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.35em;vertical-align:-.05em;border:2px solid var(--line)}
+.wsdot.ok{background:var(--good);border-color:var(--good)} .wsdot.fix{background:var(--badwash);border-color:var(--red)}
+
+/* ---- Massalab ---- */
+#mview{position:relative;height:280px;display:grid;place-items:center;padding:10px}
+@media (max-width:880px){#mview{height:220px}}
+#mview .molwrap{width:100%;height:100%;display:grid;place-items:center}
+#mview{overflow:hidden}
+#mview .molwrap svg{width:100%;height:100%}
+#mview .v2d{position:absolute;inset:0}
+.candpics{display:flex;gap:14px;justify-content:center;align-items:end;flex-wrap:wrap;width:100%}
+.candpics figure{margin:0;display:grid;justify-items:center;gap:4px}
+.candpics svg{width:min(140px,26vw);height:110px}
+.candpics figcaption{font-weight:700}
+#bars{padding:10px 14px;border-top:2px solid var(--line);display:grid;gap:4px}
+.hbar{display:flex;height:32px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--paper)}
+.hbar .hseg{display:grid;place-items:center;font-weight:700;font-size:.8rem;border-right:1px solid rgba(0,0,0,.35);min-width:0;overflow:hidden}
+.hbar .hseg.sep{border-left:3px solid var(--ink)}
+.hbar .hseg.dim{opacity:.3}
+.barlbl{font-size:.9rem}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:.8em;height:.8em;border:1.5px solid var(--ink);border-radius:3px;margin-right:4px;vertical-align:-.05em}
+.pbars{display:grid;gap:6px}
+.pbar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}
+.pbar svg{width:100%;height:22px;display:block;border:1.5px solid var(--ink);border-radius:4px}
+.pbar .pf{font-weight:700}.pbar .pv{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.dashkey{display:inline-block;width:1.4em;border-top:2px dashed var(--red);vertical-align:.25em}
+.mtab td{vertical-align:middle}.mtab .op{color:var(--muted);text-align:center;padding:4px 2px}
+.mtab tr.tot td{border-top:2px solid var(--line);font-weight:700}
+.mtab tr.sub td{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:10px}
+.mtab tr.hi td{background:var(--wash)}
+.given{font-weight:700;font-variant-numeric:tabular-nums;background:var(--wash);border-radius:6px;padding:.15em .45em}
+.nin{font:inherit;font-size:1.05rem;padding:.25em .45em;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;max-width:100%}
+.nin.ok{border-color:var(--good)}.nin.no{border-color:var(--bad);background:var(--badwash)}
+.nin:focus{outline:none;border-color:var(--green)}
+.inrow2{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.inrow2 label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.meas{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-size:1.15rem;margin-top:6px}
+.or{font-size:.6em;color:var(--muted);font-weight:400;margin:0 .3em}
+.binas{display:grid;gap:4px}
+.btab{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:4px 12px;font-size:.88rem}
+.btab span{display:flex;gap:6px;border-bottom:1px dashed var(--line)}
+.btab em{margin-left:auto;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.formula{font-size:1.15rem;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frac{display:inline-grid;text-align:center}.frac span:first-child{border-bottom:2px solid var(--ink);padding:0 4px}
+
+/* ---- Audit oktober 2026: leesbaarheid, contrast, knoppen, focus ---- */
+html{font-size:106.25%}
+body{font-size:1rem;line-height:1.5}
+h2,h3{font-family:var(--font-body)}
+.hand,.caption .hand,.prompt .ask,.lvtxt .ex,.stage-msg,.hintbox .hints{font-family:var(--font-body)!important;font-style:normal}
+.hand,.hintbox .hints{font-size:1rem!important;line-height:1.5!important}
+.prompt .ask{font-size:1.05rem;font-weight:700}
+.small{font-size:.9rem}
+.card p,.card li,.fb,.hand{max-width:68ch}
+.btn,.choice,.opt,.chipbtn,nav.tabs button,.seg button,.indbtn,.wsb,.pc .add,.tile .tadd,.playbtn,select{min-height:44px}
+.pc .min,.tile .tmin{min-width:40px}
+.stp{min-width:44px;min-height:44px;font-size:1.05em}
+select{width:100%;max-width:100%;min-width:0}
+.left>*,.card{min-width:0}
+button.link{min-height:44px;display:inline-flex;align-items:center}
+.hints button.link,button.fillbtn,button.see{min-height:32px}
+:focus-visible{outline:3px solid var(--ink)!important;outline-offset:2px!important}
+.fb.info{background:var(--wash);border-left:5px solid var(--line)}
+.fb.good::before{content:"✓ ";font-weight:700;color:var(--good)}
+.fb.bad::before{content:"✗ ";font-weight:700;color:var(--bad)}
+/* ---- Stap voor stap ---- */
+.walk{display:grid;gap:12px;border-color:var(--green)!important}
+.walkhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.walkhead h2{margin:0}
+.wex{display:flex;flex-wrap:wrap;gap:6px}
+.wprog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-weight:700;color:var(--muted)}
+.wdots{display:flex;gap:6px;flex-wrap:wrap}
+.wdots button{width:16px;height:16px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--green);background:transparent;cursor:pointer}
+.wdots button.done{background:var(--green)}
+.wdots button.on{background:var(--green);box-shadow:0 0 0 4px var(--wash)}
+.wstep{min-height:8.5em;background:var(--wash);border-radius:12px;padding:12px 16px;display:grid;gap:6px;align-content:start}
+.wstep h3{margin:0}
+.wstep p{margin:0}
+.wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
+.wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
+
+.hbar.grow .hseg{transition:flex-basis .6s ease,opacity .4s}
+.wmass{display:block;font-variant-numeric:tabular-nums}
+.wmass .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wpb{position:relative;height:22px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--line) 60%,var(--card))}
+.wpb span{position:absolute;inset:0 auto 0 0;width:0;transition:width .9s ease}
+.wpb i{position:absolute;top:-2px;bottom:-2px;border-left:2.5px dashed var(--red)}
+.wpbrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4em;gap:8px;align-items:center}
+.wpbrow b:last-child{text-align:right}
+.wpbrow.win{outline:3px solid var(--good);outline-offset:3px;border-radius:6px}
+.ownf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ownf input{font:inherit;font-size:1.1rem;padding:.3em .5em;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:9em;min-height:44px}
+@media (prefers-reduced-motion:reduce){.hbar.grow .hseg,.wpb span{transition:none}}
+</style>
+
+<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#mview" data-animatie-restart="#vPlay"></script><style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Massalab <small>massa &amp; massapercentage</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-oefen" aria-selected="true">Oefenen</button>
+      <button role="tab" id="tab-verken" aria-selected="false">Vrij proberen</button>
+      <button role="tab" id="tab-uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=massalab">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Afbeelding en massastaaf">
+      <div id="mview"></div>
+      <div class="vbar"><button class="playbtn" id="vPlay" hidden>▶ Speel de reactie af</button><span class="grow"></span></div>
+      <div id="bars"></div>
+      <div class="caption" id="caption"></div>
+    </aside>
+  </div>
+</div>
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const EL_NAME={H:'waterstof',C:'koolstof',N:'stikstof',O:'zuurstof',F:'fluor',S:'zwavel',Cl:'chloor',Br:'broom',I:'jood',Na:'natrium',Mg:'magnesium',Al:'aluminium',Fe:'ijzer',Cu:'koper',Zn:'zink',Ca:'calcium',Ag:'zilver',Hg:'kwik',K:'kalium',P:'fosfor',Sb:'antimoon',Ti:'titaan'};
+const COLOR={H:'#f4f4f0',C:'#4a4a4a',N:'#4d8fe0',O:'#ef6a6a',F:'#b6e88f',S:'#f1d03a',Cl:'#5cc35c',Br:'#a8503a',I:'#8a4cc4',Na:'#b48ce6',Mg:'#a9d86e',Al:'#c9b6b6',Fe:'#d9824f',Cu:'#c98a4a',Zn:'#8f93c4',Ca:'#7ec8c8',Ag:'#c8c8cf',Hg:'#b8b8d8',K:'#9a62d6',P:'#a77ce0',Sb:'#9e86b8',Ti:'#a7b0b8'};
+const DARK=new Set(['C','Br','I']);
+const RAD={H:.36,C:.62,N:.6,O:.58,F:.55,S:.74,Cl:.74,Br:.82,I:.92,P:.74,Na:.9,Mg:.8,Al:.75,Fe:.75,Cu:.72,Zn:.72,Ca:.9,Ag:.8,Hg:.8,K:1.0,Sb:.9,Ti:.8};
+const AF=0.84;
+/* [formule, naam, soort, SMILES, formule wordt gegeven bij woordvragen] */
+const SUBS=[
+ ['H2','waterstof','el','[H][H]'],['O2','zuurstof','el','O=O'],['N2','stikstof','el','N#N'],['Cl2','chloor','el','ClCl'],['Br2','broom','el','BrBr'],['F2','fluor','el','FF'],['I2','jood','el','II'],
+ ['C','koolstof','atom'],['S','zwavel','atom'],['Na','natrium','atom'],['Mg','magnesium','atom'],['Al','aluminium','atom'],['Fe','ijzer','atom'],['Cu','koper','atom'],['Zn','zink','atom'],['Ca','calcium','atom'],['Ag','zilver','atom'],['Hg','kwik','atom'],
+ ['H2O','water','mol','O'],['H2O2','waterstofperoxide','mol','OO'],['NH3','ammoniak','mol','N'],['CO','koolstofmono-oxide','mol','[C]#[O]'],['CO2','koolstofdioxide','mol','O=C=O'],
+ ['HCl','waterstofchloride','mol','Cl'],['HF','waterstoffluoride','mol','F'],['NO','stikstofmono-oxide','mol','[N]=[O]'],['SO2','zwaveldioxide','mol','O=S=O'],['SO3','zwaveltrioxide','mol','O=S(=O)=O'],
+ ['H2S','waterstofsulfide','mol','S'],['CS2','koolstofdisulfide','mol','S=C=S'],
+ ['CH4','methaan','mol','C',1],['C2H6','ethaan','mol','CC',1],['C3H8','propaan','mol','CCC',1],['C2H4','etheen','mol','C=C',1],['C2H2','ethyn','mol','C#C',1],
+ ['C2H6O','ethanol','mol','CCO',1],['CH4O','methanol','mol','CO',1],['C6H12O6','glucose','mol','OCC1OC(O)C(O)C(O)C1O',1],
+ ['NaCl','natriumchloride','salt'],['MgO','magnesiumoxide','salt'],['CuO','koper(II)oxide','salt'],['Na2O','natriumoxide','salt'],['Al2O3','aluminiumoxide','salt'],
+ ['Fe2O3','ijzer(III)oxide','salt'],['AlCl3','aluminiumchloride','salt'],['FeCl3','ijzer(III)chloride','salt'],['ZnCl2','zinkchloride','salt'],['CaCl2','calciumchloride','salt'],
+ ['NaBr','natriumbromide','salt'],['FeS','ijzer(II)sulfide','salt'],['ZnS','zinksulfide','salt'],['Ag2O','zilveroxide','salt'],['HgO','kwik(II)oxide','salt'],['CaO','calciumoxide','salt'],['ZnO','zinkoxide','salt'],
+].map(([f,name,kind,smiles,given])=>({f,name,kind,smiles,given:!!given}));
+const SUB=Object.fromEntries(SUBS.map(s=>[s.f,s]));
+
+/* Reactiebank: kloppende vergelijkingen (worden bij het laden gecontroleerd) */
+const BANK={
+ e:[['H2 + Cl2 -> 2 HCl'],['2 Na + Cl2 -> 2 NaCl'],['2 Mg + O2 -> 2 MgO','magnesium verbranden'],['2 H2 + O2 -> 2 H2O','knalgas'],['2 H2O -> 2 H2 + O2','elektrolyse van water'],
+    ['2 C + O2 -> 2 CO','onvolledige verbranding'],['2 Na + Br2 -> 2 NaBr'],['2 Cu + O2 -> 2 CuO'],['2 CO + O2 -> 2 CO2'],['2 HCl -> H2 + Cl2'],['H2 + F2 -> 2 HF'],
+    ['2 Zn + O2 -> 2 ZnO'],['2 Ca + O2 -> 2 CaO'],['2 HgO -> 2 Hg + O2','ontleding van kwikoxide'],['C + O2 -> CO2','volledige verbranding van koolstof'],['Fe + S -> FeS'],['S + O2 -> SO2','zwavel verbranden'],['Zn + Cl2 -> ZnCl2'],['Mg + Cl2 -> MgCl2']],
+ m:[['N2 + 3 H2 -> 2 NH3','ammoniak maken'],['2 NH3 -> N2 + 3 H2'],['CH4 + 2 O2 -> CO2 + 2 H2O','aardgas verbranden'],['4 Al + 3 O2 -> 2 Al2O3'],['4 Fe + 3 O2 -> 2 Fe2O3','ijzer roest'],
+    ['2 Al + 3 Cl2 -> 2 AlCl3'],['2 Fe + 3 Cl2 -> 2 FeCl3'],['2 H2O2 -> 2 H2O + O2','ontleding van waterstofperoxide'],['4 Na + O2 -> 2 Na2O'],['2 SO2 + O2 -> 2 SO3'],
+    ['2 CuO + C -> 2 Cu + CO2','koper winnen uit koperoxide'],['2 Ag2O -> 4 Ag + O2'],['N2 + O2 -> 2 NO','in een automotor'],['2 H2S + 3 O2 -> 2 H2O + 2 SO2']],
+ h:[['2 C2H6 + 7 O2 -> 4 CO2 + 6 H2O','ethaan verbranden'],['C3H8 + 5 O2 -> 3 CO2 + 4 H2O','propaan in een gasbrander'],['C2H6O + 3 O2 -> 2 CO2 + 3 H2O','alcohol verbranden'],
+    ['2 CH4O + 3 O2 -> 2 CO2 + 4 H2O','methanol verbranden'],['6 CO2 + 6 H2O -> C6H12O6 + 6 O2','fotosynthese'],['C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O','verbranding in je cellen'],
+    ['2 C2H2 + 5 O2 -> 4 CO2 + 2 H2O','lasbrander'],['C2H4 + 3 O2 -> 2 CO2 + 2 H2O'],['Fe2O3 + 3 CO -> 2 Fe + 3 CO2','hoogoven'],['2 Fe2O3 + 3 C -> 4 Fe + 3 CO2'],
+    ['4 NH3 + 3 O2 -> 2 N2 + 6 H2O'],['CS2 + 3 O2 -> CO2 + 2 SO2'],['4 NH3 + 5 O2 -> 4 NO + 6 H2O']],
+};
+SUB['MgCl2']={f:'MgCl2',name:'magnesiumchloride',kind:'salt',given:false};
+/* stoffen uit het werkblad H4 (3 havo/vwo); ions = samengestelde ionen in een zout */
+[ ['K','kalium','atom'],['KBr','kaliumbromide','salt'],['KClO3','kaliumchloraat','salt',null,[['K',1],['O=Cl(=O)[O]',1]]],['KCl','kaliumchloride','salt'],
+  ['P','fosfor','atom'],['PCl3','fosfortrichloride','mol','ClP(Cl)Cl'],['P2O3','difosfortrioxide','mol','O=POP=O'],['Sb2O5','diantimoonpentaoxide','salt'],
+  ['SbCl5','antimoonpentachloride','mol','Cl[Sb](Cl)(Cl)(Cl)Cl'],['C4H10','butaan','mol','CCCC'],['C5H10','penteen','mol','C=CCCC'],['C6H14','hexaan','mol','CCCCCC'],
+  ['C3H7NO2','alanine','mol','CC(N)C(=O)O'],['NH4Br','ammoniumbromide','salt',null,[['[N]([H])([H])([H])[H]',1],['Br',1]]],['CON2H4','ureum','mol','NC(=O)N'],
+  ['C3N6H6','melamine','mol','NC1=NC(N)=NC(N)=N1'],['HBr','waterstofbromide','mol','Br'],['AlBr3','aluminiumbromide','salt'],['Fe3O4','ijzer(II,III)oxide','salt'],
+  ['K2O','kaliumoxide','salt'],['C6H6','benzeen','mol','C1=CC=CC=C1'],['PBr5','fosforpentabromide','mol','BrP(Br)(Br)(Br)Br'],['HNO3','salpeterzuur','mol','ON(=O)=O'],
+  ['FeS2','pyriet (ijzerdisulfide)','salt',null,[['Fe',1],['[S][S]',1]]],['NH4Cl','ammoniumchloride','salt',null,[['[N]([H])([H])([H])[H]',1],['Cl',1]]],
+  ['Ca(OH)2','calciumhydroxide','salt',null,[['Ca',1],['[O][H]',2]]],['TiO2','titaandioxide','salt'],['TiCl4','titaan(IV)chloride','mol','Cl[Ti](Cl)(Cl)Cl'],
+  ['C3H6','propeen','mol','C=CC'],['NaH','natriumhydride','salt'],['KO2','kaliumsuperoxide','salt',null,[['K',1],['[O][O]',1]]],['KOH','kaliumhydroxide','salt',null,[['K',1],['[O][H]',1]]],
+  ['H2SO4','zwavelzuur','mol','OS(=O)(=O)O'],['MgS','magnesiumsulfide','salt'],['C12H22O11','sacharose','mol','OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O'],
+  ['C8H18','octaan','mol','CCCCCCCC'],['O3','ozon','mol','O=O[O]'],['C4H10O','butanol','mol','CCCCO'],
+].forEach(([f,name,kind,smiles,ions])=>{ if(!SUB[f]) SUB[f]={f,name,kind,smiles,ions,given:false}; });
+const WS_TEXT=`#w1
+2 K (s) + Br2 (l) -> 2 KBr (s)
+2 KClO3 (s) -> 2 KCl (s) + 3 O2 (g)
+N2 (g) + 3 H2 (g) -> 2 NH3 (g)
+4 Na (s) + O2 (g) -> 2 Na2O (s)
+2 P (s) + 3 Cl2 (g) -> 2 PCl3 (l)
+2 SO2 (g) + O2 (g) -> 2 SO3 (g)
+2 ZnO (s) -> 2 Zn (s) + O2 (g)
+C3H8 (g) + 5 O2 (g) -> 3 CO2 (g) + 4 H2O (g)
+2 P2O3 (s) -> 4 P (s) + 3 O2 (g)
+2 Al (s) + 3 Cl2 (g) -> 2 AlCl3 (s)
+C2H4 (g) + 3 O2 (g) -> 2 CO2 (g) + 2 H2O (g)
+CS2 (l) + 3 O2 (g) -> CO2 (g) + 2 SO2 (g)
+Sb2O5 (s) + 10 HCl (g) -> 2 SbCl5 (s) + 5 H2O (g)
+4 NH3 (g) + 6 NO (g) -> 5 N2 (g) + 6 H2O (g)
+2 C4H10 (g) + 13 O2 (g) -> 8 CO2 (g) + 10 H2O (g)
+4 Fe (s) + 3 O2 (g) -> 2 Fe2O3 (s)
+FeCl3 (s) + 3 Na (s) -> Fe (s) + 3 NaCl (s)
+2 C5H10 (g) + 15 O2 (g) -> 10 CO2 (g) + 10 H2O (g)
+2 C6H14 (l) + 19 O2 (g) -> 12 CO2 (g) + 14 H2O (g)
+4 C3H7NO2 (s) + 15 O2 (g) -> 12 CO2 (g) + 14 H2O (g) + 2 N2 (g)
+2 H2S (g) + 3 O2 (g) -> 2 SO2 (g) + 2 H2O (g)
+2 NH4Br (s) -> N2 (g) + 4 H2 (g) + Br2 (l)
+Fe2O3 (s) + 3 C (s) -> 3 CO (g) + 2 Fe (s)
+6 CON2H4 (aq) -> C3N6H6 (s) + 3 CO2 (g) + 6 NH3 (g)
+2 Al (s) + 6 HBr (aq) -> 2 AlBr3 (aq) + 3 H2 (g)
+Fe3O4 (s) + 2 C (s) -> 3 Fe (s) + 2 CO2 (g)
+4 K (s) + O2 (g) -> 2 K2O (s)
+2 C6H6 (l) + 15 O2 (g) -> 12 CO2 (g) + 6 H2O (g)
+2 P (s) + 5 Br2 (l) -> 2 PBr5 (s)
+4 NH3 (g) + 3 O2 (g) -> 2 N2 (g) + 6 H2O (g)
+3 H2S (g) + 2 HNO3 (aq) -> 4 H2O (l) + 2 NO (g) + 3 S (s)
+4 FeS2 (s) + 11 O2 (g) -> 2 Fe2O3 (s) + 8 SO2 (g)
+CH4 (g) + H2O (g) -> CO (g) + 3 H2 (g)
+2 NH4Cl (s) + Ca(OH)2 (s) -> CaCl2 (s) + 2 NH3 (g) + 2 H2O (l)
+TiO2 (s) + 2 CO (g) + 2 Cl2 (g) -> TiCl4 (l) + 2 CO2 (g)
+4 FeS (s) + 7 O2 (g) -> 2 Fe2O3 (s) + 4 SO2 (g)
+2 C3H6 (l) + 9 O2 (g) -> 6 CO2 (g) + 6 H2O (g)
+2 Na (s) + H2 (g) -> 2 NaH (s)
+6 CO2 (g) + 6 H2O (l) -> C6H12O6 (s) + 6 O2 (g)
+4 KO2 (s) + 2 H2O (g) -> 4 KOH (s) + 3 O2 (g)
+#w2
+2 NH3 (g) -> N2 (g) + 3 H2 (g)
+CS2 (l) + 3 O2 (g) -> CO2 (g) + 2 SO2 (g)
+4 Al (s) + 3 O2 (g) -> 2 Al2O3 (s)
+2 H2O2 (aq) -> 2 H2O (l) + O2 (g)
+2 H2S (g) + SO2 (g) -> 3 S (s) + 2 H2O (l)
+C6H12O6 (aq) -> 2 C2H6O (aq) + 2 CO2 (g)
+2 C6H14 (l) + 19 O2 (g) -> 12 CO2 (g) + 14 H2O (l)
+4 NH3 (g) + 3 O2 (g) -> 2 N2 (g) + 6 H2O (l)
+2 NaCl (s) -> 2 Na (s) + Cl2 (g)
+C4H10O (l) + 6 O2 (g) -> 4 CO2 (g) + 5 H2O (l)
+CH4 (g) + H2O (g) -> CO (g) + 3 H2 (g)
+2 S (s) + 3 O2 (g) + 2 H2O (l) -> 2 H2SO4 (l)
+2 CO (g) + 2 NO (g) -> 2 CO2 (g) + N2 (g)
+2 H2S (g) + 3 O2 (g) -> 2 H2O (l) + 2 SO2 (g)
+2 MgS (s) + 3 O2 (g) -> 2 MgO (s) + 2 SO2 (g)
+2 H2 (g) + O2 (g) -> 2 H2O (l)
+C12H22O11 (aq) + H2O (l) -> 2 C6H12O6 (aq)
+2 C8H18 (l) + 25 O2 (g) -> 16 CO2 (g) + 18 H2O (l)
+C6H12O6 (s) -> 6 C (s) + 6 H2 (g) + 3 O2 (g)
+2 O3 (g) -> 3 O2 (g)`;
+const WS={w1:{title:'Blad 1',sub:'40 opgaven'},w2:{title:'Blad 2',sub:'20 opgaven'}};
+WS_TEXT.split('\n#').forEach(block=>{ const lines=block.replace(/^#/,'').trim().split('\n'); const set=lines.shift().trim();
+  BANK[set]=lines.map((l,i)=>[l.trim(),'',i+1]); });
+function parseRx([eq,ctx,num],set){
+  const [l,r]=eq.split('->').map(s=>s.trim().split(' + ').map(t=>{const m=t.trim().match(/^(\d+)?\s*(\S+?)(?:\s*\((s|l|g|aq)\))?$/);return {c:m[1]?+m[1]:1,f:m[2],st:m[3]||''};}));
+  return {key:(num?set+'-'+num+': ':'')+eq,num:num||0,ctx:ctx||'',set,L:l.map(t=>({f:t.f,st:t.st})),R:r.map(t=>({f:t.f,st:t.st})),sol:[...l,...r].map(t=>t.c)};
+}
+const RX=Object.entries(BANK).flatMap(([set,arr])=>arr.map(a=>parseRx(a,set)));
+
+/* ============================================================
+   CHEMIE-LOGICA
+   ============================================================ */
+function parseFormula(s){ let i=0;
+  const num=()=>{let t='';while(i<s.length&&/\d/.test(s[i]))t+=s[i++];return t?+t:1;};
+  const grp=()=>{const m={};while(i<s.length){const ch=s[i];
+    if(ch==='('){i++;const inner=grp();i++;const n=num();for(const k in inner)m[k]=(m[k]||0)+inner[k]*n;}
+    else if(ch===')')return m;
+    else{let el=ch;i++;if(i<s.length&&/[a-z]/.test(s[i])){el+=s[i];i++;}const n=num();m[el]=(m[el]||0)+n;}}
+    return m;};
+  return grp(); }
+const slots=rx=>[...rx.L,...rx.R];
+function sideCount(rx,coefs,side){const m={};const off=side==='L'?0:rx.L.length;rx[side].forEach((t,j)=>{const p=parseFormula(t.f);for(const e in p)m[e]=(m[e]||0)+p[e]*coefs[off+j];});return m;}
+function elementsOf(rx){const out=[];slots(rx).forEach(t=>Object.keys(parseFormula(t.f)).forEach(e=>{if(!out.includes(e))out.push(e);}));return out;}
+function isBalanced(rx,c){const L=sideCount(rx,c,'L'),R=sideCount(rx,c,'R');return elementsOf(rx).every(e=>L[e]===R[e]);}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const gcdAll=a=>a.reduce((x,y)=>gcd(x,y));
+RX.forEach(rx=>{ if(!isBalanced(rx,rx.sol)||gcdAll(rx.sol)!==1) console.error('Bank klopt niet:',rx.key); });
+
+/* weergave */
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const fmt=f=>esc(f).replace(/(\d+)/g,'<sub>$1</sub>');
+const SUBS_U='₀₁₂₃₄₅₆₇₈₉'; const uniF=f=>f.replace(/\d/g,d=>SUBS_U[d]);
+function eqHTML(rx,c,{words=false}={}){
+  const t=(s,i)=>words?esc(SUB[s.f].name):`${c[i]>1?`<span class="cf">${c[i]}</span> `:''}${fmt(s.f)}${stHTML(s)}`;
+  return rx.L.map((s,j)=>t(s,j)).join(' + ')+' <span class="arr">→</span> '+rx.R.map((s,j)=>t(s,rx.L.length+j)).join(' + ');
+}
+const stHTML=s=>s.st&&showStates?` <span class="st">(${s.st})</span>`:'';
+let showStates=true; try{ showStates=localStorage.getItem('reactielab-toestand')!=='0'; }catch(e){}
+const eqText=(rx,c)=>rx.L.map((s,j)=>(c[j]>1?c[j]+' ':'')+uniF(s.f)).join(' + ')+' → '+rx.R.map((s,j)=>(c[rx.L.length+j]>1?c[rx.L.length+j]+' ':'')+uniF(s.f)).join(' + ');
+
+/* tip volgens het stappenplan: begin niet met H en O, element in één stof per kant eerst */
+function nextTip(rx,c){
+  const L=sideCount(rx,c,'L'),R=sideCount(rx,c,'R'), els=elementsOf(rx).filter(e=>L[e]!==R[e]);
+  if(!els.length) return null;
+  const occ=e=>slots(rx).filter(t=>parseFormula(t.f)[e]).length;
+  const isEl=e=>slots(rx).some(t=>t.f===e+'2'||t.f===e);
+  const score=e=>(e==='O'?4:e==='H'?3:0)+(occ(e)>2?2:0)+(isEl(e)?1:0);
+  const e=[...els].sort((a,b)=>score(a)-score(b))[0];
+  const side=L[e]<R[e]?'L':'R', off=side==='L'?0:rx.L.length;
+  const cand=rx[side].map((t,j)=>({t,j:off+j})).filter(x=>parseFormula(x.t.f)[e]);
+  const pick=cand.find(x=>!(x.t.f===e+'2'||x.t.f===e))||cand[0];
+  return {e,L:L[e],R:R[e],f:pick.t.f,idx:pick.j,side};
+}
+
+/* ============================================================
+   MOLECUULVORMEN (SMILES → 3D met elektronenparen als afstoting)
+   ============================================================ */
+const VAL={C:[4],N:[3],O:[2],S:[2,4,6],F:[1],Cl:[1],Br:[1],I:[1],H:[1],P:[3,5],Sb:[3,5],Ti:[4]};
+const VE={C:4,N:5,O:6,S:6,F:7,Cl:7,Br:7,I:7,H:1,P:5,Sb:5,Ti:4};
+function parseSmiles(s){
+  const atoms=[],bonds=[];let i=0,prev=-1,order=1;const stack=[],rings={};
+  while(i<s.length){const ch=s[i];
+    if(ch==='('){stack.push(prev);i++;continue;} if(ch===')'){prev=stack.pop();i++;continue;}
+    if(ch==='='){order=2;i++;continue;} if(ch==='#'){order=3;i++;continue;}
+    if(/\d/.test(ch)){if(rings[ch]!=null){bonds.push([rings[ch],prev,order]);delete rings[ch];}else rings[ch]=prev;order=1;i++;continue;}
+    let el,br=false;
+    if(ch==='['){const j=s.indexOf(']',i);el=s.slice(i+1,j);br=true;i=j+1;}
+    else if(s.substr(i,2)==='Cl'||s.substr(i,2)==='Br'){el=s.substr(i,2);i+=2;} else {el=ch;i++;}
+    const idx=atoms.length;atoms.push({el,br});if(prev>=0)bonds.push([prev,idx,order]);prev=idx;order=1;}
+  const n0=atoms.length, bo=a=>bonds.reduce((t,[x,y,o])=>t+((x===a||y===a)?o:0),0);
+  for(let a=0;a<n0;a++){if(atoms[a].br)continue;const b=bo(a);const v=VAL[atoms[a].el].find(v=>v>=b)??b;
+    for(let k=0;k<v-b;k++){const h=atoms.length;atoms.push({el:'H',br:true});bonds.push([a,h,1]);}}
+  return {atoms:atoms.map(a=>a.el),bonds,bo:atoms.map((_,a)=>bo(a))};
+}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h;};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function relax(P,E,{iter=900,rep=1.2,center=0,minD=null}){
+  const N=P.length,F=P.map(()=>[0,0,0]);
+  for(let it=0;it<iter;it++){
+    F.forEach(f=>{f[0]=f[1]=f[2]=0;});
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=[0,1,2].map(k=>P[j].p[k]-P[i].p[k]);const l2=d[0]*d[0]+d[1]*d[1]+d[2]*d[2]+1e-4,l=Math.sqrt(l2);
+      let c=minD?(l<minD(i,j)?6*(minD(i,j)-l):0):(P[i].lp||P[j].lp?0.9:1.0)*rep/l2;
+      for(let k=0;k<3;k++){F[i][k]-=d[k]/l*c;F[j][k]+=d[k]/l*c;}}
+    for(const [a,b,L] of E){const d=[0,1,2].map(k=>P[b].p[k]-P[a].p[k]);const l=Math.hypot(...d)+1e-6;const c=8*(l-L);
+      for(let k=0;k<3;k++){F[a][k]+=d[k]/l*c;F[b][k]-=d[k]/l*c;}}
+    if(center) for(let i=0;i<N;i++) for(let k=0;k<3;k++) F[i][k]-=P[i].p[k]*center;
+    const st=0.03*(1-it/iter)+0.003;
+    for(let i=0;i<N;i++){const m=Math.hypot(...F[i]);const s=m>5?5/m:1;for(let k=0;k<3;k++)P[i].p[k]+=F[i][k]*s*st;}
+  }
+}
+function orient(pos){ // middelpunt naar 0 en grootste spreiding langs x, dan y (mooi voor 2D)
+  const n=pos.length; if(n<2) return pos.map(()=>[0,0,0]);
+  const c=[0,1,2].map(k=>pos.reduce((s,p)=>s+p[k],0)/n); let P=pos.map(p=>p.map((v,k)=>v-c[k]));
+  const cov=[0,1,2].map(a=>[0,1,2].map(b=>P.reduce((s,p)=>s+p[a]*p[b],0)));
+  const mul=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]); const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+  let e1=[1,.3,.2]; for(let i=0;i<60;i++) e1=nrm(mul(cov,e1));
+  const orth=v=>{const d=v[0]*e1[0]+v[1]*e1[1]+v[2]*e1[2];return v.map((x,k)=>x-d*e1[k]);};
+  let e2=nrm(orth(Math.abs(e1[1])<.9?[0,1,0]:[0,0,1]));
+  for(let i=0;i<60;i++){ const v=orth(mul(cov,e2)); if(Math.hypot(...v)<1e-6) break; e2=nrm(v); }
+  e2=nrm(orth(e2));
+  const e3=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];
+  return P.map(p=>[e1,e2,e3].map(e=>p[0]*e[0]+p[1]*e[1]+p[2]*e[2]));
+}
+const GEO={};
+function geomOf(f){
+  if(GEO[f]) return GEO[f];
+  const s=SUB[f]; let atoms,bonds=[],pos;
+  if(s.kind==='atom'){ atoms=[f]; pos=[[0,0,0]]; }
+  else if(s.kind==='salt'&&s.ions){ // zout met samengestelde ionen: elk ion als stevig groepje
+    const units=[]; s.ions.forEach(([u,n])=>{ for(let k=0;k<n;k++) units.push(/^[A-Z][a-z]?$/.test(u)?{atoms:[u],bonds:[],pos:[[0,0,0]],r:RAD[u]*AF}:smilesUnit(u)); });
+    const R=rng(hash(f)); const P=units.map(()=>({p:[R()*2-1,R()*2-1,R()*2-1]}));
+    relax(P,[],{iter:500,center:1.2,minD:(i,j)=>(units[i].r+units[j].r)*1.0});
+    atoms=[];pos=[]; units.forEach((u,k)=>{ const off=atoms.length; u.atoms.forEach((el,a)=>{atoms.push(el);pos.push(u.pos[a].map((v,d)=>v+P[k].p[d]));}); u.bonds.forEach(([a,b])=>bonds.push([a+off,b+off])); });
+  }
+  else if(s.kind==='salt'){ // verhoudingsformule: ionen dicht op elkaar, zonder streepjes
+    atoms=[]; const m=parseFormula(f); for(const e in m) for(let k=0;k<m[e];k++) atoms.push(e);
+    const R=rng(hash(f)); const P=atoms.map(el=>({el,p:[R()*2-1,R()*2-1,R()*2-1]}));
+    relax(P,[],{iter:500,center:1.2,minD:(i,j)=>(RAD[atoms[i]]+RAD[atoms[j]])*AF*1.02});
+    pos=P.map(q=>q.p);
+  } else { const u=layoutSmiles(s.smiles,f); atoms=u.atoms; bonds=u.bonds; pos=u.pos; }
+  pos=orient(pos);
+  const A=atoms.map((el,i)=>({el,p:pos[i],r:RAD[el]*AF}));
+  const xs=A.flatMap(a=>[a.p[0]-a.r,a.p[0]+a.r]), ys=A.flatMap(a=>[a.p[1]-a.r,a.p[1]+a.r]);
+  return GEO[f]={atoms:A,bonds,w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys),salt:s.kind==='salt'};
+}
+function smilesUnit(sm){ const u=layoutSmiles(sm,sm); const c=[0,1,2].map(k=>u.pos.reduce((t,p)=>t+p[k],0)/u.pos.length);
+  const pos=u.pos.map(p=>p.map((v,k)=>v-c[k])); const r=Math.max(...pos.map((p,i)=>Math.hypot(...p)+RAD[u.atoms[i]]*AF));
+  return {atoms:u.atoms,bonds:u.bonds,pos,r}; }
+function layoutSmiles(sm,key){
+    let atoms,bonds,pos;
+    const g=parseSmiles(sm); atoms=g.atoms; bonds=g.bonds.map(([a,b])=>[a,b]);
+    let best=null,bestE=1e9; const f=key;
+    for(let tr=0;tr<(atoms.length>24?1:atoms.length>10?3:2);tr++){
+      const R=rng(hash(f)+tr*977); const P=atoms.map(el=>({el,lp:false,p:[R()*3-1.5,R()*3-1.5,R()*3-1.5]}));
+      const E=g.bonds.map(([a,b])=>[a,b,(RAD[atoms[a]]+RAD[atoms[b]])*1.3]);
+      atoms.forEach((el,a)=>{const nb=g.bonds.filter(([x,y])=>x===a||y===a).length;if(nb<2)return;
+        const lp=Math.max(0,Math.floor((VE[el]-g.bo[a])/2));
+        for(let k=0;k<lp;k++){const i=P.length;P.push({el:'lp',lp:true,p:P[a].p.map(v=>v+R()-.5)});E.push([a,i,RAD[el]*0.9]);}});
+      relax(P,E,{iter:atoms.length>24?500:atoms.length>10?700:900});
+      let En=0; for(const [a,b,L] of E){En+=(dist(P[a].p,P[b].p)-L)**2;}
+      for(let i=0;i<atoms.length;i++)for(let j=i+1;j<atoms.length;j++){const l=dist(P[i].p,P[j].p),m=RAD[atoms[i]]+RAD[atoms[j]];if(l<m)En+=5*(m-l);}
+      if(En<bestE){bestE=En;best=P.slice(0,atoms.length).map(q=>q.p);}
+    }
+    return {atoms,bonds,pos:best};
+}
+
+/* ============================================================
+   SCÈNE-INDELING: beginstoffen → reactieproducten, elk molecuul apart
+   ============================================================ */
+function buildScene(rx,c){ // kies het aantal rijen zo dat de scène goed in het venster past
+  const el=document.getElementById('stage'); const asp=el&&el.clientHeight?el.clientWidth/el.clientHeight:1.2;
+  let best=null,bs=1e9; for(let rm=3;rm<=10;rm++){ const sc=buildSceneR(rx,c,rm); const sx=Math.min(el?el.clientWidth:600,99999)/(sc.w+1.6), sy=(el?el.clientHeight:500)/(sc.h+1.6); const sc2=Math.min(sx,sy); if(-sc2<bs){bs=-sc2;best=sc;} }
+  return best;
+}
+function buildSceneR(rx,c,RM){
+  const mols=[],plus=[]; let x=0, H=0;
+  const place=(side,off)=>{ rx[side].forEach((t,j)=>{ const i=off+j, g=geomOf(t.f), n=c[i];
+      const rowsMax=RM, rows=Math.min(n,rowsMax), cols=Math.ceil(n/rowsMax), cw=g.w+0.5, rh=g.h+0.5;
+      H=Math.max(H,rows*rh);
+      for(let k=0;k<n;k++){const cc=Math.floor(k/rows), r=k%rows; mols.push({slot:i,k,f:t.f,side,pos:[x+cc*cw+cw/2,((rows-1)/2-r)*rh,0]});}
+      x+=cols*cw; if(j<rx[side].length-1){plus.push(x+0.6); x+=1.2;} }); };
+  place('L',0); const arrow=[x+0.5,x+2.6]; x+=3.1; place('R',rx.L.length);
+  const sh=x/2; mols.forEach(m=>m.pos[0]-=sh);
+  return {mols,plus:plus.map(p=>p-sh),arrow:arrow.map(a=>a-sh),w:x,h:Math.max(H,2)};
+}
+function sceneAtoms(sc,side){ // wereldposities van alle atomen aan één kant
+  const out=[]; sc.mols.filter(m=>m.side===side).forEach(m=>geomOf(m.f).atoms.forEach(a=>out.push({el:a.el,r:a.r,p:[m.pos[0]+a.p[0],m.pos[1]+a.p[1],a.p[2]]})));
+  return out;
+}
+function mapAtoms(sc){ // koppel elk atoom links aan een atoom rechts (zelfde soort)
+  const L=sceneAtoms(sc,'L'),R=sceneAtoms(sc,'R'); const pairs=[];
+  const els=[...new Set(L.map(a=>a.el))];
+  els.forEach(e=>{const a=L.filter(x=>x.el===e).sort((p,q)=>p.p[1]-q.p[1]||p.p[0]-q.p[0]);const b=R.filter(x=>x.el===e).sort((p,q)=>p.p[1]-q.p[1]||p.p[0]-q.p[0]);
+    a.forEach((x,i)=>{if(b[i])pairs.push([x,b[i]]);});});
+  return pairs;
+}
+
+/* ============================================================
+   2D-WEERGAVE (SVG)
+   ============================================================ */
+const svgNS='http://www.w3.org/2000/svg';
+function molSVG(g,{labels=true}={}){
+  let s='';
+  g.bonds.forEach(([i,j])=>{const a=g.atoms[i].p,b=g.atoms[j].p;
+    s+=`<line x1="${a[0].toFixed(3)}" y1="${(-a[1]).toFixed(3)}" x2="${b[0].toFixed(3)}" y2="${(-b[1]).toFixed(3)}" stroke="#1d211c" stroke-width=".3" stroke-linecap="round"/>`+
+       `<line x1="${a[0].toFixed(3)}" y1="${(-a[1]).toFixed(3)}" x2="${b[0].toFixed(3)}" y2="${(-b[1]).toFixed(3)}" stroke="#ece6d6" stroke-width=".17" stroke-linecap="round"/>`;});
+  g.atoms.map((a,i)=>[a,i]).sort((x,y)=>x[0].p[2]-y[0].p[2]).forEach(([a])=>{
+    s+=atomSVG(a.el,a.p[0],-a.p[1],a.r,labels);});
+  return s;
+}
+function atomSVG(el,x,y,r,labels){
+  return `<circle cx="${x.toFixed(3)}" cy="${y.toFixed(3)}" r="${r.toFixed(3)}" fill="${COLOR[el]}" stroke="#1d211c" stroke-width=".07"/>`+
+    `<circle cx="${(x-r*.3).toFixed(3)}" cy="${(y-r*.32).toFixed(3)}" r="${(r*.38).toFixed(3)}" fill="#fff" opacity=".28"/>`+
+    (labels?`<text x="${x.toFixed(3)}" y="${(y+r*.33).toFixed(3)}" font-size="${(r*(el.length>1?.8:.95)).toFixed(3)}" text-anchor="middle" font-weight="700" fill="${DARK.has(el)?'#fff':'#1d211c'}" font-family="Atkinson Hyperlegible, system-ui, sans-serif">${el}</text>`:'');
+}
+function iconSVG(f){ const g=geomOf(f), pad=.15; const xs=g.atoms.flatMap(a=>[a.p[0]-a.r,a.p[0]+a.r]),ys=g.atoms.flatMap(a=>[-a.p[1]-a.r,-a.p[1]+a.r]);
+  const x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad;
+  return `<svg viewBox="${x0} ${y0} ${w} ${h}" aria-hidden="true">${molSVG(g,{labels:w<6})}</svg>`; }
+
+class View2D{
+  constructor(host){ this.host=host; this.el=document.createElement('div'); this.el.className='v2d'; host.appendChild(this.el); this.prev=new Set(); this.labels=true; }
+  render(sc,{interactive,onRemove}){
+    this.sc=sc; this.stopPlay();
+    const pad=0.8, x0=-sc.w/2-pad, y0=-sc.h/2-pad, W=sc.w+2*pad, Hh=sc.h+2*pad;
+    const keys=new Set(sc.mols.map(m=>m.slot+':'+m.k));
+    let s=`<svg viewBox="${x0} ${y0} ${W} ${Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Moleculen van de reactie">`;
+    const [a1,a2]=sc.arrow;
+    s+=`<g class="arrowg"><line x1="${a1}" y1="0" x2="${a2-.35}" y2="0" stroke-width=".16" stroke-linecap="round"/><path d="M${a2} 0 L${a2-.55} -.32 L${a2-.55} .32 Z"/></g>`;
+    sc.plus.forEach(p=>s+=`<text class="plus" x="${p}" y=".32" font-size="1" text-anchor="middle" font-weight="700">+</text>`);
+    s+='<g id="mols">';
+    sc.mols.forEach(m=>{const k=m.slot+':'+m.k;
+      s+=`<g class="mol ${interactive?'rm':''}" data-slot="${m.slot}" transform="translate(${m.pos[0].toFixed(3)} ${(-m.pos[1]).toFixed(3)})"><g class="${this.prev.has(k)?'':'pop'}">${molSVG(geomOf(m.f),{labels:this.labels})}</g></g>`;});
+    s+='</g><g id="anim"></g></svg>';
+    this.el.innerHTML=s; this.prev=keys;
+    if(interactive) this.el.querySelectorAll('.mol').forEach(g=>g.onclick=()=>onRemove(+g.dataset.slot));
+  }
+  setLabels(on){this.labels=on; if(this.sc) this.el.querySelectorAll('text:not(.plus)').forEach(t=>t.style.display=on?'':'none');}
+  stopPlay(){ this.olStart=null;if(this.raf) window.OefenlabAnimatie.cancelFrame(this.raf); this.raf=null; const l=this.el.querySelector('#anim'); if(l) l.innerHTML=''; this.el.querySelectorAll('#mols .mol').forEach(g=>g.style.opacity=''); }
+  play(sc,done){
+    this.stopPlay(); const pairs=mapAtoms(sc), layer=this.el.querySelector('#anim'), mols=this.el.querySelector('#mols');
+    if(!layer) return;
+    layer.innerHTML=pairs.map(([a],i)=>`<g data-i="${i}" transform="translate(${a.p[0].toFixed(3)} ${(-a.p[1]).toFixed(3)})">${atomSVG(a.el,0,0,a.r,this.labels)}</g>`).join('');
+    const gs=[...layer.children]; const R=rng(7); const lift=pairs.map(()=>(R()-.5)*3);
+    const molsL=[...mols.children].filter(g=>+g.dataset.slot<Q_L()), molsR=[...mols.children].filter(g=>+g.dataset.slot>=Q_L());
+    const T=reduced?0.01:2.6; const t0=window.OefenlabAnimatie.now();this.olStart=t0;this.olDuration=T;this.olPairs=pairs;
+    molsR.forEach(g=>g.style.opacity=0);
+    const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    const step=now=>{ const t=Math.min(1,(now-t0)/1000/T);
+      const fadeL=Math.min(1,t/.15); molsL.forEach(g=>g.style.opacity=1-fadeL);
+      const mt=ease(Math.max(0,Math.min(1,(t-.15)/.7)));
+      gs.forEach((g,i)=>{const [a,b]=pairs[i]; const x=a.p[0]+(b.p[0]-a.p[0])*mt, y=a.p[1]+(b.p[1]-a.p[1])*mt+Math.sin(Math.PI*mt)*lift[i];
+        g.setAttribute('transform',`translate(${x.toFixed(3)} ${(-y).toFixed(3)})`); g.style.opacity=t>.88?1-(t-.88)/.12:1;});
+      molsR.forEach(g=>g.style.opacity=Math.max(0,(t-.85)/.15));
+      if(t<1) this.raf=window.OefenlabAnimatie.frame(step); else { layer.innerHTML=''; molsL.forEach(g=>g.style.opacity=1); molsR.forEach(g=>g.style.opacity=1); this.raf=null; done&&done(); } };
+    this.raf=window.OefenlabAnimatie.frame(step);
+  }
+}
+/* aantal beginstof-vakjes van de scène die nu getoond wordt */
+let sceneRx=null;
+function Q_L(){ return sceneRx?sceneRx.L.length:0; }
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+/* ============================================================
+   MASSALAB — massa in u, massapercentage, welk zout?
+   (gebruikt de stoffen, molecuultekeningen en reacties van het Reactielab)
+   ============================================================ */
+const $=s=>document.querySelector(s);
+/* relatieve atoommassa's zoals in Binas (1 decimaal) */
+const AM={H:1.0,C:12.0,N:14.0,O:16.0,F:19.0,Na:23.0,Mg:24.3,Al:27.0,Si:28.1,P:31.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Ti:47.9,Fe:55.8,Cu:63.5,Zn:65.4,Br:79.9,Ag:107.9,Sn:118.7,Sb:121.8,I:126.9,Ba:137.3,Hg:200.6,Pb:207.2};
+const ZN={H:1,C:6,N:7,O:8,F:9,Na:11,Mg:12,Al:13,Si:14,P:15,S:16,Cl:17,K:19,Ca:20,Ti:22,Fe:26,Cu:29,Zn:30,Br:35,Ag:47,Sn:50,Sb:51,I:53,Ba:56,Hg:80,Pb:82};
+Object.assign(EL_NAME,{Sn:'tin',Pb:'lood',Si:'silicium',Ba:'barium'}); Object.assign(COLOR,{Sn:'#9aa3ad',Pb:'#7d7f8f'}); Object.assign(RAD,{Sn:.85,Pb:.9});
+/* extra stoffen voor dit lab */
+[['FeO','ijzer(II)oxide','salt'],['Cu2O','koper(I)oxide','salt'],['FeCl2','ijzer(II)chloride','salt'],['CuCl','koper(I)chloride','salt'],['CuCl2','koper(II)chloride','salt'],
+ ['SnO','tin(II)oxide','salt'],['SnO2','tin(IV)oxide','salt'],['PbO','lood(II)oxide','salt'],['PbO2','lood(IV)oxide','salt'],['Cu2S','koper(I)sulfide','salt'],['CuS','koper(II)sulfide','salt'],
+ ['CaCO3','calciumcarbonaat','salt',[['Ca',1],['[O]C(=O)[O]',1]]],['NaHCO3','natriumwaterstofcarbonaat','salt',[['Na',1],['OC(=O)[O]',1]]],
+ ['NH4NO3','ammoniumnitraat','salt',[['[N]([H])([H])([H])[H]',1],['[O]N(=O)=O',1]]],['(NH4)2SO4','ammoniumsulfaat','salt',[['[N]([H])([H])([H])[H]',2],['[O]S(=O)(=O)[O]',1]]],
+ ['KNO3','kaliumnitraat','salt',[['K',1],['[O]N(=O)=O',1]]],
+].forEach(([f,name,kind,ions])=>{ if(!SUB[f]) SUB[f]={f,name,kind,ions,given:false}; });
+
+const nl=(x,d=1)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',');
+const num=s=>{ s=String(s??'').trim().replace(',','.').replace(/[^\d.\-]/g,''); return s===''||s==='.'?NaN:+s; };
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+function elOrder(f){ const out=[]; f.replace(/[A-Z][a-z]?/g,e=>{ if(!out.includes(e)) out.push(e); return ''; }); return out; }
+const massOf=f=>Object.entries(parseFormula(f)).reduce((s,[e,n])=>s+n*AM[e],0);
+const r1=x=>Math.round(x*10)/10;
+const name=f=>SUB[f]?SUB[f].name:f;
+const cap=s=>/^ij/.test(s)?'IJ'+s.slice(2):s[0].toUpperCase()+s.slice(1);
+
+/* ============================================================
+   OPGAVEN
+   ============================================================ */
+const MM_LIST=['H2O','CO2','NH3','CH4','O2','N2','HCl','SO2','NaCl','MgO','CaO','Al2O3','Fe2O3','CuO','CaCl2','C2H6O','C3H8','C6H12O6','H2SO4','CaCO3','NaHCO3','NH4NO3','(NH4)2SO4','KNO3','Ca(OH)2','ZnS','Fe3O4','AlCl3'];
+const PCT_LIST=[['H2O','O',''],['CO2','C',''],['NH3','N','ammoniak is een grondstof voor kunstmest'],['CH4','H','aardgas'],['NaCl','Na','keukenzout'],['CaCO3','Ca','kalk en krijt'],
+ ['Fe2O3','Fe','ijzererts (hematiet)'],['Fe3O4','Fe','ijzererts (magnetiet)'],['CuO','Cu',''],['Al2O3','Al','aluminiumerts'],['NH4NO3','N','kunstmest'],['(NH4)2SO4','N','kunstmest'],
+ ['KNO3','N','kunstmest'],['KNO3','K','kunstmest'],['CON2H4','N','ureum, een kunstmest'],['C6H12O6','C','glucose'],['C2H6O','C','alcohol'],['H2SO4','S','zwavelzuur'],
+ ['MgO','Mg',''],['ZnS','Zn','zinkerts'],['SO2','S',''],['C3H8','C','propaan'],['NaHCO3','Na','bakpoeder'],['Ca(OH)2','Ca','kalkwater']];
+const CANDS=[
+ {m:'Fe',x:'O',c:['FeO','Fe2O3','Fe3O4'],how:'ijzer verbranden'},{m:'Cu',x:'O',c:['Cu2O','CuO'],how:'koper verhitten in lucht'},
+ {m:'Fe',x:'Cl',c:['FeCl2','FeCl3'],how:'ijzerwol in chloorgas'},{m:'Cu',x:'Cl',c:['CuCl','CuCl2'],how:'koper in chloorgas'},
+ {m:'Sn',x:'O',c:['SnO','SnO2'],how:'tin verhitten in lucht'},{m:'Pb',x:'O',c:['PbO','PbO2'],how:'lood verhitten in lucht'},
+ {m:'Cu',x:'S',c:['Cu2S','CuS'],how:'koper met zwavel verhitten'}];
+const XNAME={O:'zuurstof',Cl:'chloor',S:'zwavel'}, XPROD={O:'oxide',Cl:'chloride',S:'sulfide'};
+const RX_OK=RX.filter(r=>['e','m','h'].includes(r.set)&&(r.L.length>1||r.R.length>1)&&slots(r).every(t=>Object.keys(parseFormula(t.f)).every(e=>AM[e])));
+const pick=a=>a[Math.random()*a.length|0];
+const pctOf=(f,e)=>parseFormula(f)[e]*AM[e]/massOf(f)*100;
+
+function makeItem(type){
+  if(type==='mm'){ return {type,f:pick(MM_LIST)}; }
+  if(type==='pct'){ const [f,e,ctx]=pick(PCT_LIST); return {type,f,e,ctx}; }
+  if(type==='rx'){ const rx=pick(RX_OK); const side=rx.R.length>1&&(rx.L.length<2||Math.random()<.6)?'R':'L'; const off=side==='L'?0:rx.L.length;
+    const j=Math.random()*rx[side].length|0; return {type,rx,side,ti:off+j}; }
+  if(type==='cmp'){ const C=pick(CANDS), target=pick(C.c); return {type,C,target,given:r1(pctOf(target,C.m))}; }
+  // proeven met de stof die in het echt ontstaat
+  const [ci,target,how]=pick([[0,'Fe3O4','ijzerwol verbranden'],[1,'CuO','koper verhitten in lucht'],[2,'FeCl3','ijzerwol in chloorgas'],[3,'CuCl2','koper in chloorgas'],[4,'SnO2','tin verhitten in lucht'],[5,'PbO','lood verhitten in lucht'],[6,'Cu2S','koper met zwavel verhitten']]);
+  const C=Object.assign({},CANDS[ci],{how});
+  // meet: metingen bij een proef
+  const m1=Math.round((1.5+Math.random()*8)*100)/100, frac=pctOf(target,C.m)/100, m2=Math.round(m1/frac*100)/100;
+  return {type:'meet',C,target,m1,m2,given:m1/m2*100};
+}
+
+/* ============================================================
+   LEERPAD, HULP EN VOORTGANG
+   ============================================================ */
+const LEVELS=[
+ {id:1,type:'mm',title:'Massa van een deeltje',ex:'H₂O: 2 × 1,0 + 16,0 = 18,0 u',desc:'Tel de atomen, zoek de atoommassa op in Binas en tel alles op. De massa is in u (atomaire massa-eenheid).'},
+ {id:2,type:'pct',title:'Massapercentage van een atoomsoort',ex:'Fe in Fe₂O₃ = 111,6 / 159,6 × 100% = 69,9%',desc:'Hoeveel procent van de massa komt van één atoomsoort? Massa van dat deel gedeeld door de totale massa, × 100%.'},
+ {id:3,type:'rx',title:'Massa’s bij een reactie',ex:'CH₄ + 2 O₂ → CO₂ + 2 H₂O: 80,0 u → 80,0 u',desc:'Bereken de massa vóór en na de pijl. Wat valt op? Daarna het massapercentage van één stof.'},
+ {id:4,type:'cmp',title:'Welk zout? Vergelijk massapercentages',ex:'69,9% ijzer: FeO, Fe₂O₃ of Fe₃O₄?',desc:'Bereken voor elke mogelijke formule het massapercentage van het metaal en kies de formule die past. Daarna de naam.'},
+ {id:5,type:'meet',title:'Welk zout? Uit meetresultaten',ex:'6,35 g koper → 7,95 g koperoxide',desc:'Bereken uit je meetresultaten het massapercentage van het metaal. Welk zout is er ontstaan?'},
+ {id:6,type:'mixall',title:'Door elkaar',ex:'massa, massapercentage, reacties en zouten',desc:'Herhaling: opgaven uit alle eerdere stappen door elkaar. Zo onthoud je het beter.'},
+];
+const ROUND_LEN=6, MASTER=5;
+const SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+const loadJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
+const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+let PROG=loadJ('massalab-voortgang',{});
+let MIX=Object.assign({mm:true,pct:true,rx:true,cmp:false,meet:false,support:'adapt',count:6},loadJ('massalab-mix',{}));
+let tab='oefen', round=null, Q=null; const tally={ok:0,tot:0};
+const left=$('#left');
+function setScore(){ $('#score').textContent=tally.tot?`✓ ${tally.ok} van ${tally.tot} foutloos`:''; }
+function hint(text){ const h=Q?Q.support:'full'; if(h==='none') return '';
+  if(h==='medium') return `<div><button class="link hintbtn" type="button" onclick="this.parentNode.querySelector('.hand').hidden=false;this.remove()">Hint</button><p class="hand" hidden style="margin:0">${text}</p></div>`;
+  return `<p class="hand" style="margin:0">${text}</p>`; }
+function supportDots(){ const i=SUPPORT.indexOf(round.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[round.support]}</span>`; }
+function startRound(level){
+  if(level==='mix'){ const types=['mm','pct','rx','cmp','meet'].filter(t=>MIX[t]); const qs=[]; for(let i=0;i<MIX.count;i++) qs.push(makeItem(types[i%types.length]));
+    round={level:'mix',qs:qs.sort(()=>Math.random()-.5),i:0,results:[],support:MIX.support==='adapt'?'full':MIX.support,adaptive:MIX.support==='adapt',streak:0}; }
+  else { const L=LEVELS.find(l=>l.id===level); const qs=[]; let guard=0; const mixT=['mm','pct','rx','cmp','meet',['pct','rx','cmp'][Math.random()*3|0]].sort(()=>Math.random()-.5);
+    while(qs.length<ROUND_LEN&&guard++<200){ const it=makeItem(L.type==='mixall'?mixT[qs.length]:L.type); const k=JSON.stringify([it.f,it.e,it.rx&&it.rx.key,it.target,it.side]); if(!qs.some(q=>q.k===k)||guard>100){ it.k=k; qs.push(it);} }
+    round={level,qs,i:0,results:[],support:'full',adaptive:true,streak:0}; }
+  tally.ok=0;tally.tot=0;setScore(); startQuestion();
+}
+function stepsFor(it,sup){
+  if(it.type==='mm') return [sup==='none'?'total':'table'];
+  if(it.type==='pct') return [sup==='none'?'total':'table','pct'];
+  if(it.type==='rx') return [sup==='none'?'rxtot':'rxtable','behoud','rxpct'];
+  if(it.type==='cmp') return ['cands','choose','name'];
+  return ['meet','cands','choose','name'];
+}
+function startQuestion(){
+  const it=round.qs[round.i];
+  Q=Object.assign({},it,{support:round.support,mist:0,done:false,revealed:false,si:0,vals:{},stepOk:{}});
+  Q.steps=stepsFor(Q,Q.support);
+  renderOefen(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function adapt(clean){ if(!round.adaptive) return ''; const i=SUPPORT.indexOf(round.support);
+  if(clean){ round.streak++; const need=round.support==='full'?2:3; if(i<2&&round.streak>=need){ round.support=SUPPORT[i+1]; round.streak=0; return 'up'; } }
+  else { round.streak=0; if(i>0){ round.support=SUPPORT[i-1]; return 'down'; } }
+  return ''; }
+
+/* ============================================================
+   WEERGAVE RECHTS: molecuul, massastaaf, reactie, kandidaten
+   ============================================================ */
+let view2=null;
+function bigMolSVG(f){ const g=geomOf(f), pad=.25; const xs=g.atoms.flatMap(a=>[a.p[0]-a.r,a.p[0]+a.r]),ys=g.atoms.flatMap(a=>[-a.p[1]-a.r,-a.p[1]+a.r]);
+  const x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad;
+  return `<svg viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="${esc(name(f))}" style="max-width:${(w*48).toFixed(0)}px;max-height:${(h*48).toFixed(0)}px">${molSVG(g,{labels:true})}</svg>`; }
+/* massastaaf: elk atoom een stukje, zo breed als zijn massa */
+function barSVG(groups,{total,hiEl=null}={}){ // groups: [{atoms:[el...]}] — HTML-staaf, letters blijven scherp
+  const sum=groups.reduce((s,g)=>s+g.atoms.reduce((t,e)=>t+AM[e],0),0), tot=total||sum; let h='';
+  groups.forEach((g,gi)=>g.atoms.forEach((e,k)=>{ const w=AM[e]/tot*100, dim=hiEl&&e!==hiEl;
+    h+=`<span class="hseg${gi>0&&k===0?' sep':''}${dim?' dim':''}" style="flex:0 0 ${w.toFixed(3)}%;background:${COLOR[e]};color:${DARK.has(e)?'#fff':'#1d211c'}">${w>3.2?e:''}</span>`; }));
+  return `<div class="hbar" aria-hidden="true">${h}</div>`; }
+const atomsOf=f=>{ const out=[]; elOrder(f).forEach(e=>{ for(let k=0;k<parseFormula(f)[e];k++) out.push(e); }); return out; };
+function legendHTML(f,showMass){ return `<div class="mleg">${elOrder(f).map(e=>{const n=parseFormula(f)[e];return `<span><i class="sw" style="background:${COLOR[e]}"></i>${n} × ${e}${showMass?` = ${nl(n*AM[e])} u`:''}</span>`;}).join('')}</div>`; }
+
+function renderView(){
+  const st=$('#mview'), bars=$('#bars'), cap=$('#caption'), play=$('#vPlay');
+  play.hidden=true; if(view2) view2.el.innerHTML='';
+  const it=(tab==='oefen'&&Q)?Q:VK;
+  if(!it){ st.innerHTML=''; bars.innerHTML=''; cap.innerHTML=''; return; }
+  if(it.type==='mm'||it.type==='pct'){
+    st.innerHTML=`<div class="molwrap">${bigMolSVG(it.f)}</div>`;
+    const tableDone=it.showAll||(Q&&it===Q&&(Q.done||Q.stepOk.table||Q.stepOk.total));
+    const pctDone=it.showAll||(it===Q&&Q.done);
+    bars.innerHTML=`<div class="barlbl">Massa van één ${SUB[it.f]&&SUB[it.f].kind==='salt'?'formule-eenheid':'molecuul'} ${fmt(it.f)}${tableDone?`: <b>${nl(massOf(it.f))} u</b>`:''}</div>
+      ${barSVG([{atoms:atomsOf(it.f)}],{hiEl:it.type==='pct'&&pctDone?it.e:null})}${legendHTML(it.f,tableDone)}
+      ${it.type==='pct'&&pctDone?`<div class="hand">${EL_NAME[it.e]} (${it.e}) is ${nl(pctOf(it.f,it.e))}% van de massa.</div>`:''}`;
+    cap.innerHTML=`<div><span class="f">${fmt(it.f)}</span> · ${esc(name(it.f))}</div><div class="small">Elk stukje van de staaf is één atoom. Hoe zwaarder het atoom, hoe breder het stukje.</div>`;
+    return;
+  }
+  if(it.type==='rx'){
+    const rx=it.rx; sceneRx=rx;
+    if(!view2){ view2=new View2D(st); }
+    st.innerHTML=''; st.appendChild(view2.el); view2.render(buildScene(rx,rx.sol),{interactive:false}); play.hidden=false;
+    const done=it.showAll||(it===Q&&(Q.stepOk.rxtable||Q.stepOk.rxtot||Q.done));
+    const grp=side=>rx[side].map((t,j)=>{const c=rx.sol[(side==='L'?0:rx.L.length)+j];const a=[];for(let k=0;k<c;k++)a.push(...atomsOf(t.f));return {atoms:a};});
+    const tot=side=>rx[side].reduce((s,t,j)=>s+rx.sol[(side==='L'?0:rx.L.length)+j]*massOf(t.f),0);
+    const T=Math.max(tot('L'),tot('R'));
+    bars.innerHTML=`<div class="barlbl">Beginstoffen${done?`: <b>${nl(tot('L'))} u</b>`:''}</div>${barSVG(grp('L'),{total:T})}
+      <div class="barlbl">Reactieproducten${done?`: <b>${nl(tot('R'))} u</b>`:''}</div>${barSVG(grp('R'),{total:T})}
+      <p class="small" style="margin:4px 0 0">Elk gekleurd stukje is één atoom; de streepjes scheiden de stoffen. ${done?'Beide staven zijn even lang: de massa blijft gelijk.':''}</p>`;
+    cap.innerHTML=`<div><span class="f">${eqHTML(rx,rx.sol)}</span></div>`;
+    return;
+  }
+  // kandidaten (welk zout?)
+  const C=it.C, shown=it.showAll||(it===Q&&(Q.stepOk.cands||Q.done));
+  st.innerHTML=`<div class="candpics">${C.c.map(f=>`<figure>${bigMolSVG(f)}<figcaption>${fmt(f)}</figcaption></figure>`).join('')}</div>`;
+  bars.innerHTML=`<div class="barlbl">Massapercentage ${EL_NAME[C.m]} (${C.m})</div>
+    <div class="pbars">${C.c.map(f=>{const p=pctOf(f,C.m);return `<div class="pbar"><span class="pf">${fmt(f)}</span>
+      <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="10" fill="${COLOR[C.x]}" opacity=".55"/>${shown?`<rect x="0" y="0" width="${p.toFixed(2)}" height="10" fill="${COLOR[C.m]}"/>`:''}
+      <line x1="${it.given}" y1="-2" x2="${it.given}" y2="12" stroke="var(--red)" stroke-width="1" stroke-dasharray="1.5 1"/></svg><span class="pv">${shown?nl(p)+'%':'?'}</span></div>`;}).join('')}</div>
+    <p class="small" style="margin:4px 0 0"><span class="dashkey"></span> gemeten: ${nl(it.given)}% ${EL_NAME[C.m]}</p>`;
+  cap.innerHTML=`<div class="small">Welke formule hoort bij ${nl(it.given)}% ${EL_NAME[C.m]}?</div>`;
+}
+
+/* ============================================================
+   OEFENEN: STARTPAGINA
+   ============================================================ */
+function renderOefen(){
+  if(round&&Q) return renderQuestion();
+  if(round&&round.finished) return renderSummary();
+  VK={type:'pct',f:'Fe2O3',e:'Fe',showAll:true}; Q=null; renderView(); VK=null;
+  const next=LEVELS.find(l=>!(PROG[l.id]&&PROG[l.id].mastered))||LEVELS[LEVELS.length-1];
+  left.innerHTML=`<section class="card" style="display:grid;gap:12px">
+    <div><h2>Leerpad</h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><b>${l.title}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
+      <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small" style="margin:0">Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser.</p></section>
+  <details class="card settings" id="mixbox"><summary><b>Eigen mix</b> <span class="small">voor de docent: kies zelf de soort opgaven en de hulp</span></summary>
+    <div class="cols2" style="margin-top:12px">
+      <fieldset><legend>Opgaven</legend>${LEVELS.filter(l=>l.type!=='mixall').map(l=>`<label><input type="checkbox" id="x-${l.type}" ${MIX[l.type]?'checked':''}><span>${l.title}</span></label>`).join('')}</fieldset>
+      <fieldset><legend>Hulp</legend>${[['adapt','Past zich aan (aanbevolen)'],['full','Altijd met hulp'],['medium','Altijd minder hulp'],['none','Altijd zelfstandig']].map(([v,t])=>`<label><input type="radio" name="xs" value="${v}" ${MIX.support===v?'checked':''}><span>${t}</span></label>`).join('')}</fieldset>
+      <fieldset><legend>Aantal opgaven</legend>${[6,10].map(n=>`<label><input type="radio" name="xc" value="${n}" ${MIX.count===n?'checked':''}><span>${n}</span></label>`).join('')}</fieldset>
+    </div><div class="actions" style="margin-top:12px"><button class="btn" id="start">Start eigen mix</button></div></details>`;
+  left.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>startRound(+b.dataset.level));
+  if(loadJ('massalab-mixopen',0)) $('#mixbox').open=true;
+  $('#mixbox').ontoggle=e=>saveJ('massalab-mixopen',e.target.open?1:0);
+  const upd=()=>{ LEVELS.filter(l=>l.type!=='mixall').forEach(l=>MIX[l.type]=$('#x-'+l.type).checked); MIX.support=document.querySelector('input[name=xs]:checked').value; MIX.count=+document.querySelector('input[name=xc]:checked').value; saveJ('massalab-mix',MIX);
+    $('#start').disabled=!LEVELS.some(l=>l.type!=='mixall'&&MIX[l.type]); };
+  $('#mixbox').querySelectorAll('input').forEach(i=>i.onchange=upd); upd();
+  $('#start').onclick=()=>startRound('mix');
+}
+
+/* ============================================================
+   VRAAG
+   ============================================================ */
+function promptHTML(q){
+  if(q.type==='mm') return `<div class="ask">Bereken de massa van één ${SUB[q.f].kind==='salt'?'formule-eenheid':'molecuul'}</div><div class="big">${fmt(q.f)}</div><div class="kind">${esc(name(q.f))}</div>`;
+  if(q.type==='pct') return `<div class="ask">Bereken het massapercentage ${esc(EL_NAME[q.e])} in</div><div class="big">${fmt(q.f)}</div><div class="kind">${esc(name(q.f))}${q.ctx?' · '+esc(q.ctx):''}</div>`;
+  if(q.type==='rx'){ const t=slots(q.rx)[q.ti]; return `<div class="ask">Welk percentage van de massa van de ${q.side==='L'?'beginstoffen':'reactieproducten'} is ${esc(name(t.f))}?</div><div class="big eqbig">${eqHTML(q.rx,q.rx.sol)}</div>${q.rx.ctx?`<div class="kind">${esc(q.rx.ctx)}</div>`:''}`; }
+  const C=q.C;
+  if(q.type==='cmp') return `<div class="ask">Een ${EL_NAME[C.m]}${XPROD[C.x]} wordt onderzocht. Het bevat <b>${nl(q.given)} massa%</b> ${EL_NAME[C.m]}.</div><div class="big eqbig">${C.c.map(fmt).join(' <span class="or">of</span> ')}?</div><div class="kind">welk zout is het?</div>`;
+  return `<div class="ask">Proef: ${esc(C.how)}. Je weegt het ${EL_NAME[C.m]} vóór en het ${EL_NAME[C.m]}${XPROD[C.x]} na de proef.</div>
+    <div class="meas"><span>massa ${EL_NAME[C.m]}: <b>${nl(q.m1,2)} g</b></span><span>massa ${EL_NAME[C.m]}${XPROD[C.x]}: <b>${nl(q.m2,2)} g</b></span></div><div class="kind">welk zout is er ontstaan: ${C.c.map(f=>uniF(f)).join(', ')}?</div>`;
+}
+function renderQuestion(){
+  const q=Q, L=LEVELS.find(l=>l.id===round.level);
+  left.innerHTML=`<div class="qhead"><span>${L?L.id+'. '+L.title:'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}</span>${supportDots()}<span class="grow"></span><button class="link" id="binasbtn" type="button">Binas: atoommassa’s</button><button class="link" id="stop">Stoppen</button></div>
+    <div class="binas card" id="binas" hidden></div>
+    <div class="prompt">${promptHTML(q)}</div>${q.steps.map(s=>`<div id="wrap-${s}"></div>`).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{Q=null;round=null;renderOefen();};
+  $('#binasbtn').onclick=()=>{ const b=$('#binas'); b.hidden=!b.hidden; if(!b.hidden) b.innerHTML=binasHTML(); };
+  for(let i=0;i<=q.si&&i<q.steps.length;i++) renderStep(i);
+  if(q.done) renderNext();
+  renderView();
+}
+function binasHTML(){
+  const els=Object.keys(AM).sort((a,b)=>ZN[a]-ZN[b]);
+  return `<div class="small" style="margin-bottom:6px"><b>Relatieve atoommassa (u)</b> zoals in Binas</div><div class="btab">${els.map(e=>`<span><b>${e}</b> ${EL_NAME[e]||''}<em>${nl(AM[e])}</em></span>`).join('')}</div>`; }
+function renderStep(i){ const s=Q.steps[i], n=i+1, f={table:stTable,total:stTotal,pct:stPct,rxtable:stRxTable,rxtot:stRxTot,behoud:stBehoud,rxpct:stRxPct,cands:stCands,choose:stChoose,name:stName,meet:stMeet}[s]; f(n,`#wrap-${s}`); }
+const isDone=s=>Q.steps.indexOf(s)<Q.si||Q.done;
+function advance(){ Q.stepOk[Q.steps[Q.si]]=true; Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(false); return; } renderStep(Q.si); const el=$('#wrap-'+Q.steps[Q.si]); el&&el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+function fbSet(id,k,m){ const e=$(id); if(!e) return; e.className='fb '+k; e.innerHTML=m; }
+const inp=(id,val,{w='5.5em',ph='',dis=false,label=''}={})=>`<input class="nin" id="${id}" inputmode="decimal" autocomplete="off" style="width:${w}" placeholder="${ph}" aria-label="${esc(label)}" value="${esc(val??'')}" ${dis?'disabled':''}>`;
+function wireInputs(sel){ document.querySelectorAll(sel+' .nin').forEach(i=>{ i.oninput=()=>{ Q.vals[i.id]=i.value; }; i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=i.closest('section').querySelector('.chk'); b&&b.click(); } }; }); }
+function mark(id,ok){ const e=document.getElementById(id); if(e){ e.classList.toggle('ok',ok); e.classList.toggle('no',!ok); } }
+function lock(sel){ document.querySelectorAll(sel+' input,'+sel+' button.chk,'+sel+' .choice').forEach(x=>x.disabled=true); $(sel+' section')?.classList.add('done'); }
+function revealBtn(sel,fn){ if(Q.mist>=3&&!document.querySelector(sel+' .reveal')){ const b=document.createElement('button'); b.className='link reveal'; b.textContent='Toon het antwoord'; b.onclick=fn; document.querySelector(sel+' .actions').appendChild(b);} }
+
+/* ---------- stap: massatabel (aantal × atoommassa) ---------- */
+function stTable(n,sel){
+  const q=Q, f=q.f, els=elOrder(f), cnt=parseFormula(f), full=q.support==='full', done=isDone('table');
+  const v=id=>done?(id.startsWith('n-')?cnt[id.slice(2)]:id.startsWith('a-')?nl(AM[id.slice(2)]):id.startsWith('m-')?nl(cnt[id.slice(2)]*AM[id.slice(2)]):nl(massOf(f))):q.vals[id];
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Bereken de massa van één ${SUB[f].kind==='salt'?'formule-eenheid':'molecuul'}</span></h3>
+    ${hint(`Tel per atoomsoort hoeveel atomen er zijn${f.includes('(')?' (let op de haakjes: het getal achter een haakje geldt voor alles tussen de haakjes)':''}. ${full?'De atoommassa staat er al bij.':'Zoek de atoommassa op in Binas.'} Massa = aantal × atoommassa. Tel daarna alle massa’s op.`)}
+    <div class="tbl"><table class="ctab mtab"><thead><tr><th>atoomsoort</th><th>aantal</th><th></th><th>atoommassa (u)</th><th></th><th>massa (u)</th></tr></thead><tbody>
+    ${els.map(e=>`<tr><td><span class="elchip" style="background:${COLOR[e]};color:${DARK.has(e)?'#fff':'#1d211c'}">${e}</span> ${EL_NAME[e]}</td>
+      <td>${inp('n-'+e,v('n-'+e),{w:'3.5em',dis:done,label:'aantal '+EL_NAME[e]})}</td><td class="op">×</td>
+      <td>${full?`<span class="given">${nl(AM[e])}</span>`:inp('a-'+e,v('a-'+e),{w:'5em',dis:done,label:'atoommassa '+EL_NAME[e]})}</td><td class="op">=</td>
+      <td>${inp('m-'+e,v('m-'+e),{dis:done,label:'massa '+EL_NAME[e]})}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="5">totale massa ${fmt(f)}</td><td>${inp('tot',v('tot'),{dis:done,label:'totale massa'})} u</td></tr></tbody></table></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-table"></div></section>`;
+  if(done){ fbSet('#fb-table','good',`<b>Klopt!</b> De massa van ${fmt(f)} is ${nl(massOf(f))} u.`); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{
+    let msg=null; const set=m=>{ if(!msg) msg=m; };
+    els.forEach(e=>{ const a=num(q.vals['n-'+e]), am=full?AM[e]:num(q.vals['a-'+e]), m=num(q.vals['m-'+e]);
+      const okN=a===cnt[e]; mark('n-'+e,okN);
+      if(!okN){ const plain=parseFormula(f.replace(/\)(\d+)/g,')'))[e]; set(Number.isNaN(a)?`Vul het aantal ${EL_NAME[e]}atomen in.`:(f.includes('(')&&a===plain?`Let op de haakjes: in ${fmt(f)} geldt het getal achter het haakje voor alles tussen de haakjes. Tel ${e} nog eens.`:`Tel nog eens hoeveel ${EL_NAME[e]}atomen (${e}) er in ${fmt(f)} zitten.`)); }
+      if(!full){ const okA=near(am,AM[e],.06); mark('a-'+e,okA); if(!okA) set(am===ZN[e]?`${am} is het atoomnummer van ${EL_NAME[e]}. Je hebt de atoommassa nodig (in Binas).`:`Zoek de atoommassa van ${EL_NAME[e]} op in Binas (klik op “Binas: atoommassa’s”).`); }
+      const okM=near(m,cnt[e]*AM[e],.11); mark('m-'+e,okM);
+      if(!okM) set(near(m,AM[e],.11)&&cnt[e]>1?`Vergeet niet te vermenigvuldigen met het aantal atomen: ${cnt[e]} × ${nl(AM[e])}.`:`Massa = aantal × atoommassa. Reken de massa van ${e} nog eens uit.`);
+    });
+    const t=num(q.vals.tot), okT=near(t,massOf(f),.15); mark('tot',okT);
+    if(!okT) set(near(t,els.reduce((s,e)=>s+AM[e],0),.15)?'Je hebt de atoommassa’s opgeteld zonder het aantal atomen. Tel de laatste kolom op.':'Tel alle massa’s in de laatste kolom bij elkaar op.');
+    if(msg){ q.mist++; fbSet('#fb-table','bad',msg); revealBtn(sel,()=>revealStep('table',stTable,n,sel,`De massa van ${fmt(f)} is ${nl(massOf(f))} u: `+els.map(e=>`${cnt[e]} × ${nl(AM[e])}`).join(' + ')+'.','#fb-table')); return; }
+    lock(sel); fbSet('#fb-table','good',`<b>Klopt!</b> De massa van ${fmt(f)} is ${nl(massOf(f))} u.`); advance();
+  };
+}
+/* ---------- stap: alleen de totale massa (zelfstandig) ---------- */
+function stTotal(n,sel){
+  const q=Q, f=q.f, done=isDone('total');
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Massa van ${fmt(f)}</span></h3>
+    <div class="inrow2">${inp('tot2',done?nl(massOf(f)):q.vals.tot2,{dis:done,label:'totale massa'})} <span>u</span></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-total"></div></section>`;
+  if(done){ fbSet('#fb-total','good',`<b>Klopt!</b> ${nl(massOf(f))} u.`); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ const t=num(q.vals.tot2); if(near(t,massOf(f),.15)){ lock(sel); fbSet('#fb-total','good',`<b>Klopt!</b> ${elOrder(f).map(e=>`${parseFormula(f)[e]} × ${nl(AM[e])}`).join(' + ')} = ${nl(massOf(f))} u.`); advance(); return; }
+    q.mist++; mark('tot2',false); fbSet('#fb-total','bad','Nog niet goed. Tel per atoomsoort: aantal × atoommassa, en tel alles op.');
+    revealBtn(sel,()=>{ q.revealed=true; lock(sel); fbSet('#fb-total','bad',`De massa is ${elOrder(f).map(e=>`${parseFormula(f)[e]} × ${nl(AM[e])}`).join(' + ')} = ${nl(massOf(f))} u.`); advance(); }); };
+}
+/* ---------- percentagestap (algemeen) ---------- */
+function pctStep(sel,{n,title,part,total,partLbl,totLbl,done,onOk,single}){
+  const q=Q, full=q.support==='full', want=part/total*100;
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>${title}</span></h3>
+    ${hint(full?`massapercentage = <b>${partLbl}</b> / <b>${totLbl}</b> × 100% = ${nl(part)} / ${nl(total)} × 100%`:'massapercentage = massa van het deel / totale massa × 100%')}
+    <div class="inrow2">${inp('pct',done?nl(want):q.vals.pct,{dis:done,label:'massapercentage'})} <span>%</span></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-pct"></div></section>`;
+  if(done){ fbSet('#fb-pct','good',`<b>Klopt!</b> ${nl(part)} / ${nl(total)} × 100% = ${nl(want)}%.`); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ const p=num(q.vals.pct);
+    if(near(p,want,.25)){ lock(sel); fbSet('#fb-pct','good',`<b>Klopt!</b> ${nl(part)} / ${nl(total)} × 100% = ${nl(want)}%.`); onOk(); return; }
+    q.mist++; mark('pct',false);
+    let m='Nog niet goed. Massapercentage = massa van het deel / totale massa × 100%.';
+    if(near(p,want/100,.003)) m='Bijna: vergeet niet × 100% te doen.';
+    else if(near(p,total/part*100,.5)) m='Je hebt andersom gedeeld. Deel de massa van het deel door de totale massa.';
+    else if(single&&near(p,single/total*100,.25)) m=`Let op: je hebt maar één deeltje gerekend. ${single.msg||''}`;
+    else if(p>100) m='Een massapercentage kan niet groter zijn dan 100%. Deel het deel door het totaal.';
+    fbSet('#fb-pct','bad',m);
+    revealBtn(sel,()=>{ q.revealed=true; lock(sel); fbSet('#fb-pct','bad',`Het antwoord is ${nl(part)} / ${nl(total)} × 100% = ${nl(want)}%.`); onOk(); }); };
+}
+function stPct(n,sel){ const q=Q, f=q.f, e=q.e, part=parseFormula(f)[e]*AM[e];
+  const s=parseFormula(f)[e]>1?Object.assign(new Number(AM[e]),{msg:`Er zitten ${parseFormula(f)[e]} ${e}-atomen in ${fmt(f)}: de massa van ${e} is ${parseFormula(f)[e]} × ${nl(AM[e])} = ${nl(part)} u.`}):null;
+  pctStep(sel,{n,title:`Massapercentage ${EL_NAME[e]}`,part,total:massOf(f),partLbl:`massa ${e}`,totLbl:`massa ${uniF(f)}`,done:isDone('pct'),onOk:advance,single:s}); }
+
+/* ---------- reactie: massatabel ---------- */
+function stRxTable(n,sel){
+  const q=Q, rx=q.rx, full=q.support==='full', done=isDone('rxtable'), S=slots(rx);
+  const tot=side=>rx[side].reduce((s,t,j)=>s+rx.sol[(side==='L'?0:rx.L.length)+j]*massOf(t.f),0);
+  const row=(t,i)=>`<tr><td>${fmt(t.f)}</td><td class="num2">${rx.sol[i]}</td><td class="op">×</td>
+    <td>${full?`<span class="given">${nl(massOf(t.f))}</span>`:inp('M-'+i,done?nl(massOf(t.f)):q.vals['M-'+i],{w:'5.5em',dis:done,label:'massa één deeltje '+t.f})}</td><td class="op">=</td>
+    <td>${inp('mm-'+i,done?nl(rx.sol[i]*massOf(t.f)):q.vals['mm-'+i],{dis:done,label:'massa '+t.f})}</td></tr>`;
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Bereken de massa’s</span></h3>
+    ${hint(`Massa = getal vóór de formule × massa van één deeltje. ${full?'De massa van één deeltje staat er al bij.':'Bereken eerst de massa van één deeltje met Binas.'} Tel daarna per kant op.`)}
+    <div class="tbl"><table class="ctab mtab"><thead><tr><th>stof</th><th>aantal</th><th></th><th>massa 1 deeltje (u)</th><th></th><th>massa (u)</th></tr></thead><tbody>
+      <tr class="sub"><td colspan="6">vóór de pijl (beginstoffen)</td></tr>${rx.L.map((t,j)=>row(t,j)).join('')}
+      <tr class="tot"><td colspan="5">totaal beginstoffen</td><td>${inp('tL',done?nl(tot('L')):q.vals.tL,{dis:done,label:'totaal beginstoffen'})} u</td></tr>
+      <tr class="sub"><td colspan="6">na de pijl (reactieproducten)</td></tr>${rx.R.map((t,j)=>row(t,rx.L.length+j)).join('')}
+      <tr class="tot"><td colspan="5">totaal reactieproducten</td><td>${inp('tR',done?nl(tot('R')):q.vals.tR,{dis:done,label:'totaal reactieproducten'})} u</td></tr></tbody></table></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-rxt"></div></section>`;
+  if(done){ fbSet('#fb-rxt','good','<b>Klopt!</b>'); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ let msg=null; const set=m=>{if(!msg)msg=m;};
+    S.forEach((t,i)=>{ const M=massOf(t.f);
+      if(!full){ const v=num(q.vals['M-'+i]), ok=near(v,M,.15); mark('M-'+i,ok); if(!ok) set(`Bereken de massa van één deeltje ${fmt(t.f)}: ${elOrder(t.f).map(e=>`${parseFormula(t.f)[e]} × ${e}`).join(' + ')}.`); }
+      const v=num(q.vals['mm-'+i]), ok=near(v,rx.sol[i]*M,.2); mark('mm-'+i,ok);
+      if(!ok) set(near(v,M,.15)&&rx.sol[i]>1?`Vergeet het getal vóór ${fmt(t.f)} niet: ${rx.sol[i]} × ${nl(M)}.`:`Massa = getal vóór de formule × massa van één deeltje (${fmt(t.f)}).`); });
+    ['L','R'].forEach(sd=>{ const v=num(q.vals['t'+sd]), ok=near(v,tot(sd),.25); mark('t'+sd,ok); if(!ok) set(`Tel de massa’s ${sd==='L'?'vóór':'na'} de pijl bij elkaar op.`); });
+    if(msg){ q.mist++; fbSet('#fb-rxt','bad',msg); revealBtn(sel,()=>revealStep('rxtable',stRxTable,n,sel,'Bekijk de juiste massa’s in de tabel.','#fb-rxt')); return; }
+    lock(sel); fbSet('#fb-rxt','good','<b>Klopt!</b>'); advance(); };
+}
+function revealStep(s,fn,n,sel,msg,fbid){ const i=Q.steps.indexOf(s); Q.revealed=true; Q.si=i+1; fn(n,sel); Q.si=i; fbSet(fbid,'bad',msg); advance(); }
+function stRxTot(n,sel){
+  const q=Q, rx=q.rx, done=isDone('rxtot');
+  const tot=side=>rx[side].reduce((s,t,j)=>s+rx.sol[(side==='L'?0:rx.L.length)+j]*massOf(t.f),0);
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Totale massa vóór en na de pijl</span></h3>
+    <div class="inrow2"><label>beginstoffen ${inp('tL2',done?nl(tot('L')):q.vals.tL2,{dis:done,label:'totaal beginstoffen'})} u</label><label>reactieproducten ${inp('tR2',done?nl(tot('R')):q.vals.tR2,{dis:done,label:'totaal reactieproducten'})} u</label></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-rxt2"></div></section>`;
+  if(done){ fbSet('#fb-rxt2','good','<b>Klopt!</b>'); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ const a=near(num(q.vals.tL2),tot('L'),.25), b=near(num(q.vals.tR2),tot('R'),.25); mark('tL2',a); mark('tR2',b);
+    if(a&&b){ lock(sel); fbSet('#fb-rxt2','good','<b>Klopt!</b>'); advance(); return; }
+    q.mist++; fbSet('#fb-rxt2','bad','Nog niet goed. Per stof: getal vóór de formule × massa van één deeltje. Tel per kant op.');
+    revealBtn(sel,()=>{ q.revealed=true; lock(sel); fbSet('#fb-rxt2','bad',`Beginstoffen: ${nl(tot('L'))} u, reactieproducten: ${nl(tot('R'))} u.`); advance(); }); };
+}
+function stBehoud(n,sel){
+  const q=Q, done=isDone('behoud');
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Wat valt je op?</span></h3>
+    <p style="margin:0">De totale massa van de reactieproducten is …</p>
+    <div class="choices"><button class="choice" data-v="g">groter</button><button class="choice" data-v="e">even groot</button><button class="choice" data-v="k">kleiner</button></div><div class="fb" id="fb-beh"></div></section>`;
+  const expl='<b>Wet van behoud van massa:</b> bij een reactie verdwijnen er geen atomen en komen er geen bij. Daarom is de massa vóór en na de pijl gelijk.';
+  const bs=document.querySelectorAll(sel+' .choice');
+  if(done){ bs.forEach(b=>{b.disabled=true;if(b.dataset.v==='e')b.classList.add('ok');}); fbSet('#fb-beh','good',expl); return; }
+  bs.forEach(b=>b.onclick=()=>{ if(b.dataset.v==='e'){ b.classList.add('ok'); bs.forEach(x=>x.disabled=true); fbSet('#fb-beh','good','<b>Goed!</b> '+expl); advance(); }
+    else { q.mist++; b.classList.add('no'); fbSet('#fb-beh','bad','Kijk nog eens naar de twee totalen in je tabel.'); } });
+}
+function stRxPct(n,sel){ const q=Q, rx=q.rx, t=slots(rx)[q.ti], c=rx.sol[q.ti], M=massOf(t.f);
+  const tot=rx[q.side].reduce((s,u,j)=>s+rx.sol[(q.side==='L'?0:rx.L.length)+j]*massOf(u.f),0);
+  const single=c>1?Object.assign(new Number(M),{msg:`Er staat ${c} vóór ${fmt(t.f)}: de massa is ${c} × ${nl(M)} = ${nl(c*M)} u.`}):null;
+  pctStep(sel,{n,title:`Massapercentage ${esc(name(t.f))}`,part:c*M,total:tot,partLbl:`massa ${c>1?c+' ':''}${uniF(t.f)}`,totLbl:`totaal ${q.side==='L'?'beginstoffen':'reactieproducten'}`,done:isDone('rxpct'),onOk:advance,single}); }
+
+/* ---------- welk zout? ---------- */
+function stMeet(n,sel){
+  const q=Q, C=q.C, done=isDone('meet'), mx=q.m2-q.m1, want=q.m1/q.m2*100;
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Reken met je meetresultaten</span></h3>
+    ${hint(`Het ${EL_NAME[C.m]} heeft zich gebonden aan ${XNAME[C.x]}. Dus massa ${XNAME[C.x]} = massa ${EL_NAME[C.m]}${XPROD[C.x]} − massa ${EL_NAME[C.m]}. Massapercentage ${EL_NAME[C.m]} = massa ${EL_NAME[C.m]} / massa ${EL_NAME[C.m]}${XPROD[C.x]} × 100%.`)}
+    <div class="inrow2"><label>massa ${XNAME[C.x]} ${inp('mx',done?nl(mx,2):q.vals.mx,{dis:done,label:'massa '+XNAME[C.x]})} g</label>
+      <label>massapercentage ${EL_NAME[C.m]} ${inp('pm',done?nl(want):q.vals.pm,{dis:done,label:'massapercentage '+EL_NAME[C.m]})} %</label></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-meet"></div></section>`;
+  const ok=()=>`<b>Klopt!</b> ${XNAME[C.x]}: ${nl(q.m2,2)} − ${nl(q.m1,2)} = ${nl(mx,2)} g. ${EL_NAME[C.m]}: ${nl(q.m1,2)} / ${nl(q.m2,2)} × 100% = ${nl(want)}%.`;
+  if(done){ fbSet('#fb-meet','good',ok()); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ const a=near(num(q.vals.mx),mx,.015), p=num(q.vals.pm), b=near(p,want,.3); mark('mx',a); mark('pm',b);
+    if(a&&b){ lock(sel); fbSet('#fb-meet','good',ok()); advance(); return; }
+    q.mist++; let m=!a?`Massa ${XNAME[C.x]} = massa van het ${XPROD[C.x]} − massa van het ${EL_NAME[C.m]}.`:'Massapercentage = massa van het deel / totale massa × 100%.';
+    if(a&&near(p,(q.m2-q.m1)/q.m2*100,.3)) m=`Dat is het percentage ${XNAME[C.x]}. De vraag is het percentage ${EL_NAME[C.m]}.`;
+    else if(a&&near(p,q.m1/(q.m2-q.m1)*100,.5)) m=`Deel door de massa van het hele ${XPROD[C.x]} (${nl(q.m2,2)} g), niet door de massa ${XNAME[C.x]}.`;
+    fbSet('#fb-meet','bad',m); revealBtn(sel,()=>{ q.revealed=true; lock(sel); fbSet('#fb-meet','bad',ok().replace('<b>Klopt!</b>','')); advance(); }); };
+}
+function stCands(n,sel){
+  const q=Q, C=q.C, done=isDone('cands'), sup=q.support, measured=q.type==='meet';
+  // bij meetopgaven met hulp staan de percentages er al (geoefend in onderdeel 4)
+  const givenPct=measured&&sup!=='none';
+  const cols=sup==='none'||givenPct?'pct':'all';
+  const row=f=>{ const M=massOf(f), mm=parseFormula(f)[C.m]*AM[C.m], p=mm/M*100;
+    return `<tr><td>${fmt(f)}</td>${cols==='all'?`<td>${inp('cM-'+f,done?nl(M):q.vals['cM-'+f],{dis:done,label:'massa '+f})}</td><td>${inp('cm-'+f,done?nl(mm):q.vals['cm-'+f],{dis:done,label:'massa '+C.m+' in '+f})}</td>`:''}
+      <td>${givenPct?`<span class="given">${nl(p)}</span>`:inp('cp-'+f,done?nl(p):q.vals['cp-'+f],{w:'5em',dis:done,label:'massapercentage '+C.m+' in '+f})} %</td></tr>`; };
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>${givenPct?'Massapercentages van de mogelijke zouten':'Bereken het massapercentage '+EL_NAME[C.m]+' in elk zout'}</span></h3>
+    ${givenPct?'<p class="small" style="margin:0">Deze percentages heb je bij onderdeel 4 leren uitrekenen.</p>':hint(`Per formule: massa van de formule-eenheid (Binas), massa van het ${EL_NAME[C.m]} erin (aantal × ${nl(AM[C.m])}), en dan deel / totaal × 100%.`)}
+    <div class="tbl"><table class="ctab mtab"><thead><tr><th>formule</th>${cols==='all'?'<th>massa (u)</th><th>massa '+C.m+' (u)</th>':''}<th>massa% ${C.m}</th></tr></thead><tbody>${C.c.map(row).join('')}</tbody></table></div>
+    ${givenPct?'':`<div class="actions"><button class="btn chk" type="button">Controleer</button></div>`}<div class="fb" id="fb-cand"></div></section>`;
+  if(givenPct){ if(!done) window.OefenlabAnimatie.timeout(()=>{ if(Q===q&&!isDone('cands')){ Q.stepOk.cands=true; Q.si++; renderView(); renderStep(Q.si);} },0); return; }
+  if(done){ fbSet('#fb-cand','good','<b>Klopt!</b>'); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ let msg=null; const set=m=>{if(!msg)msg=m;};
+    C.c.forEach(f=>{ const M=massOf(f), mm=parseFormula(f)[C.m]*AM[C.m], p=mm/M*100;
+      if(cols==='all'){ const a=near(num(q.vals['cM-'+f]),M,.15); mark('cM-'+f,a); if(!a) set(`De massa van ${fmt(f)}: ${elOrder(f).map(e=>`${parseFormula(f)[e]} × ${e}`).join(' + ')}.`);
+        const v=num(q.vals['cm-'+f]), b=near(v,mm,.12); mark('cm-'+f,b); if(!b) set(near(v,AM[C.m],.12)&&parseFormula(f)[C.m]>1?`In ${fmt(f)} zitten ${parseFormula(f)[C.m]} ${C.m}-atomen.`:`Massa ${C.m} in ${fmt(f)} = aantal ${C.m} × ${nl(AM[C.m])}.`); }
+      const c=num(q.vals['cp-'+f]), ok=near(c,p,.3); mark('cp-'+f,ok); if(!ok) set(near(c,p/100,.004)?'Vergeet niet × 100% te doen.':`Massapercentage ${C.m} in ${fmt(f)} = massa ${C.m} / massa ${fmt(f)} × 100%.`); });
+    if(msg){ q.mist++; fbSet('#fb-cand','bad',msg); revealBtn(sel,()=>revealStep('cands',stCands,n,sel,'Dit zijn de juiste waarden.','#fb-cand')); return; }
+    lock(sel); fbSet('#fb-cand','good','<b>Klopt!</b> Vergelijk nu met het gemeten percentage.'); advance(); };
+}
+function stCandsDone(n,sel){ const s=Q.si; Q.si=99; stCands(n,sel); Q.si=s; fbSet('#fb-cand','bad','Dit zijn de juiste percentages.'); }
+function stChoose(n,sel){
+  const q=Q, C=q.C, done=isDone('choose');
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Welk zout is het?</span></h3>
+    ${hint(`Kies de formule waarvan het massapercentage ${EL_NAME[C.m]} het dichtst bij ${nl(q.given)}% ligt. Kijk ook naar de staven rechts.`)}
+    <div class="choices">${C.c.map(f=>`<button class="choice" data-f="${f}">${fmt(f)}</button>`).join('')}</div><div class="fb" id="fb-ch"></div></section>`;
+  const bs=document.querySelectorAll(sel+' .choice');
+  if(done){ bs.forEach(b=>{b.disabled=true;if(b.dataset.f===q.target)b.classList.add('ok');}); fbSet('#fb-ch','good',`${fmt(q.target)} bevat ${nl(pctOf(q.target,C.m))}% ${EL_NAME[C.m]}.`); return; }
+  bs.forEach(b=>b.onclick=()=>{ const f=b.dataset.f;
+    if(f===q.target){ b.classList.add('ok'); bs.forEach(x=>x.disabled=true); fbSet('#fb-ch','good',`<b>Goed!</b> ${fmt(f)} bevat ${nl(pctOf(f,C.m))}% ${EL_NAME[C.m]}: dat past bij ${nl(q.given)}%.`); advance(); }
+    else { q.mist++; b.classList.add('no'); b.disabled=true; fbSet('#fb-ch','bad',`${fmt(f)} bevat ${nl(pctOf(f,C.m))}% ${EL_NAME[C.m]}. Dat ligt verder van ${nl(q.given)}% af.`); } });
+}
+function stName(n,sel){
+  const q=Q, C=q.C, done=isDone('name'), opts=C.c.map(f=>SUB[f].name);
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Wat is de naam van ${fmt(q.target)}?</span></h3>
+    ${hint(`${cap(EL_NAME[C.m])} kan ionen met verschillende ladingen vormen. Reken de lading van het ${EL_NAME[C.m]}ion uit: samen is de lading 0. Die lading zet je als Romeins cijfer in de naam.`)}
+    <div class="choices">${opts.map(o=>`<button class="choice" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb-nm"></div></section>`;
+  const bs=document.querySelectorAll(sel+' .choice'), right=SUB[q.target].name;
+  const why=()=>{ const cnt=parseFormula(q.target), xq={O:2,Cl:1,S:2}[C.x], neg=cnt[C.x]*xq, pos=neg/cnt[C.m];
+    return Number.isInteger(pos)?`${cnt[C.x]} × ${C.x}${xq>1?'²':''}⁻ = ${neg}−, dus ${cnt[C.m]} × ${C.m} = ${neg}+ en één ${EL_NAME[C.m]}ion is ${pos}+.`:'In Fe₃O₄ zitten Fe²⁺- én Fe³⁺-ionen (1 : 2); daarom heet het ijzer(II,III)oxide.'; };
+  if(done){ bs.forEach(b=>{b.disabled=true;if(b.dataset.v===right)b.classList.add('ok');}); fbSet('#fb-nm','good',why()); return; }
+  bs.forEach(b=>b.onclick=()=>{ if(b.dataset.v===right){ b.classList.add('ok'); bs.forEach(x=>x.disabled=true); fbSet('#fb-nm','good','<b>Goed!</b> '+why()); advance(); }
+    else { q.mist++; b.classList.add('no'); b.disabled=true; fbSet('#fb-nm','bad','Nog niet. '+(q.support==='none'?'':'Reken de lading van het metaalion uit met de formule.')); } });
+}
+
+/* ---------- afronden ---------- */
+function finish(revealed){
+  const q=Q; q.done=true; const clean=!q.revealed&&q.mist===0;
+  round.results.push({q,clean,revealed:q.revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
+  q.adapt=adapt(clean); renderView(); renderNext();
+  if(q.type==='rx'&&!reduced&&view2) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) view2.play(buildScene(q.rx,q.rx.sol)); },400);
+}
+function renderNext(){
+  const last=round.i===round.qs.length-1;
+  const msg=Q.adapt==='up'?`<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`
+           :Q.adapt==='down'?`<div class="fb bad">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
+  $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende opgave →'}</button></div>`;
+  $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
+  window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
+}
+function qLabel(q){ if(q.type==='mm') return `massa ${fmt(q.f)}`; if(q.type==='pct') return `massa% ${q.e} in ${fmt(q.f)}`; if(q.type==='rx') return `massa% ${fmt(slots(q.rx)[q.ti].f)} in ${eqHTML(q.rx,q.rx.sol)}`; return `${nl(q.given)}% ${q.C.m} → ${fmt(q.target)}`; }
+function renderSummary(){
+  const R=round.results, clean=R.filter(r=>r.clean).length, rev=R.filter(r=>r.revealed).length, fix=R.length-clean-rev, L=LEVELS.find(l=>l.id===round.level);
+  if(L&&!round.saved){ const p=PROG[L.id]||{}; p.best=Math.max(p.best||0,clean); if(clean>=MASTER) p.mastered=true; PROG[L.id]=p; saveJ('massalab-voortgang',PROG); round.saved=true; }
+  const nextL=L&&clean>=MASTER?LEVELS.find(l=>l.id===L.id+1):null;
+  const verdict=!L?'':clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${nextL.id}. ${nextL.title}.`:'Je beheerst alles.'}</div>`:`<div class="fb bad">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig.</div>`;
+  left.innerHTML=`<section class="card" style="display:grid;gap:14px"><h2>Resultaat${L?': '+L.title:''}</h2>
+    <div class="sumgrid"><div><b>${clean}</b>foutloos</div><div><b>${fix}</b>na verbeteren</div><div><b>${rev}</b>antwoord bekeken</div></div>${verdict}
+    <ul class="reslist">${R.map(r=>`<li><span class="mk ${r.clean?'ok':'no'}">${r.clean?'✓':r.revealed?'✗':'~'}</span><span>${qLabel(r.q)}</span><span class="small">${SUP_LABEL[r.support].toLowerCase()}</span></li>`).join('')}</ul>
+    <div class="actions">${nextL?`<button class="btn" id="nextlvl">Naar ${nextL.id}. ${nextL.title}</button>`:''}<button class="btn ${nextL?'sec':''}" id="again">Nog een keer</button><button class="btn sec" id="home">Naar het leerpad</button></div></section>`;
+  if(nextL) $('#nextlvl').onclick=()=>startRound(nextL.id);
+  $('#again').onclick=()=>startRound(round.level); $('#home').onclick=()=>{round=null;renderOefen();};
+}
+
+/* ============================================================
+   REKENHULP (verkennen) EN UITLEG
+   ============================================================ */
+let VK=null, vkF='Fe2O3', vkE='Fe';
+const VK_LIST=[...new Set([...MM_LIST,...PCT_LIST.map(p=>p[0]),...CANDS.flatMap(c=>c.c),'CON2H4'])].filter(f=>SUB[f]&&Object.keys(parseFormula(f)).every(e=>AM[e]));
+function renderVerken(){
+  if(!elOrder(vkF).includes(vkE)) vkE=elOrder(vkF)[0];
+  left.innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Vrij proberen</h2>
+    <p style="margin:0">Hier zijn geen opgaven en geen score. Kies een stof of typ zelf een formule. Kies daarna een atoomsoort. Je ziet de hele berekening.</p>
+    <form class="ownf" id="ownf"><label for="ownin"><b>Typ een formule</b></label><input id="ownin" autocomplete="off" spellcheck="false" placeholder="bijv. CaCO3" value="${VK_LIST.includes(vkF)?'':esc(vkF)}"><button class="btn" type="submit">Reken uit</button></form>
+    <div class="fb" id="ownfb"></div>
+    <div class="inrow2"><label>of kies een stof <select id="vf">${(VK_LIST.includes(vkF)?'':`<option value="${esc(vkF)}" selected>${uniF(vkF)} (zelf getypt)</option>`)+VK_LIST.map(f=>`<option value="${f}" ${f===vkF?'selected':''}>${uniF(f)} – ${esc(name(f))}</option>`).join('')}</select></label>
+      <label>atoomsoort <select id="ve">${elOrder(vkF).map(e=>`<option value="${e}" ${e===vkE?'selected':''}>${e} – ${EL_NAME[e]}</option>`).join('')}</select></label></div>
+    ${workedHTML(vkF,vkE)}</section>`;
+  $('#vf').onchange=()=>{ vkF=$('#vf').value; renderVerken(); }; $('#ve').onchange=()=>{ vkE=$('#ve').value; renderVerken(); };
+  $('#ownf').onsubmit=e=>{ e.preventDefault(); const raw=$('#ownin').value.replace(/\s+/g,'').replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d));
+    const fbk=(m)=>{ const x=$('#ownfb'); x.className='fb bad'; x.innerHTML=m; };
+    if(!raw){ fbk('Typ eerst een formule, bijvoorbeeld CaCO3.'); return; }
+    if(!/^[A-Z][A-Za-z0-9()]*$/.test(raw)||(raw.match(/\(/g)||[]).length!==(raw.match(/\)/g)||[]).length){ fbk('Deze formule kan ik niet lezen. Begin elk symbool met een hoofdletter, bijvoorbeeld NaCl of Ca(OH)2.'); return; }
+    const els=Object.keys(parseFormula(raw)); const bad=els.filter(x=>!AM[x]);
+    if(!els.length||bad.length){ fbk(`Deze app kent ${bad.length?bad.join(', '):'dit symbool'} niet. Controleer hoofdletters en kleine letters (Co is kobalt, CO is koolstofmono-oxide).`); return; }
+    if(!SUB[raw]) SUB[raw]={f:raw,name:raw,kind:'salt',given:false,own:true};
+    vkF=raw; vkE=els[0]; renderVerken(); };
+  if(SUB[vkF]&&SUB[vkF].own){ const x=$('#ownfb'); x.className='fb info'; x.innerHTML='Deze formule staat niet in de lijst. De tekening rechts laat de atomen los zien, niet hoe ze echt vastzitten.'; }
+  VK={type:'pct',f:vkF,e:vkE,showAll:true}; renderView();
+}
+function workedHTML(f,e){ const c=parseFormula(f), M=massOf(f);
+  return `<div class="tbl"><table class="ctab mtab"><thead><tr><th>atoomsoort</th><th>aantal</th><th></th><th>atoommassa (u)</th><th></th><th>massa (u)</th></tr></thead><tbody>
+    ${elOrder(f).map(x=>`<tr class="${x===e?'hi':''}"><td><span class="elchip" style="background:${COLOR[x]};color:${DARK.has(x)?'#fff':'#1d211c'}">${x}</span> ${EL_NAME[x]}</td><td class="num2">${c[x]}</td><td class="op">×</td><td class="num2">${nl(AM[x])}</td><td class="op">=</td><td class="num2">${nl(c[x]*AM[x])}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="5">totale massa ${fmt(f)}</td><td class="num2">${nl(M)} u</td></tr></tbody></table></div>
+    <p style="margin:0">Massapercentage ${EL_NAME[e]} = ${nl(c[e]*AM[e])} / ${nl(M)} × 100% = <b>${nl(c[e]*AM[e]/M*100)}%</b></p>`; }
+function renderUitleg(){
+  VK={type:'pct',f:'Fe2O3',e:'Fe',showAll:true}; renderView();
+  left.innerHTML=`<div class="uitleg">${walkHTML(ML_WALK())}
+  <section class="card" style="display:grid;gap:10px"><h2>Massa in u</h2>
+    <p style="margin:0">Atomen zijn veel te licht om in gram te rekenen. Daarom gebruik je de <b>atomaire massa-eenheid u</b>. In Binas staat bij elke atoomsoort de atoommassa in u, bijvoorbeeld H = 1,0 u, O = 16,0 u en Fe = 55,8 u.</p>
+    <p style="margin:0"><b>Massa van een molecuul</b> = de atoommassa’s van alle atomen bij elkaar. Per atoomsoort: aantal × atoommassa.</p>
+    <p style="margin:0">H<sub>2</sub>O: 2 × 1,0 + 1 × 16,0 = <b>18,0 u</b>. Bij een zout heet dit de massa van een formule-eenheid.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Massapercentage</h2>
+    <p class="formula">massapercentage = <span class="frac"><span>massa van het deel</span><span>totale massa</span></span> × 100%</p>
+    <ol class="steps"><li>Bereken de totale massa van het deeltje (u).</li><li>Bereken de massa van het deel: aantal atomen × atoommassa.</li><li>Deel het deel door het totaal en doe × 100%.</li></ol>
+    <p style="margin:0">Fe<sub>2</sub>O<sub>3</sub>: totaal 2 × 55,8 + 3 × 16,0 = 159,6 u. Ijzer: 2 × 55,8 = 111,6 u. Massapercentage ijzer = 111,6 / 159,6 × 100% = <b>69,9%</b>.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Massa bij een reactie</h2>
+    <p style="margin:0">Bij een reactie verdwijnen er geen atomen en komen er geen bij. Daarom is de massa van de beginstoffen gelijk aan de massa van de reactieproducten: de <b>wet van behoud van massa</b>.</p>
+    <p style="margin:0">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O: vóór 16,0 + 2 × 32,0 = 80,0 u, na 44,0 + 2 × 18,0 = 80,0 u. CO<sub>2</sub> is 44,0 / 80,0 × 100% = 55,0% van de massa van de producten.</p>
+    <p class="small" style="margin:0">Voor havo/vwo: als één product het gewenste product is, heet dit percentage de <i>atoomeconomie</i>.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Welk zout is er ontstaan?</h2>
+    <p style="margin:0">Sommige metalen vormen meer dan één zout met hetzelfde niet-metaal, zoals FeO en Fe<sub>2</sub>O<sub>3</sub>. Met een massapercentage zie je welk zout het is.</p>
+    <p style="margin:0"><b>Manier 1: vergelijken.</b> Bereken voor elke mogelijke formule het massapercentage van het metaal. Kies de formule die het dichtst bij je meting ligt. FeO: 77,7% ijzer, Fe<sub>2</sub>O<sub>3</sub>: 69,9%, Fe<sub>3</sub>O<sub>4</sub>: 72,3%.</p>
+    <p style="margin:0"><b>Manier 2: verhouding (gevorderd).</b> Neem 100 g. Bij 69,9% ijzer is dat 69,9 g ijzer en 30,1 g zuurstof. Deel door de atoommassa: Fe 69,9 / 55,8 = 1,25 en O 30,1 / 16,0 = 1,88. Verhouding 1,25 : 1,88 = 1 : 1,5 = 2 : 3, dus Fe<sub>2</sub>O<sub>3</sub>.</p>
+    <p style="margin:0"><b>Uit een proef:</b> verhit 6,35 g koper; er ontstaat 7,95 g koperoxide. Zuurstof: 7,95 − 6,35 = 1,60 g. Koper: 6,35 / 7,95 × 100% = 79,9% → CuO (79,9%), niet Cu<sub>2</sub>O (88,8%).</p></section></div>`;
+  wireWalk(ML_WALK());
+}
+
+
+/* ============================================================
+   STAP VOOR STAP (geanimeerde uitleg, gedeeld door alle labs)
+   ============================================================ */
+const WALK={timer:null,token:0,stop:null};
+function walkHTML(examples,title='Stap voor stap'){
+  return `<section class="card walk" id="walk"><div class="walkhead"><h2>${title}</h2>
+   ${examples.length>1?`<div class="wex" role="group" aria-label="Kies een voorbeeld">${examples.map((e,i)=>`<button type="button" class="chipbtn" data-ex="${i}" aria-pressed="${i===0}">${e.label}</button>`).join('')}</div>`:''}</div>
+   <div class="wprog"><span id="wcount"></span><span class="wdots" id="wdots"></span></div>
+   <div class="wstep" id="wstep" aria-live="polite"></div>
+   <div class="actions"><button class="btn sec" type="button" id="wprev">← Vorige</button><button class="btn" type="button" id="wnext">Volgende →</button><button class="btn sec" type="button" id="wplay">▶ Speel alles af</button></div></section>`;
+}
+function wireWalk(examples){
+  let ex=0, i=0;
+  const stop=()=>{ window.OefenlabAnimatie.clear(WALK.timer); WALK.timer=null; const b=document.getElementById('wplay'); if(b) b.textContent='▶ Speel alles af'; };
+  const go=k=>{ const st=examples[ex].steps; i=Math.max(0,Math.min(st.length-1,k)); WALK.token++;
+    document.getElementById('wcount').textContent=`Stap ${i+1} van ${st.length}`;
+    document.getElementById('wdots').innerHTML=st.map((s,j)=>`<button type="button" class="${j<i?'done':j===i?'on':''}" data-j="${j}" aria-label="Stap ${j+1}: ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('');
+    document.querySelectorAll('#wdots button').forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.j); });
+    const viewer=document.querySelector('.viewer-card');
+    if(viewer){let note=document.getElementById('walkSceneNote');if(!note){note=document.createElement('div');note.id='walkSceneNote';note.className='ol-uitleg-notitie';viewer.prepend(note);}note.hidden=false;note.innerHTML='<b>'+st[i].t+'</b>'+st[i].h;}
+    const stepBox=document.getElementById('wstep');const drawStep=()=>{stepBox.innerHTML=`<h3>${st[i].t}</h3>${st[i].h}`;};
+    if(window.OefenlabUitleg)OefenlabUitleg.wissel(stepBox,drawStep,ex+'/'+i);else drawStep();
+    document.getElementById('wprev').disabled=i===0; document.getElementById('wnext').disabled=i===st.length-1;
+    try{ st[i].go&&st[i].go(WALK.token); }catch(e){ console.warn(e); } };
+  const play=()=>{ const st=examples[ex].steps; if(i>=st.length-1){ stop(); return; }
+    WALK.timer=window.OefenlabAnimatie.timeout(()=>{ go(i+1); play(); },(st[i].dur||5)*1000); };
+  document.getElementById('wprev').onclick=()=>{ stop(); go(i-1); };
+  document.getElementById('wnext').onclick=()=>{ stop(); go(i+1); };
+  document.getElementById('wplay').onclick=()=>{ if(WALK.timer){ OefenlabAnimatie.pause(!OefenlabAnimatie.paused);document.getElementById('wplay').textContent=OefenlabAnimatie.paused?'▶ Afspelen':'⏸ Pauzeren';return; } OefenlabAnimatie.pause(false); if(i>=examples[ex].steps.length-1) go(0); document.getElementById('wplay').textContent='⏸ Pauze'; play(); };
+  document.querySelectorAll('#walk [data-ex]').forEach(b=>b.onclick=()=>{ stop(); ex=+b.dataset.ex; document.querySelectorAll('#walk [data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b)); go(0); });
+  WALK.stop=()=>{ stop(); WALK.token++; };
+  OefenlabAnimatie.walkRestart=()=>{stop();go(0);};
+  go(0);
+}
+/* voer een reeks acties na elkaar uit, maar stop als de leerling een andere stap kiest */
+function walkSeq(tok,list,dt){ list.forEach((fn,k)=>window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token) fn(); },(typeof reduced!=='undefined'&&reduced)?0:k*dt)); }
+
+/* ---------- stap-voor-stap-voorbeelden Massalab ---------- */
+/* staaf die stukje voor stukje groeit */
+function growBar(container,groups,opt={}){
+  container.insertAdjacentHTML('beforeend',barSVG(groups,opt));
+  const bar=container.lastElementChild; bar.classList.add('grow');
+  const segs=[...bar.querySelectorAll('.hseg')], target=segs.map(s=>s.style.flexBasis||s.style.flex.split(' ').pop());
+  if(reduced) return bar;
+  segs.forEach((s,k)=>{ s.style.flex='0 0 0%'; s.style.transitionDelay=(k*0.18)+'s'; });
+  window.OefenlabAnimatie.frame(()=>window.OefenlabAnimatie.frame(()=>segs.forEach((s,k)=>{ s.style.flex='0 0 '+target[k]; })));
+  return bar;
+}
+function wtMassView(f,e,stage){
+  const st=$('#mview'), bars=$('#bars'), cap=$('#caption'); $('#vPlay').hidden=true; if(view2) view2.el.innerHTML='';
+  st.innerHTML=`<div class="molwrap">${bigMolSVG(f)}</div>`;
+  const c=parseFormula(f), M=massOf(f), els=elOrder(f);
+  bars.innerHTML=`<div class="barlbl">Massa van één formule-eenheid ${fmt(f)}: <b>${stage>=4?nl(M)+' u':'?'}</b></div>`;
+  if(stage>=1&&stage<2) bars.insertAdjacentHTML('beforeend',`<div class="mleg">${els.map(x=>`<span><i class="sw" style="background:${COLOR[x]}"></i>${c[x]} × ${x}</span>`).join('')}</div>`);
+  if(stage>=2){ const bar=stage===2?growBar(bars,[{atoms:atomsOf(f)}]):(bars.insertAdjacentHTML('beforeend',barSVG([{atoms:atomsOf(f)}],{hiEl:stage>=5?e:null})),bars.lastElementChild);
+    bars.insertAdjacentHTML('beforeend',legendHTML(f,stage>=3)); }
+  if(stage>=6) bars.insertAdjacentHTML('beforeend',`<div class="hand">${EL_NAME[e]} is ${nl(pctOf(f,e))}% van de massa.</div>`);
+  cap.innerHTML=`<div><span class="f">${fmt(f)}</span> · ${esc(name(f))}</div>`;
+}
+function wtCandView(C,given,shownUpTo,win){
+  const st=$('#mview'), bars=$('#bars'), cap=$('#caption'); $('#vPlay').hidden=true; if(view2) view2.el.innerHTML='';
+  st.innerHTML=`<div class="candpics">${C.c.map(f=>`<figure>${bigMolSVG(f)}<figcaption>${fmt(f)}</figcaption></figure>`).join('')}</div>`;
+  bars.innerHTML=`<div class="barlbl">Massapercentage ${EL_NAME[C.m]} (${C.m}) · rode streep = gemeten ${nl(given)}%</div><div class="pbars">${C.c.map((f,k)=>`<div class="wpbrow ${win===f?'win':''}"><b>${fmt(f)}</b><div class="wpb"><span data-w="${k<shownUpTo?pctOf(f,C.m).toFixed(2):0}" style="background:${COLOR[C.m]}"></span><i style="left:${given}%"></i></div><b>${k<shownUpTo?nl(pctOf(f,C.m))+'%':'?'}</b></div>`).join('')}</div>`;
+  const sp=[...bars.querySelectorAll('.wpb span')];
+  sp.forEach((s,k)=>{ if(k<shownUpTo-1||reduced) s.style.transition='none', s.style.width=s.dataset.w+'%'; });
+  window.OefenlabAnimatie.frame(()=>window.OefenlabAnimatie.frame(()=>sp.forEach(s=>s.style.width=s.dataset.w+'%')));
+  cap.innerHTML=`<div class="small">Welke formule hoort bij ${nl(given)}% ${EL_NAME[C.m]}?</div>`;
+}
+function ML_WALK(){
+  const f='Fe2O3', C=CANDS[0], given=72.3, rx=RX_OK.find(r=>r.key==='CH4 + 2 O2 -> CO2 + 2 H2O');
+  const tot=side=>rx[side].reduce((s,t,j)=>s+rx.sol[(side==='L'?0:rx.L.length)+j]*massOf(t.f),0);
+  return [
+  {label:'Massapercentage ijzer in Fe₂O₃', steps:[
+    {t:'1. De vraag',h:'<p>Hoeveel procent van de massa van ijzer(III)oxide, Fe<sub>2</sub>O<sub>3</sub>, komt van het ijzer?</p><p class="formula">massapercentage = <span class="frac"><span>massa van het deel</span><span>totale massa</span></span> × 100%</p>',go:()=>wtMassView(f,'Fe',0)},
+    {t:'2. Tel de atomen',h:'<p>Fe<sub>2</sub>O<sub>3</sub>: <b>2</b> ijzeratomen en <b>3</b> zuurstofatomen.</p>',go:()=>wtMassView(f,'Fe',1)},
+    {t:'3. Zoek de atoommassa’s op in Binas',h:'<p>Fe = <b>55,8 u</b> en O = <b>16,0 u</b>.</p><p>In de staaf rechts is elk atoom een stukje, zo breed als zijn massa. Een ijzeratoom is veel zwaarder dan een zuurstofatoom.</p>',dur:6,go:()=>wtMassView(f,'Fe',2)},
+    {t:'4. Massa per atoomsoort',h:'<p class="wmass">ijzer: 2 × 55,8 = <b>111,6 u</b><br>zuurstof: 3 × 16,0 = <b>48,0 u</b></p>',go:()=>wtMassView(f,'Fe',3)},
+    {t:'5. De totale massa',h:'<p class="wmass">111,6 + 48,0 = <b>159,6 u</b></p><p>Dat is de massa van één formule-eenheid Fe<sub>2</sub>O<sub>3</sub>.</p>',go:()=>wtMassView(f,'Fe',4)},
+    {t:'6. Deel door het totaal',h:'<p>Het deel is het ijzer: 111,6 u. Deel door de totale massa:</p><p class="wmass">111,6 / 159,6 = 0,699</p>',go:()=>wtMassView(f,'Fe',5)},
+    {t:'7. Keer 100%',h:'<p class="wmass">0,699 × 100% = <b>69,9%</b></p><p>69,9% van de massa van ijzer(III)oxide is ijzer.</p>',go:()=>wtMassView(f,'Fe',6)},
+  ]},
+  {label:'Welk zout? FeO, Fe₂O₃ of Fe₃O₄', steps:[
+    {t:'1. De meting',h:`<p>Ijzerwol is verbrand. Het ijzeroxide dat ontstaat, bevat <b>${nl(given)}%</b> ijzer. Is het FeO, Fe<sub>2</sub>O<sub>3</sub> of Fe<sub>3</sub>O<sub>4</sub>?</p>`,go:()=>wtCandView(C,given,0)},
+    {t:'2. Bereken FeO',h:`<p class="wmass">55,8 / (55,8 + 16,0) × 100% = <b>${nl(pctOf('FeO','Fe'))}%</b></p><p>Dat is te veel ijzer.</p>`,go:()=>wtCandView(C,given,1)},
+    {t:'3. Bereken Fe₂O₃',h:`<p class="wmass">111,6 / 159,6 × 100% = <b>${nl(pctOf('Fe2O3','Fe'))}%</b></p><p>Dat is te weinig ijzer.</p>`,go:()=>wtCandView(C,given,2)},
+    {t:'4. Bereken Fe₃O₄',h:`<p class="wmass">3 × 55,8 = 167,4 u ijzer; totaal 167,4 + 64,0 = 231,4 u<br>167,4 / 231,4 × 100% = <b>${nl(pctOf('Fe3O4','Fe'))}%</b></p>`,go:()=>wtCandView(C,given,3)},
+    {t:'5. Kies de formule die past',h:'<p>72,3% past bij <b>Fe<sub>3</sub>O<sub>4</sub></b>. Het zout heet ijzer(II,III)oxide: er zitten Fe<sup>2+</sup>- én Fe<sup>3+</sup>-ionen in.</p>',go:()=>wtCandView(C,given,3,'Fe3O4')},
+  ]},
+  {label:'Massa bij een reactie', steps:[
+    {t:'1. De reactie',h:`<p>Methaan verbrandt: ${eqHTML(rx,rx.sol)}. Wat gebeurt er met de massa?</p>`,go:()=>{ VK={type:'rx',rx,showAll:false}; renderView(); }},
+    {t:'2. Massa vóór de pijl',h:`<p class="wmass">CH<sub>4</sub>: 16,0 u · 2 O<sub>2</sub>: 2 × 32,0 = 64,0 u<br>samen <b>${nl(tot('L'))} u</b></p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
+    {t:'3. Massa na de pijl',h:`<p class="wmass">CO<sub>2</sub>: 44,0 u · 2 H<sub>2</sub>O: 2 × 18,0 = 36,0 u<br>samen <b>${nl(tot('R'))} u</b></p><p>Beide staven rechts zijn even lang.</p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
+    {t:'4. Waarom is dat zo?',h:'<p>Bij een reactie verdwijnen er geen atomen en komen er geen bij. Ze worden alleen anders gegroepeerd. Daarom blijft de massa gelijk: de <b>wet van behoud van massa</b>.</p>',dur:6,
+     go:tok=>{ VK={type:'rx',rx,showAll:true}; renderView(); window.OefenlabAnimatie.timeout(()=>{ if(tok===WALK.token&&view2) view2.play(buildScene(rx,rx.sol)); },500); }},
+  ]},
+  ];
+}
+
+/* ---------- tabbladen ---------- */
+function render(){ const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
+for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitleg','uitleg']])
+  $(id).onclick=()=>{ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); if(t!=='oefen') VK=null; render(); };
+$('#vPlay').onclick=()=>{ const it=tab==='oefen'?Q:VK; if(it&&it.type==='rx'&&view2) view2.play(buildScene(it.rx,it.rx.sol)); };
+render();
+window.OefenlabRuimteData=()=>{
+ const it=tab==='oefen'?Q:VK;if(!it)return null;
+ const item=(f,pos=[0,0,0])=>({geo:geomOf(f),pos,color:COLOR,label:uniF(f)});
+ if(it.f)return [item(it.f)];
+ if(it.type==='rx'){const data=buildScene(it.rx,it.rx.sol).mols.map(m=>item(m.f,m.pos));data.animation=view2?.raf?{start:view2.olStart,duration:view2.olDuration,pairs:view2.olPairs,color:COLOR}:null;return data;}
+ if(it.C){let x=0;return it.C.c.map(f=>{const a=item(f,[x,0,0]);x+=geomOf(f).w+2;return a;});}
+ return null;
+};
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{if(view2){view2.stop?.();renderView();$('#vPlay').click();}}};
+window.ML={AM,massOf,pctOf,makeItem,Q:()=>Q,RX_OK,CANDS,MM_LIST,PCT_LIST};
+
+</script>
+
+<script src="../terug.js" defer></script>
+<script src="../gedeeld/uitleg-animatie.js"></script>
+<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="massa"></script>
+</body>
+</html>

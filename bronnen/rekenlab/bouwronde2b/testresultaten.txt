@@ -1,0 +1,115 @@
+Rekenlab 2b — lokale controle, 23 oktober 2026
+
+Nieuwe generatoren:
+node --test --test-isolation=none bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs
+55 combinaties × 2000 seeds = 110000 parametercombinaties; elk opnieuw gegenereerd.
+Seeds zijn geen claim van 110000 verschillende rekenfeiten.
+
+✔ rk.g.040 tier 1 product: 2000 seeds (391.201704ms)
+✔ rk.g.040 tier 1 missing: 2000 seeds (340.085376ms)
+✔ rk.g.040 tier 1 estimate: 2000 seeds (384.893024ms)
+✔ rk.g.040 tier 1 context: 2000 seeds (577.030508ms)
+✔ rk.g.040 tier 2 product: 2000 seeds (359.015814ms)
+✔ rk.g.040 tier 2 missing: 2000 seeds (321.546769ms)
+✔ rk.g.040 tier 2 estimate: 2000 seeds (195.035839ms)
+✔ rk.g.040 tier 2 context: 2000 seeds (316.456857ms)
+✔ rk.g.040 tier 3 product: 2000 seeds (334.669442ms)
+✔ rk.g.040 tier 3 missing: 2000 seeds (652.849814ms)
+✔ rk.g.040 tier 3 estimate: 2000 seeds (344.631124ms)
+✔ rk.g.040 tier 3 context: 2000 seeds (342.039228ms)
+✔ rk.g.040 tier 4 product: 2000 seeds (344.111198ms)
+✔ rk.g.040 tier 4 missing: 2000 seeds (344.822828ms)
+✔ rk.g.040 tier 4 estimate: 2000 seeds (597.849224ms)
+✔ rk.g.040 tier 4 context: 2000 seeds (328.611963ms)
+✔ rk.g.040 tier 5 product: 2000 seeds (320.363986ms)
+✔ rk.g.040 tier 5 missing: 2000 seeds (321.203178ms)
+✔ rk.g.040 tier 5 estimate: 2000 seeds (247.361128ms)
+✔ rk.g.040 tier 5 context: 2000 seeds (523.579927ms)
+✔ rk.g.041 tier 1 exact: 2000 seeds (581.782893ms)
+✔ rk.g.041 tier 1 round: 2000 seeds (386.933626ms)
+✔ rk.g.041 tier 1 context: 2000 seeds (373.659041ms)
+✔ rk.g.041 tier 2 exact: 2000 seeds (356.106899ms)
+✔ rk.g.041 tier 2 round: 2000 seeds (686.596536ms)
+✔ rk.g.041 tier 2 context: 2000 seeds (389.725172ms)
+✔ rk.g.041 tier 3 exact: 2000 seeds (367.295712ms)
+✔ rk.g.041 tier 3 round: 2000 seeds (391.641693ms)
+✔ rk.g.041 tier 3 context: 2000 seeds (385.094721ms)
+✔ rk.g.041 tier 4 exact: 2000 seeds (573.330494ms)
+✔ rk.g.041 tier 4 round: 2000 seeds (426.346009ms)
+✔ rk.g.041 tier 4 context: 2000 seeds (388.465328ms)
+✔ rk.g.041 tier 5 exact: 2000 seeds (382.395042ms)
+✔ rk.g.041 tier 5 round: 2000 seeds (471.810757ms)
+✔ rk.g.041 tier 5 context: 2000 seeds (606.144257ms)
+✔ rk.g.043 tier 1 to-decimal: 2000 seeds (342.353683ms)
+✔ rk.g.043 tier 1 to-fraction: 2000 seeds (263.352461ms)
+✔ rk.g.043 tier 1 equivalent: 2000 seeds (257.532804ms)
+✔ rk.g.043 tier 1 approximate: 2000 seeds (321.664052ms)
+✔ rk.g.043 tier 2 to-decimal: 2000 seeds (411.580273ms)
+✔ rk.g.043 tier 2 to-fraction: 2000 seeds (491.261661ms)
+✔ rk.g.043 tier 2 equivalent: 2000 seeds (261.272626ms)
+✔ rk.g.043 tier 2 approximate: 2000 seeds (371.15155ms)
+✔ rk.g.043 tier 3 to-decimal: 2000 seeds (352.683383ms)
+✔ rk.g.043 tier 3 to-fraction: 2000 seeds (272.679357ms)
+✔ rk.g.043 tier 3 equivalent: 2000 seeds (533.750251ms)
+✔ rk.g.043 tier 3 approximate: 2000 seeds (629.16327ms)
+✔ rk.g.043 tier 4 to-decimal: 2000 seeds (346.679415ms)
+✔ rk.g.043 tier 4 to-fraction: 2000 seeds (259.245912ms)
+✔ rk.g.043 tier 4 equivalent: 2000 seeds (260.352654ms)
+✔ rk.g.043 tier 4 approximate: 2000 seeds (351.834475ms)
+✔ rk.g.043 tier 5 to-decimal: 2000 seeds (648.569016ms)
+✔ rk.g.043 tier 5 to-fraction: 2000 seeds (272.431684ms)
+✔ rk.g.043 tier 5 equivalent: 2000 seeds (266.100506ms)
+✔ rk.g.043 tier 5 approximate: 2000 seeds (360.495054ms)
+✔ Afrondingsgrenzen onafhankelijk, direct en exact (0.224598ms)
+✔ Equivalentie, breuknotatie en geen ongeoorloofde benadering (0.344918ms)
+✔ Alleen ontwerp; ongeldige parameters en hoge seeds (1.097199ms)
+✔ Gelijke rekenfeiten in kale som en context geven dezelfde inhoudssleutel (7.244876ms)
+✔ Kernvoorbeelden onafhankelijk nagerekend en specifieke feedback bereikbaar (0.689797ms)
+✔ Eindnullen en equivalente exacte invoer behouden hun waarde (0.15997ms)
+✔ Voorbeeldquotiënten en omzettingen met exacte hulpmiddelen (0.121372ms)
+✔ Verwisselde factoren blijven hetzelfde rekenfeit (7.399217ms)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21679.118121
+
+Bestaande modelsuite:
+node --test --test-isolation=none bronnen/rekenlab/tests/model.test.mjs
+✔ ontbrekende rest blijft onvolledig bij een verkeerd groepsaantal (0.124648ms)
+ℹ tests 123
+ℹ suites 0
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18750.257218
+
+Repositorycontrole:
+onderdelen.js: 37 onderdelen in 8 vakken
+84 html-bestanden gecontroleerd
+Alles in orde.
+
+Distributiecontroles:
+python3 bronnen/rekenlab/bouwronde1a/bouw.py --check
+10 bron-/distributiebestanden in orde
+python3 bronnen/rekenlab/bouw-browser.py --check
+26 browsermodules in orde
+
+git diff --check: geslaagd
+
+Algemene browserproef op lokale checkout 689fd74:
+python3 /tmp/rekenlab-2b-browser-launcher.py
+Tijdelijke launcher buiten repository kiest systeem-Chromium 154.0.8037.57
+voor ongewijzigde tools/browsertest.py. Lokale serversocket met extra netwerktoegang.
+Standaardpoging miste de Playwright-browser; geen projectbestand aangepast.
+....................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+68 pagina's in orde, 2 punt(en) om op te letten.
+
+Geen nieuwe generator-UI of mobiele hardwareacceptatie geclaimd.

@@ -1,0 +1,2965 @@
+{
+  "baseline": "8b5b200",
+  "count": 43000,
+  "sha256": "08f7145ae9f181f53199dd6768aab2d10b0532687ae89a0243ef0b164c687806",
+  "samples": [
+    {
+      "data": {
+        "a": 3,
+        "b": 7
+      },
+      "features": {
+        "numberRange": [
+          3,
+          7
+        ],
+        "coverageKey": "three-four",
+        "contentKey": "a.mul:[3,7]",
+        "operations": [
+          "multiply"
+        ],
+        "strategy": "table-relation",
+        "steps": 1,
+        "conceptualComplexity": "three-four",
+        "contextComplexity": 0,
+        "tables": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "table": 3,
+        "tableBand": "three-four",
+        "partner": 7,
+        "maxFactor": 7,
+        "focusTable": null,
+        "representation": "number",
+        "variant": "direct",
+        "prerequisiteSkills": [],
+        "priorKnowledge": [],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "patterns": [
+        {
+          "value": "10",
+          "code": "multiply-add"
+        },
+        {
+          "value": "24",
+          "code": "table-neighbour"
+        },
+        {
+          "value": "18",
+          "code": "table-neighbour"
+        }
+      ],
+      "prompt": "3 × 7 = ?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "21"
+      },
+      "hint": "Gebruik een bekend tafelverband. Splits zo nodig in makkelijke groepjes.",
+      "questionId": "a.mul:2.0.0:3:direct:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.mul",
+      "variant": "direct",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "data": {
+        "a": 3,
+        "b": 7
+      },
+      "features": {
+        "numberRange": [
+          3,
+          7
+        ],
+        "coverageKey": "three-four",
+        "contentKey": "a.mul:[3,7]",
+        "operations": [
+          "multiply"
+        ],
+        "strategy": "table-relation",
+        "steps": 1,
+        "conceptualComplexity": "three-four",
+        "contextComplexity": 1,
+        "tables": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "table": 3,
+        "tableBand": "three-four",
+        "partner": 7,
+        "maxFactor": 7,
+        "focusTable": null,
+        "representation": "number",
+        "variant": "context",
+        "prerequisiteSkills": [],
+        "priorKnowledge": [],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "patterns": [
+        {
+          "value": "10",
+          "code": "multiply-add"
+        },
+        {
+          "value": "24",
+          "code": "table-neighbour"
+        },
+        {
+          "value": "18",
+          "code": "table-neighbour"
+        }
+      ],
+      "prompt": "Een zaal heeft 3 rijen van 7 stoelen. Hoeveel stoelen zijn dat?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "21"
+      },
+      "hint": "Gebruik een bekend tafelverband. Splits zo nodig in makkelijke groepjes.",
+      "questionId": "a.mul:2.0.0:3:context:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.mul",
+      "variant": "context",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          51
+        ],
+        "coverageKey": "split-dividend",
+        "contentKey": "a.divide:[3,51]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "split-dividend",
+        "steps": 2,
+        "conceptualComplexity": "split-dividend",
+        "contextComplexity": 0,
+        "table": 3,
+        "representation": "number",
+        "variant": "direct",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "a": 3,
+        "b": 17,
+        "product": 51
+      },
+      "prompt": "51 : 3 = ? (exact delen)",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "17"
+      },
+      "hint": "Splits het deeltal zo nodig in twee veelvouden van de deler.",
+      "patterns": [
+        {
+          "value": "153",
+          "code": "operation-confusion"
+        }
+      ],
+      "questionId": "a.divide:2.0.0:3:direct:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.divide",
+      "variant": "direct",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          51
+        ],
+        "coverageKey": "split-dividend",
+        "contentKey": "a.divide:[3,51]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "split-dividend",
+        "steps": 2,
+        "conceptualComplexity": "split-dividend",
+        "contextComplexity": 0,
+        "table": 3,
+        "representation": "number",
+        "variant": "inverse",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "a": 3,
+        "b": 17,
+        "product": 51
+      },
+      "prompt": "Verdeel 51 fiches gelijk over 3 bakjes. Hoeveel fiches per bakje?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "17"
+      },
+      "hint": "Splits het deeltal zo nodig in twee veelvouden van de deler.",
+      "patterns": [
+        {
+          "value": "153",
+          "code": "operation-confusion"
+        }
+      ],
+      "questionId": "a.divide:2.0.0:3:inverse:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.divide",
+      "variant": "inverse",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          51
+        ],
+        "coverageKey": "split-dividend",
+        "contentKey": "a.missing:[3,51]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "split-dividend",
+        "steps": 2,
+        "conceptualComplexity": "split-dividend",
+        "contextComplexity": 0,
+        "table": 3,
+        "representation": "number",
+        "variant": "left",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "a": 3,
+        "b": 17,
+        "product": 51
+      },
+      "prompt": "? × 3 = 51",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "17"
+      },
+      "hint": "Gebruik het zichtbare product en de bekende factor. Deel om de ontbrekende factor te vinden.",
+      "patterns": [
+        {
+          "value": "54",
+          "code": "inverse-addition"
+        },
+        {
+          "value": "153",
+          "code": "operation-confusion"
+        }
+      ],
+      "questionId": "a.missing:2.0.0:3:left:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.missing",
+      "variant": "left",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          51
+        ],
+        "coverageKey": "split-dividend",
+        "contentKey": "a.missing:[3,51]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "split-dividend",
+        "steps": 2,
+        "conceptualComplexity": "split-dividend",
+        "contextComplexity": 0,
+        "table": 3,
+        "representation": "number",
+        "variant": "right",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "a": 3,
+        "b": 17,
+        "product": 51
+      },
+      "prompt": "3 × ? = 51",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "17"
+      },
+      "hint": "Gebruik het zichtbare product en de bekende factor. Deel om de ontbrekende factor te vinden.",
+      "patterns": [
+        {
+          "value": "54",
+          "code": "inverse-addition"
+        },
+        {
+          "value": "153",
+          "code": "operation-confusion"
+        }
+      ],
+      "questionId": "a.missing:2.0.0:3:right:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.missing",
+      "variant": "right",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          30
+        ],
+        "coverageKey": "quotient-remainder",
+        "contentKey": "a.remainder:[30,3,\"quotient-remainder\"]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "quotient-and-remainder",
+        "steps": 1,
+        "conceptualComplexity": "quotient-remainder",
+        "contextComplexity": 0,
+        "representation": "remainder",
+        "variant": "direct",
+        "prerequisiteSkills": [
+          "a.divide"
+        ],
+        "priorKnowledge": [
+          "a.divide"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 30,
+        "divisor": 3,
+        "task": "quotient-remainder"
+      },
+      "prompt": "30 : 3 = ? Schrijf: geheel getal rest getal.",
+      "presentation": "remainder",
+      "answer": {
+        "kind": "remainder",
+        "quotient": 10,
+        "remainder": 0,
+        "divisor": 3
+      },
+      "hint": "Deeltal = deler × volle groepjes + rest. De rest mag nul zijn en is kleiner dan de deler.",
+      "patterns": [],
+      "questionId": "a.remainder:2.0.0:3:direct:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.remainder",
+      "variant": "direct",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.divide"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          30
+        ],
+        "coverageKey": "containers",
+        "contentKey": "a.remainder:[30,3,\"containers\"]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "interpret-ceiling",
+        "steps": 2,
+        "conceptualComplexity": "containers",
+        "contextComplexity": 1,
+        "representation": "number",
+        "variant": "context",
+        "prerequisiteSkills": [
+          "a.divide"
+        ],
+        "priorKnowledge": [
+          "a.divide"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 30,
+        "divisor": 3,
+        "task": "containers"
+      },
+      "prompt": "Er gaan 30 mensen mee. In één auto passen 3 mensen. Hoeveel voertuigen zijn minimaal nodig?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "10"
+      },
+      "hint": "Bepaal eerst volle groepjes en rest. Lees of je de rest, of ook een extra groep nodig hebt.",
+      "patterns": [],
+      "questionId": "a.remainder:2.0.0:3:context:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.remainder",
+      "variant": "context",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.divide"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          21
+        ],
+        "coverageKey": "total",
+        "contentKey": "a.context:[3,7,\"total\"]",
+        "operations": [
+          "multiply"
+        ],
+        "strategy": "total",
+        "steps": 1,
+        "conceptualComplexity": "total",
+        "contextComplexity": 2,
+        "representation": "number",
+        "variant": "multiply",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "a": 3,
+        "b": 7,
+        "extra": 6,
+        "total": 21,
+        "unused": 4,
+        "task": "total"
+      },
+      "prompt": "3 kinderen krijgen elk 7 stickers. Hoeveel stickers zijn nodig? Op de tafel liggen ook 4 lege enveloppen.",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "21"
+      },
+      "hint": "Bepaal wat je zoekt. Gebruik alleen de gegevens die daarvoor nodig zijn.",
+      "patterns": [],
+      "questionId": "a.context:2.0.0:3:multiply:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.context",
+      "variant": "multiply",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          21
+        ],
+        "coverageKey": "per-group",
+        "contentKey": "a.context:[3,7,\"per-group\"]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "per-group",
+        "steps": 1,
+        "conceptualComplexity": "per-group",
+        "contextComplexity": 2,
+        "representation": "number",
+        "variant": "divide",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "a": 3,
+        "b": 7,
+        "extra": 6,
+        "total": 21,
+        "unused": 4,
+        "task": "per-group"
+      },
+      "prompt": "Verdeel 21 stickers gelijk over 3 kinderen. Hoeveel krijgt ieder? Op de tafel liggen ook 4 lege enveloppen.",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "7"
+      },
+      "hint": "Bepaal wat je zoekt. Gebruik alleen de gegevens die daarvoor nodig zijn.",
+      "patterns": [],
+      "questionId": "a.context:2.0.0:3:divide:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.context",
+      "variant": "divide",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          21
+        ],
+        "coverageKey": "3:product-first",
+        "contentKey": "a.order:[\"9 + 21 : 3\"]",
+        "operations": [
+          "add",
+          "divide"
+        ],
+        "strategy": "order-of-operations",
+        "steps": 2,
+        "conceptualComplexity": "3:product-first",
+        "contextComplexity": 0,
+        "representation": "number",
+        "variant": "product-first",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "expression": "9 + 21 : 3",
+        "a": 3,
+        "b": 7,
+        "c": 9
+      },
+      "prompt": "9 + 21 : 3 = ?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "16"
+      },
+      "hint": "Eerst haakjes; daarna maal en delen van links naar rechts; daarna plus en min.",
+      "patterns": [
+        {
+          "value": "10",
+          "code": "order-confusion"
+        }
+      ],
+      "questionId": "a.order:2.0.0:3:product-first:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.order",
+      "variant": "product-first",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          21
+        ],
+        "coverageKey": "3:parentheses",
+        "contentKey": "a.order:[\"(9 + 21) : 3\"]",
+        "operations": [
+          "add",
+          "divide"
+        ],
+        "strategy": "order-of-operations",
+        "steps": 2,
+        "conceptualComplexity": "3:parentheses",
+        "contextComplexity": 0,
+        "representation": "number",
+        "variant": "parentheses",
+        "prerequisiteSkills": [
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "a.mul"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "expression": "(9 + 21) : 3",
+        "a": 3,
+        "b": 7,
+        "c": 9
+      },
+      "prompt": "(9 + 21) : 3 = ?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "10"
+      },
+      "hint": "Eerst haakjes; daarna maal en delen van links naar rechts; daarna plus en min.",
+      "patterns": [
+        {
+          "value": "16",
+          "code": "order-confusion"
+        }
+      ],
+      "questionId": "a.order:2.0.0:3:parentheses:4055616904",
+      "generatorId": "prototype.A",
+      "generatorVersion": "2.0.0",
+      "skillId": "a.order",
+      "variant": "parentheses",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          1,
+          5
+        ],
+        "coverageKey": "nonunit",
+        "contentKey": "b.recognize:[3,5]",
+        "operations": [
+          "fraction"
+        ],
+        "strategy": "count-equal-parts",
+        "steps": 1,
+        "conceptualComplexity": "nonunit",
+        "contextComplexity": 0,
+        "denominator": 5,
+        "representations": "strip",
+        "representation": "strip",
+        "variant": "strip",
+        "prerequisiteSkills": [],
+        "priorKnowledge": [],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "units": 1
+      },
+      "prompt": "Welk deel is gekleurd? Eén geheel bestaat uit 5 gelijke delen. Schrijf een breuk.",
+      "presentation": "strip",
+      "answer": {
+        "kind": "fraction",
+        "value": "3/5"
+      },
+      "hint": "Tel de gekleurde delen. De noemer is het aantal delen per geheel.",
+      "patterns": [],
+      "questionId": "b.recognize:2.0.0:3:strip:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.recognize",
+      "variant": "strip",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          1,
+          5
+        ],
+        "coverageKey": "nonunit",
+        "contentKey": "b.recognize:[3,5]",
+        "operations": [
+          "fraction"
+        ],
+        "strategy": "count-equal-parts",
+        "steps": 1,
+        "conceptualComplexity": "nonunit",
+        "contextComplexity": 0,
+        "denominator": 5,
+        "representations": "numberline",
+        "representation": "numberline",
+        "variant": "numberline",
+        "prerequisiteSkills": [],
+        "priorKnowledge": [],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "units": 1
+      },
+      "prompt": "Welk deel is gekleurd? Eén geheel bestaat uit 5 gelijke delen. Schrijf een breuk.",
+      "presentation": "numberline",
+      "answer": {
+        "kind": "fraction",
+        "value": "3/5"
+      },
+      "hint": "Tel de gekleurde delen. De noemer is het aantal delen per geheel.",
+      "patterns": [],
+      "questionId": "b.recognize:2.0.0:3:numberline:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.recognize",
+      "variant": "numberline",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          20
+        ],
+        "coverageKey": "expand",
+        "contentKey": "b.equivalent:[3,5,20]",
+        "operations": [
+          "multiply",
+          "divide"
+        ],
+        "strategy": "same-scale-factor",
+        "steps": 1,
+        "conceptualComplexity": "expand",
+        "contextComplexity": 0,
+        "representation": "fraction",
+        "variant": "expand",
+        "prerequisiteSkills": [
+          "b.recognize"
+        ],
+        "priorKnowledge": [
+          "b.recognize"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "k": 4,
+        "target": 20,
+        "task": "expand",
+        "source": "3/5"
+      },
+      "prompt": "Schrijf een gelijkwaardige breuk voor 3/5 met noemer 20.",
+      "presentation": "fraction",
+      "answer": {
+        "kind": "fraction",
+        "value": "3/5",
+        "denominator": 20
+      },
+      "hint": "Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.",
+      "patterns": [],
+      "questionId": "b.equivalent:2.0.0:3:expand:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.equivalent",
+      "variant": "expand",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.recognize"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          20
+        ],
+        "coverageKey": "missing-numerator",
+        "contentKey": "b.equivalent:[3,5,20]",
+        "operations": [
+          "multiply",
+          "divide"
+        ],
+        "strategy": "same-scale-factor",
+        "steps": 1,
+        "conceptualComplexity": "missing-numerator",
+        "contextComplexity": 0,
+        "representation": "number",
+        "variant": "missing",
+        "prerequisiteSkills": [
+          "b.recognize"
+        ],
+        "priorKnowledge": [
+          "b.recognize"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "k": 4,
+        "target": 20,
+        "task": "missing-numerator",
+        "source": "3/5"
+      },
+      "prompt": "3/5 = ?/20. Welke teller ontbreekt?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "12"
+      },
+      "hint": "Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.",
+      "patterns": [],
+      "questionId": "b.equivalent:2.0.0:3:missing:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.equivalent",
+      "variant": "missing",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.recognize"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          20
+        ],
+        "coverageKey": "missing-denominator",
+        "contentKey": "b.equivalent:[3,5,20]",
+        "operations": [
+          "multiply",
+          "divide"
+        ],
+        "strategy": "same-scale-factor",
+        "steps": 1,
+        "conceptualComplexity": "missing-denominator",
+        "contextComplexity": 0,
+        "representation": "number",
+        "variant": "denominator",
+        "prerequisiteSkills": [
+          "b.recognize"
+        ],
+        "priorKnowledge": [
+          "b.recognize"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "k": 4,
+        "target": 20,
+        "task": "missing-denominator",
+        "source": "3/5"
+      },
+      "prompt": "3/5 = 12/?. Welke noemer ontbreekt?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "20"
+      },
+      "hint": "Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.",
+      "patterns": [],
+      "questionId": "b.equivalent:2.0.0:3:denominator:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.equivalent",
+      "variant": "denominator",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.recognize"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          15,
+          25
+        ],
+        "coverageKey": "prime-factor",
+        "contentKey": "b.simplify:[15,25]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "common-factor",
+        "steps": 1,
+        "conceptualComplexity": "prime-factor",
+        "contextComplexity": 0,
+        "representation": "fraction",
+        "variant": "proper",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 15,
+        "d": 25
+      },
+      "prompt": "Vereenvoudig 15/25 zo ver mogelijk. Schrijf als teller/noemer.",
+      "presentation": "fraction",
+      "answer": {
+        "kind": "fraction",
+        "value": "3/5",
+        "simplified": true
+      },
+      "hint": "Blijf teller en noemer door een gemeenschappelijke deler delen totdat die er niet meer is.",
+      "patterns": [],
+      "questionId": "b.simplify:2.0.0:3:proper:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.simplify",
+      "variant": "proper",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          25,
+          40
+        ],
+        "coverageKey": "prime-factor",
+        "contentKey": "b.simplify:[40,25]",
+        "operations": [
+          "divide"
+        ],
+        "strategy": "common-factor",
+        "steps": 1,
+        "conceptualComplexity": "prime-factor",
+        "contextComplexity": 0,
+        "representation": "fraction",
+        "variant": "improper",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 40,
+        "d": 25
+      },
+      "prompt": "Vereenvoudig 40/25 zo ver mogelijk. Schrijf als teller/noemer.",
+      "presentation": "fraction",
+      "answer": {
+        "kind": "fraction",
+        "value": "8/5",
+        "simplified": true
+      },
+      "hint": "Blijf teller en noemer door een gemeenschappelijke deler delen totdat die er niet meer is.",
+      "patterns": [],
+      "questionId": "b.simplify:2.0.0:3:improper:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.simplify",
+      "variant": "improper",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          2,
+          5
+        ],
+        "coverageKey": "same",
+        "contentKey": "b.compare:[\"2/5\",\"3/5\"]",
+        "operations": [
+          "compare"
+        ],
+        "strategy": "compare-fractions",
+        "steps": 1,
+        "conceptualComplexity": "same",
+        "contextComplexity": 0,
+        "representation": "text",
+        "variant": "same",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "n2": 2,
+        "d2": 5
+      },
+      "prompt": "Vul <, = of > in: 3/5 … 2/5",
+      "presentation": "text",
+      "answer": {
+        "kind": "choice",
+        "value": ">"
+      },
+      "hint": "Kies een passend verband: gelijke teller/noemer, 1/2, 1 of gelijknamig maken.",
+      "patterns": [],
+      "questionId": "b.compare:2.0.0:3:same:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.compare",
+      "variant": "same",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          6
+        ],
+        "coverageKey": "different",
+        "contentKey": "b.compare:[\"1/2\",\"3/5\"]",
+        "operations": [
+          "compare"
+        ],
+        "strategy": "compare-fractions",
+        "steps": 1,
+        "conceptualComplexity": "different",
+        "contextComplexity": 0,
+        "representation": "text",
+        "variant": "different",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "n2": 3,
+        "d2": 6
+      },
+      "prompt": "Vul <, = of > in: 3/5 … 3/6",
+      "presentation": "text",
+      "answer": {
+        "kind": "choice",
+        "value": ">"
+      },
+      "hint": "Kies een passend verband: gelijke teller/noemer, 1/2, 1 of gelijknamig maken.",
+      "patterns": [],
+      "questionId": "b.compare:2.0.0:3:different:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.compare",
+      "variant": "different",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          6
+        ],
+        "coverageKey": "same-numerator",
+        "contentKey": "b.compare:[\"1/2\",\"3/5\"]",
+        "operations": [
+          "compare"
+        ],
+        "strategy": "compare-fractions",
+        "steps": 1,
+        "conceptualComplexity": "same-numerator",
+        "contextComplexity": 0,
+        "representation": "text",
+        "variant": "same-numerator",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "n2": 3,
+        "d2": 6
+      },
+      "prompt": "Vul <, = of > in: 3/5 … 3/6",
+      "presentation": "text",
+      "answer": {
+        "kind": "choice",
+        "value": ">"
+      },
+      "hint": "Kies een passend verband: gelijke teller/noemer, 1/2, 1 of gelijknamig maken.",
+      "patterns": [
+        {
+          "value": "<",
+          "code": "denominator-order"
+        }
+      ],
+      "questionId": "b.compare:2.0.0:3:same-numerator:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.compare",
+      "variant": "same-numerator",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          1,
+          5
+        ],
+        "coverageKey": "benchmark",
+        "contentKey": "b.compare:[\"1/2\",\"3/5\"]",
+        "operations": [
+          "compare"
+        ],
+        "strategy": "compare-fractions",
+        "steps": 1,
+        "conceptualComplexity": "benchmark",
+        "contextComplexity": 0,
+        "representation": "text",
+        "variant": "benchmark",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "n2": 1,
+        "d2": 2
+      },
+      "prompt": "Vul <, = of > in: 3/5 … 1/2",
+      "presentation": "text",
+      "answer": {
+        "kind": "choice",
+        "value": ">"
+      },
+      "hint": "Kies een passend verband: gelijke teller/noemer, 1/2, 1 of gelijknamig maken.",
+      "patterns": [],
+      "questionId": "b.compare:2.0.0:3:benchmark:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.compare",
+      "variant": "benchmark",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          0,
+          0
+        ],
+        "coverageKey": "same-numerator",
+        "contentKey": "b.order:[\"2/5\",\"1/2\",\"2/3\"]",
+        "operations": [
+          "compare",
+          "order"
+        ],
+        "strategy": "fraction-order",
+        "steps": 2,
+        "conceptualComplexity": "same-numerator",
+        "contextComplexity": 0,
+        "representation": "text",
+        "variant": "ascending",
+        "prerequisiteSkills": [
+          "b.compare"
+        ],
+        "priorKnowledge": [
+          "b.compare"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "shown": [
+          "2/4",
+          "2/5",
+          "2/3"
+        ]
+      },
+      "prompt": "Zet 2/4 ; 2/5 ; 2/3 van klein naar groot. Scheid met een puntkomma.",
+      "presentation": "text",
+      "answer": {
+        "kind": "sequence",
+        "values": [
+          "2/5",
+          "1/2",
+          "2/3"
+        ]
+      },
+      "hint": "Vergelijk met 1/2 en 1, of maak de noemers gelijk.",
+      "patterns": [],
+      "questionId": "b.order:2.0.0:3:ascending:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.order",
+      "variant": "ascending",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.compare"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          0,
+          0
+        ],
+        "coverageKey": "same-numerator",
+        "contentKey": "b.order:[\"2/5\",\"1/2\",\"2/3\"]",
+        "operations": [
+          "compare",
+          "order"
+        ],
+        "strategy": "fraction-order",
+        "steps": 2,
+        "conceptualComplexity": "same-numerator",
+        "contextComplexity": 0,
+        "representation": "text",
+        "variant": "descending",
+        "prerequisiteSkills": [
+          "b.compare"
+        ],
+        "priorKnowledge": [
+          "b.compare"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "shown": [
+          "2/4",
+          "2/5",
+          "2/3"
+        ]
+      },
+      "prompt": "Zet 2/4 ; 2/5 ; 2/3 van groot naar klein. Scheid met een puntkomma.",
+      "presentation": "text",
+      "answer": {
+        "kind": "sequence",
+        "values": [
+          "2/3",
+          "1/2",
+          "2/5"
+        ]
+      },
+      "hint": "Vergelijk met 1/2 en 1, of maak de noemers gelijk.",
+      "patterns": [],
+      "questionId": "b.order:2.0.0:3:descending:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.order",
+      "variant": "descending",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.compare"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          0,
+          0
+        ],
+        "coverageKey": "same",
+        "contentKey": "b.add:[\"2/5\",\"2/5\"]",
+        "operations": [
+          "add"
+        ],
+        "strategy": "common-denominator",
+        "steps": 1,
+        "conceptualComplexity": "same",
+        "contextComplexity": 0,
+        "unlikeDenominators": false,
+        "representation": "fraction",
+        "variant": "same",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "left": "2/5",
+        "right": "2/5"
+      },
+      "prompt": "2/5 + 2/5 = ?",
+      "presentation": "fraction",
+      "answer": {
+        "kind": "fraction",
+        "value": "4/5"
+      },
+      "hint": "Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.",
+      "patterns": [
+        {
+          "value": "4/10",
+          "code": "numerator-denominator-add"
+        }
+      ],
+      "questionId": "b.add:2.0.0:3:same:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.add",
+      "variant": "same",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          0,
+          0
+        ],
+        "coverageKey": "coprime",
+        "contentKey": "b.add:[\"1/2\",\"2/5\"]",
+        "operations": [
+          "add"
+        ],
+        "strategy": "common-denominator",
+        "steps": 3,
+        "conceptualComplexity": "coprime",
+        "contextComplexity": 0,
+        "unlikeDenominators": true,
+        "representation": "fraction",
+        "variant": "different",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "left": "3/6",
+        "right": "2/5"
+      },
+      "prompt": "3/6 + 2/5 = ?",
+      "presentation": "fraction",
+      "answer": {
+        "kind": "fraction",
+        "value": "9/10"
+      },
+      "hint": "Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.",
+      "patterns": [
+        {
+          "value": "5/30",
+          "code": "common-denominator"
+        },
+        {
+          "value": "5/11",
+          "code": "numerator-denominator-add"
+        }
+      ],
+      "questionId": "b.add:2.0.0:3:different:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.add",
+      "variant": "different",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          0,
+          0
+        ],
+        "coverageKey": "same",
+        "contentKey": "b.subtract:[\"2/5\",\"2/5\"]",
+        "operations": [
+          "subtract"
+        ],
+        "strategy": "common-denominator",
+        "steps": 1,
+        "conceptualComplexity": "same",
+        "contextComplexity": 0,
+        "unlikeDenominators": false,
+        "representation": "fraction",
+        "variant": "same",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "left": "2/5",
+        "right": "2/5"
+      },
+      "prompt": "2/5 − 2/5 = ?",
+      "presentation": "fraction",
+      "answer": {
+        "kind": "fraction",
+        "value": "0"
+      },
+      "hint": "Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.",
+      "patterns": [],
+      "questionId": "b.subtract:2.0.0:3:same:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.subtract",
+      "variant": "same",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          0,
+          0
+        ],
+        "coverageKey": "coprime",
+        "contentKey": "b.subtract:[\"1/2\",\"2/5\"]",
+        "operations": [
+          "subtract"
+        ],
+        "strategy": "common-denominator",
+        "steps": 3,
+        "conceptualComplexity": "coprime",
+        "contextComplexity": 0,
+        "unlikeDenominators": true,
+        "representation": "fraction",
+        "variant": "different",
+        "prerequisiteSkills": [
+          "b.equivalent"
+        ],
+        "priorKnowledge": [
+          "b.equivalent"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "left": "3/6",
+        "right": "2/5"
+      },
+      "prompt": "3/6 − 2/5 = ?",
+      "presentation": "fraction",
+      "answer": {
+        "kind": "fraction",
+        "value": "1/10"
+      },
+      "hint": "Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.",
+      "patterns": [
+        {
+          "value": "1/30",
+          "code": "common-denominator"
+        }
+      ],
+      "questionId": "b.subtract:2.0.0:3:different:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.subtract",
+      "variant": "different",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          25
+        ],
+        "coverageKey": "nonunit",
+        "contentKey": "b.quantity:[3,5,25]",
+        "operations": [
+          "divide",
+          "multiply"
+        ],
+        "strategy": "divide-then-multiply",
+        "steps": 2,
+        "conceptualComplexity": "nonunit",
+        "contextComplexity": 0,
+        "representation": "number",
+        "variant": "direct",
+        "prerequisiteSkills": [
+          "a.divide",
+          "b.recognize"
+        ],
+        "priorKnowledge": [
+          "a.divide",
+          "b.recognize"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "amount": 25
+      },
+      "prompt": "Bereken 3/5 van 25 gram.",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "15"
+      },
+      "hint": "Deel eerst door de noemer en vermenigvuldig daarna met de teller.",
+      "patterns": [
+        {
+          "value": "5",
+          "code": "quantity-divide-only"
+        }
+      ],
+      "questionId": "b.quantity:2.0.0:3:direct:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.quantity",
+      "variant": "direct",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.divide",
+        "b.recognize"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          3,
+          25
+        ],
+        "coverageKey": "nonunit",
+        "contentKey": "b.quantity:[3,5,25]",
+        "operations": [
+          "divide",
+          "multiply"
+        ],
+        "strategy": "divide-then-multiply",
+        "steps": 2,
+        "conceptualComplexity": "nonunit",
+        "contextComplexity": 1,
+        "representation": "number",
+        "variant": "context",
+        "prerequisiteSkills": [
+          "a.divide",
+          "b.recognize"
+        ],
+        "priorKnowledge": [
+          "a.divide",
+          "b.recognize"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "n": 3,
+        "d": 5,
+        "amount": 25
+      },
+      "prompt": "Van 25 leerlingen komt 3/5 op de fiets. Hoeveel leerlingen zijn dat?",
+      "presentation": "number",
+      "answer": {
+        "kind": "number",
+        "value": "15"
+      },
+      "hint": "Deel eerst door de noemer en vermenigvuldig daarna met de teller.",
+      "patterns": [
+        {
+          "value": "5",
+          "code": "quantity-divide-only"
+        }
+      ],
+      "questionId": "b.quantity:2.0.0:3:context:4055616904",
+      "generatorId": "prototype.B",
+      "generatorVersion": "2.0.0",
+      "skillId": "b.quantity",
+      "variant": "context",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "a.divide",
+        "b.recognize"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -11,
+          11
+        ],
+        "coverageKey": "extreme",
+        "contentKey": "c.read:[[1,2,3,4],[11,8,5,2]]",
+        "operations": [
+          "read",
+          "compare"
+        ],
+        "strategy": "read-given-data",
+        "steps": 2,
+        "conceptualComplexity": "extreme",
+        "contextComplexity": 0,
+        "representation": "table-read",
+        "variant": "row",
+        "prerequisiteSkills": [],
+        "priorKnowledge": [
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          11,
+          8,
+          5,
+          2
+        ],
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -11,
+          "yMax": 2
+        },
+        "index": 1,
+        "task": "min-x"
+      },
+      "hint": "Gebruik alleen de gegeven tabelwaarden. Je hoeft geen regel buiten de tabel te voorspellen.",
+      "prompt": "Bij welke x-waarde is y het kleinst? Schrijf de eerste x-waarde als er meer zijn.",
+      "presentation": "table-read",
+      "answer": {
+        "kind": "number",
+        "value": "4"
+      },
+      "patterns": [],
+      "questionId": "c.read:2.0.0:3:row:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.read",
+      "variant": "row",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -11,
+          11
+        ],
+        "coverageKey": "extreme",
+        "contentKey": "c.read:[[1,2,3,4],[11,8,5,2]]",
+        "operations": [
+          "read",
+          "compare"
+        ],
+        "strategy": "read-given-data",
+        "steps": 2,
+        "conceptualComplexity": "extreme",
+        "contextComplexity": 1,
+        "representation": "table-read",
+        "variant": "context",
+        "prerequisiteSkills": [],
+        "priorKnowledge": [
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          11,
+          8,
+          5,
+          2
+        ],
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -11,
+          "yMax": 2
+        },
+        "index": 1,
+        "task": "min-x"
+      },
+      "hint": "Gebruik alleen de gegeven tabelwaarden. Je hoeft geen regel buiten de tabel te voorspellen.",
+      "prompt": "Bij een meting zijn waarden voor x en y genoteerd. Bij welke x-waarde is y het kleinst? Schrijf de eerste x-waarde als er meer zijn.",
+      "presentation": "table-read",
+      "answer": {
+        "kind": "number",
+        "value": "4"
+      },
+      "patterns": [],
+      "questionId": "c.read:2.0.0:3:context:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.read",
+      "variant": "context",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -9,
+          4
+        ],
+        "coverageKey": "decreasing",
+        "contentKey": "c.fill:[-3,3,[1,2,3,4]]",
+        "operations": [
+          "subtract",
+          "add"
+        ],
+        "strategy": "infer-linear-rule",
+        "steps": 2,
+        "conceptualComplexity": "decreasing",
+        "contextComplexity": 0,
+        "slope": -3,
+        "intercept": 3,
+        "negative": true,
+        "representation": "table-fill",
+        "variant": "next",
+        "prerequisiteSkills": [
+          "c.read"
+        ],
+        "priorKnowledge": [
+          "c.read",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          0,
+          -3,
+          -6,
+          null
+        ],
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -11,
+          "yMax": 2
+        },
+        "missing": 3
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Het verband is lineair: bij een gelijke stap in x verandert y steeds evenveel. Vul de lege waarde in.",
+      "presentation": "table-fill",
+      "answer": {
+        "kind": "number",
+        "value": "-9"
+      },
+      "patterns": [],
+      "questionId": "c.fill:2.0.0:3:next:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.fill",
+      "variant": "next",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.read"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -9,
+          4
+        ],
+        "coverageKey": "decreasing",
+        "contentKey": "c.fill:[-3,3,[1,2,3,4]]",
+        "operations": [
+          "subtract",
+          "add"
+        ],
+        "strategy": "infer-linear-rule",
+        "steps": 2,
+        "conceptualComplexity": "decreasing",
+        "contextComplexity": 0,
+        "slope": -3,
+        "intercept": 3,
+        "negative": true,
+        "representation": "table-fill",
+        "variant": "gap",
+        "prerequisiteSkills": [
+          "c.read"
+        ],
+        "priorKnowledge": [
+          "c.read",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          0,
+          null,
+          -6,
+          -9
+        ],
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -11,
+          "yMax": 2
+        },
+        "missing": 1
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Het verband is lineair: bij een gelijke stap in x verandert y steeds evenveel. Vul de lege waarde in.",
+      "presentation": "table-fill",
+      "answer": {
+        "kind": "number",
+        "value": "-3"
+      },
+      "patterns": [],
+      "questionId": "c.fill:2.0.0:3:gap:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.fill",
+      "variant": "gap",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.read"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -6,
+          2
+        ],
+        "coverageKey": "negative-x:negative-y",
+        "contentKey": "c.point:[{\"x\":-5,\"y\":-3}]",
+        "operations": [
+          "coordinates"
+        ],
+        "strategy": "x-then-y",
+        "steps": 2,
+        "conceptualComplexity": "negative-x:negative-y",
+        "contextComplexity": 0,
+        "coordinateStep": 1,
+        "pointCount": 1,
+        "representation": "points",
+        "variant": "one",
+        "prerequisiteSkills": [
+          "c.read"
+        ],
+        "priorKnowledge": [
+          "c.read",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "bounds": {
+          "xMin": -6,
+          "xMax": 2,
+          "yMin": -4,
+          "yMax": 2
+        },
+        "wanted": [
+          {
+            "x": -5,
+            "y": -3
+          }
+        ]
+      },
+      "hint": "Ga eerst horizontaal naar x en dan verticaal naar y. Let op het teken en de schaal.",
+      "prompt": "Plaats (-5; -3) in het assenstelsel.",
+      "presentation": "points",
+      "answer": {
+        "kind": "coordinates",
+        "points": [
+          {
+            "x": -5,
+            "y": -3
+          }
+        ]
+      },
+      "patterns": [],
+      "questionId": "c.point:2.0.0:3:one:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.point",
+      "variant": "one",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.read"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -6,
+          2
+        ],
+        "coverageKey": "negative-x:negative-y",
+        "contentKey": "c.point:[{\"x\":-5,\"y\":-3},{\"x\":-3,\"y\":-2}]",
+        "operations": [
+          "coordinates"
+        ],
+        "strategy": "x-then-y",
+        "steps": 4,
+        "conceptualComplexity": "negative-x:negative-y",
+        "contextComplexity": 0,
+        "coordinateStep": 1,
+        "pointCount": 2,
+        "representation": "points",
+        "variant": "two",
+        "prerequisiteSkills": [
+          "c.read"
+        ],
+        "priorKnowledge": [
+          "c.read",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "bounds": {
+          "xMin": -6,
+          "xMax": 2,
+          "yMin": -4,
+          "yMax": 2
+        },
+        "wanted": [
+          {
+            "x": -5,
+            "y": -3
+          },
+          {
+            "x": -3,
+            "y": -2
+          }
+        ]
+      },
+      "hint": "Ga eerst horizontaal naar x en dan verticaal naar y. Let op het teken en de schaal.",
+      "prompt": "Plaats (-5; -3) en (-3; -2) in het assenstelsel.",
+      "presentation": "points",
+      "answer": {
+        "kind": "coordinates",
+        "points": [
+          {
+            "x": -5,
+            "y": -3
+          },
+          {
+            "x": -3,
+            "y": -2
+          }
+        ]
+      },
+      "patterns": [],
+      "questionId": "c.point:2.0.0:3:two:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.point",
+      "variant": "two",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.read"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          1,
+          18
+        ],
+        "coverageKey": "positive-intercept",
+        "contentKey": "c.formula:[3,6,[1,2,3,4]]",
+        "operations": [
+          "multiply",
+          "add"
+        ],
+        "strategy": "substitute-linear-rule",
+        "steps": 2,
+        "conceptualComplexity": "positive-intercept",
+        "contextComplexity": 0,
+        "slope": 3,
+        "intercept": 6,
+        "negative": false,
+        "representation": "table-input",
+        "variant": "regel",
+        "prerequisiteSkills": [
+          "c.fill",
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "c.fill",
+          "a.mul",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Vul de tabel in bij y = 3 × x + 6.",
+      "presentation": "table-input",
+      "answer": {
+        "kind": "table",
+        "values": [
+          "9",
+          "12",
+          "15",
+          "18"
+        ]
+      },
+      "patterns": [],
+      "questionId": "c.formula:2.0.0:3:regel:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.formula",
+      "variant": "regel",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.fill",
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -3,
+          6
+        ],
+        "coverageKey": "negative-intercept",
+        "contentKey": "c.formula:[3,-6,[1,2,3,4]]",
+        "operations": [
+          "multiply",
+          "add"
+        ],
+        "strategy": "substitute-linear-rule",
+        "steps": 2,
+        "conceptualComplexity": "negative-intercept",
+        "contextComplexity": 0,
+        "slope": 3,
+        "intercept": -6,
+        "negative": false,
+        "representation": "table-input",
+        "variant": "verband",
+        "prerequisiteSkills": [
+          "c.fill",
+          "a.mul"
+        ],
+        "priorKnowledge": [
+          "c.fill",
+          "a.mul",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Vul de tabel in bij y = 3 × x − 6.",
+      "presentation": "table-input",
+      "answer": {
+        "kind": "table",
+        "values": [
+          "-3",
+          "0",
+          "3",
+          "6"
+        ]
+      },
+      "patterns": [],
+      "questionId": "c.formula:2.0.0:3:verband:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.formula",
+      "variant": "verband",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.fill",
+        "a.mul"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          1,
+          18
+        ],
+        "coverageKey": "positive-intercept",
+        "contentKey": "c.graph:[3,6,[1,2,3,4]]",
+        "operations": [
+          "multiply",
+          "add"
+        ],
+        "strategy": "substitute-linear-rule",
+        "steps": 4,
+        "conceptualComplexity": "positive-intercept",
+        "contextComplexity": 0,
+        "slope": 3,
+        "intercept": 6,
+        "negative": false,
+        "representation": "graph",
+        "variant": "regel",
+        "prerequisiteSkills": [
+          "c.formula",
+          "c.point"
+        ],
+        "priorKnowledge": [
+          "c.formula",
+          "c.point",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -2,
+          "yMax": 20
+        }
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Bereken de tabel bij y = 3 × x + 6. Kies een schaal. Plaats de vier tabelpunten. Kies daarna twee lijnpunten om de rechte lijn te tekenen.",
+      "presentation": "graph",
+      "answer": {
+        "kind": "graph",
+        "values": [
+          "9",
+          "12",
+          "15",
+          "18"
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 9
+          },
+          {
+            "x": 2,
+            "y": 12
+          },
+          {
+            "x": 3,
+            "y": 15
+          },
+          {
+            "x": 4,
+            "y": 18
+          }
+        ],
+        "m": 3,
+        "b": 6,
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -2,
+          "yMax": 20
+        },
+        "interval": [
+          1,
+          4
+        ]
+      },
+      "patterns": [],
+      "questionId": "c.graph:2.0.0:3:regel:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.graph",
+      "variant": "regel",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.formula",
+        "c.point"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -3,
+          6
+        ],
+        "coverageKey": "negative-intercept",
+        "contentKey": "c.graph:[3,-6,[1,2,3,4]]",
+        "operations": [
+          "multiply",
+          "add"
+        ],
+        "strategy": "substitute-linear-rule",
+        "steps": 4,
+        "conceptualComplexity": "negative-intercept",
+        "contextComplexity": 0,
+        "slope": 3,
+        "intercept": -6,
+        "negative": false,
+        "representation": "graph",
+        "variant": "verband",
+        "prerequisiteSkills": [
+          "c.formula",
+          "c.point"
+        ],
+        "priorKnowledge": [
+          "c.formula",
+          "c.point",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "xs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ys": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -5,
+          "yMax": 8
+        }
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Bereken de tabel bij y = 3 × x − 6. Kies een schaal. Plaats de vier tabelpunten. Kies daarna twee lijnpunten om de rechte lijn te tekenen.",
+      "presentation": "graph",
+      "answer": {
+        "kind": "graph",
+        "values": [
+          "-3",
+          "0",
+          "3",
+          "6"
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": -3
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "m": 3,
+        "b": -6,
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -5,
+          "yMax": 8
+        },
+        "interval": [
+          1,
+          4
+        ]
+      },
+      "patterns": [],
+      "questionId": "c.graph:2.0.0:3:verband:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.graph",
+      "variant": "verband",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.formula",
+        "c.point"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -9,
+          4
+        ],
+        "coverageKey": "value",
+        "contentKey": "c.interpret:[-3,3,[1,2,3,4]]",
+        "operations": [
+          "multiply",
+          "add"
+        ],
+        "strategy": "substitute-linear-rule",
+        "steps": 2,
+        "conceptualComplexity": "decreasing",
+        "contextComplexity": 0,
+        "slope": -3,
+        "intercept": 3,
+        "negative": true,
+        "representation": "graph-read",
+        "variant": "value",
+        "prerequisiteSkills": [
+          "c.read"
+        ],
+        "priorKnowledge": [
+          "c.read",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -11,
+          "yMax": 2
+        },
+        "shown": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": -3
+          },
+          {
+            "x": 3,
+            "y": -6
+          },
+          {
+            "x": 4,
+            "y": -9
+          }
+        ],
+        "index": 1,
+        "end": 2,
+        "task": "value"
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Lees de grafiek. Wat is y bij x = 2?",
+      "presentation": "graph-read",
+      "answer": {
+        "kind": "number",
+        "value": "-3"
+      },
+      "patterns": [],
+      "questionId": "c.interpret:2.0.0:3:value:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.interpret",
+      "variant": "value",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.read"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    },
+    {
+      "features": {
+        "numberRange": [
+          -9,
+          4
+        ],
+        "coverageKey": "interval-change",
+        "contentKey": "c.interpret:[-3,3,[1,2,3,4]]",
+        "operations": [
+          "multiply",
+          "add"
+        ],
+        "strategy": "substitute-linear-rule",
+        "steps": 2,
+        "conceptualComplexity": "decreasing",
+        "contextComplexity": 0,
+        "slope": -3,
+        "intercept": 3,
+        "negative": true,
+        "representation": "graph-read",
+        "variant": "growth",
+        "prerequisiteSkills": [
+          "c.read"
+        ],
+        "priorKnowledge": [
+          "c.read",
+          "negatieve getallen"
+        ],
+        "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+      },
+      "data": {
+        "bounds": {
+          "xMin": -1,
+          "xMax": 5,
+          "yMin": -11,
+          "yMax": 2
+        },
+        "shown": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": -3
+          },
+          {
+            "x": 3,
+            "y": -6
+          },
+          {
+            "x": 4,
+            "y": -9
+          }
+        ],
+        "index": 1,
+        "end": 2,
+        "task": "interval-change"
+      },
+      "hint": "Lees aswaarden en stapgrootte. Vul bij een formule de gevraagde x-waarde in.",
+      "prompt": "Hoeveel verandert y van x = 2 naar x = 3? Schrijf het verschil met teken.",
+      "presentation": "graph-read",
+      "answer": {
+        "kind": "number",
+        "value": "-3"
+      },
+      "patterns": [],
+      "questionId": "c.interpret:2.0.0:3:growth:4055616904",
+      "generatorId": "prototype.C",
+      "generatorVersion": "2.0.0",
+      "skillId": "c.interpret",
+      "variant": "growth",
+      "tier": 3,
+      "seed": 4055616904,
+      "prerequisites": [
+        "c.read"
+      ],
+      "rules": {
+        "numeric": "exact-rational",
+        "geometricTolerance": 0.12
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "schema": 1,
+      "learner": {
+        "schema": 1,
+        "skills": {
+          "a.mul": {
+            "tier": 1,
+            "streak": 0,
+            "errors": 0,
+            "history": [],
+            "skillId": "a.mul",
+            "mastered": false,
+            "lastPractice": null,
+            "reviewPassedAt": null
+          }
+        },
+        "firstMastery": {},
+        "sessionIds": [
+          "v2-a.mul"
+        ],
+        "planner": {
+          "turn": 0,
+          "last": {
+            "a.mul": 0
+          },
+          "routes": {},
+          "scaffolds": {},
+          "cooldowns": {}
+        }
+      },
+      "session": {
+        "schema": 1,
+        "sessionId": "v2-a.mul",
+        "identityVersion": 2,
+        "improvements": [],
+        "generatorVersion": "2.0.0",
+        "skillIds": [
+          "a.mul"
+        ],
+        "mode": "adaptive",
+        "seed": 89,
+        "status": "active",
+        "results": [],
+        "events": [],
+        "pending": {
+          "questionId": "v2-a.mul:q1",
+          "generatorVersion": "2.0.0",
+          "skillId": "a.mul",
+          "tier": 1,
+          "seed": 2654435850,
+          "variant": "direct",
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "diagnostic": false,
+          "ownerSkillId": "a.mul",
+          "routePhase": null,
+          "issuedAt": 1000,
+          "reviewId": null
+        },
+        "support": null
+      }
+    },
+    {
+      "schema": 1,
+      "learner": {
+        "schema": 1,
+        "skills": {
+          "b.equivalent": {
+            "tier": 1,
+            "streak": 0,
+            "errors": 0,
+            "history": [],
+            "skillId": "b.equivalent",
+            "mastered": false,
+            "lastPractice": null,
+            "reviewPassedAt": null
+          }
+        },
+        "firstMastery": {},
+        "sessionIds": [
+          "v2-b.equivalent"
+        ],
+        "planner": {
+          "turn": 0,
+          "last": {
+            "b.equivalent": 0
+          },
+          "routes": {},
+          "scaffolds": {},
+          "cooldowns": {}
+        }
+      },
+      "session": {
+        "schema": 1,
+        "sessionId": "v2-b.equivalent",
+        "identityVersion": 2,
+        "improvements": [],
+        "generatorVersion": "2.0.0",
+        "skillIds": [
+          "b.equivalent"
+        ],
+        "mode": "adaptive",
+        "seed": 89,
+        "status": "active",
+        "results": [],
+        "events": [],
+        "pending": {
+          "questionId": "v2-b.equivalent:q1",
+          "generatorVersion": "2.0.0",
+          "skillId": "b.equivalent",
+          "tier": 1,
+          "seed": 2654435850,
+          "variant": "expand",
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "diagnostic": false,
+          "ownerSkillId": "b.equivalent",
+          "routePhase": null,
+          "issuedAt": 1000,
+          "reviewId": null
+        },
+        "support": null
+      }
+    },
+    {
+      "schema": 1,
+      "learner": {
+        "schema": 1,
+        "skills": {
+          "c.graph": {
+            "tier": 1,
+            "streak": 0,
+            "errors": 0,
+            "history": [],
+            "skillId": "c.graph",
+            "mastered": false,
+            "lastPractice": null,
+            "reviewPassedAt": null
+          }
+        },
+        "firstMastery": {},
+        "sessionIds": [
+          "v2-c.graph"
+        ],
+        "planner": {
+          "turn": 0,
+          "last": {
+            "c.graph": 0
+          },
+          "routes": {},
+          "scaffolds": {},
+          "cooldowns": {}
+        }
+      },
+      "session": {
+        "schema": 1,
+        "sessionId": "v2-c.graph",
+        "identityVersion": 2,
+        "improvements": [],
+        "generatorVersion": "2.0.0",
+        "skillIds": [
+          "c.graph"
+        ],
+        "mode": "adaptive",
+        "seed": 89,
+        "status": "active",
+        "results": [],
+        "events": [],
+        "pending": {
+          "questionId": "v2-c.graph:q1",
+          "generatorVersion": "2.0.0",
+          "skillId": "c.graph",
+          "tier": 1,
+          "seed": 2654435850,
+          "variant": "regel",
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "diagnostic": false,
+          "ownerSkillId": "c.graph",
+          "routePhase": null,
+          "issuedAt": 1000,
+          "reviewId": null
+        },
+        "support": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,3671 @@
+[
+  {
+    "titel": "Vergelijkingen oplossen",
+    "bestand": "wiskunde/vergelijkingen/index.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1393,
+        "focus": 15,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1393,
+        "focus": 15,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1393,
+        "focus": 15,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Geodriehoek",
+    "bestand": "wiskunde/geodriehoek.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 688,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 688,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 688,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Koershoekmeter",
+    "bestand": "wiskunde/koershoekmeter.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 811,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 811,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 811,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Vlakke figuren",
+    "bestand": "wiskunde/vlakke-figuren/index.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1117,
+        "focus": 11,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1117,
+        "focus": 11,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1117,
+        "focus": 11,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Rekenmachinehelpdesk fx-82NL+",
+    "bestand": "wiskunde/rekenmachine.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Rustig",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Normaal",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Extra rustig",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1301,
+        "focus": 63,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Rustig",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Normaal",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Extra rustig",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1301,
+        "focus": 63,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Rustig",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Normaal",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Extra rustig",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1301,
+        "focus": 63,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "NaSk Startlab",
+    "bestand": "natuurkunde/nask-startlab/index.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 796,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 796,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 764,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Schakelingenlab",
+    "bestand": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 721,
+        "focus": 22,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 721,
+        "focus": 22,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": true,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 721,
+        "focus": 22,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Practicum elektriciteit",
+    "bestand": "natuurkunde/schakelingenlab/practicum.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3644,
+        "focus": 16,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3644,
+        "focus": 16,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": true,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3644,
+        "focus": 16,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Verkeerslab",
+    "bestand": "natuurkunde/verkeerslab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1863,
+        "focus": 5,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1863,
+        "focus": 5,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1863,
+        "focus": 5,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Krachten tekenen",
+    "bestand": "natuurkunde/krachten/krachten-tekenen.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1188,
+        "focus": 13,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1205,
+        "focus": 13,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1043,
+        "focus": 13,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Krachten samenstellen",
+    "bestand": "natuurkunde/krachten/krachten-samenstellen.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1091,
+        "focus": 25,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1058,
+        "focus": 25,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 917,
+        "focus": 25,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Hefbomen en katrollen",
+    "bestand": "natuurkunde/hefbomen-katrollen.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1508,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1508,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1572,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Druk",
+    "bestand": "natuurkunde/druk.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1177,
+        "focus": 18,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1177,
+        "focus": 18,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1241,
+        "focus": 18,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Reflections",
+    "bestand": "natuurkunde/reflections.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 358,
+        "focus": 1,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 358,
+        "focus": 1,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 358,
+        "focus": 1,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Reflections Kleur",
+    "bestand": "natuurkunde/reflections-kleur.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 728,
+        "focus": 1,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 728,
+        "focus": 1,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 728,
+        "focus": 1,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Animatie Straling",
+    "bestand": "natuurkunde/straling/index.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 139,
+        "focus": 3,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 139,
+        "focus": 3,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 139,
+        "focus": 3,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Gaslab",
+    "bestand": "natuurkunde/gaslab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Gas en druk",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1820,
+        "focus": 20,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Gas en druk",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1820,
+        "focus": 22,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Gas en druk",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1820,
+        "focus": 22,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Materialenlab",
+    "bestand": "natuurkunde/materialenlab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Cohesie, adhesie, capillair",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1848,
+        "focus": 21,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Cohesie, adhesie, capillair",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1848,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Cohesie, adhesie, capillair",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1848,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Stoffenonderzoekslab",
+    "bestand": "natuurkunde/stoffenonderzoekslab/index.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1171,
+        "focus": 25,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1171,
+        "focus": 25,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1171,
+        "focus": 25,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Stoffenlab",
+    "bestand": "scheikunde/stoffenlab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Veilig werken",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Stofeigenschappen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Dichtheid",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Fasen en faseovergangen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Zuivere stof of mengsel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "6. Kookpunt en kooktraject",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "7. Soorten mengsels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "8. Chemische reacties",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3487,
+        "focus": 25,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Veilig werken",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Stofeigenschappen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Dichtheid",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Fasen en faseovergangen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Zuivere stof of mengsel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "6. Kookpunt en kooktraject",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "7. Soorten mengsels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "8. Chemische reacties",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3487,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Veilig werken",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Stofeigenschappen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Dichtheid",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Fasen en faseovergangen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Zuivere stof of mengsel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "6. Kookpunt en kooktraject",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "7. Soorten mengsels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "8. Chemische reacties",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3487,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Scheidingslab",
+    "bestand": "scheikunde/scheidingslab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Filtreren, bezinken, centrifugeren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Extraheren en adsorberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Indampen en destilleren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Kies de goede methode",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2438,
+        "focus": 20,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Filtreren, bezinken, centrifugeren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Extraheren en adsorberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Indampen en destilleren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Kies de goede methode",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2438,
+        "focus": 20,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Filtreren, bezinken, centrifugeren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Extraheren en adsorberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Indampen en destilleren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Kies de goede methode",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2438,
+        "focus": 18,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Deeltjeslab",
+    "bestand": "scheikunde/deeltjeslab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Elementen en verbindingen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Het periodiek systeem",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Het atoommodel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Ionen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Metaal, moleculaire stof of zout?",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3580,
+        "focus": 28,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Elementen en verbindingen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Het periodiek systeem",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Het atoommodel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Ionen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Metaal, moleculaire stof of zout?",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3580,
+        "focus": 28,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Elementen en verbindingen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Het periodiek systeem",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Het atoommodel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Ionen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Metaal, moleculaire stof of zout?",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3580,
+        "focus": 28,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Formulelab",
+    "bestand": "scheikunde/formulelab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1431,
+        "focus": 35,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1431,
+        "focus": 35,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1431,
+        "focus": 35,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Reactielab",
+    "bestand": "scheikunde/reactielab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2010,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2010,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2010,
+        "focus": 23,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Meetlab",
+    "bestand": "scheikunde/meetlab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Grootheden en eenheden",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Massa omrekenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Volume bepalen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Omrekenen met voorvoegsels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Machten van tien",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "6. Significante cijfers",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "7. Massa- en volumepercentage",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "8. Rekenen met een verhoudingstabel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3228,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Grootheden en eenheden",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Massa omrekenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Volume bepalen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Omrekenen met voorvoegsels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Machten van tien",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "6. Significante cijfers",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "7. Massa- en volumepercentage",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "8. Rekenen met een verhoudingstabel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3228,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "1. Grootheden en eenheden",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "2. Massa omrekenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "3. Volume bepalen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "4. Omrekenen met voorvoegsels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "5. Machten van tien",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "6. Significante cijfers",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "7. Massa- en volumepercentage",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "8. Rekenen met een verhoudingstabel",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 3228,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Massalab",
+    "bestand": "scheikunde/massalab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1790,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1790,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1790,
+        "focus": 19,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Titreerlab",
+    "bestand": "scheikunde/titreerlab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1197,
+        "focus": 37,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1197,
+        "focus": 37,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1197,
+        "focus": 37,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Boerenlab Sahel",
+    "bestand": "aardrijkskunde/boerenlab-sahel.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Akker",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vee",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Werktuigen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Erf",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Dorp",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Geld",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1688,
+        "focus": 24,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Akker",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vee",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Werktuigen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Erf",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Dorp",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Geld",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1688,
+        "focus": 24,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Akker",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vee",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Werktuigen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Erf",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Dorp",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Geld",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1688,
+        "focus": 24,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Boerenlab Groningen",
+    "bestand": "aardrijkskunde/boerenlab-groningen.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Land",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Koeien",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Investeren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Bank",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Regels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2155,
+        "focus": 21,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Land",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Koeien",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Investeren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Bank",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Regels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2155,
+        "focus": 21,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Land",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Koeien",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Investeren",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Bank",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Regels",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 2155,
+        "focus": 21,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Spijsverteringslab",
+    "bestand": "biologie/spijsvertering/spijsverteringslab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 4002,
+        "focus": 27,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 4002,
+        "focus": 27,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [
+          {
+            "keuze": "Oefenen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Vrij proberen",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          },
+          {
+            "keuze": "Uitleg",
+            "overloop": false,
+            "legePanelen": [],
+            "kapotteAfbeeldingen": []
+          }
+        ],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 4002,
+        "focus": 27,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Ecosysteemlab",
+    "bestand": "biologie/ecosysteemlab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 896,
+        "focus": 14,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 896,
+        "focus": 14,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 896,
+        "focus": 14,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Toetslab",
+    "bestand": "toetslab/toetslab.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 928,
+        "focus": 16,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 928,
+        "focus": 16,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 928,
+        "focus": 16,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "titel": "Engelse literatuur",
+    "bestand": "engels/engelse-literatuur.html",
+    "schermen": [
+      {
+        "breedte": 1280,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1039,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 768,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1039,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "interacties": [],
+        "status": 200,
+        "start": {
+          "keuze": "start",
+          "overloop": false,
+          "legePanelen": [],
+          "kapotteAfbeeldingen": []
+        },
+        "tekstlengte": 1039,
+        "focus": 8,
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  }
+]
