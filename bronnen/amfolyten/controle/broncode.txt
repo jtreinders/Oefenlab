@@ -1,0 +1,3 @@
+OK: volledige app identiek aan bron (inclusief .js voor hosting)
+OK: bron/runtime, imports en lokale scripts
+OK: bron/runtime, imports en lokale scripts

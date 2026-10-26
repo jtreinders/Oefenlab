@@ -1,0 +1,26 @@
+OK desktop: drie hoofdonderdelen, screenshots, toetsenbord, uitleg, breedte en lokaal lettertype
+OK desktop: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole
+OK desktop: alle vier contexten en dertien tussenstappen voltooid
+OK desktop: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring
+OK desktop: adaptieve niveaus omhoog/omlaag, zelfstandige eindopgave en voortgang na herladen
+OK desktop: alle acht paren, zuur/base/verdunnen/reset/uitputting, grafiekmarker en deeltjes
+OK desktop: gekoppelde sliders tot 1 mol/L, invoerfouten, vergelijking, koolzuurtekst, reduced motion en teruglink
+OK desktop: geen JavaScript-/consolefouten, ontbrekende bestanden of externe aanvragen
+OK mobiel: drie hoofdonderdelen, screenshots, toetsenbord, uitleg, breedte en lokaal lettertype
+OK mobiel: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole
+OK mobiel: alle vier contexten en dertien tussenstappen voltooid
+OK mobiel: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring
+OK mobiel: adaptieve niveaus omhoog/omlaag, zelfstandige eindopgave en voortgang na herladen
+OK mobiel: alle acht paren, zuur/base/verdunnen/reset/uitputting, grafiekmarker en deeltjes
+OK mobiel: gekoppelde sliders tot 1 mol/L, invoerfouten, vergelijking, koolzuurtekst, reduced motion en teruglink
+OK mobiel: geen JavaScript-/consolefouten, ontbrekende bestanden of externe aanvragen
+OK tablet: drie hoofdonderdelen, screenshots, toetsenbord, uitleg, breedte en lokaal lettertype
+OK tablet: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole
+OK tablet: alle vier contexten en dertien tussenstappen voltooid
+OK tablet: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring
+OK tablet: adaptieve niveaus omhoog/omlaag, zelfstandige eindopgave en voortgang na herladen
+OK tablet: alle acht paren, zuur/base/verdunnen/reset/uitputting, grafiekmarker en deeltjes
+OK tablet: gekoppelde sliders tot 1 mol/L, invoerfouten, vergelijking, koolzuurtekst, reduced motion en teruglink
+OK tablet: geen JavaScript-/consolefouten, ontbrekende bestanden of externe aanvragen
+OK geblokkeerde localStorage: uitleg, oefenen en experiment blijven bruikbaar
+25 browsercontrolegroepen geslaagd.

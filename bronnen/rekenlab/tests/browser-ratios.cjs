@@ -44,7 +44,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    for(const id of ratioIds)for(const tier of [1,2,3,4,5])for(const variant of skills[id].variants){
     const p=new Practice();p.start({skillIds:[id],sessionId:'ratio-browser-'+(++serial),seed:122,now:Date.now()});Object.assign(p.session.pending,{tier,variant,seed:Math.imul(serial,2654435761)>>>0});p.internal=null;
     const q=generate(p.session.pending);await load(p);
-    assert.equal((await saved()).session.pending.generatorVersion,'2.4.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal((await saved()).session.pending.generatorVersion,'2.5.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.skillId==='rk.v.004'||tier===4?2:1);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));
      if(q.skillId==='rk.v.003')assert.equal(await pg.locator('.ratio-table th[scope="row"]').count(),2);
      if(q.skillId==='rk.v.004'){
@@ -87,14 +87,24 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    await pg.locator('#result').waitFor();await pg.locator('#reward-status').filter({hasText:/munten/}).waitFor();
    const snap=await saved();assert.equal(snap.session.results.length,10);assert.equal(snap.session.results[1].helped,true);assert.equal(snap.session.results[2].correct,false);
    const coins=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins);assert.equal(coins,48); // 25 start + 9×2 + 5 afrondbonus, ongewijzigde regels.
+   const progression=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression);
+   assert.equal(progression.xpHighWater,23);assert.equal(progression.entries.length,1);
+   assert.equal(progression.entries[0].evidence.length,8);
+   for(const index of [1,2])assert.ok(!progression.entries[0].evidence.some(e=>e.questionId===snap.session.results[index].questionId),'Hulp of verbetering is geen zelfstandig XP-bewijs');
    const download=pg.waitForEvent('download');await pg.locator('#export').click();const file=await download;const result=JSON.parse(await fs.readFile(await file.path(),'utf8'));assert.equal(validateResult(result).contractVersion,'1.0');assert.equal(result.allTenCorrect,false);
    await pg.reload();await pg.locator('#result').waitFor();await pg.locator('#reward-status').filter({hasText:/munten|beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
+   assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),progression);
    // Resultaatcontract door de echte Rekenhuis-bestandsimport, zonder dubbele beloning.
    await pg.goto(base+'/wiskunde/rekenhuis/');await pg.locator('#result-import').setInputFiles({name:'rekenlab.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(result))});await pg.locator('#feedback').filter({hasText:/al beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
+   assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),progression);
    // Tweede reeks volledig zelfstandig juist: 30 munten en herstel na één mislukte opslag.
-   await pg.goto(base+'/wiskunde/rekenlab/');await ready();await pg.locator('#again').click();await pg.locator('#module').selectOption('V');assert.equal(await pg.locator('#skill option').count(),5);await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
+   await pg.goto(base+'/wiskunde/rekenlab/');await ready();await pg.locator('#again').click();await pg.locator('#module').selectOption('V');assert.equal(await pg.locator('#skill option').count(),7);await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
    for(let i=0;i<10;i++){await fill(generate((await saved()).session.pending));if(i===9)await pg.evaluate(()=>localStorage.setItem('rekenlab_test_fail_reward','1'));await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}
    await pg.locator('#reward-retry').waitFor({state:'visible'});assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);await pg.evaluate(()=>localStorage.removeItem('rekenlab_test_fail_reward'));await pg.locator('#reward-retry').click();await pg.locator('#reward-status').filter({hasText:/munten/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins+30);
+   const finalGame=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));
+   assert.equal(finalGame.progression.xpHighWater,53);assert.equal(finalGame.progression.entries.length,2);assert.equal(finalGame.receipts.length,2);
+   await pg.reload();await pg.locator('#result').waitFor();await pg.locator('#reward-status').filter({hasText:/munten|beloond/}).waitFor();
+   assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),finalGame.progression);
    sequences+=2;
    await ctx.close();
   }
@@ -102,6 +112,6 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
   const ctx=await browser.newContext(),pg=await ctx.newPage();await ctx.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}}));await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#start').waitFor({state:'visible'});await pg.locator('#module').selectOption('V');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();await pg.locator('#storage').filter({hasText:/geblokkeerd/}).waitFor();await ctx.close();
   await browser.close();browser=null;
  }
- assert.deepEqual(failures,[]);console.log(`PASS verhoudingen: ${total} browsergevallen; ${sequences} echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.`);
+ assert.deepEqual(failures,[]);console.log(`PASS verhoudingen: ${total} browsergevallen; ${sequences} echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, XP 23→53, geholpen/foute antwoorden buiten zelfstandig bewijs, ontdubbeling en opslagherstel; geen console-/netwerkfouten.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

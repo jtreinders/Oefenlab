@@ -1,0 +1,206 @@
+[
+  {
+    "name": "app.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "app.mjs",
+    "status": 200,
+    "mime": "application/octet-stream",
+    "same": false
+  },
+  {
+    "name": "bloed-evenwicht.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "bloed-evenwicht.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "bloed-grafieken.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "bloed-grafieken.mjs",
+    "status": 200,
+    "mime": "application/octet-stream",
+    "same": true
+  },
+  {
+    "name": "bloed-oefen-ui.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "bloed-oefen-ui.mjs",
+    "status": 200,
+    "mime": "application/octet-stream",
+    "same": true
+  },
+  {
+    "name": "bloed-oefenen.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "bloed-oefenen.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "bloed-verstoring.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "bloed-verstoring.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "bloed.html",
+    "status": 200,
+    "mime": "text/html",
+    "same": true
+  },
+  {
+    "name": "bronwaarden.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "bronwaarden.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "buffer-engine.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "buffer-engine.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "examenopgaven.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "examenopgaven.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "gecombineerde-casus.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "gecombineerde-casus.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "grafieken.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "grafieken.mjs",
+    "status": 200,
+    "mime": "application/octet-stream",
+    "same": true
+  },
+  {
+    "name": "hemoglobine.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "hemoglobine.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "index.html",
+    "status": 200,
+    "mime": "text/html",
+    "same": true
+  },
+  {
+    "name": "redeneren.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "redeneren.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "rekenleerpad.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "rekenleerpad.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "structuren.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "structuren.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  },
+  {
+    "name": "verdieping.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "same": true
+  },
+  {
+    "name": "verdieping.mjs",
+    "status": 200,
+    "mime": "text/plain",
+    "same": true
+  }
+]

@@ -1,0 +1,8 @@
+PASS niveaunamen en ongewijzigde codes
+PASS volledige koershoekmeter: slepen, draaien, grootte, tekenpunt en vergrootglas; correcte hoek met echte bediening
+PASS losse koershoekmeter gebruikt hetzelfde instrument
+PASS aangrijpingspunt bij vier opstellingen en drie touwstanden; uitleg bij beeld
+PASS 300 km/u bij auto en trein; bewegend beeld; fietslimiet behouden
+PASS uitlegtekst nabij beelden en geen pagina-overloop bij 390 px
+PASS voorkeur voor minder beweging
+Alle gerichte browsercontroles geslaagd; geen JavaScript-fouten.

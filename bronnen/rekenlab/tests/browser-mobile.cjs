@@ -24,6 +24,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  const deadline=Date.now()+10000;
  while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()>deadline)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
  for(const engine of [chromium,webkit]){
+  if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==(engine===chromium?'chromium':'webkit'))continue;
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
   // De oorspronkelijke entry faalt aantoonbaar met dezelfde MIME-fout als live.
   for(const width of [390,1280]){
@@ -95,5 +96,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await browser.close();browser=null;
  }
+ // De bestaande CI-ingang controleert ook de nieuwe 4B-vaardigheden in beide engines.
+ await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,'browser-ratios4b.cjs')],{stdio:'inherit',env:process.env});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('4B-browsermatrix mislukt: '+code)));});
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

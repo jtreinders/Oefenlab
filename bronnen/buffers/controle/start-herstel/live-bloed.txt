@@ -1,0 +1,109 @@
+desktop: begin pH en vakopmaak
+desktop: CO₂, pH, concentraties en bewegende grafiekmarker
+desktop: Q onmiddellijk lager; nieuw evenwicht en constante Kz
+desktop: grafieken met numerieke assen
+desktop: actieve spieren
+desktop: longen
+desktop: Bohr-effect wijzigt curve en verzadiging, niet Kz
+desktop: oefenstap 1 vergrendeld
+desktop: oefenstap 1 fout antwoord
+desktop: oefenstap 1 hint
+desktop: oefenstap 1 goed en feedback
+desktop: oefenstap 2 vergrendeld
+desktop: oefenstap 2 fout antwoord
+desktop: oefenstap 2 hint
+desktop: oefenstap 2 goed en feedback
+desktop: oefenstap 3 vergrendeld
+desktop: oefenstap 3 fout antwoord
+desktop: oefenstap 3 hint
+desktop: oefenstap 3 goed en feedback
+desktop: oefenstap 4 vergrendeld
+desktop: oefenstap 4 fout antwoord
+desktop: oefenstap 4 hint
+desktop: oefenstap 4 goed en feedback
+desktop: oefenstap 5 vergrendeld
+desktop: oefenstap 5 fout antwoord
+desktop: oefenstap 5 hint
+desktop: oefenstap 5 goed en feedback
+desktop: oefenroute opnieuw
+desktop: voorspelvraag fout
+desktop: voorspelhint
+desktop: voorspelvraag goed
+desktop: reset
+desktop: toetsenbord schuifregelaar
+desktop: geen horizontale scroll
+desktop: terug naar bestaande Buffers
+desktop: geen JS-fouten, ontbrekende bestanden of externe aanvragen
+tablet: begin pH en vakopmaak
+tablet: CO₂, pH, concentraties en bewegende grafiekmarker
+tablet: Q onmiddellijk lager; nieuw evenwicht en constante Kz
+tablet: grafieken met numerieke assen
+tablet: actieve spieren
+tablet: longen
+tablet: Bohr-effect wijzigt curve en verzadiging, niet Kz
+tablet: oefenstap 1 vergrendeld
+tablet: oefenstap 1 fout antwoord
+tablet: oefenstap 1 hint
+tablet: oefenstap 1 goed en feedback
+tablet: oefenstap 2 vergrendeld
+tablet: oefenstap 2 fout antwoord
+tablet: oefenstap 2 hint
+tablet: oefenstap 2 goed en feedback
+tablet: oefenstap 3 vergrendeld
+tablet: oefenstap 3 fout antwoord
+tablet: oefenstap 3 hint
+tablet: oefenstap 3 goed en feedback
+tablet: oefenstap 4 vergrendeld
+tablet: oefenstap 4 fout antwoord
+tablet: oefenstap 4 hint
+tablet: oefenstap 4 goed en feedback
+tablet: oefenstap 5 vergrendeld
+tablet: oefenstap 5 fout antwoord
+tablet: oefenstap 5 hint
+tablet: oefenstap 5 goed en feedback
+tablet: oefenroute opnieuw
+tablet: voorspelvraag fout
+tablet: voorspelhint
+tablet: voorspelvraag goed
+tablet: reset
+tablet: toetsenbord schuifregelaar
+tablet: geen horizontale scroll
+tablet: terug naar bestaande Buffers
+tablet: geen JS-fouten, ontbrekende bestanden of externe aanvragen
+mobiel: begin pH en vakopmaak
+mobiel: CO₂, pH, concentraties en bewegende grafiekmarker
+mobiel: Q onmiddellijk lager; nieuw evenwicht en constante Kz
+mobiel: grafieken met numerieke assen
+mobiel: actieve spieren
+mobiel: longen
+mobiel: Bohr-effect wijzigt curve en verzadiging, niet Kz
+mobiel: oefenstap 1 vergrendeld
+mobiel: oefenstap 1 fout antwoord
+mobiel: oefenstap 1 hint
+mobiel: oefenstap 1 goed en feedback
+mobiel: oefenstap 2 vergrendeld
+mobiel: oefenstap 2 fout antwoord
+mobiel: oefenstap 2 hint
+mobiel: oefenstap 2 goed en feedback
+mobiel: oefenstap 3 vergrendeld
+mobiel: oefenstap 3 fout antwoord
+mobiel: oefenstap 3 hint
+mobiel: oefenstap 3 goed en feedback
+mobiel: oefenstap 4 vergrendeld
+mobiel: oefenstap 4 fout antwoord
+mobiel: oefenstap 4 hint
+mobiel: oefenstap 4 goed en feedback
+mobiel: oefenstap 5 vergrendeld
+mobiel: oefenstap 5 fout antwoord
+mobiel: oefenstap 5 hint
+mobiel: oefenstap 5 goed en feedback
+mobiel: oefenroute opnieuw
+mobiel: voorspelvraag fout
+mobiel: voorspelhint
+mobiel: voorspelvraag goed
+mobiel: reset
+mobiel: toetsenbord schuifregelaar
+mobiel: geen horizontale scroll
+mobiel: terug naar bestaande Buffers
+mobiel: geen JS-fouten, ontbrekende bestanden of externe aanvragen
+108 controles geslaagd; 0 mislukt; 0 skipped

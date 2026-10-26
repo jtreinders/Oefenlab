@@ -1,0 +1,11 @@
+# Rekenlab fase 3A — acceptatiepakket voor 40 vaardigheden
+
+25 oktober 2026. Basis: actuele main `3e9ecbb2e16bd54dfbadf45624a9c1568e8dc739`, generator 2.4.0, inclusief vier verhoudingsdoelen uit PR #182 en Rekenhuis 5G-2 (schema 6, permanente muntbonus). Eigen branch `codex/rekenlab-fase3a-40-acceptatie`. Geen nieuwe generatoren, didactische productwijzigingen, accounts of gegevensverzameling.
+
+Start bij het [acceptatietestplan](rekenlab-fase3a-40/acceptatietestplan.md), [bevindingen en GO/NO-GO](rekenlab-fase3a-40/bevindingen.md), [docentprotocol](rekenlab-fase3a-40/docentprotocol.md) en [anoniem observatieformulier](rekenlab-fase3a-40/observatieformulier.md). Het [testverslag](rekenlab-fase3a-40/testresultaten.txt) legt werkelijk uitgevoerde controles vast.
+
+Het reproduceerbare [acceptatiescript](../bronnen/rekenlab/fase3a/acceptatie.mjs) controleert alle 40 doelen: 200 profielroutes met 4.400 eerste antwoorden, 120 aanvullende gemengde antwoorden en 2.475 generatorgevallen. De [495 controlevoorbeelden](rekenlab-fase3a-40/opgavensteekproef.md) bevatten alle vijf tiers en varianten, antwoordvorm, hints, feedback en onafhankelijke antwoorden. Ze zijn voor de docent. [Adaptieve samenvatting](rekenlab-fase3a-40/adaptieve-samenvatting.md), `adaptieve-scenarios.json` en `gemengde-reeksen.json` bevatten uitsluitend synthetische gegevens.
+
+**De publieke 40-vaardighedenproef kan nog niet starten zolang productie afwijkt van deze versie.** De gedateerde [productiecontrole](rekenlab-fase3a-40/productiecontrole.json) laat bij deze controle nog de eerdere 36-doelenversie online zien. Publiceer daarom niet handmatig en gebruik deze uitkomst niet als stilzwijgend GO voor de online versie. Herhaal de read-only vergelijking op de proefdag. Het beperkte proefadvies en de inhoudelijke aandachtspunten staan in het bevindingenrapport; geen echte leerlingobservatie is uitgevoerd.
+
+Het [oorspronkelijke 36-doelenpakket](rekenlab-fase3a.md) en zijn controlebestanden blijven behouden als historie. De testscripts op deze branch richten zich voortaan expliciet op de gesloten 40-doelencohort / versie 2.4.0; voor exacte herhaling van het oude onderzoek hoort de oorspronkelijke Git-commit bij de oude runtime.

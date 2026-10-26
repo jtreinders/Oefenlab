@@ -1,0 +1,69 @@
+Basis: main c8b4c5c; lokale Chromium /usr/bin/chromium.
+python3 tools/controleer.py: 111 HTML-bestanden, Alles in orde.
+Bronbouw Rekenlab: 32; browserbouw Rekenlab: 50; Rekenhuis: 39; alle --check geslaagd.
+
+=== browser ===
+390px: homepage, introductie, toetsenbord, uitleg, directe links, sessiehervatting en behoud huisopslag OK
+768px: homepage, introductie, toetsenbord, uitleg, directe links, sessiehervatting en behoud huisopslag OK
+1280px: homepage, introductie, toetsenbord, uitleg, directe links, sessiehervatting en behoud huisopslag OK
+Geblokkeerde opslag: beide links en introductie blijven bruikbaar
+
+=== a11y ===
+390px: axe WCAG 2.2 AA, geen overtredingen (21 geslaagde regels)
+1280px: axe WCAG 2.2 AA, geen overtredingen (21 geslaagde regels)
+
+=== home ===
+Homepage: bestaande rekenen-hashes, catalogusbestemming, Wiskunde-filter en teruglink OK; uitlegfragment opent volledige introductie
+
+=== lab ===
+✔ bronnen/rekenlab/tests/model.test.mjs (390950.292275ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 390973.359956
+
+=== 5b ===
+390px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+768px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+1280px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81
+{"mode":"blocked","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslag is geblokkeerd. Er zijn geen munten toegekend. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"a9d508af-6564-4cd3-a374-8475ffc13894","sessionId":"e073c854-6276-4054-a0f4-a506e75604f4","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend.","receipts":[{"requestId":"a9d508af-6564-4cd3-a374-8475ffc13894","sessionId":"e073c854-6276-4054-a0f4-a506e75604f4","ok":false,"message":"Opslag is geblokkeerd. Er zijn geen munten toegekend."},{"requestId":"1c3b8805-ea65-4265-9514-eb180067a787","sessionId":"e073c854-6276-4054-a0f4-a506e75604f4","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"e073c854-6276-4054-a0f4-a506e75604f4","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"blocked","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"362eb718-3b01-4865-b6b0-d5901d6ed64b","sessionId":"e073c854-6276-4054-a0f4-a506e75604f4","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"e073c854-6276-4054-a0f4-a506e75604f4","total":30}]},"locks":{"held":[],"pending":[]}}
+blocked: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"silent","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"3a168a15-e07a-4965-ae3e-29cc52560830","sessionId":"7a7b6edc-20ce-43e4-88ae-b6f1f017afc4","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":null,"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend.","receipts":[{"requestId":"3a168a15-e07a-4965-ae3e-29cc52560830","sessionId":"7a7b6edc-20ce-43e4-88ae-b6f1f017afc4","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"ace30e38-f948-4d37-8c7a-17e1acc2a95d","sessionId":"7a7b6edc-20ce-43e4-88ae-b6f1f017afc4","ok":true,"alreadyProcessed":false,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"7a7b6edc-20ce-43e4-88ae-b6f1f017afc4","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"silent","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"10c1d7a8-ebbd-49a9-b5a6-92862fb28a14","sessionId":"7a7b6edc-20ce-43e4-88ae-b6f1f017afc4","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"7a7b6edc-20ce-43e4-88ae-b6f1f017afc4","total":30}]},"locks":{"held":[],"pending":[]}}
+silent: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+{"mode":"readback","stage":"mislukte-poging","browserErrors":[],"status":"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.","receipts":[{"requestId":"6b6a32f1-1218-4107-afb0-c705bdf23091","sessionId":"2c0b4824-04ae-4759-b551-1fe8efd24c77","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"2c0b4824-04ae-4759-b551-1fe8efd24c77","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"retry-bevestigd","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"6b6a32f1-1218-4107-afb0-c705bdf23091","sessionId":"2c0b4824-04ae-4759-b551-1fe8efd24c77","ok":false,"message":"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond."},{"requestId":"e60dacd0-d807-478b-88f0-daa83c3fe11d","sessionId":"2c0b4824-04ae-4759-b551-1fe8efd24c77","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"2c0b4824-04ae-4759-b551-1fe8efd24c77","total":30}]},"locks":{"held":[],"pending":[]}}
+{"mode":"readback","stage":"herladen","browserErrors":[],"status":"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.","receipts":[{"requestId":"09a541b2-b49a-4c06-a412-e9fe1a01b230","sessionId":"2c0b4824-04ae-4759-b551-1fe8efd24c77","ok":true,"alreadyProcessed":true,"total":30,"mastery":0}],"stored":{"coins":55,"earnedCoins":30,"receipts":[{"sessionId":"2c0b4824-04ae-4759-b551-1fe8efd24c77","total":30}]},"locks":{"held":[],"pending":[]}}
+readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend
+Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes.
+
+=== Rekenhuis-modelsuite ===
+✔ bronnen/rekenhuis/tests/model.test.mjs (304816.440687ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304867.651128
+
+De afgeronde Rekenhuis-modelaanroep eindigde met exitcode 0. Dubbel gestarte modelprocessen zijn gestopt; hun afgebroken uitvoer is geen productregressie en niet opgenomen als geslaagde test. De Node 24-runner rapporteert hier per testmodule, niet per interne testcasus.
+
+=== Verplichte homepage-CI: scopeblokkade ===
+Het bestaande site/ontwerp/tests/homepage-b.cjs verwacht expliciet [data-filter-vak="rekenen"], aria-label "Toon vak Rekenen", filterselectie en focus op het resultaat. Deze opdracht vereist juist navigatie naar de nieuwe startpagina. De werkelijke bestaande regressietest bevestigt timeout op de verdwenen filtertegel. De overige vakfilters en historische rekenen-hashes slagen in de nieuwe aanvullende controle. Geen bestaande CI-test gewijzigd of controle versoepeld. Toestemming gevraagd voor gerichte aanpassing van dat bestaande testbestand buiten de expliciete bestandsafbakening. Tot dat is opgelost blijft de PR concept en wordt niet gemergd.
+
+=== Algemene sitebrowsertest ===
+..............................................................................................
+LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina 567 px (horizontaal scrollen)
+LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
+94 pagina's in orde, 2 punt(en) om op te letten.
+
+Uitgevoerd met een tijdelijke kopie van tools/browsertest.py: uitsluitend ROOT en executable_path=/usr/bin/chromium ingesteld voor deze omgeving. Het repositoryscript is niet gewijzigd. Exitcode 0. De twee Schakelingenlab-waarschuwingen zijn bestaande uitzonderingen uit AGENTS.md.

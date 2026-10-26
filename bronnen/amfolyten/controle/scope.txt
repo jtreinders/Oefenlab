@@ -1,0 +1,1 @@
+Uitsluitend Amfolyten, overdracht, nieuw kaartplaatje en één catalogusblok. Bestaande catalogus buiten het Amfolyten-blok byte voor byte gelijk aan main 9fbb23e. Geen wijzigingen aan andere labs of workflows.

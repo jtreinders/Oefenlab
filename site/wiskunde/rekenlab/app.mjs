@@ -33,6 +33,12 @@ function render(){
  $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;
  const p=q.presentation,d=q.data||{};
+ if(q.skillId==='rk.v.005'){
+  const lines=q.prompt.split('\n'),rows=lines.filter(line=>/^\d+ \| /.test(line));
+  $('prompt').textContent=lines.filter(line=>!rows.includes(line)&&!line.startsWith('Aantal eenheden |')).join(' ');
+  $('visual').innerHTML='<div class="table-wrap"><table class="ratio-table"><caption>Getoonde prijzen</caption><thead><tr><th scope="col">Aantal eenheden</th><th scope="col">Prijs in euro</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.split('|').map(cell=>'<td>'+esc(displayNumber(cell.trim()))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }
+
  if(p==='whole-numberline'||p==='decimal-numberline')disposeLine=mountIntegerLine($('visual'),d,()=>{if(!free&&!answered)action(async()=>{await rpc('help');notice('! Je telt met ondersteuning. Bereken zelf het getal op de lijn.','hint');});},{onSelect:d.task==='place'?index=>{if($('answer'))$('answer').value=index===null?'':String(index);}:null});
  if(['table-read','table-fill','table-input','graph'].includes(p))$('visual').innerHTML=table(d.xs,d.ys,p==='table-input'||p==='graph');
  if(p==='strip')$('visual').innerHTML=`<div role="img" aria-label="${d.n} gekleurde delen; één geheel heeft ${d.d} gelijke delen">${Array.from({length:d.units||1},(_,unit)=>`<div>${d.units>1?`<span class="ol-muted">Geheel ${unit+1}</span>`:''}<div class="strip">${Array.from({length:d.d},(_,i)=>`<span class="${unit*d.d+i<d.n?'filled':''}"></span>`).join('')}</div></div>`).join('')}</div>`;
@@ -58,7 +64,7 @@ function render(){
   let index=0;
   $('inputs').innerHTML='<div class="table-wrap"><table class="ratio-table"><caption>Verhoudingstabel'+(d.factors?' · vul de schaalfactor bij elk vraagteken in':' · vul de ontbrekende waarden in')+'</caption><tbody>'+d.rows.map((row,r)=>'<tr><th scope="row">'+esc(row[0])+'</th>'+row.slice(1).map((cell,c)=>'<td>'+(cell==='?'?`<label><span class="ol-sr">${d.factors?'Schaalfactor voor':'Waarde bij'} ${esc(row[0])}, kolom ${c+1}</span><input class="ol-input ratio-value" data-index="${index++}" inputmode="text" autocomplete="off" aria-describedby="answer-instruction"></label>`:esc(displayNumber(cell)))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
- if(p==='unit-values')$('inputs').innerHTML='<fieldset class="remainder-inputs"><legend>Van één eenheid naar de gevraagde hoeveelheid</legend>'+d.labels.map((label,i)=>`<label>${esc(label)}<input class="ol-input ratio-value" data-index="${i}" inputmode="text" autocomplete="off" aria-describedby="answer-instruction"></label>`).join('')+'</fieldset>';
+ if(p==='unit-values')$('inputs').innerHTML='<fieldset class="remainder-inputs"><legend>'+esc(d.legend||'Van één eenheid naar de gevraagde hoeveelheid')+'</legend>'+d.labels.map((label,i)=>`<label>${esc(label)}<input class="ol-input ratio-value" data-index="${i}" inputmode="text" autocomplete="off" aria-describedby="answer-instruction"></label>`).join('')+'</fieldset>';
  if(p==='ratio-table'||p==='unit-values'){
   const fields=[...document.querySelectorAll('.ratio-value')];
   for(const [i,field] of fields.entries()){

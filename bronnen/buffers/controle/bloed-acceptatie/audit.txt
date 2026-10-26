@@ -1,0 +1,2 @@
+PASS tien gedraaide/gespiegelde constructies: midden, noordpijl, rode lijn en tekenrichting
+PASS Meetlab/Gaslab volgen centrale CSS, 17px en mobiel zonder pagina-overloop
