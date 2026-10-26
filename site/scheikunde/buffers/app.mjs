@@ -216,7 +216,16 @@ function update(note){
  $('bronnenstatus').textContent=`Literatuur rond 25 °C: ${SOURCES[ref.source].title}. Gebruikte pKz ${fmt(p.pKa)}; referentie ${fmt(ref.reference)}. BINAS tabel 49 (298 K): Kz ${fmt(BINAS.values[state.pair].ka)} en pKz ${fmt(BINAS.values[state.pair].pKa)}. Berekende Kz = 10^(−pKz); de tabel rondt beide kolommen apart af.`;
  $('ph').textContent=fmt(r.pH);
  $('modelstatus').textContent=r.bufferRegion?'Binnen gebruikelijk verhoudinggebied (vuistregel)':r.approximateValid?'Buiten gebruikelijk verhoudinggebied':'Geselecteerde buffercomponent stoichiometrisch uitgeput';
- $('live-formule').textContent=`${p.name} · Kz = ${fmt(ka)} · pKz = ${fmt(p.pKa)}\nKz = [H₃O⁺] × [Z]/[HZ]\n[H₃O⁺] (evenwicht, numeriek) = ${fmt(r.H)} mol/L · pH = ${fmt(r.pH)}\n[HZ] = ${fmt(hz)} mol/L · [Z] = ${fmt(z)} mol/L\n[Z]/[HZ] = ${fmt(r.ratio)}\npH = pKz + log([Z]/[HZ]) = ${fmt(p.pKa+Math.log10(r.ratio))}\n${r.modelNote}\nBufferbenadering uit bereiding: ${r.approximation===null?'niet toepasbaar': 'pH ≈ '+fmt(r.approximation)}${r.approximation!==null&&!r.approximationReliable?' · hier onvoldoende nauwkeurig (afwijking > 0,05 pH)':''}`;
+ const stapKaart=(titel,waarde)=>{const kaart=document.createElement('section');kaart.className='buffer-stap';const kop=document.createElement('strong');kop.textContent=titel;const tekst=document.createElement('span');tekst.className='waarde';tekst.textContent=waarde;kaart.append(kop,tekst);return kaart;};
+ const formule=$('live-formule');formule.replaceChildren();
+ formule.append(
+  stapKaart('1. Gegeven zuur en zuurconstante',`${p.name}\npKz = ${fmt(p.pKa)}\nKz = ${fmt(ka)}`),
+  stapKaart('2. Evenwichtsvoorwaarde','Kz = [H₃O⁺] × [Z] / [HZ]\n[H₃O⁺] = Kz × [HZ] / [Z]'),
+  stapKaart('3. Actuele evenwichtsconcentraties',`[HZ] = ${fmt(hz)} mol/L\n[Z] = ${fmt(z)} mol/L\n[Z]/[HZ] = ${Number.isFinite(r.ratio)?fmt(r.ratio):'niet gedefinieerd'}`),
+  stapKaart('4. Concentratie oxoniumionen',`[H₃O⁺] = ${fmt(r.H)} mol/L\nDit is het numerieke evenwichtsresultaat.`),
+  stapKaart('5. Bereken de pH',`pH = −log[H₃O⁺]\npH = ${fmt(r.pH)}`),
+  stapKaart('Extra: de bufferbenadering',`${r.modelNote}\npH ≈ pKz + log([Z]/[HZ])\nBenadering vanuit de bereiding: ${r.approximation===null?'niet toepasbaar':'pH ≈ '+fmt(r.approximation)}${r.approximation!==null&&!r.approximationReliable?' · onvoldoende nauwkeurig (verschil > 0,05 pH)':''}.\nDe numerieke uitkomst en de bereidingsbenadering zijn niet hetzelfde rekenproces.`)
+ );
  const fraction=$('concentratiebreuk');fraction.replaceChildren();
  fraction.append('[H₃O⁺] = Kz × ');
  const breuk=document.createElement('span');breuk.className='fraction';
