@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {TRANSPORT_CASE,fuelNeeds,transportComparison} from "./energie-vervoer.mjs";
+test("vervoervergelijking: beide brandstoffen leveren dezelfde nuttige energie",()=>{const [h,p]=transportComparison();assert.equal(h.chemicalMJ,720);assert.equal(h.massKg,6);assert.equal(h.volumeL,150);assert.ok(Math.abs(p.chemicalMJ-1440)<1e-9);assert.ok(Math.abs(p.massKg-1440/44)<1e-9);assert.ok(Math.abs(p.volumeL-(1440/44)/0.74)<1e-9);});
+test("schaal naar andere energievraag",()=>{const result=transportComparison({...TRANSPORT_CASE,requiredMJ:180});assert.equal(result[0].massKg,3)});
+test("fysisch onmogelijke waarden worden geweigerd",()=>{assert.throws(()=>fuelNeeds({requiredMJ:10,energyMJkg:100,densityKgL:1,efficiency:1.1}),RangeError);assert.throws(()=>fuelNeeds({requiredMJ:10,energyMJkg:100,densityKgL:0,efficiency:0.5}),RangeError)});
