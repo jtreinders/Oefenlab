@@ -30,6 +30,7 @@ module.exports=async function navigation(){
    await require('./navigation-async.cjs')(browser,base);
    await require('./navigation-inputs.cjs')(browser,base);
    await require('./navigation-purchase.cjs')(browser,base);
+   await require('./navigation-delivery.cjs')(browser,base);
    await require('./navigation-return-link.cjs')(browser,base);
    // Actieve reeks: annuleren bewaart invoer; bevestigd vertrek stopt de reeks niet.
    for(const fault of ['none','quota','silent','blocked','stale']){

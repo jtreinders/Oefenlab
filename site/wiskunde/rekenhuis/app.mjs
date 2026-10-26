@@ -218,6 +218,6 @@ $('shop-place').onclick=()=>{
 $('shop-context-toggle').onclick=()=>{changeLocation(outside()?'house':'estate');render();};
 window.RekenBouwNavigatie.configure({busy:()=>transactionBusy,failure:()=>navigationFailures,risk:()=>{
  if(unsavedChanges)return {unsafe:true,message:'Je huiswijzigingen zijn niet veilig opgeslagen. Exporteer je voortgang bij Bewaren & meenemen voordat je weggaat. Blijf hier om je werk te bewaren.'};
- if(draft||!$('building-panel').hidden)return {unsafe:true,message:'Je onbetaalde bouwplan wordt niet bewaard. Als je weggaat, moet je dit plan opnieuw kiezen.'};
+ if(draft||!$('building-panel').hidden&&$('build-buy').textContent!=='Gebouwd')return {unsafe:true,message:'Je onbetaalde bouwplan wordt niet bewaard. Als je weggaat, moet je dit plan opnieuw kiezen.'};
  if(gardenTrial||visualTrial)return {unsafe:true,message:'Je verlaat een proefomgeving. Gewone winkel en album horen bij je gewone spel. De proef blijft apart.'};
 }});
