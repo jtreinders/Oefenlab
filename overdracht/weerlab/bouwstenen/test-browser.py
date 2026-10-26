@@ -1,8 +1,11 @@
 """Start eerst een HTTP-server op poort 8773 vanuit de repository-root."""
-import json, shutil, statistics
+import json, shutil, statistics, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent
+# Ook modules buiten bronnen/ worden vóór de browserstart op syntaxis gecontroleerd.
+for module in sorted(root.rglob('*.mjs')):
+ subprocess.run(['node', '--check', str(module)], check=True)
 out=root/'schermafbeeldingen';out.mkdir(exist_ok=True)
 report={'browser':'systeem-Chromium, desktop; geen echte telefoonmeting','views':[],'errors':[],'external':[]}
 base='http://127.0.0.1:8773'
