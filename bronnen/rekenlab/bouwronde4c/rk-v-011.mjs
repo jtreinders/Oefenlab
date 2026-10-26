@@ -1,0 +1,4 @@
+import {makeTask,structures} from './procenttaken.mjs';
+export {structures};
+export const meta={"id": "rk.v.011", "label": "Percentage van een hoeveelheid berekenen", "variants": ["rekenen", "beoordelen"], "tiers": ["ankerpercentages", "via-een-procent", "samengestelde-percentages", "boven-honderd-en-maten", "niet-triviaal-met-afleider"], "priorKnowledge": ["exact delen en vermenigvuldigen"]};
+export const make=(...args)=>makeTask(11,...args);
