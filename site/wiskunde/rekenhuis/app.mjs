@@ -30,7 +30,7 @@ const loaded=gardenTrial?loadGardenTrial(storage):load(storage);
 const gameKey=gardenTrial?GARDEN_KEY:KEY;
 let state=loaded.state,writable=loaded.writable,selected=null,rotation=0,lastResult=null,externalChange=false;
 let expectedRaw;try{expectedRaw=storage.getItem(gameKey);}catch{}
-let transactionBusy=false;
+let transactionBusy=false,navigationFailures=0,unsavedChanges=false;
 function setTransactionBusy(value){transactionBusy=value;document.querySelector('main').inert=value;document.querySelector('main').setAttribute('aria-busy',String(value));}
 let panel=null,previewItem='bed',preview=null,draft=null,cell=state.design.mode==='own'&&state.design.estate.view==='estate'?{x:state.estate.parcels.find(p=>p.id===state.design.estate.zoneId).x,y:state.estate.parcels.find(p=>p.id===state.design.estate.zoneId).y}:{x:0,y:0},panMode=false,camera={...savedCamera(state)},shopLimit=24,inventoryLimit=24,scheduled=false;
 function savedCamera(s){return s.design.mode==='own'&&s.design.estate.view==='estate'?s.design.estate.camera:s.design.cameras[s.design.mode];}
@@ -54,11 +54,11 @@ async function transact(fn){
   if(externalChange)throw Error('Een ander tabblad heeft dit spel gewijzigd. Herlaad deze pagina eerst.');
   if(!writable){
    // Blijven inrichten zonder opslag kan nog; beloningen lopen altijd via receiveResult.
-   const next=structuredClone(state),result=fn(next);exportGame(next);state=next;render();return {ok:true,result};
+   const next=structuredClone(state),result=fn(next);exportGame(next);unsavedChanges=true;state=next;render();return {ok:true,result};
   }
   const tx=await updateGame(storage,next=>({result:fn(next)}),{expected:expectedRaw,initial:state,key:gameKey});
   state=tx.state;expectedRaw=tx.raw;render();return {ok:true,result:tx.result};
- }catch(e){tell(e.message+(/opslag|opslaan/i.test(e.message)?' Exporteer je voortgang bij Bewaren & meenemen voordat je dit venster sluit. Vraag je docent om hulp.':''),true);return {ok:false};}finally{setTransactionBusy(false);}
+ }catch(e){navigationFailures++;tell(e.message+(/opslag|opslaan/i.test(e.message)?' Exporteer je voortgang bij Bewaren & meenemen voordat je dit venster sluit. Vraag je docent om hulp.':''),true);return {ok:false};}finally{setTransactionBusy(false);}
 }
 function button(label,fn,key=label){const b=document.createElement('button');b.className='ol-btn-ghost';b.textContent=label;b.dataset.focus=key;b.onclick=fn;return b;}
 function renderSceneOnly(){if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode,profile});else if(overview())renderHouse($('world'),state,camera,profile);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden,profile});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});if(treeTrial&&outside())applyTreeQuality($('world'),state);$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
@@ -67,7 +67,11 @@ function setPreview(p){if(!p||!chosen()||overview()){preview=null;}else preview=
 function select(id){const i=activeItems().find(i=>i.id===id);if(!i)return;if(!outside()&&state.design.mode==='own'&&(overview()||i.placement&&i.placement.roomId!==roomId()))openRoom(i.placement?.roomId??roomId());draft=null;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+' gekozen. Versleep het of kies een vrije tegel.');}
 async function choose(x,y){if(!selected||overview()){tell('Kies eerst een object in de kamer, winkel of inventaris.',true);return;}const pending=draft;const tx=await transact(s=>outside()?(pending?startProject(s,pending.catalogId,pending.projectId,x,y,rotation):placeOutdoor(s,selected,x,y,rotation)):place(workspace(s),selected,roomId(),x,y,rotation));if(tx.ok){if(pending){draft=null;selected=tx.result;render();}preview=null;tell(pending?'Eerste bouwfase betaald en gebouwd. Selecteer het project om verder te bouwen.':'Object geplaatst. Je kunt het opnieuw verplaatsen.');}return tx.ok;}
 function setMode(mode){draft=null;selected=null;preview=null;panMode=false;cell=mode==='own'&&state.design.estate.view==='estate'?{x:zone().x,y:zone().y}:{x:0,y:0};camera={...savedCamera({...state,design:{...state.design,mode}})};transact(s=>{s.design.mode=mode;});}
-function openPanel(kind){panel=panel===kind?null:kind;render();if(panel&&innerWidth<760)$('collection-panel').scrollIntoView({block:'nearest'});}
+function openPanel(kind){
+ if(kind==='shop'){location.hash=location.hash==='#winkel'?'':'winkel';return;}
+ if(location.hash==='#winkel')location.hash='';
+ panel=panel===kind?null:kind;render();if(panel&&innerWidth<760)$('collection-panel').scrollIntoView({block:'nearest'});
+}
 function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return (!gardenTrial||!outside()||gardenIds.includes(p.id))&&p.locations.includes(outside()?'outdoor':'indoor')&&($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
 function renderLists(){
  $('collection-panel').hidden=!panel;$('builder-layout').classList.toggle('has-panel',!!panel);$('shop-panel').hidden=panel!=='shop';$('inventory-panel').hidden=panel!=='inventory';$('panel-title').textContent=panel==='inventory'?'Jouw inventaris':'Winkel';
@@ -98,6 +102,9 @@ function renderLists(){
  if(inventory.length>inventoryLimit)$('inventory').append(button('Meer meubels',()=>{inventoryLimit+=24;render();}));
 }
 function render(){
+ if(location.hash==='#winkel')panel='shop';
+ document.body.classList.toggle('spel-winkel',location.hash==='#winkel');
+ if($('shop-context'))$('shop-context').textContent=outside()?'Je winkelt voor: Landgoed & tuin':'Je winkelt voor: Binnen'+(state.design.mode==='own'?'':' · Voorbeeldkamer (geleende meubels; aankopen zijn van jou)');
  renderAlbum($('album-overview'),state);
  const focus=document.activeElement?.dataset.focus,focusedObject=document.activeElement?.dataset.instance;
  $('coins').textContent=state.coins;$('earned').textContent=state.earnedCoins+' verdiend';$('storage-status').textContent=loaded.message;
@@ -135,8 +142,8 @@ $('world').addEventListener('keydown',e=>{
  $('world').querySelector(`[data-x="${cell.x}"][data-y="${cell.y}"]`)?.focus();
 });
 $('world').addEventListener('focusin',e=>{if(e.target.dataset.x!==undefined){cell={x:Number(e.target.dataset.x),y:Number(e.target.dataset.y)};for(const tile of $('world').querySelectorAll('[data-x]'))tile.setAttribute('tabindex',tile===e.target?'0':'-1');}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;draft=null;preview=null;panMode=false;render();}});
-$('open-shop').onclick=()=>openPanel('shop');$('open-inventory').onclick=()=>openPanel('inventory');$('close-panel').onclick=()=>{panel=null;render();$('open-shop').focus();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.spel-vertrek[open]')){selected=null;draft=null;preview=null;panMode=false;render();}});
+$('open-shop').onclick=()=>openPanel('shop');$('open-inventory').onclick=()=>openPanel('inventory');$('close-panel').onclick=()=>{if(location.hash==='#winkel')location.hash='';panel=null;render();$('open-shop').focus();};
 $('room-mode').onchange=()=>setMode($('room-mode').value);$('own-room').onclick=()=>{changeLocation('house');panel='inventory';render();};
 $('room-style').onchange=()=>{const style=$('room-style').value;if(state.design.mode==='own')transact(s=>{s.design.style=style;Object.assign(selectedRoom(s),defaultFinish(style));});else setMode(style);};
 for(const key of ['filter-style','filter-category'])$(key).onchange=()=>{shopLimit=24;inventoryLimit=24;render();};
@@ -160,7 +167,7 @@ async function receive(input){
   state=tx.state;expectedRaw=tx.raw;writable=true;render();
   tell(tx.result.alreadyProcessed?'Deze sessie is al beloond. Er zijn geen extra munten toegekend.':`Reeks verwerkt en opgeslagen. Je krijgt ${tx.result.receipt.total} munten voor je huis en landgoed.`);
   return true;
- }catch(e){tell('Beloning niet verwerkt: '+e.message,true);return false;}finally{setTransactionBusy(false);}
+ }catch(e){navigationFailures++;tell('Beloning niet verwerkt: '+e.message,true);return false;}finally{setTransactionBusy(false);}
 }
 document.addEventListener('rekenhuis:result',e=>receive(e.detail));
 $('simulate').onsubmit=e=>{e.preventDefault();try{lastResult=simulate({correct:Number($('correct').value),relation:$('relation').value,mastery:$('mastery').checked});receive(lastResult);$('repeat').disabled=false;}catch(err){tell(err.message,true);}};
@@ -175,7 +182,7 @@ $('import').onchange=()=>readFile($('import'),async text=>{
  try{
   const tx=await updateGame(storage,current=>({state:mergeRewardHistory(imported,current)}),{expected:expectedRaw,initial:state,key:gameKey,recover:!loaded.writable});
   state=tx.state;expectedRaw=tx.raw;selected=null;draft=null;preview=null;cell=outside()?{x:zone().x,y:zone().y}:{x:0,y:0};panMode=false;lastResult=null;camera={...savedCamera(state)};
-  $('repeat').disabled=true;$('receipt').textContent='Voortgang geïmporteerd.';writable=true;loaded.message='Voortgang wordt op dit apparaat bewaard.';render();houseUI.resetPlan();estateUI.reset();tell('Spelvoortgang hersteld. Bestaande munten en meubels zijn behouden. Reeds verwerkte reeksen blijven één keer beloond.');
+  $('repeat').disabled=true;$('receipt').textContent='Voortgang geïmporteerd.';writable=true;unsavedChanges=false;loaded.message='Voortgang wordt op dit apparaat bewaard.';render();houseUI.resetPlan();estateUI.reset();tell('Spelvoortgang hersteld. Bestaande munten en meubels zijn behouden. Reeds verwerkte reeksen blijven één keer beloond.');
  }finally{setTransactionBusy(false);}
 });
 $('result-import').onchange=()=>readFile($('result-import'),text=>receive(JSON.parse(text)));
@@ -192,3 +199,23 @@ if(writable){
  catch(e){writable=false;loaded.message='! '+e.message;}
 }
 render();
+
+// Hashgeschiedenis verandert alleen de presentatie, nooit de save of camera.
+let shopRoute=location.hash==='#winkel';
+window.addEventListener('hashchange',async()=>{
+ while(transactionBusy)await new Promise(resolve=>setTimeout(resolve,30));
+ const next=location.hash==='#winkel';
+ if(!next&&shopRoute&&panel==='shop')panel=null;
+ shopRoute=next;render();
+});
+$('shop-place').onclick=()=>{
+ location.hash='';
+ if(state.design.mode!=='own')changeLocation('house');
+ panel='inventory';render();
+};
+$('shop-context-toggle').onclick=()=>{changeLocation(outside()?'house':'estate');render();};
+window.RekenBouwNavigatie.configure({busy:()=>transactionBusy,failure:()=>navigationFailures,risk:()=>{
+ if(unsavedChanges)return {unsafe:true,message:'Je huiswijzigingen zijn niet veilig opgeslagen. Exporteer je voortgang bij Bewaren & meenemen voordat je weggaat. Blijf hier om je werk te bewaren.'};
+ if(draft||!$('building-panel').hidden)return {unsafe:true,message:'Je onbetaalde bouwplan wordt niet bewaard. Als je weggaat, moet je dit plan opnieuw kiezen.'};
+ if(gardenTrial||visualTrial)return {unsafe:true,message:'Je verlaat een proefomgeving. Gewone winkel en album horen bij je gewone spel. De proef blijft apart.'};
+}});
