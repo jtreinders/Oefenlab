@@ -26,13 +26,17 @@ module.exports=async function navigation(){
     }
     assert.deepEqual(errors,[]);await ctx.close();console.log(engine.name(),width,'layout/hulp OK');
    }
+   await require('./navigation-routes.cjs')(browser,base);
    await require('./navigation-async.cjs')(browser,base);
    await require('./navigation-inputs.cjs')(browser,base);
+   await require('./navigation-purchase.cjs')(browser,base);
+   await require('./navigation-return-link.cjs')(browser,base);
    // Actieve reeks: annuleren bewaart invoer; bevestigd vertrek stopt de reeks niet.
-   for(const fault of ['none','quota','silent','blocked']){
+   for(const fault of ['none','quota','silent','blocked','stale']){
     const ctx=await browser.newContext();
     if(fault!=='none')await ctx.addInitScript(mode=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='rekenlab_v1'){if(mode==='quota')throw Error('quota');if(mode==='silent')return;}return set.call(this,k,v);};if(mode==='blocked')Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}});},fault);
     const pg=await ctx.newPage();await pg.goto(base+'/wiskunde/rekenlab/index.html');await pg.waitForFunction(()=>!document.querySelector('#start').disabled);await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();await pg.locator('#answer').fill('123');
+    if(fault==='stale')await pg.evaluate(()=>localStorage.setItem('rekenlab_v1','{}'));
     const before=fault==='none'?await pg.evaluate(()=>localStorage.getItem('rekenlab_v1')):null;
     await pg.locator('.spel-nav [data-bestemming=huis]').click();await pg.locator('dialog[open]').waitFor();assert.equal(await pg.evaluate(()=>document.activeElement.textContent),'Blijven en verder rekenen');
     assert.match(await pg.locator('dialog p').innerText(),fault==='none'?/reeks blijft bewaard/:/niet veilig opgeslagen/);
@@ -40,7 +44,7 @@ module.exports=async function navigation(){
     await pg.locator('.spel-header button').click();await pg.locator('.spel-help>button').click();assert.equal(await pg.locator('#answer').inputValue(),'123');
     if(fault==='none')assert.equal(await pg.evaluate(()=>localStorage.getItem('rekenlab_v1')),before);
     await pg.locator('.spel-nav [data-bestemming=huis]').click();await pg.locator('dialog button').nth(1).click();await pg.waitForURL('**/rekenhuis/index.html');
-    if(fault==='none'){await pg.locator('.spel-nav [data-bestemming=rekenen]').click();await pg.locator('#answer').waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.sessionId),JSON.parse(before).session.sessionId);}
+    if(fault==='none'){await pg.locator('.spel-nav [data-bestemming=rekenen]').click();await pg.locator('#answer').waitFor();assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1'))),JSON.parse(before));}
     await ctx.close();console.log(engine.name(),fault,'vertrek/opslag OK');
    }
    // Kooproute en geschiedenis mogen de bestaande save alleen bij koop wijzigen.
@@ -51,7 +55,7 @@ module.exports=async function navigation(){
    await pg.getByRole('button',{name:'Koop Plant',exact:true}).click();await pg.waitForFunction(coins=>Number(document.querySelector('#coins').textContent)<coins,original.coins);const bought=await saved();assert.equal(bought.coins,original.coins-4);assert.equal(bought.inventory.length,original.inventory.length+1);
    await pg.locator('#shop-place').click();await pg.locator('#inventory-panel').waitFor({state:'visible'});await pg.getByRole('button',{name:'Plant · opgeborgen',exact:true}).click();await pg.locator('.coordinate-details summary').click();await pg.locator('#coordinates button').click();await pg.waitForFunction(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).inventory.some(i=>i.placement));await pg.locator('#store').click();await pg.waitForFunction(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).inventory.every(i=>!i.placement));
    await pg.evaluate(()=>location.hash='onbekend');await pg.locator('.spel-nav [data-bestemming=huis][aria-current]').waitFor();await ctx.close();
-   console.log('Spelnavigatie:',engine.name(),'routes, negen breedtes, hulp/focus, veilige vertrekkeuze, vier opslagmodi, aankoop/plaatsing en geschiedenis geslaagd');
+   console.log('Spelnavigatie:',engine.name(),'routes, negen breedtes, hulp/focus, veilige vertrekkeuze, vijf opslagmodi, aankoop/plaatsing en geschiedenis geslaagd');
   }finally{await browser.close();}
  }}finally{server.kill();}
 };

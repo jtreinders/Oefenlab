@@ -5,7 +5,7 @@ module.exports=async function asyncNavigation(browser,base){
   const Native=Worker;
   window.Worker=class extends Native {
    postMessage(message){
-    if(window.__holdRpc===message.method){window.__rpcStarted=true;setTimeout(()=>super.postMessage(window.__failRpc?{...message,method:'nietBestaand'}:message),700);}
+    if(window.__holdRpc===message.method){window.__rpcStarted=true;window.__releaseRpc=()=>super.postMessage(window.__failRpc?{...message,method:'nietBestaand'}:message);}
     else super.postMessage(message);
    }
   };
@@ -16,6 +16,8 @@ module.exports=async function asyncNavigation(browser,base){
   await pg.evaluate(m=>{window.__holdRpc=m;window.__rpcStarted=false;},method);
   await trigger();await pg.waitForFunction(()=>window.__rpcStarted,null,{timeout:30000});
   await pg.locator('.spel-nav [data-bestemming=huis]').click();
+  await pg.waitForFunction(()=>document.querySelector('.spel-wachten').textContent.includes('wachten'));
+  await pg.evaluate(()=>window.__releaseRpc());
   await pg.locator('dialog[open]').waitFor();assert.match(pg.url(),/rekenlab/);assert.equal(await pg.evaluate(()=>document.activeElement.textContent),'Blijven en verder rekenen');await pg.locator('dialog button').first().click();
   await pg.evaluate(()=>window.__holdRpc=null);
  }
@@ -28,6 +30,6 @@ module.exports=async function asyncNavigation(browser,base){
  await departureDuring('next',()=>pg.locator('#next').click());
  // Een mislukte lopende handeling mag een wachtend vertrek niet alsnog uitvoeren.
  await pg.evaluate(()=>{window.__holdRpc='hint';window.__rpcStarted=false;window.__failRpc=true;});await pg.locator('#hint').click();await pg.waitForFunction(()=>window.__rpcStarted);
- await pg.locator('.spel-nav [data-bestemming=huis]').click();await pg.locator('#feedback').filter({hasText:/!/}).waitFor();await pg.waitForTimeout(900);assert.match(pg.url(),/rekenlab/);assert.equal(await pg.locator('dialog[open]').count(),0);
+ await pg.locator('.spel-nav [data-bestemming=huis]').click();await pg.waitForFunction(()=>document.querySelector('.spel-wachten').textContent.includes('wachten'));await pg.evaluate(()=>window.__releaseRpc());await pg.waitForFunction(()=>!document.querySelector('.spel-wachten').textContent);assert.match(pg.url(),/rekenlab/);assert.equal(await pg.locator('dialog[open]').count(),0);
  await ctx.close();console.log('Start/hint/antwoord/Volgende: vertrek wacht; fout blijft op pagina');
 };

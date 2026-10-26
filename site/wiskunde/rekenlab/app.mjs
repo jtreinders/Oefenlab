@@ -159,8 +159,9 @@ window.RekenBouwNavigatie.configure({
  failure:()=>navigationFailures,
  risk:()=>{
   const active=snapshot?.session?.status==='active';
+  let stored=false;try{stored=snapshotStored&&localStorage.getItem('rekenlab_v1')===JSON.stringify(snapshot);}catch{};
   if(deliveryUnsafe)return {unsafe:true,message:'Je beloning is niet bevestigd. Probeer de overdracht opnieuw of bewaar resultaten als JSON. Als je nu weggaat, kan de overdracht mislukken.'};
-  if(snapshot?.session&&!snapshotStored)return {unsafe:true,message:'Je reeks is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Losse invoer kan ook verdwijnen.'};
+  if(snapshot?.session&&!stored)return {unsafe:true,message:'Je reeks is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Losse invoer kan ook verdwijnen.'};
   if(active)return {message:'Je reeks blijft bewaard. Losse invoer op deze vraag kan verdwijnen. Je reeks wordt niet gestopt.'};
   if(q&&free)return {unsafe:true,message:'Je werk bij Vrij proberen wordt niet bewaard. Als je weggaat, verdwijnen je vraag en losse invoer.'};
  }
