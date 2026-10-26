@@ -24,7 +24,7 @@ export function berg(c, { punten = [], bodem = 360, seed = 1, ...o } = {}) {
       left = punten[0][0],
       right = punten.at(-1)[0];
     // Asymmetrische facetten op meerdere schalen; nooit een tegel of herhaald golfpatroon.
-    for (let i = 0; i < 140; i++) {
+    for (let i = 0; i < 110; i++) {
       const x = left + r() * (right - left),
         y = top + r() * (bodem - top),
         w = 8 + r() * 70,
@@ -39,7 +39,7 @@ export function berg(c, { punten = [], bodem = 360, seed = 1, ...o } = {}) {
         i % 3 ? "#d4cda522" : "#283f3930",
       );
     }
-    for (let i = 0; i < 4500; i++) {
+    for (let i = 0; i < 3100; i++) {
       const x = left + r() * (right - left),
         y = top + r() * (bodem - top);
       pad(
@@ -48,7 +48,7 @@ export function berg(c, { punten = [], bodem = 360, seed = 1, ...o } = {}) {
           [x, y],
           [x - 1 - r() * 7, y + 1 + r() * 4],
         ],
-        i % 2 ? "#f0e6bb35" : "#304c4130",
+        i % 2 ? "#f0e6bb2a" : "#304c4126,
         0.4 + r() * 1.4,
       );
     }
