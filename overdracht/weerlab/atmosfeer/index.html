@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weerlab – atmosferische decorlaag</title>
+<style>body{margin:0;background:#f5f4ee;color:#17383b;font:17px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:24px}canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #9eaca8}fieldset{border:1px solid #9eaca8;border-radius:8px;margin:18px 0;padding:14px}label{display:inline-flex;align-items:center;gap:9px;margin:8px 20px 8px 0}input{min-height:44px}p{max-width:75ch}</style></head>
+<body><main><h1>Weerlab – atmosferische decorlaag</h1>
+<p>Afzonderlijke stijlproef van lucht, zonlicht en nevel. Geen modeluitkomsten of berekende wolken, neerslag of bergketens.</p>
+<fieldset><legend>Decoratieve instellingen</legend><label><input id="zon" type="checkbox" checked> Zon zichtbaar</label><label>Nevel <input id="nevel" type="range" min="0" max="40" value="22"> <output id="waarde">22%</output></label></fieldset>
+<canvas id="beeld" width="960" height="520" role="img" aria-label="Schematische lucht met zon linksboven en zachte horizonwaas; uitsluitend decoratieve stijlproef."></canvas>
+<p>De bestaande berekende landschapstekening wordt in stap 5 vóór deze achtergrond geplaatst. Deze proef bevat daarom bewust geen extra bergketens: die zouden ten onrechte een tweede terreinprofiel suggereren.</p>
+<script type="module">
+import {tekenAtmosfeer} from "./atmosfeer.mjs";
+const c=document.querySelector("#beeld"),zon=document.querySelector("#zon"),nevel=document.querySelector("#nevel"),waarde=document.querySelector("#waarde");
+function teken(){waarde.value=nevel.value+"%";const ctx=c.getContext("2d");if(!ctx)return;tekenAtmosfeer(ctx,{breedte:c.width,hoogte:c.height,zon:zon.checked,nevel:Number(nevel.value)/100});}
+zon.addEventListener("change",teken);nevel.addEventListener("input",teken);teken();
+</script></main></body></html>
