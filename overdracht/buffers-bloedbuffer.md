@@ -1,0 +1,22 @@
+# Bloedbuffer en zuurstoftransport – 6 vwo (ontwikkelversie)
+
+## Scope
+Nieuwe optie vanuit Buffers onder `site/scheikunde/buffers/bloed.html`, met `bloed-ui.mjs` en onafhankelijke module `bloed-evenwicht.mjs`. Geen bestaande bufferberekeningen of startpaginategels vervangen; geen publicatie vóór acceptatie.
+
+## Didactiek
+Primair leerdoel: bij constante temperatuur is de (schijnbare) zuurconstante K′z constant. Na extra opgelost CO₂ verandert het evenwichtsquotiënt tijdelijk; de reactie verloopt netto totdat een nieuw evenwicht ontstaat met dezelfde K′z. De leerlingen vergelijken pH en [HCO₃⁻] en lezen het quotiënt rechtstreeks af. Daarna is er een aparte kwalitatieve uitleg over zuurstofbinding aan hemoglobine en het Bohr-effect; dit gebruikt nadrukkelijk NIET de K′z van bicarbonaat.
+
+## Chemische modelgrens
+Geïdealiseerd gesloten compartiment bij 37 °C, pK′z = 6,1, start pH = 7,40, [HCO₃⁻] = 24 mmol/L. Totale anorganische koolstof is [CO₂*]+[HCO₃⁻]. Het opgeloste CO₂* omvat geaggregeerd koolzuur; onderliggende [H₂CO₃] wordt niet apart berekend. Geen Hb-, chloride-, fosfaat-, eiwitbuffering, gasuitwisseling, ventilatie of orgaanfysiologie in het rekenmodel; hemoglobine wordt apart conceptueel uitgelegd. Bepaalde modelwaarden zijn illustratief en niet bedoeld als medische voorspelling. De waarde van K′z is een concentratieconstante; niet gelijk aan een dimensieloos bindingsquotiënt.
+
+## Referentieboek
+Het door de docent beschikbaar gestelde bestand `Leerboek scheikunde 6vwo.pdf` is in de Projectbestanden gevonden (195 pagina’s). Tekstzoekopdrachten naar ‘hemoglobine’, ‘zuurstof’ en ‘bloed’ leverden geen bruikbare hits op in de beschikbare tekstindex. Claims over exacte paragrafen of boekformuleringen worden daarom NIET gedaan. **Vervolg:** controleer relevante gescande pagina’s visueel en stem uitleg, leerdoelen, vaktaal en hints daarop af; formuleer originele uitleg in eigen woorden.
+
+## Controle
+Direct uitgevoerde controles voor extra CO₂ = 0, 1, 5, 15 en 30 mmol/L: massa-/ladingsbalans tot numerieke afronding, pH neemt af (7,40 → 5,99), en K′z quotiënt constant binnen ≈ 10⁻¹⁵ relatieve fout. Node-tests zijn geschreven maar niet volledig uitgevoerd. Browsertests en toegankelijkheidsacceptatie staan open.
+
+## Volgende ronde
+1. Grafiek voor [CO₂*], [HCO₃⁻] en [H₃O⁺] toevoegen, logoptie en modeltekst verbeteren.
+2. Koppelen aan gecontroleerde boekuitleg en stapsgewijze hints.
+3. Onafhankelijke zuurstofbezettingscurve (coöperatief Hb-model met pH-afhankelijkheid) apart bouwen en fysisch plausibel testen.
+4. Node-, Chromium desktop/tablet/mobiel en algemene regressies; docentacceptatie, daarna pas merge.
