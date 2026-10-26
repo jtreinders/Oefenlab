@@ -1,0 +1,726 @@
+{
+  "synthetic": true,
+  "generatorVersion": "2.4.0",
+  "rows": [
+    {
+      "skillId": "a.mul",
+      "tier": 1,
+      "correct": false,
+      "helped": true
+    },
+    {
+      "skillId": "a.divide",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.missing",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.remainder",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.context",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.order",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.recognize",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.equivalent",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.simplify",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.compare",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.order",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.add",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.subtract",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.quantity",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.read",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.fill",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.point",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.formula",
+      "tier": 1,
+      "correct": true,
+      "helped": true
+    },
+    {
+      "skillId": "c.graph",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.interpret",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.003",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.004",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.006",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.007",
+      "tier": 1,
+      "correct": false,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.008",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.009",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.002",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.005",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.036",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.037",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.038",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.039",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.042",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.040",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.041",
+      "tier": 1,
+      "correct": true,
+      "helped": true
+    },
+    {
+      "skillId": "rk.g.043",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.001",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.002",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.003",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.004",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.mul",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.divide",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.missing",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.remainder",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.context",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.order",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.recognize",
+      "tier": 1,
+      "correct": false,
+      "helped": false
+    },
+    {
+      "skillId": "b.equivalent",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.simplify",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.compare",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.order",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.add",
+      "tier": 1,
+      "correct": true,
+      "helped": true
+    },
+    {
+      "skillId": "b.subtract",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.quantity",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.read",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.fill",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.point",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.formula",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.graph",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.interpret",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.003",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.004",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.006",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.007",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.008",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.009",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.002",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.005",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.036",
+      "tier": 1,
+      "correct": true,
+      "helped": true
+    },
+    {
+      "skillId": "rk.g.037",
+      "tier": 1,
+      "correct": false,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.038",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.039",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.042",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.040",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.041",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.043",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.001",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.002",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.003",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.004",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.mul",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.divide",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.missing",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.remainder",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.context",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "a.order",
+      "tier": 1,
+      "correct": true,
+      "helped": true
+    },
+    {
+      "skillId": "b.recognize",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.equivalent",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.simplify",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.compare",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.order",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.add",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "b.subtract",
+      "tier": 1,
+      "correct": false,
+      "helped": false
+    },
+    {
+      "skillId": "b.quantity",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.read",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.fill",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.point",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.formula",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.graph",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "c.interpret",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.003",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.004",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.006",
+      "tier": 1,
+      "correct": true,
+      "helped": true
+    },
+    {
+      "skillId": "rk.g.007",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.008",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.009",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.002",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.005",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.036",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.037",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.038",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.039",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.042",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.040",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.041",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.g.043",
+      "tier": 1,
+      "correct": false,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.001",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.002",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.003",
+      "tier": 1,
+      "correct": true,
+      "helped": false
+    },
+    {
+      "skillId": "rk.v.004",
+      "tier": 1,
+      "correct": true,
+      "helped": true
+    }
+  ]
+}
