@@ -8,7 +8,7 @@ function selecteer(keuze){
   for(const panel of panels)panel.hidden=!(keuze==='alles'||panel.dataset.bufferPanel===keuze||(keuze==='berekening'&&panel.dataset.bufferPanel==='instellen'));
   if(details){if(keuze==='berekening')details.open=true;else if(keuze!=='alles')details.open=false;}
   // De berekening deelt de rechterkolom met de actuele pH, maar heeft een eigen snelkeuze.
-  if(keuze==='berekening')details?.scrollIntoView({block:'nearest',behavior:'instant'});
+  if(keuze==='berekening')details?.scrollIntoView({block:'nearest',behavior:'auto'});
 }
 if(nav){
   nav.addEventListener('click',event=>{const knop=event.target.closest('[data-buffer-view]');if(knop&&nav.contains(knop))selecteer(knop.dataset.bufferView)});
