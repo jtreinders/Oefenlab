@@ -501,3 +501,8 @@ git diff --check: geen fouten
 PR #191 read-only head: 9760bbd2252859538d3cf75bab6da63d2d8a15b0
 merge-tree HEAD + #191: geen conflicten (tree aa52bb357fee662386f9a2892543b06ef200c41a)
 Geen merge naar main of handmatige publicatie.
+
+Gelijktijdige merge door andere actie: PR #216, 2026-10-26T11:31:19Z; merge c73e1ba5a199466b771c2b07cb9963a78db7d755.
+Actuele main c73e1ba: Rekenlab-/Rekenhuis-code en tests exact gelijk aan de hergeteste bestanden. #213 behouden.
+Main Controle en zip: run 40315691874 geslaagd. PR-integratiechecks op 9df3102 geslaagd.
+Advies: technisch GO voor .005/.007; NO-GO voor .008; geen 42-doelenleerlingacceptatie.
