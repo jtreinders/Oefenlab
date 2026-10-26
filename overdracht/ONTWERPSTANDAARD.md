@@ -33,6 +33,14 @@ Standaardvolgorde: **Uitleg → Oefenen → Vrij proberen**. De leerling mag vri
 
 De labdemo is alleen demonstratiemateriaal. De groene opdrachtachtergrond (`.content-o`) wijkt nog af van de afgesproken neutrale opdrachtkaart. Er is geen toestemming om deze standaard automatisch op bestaande applicaties toe te passen.
 
+## Aanvullende didactische navigatieafspraken (26 oktober 2026)
+
+- De drie werkvormknoppen staan consequent in de volgorde **Uitleg → Oefenen → Vrij proberen**. De volgorde is geen verplichte leerroute: leerlingen mogen vrij wisselen.
+- **Zo leer je dit** is een aparte, herkenbare ingang naar de bestaande centrale leerhulp in `site/leren/`, geen vierde werkvormtab. Toon de knop waar een inhoudelijk passende, werkende labkoppeling bestaat; controleer de koppeling per lab.
+- De standaard geopende werkvorm verschilt per lab. **Vrij proberen** heeft de voorkeur bij een direct begrijpelijke onderzoekende simulatie, met korte startinstructie en verwijzing naar Uitleg. **Uitleg** kan passender zijn bij begripsgerichte labs en **Oefenen** bij vaardigheidslabs. Een bestaande goed werkende startpagina mag voorlopig behouden blijven. Geen verplichte universele tussenpagina.
+- **Behoud de labs zoveel mogelijk intact.** Corrigeer bij afwijkende volgorde bij voorkeur de zichtbare knoppen en hun koppelingen, niet de onderliggende simulaties, oefenlogica of inhoud. Behoud invoer, voortgang en bestaande functionaliteit.
+- Beoordeel startwerkvorm, navigatie, leerhulpkoppeling en regressierisico per lab. Deze afspraak is **geen** toestemming voor een automatische sitebrede codewijziging; de bestaande scope-, test- en goedkeuringsregels blijven gelden.
+
 ## Uitzonderingen en uitvoering
 
 Straling en Reflections mogen niet worden aangepast. Stoffenlab, Formulelab en Reactielab blijven referentieapplicaties: geen wijziging zonder afzonderlijke toestemming. Toetslab-afbeeldingen houden lage prioriteit.
