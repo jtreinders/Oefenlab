@@ -230,6 +230,7 @@ function update(note){
  const r=evaluate(state),p=PAIRS[state.pair],hz=r.acid,z=r.base,ka=10**-p.pKa,ref=REFERENCES[state.pair];
  $('bronnenstatus').textContent=`Literatuur rond 25 °C: ${SOURCES[ref.source].title}. Gebruikte pKz ${fmt(p.pKa)}; referentie ${fmt(ref.reference)}. BINAS tabel 49 (298 K): Kz ${fmt(BINAS.values[state.pair].ka)} en pKz ${fmt(BINAS.values[state.pair].pKa)}. Berekende Kz = 10^(−pKz); de tabel rondt beide kolommen apart af.`;
  $('ph').textContent=fmt(r.pH);
+ $('ph-compact').textContent=fmt(r.pH);
  $('modelstatus').textContent=r.bufferRegion?'Binnen gebruikelijk verhoudinggebied (vuistregel)':r.approximateValid?'Buiten gebruikelijk verhoudinggebied':'Geselecteerde buffercomponent stoichiometrisch uitgeput';
  const stapKaart=(titel,waarde)=>{const kaart=document.createElement('section');kaart.className='buffer-stap';const kop=document.createElement('strong');kop.textContent=titel;const tekst=document.createElement('span');tekst.className='waarde';tekst.textContent=waarde;kaart.append(kop,tekst);return kaart;};
  const formule=$('live-formule');formule.replaceChildren();
