@@ -1,0 +1,2 @@
+Normale rekenopslag: zelfde actieve sessie en vraag; niet-ingediend getal verdwenen.
+Geblokkeerde rekenopslag: na vertrek geen actieve reeks hersteld.
