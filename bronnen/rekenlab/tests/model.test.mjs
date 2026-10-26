@@ -22,4 +22,3 @@ import './ratios-regressions.test.mjs';
 
 import './ratios4b-compat.test.mjs';
 import './ratios4b-regressions.test.mjs';
-import '../bouwronde4b/tests/generatoren.test.mjs';

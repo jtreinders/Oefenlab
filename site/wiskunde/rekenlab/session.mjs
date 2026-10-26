@@ -75,7 +75,7 @@ export class Practice {
    if(!found)throw Error('Afrondstructuur niet bereikbaar op dit niveau');
   }
   // Alle zes conceptuele structuren aanbieden; contextwissels tellen niet als bewijs.
-  if(['rk.v.005','rk.v.007'].includes(id)){
+  if(id==='rk.v.005'){
    const structures=this.config.coveragePolicies[id].allowedStructures.filter(key=>key.startsWith(variant+':'));
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];

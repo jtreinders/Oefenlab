@@ -1,6 +1,6 @@
 # Rekenlab bouwronde 4B — integratie van twee vaardigheden
 
-Basis: main `cdc1f4c35a7747be7821f52646ec9d4b734cedd3`, inclusief #187, #190 en Rekenhuis #181. Eigen branch `codex/rekenlab-bouwronde4b-integratie`. Geen handmatige publicatie en geen wijzigingen aan Rekenhuis, hosting of workflows.
+Basis: main `cdc1f4c35a7747be7821f52646ec9d4b734cedd3`, inclusief #187, #190 en Rekenhuis #181. Eigen branch `codex/rekenlab-bouwronde4b-integratie`, zelfstandige [PR #216](https://github.com/jtreinders/Oefenlab/pull/216). Geen handmatige publicatie en geen wijzigingen aan Rekenhuis, hosting of workflows.
 
 ## Gedrag en bestanden
 
@@ -10,7 +10,7 @@ Alle 40 bestaande vaardigheden blijven aanwezig. Alleen `rk.v.005` (evenredighei
 
 `skills.mjs` bewaart een gesloten 2.4.0-cohort van 40 doelen. `generators.mjs` en `session.mjs` gebruiken dat cohort bij historische vragen en sessies. Het resultaatcontract blijft 1.0. Nieuwe sessies gebruiken 2.5.0, pas gekozen nadat de compatibiliteitscontrole slaagde. De oude versies 1.0.0 t/m 2.4.0 blijven ondersteund.
 
-G1: bestaande ondersteuning, concrete feedback, drie hints en verbeterpogingen. G2: zes vereiste structuren per nieuwe vaardigheid: beide handelingen maal drie relaties respectievelijk hoeveelheidsoorten. Minstens zes verschillende inhoudelijke opgaven; contextwisseling alleen levert geen structuur op. De planner spreidt ontbrekende structuren zonder bewijs te verzinnen. Op alle vijf tiers blijven alle zes bereikbaar; hoge tiers kunnen ook een discrete ankeropgave bevatten naast rationale geld-/maatopgaven. G3: zelfstandige herhaling en het eerste beheersingsfeit blijven ongewijzigd. Geen credit voor `b.quantity` of andere vaardigheden.
+G1: bestaande ondersteuning, concrete feedback, drie hints en verbeterpogingen. G2: voor evenredigheid zijn beide handelingen maal drie relaties vereist, dus zes structuren. Voor het geheel uit een breukdeel tellen uitsluitend de twee handelingen `geheel` en `aanvullen`; aantallen, geld en maten zijn contexten en leveren geen extra structuurcredit. Beide doelen vragen minstens zes verschillende inhoudelijke opgaven. De planner spreidt ontbrekende relaties bij evenredigheid zonder bewijs te verzinnen. Op alle vijf tiers zijn de vereiste structuren bereikbaar; hoge tiers kunnen ook een discrete ankeropgave bevatten naast rationale geld-/maatopgaven. G3: zelfstandige herhaling en het eerste beheersingsfeit blijven ongewijzigd. Geen credit voor `b.quantity` of andere vaardigheden.
 
 ## Historische compatibiliteit
 
@@ -30,4 +30,10 @@ Zie [testverslag](rekenlab-bouwronde4b-integratie/testresultaten.txt) en de synt
 
 De lokale WebKit-download is beschikbaar, maar benodigde systeembibliotheken ontbreken. Automatische goedkeuringscontrole heeft installatie geweigerd omdat die brede, blijvende systeempakketwijzigingen veroorzaakt. Geen omweg gebruikt. Chromium wordt wel werkelijk uitgevoerd. Geen fysieke apparaten, schermlezer, formele normering of leerlingobservaties.
 
-Het definitieve GO/NO-GO en de concrete testuitslagen worden na afronding hieronder vastgelegd. PR blijft zelfstandig en wordt niet automatisch gemergd vanuit deze opdracht.
+Lokale eindcontrole: **255/255 Rekenlab-runtime-/historietests, 105/105 zelfstandige ontwerptests (200.000 opgaven), 92/92 Rekenhuis-tests**. De nieuwe runtime is onafhankelijk over 40.000 vragen gecontroleerd; 247.500 volledige historische 2.4.0-vragen en 40 saves zijn behouden. De eerdere fixtures blijven exact gelijk. Bronbouw 32/32, browserbouw 50/50 en lichte controle van 109 HTML-bestanden slagen.
+
+Chromium: mobiele basisroutes op 375/390/430/1280; 4B 80 UI-gevallen en acht reeksen, daarna definitieve hertest op 390/1280 (40 gevallen, vier reeksen) na afbakening van context en structuur. Brede regressies 407 + 60 gevallen; 4A 160 gevallen en acht reeksen; decimalen 352 gevallen en acht reeksen. Geen consolefouten, 404 of externe verzoeken. Rekenhuis controleert saves 1–5, permanente bonus, import/export, tabs, quota en tabsluiting vóór/na JSON-write. Algemene browsertest: 92 pagina's in orde, alleen de twee bekende Schakelingenlab-scrollwaarschuwingen. De [dekkingsmatrix](rekenlab-bouwronde4b-integratie/dekking.md) en [visuele controle](rekenlab-bouwronde4b-integratie/visuele-controle.md) maken de grenzen inzichtelijk.
+
+**Advies: GO voor technische integratie van uitsluitend .005/.007 zodra de GitHub-controles op deze PR groen zijn, inclusief de bestaande mobiele ingang met Chromium en WebKit. NO-GO voor merge zolang een van die controles ontbreekt of faalt. NO-GO voor activering van .008.** Het 40-doelenpakket uit #191 is geen 42-doelenacceptatie; een brede leerlingproef met 42 vereist passende afzonderlijke didactische acceptatie. De lokale testuitslagen zijn geen bewijs van onderwijseffect of formele niveaunormering.
+
+Deze opdracht levert de PR ter beoordeling op; geen automatische merge of handmatige publicatie.
