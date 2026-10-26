@@ -19,15 +19,17 @@ def main():
     page.goto(f'http://127.0.0.1:{server.server_port}/scheikunde/buffers/bloed.html',wait_until='load')
     page.locator('#waarden').wait_for(state='visible')
     assert '7,40' in page.locator('#waarden').inner_text()
-    page.locator('#co2').fill('15')
+    page.locator('#co2').evaluate("(el) => {el.value='15'; el.dispatchEvent(new Event('input',{bubbles:true}))}")
     assert '6,27' in page.locator('#waarden').inner_text()
     page.locator('#hint').click()
     assert 'K′z' in page.locator('#feedback').inner_text()
     page.locator('#leerpadOpties button').first.click()
     assert not page.locator('#leerpadVerder').is_disabled()
     page.locator('#leerpadVerder').click()
-    page.locator('#hbPh').fill('710')
+    page.locator('#hbPh').evaluate("(el) => {el.value='710'; el.dispatchEvent(new Event('input',{bubbles:true}))}")
     assert page.locator('#hbGrafiek path').count()>=2
+    assert page.locator('#verstoringStatus').inner_text().find('Q / K′z')>=0
+    assert page.locator('#concentratieGrafiek path').count()>=2
     assert not errors,errors
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),'Horizontale overloop'
     page.close()
