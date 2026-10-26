@@ -1,0 +1,1 @@
+{"phase": "before-evaluation", "url": "about:blank", "pending": ["https://www.jtreinders.nl/scheikunde/buffers/"], "failed": [], "navigation": "Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://www.jtreinders.nl/scheikunde/buffers/\", waiting until \"networkidle\"\n"}

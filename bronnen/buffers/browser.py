@@ -26,7 +26,7 @@ with sync_playwright() as p:
     if os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE'):
         args['executable_path']=os.environ['PLAYWRIGHT_CHROMIUM_EXECUTABLE']
     browser=p.chromium.launch(**args)
-    for label,w,h in [('desktop',1280,900),('mobiel',390,844),('tablet',768,1024)]:
+    for label,w,h in [('desktop',1365,850),('mobiel',390,844),('tablet',768,1024)]:
         context=browser.new_context(viewport={'width':w,'height':h},locale='nl-NL',reduced_motion='reduce')
         context.add_init_script('Math.random=()=>0.1')
         page=context.new_page()
@@ -36,6 +36,9 @@ with sync_playwright() as p:
         page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
         page.on('request',lambda r:external.append(r.url) if not r.url.startswith((BASE,'data:','blob:','about:')) else None)
         page.goto(URL,wait_until='networkidle')
+        page.wait_for_timeout(2200)
+        assert page.evaluate('window.__labStarted === true')
+        assert page.locator('#lab-start-fout').count()==0
         assert page.locator('#stappen-teller').inner_text()=='Stap 1 van 5'
         assert page.locator('body').get_attribute('data-vak')=='scheikunde'
         assert 'Atkinson' in page.locator('body').evaluate('(e)=>getComputedStyle(e).fontFamily')
@@ -63,7 +66,7 @@ with sync_playwright() as p:
             for selection in ([.01,.26,.51,.76] if level==1 else [.01,.21,.41,.61,.81,.99] if level==2 else [(i+.1)/10 for i in range(10)]):
                 page.evaluate('(x)=>Math.random=()=>x',selection)
                 page.locator('#nieuwe-vraag').click()
-                q=page.evaluate("async ([level,x])=>(await import('./rekenleerpad.mjs')).makeQuestion(level,()=>x)",[level,selection])
+                q=page.evaluate("async ([level,x])=>(await import('./rekenleerpad.js')).makeQuestion(level,()=>x)",[level,selection])
                 assert page.locator('#vraagtekst').inner_text()==q['question']
                 page.locator('#antwoord').fill('ongeldig');page.locator('#controleer').click()
                 assert 'geldig getal' in page.locator('#oefen-feedback').inner_text()
@@ -74,7 +77,7 @@ with sync_playwright() as p:
                 assert page.locator('#controleer').is_disabled()
         record(f'{label}: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole')
         page.evaluate('Math.random=()=>.1')
-        cases=page.evaluate("async ()=>(await import('./verdieping.mjs')).cases")
+        cases=page.evaluate("async ()=>(await import('./verdieping.js')).cases")
         for i,c in enumerate(cases):
             page.locator('#casus').select_option(str(i))
             for s in c['steps']:
@@ -90,7 +93,7 @@ with sync_playwright() as p:
         page.locator('#reden-volgende').click();page.locator('#reden-opties button').first.click()
         assert 'Correct.' in page.locator('#reden-feedback').inner_text()
         page.locator('#combi-nieuw').click()
-        combined=page.evaluate("async ()=>(await import('./gecombineerde-casus.mjs')).makeCombinedCase(()=>.1)")
+        combined=page.evaluate("async ()=>(await import('./gecombineerde-casus.js')).makeCombinedCase(()=>.1)")
         page.locator('#combi-controleer').click()
         assert page.locator('#combi-volgende').is_disabled()
         for s in combined['checks']:
@@ -106,7 +109,7 @@ with sync_playwright() as p:
         page.locator('#vrij-nieuw').click();assert page.locator('#vrij-reactie').input_value()==''
         record(f'{label}: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring')
         # Six first-time correct answers advance two levels; original bug advanced again at #4.
-        exam=page.evaluate("async ()=>(await import('./examenopgaven.mjs')).maakExamenopgave(()=>.1)")
+        exam=page.evaluate("async ()=>(await import('./examenopgaven.js')).maakExamenopgave(()=>.1)")
         for i in range(6):
             for j,s in enumerate(exam['steps']):page.locator(f'#exam-in-{j}').fill(str(s['answer']))
             page.locator('#exam-check').click();assert 'Correct:' in page.locator('#exam-feedback').inner_text()
@@ -128,7 +131,7 @@ with sync_playwright() as p:
         for pair in pair_ids:
             page.locator('#paar').select_option(pair)
             before=number(page.locator('#ph').inner_text())
-            ref=page.evaluate("async pair=>(await import('./buffer-engine.mjs')).evaluate((await import('./buffer-engine.mjs')).createBuffer({pair}))",pair)
+            ref=page.evaluate("async pair=>(await import('./buffer-engine.js')).evaluate((await import('./buffer-engine.js')).createBuffer({pair}))",pair)
             close(before,ref['pH'])
             assert 'overige evenwichten ontbreken' not in page.locator('#live-formule').inner_text()
             assert page.locator('#structuur title').count()==1
@@ -188,6 +191,16 @@ with sync_playwright() as p:
     assert pg.locator('#hulpstappen').is_visible()
     pg.locator('[data-tab=proberen]').click();pg.locator('#base').click();assert pg.locator('#ph').inner_text()!='—'
     record('geblokkeerde localStorage: uitleg, oefenen en experiment blijven bruikbaar')
+    # Een ontbrekende hoofdmodule moet de bestaande foutmelding blijven geven.
+    broken=browser.new_context()
+    pg=broken.new_page()
+    pg.route('**/buffers/app.js',lambda route:route.abort())
+    pg.goto(URL,wait_until='networkidle')
+    pg.locator('#lab-start-fout').wait_for(state='visible')
+    assert pg.evaluate('window.__labStarted !== true')
+    assert 'De interactieve module is niet gestart.' in pg.locator('#lab-start-fout').inner_text()
+    broken.close()
+    record('ontbrekende hoofdmodule: zichtbare foutmelding, geen onterechte succesmarkering')
     version=browser.version
     browser.close()
 OUT.mkdir(exist_ok=True)
