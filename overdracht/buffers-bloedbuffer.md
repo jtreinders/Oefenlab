@@ -43,3 +43,10 @@ Direct uitgevoerde controles voor extra CO₂ = 0, 1, 5, 15 en 30 mmol/L: massa-
 - 147 **direct uitgevoerde modelcontroles** op de actuele modules geslaagd: 61 balans/evenwichtsgevallen, 60 pH-monotoniciteitsgevallen, 21 Hb-Bohr-punten, vijf oefenantwoorden. Dit is geen volledige Node-testuitvoering.
 - `bronnen/buffers/bloed-browser.py` toegevoegd voor Chromium desktop/tablet/mobiel; test de initiële pH, CO₂-regelaar, hint, stapvoortgang, Hb-plot, JS-fouten en horizontale overloop. Nog niet gedraaid.
 - Volgende stap: `python3 bronnen/buffers/build.py --check`, `node --test bronnen/buffers/*.test.mjs`, `python3 bronnen/buffers/bloed-browser.py` én bestaande Buffers-/site-regressies uitvoeren. Daarna visuele acceptatie en concrete leerboekpagina's beoordelen. PR blijft draft, niet mergen.
+
+## Vijfde ronde – reactiequotiënt Q zichtbaar (26 oktober 2026)
+- Nieuwe modelmodule `bloed-verstoring.mjs` in bron en runtime plus `bloed-verstoring.test.mjs`: berekent het reactiequotiënt onmiddellijk na een gedachte-experiment met extra CO₂, vóór aanpassing van andere concentraties, en vergelijkt dat met het opnieuw ingestelde evenwicht.
+- Leerlingen zien nu in de app dat `Q/K′z` direct na verstoring kleiner dan 1 wordt, maar bij nieuw evenwicht weer 1 is. De waarde van K′z verandert niet. Er is expliciet vermeld dat dit geen tijdsverloop of medisch model is.
+- Directe numerieke verificatie bij 0; 0,1; 1; 10; 30 mmol/L extra CO₂: berekende Q/K′z meteen na toevoeging circa 1,000; 0,923; 0,546; 0,107; 0,039. Na evenwichtsherstel telkens 1 binnen afronding.
+- Onbedoelde letterlijke backslash-n in de eerste UI-wijziging aangetroffen en onmiddellijk in bron en distributie hersteld.
+- Geen Node-/Chromium-/volledige buildruns uitgevoerd. PR blijft een concept; boekafstemming en acceptatie staan open.
