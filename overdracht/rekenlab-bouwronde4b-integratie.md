@@ -38,6 +38,14 @@ Chromium: mobiele basisroutes op 375/390/430/1280; 4B 80 UI-gevallen en acht ree
 
 Deze opdracht levert de PR ter beoordeling op; geen automatische merge of handmatige publicatie.
 
+## Hercontrole op actuele main, 26 oktober 2026
+
+De bestaande zelfstandige PR #216 is voortgezet om een dubbele integratie-PR te voorkomen. Main `6ce7399` is zonder conflicten in de eigen integratiebranch opgenomen. Sinds de vorige basis `cdc1f4c` is alleen Buffers (#218) veranderd. Rekenlab- en Rekenhuis-productcode, bronnen en tests zijn bytegelijk aan de eerder groen gecontroleerde integratiecommit `9df3102`. De zelfstandige makers .005/.007 zijn eveneens ongewijzigd ten opzichte van main.
+
+De voorgangers #187 en #190 zijn opnieuw als gemergd bevestigd. PR #191 staat nog op `9760bbd2252859538d3cf75bab6da63d2d8a15b0`; een nieuwe read-only samenvoegsimulatie met de bijgewerkte integratiebranch slaagt zonder tekstconflict. De branch van #191 is niet gewijzigd. De hierboven beschreven versiegrens en open didactische punten blijven gelden.
+
+De herhaalde lokale controle slaagt: 255/255 Rekenlab-modeltests (inclusief de historische vergelijking en 40 hervatte saves), 105/105 makersuite en 82/82 Rekenhuis-modeltests. Dit zijn de daadwerkelijk gerapporteerde aantallen van deze hercontrole; voor Rekenhuis vervangt 82 het eerder handmatig vermelde aantal 92. Chromium slaagt voor 80 gevallen op 375/390/430/1280 px en acht volledige reeksen, zonder console-/netwerkfouten. Bronbouw 32/32, browserbouw 50/50, algemene controle van 110 HTML-bestanden en git diff --check slagen. Zie [hercontrolelog](rekenlab-bouwronde4b-integratie/hercontrole-actuele-main.txt). De eerdere brede browserregressies en WebKit-CI blijven als afzonderlijk bewijs op commit 9df3102 behouden; de verplichte PR-checks worden na deze update opnieuw uitgevoerd. Tot die checks groen zijn, blijft het mergeadvies NO-GO. Er is geen nieuwe generatorversie gekozen, geen merge naar main uitgevoerd en niet handmatig gepubliceerd.
+
 ## Correctie van een bestaande Rekenhuis-browsertest
 
 De eerste GitHub-Rekenhuis-run op `5fb8dad` faalde bij de 4D-tuinproef op 768 px: de normale save werd als `null` vastgelegd terwijl het muntentekstje al zichtbaar was. De asynchrone eerste opslag was toen nog niet klaar. Het oorspronkelijke testbestand was bytegelijk aan main (blob `fc8b46df993b8c51f4f0a02e038357e430838155`); geen Rekenhuis-productcode of tuinproef was door deze integratie veranderd. Zie [eerste run](https://github.com/jtreinders/Oefenlab/actions/runs/40275313605).
