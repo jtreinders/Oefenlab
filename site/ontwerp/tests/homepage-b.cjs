@@ -457,7 +457,11 @@ function contrast(foreground, background) {
         new Function('document','window','location',script)(doc,sandboxWindow,{href:appUrl});
         return doc.querySelector('a').href;
       },{script:terug,appUrl:new URL(item.bestand,siteRoot).href,siteRoot});
-      assert.equal(result,siteRoot+'index.html#'+originalSubject(item),item.titel);
+      const subject=originalSubject(item);
+      // Beide ondersteunde vakfragmenten filteren hetzelfde vak; PR #225 kiest #vak-.
+      assert.ok([siteRoot+'index.html#'+subject,siteRoot+'index.html#vak-'+subject].includes(result),item.titel+': '+result);
+      await page.goto(result);
+      await checkTitles(catalog.filter(x=>subjectOf(x)===subject||(new URL(result).hash==='#wiskunde'&&subjectOf(x)==='rekenen')));
     }
     await page.goto(url);
   });
