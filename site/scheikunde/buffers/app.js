@@ -1,3 +1,4 @@
+import {indicatorKleur} from './indicator.js';
 
 import {createBuffer,addReagent,evaluate,PAIRS} from "./buffer-engine.js";
 import {graphData,axisRange} from "./grafieken.js";
@@ -163,15 +164,6 @@ function init(){
 }
 const ns='http://www.w3.org/2000/svg';
 function el(svg,tag,attrs,text){const x=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,String(v)));if(text!==undefined)x.textContent=text;svg.append(x);return x;}
-function indicatorKleur(ph,keuze){
- const mix=(a,b,t)=>{const aa=a.match(/.{2}/g).map(x=>parseInt(x,16)),bb=b.match(/.{2}/g).map(x=>parseInt(x,16));return '#'+aa.map((v,i)=>Math.round(v+(bb[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('')};
- const schaal=(onder,boven,a,b)=>mix(a,b,(ph-onder)/(boven-onder));
- if(keuze==='btb')return schaal(6,7.6,'fbe887','7ab8df');
- if(keuze==='methyloranje')return schaal(3.1,4.4,'f4aaaa','f7e194');
- if(keuze==='fenolftaleine')return schaal(8.2,10,'ffffff','eda5c8');
- if(keuze==='lakmoes')return schaal(4.5,8.3,'f1aaaa','a5bee9');
- return '#ffffff';
-}
 function drawParticles(r,p){
  const svg=$('deeltjes');svg.replaceChildren();
  const keuze=$('indicator')?.value||'geen';
