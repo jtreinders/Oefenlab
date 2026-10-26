@@ -13,3 +13,6 @@
 3. Controle op contrast en grote tekstwaarden en 0–100%-grenzen.
 4. Visuele afstemming op Daniellcel uit PR #206.
 5. Geen publicatie totdat PR #214 gevalideerd is; PR #201 blijft concept.
+
+## Vergelijken toegevoegd
+Nieuwe vijfde werkvorm vergelijkt drie fictieve opslagmethoden op teruggeleverde MJ, rendement, MJ/kg en MJ/L bij gelijk begin van 10 MJ. Bewust geen ongegronde werkelijke materiaalgegevens. Onafhankelijke berekeningsmodule `energie-vergelijken.mjs` en Node-test toegevoegd. Browser- en Node-tests nog uit te voeren; PR blijft draft.
