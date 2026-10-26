@@ -5,7 +5,7 @@ module.exports=async function({browser,base,failures=[],out}){
  for(const width of [390,768,1280]){
   const context=await browser.newContext({viewport:{width,height:1024},deviceScaleFactor:width===1280?1:2,hasTouch:width!==1280,acceptDownloads:true});const pg=await context.newPage();
   pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base+'/')&&!/^(data:|blob:)/.test(r.url()))failures.push('extern '+r.url());});
-  await pg.goto(url);await pg.locator('#coins').waitFor();const normal=await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1'));
+  await pg.goto(url);await pg.locator('#storage-status').filter({hasText:'bewaard'}).waitFor();const normal=await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1'));assert.notEqual(normal,null,'Eerste opslag moet klaar zijn vóór de isolatievergelijking');
   await pg.goto(url+'?tuinproef=1');await pg.waitForLoadState('networkidle');assert.equal(await pg.locator('#garden-trial').isVisible(),true);assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);
   const state=async()=>{await pg.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')!=='true');return pg.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);};const initial=await state();assert.equal(initial.inventory.length,8);assert.equal(initial.spentCoins,995);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(out){await fs.mkdir(out,{recursive:true});await pg.locator('#world').screenshot({path:path.join(out,`tuin-${width}.png`)});await pg.screenshot({path:path.join(out,`spelen-${width}.png`),fullPage:true});}

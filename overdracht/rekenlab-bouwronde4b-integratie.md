@@ -1,6 +1,6 @@
 # Rekenlab bouwronde 4B — integratie van twee vaardigheden
 
-Basis: main `cdc1f4c35a7747be7821f52646ec9d4b734cedd3`, inclusief #187, #190 en Rekenhuis #181. Eigen branch `codex/rekenlab-bouwronde4b-integratie`, zelfstandige [PR #216](https://github.com/jtreinders/Oefenlab/pull/216). Geen handmatige publicatie en geen wijzigingen aan Rekenhuis, hosting of workflows.
+Basis: main `cdc1f4c35a7747be7821f52646ec9d4b734cedd3`, inclusief #187, #190 en Rekenhuis #181. Eigen branch `codex/rekenlab-bouwronde4b-integratie`, zelfstandige [PR #216](https://github.com/jtreinders/Oefenlab/pull/216). Geen handmatige publicatie en geen wijzigingen aan Rekenhuis-productcode, hosting of workflows.
 
 ## Gedrag en bestanden
 
@@ -37,3 +37,9 @@ Chromium: mobiele basisroutes op 375/390/430/1280; 4B 80 UI-gevallen en acht ree
 **Advies: GO voor technische integratie van uitsluitend .005/.007 zodra de GitHub-controles op deze PR groen zijn, inclusief de bestaande mobiele ingang met Chromium en WebKit. NO-GO voor merge zolang een van die controles ontbreekt of faalt. NO-GO voor activering van .008.** Het 40-doelenpakket uit #191 is geen 42-doelenacceptatie; een brede leerlingproef met 42 vereist passende afzonderlijke didactische acceptatie. De lokale testuitslagen zijn geen bewijs van onderwijseffect of formele niveaunormering.
 
 Deze opdracht levert de PR ter beoordeling op; geen automatische merge of handmatige publicatie.
+
+## Correctie van een bestaande Rekenhuis-browsertest
+
+De eerste GitHub-Rekenhuis-run op `5fb8dad` faalde bij de 4D-tuinproef op 768 px: de normale save werd als `null` vastgelegd terwijl het muntentekstje al zichtbaar was. De asynchrone eerste opslag was toen nog niet klaar. Het oorspronkelijke testbestand was bytegelijk aan main (blob `fc8b46df993b8c51f4f0a02e038357e430838155`); geen Rekenhuis-productcode of tuinproef was door deze integratie veranderd. Zie [eerste run](https://github.com/jtreinders/Oefenlab/actions/runs/40275313605).
+
+`bronnen/rekenhuis/tests/browser-garden-quality.cjs` wacht nu op de melding dat opslag wordt bewaard, die pas na de eerste opslagtransactie verschijnt. Een extra assertie eist een niet-lege uitgangssave. De bestaande exacte vergelijking na spelen/import/terugkeer blijft staan. Geen ruimere tolerantie of verwijderde controle. De race is lokaal expliciet opgewekt met een eerste lock die 1000 ms wacht: het muntentekstje verschijnt vóór de save, de opslagmelding erna. Daarna slagen de volledige 4D-proeven op 390/768/1280 en de geblokkeerde opslagroute. Deze uitsluitend testmatige correctie ondersteunt de gevraagde regressiecontrole van de Rekenhuis-koppeling.

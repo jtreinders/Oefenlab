@@ -592,3 +592,10 @@ LET OP  natuurkunde/schakelingenlab/practicum.html: op 390 px breed is de pagina
 LET OP  natuurkunde/schakelingenlab/schakelingenlab.html: op 390 px breed is de pagina 615 px (horizontaal scrollen)
 92 pagina's in orde, 2 punt(en) om op te letten.
 
+
+Aanvullende geïsoleerde reproduceerbaarheid en streng herstel van Rekenhuis-opstarttest
+Bestaande race gereproduceerd: zichtbaar muntentekstje vóór eerste save; opslagmelding wacht wel op de afgeronde save.
+4D 390px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D: geblokkeerde opslag blijft speelbaar en exporteerbaar
