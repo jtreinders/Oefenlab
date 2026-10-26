@@ -1,13 +1,19 @@
 """Read-only vergelijking van uitvoerbare bestanden met de publieke hosting."""
 import concurrent.futures
+import argparse
 import hashlib
 import json
 import pathlib
 import sys
+import subprocess
 import urllib.request
 from datetime import datetime, timezone
 
 root = pathlib.Path(__file__).resolve().parents[3]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=pathlib.Path,
+                    default=root / 'overdracht/rekenlab-fase3a-40/productiecontrole.json')
+args = parser.parse_args()
 site = root / 'site'
 base = 'https://jtreinders.nl/'
 files = sorted(p for app in ['rekenlab', 'rekenhuis']
@@ -34,9 +40,11 @@ def compare(path):
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
     rows = list(pool.map(compare, files))
 result = {'checkedAt': datetime.now(timezone.utc).isoformat(), 'base': base,
+          'checkoutRevision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
           'scope': 'HTML/CSS/JS in beide appmappen, inclusief browserdistributies; geen assets, gedeelde bestanden of onuitgevoerde mjs-bronnen',
           'files': rows, 'equal': all(row['equal'] for row in rows)}
-target = root / 'overdracht/rekenlab-fase3a/productiecontrole.json'
+target = args.output
+target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(json.dumps(result, indent=2) + '\n')
 print(f"{sum(r['equal'] for r in rows)}/{len(rows)} gelijk; {target}")
 sys.exit(0 if result['equal'] else 1)
