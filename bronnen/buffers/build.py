@@ -1,23 +1,26 @@
-"""Kopieer alleen de statische applicatie; geen tests of bouwcode naar site/."""
+"""Bouw statische HTML, modelmodules en Plesk-compatibele JS-modules."""
 from pathlib import Path
-import shutil
 import sys
+import re
 
 source = Path(__file__).resolve().parent
 target = source.parents[1] / 'site/scheikunde/buffers'
 files = [*source.glob('*.html'), *[p for p in source.glob('*.mjs') if not p.name.endswith('.test.mjs')]]
+expected = {}
+for p in files:
+    expected[p.name] = p.read_bytes()
+    if p.suffix == '.mjs':
+        expected[p.with_suffix('.js').name] = re.sub(r"(['\"])([^'\"\n]+)\.mjs\1", lambda m: m[1]+m[2]+'.js'+m[1], p.read_text()).encode()
 if '--check' in sys.argv:
-    # Compatibiliteit: bestaande .js-runtimebestanden worden door een andere distributiestap beheerd.
-    expected = {p.name for p in files}
-    actual = {p.name for p in target.iterdir() if p.suffix in ('.mjs', '.html')}
-    assert actual == expected, f'Onverwachte/ontbrekende runtimebestanden: {actual ^ expected}'
-    for p in files:
-        assert p.read_bytes() == (target / p.name).read_bytes(), f'Verouderde distributie: {p.name}'
-    print('Bron en distributie zijn gelijk.')
+    actual = {p.name for p in target.iterdir()}
+    assert actual == set(expected), f'Onverwachte/ontbrekende runtimebestanden: {actual ^ set(expected)}'
+    for name, data in expected.items():
+        assert data == (target / name).read_bytes(), f'Verouderde distributie: {name}'
+    print(f'Bron en distributie zijn gelijk; {len(expected)} HTML/MJS/JS-bestanden gecontroleerd.')
 else:
     target.mkdir(parents=True, exist_ok=True)
     for p in target.glob('*.test.mjs'):
         p.unlink()
-    for p in files:
-        shutil.copyfile(p, target / p.name)
-    print(f'{len(files)} applicatiebestanden gekopieerd.')
+    for name, data in expected.items():
+        (target / name).write_bytes(data)
+    print(f'{len(expected)} applicatiebestanden geschreven.')

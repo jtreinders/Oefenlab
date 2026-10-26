@@ -57,3 +57,122 @@ Direct uitgevoerde controles voor extra CO₂ = 0, 1, 5, 15 en 30 mmol/L: massa-
 - Playwrighttest gerepareerd: `input[type=range]` wordt nu via `value` en een `input`-event bediend in plaats van de niet-ondersteunde `fill()`-methode. Controle op de Q-verklaring en concentratiegrafiek toegevoegd.
 - `bloed-integratie.test.mjs` toegevoegd om ontbrekende bron-/runtimebestanden en vereiste UI-onderdelen bij een volgende wijziging te detecteren.
 - Openstaand: Node-suite uitvoeren, Chromium desktop/tablet/mobiel uitvoeren en screenshots beoordelen, volledig bestaand Buffersleerpad regressietesten, boekpassages visueel controleren, docentacceptatie. PR blijft draft en mag nog niet worden gemerged.
+
+## Technische publicatieacceptatie — 26 oktober 2026
+
+Deze acceptatieronde vervangt de eerdere meldingen ‘niet uitgevoerd’ en ‘draft’
+voor de hieronder daadwerkelijk uitgevoerde technische controles. Opdracht van JT:
+volledige acceptatie op bestaande PR #218, herstel en zelfstandig mergen wanneer
+alle relevante controles groen zijn. Geen nieuwe PR of publicatieworkflow.
+
+### Uitgevoerde controles
+
+Bewijs: `bronnen/buffers/controle/bloed-acceptatie/`.
+
+- `python3 bronnen/buffers/build.py --check`: geslaagd; **34** HTML-/MJS-/JS-bestanden
+  bytegewijs gecontroleerd. De bestaande JS-runtime van Buffers blijft bytegelijk.
+- `node --test bronnen/buffers/*.test.mjs`: **16/16 testbestanden** geslaagd.
+  Aanvullend met `--test-isolation=none`: **119/119 testresultaten**, **0 fouten,
+  0 skips** (inclusief het oorspronkelijke zelfstandige verdiepingsscript).
+- Nieuwe onafhankelijke acceptatietest: alle 61 standen van de CO₂-regelaar,
+  koolstofmassabalans, ladingsbalans inclusief water/vaste ionen, Kw, pH,
+  Henderson-Hasselbalch met evenwichtsconcentraties, constante K′z, Q direct na
+  verstoring en Q=K′z na herstel. Verder P50/50%-bezetting, monotone O₂-binding,
+  Bohr-effect en iedere goede/foute antwoordkeuze van de vijf oefenstappen.
+- `python3 tools/controleer.py`: **110 HTML-bestanden, 43 onderdelen; alles in orde**.
+- `python3 bronnen/buffers/bloed-browser.py`: **108/108 controles**, **0 fouten,
+  0 skips**, werkelijk Chromium via Playwright en lokale HTTP-server.
+  Desktop **1365×850: 36/36**; tablet **768×1024: 36/36**;
+  mobiel **390×844: 36/36**. Inclusief CO₂, pH/concentraties, Q/K′z, grafiekmarkers,
+  longen/spieren, zuurstofdruk, Hb-pH/curve, alle vijf stappen met fout/hint/goed,
+  opnieuw oefenen, voorspelvraag, reset, Enter/spatie/pijltjestoetsen en teruglink.
+  Geen JS-/consolefouten, HTTP-fouten, externe aanvragen of horizontale overloop.
+- Bestaand `browser.py`: **25/25 controlegroepen**; Uitleg, Oefenen, Vrij proberen,
+  alle acht systemen, rekenkern/grafieken, adaptiviteit, voortgang na herladen,
+  geblokkeerde localStorage, desktop/mobiel/tablet. Bestaand
+  `browser-regressie.py`: **5/5 groepen**, vier zelfstandige examenvarianten en
+  navigatie vanaf de website. Ruwe JSON en zes bestaande regressiescreenshots
+  gekopieerd naar deze acceptatiesubmap; historische controlebeelden behouden.
+- `bronnen/tests/audit-controles.py` en de vier browserregressies uit de bestaande
+  websiteworkflow (`audit-browser.py`, `bediening-browser.py`, `ruimte-browser.py`,
+  `animatie-herstel-browser.py`): allemaal exitcode **0**.
+- Homepage B2: **43/43 controles**; JSON en beelden in `bloed-acceptatie/homepage/`.
+- `git diff --check`: geslaagd.
+
+### Screenshots en visuele beoordeling
+
+Twaalf bloedpracticumbeelden: telkens `desktop-` en `mobiel-` met
+`begin.png`, `extra-co2.png`, `ph-grafiek.png`, `concentratiegrafiek.png`,
+`zuurstofcurve.png` en `oefenen.png`. De begin-/verstoringsbeelden tonen de hele
+pagina; uitsneden maken de grafieken en feedback apart beoordeelbaar.
+Definitieve desktop- en mobiele beelden visueel bekeken: assen en teksten passen,
+geen overlap of horizontale scroll. Tablet is daadwerkelijk functioneel getest.
+
+### Gevonden fouten en herstel
+
+1. Browserstart veronderstelde een niet geïnstalleerde Playwright-browser.
+   Nu ondersteunt het script de executablevariabele en aanwezig systeem-Chromium;
+   ontbreken of falen blijft een fout, nooit een skip. Testserver/browser draaien
+   met de benodigde uitvoeringsrechten buiten de bestandssandbox.
+2. Grafieken hadden geen numerieke assen of gekozen-toestandmarker; de pH-grafiek
+   leek daardoor niet op invoer te reageren. Numerieke assen en markers toegevoegd.
+   Labels na visuele controle ruimer geplaatst, ook leesbaar op mobiel.
+3. Ontbrekende vakmarkering, systeemlettertype en een overlappende zwevende
+   terugknop: `data-vak`, gedeelde typografie en bestaande `.wrap`-aansluiting
+   hersteld. Beschrijving en lokaal data-favicon toegevoegd.
+4. Nieuwe pagina gebruikte MJS terwijl main na hostinghotfix #212 JS laadt.
+   Bloedpagina laadt nu JS; de Buffersbouw maakt en controleert alle JS-aliassen
+   met omgeschreven modulepaden. Bestaande JS-modules blijven ongewijzigd.
+   De integratietest volgt deze distributie en controleert nu ook de hintknop.
+5. De twee scenario's gebruiken een apart ingestelde Hb-pH, niet de soms sterk
+   afwijkende pH uit het gesloten bicarbonaatmodel. Dit staat nu expliciet in de
+   uitleg; geen voorstelling van een gekoppeld fysiologisch bloedmodel.
+
+### Chemie, didactiek en grenzen
+
+Bicarbonaatevenwicht, tijdelijk reactiequotiënt Q, constante schijnbare K′z,
+zuurstofbinding en Bohr-effect zijn afzonderlijk uitgelegd en getest. Expliciet:
+zuurstof verandert in dit model de bicarbonaat-K′z niet. De opbouw van verstoring
+naar Q, verschuiving, herstel en afzonderlijke Hb-binding is geschikt als
+vereenvoudigde redeneeroefening voor 6 vwo. Het model is geen medische voorspeller;
+Hb-pH is een onafhankelijke instelling. Geen kinetiek, echte longgasuitwisseling,
+volledig bloedbuffersysteem of activiteitscorrecties.
+
+`Leerboek scheikunde 6vwo.pdf` is in deze uitvoeringsomgeving niet toegankelijk:
+geen PDF aangetroffen in de beschikbare workspace. Eerdere meldingen dat het boek
+elders is gevonden zijn geen boekcontrole door deze acceptatieronde. Geen exacte
+boekparagrafen geclaimd. Niet getest: fysieke apparaten, schermlezer, Firefox/WebKit
+of leerlingen-/docentproef met het boek. Deze beperkingen zijn onderscheiden van
+wel daadwerkelijk uitgevoerde technische Chromiumacceptatie.
+
+### Samenwerking en publicatie
+
+Main bij start en hercontrole: `cdc1f4c35a7747be7821f52646ec9d4b734cedd3`.
+PR #218 startte op `06b2841ab6ccca237ca3c5847b3231b4bf0a937c` (ready, niet draft).
+Open PR's geïnventariseerd. #217 betreft titreren binnen Buffers en overlapt in
+build/index; die uitbreiding is nog niet op main en is geen voorganger van bloed.
+Bij latere integratie moeten beide HTML-links en JS-bouw behouden blijven.
+#213 bevat aparte hostingdiagnostiek en is niet overgenomen. Andere open taken
+betreffen andere labs of ontwerpen. Geen andermans branch gewijzigd, geen force-push.
+
+Definitieve gehele-websitecontrole, actuele GitHub-CI en merge-uitkomst worden
+hieronder vastgelegd zodra voltooid. Een overgeslagen CI-browserjob wordt niet
+als een geslaagde browseruitvoering geteld; daarvoor dient het daadwerkelijke
+lokale Chromiumbewijs hierboven en de gehele-website-uitvoer.
+
+### Definitief lokaal eindoordeel
+
+`tools/browsertest.py` is daadwerkelijk voltooid met systeem-Chromium:
+**93 pagina's in orde, exitcode 0**. Alleen de twee bekende mobiele
+Schakelingenlab-waarschuwingen uit AGENTS.md; geen bloed-/Bufferswaarschuwingen.
+Alle acht regressiecommando's in `regressies.json` hebben exitcode 0.
+De systeembrowser is Chromium **154.0.8037.57**. Voor de algemene websitecontrole
+is uitsluitend in een tijdelijke runner buiten de repository het browserpad
+gekozen; geen testinhoud of checks aangepast en geen skip toegepast.
+
+**Technisch gereed voor publicatie als ontwikkel-/onderwijsmodel**, binnen de
+zichtbare grenzen. Alle gevraagde lokale technische tests zijn werkelijk groen.
+Het ontbrekende boek is expliciet gemeld conform de opdracht en geen geclaimde
+boekacceptatie. GitHub-CI wordt na het pushen op de definitieve PR-commit gecontroleerd;
+alleen daarna wordt volgens het opgedragen mergebeleid gemerged. Nachtworkflow
+blijft ongewijzigd; geen handmatige of versnelde publicatie.
