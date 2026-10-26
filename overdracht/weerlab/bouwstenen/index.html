@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weerlab · Bibliotheek van het landschap</title>
+    <meta
+      name="description"
+      content="Losse grafische bouwstenen en een samengesteld proeflandschap voor het Weerlab."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../../../site/gedeeld/oefenlab.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body data-vak="aardrijkskunde">
+    <main>
+      <header>
+        <p class="eyebrow">WEERLAB / FASE 2B / STAP 3</p>
+        <h1>De onderdelen van het landschap</h1>
+        <p>
+          Een werkbank voor wolken, materialen en processen. Zelf getekend in
+          Canvas, met scherpe SVG-pijlen.
+        </p>
+        <a href="../stijlproeven/b.html">Bekijk stijlproef B</a> ·
+        <a href="LEESMIJ.md">Werking en beoordeling</a>
+      </header>
+      <section aria-labelledby="landtitel">
+        <div class="sectionkop">
+          <div>
+            <p class="eyebrow">01 / SAMENSPEL</p>
+            <h2 id="landtitel">Van zee naar berg</h2>
+          </div>
+          <span class="badge">Proefcompositie</span>
+        </div>
+        <p>
+          Het terrein en de neerslag volgen de bestaande rekenkern. Bos, beek,
+          akkers en ondergrond zijn schematisch. Licht en textuur zijn
+          decoratief.
+        </p>
+        <div class="bediening">
+          <label for="scenario">Modelvoorbeeld</label
+          ><select id="scenario">
+            <option value="standaard">2500 m · wind van zee</option>
+            <option value="laag">1000 m · wind van zee</option>
+            <option value="droog">2500 m · droge zeelucht</option>
+            <option value="omgekeerd">2500 m · wind van land</option></select
+          ><label for="proces">Procespijlen (schematisch)</label
+          ><select id="proces">
+            <option value="geen">Geen pijlen</option>
+            <option value="water">Water · doorgetrokken</option>
+            <option value="vegetatie">Planten · onderbroken</option>
+            <option value="energie">Energie · gestippeld</option>
+            <option value="lucht">Lucht · streep-punt</option>
+          </select>
+        </div>
+        <figure>
+          <div class="scene">
+            <canvas
+              id="land"
+              role="img"
+              aria-label="Berekende doorsnede met zee links, berg en binnenland rechts. Zie de beschrijving en modelwaarden onder het beeld."
+              >Canvas is niet beschikbaar. Lees de beschrijving onder dit
+              beeld.</canvas
+            ><svg
+              id="proceslaag"
+              viewBox="0 0 1000 470"
+              preserveAspectRatio="xMidYMid meet"
+              aria-hidden="true"
+            ></svg>
+          </div>
+          <figcaption id="beschrijving"></figcaption>
+        </figure>
+        <p id="status" role="status"></p>
+        <dl id="waarden" class="waarden"></dl>
+        <p>
+          Sneeuw geeft alleen aan waar het luchtpakketje 0 °C of kouder is. De
+          kern berekent geen ijsfase, sneeuwvoorraad, rivierafvoer of
+          grondwaterstroming. Wolken bestaan uit druppeltjes of ijskristallen;
+          waterdamp is onzichtbaar.
+        </p>
+      </section>
+      <section aria-labelledby="bibliotheektitel">
+        <div class="sectionkop">
+          <div>
+            <p class="eyebrow">02 / BIBLIOTHEEK</p>
+            <h2 id="bibliotheektitel">Los te gebruiken bouwstenen</h2>
+          </div>
+        </div>
+        <p>
+          Elke bouwsteen heeft eigen maat, positie en variatie. De voorbeelden
+          hieronder zijn schematisch; ze zijn geen afzonderlijke
+          modelberekeningen.
+        </p>
+        <div id="catalogus" class="catalogus"></div>
+      </section>
+      <section aria-labelledby="vergelijking">
+        <p class="eyebrow">03 / VISUELE VERGELIJKING</p>
+        <h2 id="vergelijking">Verder dan stijlproef B</h2>
+        <div class="vergelijk">
+          <figure>
+            <img
+              src="../stijlproeven/schermafbeeldingen/b-1280.png"
+              alt="Eerdere stijl B: doorsnede met ronde wolkbolletjes en regelmatige gesteentebanden."
+              loading="lazy"
+            />
+            <figcaption>
+              Stijl B · uitgangspunt: licht linksboven, doorsnede en ingetogen
+              palet.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="../referentie/chatgpt-visueel-ontwerp-2.jpg"
+              alt="Goedgekeurd kwaliteitsdoel met samenhangende wolken, gevarieerde bomen, rotslicht en waterrimpels."
+              loading="lazy"
+            />
+            <figcaption>
+              Referentie · kwaliteitsdoel voor materialen en volume. Geen
+              achtergrondmateriaal voor de tekening.
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          Deze stap vervangt losse wolkbollen door één zachte massa, gebruikt
+          drie boomvormen en varieert rotsvlakken en textuur op meerdere
+          schalen. De compositie blijft een modeldoorsnede. Extra
+          achtergrondbergen, nevel en een nieuwe app-indeling horen bij latere
+          stappen.
+        </p>
+      </section>
+      <footer>
+        Ontwerp ter visuele beoordeling · geen productieversie ·
+        <a href="LEESMIJ.md">API, controles en beperkingen</a>
+      </footer>
+    </main>
+    <script type="module" src="demo.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+onderdelen.js: 44 onderdelen in 9 vakken
+113 html-bestanden gecontroleerd
+Alles in orde.
+32 bron-/distributiebestanden in orde
+50 browsermodules in orde
+39 browsermodules in orde

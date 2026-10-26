@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1440,
+    "javascript_errors": [],
+    "http_errors": [],
+    "external_requests": [],
+    "overflow": false,
+    "acceptance": "passed"
+  },
+  {
+    "width": 768,
+    "javascript_errors": [],
+    "http_errors": [],
+    "external_requests": [],
+    "overflow": false,
+    "acceptance": "passed"
+  },
+  {
+    "width": 390,
+    "javascript_errors": [],
+    "http_errors": [],
+    "external_requests": [],
+    "overflow": false,
+    "acceptance": "passed"
+  },
+  {
+    "speed_displacements_per_32ms": [
+      1.20001220703125,
+      2.4000244140625,
+      4.79998779296875
+    ],
+    "axe": "passed"
+  }
+]

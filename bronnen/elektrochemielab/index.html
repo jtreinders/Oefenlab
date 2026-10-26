@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrochemielab — 6 vwo (integratieprototype)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 Arial,sans-serif;color:#1e2941;background:#f5f6fb}main{max-width:1100px;margin:auto;padding:28px 18px 64px}
+header{background:linear-gradient(125deg,#402188,#6d28d9);color:#fff;padding:26px;border-radius:18px}header h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.6rem)}
+header p{max-width:70ch;margin:0}.hint{color:#617089}.tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.card{background:#fff;border:1px solid #d7dbea;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}.card h2{margin:0;font-size:1.3rem}.card p{margin:0}.card a{margin-top:auto;display:inline-block;align-self:start;padding:11px 15px;border-radius:9px;background:#6d28d9;color:white;text-decoration:none;font-weight:bold;min-height:44px}
+.card a:hover{background:#4b19a5}.card a:focus-visible{outline:3px solid #1b2951;outline-offset:3px}button{font:inherit;min-height:44px;padding:8px 12px;border:2px solid #6d28d9;border-radius:8px;background:white;color:#4b19a5;cursor:pointer}button:focus-visible{outline:3px solid #6d28d9;outline-offset:2px}.notice{background:#fff;border-left:5px solid #9f6d17;padding:16px;border-radius:8px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}header{padding:22px 18px}}
+</style></head><body><main>
+<header><p class="tag">Oefenlab · Scheikunde · 6 vwo</p><h1>Elektrochemielab</h1><p>Onderzoek elektrochemische cellen, accu’s, brandstofcellen, energiedichtheid en de energietransitie. Gebruik de uitleg, oefenopgaven en vrij-proberen-modus in ieder onderdeel.</p></header>
+<p class="notice"><strong>Ontwikkelversie:</strong> deze leerroute bundelt bestaande prototypes. De grafische stijl, toetsdiepgang en voortgangsregistratie zijn nog niet definitief; deze pagina is nog niet op de website gepubliceerd.</p>
+<h2>Vier onderdelen van de leerroute</h2><p id="visitCount" aria-live="polite">Geopende onderdelen worden geladen.</p><button id="resetVisits" type="button">Wis overzicht geopende onderdelen</button><div class="cards">
+<article class="card" data-module-id="daniellcel"><p data-visit-status class="hint">Nog niet geopend</p><p class="tag hint">Onderdeel 1 · Redox en bronspanning</p><h2>De Daniellcel</h2><p>Onderzoek anode en kathode, elektronen door de draad, ionen via de zoutbrug en bereken E° = 1,10 V.</p><a href="./daniellcel-prototype.html">Open de Daniellcel</a></article>
+<article class="card" data-module-id="energiebronnen"><p data-visit-status class="hint">Nog niet geopend</p><p class="tag hint">Onderdeel 2 · Energiebronnen</p><h2>Batterijen, accu’s en brandstofcellen</h2><p>Vergelijk stroom leveren en opladen en onderzoek het protongeleidende membraan in een PEM-brandstofcel.</p><a href="./energiebronnen-prototype.html">Open de energiebronnen</a></article>
+<article class="card" data-module-id="energie"><p data-visit-status class="hint">Nog niet geopend</p><p class="tag hint">Onderdeel 3 · Berekeningen</p><h2>Energiedichtheid en rendement</h2><p>Reken met MJ/kg, MJ/L, kWh en samengestelde rendementen. Controleer iedere opgave.</p><a href="./energie-prototype.html">Open de rekenopgaven</a></article>
+<article class="card" data-module-id="transitie"><p data-visit-status class="hint">Nog niet geopend</p><p class="tag hint">Onderdeel 4 · Argumenteren</p><h2>Energietransitie</h2><p>Vergelijk energieroutes op nuttige energie en CO₂-uitstoot en onderbouw een keuze.</p><a href="./transitie-prototype.html">Open energietransitie</a></article>
+</div><p class="hint">De modules worden hier als aparte prototypes geopend. De navigatie is gedeeld. Alleen het openen van een onderdeel wordt lokaal bijgehouden; oefenscores en beheersing worden nog niet opgeslagen.</p>
+<script type="module" src="./module-nav.mjs"></script></main></body></html>

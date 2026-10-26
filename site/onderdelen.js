@@ -95,7 +95,7 @@ window.ONDERDELEN = [
     titel: "Rekenhuis", soort: "Spel", niveau: "Voorkennis",
     kwaliteitsstatus: "proefversie",
     tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
-    plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
+    plaatje: "img/rekenhuis.jpg", bestand: "rekenen/start/index.html"
   },
 
   /* ================= Wiskunde ================= */
@@ -413,6 +413,16 @@ window.ONDERDELEN = [
     soort: "Simulatie", niveau: "6 vwo", kwaliteitsstatus: "proefversie",
     tekst: "Onderzoek accu's, batterijen en PEM-brandstofcellen. Oefen met halfreacties, deeltjesstromen en berekeningen.",
     bestand: "scheikunde/elektrochemielab/energiebronnen.html"
+  },
+
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Enzymen",
+    soort: "Simulatie",
+    niveau: "6 vwo",
+    kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek enzym-substraatcomplexen, activeringsenergie en reactiesnelheid met interactieve modellen.",
+    bestand: "scheikunde/enzymen/"
   },
 
   /* ================= Aardrijkskunde ================= */
