@@ -26,8 +26,3 @@ button,a,select,input{touch-action:manipulation}
 
 .album-overview{margin-block:1rem}.album-overview>summary{min-height:44px;cursor:pointer;font-weight:700}.album-overview p{max-width:68ch}.album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.album-grid h4{margin-top:0}.album-grid ul{padding-left:1.3rem}.album-overview progress{width:min(100%,32rem);accent-color:var(--vak)}
 #album-overview{display:flex;flex-direction:column;gap:14px}.album-overview :is(h2,h3,h4,p,ul){margin-block:0}.album-overview h3{margin-top:1rem}
-
-/* De winkel is een hoofdweergave van dezelfde controller en catalogus. */
-.shop-route-tools{display:none}.spel-winkel .shop-route-tools{display:block}.spel-winkel .builder-layout.has-panel{grid-template-columns:minmax(0,1fr)}.spel-winkel .catalog-panel{max-height:none;overflow:visible;border-left:0}.spel-winkel .products{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.spel-winkel :is(.room-stage,.studio-heading,#location-switch,#inside-tools,#estate-tools,.selection-tools,.coordinate-details,.pupil-help,.album-overview){display:none}.spel-winkel .utility-grid>section:first-child{display:none}
-
-.spel-winkel .build-toolbar>:not(#open-shop):not(#open-inventory){display:none}
