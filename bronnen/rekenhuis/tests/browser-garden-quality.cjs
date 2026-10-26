@@ -2,7 +2,29 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 module.exports=async function({browser,base,failures=[],out}){
  const url=base+'/wiskunde/rekenhuis/',key='rekenhuis_proef_4d_v1';
- for(const width of [390,768,1280]){
+ // Houd de eerste echte Web Lock vast: zichtbare munten betekenen nog geen save.
+ // De test bepaalt het vrijgavemoment; er is geen klokafhankelijke slaap nodig.
+ const startup=await browser.newContext({viewport:{width:375,height:844}});
+ await startup.addInitScript(()=>{
+  const request=navigator.locks.request.bind(navigator.locks);
+  let first=localStorage.getItem('rekenhuis_v1')===null;
+  navigator.locks.request=(name,options,callback)=>request(name,options,async lock=>{
+   if(first){first=false;await new Promise(resolve=>{window.releaseInitialSave=resolve;});}
+   return callback(lock);
+  });
+ });
+ const opening=await startup.newPage();opening.on('pageerror',e=>failures.push(e.message));
+ await opening.goto(url);await opening.waitForFunction(()=>typeof window.releaseInitialSave==='function');
+ assert.equal(await opening.locator('#coins').textContent(),'25');
+ assert.equal(await opening.evaluate(()=>localStorage.getItem('rekenhuis_v1')),null);
+ assert.doesNotMatch(await opening.locator('#storage-status').textContent(),/bewaard/);
+ await opening.evaluate(()=>window.releaseInitialSave());
+ await opening.locator('#storage-status').filter({hasText:'bewaard'}).waitFor();
+ const firstSave=await opening.evaluate(()=>localStorage.getItem('rekenhuis_v1'));assert.notEqual(firstSave,null);
+ await opening.reload();await opening.locator('#storage-status').filter({hasText:'bewaard'}).waitFor();
+ assert.equal(await opening.evaluate(()=>localStorage.getItem('rekenhuis_v1')),firstSave);
+ await startup.close();console.log('Opstart: munten vóór eerste opslag, bevestigde save en bytegelijk herstel zonder vaste wachttijd');
+ for(const width of [375,390,430,768,1280]){
   const context=await browser.newContext({viewport:{width,height:1024},deviceScaleFactor:width===1280?1:2,hasTouch:width!==1280,acceptDownloads:true});const pg=await context.newPage();
   pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base+'/')&&!/^(data:|blob:)/.test(r.url()))failures.push('extern '+r.url());});
   await pg.goto(url);await pg.locator('#storage-status').filter({hasText:'bewaard'}).waitFor();const normal=await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1'));assert.notEqual(normal,null,'Eerste opslag moet klaar zijn vóór de isolatievergelijking');

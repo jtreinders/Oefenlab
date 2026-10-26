@@ -44,7 +44,7 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();
   for(let i=0;i<10;i++){
    await pg.locator('#progress').filter({hasText:`Opgave ${i+1} van 10`}).waitFor();const saved=await snapshot(pg),q=generate(saved.session.pending);
-   if(hint&&i===0)await pg.locator('#hint').click();
+   if(hint&&i===0){await pg.locator('#hint').click();await pg.locator('#feedback').filter({hasText:/^! /}).waitFor();assert.equal((await snapshot(pg)).session.pending.helped,true);}
    await pg.locator('#answer').fill(i<correct?q.answer.value:'fout');await pg.locator('#check').press('Enter');await pg.locator('#next').waitFor({state:'visible'});
    if(i>=correct){await pg.locator('#answer').fill(q.answer.value);await pg.locator('#check').press('Enter');await pg.locator('#feedback').filter({hasText:/Goed/}).waitFor();}
    if(resume&&i===4){await pg.reload();continue;}
