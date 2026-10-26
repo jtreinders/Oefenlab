@@ -1,10 +1,27 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weerlab – sfeer en modelterrein</title><style>body{margin:0;background:#f5f4ee;color:#17383b;font:17px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:20px}canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #9eaca8}label{display:inline-flex;align-items:center;gap:8px;margin:10px 20px 10px 0}select,input{min-height:44px}p{max-width:75ch}</style></head><body><main><h1>Atmosfeer met berekend landschap</h1><p>Proefcompositie op basis van de bestaande Weerlab-kern. De atmosferische achtergrond is decoratief; het bergprofiel komt uit de simulatie.</p><label>Scenario <select id="scenario"><option value="standaard">2500 m, aanlandig</option><option value="laag">1000 m, aanlandig</option><option value="droog">2500 m, droge lucht</option><option value="omgekeerd">2500 m, aflandig</option></select></label><label><input id="zon" type="checkbox" checked>Zon</label><label>Nevel <input id="nevel" type="range" min="0" max="40" value="22"></label><canvas id="beeld" width="1000" height="470" role="img" aria-label="Berekend bergprofiel tegen decoratieve lucht en horizonwaas"></canvas><p id="uitleg"></p><script type="module">
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weerlab – sfeer en modelterrein</title><style>body{margin:0;background:#f5f4ee;color:#17383b;font:17px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:20px}canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #9eaca8}label{display:inline-flex;align-items:center;gap:8px;margin:10px 20px 10px 0}select,input{min-height:44px}p{max-width:75ch}</style></head><body><main><h1>Atmosfeer met berekend landschap</h1><p>Proefcompositie op basis van de bestaande Weerlab-kern. De atmosferische achtergrond is decoratief; het bergprofiel, wolken en neerslag volgen de simulatie.</p><label>Scenario <select id="scenario"><option value="standaard">2500 m, aanlandig</option><option value="laag">1000 m, aanlandig</option><option value="droog">2500 m, droge lucht</option><option value="omgekeerd">2500 m, aflandig</option></select></label><label><input id="zon" type="checkbox" checked>Zon</label><label>Nevel <input id="nevel" type="range" min="0" max="40" value="22"></label><canvas id="beeld" width="1000" height="470" role="img" aria-label="Berekend bergprofiel tegen decoratieve lucht en horizonwaas"></canvas><p id="uitleg"></p><script type="module">
 import {simuleer} from "../../../bronnen/weerlab/kern/pakketje.mjs";
 import {modelbeeld} from "../bouwstenen/lib/modelbeeld.mjs";
 import {berg, ondergrond} from "../bouwstenen/lib/terrein.mjs";
-import {zee} from "../bouwstenen/lib/water.mjs";
+import {zee, rivier, neerslag} from "../bouwstenen/lib/water.mjs";
+import {boom, struik} from "../bouwstenen/lib/vegetatie.mjs";
+import {wolk} from "../bouwstenen/lib/wolken.mjs";
+import {sneeuwAccent} from "../bouwstenen/lib/terrein.mjs";
+import {random} from "../bouwstenen/lib/basis.mjs";
 import {tekenAtmosfeer} from "./atmosfeer.mjs";
 const $=s=>document.querySelector(s);const scenario={standaard:{berghoogte:2500,wind:"aanlandig"},laag:{berghoogte:1000,wind:"aanlandig"},droog:{berghoogte:2500,rv:10,wind:"aanlandig"},omgekeerd:{berghoogte:2500,wind:"aflandig"}};
-function teken(){const c=$("#beeld").getContext("2d");if(!c)return;const resultaat=simuleer(scenario[$("#scenario").value]);const punten=modelbeeld(resultaat).filter(p=>p.x>=240).map(p=>[p.x,p.y]);tekenAtmosfeer(c,{breedte:1000,hoogte:470,zon:$("#zon").checked,nevel:Number($("#nevel").value)/100});ondergrond(c,{x:240,y:370,breedte:760,hoogte:100});berg(c,{punten,bodem:370,seed:21});zee(c,{x:0,y:350,breedte:240,hoogte:120});$("#uitleg").textContent="Het bergprofiel is modelgebonden. Zon en nevel zijn schematisch. Dit is geen volledige Weerlab-scène: wolken, neerslag en vegetatie worden hier bewust nog niet getekend."; }
+function teken(){const c=$("#beeld").getContext("2d");if(!c)return;const resultaat=simuleer(scenario[$("#scenario").value]);const punten=modelbeeld(resultaat).filter(p=>p.x>=240).map(p=>[p.x,p.y]);tekenAtmosfeer(c,{breedte:1000,hoogte:470,zon:$("#zon").checked,nevel:Number($("#nevel").value)/100});ondergrond(c,{x:240,y:370,breedte:760,hoogte:100});berg(c,{punten,bodem:370,seed:21});zee(c,{x:0,y:350,breedte:240,hoogte:120});const beeld=modelbeeld(resultaat);const landpunten=beeld.filter(p=>p.x>=240);
+const at=x=>landpunten.reduce((a,b)=>Math.abs(a.x-x)<Math.abs(b.x-x)?a:b);
+const stroom=landpunten.filter(p=>p.x>=245&&p.x<=460).reverse().map(p=>[p.x,p.y+7]);
+rivier(c,{punten:stroom,breedte:4});
+const r=random(45);
+for(let i=0;i<160;i++){const x=255+r()*730,p=at(x);if(p.z>1550||Math.abs(x-410)<10)continue;
+boom(c,{x,y:p.y+3,schaal:0.12+r()*0.19,soort:["den","loof","slank"][i%3],seed:i+5});
+if(i%7===0)struik(c,{x:x+10,y:p.y+8,schaal:0.25,seed:i+1});}
+sneeuwAccent(c,{punten,koud:landpunten.map(p=>p.koud),seed:44});
+for(let i=0;i<landpunten.length;i+=2){const p=landpunten[i];if(!p.nat)continue;
+neerslag(c,{x:p.x-2,y:Math.max(15,p.y-80)+25,breedte:7,hoogte:Math.min(55,p.y-15),intensiteit:Math.min(0.16,0.025+p.regen*1.5),sneeuw:p.koud,seed:i+11});}
+const nat=landpunten.filter(p=>p.nat);
+for(let i=3;i<nat.length;i+=14){const p=nat[i];wolk(c,{x:p.x,y:Math.max(26,p.y-77),breedte:100,hoogte:37,type:p.koud?"bui":"stapel",seed:i});}
+$("#uitleg").textContent="Bergprofiel, wolken en neerslag volgen de bestaande Weerlab-kern. Zon en horizonwaas zijn decoratief. Sneeuwaccenten tonen koude modelpunten, geen berekende sneeuwlaag. Vegetatie en rivier zijn schematisch."; }
 for(const id of ["scenario","zon","nevel"])$("#"+id).addEventListener(id==="nevel"?"input":"change",teken);teken();
 </script></main></body></html>
