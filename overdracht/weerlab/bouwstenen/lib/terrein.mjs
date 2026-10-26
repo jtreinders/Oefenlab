@@ -48,7 +48,7 @@ export function berg(c, { punten = [], bodem = 360, seed = 1, ...o } = {}) {
           [x, y],
           [x - 1 - r() * 7, y + 1 + r() * 4],
         ],
-        i % 2 ? "#f0e6bb2a" : "#304c4126,
+        i % 2 ? "#f0e6bb2a" : "#304c4126",
         0.4 + r() * 1.4,
       );
     }
