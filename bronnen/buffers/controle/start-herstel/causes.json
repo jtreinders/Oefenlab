@@ -1,0 +1,15 @@
+[
+  {
+    "mode": "mjs",
+    "result": "TypeError: Failed to fetch dynamically imported module: https://www.jtreinders.nl/scheikunde/buffers/app.mjs",
+    "errors": []
+  },
+  {
+    "mode": "missing-marker",
+    "result": {
+      "banner": "De interactieve module is niet gestart.\n\nJavaScript-module niet geladen of voortijdig afgebroken. Mogelijke oorzaak: ontbrekend bestand, Content-Type/MIME, cache of een opstartfout. Controleer of alle bestanden volledig gepubliceerd zijn. Meld deze fouttekst bij de ontwikkelaar.",
+      "initialized": "Stap 1 van 5"
+    },
+    "errors": []
+  }
+]
