@@ -29,3 +29,10 @@ Direct uitgevoerde controles voor extra CO₂ = 0, 1, 5, 15 en 30 mmol/L: massa-
 - De boek-PDF is eerder gevonden, maar tekstzoekresultaten blijken grotendeels niet-geïndexeerd. Nog geen specifieke paragraaf uit het boek is geverifieerd. **Geen claim van exacte boekafstemming.**
 - Dit blijft een kwalitatief/illustratief onderwijsmodel, niet gevalideerd voor medische conclusies. Controleer zeker de gekozen Hb-parameters, de plausibiliteit van voorbeeldscenario's en terminologie bij docentacceptatie.
 - Nog te doen: bronbuild/synchronisatie, Node-tests en browserregressies, tekorten in fasehulp en oplopende CO₂-toevoeging versus echte ventilatie uitleggen, fysisch consistente koppeling van weefsel/long-scenario's. PR blijft draft.
+
+## Derde ronde – stapsgewijze hulp (26 oktober 2026)
+- Nieuw model `bloed-oefenen.mjs` in `site/` én `bronnen/` met vijf gestructureerde redeneerstappen: CO₂ toevoegen → Q tijdelijk lager dan K′z → netto evenwichtsverschuiving → nieuwe verdeling met gelijke K′z → invloed op Hb als afzonderlijk evenwicht.
+- `bloed-oefen-ui.mjs`: antwoordkeuzes, gerichte hints, onderbouwde feedback, vergrendelde voortgang tot het correcte antwoord en herstart na afronding. Nieuwe sectie onderaan `bloed.html`.
+- Bronmodeltests in `bronnen/buffers/bloed-oefenen.test.mjs` geschreven maar nog niet onafhankelijk als Node-suite uitgevoerd.
+- Uitbreiding is op 6-vwo-begripsniveau gebaseerd op eigen uitleg; het opgegeven leerboek is als PDF gevonden maar de relevante leerboekpagina's zijn nog niet visueel betrouwbaar vastgesteld. Er is daarom geen letterlijke boektekst gebruikt of ongefundeerde paragraafclaim gedaan.
+- Concept blijft draft: chemische docentacceptatie, verifiëren boekpagina's, Node/Chromium/regressies en synchronisatie met bestaande Buffers-bouwketen staan open. Niet mergen.
