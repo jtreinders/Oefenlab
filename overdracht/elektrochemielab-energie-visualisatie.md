@@ -36,3 +36,6 @@ De methode is nu **visueel geraadpleegd** via de aangeleverde PDF (de PDF bevat 
 
 ## Zelfstandige visualisatie vervoer, geïnspireerd op voorbeeld 18.4
 Nieuwe werkvorm **Vervoer** toegevoegd met dezelfde nuttige energievraag voor waterstof en benzine, fictieve waarden van chemische energie-inhoud, dichtheid en afzonderlijke rendementen. Onafhankelijke kern `energie-vervoer.mjs` controleert of de chemische energievraag, massa en volume consistent zijn en weigert ongeldige waarden. Leerling kan de nuttige energievraag wijzigen en ziet de tabel bijwerken. De fictieve dichtheid van waterstof is géén tankspecificatie en geldt uitsluitend voor deze rekenoefening. Nog niet volledig Node- en browsergetest, dus PR blijft in review en niet voor publicatie.
+
+## Visuele vervoervergelijking
+Afzonderlijke horizontale balkdiagrammen toegevoegd voor brandstofmassa (kg) en opslagvolume (L). Per grootheid een eigen schaal, dezelfde uitkomsten als de tabel en rekenkern. Responsieve weergave met tekstwaarden. Werkelijke browser- en toegankelijkheidscontroles nog open; geen livepublicatie.
