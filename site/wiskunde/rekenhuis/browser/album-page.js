@@ -15,5 +15,3 @@ if(loaded.writable){
  }catch(e){status.textContent='! '+e.message+' Je bestaande opslag blijft staan.';}
 }
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)status.textContent='Een ander tabblad heeft je voortgang gewijzigd. Herlaad om de nieuwste verzameling te zien.';});
-
-window.RekenBouwNavigatie.configure({});
