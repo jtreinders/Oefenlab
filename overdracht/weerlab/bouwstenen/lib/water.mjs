@@ -71,7 +71,7 @@ export function neerslag(c, o = {}) {
         seed = 1,
       } = o,
       r = random(seed),
-      n = Math.round(100 * Math.max(0, Math.min(1, intensiteit)));
+      n = Math.round(62 * Math.max(0, Math.min(1, intensiteit)));
     for (let i = 0; i < n; i++) {
       const x = r() * breedte,
         y = r() * Math.max(0, hoogte - 9);
@@ -95,7 +95,7 @@ export function neerslag(c, o = {}) {
           c,
           [
             [x, y],
-            [x - 1, y + 7],
+            [x - 0.8, y + 5.5],
           ],
           "#377c9c99",
           1.1,
