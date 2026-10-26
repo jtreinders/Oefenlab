@@ -16,4 +16,4 @@ $("compareForm").onsubmit=e=>{e.preventDefault();const a=parse($("aEfficiency").
 $("argumentForm").onsubmit=e=>{e.preventDefault();const r=assessArgument({application:$("application").value,criteria:$("criteria").value.split(",").map(s=>s.trim()),conclusion:$("conclusion").value,uncertainty:$("uncertainty").value});$("argumentFeedback").textContent=(r.complete?"Alle onderdelen van je redenering zijn ingevuld.":"Vul de toepassing, minstens twee criteria, een onderbouwde conclusie en een beperking in. ")+" "+r.explanation};
 $("calculate").onclick=()=>{try{const a=parse($("eta1").value),b=parse($("eta2").value);$("freeFeedback").textContent="Ketenrendement = "+(100*chainResult([a/100,b/100])).toLocaleString("nl-NL",{maximumFractionDigits:3})+"%";}catch(e){$("freeFeedback").textContent="Vul twee percentages van 0 tot en met 100 in."}};
 show();
-</script></body></html>
+</script><script type="module" src="./module-nav.mjs"></script></body></html>
