@@ -11,7 +11,7 @@ Dit plan concretiseert de bestaande afspraken in [ONTWERPSTANDAARD.md](ONTWERPST
 | Stap | Werk | Concrete oplevering | Acceptatie |
 |---|---|---|---|
 | B3 | Navigatie en oriëntatie | Inventaris van teruglinks, vakinformatiepagina's en app-overgangen; kleine afzonderlijke correcties | Bestaande URLs werken, vakfilter klopt, toetsenbord en mobiele bediening getest |
-| D1 | Ontwerpstandaard toepasbaar maken | Checklist en componentinventaris op basis van bestaande standaard, **geen nieuwe stijl** | Werkvormen Uitleg → Oefenen → Vrij proberen, Hulp, feedback en voortgang zijn toetsbaar beschreven |
+| D1 | Ontwerpstandaard toepasbaar maken | Checklist en componentinventaris op basis van bestaande standaard, **geen nieuwe stijl** | Drie tabs Uitleg → Oefenen → Vrij proberen (geen verplichte route); voorbeelden en begeleid/zelfstandig oefenen vallen binnen de tabs, naast Hulp, feedback en voortgang |
 | D2 | Pilot NaSk Startlab | Analyse van actuele app + overdracht, verschillenlijst, afgebakende wijzigingsvoorstellen | Afzonderlijk scope-akkoord vóór code; didactiek en toegankelijkheid aantoonbaar verbeterd |
 | D3 | Andere labs | Per lab inventaris, prioriteit, eigen PR | Bestaande functies en routes behouden, gerichte regressietests groen |
 | I1 | Uitleg- en vakpagina's | Inventaris per vak: aanwezig, correct, niveau, links, kwaliteitsstatus | Uitleg inhoudelijk gecontroleerd en terugnavigatie werkt |
@@ -28,7 +28,7 @@ Dit plan concretiseert de bestaande afspraken in [ONTWERPSTANDAARD.md](ONTWERPST
 ## Vaste kwaliteitscheck per lab
 
 - Leerdoel, doelgroep en vaktaal expliciet; inhoud wetenschappelijk correct.
-- Werkvormen duidelijk onderscheiden; Uitleg → Oefenen → Vrij proberen waar passend, met vrij wisselen en behoud van invoer/voortgang.
+- Drie rechtstreeks toegankelijke tabs in vaste volgorde: Uitleg → Oefenen → Vrij proberen, zonder verplichte leerroute; vrij wisselen met behoud van invoer/voortgang. Voorbeelden en begeleid/zelfstandig oefenen zijn onderdelen van deze werkvormen, geen extra tabs.
 - Uitleg met voorbeelden, Hulp bereikbaar, hints en feedback nabij het antwoord, en concrete vervolgstap.
 - Neutrale opdrachtkaarten en afgesproken werkvormkleuren; geen tweede stijlsysteem of algemene kleurmigratie.
 - Toegankelijkheid: toetsenbord, focus, 44×44px, tekstcontrast, schermlezer, mobiele breedtes en verminderde beweging.
@@ -38,3 +38,7 @@ Dit plan concretiseert de bestaande afspraken in [ONTWERPSTANDAARD.md](ONTWERPST
 ## Beschermde scope en besluitpunten
 
 Straling en Reflections niet aanpassen. Stoffenlab, Formulelab en Reactielab zijn referenties en worden niet zonder aparte toestemming gewijzigd. Geen labcode, URL's, merknamen, workflows of hostingconfiguratie veranderen via dit document. Prioritering en uitvoering per lab vereisen inhoudelijke afstemming. De centrale ontwerpstandaard blijft leidend; dit plan is een werkplanning, geen vervangende ontwerpstandaard.
+
+## Verduidelijking didactische standaard (26 oktober 2026)
+
+De eerder in gesprek gebruikte vijfdelige leerlijn (Uitleg → Voorbeeld → Begeleid oefenen → Zelfstandig oefenen → Toepassen) is **geen** afgesproken sitebrede tabstructuur. De bindende afspraak uit 23 oktober en `ONTWERPSTANDAARD.md` is precies drie werkvormen: **Uitleg**, **Oefenen**, **Vrij proberen**. De leerling mag direct in iedere werkvorm beginnen. Stapsgewijze voorbeelden, hints en zelfstandig oefenen kunnen binnen de werkvormen worden uitgewerkt; niet als extra hoofdnavigatie. Kleuren: uitleg blauw, oefenen groen, vrij proberen amber/oranje, onafhankelijk van vakkleur en feedbackkleur. Bestaande labs worden niet automatisch aangepast.
