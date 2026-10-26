@@ -20,3 +20,12 @@ Direct uitgevoerde controles voor extra CO₂ = 0, 1, 5, 15 en 30 mmol/L: massa-
 2. Koppelen aan gecontroleerde boekuitleg en stapsgewijze hints.
 3. Onafhankelijke zuurstofbezettingscurve (coöperatief Hb-model met pH-afhankelijkheid) apart bouwen en fysisch plausibel testen.
 4. Node-, Chromium desktop/tablet/mobiel en algemene regressies; docentacceptatie, daarna pas merge.
+
+## Tweede ontwikkelronde – grafieken en Hb-model
+- Nieuw `bloed-grafieken.mjs` met twee gescheiden grafieken: pH versus extra opgelost CO₂ en lineaire concentraties [CO₂*] en [HCO₃⁻]. [H₃O⁺] wordt niet onleesbaar geplot op dezelfde lineaire concentratieschaal; daarvoor gebruik je pH.
+- Nieuwe `hemoglobine.mjs` in site en bronnen: illustratieve Hill-functie met coöperatieve bindingsparameter n=2,7 en een pH-afhankelijke P50. Dit is een **afzonderlijk fenomenologisch model**, niet te berekenen uit bicarbonaat-K′z.
+- Vier onafhankelijke Node-testgevallen toegevoegd voor het Hb-model; grafieken en interacties dienen nog in Chromium getest te worden.
+- Uitleg/hulp in de applicatie benadrukt de constante K′z bij de nieuwe evenwichtstoestand, de scheiding zuur-base-evenwicht/zuurstofbinding en de invloed van lokale pH.
+- De boek-PDF is eerder gevonden, maar tekstzoekresultaten blijken grotendeels niet-geïndexeerd. Nog geen specifieke paragraaf uit het boek is geverifieerd. **Geen claim van exacte boekafstemming.**
+- Dit blijft een kwalitatief/illustratief onderwijsmodel, niet gevalideerd voor medische conclusies. Controleer zeker de gekozen Hb-parameters, de plausibiliteit van voorbeeldscenario's en terminologie bij docentacceptatie.
+- Nog te doen: bronbuild/synchronisatie, Node-tests en browserregressies, tekorten in fasehulp en oplopende CO₂-toevoeging versus echte ventilatie uitleggen, fysisch consistente koppeling van weefsel/long-scenario's. PR blijft draft.
