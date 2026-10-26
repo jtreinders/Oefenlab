@@ -119,3 +119,6 @@ meer oefenvarianten met adaptieve stappen, instelbare druppelsnelheid en
 half-equivalentiemarkeringen in de grafiek. Toets kleine grafieklabels op echte
 telefoons en voer een schermlezer-/contrastcontrole uit. Fysieke leerlingproef
 voor vergelijking en het onderscheid tussen analytisch en evenwicht.
+
+## Integratiehercontrole (26 oktober 2026)
+Het conflict met `main` is opgelost met behoud van het bestaande bloedbufferpracticum, de Plesk-compatibele build uit de actuele hoofdbranch en de titratiebestanden. De volledige Node-/browserregressies moeten op deze samengevoegde commit opnieuw daadwerkelijk slagen voor een merge. PR #224 is een afzonderlijke nog lopende opstartreparatie; controleer ook die samenloop vóór publicatie.
