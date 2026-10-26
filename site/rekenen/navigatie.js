@@ -18,7 +18,8 @@
   const header = document.createElement('div'); header.className = 'spel-header';
   const title = document.createElement('strong');
   const help = document.createElement('button'); help.type = 'button'; help.className = 'ol-btn-ghost'; help.textContent = 'Hoe werkt het?';
-  header.append(title, help);
+  const waiting = document.createElement('span'); waiting.setAttribute('role', 'status'); waiting.className = 'spel-wachten';
+  header.append(title, waiting, help);
   const nav = document.createElement('nav'); nav.className = 'spel-nav'; nav.setAttribute('aria-label', 'Reken & Bouw');
   for (const [id, label, path] of routes) {
     const a = document.createElement('a'); a.href = new URL(path, root); a.textContent = label; a.dataset.bestemming = id;
@@ -76,14 +77,15 @@
   async function request(url, label) {
     if (pending) return;
     pending = true;
-    const failure = adapter.failure?.();
+    if(adapter.busy?.())waiting.textContent = 'Even wachten tot je actie klaar is…';
+    const failure = adapter.failure?.() ?? 0;
     try {
       while (adapter.busy?.()) await new Promise(r => setTimeout(r, 30));
-      if (adapter.failure?.() !== failure) return;
+      if ((adapter.failure?.() ?? 0) !== failure) return;
       const risk = adapter.risk?.(url);
       if (risk && !await confirm(risk.message, risk.unsafe, label)) return;
       leaving = true; location.assign(url);
-    } finally { pending = false; }
+    } finally { pending = false; waiting.textContent = ''; }
   }
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href]');

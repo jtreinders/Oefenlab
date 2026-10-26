@@ -105,6 +105,8 @@ function renderLists(){
 function render(){
  if(location.hash==='#winkel')panel='shop';
  document.body.classList.toggle('spel-winkel',location.hash==='#winkel');
+ document.querySelector('.main-header h1').firstChild.textContent=location.hash==='#winkel'?'Winkel':'Rekenhuis';
+ document.title=location.hash==='#winkel'?'Winkel · Reken & Bouw':'Rekenhuis · Maak er jouw plek van';
  if($('shop-context'))$('shop-context').textContent=outside()?'Je winkelt voor: Landgoed & tuin':'Je winkelt voor: Binnen'+(state.design.mode==='own'?'':' · Voorbeeldkamer (geleende meubels; aankopen zijn van jou)');
  renderAlbum($('album-overview'),state);
  const focus=document.activeElement?.dataset.focus,focusedObject=document.activeElement?.dataset.instance;
