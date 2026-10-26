@@ -1,0 +1,198 @@
+body {
+  background: #f5f4ee;
+  color: #17383b;
+}
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 32px 4vw;
+}
+header {
+  margin-bottom: 40px;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.12;
+  max-width: 24ch;
+  margin: 10px 0 20px;
+}
+h2 {
+  font-size: 28px;
+  margin: 6px 0;
+}
+h3 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+p {
+  max-width: 68ch;
+}
+a {
+  color: #285e77;
+}
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #665326;
+}
+section {
+  margin: 36px 0 52px;
+}
+.sectionkop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.badge {
+  border: 1px solid #c1c9bb;
+  border-radius: 30px;
+  padding: 7px 13px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.bediening {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 20px 0;
+}
+select {
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+  background: white;
+  color: #17383b;
+  border: 1px solid #738a87;
+  border-radius: 6px;
+  padding: 7px;
+}
+:focus-visible {
+  outline: 3px solid #165bc2;
+  outline-offset: 3px;
+}
+figure {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #c8d1c9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 1000/470;
+  background: #dfebeb;
+}
+.scene canvas,
+.scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.scene svg {
+  pointer-events: none;
+}
+figcaption {
+  padding: 14px 18px;
+  font-size: 16px;
+}
+.waarden {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.waarden div {
+  background: white;
+  border: 1px solid #c8d1c9;
+  border-radius: 8px;
+  padding: 14px;
+}
+.waarden dt {
+  font-size: 14px;
+}
+.waarden dd {
+  font-size: 25px;
+  margin: 6px 0 0;
+  font-weight: bold;
+}
+.catalogus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.kaart {
+  border: 1px solid #c8d1c9;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.kaart canvas,
+.kaart svg {
+  width: 100%;
+  aspect-ratio: 500/210;
+  display: block;
+  background: #dfebeb;
+}
+.kaart .tekst {
+  padding: 18px;
+}
+.kaart p {
+  font-size: 16px;
+  margin: 0;
+}
+.vergelijk {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.vergelijk img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: #e9eeea;
+}
+footer {
+  font-size: 15px;
+  margin: 40px 0;
+  color: #485d59;
+}
+#status:empty {
+  display: none;
+}
+@media (max-width: 600px) {
+  main {
+    padding: 20px 16px;
+  }
+  header {
+    margin-bottom: 24px;
+  }
+  .sectionkop {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .bediening {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .waarden,
+  .catalogus,
+  .vergelijk {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    aspect-ratio: 1000/470;
+  }
+  h2 {
+    font-size: 25px;
+  }
+  .vergelijk img {
+    height: auto;
+  }
+  .waarden dd {
+    font-size: 23px;
+  }
+}
