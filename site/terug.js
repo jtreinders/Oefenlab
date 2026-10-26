@@ -20,26 +20,28 @@
   if (rest.split(/[?#]/)[0] === 'wiskunde/rekenmachine.html' ||
       /^wiskunde\/rekenhuis(?:\/|$)/.test(rest.split(/[?#]/)[0])) map = 'rekenen';
   var a = document.createElement('a');
-  a.href = start + 'index.html' + (map ? '#' + map : '');
+  a.href = start + 'index.html' + (map ? '#vak-' + encodeURIComponent(map) : '');
+  var vaknaam = { rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels' }[map];
+  var terugtekst = vaknaam ? 'Terug naar ' + vaknaam : 'Terug naar alle vakken';
 
   var balk = document.querySelector('#bar .name');   // Schakelingenlab: knop in de onderbalk
   var wrap = document.querySelector('.wrap');        // gewone pagina's: regel boven de titel
   var plek = script.getAttribute('data-plek');
   if (balk && !plek) {
-    a.textContent = '← Alle onderdelen';
+    a.textContent = '← ' + terugtekst;
     a.style.cssText = 'color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;' +
       'border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;margin-right:4px';
     balk.parentNode.insertBefore(a, balk);
   } else if (wrap && !plek) {
-    a.textContent = '← Alle onderdelen';
+    a.textContent = '← ' + terugtekst;
     a.style.cssText = 'display:inline-block;align-self:flex-start;color:inherit;opacity:.75;font-size:14px;' +
       'text-decoration:none;border-bottom:1px solid currentColor;margin-bottom:8px';
     wrap.insertBefore(a, wrap.firstChild);
   } else {                                           // schermvullend: klein knopje in een hoek
     plek = plek || 'linksboven';
     a.textContent = '←';
-    a.title = 'Alle onderdelen';
-    a.setAttribute('aria-label', 'Terug naar alle onderdelen');
+    a.title = terugtekst;
+    a.setAttribute('aria-label', terugtekst);
     a.style.cssText = 'position:fixed;z-index:9999;width:30px;height:30px;text-align:center;' +
       'font:600 18px/28px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);' +
       'border:1px solid rgba(255,255,255,.45);border-radius:8px;text-decoration:none;' +

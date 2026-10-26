@@ -30,10 +30,10 @@ with sync_playwright() as pw:
         expect(p.locator('#status')).not_to_be_empty()
         geen_overloop(p)
         # terug-link naar de startpagina met het juiste vak
-        terug = p.get_by_role('link', name='Alle onderdelen')
+        terug = p.get_by_role('link', name='Terug naar Aardrijkskunde')
         expect(terug).to_have_count(1)
-        assert terug.get_attribute('href').endswith('index.html#aardrijkskunde')
-        controle(f'{w}: terug-link naar #aardrijkskunde')
+        assert terug.get_attribute('href').endswith('index.html#vak-aardrijkskunde')
+        controle(f'{w}: terug-link naar #vak-aardrijkskunde')
         # Uitleg: zeven stappen met markering in het landschap
         p.screenshot(path=str(OUT / f'uitleg-{w}.png'), full_page=True)
         doelen = []
