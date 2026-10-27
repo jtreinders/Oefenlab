@@ -11,5 +11,8 @@ module.exports=async function routes(browser,base){
    await pg.goBack();await pg.locator('.spel-nav').waitFor();assert.equal(await pg.locator('.spel-nav [aria-current]').getAttribute('data-bestemming'),source);
   }
  }
+ await pg.goto(base+'/wiskunde/rekenhuis/index.html');await pg.locator('.spel-header button').click();
+ await pg.locator('.spel-nav [data-bestemming=winkel]').tap();await pg.locator('.spel-help').waitFor({state:'hidden'});
+ await pg.locator('.spel-header button').click();assert.match(await pg.locator('.spel-help').innerText(),/Spaar munten/);await pg.locator('.spel-help>button').click();
  await ctx.close();console.log('Alle 25 bestemmingcombinaties: touch, actieve pagina zonder reload en browserterugkeer OK');
 };

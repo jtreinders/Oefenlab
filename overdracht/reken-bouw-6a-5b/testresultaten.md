@@ -17,6 +17,10 @@ Geen historische fixtures vernieuwd. Geen handmatige publicatie.
 | `python3 tools/browsertest.py` | Groen: 97 pagina's; uitsluitend de twee bekende horizontale Schakelingenlab-uitzonderingen |
 | `node overdracht/reken-bouw-6a-5b/toegankelijkheid.cjs` | Groen: vijf routes × 320/390/760/1280 px; axe op navigatie/header, toetsenbordfocus en toegankelijkheidsboom |
 | Volledige Chromium-navigatiematrix | Groen op `b85b9a2`; nieuwe aanvullende proeven worden hieronder afzonderlijk verantwoord |
+| `node bronnen/rekenhuis/tests/browser-phase5a.cjs` | Groen: volledige echte leerlingroute, ontvangst, beheersing en fout-/herstelroutes |
+| `node bronnen/rekenhuis/tests/browser-phase5b.cjs` | Groen: zichtbare antwoorden, hervatten, kopen/plaatsen en opslag-/retryproeven |
+| `node bronnen/rekenhuis/tests/browser-phase5g.cjs` | Groen: album, migratie, export/import, tabbladen en herladen op 390/768/1280 px |
+| Aanvullende Chromium-toegankelijkheid | Groen: 200%/400% reflow, landscape, verkleinde toetsenbordviewport, Ctrl-klik, labels en focus |
 
 De modellen controleren ook historische rekenversies, adaptatie, beheersing,
 munten, XP, bonusrest, claims, migraties, transacties en import/export. De
@@ -25,9 +29,13 @@ diffcontrole bevestigt dat hun implementaties en fixtures ongewijzigd zijn.
 ## Browserregressies en vrijgave
 
 De volledige bestaande browseringangen en de complete navigatiematrix in
-Chromium én WebKit worden opnieuw uitgevoerd. Tot hun definitieve uitslagen en
-de actuele CI zijn gecontroleerd, blijft #238 concept en is merge niet vrijgegeven.
-Zie de volgende actualisering van dit verslag voor de definitieve tabel.
+Chromium én WebKit worden opnieuw uitgevoerd. De implementatie is gereed voor
+de bestaande CI; merge is pas vrijgegeven bij volledig groene controles en
+voltooide acceptatieproeven. De definitieve uitslagen en runlinks worden bijgehouden
+bij [PR #238](https://github.com/jtreinders/Oefenlab/pull/238) en zijn
+[controles](https://github.com/jtreinders/Oefenlab/pull/238/checks).
+De lokale logs met commando, broncommit, duur en exitcode staan in de blijvende
+testwerkmap buiten de repository (`/workspace/oefenlab-nav-runtime/logs/`).
 
 De nieuwe matrix gebruikt echte pagina's, workers, opslagsleutels en de bestaande
 koop-/ontvangstroutes. Zij controleert alle 25 bestemmingcombinaties, negen
@@ -40,7 +48,11 @@ sessiesnapshot na terugkeer en kopen/plaatsen/opbergen/geschiedenis.
 
 Node 20.20.2; lokale tijdelijke Playwright-/axe-installatie buiten de repository.
 De eerste WebKit-build 2336 crashte ook op een lege pagina. Build 2311
-(Playwright 1.61.0) werkt na lokaal uitpakken van ontbrekende Debian-bibliotheken.
+(Playwright 1.61.0) start na lokaal uitpakken van ontbrekende Debian-bibliotheken,
+maar crasht eveneens op echte pagina's. Een afzonderlijke, ongewijzigde kopie van
+main `b13870e` vertoont dezelfde crash op Start en Rekenlab als de implementatie.
+Deze lokale WebKit-runs tellen niet als geslaagd. Een geïsoleerde officiële
+Ubuntu/Playwright 1.47.0-omgeving en de bestaande CI moeten WebKit verifiëren.
 Deze inrichting wijzigt geen website, workflow of systeeminstallatie. De bestaande
 CI gebruikt ongewijzigd Playwright 1.47.0 op Ubuntu.
 

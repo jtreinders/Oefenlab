@@ -57,6 +57,7 @@
     explanation.hidden = false; help.setAttribute('aria-expanded', 'true'); heading.focus();
   };
   close.onclick = () => { explanation.hidden = true; help.setAttribute('aria-expanded', 'false'); returnFocus?.focus(); };
+  window.addEventListener('hashchange', () => { if (!explanation.hidden) close.click(); });
   help.setAttribute('aria-expanded', 'false');
   const dialog = document.createElement('dialog'); dialog.className = 'spel-vertrek'; dialog.setAttribute('aria-labelledby', 'spel-vertrek-titel');
   dialog.innerHTML = '<h2 id="spel-vertrek-titel">Wil je het spel verlaten?</h2><p></p><div class="ol-row"><button type="button" class="ol-btn" autofocus>Blijven en verder rekenen</button><button type="button" class="ol-btn-ghost"></button></div>';
