@@ -57,3 +57,16 @@ Op de gecombineerde branch, Playwright 1.47.0 / Chromium 129 (`chromium-1134`):
 Volledig browserrapport: [niveau-status-tests-20261027.json](niveau-status-tests-20261027.json). De beelden waarnaar het rapport verwijst staan lokaal in `/tmp/pr247-homepage`; ze zijn geen gepubliceerde of fysieke apparaattest. Geen schermlezer-/fysieke apparaatproef of didactische labaudit geclaimd. De kleine toelichtingswijzigingen op docent-/vakinformatiepagina zijn statisch gecontroleerd; de homepage-suite behandelt hun inhoud niet.
 
 GitHub-run-ID's en de uiteindelijke status staan in PR #247. Geen merge zolang het eigenaarsregister ontbreekt. Geen handmatige publicatie of hostingwijziging; na een eventuele latere merge blijft de bestaande gecontroleerde nachtpublicatie van toepassing.
+
+### Aanvullende brede CI-regressie
+
+De expliciete browserworkflow `40574528645` vond daarna een tweede onvoltooide
+migratie: `bronnen/tests/ruimte-browser.py` verwachtte nog oude leerjaarlabels en
+vaste aantallen. Alleen het homepagegedeelte van die bestaande test is aangepast:
+het vergelijkt nu alle schooltype-/bouwlabels onafhankelijk met de catalogus,
+controleert iedere kaart afzonderlijk en behoudt de zichtbaarheid-/overloopproeven.
+Alle overige 3D-, klok-, bronstatus-, boot-, druppel- en WebGL-asserties zijn intact.
+De volledige lokale ingang slaagt, exit 0; zie
+[niveau-status-ruimte-tests-20261027.txt](niveau-status-ruimte-tests-20261027.txt).
+Deze wijziging maakt geen labaanpassing en versoepelt geen testgrens.
+Dezelfde bestaande GitHub-browserworkflow wordt op de nieuwe head herhaald.

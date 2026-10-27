@@ -1,0 +1,18 @@
+PASS volledige catalogus met afzonderlijke schooltype- en bouwlabels gerenderd op desktop en mobiel
+PASS overbodige kijkstanden verwijderd; oorspronkelijke pagina’s laden
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/druk.html
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/hefbomen-katrollen.html
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/verkeerslab.html
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/stoffenlab.html?tab=verken&onderdeel=fa
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/scheidingslab.html?tab=verken&onderdeel=sf
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/deeltjeslab.html?tab=verken&onderdeel=at
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/gaslab.html?tab=verken&onderdeel=gas
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: natuurkunde/materialenlab.html?tab=verken&onderdeel=co
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/massalab.html
+PASS één kader, echt 3D-beeld, camera, mobiel en stilstaande renderer in 2D: scheikunde/titreerlab.html
+PASS Druk: vijf contactoppervlaktes, echte bronpauze, hervatten en herstart
+PASS ruimtelijke boot, waterlijn, massa/dichtheid/diepgang uit één balans en helling van 25°
+PASS bootopgaven: dezelfde massa, diepgang en aangrijpingspunten in 2D/3D
+PASS zichtbare afzonderlijke druppels bij drie buretstanden, pool, bronvolume en echte pauze
+PASS gedeelde klok en herstart in alle labfamilies en oorspronkelijke Straling-speler
+PASS WebGL-terugval; geen JavaScript-fouten
