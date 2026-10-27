@@ -1,6 +1,9 @@
 name: Leerinhoud en laadherstel
-# Zuinig met minuten: draait bij een pull request alleen als deze app (of iets gedeelds) verandert,
-# niet zolang de pull request een concept is, en elke avond in "Nachtcontrole en publicatie".
+# Zuinig met minuten:
+# - Pull request (niet als concept) die deze apps of iets gedeelds verandert: alleen bouw, modellen en
+#   catalogus controleren, zonder browser (seconden).
+# - De browsertests draaien in "Nachtcontrole en publicatie", alleen als deze apps sinds de vorige
+#   publicatie veranderd zijn. Met de hand kan ook via "Run workflow".
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -29,18 +32,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Browsergereedschap installeren
-        run: |
-          pip install playwright==1.56.0
-          npm install --prefix "$RUNNER_TEMP/oefenlab-tests" playwright@1.56.0
-          python3 -m playwright install --with-deps chromium
       - name: Bouw, modellen en catalogus controleren
+        timeout-minutes: 3
         run: |
           python3 tools/controleer.py
           python3 bronnen/nask-startlab/build.py --check
@@ -49,9 +45,17 @@ jobs:
           node bronnen/stoffenonderzoekslab/tests/model.mjs
           python3 controles/afbeeldingen/controleer.py
           node controles/afbeeldingen/selectie.test.mjs
+      - name: Browser klaarzetten
+        if: github.event_name != 'pull_request'
+        uses: ./.github/actions/browser
+        with:
+          versie: 1.56.0
+          python: 'true'
+          node: 'true'
       - name: Leerpad, uitleg, fasen en hostingfouten in Chromium
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 10
         run: |
-          export NODE_PATH="$RUNNER_TEMP/oefenlab-tests/node_modules"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/oefenlab-http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
