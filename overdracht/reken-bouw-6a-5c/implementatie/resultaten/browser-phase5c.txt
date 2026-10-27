@@ -1,0 +1,4 @@
+390px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+768px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+1280px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd
+Docentexport werkt ook bij geblokkeerde opslag.
