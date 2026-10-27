@@ -29,6 +29,36 @@ ze lezen of schrijven geen leerlinggegevens.
 - [Voortgang en bonusuitleg](schermen/voortgang-bonus.svg)
 - [Controleverslag en onderzoeksbasis](verificatie.md)
 
+### Aanvulling 27 oktober — klikbare eerste proef
+
+Na de opdracht ‘Ga verder’ is de eerste aanbevolen stap uitgewerkt als
+[los klikbaar ontwerpvoorbeeld](prototype.html), uitsluitend in deze
+overdrachtsmap. Eén Leeshoek-kaart, XP-/bewijsblok en vaste stempel kunnen
+worden bekeken in zeven fictieve situaties. Muziekkamer heeft een afzonderlijk
+toekomstvoorbeeld. Er is geen verbinding met de spelcontroller of spelopslag,
+geen aankoopactie en geen beloningsuitkering. Dit is nog geen implementatie
+van het volledige album en geen goedkeuring van de voorgestelde keuzes.
+
+Open via een lokale HTTP-server vanaf de repositoryroot:
+
+```sh
+python3 -m http.server 8000 --directory .
+# http://localhost:8000/overdracht/reken-bouw-6a-5e/prototype.html
+```
+
+De testbare verschillen zijn: nog ontbrekend bezit, compleet maar albumrecht
+later, blijvend verdiend, XP bereikt zonder zelfstandig bewijs, erkenning na
+herstel met onvolledig huidig bezit, het hoogste level en toekomstige inhoud.
+Open/sluit de artikelen en de twee korte uitlegblokken met toetsenbord of touch.
+Herlaad om naar het eerste fictieve voorbeeld terug te keren; er wordt niets
+bewaard. De voorbeelddefinities zijn tegen de bestaande productieregels getest.
+
+Beelden van deze beperkte proef: [390 px](prototype-390.png) en
+[1280 px](prototype-1280.png). Dit zijn echte Chromium-screenshots van het
+ontwerpvoorbeeld. De drie SVG's blijven compositieschetsen voor het volledige
+boek. De proef hergebruikt bestaande assets; definitieve illustraties en
+fysieke apparaat-/leerlingacceptatie blijven later te beoordelen.
+
 ## 2. Gelezen bronnen en actuele samenloop
 
 Gelezen: volledige `AGENTS.md`, `overdracht/ONTWIKKELAFSPRAKEN.md`,

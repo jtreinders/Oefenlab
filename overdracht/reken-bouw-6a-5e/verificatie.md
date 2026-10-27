@@ -80,10 +80,11 @@ De getallen en bezitsstatussen zijn fictief en als zodanig aangeduid.
 
 ## Beperkingen en vervolg
 
-Geen nieuwe werkende album-HTML gemaakt; dus geen claim dat het nieuwe ontwerp
-al keyboard-, schermlezer-, contrast-, reflow- of fysieke apparaattests doorstaat.
-Geen leerlingproef uitgevoerd. Het plan voor die acceptatie staat concreet in
-het ontwerp, inclusief moeilijke opslag-/herstelstaten en volledige behoudmatrix.
+Het volledige nieuwe album is niet geïmplementeerd. Het hieronder beschreven
+beperkte klikvoorbeeld heeft gerichte Chromium-proeven; dit is geen volledige
+WCAG-audit, schermlezerproef, fysieke apparaattest of leerlingproef. Het plan
+voor die acceptatie staat in het ontwerp, inclusief moeilijke opslag-/herstelstaten
+en volledige behoudmatrix.
 
 De bestaande model- en algemene browsertests geven informatie over de huidige
 applicatiebasis. Zij bewijzen niet dat een toekomstige implementatie van de
@@ -92,3 +93,61 @@ tekeningen correct is. Geen nieuwe beloningsmechanismen geïmplementeerd.
 Oplevering als zelfstandige ontwerpbranch en concept-PR naar main. Geen merge,
 ‘ready for review’, handmatige publicatie of uitvoering van nog niet goedgekeurde
 ontwerpkeuzes. Geen wijziging aan de rest van de site voorgesteld in deze PR.
+
+## Aanvulling na ‘Ga verder’ — beperkte klikbare ontwerpproef
+
+PR #254 is op 27 oktober opnieuw gelezen: open, concept, geen review,
+commentaar of vastgelegde goedkeuring. De vervolgstap blijft daarom binnen
+ontwerp: `prototype.html` toont één setkaart, XP-/bewijsblok, statische stempel
+en uitleg met vaste fictieve voorbeelden. Bestaande applicatiebestanden blijven
+bytegelijk aan de basis; deze pagina staat niet onder `site/` en wordt niet
+via de sitepublicatie aangeboden. Alleen deze overdrachtsmap is uitgebreid.
+
+Het prototype gebruikt de bestaande lokale Oefenlab-CSS, lettertypen en
+artikelbeelden via relatieve paden. Het importeert geen spelmodules, leest
+geen echte save en gebruikt geen localStorage, sessionStorage, IndexedDB,
+accounts, netwerk-API of externe bronnen. Er is geen aankoop-, claim- of
+ontvangstactie. De scenarioselectie is alleen een hulpmiddel voor de beoordelaar.
+Na herladen begint de proef opnieuw bij het eerste fictieve voorbeeld.
+
+Reproduceren vanaf de repositoryroot:
+
+```sh
+python3 overdracht/reken-bouw-6a-5e/controleer-prototype.py
+```
+
+De runner start een tijdelijke lokale HTTP-server en Chromium in lege,
+geïsoleerde browsercontexten. `ALBUM_BROWSER` kan een ander lokaal Chromium-pad
+aanwijzen; standaard is `/usr/bin/chromium`. De test voert geen import of
+mutatie uit in een leerlingprofiel. De gegenereerde schermafbeeldingen
+`prototype-390.png` en `prototype-1280.png` bevatten uitsluitend fictieve gegevens.
+
+Uitgevoerd en geslaagd, exit 0:
+
+- 320, 390, 768 en 1280 px: alle zeven situaties zonder horizontale paginaoverloop;
+  gedeeltelijk, compleet-wachtend, verdiend, ontbrekend bewijs, ouder herstel,
+  hoogste level en toekomstige inhoud.
+- Alle voorbeeldlevels, volgende XP-grenzen en factoren vergeleken met actuele
+  `levels` en `multiplierBps`; beide getoonde setdefinities exact gelijk aan de
+  productie-ID's. De runner leest daarvoor uitsluitend configuratie met Node.
+- Artikelen openen met Enter, terug met spatie, focus op detailkop en terug op
+  de setknop; native bonusuitleg met toetsenbord openen/sluiten.
+- Ontbrekend bezit na herstel verlaagt de getoonde blijvende factor niet;
+  ontbrekend albumrecht toont geen stempel; level 20 toont geen volgend level;
+  toekomstige artikelen hebben geen koopactie.
+- Herladen herstelt het beginvoorbeeld. Toegang tot alle drie opslag-API's is
+  tijdens de browserproef geblokkeerd en geteld: **nul toegangspogingen**.
+- Geen consolefouten, externe verzoeken of HTTP-fouten. De twee echte
+  Chromium-screenshots zijn visueel bekeken.
+
+Een eerste testassertie controleerde de zichtbaarheid van de kaartstempel
+terwijl op mobiel juist de hele kaart voor het geopende detail wordt verborgen.
+Die assertie is gecorrigeerd naar de eigen `hidden`-status van de stempel;
+het mobiele detail toont de blijvende erkenning zelf ook met tekst en stempelvlak.
+Geen productie-assertie of spelregel aangepast.
+
+`python3 tools/controleer.py` is na toevoegen van de proef opnieuw geslaagd;
+de diff blijft beperkt tot ontwerpbestanden. De eerdere volledige model- en
+sitebrowseruitslagen hierboven betreffen de ongewijzigde applicatiebasis en
+zijn niet als nieuwe proefresultaten herhaald. Fysieke apparaten, schermlezers,
+volledige contrastaudit en begrip bij leerlingen blijven open acceptatiepunten.

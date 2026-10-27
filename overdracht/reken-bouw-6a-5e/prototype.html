@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albumkaart en voortgang · Ontwerpvoorbeeld 6A-5E</title>
+<meta name="description" content="Klikbaar ontwerpvoorbeeld met fictieve albumgegevens, zonder toegang tot spelvoortgang.">
+<link rel="stylesheet" href="../../site/gedeeld/oefenlab.css">
+<link rel="icon" href="data:,">
+<style>
+.wrap{max-width:1140px}.review{border-left:5px solid var(--vak)}
+h1,h2,h3,p{margin:0}h2{font-size:1.4rem}h3{font-size:1.2rem}p{max-width:68ch}
+button,select,summary{font:inherit}button,select,summary{min-height:44px}button{min-width:44px}
+select{width:100%;max-width:36rem;padding:8px;border:2px solid var(--ol-soft);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink)}
+:focus-visible{outline:3px solid var(--ol-ink);outline-offset:3px}
+.progress-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.progress-head>div{min-width:0}.progress-head p+p{margin-top:8px}
+progress{display:block;width:100%;height:18px;margin:14px 0;accent-color:var(--vak)}
+.requirements{display:flex;flex-wrap:wrap;gap:10px 24px}.good{color:var(--ol-good)}
+.factor{font-size:1.75rem;font-weight:700}.quiet{color:var(--ol-soft)}
+.book{background:var(--ol-surface);border:1px solid var(--ol-line);border-radius:16px;padding:24px}
+.pages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px}
+.set-card{min-width:0;display:flex;flex-direction:column;gap:16px;background:var(--ol-bg);border:2px solid var(--ol-line);border-radius:12px;padding:20px;align-self:start}
+.set-art{height:180px;position:relative;overflow:hidden;background:var(--ol-surface);border-radius:8px}
+.set-art img{position:absolute;width:210px;height:210px;object-fit:contain;top:0;left:calc(50% - 170px)}
+.set-art img+img{left:calc(50% - 65px)}.badge{display:inline-block;align-self:start;background:var(--ol-hint-bg);border:1px solid var(--ol-hint);border-radius:9px;padding:8px 12px;font-weight:700}
+.detail{border-left:2px solid var(--ol-line);padding-left:24px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.detail button{align-self:start}.items{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.items li{background:var(--ol-bg);border:1px solid var(--ol-line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;min-width:0}
+.items img{width:100%;height:140px;object-fit:contain}.items .missing img{opacity:.4}.items strong{line-height:1.3}.items .status{margin-top:auto}
+.placeholder{height:140px;display:grid;place-items:center;border:2px dashed var(--ol-soft);border-radius:8px;color:var(--ol-soft)}
+.notice{padding:14px;border:1px solid var(--ol-line);border-radius:8px;background:var(--ol-bg)}
+.detail .badge{background:var(--ol-hint-bg);border-color:var(--ol-hint)}
+summary{cursor:pointer;font-weight:700;display:list-item;padding-block:8px}details>p{margin:10px 0}details ul{margin-block:10px;padding-left:1.3rem}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.help>details{min-width:0}
+.nojs{padding:16px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:760px){.progress-head,.pages,.help{grid-template-columns:1fr}.book{padding:16px}.detail{padding-left:0;border-left:0}.book[data-open="true"] .set-card{display:none}.set-art{height:150px}.set-art img{top:-15px}.progress-head{gap:18px}}
+@media(max-width:370px){.items{grid-template-columns:1fr}.ol-title{font-size:1.6rem}}
+@media(forced-colors:active){.badge,.notice,.set-card{border:2px solid CanvasText}.good{color:CanvasText}.items .missing img{opacity:1}}
+</style>
+</head>
+<body data-vak="wiskunde">
+<main class="ol-wrap wrap">
+<header class="ol-head"><div><p class="quiet">REKEN &amp; BOUW · ONTWERPVOORBEELD</p><h1 class="ol-title">Albumkaart en voortgang</h1></div></header>
+<section class="ol-card review" aria-labelledby="review-title">
+<h2 id="review-title">Bekijk het ontwerp</h2>
+<p>Dit zijn fictieve voorbeelden. Je eigen voortgang wordt niet geopend of gewijzigd. Alleen één setkaart wordt getoond; dit is nog niet het volledige album.</p>
+<label class="ol-label" for="scenario">Kies een situatie</label>
+<select id="scenario">
+<option value="partial">Artikelen ontbreken</option>
+<option value="waiting">Compleet, albumrecht volgt</option>
+<option value="earned">Set blijvend verdiend</option>
+<option value="proof">XP klaar, bewijs ontbreekt</option>
+<option value="restored">Na herstel: bonus behouden</option>
+<option value="highest">Level 20 en negen sets</option>
+<option value="future">Muziekkamer: nog niet te koop</option>
+</select>
+<p><a href="ontwerp.md">Lees het ontwerp en de behoudafspraken</a></p>
+</section>
+<noscript><p class="nojs">Voor het wisselen tussen deze voorbeelden is JavaScript nodig. De vaste schermschetsen staan in het ontwerpdocument.</p></noscript>
+<section id="example" hidden aria-label="Fictief albumvoorbeeld">
+<section class="ol-card progress-head" aria-labelledby="level-title">
+<div><h2 id="level-title"></h2><p id="xp-label"></p><progress id="xp-meter"></progress><div class="requirements"><p id="xp-status"></p><p id="proof-status"></p></div><p id="next-step"></p></div>
+<div><p id="awards"></p><p class="factor good" id="factor"></p><p id="build-level" class="quiet"></p><p class="quiet">XP zijn punten voor je verzamellevel. Je kunt ze niet uitgeven.</p></div>
+</section>
+<div class="book" id="book" data-open="false" style="margin-top:20px">
+<div class="pages">
+<article class="set-card" aria-labelledby="set-title">
+<p id="chapter" class="quiet"></p><h2 id="set-title"></h2>
+<div class="set-art" id="set-art" aria-hidden="true"></div>
+<p id="owned-label"></p><p id="set-state"></p><span id="stamp" class="badge" hidden>✓ Blijvend verdiend</span>
+<p id="set-note" class="quiet"></p><button id="open-set" class="ol-btn" aria-expanded="false" aria-controls="set-detail">Bekijk artikelen</button>
+</article>
+<section class="detail" id="set-detail" aria-labelledby="detail-title" hidden>
+<button id="close-set" class="ol-btn-ghost">Terug naar de setkaart</button>
+<h3 id="detail-title" tabindex="-1"></h3><p id="detail-state" class="notice"></p>
+<ul class="items" id="items"></ul>
+<p class="quiet" id="ownership-help"></p>
+</section>
+</div>
+</div>
+<div class="help" style="margin-top:20px">
+<details class="ol-card"><summary>Wat telt als zelfstandig?</summary>
+<p>Je laat een vaardigheid zelfstandig lukken met vier verschillende goede eerste antwoorden zonder hulp, op passend of hoger niveau. Die antwoorden komen uit minstens twee reeksen en twee varianten van die vaardigheid.</p>
+<p>Een bestaande eerste beheersing telt ook mee. Dit is geen nieuwe toets. Hints blijven beschikbaar; passende of hogere antwoorden met hulp geven wel XP, maar geen nieuw zelfstandig bewijs.</p>
+</details>
+<details class="ol-card"><summary>Hoe werkt de muntbonus?</summary>
+<p>Je factor volgt uit je blijvend verdiende sets. Alleen de basismunten voor goede antwoorden op passend of hoger niveau krijgen extra. De eerste vier sets geven elk +0,15; de volgende vier elk +0,075; de laatste twee elk +0,05.</p>
+<p>Een tijdelijke booster geeft apart extra over dezelfde basis. Reeksbonussen, beheersingsbonus en XP worden niet vermenigvuldigd.</p>
+<p><strong>Los rekenvoorbeeld:</strong> tien passende antwoorden goed, drie verdiende sets (×1,45), een tijdelijke ×2 en geen rest vooraf: 20 basis + 9 permanent + 20 tijdelijk + 5 afronden + 5 foutloos = <strong>59 munten en 30 XP</strong>.</p>
+<p>Delen van een munt blijven bewaard. Een nieuwe claim telt bij de volgende nieuwe reeksbeloning. Een al ontvangen reeks houdt de oorspronkelijke factor.</p>
+<p>Nu zijn negen sets en ×1,95 haalbaar. Het regelplafond is tien sets en ×2; Muziekkamer bevat nog toekomstige artikelen.</p>
+</details>
+</div>
+</section>
+<p id="announcement" class="sr" role="status" aria-live="polite"></p>
+</main>
+<script>
+'use strict';
+// Uitsluitend vaste ontwerpvoorbeelden: geen imports, spelmutaties of opslag-API's.
+const examples = {
+ partial:{level:3,xp:48,nextXp:96,proofNeed:0,proofs:0,owned:['chair','lamp','cabinet'],awarded:false,eligible:false,count:0,factor:'×1',build:1},
+ waiting:{level:3,xp:48,nextXp:96,proofNeed:0,proofs:0,owned:['chair','lamp','cabinet','side-table','rug'],awarded:false,eligible:false,count:0,factor:'×1',build:1},
+ earned:{level:4,xp:120,nextXp:160,proofNeed:0,proofs:0,owned:['chair','lamp','cabinet','side-table','rug'],awarded:true,eligible:true,count:1,factor:'×1,15',build:1},
+ proof:{level:8,xp:600,nextXp:576,proofNeed:1,proofs:0,owned:['chair','lamp','cabinet','side-table','rug'],awarded:true,eligible:true,count:1,factor:'×1,15',build:2},
+ restored:{level:8,xp:600,nextXp:576,proofNeed:1,proofs:0,owned:['chair','lamp','cabinet'],awarded:true,eligible:true,count:1,factor:'×1,15',build:2},
+ highest:{level:20,xp:3200,nextXp:null,proofNeed:4,proofs:4,owned:['chair','lamp','cabinet','side-table','rug'],awarded:true,eligible:true,count:9,factor:'×1,95',build:8},
+ future:{level:20,xp:3200,nextXp:null,proofNeed:4,proofs:4,owned:[],awarded:false,eligible:true,count:9,factor:'×1,95',build:8,future:true}
+};
+const reading=[['chair','Bureaustoel','cozy-chair'],['lamp','Staande lamp','cozy-lamp'],['cabinet','Boekenkast','cozy-cabinet'],['side-table','Bijzettafel','cozy-side-table'],['rug','Geweven vloerkleed','cozy-rug']];
+const music=[['music-console','Muziekmeubel'],['grand-piano','Vleugelpiano'],['reading-armchair','Leesfauteuil'],['low-display','Lage vitrinekast']];
+const $=id=>document.getElementById(id);
+const text=(id,value)=>{$(id).textContent=value;};
+function image(asset){const img=document.createElement('img');img.src='../../site/wiskunde/rekenhuis/assets/'+asset+'-0.svg';img.alt='';return img;}
+function closeDetail(restoreFocus=false){$('set-detail').hidden=true;$('book').dataset.open='false';$('open-set').setAttribute('aria-expanded','false');if(restoreFocus)$('open-set').focus();}
+function render(announce=false){
+ const key=$('scenario').value,s=examples[key],list=s.future?music:reading,name=s.future?'Muziekkamer':'Leeshoek';
+ closeDetail();$('example').hidden=false;text('level-title','Verzamellevel '+s.level+' van 20');
+ const meter=$('xp-meter');meter.hidden=s.nextXp===null;
+ if(s.nextXp!==null){meter.max=s.nextXp;meter.value=Math.min(s.xp,s.nextXp);meter.setAttribute('aria-label',s.xp+' XP totaal; '+s.nextXp+' XP nodig voor level '+(s.level+1));}
+ text('xp-label',s.xp+' XP totaal'+(s.nextXp===null?'':' · grens level '+(s.level+1)+': '+s.nextXp+' XP'));
+ const xpReady=s.nextXp===null||s.xp>=s.nextXp,proofReady=s.proofs>=s.proofNeed;
+ text('xp-status',s.nextXp===null?'✓ Hoogste verzamellevel bereikt':xpReady?'✓ XP bereikt':'○ Nog '+(s.nextXp-s.xp)+' XP nodig');
+ text('proof-status',s.proofNeed===0?'Geen extra zelfstandig bewijs nodig':(proofReady?'✓ ':'○ ')+'Zelfstandig bewijs: '+s.proofs+' van '+s.proofNeed+' vaardigheden');
+ text('next-step',s.nextXp===null?'Je totaal aan XP blijft zichtbaar.':!proofReady?'Laat nog '+(s.proofNeed-s.proofs)+' andere vaardigheid zelfstandig lukken.':'Oefen verder om XP te verzamelen.');
+ text('awards',s.count+' van 10 sets blijvend verdiend');text('factor','Muntbonus '+s.factor);text('build-level','Bouwlevel '+s.build+' · afzonderlijke voortgang');
+ text('chapter',s.future?'Later · toekomstige inhoud':'Wonen · voorbeeldset');text('set-title',name);text('owned-label',s.owned.length+' van '+list.length+' artikelen nu in bezit');
+ const status=s.future?'Toekomstige inhoud · nog niet te koop':s.awarded?'De set is blijvend erkend.':s.owned.length===list.length?'Alle artikelen in bezit. Erkenning vanaf verzamellevel 4.':'Verzamel de ontbrekende artikelen. Albumrecht vanaf level 4.';
+ text('set-state',status);$('stamp').hidden=!s.awarded;
+ text('set-note',s.awarded?(s.owned.length<list.length?'Je verdiende bonus blijft na herstel behouden.':'Je bonus blijft ook na opbergen behouden.'):s.future?'Deze artikelen zijn nog niet beschikbaar.':'Je huidige aankopen blijven beschikbaar.');
+ const art=$('set-art');art.replaceChildren();if(!s.future)art.append(image('cozy-chair'),image('cozy-lamp'));else {const p=document.createElement('p');p.className='placeholder';p.textContent='Illustraties volgen';art.append(p);}
+ text('detail-title',name+' · artikelen');text('detail-state',s.owned.length+' van '+list.length+' artikelen nu in bezit. '+(s.awarded?'✓ Blijvend verdiend. Je bonus blijft na opbergen of herstel behouden.':status));$('detail-state').className=s.awarded?'notice badge':'notice';
+ const items=$('items');items.replaceChildren();for(const [id,label,asset] of list){
+  const li=document.createElement('li'),owned=s.owned.includes(id);li.className=owned?'owned':'missing';
+  if(asset)li.append(image(asset));else {const p=document.createElement('span');p.className='placeholder';p.textContent='Toekomstig';li.append(p);}
+  const title=document.createElement('strong');title.textContent=label;
+  const state=document.createElement('span');state.className='status'+(owned?' good':'');state.textContent=s.future?'Nog niet te koop':owned?'✓ In bezit':'○ Ontbreekt';li.append(title,state);items.append(li);
+ }
+ text('ownership-help',s.future?'Muziekkamer kan nu nog niet compleet worden.':'Eigen, opgeborgen artikelen tellen mee. Hetzelfde artikel mag in meer sets passen.');
+ if(announce)text('announcement','Voorbeeld gewijzigd: '+$('scenario').selectedOptions[0].textContent+'.');
+}
+$('scenario').addEventListener('change',()=>render(true));
+$('open-set').addEventListener('click',()=>{$('set-detail').hidden=false;$('book').dataset.open='true';$('open-set').setAttribute('aria-expanded','true');$('detail-title').focus();});
+$('close-set').addEventListener('click',()=>closeDetail(true));
+render();
+</script>
+</body>
+</html>
