@@ -1,28 +1,59 @@
-# Niveau- en statusindeling Oefenlab — implementatieafspraken
+# Niveau- en statusindeling Oefenlab — implementatie en vrijgave
 
-Status: voorbereidende wijziging, nog niet gepubliceerd.
+Bijgewerkt: 27 oktober 2026. **Technische hercontrole afgerond; inhoudelijke vrijgave geblokkeerd door ontbrekend oorspronkelijk eigenaarsregister. Niet mergen.**
 
-## Besluiten
-- Schooltype: vmbo, havo/vwo, beide, geen.
-- Bouw: onderbouw, bovenbouw, beide, geen.
-- Kwaliteitsstatus: bèta, proefversie, geen.
-- Geen leerjaarlabels meer op de catalogustegels; didactisch relevante leerjaren binnen applicaties blijven voorlopig intact.
-- Schooltype en bouw zijn onafhankelijke filters. 'Beide' matcht beide specifieke keuzes; 'Geen' is een bewuste niet-indeling en mag niet automatisch bij elk schooltype worden ingedeeld.
-- Bestaande applicatiefunctionaliteit, links en didactische inhoud blijven intact.
+## Vastgelegde besluiten
 
-## Uitdrukkelijke correcties op het voorlopige register
-- Stoffenlab: beide schooltypen, beide bouwen, geen kwaliteitsstatus.
-- Scheidingslab: beide schooltypen, beide bouwen, geen kwaliteitsstatus.
-- Animatie Straling: beide schooltypen, bovenbouw, geen kwaliteitsstatus.
-- Kwadratische vergelijkingen: havo/vwo, onderbouw, bèta.
-- Alle overige classificaties volgen het door de eigenaar aangeleverde register van 26 oktober 2026.
+- Schooltype: vmbo, havo/vwo, beide, geen. Bouw: onderbouw, bovenbouw, beide, geen. Status: bèta, proefversie of geen status.
+- Schooltype en bouw zijn onafhankelijke filters. Beide past bij de twee specifieke keuzes. Geen is een bewuste niet-indeling; ontbrekende/onbekende gegevens zijn niet hetzelfde als Geen.
+- Geen leerjaarfilters of leerjaarlabels op de homepage. Didactische inhoud en instellingen in labs blijven intact. Historische ontwerpstudie A is geen productiehomepage.
+- Rekenen blijft zelfstandig geregistreerd, met de bestaande Reken & Bouw-ingang en terugroutes.
+- Alle bestaande URL's, varianten, titels, teksten, afbeeldingen en bronvermeldingen blijven behouden.
 
-## Nog uit te voeren
-1. Leg alle 44 catalogusonderdelen vast met afzonderlijke schooltype- en bouwvelden en de afgesproken kwaliteitsstatus.
-2. Vervang verouderde leerjaarfiltering op de homepage door schooltype- en bouwfilters; behoud vindbaarheid van onderdelen zonder niveau.
-3. Gebruik de bestaande vormgeving en behoud kaarttitels, links, plaatjes, beschrijvingen en varianten.
-4. Controleer alle overige publieke weergaven van niveau- en statuslabels.
-5. Test filtercombinaties, de 44 catalogusvermeldingen, browserweergave op mobiel/desktop en regressies.
-6. Geen merge vóór inhoudelijke controle en geslaagde CI.
+## Bronnen en open inhoudelijke controle
 
-Dit document legt de opdracht vast; de sitecode wordt in een volgende commit gewijzigd.
+De eerste commit van #247 (`d492e6d`) verwijst naar het door de eigenaar aangeleverde register van 26 oktober, maar bevat die oorspronkelijke tabel niet. Ook de volledige PR-beschrijving, commentaren, huidige overdracht en doorzochte repository/attachments leveren geen verifieerbare kopie op. De classificaties uit de begonnen implementatie (`dbe16dd`) zijn behouden, **zonder ze als onafhankelijk gecontroleerde eigenaarsbesluiten aan te merken**. De eigenaar is om de bron gevraagd. Ontbrekende gegevens worden niet afgeleid uit onderwerp, leeftijd, oudere leerjaarlabels of de inhoud van een lab.
+
+Wel letterlijk vastgelegd in de oorspronkelijke overdracht:
+
+| Toepassing | Schooltype | Bouw | Status |
+| --- | --- | --- | --- |
+| Stoffenlab | beide | beide | geen |
+| Scheidingslab | beide | beide | geen |
+| Kwadratische vergelijkingen | havo/vwo | onderbouw | bèta |
+
+De oorspronkelijke overdracht noemt ook Animatie Straling (beide/bovenbouw/geen). De huidige opdracht sluit Straling en Reflections volledig uit. Daarom zijn hun drie catalogusblokken exact gelijk aan actuele main hersteld; ook hun appbestanden zijn ongewijzigd. Er worden voor deze uitgesloten onderdelen geen nieuwe labels afgeleid. Zij blijven bereikbaar bij de ongefilterde catalogus en via bestaande vak-/zoekroutes.
+
+**Vrijgavevoorwaarde:** verkrijg het oorspronkelijke register, vergelijk alle niet-uitgesloten vermeldingen en hun status met die bron en leg de uitkomst vast. Technisch groen is geen vervanging van deze inhoudelijke controle.
+
+## Uitgevoerde afronding
+
+- Actuele main `23a1aae` opgenomen op de bestaande branch. Het enige conflict zat bij Krachten samenstellen: schooltype/bouw uit deze PR én Claude's nieuwe tekst over examenopgaven behouden. Geen wijzigingen aan de Krachten-apps.
+- Homepage toont afzonderlijke labels voor schooltype, bouw en kwaliteitsstatus. Zoeken, twee onafhankelijke filters, vakkeuze, reset, oude/nieuwe vakfragmenten en geschiedenis blijven werken.
+- Onbekende labels krijgen geen verzonnen tekst; ongeldige filterwaarden matchen niet automatisch Beide. Ontbrekende classificatie blijft zichtbaar bij Alle, maar wordt niet als vmbo/havo of onder-/bovenbouw ingevuld.
+- Publieke toelichting voor docenten en Wiskunde verwijst naar schooltype/bouw in plaats van oude leerjaar-/niveaufilters.
+- Bestaande automatische homepage-test aangepast aan de gewijzigde interface, met behoud van bereikbaarheid, toetsenbord, geschiedenis, zoom, mobiel en opslaguitval. Geen CI-instelling of foutgrens versoepeld.
+
+## CI-fout en herstel
+
+Run `40558134368`: de lichte controle was groen; `homepage_b2` faalde doordat de test nog oude keuzen zoals `Voorkennis`, `$vmbo` en `$jaar-2` selecteerde, `Niveau` als label verwachtte en de nieuwe Bouw-keuze in de tabvolgorde oversloeg. Dat is een onvoltooide migratie van test en interface, geen downloadstoring. De test controleert nu onafhankelijk de verwachte resultaten voor alle schooltype × bouw × soort-combinaties, bewuste niet-indeling en onbekende gegevens, afzonderlijke kaart-/statuslabels, beide filters in geschiedenis en de nieuwe toetsenbordroute.
+
+Het actuele, door anderen gemergde CI-beleid heeft `homepage_b2` vervangen door een optionele browserjob in dezelfde bestaande workflow. Daarom wordt de browsercontrole expliciet op de PR-branch gestart; geen workflow gewijzigd en geen publicatie gestart.
+
+## Lokale verificatie
+
+Op de gecombineerde branch, Playwright 1.47.0 / Chromium 129 (`chromium-1134`):
+
+| Controle | Resultaat |
+| --- | --- |
+| `python3 tools/controleer.py` | 113 HTML, 44 onderdelen, alles in orde |
+| `python3 bronnen/tests/audit-controles.py` | geslaagd; onbekend onderwerp en nieuwe stijluitzondering worden nog afgekeurd |
+| JS-syntax en `git diff --check` | geslaagd |
+| `BASE_URL=http://127.0.0.1:8000 node site/ontwerp/tests/homepage-b.cjs` | 44 testgroepen geslaagd, 0 mislukt, 326 layoutmetingen |
+| Bestemmingen | alle hoofd- en variantlinks HTTP 200; 0 HTTP-fouten, JS-fouten of externe verzoeken |
+| Layout | 320–1920 px en 200% CSS-zoom/reflow, vakken, filters en focus groen |
+| Behoud tegenover actuele main | alle bestaande catalogusteksten, URL's, varianten, beelden en zelfstandig Rekenen gelijk; beschermde vermeldingen exact gelijk |
+
+Volledig browserrapport: [niveau-status-tests-20261027.json](niveau-status-tests-20261027.json). De beelden waarnaar het rapport verwijst staan lokaal in `/tmp/pr247-homepage`; ze zijn geen gepubliceerde of fysieke apparaattest. Geen schermlezer-/fysieke apparaatproef of didactische labaudit geclaimd. De kleine toelichtingswijzigingen op docent-/vakinformatiepagina zijn statisch gecontroleerd; de homepage-suite behandelt hun inhoud niet.
+
+GitHub-run-ID's en de uiteindelijke status staan in PR #247. Geen merge zolang het eigenaarsregister ontbreekt. Geen handmatige publicatie of hostingwijziging; na een eventuele latere merge blijft de bestaande gecontroleerde nachtpublicatie van toepassing.

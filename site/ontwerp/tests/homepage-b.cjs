@@ -142,55 +142,58 @@ function contrast(foreground, background) {
     assert.match(await page.locator('#results').innerText(),/Geen resultaten/);
     await reset();
   });
-  await test('Niveau en type: elk letterlijk label, elk type en combinaties', async () => {
-    for (const level of new Set(catalog.map(x=>x.niveau).filter(Boolean))) {
-      await page.locator('#level').selectOption(level);
-      for (const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]) {
-        await selectFilter('kind',kind);
-        await checkTitles(catalog.filter(x=>x.niveau===level&&(kind==='all'||x.soort===kind)));
+  const matches = (item, school, bouw) =>
+    (school === 'all' || item.schooltype === school || (['vmbo','havo/vwo'].includes(school) && item.schooltype === 'beide')) &&
+    (bouw === 'all' || item.bouw === bouw || (['onderbouw','bovenbouw'].includes(bouw) && item.bouw === 'beide'));
+  await test('Schooltype, bouw en soort: onafhankelijke filters en alle combinaties', async () => {
+    if (!finalHome) {
+      // Historische ontwerpstudies behouden hun bestaande letterlijke demofilter.
+      for (const level of new Set(catalog.map(x=>x.niveau).filter(Boolean))) {
+        await page.locator('#level').selectOption(level);
+        for (const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]) {
+          await selectFilter('kind',kind);
+          await checkTitles(catalog.filter(x=>x.niveau===level&&(kind==='all'||x.soort===kind)));
+        }
       }
+      await reset();
+      for (const kind of new Set(catalog.map(x=>x.soort).filter(Boolean))) {
+        await selectFilter('kind',kind);
+        await checkTitles(catalog.filter(x=>x.soort===kind));
+      }
+      await reset();
+      return;
     }
-    await reset();
-    for (const kind of new Set(catalog.map(x=>x.soort).filter(Boolean))) {
-      await selectFilter('kind',kind);
-      await checkTitles(catalog.filter(x=>x.soort===kind));
+    assert.deepEqual(await page.locator('#level option').evaluateAll(xs=>xs.map(x=>x.value)),['all','vmbo','havo/vwo','geen']);
+    assert.deepEqual(await page.locator('#bouw option').evaluateAll(xs=>xs.map(x=>x.value)),['all','onderbouw','bovenbouw','geen']);
+    for (const school of ['all','vmbo','havo/vwo','geen']) {
+      await page.locator('#level').selectOption(school);
+      for (const bouw of ['all','onderbouw','bovenbouw','geen']) {
+        await page.locator('#bouw').selectOption(bouw);
+        for (const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]) {
+          await selectFilter('kind',kind);
+          await checkTitles(catalog.filter(x=>matches(x,school,bouw)&&(kind==='all'||x.soort===kind)));
+        }
+      }
     }
     await reset();
   });
-  if(finalHome) await test('Brede niveaugroepen, onbekende labels en oorspronkelijke metadata', async () => {
-    const map={
-      '$vmbo':['Voorkennis','1 vmbo-KGT','2 vmbo','2 vmbo (BB, kader, TL)','3 vmbo','3/4 vmbo','4 vmbo','2 vmbo / 2 havo-vwo'],
-      '$havo-vwo':['Voorkennis','Havo-vwo','2 vmbo / 2 havo-vwo'],
-      '$voorkennis':['Voorkennis'],
-      '$jaar-1':['Voorkennis','Havo-vwo','1 vmbo-KGT'],
-      '$jaar-2':['Voorkennis','Havo-vwo','2 vmbo','2 vmbo (BB, kader, TL)','2 vmbo / 2 havo-vwo'],
-      '$jaar-3':['Voorkennis','Havo-vwo','3 vmbo','3/4 vmbo'],
-      '$jaar-4':['Voorkennis','Havo-vwo','3/4 vmbo','4 vmbo']
-    };
-    const known=Object.values(map).flat();
-    for(const choice of [...Object.keys(map),'$unknown']){
-      await page.locator('#level').selectOption(choice);
-      for(const kind of ['all',...new Set(catalog.map(x=>x.soort).filter(Boolean))]){
-        await selectFilter('kind',kind);
-        const expected=catalog.filter(x=>(!known.includes(x.niveau)||(map[choice]||[]).includes(x.niveau))&&(kind==='all'||x.soort===kind));
-        await checkTitles(expected);
-      }
-    }
-    assert.deepEqual(await page.evaluate(()=>['','Nieuw onbekend label'].map(label=>window.HOME_NIVEAUS.matches(label,'$vmbo'))),[true,true]);
+  if(finalHome) await test('Expliciete classificatie, onbekende gegevens en afzonderlijke kaartlabels', async () => {
     const details=await page.evaluate(()=>({
-      mixed:HOME_NIVEAUS.metadata('2 vmbo / 2 havo-vwo'),
-      range:HOME_NIVEAUS.metadata('3/4 vmbo'),
-      noYear:HOME_NIVEAUS.metadata('Havo-vwo'),
-      missing:HOME_NIVEAUS.metadata('Nieuw onbekend label')
+      missing:HOME_NIVEAUS.matches({},'vmbo','onderbouw'),
+      unclassified:HOME_NIVEAUS.matches({},'all','all'),
+      deliberate:HOME_NIVEAUS.matches({schooltype:'geen',bouw:'geen'},'vmbo','onderbouw'),
+      unknownSchool:HOME_NIVEAUS.label('onbekend','school'),
+      unknownBouw:HOME_NIVEAUS.label('onbekend','bouw'),
+      invalid:HOME_NIVEAUS.matches({schooltype:'beide',bouw:'beide'},'onbekend','onbekend')
     }));
-    assert.deepEqual(details.mixed.doelgroepen.map(g=>[g.school,g.leerjaren]),[['vmbo',[2]],['havo',[2]],['vwo',[2]]]);
-    assert.deepEqual(details.range.doelgroepen[0].leerjaren,[3,4]);
-    assert.ok(details.noYear.doelgroepen.every(g=>g.leerjaren===undefined));
-    assert.equal(details.missing,null);
+    assert.deepEqual(details,{missing:false,unclassified:true,deliberate:false,unknownSchool:'',unknownBouw:'',invalid:false});
     await reset();
-    for(const item of catalog.filter(x=>x.niveau)){
+    const schoolLabels={vmbo:'Vmbo','havo/vwo':'Havo/vwo',beide:'Vmbo · havo/vwo'};
+    const bouwLabels={onderbouw:'Onderbouw',bovenbouw:'Bovenbouw',beide:'Onderbouw · bovenbouw'};
+    for(const item of catalog){
       const card=page.locator('.app-card').filter({has:page.getByRole('link',{name:item.titel,exact:true})});
-      assert.equal(await card.locator('.niveau-label').innerText(),item.niveau);
+      assert.deepEqual(await card.locator('.niveau-label').allTextContents(),[schoolLabels[item.schooltype],bouwLabels[item.bouw]].filter(Boolean));
+      assert.deepEqual(await card.locator('.kwaliteitslabel').allTextContents(),item.kwaliteitsstatus==='beta'?['Bèta']:item.kwaliteitsstatus==='proefversie'?['Proefversie']:[]);
     }
     assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
     assert.equal(await page.locator('#titel').innerText(),context.window.SITE.titel);
@@ -245,7 +248,8 @@ function contrast(foreground, background) {
     await page.goto(url);await reset();
     await selectFilter('subject','rekenen');
     await page.locator('#q').fill('rekenhuis');
-    await page.locator('#level').selectOption('Voorkennis');
+    await page.locator('#level').selectOption('vmbo');
+    await page.locator('#bouw').selectOption('bovenbouw');
     await selectFilter('kind','Spel');
     await checkTitles(catalog.filter(x=>x.titel==='Rekenhuis'));
     await page.locator('#reset-filters').press('Space');
@@ -255,7 +259,8 @@ function contrast(foreground, background) {
     await page.goBack();
     await page.waitForFunction(()=>document.querySelector('#subject').value==='rekenen');
     assert.equal(await page.locator('#q').inputValue(),'rekenhuis');
-    assert.equal(await page.locator('#level').inputValue(),'Voorkennis');
+    assert.equal(await page.locator('#level').inputValue(),'vmbo');
+    assert.equal(await page.locator('#bouw').inputValue(),'bovenbouw');
     assert.equal(await page.locator('#kind').inputValue(),'Spel');
     await reset();
   });
@@ -349,10 +354,12 @@ function contrast(foreground, background) {
           await page.keyboard.press('Home');
           await page.keyboard.press('ArrowDown');
           assert.notEqual(await page.locator('#level').inputValue(),'all');
-          await page.locator('#level').selectOption('Voorkennis');
-          await checkTitles(catalog.filter(x=>x.vak==='rekenen'&&x.titel==='Rekenhuis'&&x.niveau==='Voorkennis'));
+          await page.locator('#level').selectOption('vmbo');
+          await checkTitles(catalog.filter(x=>x.vak==='rekenen'&&x.titel==='Rekenhuis'&&matches(x,'vmbo','all')));
           assert.ok((await titles()).includes('Rekenhuis'));
           await page.locator('#level').press('Tab');
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'bouw');
+          await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
           await page.keyboard.press('Space');
           assert.equal(await page.locator('.filter-help').getAttribute('open'),'');
@@ -384,7 +391,7 @@ function contrast(foreground, background) {
   });
   await test('Labels, enkele statusmelding, focusrand en toetsenbordroute', async () => {
     assert.equal(await page.getByRole('search').count(),1);
-    for(const name of ['Zoek een oefening',finalHome?'Niveau':'Niveaulabel'])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
+    for(const name of ['Zoek een oefening',...(finalHome?['Schooltype','Bouw']:['Niveaulabel'])])assert.equal(await page.getByLabel(name,{exact:true}).count(),1);
     assert.equal(await page.locator('#results[aria-live]').count(),0);
     assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
     if(finalHome){
@@ -394,6 +401,8 @@ function contrast(foreground, background) {
       await page.locator('#q').focus();
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'level');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'bouw');
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
       await page.keyboard.press('Tab');
@@ -477,7 +486,7 @@ function contrast(foreground, background) {
     await phone.goBack();
     await phone.goto(url+'#vak-rekenen');
     assert.equal(await phone.locator('#subject').inputValue(),'rekenen');
-    await phone.locator('#level').selectOption('$jaar-2');
+    await phone.locator('#level').selectOption('vmbo');
     await phone.locator('#reset-filters').tap();
     assert.equal(await phone.locator('.app-link').count(),catalog.length);
     await phone.setViewportSize({width:740,height:320});
