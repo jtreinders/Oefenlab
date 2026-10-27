@@ -217,6 +217,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Veren en krachtmeters",
+    soort: "Oefenen",
+    niveau: "3/4 vmbo",
+    tekst: "Hang gewichtjes aan een veer, lees krachtmeters af en maak een grafiek. Extra: elastisch of plastisch, en zwaartekracht op de maan.",
+    plaatje: "img/veren-krachtmeters.jpg",
+    bestand: "natuurkunde/krachten/veren-krachtmeters.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten samenstellen",
     soort: "Oefenen",
     niveau: "3/4 vmbo",

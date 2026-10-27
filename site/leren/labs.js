@@ -51,6 +51,9 @@ window.LEREN_LABS = [
   { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',
     banken: [{ bank: 'krachten', ld: ['begrip', 'pijlen', 'schalen'] }] },
 
+  { id: 'veren-krachtmeters', titel: 'Veren en krachtmeters', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/veren-krachtmeters.html', oefen: 'hash',
+    banken: [{ bank: 'krachten', ld: ['meten', 'zwaarte-veer'] }] },
+
   { id: 'krachten-samenstellen', titel: 'Krachten samenstellen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-samenstellen.html',
     banken: [{ bank: 'krachten', ld: ['resultante'] }] },
 
