@@ -21,7 +21,7 @@ function mountHome(){
    const a=el("a","tile",s.naam);a.href=s.id==="all"?"#":"#vak-"+encodeURIComponent(s.id);a.setAttribute("aria-label",s.id==="all"?"Toon alle vakken":"Toon vak "+s.naam);if(s.id==="rekenen"){a.href="rekenen/start/index.html";a.setAttribute("aria-label","Open Reken & Bouw")}else a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
   }
  }
- const q=$("q"),vak=$("subject"),level=$("level"),kind=$("kind");
+ const q=$("q"),vak=$("subject"),level=$("level"),bouw=$("bouw"),kind=$("kind");
  // De springlink verplaatst alleen focus; hij mag geen vakfilter of geschiedenis wijzigen.
  document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();q.focus()});
  vak.replaceChildren(new Option("Alle vakken","all"),...visibleSubjects.map(s=>new Option(s.naam,s.id)));
@@ -32,21 +32,18 @@ function mountHome(){
  };
  const kinds=[...new Set(catalog.map(x=>x.soort).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
  kind.replaceChildren(new Option("Alle soorten","all"),...kinds.map(x=>new Option(x,x)));
- const levels=[...new Set(catalog.map(x=>x.niveau).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
- const groups=window.HOME_NIVEAUS.groups;
- const broad=el("optgroup");broad.label="Brede groepen";
- for(const g of groups)broad.append(new Option(g.naam,g.id));
- const exact=el("optgroup");exact.label="Oorspronkelijke niveaulabels";
- levels.forEach(x=>exact.append(new Option(x,x)));
- level.replaceChildren(new Option("Alle niveaus","all"),broad,exact);
- const choices=[...groups.map(g=>g.id),...levels];
+ const schooltypes=window.HOME_NIVEAUS.schooltypes, bouwen=window.HOME_NIVEAUS.bouwen;
+ level.replaceChildren(new Option("Alle schooltypen","all"),...schooltypes.map(x=>new Option(x.naam,x.id)));
+ bouw.replaceChildren(new Option("Alle bouwen","all"),...bouwen.map(x=>new Option(x.naam,x.id)));
+ const choices=schooltypes.map(x=>x.id), bouwChoices=bouwen.map(x=>x.id);
  function restore(saved){
   q.value=saved?.q||"";
   level.value=choices.includes(saved?.level)?saved.level:"all";
+  bouw.value=bouwChoices.includes(saved?.bouw)?saved.bouw:"all";
   kind.value=kinds.includes(saved?.kind)?saved.kind:"all";
   vak.value=fromHash();
  }
- const snapshot=()=>({q:q.value,level:level.value,kind:kind.value});
+ const snapshot=()=>({q:q.value,level:level.value,bouw:bouw.value,kind:kind.value});
  function remember(push=false){
   const hash=!push&&vak.value==="wiskunde"&&location.hash==="#wiskunde"?"#wiskunde":vak.value==="all"?"":"#vak-"+encodeURIComponent(vak.value);
   const url=location.pathname+location.search+hash;
@@ -57,7 +54,7 @@ function mountHome(){
   const needle=q.value.trim().toLocaleLowerCase("nl");
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
-   const matches=catalog.filter(x=>vakVan(x)===s.id&&window.HOME_NIVEAUS.matches(x.niveau,level.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.niveau,s.naam,(original.find(v=>v.id===x.vak)?.onderwerpen||[]).find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
+   const matches=catalog.filter(x=>vakVan(x)===s.id&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,window.HOME_NIVEAUS.label(x.schooltype,"school"),window.HOME_NIVEAUS.label(x.bouw,"bouw"),s.naam,(original.find(v=>v.id===x.vak)?.onderwerpen||[]).find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.id="result-vak-"+s.id;head.tabIndex=-1;head.style.setProperty("--accent",s.kleur);section.setAttribute("aria-labelledby",head.id);section.append(head);
    const source=original.find(v=>v.id===s.id);
@@ -82,8 +79,7 @@ function mountHome(){
     heading.append(link);card.append(heading);
     const labels=el("div","kaartlabels");
     if(item.soort)labels.append(el("span","pill",item.soort));
-    if(item.niveau)labels.append(el("span","pill niveau-label",item.niveau));
-    else labels.append(el("span","pill muted","Niveau niet vermeld"));
+    for(const value of [window.HOME_NIVEAUS.label(item.schooltype,"school"),window.HOME_NIVEAUS.label(item.bouw,"bouw")])if(value)labels.append(el("span","pill niveau-label",value));
     if(item.kwaliteitsstatus==="beta"||item.kwaliteitsstatus==="proefversie"){const label=item.kwaliteitsstatus==="beta"?"Bèta":"Proefversie";const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=label==="Bèta"?"Dit onderdeel wordt nog verbeterd.":"Dit onderdeel is experimenteel en wordt nog getest.";labels.append(badge);}
     if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
     card.append(labels,el("p","muted",item.tekst||""));
@@ -110,14 +106,14 @@ function mountHome(){
   const counter=$("result-count");if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden")+(vak.value==="all"?"":" bij "+(visibleSubjects.find(s=>s.id===vak.value)?.naam||"dit vak"));
   document.querySelectorAll("[data-filter-vak]").forEach(a=>{const active=vak.value===a.dataset.filterVak;a.classList.toggle("is-active",active);if(active)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
  };
- [q,level,kind].forEach(x=>x.addEventListener(x===q?"input":"change",()=>{remember();render()}));
+ [q,level,bouw,kind].forEach(x=>x.addEventListener(x===q?"input":"change",()=>{remember();render()}));
  vak.addEventListener("change",()=>{remember(true);render()});
  document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();q.value="";level.value="all";kind.value="all";vak.value=a.dataset.filterVak;remember(true);render();
+  e.preventDefault();q.value="";level.value="all";bouw.value="all";kind.value="all";vak.value=a.dataset.filterVak;remember(true);render();
   const heading=target.querySelector("h2");if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:"start",behavior:"auto"})}
  }));
- const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{q.value="";vak.value="all";level.value="all";kind.value="all";remember(true);render();q.focus()});
+ const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{q.value="";vak.value="all";level.value="all";bouw.value="all";kind.value="all";remember(true);render();q.focus()});
  window.addEventListener("popstate",()=>{restore(history.state?.oefenlabHome);render()});
  window.addEventListener("hashchange",()=>{vak.value=fromHash();render()});
  restore(history.state?.oefenlabHome);
