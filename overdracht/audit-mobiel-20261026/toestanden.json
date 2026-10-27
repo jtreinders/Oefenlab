@@ -1,0 +1,403 @@
+[
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "width": 320,
+    "tab": "Oefenen",
+    "scroll": 320,
+    "focus": "tab-oefenen",
+    "tables": []
+  },
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "width": 320,
+    "tab": "Vrij proberen",
+    "scroll": 320,
+    "focus": "tab-vrij",
+    "tables": []
+  },
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "width": 320,
+    "tab": "Uitleg",
+    "scroll": 320,
+    "focus": "tab-uitleg",
+    "tables": []
+  },
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "width": 390,
+    "tab": "Oefenen",
+    "scroll": 390,
+    "focus": "tab-oefenen",
+    "tables": []
+  },
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "width": 390,
+    "tab": "Vrij proberen",
+    "scroll": 390,
+    "focus": "tab-vrij",
+    "tables": []
+  },
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "width": 390,
+    "tab": "Uitleg",
+    "scroll": 390,
+    "focus": "tab-uitleg",
+    "tables": []
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "width": 320,
+    "tab": "Oefenen",
+    "scroll": 320,
+    "focus": "tab-oefen",
+    "tables": []
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "width": 320,
+    "tab": "Vrij proberen",
+    "scroll": 320,
+    "focus": "tab-vrij",
+    "tables": []
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "width": 320,
+    "tab": "Uitleg",
+    "scroll": 320,
+    "focus": "tab-uitleg",
+    "tables": []
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "width": 390,
+    "tab": "Oefenen",
+    "scroll": 390,
+    "focus": "tab-oefen",
+    "tables": []
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "width": 390,
+    "tab": "Vrij proberen",
+    "scroll": 390,
+    "focus": "tab-vrij",
+    "tables": []
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "width": 390,
+    "tab": "Uitleg",
+    "scroll": 390,
+    "focus": "tab-uitleg",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "width": 320,
+    "tab": "Oefenen",
+    "scroll": 320,
+    "focus": "tab-oefen",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "width": 320,
+    "tab": "Vrij proberen",
+    "scroll": 320,
+    "focus": "tab-verken",
+    "tables": [
+      {
+        "w": 381.1875,
+        "parentw": 264,
+        "scroll": 381,
+        "tabindex": null
+      }
+    ]
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "width": 320,
+    "tab": "Uitleg",
+    "scroll": 320,
+    "focus": "tab-uitleg",
+    "tables": [
+      {
+        "w": 375.84375,
+        "parentw": 250,
+        "scroll": 376,
+        "tabindex": null
+      },
+      {
+        "w": 381.1875,
+        "parentw": 264,
+        "scroll": 381,
+        "tabindex": null
+      }
+    ]
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "width": 390,
+    "tab": "Oefenen",
+    "scroll": 390,
+    "focus": "tab-oefen",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "width": 390,
+    "tab": "Vrij proberen",
+    "scroll": 390,
+    "focus": "tab-verken",
+    "tables": [
+      {
+        "w": 381.1875,
+        "parentw": 334,
+        "scroll": 381,
+        "tabindex": null
+      }
+    ]
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "width": 390,
+    "tab": "Uitleg",
+    "scroll": 390,
+    "focus": "tab-uitleg",
+    "tables": [
+      {
+        "w": 375.84375,
+        "parentw": 320,
+        "scroll": 376,
+        "tabindex": null
+      },
+      {
+        "w": 381.1875,
+        "parentw": 334,
+        "scroll": 381,
+        "tabindex": null
+      }
+    ]
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "width": 320,
+    "tab": "Oefenen",
+    "scroll": 321,
+    "focus": "tab-oefen",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "width": 320,
+    "tab": "Vrij proberen",
+    "scroll": 321,
+    "focus": "tab-verken",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "width": 320,
+    "tab": "Uitleg",
+    "scroll": 321,
+    "focus": "tab-uitleg",
+    "tables": [
+      {
+        "w": 248,
+        "parentw": 248,
+        "scroll": 248,
+        "tabindex": null
+      },
+      {
+        "w": 261.90625,
+        "parentw": 248,
+        "scroll": 262,
+        "tabindex": null
+      }
+    ]
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "width": 390,
+    "tab": "Oefenen",
+    "scroll": 390,
+    "focus": "tab-oefen",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "width": 390,
+    "tab": "Vrij proberen",
+    "scroll": 390,
+    "focus": "tab-verken",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "width": 390,
+    "tab": "Uitleg",
+    "scroll": 390,
+    "focus": "tab-uitleg",
+    "tables": [
+      {
+        "w": 318,
+        "parentw": 318,
+        "scroll": 318,
+        "tabindex": null
+      },
+      {
+        "w": 318,
+        "parentw": 318,
+        "scroll": 318,
+        "tabindex": null
+      }
+    ]
+  },
+  {
+    "path": "scheikunde/buffers/index.html",
+    "width": 320,
+    "tab": "Oefenen",
+    "scroll": 320,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/buffers/index.html",
+    "width": 320,
+    "tab": "Vrij proberen",
+    "scroll": 320,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/buffers/index.html",
+    "width": 320,
+    "tab": "Uitleg",
+    "scroll": 320,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/buffers/index.html",
+    "width": 390,
+    "tab": "Oefenen",
+    "scroll": 390,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/buffers/index.html",
+    "width": 390,
+    "tab": "Vrij proberen",
+    "scroll": 390,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "scheikunde/buffers/index.html",
+    "width": 390,
+    "tab": "Uitleg",
+    "scroll": 390,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "width": 320,
+    "tab": "Oefenen",
+    "scroll": 320,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "width": 320,
+    "tab": "Vrij proberen",
+    "scroll": 320,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "width": 320,
+    "tab": "Uitleg",
+    "scroll": 320,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "width": 390,
+    "tab": "Oefenen",
+    "scroll": 390,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "width": 390,
+    "tab": "Vrij proberen",
+    "scroll": 390,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "width": 390,
+    "tab": "Uitleg",
+    "scroll": 390,
+    "focus": "",
+    "tables": []
+  },
+  {
+    "path": "aardrijkskunde/weerlab/index.html",
+    "width": 320,
+    "tab": "Uitleg",
+    "scroll": 320,
+    "focus": "tab-uitleg",
+    "tables": []
+  },
+  {
+    "path": "aardrijkskunde/weerlab/index.html",
+    "width": 320,
+    "tab": "Vrij proberen",
+    "scroll": 320,
+    "focus": "tab-vrij",
+    "tables": []
+  },
+  {
+    "path": "aardrijkskunde/weerlab/index.html",
+    "width": 390,
+    "tab": "Uitleg",
+    "scroll": 390,
+    "focus": "tab-uitleg",
+    "tables": []
+  },
+  {
+    "path": "aardrijkskunde/weerlab/index.html",
+    "width": 390,
+    "tab": "Vrij proberen",
+    "scroll": 390,
+    "focus": "tab-vrij",
+    "tables": []
+  },
+  {
+    "state": "boerenlab-keyboard-escape",
+    "active": "<button class=\"btn\" data-sluit=\"\" data-focus=\"\">Verder spelen</button>"
+  },
+  {
+    "state": "leren-modal-open",
+    "focus": "z-vklaar",
+    "inert": "",
+    "scroll": 390
+  },
+  {
+    "state": "leren-modal-escape",
+    "hidden": true,
+    "focus": "<a href=\"../scheikunde/stoffenlab.html?onderdeel=eig&amp;tab=uitleg\" data-venster=\"Stap 1: Bekijk het voorbeeld\" data-taak=\"Open de uitleg in het lab. Lees het voorbeeld. Volg elke stap en vraag je af"
+  }
+]

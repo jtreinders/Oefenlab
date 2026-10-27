@@ -5,13 +5,13 @@ import {skills,modules} from './skills.js';
 import {parse} from './rational.js';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'}),calls=new Map();
-let workerFailed=false, navigationFailures=0, snapshotStored=false, deliveryPending=0, deliveryUnsafe=false;
+let initializing=true, workerFailed=false, navigationFailures=0, snapshotStored=false, deliveryPending=0, deliveryUnsafe=false;
 let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
 let disposeLine=()=>{},hintIndex=0,lastCheckedAnswer;
 function rpc(method,...args){return new Promise((resolve,reject)=>{if(workerFailed){reject(Error('Rekenkern niet beschikbaar. Vernieuw de pagina.'));return;}const id=++callId;calls.set(id,{resolve,reject});worker.postMessage({id,method,args});});}
 worker.onmessage=({data})=>{const call=calls.get(data.id);if(!call)return;calls.delete(data.id);if(data.error){call.reject(Error(data.error));return;}snapshot=data.snapshot;save();call.resolve(data.value);};
 worker.onerror=()=>{workerFailed=true;navigationFailures++;$('start').disabled=true;$('storage').textContent='De rekenkern kan niet starten. Vernieuw de pagina of meld dit aan je docent.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
-function save(){try{const raw=JSON.stringify(snapshot);localStorage.setItem('rekenlab_v1',raw);snapshotStored=localStorage.getItem('rekenlab_v1')===raw;if(!snapshotStored)throw Error('Opslag niet bevestigd');$('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';}catch{snapshotStored=false;$('storage').textContent='Je voortgang is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Blijf op deze pagina om verder te oefenen.';}}
+function save(){try{const raw=JSON.stringify(snapshot);localStorage.setItem('rekenlab_v1',raw);snapshotStored=localStorage.getItem('rekenlab_v1')===raw;if(!snapshotStored)throw Error('Opslag niet bevestigd');$('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';}catch{snapshotStored=false;$('storage').textContent='Opslaan is geblokkeerd of niet bevestigd. Je voortgang is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Blijf op deze pagina om verder te oefenen.';}}
 function notice(message,kind='info'){$('feedback').hidden=false;$('feedback').className=`ol-feedback is-${kind}`;$('feedback').textContent=message;}
 async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){navigationFailures++;notice('! '+e.message,'hint');}finally{busy=false;}}
 function options(){const mod=$('module').value;$('skill').innerHTML='<option value="all">Alle vaardigheden in deze keuze</option>'+Object.values(skills).filter(s=>mod==='all'||s.module===mod).map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');}
@@ -147,22 +147,25 @@ async function updateReward(summary){
 $('reward-retry').onclick=()=>{if(lastSummary)updateReward(lastSummary);};
 $('again').onclick=()=>{++deliveryNumber;lastSummary=null;$('result').hidden=true;$('setup').hidden=false;};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(lastSummary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekenlab-resultaten.json';a.click();URL.revokeObjectURL(url);};
+// Navigatie leest uitsluitend UI-status; zij start of stopt nooit een reeks.
+window.RekenBouwNavigatie?.configure({
+ busy:()=>initializing||busy||calls.size>0||deliveryPending,
+ failure:()=>navigationFailures,
+ risk:()=>{
+  const active=snapshot?.session?.status==='active';
+  let stored=false;try{stored=snapshotStored&&localStorage.getItem('rekenlab_v1')===JSON.stringify(snapshot);}catch{};
+  if(deliveryUnsafe)return {unsafe:true,message:'Je beloning is niet bevestigd. Probeer de overdracht opnieuw of bewaar resultaten als JSON. Als je nu weggaat, kan de overdracht mislukken.'};
+  if(snapshot?.session&&!stored)return {unsafe:true,message:'Je reeks is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Losse invoer kan ook verdwijnen.'};
+  if(active||(q&&!free))return {message:'Je reeks blijft bewaard. Losse invoer op deze vraag kan verdwijnen. Je reeks wordt niet gestopt.'};
+  if(q&&free)return {unsafe:true,message:'Je werk bij Vrij proberen wordt niet bewaard. Als je weggaat, verdwijnen je vraag en losse invoer.'};
+ }
+});
+
 let saved=null,savedRaw=null,parseFailed=false;try{savedRaw=localStorage.getItem('rekenlab_v1');saved=JSON.parse(savedRaw);}catch{parseFailed=!!savedRaw;}
 function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recovery_v1',savedRaw);}catch{}}
 if(parseFailed)preserveRecovery();
 $('start').disabled=true;
+try{
 try{const restored=await rpc('restore',saved);if(restored.warning||parseFailed)preserveRecovery();if(restored.summary?.status==='active'){q=restored.question||await rpc('next');render();}else if(restored.summary)showResults(restored.summary);if(restored.warning||parseFailed)$('storage').textContent=restored.warning||'Eerdere opslag is beschadigd. Een herstelkopie is zo mogelijk bewaard.';}catch{preserveRecovery();await rpc('restore',null);$('storage').textContent='Eerdere voortgang kon niet worden geladen. Je kunt een nieuwe reeks starten.';}
 $('start').disabled=false;
-
-// Navigatie leest uitsluitend UI-status; zij start of stopt nooit een reeks.
-window.RekenBouwNavigatie.configure({
- busy:()=>busy||calls.size>0||deliveryPending,
- failure:()=>navigationFailures,
- risk:()=>{
-  const active=snapshot?.session?.status==='active';
-  if(deliveryUnsafe)return {unsafe:true,message:'Je beloning is niet bevestigd. Probeer de overdracht opnieuw of bewaar resultaten als JSON. Als je nu weggaat, kan de overdracht mislukken.'};
-  if(active&&!snapshotStored)return {unsafe:true,message:'Je reeks is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Losse invoer kan ook verdwijnen.'};
-  if(active)return {message:'Je reeks blijft bewaard. Losse invoer op deze vraag kan verdwijnen. Je reeks wordt niet gestopt.'};
-  if(q&&free)return {unsafe:true,message:'Je werk bij Vrij proberen wordt niet bewaard. Als je weggaat, verdwijnen je vraag en losse invoer.'};
- }
-});
+}finally{initializing=false;}

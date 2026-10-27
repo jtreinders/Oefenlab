@@ -50,7 +50,7 @@ with sync_playwright() as p:
     page.goto(URL)
     expect(page.locator('#explain-title')).to_be_visible()
     page.locator('[data-tab="uitleg"]').focus();page.keyboard.press('Home');expect(page.locator('[data-tab="oefen"]')).to_have_attribute('aria-selected','true');page.keyboard.press('End');expect(page.locator('[data-tab="uitleg"]')).to_have_attribute('aria-selected','true')
-    assert page.locator('#back a').get_attribute('href').endswith('index.html#natuurkunde')
+    assert page.locator('#back a').get_attribute('href').endswith('index.html#vak-natuurkunde')
     page.screenshot(path=str(OUT/'hoofdscherm.png'),full_page=True)
     # Elke uitlegstap en iedere activiteit, desktop én mobiel.
     activities=page.evaluate("async()=> (await import('./js/learning-goals.js')).ACTIVITIES")

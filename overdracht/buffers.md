@@ -222,3 +222,14 @@ na de inhoudelijke acceptatie worden genomen.
 
 Niet getest: fysieke telefoons/tablets/digiborden, schermlezer, Firefox/WebKit,
 praktijkmetingen of leerlingacceptatie. Geen volledige WCAG-audit uitgevoerd.
+
+
+## Leerlinggerichte mobiele herziening – ontwikkelronde 26 oktober 2026
+- Eigen conceptbranch `codex/buffers-leerlinggericht-mobiel`, zonder aanpassingen buiten Buffers en deze overdracht.
+- Onder **Vrij proberen** staan nu direct keuzeknoppen Instellen, Deeltjes, Grafieken, Berekening en Alles. De pH blijft in een compacte resultaatregel zichtbaar en de bestaande instellingen/rekenkern blijven intact.
+- De lange Kz-uitvoer is omgezet naar zes gelabelde kaarten: gegeven waarden, evenwichtsvoorwaarde, concentraties, [H₃O⁺], pH, en het verschil tussen de numerieke oplossing en bufferbenadering. Extra concentratiebreuk en hoeveelheden zijn inklapbaar.
+- Het deeltjeskader bevat beweeglijke, schematische zuur/base-symbolen plus watermoleculen als visuele achtergrond. Deeltjestellingen zijn **geen echte aantallen of molverhoudingen met oplosmiddel**. Het vergrote H₃O⁺/OH⁻-venster is apart behouden; animatie stopt onder `prefers-reduced-motion`.
+- Selecteerbare indicatoren (geen, broomthymolblauw, methyloranje, fenolftaleïne, lakmoes) kleuren uitsluitend het oplossingskader bij de berekende pH en wijzigen de rekenkern niet. Kleurgrenzen zijn didactisch schematisch, geen meting.
+- Nieuwe `indicator.mjs` en tests en `leerlingweergave.mjs`, ook als Plesk-compatibele .js onder `site/`. Nieuwe `leerlingweergave-browser.py` dekt desktop/tablet/mobiel.
+- Bron/runtime-bestanden van de wijziging zijn inhoudelijk gelijk; syntaxcontrole op gewijzigde JS slaagt. Indicator rechtstreeks gecontroleerd voor 40 combinaties. **De volledige Node- en Chromium-regressies, visuele beoordeling van echte mobiele screenshots en docentacceptatie zijn nog niet uitgevoerd.**
+- **Niet mergen/publiceren** zolang die acceptatie openstaat. Samenloop met de andere nieuwe Buffers-practica en echte leerlingen moet nog worden gecontroleerd.

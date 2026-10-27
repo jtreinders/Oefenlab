@@ -1,0 +1,259 @@
+nav-a11y-1280-album.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-1280-huis.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-1280-rekenen.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-1280-start.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-1280-winkel.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-320-album.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-320-huis.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-320-rekenen.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-320-start.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-320-winkel.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-390-album.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-390-huis.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-390-rekenen.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-390-start.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-390-winkel.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-760-album.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-760-huis.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-760-rekenen.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-760-start.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html
+
+nav-a11y-760-winkel.txt
+- navigation "Reken & Bouw":
+  - link "Start":
+    - /url: [lokale testserver]/rekenen/start/index.html
+  - link "Rekenen":
+    - /url: [lokale testserver]/wiskunde/rekenlab/index.html
+  - link "Huis":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html
+  - link "Winkel":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/index.html#winkel
+  - link "Album":
+    - /url: [lokale testserver]/wiskunde/rekenhuis/album.html

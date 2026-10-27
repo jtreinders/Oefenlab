@@ -1,0 +1,51 @@
+PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+chromium 320 layout/hulp OK
+chromium 375 layout/hulp OK
+chromium 390 layout/hulp OK
+chromium 430 layout/hulp OK
+chromium 759 layout/hulp OK
+chromium 760 layout/hulp OK
+chromium 768 layout/hulp OK
+chromium 1280 layout/hulp OK
+chromium 1920 layout/hulp OK
+Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+Alle 25 bestemmingcombinaties: toetsenbord actieve pagina zonder reload en browserterugkeer OK
+Actieve reeks: browser terug annuleren bewaart invoer; terug/vooruit behoudt snapshot en vertrekbeveiliging
+Start/hint/antwoord/Volgende: vertrek wacht; fout blijft op pagina
+Rest, verhouding, grafiek/schaal en keuze: invoer, sessie en visuele toestand blijven bij annuleren/hulp/native herladen
+Koop: vertrek wacht op dezelfde transactie; mislukte koop blijft staan zonder mutatie
+Ontvangst: vertrek wacht op bevestiging; timeout behoudt retry/export en vereist expliciete verlieskeuze
+main algemene vakuitgangen en terugkeer OK
+chromium none vertrek/opslag OK
+chromium quota vertrek/opslag OK
+chromium silent vertrek/opslag OK
+chromium blocked vertrek/opslag OK
+chromium stale vertrek/opslag OK
+Spelnavigatie: chromium routes, negen breedtes, hulp/focus, veilige vertrekkeuze, vijf opslagmodi, aankoop/plaatsing en geschiedenis geslaagd
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 320 layout/hulp OK
+webkit 375 layout/hulp OK
+webkit 390 layout/hulp OK
+webkit 430 layout/hulp OK
+AssertionError [ERR_ASSERTION]: webkit 759 rekenen overflow
+    at navigation (/workspace/Oefenlab/bronnen/rekenhuis/tests/browser-navigation.cjs:24:6)
+    at async main (/workspace/Oefenlab/bronnen/rekenlab/tests/browser-mobile.cjs:100:2) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

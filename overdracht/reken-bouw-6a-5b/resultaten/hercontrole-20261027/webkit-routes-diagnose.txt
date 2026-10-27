@@ -1,0 +1,39 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Navigatie touch start → rekenen
+Navigatie touch start → huis
+Navigatie touch start → winkel
+Navigatie touch start → album
+Navigatie touch rekenen → start
+Navigatie touch rekenen → huis
+Navigatie touch rekenen → winkel
+Navigatie touch rekenen → album
+Navigatie touch huis → start
+Navigatie touch huis → rekenen
+Navigatie touch huis → winkel
+Navigatie touch huis → album
+Navigatie touch winkel → start
+Navigatie touch winkel → rekenen
+Navigatie touch winkel → huis
+Navigatie touch winkel → album
+Navigatie touch album → start
+Navigatie touch album → rekenen
+Navigatie touch album → huis
+Navigatie touch album → winkel
+Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+Navigatie toetsenbord start → rekenen
+Navigatie toetsenbord start → huis
+Navigatie toetsenbord start → winkel
+Navigatie toetsenbord start → album
+Navigatie toetsenbord rekenen → start
+Navigatie toetsenbord rekenen → huis
+Navigatie toetsenbord rekenen → winkel
+Navigatie toetsenbord rekenen → album
+page.goBack: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for navigation until "load"[22m
+[2m    - navigated to "http://127.0.0.1:8000/wiskunde/rekenlab/index.html"[22m
+
+    at routes (/workspace/Oefenlab/bronnen/rekenhuis/tests/navigation-routes.cjs:14:13)
+    at async [stdin]:1:68 {
+  name: 'TimeoutError'
+}

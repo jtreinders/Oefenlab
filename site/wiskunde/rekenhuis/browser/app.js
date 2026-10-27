@@ -31,7 +31,7 @@ const loaded=gardenTrial?loadGardenTrial(storage):load(storage);
 const gameKey=gardenTrial?GARDEN_KEY:KEY;
 let state=loaded.state,writable=loaded.writable,selected=null,rotation=0,lastResult=null,externalChange=false;
 let expectedRaw;try{expectedRaw=storage.getItem(gameKey);}catch{}
-let transactionBusy=false,navigationFailures=0,unsavedChanges=false;
+let initializing=true,transactionBusy=false,navigationFailures=0,unsavedChanges=false;
 function setTransactionBusy(value){transactionBusy=value;document.querySelector('main').inert=value;document.querySelector('main').setAttribute('aria-busy',String(value));}
 let panel=null,previewItem='bed',preview=null,draft=null,cell=state.design.mode==='own'&&state.design.estate.view==='estate'?{x:state.estate.parcels.find(p=>p.id===state.design.estate.zoneId).x,y:state.estate.parcels.find(p=>p.id===state.design.estate.zoneId).y}:{x:0,y:0},panMode=false,camera={...savedCamera(state)},shopLimit=24,inventoryLimit=24,scheduled=false;
 function savedCamera(s){return s.design.mode==='own'&&s.design.estate.view==='estate'?s.design.estate.camera:s.design.cameras[s.design.mode];}
@@ -105,6 +105,8 @@ function renderLists(){
 function render(){
  if(location.hash==='#winkel')panel='shop';
  document.body.classList.toggle('spel-winkel',location.hash==='#winkel');
+ document.querySelector('.main-header h1').firstChild.textContent=location.hash==='#winkel'?'Winkel':'Rekenhuis';
+ document.title=location.hash==='#winkel'?'Winkel · Reken & Bouw':'Rekenhuis · Maak er jouw plek van';
  if($('shop-context'))$('shop-context').textContent=outside()?'Je winkelt voor: Landgoed & tuin':'Je winkelt voor: Binnen'+(state.design.mode==='own'?'':' · Voorbeeldkamer (geleende meubels; aankopen zijn van jou)');
  renderAlbum($('album-overview'),state);
  const focus=document.activeElement?.dataset.focus,focusedObject=document.activeElement?.dataset.instance;
@@ -194,12 +196,20 @@ const houseUI=bindHouseUI({getState:()=>state,transact,tell,navigate:openRoom,cl
 const estateUI=bindEstateUI({getState:()=>state,getSelected:chosen,transact,tell,location:changeLocation,selectZone,clear:clearNavigation,planProject,selectExisting:select});
 if(outside())cell={x:zone().x,y:zone().y};
 bindTouchActions(document);
+window.RekenBouwNavigatie?.configure({busy:()=>initializing||transactionBusy,failure:()=>navigationFailures,risk:()=>{
+ if(unsavedChanges)return {unsafe:true,message:'Je huiswijzigingen zijn niet veilig opgeslagen. Exporteer je voortgang bij Bewaren & meenemen voordat je weggaat. Blijf hier om je werk te bewaren.'};
+ if(draft||!$('building-panel').hidden&&$('build-buy').textContent!=='Gebouwd')return {unsafe:true,message:'Je onbetaalde bouwplan wordt niet bewaard. Als je weggaat, moet je dit plan opnieuw kiezen.'};
+ if(gardenTrial||visualTrial)return {unsafe:true,message:'Je verlaat een proefomgeving. Gewone winkel en album horen bij je gewone spel. De proef blijft apart.'};
+}});
+
+try{
 // Ook eerste aanleg/migratie gebruikt dezelfde lock; nooit ongevraagd een oude tab overschrijven.
 if(writable){
  try{const tx=await updateGame(storage,()=>({}),{expected:expectedRaw,initial:state,key:gameKey});state=tx.state;expectedRaw=tx.raw;}
  catch(e){writable=false;loaded.message='! '+e.message;}
 }
 render();
+}finally{initializing=false;}
 
 // Hashgeschiedenis verandert alleen de presentatie, nooit de save of camera.
 let shopRoute=location.hash==='#winkel';
@@ -215,8 +225,3 @@ $('shop-place').onclick=()=>{
  panel='inventory';render();
 };
 $('shop-context-toggle').onclick=()=>{changeLocation(outside()?'house':'estate');render();};
-window.RekenBouwNavigatie.configure({busy:()=>transactionBusy,failure:()=>navigationFailures,risk:()=>{
- if(unsavedChanges)return {unsafe:true,message:'Je huiswijzigingen zijn niet veilig opgeslagen. Exporteer je voortgang bij Bewaren & meenemen voordat je weggaat. Blijf hier om je werk te bewaren.'};
- if(draft||!$('building-panel').hidden)return {unsafe:true,message:'Je onbetaalde bouwplan wordt niet bewaard. Als je weggaat, moet je dit plan opnieuw kiezen.'};
- if(gardenTrial||visualTrial)return {unsafe:true,message:'Je verlaat een proefomgeving. Gewone winkel en album horen bij je gewone spel. De proef blijft apart.'};
-}});

@@ -12,13 +12,14 @@
   const page = document.body.dataset.spel;
   if (!page) return;
   const trial = page === 'huis' && /(?:tuinproef|boomproef|ontwerpproef)=1/.test(location.search);
-  let adapter = {busy:()=>page !== 'start'}, leaving = false, pending = false;
+  let adapter = {}, leaving = false, pending = false;
   const main = document.querySelector('main');
   main.id ||= 'spel-inhoud'; main.tabIndex = -1;
   const header = document.createElement('div'); header.className = 'spel-header';
   const title = document.createElement('strong');
   const help = document.createElement('button'); help.type = 'button'; help.className = 'ol-btn-ghost'; help.textContent = 'Hoe werkt het?';
-  header.append(title, help);
+  const waiting = document.createElement('span'); waiting.setAttribute('role', 'status'); waiting.className = 'spel-wachten';
+  header.append(title, waiting, help);
   const nav = document.createElement('nav'); nav.className = 'spel-nav'; nav.setAttribute('aria-label', 'Reken & Bouw');
   for (const [id, label, path] of routes) {
     const a = document.createElement('a'); a.href = new URL(path, root); a.textContent = label; a.dataset.bestemming = id;
@@ -56,6 +57,7 @@
     explanation.hidden = false; help.setAttribute('aria-expanded', 'true'); heading.focus();
   };
   close.onclick = () => { explanation.hidden = true; help.setAttribute('aria-expanded', 'false'); returnFocus?.focus(); };
+  window.addEventListener('hashchange', () => { if (!explanation.hidden) close.click(); });
   help.setAttribute('aria-expanded', 'false');
   const dialog = document.createElement('dialog'); dialog.className = 'spel-vertrek'; dialog.setAttribute('aria-labelledby', 'spel-vertrek-titel');
   dialog.innerHTML = '<h2 id="spel-vertrek-titel">Wil je het spel verlaten?</h2><p></p><div class="ol-row"><button type="button" class="ol-btn" autofocus>Blijven en verder rekenen</button><button type="button" class="ol-btn-ghost"></button></div>';
@@ -76,14 +78,15 @@
   async function request(url, label) {
     if (pending) return;
     pending = true;
-    const failure = adapter.failure?.();
+    if(adapter.busy?.())waiting.textContent = 'Even wachten tot je actie klaar is…';
+    const failure = adapter.failure?.() ?? 0;
     try {
       while (adapter.busy?.()) await new Promise(r => setTimeout(r, 30));
-      if (adapter.failure?.() !== failure) return;
+      if ((adapter.failure?.() ?? 0) !== failure) return;
       const risk = adapter.risk?.(url);
       if (risk && !await confirm(risk.message, risk.unsafe, label)) return;
       leaving = true; location.assign(url);
-    } finally { pending = false; }
+    } finally { pending = false; waiting.textContent = ''; }
   }
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href]');
@@ -99,7 +102,10 @@
   window.addEventListener('beforeunload', event => {
     if (!leaving && (adapter.busy?.() || adapter.risk?.())) { event.preventDefault(); event.returnValue = ''; }
   });
-  const measure = () => document.documentElement.style.setProperty('--spel-nav-hoogte', nav.getBoundingClientRect().height + 'px');
-  new ResizeObserver(measure).observe(nav); measure();
+  const measure = () => {
+    document.documentElement.style.setProperty('--spel-nav-hoogte', nav.getBoundingClientRect().height + 'px');
+    document.documentElement.style.setProperty('--spel-header-hoogte', header.getBoundingClientRect().height + 'px');
+  };
+  const observer = new ResizeObserver(measure); observer.observe(nav); observer.observe(header); measure();
   window.RekenBouwNavigatie = { configure(value) { adapter = value; }, refresh };
 })();
