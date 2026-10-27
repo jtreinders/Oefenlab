@@ -408,3 +408,52 @@ Oude voortgang blijft behouden en wordt niet stilzwijgend nieuw bewijs.
 
 **Status C01–C07: Ter controle. Niet automatisch samenvoegen of publiceren.**
 Deze ronde geeft geen toestemming om 1.4 Meten te wijzigen.
+## Eerste herstelfase — lopende oefenronde (27 oktober 2026)
+
+Uitvoering van PR 1 uit het verbeterplan van PR #257, op expliciete opdracht.
+Begonnen vanaf main `23a1aae`; tussentijdse main `43611ff` wijzigt uitsluitend
+Krachten samenstellen. Alle open PR-bestandslijsten gecontroleerd vóór de
+wijziging en opnieuw vóór oplevering: geen Startlab-overlap.
+
+`app.js` bewaart een snapshot per oefenmodule A–E in sessiegeheugen. Terugkeer
+naar Oefenen herstelt de laatst gebruikte oefenmodule (ook E); bij de eerste
+keer blijft de huidige module gekozen. Een klik op de actieve tab/module doet
+niets. `oefenen.js` herstelt concrete vragen en optievolgorde, vraagindex,
+gedeeltelijke getalinvoer (ook `1,`), keuzes, koppelingen en volgordes, pogingen,
+hulp, feedback en reeds verwerkte antwoorden. Het uitslagpaneel wordt hersteld
+zonder scores of B/C-bewijs opnieuw op te slaan. Nieuwe ronde blijft de bewuste
+reset. Viewers worden opgeruimd en opnieuw opgebouwd; geen verborgen actieve
+viewers. De uitvoer is met de bestaande build gegenereerd.
+
+Uitleg blijft de startwerkvorm. Vragen, leerdoelen, cesuur, opslagsleutels en
+bestaande les-/simulatie-/practicuminhoud zijn behouden. Deze kleine fase bewaart
+nog geen uitlegstappen of vrije activiteiten; die volgen in PR 2a–2d uit het
+plan. Een onafgemaakte ronde overleeft geen herladen of verlaten van de pagina.
+Bestaande afgeronde opslag blijft intact. Geen andere labs of gedeelde navigatie
+gewijzigd.
+
+Nieuwe regressie `tests/behoud-browser.py` draait mee via `tests/browser.py`:
+heen-en-weer via echte tabs/modules A–E en toetsenbord, gedeeltelijke invoer,
+alle vijf vraagtypen, exacte snapshots, geholpen antwoord blijft geholpen,
+afgeronde B/C/E-rapporten zonder dubbele opslag en Nieuwe ronde. Desktop 1280
+én mobiel 390 px, met beschikbare en geblokkeerde localStorage. Bestaande tests
+voor een bewust nieuwe ronde gebruiken nu de knop Nieuwe ronde bij een eerder
+afgeronde module in plaats van een impliciete reset door navigatie.
+
+Validatie: build, bron/site-check, dekking (16 doelen, 221 vragen, 500 rondes),
+algemene afsprakencontrole en alle zestien uitlegcontroles geslaagd.
+Definitieve browserresultaten en representatieve beelden: zie de zelfstandige
+PR. Getest met systeem-Chromium en Playwright; geen fysieke iPhone/Safari,
+schermlezer of klassikale acceptatie. Geen volledige WCAG-claim.
+
+Advies: GO voor deze afgebakende oefenfase zodra de genoemde regressies groen
+zijn; NO-GO voor de claim dat alle werkvormen al volledig behouden blijven.
+Niet automatisch mergen of publiceren.
+
+Definitieve uitkomst: de volledige `tests/browser.py` inclusief A/B/C en nieuwe
+herstelregressies is geslaagd. Ook `tests/uitlegcontroles.py --url
+http://127.0.0.1:8770` slaagt. Geen JS-fouten, ontbrekende runtimebestanden of
+externe verzoeken in de bestaande suite. Beelden na herstel met gedeeltelijke
+invoer en hint: [mobiel](nask-startlab-beelden/behoud-fase1/390.png) en
+[desktop](nask-startlab-beelden/behoud-fase1/1280.png), visueel gecontroleerd.
+**GO voor PR 1**, met de bovengenoemde vervolgscope en apparaatbeperkingen.
