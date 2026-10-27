@@ -28,3 +28,8 @@ De startproef is een tijdelijke kopie van 6A-5A met uitsluitend een handler die
 de nieuwe native vertrekwaarschuwing accepteert. Schermafbeeldingen uit die
 proef blijven buiten oudere overdrachtsmappen. Alle profielen en IDs zijn
 synthetisch. Dit bewijs is geen fysieke apparaat- of leerlingacceptatie.
+
+De `combined-*`-logs zijn de voltooide gecombineerde hercontrole: alle vijf
+exitbestanden bevatten 0. `main-navigation.*` betreft de daadwerkelijke merge-main
+578621d. `main-246-*` betreft de vernieuwde concepthead dc60ab4; zijn tekstconflict
+mag niet als een conflictvrije samenloop worden gerapporteerd.
