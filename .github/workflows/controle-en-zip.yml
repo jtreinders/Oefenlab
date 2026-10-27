@@ -1,22 +1,23 @@
 name: Controle en zip
 
 # Zuinig met minuten:
-# - Pull request (niet als concept) en merge naar main: alleen de lichte controle (seconden).
-# - De zware browsertests draaien elke avond in "Nachtcontrole en publicatie", vóór het publiceren,
-#   of met de hand via "Run workflow" hieronder (zet dan 'browsertests' aan).
+# - Pull request (niet als concept): alleen de lichte controle (seconden). Geen browsertests.
+# - Merge naar main: niets. De pull request is al gecontroleerd; de nachtcontrole doet de rest.
+# - De browsertests draaien elke avond in "Nachtcontrole en publicatie", vóór het publiceren.
+#   De zip maakt de nachtcontrole ná een geslaagde publicatie (dat is de gecontroleerde versie).
+# - Met de hand via "Run workflow": lichte controle, desgewenst browsertests, en een zip als je
+#   hem vanaf main start.
 # - Een nieuwe commit stopt een controle die voor dezelfde pull request nog loopt.
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       browsertests:
-        description: 'Ook de browsertests draaien (kost ongeveer 6 minuten)'
+        description: 'Ook de browsertests draaien (kost ongeveer 8 minuten)'
         type: boolean
-        default: true
+        default: false
   workflow_call:
     inputs:
       browsertests:
@@ -35,20 +36,18 @@ jobs:
   controle:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Afspraken controleren
         run: python3 tools/controleer.py --rapport controlerapport.json
       - name: Controlerapport bewaren
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: controlerapport
           path: controlerapport.json
+          retention-days: 7
       - name: Controleregels testen
         run: python3 bronnen/tests/audit-controles.py
 
@@ -59,17 +58,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/browser
         with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Browser installeren
-        run: |
-          pip install playwright==1.47.0
-          python3 -m playwright install --with-deps chromium
-      - name: Bedienings- en auditregressies
+          versie: 1.47.0
+          python: 'true'
+          node: 'true'
+      - name: Bedienings- en auditregressies en homepage
         run: |
           python3 -m http.server 8766 --bind 127.0.0.1 --directory site >/tmp/oefenlab-http.log 2>&1 &
           SERVER_PID=$!
@@ -78,35 +72,15 @@ jobs:
           python3 bronnen/tests/bediening-browser.py
           python3 bronnen/tests/ruimte-browser.py
           python3 bronnen/tests/animatie-herstel-browser.py
+          BASE_URL=http://127.0.0.1:8766 node site/ontwerp/tests/homepage-b.cjs
       - name: Elke pagina openen in de browser
         run: python3 tools/browsertest.py
 
-  homepage_b2:
-    needs: controle
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Playwright en Chromium installeren
-        run: |
-          npm install --no-save --no-package-lock playwright@1.47.0
-          npx playwright install --with-deps chromium
-      - name: Homepage B2 regressietest
-        run: |
-          python3 -m http.server 8766 --bind 127.0.0.1 --directory site >/tmp/oefenlab-homepage-http.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:8766 node site/ontwerp/tests/homepage-b.cjs
-
   zip:
     needs: controle
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - name: Zip maken van site/
@@ -116,7 +90,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           DATUM=$(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M')
-          NOTES="Zip voor upload naar httpdocs bij Mijndomein. Gemaakt op $DATUM uit commit ${GITHUB_SHA::7}. Let op: de browsertests draaien pas 's avonds; de nachtelijke publicatie is de gecontroleerde versie."
+          NOTES="Zip voor upload naar httpdocs bij Mijndomein. Met de hand gemaakt op $DATUM uit commit ${GITHUB_SHA::7}. Let op: deze zip is niet met de browsertests gecontroleerd, tenzij je die bij het starten aanzette."
           if gh release view laatste >/dev/null 2>&1; then
             gh release edit laatste --title "Laatste versie van de site" --notes "$NOTES"
           else

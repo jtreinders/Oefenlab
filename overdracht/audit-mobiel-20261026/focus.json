@@ -1,0 +1,242 @@
+[
+  {
+    "state": "homepage-eerste-tab",
+    "element": "<a class=\"skip-link\" href=\"#q\">Ga naar zoeken</a>",
+    "outline": "rgb(22, 35, 59) solid 3px"
+  },
+  {
+    "state": "modal-shift-tab",
+    "active": "<button class=\"btn groot\" id=\"knopStart\">Start regenseizoen ▸</button>",
+    "inside": false
+  },
+  {
+    "state": "meetlab-tabvolgorde",
+    "tabs": [
+      {
+        "tag": "SELECT",
+        "id": "partsel",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "snext",
+        "cls": "btn"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn sec"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn sec"
+      },
+      {
+        "tag": "SUMMARY",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "navbtn"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "navbtn primary"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "vplay",
+        "cls": "vplay"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "cls": "tablewrap"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-oefen",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-verken",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-uitleg",
+        "cls": ""
+      },
+      {
+        "tag": "SELECT",
+        "id": "partsel",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "snext",
+        "cls": "btn"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn sec"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn sec"
+      },
+      {
+        "tag": "SUMMARY",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "navbtn"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "navbtn primary"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "vplay",
+        "cls": "vplay"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "cls": "tablewrap"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-oefen",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-verken",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-uitleg",
+        "cls": ""
+      },
+      {
+        "tag": "SELECT",
+        "id": "partsel",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "snext",
+        "cls": "btn"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn sec"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "btn sec"
+      },
+      {
+        "tag": "SUMMARY",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "navbtn"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "navbtn primary"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "vplay",
+        "cls": "vplay"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "cls": "tablewrap"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": ""
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": ""
+      }
+    ]
+  }
+]

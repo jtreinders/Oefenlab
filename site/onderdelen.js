@@ -219,7 +219,7 @@ window.ONDERDELEN = [
     titel: "Krachten samenstellen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Oefenen",
-    tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart en parallellogram.",
+    tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
   },
@@ -244,7 +244,6 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "licht",
     titel: "Reflections",
-    schooltype: "geen", bouw: "geen",
     soort: "Spel",
     tekst: "Puzzelspel met laserlicht. Zet spiegels, splitsers en brekers zo neer dat de straal alle lampjes raakt.",
     plaatje: "img/reflections.jpg",
@@ -257,7 +256,6 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "licht",
     titel: "Reflections Kleur",
-    schooltype: "geen", bouw: "geen",
     soort: "Spel",
     tekst: "Wit licht bestaat uit rood, groen en blauw. Meng en filter het met kleurfilters en prisma's.",
     plaatje: "img/reflections-kleur.jpg",
@@ -270,8 +268,8 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "straling",
     titel: "Animatie Straling",
-    schooltype: "beide", bouw: "bovenbouw",
     soort: "Animatie",
+    niveau: "4 vmbo",
     tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je hebt een toegangscode van je docent nodig.",
     plaatje: "img/straling.jpg",
     bestand: "natuurkunde/straling/index.html",

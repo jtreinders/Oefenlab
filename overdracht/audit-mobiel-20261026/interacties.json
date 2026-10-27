@@ -1,0 +1,164 @@
+[
+  {
+    "state": "homepage-hulp-enter",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "",
+      "tag": "SUMMARY",
+      "text": "Hoe werkt het niveaufilter?"
+    },
+    "smallInputs": [],
+    "tables": []
+  },
+  {
+    "state": "homepage-focus-tab",
+    "style": {
+      "id": "reset-filters",
+      "outline": "rgb(22, 35, 59) solid 3px"
+    }
+  },
+  {
+    "state": "scheikunde/buffers/index.html-tab",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Vrij proberen"
+    },
+    "smallInputs": [],
+    "tables": []
+  },
+  {
+    "state": "buffers-berekening",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Berekening"
+    },
+    "smallInputs": [],
+    "tables": []
+  },
+  {
+    "state": "scheikunde/buffers/index.html-axe",
+    "violations": []
+  },
+  {
+    "state": "scheikunde/formulelab.html-tab",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "tab-verken",
+      "tag": "BUTTON",
+      "text": "Vrij proberen"
+    },
+    "smallInputs": [],
+    "tables": []
+  },
+  {
+    "state": "scheikunde/formulelab.html-axe",
+    "violations": []
+  },
+  {
+    "state": "biologie/ecosysteemlab.html-tab",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Vrij proberen"
+    },
+    "smallInputs": [],
+    "tables": []
+  },
+  {
+    "state": "biologie/ecosysteemlab.html-axe",
+    "violations": [
+      {
+        "id": "aria-allowed-attr",
+        "nodes": [
+          {
+            "target": [
+              "body"
+            ],
+            "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-pressed=\"true\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "scheikunde/meetlab.html-tab",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "tab-uitleg",
+      "tag": "BUTTON",
+      "text": "Uitleg"
+    },
+    "smallInputs": [],
+    "tables": [
+      {
+        "width": 375.84375,
+        "caption": false,
+        "th": 4
+      },
+      {
+        "width": 381.1875,
+        "caption": false,
+        "th": 4
+      }
+    ]
+  },
+  {
+    "state": "scheikunde/meetlab.html-axe",
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "nodes": [
+          {
+            "target": [
+              "#view > .tablewrap"
+            ],
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "literatuur-reset-open",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "reset",
+      "tag": "BUTTON",
+      "text": "Voortgang wissen"
+    },
+    "smallInputs": [],
+    "tables": []
+  },
+  {
+    "state": "literatuur-reset-escape",
+    "width": 390,
+    "scroll": 390,
+    "dialogs": [],
+    "active": {
+      "id": "reset",
+      "tag": "BUTTON",
+      "text": "Voortgang wissen"
+    },
+    "smallInputs": [],
+    "tables": []
+  }
+]

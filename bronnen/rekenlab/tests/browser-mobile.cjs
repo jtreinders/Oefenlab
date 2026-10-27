@@ -87,7 +87,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   for(const target of ['skills.js','worker.js']){
    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),pg=await ctx.newPage();
    await ctx.route('**/'+target,r=>r.fulfill({status:200,contentType:'text/plain',body:'geen module'}));
-   await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/kon niet laden/}).waitFor();assert.equal(await pg.locator('#start').isDisabled(),true);await ctx.close();
+   await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/kon niet laden/}).waitFor();assert.equal(await pg.locator('#start').isDisabled(),true);await pg.locator('.spel-nav [data-bestemming=start]').click();await pg.waitForURL('**/rekenen/start/index.html');await ctx.close();
   }
   for(const corrupt of [false,true]){
    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -96,6 +96,8 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await browser.close();browser=null;
  }
+ // Dezelfde CI-ingang controleert gedeelde spelnavigatie in Chromium en WebKit.
+ await require('../../rekenhuis/tests/browser-navigation.cjs')();
  // De bestaande CI-ingang controleert ook de nieuwe 4B-vaardigheden in beide engines.
  await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,'browser-ratios4b.cjs')],{stdio:'inherit',env:process.env});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('4B-browsermatrix mislukt: '+code)));});
 }

@@ -1,0 +1,45 @@
+[
+  {
+    "state": "boerenlab-hulp",
+    "axe": [
+      {
+        "id": "aria-dialog-name",
+        "nodes": [
+          {
+            "target": [
+              "#blad"
+            ],
+            "summary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      {
+        "id": "heading-order",
+        "nodes": [
+          {
+            "target": [
+              ".card:nth-child(1) > h3"
+            ],
+            "summary": "Fix any of the following:\n  Heading order invalid"
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "nodes": [
+          {
+            "target": [
+              "a"
+            ],
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "state": "boerenlab-escape",
+    "hidden": true,
+    "active": ""
+  }
+]

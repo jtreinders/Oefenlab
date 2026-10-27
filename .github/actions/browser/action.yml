@@ -1,0 +1,70 @@
+name: Browser klaarzetten
+description: >
+  Zet Playwright en de browser(s) klaar voor de browsertests. De browser zelf wordt bewaard
+  (cache), zodat hij niet elke keer opnieuw gedownload wordt. Systeempakketten worden alleen
+  geïnstalleerd als de browser zonder die pakketten niet start; dat scheelt meestal minuten.
+
+inputs:
+  versie:
+    description: Playwright-versie, bijvoorbeeld 1.47.0
+    required: true
+  browsers:
+    description: Browsers met spaties ertussen, bijvoorbeeld "chromium" of "chromium webkit"
+    default: chromium
+  python:
+    description: Playwright voor Python installeren
+    default: 'false'
+  node:
+    description: Playwright voor Node installeren (NODE_PATH wordt gezet)
+    default: 'false'
+  extra-npm:
+    description: Extra npm-pakketten naast Playwright, bijvoorbeeld "sharp@0.34.5"
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Browser uit de cache halen
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ inputs.versie }}-${{ inputs.browsers }}
+
+    - name: Playwright installeren
+      shell: bash
+      env:
+        VERSIE: ${{ inputs.versie }}
+        PY: ${{ inputs.python }}
+        NODE: ${{ inputs.node }}
+        EXTRA: ${{ inputs.extra-npm }}
+      run: |
+        set -eu
+        if [ "$PY" = "true" ]; then pip install --quiet "playwright==$VERSIE"; fi
+        if [ "$NODE" = "true" ]; then
+          npm install --silent --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund "playwright@$VERSIE" $EXTRA
+          echo "NODE_PATH=$RUNNER_TEMP/playwright/node_modules" >> "$GITHUB_ENV"
+        fi
+
+    - name: Browser downloaden (overgeslagen als hij al in de cache staat) en proefstart
+      shell: bash
+      env:
+        PY: ${{ inputs.python }}
+        BROWSERS: ${{ inputs.browsers }}
+      run: |
+        set -eu
+        if [ "$PY" = "true" ]; then PW="python3 -m playwright"; else PW="node $RUNNER_TEMP/playwright/node_modules/playwright/cli.js"; fi
+        $PW install $BROWSERS
+        for B in $BROWSERS; do
+          if [ "$PY" = "true" ]; then
+            START="python3 -c \"from playwright.sync_api import sync_playwright as s; p=s().start(); p.$B.launch().close(); p.stop()\""
+          else
+            START="node -e \"require('playwright').$B.launch().then(b=>b.close()).catch(e=>{console.error(e.message);process.exit(1)})\""
+          fi
+          if eval "$START"; then
+            echo "$B start zonder extra systeempakketten."
+          else
+            echo "$B mist systeempakketten; die worden nu geïnstalleerd."
+            $PW install-deps "$B"
+            eval "$START"
+          fi
+        done

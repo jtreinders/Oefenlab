@@ -1,0 +1,922 @@
+{
+  "meetmoment_utc": "2026-10-27T05:07:58+00:00",
+  "main": "b13870e8aaf70ce49d56935455955116973d41ac",
+  "manifest_http": {
+    "status": 200,
+    "url": "https://jtreinders.nl/versie.json",
+    "headers": {
+      "server": "envoy",
+      "date": "Tue, 27 Oct 2026 05:07:55 GMT",
+      "content-type": "application/json",
+      "content-length": "129364",
+      "last-modified": "Mon, 26 Oct 2026 19:55:33 GMT",
+      "etag": "\"6adfb035-1f954\"",
+      "x-powered-by": "PleskLin",
+      "accept-ranges": "bytes",
+      "x-envoy-upstream-service-time": "420",
+      "connection": "close"
+    },
+    "sha256": "7da8837ec6abad7b358812cbfaaf812f1944f5f8fe3519ee6e030f8ebd6eff37"
+  },
+  "manifest_commit": "1ed812151fa3347e472d7f00a146edcfff4f9e32",
+  "manifest_gepubliceerd": "2026-10-26T19:55:32+00:00",
+  "main_bestanden": 1073,
+  "manifest_bestanden": 1071,
+  "verschillen_manifest_main": {
+    "terug.js": {
+      "main": "60ee515bf62f682f973a0dc9879ea07fb5b0f2f94a85462255040248e8687b78",
+      "manifest": "a93f7e3def8e55cb0dc5662c02024887bccc530b4ec8297d9d792d241c07f8aa"
+    },
+    "rekenen/start/index.html": {
+      "main": "3dc10240e5a2cd81c8d9797a7af065e56f632574860ef2140bb460c7ca7c541f",
+      "manifest": "188199903931629fa1790b60bec01ab2520b5107f8132d218fe3c866bddfff94"
+    },
+    "scheikunde/buffers/app.js": {
+      "main": "136bb0a68053ab4d7f5007a7017f5ffc796b8c9997e8db677e5de63bdd2515ed",
+      "manifest": "a52fb3121c1b783c4e3bae102683e391ed04273678e8bfa1fb7145ea125c0105"
+    },
+    "scheikunde/buffers/app.mjs": {
+      "main": "402df6eaee56e1a2a41824014c1eb8a2439b739137359379dd8604efa6bdc73f",
+      "manifest": "4385b1c8f53103eb92aa8a3d8d7229e4594d72d58d93a9ffc01a96a41bd81101"
+    },
+    "scheikunde/buffers/index.html": {
+      "main": "576bd797ee85cd3c9e9ba7ff04e482543c4980b60c9969e60af671ec7647afd5",
+      "manifest": "7ba47ca1f88fcf7c963fa3dc9537e13762db8eac5320a9f18f2049b5f4e69ac7"
+    },
+    "scheikunde/buffers/indicator.mjs": {
+      "main": "263419c606819fcb06fa794aae0b05dbb12a26775ca347f5e8c5a9ef6aec643b",
+      "manifest": null
+    },
+    "scheikunde/buffers/leerlingweergave.mjs": {
+      "main": "efdc500d424eed0983a177ba475fe59f25bc94efabb8ac840d720efa59012576",
+      "manifest": null
+    },
+    "scheikunde/buffers/leerlingweergave.js": {
+      "main": "efdc500d424eed0983a177ba475fe59f25bc94efabb8ac840d720efa59012576",
+      "manifest": null
+    },
+    "scheikunde/buffers/indicator.js": {
+      "main": "263419c606819fcb06fa794aae0b05dbb12a26775ca347f5e8c5a9ef6aec643b",
+      "manifest": null
+    },
+    "wiskunde/rekenhuis/album-page.mjs": {
+      "main": "8d0c9b06a0b49418b01c2370c40df1f11e00e255327e1d4c09b74bfc6ed4af59",
+      "manifest": "913957956c91456273daa46b5dae6277ba3402a7f462495bc0c7def7245c37e9"
+    },
+    "wiskunde/rekenhuis/album.html": {
+      "main": "8c5663239ffd71933b0a352d6dc7400bacf6238df24eb11d10bd9c68d3f15855",
+      "manifest": "daa0c0ce9a4faab4b8a8624056bdfc8d0eef76e332ece5245392a3124691ee63"
+    },
+    "wiskunde/rekenhuis/app.mjs": {
+      "main": "1a3ff01276034a1ebc11f61d0e3063bb262f9095bb1a2bbfa3bb212b05636ecd",
+      "manifest": "19b828a43de8871ccadce76adf91f4007ae0295d58b6714d01ec69c07189da56"
+    },
+    "wiskunde/rekenhuis/index.html": {
+      "main": "a28dd65e9d8f5ac506d69e2ff94ecd2d137dbaa4c127e39c8ead6f04c7c6d387",
+      "manifest": "71e3822aff33b48578810c3f277b2374a745efef38e9bd0a62dab3705df2c930"
+    },
+    "wiskunde/rekenhuis/style.css": {
+      "main": "d185e9291e7cd499adf688a6def20fd6f5248a71fe04cbed43a27c301985db69",
+      "manifest": "388245e33d1549f400c98901511b2c3a5ba531e28773f6b180de8d0bd276a829"
+    },
+    "wiskunde/rekenlab/app.mjs": {
+      "main": "8a3b1920913c32867c1093b634eef5f0d22b0353b8a7d821a9af9c70d13b5d85",
+      "manifest": "ad6761101b6aeb416739181547b4b73e178b96cff3ef1488aeb3b87b64136e3b"
+    },
+    "wiskunde/rekenlab/index.html": {
+      "main": "3230fd52fb97a48906102ff273ebc6492bedcaac62d0f5a6931db77ddc6e9856",
+      "manifest": "df7d025700d26395fae7f0cf189ef8349ac1727d7610f2c9c05eda03f22fa47f"
+    },
+    "wiskunde/rekenhuis/browser/album-page.js": {
+      "main": "9b696826d7d4d0f29755fcfd822aad7d9a048d7531bf16d90fb3069cf1c15595",
+      "manifest": "bee0b796d7550de62ab64ab1ab528cb543760cf6645bf1fcbe9309b018fb11c3"
+    },
+    "wiskunde/rekenhuis/browser/app.js": {
+      "main": "97ee1d8131ae69bb679dcea9c3d0db54e4a927f9a82f8ba790da4a626eefb0e0",
+      "manifest": "d438251851adf4a27612dc93e42356867ad6d5c4ceeb20efc7be47d7a16b452e"
+    },
+    "wiskunde/rekenlab/browser/app.js": {
+      "main": "776e3f1d00a983517945a7788cf3090664fc0de446bc77b3fc1a0b55ab7309da",
+      "manifest": "5f8e3c5c24e9032206de3f28e2c6197dfd42d8bb48a452db52b5b7be152c41ca"
+    }
+  },
+  "alleen_in_manifest": [
+    "rekenen/navigatie.css",
+    "rekenen/navigatie.js"
+  ],
+  "http": [
+    {
+      "pad": "index.html",
+      "url": "https://jtreinders.nl/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "296fe139e0fa74fe91efe78fbfb475cdeb4dffbef00fd7dc2c0c5689e424d98b",
+      "manifest_sha256": "296fe139e0fa74fe91efe78fbfb475cdeb4dffbef00fd7dc2c0c5689e424d98b",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/index.html",
+      "bytes": 3399,
+      "sha256": "296fe139e0fa74fe91efe78fbfb475cdeb4dffbef00fd7dc2c0c5689e424d98b",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:56 GMT",
+        "content-type": "text/html",
+        "content-length": "3399",
+        "last-modified": "Sat, 24 Oct 2026 21:28:26 GMT",
+        "etag": "\"6add22fa-d47\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "193",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "homepage.css",
+      "url": "https://jtreinders.nl/homepage.css",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "b2dad0ac8ad8253450826add97070c34352f31b950fcbd4fc3ad021506133329",
+      "manifest_sha256": "b2dad0ac8ad8253450826add97070c34352f31b950fcbd4fc3ad021506133329",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/homepage.css",
+      "bytes": 7135,
+      "sha256": "b2dad0ac8ad8253450826add97070c34352f31b950fcbd4fc3ad021506133329",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:56 GMT",
+        "content-type": "text/css",
+        "content-length": "7135",
+        "last-modified": "Sun, 25 Oct 2026 14:17:02 GMT",
+        "etag": "\"6ade0f5e-1bdf\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "136",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "homepage.js",
+      "url": "https://jtreinders.nl/homepage.js",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "3fff37eb12526d1b1a15e1f101af15a2042c73413fa70ccd441f220c7ce6f175",
+      "manifest_sha256": "3fff37eb12526d1b1a15e1f101af15a2042c73413fa70ccd441f220c7ce6f175",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/homepage.js",
+      "bytes": 9432,
+      "sha256": "3fff37eb12526d1b1a15e1f101af15a2042c73413fa70ccd441f220c7ce6f175",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:56 GMT",
+        "content-type": "application/javascript",
+        "content-length": "9432",
+        "last-modified": "Mon, 26 Oct 2026 19:55:14 GMT",
+        "etag": "\"6adfb022-24d8\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "338",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "homepage-niveaus.js",
+      "url": "https://jtreinders.nl/homepage-niveaus.js",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "6145f50fec1cf31c52214f44a258dc02dc0b42698bed470daee242bbcb09e9d4",
+      "manifest_sha256": "6145f50fec1cf31c52214f44a258dc02dc0b42698bed470daee242bbcb09e9d4",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/homepage-niveaus.js",
+      "bytes": 2466,
+      "sha256": "6145f50fec1cf31c52214f44a258dc02dc0b42698bed470daee242bbcb09e9d4",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:56 GMT",
+        "content-type": "application/javascript",
+        "content-length": "2466",
+        "last-modified": "Fri, 23 Oct 2026 21:08:59 GMT",
+        "etag": "\"6adbcceb-9a2\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "115",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "onderdelen.js",
+      "url": "https://jtreinders.nl/onderdelen.js",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "1e036b544aa4afbfc9ec5091454b45d51f156b2283732c1e18a2feede8772798",
+      "manifest_sha256": "1e036b544aa4afbfc9ec5091454b45d51f156b2283732c1e18a2feede8772798",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/onderdelen.js",
+      "bytes": 21785,
+      "sha256": "1e036b544aa4afbfc9ec5091454b45d51f156b2283732c1e18a2feede8772798",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:56 GMT",
+        "content-type": "application/javascript",
+        "content-length": "21785",
+        "last-modified": "Mon, 26 Oct 2026 19:55:16 GMT",
+        "etag": "\"6adfb024-5519\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "116",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "terug.js",
+      "url": "https://jtreinders.nl/terug.js",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "60ee515bf62f682f973a0dc9879ea07fb5b0f2f94a85462255040248e8687b78",
+      "manifest_sha256": "a93f7e3def8e55cb0dc5662c02024887bccc530b4ec8297d9d792d241c07f8aa",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/terug.js",
+      "bytes": 3223,
+      "sha256": "a93f7e3def8e55cb0dc5662c02024887bccc530b4ec8297d9d792d241c07f8aa",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "application/javascript",
+        "content-length": "3223",
+        "last-modified": "Mon, 26 Oct 2026 19:55:20 GMT",
+        "etag": "\"6adfb028-c97\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "115",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "gedeeld/oefenlab.css",
+      "url": "https://jtreinders.nl/gedeeld/oefenlab.css",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "eea1a786aa08f3c3a704a7f4c0d7ae9f2ff2b10881fc6afde6d7b9c3a7f450c5",
+      "manifest_sha256": "eea1a786aa08f3c3a704a7f4c0d7ae9f2ff2b10881fc6afde6d7b9c3a7f450c5",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/gedeeld/oefenlab.css",
+      "bytes": 6828,
+      "sha256": "eea1a786aa08f3c3a704a7f4c0d7ae9f2ff2b10881fc6afde6d7b9c3a7f450c5",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/css",
+        "content-length": "6828",
+        "last-modified": "Tue, 20 Oct 2026 10:40:48 GMT",
+        "etag": "\"6ad74530-1aac\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "230",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "img/waterlab.jpg",
+      "url": "https://jtreinders.nl/img/waterlab.jpg",
+      "opgehaald_utc": "2026-10-27T05:07:56+00:00",
+      "main_sha256": "e08fcfd9d3b7b076be43d76dc2a329ae5a117d1b7d77d00bb40523603ec4b58e",
+      "manifest_sha256": "e08fcfd9d3b7b076be43d76dc2a329ae5a117d1b7d77d00bb40523603ec4b58e",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/img/waterlab.jpg",
+      "bytes": 15245,
+      "sha256": "e08fcfd9d3b7b076be43d76dc2a329ae5a117d1b7d77d00bb40523603ec4b58e",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "image/jpeg",
+        "content-length": "15245",
+        "last-modified": "Fri, 23 Oct 2026 21:09:02 GMT",
+        "etag": "\"6adbccee-3b8d\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "117",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "natuurkunde/waterlab/index.html",
+      "url": "https://jtreinders.nl/natuurkunde/waterlab/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "d1cab8e565badc6e7c6595eb9515e65b070431f7d1c4e2179e87a04b01d9f767",
+      "manifest_sha256": "d1cab8e565badc6e7c6595eb9515e65b070431f7d1c4e2179e87a04b01d9f767",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/natuurkunde/waterlab/index.html",
+      "bytes": 6551,
+      "sha256": "d1cab8e565badc6e7c6595eb9515e65b070431f7d1c4e2179e87a04b01d9f767",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/html",
+        "content-length": "6551",
+        "last-modified": "Fri, 23 Oct 2026 21:09:07 GMT",
+        "etag": "\"6adbccf3-1997\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "174",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/geodriehoek.html",
+      "url": "https://jtreinders.nl/wiskunde/geodriehoek.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "7ac7cbf183790c86df34ccfbac536eedf105a1e8d1687bfef49086088599608f",
+      "manifest_sha256": "7ac7cbf183790c86df34ccfbac536eedf105a1e8d1687bfef49086088599608f",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/geodriehoek.html",
+      "bytes": 34123,
+      "sha256": "7ac7cbf183790c86df34ccfbac536eedf105a1e8d1687bfef49086088599608f",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/html",
+        "content-length": "34123",
+        "last-modified": "Tue, 20 Oct 2026 10:40:48 GMT",
+        "etag": "\"6ad74530-854b\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "117",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "scheikunde/meetlab.html",
+      "url": "https://jtreinders.nl/scheikunde/meetlab.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "248b531ccfcaf3ceb5bfa541390a216555355874b26528640693603aa888f48a",
+      "manifest_sha256": "248b531ccfcaf3ceb5bfa541390a216555355874b26528640693603aa888f48a",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/scheikunde/meetlab.html",
+      "bytes": 571024,
+      "sha256": "248b531ccfcaf3ceb5bfa541390a216555355874b26528640693603aa888f48a",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/html",
+        "content-length": "571024",
+        "last-modified": "Tue, 20 Oct 2026 10:40:48 GMT",
+        "etag": "\"6ad74530-8b690\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "222",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "biologie/ecosysteemlab.html",
+      "url": "https://jtreinders.nl/biologie/ecosysteemlab.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "059911ca80e773a35356f7a1fd51c9d6b3808af943ece46a681c1c7a99efb456",
+      "manifest_sha256": "059911ca80e773a35356f7a1fd51c9d6b3808af943ece46a681c1c7a99efb456",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/biologie/ecosysteemlab.html",
+      "bytes": 165541,
+      "sha256": "059911ca80e773a35356f7a1fd51c9d6b3808af943ece46a681c1c7a99efb456",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/html",
+        "content-length": "165541",
+        "last-modified": "Tue, 20 Oct 2026 10:40:48 GMT",
+        "etag": "\"6ad74530-286a5\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "118",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "toetslab/index.html",
+      "url": "https://jtreinders.nl/toetslab/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "9aacf36a7305479cd5010152a702e8e6e89cf92f4ab3dac8617fe1fdeb64e08f",
+      "manifest_sha256": "9aacf36a7305479cd5010152a702e8e6e89cf92f4ab3dac8617fe1fdeb64e08f",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/toetslab/index.html",
+      "bytes": 229,
+      "sha256": "9aacf36a7305479cd5010152a702e8e6e89cf92f4ab3dac8617fe1fdeb64e08f",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/html",
+        "content-length": "229",
+        "x-accel-version": "0.01",
+        "last-modified": "Tue, 20 Oct 2026 10:40:48 GMT",
+        "etag": "\"e5-65e434377ac00\"",
+        "accept-ranges": "bytes",
+        "x-powered-by": "PleskLin",
+        "x-envoy-upstream-service-time": "292",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "aardrijkskunde/weerlab/index.html",
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "61d4a2367bc18ad3f8ab3b778a432a138917f33de73cdd6f4a4e20bf60207b53",
+      "manifest_sha256": "61d4a2367bc18ad3f8ab3b778a432a138917f33de73cdd6f4a4e20bf60207b53",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/aardrijkskunde/weerlab/index.html",
+      "bytes": 3928,
+      "sha256": "61d4a2367bc18ad3f8ab3b778a432a138917f33de73cdd6f4a4e20bf60207b53",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/html",
+        "content-length": "3928",
+        "last-modified": "Sat, 24 Oct 2026 15:17:14 GMT",
+        "etag": "\"6adccbfa-f58\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "114",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "engels/engelse-literatuur.html",
+      "url": "https://jtreinders.nl/engels/engelse-literatuur.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "d5a374945d3d10705154d494adb0edeb825ba6814741185d2d2a15828fa30ea8",
+      "manifest_sha256": "d5a374945d3d10705154d494adb0edeb825ba6814741185d2d2a15828fa30ea8",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/engels/engelse-literatuur.html",
+      "bytes": 75127,
+      "sha256": "d5a374945d3d10705154d494adb0edeb825ba6814741185d2d2a15828fa30ea8",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "text/html",
+        "content-length": "75127",
+        "last-modified": "Tue, 20 Oct 2026 10:40:48 GMT",
+        "etag": "\"6ad74530-12577\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "215",
+        "connection": "close"
+      },
+      "gelijk_main": true,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "rekenen/start/index.html",
+      "url": "https://jtreinders.nl/rekenen/start/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "3dc10240e5a2cd81c8d9797a7af065e56f632574860ef2140bb460c7ca7c541f",
+      "manifest_sha256": "188199903931629fa1790b60bec01ab2520b5107f8132d218fe3c866bddfff94",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/rekenen/start/index.html",
+      "bytes": 3540,
+      "sha256": "188199903931629fa1790b60bec01ab2520b5107f8132d218fe3c866bddfff94",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "text/html",
+        "content-length": "3540",
+        "last-modified": "Mon, 26 Oct 2026 19:54:56 GMT",
+        "etag": "\"6adfb010-dd4\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "113",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "scheikunde/buffers/app.js",
+      "url": "https://jtreinders.nl/scheikunde/buffers/app.js",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "136bb0a68053ab4d7f5007a7017f5ffc796b8c9997e8db677e5de63bdd2515ed",
+      "manifest_sha256": "a52fb3121c1b783c4e3bae102683e391ed04273678e8bfa1fb7145ea125c0105",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/scheikunde/buffers/app.js",
+      "bytes": 24581,
+      "sha256": "a52fb3121c1b783c4e3bae102683e391ed04273678e8bfa1fb7145ea125c0105",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "application/javascript",
+        "content-length": "24581",
+        "last-modified": "Mon, 26 Oct 2026 14:36:08 GMT",
+        "etag": "\"6adf6558-6005\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "114",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "scheikunde/buffers/app.mjs",
+      "url": "https://jtreinders.nl/scheikunde/buffers/app.mjs",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "402df6eaee56e1a2a41824014c1eb8a2439b739137359379dd8604efa6bdc73f",
+      "manifest_sha256": "4385b1c8f53103eb92aa8a3d8d7229e4594d72d58d93a9ffc01a96a41bd81101",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/scheikunde/buffers/app.mjs",
+      "bytes": 24590,
+      "sha256": "4385b1c8f53103eb92aa8a3d8d7229e4594d72d58d93a9ffc01a96a41bd81101",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:57 GMT",
+        "content-type": "application/octet-stream",
+        "content-length": "24590",
+        "last-modified": "Mon, 26 Oct 2026 19:55:18 GMT",
+        "etag": "\"6adfb026-600e\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "112",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "scheikunde/buffers/index.html",
+      "url": "https://jtreinders.nl/scheikunde/buffers/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:57+00:00",
+      "main_sha256": "576bd797ee85cd3c9e9ba7ff04e482543c4980b60c9969e60af671ec7647afd5",
+      "manifest_sha256": "7ba47ca1f88fcf7c963fa3dc9537e13762db8eac5320a9f18f2049b5f4e69ac7",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/scheikunde/buffers/index.html",
+      "bytes": 18277,
+      "sha256": "7ba47ca1f88fcf7c963fa3dc9537e13762db8eac5320a9f18f2049b5f4e69ac7",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "text/html",
+        "content-length": "18277",
+        "last-modified": "Mon, 26 Oct 2026 19:55:19 GMT",
+        "etag": "\"6adfb027-4765\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "203",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "scheikunde/buffers/indicator.mjs",
+      "url": "https://jtreinders.nl/scheikunde/buffers/indicator.mjs",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "263419c606819fcb06fa794aae0b05dbb12a26775ca347f5e8c5a9ef6aec643b",
+      "manifest_sha256": null,
+      "status": 404,
+      "fout": "HTTP Error 404: Not Found"
+    },
+    {
+      "pad": "scheikunde/buffers/leerlingweergave.mjs",
+      "url": "https://jtreinders.nl/scheikunde/buffers/leerlingweergave.mjs",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "efdc500d424eed0983a177ba475fe59f25bc94efabb8ac840d720efa59012576",
+      "manifest_sha256": null,
+      "status": 404,
+      "fout": "HTTP Error 404: Not Found"
+    },
+    {
+      "pad": "scheikunde/buffers/leerlingweergave.js",
+      "url": "https://jtreinders.nl/scheikunde/buffers/leerlingweergave.js",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "efdc500d424eed0983a177ba475fe59f25bc94efabb8ac840d720efa59012576",
+      "manifest_sha256": null,
+      "status": 404,
+      "fout": "HTTP Error 404: Not Found"
+    },
+    {
+      "pad": "scheikunde/buffers/indicator.js",
+      "url": "https://jtreinders.nl/scheikunde/buffers/indicator.js",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "263419c606819fcb06fa794aae0b05dbb12a26775ca347f5e8c5a9ef6aec643b",
+      "manifest_sha256": null,
+      "status": 404,
+      "fout": "HTTP Error 404: Not Found"
+    },
+    {
+      "pad": "wiskunde/rekenhuis/album-page.mjs",
+      "url": "https://jtreinders.nl/wiskunde/rekenhuis/album-page.mjs",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "8d0c9b06a0b49418b01c2370c40df1f11e00e255327e1d4c09b74bfc6ed4af59",
+      "manifest_sha256": "913957956c91456273daa46b5dae6277ba3402a7f462495bc0c7def7245c37e9",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenhuis/album-page.mjs",
+      "bytes": 943,
+      "sha256": "913957956c91456273daa46b5dae6277ba3402a7f462495bc0c7def7245c37e9",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-length": "943",
+        "x-accel-version": "0.01",
+        "last-modified": "Mon, 26 Oct 2026 19:55:21 GMT",
+        "etag": "\"3af-65ec3b5c736fe\"",
+        "accept-ranges": "bytes",
+        "x-powered-by": "PleskLin",
+        "x-envoy-upstream-service-time": "181",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenhuis/album.html",
+      "url": "https://jtreinders.nl/wiskunde/rekenhuis/album.html",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "8c5663239ffd71933b0a352d6dc7400bacf6238df24eb11d10bd9c68d3f15855",
+      "manifest_sha256": "daa0c0ce9a4faab4b8a8624056bdfc8d0eef76e332ece5245392a3124691ee63",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenhuis/album.html",
+      "bytes": 1117,
+      "sha256": "daa0c0ce9a4faab4b8a8624056bdfc8d0eef76e332ece5245392a3124691ee63",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "text/html",
+        "content-length": "1117",
+        "last-modified": "Mon, 26 Oct 2026 19:55:22 GMT",
+        "etag": "\"6adfb02a-45d\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "187",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenhuis/app.mjs",
+      "url": "https://jtreinders.nl/wiskunde/rekenhuis/app.mjs",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "1a3ff01276034a1ebc11f61d0e3063bb262f9095bb1a2bbfa3bb212b05636ecd",
+      "manifest_sha256": "19b828a43de8871ccadce76adf91f4007ae0295d58b6714d01ec69c07189da56",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenhuis/app.mjs",
+      "bytes": 29739,
+      "sha256": "19b828a43de8871ccadce76adf91f4007ae0295d58b6714d01ec69c07189da56",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "application/octet-stream",
+        "content-length": "29739",
+        "last-modified": "Mon, 26 Oct 2026 19:55:23 GMT",
+        "etag": "\"6adfb02b-742b\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "208",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenhuis/index.html",
+      "url": "https://jtreinders.nl/wiskunde/rekenhuis/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "a28dd65e9d8f5ac506d69e2ff94ecd2d137dbaa4c127e39c8ead6f04c7c6d387",
+      "manifest_sha256": "71e3822aff33b48578810c3f277b2374a745efef38e9bd0a62dab3705df2c930",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenhuis/index.html",
+      "bytes": 15062,
+      "sha256": "71e3822aff33b48578810c3f277b2374a745efef38e9bd0a62dab3705df2c930",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "text/html",
+        "content-length": "15062",
+        "last-modified": "Mon, 26 Oct 2026 19:55:27 GMT",
+        "etag": "\"6adfb02f-3ad6\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "114",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenhuis/style.css",
+      "url": "https://jtreinders.nl/wiskunde/rekenhuis/style.css",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "d185e9291e7cd499adf688a6def20fd6f5248a71fe04cbed43a27c301985db69",
+      "manifest_sha256": "388245e33d1549f400c98901511b2c3a5ba531e28773f6b180de8d0bd276a829",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenhuis/style.css",
+      "bytes": 14256,
+      "sha256": "388245e33d1549f400c98901511b2c3a5ba531e28773f6b180de8d0bd276a829",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "text/css",
+        "content-length": "14256",
+        "last-modified": "Mon, 26 Oct 2026 19:55:28 GMT",
+        "etag": "\"6adfb030-37b0\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "221",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenlab/app.mjs",
+      "url": "https://jtreinders.nl/wiskunde/rekenlab/app.mjs",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "8a3b1920913c32867c1093b634eef5f0d22b0353b8a7d821a9af9c70d13b5d85",
+      "manifest_sha256": "ad6761101b6aeb416739181547b4b73e178b96cff3ef1488aeb3b87b64136e3b",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenlab/app.mjs",
+      "bytes": 25430,
+      "sha256": "ad6761101b6aeb416739181547b4b73e178b96cff3ef1488aeb3b87b64136e3b",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "application/octet-stream",
+        "content-length": "25430",
+        "last-modified": "Mon, 26 Oct 2026 19:55:29 GMT",
+        "etag": "\"6adfb031-6356\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "117",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenlab/index.html",
+      "url": "https://jtreinders.nl/wiskunde/rekenlab/index.html",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "3230fd52fb97a48906102ff273ebc6492bedcaac62d0f5a6931db77ddc6e9856",
+      "manifest_sha256": "df7d025700d26395fae7f0cf189ef8349ac1727d7610f2c9c05eda03f22fa47f",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenlab/index.html",
+      "bytes": 7472,
+      "sha256": "df7d025700d26395fae7f0cf189ef8349ac1727d7610f2c9c05eda03f22fa47f",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "text/html",
+        "content-length": "7472",
+        "last-modified": "Mon, 26 Oct 2026 19:55:32 GMT",
+        "etag": "\"6adfb034-1d30\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "124",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenhuis/browser/album-page.js",
+      "url": "https://jtreinders.nl/wiskunde/rekenhuis/browser/album-page.js",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "9b696826d7d4d0f29755fcfd822aad7d9a048d7531bf16d90fb3069cf1c15595",
+      "manifest_sha256": "bee0b796d7550de62ab64ab1ab528cb543760cf6645bf1fcbe9309b018fb11c3",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenhuis/browser/album-page.js",
+      "bytes": 1016,
+      "sha256": "bee0b796d7550de62ab64ab1ab528cb543760cf6645bf1fcbe9309b018fb11c3",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "application/javascript",
+        "content-length": "1016",
+        "x-accel-version": "0.01",
+        "last-modified": "Mon, 26 Oct 2026 19:55:24 GMT",
+        "etag": "\"3f8-65ec3b5f8da72\"",
+        "accept-ranges": "bytes",
+        "x-powered-by": "PleskLin",
+        "x-envoy-upstream-service-time": "119",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenhuis/browser/app.js",
+      "url": "https://jtreinders.nl/wiskunde/rekenhuis/browser/app.js",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "97ee1d8131ae69bb679dcea9c3d0db54e4a927f9a82f8ba790da4a626eefb0e0",
+      "manifest_sha256": "d438251851adf4a27612dc93e42356867ad6d5c4ceeb20efc7be47d7a16b452e",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenhuis/browser/app.js",
+      "bytes": 29793,
+      "sha256": "d438251851adf4a27612dc93e42356867ad6d5c4ceeb20efc7be47d7a16b452e",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "application/javascript",
+        "content-length": "29793",
+        "last-modified": "Mon, 26 Oct 2026 19:55:26 GMT",
+        "etag": "\"6adfb02e-7461\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "228",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "wiskunde/rekenlab/browser/app.js",
+      "url": "https://jtreinders.nl/wiskunde/rekenlab/browser/app.js",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": "776e3f1d00a983517945a7788cf3090664fc0de446bc77b3fc1a0b55ab7309da",
+      "manifest_sha256": "5f8e3c5c24e9032206de3f28e2c6197dfd42d8bb48a452db52b5b7be152c41ca",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/wiskunde/rekenlab/browser/app.js",
+      "bytes": 25500,
+      "sha256": "5f8e3c5c24e9032206de3f28e2c6197dfd42d8bb48a452db52b5b7be152c41ca",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "application/javascript",
+        "content-length": "25500",
+        "last-modified": "Mon, 26 Oct 2026 19:55:31 GMT",
+        "etag": "\"6adfb033-639c\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "117",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "rekenen/navigatie.css",
+      "url": "https://jtreinders.nl/rekenen/navigatie.css",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": null,
+      "manifest_sha256": "e772972e9a21bb960076245ab5e2e7d86c3c49276688fd117b49a9009029a5a1",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/rekenen/navigatie.css",
+      "bytes": 2064,
+      "sha256": "e772972e9a21bb960076245ab5e2e7d86c3c49276688fd117b49a9009029a5a1",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "text/css",
+        "content-length": "2064",
+        "last-modified": "Mon, 26 Oct 2026 19:54:53 GMT",
+        "etag": "\"6adfb00d-810\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "112",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    },
+    {
+      "pad": "rekenen/navigatie.js",
+      "url": "https://jtreinders.nl/rekenen/navigatie.js",
+      "opgehaald_utc": "2026-10-27T05:07:58+00:00",
+      "main_sha256": null,
+      "manifest_sha256": "1e331e4e79ba879bccd4278d3903999d7a0a96312153405086d6e0dc3f110329",
+      "status": 200,
+      "eind_url": "https://jtreinders.nl/rekenen/navigatie.js",
+      "bytes": 7193,
+      "sha256": "1e331e4e79ba879bccd4278d3903999d7a0a96312153405086d6e0dc3f110329",
+      "headers": {
+        "server": "envoy",
+        "date": "Tue, 27 Oct 2026 05:07:58 GMT",
+        "content-type": "application/javascript",
+        "content-length": "7193",
+        "last-modified": "Mon, 26 Oct 2026 19:54:54 GMT",
+        "etag": "\"6adfb00e-1c19\"",
+        "x-powered-by": "PleskLin",
+        "accept-ranges": "bytes",
+        "x-envoy-upstream-service-time": "204",
+        "connection": "close"
+      },
+      "gelijk_main": false,
+      "gelijk_manifest": true
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "state": "vak-wiskunde",
+    "hash": "#vak-wiskunde",
+    "scroll": 390,
+    "focus": "result-vak-wiskunde"
+  },
+  {
+    "state": "vak-natuurkunde",
+    "hash": "#vak-natuurkunde",
+    "scroll": 390,
+    "focus": "result-vak-natuurkunde"
+  },
+  {
+    "state": "vak-scheikunde",
+    "hash": "#vak-scheikunde",
+    "scroll": 390,
+    "focus": "result-vak-scheikunde"
+  },
+  {
+    "state": "vak-biologie",
+    "hash": "#vak-biologie",
+    "scroll": 390,
+    "focus": "result-vak-biologie"
+  },
+  {
+    "state": "vak-aardrijkskunde",
+    "hash": "#vak-aardrijkskunde",
+    "scroll": 390,
+    "focus": "result-vak-aardrijkskunde"
+  },
+  {
+    "state": "vak-engels",
+    "hash": "#vak-engels",
+    "scroll": 390,
+    "focus": "result-vak-engels"
+  },
+  {
+    "state": "reset",
+    "focus": "q"
+  },
+  {
+    "state": "rekenen-naam-focus",
+    "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>",
+    "outline": "rgb(22, 35, 59) none 3px"
+  },
+  {
+    "state": "meetlab-tabel",
+    "geometry": {
+      "width": 334,
+      "scrollWidth": 381,
+      "height": 240,
+      "scrollHeight": 454,
+      "tabIndex": -1
+    }
+  },
+  {
+    "state": "schakelingen-tools",
+    "tools": [
+      {
+        "text": "Draad",
+        "tag": "DIV",
+        "role": null,
+        "tabIndex": -1
+      },
+      {
+        "text": "Batterij",
+        "tag": "DIV",
+        "role": null,
+        "tabIndex": -1
+      },
+      {
+        "text": "Spanningsbron",
+        "tag": "DIV",
+        "role": null,
+        "tabIndex": -1
+      },
+      {
+        "text": "Zonnecel",
+        "tag": "DIV",
+        "role": null,
+        "tabIndex": -1
+      }
+    ]
+  },
+  {
+    "state": "schakelingen-range",
+    "value": "21",
+    "focusOutline": "rgb(16, 16, 16) auto 1px"
+  },
+  {
+    "state": "boerenlab-open",
+    "role": "dialog",
+    "labelledby": null
+  },
+  {
+    "state": "boerenlab-escape",
+    "active": "<button class=\"btn\" data-sluit=\"\" data-focus=\"\">Verder spelen</button>",
+    "hidden": true
+  },
+  {
+    "state": "geodriehoek-feedback",
+    "live": [
+      "!Schat eerst. Kies hierboven of de hoek scherp of stomp is.",
+      "Druk op Afspelen, of klik op een stap."
+    ]
+  },
+  {
+    "state": "buffers-berekening",
+    "scroll": 390,
+    "text": "1. Gegeven zuur en zuurconstante\nEthaanzuur / ethanoaat\npKz = 4,76\nKz = 1,738e-5\n2. Evenwichtsvoorwaarde\nKz = [H₃O⁺] × [Z] / [HZ]\n[H₃O⁺] = Kz × [HZ] / [Z]\n3. Actuele evenwichtsconcentraties\n[HZ] = 0,1 mol/L\n[Z] = 0,1 mol/L\n[Z]/[HZ] = 1,0003\n4. Concentratie oxoniumionen\n[H₃O⁺] = 1,737e-5 mol/L\nDit is het numerieke evenwichtsresultaat.\n5. Bereken de pH\npH = −log[H₃O⁺]\npH = 4,7602\nExtra: de bufferbenadering\nMonoprotisch model\npH ≈ pKz + log([Z]/[HZ])\nBenadering vanuit de bereiding: pH ≈ 4,76.\nDe numerieke uitkomst en de bereidingsbenadering zijn niet hetzelfde rekenproces."
+  }
+]

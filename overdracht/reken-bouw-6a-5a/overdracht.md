@@ -1,6 +1,6 @@
 # Reken & Bouw — fase 6A-5A
 
-Zelfstandige branch `codex/reken-bouw-6a-5a`, vanaf actuele main `c8b4c5c`. [Concept-PR #223](https://github.com/jtreinders/Oefenlab/pull/223).
+Zelfstandige branch `codex/reken-bouw-6a-5a`, vanaf actuele main `c8b4c5c`. [Gemergde PR #223](https://github.com/jtreinders/Oefenlab/pull/223).
 Scope door de eigenaar goedgekeurd in de opdracht. Geen handmatige publicatie.
 
 ## Gedrag en bestanden
@@ -34,6 +34,14 @@ Zie `testresultaten.txt`. `browsertest.py` is de reproduceerbare specifieke pagi
 
 Geen fysieke telefoon, schermlezer, leerlingproef of live-publicatie getest. Een automatische toegankelijkheidsscan en toetsenbordproef zijn geen volledige handmatige WCAG-audit. Introductievoorkeur geldt per browser/apparaat en kan door wissen van browseropslag verdwijnen. Dit raakt de bestaande spelopslag niet.
 
-## Open punt voor vrijgave
+## Afgerond en status gecontroleerd op 27 oktober 2026
 
-De verplichte homepage-B2-test eist nog het oude filtergedrag voor de Rekenen-tegel. Gerichte aanpassing van `site/ontwerp/tests/homepage-b.cjs` valt buiten de expliciet toegestane bestanden; daarvoor is toestemming gevraagd. Geen bestaande test aangepast, overgeslagen of uitgezet. PR blijft concept en wordt niet gemergd zolang deze tegenstelling niet is opgelost.
+PR #223 is op 26 oktober 2026 om 18:14:34 UTC gemergd als `302d71b5fbe290daf41c30861a48ceff63a86d1f`. De aanvankelijke homepage-CI-blokkade is inmiddels opgelost: met toestemming is `site/ontwerp/tests/homepage-b.cjs` gericht aangepast aan de nieuwe navigatie. Op de definitieve PR-run [40375650732](https://github.com/jtreinders/Oefenlab/actions/runs/40375650732) zijn `controle` en `homepage_b2` geslaagd. De eerdere blokkade in `testresultaten.txt` is historische context, geen actuele vrijgaveblokkade.
+
+Bij deze statuscontrole is actuele main `bd5c2987e43ac874d4b6d0f485b2e17cb1a7b03f` gelezen. De laatste main-run [40539232772](https://github.com/jtreinders/Oefenlab/actions/runs/40539232772) is geslaagd. De startpagina en haar twee spelbestemmingen zijn behouden. De latere gedeelde navigatie is via afzonderlijke PR's verwerkt; die vervolgcode wordt door deze documentatiecorrectie niet gewijzigd.
+
+De bijgewerkte beschrijving van #223 bevat de definitieve hercontrole: homepage 44/44 testgroepen, algemene sitebrowsercontrole 96 pagina's, Rekenlab-/Rekenhuis-regressies en startcontrole op 390/768/1280 px geslaagd. Dat zijn bestaande vastgelegde resultaten, geen nieuwe lokale testruns van deze statuscontrole.
+
+Open vervolgwerk staat los van fase 6A-5A: #258 bevat de schermlezercorrectie van de gedeelde navigatie. Tijdens deze controle zijn daar `controle`, `homepage_b2` en `rekenhuis` groen; `rekenlab` loopt nog. #246 betreft de afzonderlijke integratie naar 47 doelen; #248 bevat zelfstandige procentgeneratoren. Deze branches zijn niet gewijzigd of gemergd. De actuele main behoudt de bestaande 42 actieve vaardigheden.
+
+Een nieuwe aanvullende browserproef kon niet worden gestart: automatische goedkeuringscontrole kon door een gebruikslimiet niet worden voltooid. Niet als geslaagde test geteld; geen omweg gebruikt. Geen handmatige publicatie gestart.
