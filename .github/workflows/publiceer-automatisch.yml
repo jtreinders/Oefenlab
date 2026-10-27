@@ -138,7 +138,8 @@ jobs:
 
   melding:
     needs: [tijd, controle, leerinhoud, rekenlab, rekenhuis, publiceren]
-    if: failure()
+    # Ook een melding als een controle door de tijdslimiet is afgebroken (dat telt niet als 'failure').
+    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
