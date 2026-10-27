@@ -87,7 +87,7 @@ merge en dus geen CI-na-merge in deze opdracht.
 
 Geen fysieke iOS-/Android-/tabletproef, nieuwe Orca/NVDA/VoiceOver-winkelproef,
 braille- of leerlingacceptatie. Geen volledige sitebrede WCAG-audit geclaimd.
-Het visuele akkoord blijft bij de opdrachtgever. De winkel blijft concept en
+Het visuele akkoord blijft bij de opdrachtgever. De winkel-PR #263 blijft concept en
 wordt niet gemergd; geen handmatige publicatie.
 
 ## Definitieve uitslagen

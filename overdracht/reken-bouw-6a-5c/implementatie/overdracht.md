@@ -4,6 +4,7 @@
 `bd5c2987e43ac874d4b6d0f485b2e17cb1a7b03f`. De gebruikersopdracht geeft
 implementatievrijgave voor het ontwerp van #249. **Concept; niet mergen.**
 Geen handmatige publicatie.
+[Concept-PR #263](https://github.com/jtreinders/Oefenlab/pull/263).
 
 De zelfstandige winkel heeft lichte zandvlakken, warme houttinten en lokale
 amberkleurige koopknoppen. De kaarten tonen het bestaande spelbeeld, naam,
@@ -97,6 +98,11 @@ werkboom of andere branch te wijzigen. #246 blijft concept met eigen
 CI-blokkade en is geen noodzakelijke voorganger.
 #248 bevat alleen zelfstandige 4D-generatoren onder `bronnen/rekenlab/bouwronde4d`.
 #247 raakt homepage/niveaus, niet deze winkel. #257 en #237 zijn andere onderwerpen.
+Laatste hercontrole: ook #259 (centrale leeromgeving, alleen overdracht), #260
+(afgeronde 5A-status), #261 (Rekenlab-knoppen/opgavepresentatie, concept; alleen
+Rekenlab app/browser/style) en #262 (Weerlab-overdracht) veranderen geen
+winkeldiffbestand. Geen daarvan is een noodzakelijke voorganger van #258
+of deze winkel. #261 behoudt zijn eigen controle-/vrijgavepoort.
 Geen parallelle branch gewijzigd of overgenomen; geen Rekenlab-engine,
 generator of adaptieve didactiek gewijzigd. De nieuwe winkeldiff overlapt geen
 bestand van #258 of deze parallelle ontwikkelingen.
@@ -113,3 +119,11 @@ vrijgave van 4D-proefbeelden zijn bewust geen onderdeel van deze implementatie.
 Een fysieke telefoon/tablet, nieuwe echte schermlezerproef van de winkel en
 leerlingacceptatie zijn niet uitgevoerd. Axe, toegankelijke productboom,
 contrastberekening en toetsenbordproeven vervangen die niet.
+
+## Oplevering
+
+#263 staat open als concept en is volgens GitHub conflictvrij tegen main
+bd5c298. De twee bijbehorende Actions-runs (40562087405 en 40562087533) zijn
+conform het repositorybeleid **skipped wegens conceptstatus**; dat zijn geen
+nieuwe groene CI-tests. De lokale eindproeven en ruwe uitvoer staan in dit
+pakket. #258 blijft open zolang de actuele herhaalde Rekenlab-job nog loopt.
