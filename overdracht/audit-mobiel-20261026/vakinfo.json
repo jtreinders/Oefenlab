@@ -1,0 +1,149 @@
+[
+  {
+    "vak": "rekenen",
+    "width": 320,
+    "scroll": 320
+  },
+  {
+    "vak": "rekenen",
+    "width": 390,
+    "scroll": 390,
+    "axe": []
+  },
+  {
+    "vak": "rekenen",
+    "width": 768,
+    "scroll": 768
+  },
+  {
+    "vak": "rekenen",
+    "width": 1280,
+    "scroll": 1280
+  },
+  {
+    "vak": "wiskunde",
+    "width": 320,
+    "scroll": 320
+  },
+  {
+    "vak": "wiskunde",
+    "width": 390,
+    "scroll": 390,
+    "axe": []
+  },
+  {
+    "vak": "wiskunde",
+    "width": 768,
+    "scroll": 768
+  },
+  {
+    "vak": "wiskunde",
+    "width": 1280,
+    "scroll": 1280
+  },
+  {
+    "vak": "natuurkunde",
+    "width": 320,
+    "scroll": 320
+  },
+  {
+    "vak": "natuurkunde",
+    "width": 390,
+    "scroll": 390,
+    "axe": []
+  },
+  {
+    "vak": "natuurkunde",
+    "width": 768,
+    "scroll": 768
+  },
+  {
+    "vak": "natuurkunde",
+    "width": 1280,
+    "scroll": 1280
+  },
+  {
+    "vak": "scheikunde",
+    "width": 320,
+    "scroll": 320
+  },
+  {
+    "vak": "scheikunde",
+    "width": 390,
+    "scroll": 390,
+    "axe": []
+  },
+  {
+    "vak": "scheikunde",
+    "width": 768,
+    "scroll": 768
+  },
+  {
+    "vak": "scheikunde",
+    "width": 1280,
+    "scroll": 1280
+  },
+  {
+    "vak": "biologie",
+    "width": 320,
+    "scroll": 320
+  },
+  {
+    "vak": "biologie",
+    "width": 390,
+    "scroll": 390,
+    "axe": []
+  },
+  {
+    "vak": "biologie",
+    "width": 768,
+    "scroll": 768
+  },
+  {
+    "vak": "biologie",
+    "width": 1280,
+    "scroll": 1280
+  },
+  {
+    "vak": "aardrijkskunde",
+    "width": 320,
+    "scroll": 320
+  },
+  {
+    "vak": "aardrijkskunde",
+    "width": 390,
+    "scroll": 390,
+    "axe": []
+  },
+  {
+    "vak": "aardrijkskunde",
+    "width": 768,
+    "scroll": 768
+  },
+  {
+    "vak": "aardrijkskunde",
+    "width": 1280,
+    "scroll": 1280
+  },
+  {
+    "vak": "engels",
+    "width": 320,
+    "scroll": 320
+  },
+  {
+    "vak": "engels",
+    "width": 390,
+    "scroll": 390,
+    "axe": []
+  },
+  {
+    "vak": "engels",
+    "width": 768,
+    "scroll": 768
+  },
+  {
+    "vak": "engels",
+    "width": 1280,
+    "scroll": 1280
+  }
+]
