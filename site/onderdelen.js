@@ -69,7 +69,7 @@ window.VAKKEN = [
     { id: "presentaties", naam: "Alle vakken", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
-    { id: "literatuur", naam: "Literatuur (vwo 6)", icoon: "boek" }
+    { id: "literatuur", naam: "Literatuur", icoon: "boek" }
   ]}
 ];
 
@@ -78,7 +78,9 @@ window.VAKKEN = [
 
    vak, onderwerp   de id's uit de lijst hierboven
    titel, tekst     wat de leerling op de kaart leest
-   niveau           (mag weg) leerjaar/niveau op de kaart, bijvoorbeeld 3 vmbo
+   schooltype       vmbo, havo/vwo, beide of geen
+   bouw             onderbouw, bovenbouw, beide of geen
+   kwaliteitsstatus beta, proefversie of weglaten (geen status)
    soort            klein label op de kaart, bijvoorbeeld:
                     Leerpad, Oefenen, Simulatie, Spel, Animatie, Hulpmiddel
    plaatje          (mag weg) uitsnede uit de app, in de map img/, liggend 2:1
@@ -102,9 +104,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Vergelijkingen oplossen",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
-
     soort: "Leerpad",
-
     tekst: "Tien onderdelen met uitleg, vrij proberen en oefenen. Kies vmbo kader/TL, TL of havo en oefen met grafieken, inklemmen, de balansmethode en formules.",
     plaatje: "img/vergelijkingen.jpg",
     bestand: "wiskunde/vergelijkingen/index.html",
@@ -117,9 +117,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Geodriehoek",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "beta",
-
     soort: "Oefenen",
-
     tekst: "Meet hoeken met de geodriehoek. Kies eerst of de hoek scherp of stomp is.",
     plaatje: "img/geodriehoek.jpg",
     bestand: "wiskunde/geodriehoek.html"
@@ -128,9 +126,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Koershoekmeter",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "beta",
-
     soort: "Oefenen",
-
     tekst: "Meet hoeken en koershoeken op een zeekaart en zet zelf een koers uit.",
     plaatje: "img/koershoekmeter.jpg",
     bestand: "wiskunde/koershoekmeter.html"
@@ -139,9 +135,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "figuren",
     titel: "Vlakke figuren",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
-
     soort: "Leerpad",
-
     tekst: "Zes onderdelen en een herhaling: namen van figuren, hoeken in driehoeken en vierhoeken, driehoeken tekenen, parallellogram, ruit, vlieger en trapezium.",
     plaatje: "img/vlakke-figuren.jpg",
     bestand: "wiskunde/vlakke-figuren/index.html"
@@ -150,9 +144,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Kwadratische vergelijkingen",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "beta",
-
     soort: "Oefenen",
-
     tekst: "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
     plaatje: "img/kwadratische-vergelijkingen.jpg",
     bestand: "wiskunde/kwadratische-vergelijkingen/index.html"
@@ -162,7 +154,6 @@ window.ONDERDELEN = [
     titel: "Rekenmachinehelpdesk fx-82NL+",
     schooltype: "geen", bouw: "geen",
     soort: "Hulpmiddel",
-
     tekst: "Vind uitleg over je Casio fx-82NL+. Bekijk de knopstappen en oefen met dertig veelgebruikte handelingen.",
     plaatje: "img/rekenmachine.jpg",
     bestand: "wiskunde/rekenmachine.html"
@@ -173,9 +164,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Waterlab",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-
     soort: "Leerpad",
-
     tekst: "Vergelijk ijs, vloeibaar water en waterdamp met H₂O-moleculen. Leer een thermometer ijken, aflezen en een foute schaal herstellen.",
     plaatje: "img/waterlab.jpg",
     bestand: "natuurkunde/waterlab/index.html"
@@ -221,7 +210,6 @@ window.ONDERDELEN = [
     titel: "Krachten tekenen",
     schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "beta",
     soort: "Oefenen",
-
     tekst: "Teken een kracht als pijl: kies het aangrijpingspunt, de richting en de juiste lengte. Ook met de geodriehoek.",
     plaatje: "img/krachten-tekenen.jpg",
     bestand: "natuurkunde/krachten/krachten-tekenen.html"
@@ -231,7 +219,6 @@ window.ONDERDELEN = [
     titel: "Krachten samenstellen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Oefenen",
-
     tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart en parallellogram.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
@@ -241,7 +228,6 @@ window.ONDERDELEN = [
     titel: "Hefbomen en katrollen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Oefenen",
-
     tekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
@@ -251,7 +237,6 @@ window.ONDERDELEN = [
     titel: "Druk",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Oefenen",
-
     tekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
     plaatje: "img/druk.jpg",
     bestand: "natuurkunde/druk.html"
@@ -287,7 +272,6 @@ window.ONDERDELEN = [
     titel: "Animatie Straling",
     schooltype: "beide", bouw: "bovenbouw",
     soort: "Animatie",
-
     tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je hebt een toegangscode van je docent nodig.",
     plaatje: "img/straling.jpg",
     bestand: "natuurkunde/straling/index.html",
@@ -299,7 +283,6 @@ window.ONDERDELEN = [
     titel: "Gaslab",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Leerpad",
-
     tekst: "Gas en druk in het deeltjesmodel. Voor havo/vwo ook de gaswetten en de algemene gaswet.",
     plaatje: "img/gaslab.jpg",
     bestand: "natuurkunde/gaslab.html"
@@ -309,7 +292,6 @@ window.ONDERDELEN = [
     titel: "Materialenlab",
     schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "proefversie",
     soort: "Leerpad",
-
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
     bestand: "natuurkunde/materialenlab.html"
@@ -330,7 +312,6 @@ window.ONDERDELEN = [
     titel: "Stoffenlab",
     schooltype: "beide", bouw: "beide",
     soort: "Leerpad",
-
     tekst: "Stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties. Met een leerpad voor vmbo en havo/vwo.",
     plaatje: "img/stoffenlab.jpg",
     bestand: "scheikunde/stoffenlab.html"
@@ -340,7 +321,6 @@ window.ONDERDELEN = [
     titel: "Scheidingslab",
     schooltype: "beide", bouw: "beide",
     soort: "Leerpad",
-
     tekst: "Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.",
     plaatje: "img/scheidingslab.jpg",
     bestand: "scheikunde/scheidingslab.html"
@@ -350,7 +330,6 @@ window.ONDERDELEN = [
     titel: "Deeltjeslab",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Leerpad",
-
     tekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan. Is een stof een metaal, een moleculaire stof of een zout?",
     plaatje: "img/deeltjeslab.jpg",
     bestand: "scheikunde/deeltjeslab.html"
@@ -360,7 +339,6 @@ window.ONDERDELEN = [
     titel: "Formulelab",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Oefenen",
-
     tekst: "Oefen de formules en namen van zouten en moleculaire stoffen, van enkelvoudige tot samengestelde ionen.",
     plaatje: "img/formulelab.jpg",
     bestand: "scheikunde/formulelab.html"
@@ -370,7 +348,6 @@ window.ONDERDELEN = [
     titel: "Reactielab",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Oefenen",
-
     tekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen, met steeds minder hulp.",
     plaatje: "img/reactielab.jpg",
     bestand: "scheikunde/reactielab.html"
@@ -380,7 +357,6 @@ window.ONDERDELEN = [
     titel: "Meetlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Leerpad",
-
     tekst: "Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien en wetenschappelijke notatie, significante cijfers, volume bepalen en rekenen met percentages en een verhoudingstabel.",
     plaatje: "img/meetlab.jpg",
     bestand: "scheikunde/meetlab.html"
@@ -390,7 +366,6 @@ window.ONDERDELEN = [
     titel: "Massalab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Oefenen",
-
     tekst: "Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.",
     plaatje: "img/massalab.jpg",
     bestand: "scheikunde/massalab.html"
@@ -400,7 +375,6 @@ window.ONDERDELEN = [
     titel: "Titreerlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Simulatie",
-
     tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.",
     plaatje: "img/titreerlab.jpg",
     bestand: "scheikunde/titreerlab.html"
@@ -411,7 +385,6 @@ window.ONDERDELEN = [
     titel: "Buffers",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Leerpad",
-
     tekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
     plaatje: "img/buffers.jpg",
     bestand: "scheikunde/buffers/"
@@ -422,7 +395,6 @@ window.ONDERDELEN = [
     titel: "Amfolyten",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Leerpad",
-
     tekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
     plaatje: "img/amfolyten.jpg",
     bestand: "scheikunde/amfolyten/"
@@ -448,7 +420,6 @@ window.ONDERDELEN = [
     titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-
     tekst: "Onderzoek enzym-substraatcomplexen, activeringsenergie en reactiesnelheid met interactieve modellen.",
     bestand: "scheikunde/enzymen/"
   },
@@ -458,7 +429,6 @@ window.ONDERDELEN = [
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boerenlab Sahel",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
-
     soort: "Spel",
     tekst: "Leid 25 jaar een boerenfamilie in Burkina Faso. Kies je gewassen en dieren en overleef droogte en slechte jaren.",
     plaatje: "img/boerenlab.jpg",
@@ -468,7 +438,6 @@ window.ONDERDELEN = [
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boerenlab Groningen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
-
     soort: "Spel",
     tekst: "Leid 25 jaar een gemengd bedrijf op de Groninger klei, met akkerbouw en melkvee. Vergelijk daarna met de Sahel.",
     plaatje: "img/boerenlab-groningen.jpg",
@@ -479,7 +448,6 @@ window.ONDERDELEN = [
     titel: "Weerlab",
     schooltype: "beide", bouw: "onderbouw",
     soort: "Simulatie",
-
     tekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
@@ -490,7 +458,6 @@ window.ONDERDELEN = [
     titel: "Spijsverteringslab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-
     tekst: "Volg je eten door het spijsverteringskanaal. Bekijk de organen in 2D of in een 3D-lichaam en oefen wat elk orgaan doet.",
     plaatje: "img/spijsvertering.jpg",
     bestand: "biologie/spijsvertering/spijsverteringslab.html"
@@ -500,7 +467,6 @@ window.ONDERDELEN = [
     titel: "Bloedsomlooplab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-
     tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
     plaatje: "img/bloedsomlooplab.jpg",
     bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
@@ -509,7 +475,6 @@ window.ONDERDELEN = [
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosysteemlab",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-
     soort: "Simulatie",
     tekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
     plaatje: "img/ecosysteemlab.jpg",
