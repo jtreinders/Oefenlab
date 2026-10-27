@@ -38,6 +38,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4v
 .niveau[aria-pressed="true"]{border-color:var(--kracht)}
 .niveau[aria-pressed="true"] b{color:var(--kracht)}
 
+.niveaus{grid-template-columns:repeat(4,minmax(0,1fr))}
 .werk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
 .veldkader{min-width:0;display:flex;flex-direction:column;gap:8px}
 #veld{display:block;width:100%;height:auto;min-width:600px;max-height:660px;background:var(--canvas);border:1px solid var(--line);border-radius:10px;user-select:none;-webkit-user-select:none}
@@ -135,6 +136,13 @@ details .theorie{padding-top:4px}
 .beeld{position:relative;min-width:600px}
 .beeld.met-geo,#beeld.met-geo #veld{min-width:1040px}
 .mobieltip{margin:0;color:var(--muted);font-size:1rem}
+#keuzes{display:flex;flex-direction:column;gap:14px}
+.keuzegroep{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.keuzegroep legend{font-weight:700;padding:0;margin-bottom:6px}
+.keuzeknoppen{display:flex;flex-direction:column;gap:6px}
+.keuzeknoppen .knop{text-align:left;font-weight:400}
+.keuzeknoppen .knop[aria-pressed="true"]{font-weight:700}
+
 .fijn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .fijn .knoppen{margin-block:8px}
 .fijn button{min-width:48px;touch-action:manipulation}
@@ -180,12 +188,14 @@ details .theorie{padding-top:4px}
   </div>
 
   <nav class="niveaus" id="niveaus" aria-label="Niveau kiezen">
-    <button class="niveau" id="niveau1" data-n="1" aria-pressed="true"><b>1</b><strong>Getal bij de pijl</strong><span>De pijl laat zien hoeveel newton hij is.</span></button>
-    <button class="niveau" id="niveau2" data-n="2" aria-pressed="false"><b>2</b><strong>Meten met de geodriehoek</strong><span>Reken de lengte uit en meet zelf.</span></button>
-    <button class="niveau" id="niveau3" data-n="3" aria-pressed="false"><b>3</b><strong>Zelf het aangrijpingspunt</strong><span>Het punt staat niet in de tekening.</span></button>
-    <button class="niveau" id="niveau4" data-n="4" aria-pressed="false"><b>4</b><strong>Alles zelf</strong><span>Meten en zelf het punt kiezen.</span></button>
-    <button class="niveau" id="niveau5" data-n="5" aria-pressed="false"><b>5</b><strong>Pijl meten</strong><span>Meet een pijl en bereken de kracht.</span></button>
-    <button class="niveau" id="niveau6" data-n="6" aria-pressed="false"><b>6</b><strong>Krachten optellen</strong><span>Op één lijn en met een parallellogram.</span></button>
+    <button class="niveau" id="niveau0" data-n="0" aria-pressed="true"><b>1</b><strong>Krachten herkennen</strong><span>Welke kracht? Wat doet hij?</span></button>
+    <button class="niveau" id="niveau1" data-n="1" aria-pressed="false"><b>2</b><strong>Getal bij de pijl</strong><span>De pijl laat zien hoeveel newton hij is.</span></button>
+    <button class="niveau" id="niveau2" data-n="2" aria-pressed="false"><b>3</b><strong>Meten met de geodriehoek</strong><span>Reken de lengte uit en meet zelf.</span></button>
+    <button class="niveau" id="niveau3" data-n="3" aria-pressed="false"><b>4</b><strong>Zelf het aangrijpingspunt</strong><span>Het punt staat niet in de tekening.</span></button>
+    <button class="niveau" id="niveau4" data-n="4" aria-pressed="false"><b>5</b><strong>Alles zelf</strong><span>Meten en zelf het punt kiezen.</span></button>
+    <button class="niveau" id="niveau7" data-n="7" aria-pressed="false"><b>6</b><strong>Zelf de schaal kiezen</strong><span>Kies een handige krachtenschaal.</span></button>
+    <button class="niveau" id="niveau5" data-n="5" aria-pressed="false"><b>7</b><strong>Pijl meten</strong><span>Meet een pijl en bereken de kracht.</span></button>
+    <button class="niveau" id="niveau6" data-n="6" aria-pressed="false"><b>8</b><strong>Krachten optellen</strong><span>Op één lijn en met een parallellogram.</span></button>
   </nav>
 
   <main class="werk">
@@ -201,6 +211,7 @@ details .theorie{padding-top:4px}
         <g id="somHulp"></g>
         <g id="punten"></g>
         <g id="oplossing"></g>
+        <g id="herkenPijlen"></g>
         <g id="geo" tabindex="0" role="group" aria-label="Geodriehoek. Pijltjestoetsen verplaatsen; A en D draaien één graad." hidden><g transform="scale(1.024)">
           <polygon id="gBody" class="g-body" points="-250,0 250,0 0,250"/>
           <path id="gMove" d="M-177 0A177 177 0 0 0 177 0Z" fill="#000" fill-opacity="0"/>
@@ -259,6 +270,12 @@ details .theorie{padding-top:4px}
           <li>De werklijn geeft de <b>richting</b> aan, bijvoorbeeld verticaal. De pijlpunt geeft de <b>zin</b> aan, bijvoorbeeld omlaag.</li>
           <li>De <b>lengte</b> laat zien hoe groot de kracht is. De krachtenschaal zegt hoeveel newton 1 cm is.</li>
         </ul>
+        <h3>Krachten herkennen</h3>
+        <ul>
+          <li>Een kracht kun je niet zien. Je ziet wel wat hij doet: de <b>snelheid</b> verandert, de <b>bewegingsrichting</b> verandert of de <b>vorm</b> verandert.</li>
+          <li>Soorten krachten: zwaartekracht, normaalkracht, spankracht, veerkracht, spierkracht, wrijvingskracht, opwaartse kracht, luchtweerstand en magnetische kracht.</li>
+          <li>Hangt of staat een voorwerp stil, dan houdt een andere kracht de zwaartekracht in evenwicht. Die kracht ontstaat doordat iets wordt uitgerekt (veer, touw) of ingedrukt (tafel, vloer).</li>
+        </ul>
         <h3>Waar begint de pijl?</h3>
         <ul>
           <li>Zwaartekracht: in het zwaartepunt Z. Bij een rechte balk met gelijkmatige massaverdeling ligt Z in het midden. Bij andere voorwerpen hoeft dat niet zo te zijn.</li>
@@ -270,6 +287,7 @@ details .theorie{padding-top:4px}
         <ul>
           <li>Zwaartekracht: F = m × g. Met g = 10 N/kg en de massa in kg.</li>
           <li>Lengte van de pijl = kracht ÷ krachtenschaal.</li>
+          <li>Kies je zelf de schaal? Kies een rond getal waarbij de pijl niet te kort en niet te lang wordt, bijvoorbeeld tussen 1,5 cm en 7 cm.</li>
         </ul>
         </div></details>
         <h3>Stap voor stap</h3>
@@ -307,6 +325,10 @@ details .theorie{padding-top:4px}
         <label for="inLengte">Lengte van de pijl <span class="veld"><input id="inLengte" type="text" inputmode="decimal" autocomplete="off"> cm</span></label>
         <label for="inKracht">Grootte van de kracht <span class="veld"><input id="inKracht" type="text" inputmode="decimal" autocomplete="off"> N</span></label>
       </div>
+      <div id="keuzes" hidden></div>
+      <div class="invoer" id="schaalInvoer" hidden>
+        <label for="inSchaal">Mijn krachtenschaal: 1 cm ≙ <span class="veld"><input id="inSchaal" type="text" inputmode="decimal" autocomplete="off"> N</span></label>
+      </div>
       <div class="knoppen" id="knoppen">
         <button class="knop hoofd" id="afspelen" hidden>Afspelen</button>
         <button class="knop hoofd" id="controleer">Controleer</button>
@@ -342,7 +364,7 @@ function r1(x){return Math.round(x*10)/10}
 function norm(a){return ((a%360)+360)%360}
 function hoekverschil(a,b){return Math.abs(((a-b)%360+540)%360-180)}
 
-var NIVEAUS={1:{getal:true,geo:false,punt:true},2:{getal:false,geo:true,punt:true},3:{getal:true,geo:false,punt:false},4:{getal:false,geo:true,punt:false},5:{getal:false,geo:true,punt:true,meet:true},6:{getal:false,geo:true,punt:true,som:true}};
+var NIVEAUS={0:{getal:false,geo:false,punt:true,herken:true},7:{getal:false,geo:true,punt:true,schaal:true},1:{getal:true,geo:false,punt:true},2:{getal:false,geo:true,punt:true},3:{getal:true,geo:false,punt:false},4:{getal:false,geo:true,punt:false},5:{getal:false,geo:true,punt:true,meet:true},6:{getal:false,geo:true,punt:true,som:true}};
 
 /* ---------- tekeningen ---------- */
 function sKrachtmeter(){
@@ -514,6 +536,110 @@ function maak(i){
 
 function decimalen(schaal){var st=schaal/10;return st>=1?0:(st>=0.1?1:2)}
 
+/* ---------- niveau Krachten herkennen (leerdoelen 3.1.1, 3.1.2, 3.3.1 en 3.3.2) ---------- */
+var KRACHTSOORTEN=['zwaartekracht','normaalkracht','spankracht','veerkracht','spierkracht','wrijvingskracht','opwaartse kracht','luchtweerstand','magnetische kracht'];
+var KRACHTUITLEG={
+ 'zwaartekracht':'De aarde trekt aan alles. Die zwaartekracht wijst altijd recht omlaag en grijpt aan in het zwaartepunt.',
+ 'normaalkracht':'Een ondergrond duwt terug tegen een voorwerp dat erop staat of ligt. Die normaalkracht staat loodrecht op het oppervlak.',
+ 'spankracht':'Een strak touw, snoer of kabel trekt aan het voorwerp. Dat is de spankracht. Die werkt langs het touw.',
+ 'veerkracht':'Een uitgerekte of ingedrukte veer duwt of trekt terug. Dat is de veerkracht. In een krachtmeter zit een veer.',
+ 'spierkracht':'Je spieren trekken samen. Zo duw of trek je met spierkracht.',
+ 'wrijvingskracht':'Twee oppervlakken schuren langs elkaar. De wrijvingskracht werkt tegen de beweging in.',
+ 'opwaartse kracht':'Water duwt omhoog tegen een voorwerp dat erin ligt. Dat is de opwaartse kracht.',
+ 'luchtweerstand':'Beweeg je door de lucht, dan duwt de lucht tegen je in. Dat is de luchtweerstand.',
+ 'magnetische kracht':'Een magneet trekt aan ijzer en staal, zonder dat ze elkaar raken. Dat is de magnetische kracht.'
+};
+function soortVan(i){var f=BANK[i][1];return {zwaarte:'zwaartekracht',normaal:'normaalkracht',span:'spankracht',haak:'veerkracht',trek:'spankracht',duw:'spierkracht',wrijving:'wrijvingskracht',opwaarts:'opwaartse kracht',lucht:'luchtweerstand'}[f]}
+var ONTSTAAN=['Een veer wordt uitgerekt.','Een touw of snoer wordt uitgerekt.','De ondergrond wordt een beetje ingedrukt.','Het water wordt opzij geduwd.','De lucht wordt opzij geduwd.'];
+/* [index zwaartekracht, index andere kracht, soort, ontstaan, uitleg] */
+var EVENWICHT=[
+ [0,1,'veerkracht',0,'De veer in de krachtmeter rekt uit tot hij even hard terugtrekt als de zwaartekracht.'],
+ [2,3,'normaalkracht',2,'De tafel wordt een heel klein beetje ingedrukt. Daardoor duwt hij terug: de normaalkracht.'],
+ [4,5,'spankracht',1,'Het snoer wordt een heel klein beetje uitgerekt. Daardoor trekt het terug: de spankracht.'],
+ [10,11,'opwaartse kracht',3,'De boot zakt in het water en duwt water opzij. Het water duwt terug omhoog: de opwaartse kracht.'],
+ [12,13,'normaalkracht',2,'De tafel wordt een heel klein beetje ingedrukt. Daardoor duwt hij terug: de normaalkracht.'],
+ [14,15,'spankracht',1,'Het touw wordt een heel klein beetje uitgerekt. Daardoor trekt het terug: de spankracht.'],
+ [21,22,'luchtweerstand',4,'De parachute duwt de lucht opzij. De lucht duwt terug: de luchtweerstand. Bij constante snelheid is die even groot als de zwaartekracht.'],
+ [23,24,'normaalkracht',2,'De liftvloer wordt een heel klein beetje ingedrukt. Daardoor duwt hij terug: de normaalkracht.']
+];
+var EFFECT=['De snelheid verandert.','De bewegingsrichting verandert.','De vorm verandert.'];
+function balSvg(x,y,r,k){return '<circle class="'+(k||'f-canvas')+' rand" cx="'+r1(x)+'" cy="'+r1(y)+'" r="'+r+'"/>'}
+function geest(x,y,r){return '<circle cx="'+r1(x)+'" cy="'+r1(y)+'" r="'+r+'" style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;opacity:.6"/>'}
+var EFFECTEN=[
+ {tekst:'Een voetballer schiet een bal weg die stil op het gras lag.',goed:0,kracht:'spierkracht',uitleg:'De bal lag stil en gaat daarna snel bewegen. De snelheid verandert.',
+  scene:function(){return '<path class="lijn" d="M320 470H880"/>'+'<path class="f-ink" d="M420 380 l30 -60 l18 8 l-22 58 h40 v14 h-66z"/>'+balSvg(520,446,22)+'<path class="touw" d="M545 440 Q 680 300 840 280"/>'+geest(850,276,22)+'<path class="dun" d="M560 410 h40 M565 425 h50 M560 440 h40"/>'}},
+ {tekst:'Een fietser knijpt in de remmen en komt tot stilstand.',goed:0,kracht:'wrijvingskracht',uitleg:'De fietser gaat langzamer tot hij stilstaat. De snelheid verandert.',
+  scene:function(){return '<path class="lijn" d="M320 470H880"/><circle class="lijn" style="stroke-width:3.5" cx="520" cy="430" r="40"/><circle class="lijn" style="stroke-width:3.5" cx="640" cy="430" r="40"/><path class="lijn" style="stroke-width:3.5" d="M520 430 L560 360 H625 L640 430 M560 360 L580 430 L520 430 M580 430 L625 360 M625 360 l-6 -22 h20"/><circle class="f-karton rand" cx="575" cy="300" r="13"/><path class="lijn" d="M575 313 L565 360 M570 330 L622 340"/><path class="dun" d="M380 380 h70 M360 400 h80 M380 420 h70"/><text class="scenetekst" x="700" y="380">remmen</text>'}},
+ {tekst:'Een tennisbal vliegt tegen een muur en kaatst terug.',goed:1,uitleg:'De bal gaat eerst naar de muur en daarna de andere kant op. De bewegingsrichting verandert.',
+  scene:function(){return '<rect class="f-grond rand" x="780" y="140" width="40" height="340"/><path class="lijn" d="M320 480H880"/>'+geest(420,260,16)+'<path class="touw" d="M436 266 L762 330 L452 420"/>'+balSvg(764,330,16,'f-licht')+geest(440,424,16)}},
+ {tekst:'Een auto rijdt met dezelfde snelheid door een bocht.',goed:1,kracht:'wrijvingskracht',uitleg:'De snelheid blijft gelijk, maar de auto gaat een andere kant op. De bewegingsrichting verandert.',
+  scene:function(){return '<path d="M340 470 H560 Q 760 470 760 270 V140" style="fill:none;stroke:var(--grond);stroke-width:70"/><path class="touw" d="M340 470 H560 Q 760 470 760 270 V140"/><rect class="f-rood rand" x="640" y="410" width="70" height="38" rx="8" transform="rotate(-30 675 429)"/>'}},
+ {tekst:'Je drukt een bal klei plat met je hand.',goed:2,kracht:'spierkracht',uitleg:'De bal klei wordt een platte koek. De vorm verandert.',
+  scene:function(){return '<path class="lijn" d="M320 470H880"/><circle class="f-rood rand" cx="460" cy="428" r="42"/><path class="lijn" style="stroke-width:3" d="M540 420 h80 l-14 -10 m14 10 l-14 10"/><ellipse class="f-rood rand" cx="740" cy="458" rx="90" ry="12"/><rect class="f-karton rand" x="680" y="400" width="120" height="40" rx="14"/><text class="scenetekst" x="420" y="510">voor</text><text class="scenetekst" x="710" y="510">na</text>'}},
+ {tekst:'Je rekt een elastiekje uit tussen twee vingers.',goed:2,kracht:'spierkracht',uitleg:'Het elastiekje wordt langer en dunner. De vorm verandert.',
+  scene:function(){return '<circle class="f-ink" cx="420" cy="330" r="8"/><circle class="f-ink" cx="480" cy="330" r="8"/><path class="lijn" style="stroke:var(--rood);stroke-width:5" d="M420 330 H480"/><text class="scenetekst" x="420" y="380">voor</text><circle class="f-ink" cx="560" cy="330" r="8"/><circle class="f-ink" cx="840" cy="330" r="8"/><path class="lijn" style="stroke:var(--rood);stroke-width:3" d="M560 330 H840"/><text class="scenetekst" x="680" y="380">na</text>'}},
+ {tekst:'Een magneet trekt een stalen kogeltje naar zich toe. Het kogeltje lag eerst stil.',goed:0,kracht:'magnetische kracht',uitleg:'Het kogeltje lag stil en gaat bewegen, steeds sneller. De snelheid verandert.',
+  scene:function(){return '<path class="lijn" d="M320 470H880"/><path class="f-rood rand" d="M760 330 h80 v30 h-50 v40 h50 v30 h-80z"/><rect class="f-staal rand" x="760" y="330" width="22" height="30"/><rect class="f-staal rand" x="760" y="400" width="22" height="30"/>'+balSvg(440,452,16,'f-staal')+'<path class="touw" d="M460 452 H740"/><path class="dun" d="M520 440 v24 M600 440 v24 M660 440 v24 M700 440 v24"/>'}},
+ {tekst:'Een appel valt uit een boom.',goed:0,kracht:'zwaartekracht',uitleg:'De appel valt steeds sneller: de afstand per tijdstap wordt groter. De snelheid verandert.',
+  scene:function(){return '<path class="lijn" d="M320 500H880"/><rect class="f-hout rand" x="470" y="300" width="30" height="200"/><circle class="f-grond rand" cx="485" cy="230" r="110" style="fill:#9fc79a"/>'+balSvg(600,250,12,'f-rood')+geest(600,282,12)+geest(600,330,12)+geest(600,400,12)+geest(600,486,12)}},
+ {tekst:'Een satelliet draait in een cirkelbaan om de aarde.',goed:1,kracht:'zwaartekracht',uitleg:'De satelliet gaat steeds een andere kant op, zonder sneller of langzamer te gaan. De bewegingsrichting verandert.',
+  scene:function(){return '<circle cx="600" cy="320" r="70" style="fill:#6fa8dc;stroke:var(--ink);stroke-width:1.5"/><circle cx="600" cy="320" r="190" class="touw"/><rect class="f-staal rand" x="776" y="300" width="28" height="40" rx="3"/><path class="lijn" d="M766 320 h-16 M814 320 h16"/>'}}
+];
+function mengOpties(goed,pool,n){var r=[goed],rest=pool.filter(function(x){return x!==goed});while(r.length<n&&rest.length){r.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0])}
+  for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),q=r[i];r[i]=r[j];r[j]=q}return r}
+function pijlSvg(p,hoek,mm,label){var v=pijlvorm(p.x,p.y,hoek,mm),tx=v.tx+v.dx*14+(Math.abs(v.dx)<0.3?12:0),ty=v.ty+v.dy*16+5;
+  return '<line class="p-lijn" x1="'+r1(p.x)+'" y1="'+r1(p.y)+'" x2="'+r1(v.bx)+'" y2="'+r1(v.by)+'"/><polygon class="p-kop" points="'+v.kop+'"/><circle class="p-staart" cx="'+r1(p.x)+'" cy="'+r1(p.y)+'" r="5"/>'+(label?'<text class="p-waarde" x="'+r1(tx)+'" y="'+r1(ty)+'">'+label+'</text>':'')}
+var HERKEN={vorige:null};
+function maakHerken(){
+  var soort,t;
+  do{soort=kies(['kracht','kracht','evenwicht','effect','effect'])}while(soort===HERKEN.vorige&&Math.random()<0.6);HERKEN.vorige=soort;
+  if(soort==='effect'){
+    var e=kies(EFFECTEN),v=[{vraag:'Waaraan zie je dat hier een kracht werkt?',opties:EFFECT.slice(),goed:e.goed,uitleg:e.uitleg}];
+    if(e.kracht){var o=mengOpties(e.kracht,KRACHTSOORTEN,4);v.push({vraag:'Welke kracht zorgt hiervoor?',opties:o,goed:o.indexOf(e.kracht),uitleg:KRACHTUITLEG[e.kracht]})}
+    return{herken:'effect',scene:e.scene(),punt:null,hoek:0,mm:0,label:'',tekst:e.tekst,vragen:v,pijlen:''};
+  }
+  if(soort==='evenwicht'){
+    var q=kies(EVENWICHT),z=maak(q[0]),o2=mengOpties(q[2],KRACHTSOORTEN.filter(function(x){return x!=='zwaartekracht'}),4);
+    return{herken:'evenwicht',scene:z.scene,punt:z.punt,hoek:z.hoek,mm:z.mm,label:'',tekst:z.tekst.replace(/ van (samen )?[0-9,]+ (g|kg)/,'').replace(/ Alleen [^.]*\./,''),
+      pijlen:pijlSvg(z.punt,z.hoek,z.mm,'Fz'),
+      vragen:[{vraag:'Het voorwerp is in evenwicht. Welke kracht houdt de zwaartekracht in evenwicht?',opties:o2,goed:o2.indexOf(q[2]),uitleg:KRACHTUITLEG[q[2]]},
+              {vraag:'Hoe ontstaat die kracht?',opties:ONTSTAAN.slice(),goed:q[3],uitleg:q[4]}]};
+  }
+  var kandidaten=BANK.map(function(_,i){return i}).filter(function(i){return BANK[i][0]!=='kar'}),i=kies(kandidaten),d=maak(i),naam=soortVan(i),o3=mengOpties(naam,KRACHTSOORTEN,4);
+  return{herken:'kracht',scene:d.scene,punt:d.punt,hoek:d.hoek,mm:d.mm,label:'',tekst:d.tekst.replace(/ (met|van) een kracht van [0-9,]+ N/,'').replace(/ De [a-z ]*kracht (in de kabel )?is [0-9,]+ N\./,'').replace(/ van (samen )?[0-9,]+ (g|kg)/,'').replace(' Teken alleen deze kracht.','').replace(/ Alleen [^.]*\./,''),
+    pijlen:pijlSvg(d.punt,d.hoek,d.mm,''),
+    vragen:[{vraag:'Welke kracht is met de blauwe pijl getekend?',opties:o3,goed:o3.indexOf(naam),uitleg:KRACHTUITLEG[naam]}]};
+}
+function toonHerken(){
+  var t=S.taak;S.keuzes=t.vragen.map(function(){return null});
+  $('pijl').setAttribute('hidden','');$('tray').style.display='none';$('traytekst').textContent='';
+  $('oplossing').innerHTML='';$('herkenPijlen').innerHTML=t.pijlen;
+  $('opdracht').textContent=t.vragen.length>1?'Beantwoord de vragen hieronder.':t.vragen[0].vraag;
+  $('gegevens').innerHTML='';$('tip').textContent=t.herken==='effect'?'Een kracht kun je niet zien. Je ziet wel wat hij doet.':'Kijk waar de pijl begint en welke kant hij op wijst.';
+  $('bediening').textContent='Bekijk de tekening en kies bij elke vraag één antwoord.';
+  $('keuzes').innerHTML=t.vragen.map(function(v,j){return '<fieldset class="keuzegroep"><legend>'+(t.vragen.length>1?(j+1)+'. ':'')+v.vraag+'</legend><div class="keuzeknoppen">'+v.opties.map(function(o,i){return '<button type="button" class="knop stil" data-v="'+j+'" data-i="'+i+'" aria-pressed="false">'+o.charAt(0).toUpperCase()+o.slice(1)+'</button>'}).join('')+'</div></fieldset>'}).join('');
+  $('keuzes').hidden=false;
+  [].forEach.call($('keuzes').querySelectorAll('button'),function(b){b.addEventListener('click',function(){if(S.klaar||S.demo)return;kiesHerken(+b.dataset.v,+b.dataset.i)})});
+}
+function kiesHerken(v,i){S.keuzes[v]=i;[].forEach.call($('keuzes').querySelectorAll('[data-v="'+v+'"]'),function(c){c.setAttribute('aria-pressed',String(+c.dataset.i===i))})}
+function uitlegHerken(){var t=S.taak;return '<ul class="uitleg">'+t.vragen.map(function(v){return '<li>'+(t.vragen.length>1?'<b>'+v.opties[v.goed].charAt(0).toUpperCase()+v.opties[v.goed].slice(1)+'</b> ':'')+v.uitleg+'</li>'}).join('')+'</ul>'}
+function controleerHerken(){
+  var t=S.taak,fb=$('feedback');
+  if(S.keuzes.some(function(k){return k===null})){fb.innerHTML='<p class="melding">Kies eerst bij elke vraag een antwoord.</p>';return}
+  S.pogingen++;
+  var ok=t.vragen.map(function(v,j){return S.keuzes[j]===v.goed}),c=chips(ok.map(function(x,j){return [t.vragen.length>1?'Vraag '+(j+1):'Antwoord',x]}));
+  if(ok.every(Boolean)){if(S.pogingen===1)S.goed++;S.gemaakt++;fb.innerHTML=c+'<p class="melding goed">'+(S.pogingen===1?'✓ Goed, in één keer!':'✓ Goed!')+'</p>'+uitlegHerken();sluitAf();return}
+  var tip=t.herken==='effect'?'Vergelijk het begin en het eind. Gaat het voorwerp sneller of langzamer, een andere kant op, of krijgt het een andere vorm?':
+    t.herken==='evenwicht'?'Wat raakt het voorwerp aan: een veer, een touw, een ondergrond, water of lucht? Daar komt de andere kracht vandaan.':'Waar begint de pijl en welke kant wijst hij op? Wat raakt het voorwerp daar aan?';
+  fb.innerHTML=c+'<p class="melding"><b>✗ Nog niet goed.</b></p><p class="melding">'+tip+'</p>';$('toon').hidden=false;
+}
+function toonUitwerkingHerken(){var t=S.taak;t.vragen.forEach(function(v,j){kiesHerken(j,v.goed)});S.gemaakt++;$('feedback').innerHTML='<p class="melding">De goede antwoorden zijn gekozen.</p>'+uitlegHerken();sluitAf()}
+function stappenHerken(){var t=S.taak,st=[];
+  if(t.herken==='effect')st.push({tekst:'Vergelijk het begin en het eind. '+t.vragen[0].uitleg,doe:doe(function(){kiesHerken(0,t.vragen[0].goed)})});
+  else st.push({tekst:t.herken==='evenwicht'?'De blauwe pijl is de zwaartekracht. Er moet nog een kracht zijn die omhoog wijst, anders zou het voorwerp vallen.':'Kijk waar de pijl begint en welke kant hij op wijst.',doe:function(k){if(t.punt)markeer(t.punt.x,t.punt.y,16);k()}});
+  t.vragen.forEach(function(v,j){if(t.herken==='effect'&&j===0)return;st.push({tekst:v.opties[v.goed].charAt(0).toUpperCase()+v.opties[v.goed].slice(1)+'. '+v.uitleg,doe:doe(function(){kiesHerken(j,v.goed)})})});
+  return st}
+
 /* ---------- toestand ---------- */
 var S={somNr:0,basisTaak:null,modus:'oefenen',vrijGetal:true,toonPunt:false,demo:null,voorbeeldGehad:false,geoAan:false,niveau:1,volgorde:[],pos:0,nr:1,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0};
 var P={x:0,y:0,hoek:0,mm:30};
@@ -569,7 +695,7 @@ function pijlvorm(x,y,hoek,mm){
 }
 
 function tekenPijl(){
-  $('pijl').toggleAttribute('hidden',somNul());
+  $('pijl').toggleAttribute('hidden',somNul()||!!(S.taak&&S.taak.herken));
   if(somUI)somUI.refresh();
   var v=pijlvorm(P.x,P.y,P.hoek,P.mm);
   set($('pLijn'),{x1:r1(P.x),y1:r1(P.y),x2:r1(v.bx),y2:r1(v.by)});
@@ -600,7 +726,7 @@ function parkeer(){afbreken();P.x=x0()+34;P.y=TOP+32;P.hoek=0;P.mm=30;if(lvl().m
 
 /* ---------- slepen ---------- */
 function pt(e){var p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return{x:p.x,y:p.y}}
-function pijlVast(){return S.klaar||lvl().meet||!!S.demo||somNul()}
+function pijlVast(){return S.klaar||lvl().meet||!!S.demo||somNul()||!!(S.taak&&S.taak.herken)}
 var stopSleep=null;
 /* Sommige mobiele browsers passen touch-action op losse SVG-vormen niet toe.
    Blokkeer hun standaardgebaar alleen bij de sleepbare onderdelen. */
@@ -738,7 +864,7 @@ function toonOpgave(){
   if(somUI)somUI.reset();
   zetGeo();
   $('traytekst').textContent=L.meet?'Meet de pijl met de geodriehoek':'Sleep de pijl naar de tekening';
-  $('scene').innerHTML=t.scene;$('oplossing').innerHTML='';$('pijl').classList.remove('vaag');
+  $('scene').innerHTML=t.scene;$('oplossing').innerHTML='';$('herkenPijlen').innerHTML='';$('pijl').classList.remove('vaag');$('tray').style.display='';$('keuzes').hidden=true;$('schaalInvoer').hidden=!L.schaal;$('inSchaal').value='';
   S.klaar=false;S.pogingen=0;zetTop(t);
   tekenPunt();parkeer();
   $('opgavekop').textContent=S.modus==='uitleg'?'Voorbeeld':'Opgave '+S.nr;
@@ -749,6 +875,8 @@ function toonOpgave(){
   $('gegevens').innerHTML=g;
   $('tip').textContent=L.meet?'Leg de geodriehoek langs de pijl, met de nul op het begin van de pijl. Lees de lengte af bij de pijlpunt.':L.geo?'Reken eerst uit hoe lang de pijl moet worden. Meet de lengte daarna met de geodriehoek.':'Het getal bij de pijl verandert mee als je de pijl langer of korter maakt.';
   if(t.som){$('opdracht').textContent='Bereken de resultante en teken die op schaal vanuit P. '+(t.som.schuin?'Teken eerst de twee hulplijnen.':'Bij 0 N kies je Geen resultantepijl.');$('gegevens').innerHTML+='<div><dt>F₁</dt><dd>'+nl(t.som.vectors[0].F)+' N</dd></div><div><dt>F₂</dt><dd>'+nl(t.som.vectors[1].F)+' N</dd></div>'; }
+  if(L.schaal){$('gegevens').innerHTML=$('gegevens').innerHTML.replace(/1,0 cm ≙ [^<]*/,'kies je zelf');$('opdracht').textContent='Kies een handige krachtenschaal. Teken daarna de '+t.kracht+' vanuit '+t.label+'.';$('tip').textContent='Kies een rond getal, zo dat de pijl tussen 1,5 cm en 7 cm lang wordt. Reken daarna: lengte = kracht ÷ schaal.'}
+  if(t.herken)toonHerken();
   $('invoer').hidden=!L.meet;$('inLengte').value='';$('inKracht').value='';
   $('feedback').innerHTML='';$('toon').hidden=true;demoKlaarzetten();
   $('controleer').disabled=false;$('controleer').className='knop hoofd';$('volgende').className='knop';
@@ -757,6 +885,7 @@ function toonOpgave(){
 function score(){$('score').textContent='Goed: '+S.goed+' van '+S.gemaakt}
 function nieuweOpgave(){
   if(S.niveau===6){S.taak=maakSom();toonOpgave();return;}
+  if(S.niveau===0){S.taak=maakHerken();toonOpgave();return;}
   if(S.pos>=S.volgorde.length){S.volgorde=schud();S.pos=0}
   S.taak=maak(S.volgorde[S.pos]);toonOpgave();
 }
@@ -771,8 +900,9 @@ function berekening(){
 }
 function uitwerking(){
   if(S.taak.som)return '<ul class="uitleg"><li>'+Optellen.explanation(S.taak).concat([S.taak.puntHint]).join('</li><li>')+'</li></ul>';
-  var t=S.taak,r=berekening(),F=nl(t.F)+' N';
-  r.push('Lengte van de pijl: '+F+' ÷ '+nl(t.schaal)+' N per cm = '+nl(t.mm/10,1)+' cm.');
+  var t=S.taak,r=berekening(),F=nl(t.F)+' N',sch=t.schaal,mmE=t.mm,eig=lvl().schaal?getal('inSchaal'):0;
+  if(eig>0){sch=eig;mmE=t.F/eig*10;r.push('Je koos 1 cm ≙ '+nl(eig)+' N. Andere schalen mogen ook, als de pijl tussen 1,5 cm en 7 cm lang wordt. Bijvoorbeeld 1 cm ≙ '+nl(t.schaal)+' N.')}
+  r.push('Lengte van de pijl: '+F+' ÷ '+nl(sch)+' N per cm = '+nl(mmE/10,1)+' cm.');
   r.push('Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.');
   r.push(t.puntHint);
   return '<ul class="uitleg"><li>'+r.join('</li><li>')+'</li></ul>';
@@ -801,14 +931,18 @@ function controleerMeet(){
 function controleer(){
   if(S.klaar||S.demo||S.modus!=='oefenen')return;
   if(S.taak.som){controleerSom();return;}
+  if(S.taak.herken){controleerHerken();return}
   if(lvl().meet){controleerMeet();return}
   var t=S.taak,L=lvl(),fb=$('feedback');
   if(P.y<TOP+64){fb.innerHTML='<p class="melding">Sleep de pijl eerst naar de tekening.</p>';return}
+  var eigen=L.schaal?getal('inSchaal'):0;
+  if(L.schaal&&!(eigen>0)){fb.innerHTML='<p class="melding">Vul eerst je krachtenschaal in: hoeveel newton is 1 cm?</p>';return}
+  var doelMm=L.schaal?t.F/eigen*10:t.mm,okS=!L.schaal||(doelMm>=15-1e-9&&doelMm<=70+1e-9);
   S.pogingen++;
   var okP=Math.hypot(P.x-t.punt.x,P.y-t.punt.y)<=(L.punt?6:14);
   var okR=hoekverschil(P.hoek,t.hoek)<=4;
-  var okL=Math.abs(P.mm-t.mm)<=(L.geo?1:0);
-  var c=chips([['Aangrijpingspunt',okP],['Richting en zin',okR],['Grootte',okL]]);
+  var okL=okS&&Math.abs(P.mm-doelMm)<=(L.geo?1+1e-9:0);
+  var c=chips([['Aangrijpingspunt',okP],['Richting en zin',okR]].concat(L.schaal?[['Krachtenschaal',okS]]:[],[['Grootte',okL]]));
   if(okP&&okR&&okL){
     if(S.pogingen===1)S.goed++; S.gemaakt++;
     $('oplossing').innerHTML='';fb.innerHTML=c+'<p class="melding goed">'+(S.pogingen===1?'✓ Goed, in één keer!':'✓ Goed!')+'</p>'+uitwerking();
@@ -817,8 +951,9 @@ function controleer(){
   var tips=[],twee=S.pogingen>1;
   if(!okP)tips.push(L.punt?'Zet het begin van de pijl precies op '+t.label+'.':(twee?t.puntHint:'Het aangrijpingspunt klopt nog niet. Op welke plek werkt deze kracht op het voorwerp?'));
   if(!okR)tips.push(twee?'De '+(t.kort||t.kracht.split(' op ')[0])+' heeft als richting '+t.werklijn+' en als zin '+t.richting+'.':'De richting of de zin klopt nog niet. Controleer de werklijn én waarheen de pijlpunt wijst.');
-  if(!okL){
-    if(L.geo)tips.push(twee?'De pijl is te '+(P.mm>t.mm?'lang':'kort')+'. Reken: kracht ÷ '+nl(t.schaal)+' N per cm = lengte in cm.':'De lengte klopt nog niet. Reken uit hoe lang de pijl moet zijn en meet opnieuw.');
+  if(!okS)tips.push('Met 1 cm ≙ '+nl(eigen)+' N wordt de pijl '+nl(doelMm/10,1)+' cm. Kies een schaal waarbij de pijl tussen 1,5 cm en 7 cm lang wordt.');
+  else if(!okL){
+    if(L.geo)tips.push(twee?'De pijl is te '+(P.mm>doelMm?'lang':'kort')+'. Reken: kracht ÷ '+nl(L.schaal?eigen:t.schaal)+' N per cm = lengte in cm.':'De lengte klopt nog niet. Reken uit hoe lang de pijl moet zijn en meet opnieuw.');
     else tips.push('De pijl is nu '+nl(P.mm/10*t.schaal,decimalen(t.schaal))+' N. '+(t.soort==='gegeven'?'Hoe groot moet de kracht zijn?':'Reken eerst uit hoe groot de kracht is.'));
   }
   if(!okR&&twee&&L.punt){var a=rad(t.hoek);$('oplossing').innerHTML='<line class="werklijn-goed" x1="'+r1(t.punt.x-Math.cos(a)*900)+'" y1="'+r1(t.punt.y+Math.sin(a)*900)+'" x2="'+r1(t.punt.x+Math.cos(a)*900)+'" y2="'+r1(t.punt.y-Math.sin(a)*900)+'"/>';tips.push('De grijze stippellijn is de goede werklijn. Leg je pijl daarop.')}
@@ -851,6 +986,8 @@ function verschillen(t){
 }
 function toonUitwerking(){
   if(S.klaar||S.demo)return;var t=S.taak;
+  if(t.herken){toonUitwerkingHerken();return}
+  if(lvl().schaal){var e=getal('inSchaal');if(!(e>0&&t.F/e*10>=15-1e-9&&t.F/e*10<=70+1e-9)){$('inSchaal').value=nl(t.schaal);e=t.schaal}t=Object.assign({},t,{mm:t.F/e*10})}
   if(t.som){somUI.reveal();if(!t.som.result.zero){var q=pijlvorm(t.punt.x,t.punt.y,t.hoek,t.mm);$('oplossing').innerHTML='<line class="opl" x1="'+t.punt.x+'" y1="'+t.punt.y+'" x2="'+q.bx+'" y2="'+q.by+'"/><polygon class="oplkop" points="'+q.kop+'"/>'; }S.gemaakt++;$('feedback').innerHTML=uitwerking();sluitAf();return;}
   var v=pijlvorm(t.punt.x,t.punt.y,t.hoek,t.mm);
   if(lvl().meet){G.x=t.punt.x;G.y=t.punt.y;G.r=norm(-t.hoek);tekenGeo();S.gemaakt++;
@@ -927,6 +1064,7 @@ function stapDraai(h){return function(kl){var a=P.hoek,d=((h-a)%360+540)%360-180
 function stapLengte(mm){return function(kl){var a=P.mm;anim(1500,function(e){P.mm=a+(mm-a)*e;tekenPijl()},function(){P.mm=mm;tekenPijl();kl()})}}
 function bouwStappen(){
   if(S.taak.som)return bouwSomStappen();
+  if(S.taak.herken)return stappenHerken();
   var t=S.taak,L=lvl(),st=[],F=nl(t.F)+' N',cm=nl(t.mm/10,1),p=t.punt,a=rad(t.hoek),tip={x:p.x+Math.cos(a)*t.mm/10*U,y:p.y-Math.sin(a)*t.mm/10*U};
   function stap(x,doe){st.push({tekst:x,doe:doe||function(k){k()}})}
   function mk(q,r){return doe(function(){markeer(q.x,q.y,r)})}
@@ -944,6 +1082,7 @@ function bouwStappen(){
     stap('Reken de zwaartekracht uit. F = m × g = '+nl(t.m)+' kg × 10 N/kg = '+F+'.',na(schrijfF('Fz = m × g'),schrijfF('Fz = '+nl(t.m)+' kg × 10 N/kg'),schrijfF('Fz = '+F)));
     if(t.soort==='even')stap(t.obj+' '+(t.evenReden||'beweegt niet')+'. De twee verticale krachten zijn in evenwicht. De '+t.kort+' is even groot als de zwaartekracht: '+F+'.',schrijfF(t.kort+' = Fz = '+F));
   }
+  if(L.schaal)stap('Kies een handige krachtenschaal. Met 1 cm ≙ '+nl(t.schaal)+' N wordt de pijl '+cm+' cm lang: niet te kort en niet te lang.',doe(function(){$('inSchaal').value=nl(t.schaal)}));
   stap('Reken uit hoe lang de pijl wordt: '+F+' ÷ '+nl(t.schaal)+' N per cm = '+cm+' cm.',na(schrijfF('lengte = '+F+' ÷ '+nl(t.schaal)+' N/cm'),schrijfF('lengte = '+cm+' cm')));
   stap('Zet het begin van de pijl op het aangrijpingspunt '+t.label+'.',na(mk(p,14),stapNaar(p)));
   stap('Draai de pijl. Richting (werklijn): '+t.werklijn+'. Zin: '+t.richting+'.',na(stapDraai(t.hoek),mk(tip,12)));
@@ -1062,16 +1201,17 @@ $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListen
 
 $('ander').addEventListener('click',function(){S.taak=maakVoorbeeld(false);toonOpgave()});
 $('geoknop').addEventListener('click',function(){S.geoAan=!S.geoAan;zetGeo();if(P.y<TOP+64)parkeer();else{grens();tekenPijl()}});
-['inLengte','inKracht'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')controleer()})});
-$('opnieuw').addEventListener('click',function(){if(S.klaar){S.taak=S.niveau===6?maakSom():maak(S.volgorde[S.pos]);toonOpgave()}else{if(somUI)somUI.reset();parkeer();$('feedback').innerHTML=''}});
-$('volgende').addEventListener('click',function(){if(S.niveau!==6)S.pos++;S.nr++;nieuweOpgave()});
+['inLengte','inKracht','inSchaal'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')controleer()})});
+$('opnieuw').addEventListener('click',function(){if(S.taak&&S.taak.herken&&!S.klaar){toonOpgave();return}if(S.klaar){S.taak=S.niveau===6?maakSom():(S.niveau===0?maakHerken():maak(S.volgorde[S.pos]));toonOpgave()}else{if(somUI)somUI.reset();parkeer();$('feedback').innerHTML=''}});
+$('volgende').addEventListener('click',function(){if(S.niveau!==6&&S.niveau!==0)S.pos++;S.nr++;nieuweOpgave()});
 function kiesNiveau(n,metHash){
   afbreken();
   S.niveau=n;
   [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
   if(metHash){try{history.replaceState(null,'','#niveau'+n)}catch(e){}}
   if(S.taak&&S.modus==='oefenen'){
-    if(n===6&&!S.taak.som){S.basisTaak=S.taak;nieuweOpgave()}
+    if(n===0||S.taak.herken){if(n===0&&S.taak.herken)toonOpgave();else nieuweOpgave()}
+    else if(n===6&&!S.taak.som){S.basisTaak=S.taak;nieuweOpgave()}
     else if(n!==6&&S.taak.som){if(S.basisTaak){S.taak=S.basisTaak;toonOpgave()}else nieuweOpgave()}
     else toonOpgave();
   }
@@ -1079,8 +1219,8 @@ function kiesNiveau(n,metHash){
 [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.addEventListener('click',function(){kiesNiveau(+b.dataset.n,true)})});
 
 somUI=Optellen.mount({task:function(){return S.taak},mode:function(){return S.modus},locked:function(){return S.klaar||!!S.demo||S.modus==='vrij'},sync:tekenPijl,stopDrag:afbreken,check:controleer,newTask:function(){GEN++;S.demo=null;S.somNr=0;S.taak=maakSom();toonOpgave()}});
-var h=location.hash||'',m=/^#niveau([1-6])$/.exec(h);
-kiesNiveau(m?+m[1]:1,false);
+var h=location.hash||'',m=/^#niveau([0-7])$/.exec(h);
+kiesNiveau(m?+m[1]:0,false);
 zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
 var bootBediening=document.createElement('div');bootBediening.id='bootBediening';bootBediening.hidden=true;
 bootBediening.innerHTML='<label>Massa boot (kg) <input id="bootMassa" type="range" min="100" max="2500" step="20" value="420"></label><label>Dichtheid vloeistof (kg/m³) <input id="bootRho" type="range" min="800" max="1200" step="20" value="1000"></label><output id="bootMeting"></output><p class="tip">De massa bepaalt de diepgang. De losse pijl is jouw tekening: zet die zelf op de boot.</p>';
@@ -1090,7 +1230,7 @@ function bootChange(){BOOT.mass=+$('bootMassa').value;BOOT.rho=+$('bootRho').val
 function bootControls(){bootBediening.hidden=!(S.modus==='vrij'&&+$('vrijScene').value===7);}
 $('vrijScene').addEventListener('change',bootControls);document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',bootControls)});bootChange();
 OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
-window.KT={optellen:Optellen,nieuweSom:function(){S.taak=maakSom();toonOpgave()},bank:BANK,maak:maak,boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus};
+window.KT={optellen:Optellen,nieuweSom:function(){S.taak=maakSom();toonOpgave()},bank:BANK,maak:maak,boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus,kiesHerken:kiesHerken,niveau:kiesNiveau,herken:maakHerken};
 })();
 </script>
 <script src="../../terug.js" defer></script>
