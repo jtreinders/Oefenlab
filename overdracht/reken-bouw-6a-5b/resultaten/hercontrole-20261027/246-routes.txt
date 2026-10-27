@@ -1,0 +1,3 @@
+Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+Alle 25 bestemmingcombinaties: toetsenbord actieve pagina zonder reload en browserterugkeer OK
+47 doelen en navigatie naast elkaar OK

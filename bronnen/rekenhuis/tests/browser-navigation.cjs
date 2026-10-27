@@ -27,12 +27,13 @@ module.exports=async function navigation(){
     assert.deepEqual(errors,[]);await ctx.close();console.log(engine.name(),width,'layout/hulp OK');
    }
    await require('./navigation-routes.cjs')(browser,base);
+   await require('./navigation-history.cjs')(browser,base);
+   await require('./navigation-accessibility.cjs')(browser,base);
    await require('./navigation-async.cjs')(browser,base);
    await require('./navigation-inputs.cjs')(browser,base);
    await require('./navigation-purchase.cjs')(browser,base);
    await require('./navigation-delivery.cjs')(browser,base);
    await require('./navigation-return-link.cjs')(browser,base);
-   await require('./navigation-accessibility.cjs')(browser,base);
    // Actieve reeks: annuleren bewaart invoer; bevestigd vertrek stopt de reeks niet.
    for(const fault of ['none','quota','silent','blocked','stale']){
     const ctx=await browser.newContext();

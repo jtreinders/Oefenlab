@@ -7,13 +7,65 @@ merge niet uitgevoerd. De volledige lokale controles waren toen nog niet klaar.
 Vervolgcorrecties en testbewijs staan op `codex/reken-bouw-6a-5b-hercontrole`,
 concept-PR #238. Geen handmatige publicatie.
 
-Op 27 oktober is opnieuw uitgegaan van main `b13870e`. PR #243 had de te vroeg
-gemergde navigatie teruggedraaid om de publicatie vrij te maken. Die terugdraaiing
-verwees expliciet naar #238 voor de gecorrigeerde herintroductie. Daarom bevat
-#238 nu de volledige gecorrigeerde navigatie, niet alleen een reparatie op de
-oude implementatie. Main is samengevoegd als `b85b9a2`; uitsluitend de afgesproken
-UI-bestanden zijn opnieuw ingebracht. De overige actuele wijzigingen op main,
-waaronder #225, #239 en #245, blijven behouden.
+## Hercontrole 27 oktober 2026
+
+Tijdens de laatste pushcontrole bleek de remote branch aanvullend bijgewerkt
+tot `1f27ef4`, met voorgangers `043f374` en `b85b9a2`. Die wijzigingen zijn in
+`a64cebf` samengevoegd zonder force-push. Alle aanvullende runtimecode daarvan
+is behouden: navigatie bij modulelaadfouten, expliciete initialisatiestatus,
+bescherming van de laatste nog zichtbare invoer en mobiele ruimte voor de
+sticky header. De eigen runtimeaanvulling daarop is uitsluitend de gerichte
+WebKit-selectstijl. Beide testsets zijn gecombineerd; de oorspronkelijke
+parallelle verantwoording is als afzonderlijk historisch document bewaard.
+De gecombineerde browseringangen worden vóór vrijgave opnieuw uitgevoerd.
+
+De vervolgopdracht vraagt afronding en uitsluitend een merge na volledige groene
+controle. Actuele main bij hervatten: `b13870e`. PR #243 had #235 inmiddels
+teruggedraaid wegens rode browsercontroles. Daarom is main in #238 verwerkt met
+behoud van de oorspronkelijke navigatie plus de bestaande vervolgcorrecties van
+#238 (integratiecommit `608c643`). Dit herstelt de teruggedraaide implementatie;
+er is geen tweede navigatie-, sessie-, opslag- of koopimplementatie gemaakt.
+
+De aanvullende tests controleren nu alle 25 bestemmingcombinaties zowel via
+touch als toetsenbord, het exacte `#vak-`-contract en de toegankelijke terugtekst
+van #225, en native browser-terug/vooruit tijdens een echte actieve reeks.
+Annuleren bewaart invoer en snapshot; bevestigd terug/vooruit behoudt de snapshot
+en activeert de vertrekbeveiliging opnieuw. Zie het actuele
+[testverslag](testresultaten.md) voor uitslagen en vrijgave.
+
+De uitgebreide geschiedenisproef trof ook een lokale WebKit-26-vastloper.
+Dezelfde vastloper is aangetoond op een schone main-checkout zonder spelnavigatie;
+een observerhypothese is met een controleproef verworpen. De productcode is
+hiervoor niet omzeild of uitgebreid. De definitieve mobiele controle gebruikt
+daarnaast Playwright 1.47 / WebKit 18, zoals de bestaande CI. De aanvankelijke
+fouten, baselinevergelijking en definitieve uitslag blijven afzonderlijk in het
+testverslag staan; de 26-vastloper wordt niet als geslaagde proef meegeteld.
+
+De aanvullende reflowproef vond in WebKit een echte overloop van de native
+vaardigheidskeuze in de gridindeling (onder meer 768 px: scrollbreedte 827 px).
+`style.css` van Rekenlab begrenst uitsluitend de overloop van de drie native
+keuzelabels binnen hun gridkolom, met 6 px extra ruimte voor de focusrand en een
+compenserende marge zodat de bestaande indeling behouden blijft. De opties,
+labels en selectbediening blijven beschikbaar. De nieuwe `navigation-reflow.cjs` controleert alle vijf
+routes bij zes breedtes en 320 px hoogte, met werkelijke focus en hit-testing van
+de laatste bediening boven de vaste balken. De volledige mobiele ingang wordt
+na de correctie opnieuw uitgevoerd, inclusief WebKit en de navigatiematrix.
+
+De brede huisproef vond daarnaast twee oude proefuitgangen die onmiddellijk
+vertrek verwachtten. Ze moeten nu de bedoelde proefwaarschuwing afhandelen.
+De 4B- en 4C-proeven controleren eerst de standaardfocus en annulering met
+exact savebehoud, bevestigen daarna expliciet **Toch verlaten**, en houden hun
+oorspronkelijke opslag-, beeld- en terugkeerasserties. De productbeveiliging is
+hiervoor niet versoepeld. De volledige huisingang wordt opnieuw uitgevoerd.
+
+PR #225 is gemergd als `1ed8121`; `site/terug.js` blijft exact zoals op main.
+PR #246 staat op `6720593` als concept. Een aparte testcheckout combineert die
+47-doelenintegratie met deze navigatie zonder tekstconflict; de 2.5.0-historie,
+procentregressies en navigatie worden daar afzonderlijk gecontroleerd. De engine
+van #246 wordt niet opgenomen in #238. PR #249 bevat alleen het ontwerp voor
+6A-5C en kan na deze technische navigatiebasis worden opgevolgd. #248 bevat
+zelfstandige makers buiten de runtime; #247 is documentatie. Geen van die
+branches is gewijzigd of gemergd door deze ronde.
 
 ## Bestanden en gedrag
 
@@ -51,13 +103,6 @@ corrector, adaptatie, beheersing of sessiecontract. De 42 vaardigheden en genera
 Geen wijzigingen in economie, munten, XP, bonussen, catalogus, inventaris-, huis-,
 import/export-, migratie-, lock- of opslagregels. Sleutels en schema 6 blijven gelijk.
 De navigatie heeft geen saldo- of XP-cache en kent zelf geen beloning toe.
-
-De actuele parallelle Rekenlab-PR's #246 (47 vaardigheden) en #248 (zelfstandige
-procentgeneratoren) staan op 27 oktober nog als concept open. Ze zijn niet
-overgenomen of gewijzigd. De navigatie gebruikt geen vaste vaardigheidslijst en
-de vertrekbeveiliging hangt niet af van het antwoordtype. #249, #251 en #254
-ontwerpen de latere winkel-, huis- en albumfases; hun restyling valt buiten #238.
-Vóór een merge moeten main en deze samenloop opnieuw gecontroleerd worden.
 
 Open PR's en alle 145 remote branches zijn geïnventariseerd. De bestaande
 Rekenlab-/Claude-branches zijn niet gewijzigd. PR #233 en later #236 raken andere

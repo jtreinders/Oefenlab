@@ -1,0 +1,2 @@
+Auto-merging site/wiskunde/rekenlab/index.html
+Automatic merge went well; stopped before committing as requested
