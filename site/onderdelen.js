@@ -220,7 +220,7 @@ window.ONDERDELEN = [
     titel: "Krachten samenstellen",
     soort: "Oefenen",
     niveau: "3/4 vmbo",
-    tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart en parallellogram.",
+    tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
   },
