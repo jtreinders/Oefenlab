@@ -1,6 +1,11 @@
 name: Weerlab atmosferische stijlproef
+# Zuinig met minuten:
+# - Pull request (niet als concept) die de stijlproef verandert: alleen syntaxis en modeladapter, zonder browser.
+# - De browsercontrole met screenshots draait alleen met de hand: Actions → deze workflow → Run workflow → branch kiezen.
+#   De stijlproef staat in overdracht/ en komt niet online, dus hij zit niet in de nachtcontrole.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'overdracht/weerlab/atmosfeer/**'
       - 'overdracht/weerlab/bouwstenen/**'
@@ -8,43 +13,48 @@ on:
       - '.github/workflows/weerlab-atmosfeer.yml'
   workflow_dispatch:
 
+concurrency:
+  group: weerlab-atmosfeer-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   stijlproef:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Python en Playwright
-        run: |
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
       - name: Syntaxis en bestaande modeladapter
+        timeout-minutes: 2
         run: |
           node --check overdracht/weerlab/atmosfeer/atmosfeer.mjs
           node overdracht/weerlab/bouwstenen/test-modelbeeld.mjs
-      - name: HTTP-server starten
+      - name: Browser klaarzetten
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/browser
+        with:
+          versie: 1.56.0
+          python: 'true'
+      - name: Browsercontrole en screenshots
+        if: github.event_name == 'workflow_dispatch'
+        timeout-minutes: 6
         run: |
-          python -m http.server 8773 --bind 127.0.0.1 > /tmp/weerlab-http.log 2>&1 &
-          echo $! > /tmp/weerlab-http.pid
+          python3 -m http.server 8773 --bind 127.0.0.1 > /tmp/weerlab-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8773/overdracht/weerlab/atmosfeer/index.html > /dev/null; then exit 0; fi
+            curl -fsS http://127.0.0.1:8773/overdracht/weerlab/atmosfeer/index.html > /dev/null && break
             sleep 1
           done
-          cat /tmp/weerlab-http.log
-          exit 1
-      - name: Browsercontrole en screenshots
-        run: python overdracht/weerlab/atmosfeer/test-browser.py
+          python3 overdracht/weerlab/atmosfeer/test-browser.py
       - name: Screenshots bewaren
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: weerlab-atmosfeer-screenshots
