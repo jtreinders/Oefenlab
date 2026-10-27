@@ -74,3 +74,39 @@ Zonder die browservariabele gebruikt de proef Chromium. De reguliere vereiste
 Chromium-/WebKit-regressies blijven via de bestaande CI-ingangen lopen.
 Dit is een softwarematige schermlezerproef met spraaklog, geen fysieke
 iOS-/Android-, NVDA-/VoiceOver-, braille- of leerlingacceptatie.
+
+## Afrondingscontrole PR #258 — 27 oktober 2026
+
+Actuele main `23a1aae` is op de bestaande branch opgenomen in `edb519d`.
+De merge is conflictvrij en behoudt de nieuwe Krachten-examenopgaven, kaarttekst,
+NaSk-analyse, 5A-overdracht en het door anderen vastgestelde CI-beleid.
+Productcode en beide gerichte tests van #258 zijn bytegelijk gebleven aan
+`cc27064`. Er is geen reproduceerbare productregressie aangetoond en daarom
+geen nieuwe productcorrectie gedaan.
+
+De volledige navigatiematrix is op deze gecombineerde inhoud lokaal herhaald
+met Playwright 1.47.0 / Chromium 129: exit 0. Alle vijf bestemmingen op negen
+breedtes, alle touch-/toetsenbordcombinaties, de hoorbare actieve bestemming,
+hulp/focusherstel, geschiedenis/vertrekbeveiliging, vijf opslagmodi en
+koop/plaatsing zijn geslaagd. Ook `tools/controleer.py` (113 HTML/44 onderdelen)
+en de browserbouwcontroles (50/39 modules) slagen. De bestaande echte Orca-proef
+hierboven blijft het schermlezerbewijs; deze ronde claimt geen nieuwe fysieke
+apparaat- of schermlezerproef.
+
+De laatste oude Rekenlab-poging (`40550871545`, job `122383461568`) is in het
+ruwe Actions-log onderzocht: model- en statische controles groen, maar extreem
+trage/onvolledige downloads van Ubuntu-pakketten via azure.archive.ubuntu.com.
+De job stopte tijdens Browser klaarzetten; browserstappen zijn niet gestart.
+Dat is infrastructuuruitval en bewijst geen productfout. De eerdere WebKit-
+interne fout bij `waitForURL` blijft afzonderlijk beoordeeld; eerdere lokale
+successen zijn geen reden om die CI-fout als groen te registreren.
+
+Alleen de mislukte job is eerst herhaald. Die herhaling bleef opnieuw bij de
+browserinstallatie. Nadat actuele main op de branch was opgenomen, is die
+inmiddels verouderde poging gestopt en vervangen door volledige bestaande
+workflows op `edb519d`: Rekenlab `40574179550` en Rekenhuis `40574185329`.
+Deze draaien expliciet ook de Chromium-/WebKit-proeven; de nieuwe lichte
+pull-requestchecks alleen zouden de browseracceptatie niet afdekken.
+Geen workflow, testgrens, hostinginstelling of publicatieroute is aangepast.
+De runlinks en uiteindelijke uitslagen/mergestatus worden op PR #258 bijgehouden.
+Zolang een relevante controle ontbreekt of faalt, is er geen mergevrijgave.
