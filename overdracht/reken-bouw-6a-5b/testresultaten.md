@@ -1,5 +1,11 @@
 # Acceptatiecontrole 6A-5B — 27 oktober 2026
 
+Aanvullende echte schermlezerproef: zie [schermlezerproef.md](schermlezerproef.md)
+en [PR #258](https://github.com/jtreinders/Oefenlab/pull/258). De proef vond dat
+Orca de actieve bestemming niet uitsprak; de vervolgcorrectie voegt daarvoor
+een expliciete toegankelijke naam toe. De onderstaande oorspronkelijke rondes
+en hun destijds vastgelegde acceptatiegrenzen blijven als historisch bewijs staan.
+
 Basis: actuele main `b13870e`, PR #238 oorspronkelijk `8385594`, geïntegreerd in
 `608c643`. #235 is na zijn merge teruggedraaid door #243. Deze ronde herstelt de
 bestaande implementatie plus de vervolgcorrecties, met gerichte UI-/testcorrecties.

@@ -70,3 +70,33 @@ De volledige lokale ingang slaagt, exit 0; zie
 [niveau-status-ruimte-tests-20261027.txt](niveau-status-ruimte-tests-20261027.txt).
 Deze wijziging maakt geen labaanpassing en versoepelt geen testgrens.
 Dezelfde bestaande GitHub-browserworkflow wordt op de nieuwe head herhaald.
+
+### Definitieve samenloopcontrole na merge #258
+
+#258 is gemergd op 27 oktober om 20:19:25 UTC als
+`a3fff2c6510cb388f16ef96174b5e569be715600`. Beide expliciete browserworkflows
+(Rekenlab `40574179550`, Rekenhuis `40574185329`) en de lichte checks op zijn
+laatste head `22205c8` waren groen. Navigatie en beide gerichte tests zijn na
+merge exact gelijk gecontroleerd. Geen handmatige publicatie.
+
+Die main is vervolgens conflictvrij in deze bestaande #247-branch opgenomen,
+inclusief Claude's tussentijdse Krachten-uitbreidingen uit `a5e1d9e`.
+Na samenvoeging opnieuw lokaal groen: statische controle, alle 44 homepagegroepen
+met 326 layoutmetingen en de volledige ruimte-/label-/3D-regressie. De twee
+gekoppelde lokale rapporten hierboven bevatten deze definitieve herhaling.
+Geen diff in workflows, AGENTS.md, Krachten-apps, Straling of Reflections tegenover
+de nieuwe main. De beschermde catalogusblokken blijven eveneens gelijk.
+
+De brede GitHub-workflow op de eigen inhoud (`40575122289`, head `e93ba76`)
+is volledig groen: lichte controle, audit-/bedienings-/ruimte-/animatieproeven,
+homepage en 97 pagina's; alleen de twee bekende Schakelingenlab-overloopmeldingen.
+Deze run dateert van vóór de laatste main-samenvoeging; de genoemde lokale
+herhalingen controleren de relevante samenloop daarna. De nieuwe lichte
+PR-check controleert de definitieve mergecommit. Geen vrijgaveclaim voor het
+ontbrekende eigenaarsregister: #247 blijft open en ongepubliceerd.
+
+Nieuwe parallelle PR's #270 (Startlab-oefenbehoud) en #271 (Veren en krachtmeters)
+zijn geïnventariseerd maar niet overgenomen of gewijzigd. #271 raakt de catalogus;
+behoud zijn nieuwe vermelding als die later op main komt en leid geen nieuwe
+classificatie af zonder eigenaarsbesluit. #246 overlapt de navigatietest uit #258;
+bij latere integratie moeten zowel navigatie- als procentproeven behouden blijven.
