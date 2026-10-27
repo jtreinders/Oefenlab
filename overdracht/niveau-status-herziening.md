@@ -1,6 +1,12 @@
 # Niveau- en statusindeling Oefenlab — implementatie en vrijgave
 
-Bijgewerkt: 27 oktober 2026. **Technische hercontrole afgerond; inhoudelijke vrijgave geblokkeerd door ontbrekend oorspronkelijk eigenaarsregister. Niet mergen.**
+Bijgewerkt: 27 oktober 2026. **Technische hercontrole afgerond. De eigenaar heeft op 27 oktober de reeds aanwezige PR-classificaties als nieuwe uitgangslijst goedgekeurd; het oorspronkelijke register hoeft niet meer gereconstrueerd te worden. Merge alleen volgens AGENTS.md na geslaagde actuele CI.**
+
+## Nieuw eigenaarsbesluit (27 oktober 2026)
+
+De eigenaar kan het oorspronkelijke register van 26 oktober niet meer terugvinden en heeft expliciet gekozen: **neem de bestaande classificaties in PR #247 als lijst**. Het register is integraal overgenomen in [vastgestelde catalogusclassificaties](niveau-status-register-vastgesteld-20261027.md). Dat is een nieuw geaccepteerd uitgangspunt, geen kopie van het oorspronkelijke document. De huidige catalogus omvat 44 echte vermeldingen (41 expliciet geclassificeerd; Reflections, Reflections Kleur en Animatie Straling blijven vanwege bescherming buiten deze PR). Een eerdere vermelding van 43 slaat op de toenmalige bronstand en is niet stilzwijgend gelijkgesteld aan deze actuele 44.
+
+De eerder vermelde vrijgaveblokkade wegens ontbrekende originele JSON is daarmee **inhoudelijk vervallen**. De oude onderzoeksnotities hieronder worden als historische besliscontext bewaard, maar zijn niet langer geldende mergeblokkades. Actuele technische CI, conflictsituatie en AGENTS.md blijven verplicht.
 
 ## Vastgelegde besluiten
 
