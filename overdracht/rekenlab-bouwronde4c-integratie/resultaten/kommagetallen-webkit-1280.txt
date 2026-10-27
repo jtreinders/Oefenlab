@@ -1,0 +1,3 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 1280px: 160 vaardigheid/tier/variantgevallen
+PASS decimalen: 160 browsergevallen; 2 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.

@@ -1,5 +1,8 @@
 # Testverslag bouwronde 4C
 
+> **Vervolg: integratie PR #246.** De vijf makers zijn inmiddels via `runtime.mjs` aangesloten op de bestaande engine: 47 actieve vaardigheden, generatorversie 2.6.0; .008 blijft inactief. De oorspronkelijke conceptscope hieronder is historisch. Zie het [integratieverslag](../../../overdracht/rekenlab-bouwronde4c-integratie/README.md) voor actuele dekking, browserbewijs en vrijgavegrenzen.
+
+
 Getest op 26 oktober 2026 vanaf main `6bf4fe6`, daarna herhaald op bijgewerkte main `d02137d` (inclusief #222). Uitsluitend bronbestanden onder `bronnen/rekenlab/bouwronde4c/`. De ontwerpbron is PR #222; geen wijzigingen op de branch van #223.
 
 | Controle | Resultaat |

@@ -46,10 +46,11 @@ test('bereikbaarheid zonder geforceerde structuur, per tier en variant',()=>{
   assert.deepEqual([...seen].sort(),allowed.sort());
  }
 });
-test('parameters, mapping en expliciete activeringsgrens',()=>{
+test('parameters, mapping en expliciete integratiegrens',()=>{
  assert.deepEqual(existingMappings,{});
  for(const id of Object.keys(skills)){
-  assert.equal(Object.hasOwn(active,id),false);
+  assert.equal(Object.hasOwn(active,id),true);
+  assert.deepEqual(active[id].variants,skills[id].variants);
   for(const seed of [0,4294967295]){const q=generate({skillId:id,seed});assert.ok(feedback(q,oracle(publicQuestion(q))).correct);}
   for(const bad of [{tier:0},{tier:6},{tier:1.1},{seed:-1},{seed:1.5},{seed:4294967296},{seed:NaN},{variant:'x'},{context:2},{structure:'x'}])assert.throws(()=>generate({skillId:id,...bad}));
  }

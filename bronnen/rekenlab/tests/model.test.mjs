@@ -25,3 +25,7 @@ import './ratios4b-regressions.test.mjs';
 
 import './percent-compat.test.mjs';
 import './percent-regressions.test.mjs';
+
+import './historical-sessions.test.mjs';
+
+import './percent-rewards.test.mjs';

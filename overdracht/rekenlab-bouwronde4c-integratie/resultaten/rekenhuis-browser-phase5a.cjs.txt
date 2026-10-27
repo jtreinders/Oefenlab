@@ -1,0 +1,20 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Echte bonusroute: oude set ×1,15, tijdelijke ×3 apart, 0,30 munt bewaard, herladen betaalt niet dubbel
+chromium 390px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 390px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 390px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 768px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 0/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 5/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+chromium 1280px 10/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond
+Echte beheersing over zes reeksen: één bonus, herhaalde beheersing geen tweede bonus
+Afgebroken reeks ontvangt geen munten
+quota: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+locks: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+corrupt: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen
+Meerdere tabbladen en stale huis-tab: geen dubbele bonnen of overschreven beloning
+Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol
+Twee echte ontvangers tegelijk: exact één betaling
+Geen consolefouten, externe verzoeken, 404 of runtime-.mjs; fout MIME bewust actief.

@@ -1,0 +1,6 @@
+bronnen/rekenhuis/tests/browser.cjs: exit 0
+bronnen/rekenhuis/tests/browser-phase5a.cjs: exit 0
+bronnen/rekenhuis/tests/browser-phase5b.cjs: exit 0
+bronnen/rekenhuis/tests/browser-phase5c.cjs: exit 0
+bronnen/rekenhuis/tests/browser-permanent-bonus.cjs: exit 0
+bronnen/rekenhuis/tests/browser-phase5g.cjs: exit 0

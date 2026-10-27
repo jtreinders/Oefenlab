@@ -23,13 +23,14 @@ test('4C runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder an
    assert.deepEqual(q.features.evidenceSkills,[id]);assert.deepEqual(q.prerequisites,[]);
    for(const key of ['answer','patterns','feedbackPatterns','hints'])assert.equal(key in p,false);
    assert.equal(q.answer.hints.length,3);assert.ok(p.answerInstruction);structures.add(q.features.coverageKey);
+   if(!q.data.options){if(['rk.v.010','rk.v.012'].includes(id))assert.match(p.answerInstruction,/procentgetal zonder %/);else assert.doesNotMatch(p.answerInstruction,/procentgetal/);}
    if(q.answer.kind==='sequence'){assert.equal(check(q,q.answer.values.at(-1)).correct,false);assert.equal(check(q,';'+q.answer.values.at(-1)).correct,false);}
    for(const m of q.answer.misconceptions||[]){const raw=q.answer.kind==='sequence'?m.values.join(';'):m.values;const r=check(q,raw);assert.equal(r.correct,false);assert.equal(r.candidate,m.code);assert.ok(r.feedback);}
    count++;
   }
   assert.deepEqual([...structures].sort(),[...coveragePolicies[id].allowedStructures].sort());
  }
- console.log(`Verhoudingen: ${count} runtimevragen onafhankelijk exact gecontroleerd.`);
+ console.log(`Procenten: ${count} runtimevragen onafhankelijk exact gecontroleerd.`);
 });
 
 test('4C G1/G2/G3: doorstroming, hintstatus, verbeteringen, herstel en één primair beheersingsfeit',()=>{
@@ -79,4 +80,17 @@ test('4C gesloten cohorten: 40/42 doelen blijven gesloten; .008 inactief',()=>{
  assert.deepEqual(ratioIds,['rk.v.009','rk.v.010','rk.v.011','rk.v.012','rk.v.013']);
  for(const id of ratioIds)for(const generatorVersion of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0','2.5.0'])assert.throws(()=>generate({skillId:id,generatorVersion}));
  for(const id of ['rk.v.006','rk.v.008'])assert.equal(skills[id],undefined);
+});
+
+// Coverage must describe the visible reasoning, including the highest tier.
+test('4C .010 deel-overig-bewijs bevat een echte deel-overig-relatie op alle tiers',()=>{
+ for(let tier=1;tier<=5;tier++)for(const variant of skills['rk.v.010'].variants)for(let seed=0;seed<500;seed++){
+  const q=generate({skillId:'rk.v.010',tier,variant,seed});
+  if(q.features.coverageKey.endsWith(':deel-overig')){
+   assert.match(publicQuestion(q).prompt,/deel:overig = \d+:\d+/);
+   const [,whole]=q.prompt.match(/referentie (\d+) gelijke/),[,part]=q.prompt.match(/deel is (\d+) eenheden/);
+   assert.ok(Number(part)<Number(whole));
+   assert.ok(check(q,ratioOracle(publicQuestion(q))).correct);
+  }
+ }
 });

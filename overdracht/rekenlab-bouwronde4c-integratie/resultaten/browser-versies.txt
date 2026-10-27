@@ -1,0 +1,4 @@
+Node v24.19.0; Playwright 1.62.1
+chromium: 154.0.8037.57
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit: 26.5
