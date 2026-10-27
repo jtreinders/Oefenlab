@@ -1,0 +1,17 @@
+{
+  "config.mjs": "bytegelijk aan actuele main bd5c298",
+  "estate-config.mjs": "bytegelijk aan actuele main bd5c298",
+  "shop.mjs": "bytegelijk aan actuele main bd5c298",
+  "boosters.mjs": "bytegelijk aan actuele main bd5c298",
+  "storage.mjs": "bytegelijk aan actuele main bd5c298",
+  "storage-fence.mjs": "bytegelijk aan actuele main bd5c298",
+  "transactions.mjs": "bytegelijk aan actuele main bd5c298",
+  "world.mjs": "bytegelijk aan actuele main bd5c298",
+  "house.mjs": "bytegelijk aan actuele main bd5c298",
+  "estate.mjs": "bytegelijk aan actuele main bd5c298",
+  "progression.mjs": "bytegelijk aan actuele main bd5c298",
+  "permanent-bonus.mjs": "bytegelijk aan actuele main bd5c298",
+  "visual-resolver.mjs": "bytegelijk aan actuele main bd5c298",
+  "renderer.mjs": "bytegelijk aan actuele main bd5c298",
+  "koopcallback": "volledige bestaande callback inclusief transact/buy en disabled-regel ongewijzigd"
+}

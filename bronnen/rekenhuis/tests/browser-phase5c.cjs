@@ -15,7 +15,7 @@ let server;
   await p.locator('#own-room').click();await p.waitForFunction(()=>!document.querySelector('main').inert);
   assert.ok(await p.locator('#house-view').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}),'huisoverzicht volledig zichtbaar');await p.locator('#open-shop').click();
   await p.getByRole('button',{name:'Koop Plant',exact:true}).click();await p.locator('#feedback').filter({hasText:'Plant gekocht'}).waitFor();
-  assert.match(await p.locator('#shop').innerText(),/Je mist nog 3 munten/);await p.locator('#open-inventory').click();await p.getByRole('button',{name:'Plant · opgeborgen',exact:true}).click();
+  assert.match(await p.locator('#shop').innerText(),/Je mist nog 3 munten/);await p.locator('#shop-place').click();await p.getByRole('button',{name:'Plant · opgeborgen',exact:true}).click();
   if(await p.locator('#collection-panel').isVisible())await p.locator('#close-panel').click();
   const tile=p.getByRole('button',{name:'Vloertegel 1, 1',exact:true});await tile.focus();await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');await p.locator('#feedback').filter({hasText:'Object geplaatst'}).waitFor();
   await p.locator('#rotate').focus();await p.keyboard.press('Enter');await p.locator('#feedback').filter({hasText:/gedraaid/}).waitFor();

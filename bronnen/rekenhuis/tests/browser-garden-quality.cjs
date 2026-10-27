@@ -34,10 +34,10 @@ module.exports=async function({browser,base,failures=[],out}){
   await pg.locator('#open-shop').click();if(out)await pg.locator('#collection-panel').screenshot({path:path.join(out,`winkel-${width}.png`)});
   const ids=initial.inventory.map(i=>i.catalogId);
   for(const id of ids){
-   const before=await state(),price=await pg.locator(`[data-product="${id}"] small`).textContent();
+   const before=await state(),price=await pg.locator(`[data-product="${id}"] .shop-price`).textContent();
    const purchase=pg.locator(`[data-product="${id}"] [data-focus="buy:${id}"]`);if(width!==1280)await purchase.tap();else await purchase.click();
    const after=await state();assert.equal(after.coins,before.coins-parseInt(price));const added=after.inventory.at(-1);assert.equal(added.catalogId,id);
-   await pg.locator('#open-inventory').click();const select=pg.locator(`[data-inventory-id="${added.id}"] button`);if(width!==1280)await select.tap();else await select.click();
+   await pg.locator('#shop-place').click();const select=pg.locator(`[data-inventory-id="${added.id}"] button`);if(width!==1280)await select.tap();else await select.click();
    const details=pg.locator('.coordinate-details');if(!await details.evaluate(el=>el.open))await details.locator('summary').click();await pg.locator('#tile-x').fill('20');await pg.locator('#tile-y').fill('20');await pg.locator('#coordinates button').click();assert.deepEqual((await state()).inventory.at(-1).placement,{roomId:'outdoors',x:15,y:15,rotation:0});
    for(let r=1;r<=4;r++){await pg.locator('#rotate').click();assert.equal((await state()).inventory.at(-1).placement.rotation,r%4);}
    await pg.locator('#tile-x').fill('5');await pg.locator('#tile-y').fill('5');await pg.locator('#coordinates button').click();assert.equal((await state()).inventory.at(-1).placement.x,15); // huisbuffer geweigerd

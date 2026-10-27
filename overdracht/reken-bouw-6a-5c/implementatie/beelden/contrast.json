@@ -1,0 +1,38 @@
+[
+  {
+    "text": "ffffff",
+    "bg": "80501d",
+    "ratio": 6.81,
+    "min": 4.5
+  },
+  {
+    "text": "583715",
+    "bg": "fffefa",
+    "ratio": 10.55,
+    "min": 4.5
+  },
+  {
+    "text": "583715",
+    "bg": "f2e5cf",
+    "ratio": 8.56,
+    "min": 4.5
+  },
+  {
+    "text": "215330",
+    "bg": "edf3e7",
+    "ratio": 7.92,
+    "min": 4.5
+  },
+  {
+    "text": "654d31",
+    "bg": "f1e9db",
+    "ratio": 6.55,
+    "min": 4.5
+  },
+  {
+    "text": "80501d",
+    "bg": "f2e5cf",
+    "ratio": 5.48,
+    "min": 3
+  }
+]

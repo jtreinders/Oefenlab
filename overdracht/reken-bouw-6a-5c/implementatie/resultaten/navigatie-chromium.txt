@@ -1,0 +1,64 @@
+chromium 320 layout/hulp OK
+chromium 375 layout/hulp OK
+chromium 390 layout/hulp OK
+chromium 430 layout/hulp OK
+chromium 759 layout/hulp OK
+chromium 760 layout/hulp OK
+chromium 768 layout/hulp OK
+chromium 1280 layout/hulp OK
+chromium 1920 layout/hulp OK
+Navigatie touch start → rekenen
+Navigatie touch start → huis
+Navigatie touch start → winkel
+Navigatie touch start → album
+Navigatie touch rekenen → start
+Navigatie touch rekenen → huis
+Navigatie touch rekenen → winkel
+Navigatie touch rekenen → album
+Navigatie touch huis → start
+Navigatie touch huis → rekenen
+Navigatie touch huis → winkel
+Navigatie touch huis → album
+Navigatie touch winkel → start
+Navigatie touch winkel → rekenen
+Navigatie touch winkel → huis
+Navigatie touch winkel → album
+Navigatie touch album → start
+Navigatie touch album → rekenen
+Navigatie touch album → huis
+Navigatie touch album → winkel
+Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+Navigatie toetsenbord start → rekenen
+Navigatie toetsenbord start → huis
+Navigatie toetsenbord start → winkel
+Navigatie toetsenbord start → album
+Navigatie toetsenbord rekenen → start
+Navigatie toetsenbord rekenen → huis
+Navigatie toetsenbord rekenen → winkel
+Navigatie toetsenbord rekenen → album
+Navigatie toetsenbord huis → start
+Navigatie toetsenbord huis → rekenen
+Navigatie toetsenbord huis → winkel
+Navigatie toetsenbord huis → album
+Navigatie toetsenbord winkel → start
+Navigatie toetsenbord winkel → rekenen
+Navigatie toetsenbord winkel → huis
+Navigatie toetsenbord winkel → album
+Navigatie toetsenbord album → start
+Navigatie toetsenbord album → rekenen
+Navigatie toetsenbord album → huis
+Navigatie toetsenbord album → winkel
+Alle 25 bestemmingcombinaties: toetsenbord actieve pagina zonder reload en browserterugkeer OK
+Actieve reeks: browser terug annuleren bewaart invoer; terug/vooruit behoudt snapshot en vertrekbeveiliging
+200%/400% reflow, landscape, verkleinde toetsenbordviewport, labels, actieve bestemming en focus OK
+Start/hint/antwoord/Volgende: vertrek wacht; fout blijft op pagina
+Rest, verhouding, grafiek/schaal en keuze: invoer, sessie en visuele toestand blijven bij annuleren/hulp/native herladen
+Koop: vertrek wacht op dezelfde transactie; mislukte koop blijft staan zonder mutatie
+Ontvangst: vertrek wacht op bevestiging; timeout behoudt retry/export en vereist expliciete verlieskeuze
+main algemene vakuitgangen en terugkeer OK
+chromium none vertrek/opslag OK
+chromium quota vertrek/opslag OK
+chromium silent vertrek/opslag OK
+chromium blocked vertrek/opslag OK
+chromium stale vertrek/opslag OK
+Spelnavigatie: chromium routes, negen breedtes, hulp/focus, veilige vertrekkeuze, vijf opslagmodi, aankoop/plaatsing en geschiedenis geslaagd

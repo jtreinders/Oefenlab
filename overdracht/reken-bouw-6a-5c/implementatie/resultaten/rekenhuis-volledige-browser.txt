@@ -1,0 +1,63 @@
+5G-2 390px: migreer schema 1
+5G-2 390px: migreer schema 2
+5G-2 390px: migreer schema 3
+5G-2 390px: migreer schema 4
+5G-2 390px: migreer schema 5
+5G-2 390px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 768px: migreer schema 1
+5G-2 768px: migreer schema 2
+5G-2 768px: migreer schema 3
+5G-2 768px: migreer schema 4
+5G-2 768px: migreer schema 5
+5G-2 768px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 1280px: migreer schema 1
+5G-2 1280px: migreer schema 2
+5G-2 1280px: migreer schema 3
+5G-2 1280px: migreer schema 4
+5G-2 1280px: migreer schema 5
+5G-2 1280px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 afgesloten tab vóór JSON-write: bon, saldo, bezit en rest hersteld zonder dubbele betaling
+5G-2 afgesloten tab na JSON-write: bon, saldo, bezit en rest hersteld zonder dubbele betaling
+Touchknoppen: elke tik koopt precies één voorwerp
+390px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+768px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+1280px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+390px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+768px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+1280px: echt muis-slepen, ongeldige drop, draaien, camera en opbergen in orde
+Stijlfilters, twee collecties combineren en herstel zonder munt-/objectverlies in orde
+Werkelijke fase-1-JSON via localStorage: alles behouden, ook actieve ×3-booster
+Gelijke meubels houden eigen toetsenbordfocus
+Geblokkeerde opslag: geen onbevestigde beloning, exporteren blijft werken
+Gelijktijdig tabblad overschrijft geen voortgang
+Verlichting, pauze en reduced motion
+36 geplaatste meubels × 10 renders: 186 ms
+Fase 3: onvoldoende munten blokkeert bouwen
+Fase 3 390px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 768px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 1280px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase-2-JSON: opslagmigratie en echte bestandsimport behouden meubels, actief ×3 en bewerkte voorbeelden
+Breed huis: touchcamera kan verder dan de oude kamergrens en bewaart/herstelt de positie
+Fase 3 prestatie: 12 kamers, 24 meubels × 10 renders: 46 ms
+Fase 4: nieuw profiel, 25 munten, 16 tuinartikelen en onvoldoende saldo
+Fase 4 390px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 768px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 1280px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, muis, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 3: bestandsimport behoudt huis, verdieping, meubels, munten en boosters; huis selecteren vanuit tuin
+Fase 4 prestatie: 168 artikelen, zes projecten, vier kamers en twee kavels × 10 renders: 163 ms
+4B 390px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 768px: proefassets, touch-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B 1280px: proefassets, muis-slepen, draaien, toetsenbord, opbergen, camera, export/import en terugkeer zonder opslagwijziging
+4B begrenzing: één tuin, één Cozy-startkamer; andere kamers, Hardcore Gaming en sportbeelden ongewijzigd
+4C 390px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 768px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 1280px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C vergelijkingspagina: toetsenbord, drie versies, vier aanzichten, geen savewijziging; beeldadapter blijft binnen oorspronkelijke kavel en behoudt hitgebied.
+Opstart: munten vóór eerste opslag, bevestigde save en bytegelijk herstel zonder vaste wachttijd
+4D 375px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 390px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 430px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde
+4D: geblokkeerde opslag blijft speelbaar en exporteerbaar
+Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
