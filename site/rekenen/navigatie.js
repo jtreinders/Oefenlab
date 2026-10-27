@@ -12,7 +12,7 @@
   const page = document.body.dataset.spel;
   if (!page) return;
   const trial = page === 'huis' && /(?:tuinproef|boomproef|ontwerpproef)=1/.test(location.search);
-  let adapter = {busy:()=>page !== 'start'}, leaving = false, pending = false;
+  let adapter = {}, leaving = false, pending = false;
   const main = document.querySelector('main');
   main.id ||= 'spel-inhoud'; main.tabIndex = -1;
   const header = document.createElement('div'); header.className = 'spel-header';
@@ -101,7 +101,10 @@
   window.addEventListener('beforeunload', event => {
     if (!leaving && (adapter.busy?.() || adapter.risk?.())) { event.preventDefault(); event.returnValue = ''; }
   });
-  const measure = () => document.documentElement.style.setProperty('--spel-nav-hoogte', nav.getBoundingClientRect().height + 'px');
-  new ResizeObserver(measure).observe(nav); measure();
+  const measure = () => {
+    document.documentElement.style.setProperty('--spel-nav-hoogte', nav.getBoundingClientRect().height + 'px');
+    document.documentElement.style.setProperty('--spel-header-hoogte', header.getBoundingClientRect().height + 'px');
+  };
+  const observer = new ResizeObserver(measure); observer.observe(nav); observer.observe(header); measure();
   window.RekenBouwNavigatie = { configure(value) { adapter = value; }, refresh };
 })();
