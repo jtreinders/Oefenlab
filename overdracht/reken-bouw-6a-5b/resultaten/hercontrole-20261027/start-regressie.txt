@@ -1,0 +1,4 @@
+390px: homepage, introductie, toetsenbord, uitleg, directe links, sessiehervatting en behoud huisopslag OK
+768px: homepage, introductie, toetsenbord, uitleg, directe links, sessiehervatting en behoud huisopslag OK
+1280px: homepage, introductie, toetsenbord, uitleg, directe links, sessiehervatting en behoud huisopslag OK
+Geblokkeerde opslag: beide links en introductie blijven bruikbaar

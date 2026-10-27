@@ -1,0 +1,10 @@
+✔ bronnen/rekenlab/tests/percent-compat.test.mjs (17022.569534ms)
+✔ bronnen/rekenlab/tests/percent-regressions.test.mjs (24517.2173ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41620.369212

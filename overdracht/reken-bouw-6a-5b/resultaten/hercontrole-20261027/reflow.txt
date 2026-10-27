@@ -1,0 +1,23 @@
+chromium
+320px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+375px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+390px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+430px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+768px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+1280px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit
+320px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+375px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+390px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+430px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+AssertionError [ERR_ASSERTION]: 768 wiskunde/rekenlab/index.html reflow
+    at reflow (/workspace/Oefenlab/bronnen/rekenhuis/tests/navigation-reflow.cjs:14:4)
+    at async [stdin]:1:183 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
