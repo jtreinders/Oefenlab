@@ -11,7 +11,7 @@
 :root{
   --bg:#e9eef5; --surface:#ffffff; --canvas:#fbfcfe; --tray:#eef2f8;
   --ink:#14213a; --muted:#56647d; --line:#cbd5e2;
-  --kracht:#0a66d8; --k1:#0a66d8; --k2:#7a3fc0; --k3:#0f7b6c; --res:#c2410c;
+  --kracht:#0a66d8; --k1:#7a3fc0; --k2:#0f7b6c; --k3:#9a4b00; --res:#0a66d8;
   --good:#14713f; --good-bg:#e2f4ea; --bad:#b3261e; --bad-bg:#fbe7e5;
   --staal:#9aa8ba; --hout:#c6a06a; --rood:#c8463c; --grond:#b7c3d2; --karton:#d3b78d; --licht:#f4d35e; --pen:#1f4fbf; --mark:#d97706; --water:rgba(52,134,222,.22);
   --g-fill:#8fa3b3; --g-ink:#17324a; --g-scale:#1565a8; --g-band:#ffe84a; --g-red:#d1124e; --g-disc:#ffffff;
@@ -96,6 +96,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 .kloonvrij .p-lijn{stroke-dasharray:8 4} .kloonvrij{opacity:.75}
 .punten{margin:0;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums}
 .f-water{fill:var(--water)}
+#pijlen.vaag{opacity:.4}
 
 /* tekening */
 .tray{fill:var(--tray)} .traytekst{fill:var(--muted);font:15px var(--body)}
@@ -790,7 +791,7 @@ var STAPPEN={
 };
 function toon(){
   var t=S.taak,i;GEN++;S.demo=null;wisNotities();document.querySelector('#alles .tray').style.display='';
-  $('scene').innerHTML=t.scene;$('oplossing').innerHTML='';$('lijnen').innerHTML='';$('pijlen').innerHTML='';
+  $('scene').innerHTML=t.scene;$('oplossing').innerHTML='';$('lijnen').innerHTML='';$('pijlen').innerHTML='';$('pijlen').classList.remove('vaag');
   var rl='';(t.richtlijnen||[]).forEach(function(d){var a=pol(t.O,d.hoek,-30),b=pol(t.O,d.hoek,215),c=pol(t.O,d.hoek,232);
     rl+='<line class="richtlijn" x1="'+r1(a.x)+'" y1="'+r1(a.y)+'" x2="'+r1(b.x)+'" y2="'+r1(b.y)+'"/><text class="richtlabel" x="'+r1(c.x)+'" y="'+r1(c.y+6)+'">'+d.label+'</text>'});
   $('richt').innerHTML=rl;
@@ -948,9 +949,9 @@ function toonUitwerking(){
   if(S.sec==='para'||S.sec==='ontbind'||S.sec==='examen')t.lijnen.forEach(function(l){h+='<line class="opl dunner" x1="'+r1(l.door.x)+'" y1="'+r1(l.door.y)+'" x2="'+r1(l.tot.x)+'" y2="'+r1(l.tot.y)+'"/>'});
   if(S.sec==='kopstaart')h+='<line class="opl dunner" x1="'+r1(t.tips[0].x)+'" y1="'+r1(t.tips[0].y)+'" x2="'+r1(t.doel[0].x)+'" y2="'+r1(t.doel[0].y)+'"/>';
   if(!(S.sec==='lijn'&&S.sub==='reken'))t.doel.forEach(function(d){h+=groenePijl(t.O,d)});
-  $('oplossing').innerHTML=h;
+  $('oplossing').innerHTML=h;if(h&&R.some(function(p){return p.y>64}))$('pijlen').classList.add('vaag');
   S.gemaakt++;
-  $('feedback').innerHTML='<p class="melding">'+(h?'De groene stippellijnen laten de goede tekening zien.':(t.soort==='redeneer'?'Het goede antwoord is: <b>'+t.keuzes[t.goed]+'</b>.':'Zo reken je het uit:'))+'</p>'+uitwerking();
+  $('feedback').innerHTML='<p class="melding">'+(h?'De groene stippellijnen laten de goede tekening zien. Jouw pijlen zijn nu lichter getekend.':(t.soort==='redeneer'?'Het goede antwoord is: <b>'+t.keuzes[t.goed]+'</b>.':'Zo reken je het uit:'))+'</p>'+uitwerking();
   sluitAf();
 }
 
@@ -1219,7 +1220,7 @@ function toonVrij(){
   GEN++;S.demo=null;S.klaar=false;S.schat=null;wisNotities();zetAfspeelKnop();
   var sec=S.sec,O=sec==='lijn'?{x:560,y:0}:(sec==='ontbind'?{x:520,y:330}:(sec==='examen'?{x:600,y:280}:{x:470,y:330})),i,p;
   S.taak={O:O,vast:[],tips:[],doel:[],richtingen:[],schaal:sec==='examen'?25:10,scene:'',invoer:[]};
-  ['scene','richt','lijnen','vast','punten','oplossing','pijlen'].forEach(function(id){$(id).innerHTML=''});
+  ['scene','richt','lijnen','vast','punten','oplossing','pijlen'].forEach(function(id){$(id).innerHTML=''});$('pijlen').classList.remove('vaag');
   R=[];L=[];K=null;tekenKloon();lijnZet(false);
   if(sec==='kopstaart'){S.vrij.kop=true;S.vrij.para=false}else if(sec==='para'){S.vrij.para=true;S.vrij.kop=false}
   function maakP(kl,naam,x,y,h,mm,hor){p=Pijl({kl:kl,naam:naam,staartVast:true,horizontaal:hor,na:vrijTeken});p.x=x;p.y=y;p.hoek=h;p.mm=mm;R.push(p)}
