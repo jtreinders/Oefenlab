@@ -1,0 +1,1 @@
+export function toestand(t){if(!Number.isFinite(t)||t<0||t>2)throw RangeError('t tussen 0 en 2');const inloop=Math.min(1,t),los=Math.max(0,t-1),ease=x=>x*x*(3-2*x);const bind=ease(inloop),vrij=ease(los);return {substraatX:490-136*bind+155*vrij,substraatY:190-28*bind-77*vrij,passing:bind*(1-vrij),product:vrij,gebonden:bind*(1-vrij)}}
