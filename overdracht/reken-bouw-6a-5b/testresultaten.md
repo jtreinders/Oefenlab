@@ -5,6 +5,14 @@ Basis: actuele main `b13870e`, PR #238 oorspronkelijk `8385594`, geïntegreerd i
 bestaande implementatie plus de vervolgcorrecties, met gerichte UI-/testcorrecties.
 Geen wijzigingen in engine, generatoren, sessieformaat, economie of spelregels.
 
+**Integratiehercontrole:** na de onderstaande groene ronde op `18ed875` is de
+tussentijds gewijzigde remote head `1f27ef4` in `a64cebf` opgenomen. Zijn volledige
+runtimecorrecties zijn behouden; alleen de eigen selectstijl komt daar bovenop.
+De brede huis-, reken-, mobiele en taalbrowseringangen worden op de gecombineerde
+revisie herhaald. Tot die uitslagen zijn vastgelegd, is er geen mergevrijgave.
+De model-/fixture-implementaties zijn bytegelijk gebleven. De oorspronkelijke
+parallelle uitslagen staan apart in `parallelle-verantwoording-1f27ef4.md`.
+
 ## Uitgevoerde controles
 
 Ruwe uitvoer, inclusief de aanvankelijke fouten, staat in

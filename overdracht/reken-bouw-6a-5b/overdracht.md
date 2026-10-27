@@ -9,6 +9,16 @@ concept-PR #238. Geen handmatige publicatie.
 
 ## Hercontrole 27 oktober 2026
 
+Tijdens de laatste pushcontrole bleek de remote branch aanvullend bijgewerkt
+tot `1f27ef4`, met voorgangers `043f374` en `b85b9a2`. Die wijzigingen zijn in
+`a64cebf` samengevoegd zonder force-push. Alle aanvullende runtimecode daarvan
+is behouden: navigatie bij modulelaadfouten, expliciete initialisatiestatus,
+bescherming van de laatste nog zichtbare invoer en mobiele ruimte voor de
+sticky header. De eigen runtimeaanvulling daarop is uitsluitend de gerichte
+WebKit-selectstijl. Beide testsets zijn gecombineerd; de oorspronkelijke
+parallelle verantwoording is als afzonderlijk historisch document bewaard.
+De gecombineerde browseringangen worden vóór vrijgave opnieuw uitgevoerd.
+
 De vervolgopdracht vraagt afronding en uitsluitend een merge na volledige groene
 controle. Actuele main bij hervatten: `b13870e`. PR #243 had #235 inmiddels
 teruggedraaid wegens rode browsercontroles. Daarom is main in #238 verwerkt met
