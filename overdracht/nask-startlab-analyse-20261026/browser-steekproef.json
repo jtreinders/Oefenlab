@@ -1,0 +1,426 @@
+{
+  "matrix": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "tab": "Uitleg",
+      "overflow": false,
+      "words": 327,
+      "height": 4689,
+      "firstAction": 1586.125,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "tab": "Oefenen",
+      "overflow": false,
+      "words": 61,
+      "height": 1101,
+      "firstAction": 846.203125,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "tab": "Vrij proberen",
+      "overflow": false,
+      "words": 127,
+      "height": 1742,
+      "firstAction": 488.90625,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "Uitleg",
+      "overflow": false,
+      "words": 327,
+      "height": 4503,
+      "firstAction": 1691.65625,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "Oefenen",
+      "overflow": false,
+      "words": 61,
+      "height": 735,
+      "firstAction": 547.546875,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "tab": "Vrij proberen",
+      "overflow": false,
+      "words": 127,
+      "height": 1389,
+      "firstAction": 441.4375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "tab": "Uitleg",
+      "overflow": false,
+      "words": 327,
+      "height": 4162,
+      "firstAction": 1328.546875,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "tab": "Oefenen",
+      "overflow": false,
+      "words": 61,
+      "height": 1024,
+      "firstAction": 600.546875,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "tab": "Vrij proberen",
+      "overflow": false,
+      "words": 127,
+      "height": 1399,
+      "firstAction": 494.4375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "tab": "Uitleg",
+      "overflow": false,
+      "words": 327,
+      "height": 4074,
+      "firstAction": 1459.859375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "tab": "Oefenen",
+      "overflow": false,
+      "words": 61,
+      "height": 768,
+      "firstAction": 502.359375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "tab": "Vrij proberen",
+      "overflow": false,
+      "words": 127,
+      "height": 1250,
+      "firstAction": 396.25,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "tab": "Uitleg",
+      "overflow": false,
+      "words": 327,
+      "height": 3801,
+      "firstAction": 1357.859375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "tab": "Oefenen",
+      "overflow": false,
+      "words": 61,
+      "height": 900,
+      "firstAction": 502.359375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "tab": "Vrij proberen",
+      "overflow": false,
+      "words": 127,
+      "height": 1199,
+      "firstAction": 396.25,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "tab": "Uitleg",
+      "overflow": false,
+      "words": 327,
+      "height": 3801,
+      "firstAction": 1357.859375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "tab": "Oefenen",
+      "overflow": false,
+      "words": 61,
+      "height": 1080,
+      "firstAction": 502.359375,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "tab": "Vrij proberen",
+      "overflow": false,
+      "words": 127,
+      "height": 1199,
+      "firstAction": 396.25,
+      "small": [
+        {
+          "text": "← Terug naar Natuurkunde",
+          "w": 201,
+          "h": 21
+        },
+        {
+          "text": "Verder met Stoffenlab →",
+          "w": 185,
+          "h": 26
+        }
+      ]
+    }
+  ],
+  "state": {
+    "explanationBefore": "Stap 2 van 3",
+    "explanationAfter": "Stap 1 van 3",
+    "exerciseQuestion": "1.1.1-10",
+    "roundLost": true,
+    "predictionLost": true
+  },
+  "errors": []
+}
