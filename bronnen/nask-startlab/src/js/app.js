@@ -14,6 +14,10 @@ let tab = load("tab", "uitleg"),
   goal = null;
 if (!["oefen", "vrij", "uitleg"].includes(tab)) tab = "uitleg";
 if (!MODULES[module] || (module === "E" && tab !== "oefen")) module = "A";
+const exerciseStates = new Map();
+let renderedTab, renderedModule;
+// On first entry use the current module; later return to the last exercise module.
+let exerciseModule = tab === "oefen" ? module : null;
 const tabs = [
   ["oefen", "Oefenen"],
   ["vrij", "Vrij proberen"],
@@ -42,6 +46,7 @@ function navigation() {
   $$("[data-module]").forEach(
     (b) =>
       (b.onclick = () => {
+        if (module === b.dataset.module) return;
         module = b.dataset.module;
         activity = null;
         goal = null;
@@ -50,6 +55,7 @@ function navigation() {
   );
 }
 function render() {
+  if (renderedTab === "oefen") exerciseStates.set(renderedModule, active.snapshot());
   active?.destroy();
   active = null;
   save("tab", tab);
@@ -57,7 +63,12 @@ function render() {
   navigation();
   const content = $("#content");
   content.innerHTML = "";
-  if (tab === "oefen") active = exercise(content, module, navigation);
+  renderedTab = tab;
+  renderedModule = module;
+  if (tab === "oefen") {
+    exerciseModule = module;
+    active = exercise(content, module, navigation, exerciseStates.get(module));
+  }
   else if (tab === "uitleg")
     active = explanation(
       content,
@@ -100,7 +111,9 @@ function render() {
 $$("[data-tab]").forEach(
   (b) =>
     (b.onclick = () => {
+      if (tab === b.dataset.tab) return;
       tab = b.dataset.tab;
+      if (tab === "oefen" && exerciseModule) module = exerciseModule;
       if (module === "E" && tab !== "oefen") module = "A";
       goal = null;
       render();
