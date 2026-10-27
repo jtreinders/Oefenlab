@@ -1,0 +1,18 @@
+dbus-daemon[6117]: [session uid=0 pid=6117] org.freedesktop.DBus.Error.AccessDenied: Failed to set fd limit to 65536: Operation not permitted
+dbus-daemon[6117]: [session uid=0 pid=6117] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=0 pid=6119 comm="gsettings set org.gnome.desktop.interface toolkit-" label="kernel")
+dbus-daemon[6117]: [session uid=0 pid=6117] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[6117]: [session uid=0 pid=6117] Activating service name='org.a11y.Bus' requested by ':1.2' (uid=0 pid=6129 comm="/usr/bin/python3 /usr/bin/orca --replace --no-setu" label="kernel")
+dbus-daemon[6117]: [session uid=0 pid=6117] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[6154]: org.freedesktop.DBus.Error.AccessDenied: Failed to set fd limit to 65536: Operation not permitted
+dbus-daemon[6154]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=0 pid=6129 comm="/usr/bin/python3 /usr/bin/orca --replace --no-setu" label="kernel")
+dbus-daemon[6154]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+ORCA UI start OK
+ORCA UI rekenen OK
+ORCA UI huis OK
+ORCA UI winkel OK
+ORCA UI album OK
+ORCA UI vertrekdialoog en veilige standaard OK
+ORCA spraakuitvoer: vijf links, huidige pagina, uitleg en veilige vertrekkeuze OK
+XIO:  fatal IO error 11 (Resource temporarily unavailable) on X server ":99"
+      after 0 requests (0 known processed) with 0 events remaining.

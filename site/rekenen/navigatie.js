@@ -32,7 +32,13 @@
     const active = page === 'huis' && location.hash === '#winkel' ? 'winkel' : page;
     title.textContent = 'Reken & Bouw · ' + routes.find(r => r[0] === active)[1] + (trial ? ' · Proefomgeving' : '');
     for (const a of nav.children) {
-      if (a.dataset.bestemming === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.dataset.bestemming === active) {
+        a.setAttribute('aria-current', 'page');
+        a.setAttribute('aria-label', a.textContent + ', huidige spelomgeving');
+      } else {
+        a.removeAttribute('aria-current');
+        a.removeAttribute('aria-label');
+      }
     }
   }
   refresh(); window.addEventListener('hashchange', refresh);

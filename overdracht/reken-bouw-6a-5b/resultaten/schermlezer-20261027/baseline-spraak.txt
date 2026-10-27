@@ -1,0 +1,59 @@
+16:36:07.417447 - SPEECH OUTPUT: 'Screen reader on.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:11.259830 - SPEECH OUTPUT: 'about:blank - Chromium frame.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:15.062776 - SPEECH OUTPUT: 'Reken & Bouw – Oefenlab document web.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:15.285022 - SPEECH OUTPUT: 'Finished loading Reken & Bouw – Oefenlab.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:15.325686 - SPEECH OUTPUT: 'Page has 5 landmarks, 3 headings, 12 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:16.797714 - SPEECH OUTPUT: 'Start link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:35.238913 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:37.159080 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:38.891970 - SPEECH OUTPUT: 'Winkel link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:41.306614 - SPEECH OUTPUT: 'Album link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:42.259592 - SPEECH OUTPUT: 'Hoe werkt het? link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:42.955021 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2 clickable.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:44.976605 - SPEECH OUTPUT: 'Finished loading Rekenlab – adaptief oefenen.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:45.052358 - SPEECH OUTPUT: 'Page has 3 landmarks, 2 headings, 7 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:46.095988 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:46.110907 - SPEECH OUTPUT: 'Je voortgang wordt alleen in deze browser bewaard.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:48.418503 - SPEECH OUTPUT: 'Start link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:49.650175 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:51.060112 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:52.858506 - SPEECH OUTPUT: 'Winkel link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:54.126166 - SPEECH OUTPUT: 'Album link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:55.881951 - SPEECH OUTPUT: 'Oefenen push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:56.704502 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2 clickable.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:36:59.482749 - SPEECH OUTPUT: 'Welkom. Kijk rond in de voorbeeldkamer, of richt je eigen kamer in.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:01.545359 - SPEECH OUTPUT: 'Finished loading Rekenhuis · Maak er jouw plek van.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:01.567851 - SPEECH OUTPUT: 'Page has 4 landmarks, 5 headings, 8 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:02.171184 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:03.308149 - SPEECH OUTPUT: 'Start link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:04.786993 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:06.007292 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:07.767126 - SPEECH OUTPUT: 'Winkel link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:09.338614 - SPEECH OUTPUT: 'Album link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:11.420420 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2 clickable.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:13.620165 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:15.603768 - SPEECH OUTPUT: 'Winkel link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:16.796142 - SPEECH OUTPUT: 'Start link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:18.722166 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:20.112655 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:21.451153 - SPEECH OUTPUT: 'Winkel link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:22.983028 - SPEECH OUTPUT: 'Album link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:24.538917 - SPEECH OUTPUT: '← Terug naar Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:25.487524 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2 clickable.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:26.996945 - SPEECH OUTPUT: 'Voortgang wordt op dit apparaat bewaard.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:27.093885 - SPEECH OUTPUT: 'Finished loading Verzamelalbum · Rekenhuis.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:27.143512 - SPEECH OUTPUT: 'Page has 3 landmarks, 14 headings, 8 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:28.695448 - SPEECH OUTPUT: 'Album link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:30.500036 - SPEECH OUTPUT: 'Start link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:32.059559 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:33.507070 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:34.948504 - SPEECH OUTPUT: 'Winkel link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:36.439855 - SPEECH OUTPUT: 'Album link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:37.903632 - SPEECH OUTPUT: '← Terug naar Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:38.317527 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2 clickable.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:41.020340 - SPEECH OUTPUT: 'Finished loading Rekenlab – adaptief oefenen.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:41.047090 - SPEECH OUTPUT: 'Page has 3 landmarks, 2 headings, 7 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:41.403028 - SPEECH OUTPUT: 'Je voortgang wordt alleen in deze browser bewaard.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:43.576502 - SPEECH OUTPUT: 'Blijven en verder rekenen push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:45.962320 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+16:37:45.990151 - SPEECH OUTPUT: 'Je voortgang wordt alleen in deze browser bewaard.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
