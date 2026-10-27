@@ -11,7 +11,7 @@ with sync_playwright() as p:
     for seed,kind in [(0.1,'zuur'),(.3,'base'),(.6,'bereiden'),(.9,'omgekeerd')]:
         c=b.new_context(viewport={'width':390,'height':844})
         c.add_init_script(f"Math.random=()=>{seed};localStorage.setItem('buffers_voortgang',JSON.stringify({{examLevel:2}}))")
-        pg=c.new_page();pg.goto(BASE+'/scheikunde/buffers/');pg.locator('[data-tab=oefenen]').click()
+        pg=c.new_page();pg.goto(BASE+'/scheikunde/buffers/');pg.locator('[data-tab=oefenen]').click();pg.locator('#oefenlijst [data-start="examenblok"] button').click()
         data=pg.evaluate("async x=>{const m=await import('./examenopgaven.js');const q=m.maakExamenopgave(()=>x);return {kind:q.kind,steps:m.examenStappen(q,2)}}",seed)
         assert data['kind']==kind
         assert pg.locator('#exam-stappen input').count()==len(data['steps'])
