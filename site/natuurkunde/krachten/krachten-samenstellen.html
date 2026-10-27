@@ -372,10 +372,26 @@ var LIJN=[
  {as:'v',af:42,schalen:[200],r:[-1,1],scene:para,tekst:function(f){return 'Een parachutist is onderweg naar beneden. De zwaartekracht is '+f(0)+', de luchtweerstand is '+f(1)+'.'}},
  {as:'v',af:52,schalen:[2000,5000],r:[1,-1],scene:lift,tekst:function(f){return 'Een lift hangt aan een kabel. De kabel trekt de lift omhoog met '+f(0)+'. De zwaartekracht op de lift is '+f(1)+'.'}},
  {as:'v',af:84,schalen:[10000,20000],r:[1,-1,-1],pos:1,scene:raket,tekst:function(f){return 'Een raket stijgt op. De stuwkracht is '+f(0)+'. De zwaartekracht '+f(1)+' en de luchtweerstand '+f(2)+' werken omlaag.'}},
- {as:'v',af:20,schalen:[1000,2000],r:[1,-1],scene:ballon,tekst:function(f){return 'Een heteluchtballon zweeft boven het land. De opwaartse kracht is '+f(0)+', de zwaartekracht is '+f(1)+'.'}}
+ {as:'v',af:20,schalen:[1000,2000],r:[1,-1],scene:ballon,tekst:function(f){return 'Een heteluchtballon zweeft boven het land. De opwaartse kracht is '+f(0)+', de zwaartekracht is '+f(1)+'.'}},
+ {evenwicht:true,alleenReken:true}
 ];
+/* Boot te water laten (leerdoel 3.3.4): zwaartekracht, spankracht en opwaartse kracht in evenwicht op één lijn. */
+function bootKraan(O){var x=O.x,y=O.y;return '<rect class="f-staal rand" x="300" y="62" width="600" height="10"/>'+L4(x,72,x,170)+'<rect class="f-staal rand" x="'+(x-14)+'" y="170" width="28" height="18" rx="3"/>'+L4(x,188,x,y,'lijn dik')+
+  '<rect class="f-hout rand" x="'+(x-45)+'" y="'+y+'" width="90" height="30" rx="3"/><path class="f-rood rand" d="M'+(x-120)+','+(y+30)+' H'+(x+120)+' L'+(x+88)+','+(y+110)+' H'+(x-88)+' Z"/>'+
+  '<rect class="f-water" x="300" y="'+(y+70)+'" width="600" height="'+(530-y)+'"/>'+L4(300,y+70,900,y+70,'dun')}
+function maakBoot(){
+  var O={x:600,y:240},s=kies([1000,2000,5000]),mz,mo;do{mz=kies(reeks(30,50,5));mo=kies(reeks(10,40,5))}while(mz-mo<10);
+  var Fz=mz/10*s,Fo=mo/10*s,Fs=(mz-mo)/10*s,Z={x:590,y:O.y+66},D={x:610,y:O.y+92};
+  var t={O:O,schaal:s,res:mz-mo,evenwicht:true,label:'A',labelDx:-14,labelDy:-6,tol:2,hoekPos:90,rw:{r:'omhoog',l:'omlaag'},richting:'r',Fres:Fs,Fz:Fz,Fo:Fo,
+    krachten:[{F:Fz,r:-1},{F:Fo,r:1}],doel:[pol(O,90,(mz-mo)/10*U)],scene:bootKraan(O),
+    vast:[{x:Z.x,y:Z.y,hoek:270,mm:mz,kl:'k1',zij:-1,label:'Fz = '+getalTekst(Fz)+' N'},{x:D.x,y:D.y,hoek:90,mm:mo,kl:'k2',zij:1,label:'Fopw = '+getalTekst(Fo)+' N'}],
+    tekst:'Een boot wordt met een kraan te water gelaten. De boot hangt stil en ligt al voor een deel in het water. De zwaartekracht op de boot is '+getalTekst(Fz)+' N. De opwaartse kracht van het water is '+getalTekst(Fo)+' N. De kabel trekt in A aan de boot.',
+    opdracht:'De boot is in evenwicht. Bereken de spankracht in de kabel en kies de richting.'};
+  t.invoer=[{label:'Spankracht',waarde:Fs,tol:0.01}];return t;
+}
 function maakLijn(){
-  var O={x:600,y:300},c=S.ctx?kies(LIJN):null,schaal=kies(c?c.schalen:[10,20,50]),v=!!c&&c.as==='v',af=c?c.af:22,hp=v?90:0,kr,res;
+  var c0=S.ctx?kies(LIJN.filter(function(c){return !c.alleenReken||S.sub==='reken'})):null;if(c0&&c0.evenwicht)return maakBoot();
+  var O={x:600,y:300},c=c0,schaal=kies(c?c.schalen:[10,20,50]),v=!!c&&c.as==='v',af=c?c.af:22,hp=v?90:0,kr,res;
   do{
     var rs=c?c.r:(Math.random()<0.3?[kies([1,-1]),kies([1,-1]),kies([1,-1])]:[kies([1,-1]),kies([1,-1])]);
     kr=rs.map(function(r){return{mm:kies(reeks(10,35,5)),r:r}});
@@ -804,7 +820,7 @@ function toon(){
   $('opgavekop').textContent=S.modus==='uitleg'?'Voorbeeld':'Opgave '+S.nr;$('tekst').textContent=t.tekst;
   var meth=S.sec==='kopstaart'?'de kop-staartmethode':'de parallellogrammethode';
   if(S.sec==='examen')$('opdracht').innerHTML=t.opdrachtHTML;
-  else $('opdracht').textContent=S.sec==='lijn'?(S.sub==='reken'?'Bereken de resulterende kracht.':'Teken de resulterende kracht vanuit Z.'):(S.sec==='ontbind'?t.opdracht:'Teken de resulterende kracht met '+meth+' en bepaal hoe groot hij is.');
+  else $('opdracht').textContent=S.sec==='lijn'?(S.sub==='reken'?(t.evenwicht?t.opdracht:'Bereken de resulterende kracht.'):'Teken de resulterende kracht vanuit Z.'):(S.sec==='ontbind'?t.opdracht:'Teken de resulterende kracht met '+meth+' en bepaal hoe groot hij is.');
   $('gegevens').innerHTML=t.soort==='redeneer'?'':'<div><dt>Krachtenschaal</dt><dd>'+(t.schaalVraag?'bepaal je zelf (vraag a)':'1,0 cm ≙ '+(S.sec==='examen'?getalTekst(t.schaal):nl(t.schaal))+' '+eh(t))+'</dd></div>';
   $('gegevens').hidden=t.soort==='redeneer';
   var st=STAPPEN[S.sec]||[];$('stappen').innerHTML=st.map(function(x){return '<li>'+x+'</li>'}).join('');$('stappen').hidden=!st.length;
@@ -889,7 +905,12 @@ function controleerExamen(){
 function uitwerking(){
   var t=S.taak,r=[];
   if(S.sec==='examen')return uitwerkingExamen();
-  if(S.sec==='lijn'){
+  if(S.sec==='lijn'&&t.evenwicht){
+    r.push('De boot hangt stil, dus de krachten zijn in evenwicht. De nettokracht is 0 N.');
+    r.push('Omlaag: de zwaartekracht '+getalTekst(t.Fz)+' N. Omhoog: de opwaartse kracht '+getalTekst(t.Fo)+' N en de spankracht.');
+    r.push('Omhoog moet samen ook '+getalTekst(t.Fz)+' N zijn. Spankracht = '+getalTekst(t.Fz)+' N − '+getalTekst(t.Fo)+' N = '+getalTekst(t.Fres)+' N, omhoog.');
+    r.push('Hoe dieper de boot in het water zakt, hoe groter de opwaartse kracht en hoe kleiner de spankracht.');
+  } else if(S.sec==='lijn'){
     var re=t.krachten.filter(function(k){return k.r>0}).map(function(k){return nl(k.F)}),li=t.krachten.filter(function(k){return k.r<0}).map(function(k){return nl(k.F)});
     var sr=t.krachten.reduce(function(s,k){return s+(k.r>0?k.F:0)},0),sl=t.krachten.reduce(function(s,k){return s+(k.r<0?k.F:0)},0);
     var cap=function(x){return x.charAt(0).toUpperCase()+x.slice(1)};
@@ -919,7 +940,7 @@ function controleer(){
   if(S.sec==='lijn'&&S.sub==='reken'){
     var v=getal('in0');if(isNaN(v)||!S.richting){meld('Vul de grootte in en kies de richting.');return}
     c=[['Grootte',Math.abs(v-t.Fres)<=0.01],['Richting',S.richting===t.richting]];
-    tips=['Tel krachten in dezelfde richting bij elkaar op. Krachten in tegengestelde richting trek je van elkaar af.','De resultante wijst naar de kant waar de krachten samen het grootst zijn.'];
+    tips=t.evenwicht?['De boot is in evenwicht: de nettokracht is 0 N. Dan zijn de krachten omhoog samen even groot als de krachten omlaag. Omhoog werken de spankracht en de opwaartse kracht.','Een kabel kan alleen trekken. Aan welke kant zit de kabel?']:['Tel krachten in dezelfde richting bij elkaar op. Krachten in tegengestelde richting trek je van elkaar af.','De resultante wijst naar de kant waar de krachten samen het grootst zijn.'];
   } else if(S.sec==='lijn'){
     var p=R[0];if(p.y<64){meld('Sleep de pijl eerst naar de tekening.');return}
     c=[['Aangrijpingspunt',afst(p,t.O)<=6],['Richting',hv(p.hoek,t.res>0?t.hoekPos:t.hoekPos+180)<=4],['Grootte',Math.round(p.mm)===Math.abs(t.res)]];
@@ -1045,6 +1066,12 @@ function bouwDemo(){
   if(ex&&t.schaalVraag){var v0=t.vast[0],LF=v0.mm/10,T0=pol(v0,v0.hoek,LF*U);
     stap('a. Meet de pijl '+v0.kort+' met de geodriehoek. Hij is '+nl(LF,1)+' cm lang. Krachtenschaal: '+getalTekst(LF*t.schaal)+E+' ÷ '+nl(LF,1)+' cm = '+sch+E+' per cm.',
       na(mk(v0,14),stapGeo({x:v0.x,y:v0.y},norm(-v0.hoek)),mk(T0,14),wacht(400),schrijfF('1 cm ≙ '+sch+E),doe(vul(0,String(t.schaal)))))}
+  if(S.sec==='lijn'&&t.evenwicht){
+    stap('De boot hangt stil. De krachten zijn dus in evenwicht: de nettokracht is 0 N.',na(mk(O,14),wacht(600)));
+    stap('Omlaag werkt alleen de zwaartekracht: '+getalTekst(t.Fz)+' N. Omhoog werken de opwaartse kracht ('+getalTekst(t.Fo)+' N) en de spankracht.',na(doe(function(){t.vast.forEach(function(a){var q=tipVan(a);markeer(q.x,q.y,13)})}),wacht(500),schrijfF('omhoog = omlaag = '+getalTekst(t.Fz)+' N')));
+    stap('Spankracht = '+getalTekst(t.Fz)+' N − '+getalTekst(t.Fo)+' N = '+getalTekst(t.Fres)+' N. De kabel trekt de boot omhoog.',na(schrijfF('Fspan = '+getalTekst(t.Fz)+' − '+getalTekst(t.Fo)+' = '+getalTekst(t.Fres)+' N'),doe(function(){vul(0,nl(t.Fres))();S.richting='r';[].forEach.call($('richting').children,function(c){c.setAttribute('aria-pressed',String(c.dataset.v==='r'))});$('oplossing').innerHTML=groenePijl(O,t.doel[0])}),mk(t.doel[0],14)));
+    return metZoom(st);
+  }
   if(S.sec==='lijn'){
     var rg=lijnRegels(),nt=lijnNotities(),last=rg.length-1;
     rg.forEach(function(x,i){
@@ -1124,7 +1151,7 @@ $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListen
 
 /* ---------- uitleg: korte theorie per onderdeel ---------- */
 var THEORIE={
- lijn:['Krachten op één lijn','<ul><li>Werken de krachten dezelfde kant op? Dan tel je ze op.</li><li>Werken ze tegen elkaar in? Dan trek je de kleinste af van de grootste.</li><li>De resulterende kracht wijst naar de kant die het sterkst trekt of duwt.</li><li>Zijn de krachten even groot en tegengesteld? Dan is de resulterende kracht 0 N.</li><li>Somkracht 0 betekent niet altijd draaievenwicht. Twee tegengestelde krachten op verschillende werklijnen kunnen samen een draaiend effect hebben. Onderzoek dit bij <a href="../hefbomen-katrollen.html">Hefboom in evenwicht</a>, onder Vrij proberen.</li></ul>'],
+ lijn:['Krachten op één lijn','<ul><li>Werken de krachten dezelfde kant op? Dan tel je ze op.</li><li>Werken ze tegen elkaar in? Dan trek je de kleinste af van de grootste.</li><li>De resulterende kracht wijst naar de kant die het sterkst trekt of duwt.</li><li>Zijn de krachten even groot en tegengesteld? Dan is de resulterende kracht 0 N.</li><li>Hangt of staat een voorwerp stil, dan is het in evenwicht. Ken je alle krachten op één na, dan kun je de laatste uitrekenen. Voorbeeld: een boot hangt aan een kraan en ligt deels in het water. Dan geldt: spankracht + opwaartse kracht = zwaartekracht.</li><li>Somkracht 0 betekent niet altijd draaievenwicht. Twee tegengestelde krachten op verschillende werklijnen kunnen samen een draaiend effect hebben. Onderzoek dit bij <a href="../hefbomen-katrollen.html">Hefboom in evenwicht</a>, onder Vrij proberen.</li></ul>'],
  kopstaart:['Kop-staartmethode','<ul><li>Verschuif voor de vectorsom een kopie van de ene kracht. Draai hem niet en maak hem niet langer of korter. Dit is een rekenconstructie: in de echte situatie verplaats je het aangrijpingspunt niet zomaar, want het moment kan dan veranderen.</li><li>Zet de staart van de kopie op de kop (de punt) van de andere kracht.</li><li>De resulterende kracht loopt van het begin van de eerste kracht naar de kop van de kopie.</li><li>Meet de lengte en reken om met de krachtenschaal.</li></ul>'],
  para:['Parallellogrammethode','<ul><li>Beide krachten beginnen in hetzelfde punt P.</li><li>Trek door de punt van F₁ een lijn evenwijdig aan F₂.</li><li>Trek door de punt van F₂ een lijn evenwijdig aan F₁.</li><li>Zo ontstaat een parallellogram. De resulterende kracht loopt van P naar het snijpunt van de lijnen.</li></ul>'],
  ontbind:['Ontbinden','<ul><li>Bij ontbinden splits je één kracht in twee krachten, langs twee richtingen a en b.</li><li>Trek door de punt van de kracht een lijn evenwijdig aan a en een lijn evenwijdig aan b.</li><li>De twee krachten lopen van P tot waar die lijnen a en b snijden.</li><li>Samen hebben ze hetzelfde effect als de oorspronkelijke kracht.</li></ul>'],
