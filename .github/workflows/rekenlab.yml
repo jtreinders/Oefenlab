@@ -1,6 +1,9 @@
 name: Rekenlab proefversie
-# Zuinig met minuten: draait bij een pull request alleen als deze app (of iets gedeelds) verandert,
-# niet zolang de pull request een concept is, en elke avond in "Nachtcontrole en publicatie".
+# Zuinig met minuten:
+# - Pull request (niet als concept) die Rekenlab of iets gedeelds verandert: alleen de rekenmodellen
+#   en de bronnen controleren, zonder browser.
+# - De browsertests (Chromium en WebKit, alle schermbreedtes) draaien in "Nachtcontrole en publicatie",
+#   alleen als Rekenlab sinds de vorige publicatie veranderd is. Met de hand kan ook via "Run workflow".
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -21,37 +24,42 @@ jobs:
   rekenlab:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Exact rekenen, adaptiviteit en sessies
+        timeout-minutes: 8
         run: node --test bronnen/rekenlab/tests/model.test.mjs
       - name: Statische Rekenlab-bronnen controleren
+        timeout-minutes: 3
         run: |
-          python bronnen/rekenlab/bouwronde1a/bouw.py --check
-          python bronnen/rekenlab/bouw-browser.py --check
+          python3 bronnen/rekenlab/bouwronde1a/bouw.py --check
+          python3 bronnen/rekenlab/bouw-browser.py --check
       - name: Browser klaarzetten
-        run: |
-          npm install --prefix "$RUNNER_TEMP/rekenlab" --no-audit --no-fund playwright@1.47.0
-          node "$RUNNER_TEMP/rekenlab/node_modules/playwright/cli.js" install --with-deps chromium webkit
+        if: github.event_name != 'pull_request'
+        uses: ./.github/actions/browser
+        with:
+          versie: 1.47.0
+          browsers: chromium webkit
+          node: 'true'
       - name: Vier modules en bediening testen
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 10
         env:
-          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
           PYTHON: python3
         run: node bronnen/rekenlab/tests/browser.cjs
       - name: Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 10
         env:
-          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
           PYTHON: python3
         run: node bronnen/rekenlab/tests/browser-mobile.cjs
       - name: Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 10
         env:
-          NODE_PATH: ${{ runner.temp }}/rekenlab/node_modules
           PYTHON: python3
         run: node bronnen/rekenlab/tests/browser-language.cjs

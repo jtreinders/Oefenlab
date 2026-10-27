@@ -1,14 +1,16 @@
 name: Rekenhuis en echte Rekenlab-koppeling 5A–5B
-# Zuinig met minuten: draait bij een pull request alleen als deze app (of iets gedeelds) verandert,
-# niet zolang de pull request een concept is, en elke avond in "Nachtcontrole en publicatie".
+# Zuinig met minuten:
+# - Pull request (niet als concept) die Rekenhuis of iets gedeelds verandert: alleen de modellen en
+#   browserdistributies controleren, zonder browser. Een wijziging die alleen Rekenlab raakt, start
+#   deze workflow niet meer (dat doet de Rekenlab-workflow).
+# - De browsertests draaien in "Nachtcontrole en publicatie", alleen als Rekenhuis of Rekenlab sinds
+#   de vorige publicatie veranderd is. Met de hand kan ook via "Run workflow".
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'bronnen/rekenhuis/**'
       - 'site/wiskunde/rekenhuis/**'
-      - 'bronnen/rekenlab/**'
-      - 'site/wiskunde/rekenlab/**'
       - 'site/gedeeld/**'
       - 'site/terug.js'
       - '.github/workflows/rekenhuis.yml'
@@ -23,28 +25,30 @@ jobs:
   rekenhuis:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Browserdistributies controleren
+        timeout-minutes: 3
         run: |
           python3 bronnen/rekenhuis/bouw-browser.py --check
           python3 bronnen/rekenlab/bouw-browser.py --check
       - name: Munten, boosters, huis, landgoed, bouwfasen, visuele proef en migratie
+        timeout-minutes: 6
         run: node --test bronnen/rekenhuis/tests/model.test.mjs
       - name: Browser klaarzetten
-        run: |
-          npm install --prefix "$RUNNER_TEMP/rekenhuis" --no-audit --no-fund playwright@1.47.0
-          node "$RUNNER_TEMP/rekenhuis/node_modules/playwright/cli.js" install --with-deps chromium
+        if: github.event_name != 'pull_request'
+        uses: ./.github/actions/browser
+        with:
+          versie: 1.47.0
+          node: 'true'
       - name: Muis, touch, toetsenbord en herstel
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 15
         env:
-          NODE_PATH: ${{ runner.temp }}/rekenhuis/node_modules
           PYTHON: python3
         run: |
           node bronnen/rekenhuis/tests/browser.cjs
