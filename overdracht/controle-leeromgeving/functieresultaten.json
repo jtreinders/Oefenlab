@@ -1,0 +1,41 @@
+{
+  "lege_toets": "Oefentoets",
+  "braindump": "✓\n\nGoed gedaan.\n\n3 kaartje(s) staan klaar bij de flashcards. Volgende stap: oefen nu met de flashcards.\n\nNaar de flashcards",
+  "kaartopslag": {
+    "kaarten": {
+      "stoffen-en-mengsels:v6:0": {
+        "bak": 0,
+        "op": 20752
+      },
+      "stoffen-en-mengsels:v6:1": {
+        "bak": 1,
+        "op": 20753
+      },
+      "stoffen-en-mengsels:v6:2": {
+        "bak": 0,
+        "op": 20752
+      }
+    },
+    "ld": {
+      "stoffen-en-mengsels:veilig": {
+        "oordeel": "goed",
+        "wat": "braindump",
+        "datum": "26 oktober"
+      }
+    },
+    "gekozen": [
+      "stoffen-en-mengsels:veilig"
+    ]
+  },
+  "herladen": 1,
+  "zekerheid_verplicht": "!\n\nKies eerst hoe zeker je bent.\n\nDat hoort bij deze oefening: zo zie je straks of je inschatting klopt.",
+  "toetsuitslag": "!\n\n1 van de 4 vragen goed.\n\nJe was bij geen enkele vraag zeker. Oefen nog wat meer, dan groeit je zekerheid.\n\nHoe zeker was je, en klopte het?\nHoe zeker\tVragen\tGoed\nZeker\t0\t0\nIk twijfel\t0\t0\nGok\t4\t1\nOpnieuw, met andere vragen",
+  "agenda": "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Oefenlab//Zo leer je dit//NL\nCALSCALE:GREGORIAN\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-10-26-0@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261026T160000\nDTEND:20261026T162000\nSUMMARY:Leren Stoffenlab: Braindump: wat weet je al?\nDESCRIPTION:Schrijf op wat je al weet over alle leerdoelen.\\nVergelijk. Wat je mist\\, komt bij de flashcards.\nEND:VEVENT\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-10-28-1@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261028T160000\nDTEND:20261028T162000\nSUMMARY:Leren Stoffenlab: Flashcards en oefentoets\nDESCRIPTION:Flashcards: oplossingen\\, suspensies en emulsies herkennen en uitleggen.\\nOefentoets: een stof herkennen aan zijn stofeigenschappen.\nEND:VEVENT\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-10-30-2@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261030T160000\nDTEND:20261030T162000\nSUMMARY:Leren Stoffenlab: Flashcards\nDESCRIPTION:Begin met de kaartjes die vandaag aan de beurt zijn (5 minuten).\\nFlashcards: de gevarensymbolen benoemen en informatie over veilig werken opzoeken\\; uitleggen wat een chemische reactie is en een reactieschema opstellen.\nEND:VEVENT\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-11-03-3@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261103T160000\nDTEND:20261103T162000\nSUMMARY:Leren Stoffenlab: Oefentoets en inoefenen\nDESCRIPTION:Begin met de kaartjes die vandaag aan de beurt zijn (5 minuten).\\nOefentoets: met het deeltjesmodel uitleggen wat snelheid en aantrekkingskracht ….\\nBegeleid inoefenen: rekenen met dichtheid.\nEND:VEVENT\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-11-05-4@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261105T160000\nDTEND:20261105T162000\nSUMMARY:Leren Stoffenlab: Flashcards\nDESCRIPTION:Begin met de kaartjes die vandaag aan de beurt zijn (5 minuten).\\nFlashcards: de fasen\\, de toestandsaanduidingen en de zes faseovergangen benoemen.\nEND:VEVENT\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-11-09-5@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261109T160000\nDTEND:20261109T162000\nSUMMARY:Leren Stoffenlab: Oefentoets\nDESCRIPTION:Begin met de kaartjes die vandaag aan de beurt zijn (5 minuten).\\nOefentoets: uitleggen wat een zuivere stof en wat een mengsel is\\, met voorbeelden.\nEND:VEVENT\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-11-11-6@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261111T160000\nDTEND:20261111T162000\nSUMMARY:Leren Stoffenlab: Oefentoets\nDESCRIPTION:Begin met de kaartjes die vandaag aan de beurt zijn (5 minuten).\\nOefentoets: aan smeltpunt\\, kookpunt of een traject zien of iets zuiver is of ee….\nEND:VEVENT\nBEGIN:VEVENT\nUID:leren-stoffenlab-2026-11-13-7@oefenlab\nDTSTAMP:20261026T215106Z\nDTSTART:20261113T160000\nDTEND:20261113T162000\nSUMMARY:Leren Stoffenlab: Oefentoets over alles\nDESCRIPTION:Oefentoets over alle leerdoelen. Kies steeds hoe zeker je bent.\\nWas je zeker maar fout? Herhaal dat leerdoel nog één keer met flashcards of inoefenen.\nEND:VEVENT\nEND:VCALENDAR\n",
+  "planning_bewaard": true,
+  "dialoog_open": true,
+  "escape_sluit": true,
+  "dump_tabwissel": "bewaar mij",
+  "toetsenbord_tab": "true",
+  "js": [],
+  "opslag_geblokkeerd": true
+}
