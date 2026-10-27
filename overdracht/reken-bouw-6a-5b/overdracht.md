@@ -5,7 +5,7 @@ Opdracht: issue #232, goedgekeurd ontwerp `ontwerp.md`. Begonnen vanaf main
 18:54:42 UTC door een andere actie gemergd als `7a2d0af`; deze agent heeft die
 merge niet uitgevoerd. De volledige lokale controles waren toen nog niet klaar.
 Vervolgcorrecties en testbewijs staan op `codex/reken-bouw-6a-5b-hercontrole`,
-concept-PR #238. Geen handmatige publicatie.
+PR #238 (inmiddels gemergd). Geen handmatige publicatie.
 
 ## Hercontrole 27 oktober 2026
 
@@ -17,7 +17,8 @@ bescherming van de laatste nog zichtbare invoer en mobiele ruimte voor de
 sticky header. De eigen runtimeaanvulling daarop is uitsluitend de gerichte
 WebKit-selectstijl. Beide testsets zijn gecombineerd; de oorspronkelijke
 parallelle verantwoording is als afzonderlijk historisch document bewaard.
-De gecombineerde browseringangen worden vóór vrijgave opnieuw uitgevoerd.
+De gecombineerde huis-, reken-, mobiele en taalbrowseringangen zijn herhaald:
+alle vier exit 0. De ruwe `combined-*`-logs zijn toegevoegd.
 
 De vervolgopdracht vraagt afronding en uitsluitend een merge na volledige groene
 controle. Actuele main bij hervatten: `b13870e`. PR #243 had #235 inmiddels
@@ -132,3 +133,17 @@ Losse invoer wordt na bevestigd vertrek niet volledig hersteld; dat is de
 uitdrukkelijk goedgekeurde grens van deze fase. Meerdere gelijktijdige oefentabs
 krijgen geen nieuw schrijfslot. Gewone huis-/winkeltransacties behouden wel hun
 bestaande vergrendeling en controle tegen verouderde tabbladen.
+
+## Definitieve maincontrole
+
+PR #238 is extern gemergd op 27 oktober 2026, 15:33:23 UTC, als
+`578621d633a1bce42a1d734554b377762f7eb3f6`. Alle vier relevante PR-checks
+zijn groen; ook main Controle en zip is groen. Lokale maincontrole: statisch,
+browserbouw, 100 routecombinaties en 60 korte-viewportgevallen geslaagd.
+Zie het slot van `testresultaten.md` voor exacte runs, revisies en bewijs.
+
+De schermlezerproef uit het ontwerp is nog niet aantoonbaar uitgevoerd; volledige
+ontwerpacceptatie blijft daarom open ondanks de reeds uitgevoerde merge.
+De actuele concept-PR #246 heeft één conflict in de mobiele testingang;
+beide testaanroepen moeten bij integratie behouden blijven. De eerdere
+conflictvrije samenloop gold voor zijn oudere head. Geen handmatige publicatie.

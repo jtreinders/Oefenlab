@@ -8,8 +8,9 @@ Geen wijzigingen in engine, generatoren, sessieformaat, economie of spelregels.
 **Integratiehercontrole:** na de onderstaande groene ronde op `18ed875` is de
 tussentijds gewijzigde remote head `1f27ef4` in `a64cebf` opgenomen. Zijn volledige
 runtimecorrecties zijn behouden; alleen de eigen selectstijl komt daar bovenop.
-De brede huis-, reken-, mobiele en taalbrowseringangen worden op de gecombineerde
-revisie herhaald. Tot die uitslagen zijn vastgelegd, is er geen mergevrijgave.
+De brede huis-, reken-, mobiele en taalbrowseringangen zijn op de gecombineerde
+revisie herhaald: alle vier exit 0, evenals de afzonderlijke reflowproef.
+De definitieve ruwe uitvoer staat in `combined-*.txt` met de bijbehorende exitbestanden.
 De model-/fixture-implementaties zijn bytegelijk gebleven. De oorspronkelijke
 parallelle uitslagen staan apart in `parallelle-verantwoording-1f27ef4.md`.
 
@@ -129,3 +130,49 @@ Actuele CI-uitslagen en definitieve mergestatus worden vastgelegd op
 alle relevante GitHub-checks groen, actuele main verwerkt, diff/samenloop opnieuw
 gecontroleerd en geen nieuwe regressies of conflicten. Een merge mag uitsluitend
 via de bestaande repositoryroute; de nachtpublicatie wordt niet handmatig gestart.
+
+## Verificatie na de merge
+
+PR #238 is op 27 oktober 2026 om 15:33:23 UTC door account `jtreinders`
+gemergd als `578621d633a1bce42a1d734554b377762f7eb3f6`, vanaf head
+`1f2eb27afddbd73fe55b14fdf437c722a2009956`. Deze hervatte controlesessie
+heeft de merge niet uitgevoerd. De appbestanden op main zijn bytegelijk aan die
+PR-head. De uiteindelijke CI vervangt de hierboven nog historische vrijgavestatus:
+
+| Controle op definitieve PR-head | Uitslag |
+| --- | --- |
+| controle | SUCCESS, run 40529661319 |
+| homepage_b2 | SUCCESS, run 40529661319 |
+| rekenhuis | SUCCESS, run 40529661028 |
+| rekenlab | SUCCESS, run 40529661012 |
+| browser / zip op PR | SKIPPED volgens bestaande workflow |
+| main Controle en zip | SUCCESS, run 40532148795; controle en zip groen, browser/homepage overgeslagen volgens bestaande workflow |
+
+Op deze main zijn lokaal opnieuw 113 HTML-bestanden/44 onderdelen en de
+50/39 browsermodules gecontroleerd: geen fouten. De volledige routematrix
+(100 touch-/toetsenbordcombinaties in Chromium/WebKit) en de 60 korte-viewport-
+gevallen zijn opnieuw geslaagd, exit 0 (`main-navigation.txt`). De brede
+gecombineerde lokale ingangen hebben eveneens exit 0: Rekenhuis, Rekenlab,
+mobile (inclusief 160 4B-gevallen/16 reeksen), taal (80 invoerproeven plus
+320 verhoudingengevallen/16 reeksen) en reflow.
+
+**Open acceptatiepunt:** de schermlezerproef uit ontwerp §7 is niet aantoonbaar
+uitgevoerd. Ook de PR-beschrijving noemt haar nog open. Axe en de
+toegankelijkheidsboom vervangen deze proef niet. De merge is dus een feit,
+maar volledige afronding van alle ontwerpacceptatie kan niet worden geclaimd.
+In deze omgeving is geen Orca beschikbaar; er is geen schermlezerresultaat
+verzonnen. Fysieke apparaten en leerlingacceptatie zijn eveneens niet uitgevoerd.
+De afzonderlijk aangetoonde lokale WebKit-26-vastloper blijft de eerder beschreven
+beperking; de vastgelegde CI-WebKit-18-ingangen zijn groen.
+
+#246 is inmiddels vernieuwd tot `dc60ab49b1a2ee36eac83ca9e31bc6e78dc84d6a`
+en blijft concept. Tegen deze main bestaat nu één tekstconflict in
+`bronnen/rekenlab/tests/browser-mobile.cjs`: behoud zowel de navigatieaanroep als
+de 4B-/4C-matrices. Een aparte lokale checkout heeft dit zo opgelost; geen
+remote branch is gewijzigd. De 58-modulebouwcontrole is groen. Ook alle 50 Chromium-routes en alle 47
+doelen zijn na deze lokale oplossing gecontroleerd: exit 0 (`main-246-routes.txt`).
+De volledige nieuwe 4C-regressie is hier niet herhaald; #246 houdt zijn eigen
+vrijgavepoort. Het oorspronkelijke
+conflictvrije resultaat hierboven geldt uitsluitend voor de oudere head `6720593`.
+Zie `main-246-merge.txt` en de lokale oplossingspatch. Er is geen handmatige
+publicatie uitgevoerd of gestart.
