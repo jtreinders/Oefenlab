@@ -71,6 +71,18 @@ De [dekkings- en overlapreview](dekking-en-overlap.md) beschrijft de primaire de
 
 Dit is technische acceptatie voor de integratie naar 47 vaardigheden. D01–D07, leerlingproef, psychometrische onafhankelijkheid en formele 1F/2F-normering blijven open. Het historische 40-doelenpakket is geen acceptatiebewijs voor 47 doelen.
 
-**Lokaal eindadvies: technisch GO voor integratie naar 47 vaardigheden. Alle vereiste lokale combinaties en regressies zijn geslaagd; .008 blijft NO-GO voor activering.** De PR kan uit concept. Een merge vereist vervolgens groene relevante GitHub-checks, een hercontrole van actuele main/diff/afhankelijkheden en de overige voorwaarden van AGENTS.md. De actuele CI- en PR-status worden op [PR #246](https://github.com/jtreinders/Oefenlab/pull/246) vastgelegd. Er is geen handmatige publicatie uitgevoerd.
+**Lokaal eindadvies: technisch GO voor integratie naar 47 vaardigheden. Alle vereiste lokale combinaties en regressies zijn geslaagd; .008 blijft NO-GO voor activering.**
+
+**Definitief vrijgaveadvies: NO-GO voor reviewvrijgave en merge zolang de vereiste GitHub-CI ontbreekt. PR #246 blijft concept.**
+
+Op commit `6e26868187211d388513e5ce710404e9cf836939` zijn na vrijgave uit concept drie vereiste workflows onmiddellijk door GitHub gestopt, vóór enige teststap (`steps: []`):
+
+- [Controle en zip, run 40494784879](https://github.com/jtreinders/Oefenlab/actions/runs/40494784879).
+- [Rekenlab, run 40494785024](https://github.com/jtreinders/Oefenlab/actions/runs/40494785024).
+- [Rekenhuis, run 40494784968](https://github.com/jtreinders/Oefenlab/actions/runs/40494784968).
+
+Alle drie melden: “The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings”. Bewijs: [Rekenlab](resultaten/ci-rekenlab-annotaties.json), [algemene controle](resultaten/ci-controle-annotaties.json), [Rekenhuis](resultaten/ci-rekenhuis-annotaties.json). Dit zijn niet uitgevoerde CI-tests; de lokale groene resultaten vervangen die vereiste CI niet.
+
+De PR is daarop teruggezet naar concept. Nodig voor vrijgave: de repository-eigenaar herstelt de GitHub Actions-betalings-/bestedingsblokkade; daarna de bestaande controles opnieuw op de definitieve PR-head laten slagen en actuele main/diff/afhankelijkheden hercontroleren volgens AGENTS.md. Er is geen billing-, workflow-, hosting- of secretwijziging uitgevoerd, geen controle omzeild, niet gemergd en niet handmatig gepubliceerd. De actuele status staat op [PR #246](https://github.com/jtreinders/Oefenlab/pull/246).
 
 [Browserbeelden en toelichting](beelden/README.md). [SHA-256-manifest van de gecontroleerde productiebestanden](productiebestanden-sha256.json).

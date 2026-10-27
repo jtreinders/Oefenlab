@@ -2,7 +2,7 @@
 
 Dit pakket hoort bij de bestaande integratiebranch `codex/issue-230-procentintegratie`.
 Nieuwe sessies gebruiken generatorversie 2.6.0 met 47 actieve vaardigheden.
-`rk.v.008` blijft inactief. Het definitieve lokale advies is **technisch GO**. Alle lokale eindcontroles zijn geslaagd. Zie [testverslag.md](testverslag.md) voor de feitelijke uitslagen en vrijgavegrenzen; merge vereist daarnaast de relevante groene GitHub-checks.
+`rk.v.008` blijft inactief. Het lokale advies is **technisch GO**. Het definitieve vrijgaveadvies is **NO-GO**: GitHub start de vereiste CI-jobs niet wegens een betalings-/bestedingsblokkade. PR #246 blijft concept. Alle lokale eindcontroles zijn geslaagd. Zie [testverslag.md](testverslag.md) voor uitslagen, exacte foutmelding en runlinks.
 
 - `dekking-en-overlap.md`: bewijs per doel, afbakening en de gerepareerde .010-dekkingsfout.
 - `samenloop.md`: review van actuele main en andere open PR's.

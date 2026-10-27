@@ -13,3 +13,5 @@ De bestaande nachtpublicatie is de enige toegestane publicatieroute na een event
 Hercontrole op 27 oktober: main en PR-head zijn ongewijzigd. Nieuw concept #248 bouwt zelfstandige 4D-bronmakers; die vallen buiten deze integratie en worden hier niet geactiveerd. Geen noodzakelijke voorganger. #237 betreft Weerlab.
 
 Laatste inventarisatie op 27 oktober: #249/#251/#254 zijn zelfstandige ontwerpen voor winkel/huis/album, #250 is een didactische inventarisatie en #252/#253 zijn audits. Hun bestandslijsten bevatten uitsluitend overdrachtsdocumentatie, schetsen en auditbestanden. Geen runtimevoorganger of conflict met deze integratie. Main staat nog steeds op b13870e; #246 had vóór deze oplevering nog de oorspronkelijke head 6720593. De andere branches zijn niet gewijzigd.
+
+Vrijgavecontrole: de lokale integratie is gepusht als 6e26868, maar de vereiste CI op die commit is door GitHub vóór de teststart geblokkeerd wegens accountbetalingen/bestedingslimiet. De PR is teruggezet naar concept; er is niet gemergd. Zie het eindverslag.
