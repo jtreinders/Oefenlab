@@ -1,0 +1,6247 @@
+{
+  "browser": "154.0.8037.57",
+  "results": [
+    {
+      "path": "index.html",
+      "url": "http://127.0.0.1:8000/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 244.390625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 233.671875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "index.html",
+      "url": "http://127.0.0.1:8000/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 244.390625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 286.453125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  ".is-active"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile is-active\" href=\"#\" aria-label=\"Toon alle vakken\" data-filter-vak=\"all\" style=\"--accent: #16233b;\" aria-current=\"true\">Alles</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Open Reken & Bouw\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Meer informatie over Wiskunde\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"wiskunde/info.html\" aria-label=\"Meer informatie over Wiskunde\">Over dit vak</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Meer informatie over Rekenen\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"rekenen/info.html\" aria-label=\"Meer informatie over Rekenen\">Over dit vak</a>"
+              },
+              {
+                "target": [
+                  "section[aria-labelledby=\"result-vak-natuurkunde\"] > .subject-info-link[href$=\"info.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"natuurkunde/info.html\" aria-label=\"Meer informatie over Natuurkunde\">Over dit vak</a>"
+              },
+              {
+                "target": [
+                  "section[aria-labelledby=\"result-vak-scheikunde\"] > .subject-info-link[href$=\"info.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"scheikunde/info.html\" aria-label=\"Meer informatie over Scheikunde\">Over dit vak</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Meer informatie over Biologie\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"biologie/info.html\" aria-label=\"Meer informatie over Biologie\">Over dit vak</a>"
+              },
+              {
+                "target": [
+                  "section[aria-labelledby=\"result-vak-aardrijkskunde\"] > .subject-info-link[href$=\"info.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"aardrijkskunde/info.html\" aria-label=\"Meer informatie over Aardrijkskunde\">Over dit vak</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Meer informatie over Engels\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"engels/info.html\" aria-label=\"Meer informatie over Engels\">Over dit vak</a>"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 43
+          }
+        ]
+      },
+      "screenshot": "index-390.png"
+    },
+    {
+      "path": "index.html",
+      "url": "http://127.0.0.1:8000/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 120.96875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 196.765625,
+          "h": 43.5
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "index.html",
+      "url": "http://127.0.0.1:8000/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 244.390625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 233.671875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#wiskunde",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 244.390625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 233.671875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#wiskunde",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 244.390625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 286.453125,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  "a[href=\"#\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"#\" aria-label=\"Toon alle vakken\" data-filter-vak=\"all\" style=\"--accent: #16233b;\">Alles</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Open Reken & Bouw\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Meer informatie over Wiskunde\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"wiskunde/info.html\" aria-label=\"Meer informatie over Wiskunde\">Over dit vak</a>"
+              },
+              {
+                "target": [
+                  "a[aria-label=\"Meer informatie over Rekenen\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"rekenen/info.html\" aria-label=\"Meer informatie over Rekenen\">Over dit vak</a>"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 15
+          }
+        ]
+      },
+      "screenshot": "wiskunde_index-390.png"
+    },
+    {
+      "path": "wiskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#wiskunde",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 120.96875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 196.765625,
+          "h": 43.5
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#wiskunde",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Vergelijkingen oplossen",
+          "w": 205.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Kwadratische vergelijkingen",
+          "w": 244.390625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Geodriehoek",
+          "w": 110.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Koershoekmeter",
+          "w": 144.421875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Vlakke figuren",
+          "w": 124.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenhuis",
+          "w": 90.25,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Rekenmachinehelpdesk fx-82NL+",
+          "w": 233.671875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#natuurkunde",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#natuurkunde",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  "a[href=\"#\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"#\" aria-label=\"Toon alle vakken\" data-filter-vak=\"all\" style=\"--accent: #16233b;\">Alles</a>"
+              },
+              {
+                "target": [
+                  "a[href=\"rekenen/start/index.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>"
+              },
+              {
+                "target": [
+                  ".subject-info-link"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"natuurkunde/info.html\" aria-label=\"Meer informatie over Natuurkunde\">Over dit vak</a>"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 17
+          }
+        ]
+      },
+      "screenshot": "natuurkunde_index-390.png"
+    },
+    {
+      "path": "natuurkunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#natuurkunde",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#natuurkunde",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Waterlab",
+          "w": 78.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "NaSk Startlab",
+          "w": 120.109375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Schakelingenlab",
+          "w": 142.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Practicum elektriciteit",
+          "w": 191.75,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Verkeerslab",
+          "w": 103.296875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten tekenen",
+          "w": 153.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Krachten samenstellen",
+          "w": 199.28125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Hefbomen en katrollen",
+          "w": 197.03125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Druk",
+          "w": 41.3125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections",
+          "w": 97.796875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reflections Kleur",
+          "w": 147.8125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Animatie Straling",
+          "w": 148.96875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Gaslab",
+          "w": 59.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Materialenlab",
+          "w": 119.1875,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#scheikunde",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Buffers",
+          "w": 64.734375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Amfolyten",
+          "w": 90.375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Enzymen",
+          "w": 79.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Daniellcel",
+          "w": 247.234375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Accu en brandstofcel",
+          "w": 232.34375,
+          "h": 43.5
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#scheikunde",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Buffers",
+          "w": 64.734375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Amfolyten",
+          "w": 90.375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Enzymen",
+          "w": 79.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Daniellcel",
+          "w": 247.234375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Accu en brandstofcel",
+          "w": 232.34375,
+          "h": 43.5
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  "a[href=\"#\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"#\" aria-label=\"Toon alle vakken\" data-filter-vak=\"all\" style=\"--accent: #16233b;\">Alles</a>"
+              },
+              {
+                "target": [
+                  "a[href=\"rekenen/start/index.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>"
+              },
+              {
+                "target": [
+                  ".subject-info-link"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"scheikunde/info.html\" aria-label=\"Meer informatie over Scheikunde\">Over dit vak</a>"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 16
+          }
+        ]
+      },
+      "screenshot": "scheikunde_index-390.png"
+    },
+    {
+      "path": "scheikunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#scheikunde",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Buffers",
+          "w": 64.734375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Amfolyten",
+          "w": 90.375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Enzymen",
+          "w": 79.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Daniellcel",
+          "w": 159.421875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Accu en brandstofcel",
+          "w": 183.671875,
+          "h": 43.5
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#scheikunde",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenonderzoekslab",
+          "w": 192.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Stoffenlab",
+          "w": 91.265625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Scheidingslab",
+          "w": 121.59375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Deeltjeslab",
+          "w": 96.21875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Formulelab",
+          "w": 97.65625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Reactielab",
+          "w": 91.0625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Meetlab",
+          "w": 70.546875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Massalab",
+          "w": 82.984375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Titreerlab",
+          "w": 83.859375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Buffers",
+          "w": 64.734375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Amfolyten",
+          "w": 90.375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Enzymen",
+          "w": 79.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Daniellcel",
+          "w": 247.234375,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Elektrochemielab · Accu en brandstofcel",
+          "w": 232.34375,
+          "h": 43.5
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "biologie/index.html",
+      "url": "http://127.0.0.1:8000/index.html#biologie",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Spijsverteringslab",
+          "w": 157.46875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Bloedsomlooplab",
+          "w": 150.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Ecosysteemlab",
+          "w": 132.15625,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "biologie/index.html",
+      "url": "http://127.0.0.1:8000/index.html#biologie",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Spijsverteringslab",
+          "w": 157.46875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Bloedsomlooplab",
+          "w": 150.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Ecosysteemlab",
+          "w": 132.15625,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  "a[href=\"#\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"#\" aria-label=\"Toon alle vakken\" data-filter-vak=\"all\" style=\"--accent: #16233b;\">Alles</a>"
+              },
+              {
+                "target": [
+                  "a[href=\"rekenen/start/index.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>"
+              },
+              {
+                "target": [
+                  ".subject-info-link"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"biologie/info.html\" aria-label=\"Meer informatie over Biologie\">Over dit vak</a>"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 13
+          }
+        ]
+      },
+      "screenshot": "biologie_index-390.png"
+    },
+    {
+      "path": "biologie/index.html",
+      "url": "http://127.0.0.1:8000/index.html#biologie",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Spijsverteringslab",
+          "w": 157.46875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Bloedsomlooplab",
+          "w": 150.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Ecosysteemlab",
+          "w": 132.15625,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "biologie/index.html",
+      "url": "http://127.0.0.1:8000/index.html#biologie",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Spijsverteringslab",
+          "w": 157.46875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Bloedsomlooplab",
+          "w": 150.703125,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Ecosysteemlab",
+          "w": 132.15625,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "aardrijkskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#aardrijkskunde",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Sahel",
+          "w": 140.765625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Groningen",
+          "w": 182.6875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Weerlab",
+          "w": 71.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "aardrijkskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#aardrijkskunde",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Sahel",
+          "w": 140.765625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Groningen",
+          "w": 182.6875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Weerlab",
+          "w": 71.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  "a[href=\"#\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"#\" aria-label=\"Toon alle vakken\" data-filter-vak=\"all\" style=\"--accent: #16233b;\">Alles</a>"
+              },
+              {
+                "target": [
+                  "a[href=\"rekenen/start/index.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>"
+              },
+              {
+                "target": [
+                  ".subject-info-link"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"aardrijkskunde/info.html\" aria-label=\"Meer informatie over Aardrijkskunde\">Over dit vak</a>"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 12
+          }
+        ]
+      },
+      "screenshot": "aardrijkskunde_index-390.png"
+    },
+    {
+      "path": "aardrijkskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#aardrijkskunde",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Sahel",
+          "w": 140.765625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Groningen",
+          "w": 182.6875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Weerlab",
+          "w": 71.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "aardrijkskunde/index.html",
+      "url": "http://127.0.0.1:8000/index.html#aardrijkskunde",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Sahel",
+          "w": 140.765625,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Boerenlab Groningen",
+          "w": 182.6875,
+          "h": 22
+        },
+        {
+          "selector": "a.app-link",
+          "text": "Weerlab",
+          "w": 71.53125,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "engels/index.html",
+      "url": "http://127.0.0.1:8000/index.html#engels",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Engelse literatuur",
+          "w": 152.609375,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "engels/index.html",
+      "url": "http://127.0.0.1:8000/index.html#engels",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Engelse literatuur",
+          "w": 152.609375,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  "a[href=\"#\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"#\" aria-label=\"Toon alle vakken\" data-filter-vak=\"all\" style=\"--accent: #16233b;\">Alles</a>"
+              },
+              {
+                "target": [
+                  "a[href=\"rekenen/start/index.html\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"tile\" href=\"rekenen/start/index.html\" aria-label=\"Open Reken &amp; Bouw\" style=\"--accent: #0e7490;\">Rekenen</a>"
+              },
+              {
+                "target": [
+                  ".subject-info-link"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<a class=\"subject-info-link\" href=\"engels/info.html\" aria-label=\"Meer informatie over Engels\">Over dit vak</a>"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 11
+          }
+        ]
+      },
+      "screenshot": "engels_index-390.png"
+    },
+    {
+      "path": "engels/index.html",
+      "url": "http://127.0.0.1:8000/index.html#engels",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Engelse literatuur",
+          "w": 152.609375,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "engels/index.html",
+      "url": "http://127.0.0.1:8000/index.html#engels",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.app-link",
+          "text": "Engelse literatuur",
+          "w": 152.609375,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Over Oefenlab",
+          "w": 107.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Voor docenten",
+          "w": 108.171875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Disclaimer & privacy",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Contact",
+          "w": 58.0625,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "rekenen/start/index.html",
+      "url": "http://127.0.0.1:8000/rekenen/start/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Reken & Bouw – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "#meer",
+          "text": "Bekijk de volledige uitleg",
+          "w": 187.6875,
+          "h": 25.5
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "rekenen/start/index.html",
+      "url": "http://127.0.0.1:8000/rekenen/start/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Reken & Bouw – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "#meer",
+          "text": "Bekijk de volledige uitleg",
+          "w": 187.6875,
+          "h": 25.5
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 6
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": 1
+          }
+        ]
+      },
+      "screenshot": "rekenen_start_index-390.png"
+    },
+    {
+      "path": "rekenen/start/index.html",
+      "url": "http://127.0.0.1:8000/rekenen/start/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Reken & Bouw – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "#meer",
+          "text": "Bekijk de volledige uitleg",
+          "w": 187.6875,
+          "h": 25.5
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "rekenen/start/index.html",
+      "url": "http://127.0.0.1:8000/rekenen/start/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Reken & Bouw – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "#meer",
+          "text": "Bekijk de volledige uitleg",
+          "w": 187.6875,
+          "h": 25.5
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/geodriehoek.html",
+      "url": "http://127.0.0.1:8000/wiskunde/geodriehoek.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Geodriehoek oefenen",
+      "overflow": [
+        {
+          "selector": "#b-oef-scene",
+          "text": "M765432101234567101702016030150401405013060120701108010090901008011070120601305014040",
+          "right": 336.2859516143799
+        },
+        {
+          "selector": "g.",
+          "text": "7654321012345671017020160301504014050130601207011080100909010080110701206013050140401",
+          "right": 336.2859344482422
+        },
+        {
+          "selector": "g.geo",
+          "text": "7654321012345671017020160301504014050130601207011080100909010080110701206013050140401",
+          "right": 336.2859344482422
+        },
+        {
+          "selector": "polygon.g-body",
+          "text": "",
+          "right": 336.28594970703125
+        },
+        {
+          "selector": "g.",
+          "text": "7654321012345671017020160301504014050130601207011080100909010080110701206013050140401",
+          "right": 326.9441833496094
+        }
+      ],
+      "small": [
+        {
+          "selector": "#o-magnet",
+          "text": "",
+          "w": 22,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/geodriehoek.html",
+      "url": "http://127.0.0.1:8000/wiskunde/geodriehoek.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Geodriehoek oefenen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "#o-magnet",
+          "text": "",
+          "w": 22,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 56
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": 3
+          }
+        ]
+      },
+      "screenshot": "wiskunde_geodriehoek-390.png"
+    },
+    {
+      "path": "wiskunde/geodriehoek.html",
+      "url": "http://127.0.0.1:8000/wiskunde/geodriehoek.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Geodriehoek oefenen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "#o-magnet",
+          "text": "",
+          "w": 22,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/geodriehoek.html",
+      "url": "http://127.0.0.1:8000/wiskunde/geodriehoek.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Geodriehoek oefenen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "#o-magnet",
+          "text": "",
+          "w": 22,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/rekenhuis/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/rekenhuis/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Rekenhuis · Maak er jouw plek van",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Rekenen",
+          "w": 140.234375,
+          "h": 22
+        },
+        {
+          "selector": "a.ol-btn-ghost",
+          "text": "Open het volledige album",
+          "w": 244.140625,
+          "h": 41
+        },
+        {
+          "selector": "a.",
+          "text": "Vergelijk de boom · fase 4C",
+          "w": 205.65625,
+          "h": 21
+        },
+        {
+          "selector": "#mastery",
+          "text": "",
+          "w": 17.09375,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/rekenhuis/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/rekenhuis/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Rekenhuis · Maak er jouw plek van",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Rekenen",
+          "w": 140.234375,
+          "h": 22
+        },
+        {
+          "selector": "a.ol-btn-ghost",
+          "text": "Open het volledige album",
+          "w": 244.140625,
+          "h": 41
+        },
+        {
+          "selector": "a.",
+          "text": "Open de speelbare voorbeeldtuin · fase 4D",
+          "w": 320.28125,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Vergelijk de boom · fase 4C",
+          "w": 205.65625,
+          "h": 21
+        },
+        {
+          "selector": "#mastery",
+          "text": "",
+          "w": 21.9375,
+          "h": 22
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 2
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 7
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": 2
+          }
+        ]
+      },
+      "screenshot": "wiskunde_rekenhuis_index-390.png"
+    },
+    {
+      "path": "wiskunde/rekenhuis/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/rekenhuis/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Rekenhuis · Maak er jouw plek van",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Rekenen",
+          "w": 140.234375,
+          "h": 22
+        },
+        {
+          "selector": "a.ol-btn-ghost",
+          "text": "Open het volledige album",
+          "w": 244.140625,
+          "h": 41
+        },
+        {
+          "selector": "a.",
+          "text": "Open de begeleide docenttest met afvinklijst en export",
+          "w": 411.21875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Open de speelbare voorbeeldtuin · fase 4D",
+          "w": 320.28125,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Vergelijk de boom · fase 4C",
+          "w": 205.65625,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Open ontwerpproef 4B · starttuin en Cozy & Nature",
+          "w": 381.28125,
+          "h": 21
+        },
+        {
+          "selector": "#mastery",
+          "text": "",
+          "w": 21.109375,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/rekenhuis/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/rekenhuis/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Rekenhuis · Maak er jouw plek van",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Rekenen",
+          "w": 140.234375,
+          "h": 22
+        },
+        {
+          "selector": "a.ol-btn-ghost",
+          "text": "Open het volledige album",
+          "w": 244.140625,
+          "h": 41
+        },
+        {
+          "selector": "a.",
+          "text": "Open de begeleide docenttest met afvinklijst en export",
+          "w": 411.21875,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Open de speelbare voorbeeldtuin · fase 4D",
+          "w": 320.28125,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Vergelijk de boom · fase 4C",
+          "w": 205.65625,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Open ontwerpproef 4B · starttuin en Cozy & Nature",
+          "w": 381.28125,
+          "h": 21
+        },
+        {
+          "selector": "#mastery",
+          "text": "",
+          "w": 21.109375,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/vergelijkingen/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/vergelijkingen/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Vergelijkingen oplossen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Wiskunde",
+          "w": 146.703125,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/vergelijkingen/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/vergelijkingen/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Vergelijkingen oplossen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Wiskunde",
+          "w": 146.703125,
+          "h": 22
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 3
+          }
+        ]
+      },
+      "screenshot": "wiskunde_vergelijkingen_index-390.png"
+    },
+    {
+      "path": "wiskunde/vergelijkingen/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/vergelijkingen/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Vergelijkingen oplossen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Wiskunde",
+          "w": 146.703125,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "wiskunde/vergelijkingen/index.html",
+      "url": "http://127.0.0.1:8000/wiskunde/vergelijkingen/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Vergelijkingen oplossen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Wiskunde",
+          "w": 146.703125,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/nask-startlab/index.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/nask-startlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "NaSk Startlab – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 201.28125,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Verder met Stoffenlab →",
+          "w": 185.0625,
+          "h": 25.5
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/nask-startlab/index.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/nask-startlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "NaSk Startlab – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 201.28125,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Verder met Stoffenlab →",
+          "w": 185.0625,
+          "h": 25.5
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 11
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": 3
+          }
+        ]
+      },
+      "screenshot": "natuurkunde_nask-startlab_index-390.png"
+    },
+    {
+      "path": "natuurkunde/nask-startlab/index.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/nask-startlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "NaSk Startlab – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 201.28125,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Verder met Stoffenlab →",
+          "w": 185.0625,
+          "h": 25.5
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/nask-startlab/index.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/nask-startlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "NaSk Startlab – Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 201.28125,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Verder met Stoffenlab →",
+          "w": 185.0625,
+          "h": 25.5
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/druk.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/druk.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Druk · Oefenlab",
+      "overflow": [
+        {
+          "selector": "#scene",
+          "text": "Proef AF = 200 NA = 100 cm²p = 2 N/cm²Proef BF = 200 NA = 200 cm²p = 1 N/cm²",
+          "right": 746
+        },
+        {
+          "selector": "#drawing",
+          "text": "Proef AF = 200 NA = 100 cm²p = 2 N/cm²Proef BF = 200 NA = 200 cm²p = 1 N/cm²",
+          "right": 725.2469482421875
+        },
+        {
+          "selector": "rect.",
+          "text": "",
+          "right": 366.2554626464844
+        },
+        {
+          "selector": "text.label",
+          "text": "Proef B",
+          "right": 598.0972900390625
+        },
+        {
+          "selector": "rect.",
+          "text": "",
+          "right": 725.2469482421875
+        },
+        {
+          "selector": "rect.",
+          "text": "",
+          "right": 668.705810546875
+        },
+        {
+          "selector": "text.forceLabel",
+          "text": "F = 200 N",
+          "right": 603.5269165039062
+        },
+        {
+          "selector": "text.",
+          "text": "A = 200 cm²",
+          "right": 610.9879760742188
+        },
+        {
+          "selector": "text.",
+          "text": "p = 1 N/cm²",
+          "right": 607.4567260742188
+        }
+      ],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/druk.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/druk.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Druk · Oefenlab",
+      "overflow": [
+        {
+          "selector": "#scene",
+          "text": "Proef AF = 200 NA = 100 cm²p = 2 N/cm²Proef BF = 200 NA = 200 cm²p = 1 N/cm²",
+          "right": 746
+        },
+        {
+          "selector": "#drawing",
+          "text": "Proef AF = 200 NA = 100 cm²p = 2 N/cm²Proef BF = 200 NA = 200 cm²p = 1 N/cm²",
+          "right": 725.2469482421875
+        },
+        {
+          "selector": "text.label",
+          "text": "Proef B",
+          "right": 598.0972900390625
+        },
+        {
+          "selector": "rect.",
+          "text": "",
+          "right": 725.2469482421875
+        },
+        {
+          "selector": "rect.",
+          "text": "",
+          "right": 668.705810546875
+        },
+        {
+          "selector": "text.forceLabel",
+          "text": "F = 200 N",
+          "right": 603.5269165039062
+        },
+        {
+          "selector": "text.",
+          "text": "A = 200 cm²",
+          "right": 610.9879760742188
+        },
+        {
+          "selector": "text.",
+          "text": "p = 1 N/cm²",
+          "right": 607.4567260742188
+        }
+      ],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 5
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": 1
+          }
+        ]
+      },
+      "screenshot": "natuurkunde_druk-390.png"
+    },
+    {
+      "path": "natuurkunde/druk.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/druk.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Druk · Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/druk.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/druk.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Druk · Oefenlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/schakelingenlab/schakelingenlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 674,
+      "title": "Schakelingenlab – gelijkstroom",
+      "overflow": [
+        {
+          "selector": "#btnMeas",
+          "text": "Meettabel",
+          "right": 420.828125
+        },
+        {
+          "selector": "#btnSave",
+          "text": "Opslaan",
+          "right": 508.40625
+        },
+        {
+          "selector": "#btnLoad",
+          "text": "Openen",
+          "right": 593.78125
+        },
+        {
+          "selector": "#btnClear",
+          "text": "Alles wissen",
+          "right": 673.65625
+        }
+      ],
+      "small": [
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkLabels",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkValues",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkPower",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkSound",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#tEnv",
+          "text": "",
+          "w": 154,
+          "h": 16
+        },
+        {
+          "selector": "#lEnv",
+          "text": "",
+          "w": 154,
+          "h": 16
+        },
+        {
+          "selector": "#zin",
+          "text": "+",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zout",
+          "text": "−",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zreset",
+          "text": "⟲",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 204.3125,
+          "h": 31
+        },
+        {
+          "selector": "#btnMeas",
+          "text": "Meettabel",
+          "w": 92.296875,
+          "h": 34
+        },
+        {
+          "selector": "#btnSave",
+          "text": "Opslaan",
+          "w": 79.578125,
+          "h": 34
+        },
+        {
+          "selector": "#btnLoad",
+          "text": "Openen",
+          "w": 77.375,
+          "h": 34
+        }
+      ],
+      "custom": [],
+      "screenshot": "natuurkunde_schakelingenlab_schakelingenlab-320.png"
+    },
+    {
+      "path": "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/schakelingenlab/schakelingenlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 674,
+      "title": "Schakelingenlab – gelijkstroom",
+      "overflow": [
+        {
+          "selector": "#btnMeas",
+          "text": "Meettabel",
+          "right": 420.828125
+        },
+        {
+          "selector": "#btnSave",
+          "text": "Opslaan",
+          "right": 508.40625
+        },
+        {
+          "selector": "#btnLoad",
+          "text": "Openen",
+          "right": 593.78125
+        },
+        {
+          "selector": "#btnClear",
+          "text": "Alles wissen",
+          "right": 673.65625
+        }
+      ],
+      "small": [
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkLabels",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkValues",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkPower",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkSound",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#tEnv",
+          "text": "",
+          "w": 154,
+          "h": 16
+        },
+        {
+          "selector": "#lEnv",
+          "text": "",
+          "w": 154,
+          "h": 16
+        },
+        {
+          "selector": "#zin",
+          "text": "+",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zout",
+          "text": "−",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zreset",
+          "text": "⟲",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 204.3125,
+          "h": 31
+        },
+        {
+          "selector": "#btnMeas",
+          "text": "Meettabel",
+          "w": 92.296875,
+          "h": 34
+        },
+        {
+          "selector": "#btnSave",
+          "text": "Opslaan",
+          "w": 79.578125,
+          "h": 34
+        },
+        {
+          "selector": "#btnLoad",
+          "text": "Openen",
+          "w": 77.375,
+          "h": 34
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".tgroup:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #6a7f96, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<div class=\"tgroup\">Bronnen</div>"
+              },
+              {
+                "target": [
+                  ".tgroup:nth-child(6)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #6a7f96, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<div class=\"tgroup\">Weerstanden en lampjes</div>"
+              },
+              {
+                "target": [
+                  ".card:nth-child(1) > h3"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #6a7f96, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<h3>Stroom tonen als</h3>"
+              },
+              {
+                "target": [
+                  ".card:nth-child(1) > .seg > label:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #3478c0, background color: #eaf2fb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<label><input type=\"radio\" name=\"flow\" value=\"e\" checked=\"\"><span class=\"ic\">●</span> Elektronen</label>"
+              },
+              {
+                "target": [
+                  ".card:nth-child(2) > h3"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #6a7f96, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<h3>Weergave</h3>"
+              },
+              {
+                "target": [
+                  ".row > label:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #3478c0, background color: #eaf2fb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<label><input type=\"radio\" name=\"view\" value=\"real\" checked=\"\"> Realistisch</label>"
+              },
+              {
+                "target": [
+                  ".card:nth-child(3) > h3"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #6a7f96, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<h3>Tonen en horen</h3>"
+              },
+              {
+                "target": [
+                  ".chk > label:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #3478c0, background color: #eaf2fb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<label><input type=\"checkbox\" id=\"chkLabels\" checked=\"\"> Namen</label>"
+              },
+              {
+                "target": [
+                  "label:nth-child(4)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #3478c0, background color: #eaf2fb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<label><input type=\"checkbox\" id=\"chkSound\" checked=\"\"> Geluid</label>"
+              },
+              {
+                "target": [
+                  ".card:nth-child(4) > h3"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #6a7f96, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<h3>Omgeving</h3>"
+              },
+              {
+                "target": [
+                  "#lDesc"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #6a7f96, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "html": "<div class=\"hint\" id=\"lDesc\">kamerlicht</div>"
+              }
+            ]
+          },
+          {
+            "id": "label",
+            "impact": "critical",
+            "help": "Form elements must have labels",
+            "nodes": [
+              {
+                "target": [
+                  "#tEnv"
+                ],
+                "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+                "html": "<input type=\"range\" id=\"tEnv\" min=\"-10\" max=\"150\" step=\"1\" value=\"20\">"
+              },
+              {
+                "target": [
+                  "#lEnv"
+                ],
+                "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+                "html": "<input type=\"range\" id=\"lEnv\" min=\"-1\" max=\"5\" step=\"0.02\" value=\"2.48\">"
+              }
+            ]
+          },
+          {
+            "id": "meta-viewport",
+            "impact": "moderate",
+            "help": "Zooming and scaling must not be disabled",
+            "nodes": [
+              {
+                "target": [
+                  "meta[name=\"viewport\"]"
+                ],
+                "summary": "Fix any of the following:\n  user-scalable=no on <meta> tag disables zooming on mobile devices",
+                "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">"
+              }
+            ]
+          },
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "help": "Scrollable region must have keyboard access",
+            "nodes": [
+              {
+                "target": [
+                  "#toolbox"
+                ],
+                "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+                "html": "<div id=\"toolbox\">"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 6
+          }
+        ]
+      },
+      "screenshot": "natuurkunde_schakelingenlab_schakelingenlab-390.png"
+    },
+    {
+      "path": "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/schakelingenlab/schakelingenlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Schakelingenlab – gelijkstroom",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkLabels",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkValues",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkPower",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkSound",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#tEnv",
+          "text": "",
+          "w": 154,
+          "h": 16
+        },
+        {
+          "selector": "#lEnv",
+          "text": "",
+          "w": 154,
+          "h": 16
+        },
+        {
+          "selector": "#zin",
+          "text": "+",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zout",
+          "text": "−",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zreset",
+          "text": "⟲",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 204.3125,
+          "h": 31
+        },
+        {
+          "selector": "#btnMeas",
+          "text": "Meettabel",
+          "w": 92.296875,
+          "h": 34
+        },
+        {
+          "selector": "#btnSave",
+          "text": "Opslaan",
+          "w": 79.578125,
+          "h": 34
+        },
+        {
+          "selector": "#btnLoad",
+          "text": "Openen",
+          "w": 77.375,
+          "h": 34
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "url": "http://127.0.0.1:8000/natuurkunde/schakelingenlab/schakelingenlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Schakelingenlab – gelijkstroom",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkLabels",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkValues",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkPower",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#chkSound",
+          "text": "",
+          "w": 13,
+          "h": 13
+        },
+        {
+          "selector": "#tEnv",
+          "text": "",
+          "w": 190,
+          "h": 16
+        },
+        {
+          "selector": "#lEnv",
+          "text": "",
+          "w": 190,
+          "h": 16
+        },
+        {
+          "selector": "#zin",
+          "text": "+",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zout",
+          "text": "−",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "#zreset",
+          "text": "⟲",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "selector": "a.",
+          "text": "← Terug naar Natuurkunde",
+          "w": 204.3125,
+          "h": 31
+        },
+        {
+          "selector": "#btnTidy",
+          "text": "✨ Netjes ordenen",
+          "w": 145.84375,
+          "h": 34
+        },
+        {
+          "selector": "#btnMeas",
+          "text": "Meettabel",
+          "w": 92.296875,
+          "h": 34
+        },
+        {
+          "selector": "#btnSave",
+          "text": "Opslaan",
+          "w": 79.578125,
+          "h": 34
+        },
+        {
+          "selector": "#btnLoad",
+          "text": "Openen",
+          "w": 77.375,
+          "h": 34
+        },
+        {
+          "selector": "#btnClear",
+          "text": "Alles wissen",
+          "w": 107.453125,
+          "h": 34
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/meetlab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/meetlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Meetlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.1875,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.3125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#nopred",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/meetlab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/meetlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Meetlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "summary.small",
+          "text": "De groene cirkel: waarom voorspel je eerst?",
+          "w": 320,
+          "h": 22.5625
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 12
+          }
+        ]
+      },
+      "screenshot": "scheikunde_meetlab-390.png"
+    },
+    {
+      "path": "scheikunde/meetlab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/meetlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Meetlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "summary.small",
+          "text": "De groene cirkel: waarom voorspel je eerst?",
+          "w": 698,
+          "h": 22.5625
+        },
+        {
+          "selector": "summary.",
+          "text": "Eigen mix voor de docent: kies zelf de onderdelen en de hulp",
+          "w": 698,
+          "h": 25.5
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/meetlab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/meetlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Meetlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Uitleg",
+          "w": 46.71875,
+          "h": 32
+        },
+        {
+          "selector": "button.link",
+          "text": "Vrij proberen",
+          "w": 92.328125,
+          "h": 32
+        },
+        {
+          "selector": "summary.small",
+          "text": "De groene cirkel: waarom voorspel je eerst?",
+          "w": 570.484375,
+          "h": 22.5625
+        },
+        {
+          "selector": "summary.",
+          "text": "Eigen mix voor de docent: kies zelf de onderdelen en de hulp",
+          "w": 570.484375,
+          "h": 25.5
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 14.484375,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/formulelab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/formulelab.html",
+      "status": 200,
+      "errors": [],
+      "width": 321,
+      "scroll": 321,
+      "title": "Formulelab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "#s-mol",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-simple",
+          "text": "",
+          "w": 14.1875,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-poly",
+          "text": "",
+          "w": 13.40625,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-rom",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-n2f",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-f2n",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-build",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-strictRoman",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-extraIons",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/formulelab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/formulelab.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Formulelab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "#s-mol",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-simple",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-poly",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-rom",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-n2f",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-f2n",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-build",
+          "text": "",
+          "w": 14.125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-strictRoman",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-extraIons",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 3
+          }
+        ]
+      },
+      "screenshot": "scheikunde_formulelab-390.png"
+    },
+    {
+      "path": "scheikunde/formulelab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/formulelab.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Formulelab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "summary.",
+          "text": "Eigen mix voor de docent: kies zelf soorten, richting en wer",
+          "w": 696,
+          "h": 25.5
+        },
+        {
+          "selector": "#s-mol",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-simple",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-poly",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-rom",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-n2f",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-f2n",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-build",
+          "text": "",
+          "w": 15.1875,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-strictRoman",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-extraIons",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/formulelab.html",
+      "url": "http://127.0.0.1:8000/scheikunde/formulelab.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Formulelab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "summary.",
+          "text": "Eigen mix voor de docent: kies zelf soorten, richting en wer",
+          "w": 568.484375,
+          "h": 25.5
+        },
+        {
+          "selector": "#s-mol",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-simple",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-poly",
+          "text": "",
+          "w": 15.09375,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-rom",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-n2f",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-f2n",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-build",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-strictRoman",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "#s-extraIons",
+          "text": "",
+          "w": 13,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        },
+        {
+          "selector": "input.",
+          "text": "",
+          "w": 15.328125,
+          "h": 15.328125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/buffers/index.html",
+      "url": "http://127.0.0.1:8000/scheikunde/buffers/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Buffers – Oefenlab scheikunde 6 vwo",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/buffers/index.html",
+      "url": "http://127.0.0.1:8000/scheikunde/buffers/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Buffers – Oefenlab scheikunde 6 vwo",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Open het titratiepracticum (proefversie)",
+          "w": 296.59375,
+          "h": 21
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 3
+          }
+        ]
+      },
+      "screenshot": "scheikunde_buffers_index-390.png"
+    },
+    {
+      "path": "scheikunde/buffers/index.html",
+      "url": "http://127.0.0.1:8000/scheikunde/buffers/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Buffers – Oefenlab scheikunde 6 vwo",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Open het bloedbufferpracticum (ontwikkelversie)",
+          "w": 363.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Open het titratiepracticum (proefversie)",
+          "w": 296.59375,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "scheikunde/buffers/index.html",
+      "url": "http://127.0.0.1:8000/scheikunde/buffers/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Buffers – Oefenlab scheikunde 6 vwo",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Scheikunde",
+          "w": 158.71875,
+          "h": 22
+        },
+        {
+          "selector": "a.",
+          "text": "Open het bloedbufferpracticum (ontwikkelversie)",
+          "w": 363.09375,
+          "h": 21
+        },
+        {
+          "selector": "a.",
+          "text": "Open het titratiepracticum (proefversie)",
+          "w": 296.59375,
+          "h": 21
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "biologie/ecosysteemlab.html",
+      "url": "http://127.0.0.1:8000/biologie/ecosysteemlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Ecosysteemlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Biologie",
+          "w": 137.796875,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "biologie/ecosysteemlab.html",
+      "url": "http://127.0.0.1:8000/biologie/ecosysteemlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Ecosysteemlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Biologie",
+          "w": 137.796875,
+          "h": 22
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": "critical",
+            "help": "Elements must only use supported ARIA attributes",
+            "nodes": [
+              {
+                "target": [
+                  "body"
+                ],
+                "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-pressed=\"true\"",
+                "html": "<body data-vak=\"biologie\" data-hab=\"bos\" data-tab=\"oefenen\" aria-pressed=\"true\">"
+              }
+            ]
+          }
+        ],
+        "incomplete": []
+      },
+      "screenshot": "biologie_ecosysteemlab-390.png"
+    },
+    {
+      "path": "biologie/ecosysteemlab.html",
+      "url": "http://127.0.0.1:8000/biologie/ecosysteemlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Ecosysteemlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Biologie",
+          "w": 137.796875,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "biologie/ecosysteemlab.html",
+      "url": "http://127.0.0.1:8000/biologie/ecosysteemlab.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Ecosysteemlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Biologie",
+          "w": 137.796875,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "aardrijkskunde/weerlab/index.html",
+      "url": "http://127.0.0.1:8000/aardrijkskunde/weerlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Weerlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Aardrijkskunde",
+          "w": 178.90625,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "aardrijkskunde/weerlab/index.html",
+      "url": "http://127.0.0.1:8000/aardrijkskunde/weerlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Weerlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Aardrijkskunde",
+          "w": 178.90625,
+          "h": 22
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "nodes": [
+              {
+                "target": [
+                  "g[data-onderdeel=\"achter\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<g data-onderdeel=\"achter\" class=\"wl-klik\" tabindex=\"0\" role=\"button\" aria-label=\"Achter de berg\" data-gekozen=\"nee\">"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-allowed-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 5
+          }
+        ]
+      },
+      "screenshot": "aardrijkskunde_weerlab_index-390.png"
+    },
+    {
+      "path": "aardrijkskunde/weerlab/index.html",
+      "url": "http://127.0.0.1:8000/aardrijkskunde/weerlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Weerlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Aardrijkskunde",
+          "w": 178.90625,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "aardrijkskunde/weerlab/index.html",
+      "url": "http://127.0.0.1:8000/aardrijkskunde/weerlab/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Weerlab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Aardrijkskunde",
+          "w": 178.90625,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "engels/engelse-literatuur.html",
+      "url": "http://127.0.0.1:8000/engels/engelse-literatuur.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Engelse literatuur oefenen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Engels",
+          "w": 131.265625,
+          "h": 22.6875
+        },
+        {
+          "selector": "#themeBtn",
+          "text": "◐ thema",
+          "w": 68.859375,
+          "h": 31.828125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "engels/engelse-literatuur.html",
+      "url": "http://127.0.0.1:8000/engels/engelse-literatuur.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Engelse literatuur oefenen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Engels",
+          "w": 131.265625,
+          "h": 22.6875
+        },
+        {
+          "selector": "#themeBtn",
+          "text": "◐ thema",
+          "w": 68.859375,
+          "h": 31.828125
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 5
+          }
+        ]
+      },
+      "screenshot": "engels_engelse-literatuur-390.png"
+    },
+    {
+      "path": "engels/engelse-literatuur.html",
+      "url": "http://127.0.0.1:8000/engels/engelse-literatuur.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Engelse literatuur oefenen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Engels",
+          "w": 131.265625,
+          "h": 22.6875
+        },
+        {
+          "selector": "#themeBtn",
+          "text": "◐ thema",
+          "w": 68.859375,
+          "h": 31.828125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "engels/engelse-literatuur.html",
+      "url": "http://127.0.0.1:8000/engels/engelse-literatuur.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Engelse literatuur oefenen",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Engels",
+          "w": 131.265625,
+          "h": 22.6875
+        },
+        {
+          "selector": "#themeBtn",
+          "text": "◐ thema",
+          "w": 68.859375,
+          "h": 31.828125
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "toetslab/index.html",
+      "url": "http://127.0.0.1:8000/toetslab/toetslab.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Toetslab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Oefentoetsen",
+          "w": 170.078125,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "toetslab/index.html",
+      "url": "http://127.0.0.1:8000/toetslab/toetslab.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Toetslab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Oefentoetsen",
+          "w": 170.078125,
+          "h": 22
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": []
+      },
+      "screenshot": "toetslab_index-390.png"
+    },
+    {
+      "path": "toetslab/index.html",
+      "url": "http://127.0.0.1:8000/toetslab/toetslab.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Toetslab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Oefentoetsen",
+          "w": 170.078125,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "toetslab/index.html",
+      "url": "http://127.0.0.1:8000/toetslab/toetslab.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Toetslab",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "← Terug naar Oefentoetsen",
+          "w": 170.078125,
+          "h": 22
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "leren/index.html",
+      "url": "http://127.0.0.1:8000/leren/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 320,
+      "scroll": 320,
+      "title": "Zo leer je dit",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "leren/index.html",
+      "url": "http://127.0.0.1:8000/leren/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 390,
+      "scroll": 390,
+      "title": "Zo leer je dit",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": [],
+      "axe": {
+        "version": "4.14.0",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": 1
+          }
+        ]
+      },
+      "screenshot": "leren_index-390.png"
+    },
+    {
+      "path": "leren/index.html",
+      "url": "http://127.0.0.1:8000/leren/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 768,
+      "scroll": 768,
+      "title": "Zo leer je dit",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    },
+    {
+      "path": "leren/index.html",
+      "url": "http://127.0.0.1:8000/leren/index.html",
+      "status": 200,
+      "errors": [],
+      "width": 1280,
+      "scroll": 1280,
+      "title": "Zo leer je dit",
+      "overflow": [],
+      "small": [
+        {
+          "selector": "a.",
+          "text": "←",
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "custom": []
+    }
+  ]
+}
