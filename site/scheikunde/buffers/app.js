@@ -1,3 +1,4 @@
+import {indicatorKleur} from './indicator.js';
 
 import {createBuffer,addReagent,evaluate,PAIRS} from "./buffer-engine.js";
 import {graphData,axisRange} from "./grafieken.js";
@@ -165,19 +166,32 @@ const ns='http://www.w3.org/2000/svg';
 function el(svg,tag,attrs,text){const x=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,String(v)));if(text!==undefined)x.textContent=text;svg.append(x);return x;}
 function drawParticles(r,p){
  const svg=$('deeltjes');svg.replaceChildren();
- el(svg,'rect',{x:5,y:5,width:410,height:195,rx:16,fill:'#f7f5ff',stroke:'#d6c8ed'});
- // All forms share one component scale: polyprotic by-species are explicitly grey.
- const ct=state.nTotal/state.volume,count=56,ac=Math.round(r.acid/ct*count),bc=Math.min(count-ac,Math.round(r.base/ct*count));
- for(let i=0;i<count;i++){
-  const acid=i<ac,base=i>=ac&&i<ac+bc,x=22+(i%14)*29,y=28+Math.floor(i/14)*36;
-  el(svg,acid?'circle':'rect',acid?{cx:x,cy:y,r:9,fill:'#6d28d9'}:{x:x-8,y:y-8,width:16,height:16,fill:base?'#176282':'#687184'});
+ const keuze=$('indicator')?.value||'geen';
+ el(svg,'rect',{x:5,y:5,width:410,height:195,rx:14,fill:indicatorKleur(r.pH,keuze),stroke:'#bec5d2','stroke-width':2});
+ // Willekeurige, vaste posities: illustratieve verhouding, geen echte deeltjesaantallen.
+ const totaal=36,ct=state.nTotal/state.volume;
+ const acid=Math.min(totaal,Math.max(0,Math.round((ct>0?r.acid/ct:0)*totaal)));
+ const base=Math.min(totaal-acid,Math.max(0,Math.round((ct>0?r.base/ct:0)*totaal)));
+ for(let i=0;i<12;i++){
+   const x=24+((i*79)%370),y=24+((i*43)%150),g=el(svg,'g',{transform:`translate(${x} ${y})`});
+   const w=el(g,'g',{'class':'buffer-drift',style:`animation-delay:-${(i%7)*.47}s`});
+   el(w,'circle',{cx:0,cy:0,r:7,fill:'#e0393e',stroke:'#a5222b'});
+   el(w,'circle',{cx:-8,cy:-7,r:3.5,fill:'#fff',stroke:'#475569'});
+   el(w,'circle',{cx:8,cy:6,r:3.5,fill:'#fff',stroke:'#475569'});
  }
- el(svg,'text',{x:18,y:177,fill:'#27204d','font-size':14},`${ac} zuur · ${bc} base · ${count-ac-bc} overige vormen`);
+ for(let i=0;i<totaal;i++){
+   const x=24+((i*67)%370),y=24+((i*31+17)%154);
+   const g=el(svg,'g',{transform:`translate(${x} ${y})`}),w=el(g,'g',{'class':'buffer-drift',style:`animation-delay:-${(i%9)*.34}s`});
+   const color=i<acid?'#7627ad':i<acid+base?'#176282':'#687184';
+   if(i<acid)el(w,'circle',{cx:0,cy:0,r:7.5,fill:color,stroke:'#34304f','stroke-width':1});
+   else el(w,'rect',{x:-7,y:-7,width:14,height:14,rx:3,fill:color,stroke:'#34304f','stroke-width':1});
+ }
+ el(svg,'text',{x:18,y:190,'font-size':12,fill:'#26314b'},`${acid} zuurvorm · ${base} basevorm · ${totaal-acid-base} overige`);
  el(svg,'rect',{x:5,y:208,width:410,height:77,rx:12,fill:'#fff8eb',stroke:'#8a5a00'});
  el(svg,'text',{x:15,y:227,'font-size':14},'Apart vergroot: ionen (geen aantalsverhouding)');
  for(const [x,label,hs] of [[63,'H₃O⁺',3],[264,'OH⁻',1]]){
   el(svg,'circle',{cx:x,cy:253,r:11,fill:'#b3261e'});
-  for(let i=0;i<hs;i++){const angle=i*2*Math.PI/3;el(svg,'circle',{cx:x+12*Math.cos(angle),cy:253+12*Math.sin(angle),r:5,fill:'#fff',stroke:'#555'});}
+  for(let i=0;i<hs;i++){const a=i*2*Math.PI/3;el(svg,'circle',{cx:x+12*Math.cos(a),cy:253+12*Math.sin(a),r:5,fill:'#fff',stroke:'#555'})}
   el(svg,'text',{x:x+24,y:260,'font-size':17},label);
  }
  $('ion-concentraties').textContent=`[H₃O⁺] = ${fmt(r.H)} mol/L · [OH⁻] = ${fmt(r.OH)} mol/L`;
@@ -210,13 +224,24 @@ function compare(){
  const other=$('vergelijk-paar').value,same=evaluate(state),second=evaluate({...state,pair:other});
  $('vergelijk-uitkomst').textContent=`${PAIRS[state.pair].name}: pKz ${fmt(PAIRS[state.pair].pKa)}, pH ${fmt(same.pH)}. ${PAIRS[other].name}: pKz ${fmt(PAIRS[other].pKa)}, pH ${fmt(second.pH)}.`;
 }
+$('indicator')?.addEventListener('change',()=>update('Indicator aangepast.'));
 function update(note){
  if(!state)return;
  const r=evaluate(state),p=PAIRS[state.pair],hz=r.acid,z=r.base,ka=10**-p.pKa,ref=REFERENCES[state.pair];
  $('bronnenstatus').textContent=`Literatuur rond 25 °C: ${SOURCES[ref.source].title}. Gebruikte pKz ${fmt(p.pKa)}; referentie ${fmt(ref.reference)}. BINAS tabel 49 (298 K): Kz ${fmt(BINAS.values[state.pair].ka)} en pKz ${fmt(BINAS.values[state.pair].pKa)}. Berekende Kz = 10^(−pKz); de tabel rondt beide kolommen apart af.`;
  $('ph').textContent=fmt(r.pH);
+ $('ph-compact').textContent=fmt(r.pH);
  $('modelstatus').textContent=r.bufferRegion?'Binnen gebruikelijk verhoudinggebied (vuistregel)':r.approximateValid?'Buiten gebruikelijk verhoudinggebied':'Geselecteerde buffercomponent stoichiometrisch uitgeput';
- $('live-formule').textContent=`${p.name} · Kz = ${fmt(ka)} · pKz = ${fmt(p.pKa)}\nKz = [H₃O⁺] × [Z]/[HZ]\n[H₃O⁺] (evenwicht, numeriek) = ${fmt(r.H)} mol/L · pH = ${fmt(r.pH)}\n[HZ] = ${fmt(hz)} mol/L · [Z] = ${fmt(z)} mol/L\n[Z]/[HZ] = ${fmt(r.ratio)}\npH = pKz + log([Z]/[HZ]) = ${fmt(p.pKa+Math.log10(r.ratio))}\n${r.modelNote}\nBufferbenadering uit bereiding: ${r.approximation===null?'niet toepasbaar': 'pH ≈ '+fmt(r.approximation)}${r.approximation!==null&&!r.approximationReliable?' · hier onvoldoende nauwkeurig (afwijking > 0,05 pH)':''}`;
+ const stapKaart=(titel,waarde)=>{const kaart=document.createElement('section');kaart.className='buffer-stap';const kop=document.createElement('strong');kop.textContent=titel;const tekst=document.createElement('span');tekst.className='waarde';tekst.textContent=waarde;kaart.append(kop,tekst);return kaart;};
+ const formule=$('live-formule');formule.replaceChildren();
+ formule.append(
+  stapKaart('1. Gegeven zuur en zuurconstante',`${p.name}\npKz = ${fmt(p.pKa)}\nKz = ${fmt(ka)}`),
+  stapKaart('2. Evenwichtsvoorwaarde','Kz = [H₃O⁺] × [Z] / [HZ]\n[H₃O⁺] = Kz × [HZ] / [Z]'),
+  stapKaart('3. Actuele evenwichtsconcentraties',`[HZ] = ${fmt(hz)} mol/L\n[Z] = ${fmt(z)} mol/L\n[Z]/[HZ] = ${Number.isFinite(r.ratio)?fmt(r.ratio):'niet gedefinieerd'}`),
+  stapKaart('4. Concentratie oxoniumionen',`[H₃O⁺] = ${fmt(r.H)} mol/L\nDit is het numerieke evenwichtsresultaat.`),
+  stapKaart('5. Bereken de pH',`pH = −log[H₃O⁺]\npH = ${fmt(r.pH)}`),
+  stapKaart('Extra: de bufferbenadering',`${r.modelNote}\npH ≈ pKz + log([Z]/[HZ])\nBenadering vanuit de bereiding: ${r.approximation===null?'niet toepasbaar':'pH ≈ '+fmt(r.approximation)}${r.approximation!==null&&!r.approximationReliable?' · onvoldoende nauwkeurig (verschil > 0,05 pH)':''}.\nDe numerieke uitkomst en de bereidingsbenadering zijn niet hetzelfde rekenproces.`)
+ );
  const fraction=$('concentratiebreuk');fraction.replaceChildren();
  fraction.append('[H₃O⁺] = Kz × ');
  const breuk=document.createElement('span');breuk.className='fraction';

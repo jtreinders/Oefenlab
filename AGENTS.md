@@ -65,7 +65,7 @@ Alles hieronder staat in `site/`.
 ```
 index.html            startpagina; de kaarten komen uit onderdelen.js
 onderdelen.js         lijst van vakken, onderwerpen en onderdelen
-terug.js              zet de link "Alle onderdelen" in elke app
+terug.js              zet de link "Terug naar <vak>" in elke app
 gedeeld/oefenlab.css  gedeelde vormgeving
 gedeeld/lettertypen.css + lettertypen/   alle lettertypen, lokaal
 gedeeld/three/        three.js 0.160 (module)
@@ -162,7 +162,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
    (Niet openen via `file://`; dan werken sommige paden anders.)
 2. Open elke gewijzigde pagina. De console toont **geen fouten**.
 3. Het Netwerk-tabblad toont **geen verzoeken naar andere domeinen** en geen 404.
-4. De link "Alle onderdelen" verschijnt en gaat naar de startpagina met het juiste vak.
+4. De link "Terug naar <vak>" (bijvoorbeeld "Terug naar Natuurkunde") verschijnt en gaat naar de startpagina met het juiste vak (`index.html#vak-<vak>`).
 5. Op 390 px breed is er geen horizontale scrollbalk; op 1280 px past de app zonder te scrollen waar dat kan.
 6. Alles werkt met alleen het toetsenbord (Tab, Enter, spatie, pijltjes).
 7. Voortgang overleeft herladen, en de app werkt ook als `localStorage` geblokkeerd is.
