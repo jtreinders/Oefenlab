@@ -38,6 +38,21 @@ Baseline-uitvoer en reproduceerbare scripts staan in
 De definitieve uitvoer en volledige CI-uitslagen staan bij
 [PR #258](https://github.com/jtreinders/Oefenlab/pull/258).
 
+De volledige proef op de correctie eindigde met **exit 0**: alle vijf huidige
+bestemmingen worden daadwerkelijk uitgesproken. Uitleg opent/sluit met
+focusherstel. Orca leest de vertrekdialoog en **Blijven en verder rekenen**;
+de standaardfocus en Tab/Shift+Tab-lus zijn gecontroleerd. Eén native Enter op
+de veilige keuze sluit de dialoog en behoudt het niet-ingediende antwoord `123`.
+De invoer wordt via het gewone veld voorbereid; de navigatie en dialoog gebruiken
+native desktopmuis- en toetsinvoer. Metadata, vijf routegevallen, spraakregels en
+volledige proefuitvoer staan als `definitief*` in de resultatenmap.
+
+De eerste inrichtingspogingen en te snel gesimuleerde toetsroutes tellen niet
+als geslaagde schermlezeracceptatie. De definitieve proef wacht per stap op de
+echte gesproken terugkoppeling. De browser-/D-Bus-waarschuwingen en X-servermelding
+bij het afsluiten van de tijdelijke omgeving blijven zichtbaar in de ruwe uitvoer;
+alle inhoudelijke assertions en de proces-exitcode van de proef zijn groen.
+
 ## Herhalen
 
 Maak een tijdelijke kopie van de twee scripts; bewaar historische uitvoer in

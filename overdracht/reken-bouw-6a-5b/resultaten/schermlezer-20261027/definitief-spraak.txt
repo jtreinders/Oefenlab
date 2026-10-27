@@ -1,0 +1,189 @@
+17:25:06.228671 - SPEECH OUTPUT: 'Screen reader on.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:13.092851 - SPEECH OUTPUT: 'Nightly frame.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:15.704381 - SPEECH OUTPUT: 'Search or enter address editable combo box 127.0.0.1:8000/rekenen/start/index.html.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:17.621411 - SPEECH OUTPUT: 'Reken & Bouw – Oefenlab document web.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:18.005799 - SPEECH OUTPUT: 'Finished loading Reken & Bouw – Oefenlab.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:18.031101 - SPEECH OUTPUT: 'Page has 5 landmarks, 3 headings, 1 visited link, 11 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:19.696650 - SPEECH OUTPUT: 'Start, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:21.370564 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:21.797167 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:22.043556 - SPEECH OUTPUT: 'Ga naar inhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:22.934953 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:25.161085 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:25.800839 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:27.957280 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:27.996073 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:28.030111 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:28.339272 - SPEECH OUTPUT: 'navigation Reken & Bouw' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:28.361367 - SPEECH OUTPUT: 'Start, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:28.382896 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:29.446977 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:30.210406 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:25:30.565833 - SPEECH OUTPUT: 'Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:30.621585 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:30.924376 - SPEECH OUTPUT: 'leaving navigation.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:30.945597 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:31.294377 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:31.334115 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:31.392855 - SPEECH OUTPUT: 'return' {'established': False}
+17:25:32.004381 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:32.019280 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:32.126604 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:25:32.298893 - SPEECH OUTPUT: 'expanded' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:32.326256 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:32.740008 - SPEECH OUTPUT: 'Terug naar het spel push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:32.867901 - SPEECH OUTPUT: 'return' {'established': False}
+17:25:33.786278 - SPEECH OUTPUT: 'collapsed' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:35.501116 - SPEECH OUTPUT: 'Finished loading Rekenlab – adaptief oefenen.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:35.603180 - SPEECH OUTPUT: 'Page has 3 landmarks, 2 headings, 2 visited links, 5 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:36.858403 - SPEECH OUTPUT: 'Rekenen, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:36.882755 - SPEECH OUTPUT: 'Je voortgang wordt alleen in deze browser bewaard.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:37.243096 - SPEECH OUTPUT: 'Start visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:38.562129 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:38.855060 - SPEECH OUTPUT: 'Rekenen, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:38.992764 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:40.054700 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:40.403653 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:40.452989 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:41.582695 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:41.815109 - SPEECH OUTPUT: 'navigation Reken & Bouw' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:41.821904 - SPEECH OUTPUT: 'Start visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:41.843514 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:43.130879 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:43.336360 - SPEECH OUTPUT: 'Rekenen, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:44.635143 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:44.915354 - SPEECH OUTPUT: 'Huis link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:44.950687 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:25:45.495719 - SPEECH OUTPUT: 'leaving navigation.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:45.501236 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:45.581973 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:46.137199 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:46.164013 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:46.246453 - SPEECH OUTPUT: 'return' {'established': False}
+17:25:46.677829 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:25:46.966502 - SPEECH OUTPUT: 'expanded' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:47.066704 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:48.135684 - SPEECH OUTPUT: 'Terug naar het spel push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:48.406192 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:48.833164 - SPEECH OUTPUT: 'return' {'established': False}
+17:25:51.323051 - SPEECH OUTPUT: 'Finished loading Rekenhuis · Maak er jouw plek van.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:51.348010 - SPEECH OUTPUT: 'Page has 4 landmarks, 5 headings, 4 visited links, 4 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:51.798779 - SPEECH OUTPUT: 'Huis, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:52.379845 - SPEECH OUTPUT: 'Start visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:53.657359 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:53.925771 - SPEECH OUTPUT: 'Rekenen visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:54.171007 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:55.214541 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:55.727426 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:55.751207 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:56.718501 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:56.881163 - SPEECH OUTPUT: 'navigation Reken & Bouw' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:56.884604 - SPEECH OUTPUT: 'Start visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:56.898067 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:25:58.266709 - SPEECH OUTPUT: 'tab' {'established': False}
+17:25:58.474042 - SPEECH OUTPUT: 'Rekenen visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:00.464598 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:00.667344 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:26:00.970287 - SPEECH OUTPUT: 'Huis, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:01.078506 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:01.210455 - SPEECH OUTPUT: 'leaving navigation.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:01.220209 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:01.599389 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:01.628762 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:01.739389 - SPEECH OUTPUT: 'return' {'established': False}
+17:26:02.362515 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:02.399640 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:02.567909 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:26:02.631915 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:02.818460 - SPEECH OUTPUT: 'expanded' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:03.343365 - SPEECH OUTPUT: 'Terug naar het spel push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:03.490512 - SPEECH OUTPUT: 'return' {'established': False}
+17:26:04.030573 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:04.056085 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:05.453170 - SPEECH OUTPUT: 'navigation Reken & Bouw' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:05.463876 - SPEECH OUTPUT: 'Winkel, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:05.485058 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:05.990198 - SPEECH OUTPUT: 'Start visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:07.339432 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:07.812183 - SPEECH OUTPUT: 'Rekenen visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:08.827464 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:08.967420 - SPEECH OUTPUT: 'Huis visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:10.767851 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:11.060766 - SPEECH OUTPUT: 'Winkel, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:12.242110 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:12.350198 - SPEECH OUTPUT: 'Album link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:13.866873 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:14.099161 - SPEECH OUTPUT: 'leaving navigation.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:14.104303 - SPEECH OUTPUT: 'main content' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:14.108760 - SPEECH OUTPUT: '← Terug naar Rekenen link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:14.132704 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:26:15.525711 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:16.003130 - SPEECH OUTPUT: 'leaving main content.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:16.011161 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:16.194322 - SPEECH OUTPUT: 'return' {'established': False}
+17:26:16.871191 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:16.964219 - SPEECH OUTPUT: 'expanded' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:17.276499 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:26:17.687596 - SPEECH OUTPUT: 'Hoe werkt het? expanded push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:17.725028 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:17.771634 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:17.933881 - SPEECH OUTPUT: 'Terug naar het spel push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:17.983174 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:18.350733 - SPEECH OUTPUT: 'return' {'established': False}
+17:26:19.332372 - SPEECH OUTPUT: 'collapsed' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:19.781056 - SPEECH OUTPUT: 'Finished loading Verzamelalbum · Rekenhuis.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:19.835385 - SPEECH OUTPUT: 'Page has 3 landmarks, 14 headings, 6 visited links, 2 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:21.323994 - SPEECH OUTPUT: 'Album, huidige spelomgeving visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:21.778862 - SPEECH OUTPUT: 'Start visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:23.129822 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:23.378005 - SPEECH OUTPUT: 'Rekenen visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:23.584173 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:24.654286 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:25.036839 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:25.094204 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:26.181776 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:26.364831 - SPEECH OUTPUT: 'navigation Reken & Bouw' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:26.376902 - SPEECH OUTPUT: 'Start visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:26.395268 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:27.727537 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:27.940367 - SPEECH OUTPUT: 'Rekenen visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:29.268145 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:29.455870 - SPEECH OUTPUT: 'Huis visited link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:29.474262 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:26:29.807334 - SPEECH OUTPUT: 'leaving navigation.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:29.817205 - SPEECH OUTPUT: 'Ga naar spelinhoud link.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:29.852949 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:30.047172 - SPEECH OUTPUT: 'Hoe werkt het? collapsed push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:30.071421 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:30.444916 - SPEECH OUTPUT: 'return' {'established': False}
+17:26:30.808310 - SPEECH OUTPUT: 'Hoe werkt het? heading level 2.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:30.826375 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:30.920022 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:26:31.030854 - SPEECH OUTPUT: 'expanded' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:31.310381 - SPEECH OUTPUT: 'Hoe werkt het? expanded push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:31.331050 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:31.354698 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:31.619791 - SPEECH OUTPUT: 'Terug naar het spel push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:31.645922 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:31.907933 - SPEECH OUTPUT: 'return' {'established': False}
+17:26:32.719803 - SPEECH OUTPUT: 'collapsed' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:33.646547 - SPEECH OUTPUT: 'Finished loading Rekenlab – adaptief oefenen.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:33.671557 - SPEECH OUTPUT: 'Page has 3 landmarks, 2 headings, 5 visited links, 2 unvisited links.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:34.022749 - SPEECH OUTPUT: 'Je voortgang wordt alleen in deze browser bewaard.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:35.530234 - SPEECH OUTPUT: 'main content' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:35.535020 - SPEECH OUTPUT: 'push button grayed.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:36.268966 - SPEECH OUTPUT: 'leaving form.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:36.275346 - SPEECH OUTPUT: '1 × 5 = ? heading level 2.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:36.289113 - SPEECH OUTPUT: 'Je voortgang wordt alleen in deze browser bewaard.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:36.493672 - SPEECH OUTPUT: 'Jouw antwoord entry 123.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:36.500302 - SPEECH OUTPUT: 'Schrijf een heel getal.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:36.519468 - SPEECH OUTPUT: 'Focus mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:38.629820 - SPEECH OUTPUT: 'Wil je het spel verlaten? dialog' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:38.638576 - SPEECH OUTPUT: 'Blijven en verder rekenen push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:38.662189 - SPEECH OUTPUT: 'Browse mode' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:39.090943 - SPEECH OUTPUT: 'Blijven en verder rekenen.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:40.871243 - SPEECH OUTPUT: 'tab' {'established': False}
+17:26:41.012067 - SPEECH OUTPUT: 'Verder naar Huis push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:41.887186 - SPEECH OUTPUT: 'left shift' {'established': False}
+17:26:42.069247 - SPEECH OUTPUT: 'Blijven en verder rekenen push button.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
+17:26:44.559599 - SPEECH OUTPUT: 'return' {'established': False}

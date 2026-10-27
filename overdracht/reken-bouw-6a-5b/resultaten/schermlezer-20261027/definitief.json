@@ -1,0 +1,21 @@
+{
+  "name": "schermlezer-volledig-definitief",
+  "command": [
+    "python3",
+    "/workspace/oefenlab-nav-runtime/exec_container.py",
+    "env",
+    "OEFENLAB_ORCA_BROWSER=firefox",
+    "timeout",
+    "360s",
+    "xvfb-run",
+    "-a",
+    "dbus-run-session",
+    "--",
+    "bash",
+    "/artifacts/orca-session.sh"
+  ],
+  "commit": "7ba7dce0419c13bcb85a262a911e663a67d219be",
+  "started": "2026-10-27T17:25:04.392598+00:00",
+  "seconds": 104.71,
+  "exit_code": 0
+}
