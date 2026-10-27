@@ -10,7 +10,7 @@ module.exports=async function delivery(browser,base){
   if(!completed){
    await pg.waitForFunction(()=>!document.querySelector('#start').disabled);await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();
    // Bewust gekozen eerste antwoorden; de bestaande worker bepaalt de uitkomst.
-   for(let n=0;n<10;n++){await pg.locator('#answer').fill('0');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await pg.locator('#next').click();}
+   for(let n=0;n<10;n++){await pg.locator('#answer').fill('0');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});if(n===9){await pg.locator('#answer').fill('12345');await pg.locator('.spel-nav [data-bestemming=album]').click();await pg.locator('dialog[open]').waitFor();await pg.locator('dialog button').first().click();assert.equal(await pg.locator('#answer').inputValue(),'12345');}await pg.locator('#next').click();}
   }
   await waiting;await pg.locator('.spel-nav [data-bestemming=huis]').click();await pg.waitForFunction(()=>document.querySelector('.spel-wachten').textContent.includes('wachten'));assert.match(pg.url(),/rekenlab/);
   if(fail){

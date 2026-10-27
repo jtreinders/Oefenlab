@@ -1,6 +1,9 @@
 import {load,KEY} from './storage.mjs';
 import {updateGame} from './transactions.mjs';
 import {renderAlbum} from './album-ui.mjs';
+let initializing=true;
+window.RekenBouwNavigatie?.configure({busy:()=>initializing});
+try{
 const target=document.getElementById('album-overview'),status=document.getElementById('album-status');
 let storage;try{storage=localStorage;}catch{storage={getItem(){throw Error('Opslag geblokkeerd');}};}
 const loaded=load(storage);let state=loaded.state;
@@ -15,4 +18,4 @@ if(loaded.writable){
 }
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)status.textContent='Een ander tabblad heeft je voortgang gewijzigd. Herlaad om de nieuwste verzameling te zien.';});
 
-window.RekenBouwNavigatie.configure({});
+}finally{initializing=false;}

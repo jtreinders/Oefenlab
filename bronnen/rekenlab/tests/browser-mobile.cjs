@@ -87,7 +87,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   for(const target of ['skills.js','worker.js']){
    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),pg=await ctx.newPage();
    await ctx.route('**/'+target,r=>r.fulfill({status:200,contentType:'text/plain',body:'geen module'}));
-   await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/kon niet laden/}).waitFor();assert.equal(await pg.locator('#start').isDisabled(),true);await ctx.close();
+   await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/kon niet laden/}).waitFor();assert.equal(await pg.locator('#start').isDisabled(),true);await pg.locator('.spel-nav [data-bestemming=start]').click();await pg.waitForURL('**/rekenen/start/index.html');await ctx.close();
   }
   for(const corrupt of [false,true]){
    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});

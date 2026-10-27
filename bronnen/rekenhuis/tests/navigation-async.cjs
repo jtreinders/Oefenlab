@@ -28,6 +28,10 @@ module.exports=async function asyncNavigation(browser,base){
  await departureDuring('submit',()=>pg.locator('#check').click());
  const submitted=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));assert.equal(submitted.session.results.length,1);
  await departureDuring('next',()=>pg.locator('#next').click());
+ await pg.locator('#answer').fill('12345');
+ const beforeExit=await pg.evaluate(()=>localStorage.getItem('rekenlab_v1'));
+ await pg.locator('a[href$="index.html#vak-wiskunde"]').click();await pg.locator('dialog[open]').waitFor();
+ await pg.locator('dialog button').first().click();assert.equal(await pg.locator('#answer').inputValue(),'12345');assert.equal(await pg.evaluate(()=>localStorage.getItem('rekenlab_v1')),beforeExit);
  // Een mislukte lopende handeling mag een wachtend vertrek niet alsnog uitvoeren.
  await pg.evaluate(()=>{window.__holdRpc='hint';window.__rpcStarted=false;window.__failRpc=true;});await pg.locator('#hint').click();await pg.waitForFunction(()=>window.__rpcStarted);
  await pg.locator('.spel-nav [data-bestemming=huis]').click();await pg.waitForFunction(()=>document.querySelector('.spel-wachten').textContent.includes('wachten'));await pg.evaluate(()=>window.__releaseRpc());await pg.waitForFunction(()=>!document.querySelector('.spel-wachten').textContent);assert.match(pg.url(),/rekenlab/);assert.equal(await pg.locator('dialog[open]').count(),0);
