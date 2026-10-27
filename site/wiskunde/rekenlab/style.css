@@ -5,3 +5,6 @@
 .remainder-inputs{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;max-width:620px}.remainder-inputs legend{font-weight:700;margin-bottom:10px}
 
 .ratio-table{table-layout:fixed}.ratio-table th{width:34%;overflow-wrap:anywhere;font-size:.95rem}.ratio-table td{padding:5px}.ratio-value{min-width:0;min-height:44px}.ratio-table caption{text-align:left;margin-bottom:8px}
+
+/* Begrens de native WebKit-keuzelijst; houd 6px vrij voor de focusrand. */
+.choices>label{min-width:0;overflow:hidden;padding:6px;margin:-6px}

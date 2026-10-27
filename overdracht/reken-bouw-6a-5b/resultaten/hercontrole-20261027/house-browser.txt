@@ -1,0 +1,111 @@
+5G-2 390px: migreer schema 1
+5G-2 390px: migreer schema 2
+5G-2 390px: migreer schema 3
+5G-2 390px: migreer schema 4
+5G-2 390px: migreer schema 5
+5G-2 390px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 768px: migreer schema 1
+5G-2 768px: migreer schema 2
+5G-2 768px: migreer schema 3
+5G-2 768px: migreer schema 4
+5G-2 768px: migreer schema 5
+5G-2 768px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 1280px: migreer schema 1
+5G-2 1280px: migreer schema 2
+5G-2 1280px: migreer schema 3
+5G-2 1280px: migreer schema 4
+5G-2 1280px: migreer schema 5
+5G-2 1280px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 afgesloten tab vóór JSON-write: bon, saldo, bezit en rest hersteld zonder dubbele betaling
+5G-2 afgesloten tab na JSON-write: bon, saldo, bezit en rest hersteld zonder dubbele betaling
+Touchknoppen: elke tik koopt precies één voorwerp
+390px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+768px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+1280px: fase-1-regressies, munten, toetsenbord, export/import en herstel in orde
+390px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+768px: echt touch-slepen, ongeldige drop, draaien, camera en opbergen in orde
+1280px: echt muis-slepen, ongeldige drop, draaien, camera en opbergen in orde
+Stijlfilters, twee collecties combineren en herstel zonder munt-/objectverlies in orde
+Werkelijke fase-1-JSON via localStorage: alles behouden, ook actieve ×3-booster
+Gelijke meubels houden eigen toetsenbordfocus
+Geblokkeerde opslag: geen onbevestigde beloning, exporteren blijft werken
+Gelijktijdig tabblad overschrijft geen voortgang
+Verlichting, pauze en reduced motion
+36 geplaatste meubels × 10 renders: 84 ms
+Fase 3: onvoldoende munten blokkeert bouwen
+Fase 3 390px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 768px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase 3 1280px: bouwen, unieke betaling, aangrenzende kamers/doorgang, meubels, verdieping, touch/muis, toetsenbord, afwerking, herladen en export/import
+Fase-2-JSON: opslagmigratie en echte bestandsimport behouden meubels, actief ×3 en bewerkte voorbeelden
+Breed huis: touchcamera kan verder dan de oude kamergrens en bewaart/herstelt de positie
+Fase 3 prestatie: 12 kamers, 24 meubels × 10 renders: 505 ms
+Fase 4: nieuw profiel, 25 munten, 16 tuinartikelen en onvoldoende saldo
+Fase 4 390px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 768px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, touch en pinch, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 4 1280px: tuin kopen/plaatsen/draaien/verplaatsen/opbergen, muis, toetsenbord, kavelprijs, vier unieke zwembadfasen, huis behouden en export/import
+Fase 3: bestandsimport behoudt huis, verdieping, meubels, munten en boosters; huis selecteren vanuit tuin
+Fase 4 prestatie: 168 artikelen, zes projecten, vier kamers en twee kavels × 10 renders: 137 ms
+page.waitForFunction: Timeout 30000ms exceeded.
+    at visualQuality (/workspace/Oefenlab/bronnen/rekenhuis/tests/browser-visual-quality.cjs:17:56)
+    at async main (/workspace/Oefenlab/bronnen/rekenhuis/tests/browser.cjs:70:2) {
+  name: 'TimeoutError'
+}
+Browserdiagnose: []
+Testserver: kunde/rekenhuis/assets/gaming-cabinet-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/gaming-chair-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/gaming-led-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/gaming-wall-art-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/bed-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/gaming-rig-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/chair-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/gaming-sofa-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/desk-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/plant-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/cabinet-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/lamp-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/sofa-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/rug-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/side-table-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:46] "GET /wiskunde/rekenhuis/assets/visual-quality/wall-art-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:48] "GET /wiskunde/rekenhuis/assets/visual-quality/bed-1.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-table-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-swing-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-trampoline-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-fountain-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-fence-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-umbrella-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-light-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/outdoor/garden-lounger-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-tree-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-shrub-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-flowers-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-bench-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-shed-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-pond-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-vegetables-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:51] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-path-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:52] "GET /wiskunde/rekenhuis/assets/outdoor/garden-bench-0.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:53] "GET /wiskunde/rekenhuis/assets/visual-quality/garden-bench-1.svg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Oct/2026 05:17:57] "GET /wiskunde/rekenhuis/?ontwerpproef=1 HTTP/1.1" 304 -
+
+{
+  feedback: 'Welkom. Kijk rond in de voorbeeldkamer, of richt je eigen kamer in.',
+  selection: 'Kies een tuinartikel of bouwproject.',
+  inventory: [
+    {
+      id: '68bfd8c1-2814-450e-a5fd-a9bab48622c4',
+      catalogId: 'bed',
+      placement: [Object]
+    },
+    {
+      id: '32e5835a-f562-4d1c-8c2b-9181e8f888d2',
+      catalogId: 'plant',
+      placement: null
+    },
+    {
+      id: 'dd18d19f-d954-4592-b724-1f1f9fd76337',
+      catalogId: 'garden-bench',
+      placement: [Object]
+    }
+  ]
+}
