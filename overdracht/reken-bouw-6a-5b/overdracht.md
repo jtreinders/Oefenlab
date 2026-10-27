@@ -7,6 +7,14 @@ merge niet uitgevoerd. De volledige lokale controles waren toen nog niet klaar.
 Vervolgcorrecties en testbewijs staan op `codex/reken-bouw-6a-5b-hercontrole`,
 concept-PR #238. Geen handmatige publicatie.
 
+Op 27 oktober is opnieuw uitgegaan van main `b13870e`. PR #243 had de te vroeg
+gemergde navigatie teruggedraaid om de publicatie vrij te maken. Die terugdraaiing
+verwees expliciet naar #238 voor de gecorrigeerde herintroductie. Daarom bevat
+#238 nu de volledige gecorrigeerde navigatie, niet alleen een reparatie op de
+oude implementatie. Main is samengevoegd als `b85b9a2`; uitsluitend de afgesproken
+UI-bestanden zijn opnieuw ingebracht. De overige actuele wijzigingen op main,
+waaronder #225, #239 en #245, blijven behouden.
+
 ## Bestanden en gedrag
 
 - `site/rekenen/navigatie.js` en `.css`: één gewone navigatie met Start, Rekenen,
@@ -43,6 +51,13 @@ corrector, adaptatie, beheersing of sessiecontract. De 42 vaardigheden en genera
 Geen wijzigingen in economie, munten, XP, bonussen, catalogus, inventaris-, huis-,
 import/export-, migratie-, lock- of opslagregels. Sleutels en schema 6 blijven gelijk.
 De navigatie heeft geen saldo- of XP-cache en kent zelf geen beloning toe.
+
+De actuele parallelle Rekenlab-PR's #246 (47 vaardigheden) en #248 (zelfstandige
+procentgeneratoren) staan op 27 oktober nog als concept open. Ze zijn niet
+overgenomen of gewijzigd. De navigatie gebruikt geen vaste vaardigheidslijst en
+de vertrekbeveiliging hangt niet af van het antwoordtype. #249, #251 en #254
+ontwerpen de latere winkel-, huis- en albumfases; hun restyling valt buiten #238.
+Vóór een merge moeten main en deze samenloop opnieuw gecontroleerd worden.
 
 Open PR's en alle 145 remote branches zijn geïnventariseerd. De bestaande
 Rekenlab-/Claude-branches zijn niet gewijzigd. PR #233 en later #236 raken andere
