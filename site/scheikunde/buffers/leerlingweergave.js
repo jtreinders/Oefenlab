@@ -1,16 +1,17 @@
-// Presentatiekeuzes voor Vrij proberen; rekenkern en bestaande bediening blijven ongemoeid.
+// Onderdeelkeuze in Vrij proberen: Deeltjes, Grafieken, Berekening of Structuur.
+// De rekenkern en de instellingen blijven ongemoeid als je wisselt.
 const proberen=document.getElementById('proberen');
 const nav=proberen?.querySelector('.buffers-keuze');
-const panels=[...proberen.querySelectorAll('[data-buffer-panel]')];
-const details=document.getElementById('berekening-details');
+const panels=[...(proberen?.querySelectorAll('[data-buffer-panel]')||[])];
 function selecteer(keuze){
   for(const knop of nav.querySelectorAll('[data-buffer-view]'))knop.setAttribute('aria-pressed',String(knop.dataset.bufferView===keuze));
-  for(const panel of panels)panel.hidden=!(keuze==='alles'||panel.dataset.bufferPanel===keuze||(keuze==='berekening'&&panel.dataset.bufferPanel==='instellen'));
-  if(details){if(keuze==='berekening')details.open=true;else if(keuze!=='alles')details.open=false;}
-  // De berekening deelt de rechterkolom met de actuele pH, maar heeft een eigen snelkeuze.
-  if(keuze==='berekening')details?.scrollIntoView({block:'nearest',behavior:'auto'});
+  for(const panel of panels)panel.hidden=panel.dataset.bufferPanel!==keuze;
+  try{localStorage.setItem('buffers_weergave',keuze);}catch(e){}
+  // grafieken krijgen pas een breedte als ze zichtbaar zijn: teken opnieuw
+  window.dispatchEvent(new Event('buffers-herteken'));
 }
 if(nav){
   nav.addEventListener('click',event=>{const knop=event.target.closest('[data-buffer-view]');if(knop&&nav.contains(knop))selecteer(knop.dataset.bufferView)});
-  selecteer('instellen');
+  let start='deeltjes';try{const k=localStorage.getItem('buffers_weergave');if(panels.some(p=>p.dataset.bufferPanel===k))start=k;}catch(e){}
+  selecteer(start);
 }

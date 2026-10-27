@@ -24,20 +24,24 @@ def main():
                 page.wait_for_function('window.__labStarted === true')
                 page.locator('[data-tab="proberen"]').click()
                 assert page.locator('#ph-compact').inner_text().strip() != '—'
-                assert page.locator('[data-buffer-panel="instellen"]').is_visible()
-                page.locator('[data-buffer-view="deeltjes"]').click()
                 assert page.locator('[data-buffer-panel="deeltjes"]').is_visible()
                 assert not page.locator('[data-buffer-panel="grafieken"]').is_visible()
+                assert page.locator('#zuurcon').is_visible()
                 page.locator('#indicator').select_option('btb')
-                assert page.locator('#deeltjes rect').first.get_attribute('fill') != '#ffffff'
+                kleur = page.evaluate("()=>{const c=document.getElementById('deeltjes');const d=c.getContext('2d').getImageData(c.width-12,c.height-12,1,1).data;return [...d].slice(0,3)}")
+                assert kleur != [255, 255, 255], kleur
+                page.locator('#zuur').click()
+                page.wait_for_timeout(2500)
+                assert 'mmol' in page.locator('#deeltjes-telling').inner_text()
                 page.locator('[data-buffer-view="berekening"]').click()
-                assert page.locator('#berekening-details').get_attribute('open') is not None
+                assert page.locator('[data-buffer-panel="berekening"]').is_visible()
                 assert page.locator('#live-formule .buffer-stap').count() == 6
                 assert 'pH = ' in page.locator('#live-formule').inner_text()
                 page.locator('[data-buffer-view="grafieken"]').click()
                 assert page.locator('[data-buffer-panel="grafieken"]').is_visible()
-                page.locator('[data-buffer-view="alles"]').click()
-                assert all(page.locator(f'[data-buffer-panel="{x}"]').is_visible() for x in ['instellen', 'deeltjes', 'grafieken'])
+                assert not page.locator('[data-buffer-panel="deeltjes"]').is_visible()
+                page.locator('[data-buffer-view="structuur"]').click()
+                assert page.locator('#structuur title').count() == 1
                 assert not errors, (name, errors)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), f'Overloop {name}'
                 page.close()

@@ -1,0 +1,158 @@
+// Bewegend deeltjesvenster, overgenomen uit het Titreerlab (zelfde deeltjes, kleuren en beweging).
+// watermolecuul = rood met twee witte H'tjes, H⁺ = klein wit bolletje, Cl⁻ = paars, Na⁺ = groen,
+// OH⁻ = rood met één H, zuurvorm HZ = blauw duo met H, basevorm Z⁻ = blauw duo zonder H.
+// Het venster is schematisch: één deeltje staat voor een vaste hoeveelheid stof (zie eenheid()).
+
+const PR={w:7,cl:10,na:7.5,ac:6.5};
+const MAX_BUFFER=40, MAX_ION=12, WATER=12;
+
+let HMODE='h';
+try{if(localStorage.getItem('buffers_hmode')==='h3o')HMODE='h3o';}catch(e){}
+export const hLabel=()=>HMODE==='h'?'H⁺':'H₃O⁺';
+export function zetHModus(m){HMODE=m==='h3o'?'h3o':'h';try{localStorage.setItem('buffers_hmode',HMODE);}catch(e){}}
+export function hModus(){return HMODE;}
+
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+
+export class Box{
+  constructor(canvas,{w=360,h=210}={}){
+    this.cv=canvas;this.W=w;this.H=h;this.P=[];this.tint='#ffffff';this.paused=false;
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.aspectRatio=`${w}/${h}`;
+    this.ctx=canvas.getContext('2d');this.ctx.scale(dpr,dpr);this.rng=Math.random;this.onMeet=null;
+  }
+  add(type,x,y){const p={type,x:x??(14+this.rng()*(this.W-28)),y:y??(14+this.rng()*(this.H-28)),vx:(this.rng()-.5)*18,vy:(this.rng()-.5)*18,a:this.rng()*6.28,va:(this.rng()-.5)*1.2,ring:0,target:null};this.P.push(p);return p;}
+  count(t){return this.P.filter(p=>p.type===t).length;}
+  remove(p){const i=this.P.indexOf(p);if(i>=0)this.P.splice(i,1);}
+  nearest(type,from,skip){let best=null,bd=1e9;for(const q of this.P){if(q.type!==type||skip?.has(q))continue;const d=(q.x-from.x)**2+(q.y-from.y)**2;if(d<bd){bd=d;best=q;}}return best;}
+  step(dt){
+    const still=this.paused||reduced();
+    for(const p of [...this.P]){
+      if(p.target&&(still||!this.P.includes(p.target))){const t=p.target;p.target=null;if(this.P.includes(t))this.onMeet?.(p,t);continue;}
+      if(!still){
+        p.vx+=(this.rng()-.5)*60*dt;p.vy+=(this.rng()-.5)*60*dt;const v=Math.hypot(p.vx,p.vy),m=22;if(v>m){p.vx*=m/v;p.vy*=m/v;}
+        if(p.target){const t=p.target,dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy)||1;p.vx=dx/d*70;p.vy=dy/d*70;if(d<9){p.target=null;this.onMeet?.(p,t);continue;}}
+        p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;
+      }
+      if(p.x<10){p.x=10;p.vx=Math.abs(p.vx);}if(p.x>this.W-10){p.x=this.W-10;p.vx=-Math.abs(p.vx);}
+      if(p.y<10){p.y=10;p.vy=Math.abs(p.vy);}if(p.y>this.H-10){p.y=this.H-10;p.vy=-Math.abs(p.vy);}
+      p.ring=Math.max(0,p.ring-dt*(still?0.15:0.35));
+    }
+    this.draw();
+  }
+  draw(){
+    const c=this.ctx;c.clearRect(0,0,this.W,this.H);c.fillStyle=this.tint;c.fillRect(0,0,this.W,this.H);
+    c.strokeStyle='#1d211c';c.lineWidth=2.5;c.strokeRect(1.5,1.5,this.W-3,this.H-3);
+    const ball=(x,y,r,fill,stroke)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();c.lineWidth=1.4;c.strokeStyle=stroke||'#1d211c';c.stroke();};
+    const hball=(x,y)=>{c.beginPath();c.arc(x,y,2.8,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=1.3;c.strokeStyle='#1d211c';c.stroke();};
+    const ring=p=>{if(p.ring>0){c.beginPath();c.arc(p.x,p.y,14,0,7);c.lineWidth=2.2;c.strokeStyle=`rgba(240,180,20,${Math.min(1,p.ring*1.4)})`;c.stroke();}};
+    // H₃O⁺-weergave: elk los H⁺ hangt aan het dichtstbijzijnde watermolecuul
+    const h3o=new Map();
+    if(HMODE==='h3o'){const used=new Set();this.P.filter(p=>p.type==='h'&&!p.target).forEach(h=>{const w=this.nearest('h2o',h,used);if(w){used.add(w);h3o.set(w,h);}});}
+    const hidden=new Set(h3o.values());
+    for(const p of this.P){
+      if(hidden.has(p))continue;const {x,y,a}=p;const off=(ang,d)=>[x+Math.cos(a+ang)*d,y+Math.sin(a+ang)*d];
+      if(h3o.has(p)){ball(x,y,PR.w,'#e8343c');hball(...off(-1.05,PR.w+2));hball(...off(1.05,PR.w+2));hball(...off(Math.PI,PR.w+2));
+        c.fillStyle='#1d211c';c.font='700 10px system-ui,sans-serif';c.fillText('+',x+PR.w+3,y-PR.w+2);
+        const hp=h3o.get(p);if(hp.ring>0){c.beginPath();c.arc(x,y,14,0,7);c.lineWidth=2.2;c.strokeStyle=`rgba(240,180,20,${Math.min(1,hp.ring*1.4)})`;c.stroke();}continue;}
+      switch(p.type){
+        case 'h2o':ball(x,y,PR.w,'#e8343c');hball(...off(-0.9,PR.w+2));hball(...off(0.9,PR.w+2));break;
+        case 'h':hball(x,y);break;
+        case 'cl':ball(x,y,PR.cl,'#7a2d8f','#4d1a5c');break;
+        case 'na':ball(x,y,PR.na,'#2d9a48','#1c6a30');break;
+        case 'oh':ball(x,y,PR.w,'#e8343c');hball(...off(0,PR.w+2));break;
+        case 'hz':ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f');ball(x,y,PR.ac,'#2aa6d6','#17708f');hball(...off(0,PR.ac+2.5));break;
+        case 'z':ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f');ball(x,y,PR.ac,'#2aa6d6','#17708f');c.fillStyle='#1d211c';c.font='700 11px system-ui,sans-serif';c.fillText('−',...off(0,PR.ac+1));break;
+      }
+      ring(p);
+    }
+  }
+}
+
+// Hoeveel mol stelt één getekend deeltje voor? Minstens 1 mmol, en nooit meer dan 40 bufferdeeltjes.
+export function eenheid(state){return Math.max(0.001,state.nTotal/MAX_BUFFER);}
+
+// Doelaantallen uit de berekening (evaluate) en de toegevoegde sterke zuren en basen.
+export function doelAantallen(state,r){
+  const u=eenheid(state),rond=n=>Math.max(0,Math.round(n/u+1e-9));
+  const vrijH=Math.max(0,r.H*r.volume),vrijOH=Math.max(0,r.OH*r.volume);
+  return{
+    hz:Math.min(MAX_BUFFER,rond(r.acidMoles)),z:Math.min(MAX_BUFFER,rond(r.baseMoles)),
+    h:Math.min(MAX_ION,rond(vrijH)),oh:Math.min(MAX_ION,rond(vrijOH)),
+    cl:Math.min(MAX_ION,rond(state.strongAcid||0)),na:Math.min(MAX_ION,rond(state.strongBase||0))
+  };
+}
+
+// Koppelt een Box aan de berekening en speelt de protonoverdracht af.
+export function maakBuffervenster(canvas){
+  const box=new Box(canvas);
+  for(let i=0;i<WATER;i++)box.add('h2o');
+  box.onMeet=(p,t)=>{
+    if(p.type==='h'&&t.type==='z'){box.remove(p);t.type='hz';t.ring=1;}          // H⁺ + Z⁻ → HZ
+    else if(p.type==='oh'&&t.type==='hz'){t.type='z';p.type='h2o';p.ring=1;t.ring=1;} // OH⁻ + HZ → Z⁻ + H₂O
+    else if(p.type==='oh'&&t.type==='h'){box.remove(t);p.type='h2o';p.ring=1;}   // OH⁻ + H⁺ → H₂O
+    else if(p.type==='h'&&t.type==='oh'){box.remove(p);t.type='h2o';t.ring=1;}
+  };
+  // Rond lopende animaties direct af, zodat de aantallen weer kloppen.
+  function afronden(){for(const p of [...box.P]){if(p.target){const t=p.target;p.target=null;if(box.P.includes(t)&&box.P.includes(p))box.onMeet(p,t);}}}
+  // Zet het aantal deeltjes van één soort op n; deeltjes die bij een animatie horen blijven staan.
+  function zet(t,n,bezet){
+    n=Math.max(0,n);
+    while(box.count(t)<n){const p=box.add(t);if(t==='na'||t==='cl'){p.y=12;p.vy=30;}}
+    while(box.count(t)>n){const p=box.P.filter(q=>q.type===t&&!q.target&&!bezet.has(q)).pop();if(!p)break;box.remove(p);}
+  }
+  // Nieuwe ionen komen bovenin binnen en vliegen naar hun partner.
+  function stuur(type,doelType,aantal,bezet){
+    let gestuurd=0;
+    for(let i=0;i<aantal;i++){
+      const p=box.add(type,box.W/2+(i-(aantal-1)/2)*16,12);p.vy=40;
+      const t=box.nearest(doelType,p,bezet);
+      if(!t){box.remove(p);break;}
+      bezet.add(t);p.target=t;gestuurd++;
+    }
+    return gestuurd;
+  }
+  // soort: 'zuur' of 'base' bij een toevoeging; anders worden de aantallen direct gelijkgezet.
+  function sync(doel,soort){
+    afronden();
+    const bezet=new Set();
+    if(soort==='zuur'){
+      stuur('h','oh',Math.max(0,box.count('oh')-doel.oh),bezet);   // eerst vrije OH⁻ opmaken
+      const k=stuur('h','z',Math.max(0,box.count('z')-doel.z),bezet); // H⁺ + Z⁻ → HZ
+      zet('hz',doel.hz-k,bezet);
+      const vrij=box.P.filter(p=>p.type==='h'&&!p.target).length,nieuw=Math.max(0,doel.h-vrij);
+      for(let i=0;i<nieuw;i++){const p=box.add('h',box.W/2+i*14,12);p.vy=40;p.ring=1;}
+      zet('cl',doel.cl,bezet);zet('na',doel.na,bezet);
+      zet('h',doel.h+box.P.filter(p=>p.type==='h'&&p.target).length,bezet);
+      zet('oh',doel.oh,bezet);zet('z',doel.z+k,bezet);
+    }else if(soort==='base'){
+      const vrijH=box.P.filter(p=>p.type==='h'&&!p.target).length;
+      stuur('oh','h',Math.max(0,vrijH-doel.h),bezet);                 // eerst vrije H⁺ opmaken
+      const k=stuur('oh','hz',Math.max(0,box.count('hz')-doel.hz),bezet); // OH⁻ + HZ → Z⁻ + H₂O
+      zet('z',doel.z-k,bezet);
+      const vrijOH=box.P.filter(p=>p.type==='oh'&&!p.target).length,nieuw=Math.max(0,doel.oh-vrijOH);
+      for(let i=0;i<nieuw;i++){const p=box.add('oh',box.W/2+i*16,12);p.vy=40;p.ring=1;}
+      zet('cl',doel.cl,bezet);zet('na',doel.na,bezet);
+      zet('oh',doel.oh+box.P.filter(p=>p.type==='oh'&&p.target).length,bezet);
+      zet('hz',doel.hz+k,bezet);
+    }else{
+      for(const t of ['hz','z','h','oh','cl','na'])zet(t,doel[t],bezet);
+    }
+    // ontstaan water houdt het venster rustig: hooguit 20 watermoleculen
+    while(box.count('h2o')>20){const w=box.P.find(q=>q.type==='h2o'&&!q.ring&&!bezet.has(q))||box.P.find(q=>q.type==='h2o'&&!bezet.has(q));if(!w)break;box.remove(w);}
+  }
+  let last=0,raf=0;
+  function frame(t){
+    const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    if(canvas.isConnected&&canvas.offsetParent!==null&&!document.hidden)box.step(dt);
+    raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+  return{
+    box,sync,
+    zetKleur(k){box.tint=k||'#ffffff';box.draw();},
+    pauzeer(aan){box.paused=!!aan;},
+    gepauzeerd:()=>box.paused,
+    stop(){cancelAnimationFrame(raf);}
+  };
+}
