@@ -1,0 +1,13 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 320 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 375 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 390 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 430 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 759 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 760 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 768 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 1024 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 1280 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit 1920 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+webkit baseline/144 beelden, alle artikelen, saldo 0/prijs−1/prijs, busy/dubbeltik, quota/silent/readback/stale/blocked, 1000-grens, axe en zoom/reflow OK
+Geen consolefouten, 404 of externe verzoeken.
