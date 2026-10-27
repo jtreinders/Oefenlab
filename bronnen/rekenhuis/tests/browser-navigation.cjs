@@ -19,6 +19,8 @@ module.exports=async function navigation(){
      if(id==='rekenen')await pg.waitForFunction(()=>!document.querySelector('#start').disabled);
      if(['huis','winkel'].includes(id))await pg.locator('#shop .product').first().waitFor({state:'attached'});
      assert.equal(await pg.locator('.spel-nav [aria-current]').count(),1);assert.equal(await pg.locator('.spel-nav [aria-current]').getAttribute('data-bestemming'),id);
+     assert.equal(await pg.locator('.spel-nav').getByRole('link',{name:/, huidige spelomgeving$/}).count(),1);
+     assert.equal(await pg.locator('.spel-nav').getByRole('link',{name:/, huidige spelomgeving$/}).getAttribute('aria-current'),'page');
      assert.equal(await pg.locator('.spel-nav a').count(),5);
      assert.equal(await pg.locator('.spel-nav').evaluate(e=>getComputedStyle(e).position),width<760?'fixed':'static');
      assert(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${engine.name()} ${width} ${id} overflow`);
