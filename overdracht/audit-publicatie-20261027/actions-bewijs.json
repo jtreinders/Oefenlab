@@ -1,0 +1,1417 @@
+{
+  "peildatum": "2026-10-27",
+  "versiebronnen": {
+  "gepubliceerd": {
+    "ref": "refs/tags/gepubliceerd",
+    "node_id": "REF_kwDOVMbx57ZyZWZzL3RhZ3MvZ2VwdWJsaWNlZXJk",
+    "url": "https://api.github.com/repos/jtreinders/Oefenlab/git/refs/tags/gepubliceerd",
+    "object": {
+      "sha": "833e5397f03c33b482d23561fc926a96672b2b44",
+      "type": "commit",
+      "url": "https://api.github.com/repos/jtreinders/Oefenlab/git/commits/833e5397f03c33b482d23561fc926a96672b2b44"
+    }
+  },
+  "release": {
+    "url": "https://github.com/jtreinders/Oefenlab/releases/tag/laatste",
+    "tag": "laatste",
+    "published_at": "2026-10-16T15:34:59Z",
+    "body": "Zip voor upload naar httpdocs bij Mijndomein. Gemaakt op 26-10-2026 22:12 uit commit b13870e. Let op: de browsertests draaien pas 's avonds; de nachtelijke publicatie is de gecontroleerde versie.",
+    "assets": [
+      {
+        "name": "oefenlab-site.zip",
+        "updated_at": "2026-10-26T21:12:16Z",
+        "size": 30566057
+      }
+    ]
+  }
+},
+  "main": "b13870e8aaf70ce49d56935455955116973d41ac",
+  "notitie": "Selectie van alleen-lezen GitHub API-responses en logregels. Geen workflows door de audit gestart.",
+  "logselecties": [
+    {
+      "job_id": 121308773068,
+      "regels": [
+        "2026-10-25T22:28:39.0887460Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "2026-10-25T22:28:39.1021217Z     at module.exports (/home/runner/work/Oefenlab/Oefenlab/bronnen/rekenhuis/tests/browser-garden-quality.cjs:32:10)"
+      ]
+    },
+    {
+      "job_id": 121516306732,
+      "regels": [
+        "2026-10-26T10:23:20.3299163Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "2026-10-26T10:23:20.3425823Z     at module.exports (/home/runner/work/Oefenlab/Oefenlab/bronnen/rekenhuis/tests/browser-garden-quality.cjs:32:10)"
+      ]
+    },
+    {
+      "job_id": 121885945793,
+      "regels": [
+        "2026-10-26T22:26:32.2147506Z Verbinding mislukt (poging 1 van 4): TimeoutError: timed out",
+        "2026-10-26T22:27:22.2262104Z Verbinding mislukt (poging 2 van 4): TimeoutError: timed out",
+        "2026-10-26T22:28:32.2409461Z Verbinding mislukt (poging 3 van 4): TimeoutError: timed out",
+        "2026-10-26T22:30:02.2696229Z TimeoutError: timed out"
+      ]
+    },
+    {
+      "job_id": 121875249556,
+      "regels": [
+        "2026-10-26T22:03:13.0601493Z Verbinding mislukt (poging 1 van 4): TimeoutError: timed out",
+        "2026-10-26T22:04:03.0904601Z Verbinding mislukt (poging 2 van 4): TimeoutError: timed out",
+        "2026-10-26T22:05:13.1201521Z Verbinding mislukt (poging 3 van 4): TimeoutError: timed out",
+        "2026-10-26T22:06:43.1415780Z TimeoutError: timed out"
+      ]
+    },
+    {
+      "job_id": 121857171632,
+      "regels": [
+        "2026-10-26T21:24:28.2215965Z Dit is niet 23:00 Nederlandse tijd; de andere geplande run doet het werk."
+      ]
+    },
+    {
+      "job_id": 121810485021,
+      "regels": [
+        "2026-10-26T19:55:35.5825703Z Klaar: 39 bestand(en) gepubliceerd. Er is niets verwijderd."
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": 40239728915,
+      "url": "https://github.com/jtreinders/Oefenlab/actions/runs/40239728915",
+      "event": "schedule",
+      "naam": "Nachtcontrole en publicatie",
+      "commit": "cdc1f4c35a7747be7821f52646ec9d4b734cedd3",
+      "created_at": "2026-10-25T22:20:28Z",
+      "updated_at": "2026-10-25T22:29:44Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "jobs": [
+        {
+          "id": 121308745273,
+          "naam": "Tijd en wijzigingen",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run set -eu",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121308772842,
+          "naam": "leerinhoud / regressies",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browsergereedschap installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Bouw, modellen en catalogus controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Leerpad, uitleg, fasen en hostingfouten in Chromium",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121308772860,
+          "naam": "rekenlab / rekenlab",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Exact rekenen, adaptiviteit en sessies",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Statische Rekenlab-bronnen controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser klaarzetten",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Vier modules en bediening testen",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121308772875,
+          "naam": "controle / controle",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Afspraken controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Controlerapport bewaren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Controleregels testen",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121308773068,
+          "naam": "rekenhuis / rekenhuis",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browserdistributies controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Munten, boosters, huis, landgoed, bouwfasen, visuele proef en migratie",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser klaarzetten",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Muis, touch, toetsenbord en herstel",
+              "conclusion": "failure"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121308831254,
+          "naam": "controle / browser",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Bedienings- en auditregressies",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Elke pagina openen in de browser",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121308832390,
+          "naam": "controle / zip",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121308832590,
+          "naam": "controle / homepage_b2",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121310887181,
+          "naam": "melding",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Issue maken",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121310888238,
+          "naam": "publiceren",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 40306336713,
+      "url": "https://github.com/jtreinders/Oefenlab/actions/runs/40306336713",
+      "event": "workflow_dispatch",
+      "naam": "Nachtcontrole en publicatie",
+      "commit": "6ce73990ea4d8183c835378b0c85431e563bec6a",
+      "created_at": "2026-10-26T10:18:11Z",
+      "updated_at": "2026-10-26T10:37:13Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "jobs": [
+        {
+          "id": 121516266270,
+          "naam": "Tijd en wijzigingen",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run set -eu",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121516306699,
+          "naam": "leerinhoud / regressies",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browsergereedschap installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Bouw, modellen en catalogus controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Leerpad, uitleg, fasen en hostingfouten in Chromium",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121516306732,
+          "naam": "rekenhuis / rekenhuis",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browserdistributies controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Munten, boosters, huis, landgoed, bouwfasen, visuele proef en migratie",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser klaarzetten",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Muis, touch, toetsenbord en herstel",
+              "conclusion": "failure"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121516306745,
+          "naam": "rekenlab / rekenlab",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Exact rekenen, adaptiviteit en sessies",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Statische Rekenlab-bronnen controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser klaarzetten",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Vier modules en bediening testen",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121516306876,
+          "naam": "controle / controle",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Afspraken controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Controlerapport bewaren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Controleregels testen",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121516435380,
+          "naam": "controle / browser",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Bedienings- en auditregressies",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Elke pagina openen in de browser",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121516437687,
+          "naam": "controle / homepage_b2",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121516437721,
+          "naam": "controle / zip",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121524492851,
+          "naam": "melding",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Issue maken",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121524494128,
+          "naam": "publiceren",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 40390663741,
+      "url": "https://github.com/jtreinders/Oefenlab/actions/runs/40390663741",
+      "event": "workflow_dispatch",
+      "naam": "Publicatie Mijndomein",
+      "commit": "1ed812151fa3347e472d7f00a146edcfff4f9e32",
+      "created_at": "2026-10-26T19:52:49Z",
+      "updated_at": "2026-10-26T19:55:40Z",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "jobs": [
+        {
+          "id": 121810485021,
+          "naam": "verbinding",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Alleen vanuit main",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Afspraken controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "SSH configureren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "SFTP-bibliotheek installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Websitebestanden vergelijken (alleen lezen)",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Bevestiging controleren",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Alleen LEESMIJ.txt publiceren",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Site vergelijken (proefrun, er wordt niets geüpload)",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Site publiceren (nieuwe en gewijzigde bestanden, niets verwijderen)",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Controleer versiemijlpaal na geslaagde sitepublicatie",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Reservekopie van overschreven bestanden bewaren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Back-up beschikbaar maken",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40404069651,
+      "url": "https://github.com/jtreinders/Oefenlab/actions/runs/40404069651",
+      "event": "schedule",
+      "naam": "Nachtcontrole en publicatie",
+      "commit": "b13870e8aaf70ce49d56935455955116973d41ac",
+      "created_at": "2026-10-26T21:24:23Z",
+      "updated_at": "2026-10-26T21:24:30Z",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "jobs": [
+        {
+          "id": 121857171632,
+          "naam": "Tijd en wijzigingen",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run set -eu",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121857218895,
+          "naam": "leerinhoud",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121857219776,
+          "naam": "controle",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121857220461,
+          "naam": "rekenlab",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121857220814,
+          "naam": "publiceren",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121857220826,
+          "naam": "rekenhuis",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121857221734,
+          "naam": "melding",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 40407946970,
+      "url": "https://github.com/jtreinders/Oefenlab/actions/runs/40407946970",
+      "event": "workflow_dispatch",
+      "naam": "Publicatie Mijndomein",
+      "commit": "b13870e8aaf70ce49d56935455955116973d41ac",
+      "created_at": "2026-10-26T21:52:18Z",
+      "updated_at": "2026-10-26T22:06:47Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 2,
+      "jobs": [
+        {
+          "id": 121875249556,
+          "naam": "verbinding",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Alleen vanuit main",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Afspraken controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "SSH configureren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "SFTP-bibliotheek installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Websitebestanden vergelijken (alleen lezen)",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Bevestiging controleren",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Alleen LEESMIJ.txt publiceren",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Site vergelijken (proefrun, er wordt niets geüpload)",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Site publiceren (nieuwe en gewijzigde bestanden, niets verwijderen)",
+              "conclusion": "failure"
+            },
+            {
+              "naam": "Controleer versiemijlpaal na geslaagde sitepublicatie",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Reservekopie van overschreven bestanden bewaren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Back-up beschikbaar maken",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40410804693,
+      "url": "https://github.com/jtreinders/Oefenlab/actions/runs/40410804693",
+      "event": "workflow_dispatch",
+      "naam": "Publicatie Mijndomein",
+      "commit": "b13870e8aaf70ce49d56935455955116973d41ac",
+      "created_at": "2026-10-26T22:13:52Z",
+      "updated_at": "2026-10-26T22:30:05Z",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 2,
+      "jobs": [
+        {
+          "id": 121885945793,
+          "naam": "verbinding",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Alleen vanuit main",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Afspraken controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "SSH configureren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "SFTP-bibliotheek installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Websitebestanden vergelijken (alleen lezen)",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Bevestiging controleren",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Alleen LEESMIJ.txt publiceren",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Site vergelijken (proefrun, er wordt niets geüpload)",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Site publiceren (nieuwe en gewijzigde bestanden, niets verwijderen)",
+              "conclusion": "failure"
+            },
+            {
+              "naam": "Controleer versiemijlpaal na geslaagde sitepublicatie",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Reservekopie van overschreven bestanden bewaren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Back-up beschikbaar maken",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40413000487,
+      "url": "https://github.com/jtreinders/Oefenlab/actions/runs/40413000487",
+      "event": "schedule",
+      "naam": "Nachtcontrole en publicatie",
+      "commit": "b13870e8aaf70ce49d56935455955116973d41ac",
+      "created_at": "2026-10-26T22:30:46Z",
+      "updated_at": "2026-10-26T22:51:18Z",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 1,
+      "jobs": [
+        {
+          "id": 121888170992,
+          "naam": "Tijd en wijzigingen",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run set -eu",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121888233043,
+          "naam": "rekenhuis / rekenhuis",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browserdistributies controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Munten, boosters, huis, landgoed, bouwfasen, visuele proef en migratie",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser klaarzetten",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Muis, touch, toetsenbord en herstel",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121888233044,
+          "naam": "rekenlab / rekenlab",
+          "conclusion": "cancelled",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Exact rekenen, adaptiviteit en sessies",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Statische Rekenlab-bronnen controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser klaarzetten",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Vier modules en bediening testen",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)",
+              "conclusion": "cancelled"
+            },
+            {
+              "naam": "Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "skipped"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121888233101,
+          "naam": "controle / controle",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Afspraken controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Controlerapport bewaren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Controleregels testen",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121888233546,
+          "naam": "leerinhoud / regressies",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browsergereedschap installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Bouw, modellen en catalogus controleren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Leerpad, uitleg, fasen en hostingfouten in Chromium",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121888359160,
+          "naam": "controle / browser",
+          "conclusion": "success",
+          "steps": [
+            {
+              "naam": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Browser installeren",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Bedienings- en auditregressies",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Elke pagina openen in de browser",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "naam": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 121888361537,
+          "naam": "controle / homepage_b2",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121888361572,
+          "naam": "controle / zip",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121896969008,
+          "naam": "publiceren",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 121896969916,
+          "naam": "melding",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    }
+  ],
+  "historische_manifestcontrole": {
+    "commit": "1ed812151fa3347e472d7f00a146edcfff4f9e32",
+    "bestanden": 1071,
+    "alle_hashes_en_paden_gelijk": true
+  }
+}
