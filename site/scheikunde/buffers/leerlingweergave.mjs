@@ -20,13 +20,14 @@ if(nav){
 const lijst=document.getElementById('oefenlijst');
 const keuze=document.getElementById('oefenkeuze');
 const terug=document.getElementById('oefenterug');
-const BLOKKEN=['redeneerblok','oefenen','oude-casus','combi-blok','vrije-chemie','examenblok'];
+const BLOKKEN=['redeneerblok','oefenen','oude-casus','combi-blok','vrije-chemie','examenblok','examenvragen-blok'];
 const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??f;}catch(e){return f;}};
 let geopend=new Set(lees('buffers_oefenen',[]));
 function status(id){
   const v=lees('buffers_voortgang',{})||{};
   if(id==='oefenen'&&Number.isSafeInteger(v.good)&&v.good>0)return `${v.good} goed`;
   if(id==='examenblok'&&Array.isArray(v.examHistory)&&v.examHistory.length)return `${v.examHistory.length} afgerond`;
+  if(id==='examenvragen-blok'){const e=lees('buffers_examenvragen',{})||{};const n=Object.values(e).filter(Boolean).length;if(n)return `${n} van 4 af`;}
   return geopend.has(id)?'geoefend':'nog niet gedaan';
 }
 function toonLijst(){
