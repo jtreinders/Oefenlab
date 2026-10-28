@@ -1,0 +1,32 @@
+{"engine":"chromium","width":375,"mode":"normal","networkidle":true,"application":true}
+{"engine":"chromium","width":375,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"chromium","width":375,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"chromium","width":390,"mode":"normal","networkidle":true,"application":true}
+{"engine":"chromium","width":390,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"chromium","width":390,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"chromium","width":430,"mode":"normal","networkidle":true,"application":true}
+{"engine":"chromium","width":430,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"chromium","width":430,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"chromium","width":768,"mode":"normal","networkidle":true,"application":true}
+{"engine":"chromium","width":768,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"chromium","width":768,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"chromium","width":1280,"mode":"normal","networkidle":true,"application":true}
+{"engine":"chromium","width":1280,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"chromium","width":1280,"mode":"corrupt","networkidle":true,"application":true}
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"webkit","width":375,"mode":"normal","networkidle":true,"application":true}
+{"engine":"webkit","width":375,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"webkit","width":375,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"webkit","width":390,"mode":"normal","networkidle":true,"application":true}
+{"engine":"webkit","width":390,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"webkit","width":390,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"webkit","width":430,"mode":"normal","networkidle":true,"application":true}
+{"engine":"webkit","width":430,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"webkit","width":430,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"webkit","width":768,"mode":"normal","networkidle":true,"application":true}
+{"engine":"webkit","width":768,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"webkit","width":768,"mode":"corrupt","networkidle":true,"application":true}
+{"engine":"webkit","width":1280,"mode":"normal","networkidle":true,"application":true}
+{"engine":"webkit","width":1280,"mode":"blocked","networkidle":true,"application":true}
+{"engine":"webkit","width":1280,"mode":"corrupt","networkidle":true,"application":true}
+30 echte applicatieproeven geslaagd; 0 afwijkende networkidle-signalen apart vastgelegd (diagnose, geen applicatietoestand).

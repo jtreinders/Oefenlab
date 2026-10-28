@@ -1,0 +1,2 @@
+Alle bestaande assertions en overige uitvoerbare testcode exact behouden; uitsluitend laatste networkidle-wachtstap vervangen.
+Aantal bestaande assertions: 31
