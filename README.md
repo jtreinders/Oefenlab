@@ -13,12 +13,13 @@ Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens 
 | `CLAUDE.md` | Verwijst Claude naar `AGENTS.md`. |
 | `tools/` | Controles: `controleer.py` (afspraken) en `browsertest.py` (elke pagina openen in een browser). |
 | `bronnen/` | Broncode waaruit een app gebouwd wordt (nu: het Ecosysteemlab). Komt niet online. |
-| `.github/workflows/` | Wat GitHub automatisch doet: controleren en de zip maken. |
+| `.github/workflows/` | Wat GitHub automatisch doet: controleren, 's nachts publiceren en de zip maken. |
 
 ## De site online zetten
 
 1. Ga in deze repository naar **Releases** → **Laatste versie van de site**.
-2. Download `oefenlab-site.zip`. GitHub maakt die vanzelf opnieuw na elke wijziging in `main`.
+2. Download `oefenlab-site.zip`. GitHub maakt die vanzelf opnieuw na elke geslaagde nachtpublicatie.
+   Nu meteen een zip nodig? **Actions** → **Controle en zip** → **Run workflow** (vanaf `main`).
 3. Plesk bij Mijndomein → **Bestanden** → map `httpdocs` → zip uploaden → **Bestanden uitpakken**.
 4. Ga naar jtreinders.nl en ververs met Ctrl+F5.
 
@@ -29,13 +30,15 @@ Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens 
   - `proefrun-site`: laat alleen zien wat er zou veranderen. Er wordt niets geüpload.
   - `publiceer-site` met bevestiging `PUBLICEREN`: zet nieuwe en gewijzigde bestanden online.
 - Er wordt nooit iets verwijderd. Overschreven bestanden staan 7 dagen als reservekopie bij de run (`reservekopie-site`).
-- Een merge publiceert niet vanzelf. Publiceren gebeurt alleen als jij daar opdracht voor geeft.
+- Een merge publiceert niet meteen. Elke avond om 23:00 publiceert GitHub vanzelf, maar alleen als alle controles slagen.
 
 ## Zo werk je eraan
 
 - Elke wijziging komt binnen als een **pull request**: een voorstel met precies de gewijzigde bestanden en een uitleg.
-- GitHub controleert elk voorstel automatisch. Een groen vinkje betekent: geen fouten, niets van buiten, alle pagina's openen.
-- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main` en maakt GitHub een nieuwe zip.
+- GitHub controleert elk voorstel automatisch met de lichte controles (zonder browser). Een groen vinkje betekent:
+  geen fouten in de afspraken en de rekenmodellen. De browsertests draaien 's nachts, vóór het publiceren.
+- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main`. 's Nachts volgen de browsertests,
+  de publicatie en een nieuwe zip.
 - Iets toch niet goed? Bij de gemergde pull request staat de knop **Revert**. Die zet alles terug.
 
 Een losse zip uit een chat die niet in deze repository werkt? Geef die aan Claude in een sessie op deze repository,

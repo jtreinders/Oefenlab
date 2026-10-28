@@ -48,7 +48,7 @@ const out=process.env.REKENHUIS_SCREENSHOT_DIR;if(out)fs.mkdirSync(out,{recursiv
   await p.locator('#own-room').tap();await p.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')!=='true');
   await p.locator('#open-shop').tap();await p.getByRole('button',{name:'Koop Plant',exact:true}).tap();await p.locator('#feedback').filter({hasText:/Plant gekocht/}).waitFor();
   assert.equal((await state(p)).coins,51);await shot(p,'gekocht-'+width);
-  await p.locator('#open-inventory').tap();await p.getByRole('button',{name:'Plant · opgeborgen',exact:true}).tap();
+  await p.locator('#shop-place').tap();await p.getByRole('button',{name:'Plant · opgeborgen',exact:true}).tap();
   if(await p.locator('#collection-panel').isVisible())await p.locator('#close-panel').tap();
   await p.getByRole('button',{name:'Vloertegel 3, 3',exact:true}).tap();await p.locator('#feedback').filter({hasText:/Object geplaatst/}).waitFor();
   s=await state(p);assert.equal(s.inventory[0].placement.x,2);assert.equal(s.inventory[0].placement.y,2);await shot(p,'geplaatst-'+width);

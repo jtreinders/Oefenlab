@@ -46,7 +46,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    pg.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
    pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))errors.push('extern '+r.url());if(r.url().endsWith('.mjs'))errors.push('Browser vraagt .mjs op');});
    const saved=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));
-   const tab=async name=>{await pg.locator(`[data-tab="${name}"]`).tap();assert.equal(await pg.locator(`[data-tab="${name}"]`).getAttribute('aria-selected'),'true');};
+   const tab=async name=>{await pg.locator(`[data-tab="${name}"]`).tap();assert.equal(await pg.locator(`[data-tab="${name}"]`).getAttribute('aria-selected'),'true');assert.equal(await pg.locator('.spel-nav').getByRole('link',{name:'Rekenen, huidige spelomgeving',exact:true}).getAttribute('aria-current'),'page');};
    const ready=async()=>{await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled&&!!localStorage.getItem('rekenlab_v1'));};
    await ready();
    for(const mod of ['A','B','C','G','D','all']){await pg.locator('#module').selectOption(mod);assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>mod==='all'||s.module===mod).length);}
@@ -87,7 +87,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   for(const target of ['skills.js','worker.js']){
    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),pg=await ctx.newPage();
    await ctx.route('**/'+target,r=>r.fulfill({status:200,contentType:'text/plain',body:'geen module'}));
-   await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/kon niet laden/}).waitFor();assert.equal(await pg.locator('#start').isDisabled(),true);await ctx.close();
+   await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/kon niet laden/}).waitFor();assert.equal(await pg.locator('#start').isDisabled(),true);await pg.locator('.spel-nav [data-bestemming=start]').click();await pg.waitForURL('**/rekenen/start/index.html');await ctx.close();
   }
   for(const corrupt of [false,true]){
    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -96,7 +96,9 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await browser.close();browser=null;
  }
- // De bestaande CI-ingang controleert ook 4B en 4C in beide engines.
+ // Dezelfde ingang behoudt de gedeelde Reken & Bouw-navigatie.
+ await require('../../rekenhuis/tests/browser-navigation.cjs')();
+ // Beide bestaande 4B- en nieuwe 4C-matrices blijven verplicht.
  for(const matrix of ['browser-ratios4b.cjs','browser-percent.cjs'])await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:process.env});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));});
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

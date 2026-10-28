@@ -1,0 +1,4 @@
+Werkrevisie f97b5d6e506db242ed94cf1104ddec585708b3aa
+Parallelle bron 1f27ef4395dd610b3ee5b9a2bafef899a9728d18
+Alle parallelle runtimebestanden behouden: exit 0
+Algemene site/workflows/instructies en fixtures gelijk aan main: exit 0

@@ -1,0 +1,4 @@
+Auto-merging bronnen/rekenlab/tests/browser-mobile.cjs
+CONFLICT (content): Merge conflict in bronnen/rekenlab/tests/browser-mobile.cjs
+Auto-merging site/wiskunde/rekenlab/index.html
+Automatic merge failed; fix conflicts and then commit the result.

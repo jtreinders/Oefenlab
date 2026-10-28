@@ -1,0 +1,1020 @@
+[
+  {
+    "id": "stoffenlab",
+    "doelen": [
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "eig",
+        "bestaat": true,
+        "t": "Je kunt een stof herkennen aan zijn stofeigenschappen.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=eig&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 12,
+        "typen": {
+          "mc": 7,
+          "jo": 1,
+          "open": 3,
+          "woord": 1
+        },
+        "bruikbaar": 7
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "veilig",
+        "bestaat": true,
+        "t": "Je kunt de gevarensymbolen benoemen en informatie over veilig werken opzoeken.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=vw&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 11,
+        "typen": {
+          "mc": 9,
+          "koppel": 1,
+          "jo": 1
+        },
+        "bruikbaar": 4
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "rho",
+        "bestaat": true,
+        "t": "Je kunt rekenen met dichtheid.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=rho&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 16,
+        "typen": {
+          "bereken": 14,
+          "mc": 1,
+          "open": 1
+        },
+        "bruikbaar": 1
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "deeltjes",
+        "bestaat": true,
+        "t": "Je kunt met het deeltjesmodel uitleggen wat snelheid en aantrekkingskracht van moleculen doen.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=fa&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 10,
+        "typen": {
+          "mc": 6,
+          "jo": 1,
+          "open": 3
+        },
+        "bruikbaar": 4
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "fasen",
+        "bestaat": true,
+        "t": "Je kunt de fasen, de toestandsaanduidingen en de zes faseovergangen benoemen.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=fa&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 17,
+        "typen": {
+          "mc": 10,
+          "koppel": 3,
+          "woord": 2,
+          "jo": 1,
+          "volgorde": 1
+        },
+        "bruikbaar": 9
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "zuiver",
+        "bestaat": true,
+        "t": "Je kunt uitleggen wat een zuivere stof en wat een mengsel is, met voorbeelden.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 8,
+        "typen": {
+          "mc": 5,
+          "jo": 2,
+          "open": 1
+        },
+        "bruikbaar": 4
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "traject",
+        "bestaat": true,
+        "t": "Je kunt aan smeltpunt, kookpunt of een traject zien of iets zuiver is of een mengsel.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=kt&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 10,
+        "typen": {
+          "mc": 6,
+          "mm": 1,
+          "open": 3
+        },
+        "bruikbaar": 4
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "mengsels",
+        "bestaat": true,
+        "t": "Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 15,
+        "typen": {
+          "mc": 8,
+          "koppel": 1,
+          "woord": 1,
+          "open": 4,
+          "jo": 1
+        },
+        "bruikbaar": 7
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "reactie",
+        "bestaat": true,
+        "t": "Je kunt uitleggen wat een chemische reactie is en een reactieschema opstellen.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=re&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 14,
+        "typen": {
+          "mc": 4,
+          "jo": 1,
+          "woord": 2,
+          "volgorde": 1,
+          "open": 5,
+          "koppel": 1
+        },
+        "bruikbaar": 7
+      }
+    ]
+  },
+  {
+    "id": "scheidingslab",
+    "doelen": [
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "zuiver",
+        "bestaat": true,
+        "t": "Je kunt uitleggen wat een zuivere stof en wat een mengsel is, met voorbeelden.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 8,
+        "typen": {
+          "mc": 5,
+          "jo": 2,
+          "open": 1
+        },
+        "bruikbaar": 4
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "mengsels",
+        "bestaat": true,
+        "t": "Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen.",
+        "lab": [
+          "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg",
+          "Oefen dit in het Stoffenlab"
+        ],
+        "generatief": false,
+        "vragen": 15,
+        "typen": {
+          "mc": 8,
+          "koppel": 1,
+          "woord": 1,
+          "open": 4,
+          "jo": 1
+        },
+        "bruikbaar": 7
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "scheiden",
+        "bestaat": true,
+        "t": "Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust.",
+        "lab": [
+          "../scheikunde/scheidingslab.html",
+          "Oefen dit in het Scheidingslab"
+        ],
+        "generatief": false,
+        "vragen": 8,
+        "typen": {
+          "koppel": 1,
+          "mc": 4,
+          "volgorde": 1,
+          "bereken": 2
+        },
+        "bruikbaar": 4
+      }
+    ]
+  },
+  {
+    "id": "deeltjeslab",
+    "doelen": [
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "elem",
+        "bestaat": true,
+        "t": "Je kunt ontleden en scheiden uit elkaar houden, elementen en verbindingen herkennen en de symbolen van de bekendste elementen noteren.",
+        "lab": [
+          "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=uitleg",
+          "Oefen dit in het Deeltjeslab"
+        ],
+        "generatief": false,
+        "vragen": 10,
+        "typen": {
+          "mc": 2,
+          "jo": 1,
+          "woord": 2,
+          "mm": 3,
+          "koppel": 1,
+          "open": 1
+        },
+        "bruikbaar": 7
+      },
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "ps",
+        "bestaat": true,
+        "t": "Je kunt met het periodiek systeem werken: metalen en niet-metalen, groepen en perioden, edelgassen, halogenen en de zeven twee-atomige elementen.",
+        "lab": [
+          "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=uitleg",
+          "Oefen dit in het Deeltjeslab"
+        ],
+        "generatief": false,
+        "vragen": 13,
+        "typen": {
+          "mc": 7,
+          "jo": 1,
+          "mm": 2,
+          "woord": 2,
+          "open": 1
+        },
+        "bruikbaar": 11
+      },
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "atoom",
+        "bestaat": true,
+        "t": "Je kunt de bouw van een atoom beschrijven en gegevens uit een tekening van een atoom aflezen.",
+        "lab": [
+          "../scheikunde/deeltjeslab.html?onderdeel=at&tab=uitleg",
+          "Oefen dit in het Deeltjeslab"
+        ],
+        "generatief": false,
+        "vragen": 13,
+        "typen": {
+          "koppel": 1,
+          "mc": 5,
+          "getal": 5,
+          "woord": 1,
+          "jo": 1
+        },
+        "bruikbaar": 11
+      },
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "ion",
+        "bestaat": true,
+        "t": "Je kunt uitleggen hoe positieve en negatieve ionen ontstaan en de namen en formules van ionen geven.",
+        "lab": [
+          "../scheikunde/deeltjeslab.html?onderdeel=io&tab=uitleg",
+          "Oefen dit in het Deeltjeslab"
+        ],
+        "generatief": false,
+        "vragen": 11,
+        "typen": {
+          "mc": 6,
+          "koppel": 2,
+          "mm": 1,
+          "woord": 1,
+          "open": 1
+        },
+        "bruikbaar": 10
+      },
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "soort",
+        "bestaat": true,
+        "t": "Je kunt uitleggen wat het verschil is tussen een metaal, een moleculaire stof en een zout (vrije, gedeelde of afgegeven elektronen).",
+        "lab": [
+          "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=uitleg",
+          "Oefen dit in het Deeltjeslab"
+        ],
+        "generatief": false,
+        "vragen": 13,
+        "typen": {
+          "mc": 10,
+          "jo": 1,
+          "mm": 1,
+          "open": 1
+        },
+        "bruikbaar": 10
+      }
+    ]
+  },
+  {
+    "id": "meetlab",
+    "doelen": [
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "reken",
+        "bestaat": true,
+        "t": "Je kunt werken met grootheden en eenheden, omrekenen, machten van tien en significante cijfers.",
+        "lab": [
+          "../scheikunde/meetlab.html?onderdeel=sc&tab=uitleg",
+          "Oefen dit in het Meetlab"
+        ],
+        "generatief": false,
+        "vragen": 15,
+        "typen": {
+          "mc": 7,
+          "koppel": 1,
+          "getal": 4,
+          "open": 1,
+          "jo": 1,
+          "bereken": 1
+        },
+        "bruikbaar": 11
+      },
+      {
+        "bank": "stoffen-en-mengsels",
+        "id": "procent",
+        "bestaat": true,
+        "t": "Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken.",
+        "lab": [
+          "../scheikunde/meetlab.html",
+          "Oefen dit in het Meetlab"
+        ],
+        "generatief": false,
+        "vragen": 4,
+        "typen": {
+          "bereken": 4
+        },
+        "bruikbaar": 0
+      }
+    ]
+  },
+  {
+    "id": "formulelab",
+    "doelen": [
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "zout",
+        "bestaat": true,
+        "t": "Je kunt de verhoudingsformule en de naam van een zout opstellen, ook met samengestelde ionen.",
+        "lab": [
+          "../scheikunde/formulelab.html",
+          "Oefen dit in het Formulelab"
+        ],
+        "generatief": false,
+        "vragen": 13,
+        "typen": {
+          "woord": 8,
+          "mc": 4,
+          "volgorde": 1
+        },
+        "bruikbaar": 11
+      },
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "molnaam",
+        "bestaat": true,
+        "t": "Je kunt de naam en formule van een moleculaire stof opstellen met Griekse telwoorden.",
+        "lab": [
+          "../scheikunde/formulelab.html",
+          "Oefen dit in het Formulelab"
+        ],
+        "generatief": false,
+        "vragen": 9,
+        "typen": {
+          "koppel": 1,
+          "woord": 5,
+          "mc": 3
+        },
+        "bruikbaar": 9
+      }
+    ]
+  },
+  {
+    "id": "reactielab",
+    "doelen": [
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "kloppend",
+        "bestaat": true,
+        "t": "Je kunt atomen tellen in een reactievergelijking en een reactievergelijking kloppend maken.",
+        "lab": [
+          "../scheikunde/reactielab.html?tab=uitleg",
+          "Oefen dit in het Reactielab"
+        ],
+        "generatief": false,
+        "vragen": 14,
+        "typen": {
+          "mc": 4,
+          "getal": 3,
+          "jo": 2,
+          "volgorde": 1,
+          "open": 1,
+          "koppel": 1,
+          "woord": 2
+        },
+        "bruikbaar": 12
+      }
+    ]
+  },
+  {
+    "id": "massalab",
+    "doelen": [
+      {
+        "bank": "stoffen-en-deeltjes",
+        "id": "massa",
+        "bestaat": true,
+        "t": "Je kunt de molecuulmassa en het massapercentage van een atoomsoort berekenen.",
+        "lab": [
+          "../scheikunde/massalab.html",
+          "Oefen dit in het Massalab"
+        ],
+        "generatief": false,
+        "vragen": 15,
+        "typen": {
+          "getal": 8,
+          "bereken": 5,
+          "mc": 2
+        },
+        "bruikbaar": 6
+      }
+    ]
+  },
+  {
+    "id": "bloedsomlooplab",
+    "doelen": [
+      {
+        "bank": "hart-en-bloedvaten",
+        "id": "omloop",
+        "bestaat": true,
+        "t": "Je kunt beschrijven hoe het bloed door het lichaam stroomt, en slagaders, aders en haarvaten benoemen.",
+        "lab": [
+          "../biologie/bloedsomloop/bloedsomlooplab.html",
+          "Oefen dit in het Bloedsomlooplab"
+        ],
+        "generatief": false,
+        "vragen": 20,
+        "typen": {
+          "mc": 7,
+          "koppel": 6,
+          "jo": 1,
+          "mm": 2,
+          "volgorde": 3,
+          "open": 1
+        },
+        "bruikbaar": 10
+      },
+      {
+        "bank": "hart-en-bloedvaten",
+        "id": "hart",
+        "bestaat": true,
+        "t": "Je kunt de delen van het hart benoemen en beschrijven hoe het bloed erdoor stroomt.",
+        "lab": [
+          "../biologie/bloedsomloop/bloedsomlooplab.html",
+          "Oefen dit in het Bloedsomlooplab"
+        ],
+        "generatief": false,
+        "vragen": 12,
+        "typen": {
+          "mc": 5,
+          "open": 2,
+          "koppel": 1,
+          "volgorde": 2,
+          "getal": 1,
+          "mm": 1
+        },
+        "bruikbaar": 8
+      },
+      {
+        "bank": "hart-en-bloedvaten",
+        "id": "bloed",
+        "bestaat": true,
+        "t": "Je kunt benoemen waar bloed uit bestaat, wat elk deel doet en hoe zuurstof vervoerd wordt.",
+        "lab": [
+          "../biologie/bloedsomloop/bloedsomlooplab.html",
+          "Oefen dit in het Bloedsomlooplab"
+        ],
+        "generatief": false,
+        "vragen": 10,
+        "typen": {
+          "koppel": 1,
+          "jo": 1,
+          "mc": 4,
+          "woord": 1,
+          "volgorde": 1,
+          "open": 1,
+          "getal": 1
+        },
+        "bruikbaar": 8
+      },
+      {
+        "bank": "hart-en-bloedvaten",
+        "id": "transport",
+        "bestaat": true,
+        "t": "Je kunt uitleggen hoe stoffen bij je cellen komen en weer afgevoerd worden, en wat de lever en de nieren doen.",
+        "lab": [
+          "../biologie/bloedsomloop/bloedsomlooplab.html",
+          "Oefen dit in het Bloedsomlooplab"
+        ],
+        "generatief": false,
+        "vragen": 7,
+        "typen": {
+          "koppel": 1,
+          "volgorde": 2,
+          "mc": 2,
+          "mm": 1,
+          "open": 1
+        },
+        "bruikbaar": 4
+      },
+      {
+        "bank": "hart-en-bloedvaten",
+        "id": "afweer",
+        "bestaat": true,
+        "t": "Je kunt uitleggen hoe je lichaam ziekteverwekkers afweert en hoe je ziekten voorkomt.",
+        "lab": [
+          "../biologie/bloedsomloop/bloedsomlooplab.html",
+          "Oefen dit in het Bloedsomlooplab"
+        ],
+        "generatief": false,
+        "vragen": 7,
+        "typen": {
+          "koppel": 2,
+          "mc": 2,
+          "open": 1,
+          "volgorde": 1,
+          "mm": 1
+        },
+        "bruikbaar": 5
+      }
+    ]
+  },
+  {
+    "id": "spijsverteringslab",
+    "doelen": [
+      {
+        "bank": "voeding-en-vertering",
+        "id": "stelsel",
+        "bestaat": true,
+        "t": "Je kunt de organen van het verteringsstelsel en hun taken noemen.",
+        "lab": [
+          "../biologie/spijsvertering/spijsverteringslab.html",
+          "Oefen dit in het Spijsverteringslab"
+        ],
+        "generatief": false,
+        "vragen": 20,
+        "typen": {
+          "volgorde": 1,
+          "mc": 11,
+          "open": 2,
+          "koppel": 3,
+          "woord": 1,
+          "jo": 1,
+          "mm": 1
+        },
+        "bruikbaar": 14
+      },
+      {
+        "bank": "voeding-en-vertering",
+        "id": "vertering",
+        "bestaat": true,
+        "t": "Je kunt uitleggen hoe voedsel verteerd en in het bloed opgenomen wordt.",
+        "lab": [
+          "../biologie/spijsvertering/spijsverteringslab.html",
+          "Oefen dit in het Spijsverteringslab"
+        ],
+        "generatief": false,
+        "vragen": 20,
+        "typen": {
+          "mc": 12,
+          "jo": 2,
+          "open": 6
+        },
+        "bruikbaar": 11
+      }
+    ]
+  },
+  {
+    "id": "krachten-tekenen",
+    "doelen": [
+      {
+        "bank": "krachten",
+        "id": "begrip",
+        "bestaat": true,
+        "t": "Je kent krachtbegrippen en krachtsoorten.",
+        "lab": [
+          "../natuurkunde/krachten/krachten-tekenen.html#uitleg",
+          "Oefen krachtbegrippen"
+        ],
+        "generatief": true,
+        "vragen": 6,
+        "typen": {
+          "mc": 6
+        },
+        "bruikbaar": 6
+      },
+      {
+        "bank": "krachten",
+        "id": "pijlen",
+        "bestaat": true,
+        "t": "Je kunt aangrijpingspunt, richting, zin en grootte weergeven.",
+        "lab": [
+          "../natuurkunde/krachten/krachten-tekenen.html#niveau4",
+          "Oefen krachtpijlen"
+        ],
+        "generatief": true,
+        "vragen": 6,
+        "typen": {
+          "kracht-punt": 3,
+          "kracht-pijl": 2,
+          "mc": 1
+        },
+        "bruikbaar": 1
+      },
+      {
+        "bank": "krachten",
+        "id": "schalen",
+        "bestaat": true,
+        "t": "Je kunt met een krachtenschaal rekenen en tekenen.",
+        "lab": [
+          "../natuurkunde/krachten/krachten-tekenen.html#niveau5",
+          "Oefen meten en schalen"
+        ],
+        "generatief": true,
+        "vragen": 4,
+        "typen": {
+          "fysica-getal": 3,
+          "kracht-pijl": 1
+        },
+        "bruikbaar": 0
+      }
+    ]
+  },
+  {
+    "id": "krachten-samenstellen",
+    "doelen": [
+      {
+        "bank": "krachten",
+        "id": "resultante",
+        "bestaat": true,
+        "t": "Je kunt krachten samenstellen, ontbinden en evenwicht beoordelen.",
+        "lab": [
+          "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart",
+          "Oefen krachten samenstellen"
+        ],
+        "generatief": true,
+        "vragen": 8,
+        "typen": {
+          "fysica-getal": 1,
+          "mc": 3,
+          "kracht-vector": 2,
+          "kracht-pijl": 2
+        },
+        "bruikbaar": 3
+      }
+    ]
+  },
+  {
+    "id": "hefbomen-katrollen",
+    "doelen": [
+      {
+        "bank": "krachten",
+        "id": "momenten",
+        "bestaat": true,
+        "t": "Je kunt momenten en hefbomen berekenen.",
+        "lab": [
+          "../natuurkunde/hefbomen-katrollen.html",
+          "Oefen hefbomen"
+        ],
+        "generatief": true,
+        "vragen": 8,
+        "typen": {
+          "fysica-getal": 6,
+          "mc": 2
+        },
+        "bruikbaar": 2
+      },
+      {
+        "bank": "krachten",
+        "id": "katrollen",
+        "bestaat": true,
+        "t": "Je kunt krachten, afstanden en arbeid bij ideale takels bepalen.",
+        "lab": [
+          "../natuurkunde/hefbomen-katrollen.html",
+          "Oefen takels"
+        ],
+        "generatief": true,
+        "vragen": 6,
+        "typen": {
+          "mc": 2,
+          "fysica-getal": 4
+        },
+        "bruikbaar": 2
+      }
+    ]
+  },
+  {
+    "id": "druk",
+    "doelen": [
+      {
+        "bank": "krachten",
+        "id": "druk",
+        "bestaat": true,
+        "t": "Je kunt druk en de totale contactoppervlakte berekenen.",
+        "lab": [
+          "../natuurkunde/druk.html",
+          "Oefen druk"
+        ],
+        "generatief": true,
+        "vragen": 5,
+        "typen": {
+          "fysica-getal": 4,
+          "mc": 1
+        },
+        "bruikbaar": 1
+      }
+    ]
+  },
+  {
+    "id": "vergelijkingen",
+    "doelen": [
+      {
+        "bank": "vergelijkingen",
+        "id": "eenvoudig",
+        "bestaat": true,
+        "t": "Je kunt eenvoudige lineaire vergelijkingen oplossen.",
+        "lab": [
+          "../wiskunde/vergelijkingen/2-balans.html",
+          "Oefen de balansmethode"
+        ],
+        "generatief": true,
+        "vragen": 5,
+        "typen": {
+          "mc": 1,
+          "getal-exact": 4
+        },
+        "bruikbaar": 1
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "beide",
+        "bestaat": true,
+        "t": "Je kunt vergelijkingen met de letter aan beide kanten oplossen.",
+        "lab": [
+          "../wiskunde/vergelijkingen/4-beide-kanten.html",
+          "Oefen de letter aan beide kanten"
+        ],
+        "generatief": true,
+        "vragen": 5,
+        "typen": {
+          "vergelijking-stappen": 1,
+          "getal-exact": 2,
+          "mc": 2
+        },
+        "bruikbaar": 2
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "haakjes",
+        "bestaat": true,
+        "t": "Je kunt vergelijkingen met haakjes en breuken oplossen.",
+        "generatief": true,
+        "vragen": 6,
+        "typen": {
+          "getal-exact": 4,
+          "vergelijking-stappen": 1,
+          "mc": 1
+        },
+        "bruikbaar": 1
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "balans",
+        "bestaat": true,
+        "t": "Je kunt balansbewerkingen en equivalente stappen gebruiken.",
+        "lab": [
+          "../wiskunde/vergelijkingen/balansmethode.html",
+          "Oefen balansbewerkingen"
+        ],
+        "generatief": true,
+        "vragen": 6,
+        "typen": {
+          "mc": 2,
+          "vergelijking-stappen": 3,
+          "volgorde": 1
+        },
+        "bruikbaar": 2
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "tabellen",
+        "bestaat": true,
+        "t": "Je kunt een tabel bij een formule maken.",
+        "lab": [
+          "../wiskunde/vergelijkingen/lijnen.html",
+          "Oefen formules en tabellen"
+        ],
+        "generatief": true,
+        "vragen": 4,
+        "typen": {
+          "tabel": 3,
+          "mc": 1
+        },
+        "bruikbaar": 1
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "grafieken",
+        "bestaat": true,
+        "t": "Je kunt een grafiek bij een formule tekenen.",
+        "lab": [
+          "../wiskunde/vergelijkingen/lijnen.html",
+          "Oefen formules en lijnen"
+        ],
+        "generatief": true,
+        "vragen": 4,
+        "typen": {
+          "grafiek": 4
+        },
+        "bruikbaar": 0
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "snijpunt",
+        "bestaat": true,
+        "t": "Je kunt snijpunten bepalen.",
+        "lab": [
+          "../wiskunde/vergelijkingen/grafieken.html",
+          "Oefen grafieken en snijpunten"
+        ],
+        "generatief": true,
+        "vragen": 4,
+        "typen": {
+          "puntpaar": 3,
+          "mc": 1
+        },
+        "bruikbaar": 1
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "inklemmen",
+        "bestaat": true,
+        "t": "Je kunt een oplossing met proefwaarden inklemmen.",
+        "lab": [
+          "../wiskunde/vergelijkingen/inklemmen.html",
+          "Oefen inklemmen"
+        ],
+        "generatief": true,
+        "vragen": 3,
+        "typen": {
+          "inklemmen": 3
+        },
+        "bruikbaar": 0
+      },
+      {
+        "bank": "vergelijkingen",
+        "id": "context",
+        "bestaat": true,
+        "t": "Je kunt een oplossing in een context uitleggen.",
+        "lab": [
+          "../wiskunde/vergelijkingen/7-door-elkaar.html",
+          "Oefen contexten en vergelijkingen"
+        ],
+        "generatief": true,
+        "vragen": 3,
+        "typen": {
+          "vergelijking-stappen": 1,
+          "getal-exact": 1,
+          "mc": 1
+        },
+        "bruikbaar": 1
+      }
+    ]
+  },
+  {
+    "id": "vlakke-figuren",
+    "doelen": [
+      {
+        "bank": "vlakke-figuren",
+        "id": "namen",
+        "bestaat": true,
+        "t": "Je kunt vlakke figuren herkennen en hun eigenschappen noemen.",
+        "lab": [
+          "../wiskunde/vlakke-figuren/namen.html",
+          "Oefen namen en eigenschappen"
+        ],
+        "generatief": true,
+        "vragen": 6,
+        "typen": {
+          "mc": 4,
+          "mm": 1,
+          "jo": 1
+        },
+        "bruikbaar": 6
+      },
+      {
+        "bank": "vlakke-figuren",
+        "id": "hoeken",
+        "bestaat": true,
+        "t": "Je kunt hoeken berekenen en evenwijdigheid en symmetrie gebruiken.",
+        "lab": [
+          "../wiskunde/vlakke-figuren/hoeken-vierhoek.html",
+          "Oefen hoeken en eigenschappen"
+        ],
+        "generatief": true,
+        "vragen": 8,
+        "typen": {
+          "getal": 5,
+          "mc": 2,
+          "open": 1
+        },
+        "bruikbaar": 7
+      },
+      {
+        "bank": "vlakke-figuren",
+        "id": "maten",
+        "bestaat": true,
+        "t": "Je kunt omtrek en oppervlakte berekenen.",
+        "generatief": true,
+        "vragen": 8,
+        "typen": {
+          "bereken": 6,
+          "getal": 2
+        },
+        "bruikbaar": 2
+      },
+      {
+        "bank": "vlakke-figuren",
+        "id": "samen",
+        "bestaat": true,
+        "t": "Je kunt rekenen met samengestelde figuren.",
+        "generatief": true,
+        "vragen": 5,
+        "typen": {
+          "getal": 4,
+          "open": 1
+        },
+        "bruikbaar": 4
+      },
+      {
+        "bank": "vlakke-figuren",
+        "id": "ontbreekt",
+        "bestaat": true,
+        "t": "Je kunt ontbrekende afmetingen berekenen.",
+        "generatief": true,
+        "vragen": 5,
+        "typen": {
+          "getal": 5
+        },
+        "bruikbaar": 5
+      },
+      {
+        "bank": "vlakke-figuren",
+        "id": "schaal",
+        "bestaat": true,
+        "t": "Je kunt rekenen met schaal en vergrotingsfactor.",
+        "generatief": true,
+        "vragen": 4,
+        "typen": {
+          "getal": 3,
+          "mc": 1
+        },
+        "bruikbaar": 4
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+chromium
+320px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+375px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+390px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+430px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+768px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+1280px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit
+320px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+375px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+390px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+430px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+768px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar
+1280px × 320px: vijf routes, aanraakhoogte, focus en laatste bediening bereikbaar

@@ -1,0 +1,12 @@
+chromium 320 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 375 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 390 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 430 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 759 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 760 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 768 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 1024 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 1280 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium 1920 layout, filters, detail/toetsenbord, twee aankopen, bezit, inventaris en herladen OK
+chromium baseline/144 beelden, alle artikelen, saldo 0/prijs−1/prijs, busy/dubbeltik, quota/silent/readback/stale/blocked, 1000-grens, axe en zoom/reflow OK
+Geen consolefouten, 404 of externe verzoeken.

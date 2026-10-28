@@ -4,15 +4,15 @@ import {skills,modules} from './skills.mjs';
 import {parse} from './rational.mjs';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'}),calls=new Map();
-let workerFailed=false;
+let initializing=true, workerFailed=false, navigationFailures=0, snapshotStored=false, deliveryPending=0, deliveryUnsafe=false;
 let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
 let disposeLine=()=>{},hintIndex=0,lastCheckedAnswer;
 function rpc(method,...args){return new Promise((resolve,reject)=>{if(workerFailed){reject(Error('Rekenkern niet beschikbaar. Vernieuw de pagina.'));return;}const id=++callId;calls.set(id,{resolve,reject});worker.postMessage({id,method,args});});}
 worker.onmessage=({data})=>{const call=calls.get(data.id);if(!call)return;calls.delete(data.id);if(data.error){call.reject(Error(data.error));return;}snapshot=data.snapshot;save();call.resolve(data.value);};
-worker.onerror=()=>{workerFailed=true;$('start').disabled=true;$('storage').textContent='De rekenkern kan niet starten. Vernieuw de pagina of meld dit aan je docent.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
-function save(){try{localStorage.setItem('rekenlab_v1',JSON.stringify(snapshot));$('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';}catch{$('storage').textContent='Opslaan is hier geblokkeerd. Je kunt wel oefenen zolang deze pagina open blijft.';}}
+worker.onerror=()=>{workerFailed=true;navigationFailures++;$('start').disabled=true;$('storage').textContent='De rekenkern kan niet starten. Vernieuw de pagina of meld dit aan je docent.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
+function save(){try{const raw=JSON.stringify(snapshot);localStorage.setItem('rekenlab_v1',raw);snapshotStored=localStorage.getItem('rekenlab_v1')===raw;if(!snapshotStored)throw Error('Opslag niet bevestigd');$('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';}catch{snapshotStored=false;$('storage').textContent='Opslaan is geblokkeerd of niet bevestigd. Je voortgang is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Blijf op deze pagina om verder te oefenen.';}}
 function notice(message,kind='info'){$('feedback').hidden=false;$('feedback').className=`ol-feedback is-${kind}`;$('feedback').textContent=message;}
-async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){notice('! '+e.message,'hint');}finally{busy=false;}}
+async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){navigationFailures++;notice('! '+e.message,'hint');}finally{busy=false;}}
 function options(){const mod=$('module').value;$('skill').innerHTML='<option value="all">Alle vaardigheden in deze keuze</option>'+Object.values(skills).filter(s=>mod==='all'||s.module===mod).map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');}
 $('module').addEventListener('change',options);options();
 function selected(){return $('skill').value==='all'?Object.values(skills).filter(s=>$('module').value==='all'||s.module===$('module').value).map(s=>s.id):[$('skill').value];}
@@ -126,27 +126,45 @@ function showResults(summary){disposeLine();q=null;lastSummary=summary;$('exerci
  const ids=[...new Set(summary.results.map(r=>r.skillId))];$('result-skills').innerHTML=ids.map(id=>{const rows=summary.results.filter(r=>r.skillId===id),state=snapshot.learner.skills[id];return `<p><strong>${esc(skills[id].label)}</strong>: ${rows.filter(r=>r.correct).length}/${rows.length} goed · stap ${state.tier}/5 · ${state.mastered?'voorlopig beheerst':'nog oefenen'}.</p>`;}).join('');$('result-list').innerHTML=summary.results.map(r=>`<li>${esc(skills[r.skillId].label)}: ${r.correct?'✓ goed':'! verder oefenen'}${r.helped?' (met hulp)':''} · stap ${r.tier} · ${esc(r.variant)}</li>`).join('');}
 let deliveryNumber=0;
 async function updateReward(summary){
- const number=++deliveryNumber;
+ const number=++deliveryNumber;deliveryPending++;deliveryUnsafe=true;
  $('reward-retry').hidden=true;
  $('reward-status').textContent=summary.completedTen?'Je resultaat wordt aan Rekenhuis overgedragen…':'Geen munten: rond eerst een reeks van tien opgaven af.';
- if(!summary.completedTen)return;
+ if(!summary.completedTen){deliveryPending--;deliveryUnsafe=false;return;}
  try{
   const confirmation=await deliverResult(summary);
   if(number!==deliveryNumber||lastSummary!==summary)return;
+  deliveryUnsafe=false;
   const r=confirmation.receipt;
   $('reward-status').textContent=`✓ Beloning verwerkt en opgeslagen in je Rekenhuis: ${r.total} munten verdiend. Beheersingsbonus: ${r.mastery} munten.`+(r.bonus?` Permanente muntbonus ×${(r.bonus.bps/10000).toLocaleString('nl-NL',{maximumFractionDigits:3})}: +${r.permanentExtra} munten. Tijdelijke booster: +${r.extra} munten. Deze extra’s zijn apart over de antwoordbasis berekend.${r.bonus.remainderAfter?' Delen van een bonusmunt blijven bewaard.':''}`:'')+(confirmation.alreadyProcessed?' Deze reeks was al verwerkt. Je krijgt de munten één keer.':'');
  }catch(error){
+  navigationFailures++;
   if(number!==deliveryNumber||lastSummary!==summary)return;
   $('reward-status').textContent='! Beloning niet bevestigd. '+error.message+' Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.';
   $('reward-retry').hidden=false;
- }
+ }finally{deliveryPending--;}
 }
 $('reward-retry').onclick=()=>{if(lastSummary)updateReward(lastSummary);};
 $('again').onclick=()=>{++deliveryNumber;lastSummary=null;$('result').hidden=true;$('setup').hidden=false;};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(lastSummary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekenlab-resultaten.json';a.click();URL.revokeObjectURL(url);};
+// Navigatie leest uitsluitend UI-status; zij start of stopt nooit een reeks.
+window.RekenBouwNavigatie?.configure({
+ busy:()=>initializing||busy||calls.size>0||deliveryPending,
+ failure:()=>navigationFailures,
+ risk:()=>{
+  const active=snapshot?.session?.status==='active';
+  let stored=false;try{stored=snapshotStored&&localStorage.getItem('rekenlab_v1')===JSON.stringify(snapshot);}catch{};
+  if(deliveryUnsafe)return {unsafe:true,message:'Je beloning is niet bevestigd. Probeer de overdracht opnieuw of bewaar resultaten als JSON. Als je nu weggaat, kan de overdracht mislukken.'};
+  if(snapshot?.session&&!stored)return {unsafe:true,message:'Je reeks is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Losse invoer kan ook verdwijnen.'};
+  if(active||(q&&!free))return {message:'Je reeks blijft bewaard. Losse invoer op deze vraag kan verdwijnen. Je reeks wordt niet gestopt.'};
+  if(q&&free)return {unsafe:true,message:'Je werk bij Vrij proberen wordt niet bewaard. Als je weggaat, verdwijnen je vraag en losse invoer.'};
+ }
+});
+
 let saved=null,savedRaw=null,parseFailed=false;try{savedRaw=localStorage.getItem('rekenlab_v1');saved=JSON.parse(savedRaw);}catch{parseFailed=!!savedRaw;}
 function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recovery_v1',savedRaw);}catch{}}
 if(parseFailed)preserveRecovery();
 $('start').disabled=true;
+try{
 try{const restored=await rpc('restore',saved);if(restored.warning||parseFailed)preserveRecovery();if(restored.summary?.status==='active'){q=restored.question||await rpc('next');render();}else if(restored.summary)showResults(restored.summary);if(restored.warning||parseFailed)$('storage').textContent=restored.warning||'Eerdere opslag is beschadigd. Een herstelkopie is zo mogelijk bewaard.';}catch{preserveRecovery();await rpc('restore',null);$('storage').textContent='Eerdere voortgang kon niet worden geladen. Je kunt een nieuwe reeks starten.';}
 $('start').disabled=false;
+}finally{initializing=false;}

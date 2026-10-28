@@ -27,12 +27,13 @@
     <select id="subject" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle vakken</option></select>
     <select id="kind" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle soorten</option></select>
     <div>
-      <label for="level">Niveau</label>
-      <select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle niveaus</option></select>
+      <label for="level">Schooltype</label>
+      <select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle schooltypen</option></select>
     </div>
+    <div><label for="bouw">Bouw</label><select class="field" id="bouw" aria-controls="results"><option value="all">Alle bouwen</option></select></div>
     <details class="filter-help">
-      <summary>Hoe werkt het niveaufilter?</summary>
-      <p class="muted" id="level-help">Kies een schoolniveau, leerjaar of oorspronkelijk label. Bij schoolniveau en leerjaar blijven onderdelen zonder die gegevens zichtbaar. Het label op de kaart laat zien wat bekend is. Een exact label toont alleen dat label.</p>
+      <summary>Hoe werken de filters?</summary>
+      <p class="muted" id="level-help">Filter op schooltype en onderbouw of bovenbouw. Onderdelen die bij beide passen verschijnen in beide resultaten. Onderdelen zonder niveau blijven zichtbaar bij Alle schooltypen en Alle bouwen.</p>
     </details>
   </div>
   <div class="row between">

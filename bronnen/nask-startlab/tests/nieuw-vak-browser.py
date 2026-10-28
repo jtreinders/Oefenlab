@@ -85,7 +85,7 @@ with sync_playwright() as pw:
   # Elke foto-vraag renderen via een echte gebalanceerde ronde, zonder metadatatekst.
   for q in [q for q in bank if q['module']=='A' and q.get('image')]:
    page.evaluate("""async id=>{const m=await import('./js/questions.js');const chosen=m.QUESTIONS.find(q=>q.id===id);m.QUESTIONS.splice(0,m.QUESTIONS.length,...[chosen,...m.QUESTIONS.filter(q=>q.module==='A'&&q.id!==id)]);Math.random=()=>0.99999;}""",q['id'])
-   page.locator('#tab-oefen').click();page.locator('[data-module="A"]').click();page.locator('#start-round').click()
+   page.locator('#tab-oefen').click();page.locator('[data-module="A"]').click();page.locator('#start-round' if page.locator('#start-round').count() else '#new-round').click()
    # De ronde bevat alle doelen; loop erdoor om deze nieuwe vraag te bereiken.
    seen=False
    for n in range(6):

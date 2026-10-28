@@ -1,0 +1,7 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+main 390 rekenen/album/terug 1
+main 390 rekenen/album/terug 2
+page.waitForFunction: Timeout 30000ms exceeded.
+    at [stdin]:2:681 {
+  name: 'TimeoutError'
+}

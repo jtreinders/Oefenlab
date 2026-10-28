@@ -1,0 +1,19 @@
+{
+  "name": "main-orca-met-spraak",
+  "command": [
+    "python3",
+    "/workspace/oefenlab-nav-runtime/exec_container.py",
+    "timeout",
+    "180s",
+    "xvfb-run",
+    "-a",
+    "dbus-run-session",
+    "--",
+    "bash",
+    "/artifacts/orca-session.sh"
+  ],
+  "commit": "578621d633a1bce42a1d734554b377762f7eb3f6",
+  "started": "2026-10-27T16:36:03.355010+00:00",
+  "seconds": 104.7,
+  "exit_code": 1
+}

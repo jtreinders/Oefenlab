@@ -84,3 +84,10 @@ Codex werkt parallel aan Amfolyten PR #202: verander die PR en `site/scheikunde/
 - UI gekoppeld aan bestaande tabs en de sliders voor [S] en [E]. De bestaande modules blijven behouden.
 - `omgeving.test.mjs`: tests toegevoegd voor optimum, afwijkingen, randwaarden en ongeldige waarden. Rechtstreeks gecontroleerd op 1.479 combinaties met begrensde eindige factoren; drie site-JavaScriptmodules op syntaxis gecontroleerd.
 - Open: Node-testreeks en Chromium/browseracceptatie daadwerkelijk uitvoeren; screenshotreview, leerboekafstemming en docentacceptatie. **Geen merge/publicatie** voordat alle vereiste tests groen zijn. Volgende inhoudelijke ronde: induced-fit-visualisatie, daarna wetenschappelijk verantwoorde remmingsmodellen en grafiekinterpretatie.
+
+## H17 animatieronde – induced fit (26 oktober 2026)
+- Toegevoegd: zuiver interpolatiemodel `animatie.mjs` in bron en website met posities van het substraat, mate van passing van de flexibele rand en vrijgave van het product. Drie fasen blijven behouden.
+- `app.mjs` tekent tussenliggende beeldstappen, inclusief bewegend substraat en zichtbaar aanpassende rand van actief centrum. Bestaande faseknoppen, snelheidskeuze, pauze, reset en tabbladstop zijn behouden; bij verminderde beweging wordt direct de eindfase getoond.
+- Aanvullende `animatie.test.mjs` toegevoegd voor fasegrenzen, interpolatie en ongeldige waarden.
+- Dit is een schematische *induced-fit*-illustratie, geen structureel correct 3D-eiwitmodel of moleculaire dynamica. 3D is bewust nog niet ingebouwd: eerst de leesbaarheid van deze 2D-versie beoordelen.
+- Open acceptatie: Node en echte Chromiumtests, visualisatie/screenshotreview en leerboek-/docentcontrole; niet mergen vóór groen resultaat.

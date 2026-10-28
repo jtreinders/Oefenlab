@@ -1,0 +1,438 @@
+{
+  "../biologie/bloedsomloop/bloedsomlooplab.html": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../biologie/bloedsomloop/bloedsomlooplab.html#oefen": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../biologie/spijsvertering/spijsverteringslab.html": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../biologie/spijsvertering/spijsverteringslab.html#oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../natuurkunde/druk.html": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../natuurkunde/hefbomen-katrollen.html": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../natuurkunde/krachten/krachten-tekenen.html#niveau4": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../natuurkunde/krachten/krachten-tekenen.html#niveau5": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../natuurkunde/krachten/krachten-tekenen.html#uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=at&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=at&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=io&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=io&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/formulelab.html": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/massalab.html": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/meetlab.html": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/meetlab.html?onderdeel=sc&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/meetlab.html?onderdeel=sc&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/meetlab.html?tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/reactielab.html?tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/reactielab.html?tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/scheidingslab.html": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=eig&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=eig&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=fa&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=kt&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=kt&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=mg&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=re&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=re&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=rho&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=rho&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=vw&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=vw&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=zm&tab=oefen": {
+    "status": 200,
+    "tabs": [
+      "Oefenen"
+    ],
+    "scrollWidth": 390
+  },
+  "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg": {
+    "status": 200,
+    "tabs": [
+      "Uitleg"
+    ],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/2-balans.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/4-beide-kanten.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/7-door-elkaar.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/balansmethode.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/grafieken.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/index.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/inklemmen.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vergelijkingen/lijnen.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vlakke-figuren/hoeken-vierhoek.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vlakke-figuren/index.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "../wiskunde/vlakke-figuren/namen.html": {
+    "status": 200,
+    "tabs": [],
+    "scrollWidth": 390
+  },
+  "toets:krachten": {
+    "titel": "Toetslab",
+    "tekst": "← Terug naar Oefentoetsen\nToetslab\n\nOefentoetsen per onderwerp. Kies je vak, leerjaar en niveau.\n\n← Alle toetsen\nNatuurkunde · leerjaar 2 en 3 en 4\nKrachten, werktuigen en druk\nNiveau\nTL\nLeerjaar\nalle\n2\n3\n4\nMoeilijkheid\ngemengd\n1 · basis\n2 · oefenen\n3 · uitdaging\nSoort\nOefentoets: na elke vraag nakijken\nToets: alles aan het eind nakijken\nVragen\nopen en gesloten\nalleen gesloten (kiezen)\nalleen open (schrijven en rekenen)\nAantal vragen\n10\n15\n25\nalle (56)\nWat wil je oefenen?\nalles aan\nalles uit\nJe "
+  },
+  "toets:vergelijkingen": {
+    "titel": "Toetslab",
+    "tekst": "← Terug naar Oefentoetsen\nToetslab\n\nOefentoetsen per onderwerp. Kies je vak, leerjaar en niveau.\n\n← Alle toetsen\nWiskunde · leerjaar 2 en 3 en 4\nVergelijkingen en formules\nNiveau\nTL\nLeerjaar\nalle\n2\n3\n4\nMoeilijkheid\ngemengd\n1 · basis\n2 · oefenen\n3 · uitdaging\nSoort\nOefentoets: na elke vraag nakijken\nToets: alles aan het eind nakijken\nVragen\nopen en gesloten\nalleen gesloten (kiezen)\nalleen open (schrijven en rekenen)\nAantal vragen\n10\n15\n25\nalle (40)\nWat wil je oefenen?\nalles aan\nalles uit\nJe kunt "
+  },
+  "toets:vlakke-figuren": {
+    "titel": "Toetslab",
+    "tekst": "← Terug naar Oefentoetsen\nToetslab\n\nOefentoetsen per onderwerp. Kies je vak, leerjaar en niveau.\n\n← Alle toetsen\nWiskunde · leerjaar 2 en 3 en 4\nVlakke figuren\nNiveau\nTL\nLeerjaar\nalle\n2\n3\n4\nMoeilijkheid\ngemengd\n1 · basis\n2 · oefenen\n3 · uitdaging\nSoort\nOefentoets: na elke vraag nakijken\nToets: alles aan het eind nakijken\nVragen\nopen en gesloten\nalleen gesloten (kiezen)\nalleen open (schrijven en rekenen)\nAantal vragen\n10\n15\n25\nalle (36)\nWat wil je oefenen?\nalles aan\nalles uit\nJe kunt vlakke figur"
+  },
+  "dialoog_focus": {
+    "eerste": {
+      "tag": "BUTTON",
+      "id": "z-vklaar",
+      "html": "<button type=\"button\" class=\"ol-btn\" id=\"z-vklaar\">Terug naar je leersessie</button>"
+    },
+    "na_shift_tab": {
+      "tag": "BODY",
+      "id": "",
+      "html": "<body data-vak=\"scheikunde\" class=\"z-open\">\n<main class=\"ol-wrap\" id=\"app\" inert=\"\" aria-hidden=\"true\">\n  <header class=\"ol-head\">\n    <div>\n      <p class=\"ol-muted z-noprint\" id=\"z-backline\"><a class=\"z-back\" id=\"z-back\" href=\"../scheikunde/stoffen"
+    },
+    "na_tweede_shift_tab": {
+      "tag": "A",
+      "id": "",
+      "html": "<a href=\"http://127.0.0.1:42999/index.html#vak-leren\" title=\"Terug naar alle vakken\" aria-label=\"Terug naar alle vakken\" style=\"position: fixed; z-index: 9999; width: 30px; height: 30px; text-align: center; font: 600 18px / 28px system-ui, sans-serif"
+    }
+  },
+  "dagknoppen": [
+    {
+      "tekst": "mamaandag",
+      "breedte": 60.46875,
+      "hoogte": 44
+    },
+    {
+      "tekst": "didinsdag",
+      "breedte": 51.5,
+      "hoogte": 44
+    },
+    {
+      "tekst": "wowoensdag",
+      "breedte": 58.046875,
+      "hoogte": 44
+    },
+    {
+      "tekst": "dodonderdag",
+      "breedte": 55.875,
+      "hoogte": 44
+    },
+    {
+      "tekst": "vrvrijdag",
+      "breedte": 51.28125,
+      "hoogte": 44
+    },
+    {
+      "tekst": "zazaterdag",
+      "breedte": 52.765625,
+      "hoogte": 44
+    },
+    {
+      "tekst": "zozondag",
+      "breedte": 53.21875,
+      "hoogte": 44
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+2026-10-27T18:16:27.1669901Z PASS 1b: 60 aanvullende tier/variant/schermgevallen, toetsenbord/muis/touch, leesbare tekstalternatieven, hintlagen, privé-workerdata, groepnotatie en v2.1-herstel.
+2026-10-27T18:16:27.1674144Z PASS: 407 vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.
+2026-10-27T18:16:27.3038761Z ##[group]Run node bronnen/rekenlab/tests/browser-mobile.cjs
+2026-10-27T18:16:27.3039320Z [36;1mnode bronnen/rekenlab/tests/browser-mobile.cjs[0m
+2026-10-27T18:16:27.3118019Z shell: /usr/bin/bash -e {0}
+2026-10-27T18:16:27.3118351Z env:
+2026-10-27T18:16:27.3118694Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-27T18:16:27.3119228Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-10-27T18:16:27.3119642Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-27T18:16:27.3119964Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-27T18:16:27.3120268Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-27T18:16:27.3120556Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-10-27T18:16:27.3120845Z   NODE_PATH: /home/runner/work/_temp/rekenlab/node_modules
+2026-10-27T18:16:27.3121097Z   PYTHON: python3
+2026-10-27T18:16:27.3121273Z ##[endgroup]
+2026-10-27T18:16:28.1953903Z PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+2026-10-27T18:16:28.4200804Z PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+2026-10-27T18:16:32.6723416Z PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:16:36.9159527Z PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:16:40.9856034Z PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:16:45.0690866Z PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:16:53.3751990Z PASS webkit 390px: oorspronkelijke MIME-blokkade gereproduceerd
+2026-10-27T18:16:54.1965696Z PASS webkit 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+2026-10-27T18:16:58.4056925Z PASS webkit 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:17:02.5799762Z PASS webkit 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:17:06.5279457Z PASS webkit 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:17:10.7255423Z PASS webkit 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+2026-10-27T18:17:14.3943147Z chromium 320 layout/hulp OK
+2026-10-27T18:17:15.5298295Z chromium 375 layout/hulp OK
+2026-10-27T18:17:16.6628867Z chromium 390 layout/hulp OK
+2026-10-27T18:17:17.7776693Z chromium 430 layout/hulp OK
+2026-10-27T18:17:18.9617424Z chromium 759 layout/hulp OK
+2026-10-27T18:17:20.0953538Z chromium 760 layout/hulp OK
+2026-10-27T18:17:21.4649347Z chromium 768 layout/hulp OK
+2026-10-27T18:17:22.6439005Z chromium 1280 layout/hulp OK
+2026-10-27T18:17:23.7931368Z chromium 1920 layout/hulp OK
+2026-10-27T18:17:23.9848253Z Navigatie touch start → rekenen
+2026-10-27T18:17:24.2926653Z Navigatie touch start → huis
+2026-10-27T18:17:24.6227240Z Navigatie touch start → winkel
+2026-10-27T18:17:24.8107040Z Navigatie touch start → album
+2026-10-27T18:17:25.1682271Z Navigatie touch rekenen → start
+2026-10-27T18:17:25.4157205Z Navigatie touch rekenen → huis
+2026-10-27T18:17:25.6981714Z Navigatie touch rekenen → winkel
+2026-10-27T18:17:25.9815520Z Navigatie touch rekenen → album
+2026-10-27T18:17:26.3853707Z Navigatie touch huis → start
+2026-10-27T18:17:26.5761015Z Navigatie touch huis → rekenen
+2026-10-27T18:17:26.8571481Z Navigatie touch huis → winkel
+2026-10-27T18:17:26.9464969Z Navigatie touch huis → album
+2026-10-27T18:17:27.2353623Z Navigatie touch winkel → start
+2026-10-27T18:17:27.4243254Z Navigatie touch winkel → rekenen
+2026-10-27T18:17:27.7502509Z Navigatie touch winkel → huis
+2026-10-27T18:17:27.9887312Z Navigatie touch winkel → album
+2026-10-27T18:17:28.3691203Z Navigatie touch album → start
+2026-10-27T18:17:28.5143648Z Navigatie touch album → rekenen
+2026-10-27T18:17:28.7556047Z Navigatie touch album → huis
+2026-10-27T18:17:28.9468276Z Navigatie touch album → winkel
+2026-10-27T18:17:29.4736372Z Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+2026-10-27T18:17:29.6357321Z Navigatie toetsenbord start → rekenen
+2026-10-27T18:17:29.8903378Z Navigatie toetsenbord start → huis
+2026-10-27T18:17:30.2120173Z Navigatie toetsenbord start → winkel
+2026-10-27T18:17:30.3882281Z Navigatie toetsenbord start → album
+2026-10-27T18:17:30.6566835Z Navigatie toetsenbord rekenen → start
+2026-10-27T18:17:30.8470232Z Navigatie toetsenbord rekenen → huis
+2026-10-27T18:17:31.0809476Z Navigatie toetsenbord rekenen → winkel
+2026-10-27T18:17:31.3311789Z Navigatie toetsenbord rekenen → album
+2026-10-27T18:17:31.6675148Z Navigatie toetsenbord huis → start
+2026-10-27T18:17:31.8172790Z Navigatie toetsenbord huis → rekenen
+2026-10-27T18:17:32.0629371Z Navigatie toetsenbord huis → winkel
+2026-10-27T18:17:32.1299796Z Navigatie toetsenbord huis → album
+2026-10-27T18:17:32.3505472Z Navigatie toetsenbord winkel → start
+2026-10-27T18:17:32.5160156Z Navigatie toetsenbord winkel → rekenen
+2026-10-27T18:17:32.7694306Z Navigatie toetsenbord winkel → huis
+2026-10-27T18:17:32.9783781Z Navigatie toetsenbord winkel → album
+2026-10-27T18:17:33.2191870Z Navigatie toetsenbord album → start
+2026-10-27T18:17:33.3269535Z Navigatie toetsenbord album → rekenen
+2026-10-27T18:17:33.5216287Z Navigatie toetsenbord album → huis
+2026-10-27T18:17:33.6896473Z Navigatie toetsenbord album → winkel
+2026-10-27T18:17:34.1299551Z Alle 25 bestemmingcombinaties: toetsenbord actieve pagina zonder reload en browserterugkeer OK
+2026-10-27T18:17:39.8367409Z Actieve reeks: browser terug annuleren bewaart invoer; terug/vooruit behoudt snapshot en vertrekbeveiliging
+2026-10-27T18:17:44.2289231Z 200%/400% reflow, landscape, verkleinde toetsenbordviewport, labels, actieve bestemming en focus OK
+2026-10-27T18:17:45.3737472Z Start/hint/antwoord/Volgende: vertrek wacht; fout blijft op pagina
+2026-10-27T18:18:27.8271932Z Rest, verhouding, grafiek/schaal en keuze: invoer, sessie en visuele toestand blijven bij annuleren/hulp/native herladen
+2026-10-27T18:18:28.9235415Z Koop: vertrek wacht op dezelfde transactie; mislukte koop blijft staan zonder mutatie
+2026-10-27T18:18:43.3242669Z Ontvangst: vertrek wacht op bevestiging; timeout behoudt retry/export en vereist expliciete verlieskeuze
+2026-10-27T18:18:44.8599554Z main algemene vakuitgangen en terugkeer OK
+2026-10-27T18:18:45.8209088Z chromium none vertrek/opslag OK
+2026-10-27T18:18:46.5431578Z chromium quota vertrek/opslag OK
+2026-10-27T18:18:47.2615810Z chromium silent vertrek/opslag OK
+2026-10-27T18:18:48.0584769Z chromium blocked vertrek/opslag OK
+2026-10-27T18:18:48.7789752Z chromium stale vertrek/opslag OK
+2026-10-27T18:18:49.7674220Z Spelnavigatie: chromium routes, negen breedtes, hulp/focus, veilige vertrekkeuze, vijf opslagmodi, aankoop/plaatsing en geschiedenis geslaagd
+2026-10-27T18:18:51.2354594Z webkit 320 layout/hulp OK
+2026-10-27T18:18:52.6237189Z webkit 375 layout/hulp OK
+2026-10-27T18:18:54.0158753Z webkit 390 layout/hulp OK
+2026-10-27T18:18:55.4189536Z webkit 430 layout/hulp OK
+2026-10-27T18:18:56.8961785Z webkit 759 layout/hulp OK
+2026-10-27T18:18:58.3665143Z webkit 760 layout/hulp OK
+2026-10-27T18:18:59.8589230Z webkit 768 layout/hulp OK
+2026-10-27T18:19:01.4470104Z webkit 1280 layout/hulp OK
+2026-10-27T18:19:03.0937616Z webkit 1920 layout/hulp OK
+2026-10-27T18:19:03.5228094Z Navigatie touch start → rekenen
+2026-10-27T18:19:03.7665669Z Navigatie touch start → huis
+2026-10-27T18:19:04.0729330Z Navigatie touch start → winkel
+2026-10-27T18:19:04.2710787Z Navigatie touch start → album
+2026-10-27T18:19:04.6084087Z Navigatie touch rekenen → start
+2026-10-27T18:19:04.8459030Z Navigatie touch rekenen → huis
+2026-10-27T18:19:05.1594828Z Navigatie touch rekenen → winkel
+2026-10-27T18:19:05.4554343Z Navigatie touch rekenen → album
+2026-10-27T18:19:05.8717576Z Navigatie touch huis → start
+2026-10-27T18:19:06.0481416Z Navigatie touch huis → rekenen
+2026-10-27T18:19:06.3709938Z Navigatie touch huis → winkel
+2026-10-27T18:19:06.4642113Z Navigatie touch huis → album
+2026-10-27T18:19:06.7382319Z Navigatie touch winkel → start
+2026-10-27T18:19:06.9275884Z Navigatie touch winkel → rekenen
+2026-10-27T18:19:07.2364818Z Navigatie touch winkel → huis
+2026-10-27T18:19:07.4358652Z Navigatie touch winkel → album
+2026-10-27T18:19:07.7796628Z Navigatie touch album → start
+2026-10-27T18:19:07.9083993Z Navigatie touch album → rekenen
+2026-10-27T18:19:08.1752702Z Navigatie touch album → huis
+2026-10-27T18:19:08.4277157Z Navigatie touch album → winkel
+2026-10-27T18:19:08.9763578Z Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+2026-10-27T18:19:09.3738777Z Navigatie toetsenbord start → rekenen
+2026-10-27T18:19:09.6845919Z Navigatie toetsenbord start → huis
+2026-10-27T18:19:10.0125695Z Navigatie toetsenbord start → winkel
+2026-10-27T18:19:10.2300840Z Navigatie toetsenbord start → album
+2026-10-27T18:19:10.5985840Z Navigatie toetsenbord rekenen → start
+2026-10-27T18:19:10.8356828Z Navigatie toetsenbord rekenen → huis
+2026-10-27T18:19:11.2234743Z Navigatie toetsenbord rekenen → winkel
+2026-10-27T18:19:11.5918888Z Navigatie toetsenbord rekenen → album
+2026-10-27T18:19:12.0371817Z Navigatie toetsenbord huis → start
+2026-10-27T18:19:12.2329499Z Navigatie toetsenbord huis → rekenen
+2026-10-27T18:19:12.5815370Z Navigatie toetsenbord huis → winkel
+2026-10-27T18:19:12.6689287Z Navigatie toetsenbord huis → album
+2026-10-27T18:19:12.9518511Z Navigatie toetsenbord winkel → start
+2026-10-27T18:19:13.1586832Z Navigatie toetsenbord winkel → rekenen
+2026-10-27T18:19:13.5055971Z Navigatie toetsenbord winkel → huis
+2026-10-27T18:19:13.7150684Z Navigatie toetsenbord winkel → album
+2026-10-27T18:19:14.1077693Z Navigatie toetsenbord album → start
+2026-10-27T18:19:14.2534205Z Navigatie toetsenbord album → rekenen
+2026-10-27T18:19:14.5359246Z Navigatie toetsenbord album → huis
+2026-10-27T18:19:14.8207231Z Navigatie toetsenbord album → winkel
+2026-10-27T18:19:15.4975379Z Alle 25 bestemmingcombinaties: toetsenbord actieve pagina zonder reload en browserterugkeer OK
+2026-10-27T18:19:21.5739136Z Actieve reeks: browser terug annuleren bewaart invoer; terug/vooruit behoudt snapshot en vertrekbeveiliging
+2026-10-27T18:19:27.1814185Z 200%/400% reflow, landscape, verkleinde toetsenbordviewport, labels, actieve bestemming en focus OK
+2026-10-27T18:19:28.5731397Z Start/hint/antwoord/Volgende: vertrek wacht; fout blijft op pagina
+2026-10-27T18:20:11.8459528Z Rest, verhouding, grafiek/schaal en keuze: invoer, sessie en visuele toestand blijven bij annuleren/hulp/native herladen
+2026-10-27T18:20:13.5153238Z Koop: vertrek wacht op dezelfde transactie; mislukte koop blijft staan zonder mutatie
+2026-10-27T18:20:28.5904275Z Ontvangst: vertrek wacht op bevestiging; timeout behoudt retry/export en vereist expliciete verlieskeuze
+2026-10-27T18:20:37.5112061Z page.waitForURL: WebKit encountered an internal error
+2026-10-27T18:20:37.5112813Z =========================== logs ===========================
+2026-10-27T18:20:37.5132105Z waiting for navigation until "load"
+2026-10-27T18:20:37.5132580Z ============================================================
+2026-10-27T18:20:37.5133345Z     at returnLinks (/home/runner/work/Oefenlab/Oefenlab/bronnen/rekenhuis/tests/navigation-return-link.cjs:12:12)
+2026-10-27T18:20:37.5134348Z     at async navigation (/home/runner/work/Oefenlab/Oefenlab/bronnen/rekenhuis/tests/browser-navigation.cjs:38:4)
+2026-10-27T18:20:37.5135272Z     at async main (/home/runner/work/Oefenlab/Oefenlab/bronnen/rekenlab/tests/browser-mobile.cjs:100:2)
+2026-10-27T18:20:37.5375908Z ##[error]Process completed with exit code 1.
+
