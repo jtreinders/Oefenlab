@@ -1,0 +1,4103 @@
+{
+  "baseline": "c280fa2f911a851e1d9ecf6257afc8ade0d75ec0",
+  "fixtures": [
+    {
+      "version": "2.7.0",
+      "count": 307500,
+      "sha256": "3968e0aede9fa78e8727726ca5b3c0a46e8275bca3496bf3cdfc7a2d7a8afc88",
+      "cohort": {
+        "a.mul": [
+          "direct",
+          "context"
+        ],
+        "a.divide": [
+          "direct",
+          "inverse"
+        ],
+        "a.missing": [
+          "left",
+          "right"
+        ],
+        "a.remainder": [
+          "direct",
+          "context"
+        ],
+        "a.context": [
+          "multiply",
+          "divide"
+        ],
+        "a.order": [
+          "product-first",
+          "parentheses"
+        ],
+        "b.recognize": [
+          "strip",
+          "numberline"
+        ],
+        "b.equivalent": [
+          "expand",
+          "missing",
+          "denominator"
+        ],
+        "b.simplify": [
+          "proper",
+          "improper"
+        ],
+        "b.compare": [
+          "same",
+          "different",
+          "same-numerator",
+          "benchmark"
+        ],
+        "b.order": [
+          "ascending",
+          "descending"
+        ],
+        "b.add": [
+          "same",
+          "different"
+        ],
+        "b.subtract": [
+          "same",
+          "different"
+        ],
+        "b.quantity": [
+          "direct",
+          "context"
+        ],
+        "c.read": [
+          "row",
+          "context"
+        ],
+        "c.fill": [
+          "next",
+          "gap"
+        ],
+        "c.point": [
+          "one",
+          "two"
+        ],
+        "c.formula": [
+          "regel",
+          "verband"
+        ],
+        "c.graph": [
+          "regel",
+          "verband"
+        ],
+        "c.interpret": [
+          "value",
+          "growth"
+        ],
+        "rk.g.003": [
+          "digit-value",
+          "place-transform"
+        ],
+        "rk.g.004": [
+          "compare",
+          "order"
+        ],
+        "rk.g.006": [
+          "round-direct",
+          "choose-rounded"
+        ],
+        "rk.g.007": [
+          "direct-fact",
+          "missing-number"
+        ],
+        "rk.g.008": [
+          "sum",
+          "missing-addend"
+        ],
+        "rk.g.009": [
+          "difference",
+          "missing-number"
+        ],
+        "rk.g.002": [
+          "word-to-number",
+          "number-to-name-choice"
+        ],
+        "rk.g.005": [
+          "read-mark",
+          "missing-label"
+        ],
+        "rk.g.036": [
+          "cijferwaarde",
+          "samenstellen",
+          "gelijkwaardig"
+        ],
+        "rk.g.037": [
+          "vergelijken",
+          "kiezen",
+          "aflezen",
+          "stap",
+          "plaatsen"
+        ],
+        "rk.g.038": [
+          "afronden",
+          "grensgeval",
+          "beoordelen",
+          "grens"
+        ],
+        "rk.g.039": [
+          "optellen",
+          "aftrekken",
+          "ontbrekend",
+          "handig",
+          "context"
+        ],
+        "rk.g.042": [
+          "maal",
+          "delen",
+          "ontbrekend",
+          "plaatswaarde"
+        ],
+        "rk.g.040": [
+          "product",
+          "missing",
+          "estimate",
+          "context"
+        ],
+        "rk.g.041": [
+          "exact",
+          "round",
+          "context"
+        ],
+        "rk.g.043": [
+          "to-decimal",
+          "to-fraction",
+          "equivalent",
+          "approximate"
+        ],
+        "rk.v.001": [
+          "relatie",
+          "referentie"
+        ],
+        "rk.v.002": [
+          "gelijke",
+          "afwijkende"
+        ],
+        "rk.v.003": [
+          "vooruit",
+          "schaalstap"
+        ],
+        "rk.v.004": [
+          "direct",
+          "omgekeerd"
+        ],
+        "rk.v.005": [
+          "beoordelen",
+          "verklaren"
+        ],
+        "rk.v.007": [
+          "geheel",
+          "aanvullen"
+        ],
+        "rk.v.009": [
+          "basis",
+          "duiden"
+        ],
+        "rk.v.010": [
+          "viertal",
+          "aanvullen"
+        ],
+        "rk.v.011": [
+          "rekenen",
+          "beoordelen"
+        ],
+        "rk.v.012": [
+          "rekenen",
+          "beoordelen"
+        ],
+        "rk.v.013": [
+          "rekenen",
+          "beoordelen"
+        ],
+        "rk.v.014": [
+          "rekenen",
+          "beoordelen"
+        ],
+        "rk.v.015": [
+          "rekenen",
+          "beoordelen"
+        ],
+        "rk.v.016": [
+          "rekenen",
+          "beoordelen"
+        ],
+        "rk.v.017": [
+          "rekenen",
+          "beoordelen"
+        ],
+        "rk.v.018": [
+          "rekenen",
+          "beoordelen"
+        ]
+      },
+      "snapshots": [
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "a.mul": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.mul",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-a.mul"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "a.mul": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-a.mul",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "a.mul",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-a.mul:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "a.mul",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "direct",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "a.mul",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-a.divide"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-a.divide",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-a.divide:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "a.divide",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "direct",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "a.divide",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "a.missing": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.missing",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-a.missing"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "a.missing": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-a.missing",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "a.missing",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-a.missing:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "a.missing",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "left",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "a.missing",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "a.remainder": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.remainder",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-a.remainder"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "a.remainder": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-a.remainder",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "a.remainder",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-a.remainder:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "a.remainder",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "direct",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "a.remainder",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "a.context": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.context",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-a.context"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "a.context": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-a.context",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "a.context",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-a.context:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "a.context",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "multiply",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "a.context",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "a.order": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.order",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-a.order"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "a.order": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-a.order",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "a.order",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-a.order:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "a.order",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "product-first",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "a.order",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.recognize": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.recognize",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.recognize"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.recognize": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.recognize",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.recognize",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.recognize:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.recognize",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "strip",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.recognize",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.equivalent": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.equivalent",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.equivalent"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.equivalent": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.equivalent",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.equivalent",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.equivalent:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.equivalent",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "expand",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.equivalent",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.simplify": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.simplify",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.simplify"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.simplify": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.simplify",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.simplify",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.simplify:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.simplify",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "proper",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.simplify",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.compare": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.compare",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.compare"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.compare": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.compare",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.compare",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.compare:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.compare",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "same",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.compare",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.order": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.order",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.order"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.order": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.order",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.order",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.order:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.order",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "ascending",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.order",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.add": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.add",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.add"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.add": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.add",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.add",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.add:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.add",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "same",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.add",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.subtract": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.subtract",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.subtract"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.subtract": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.subtract",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.subtract",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.subtract:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.subtract",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "same",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.subtract",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "b.quantity": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "b.quantity",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-b.quantity"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "b.quantity": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-b.quantity",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "b.quantity",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-b.quantity:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "b.quantity",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "direct",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "b.quantity",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "c.read": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "c.read",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-c.read"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "c.read": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-c.read",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "c.read",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-c.read:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "c.read",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "row",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "c.read",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "c.fill": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "c.fill",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-c.fill"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "c.fill": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-c.fill",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "c.fill",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-c.fill:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "c.fill",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "next",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "c.fill",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "c.point": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "c.point",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-c.point"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "c.point": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-c.point",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "c.point",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-c.point:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "c.point",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "one",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "c.point",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "c.formula": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "c.formula",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-c.formula"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "c.formula": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-c.formula",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "c.formula",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-c.formula:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "c.formula",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "regel",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "c.formula",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "c.graph": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "c.graph",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-c.graph"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "c.graph": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-c.graph",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "c.graph",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-c.graph:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "c.graph",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "regel",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "c.graph",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "c.interpret": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "c.interpret",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-c.interpret"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "c.interpret": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-c.interpret",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "c.interpret",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-c.interpret:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "c.interpret",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "value",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "c.interpret",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.003": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.003",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.003"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.003": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.003",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.003",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.003:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.003",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "digit-value",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.003",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.004": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.004",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.004"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.004": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.004",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.004",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.004:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.004",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "compare",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.004",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.006": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.006",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.006"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.006": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.006",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.006",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.006:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.006",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "round-direct",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.006",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.007": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.007",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.007"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.007": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.007",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.007",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.007:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.007",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "direct-fact",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.007",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.008": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.008",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.008"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.008": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.008",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.008",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.008:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.008",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "sum",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.008",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.009": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.009",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.009"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.009": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.009",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.009",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.009:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.009",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "difference",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.009",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.002": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.002",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.002"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.002": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.002",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.002",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.002:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.002",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "word-to-number",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.002",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.005": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.005",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.005"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.005": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.005",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.005",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.005:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.005",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "read-mark",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.005",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.036": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.036",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.036"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.036": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.036",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.036",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.036:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.036",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "cijferwaarde",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.036",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.037": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.037",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.037"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.037": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.037",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.037",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.037:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.037",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "vergelijken",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.037",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.038": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.038",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.038"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.038": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.038",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.038",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.038:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.038",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "afronden",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.038",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.039": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.039",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.039"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.039": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.039",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.039",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.039:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.039",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "optellen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.039",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.042": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.042",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.042"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.042": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.042",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.042",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.042:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.042",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "maal",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.042",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.040": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.040",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.040"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.040": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.040",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.040",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.040:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.040",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "product",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.040",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.041": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.041",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.041"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.041": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.041",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.041",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.041:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.041",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "exact",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.041",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.g.043": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.g.043",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.g.043"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.g.043": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.g.043",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.g.043",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.g.043:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.g.043",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "to-decimal",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.g.043",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.001": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.001",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.001"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.001": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.001",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.001",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.001:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.001",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "relatie",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.001",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.002": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.002",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.002"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.002": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.002",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.002",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.002:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.002",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "gelijke",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.002",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.003": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.003",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.003"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.003": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.003",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.003",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.003:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.003",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "vooruit",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.003",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.004": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.004",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.004"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.004": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.004",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.004",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.004:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.004",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "direct",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.004",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.005": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.005",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.005"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.005": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.005",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.005",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.005:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.005",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "beoordelen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.005",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.007": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.007",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.007"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.007": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.007",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.007",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.007:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.007",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "geheel",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.007",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.009": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.009",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.009"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.009": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.009",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.009",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.009:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.009",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "basis",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.009",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.010": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.010",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.010"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.010": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.010",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.010",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.010:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.010",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "viertal",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.010",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.011": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.011",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.011"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.011": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.011",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.011",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.011:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.011",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.011",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.012": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.012",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.012"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.012": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.012",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.012",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.012:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.012",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.012",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.013": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.013",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.013"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.013": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.013",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.013",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.013:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.013",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.013",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.014": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.014",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.014"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.014": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.014",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.014",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.014:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.014",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.014",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.015": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.015",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.015"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.015": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.015",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.015",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.015:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.015",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.015",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.016": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.016",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.016"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.016": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.016",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.016",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.016:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.016",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.016",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.017": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.017",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.017"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.017": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.017",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.017",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.017:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.017",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.017",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        },
+        {
+          "schema": 1,
+          "learner": {
+            "schema": 1,
+            "skills": {
+              "rk.v.018": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "rk.v.018",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              },
+              "a.divide": {
+                "tier": 1,
+                "streak": 0,
+                "errors": 0,
+                "history": [],
+                "skillId": "a.divide",
+                "mastered": false,
+                "lastPractice": null,
+                "reviewPassedAt": null
+              }
+            },
+            "firstMastery": {},
+            "sessionIds": [
+              "historie-2.7.0-rk.v.018"
+            ],
+            "planner": {
+              "turn": 0,
+              "last": {
+                "rk.v.018": 0,
+                "a.divide": 0
+              },
+              "routes": {},
+              "scaffolds": {},
+              "cooldowns": {}
+            }
+          },
+          "session": {
+            "schema": 1,
+            "sessionId": "historie-2.7.0-rk.v.018",
+            "identityVersion": 2,
+            "improvements": [],
+            "generatorVersion": "2.7.0",
+            "skillIds": [
+              "rk.v.018",
+              "a.divide"
+            ],
+            "mode": "adaptive",
+            "seed": 572,
+            "status": "active",
+            "results": [],
+            "events": [],
+            "pending": {
+              "questionId": "historie-2.7.0-rk.v.018:q1",
+              "generatorVersion": "2.7.0",
+              "skillId": "rk.v.018",
+              "tier": 1,
+              "seed": 2654436333,
+              "variant": "rekenen",
+              "difficultyRelation": "appropriate",
+              "helped": true,
+              "diagnostic": false,
+              "ownerSkillId": "rk.v.018",
+              "routePhase": null,
+              "issuedAt": 1000,
+              "reviewId": null,
+              "hintLevel": 1
+            },
+            "support": null
+          }
+        }
+      ]
+    }
+  ]
+}

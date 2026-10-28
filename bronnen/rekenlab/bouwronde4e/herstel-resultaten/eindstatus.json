@@ -1,0 +1,63 @@
+{
+  "production": {
+    "activeSkills": 52,
+    "generatorVersion": "2.7.0"
+  },
+  "integrationSelection": [
+    "rk.m.003",
+    "rk.m.004",
+    "rk.m.005",
+    "rk.m.006",
+    "rk.m.007",
+    "rk.m.021",
+    "rk.v.024",
+    "rk.v.025"
+  ],
+  "sourceRepairsExcludedFromActivation": [
+    "rk.m.001",
+    "rk.m.010"
+  ],
+  "otherExcluded": [
+    "rk.m.002",
+    "rk.v.008"
+  ],
+  "checks": {
+    "4e-definitief": 0,
+    "modellen": 0,
+    "bronregressies": 0,
+    "mobiel-definitief": 0,
+    "historie-browser": 0,
+    "browser.cjs": 0,
+    "browser-language.cjs": 0,
+    "browser-decimals.cjs": 0,
+    "rekenhuis-browser-phase5a.cjs": 0,
+    "rekenhuis-browser-phase5b.cjs": 0,
+    "rekenhuis-browser-phase5c.cjs": 0,
+    "rekenhuis-browser-permanent-bonus.cjs": 0,
+    "rekenhuis-browser-phase5g.cjs": 0,
+    "v27-vastlegging": 0,
+    "v27-herkomstcontrole": 0,
+    "v27-actuele-runtime": 0
+  },
+  "mobileTiming": {
+    "seconds": 588.2942975220003,
+    "exit": 0,
+    "withinExisting600Seconds": true,
+    "concurrentTaskSuites": 0
+  },
+  "sourceCodeSha256": {
+    "bronnen/rekenlab/tests/browser-mobile.cjs": "39ad55efcf145a80bb5d089169d42539395d91b1fa5ca5ec96081eb4ef5d0305",
+    "bronnen/rekenlab/bouwronde4e/browser-historie.cjs": "c5850f921199d6c1d2290174fdb651b489defc68287aa46d2f127ee1c498b63b",
+    "bronnen/rekenlab/bouwronde4e/rk-m-001.mjs": "dc6fe7819db35749a51853f993790297811fe2e611206563190a8a1953c7d928",
+    "bronnen/rekenlab/bouwronde4e/rk-m-010.mjs": "5e274d502f3379f976a7fdc1683f8f3f3827006fdccc92fe9cd641f377e6c894",
+    "bronnen/rekenlab/bouwronde4e/tests/orakel.mjs": "3bd73229bbbc813a5c1bce8eed975856ab0add286391f56b3548282108b30c49",
+    "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs": "468b106e27515d3673026b0df25ded10466487e9bb600af5bc637fdeece41922",
+    "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs": "ca84fe8b888383c95229c4aeeee91bd41cac469adfece9c90bffcbc6771c465a"
+  },
+  "sourceLocalGo": true,
+  "sourceCiGo": false,
+  "activationGo": false,
+  "predecessorPr": 284,
+  "predecessorMerge": "a439e1ced65644898e200c712fc0f65a29cabfb9",
+  "manualPublication": false
+}

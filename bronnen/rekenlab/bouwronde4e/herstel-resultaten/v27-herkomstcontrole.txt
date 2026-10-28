@@ -1,0 +1,1 @@
+{"baseline":"c280fa2f911a851e1d9ecf6257afc8ade0d75ec0","version":"2.7.0","count":307500,"sha256":"3968e0aede9fa78e8727726ca5b3c0a46e8275bca3496bf3cdfc7a2d7a8afc88","saves":52,"capture":false,"exact":true}

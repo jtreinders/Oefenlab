@@ -5,7 +5,7 @@ const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8099';
-let server,browser;
+let server,browser,answerStates;
 async function main(){
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
@@ -23,6 +23,9 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  server=spawn(process.env.PYTHON||'python3',['-c',python],{stdio:'inherit'});
  const deadline=Date.now()+10000;
  while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()>deadline)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
+ // Eigen server (8116), contexts en browser; deze proef deelt geen toestand
+ // met de basisproef (8099). Beide blijven verplicht, ook bij een fout.
+ answerStates=require('./browser-answer-states.cjs')().then(()=>({ok:true}),error=>({ok:false,error}));
  for(const engine of [chromium,webkit]){
   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==(engine===chromium?'chromium':'webkit'))continue;
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
@@ -39,7 +42,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    await ctx.close();
    console.log(`PASS ${engine.name()} ${width}px: oorspronkelijke MIME-blokkade gereproduceerd`);
   }
-  for(const width of [375,390,430,1280]){
+  for(const width of [375,390,430,768,1280]){
    const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<1000,hasTouch:true,locale:'nl-NL'}),pg=await ctx.newPage(),errors=[];
    pg.on('pageerror',e=>errors.push(e.message));
    pg.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -96,7 +99,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await browser.close();browser=null;
  }
- await require('./browser-answer-states.cjs')();
+ const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;
  // Onafhankelijke origins; maximaal twee suites tegelijk, alle suites blijven verplicht.
  const suites=[['browser-percent.cjs',8142],['browser-percent-change.cjs',8144],['browser-ratios4b.cjs',8140]];
  const tasks=[()=>require('../../rekenhuis/tests/browser-navigation.cjs')(),...suites.map(([matrix,port])=>()=>new Promise((resolve,reject)=>{
@@ -109,4 +112,4 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  const failed=outcomes.find(r=>r.status==='rejected');if(failed)throw failed.reason;
  console.log('PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices');
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await answerStates;await browser?.close();server?.kill();});

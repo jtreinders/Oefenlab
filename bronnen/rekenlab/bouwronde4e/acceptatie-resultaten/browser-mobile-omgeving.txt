@@ -1,0 +1,21 @@
+PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+browserType.launch:
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Missing libraries:                                   ║
+║     libgtk-4.so.1                                    ║
+║     libgraphene-1.0.so.0                             ║
+║     libharfbuzz-icu.so.0                             ║
+║     libmanette-0.2.so.0                              ║
+║     libhyphen.so.0                                   ║
+║     libGLESv2.so.2                                   ║
+╚══════════════════════════════════════════════════════╝
+    at main (/workspace/Oefenlab/bronnen/rekenlab/tests/browser-mobile.cjs:28:24) {
+  log: [],
+  name: 'Error'
+}

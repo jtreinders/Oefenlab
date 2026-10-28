@@ -1,0 +1,21 @@
+{
+  "pr": 284,
+  "url": "https://github.com/jtreinders/Oefenlab/pull/284",
+  "head": "67abc34fb3481e565decac747883e864840903e8",
+  "merge": "a439e1ced65644898e200c712fc0f65a29cabfb9",
+  "checks": [
+    {
+      "run": 40756681537,
+      "name": "Controle en zip",
+      "conclusion": "success"
+    },
+    {
+      "run": 40756681553,
+      "name": "Rekenhuis en echte Rekenlab-koppeling",
+      "conclusion": "success"
+    }
+  ],
+  "mainVerified": true,
+  "productionDiff": false,
+  "manualPublication": false
+}

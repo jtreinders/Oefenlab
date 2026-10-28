@@ -1,0 +1,22 @@
+{
+  "datum": "2026-10-28",
+  "main": "18ba9d52ff5e3463000830886081e977c548b090",
+  "beoordeeldeBronhead": "46e96e4130d703ac88924ee342ac50bd565c2c35",
+  "voorgangers": [
+    {"pr": 246, "merged": true, "merge": "16611a9"},
+    {"pr": 261, "merged": true, "merge": "8426a84"},
+    {"pr": 279, "merged": true, "merge": "befe8cd"}
+  ],
+  "andereOpenPRs": [
+    {"pr": 277, "onderwerp": "Rekenhuis boomkandidaat", "bestandsconflict": false, "branchGewijzigd": false},
+    {"pr": 272, "onderwerp": "Nachtpublicatie tijdelijk uit", "bestandsconflict": false, "branchGewijzigd": false},
+    {"pr": 262, "onderwerp": "Weerlab", "bestandsconflict": false, "branchGewijzigd": false}
+  ],
+  "reviewthreads276": [],
+  "actionsBijStart": [
+    {"run": 40700714018, "workflow": "Rekenlab proefversie", "conclusion": "skipped"},
+    {"run": 40700714014, "workflow": "Controle en zip", "conclusion": "skipped"}
+  ],
+  "actionsBijStartBetekenenMergeGO": false,
+  "productie": {"actief": 52, "versie": "2.7.0", "resultaatcontract": "1.0"}
+}

@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "c280fa2f911a851e1d9ecf6257afc8ade0d75ec0",
+  "version": "2.7.0",
+  "activeSkills": 52,
+  "fullQuestionModels": 307500,
+  "snapshots": 52,
+  "modelSha256": "3968e0aede9fa78e8727726ca5b3c0a46e8275bca3496bf3cdfc7a2d7a8afc88",
+  "fixtureFileSha256": "386c970eed62f44582897ad68e6ee668b51ab41197fc23c0253a87c90bf9b26b",
+  "sourcePreserved": true
+}

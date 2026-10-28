@@ -1,0 +1,11 @@
+{
+  "allExistingAssertionsUnchanged": true,
+  "assertionStatements": 23,
+  "widthAdded": 768,
+  "independentServers": [
+    8099,
+    8116
+  ],
+  "maxConcurrentSuites": 2,
+  "allSuitesAwaited": true
+}

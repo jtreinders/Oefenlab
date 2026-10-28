@@ -1,0 +1,20 @@
+5G-2 390px: migreer schema 1
+5G-2 390px: migreer schema 2
+5G-2 390px: migreer schema 3
+5G-2 390px: migreer schema 4
+5G-2 390px: migreer schema 5
+5G-2 390px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 768px: migreer schema 1
+5G-2 768px: migreer schema 2
+5G-2 768px: migreer schema 3
+5G-2 768px: migreer schema 4
+5G-2 768px: migreer schema 5
+5G-2 768px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 1280px: migreer schema 1
+5G-2 1280px: migreer schema 2
+5G-2 1280px: migreer schema 3
+5G-2 1280px: migreer schema 4
+5G-2 1280px: migreer schema 5
+5G-2 1280px: grenzen, boosters, oude saves 1–5, rest, export/import, tabs, vertakking, corruptie en quota OK
+5G-2 afgesloten tab vóór JSON-write: bon, saldo, bezit en rest hersteld zonder dubbele betaling
+5G-2 afgesloten tab na JSON-write: bon, saldo, bezit en rest hersteld zonder dubbele betaling
