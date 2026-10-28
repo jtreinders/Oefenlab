@@ -58,7 +58,7 @@ export function solve(q){
   const end=clockMinutes(match(p,/Einde: (\d{2}:\d{2})/)[1]),day=p.includes('volgende dag')?1440:0;return {kind:'number',value:F(end+day-start),unit:'min'};
  }
  if(id==='rk.v.024'){
-  if(p.startsWith('De afstand')){const m=match(p,new RegExp(`afstand is ${amount} ${unit}\\. De reistijd is ${amount} ${unit}\\.`)),km=over(read(m[1]),F(m[2]==='m'?1000:1)),hours=over(read(m[3]),F(m[4]==='s'?3600:60));return {kind:'number',value:over(km,hours),unit:'km/uur'};} 
+  if(p.startsWith('De afstand')){const m=match(p,new RegExp(`afstand is ${amount} ${unit}\\. De reistijd is ${amount} ${unit}\\.`)),km=over(read(m[1]),F(m[2]==='m'?1000:1)),hours=over(read(m[3]),F(m[4]==='s'?3600:60));return {kind:'number',value:over(km,hours),unit:'km/uur'};}
   const speed=read(match(p,new RegExp(`snelheid ${amount} km/uur`))[1]);
   if(p.includes('De reistijd')){const m=match(p,new RegExp(`reistijd is ${amount} ${unit}\\. Hoeveel ${unit} wordt`)),seconds=times(read(m[1]),F(m[2]==='s'?1:60)),km=times(speed,over(seconds,F(3600)));return {kind:'number',value:times(km,F(m[3]==='m'?1000:1)),unit:m[3]};}
   const m=match(p,new RegExp(`afstand is ${amount} ${unit}\\. Hoeveel ${unit} duurt`)),km=over(read(m[1]),F(m[2]==='m'?1000:1));return {kind:'number',value:times(over(km,speed),F(m[3]==='s'?3600:60)),unit:m[3]};

@@ -90,3 +90,30 @@ Repositorycontrole: alles in orde. Browserdistributie 50 en bronbouw 32 bestande
 in orde met --check; niets herbouwd of gewijzigd. Hints, eerste feiten,
 historische generatoren/saves, G1/G2/G3 en contract 1.0 vallen onder de bestaande
 suites. Browserproeven draaien uitsluitend tegen bestaande productieapp.
+
+## Fase 7 — opleverdocumenten
+
+LEESMIJ, didactisch ontwerp, dekking, overlap, orakel/tests, 360 voorbeelden,
+testverslag, overdracht en GO/NO-GO per kandidaat zijn aanwezig. Nu nul actieve
+toevoegingen; latere aantallen, versie/cohort, oude sessies, vaste eenheidsvelden,
+meer-veldinvoer, bewijsbeleid en Rekenhuis zijn expliciet als integratiewerk
+beschreven. .001/.002 blijven NO-GO voor integratie; andere kandidaten hebben
+afgebakende reviewadviezen en geen productie-GO.
+
+## Fase 8 — kritische eindcontrole
+
+Tweede reviewpass uitgevoerd; zie kritische-review.md. Onder meer lage
+maattiers, concrete tussenstappen, centen, tijdsrichtingen en realistische
+fietssnelheden hersteld. Alle 225.000 definitieve 4E-vragen groen, 7 tests.
+360 voorbeelden hermaakt en nagekeken. 355 extra bronregressies groen.
+Bestaande basisbrowser: 407 + 60 gevallen groen. Mobiele Chromium-keten volledig
+geslaagd inclusief negen navigatiebreedtes, opslag/vertrek/ontvangst en 80
+4B-gevallen. Eerste browserpoging stopte door ontbrekende standaard Chromium;
+met de bestaande expliciete systeem-browseropties herhaald, niets verzwakt.
+WebKit niet geïnstalleerd/niet getest. Geen browserclaim over de nieuwe makers.
+
+Main en open PR's opnieuw gecontroleerd; main nog e4c6416 en geen nieuwe
+Rekenlab-PR naast #246/#261. Alleen eigen map gewijzigd. Laatste herhaling op de
+oplevercommit gebruikt dezelfde volledige 4E-suite en relevante regressies;
+uitvoer van die herhaling wordt in de concept-PR verantwoord. Geen merge of
+activering. Open didactische punten zijn benoemd, niet als voltooid gemarkeerd.

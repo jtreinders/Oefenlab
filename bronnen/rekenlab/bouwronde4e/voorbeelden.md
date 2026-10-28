@@ -6648,19 +6648,19 @@ Tier 1; variant afstand; inhoud km-min; seed 19990.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 48 km/uur. De reistijd is 60 min. Hoeveel km wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 24 km/uur. De reistijd is 60 min. Hoeveel km wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 48/1 km.
+**Correct antwoord:** 24/1 km.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 48 km per 1 uur en 60 minuten = 1 uur. Antwoord: 48 km. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 60 minuten = 1 uur. Antwoord: 24 km. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar km: 48 km.
+3. Reken de uitkomst terug naar km: 24 km.
 
-**Typische fout:** 2880. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1440. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6670,19 +6670,19 @@ Tier 1; variant afstand; inhoud m-min; seed 20027.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 48 km/uur. De reistijd is 60 min. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 24 km/uur. De reistijd is 60 min. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 48000/1 m.
+**Correct antwoord:** 24000/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 48 km per 1 uur en 60 minuten = 1 uur. Antwoord: 48000 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 60 minuten = 1 uur. Antwoord: 24000 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 48000 m.
+3. Reken de uitkomst terug naar m: 24000 m.
 
-**Typische fout:** 2880000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1440000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6692,19 +6692,19 @@ Tier 1; variant afstand; inhoud m-s; seed 20064.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 36 km/uur. De reistijd is 4500 s. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 18 km/uur. De reistijd is 4500 s. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 45000/1 m.
+**Correct antwoord:** 22500/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 36 km per 1 uur en 75 minuten = 1,25 uur. Antwoord: 45000 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 75 minuten = 1,25 uur. Antwoord: 22500 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1,25 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 45000 m.
+3. Reken de uitkomst terug naar m: 22500 m.
 
-**Typische fout:** 2700000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1350000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6714,16 +6714,16 @@ Tier 1; variant reistijd; inhoud km-min; seed 20101.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 18 km/uur. De afstand is 27 km. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 12 km/uur. De afstand is 18 km. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 90/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 90 minuten = 1,5 uur. Antwoord: 90 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12 km per 1 uur en 90 minuten = 1,5 uur. Antwoord: 90 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 27 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 18 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 90 min.
 
 **Typische fout:** 5400. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -6736,16 +6736,16 @@ Tier 1; variant reistijd; inhoud m-min; seed 20138.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 60 km/uur. De afstand is 30000 m. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 24 km/uur. De afstand is 12000 m. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 30/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 60 km per 1 uur en 30 minuten = 0,5 uur. Antwoord: 30 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 30 minuten = 0,5 uur. Antwoord: 30 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 30 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 12 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 30 min.
 
 **Typische fout:** 1800. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -6758,16 +6758,16 @@ Tier 1; variant reistijd; inhoud m-s; seed 20175.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 60 km/uur. De afstand is 45000 m. Hoeveel s duurt de reis?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 24 km/uur. De afstand is 18000 m. Hoeveel s duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is s. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 2700/1 s.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 60 km per 1 uur en 45 minuten = 0,75 uur. Antwoord: 2700 s. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 45 minuten = 0,75 uur. Antwoord: 2700 s. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 45 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 18 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar s: 2700 s.
 
 **Typische fout:** 162000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -6802,19 +6802,19 @@ Tier 1; variant snelheid; inhoud m-min; seed 20249.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 30000 m. De reistijd is 30 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 12000 m. De reistijd is 30 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 60/1 km/uur.
+**Correct antwoord:** 24/1 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 60 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 30 km door 0,5 uur.
-3. Dat is 60 km/uur: zoveel km per 1 uur.
+2. Deel 12 km door 0,5 uur.
+3. Dat is 24 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 3600. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1440. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6824,19 +6824,19 @@ Tier 1; variant snelheid; inhoud m-s; seed 20286.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 84000 m. De reistijd is 6300 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 42000 m. De reistijd is 6300 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 48/1 km/uur.
+**Correct antwoord:** 24/1 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 48 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 84 km door 1,75 uur.
-3. Dat is 48 km/uur: zoveel km per 1 uur.
+2. Deel 42 km door 1,75 uur.
+3. Dat is 24 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 2880. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1440. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6846,19 +6846,19 @@ Tier 2; variant afstand; inhoud km-min; seed 20323.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 36 km/uur. De reistijd is 15 min. Hoeveel km wordt afgelegd?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 18 km/uur. De reistijd is 15 min. Hoeveel km wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 9/1 km.
+**Correct antwoord:** 9/2 km.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 36 km per 1 uur en 15 minuten = 0,25 uur. Antwoord: 9 km. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 15 minuten = 0,25 uur. Antwoord: 4,5 km. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 0,25 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar km: 9 km.
+3. Reken de uitkomst terug naar km: 4,5 km.
 
-**Typische fout:** 540. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 270. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6868,19 +6868,19 @@ Tier 2; variant afstand; inhoud m-min; seed 20360.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 18 km/uur. De reistijd is 10 min. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 12 km/uur. De reistijd is 10 min. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 3000/1 m.
+**Correct antwoord:** 2000/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 10 minuten = 1/6 uur. Antwoord: 3000 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12 km per 1 uur en 10 minuten = 1/6 uur. Antwoord: 2000 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/6 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 3000 m.
+3. Reken de uitkomst terug naar m: 2000 m.
 
-**Typische fout:** 180000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 120000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6890,19 +6890,19 @@ Tier 2; variant afstand; inhoud m-s; seed 20397.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 48 km/uur. De reistijd is 1200 s. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 24 km/uur. De reistijd is 1200 s. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 16000/1 m.
+**Correct antwoord:** 8000/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 48 km per 1 uur en 20 minuten = 1/3 uur. Antwoord: 16000 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 20 minuten = 1/3 uur. Antwoord: 8000 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/3 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 16000 m.
+3. Reken de uitkomst terug naar m: 8000 m.
 
-**Typische fout:** 960000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 480000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -6912,16 +6912,16 @@ Tier 2; variant reistijd; inhoud km-min; seed 20434.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 36 km/uur. De afstand is 15 km. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 18 km/uur. De afstand is 7,5 km. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 25/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 36 km per 1 uur en 25 minuten = 5/12 uur. Antwoord: 25 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 25 minuten = 5/12 uur. Antwoord: 25 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 15 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 7,5 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 25 min.
 
 **Typische fout:** 1500. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -6934,16 +6934,16 @@ Tier 2; variant reistijd; inhoud m-min; seed 20471.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 24 km/uur. De afstand is 16000 m. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 18 km/uur. De afstand is 12000 m. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 40/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 40 minuten = 2/3 uur. Antwoord: 40 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 40 minuten = 2/3 uur. Antwoord: 40 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 16 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 12 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 40 min.
 
 **Typische fout:** 2400. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -6956,16 +6956,16 @@ Tier 2; variant reistijd; inhoud m-s; seed 20508.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 60 km/uur. De afstand is 15000 m. Hoeveel s duurt de reis?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 24 km/uur. De afstand is 6000 m. Hoeveel s duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is s. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 900/1 s.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 60 km per 1 uur en 15 minuten = 0,25 uur. Antwoord: 900 s. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 15 minuten = 0,25 uur. Antwoord: 900 s. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 15 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 6 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar s: 900 s.
 
 **Typische fout:** 54000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -6978,19 +6978,19 @@ Tier 2; variant snelheid; inhoud km-min; seed 20545.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 10 km. De reistijd is 25 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 7,5 km. De reistijd is 25 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 24/1 km/uur.
+**Correct antwoord:** 18/1 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 18 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 10 km door 5/12 uur.
-3. Dat is 24 km/uur: zoveel km per 1 uur.
+2. Deel 7,5 km door 5/12 uur.
+3. Dat is 18 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 1440. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1080. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7000,19 +7000,19 @@ Tier 2; variant snelheid; inhoud m-min; seed 20582.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 6000 m. De reistijd is 15 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 4500 m. De reistijd is 15 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 24/1 km/uur.
+**Correct antwoord:** 18/1 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 18 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 6 km door 0,25 uur.
-3. Dat is 24 km/uur: zoveel km per 1 uur.
+2. Deel 4,5 km door 0,25 uur.
+3. Dat is 18 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 1440. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1080. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7022,19 +7022,19 @@ Tier 2; variant snelheid; inhoud m-s; seed 20619.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 10000 m. De reistijd is 1500 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 7500 m. De reistijd is 1500 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 24/1 km/uur.
+**Correct antwoord:** 18/1 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 18 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 10 km door 5/12 uur.
-3. Dat is 24 km/uur: zoveel km per 1 uur.
+2. Deel 7,5 km door 5/12 uur.
+3. Dat is 18 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 1440. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1080. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7044,19 +7044,19 @@ Tier 3; variant afstand; inhoud km-min; seed 20656.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 24 km/uur. De reistijd is 1 min. Hoeveel km wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 18 km/uur. De reistijd is 1 min. Hoeveel km wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 2/5 km.
+**Correct antwoord:** 3/10 km.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 1 minuten = 1/60 uur. Antwoord: 0,4 km. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 1 minuten = 1/60 uur. Antwoord: 0,3 km. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/60 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar km: 0,4 km.
+3. Reken de uitkomst terug naar km: 0,3 km.
 
-**Typische fout:** 24. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 18. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7066,19 +7066,19 @@ Tier 3; variant afstand; inhoud m-min; seed 20693.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 48 km/uur. De reistijd is 4 min. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 24 km/uur. De reistijd is 4 min. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 3200/1 m.
+**Correct antwoord:** 1600/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 48 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 3200 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 1600 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/15 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 3200 m.
+3. Reken de uitkomst terug naar m: 1600 m.
 
-**Typische fout:** 192000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 96000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7088,19 +7088,19 @@ Tier 3; variant afstand; inhoud m-s; seed 20730.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 48 km/uur. De reistijd is 180 s. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 24 km/uur. De reistijd is 180 s. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 2400/1 m.
+**Correct antwoord:** 1200/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 48 km per 1 uur en 3 minuten = 0,05 uur. Antwoord: 2400 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24 km per 1 uur en 3 minuten = 0,05 uur. Antwoord: 1200 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 0,05 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 2400 m.
+3. Reken de uitkomst terug naar m: 1200 m.
 
-**Typische fout:** 144000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 72000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7132,16 +7132,16 @@ Tier 3; variant reistijd; inhoud m-min; seed 20804.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 18 km/uur. De afstand is 900 m. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 12 km/uur. De afstand is 600 m. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 3/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 3 minuten = 0,05 uur. Antwoord: 3 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12 km per 1 uur en 3 minuten = 0,05 uur. Antwoord: 3 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 0,9 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 0,6 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 3 min.
 
 **Typische fout:** 180. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -7176,19 +7176,19 @@ Tier 3; variant snelheid; inhoud km-min; seed 20878.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 4,8 km. De reistijd is 6 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 2,4 km. De reistijd is 6 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 48/1 km/uur.
+**Correct antwoord:** 24/1 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 48 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 4,8 km door 0,1 uur.
-3. Dat is 48 km/uur: zoveel km per 1 uur.
+2. Deel 2,4 km door 0,1 uur.
+3. Dat is 24 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 2880. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1440. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7198,19 +7198,19 @@ Tier 3; variant snelheid; inhoud m-min; seed 20915.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 2400 m. De reistijd is 4 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 1200 m. De reistijd is 4 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 36/1 km/uur.
+**Correct antwoord:** 18/1 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 36 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 18 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 2,4 km door 1/15 uur.
-3. Dat is 36 km/uur: zoveel km per 1 uur.
+2. Deel 1,2 km door 1/15 uur.
+3. Dat is 18 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 2160. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1080. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7242,19 +7242,19 @@ Tier 4; variant afstand; inhoud km-min; seed 20989.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 6 km/uur. De reistijd is 6 min. Hoeveel km wordt afgelegd?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 12,5 km/uur. De reistijd is 6 min. Hoeveel km wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 3/5 km.
+**Correct antwoord:** 5/4 km.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 6 km per 1 uur en 6 minuten = 0,1 uur. Antwoord: 0,6 km. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12,5 km per 1 uur en 6 minuten = 0,1 uur. Antwoord: 1,25 km. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 0,1 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar km: 0,6 km.
+3. Reken de uitkomst terug naar km: 1,25 km.
 
-**Typische fout:** 36. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 75. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7264,19 +7264,19 @@ Tier 4; variant afstand; inhoud m-min; seed 21026.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 18 km/uur. De reistijd is 7 min. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 17,5 km/uur. De reistijd is 7 min. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 2100/1 m.
+**Correct antwoord:** 6125/3 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18 km per 1 uur en 7 minuten = 7/60 uur. Antwoord: 2100 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 17,5 km per 1 uur en 7 minuten = 7/60 uur. Antwoord: 6125/3 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 7/60 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 2100 m.
+3. Reken de uitkomst terug naar m: 6125/3 m.
 
-**Typische fout:** 126000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 122500. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7286,19 +7286,19 @@ Tier 4; variant afstand; inhoud m-s; seed 21063.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 6 km/uur. De reistijd is 240 s. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 12,5 km/uur. De reistijd is 240 s. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 400/1 m.
+**Correct antwoord:** 2500/3 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 6 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 400 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12,5 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 2500/3 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/15 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 400 m.
+3. Reken de uitkomst terug naar m: 2500/3 m.
 
-**Typische fout:** 24000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 50000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7308,16 +7308,16 @@ Tier 4; variant reistijd; inhoud km-min; seed 21100.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 9 km/uur. De afstand is 1,2 km. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 12,5 km/uur. De afstand is 5/3 km. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 8/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 9 km per 1 uur en 8 minuten = 2/15 uur. Antwoord: 8 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12,5 km per 1 uur en 8 minuten = 2/15 uur. Antwoord: 8 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 1,2 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 5/3 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 8 min.
 
 **Typische fout:** 480. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -7330,16 +7330,16 @@ Tier 4; variant reistijd; inhoud m-min; seed 21137.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 30 km/uur. De afstand is 1500 m. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 22,5 km/uur. De afstand is 1125 m. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 3/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 30 km per 1 uur en 3 minuten = 0,05 uur. Antwoord: 3 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 22,5 km per 1 uur en 3 minuten = 0,05 uur. Antwoord: 3 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 1,5 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 1,125 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 3 min.
 
 **Typische fout:** 180. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -7352,16 +7352,16 @@ Tier 4; variant reistijd; inhoud m-s; seed 21174.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 6 km/uur. De afstand is 500 m. Hoeveel s duurt de reis?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 12,5 km/uur. De afstand is 3125/3 m. Hoeveel s duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is s. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 300/1 s.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 6 km per 1 uur en 5 minuten = 1/12 uur. Antwoord: 300 s. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12,5 km per 1 uur en 5 minuten = 1/12 uur. Antwoord: 300 s. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 0,5 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 25/24 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar s: 300 s.
 
 **Typische fout:** 18000. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -7374,19 +7374,19 @@ Tier 4; variant snelheid; inhoud km-min; seed 21211.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 2,5 km. De reistijd is 5 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 1,875 km. De reistijd is 5 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 30/1 km/uur.
+**Correct antwoord:** 45/2 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 30 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 22,5 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 2,5 km door 1/12 uur.
-3. Dat is 30 km/uur: zoveel km per 1 uur.
+2. Deel 1,875 km door 1/12 uur.
+3. Dat is 22,5 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 1800. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1350. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7396,19 +7396,19 @@ Tier 4; variant snelheid; inhoud m-min; seed 21248.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 200 m. De reistijd is 1 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 875/3 m. De reistijd is 1 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 12/1 km/uur.
+**Correct antwoord:** 35/2 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 12 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 17,5 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 0,2 km door 1/60 uur.
-3. Dat is 12 km/uur: zoveel km per 1 uur.
+2. Deel 7/24 km door 1/60 uur.
+3. Dat is 17,5 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 720. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1050. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7418,19 +7418,19 @@ Tier 4; variant snelheid; inhoud m-s; seed 21285.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 2000 m. De reistijd is 240 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 1500 m. De reistijd is 240 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 30/1 km/uur.
+**Correct antwoord:** 45/2 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 30 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 22,5 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 2 km door 1/15 uur.
-3. Dat is 30 km/uur: zoveel km per 1 uur.
+2. Deel 1,5 km door 1/15 uur.
+3. Dat is 22,5 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 1800. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1350. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7440,19 +7440,19 @@ Tier 5; variant afstand; inhoud km-min; seed 21322.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 1,8 km/uur. De reistijd is 5 min. Hoeveel km wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 12,7 km/uur. De reistijd is 5 min. Hoeveel km wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 3/20 km.
+**Correct antwoord:** 127/120 km.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 1,8 km per 1 uur en 5 minuten = 1/12 uur. Antwoord: 0,15 km. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 12,7 km per 1 uur en 5 minuten = 1/12 uur. Antwoord: 127/120 km. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/12 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar km: 0,15 km.
+3. Reken de uitkomst terug naar km: 127/120 km.
 
-**Typische fout:** 9. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 127/2. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7462,19 +7462,19 @@ Tier 5; variant afstand; inhoud m-min; seed 21359.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 4,8 km/uur. De reistijd is 4 min. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 24,6 km/uur. De reistijd is 4 min. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 320/1 m.
+**Correct antwoord:** 1640/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 4,8 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 320 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24,6 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 1640 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/15 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 320 m.
+3. Reken de uitkomst terug naar m: 1640 m.
 
-**Typische fout:** 19200. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 98400. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7484,19 +7484,19 @@ Tier 5; variant afstand; inhoud m-s; seed 21396.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 3,6 km/uur. De reistijd is 60 s. Hoeveel m wordt afgelegd?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 18,3 km/uur. De reistijd is 60 s. Hoeveel m wordt afgelegd?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is m. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 60/1 m.
+**Correct antwoord:** 305/1 m.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 3,6 km per 1 uur en 1 minuten = 1/60 uur. Antwoord: 60 m. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18,3 km per 1 uur en 1 minuten = 1/60 uur. Antwoord: 305 m. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
 2. De reistijd is 1/60 uur. Afstand = snelheid × tijd.
-3. Reken de uitkomst terug naar m: 60 m.
+3. Reken de uitkomst terug naar m: 305 m.
 
-**Typische fout:** 3600. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 18300. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7506,16 +7506,16 @@ Tier 5; variant reistijd; inhoud km-min; seed 21433.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 3,6 km/uur. De afstand is 0,24 km. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 18,3 km/uur. De afstand is 1,22 km. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 4/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 3,6 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 4 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18,3 km per 1 uur en 4 minuten = 1/15 uur. Antwoord: 4 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 0,24 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 1,22 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 4 min.
 
 **Typische fout:** 240. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -7528,16 +7528,16 @@ Tier 5; variant reistijd; inhoud m-min; seed 21470.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een fietser rijdt met constante snelheid 6 km/uur. De afstand is 800 m. Hoeveel min duurt de reis?
+**Leerlingopgave:** Een fietser rijdt met constante snelheid 24,6 km/uur. De afstand is 3280 m. Hoeveel min duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is min. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 8/1 min.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 6 km per 1 uur en 8 minuten = 2/15 uur. Antwoord: 8 min. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 24,6 km per 1 uur en 8 minuten = 2/15 uur. Antwoord: 8 min. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 0,8 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 3,28 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar min: 8 min.
 
 **Typische fout:** 480. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -7550,16 +7550,16 @@ Tier 5; variant reistijd; inhoud m-s; seed 21507.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** Een voertuig rijdt met constante snelheid 3,6 km/uur. De afstand is 360 m. Hoeveel s duurt de reis?
+**Leerlingopgave:** Een voertuig rijdt met constante snelheid 18,3 km/uur. De afstand is 1830 m. Hoeveel s duurt de reis?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is s. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
 **Correct antwoord:** 360/1 s.
 
-**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 3,6 km per 1 uur en 6 minuten = 0,1 uur. Antwoord: 360 s. Geen uitspraak over wisselende snelheid.
+**Oplossingsstrategie:** Bij constante snelheid geldt afstand = snelheid × tijd in passende eenheden. Gebruik 18,3 km per 1 uur en 6 minuten = 0,1 uur. Antwoord: 360 s. Geen uitspraak over wisselende snelheid.
 
 1. De snelheid geldt per één uur. Breng tijd en afstand eerst naar uur en km.
-2. De afstand is 0,36 km. Tijd = afstand ÷ snelheid.
+2. De afstand is 1,83 km. Tijd = afstand ÷ snelheid.
 3. Reken de uitkomst terug naar s: 360 s.
 
 **Typische fout:** 21600. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
@@ -7572,19 +7572,19 @@ Tier 5; variant snelheid; inhoud km-min; seed 21544.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 0,56 km. De reistijd is 7 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 2,87 km. De reistijd is 7 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 24/5 km/uur.
+**Correct antwoord:** 123/5 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 4,8 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24,6 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 0,56 km door 7/60 uur.
-3. Dat is 4,8 km/uur: zoveel km per 1 uur.
+2. Deel 2,87 km door 7/60 uur.
+3. Dat is 24,6 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 288. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1476. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7594,19 +7594,19 @@ Tier 5; variant snelheid; inhoud m-min; seed 21581.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 700 m. De reistijd is 7 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 2870 m. De reistijd is 7 min. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 6/1 km/uur.
+**Correct antwoord:** 123/5 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 6 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24,6 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 0,7 km door 7/60 uur.
-3. Dat is 6 km/uur: zoveel km per 1 uur.
+2. Deel 2,87 km door 7/60 uur.
+3. Dat is 24,6 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 360. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1476. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -7616,19 +7616,19 @@ Tier 5; variant snelheid; inhoud m-s; seed 21618.
 
 Leerdoel: Snelheid afstand en tijd verbinden.
 
-**Leerlingopgave:** De afstand is 300 m. De reistijd is 180 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
+**Leerlingopgave:** De afstand is 1230 m. De reistijd is 180 s. De snelheid is constant. Hoeveel km/uur is de snelheid?
 
 Vul alleen het getal in. De eenheid bij het antwoordveld is km/uur. Gebruik een exact getal, een komma of een breuk. Rond niet af.
 
-**Correct antwoord:** 6/1 km/uur.
+**Correct antwoord:** 123/5 km/uur.
 
-**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 6 km/uur. De referentietijd is 1 uur.
+**Oplossingsstrategie:** Snelheid = afstand in km ÷ tijd in uur = 24,6 km/uur. De referentietijd is 1 uur.
 
 1. Reken de afstand om naar km en de tijd naar uur.
-2. Deel 0,3 km door 0,05 uur.
-3. Dat is 6 km/uur: zoveel km per 1 uur.
+2. Deel 1,23 km door 0,05 uur.
+3. Dat is 24,6 km/uur: zoveel km per 1 uur.
 
-**Typische fout:** 360. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
+**Typische fout:** 1476. ! Lees wat per één eenheid gegeven is. Reken de andere maat eerst om naar die referentie.
 
 **Waarom dit doel:** Snelheid afstand en tijd verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 

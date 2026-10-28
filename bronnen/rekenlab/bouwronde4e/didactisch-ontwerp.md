@@ -316,6 +316,6 @@ Beoordeling: **GO voor inhoudelijke vervolgbeoordeling; scope is prijs per maat,
 
 Alle zichtbare prompts, gevraagde eenheden, exacte antwoorden, drie hints en foutfeedback staan in voorbeelden.md (360 gevallen). Het onafhankelijke orakel valideert de antwoorden maar niet de begrijpelijkheid voor een echte leerling.
 
-Open twijfels: .001 heeft te weinig oplopende moeilijkheid en te makkelijke afleiders; .002 is modelschatten met gegeven referentie, niet vrij schatten; .010 gebruikt ongelijkheidstekens en veronderstelt halve-stap-naar-boven. Gemengde maten kunnen op tier 1 al een breukgetal bevatten, ook als de eerste maat geheel is. De keuzevariant herkent een correct antwoord maar onderbouwt geen redenering. Een inhoudelijke docent moet de voorgestelde vrijgavegrenzen beoordelen.
+Open twijfels: .001 heeft te weinig oplopende moeilijkheid en te makkelijke afleiders; .002 is modelschatten met gegeven referentie, niet vrij schatten; .010 gebruikt ongelijkheidstekens en veronderstelt halve-stap-naar-boven. Gemengde maten op tier 1 gebruiken een halve tweede maat en een veelvoud van vier als eerste maat; hogere tiers voegen kwart-, vijfde- en achtstrelaties toe. De keuzevariant herkent een correct antwoord maar onderbouwt geen redenering. Een inhoudelijke docent moet de voorgestelde vrijgavegrenzen beoordelen.
 
 Geen externe docent heeft deze nieuwe voorbeelden beoordeeld en er was geen leerlingproef. De tweede kritische review is door dezelfde uitvoerende agent met een afzonderlijke reviewpass gedaan; geen onafhankelijke menselijke review geclaimd.
