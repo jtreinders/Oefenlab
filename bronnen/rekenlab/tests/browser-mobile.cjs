@@ -96,7 +96,8 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await browser.close();browser=null;
  }
- // Dezelfde ingang behoudt de gedeelde Reken & Bouw-navigatie.
+ await require('./browser-answer-states.cjs')();
+ // Dezelfde CI-ingang controleert gedeelde spelnavigatie in Chromium en WebKit.
  await require('../../rekenhuis/tests/browser-navigation.cjs')();
  // Beide bestaande 4B- en nieuwe 4C-matrices blijven verplicht.
  for(const matrix of ['browser-ratios4b.cjs','browser-percent.cjs'])await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:process.env});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));});

@@ -1,0 +1,39 @@
+PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 375px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 390px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 430px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 768px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 1280px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 375px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 390px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 430px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 768px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 1280px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS 30 antwoordtoestandscenario's
+browserType.launch: Executable doesn't exist at /tmp/rekenlab-browsers/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at navigation (/workspace/Oefenlab/bronnen/rekenhuis/tests/browser-navigation.cjs:12:30)
+    at async main (/workspace/Oefenlab/bronnen/rekenlab/tests/browser-mobile.cjs:101:2) {
+  log: [],
+  name: 'Error'
+}
