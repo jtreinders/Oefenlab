@@ -1,0 +1,5 @@
+4C 390px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 768px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C 1280px: vier aanzichten, touch/muis, toetsenbord, overlap, winkel, opbergen en opslag/export/import zonder gegevenswijziging
+4C vergelijkingspagina: toetsenbord, drie versies, vier aanzichten, geen savewijziging; beeldadapter blijft binnen oorspronkelijke kavel en behoudt hitgebied.
+Kandidaat: volledige 4C-bedieningsproef en extra kavel groen.

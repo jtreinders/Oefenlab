@@ -22,6 +22,7 @@ import {applyVisualQuality,qualityThumbnails,qualityApplies} from './visual-qual
 import {applyTreeQuality,treeThumbnails} from './tree-quality.mjs';
 const gardenTrial=new URLSearchParams(location.search).get('tuinproef')==='1';
 const profile=gardenTrial?'garden-4d':'standard';
+const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
 const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
 const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
 const $=id=>document.getElementById(id);
@@ -77,7 +78,7 @@ async function transact(fn){
  }catch(e){navigationFailures++;tell(e.message+(/opslag|opslaan/i.test(e.message)?' Exporteer je voortgang bij Bewaren & meenemen voordat je dit venster sluit. Vraag je docent om hulp.':''),true);return {ok:false};}finally{setTransactionBusy(false);}
 }
 function button(label,fn,key=label){const b=document.createElement('button');b.className='ol-btn-ghost';b.textContent=label;b.dataset.focus=key;b.onclick=fn;return b;}
-function renderSceneOnly(){if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode,profile});else if(overview())renderHouse($('world'),state,camera,profile);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden,profile});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});if(treeTrial&&outside())applyTreeQuality($('world'),state);$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
+function renderSceneOnly(){if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode,profile});else if(overview())renderHouse($('world'),state,camera,profile);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden,profile});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});if((treeTrial||treeCandidate)&&outside())applyTreeQuality($('world'),state,{allGardens:treeCandidate});$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
 function sceneSoon(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;renderSceneOnly();});}
 function setPreview(p){if(!p||!chosen()||overview()){preview=null;}else preview={...p,valid:outside()?fitsOutdoor(state,chosen(),p.x,p.y,rotation):fits(board(),chosen(),roomId(),p.x,p.y,rotation)};sceneSoon();}
 function select(id){const i=activeItems().find(i=>i.id===id);if(!i)return;if(!outside()&&state.design.mode==='own'&&(overview()||i.placement&&i.placement.roomId!==roomId()))openRoom(i.placement?.roomId??roomId());draft=null;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+' gekozen. Versleep het of kies een vrije tegel.');}
@@ -167,8 +168,8 @@ function render(){
  document.querySelector('.coordinate-details').hidden=overview();
  document.querySelector('.coordinate-details > p').textContent=outside()?'Tab naar het perceel en gebruik de pijltjes. Enter of spatie plaatst het gekozen object. Rij en kolom horen bij de gekozen buitenkavel. Een project past alleen op een sportkavel. Tuinpaden mogen onder tuinmeubels liggen.':'Tab naar de vloer en gebruik de pijltjes. Enter of spatie plaatst je gekozen meubel. Je kunt ook de vakjes gebruiken. Wanddecoratie past aan een achterwand; een vloerkleed kan onder meubels liggen.';
  $('garden-trial').hidden=!gardenTrial;
- $('visual-trial').hidden=!visualTrial||treeTrial;$('tree-trial').hidden=!treeTrial;document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
- houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeTrial&&outside()&&zone().id==='garden-1')treeThumbnails($('collection-panel'));renderSceneOnly();
+ $('visual-trial').hidden=!visualTrial||treeTrial;$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
+ houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeCandidate||(treeTrial&&outside()&&zone().id==='garden-1'))treeThumbnails($('collection-panel'));renderSceneOnly();
  if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
  if(focusedObject)[...$('world').querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===focusedObject)?.focus({preventScroll:true});
 }

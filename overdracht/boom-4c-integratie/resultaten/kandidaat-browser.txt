@@ -1,0 +1,9 @@
+390 koop
+390 gekocht
+390 inventaris
+390px: lege/ingerichte tuin, winkel standaard/kandidaat/detail, koop 80 munten, inventaris buiten/binnen, vier vergelijkingsaanzichten, save intact, geen overloop
+1280 koop
+1280 gekocht
+1280 inventaris
+1280px: lege/ingerichte tuin, winkel standaard/kandidaat/detail, koop 80 munten, inventaris buiten/binnen, vier vergelijkingsaanzichten, save intact, geen overloop
+Geen consolefouten, 404 of externe verzoeken.
