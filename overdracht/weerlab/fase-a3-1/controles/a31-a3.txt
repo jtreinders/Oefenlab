@@ -1,0 +1,16 @@
+✔ modelgestuurde procespijlen laag-droog (10.016633ms)
+✔ modelgestuurde procespijlen hoog-droog (4.168362ms)
+✔ modelgestuurde procespijlen laag-vochtig (4.283173ms)
+✔ modelgestuurde procespijlen hoog-vochtig (2.710735ms)
+✔ grensgevallen blijven eindig en volgen condensaat, niet alleen regen (36.979921ms)
+✔ aflandige lucht gebruikt rvLand; zeeluchtknop heeft dan geen effect (5.358086ms)
+✔ warmere lucht bevat bij gelijke RV meer waterdamp (0.128603ms)
+✔ feedback geeft verklaring en volgende stap voor alle opdrachten (0.284346ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.9381
