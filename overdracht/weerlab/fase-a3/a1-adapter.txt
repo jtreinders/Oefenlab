@@ -1,0 +1,16 @@
+✔ laag-droog (13.384038ms)
+✔ hoog-droog (4.252656ms)
+✔ laag-vochtig (4.318525ms)
+✔ hoog-vochtig (3.684493ms)
+✔ ontbrekende assets en onjuist bergprofiel worden geweigerd (1.371179ms)
+✔ adapter behoudt condensaat bij efficiëntie nul en aflandige wind (2.842348ms)
+✔ onbekend scenario wordt geweigerd (0.51327ms)
+✔ weer gebruikt modelankers en geen vaste panorama-overlay (2.256017ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40.802617

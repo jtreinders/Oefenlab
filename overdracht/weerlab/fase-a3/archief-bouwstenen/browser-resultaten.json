@@ -1,0 +1,39 @@
+{
+  "browser": "systeem-Chromium, desktop; geen echte telefoonmeting",
+  "views": [
+    {
+      "width": 1280,
+      "motion": "reduce",
+      "renderMedianMs": 20.7,
+      "renderMaxMs": 46.3,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    },
+    {
+      "width": 1280,
+      "motion": "no-preference",
+      "renderMedianMs": 21.65,
+      "renderMaxMs": 25.7,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    },
+    {
+      "width": 390,
+      "motion": "reduce",
+      "renderMedianMs": 20.15,
+      "renderMaxMs": 38.7,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    },
+    {
+      "width": 390,
+      "motion": "no-preference",
+      "renderMedianMs": 19.5,
+      "renderMaxMs": 24.2,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    }
+  ],
+  "errors": [],
+  "external": []
+}

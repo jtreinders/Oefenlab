@@ -8,6 +8,9 @@ import {tekenIllustratie, startProef} from './beeld/illustratie.js';
 
 const $ = s => document.querySelector(s);
 const proef = new URLSearchParams(location.search).get('proef') === 'landschap';
+// De normale route laadt de nieuwe proefmodules niet.
+const kringloop = proef ? await import('./waterkringloop.js') : null;
+const {extraInvoer, startWaterkringloop, updateWaterkringloop, waterPaneel} = kringloop || {};
 const SLEUTEL = 'weerlab_v1';
 const STANDAARD = {tab: 'uitleg', stap: 0, lagen: {stromen: true, wolken: true, temp: false, grond: false},
   berg: 1500, wind: 'aanlandig', onderdeel: null};
@@ -31,11 +34,11 @@ function bewaar() {
 
 const woorden = {vocht: vochtWoord, warmteZin};
 
-// In Uitleg altijd de standaardsituatie; in Vrij proberen de keuzes van de leerling.
-const invoer = () => st.tab === 'uitleg' ? {berghoogte: 1500, wind: 'aanlandig'} : {berghoogte: st.berg, wind: st.wind};
+// Gewone route: Uitleg toont de standaardsituatie. Proef: dezelfde invoer in alle tabs.
+const invoer = () => !proef && st.tab === 'uitleg' ? {berghoogte: 1500, wind: 'aanlandig'} : {berghoogte: st.berg, wind: st.wind};
 function zichtbareLagen() {
   const l = {...st.lagen};
-  if (st.tab === 'uitleg') for (const k of UITLEG[st.stap].lagen) l[k] = true;
+  if (!proef && st.tab === 'uitleg') for (const k of UITLEG[st.stap].lagen) l[k] = true;
   if (st.onderdeel === 'grondwater') l.grond = true;
   if (st.onderdeel === 'wolk') l.wolken = true;
   return l;
@@ -46,8 +49,8 @@ $('#onderdelen').innerHTML = Object.entries(ONDERDELEN)
   .map(([id, o]) => `<button type="button" data-kies="${id}" aria-pressed="false">${o.naam}</button>`).join('');
 
 function render() {
-  const res = simuleer({...invoer(), ...(proef && st.tab === 'vrij' ? {rv:proefRv} : {})});
-  if (proef) tekenIllustratie(res, zichtbareLagen());
+  const res = simuleer({...invoer(), ...(proef ? extraInvoer : {})});
+  if (proef) { tekenIllustratie(res, zichtbareLagen()); updateWaterkringloop(res); }
   const s = {...res.samenvatting, ...sneeuwInfo(res)};
   const svg = $('#landschap');
   tekenLandschap(svg, res, {
@@ -66,7 +69,7 @@ function render() {
   document.querySelectorAll('[data-laag]').forEach(b => b.setAttribute('aria-pressed', st.lagen[b.dataset.laag]));
   document.querySelectorAll('[data-kies]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kies === st.onderdeel));
   document.querySelectorAll('[data-wind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wind === st.wind));
-  $('#schuiven').hidden = st.tab !== 'vrij';
+  $('#schuiven').hidden = !proef && st.tab !== 'vrij';
   $('#berg').value = st.berg; $('#berg-uit').textContent = `${st.berg} m`;
   paneel(s, res);
   bewaar();
@@ -83,6 +86,12 @@ function infoBlok() {
 function paneel(s, res) {
   const p = $('#paneel');
   p.setAttribute('aria-labelledby', `tab-${st.tab}`);
+  if (proef) {
+    waterPaneel(res, st.tab, infoBlok());
+    const sluit = $('#info-sluit');
+    if (sluit) sluit.onclick = () => { const terug = st.onderdeel; st.onderdeel = null; render(); $(`[data-kies="${terug}"]`)?.focus(); };
+    return;
+  }
   if (st.tab === 'uitleg') {
     const laatste = st.stap === UITLEG.length - 1;
     p.innerHTML = `${infoBlok()}<h2>Waarom is het achter de berg droog?</h2>
@@ -151,10 +160,10 @@ if (window.OefenlabAnimatie) {
   window.OefenlabAnimatie.restart = render;
   window.OefenlabAnimatie.interval(() => {}, 1000);
 }
-let proefRv = 10;
 if (proef) { st.tab = 'vrij'; st.berg = 500; st.wind = 'aanlandig'; }
 if (proef) startProef(keuze => {
   st.tab = 'vrij'; st.berg = keuze.invoer.berghoogte; st.wind = keuze.invoer.wind;
-  proefRv = keuze.invoer.rv; render();
+  Object.assign(extraInvoer, {rvLand:50}, keuze.invoer); delete extraInvoer.berghoogte; delete extraInvoer.wind; render();
 }, render);
+if (proef) startWaterkringloop(keuze => { Object.assign(st, keuze); render(); }, render);
 render();
