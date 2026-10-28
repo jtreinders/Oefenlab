@@ -1,4 +1,16 @@
-# Weerlab — overdracht (stand 24 oktober 2026)
+# Weerlab — overdracht (stand 28 oktober 2026)
+
+## Actueel: A2-integratie ter beoordeling
+
+PR #262 (A1.3) is gemerged in main `612d67d`. De primaire visuele referentie is inmiddels gearchiveerd; de eerdere melding dat die ontbreekt is achterhaald.
+
+A2 voegt de illustraties en modeladapter toe aan de bestaande applicatie via `?proef=landschap`. De gewone versie en rekenkern blijven behouden. Geen merge of publicatie door de agent. Zie [A2-overdracht, vergelijking, screenshots, tests en resterende verbeterpunten](fase-a2/LEESMIJ.md).
+
+Belangrijkste resterende punten: vloeiendere kust/riviercompositie, grotere leesbaarheid neerslag, meer hoogtevarianten en directe didactische hotspots in de illustratie. De proef gebruikt exacte assets bij 500/3000 m; andere hoogtes blijven correct in de modeldoorsnede. Visuele acceptatie door JT staat open.
+
+---
+
+Onderstaande fase-2-informatie is historische context (24 oktober):
 
 Voor ChatGPT, Codex, Claude of wie hierna verder werkt. Lees eerst `AGENTS.md`, daarna dit bestand.
 

@@ -55,3 +55,20 @@
 @keyframes wl-stroom{to{stroke-dashoffset:-16}}
 
 .wl-voet p{margin:0;max-width:68ch}
+
+/* Afzonderlijke A2-proefmodus; bestaande werkplek en bediening blijven behouden. */
+#proef[hidden], #illustratie[hidden]{display:none}
+#proef{margin-bottom:16px}
+#proef h2,#illustratie h2{font-size:1.15rem;margin-block:8px}
+#proef select{min-height:44px;font:inherit;max-width:100%}
+#illustratielagen label{display:flex;align-items:center;gap:8px;min-height:44px}
+#illustratielagen input{width:20px;height:20px;accent-color:var(--vak)}
+.wl-beeld>#illustratie{margin-inline:0}
+#illustratie>p,#illustratie>h2{margin:12px 16px}
+#scene{width:100%;height:auto;aspect-ratio:16/9}
+#scene.wl-focus{aspect-ratio:4/5}
+.wl-weer-terugval{font:24px 'Atkinson Hyperlegible',sans-serif;fill:var(--ol-ink);stroke:white;stroke-width:5px;paint-order:stroke}
+@media(max-width:600px){#illustratie-waarden{font-size:1rem}#proef .ol-seg{flex-wrap:wrap}}
+
+#proef{gap:8px}#proef p{margin-block:4px;max-width:68ch}
+#laagkeuzes summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}

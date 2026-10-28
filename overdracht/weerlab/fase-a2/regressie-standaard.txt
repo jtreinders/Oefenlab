@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/Oefenlab/bronnen/weerlab/tests/run-browser.py", line 9, in <module>
+    runpy.run_path(str(Path(__file__).with_name('browser.py')), run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/Oefenlab/bronnen/weerlab/tests/browser.py", line 136, in <module>
+    assert not fouten, fouten
+           ^^^^^^^^^^
+AssertionError: ['Failed to load resource: the server responded with a status of 404 (File not found)']
