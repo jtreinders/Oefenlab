@@ -45,7 +45,8 @@ test('bereikbaarheid zonder geforceerde structuur, per tier en variant',()=>{
 test('parameters, mapping en expliciete activeringsgrens',()=>{
  assert.deepEqual(existingMappings,{});
  for(const id of Object.keys(skills)){
-  assert.equal(Object.hasOwn(active,id),false);
+  assert.equal(Object.hasOwn(active,id),true);
+  for(const version of ['0.1.0','1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0','2.5.0','2.6.0'])assert.throws(()=>existing({skillId:id,generatorVersion:version}));
   for(const seed of [0,4294967295]){const q=generate({skillId:id,seed});assert.ok(feedback(q,oracle(publicQuestion(q))).correct);}
   for(const bad of [{tier:0},{tier:6},{tier:1.1},{seed:-1},{seed:1.5},{seed:4294967296},{seed:NaN},{variant:'x'},{context:2},{structure:'x'}])assert.throws(()=>generate({skillId:id,...bad}));
  }

@@ -1,0 +1,9 @@
+{"version":"1.0.0","count":100000,"saves":3,"exact":true}
+{"version":"2.0.0","count":107500,"saves":3,"exact":true}
+{"version":"2.1.0","count":137500,"saves":3,"exact":true}
+{"version":"2.2.0","count":147500,"saves":5,"exact":true}
+{"version":"2.3.0","count":227500,"saves":36,"exact":true}
+{"version":"2.4.0","count":247500,"saves":40,"exact":true}
+{"version":"2.5.0","count":257500,"saves":42,"exact":true}
+{"version":"2.6.0","count":282500,"saves":47,"exact":true}
+{"total":1507500,"saves":179,"exact":true}

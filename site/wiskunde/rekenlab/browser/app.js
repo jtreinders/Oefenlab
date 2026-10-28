@@ -34,6 +34,7 @@ function render(){
  $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;$('prompt').classList.toggle('is-short-calculation',q.prompt.trim().length<=32&&/[=?:×÷+−-]/.test(q.prompt));
  const p=q.presentation,d=q.data||{};
+ if(d.percentChangeTerms)$('visual').innerHTML='<section class="percent-reference" aria-label="Begrippen bij procentuele verandering"><dl>'+d.percentChangeTerms.map(([term,meaning])=>'<dt>'+esc(term)+'</dt><dd>'+esc(meaning)+'</dd>').join('')+'</dl></section>';
  if(q.skillId==='rk.v.005'){
   const lines=q.prompt.split('\n'),rows=lines.filter(line=>/^\d+ \| /.test(line));
   $('prompt').textContent=lines.filter(line=>!rows.includes(line)&&!line.startsWith('Aantal eenheden |')).join(' ');
@@ -69,7 +70,7 @@ function render(){
  if(p==='ratio-table'||p==='unit-values'){
   const fields=[...document.querySelectorAll('.ratio-value')];
   for(const [i,field] of fields.entries()){
-   field.enterKeyHint=i<fields.length-1?'next':'done';
+   field.setAttribute('enterkeyhint',i<fields.length-1?'next':'done');
    field.addEventListener('input',saveRatioDraft);
    field.addEventListener('keydown',e=>{if(e.key==='Enter'&&i<fields.length-1){e.preventDefault();fields[i+1].focus();}});
   }

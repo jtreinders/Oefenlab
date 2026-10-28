@@ -1,0 +1,33 @@
+✖ 4D runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek (171342.9061ms)
+✔ 4D G1/G2/G3: doorstroming, hintstatus, verbeteringen, herstel en één primair beheersingsfeit (12304.437714ms)
+✔ 4D ondersteuning en inhoudelijk bewijs: lager niveau, hints en één structuur zijn onvoldoende (104.969533ms)
+✔ 4D gemengde reeks: tien eerste antwoorden, idempotent, contract 1.0 en geen b.quantity-credit (108.393857ms)
+✔ 4D herhaalde conceptuele fout: concrete feedback en geen verzonnen voorkennisroute (90.885317ms)
+✔ 4D gesloten historische cohorten tot 47 doelen; .008 inactief (10.523463ms)
+✔ 4D echte beheersingsbonnen: vijf nieuwe IDs, permanente bonus en geen tweede beloning na herbeheersing (28530.80075ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 213908.614706
+
+✖ failing tests:
+
+test at bronnen/rekenlab/tests/percent-change-regressions.test.mjs:16:1
+✖ 4D runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek (171342.9061ms)
+  AssertionError [ERR_ASSERTION]: {"id":"rk.v.017","tier":5,"variant":"rekenen","seed":9,"expected":"85977500000000000/1000000000000;19946289062500/1000000000000"}
+      at TestContext.<anonymous> (file:///workspace/Oefenlab-4d/bronnen/rekenlab/tests/percent-change-regressions.test.mjs:22:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

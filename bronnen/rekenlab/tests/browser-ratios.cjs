@@ -44,7 +44,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    for(const id of ratioIds)for(const tier of [1,2,3,4,5])for(const variant of skills[id].variants){
     const p=new Practice();p.start({skillIds:[id],sessionId:'ratio-browser-'+(++serial),seed:122,now:Date.now()});Object.assign(p.session.pending,{tier,variant,seed:Math.imul(serial,2654435761)>>>0});p.internal=null;
     const q=generate(p.session.pending);await load(p);
-    assert.equal((await saved()).session.pending.generatorVersion,'2.6.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal((await saved()).session.pending.generatorVersion,'2.7.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.skillId==='rk.v.004'||tier===4?2:1);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));
      if(q.skillId==='rk.v.003')assert.equal(await pg.locator('.ratio-table th[scope="row"]').count(),2);
      if(q.skillId==='rk.v.004'){
@@ -95,7 +95,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    await pg.reload();await pg.locator('#result').waitFor();await pg.locator('#reward-status').filter({hasText:/munten|beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
    assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),progression);
    // Resultaatcontract door de echte Rekenhuis-bestandsimport, zonder dubbele beloning.
-   await pg.goto(base+'/wiskunde/rekenhuis/');await pg.locator('#result-import').setInputFiles({name:'rekenlab.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(result))});await pg.locator('#feedback').filter({hasText:/al beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
+   await pg.goto(base+'/wiskunde/rekenhuis/');await pg.locator('#storage-status').filter({hasText:/bewaard/}).waitFor();await pg.locator('#result-import').setInputFiles({name:'rekenlab.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(result))});await pg.locator('#feedback').filter({hasText:/al beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
    assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),progression);
    // Tweede reeks volledig zelfstandig juist: 30 munten en herstel na één mislukte opslag.
    await pg.goto(base+'/wiskunde/rekenlab/');await ready();await pg.locator('#again').click();await pg.locator('#module').selectOption('V');assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>s.module==='V').length);await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
