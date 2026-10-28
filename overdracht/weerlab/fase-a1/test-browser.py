@@ -67,4 +67,3 @@ finally:
  server.terminate();server.wait()
 (Path(__file__).resolve().parent/'browser-resultaten.json').write_text(json.dumps({'resultaat':'geslaagd','scenario_controles':rapport,'bediening':'touch, Enter, Space, focusselectie; lagen behouden model'},ensure_ascii=False,indent=2)+'\n')
 print('A1.1 browser: vier scenario’s, acht lagen, toetsenbord, touch, mobiel en ontbrekende assets geslaagd')
-

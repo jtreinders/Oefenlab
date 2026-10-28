@@ -29,4 +29,3 @@ export function controleerAsset(asset, laag, model) {
       asset.profielContract !== 'weerlab-v1')) return 'ongeldig: bergprofiel wijkt af';
   return 'beschikbaar';
 }
-

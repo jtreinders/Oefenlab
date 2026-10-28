@@ -32,4 +32,3 @@ export function scenario(id) {
   if (!keuze) throw new RangeError('Onbekend scenario');
   return adapteer(simuleer(keuze.invoer));
 }
-

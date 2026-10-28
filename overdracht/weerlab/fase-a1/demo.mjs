@@ -75,4 +75,3 @@ function focusgebied(){
  $('#scene').setAttribute('viewBox',smal?boxes[$('#focus').value]:'0 0 1600 900');
 }
 $('#focus').addEventListener('change',focusgebied);window.addEventListener('resize',focusgebied);render();
-

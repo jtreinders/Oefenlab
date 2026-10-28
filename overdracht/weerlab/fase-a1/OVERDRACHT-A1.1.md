@@ -78,4 +78,3 @@ Niet getest: echte illustratiebestanden, inhoudelijke contourcontrole van toekom
 ## GO / NO-GO
 
 **GO voor assetproductie en een volgende technische/visuele proef met de vastgelegde interfaces. NO-GO voor visuele afronding, productie-integratie of merge zolang de exacte referentie, hoogwaardige laagexports en beoordeling door de opdrachtgever ontbreken.**
-

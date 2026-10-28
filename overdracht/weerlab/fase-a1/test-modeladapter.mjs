@@ -40,4 +40,3 @@ test('weer gebruikt modelankers en geen vaste panorama-overlay',()=>{
  assert.equal(controleerWeerasset(null),false);
  assert.equal(controleerWeerasset({src:'assets/wolk.webp',alt:'Wolk',width:120,height:60}),true);
 });
-
