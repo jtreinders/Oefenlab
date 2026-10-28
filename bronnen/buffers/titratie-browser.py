@@ -13,26 +13,27 @@ with sync_playwright() as p:
         page.on('response',lambda r:bad.append(r.url) if r.status>=400 else None)
         page.on('request',lambda r:bad.append(r.url) if not r.url.startswith(('http://127.0.0.1:8766','data:')) else None)
         page.goto('http://127.0.0.1:8766/scheikunde/buffers/')
-        page.get_by_role('link',name='Bufferpracticum – Titreren').click()
+        page.locator('[data-tab=proberen]').click();page.locator('a[href="./titreren.html"]').click()
         page.wait_for_selector('#curve svg')
-        assert page.locator('#ph').inner_text().startswith('pH 4.76')
+        assert page.locator('#ph').inner_text().startswith('pH 4,76')
         assert page.evaluate('document.documentElement.scrollWidth')<=w
         page.locator('#start').focus();page.keyboard.press('Enter');page.wait_for_timeout(650)
         page.locator('#pause').click();v=page.locator('#added').input_value();assert float(v)>0
         page.wait_for_timeout(450);assert page.locator('#added').input_value()==v
         page.reload();page.wait_for_selector('#curve svg');assert page.locator('#added').input_value()==v
         page.locator('#reset').click();assert page.locator('#added').input_value()=='0'
-        page.locator('#compare').check();assert 'Begin-pH verschilt' in page.locator('#comparison').inner_text()
+        page.locator('[data-view=charts]').click();page.locator('#compare').check();assert 'Begin-pH: buffer' in page.locator('#comparison').inner_text()
         assert page.locator('#curve path').count()==4
         page.locator('#ions').check();assert 'log₁₀' in page.locator('#concentrations').inner_text()
         for kind in ['strong','weak','buffer']:
             page.locator('#kind').select_option(kind)
             assert page.locator('#added').input_value()=='0'
             page.locator('#added').fill('25');page.locator('#added').dispatch_event('input')
-            assert '25.00 mL' in page.locator('#reading').inner_text()
-            if kind=='strong':assert page.locator('#ph').inner_text()=='pH 7.000'
+            assert '25,00 mL' in page.locator('#reading').inner_text()
+            if kind=='strong':assert page.locator('#ph').inner_text()=='pH 7,00'
         page.locator('#acid').fill('');page.locator('#acid').dispatch_event('change');assert page.locator('#error').inner_text()
         page.locator('#acid').fill('0.1');page.locator('#acid').dispatch_event('change')
+        page.locator('[data-tab=oefenen]').click()
         for i in range(5):
             page.locator('#exercise').select_option(index=i)
             page.locator('#hint').click();assert 'Hint 1' in page.locator('#feedback').inner_text()
@@ -44,12 +45,16 @@ with sync_playwright() as p:
                 page.locator('#answer').fill('0');page.locator('#check').click();assert '✗' in page.locator('#feedback').inner_text()
                 page.locator('#answer').fill('1' if i==2 else '4,76');page.locator('#check').click();assert '✓' in page.locator('#feedback').inner_text()
         page.locator('#exercise').select_option(index=0);page.locator('#answer').fill('stijgt');page.locator('#check').click();assert '✓' in page.locator('#feedback').inner_text()
-        for view in ['charts','particles','apparatus','all']:
+        page.locator('[data-tab=proberen]').click()
+        for view in ['charts','particles','apparatus']:
             page.locator('[data-view='+view+']').click()
-            if view!='all':assert page.locator('#'+view).is_visible()
+            assert page.locator('#'+view).is_visible()
+        page.locator('[data-view=particles]').click();page.locator('#added').fill('10');page.locator('#added').dispatch_event('input')
+        assert 'Na⁺' in page.locator('#deeltjes-telling').inner_text()
+        page.locator('[data-view=apparatus]').click()
         assert page.evaluate('document.documentElement.scrollWidth')<=w
         page.screenshot(path=str(OUT/f'titratie-{name}.png'),full_page=True)
-        page.get_by_role('link',name='Terug naar Buffers',exact=True).click();page.wait_for_selector('#stappen-teller')
+        page.get_by_role('link',name='← Terug naar Buffers',exact=True).click();page.wait_for_selector('#stappen-teller')
         assert not errors,errors
         assert not bad,bad
         checks.append(name+': start/pauze/reset, invoer, 3 oplossingen, grafieken, vergelijking, 5 oefeningen, toetsenbord, navigatie, geen overloop/fouten/externe aanvragen')
@@ -57,7 +62,7 @@ with sync_playwright() as p:
     context=browser.new_context()
     context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd')}})")
     page=context.new_page();page.goto('http://127.0.0.1:8766/scheikunde/buffers/titreren.html');page.wait_for_selector('#curve svg')
-    assert '4.76' in page.locator('#ph').inner_text()
+    assert '4,76' in page.locator('#ph').inner_text()
     checks.append('Geblokkeerde localStorage: practicum blijft bruikbaar; reload bewaart normaal invoer en toegevoegd volume')
     browser.close()
 (OUT/'titratie-browser.json').write_text(json.dumps(checks,indent=2,ensure_ascii=False))
