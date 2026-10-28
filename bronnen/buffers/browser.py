@@ -52,7 +52,7 @@ with sync_playwright() as p:
         for tab,view in [('oefenen','oefenen'),('proberen','proberen'),('uitleg','uitleg')]:
             page.locator(f'[data-tab={tab}]').focus();page.keyboard.press('Space')
             assert page.locator('#'+view).is_visible()
-            assert page.locator(f'[data-tab={tab}]').get_attribute('aria-pressed')=='true'
+            assert page.locator(f'[data-tab={tab}]').get_attribute('aria-selected')=='true'
             assert page.evaluate('document.documentElement.scrollWidth')<=w
             if label!='tablet':
                 page.screenshot(path=str(OUT/f'{label}-{tab}.png'),full_page=True)
@@ -136,8 +136,8 @@ with sync_playwright() as p:
             assert 'overige evenwichten ontbreken' not in page.locator('#live-formule').inner_text()
             assert page.locator('#structuur title').count()==1
             assert len(page.locator('#structuur-noot').inner_text())>40
-            assert 'H₃O⁺' in page.locator('#deeltjes').text_content()
-            assert 'OH⁻' in page.locator('#deeltjes').text_content()
+            assert 'OH⁻' in page.locator('#deeltjes-legenda').text_content()
+            assert 'mmol' in page.locator('#deeltjes-telling').inner_text()
             page.locator('#voorspelling').select_option('down');page.locator('#zuur').click()
             assert number(page.locator('#ph').inner_text())<before
             assert 'past bij' in page.locator('#experiment-feedback').inner_text() or abs(number(page.locator('#ph').inner_text())-before)<.01

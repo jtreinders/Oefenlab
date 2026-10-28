@@ -1,4 +1,5 @@
 import {indicatorKleur} from './indicator.js';
+import {maakBuffervenster,doelAantallen,eenheid,hLabel,zetHModus,hModus} from './deeltjesbox.js';
 
 import {createBuffer,addReagent,evaluate,PAIRS} from "./buffer-engine.js";
 import {graphData,axisRange} from "./grafieken.js";
@@ -22,7 +23,8 @@ const steps=[
 ];let step=0;
 function showStep(){const s=steps[step];$('stappen-teller').textContent=`Stap ${step+1} van ${steps.length}`;$('stap-titel').textContent=s[0];$('stap-tekst').textContent=s[1];$('stap-formule').textContent=s[2];$('vorige').disabled=step===0;$('volgende').disabled=step===steps.length-1}
 $('vorige').onclick=()=>{step=Math.max(0,step-1);showStep()};$('volgende').onclick=()=>{step=Math.min(steps.length-1,step+1);showStep()};showStep();
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('active',x===b),x.setAttribute('aria-pressed',String(x===b))));['uitleg','oefenen','proberen','oude-casus','examenblok','redeneerblok','combi-blok','vrije-chemie'].forEach(id=>$(id).classList.toggle('hidden',id==='oude-casus'||id==='examenblok'||id==='redeneerblok'||id==='combi-blok'||id==='vrije-chemie'?b.dataset.tab!=='oefenen':id!==b.dataset.tab))});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('active',x===b),x.setAttribute('aria-selected',String(x===b))));['uitleg','oefenen','proberen','oude-casus','examenblok','redeneerblok','combi-blok','vrije-chemie'].forEach(id=>$(id).classList.toggle('hidden',id==='oude-casus'||id==='examenblok'||id==='redeneerblok'||id==='combi-blok'||id==='vrije-chemie'?b.dataset.tab!=='oefenen':id!==b.dataset.tab))});
+document.querySelectorAll('[data-ga-naar]').forEach(b=>b.onclick=()=>{document.querySelector(`[data-tab="${b.dataset.gaNaar}"]`).click();window.scrollTo({top:0});});
 let q, qIndex=0, help=0, attempts=0;const counters={good:Number.isSafeInteger(saved.good)&&saved.good>=0?saved.good:0,total:Number.isSafeInteger(saved.total)&&saved.total>=0?saved.total:0};
 function nextQuestion(){q=makeQuestion(Number($('niveau').value));qIndex++;help=0;attempts=0;$('controleer').disabled=false;$('vraagnummer').textContent=`Vraag ${qIndex} · ${counters.good} goed van ${counters.total} beoordeeld`;$('vraagtekst').textContent=q.question;$('antwoord').value='';$('oefen-feedback').textContent='';$('hulpstappen').classList.add('hidden');$('hulpstappen').textContent='';}
 $('nieuwe-vraag').onclick=nextQuestion;$('niveau').onchange=()=>{qIndex=0;counters.good=0;counters.total=0;nextQuestion()};
@@ -137,7 +139,8 @@ $('exam-check').onclick=()=>{
 };
 $('exam-next').onclick=renderExam;renderExam();
 let state=null, history=[];
-const fmt=n=>Number.isFinite(n)?(n!==0&&(Math.abs(n)<.001||Math.abs(n)>=1e4)?n.toExponential(3).replace('.',','):Number(n).toFixed(4).replace(/0+$/,'').replace(/\.$/,'').replace('.',',')):'—';
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const fmt=n=>{if(!Number.isFinite(n))return '—';if(n!==0&&(Math.abs(n)<.001||Math.abs(n)>=1e4)){const [m,e]=n.toExponential(2).split('e');return m.replace('.',',')+' × 10'+String(Number(e)).replace(/./g,c=>SUP[c]||c);}return Number(n).toFixed(4).replace(/0+$/,'').replace(/\.$/,'').replace('.',',');};
 const pairSelect=$('paar');
 for(const [id,p] of Object.entries(PAIRS)) for(const select of [pairSelect,$('vergelijk-paar')]) {
  const opt=document.createElement('option');opt.value=id;opt.textContent=`${p.name} · pKz ${p.pKa.toFixed(2).replace('.',',')}`;select.append(opt);
@@ -151,8 +154,10 @@ function linked(number,slider){
  $(number).addEventListener('input',()=>{if($(number).value!==''&&Number($(number).value)>=0&&Number($(number).value)<=1)$(slider).value=$(number).value;init();});
  $(slider).addEventListener('input',()=>{$(number).value=$(slider).value;init();});
 }
-document.querySelector('[data-tab=proberen]').addEventListener('click',()=>update('Actuele berekening.'));
-let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>update('Venster aangepast.'),150);});
+document.querySelector('[data-tab=proberen]').addEventListener('click',()=>update(laatsteNoot));
+let laatsteNoot='Beginwaarden ingesteld.';
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>update(laatsteNoot),150);});
+window.addEventListener('buffers-herteken',()=>update(laatsteNoot));
 linked('zuurcon','zuur-slider');linked('basecon','base-slider');
 function init(){
  const acid=Number($('zuurcon').value),base=Number($('basecon').value),v=Number($('volume').value)/1000;
@@ -164,36 +169,22 @@ function init(){
 }
 const ns='http://www.w3.org/2000/svg';
 function el(svg,tag,attrs,text){const x=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,String(v)));if(text!==undefined)x.textContent=text;svg.append(x);return x;}
-function drawParticles(r,p){
- const svg=$('deeltjes');svg.replaceChildren();
+const venster=maakBuffervenster($('deeltjes'));
+const pauzeKnop=$('pauze');
+pauzeKnop.onclick=()=>{const aan=!venster.gepauzeerd();venster.pauzeer(aan);pauzeKnop.setAttribute('aria-pressed',String(aan));pauzeKnop.textContent=aan?'Verder':'Pauzeren';};
+function legenda(p){
+ const items=[['w','water'],['h',hLabel()],['hz',`${p.acid} (zuurvorm)`],['z',`${p.base} (basevorm)`],['cl','Cl⁻'],['na','Na⁺'],['oh','OH⁻']];
+ $('deeltjes-legenda').replaceChildren(...items.map(([k,t])=>{const s=document.createElement('span'),i=document.createElement('i');i.className='pk '+k;s.append(i,t);return s;}));
+}
+document.querySelectorAll('.hseg button').forEach(b=>b.onclick=()=>{zetHModus(b.dataset.h);document.querySelectorAll('.hseg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.h===hModus())));if(state)drawParticles(evaluate(state),PAIRS[state.pair]);});
+document.querySelectorAll('.hseg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.h===hModus())));
+function drawParticles(r,p,soort){
  const keuze=$('indicator')?.value||'geen';
- el(svg,'rect',{x:5,y:5,width:410,height:195,rx:14,fill:indicatorKleur(r.pH,keuze),stroke:'#bec5d2','stroke-width':2});
- // Willekeurige, vaste posities: illustratieve verhouding, geen echte deeltjesaantallen.
- const totaal=36,ct=state.nTotal/state.volume;
- const acid=Math.min(totaal,Math.max(0,Math.round((ct>0?r.acid/ct:0)*totaal)));
- const base=Math.min(totaal-acid,Math.max(0,Math.round((ct>0?r.base/ct:0)*totaal)));
- for(let i=0;i<12;i++){
-   const x=24+((i*79)%370),y=24+((i*43)%150),g=el(svg,'g',{transform:`translate(${x} ${y})`});
-   const w=el(g,'g',{'class':'buffer-drift',style:`animation-delay:-${(i%7)*.47}s`});
-   el(w,'circle',{cx:0,cy:0,r:7,fill:'#e0393e',stroke:'#a5222b'});
-   el(w,'circle',{cx:-8,cy:-7,r:3.5,fill:'#fff',stroke:'#475569'});
-   el(w,'circle',{cx:8,cy:6,r:3.5,fill:'#fff',stroke:'#475569'});
- }
- for(let i=0;i<totaal;i++){
-   const x=24+((i*67)%370),y=24+((i*31+17)%154);
-   const g=el(svg,'g',{transform:`translate(${x} ${y})`}),w=el(g,'g',{'class':'buffer-drift',style:`animation-delay:-${(i%9)*.34}s`});
-   const color=i<acid?'#7627ad':i<acid+base?'#176282':'#687184';
-   if(i<acid)el(w,'circle',{cx:0,cy:0,r:7.5,fill:color,stroke:'#34304f','stroke-width':1});
-   else el(w,'rect',{x:-7,y:-7,width:14,height:14,rx:3,fill:color,stroke:'#34304f','stroke-width':1});
- }
- el(svg,'text',{x:18,y:190,'font-size':12,fill:'#26314b'},`${acid} zuurvorm · ${base} basevorm · ${totaal-acid-base} overige`);
- el(svg,'rect',{x:5,y:208,width:410,height:77,rx:12,fill:'#fff8eb',stroke:'#8a5a00'});
- el(svg,'text',{x:15,y:227,'font-size':14},'Apart vergroot: ionen (geen aantalsverhouding)');
- for(const [x,label,hs] of [[63,'H₃O⁺',3],[264,'OH⁻',1]]){
-  el(svg,'circle',{cx:x,cy:253,r:11,fill:'#b3261e'});
-  for(let i=0;i<hs;i++){const a=i*2*Math.PI/3;el(svg,'circle',{cx:x+12*Math.cos(a),cy:253+12*Math.sin(a),r:5,fill:'#fff',stroke:'#555'})}
-  el(svg,'text',{x:x+24,y:260,'font-size':17},label);
- }
+ venster.zetKleur(indicatorKleur(r.pH,keuze));
+ const d=doelAantallen(state,r);venster.sync(d,soort);
+ legenda(p);
+ const u=eenheid(state)*1000;
+ $('deeltjes-telling').textContent=`${d.hz} × zuurvorm · ${d.z} × basevorm · 1 deeltje = ${fmt(u)} mmol${d.h?` · ${d.h} × los ${hLabel()}`:''}${d.oh?` · ${d.oh} × los OH⁻`:''}`;
  $('ion-concentraties').textContent=`[H₃O⁺] = ${fmt(r.H)} mol/L · [OH⁻] = ${fmt(r.OH)} mol/L`;
  $('structuur-noot').textContent=drawStructures($('structuur'),state.pair,p.acid,p.base);
 }
@@ -225,13 +216,13 @@ function compare(){
  $('vergelijk-uitkomst').textContent=`${PAIRS[state.pair].name}: pKz ${fmt(PAIRS[state.pair].pKa)}, pH ${fmt(same.pH)}. ${PAIRS[other].name}: pKz ${fmt(PAIRS[other].pKa)}, pH ${fmt(second.pH)}.`;
 }
 $('indicator')?.addEventListener('change',()=>update('Indicator aangepast.'));
-function update(note){
+function update(note,soort){
  if(!state)return;
  const r=evaluate(state),p=PAIRS[state.pair],hz=r.acid,z=r.base,ka=10**-p.pKa,ref=REFERENCES[state.pair];
  $('bronnenstatus').textContent=`Literatuur rond 25 °C: ${SOURCES[ref.source].title}. Gebruikte pKz ${fmt(p.pKa)}; referentie ${fmt(ref.reference)}. BINAS tabel 49 (298 K): Kz ${fmt(BINAS.values[state.pair].ka)} en pKz ${fmt(BINAS.values[state.pair].pKa)}. Berekende Kz = 10^(−pKz); de tabel rondt beide kolommen apart af.`;
- $('ph').textContent=fmt(r.pH);
- $('ph-compact').textContent=fmt(r.pH);
- $('modelstatus').textContent=r.bufferRegion?'Binnen gebruikelijk verhoudinggebied (vuistregel)':r.approximateValid?'Buiten gebruikelijk verhoudinggebied':'Geselecteerde buffercomponent stoichiometrisch uitgeput';
+ $('ph').textContent=f(r.pH);
+ $('ph-compact').textContent=f(r.pH);
+ $('modelstatus').textContent=r.bufferRegion?'binnen het buffergebied':r.approximateValid?'buiten het buffergebied':'buffer uitgeput: één buffercomponent is op';
  const stapKaart=(titel,waarde)=>{const kaart=document.createElement('section');kaart.className='buffer-stap';const kop=document.createElement('strong');kop.textContent=titel;const tekst=document.createElement('span');tekst.className='waarde';tekst.textContent=waarde;kaart.append(kop,tekst);return kaart;};
  const formule=$('live-formule');formule.replaceChildren();
  formule.append(
@@ -248,8 +239,8 @@ function update(note){
  for(const text of [`[${p.acid}] = ${fmt(hz)} mol/L`,`[${p.base}] = ${fmt(z)} mol/L`]){const part=document.createElement('span');part.textContent=text;breuk.append(part);}
  fraction.append(breuk,` = ${fmt(ka*hz/z)} mol/L`);
  $('hoeveelheid').textContent=`Actueel: n(zuurvorm) = ${fmt(r.acidMoles*1000)} mmol · n(basevorm) = ${fmt(r.baseMoles*1000)} mmol · V = ${fmt(r.volume*1000)} mL. Alle bufferstof: ${fmt(state.nTotal/state.volume)} mol/L.${p.poly?' Overige vormen: '+r.otherSpecies.filter(x=>x.concentration!==hz&&x.concentration!==z).map(x=>fmt(x.concentration)+' mol/L (lading '+x.charge+')').join('; '):''}`;
- $('experiment-feedback').className='feedback'+(!r.bufferRegion?' warn':'');$('experiment-feedback').textContent='! '+note;
- drawParticles(r,p);
+ laatsteNoot=note;const fbEl=$('experiment-feedback'),oordeel=document.createElement('strong');fbEl.className='feedback'+(!r.bufferRegion?' warn':'');oordeel.textContent=r.bufferRegion?'✓ Binnen het buffergebied. ':r.approximateValid?'! Buiten het buffergebied. ':'! De buffer is op. ';fbEl.replaceChildren(oordeel,note);
+ drawParticles(r,p,soort);
  const d=graphData(state,history),all=d.points.concat([d.marker]);
  plot('congrafiek',d,[['acid','#6d28d9'],['base','#176282','7 4']],{min:0,max:Math.max(...all.flatMap(v=>[v.acid,v.base]))*1.08||1},'Concentratie (mol/L)');
  plot('phgrafiek',d,[['pH','#885025']],axisRange(all.map(v=>v.pH)),'pH');
@@ -266,7 +257,7 @@ function add(which){
  const delta=evaluate(state).pH-before,expected=Math.abs(delta)<.01?'same':delta>0?'up':'down';
  const prediction=$('voorspelling').value;
  const feedback=prediction?` Je voorspelling ${prediction===expected?'past bij':'wijkt af van'} de berekening; ΔpH = ${fmt(delta)} (minder dan 0,01 telt hier als vrijwel gelijk).`:'';
- update((which==='water'?'50 mL water toegevoegd; nieuwe grafiekreeks.':which==='zuur'?'1 mmol sterk zuur toegevoegd.':'1 mmol sterke base toegevoegd.')+feedback);
+ update((which==='water'?'50 mL water toegevoegd; nieuwe grafiekreeks.':which==='zuur'?'1 mmol sterk zuur toegevoegd.':'1 mmol sterke base toegevoegd.')+feedback,which==='water'?null:which);
  $('voorspelling').value='';
 }
 pairSelect.addEventListener('change',init);$('volume').addEventListener('input',init);

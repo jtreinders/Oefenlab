@@ -1,59 +1,272 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ctext x=%275%27 y=%2732%27 font-size=%2734%27 fill=%27%236d28d9%27%3EB%3C/text%3E%3C/svg%3E">
-<title>Buffers – Oefenlab scheikunde 6 vwo</title>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffers</title>
 <meta name="description" content="Oefen rekenen en redeneren met pH, zuurconstanten en buffers op 6-vwo-niveau.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="icon" href="data:,">
 <style>
-:root{font-size:17px}body{--paars:var(--vak);--rand:var(--ol-line)}
-*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{min-height:44px;padding:9px 14px;border:1.5px solid var(--rand);border-radius:10px;background:#fff;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--paars);outline-offset:2px}.active,.primary{background:var(--paars);border-color:var(--paars);color:#fff}
-header{background:#fff;border-bottom:1px solid var(--rand);padding:18px 22px}main{max-width:1050px;margin:auto;padding:22px}.sub{font-size:.83rem;color:#5d6380}.eyebrow{font-size:.8rem;color:var(--paars);font-weight:bold;text-transform:uppercase;letter-spacing:.09em}h1{margin:0;font-size:2rem}h2{font-size:1.25rem;margin-top:0}h3{font-size:1rem}
-.panel{background:white;border:1px solid var(--rand);border-radius:16px;padding:22px;margin:18px 0}.modules,.tabs,.actions{display:flex;flex-wrap:wrap;gap:10px}.modules button{flex:1 1 160px}.tabs{margin:18px 0}.tabs button{flex:1 1 150px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.grid>*{min-width:0}input,textarea,select{max-width:100%;min-height:44px;font:inherit}input[type=text]{width:100%;border:1px solid var(--ol-line);border-radius:8px;padding:8px}p{max-width:68ch}button{color:var(--ol-ink)}button:disabled{opacity:.6;cursor:default}textarea:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}.fraction{display:inline-grid;text-align:center;vertical-align:middle;margin:0 6px}.fraction span:first-child{border-bottom:2px solid currentColor}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.graph-note{min-height:3em}.controls label{display:block;font-weight:600;margin-top:13px}input[type=range]{width:100%;accent-color:var(--paars)}input[type=number],select{width:100%;min-height:44px;padding:8px;border:1px solid var(--rand);border-radius:8px}
-.meter{border-radius:14px;background:#eee9fb;padding:18px;text-align:center}.big{font-size:3rem;color:var(--paars);font-weight:700}.note{font-size:.85rem;color:#4d5570}.feedback{margin-top:14px;padding:12px;border-radius:10px;background:var(--ol-good-bg)}.warn{background:var(--ol-hint-bg)}.panel-inner{background:#fff;border:1px solid var(--rand);border-radius:14px;padding:15px;margin-top:18px}.mini-conc{font-size:.85rem;margin-top:8px}.formula{white-space:pre-line;overflow-wrap:anywhere;padding:12px;background:#f1f2f7;border-radius:8px;font-family:var(--ol-font);font-size:1.08rem}
-.step{min-height:230px}svg{max-width:100%;height:auto}svg text{font-family:var(--ol-font)}.progress{font-weight:600;color:var(--paars)}.hidden{display:none!important}
-@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:12px}.panel{padding:15px}h1{font-size:1.65rem}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
- .grid[data-buffer-panel][hidden]{display:none!important}.buffer-samenvatting{margin:12px 0;padding:12px 16px;border:1px solid var(--ol-line);background:#eee9fb;border-radius:12px}.buffer-samenvatting strong{color:var(--vak);font-size:1.35rem}
-#deeltjes{display:block;width:100%;border:2px solid var(--ol-line);border-radius:12px;background:#fff}
-.buffer-drift{animation:buffer-zweef 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes buffer-zweef{from{transform:translate(-2px,1px)}to{transform:translate(3px,-3px)}}
-.buffers-keuze{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.buffers-keuze button{flex:1 1 125px;min-height:44px}.buffers-keuze button[aria-pressed="true"]{background:var(--vak);color:#fff;border-color:var(--vak)}.buffer-stappen{display:grid;gap:10px;margin:12px 0}.buffer-stap{padding:12px;border:1px solid var(--ol-line);border-radius:10px;background:#f7f5fc;overflow-wrap:anywhere}.buffer-stap strong{display:block;font-size:.85rem;margin-bottom:5px;color:var(--vak)}.buffer-stap .waarde{display:block;font-size:1rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.buffer-stappen .waarde{font-variant-numeric:tabular-nums}#berekening-details{min-width:0;margin-top:12px}#berekening-details summary{cursor:pointer;font-weight:700;padding:8px 0}@media(max-width:650px){.buffers-keuze button{flex:1 1 43%;font-size:.9rem}.buffer-stap{padding:10px}.buffer-stap .waarde{font-size:.94rem}} </style></head><body data-vak="scheikunde">
-<header><div class="eyebrow">Scheikunde · 6 vwo</div><h1>Buffers</h1><div class="sub">Proefversie · Zuur-base-evenwichten · pH en pKz</div></header>
-<main class="wrap ol-wrap">
+/* Vormgeving uit het Titreerlab en de andere scheikunde-apps, met de site-afspraken (altijd licht, vakkleur). */
+:root{
+  --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
+  --green:#17703f; --wash:#e3f0dd; --good:#17703f; --bad:#c3303a; --badwash:#fbe5e4;
+  --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+[hidden],.hidden{display:none!important}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+sub,sup{font-size:.68em;line-height:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:14px 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:14px}
+.logo{font-family:var(--font-hand);font-weight:700;font-size:2.1rem;line-height:1;margin:0;padding:0 .15em}
+.logo small{font-weight:400;font-size:.5em;margin-left:.4em}
+nav.tabs{display:flex;margin-left:auto}
+nav.tabs button{cursor:pointer}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.left{min-width:0;display:grid;gap:14px}
+.viewer-card{position:sticky;top:10px;background:var(--card);padding:14px 16px;display:grid;gap:10px;min-width:0}
+@media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}.viewer-card{position:relative;top:0;order:-1}}
+.card{background:var(--card);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h2,.card h3{margin:0;line-height:1.25}.card h2{font-size:1.3rem}.card h3{font-size:1.08rem}
+.card p,.card li,.fb{max-width:68ch}
+.card p{margin:0}
+.small{font-size:.9rem;color:var(--muted)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:.45em 1.1em;font-weight:700;cursor:pointer;min-height:44px}
+.btn.sec{background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl .btn{display:grid;line-height:1.15;text-align:center;flex:1 1 120px}
+.ctl .btn small{font-weight:400;font-size:.75rem;opacity:.85}
+.fb{border-radius:10px;padding:10px 12px;font-size:.98rem}
+.fb:empty{display:none}
+.zlabel{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.pinhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:.2em .9em;cursor:pointer;font-weight:700;font-size:.9rem;min-height:44px}
+.hseg button{padding:.15em .7em;font-size:.85rem}
+.vseg{display:flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.vseg button{flex:1 1 auto;border:0;background:var(--card);padding:.2em .9em;cursor:pointer;font-weight:700;min-height:44px}
+.pbox{width:100%;height:auto;display:block;border-radius:6px}
+.plegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.85rem;color:var(--ink)}
+.pk{display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1.4px solid #1d211c;margin-right:4px;vertical-align:-.1em}
+.pk.w{background:#e8343c;box-shadow:5px -3px 0 -2px #fff,5px -3px 0 -1px #1d211c}
+.pk.h{background:#fff;width:.55em;height:.55em}
+.pk.cl{background:#7a2d8f}.pk.na{background:#2d9a48}.pk.oh{background:#e8343c}
+.pk.z{background:#2aa6d6;border-color:#17708f;box-shadow:-5px 0 0 -1.4px #2aa6d6,-5px 0 0 0 #17708f}
+.pk.hz{background:#2aa6d6;border-color:#17708f;box-shadow:-5px 0 0 -1.4px #2aa6d6,-5px 0 0 0 #17708f,5px -3px 0 -2px #fff,5px -3px 0 -1px #1d211c}
+.pk.z,.pk.hz{margin-left:5px}
+.phbig{font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--vak)}
+.phrij{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+label.lbl{display:block;font-weight:700}
+.veld{display:grid;gap:4px}
+.veld input[type=number],.veld select,select{width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+input[type=range]{width:100%;min-height:32px}
+input[type=text],textarea{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:520px){.duo{grid-template-columns:1fr}}
+.formula{white-space:pre-line;overflow-wrap:anywhere;padding:12px;background:var(--vak-soft);border-radius:8px;font-size:1.05rem}
+.fraction{display:inline-grid;text-align:center;vertical-align:middle;margin:0 6px}.fraction span:first-child{border-bottom:2px solid currentColor}
+.buffer-stappen{display:grid;gap:8px}
+.buffer-stap{padding:10px 12px;border:1px solid var(--ol-line);border-radius:10px;background:var(--ol-surface);overflow-wrap:anywhere}
+.buffer-stap strong{display:block;font-size:.85rem;margin-bottom:4px;color:var(--vak)}
+.buffer-stap .waarde{display:block;line-height:1.6;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+svg{max-width:100%;height:auto}svg text{font-family:var(--font-body)}
+.progress{font-weight:700;color:var(--vak)}
+.feedback{padding:10px 12px;border-radius:10px;background:var(--ol-good-bg);border-left:5px solid var(--ol-good)}
+.feedback.warn{background:var(--ol-hint-bg);border-left-color:var(--ol-hint)}
+.feedback:empty{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions button,.oefen button{min-height:44px}
+.primary{background:var(--vak);border:2px solid var(--vak);color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}
+.oefen button:not(.primary){background:var(--ol-surface);border:2px solid var(--ol-line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.oefen button:not(.primary):hover{border-color:var(--vak)}
+.oefen button:disabled{opacity:.5;cursor:default}
+.oefen .controls label{display:block;font-weight:700;margin-top:10px}
+.note{font-size:.9rem;color:var(--muted)}
+.graph-note{min-height:1.5em}
+/* ?-knopje: korte extra uitleg die je zelf openklapt */
+details.info{display:inline-block;max-width:100%}
+details.info>summary{list-style:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  font-weight:700;font-size:1.05rem;color:var(--vak)}
+details.info>summary::-webkit-details-marker{display:none}
+details.info>summary span{display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--vak);border-radius:50%;background:var(--ol-surface)}
+details.info[open]>summary span{background:var(--vak);color:#fff}
+details.info>div{margin-top:4px;padding:10px 12px;border-radius:10px;background:var(--vak-soft);font-size:.92rem;max-width:68ch}
+details.info>div p{margin:0 0 .5em}details.info>div p:last-child{margin:0}
+.kop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kop>details.info[open]{flex-basis:100%;order:2}
+details.uitklap>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.docent{background:transparent;border:1px dashed var(--ol-line)}
+.docent p,.docent li{font-size:.92rem;color:var(--muted)}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tegel{display:grid;gap:4px;padding:14px 16px;border:2px solid var(--ol-line);border-radius:10px;background:var(--ol-surface);color:var(--ink);text-decoration:none}
+.tegel:hover{border-color:var(--vak)}
+.tegel strong{font-size:1.05rem;color:var(--vak)}
+.schema{width:100%;max-width:520px}
 
-<section class="panel"><h2>Buffers</h2><p>Hoe kan een mengsel van een zwak zuur en zijn geconjugeerde base veranderingen in de pH beperken? Onderzoek eerst de verhouding en voeg daarna zuur, base of water toe.</p><div class="tabs" role="group" aria-label="Werkvorm"><button data-tab="oefenen" aria-pressed="false">Oefenen</button><button data-tab="proberen" aria-pressed="false">Vrij proberen</button><button data-tab="uitleg" class="active" aria-pressed="true">Uitleg</button></div>
-<div id="uitleg"><p class="note">HZ en Z⁻ zijn hier schematische symbolen voor een neutraal zuur en zijn base. Andere paren hebben andere ladingen, bijvoorbeeld NH₄⁺/NH₃. De gekozen stoffen staan bij Vrij proberen voluit.</p>
-<div class="step"><div class="progress" id="stappen-teller" aria-live="polite"></div><h3 id="stap-titel"></h3><p id="stap-tekst"></p><div id="stap-formule" class="formula"></div><svg role="img" aria-label="Schematische zuur-baseomzetting" viewBox="0 0 520 120"><rect x="15" y="25" rx="15" width="140" height="65" fill="#eee9fb"/><text x="85" y="63" text-anchor="middle" font-size="21" fill="#5420a8">HZ</text><text x="255" y="67" text-anchor="middle" font-size="30" fill="#5420a8">⇌</text><rect x="325" y="25" rx="15" width="170" height="65" fill="#e0e7ff"/><text x="410" y="63" text-anchor="middle" font-size="20" fill="#352094">Z⁻ + H₃O⁺</text></svg></div>
-<div class="actions"><button id="vorige">Vorige stap</button><button id="volgende" class="primary">Volgende stap</button></div></div>
-<div id="oefenen" class="hidden"><h3>Rekenleerpad – pH, pKz en buffers</h3><p>Reken zelfstandig met pH, [H₃O⁺], Kz, pKz en bufferconcentraties. Op niveau 3 stel je ook een buffer samen vanuit de gewenste pH en de totale concentratie. Vraag per stap uitleg op als je vastloopt.</p><label for="niveau">Moeilijkheid</label><select id="niveau"><option value="1">1 – pH, [H₃O⁺], pKz en Kz</option><option value="2">2 – plus eenvoudige bufferberekeningen</option><option value="3">3 – inclusief buffers samenstellen uit een gewenste pH</option></select><p id="vraagnummer" class="progress" aria-live="polite"></p><p id="vraagtekst"></p><label for="antwoord">Je antwoord (eventueel 1,5e-5)</label><div class="actions"><input style="max-width:230px" id="antwoord" type="text" inputmode="decimal" placeholder="Je antwoord"><button id="controleer" class="primary">Controleer</button><button id="hint">Volgende uitlegstap</button><button id="nieuwe-vraag">Nieuwe vraag</button></div><div id="hulpstappen" class="formula hidden" aria-live="polite"></div><div id="oefen-feedback" aria-live="polite"></div></div>
-<div class="panel hidden" id="redeneerblok" style="background:#f8f6fe"><h3>Chemisch redeneren · 6 vwo</h3><p>Herken het zuur-basepaar, stel de juiste reactievergelijking op en verklaar de bufferwerking. De aanpak moet kloppen voordat je gaat rekenen.</p><p class="progress" id="reden-status"></p><h3 id="reden-titel"></h3><p id="reden-vraag"></p><div id="reden-opties" class="actions" role="group" aria-label="Antwoordmogelijkheden"></div><div id="reden-feedback" aria-live="polite"></div><div class="actions" style="margin-top:12px"><button id="reden-volgende" class="primary" disabled>Volgende redeneervraag</button></div></div>
-<div id="oude-casus" class="panel hidden" style="margin-top:22px;background:#f9f7ff"><h3>6-vwo-verdieping · contextopgaven</h3><p>Nieuwe meerstapsopgaven naar het soort redeneringen uit §17.2 van het leerboek. Niet letterlijk uit het boek overgenomen. Berekeningen zijn gebaseerd op opgegeven gegevens.</p><label for="casus">Kies een context</label><select id="casus"></select><p id="casus-story"></p><div class="progress" id="casus-count"></div><p id="casus-question"></p><label for="casus-input">Tussenantwoord</label><div class="actions"><input style="max-width:240px" type="text" id="casus-input" inputmode="decimal" placeholder="Bijv. 3,6e-5"><button class="primary" id="casus-check">Controleer stap</button><button id="casus-hint">Hint</button><button id="casus-next" disabled>Volgende stap</button></div><div id="casus-feedback" aria-live="polite"></div><div id="casus-done" class="note"></div>
+/* ---- site-afspraken (oefenlab.css): altijd licht, vakkleur als actiekleur ---- */
+:root,body{--paper:var(--ol-bg);--card:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);
+  --green:var(--vak);--wash:var(--vak-soft);--good:var(--ol-good);--bad:var(--ol-bad);--badwash:var(--ol-bad-bg);
+  --font-body:var(--ol-font);color-scheme:light}
+body{font-size:17px;line-height:1.5;background:var(--ol-bg);color:var(--ol-ink)}
+:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
+.logo{color:var(--ol-ink);background:linear-gradient(transparent 62%,var(--vak-soft) 62%)}
+.logo small{color:var(--vak)}
+nav.tabs{background:transparent;padding:0;gap:6px;flex-wrap:wrap}
+nav.tabs button{min-height:44px;padding:8px 18px;border:2px solid var(--ol-line);border-radius:999px;background:var(--ol-surface);color:var(--ol-ink);font-weight:700;box-shadow:none}
+nav.tabs button[aria-selected="true"]{background:var(--vak);border-color:var(--vak);color:#fff;box-shadow:none}
+nav.tabs button:hover{border-color:var(--vak)}
+.btn{background:var(--vak);border:2px solid var(--vak);color:#fff;border-radius:8px}
+.btn.sec{background:var(--ol-surface);border:2px solid var(--ol-line);color:var(--ol-ink)}
+.btn.sec:hover{border-color:var(--vak)}
+.seg button[aria-pressed="true"],.vseg button[aria-pressed="true"]{background:var(--vak-soft);color:var(--ol-ink);box-shadow:inset 0 0 0 2px var(--vak)}
+.fb.good{background:var(--ol-good-bg);color:var(--ol-ink);border-left:5px solid var(--ol-good)}
+.fb.info{background:var(--vak-soft);color:var(--ol-ink);border-left:5px solid var(--vak)}
+.fb.warn{background:var(--ol-hint-bg);color:var(--ol-ink);border-left:5px solid var(--ol-hint)}
+.card{border:1px solid var(--ol-line);border-radius:10px}
+.viewer-card{border:1px solid var(--ol-line);border-radius:10px}
+input[type=range]{accent-color:var(--vak)}
+@media (max-width:520px){nav.tabs{margin-left:0;width:100%}nav.tabs button{flex:1 1 auto;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-vak="scheikunde">
+<main class="wrap">
+<header class="top">
+  <h1 class="logo">Buffers <small>zuren &amp; basen · 6 vwo</small></h1>
+  <nav class="tabs" role="tablist" aria-label="Werkvorm">
+    <button type="button" role="tab" data-tab="oefenen" aria-selected="false">Oefenen</button>
+    <button type="button" role="tab" data-tab="proberen" aria-selected="false">Vrij proberen</button>
+    <button type="button" role="tab" data-tab="uitleg" aria-selected="true">Uitleg</button>
+  </nav>
+</header>
+
+<!-- ============ UITLEG ============ -->
+<div id="uitleg" class="layout">
+  <div class="left">
+    <section class="card">
+      <h2>Wat is een buffer?</h2>
+      <p>Een buffer is een mengsel van een zwak zuur en zijn geconjugeerde base. Een geconjugeerde base is het zuur zonder één H⁺. Doe je er een beetje sterk zuur of base bij, dan verandert de pH maar weinig.</p>
+      <div class="progress" id="stappen-teller" aria-live="polite"></div>
+      <h3 id="stap-titel"></h3>
+      <p id="stap-tekst"></p>
+      <div id="stap-formule" class="formula"></div>
+      <div class="row"><button type="button" class="btn sec" id="vorige">Vorige stap</button><button type="button" class="btn" id="volgende">Volgende stap</button></div>
+    </section>
+  </div>
+  <aside class="viewer-card">
+    <div class="kop"><span class="zlabel">Het bufferpaar</span>
+      <details class="info"><summary aria-label="Wat betekenen HZ en Z⁻?"><span aria-hidden="true">?</span></summary><div><p>HZ en Z⁻ zijn symbolen voor een zuur en zijn base. Andere paren hebben andere ladingen, bijvoorbeeld NH₄⁺ en NH₃. Bij Vrij proberen staan de stoffen voluit.</p></div></details></div>
+    <svg class="schema" role="img" aria-label="HZ reageert met water tot Z⁻ en H₃O⁺, en terug" viewBox="0 0 520 120"><rect x="15" y="25" rx="15" width="140" height="65" fill="#e9f5fb" stroke="#17708f"/><text x="85" y="65" text-anchor="middle" font-size="22" fill="#16233b">HZ</text><text x="255" y="69" text-anchor="middle" font-size="30" fill="#16233b">⇌</text><rect x="325" y="25" rx="15" width="170" height="65" fill="#e9f5fb" stroke="#17708f"/><text x="410" y="65" text-anchor="middle" font-size="21" fill="#16233b">Z⁻ + H₃O⁺</text></svg>
+    <div class="plegend"><span><i class="pk hz"></i>zuurvorm HZ</span><span><i class="pk z"></i>basevorm Z⁻</span><span><i class="pk h"></i>H⁺</span><span><i class="pk oh"></i>OH⁻</span></div>
+    <p class="small">Bij Vrij proberen zie je deze deeltjes bewegen. Doe er zuur of base bij en kijk wat er gebeurt.</p>
+    <div><button type="button" class="btn sec" data-ga-naar="proberen">Naar Vrij proberen</button></div>
+  </aside>
 </div>
-<div class="panel hidden" id="combi-blok" style="background:#f8f6fe"><h3>Gecombineerde 6-vwo-examencasus</h3><p>Analyseer één complete buffersituatie: herken het zuur-basepaar, kies de reactie, stel de molbalans op, bereken [H₃O⁺] en pH en verklaar de uitkomst. De antwoorden worden stap voor stap gecontroleerd.</p><p id="combi-voortgang" class="progress" aria-live="polite"></p><p id="combi-context"></p><label for="combi-antwoord" id="combi-vraag"></label><div id="combi-opties" class="actions" role="group" aria-label="Keuzemogelijkheden"></div><input id="combi-antwoord" type="text" inputmode="decimal" placeholder="Je berekening" style="max-width:320px"><div class="actions" style="margin-top:12px"><button class="primary" id="combi-controleer">Controleer stap</button><button id="combi-hint">Toon hulp</button><button id="combi-volgende" disabled>Volgende stap</button><button id="combi-nieuw">Nieuwe context</button></div><div id="combi-feedback" aria-live="polite"></div><div class="note">Oorspronkelijke oefencontexten, gebaseerd op vaardigheden uit §17.2. De bufferbenadering geldt zolang beide componenten voldoende aanwezig zijn.</div></div>
-<div class="panel hidden" id="vrije-chemie" style="background:#f8f6fe"><h3>Zelf formuleren · reactievergelijking en verklaring</h3><p>Schrijf de reactie volledig uit en verklaar de werking van de buffer. Je krijgt vervolgens een controlemodel waarmee je jouw eigen tekst beoordeelt. Een open tekst wordt niet automatisch als juist beoordeeld.</p><p id="vrij-context"></p><label for="vrij-reactie">Reactievergelijking (met pijl)</label><input id="vrij-reactie" type="text" placeholder="Bijv. ... + H₃O⁺ → ... + H₂O"><label for="vrij-uitleg">Verklaar waarom de pH beperkt verandert</label><textarea id="vrij-uitleg" style="width:100%;min-height:105px;padding:10px;font:inherit;border:1px solid var(--rand);border-radius:8px" placeholder="Beschrijf wat reageert, wat verandert en waarom de pH niet constant blijft."></textarea><div class="actions"><button id="vrij-bekijk" class="primary">Bekijk controlemodel</button><button id="vrij-nieuw">Nieuwe situatie</button></div><div id="vrij-model" class="feedback hidden" aria-live="polite"></div></div>
-<div class="panel hidden" style="background:#f8f6fe" id="examenblok"><h3>6-vwo zelfstandig · wisselende contextopgaven</h3><p>Begin met ondersteuning en werk naar een volledige opgave zonder voorgeschreven tussenstappen. De opgaven gebruiken wisselende gegevens en vier soorten opgaven. Gebruik bij bereiden en toevoegen de bufferbenadering. HZ en Z⁻ zijn rekensymbolen; bij NH₄⁺/NH₃ zijn de werkelijke ladingen +1 en 0.</p><p class="progress" id="exam-status" aria-live="polite"></p><h3 id="exam-titel"></h3><p id="exam-context"></p><div id="exam-stappen"></div><div class="actions"><button id="exam-check" class="primary">Controleer</button><button id="exam-hint">Hint bij deze stap</button><button id="exam-next" disabled>Volgende opgave</button></div><div id="exam-feedback" aria-live="polite"></div></div>
-<div id="proberen" class="hidden"><nav class="buffers-keuze" aria-label="Kies onderdeel van Vrij proberen"><button type="button" data-buffer-view="instellen" aria-pressed="true">Instellen</button><button type="button" data-buffer-view="deeltjes" aria-pressed="false">Deeltjes</button><button type="button" data-buffer-view="grafieken" aria-pressed="false">Grafieken</button><button type="button" data-buffer-view="berekening" aria-pressed="false">Berekening</button><button type="button" data-buffer-view="alles" aria-pressed="false">Alles</button></nav><p class="note">Kies wat je wilt onderzoeken. Je instellingen blijven behouden wanneer je van onderdeel wisselt.</p><p class="buffer-samenvatting" role="status">Actuele pH: <strong id="ph-compact">—</strong> <span class="note">De berekening past zich aan jouw instellingen aan.</span></p>
-<div class="grid" data-buffer-panel="instellen"><div class="controls panel-inner">
-<h3>Stel je buffer samen</h3><button id="naar-uitleg">Bekijk de uitlegstappen</button>
-<label for="paar">Zuur en geconjugeerde base</label><select id="paar"></select>
-<p class="note" id="bronnenstatus"></p><details><summary>Bronnen van Kz en pKz</summary><ul id="bronnenlijst"></ul><p>De acht pKz-waarden zijn gecontroleerd tegen de door de docent aangeleverde screenshots van BINAS tabel 49 (7e editie volgens de docent), T = 298 K. De rekenkern gebruikt deze pKz en berekent Kz = 10^(−pKz). Tabel-Kz en tabel-pKz zijn afzonderlijk afgerond; daardoor kunnen ze iets verschillen. Opgaven gebruiken steeds hun eigen opgegeven waarde.</p></details>
-<label for="zuurcon">Beginconcentratie zuurvorm [HZ] (mol/L)</label><input id="zuurcon" type="number" min="0" max="1" step="0.01" value="0.10" inputmode="decimal"><input id="zuur-slider" aria-label="Zuurconcentratie schuif" type="range" min="0" max="1" step="0.005" value="0.10">
-<label for="basecon">Beginconcentratie basevorm [Z⁻] (mol/L)</label><input id="basecon" type="number" min="0" max="1" step="0.01" value="0.10" inputmode="decimal"><input id="base-slider" aria-label="Baseconcentratie schuif" type="range" min="0" max="1" step="0.005" value="0.10">
-<label for="volume">Beginvolume (mL)</label><input id="volume" type="number" min="50" max="1000" step="50" value="200">
-<label for="voorspelling">Voorspel vóór toevoegen (optioneel)</label><select id="voorspelling"><option value="">Kies eerst: wat doet de pH?</option><option value="down">Daalt</option><option value="up">Stijgt</option><option value="same">Blijft bij benadering gelijk</option></select><div class="actions" style="margin-top:14px"><button id="zuur">+ 1 mmol H₃O⁺</button><button id="base">+ 1 mmol OH⁻</button><button id="water">+ 50 mL water</button><button id="reset">Herstel</button></div>
-</div><div><div class="meter"><div class="sub">Berekende pH · ideaal model 25 °C</div><div id="ph" class="big" aria-live="polite">—</div><div id="modelstatus" class="sub"></div></div>
-<details id="berekening-details"><summary>Toon berekening met Kz en pH</summary><div class="buffer-stappen" aria-live="polite" id="live-formule"></div><details><summary>Bekijk de ingevulde concentratiebreuk</summary><div id="concentratiebreuk" class="formula" aria-live="polite"></div></details><p id="hoeveelheid" class="note"></p></details><div id="experiment-feedback" class="feedback" aria-live="polite"></div></div></div>
-<div class="grid" data-buffer-panel="deeltjes">
-<div class="panel-inner"><h3>Deeltjes in oplossing (schematisch)</h3><label for="indicator">Indicator (optioneel)</label><select id="indicator"><option value="geen">Geen indicator</option><option value="btb">Broomthymolblauw</option><option value="methyloranje">Methyloranje</option><option value="fenolftaleine">Fenolftaleïne</option><option value="lakmoes">Lakmoes</option></select><p class="note">De kleur volgt de berekende pH. De indicator verandert het berekende evenwicht niet.</p><svg id="deeltjes" role="img" aria-label="Deeltjesverhouding zuur- en basevorm, schematisch" viewBox="0 0 420 290"></svg><p class="note">De paarse en blauwe symbolen tonen de relatieve zuur- en basevorm. De getekende watermoleculen zijn alleen achtergrond. H₃O⁺ en OH⁻ staan in een apart vergroot venster; hun symbolen geven géén aantalsverhouding weer: hun concentraties liggen vaak veel lager dan die van de buffercomponenten. Getekende aantallen zijn geen aantallen per liter.</p><div class="mini-conc" id="ion-concentraties"></div></div>
-<div class="panel-inner"><h3>2D structuur en protonoverdracht</h3><svg id="structuur" role="img" aria-label="Schematische structuur zuur en geconjugeerde base" viewBox="0 0 420 150"></svg><p id="structuur-noot" class="note"></p></div></div>
-<div class="grid" data-buffer-panel="grafieken"><div class="panel-inner"><h3>Concentraties zuur/base</h3><svg id="congrafiek" role="img" aria-label="Grafiek concentraties versus molfractie geconjugeerde base" viewBox="0 0 600 320"></svg><p id="congrafiek-tekst" class="graph-note note"></p></div><div class="panel-inner"><h3>pH bij dezelfde samenstelling</h3><svg id="phgrafiek" role="img" aria-label="Grafiek pH versus molfractie geconjugeerde base" viewBox="0 0 600 320"></svg><p id="phgrafiek-tekst" class="graph-note note"></p></div></div>
-<p class="note" id="grafiek-uitleg"></p><p class="note">Paars: zuurvorm (doorgetrokken), blauw: basevorm (gestreept). Gebruik de concentratieregelaars ook met pijltjestoetsen. Alle waarden zijn berekend, niet gemeten. Het buffergebied 0,1 ≤ [base]/[zuur] ≤ 10 is een vuistregel. De pH kan in het ideale model buiten 0–14 komen.</p><details><summary>Vergelijk twee bufferparen</summary><label for="vergelijk-paar">Tweede bufferpaar</label><select id="vergelijk-paar"></select><p id="vergelijk-uitkomst" aria-live="polite"></p><p class="note">Dezelfde analytische beginverhouding, totale concentratie, toevoegingen en hetzelfde volume. Bij fosfaat en carbonaat beïnvloeden ook de overige zuur-basevormen de uitkomst.</p></details>
+
+<!-- ============ OEFENEN ============ -->
+<div class="oefen">
+<section id="oefenen" class="card hidden"><h2>Rekenleerpad – pH, pKz en buffers</h2><p>Reken zelfstandig met pH, [H₃O⁺], Kz, pKz en bufferconcentraties. Op niveau 3 stel je ook een buffer samen vanuit de gewenste pH en de totale concentratie. Vraag per stap uitleg op als je vastloopt.</p><div class="veld"><label class="lbl" for="niveau">Moeilijkheid</label><select id="niveau"><option value="1">1 – pH, [H₃O⁺], pKz en Kz</option><option value="2">2 – plus eenvoudige bufferberekeningen</option><option value="3">3 – inclusief buffers samenstellen uit een gewenste pH</option></select></div><p id="vraagnummer" class="progress" aria-live="polite"></p><p id="vraagtekst"></p><label class="lbl" for="antwoord">Je antwoord (eventueel 1,5e-5)</label><div class="actions"><input style="max-width:230px" id="antwoord" type="text" inputmode="decimal" placeholder="Je antwoord"><button type="button" id="controleer" class="primary">Controleer</button><button type="button" id="hint">Volgende uitlegstap</button><button type="button" id="nieuwe-vraag">Nieuwe vraag</button></div><div id="hulpstappen" class="formula hidden" aria-live="polite"></div><div id="oefen-feedback" aria-live="polite"></div></section>
+<section class="card hidden" id="redeneerblok"><h3>Chemisch redeneren · 6 vwo</h3><p>Herken het zuur-basepaar, stel de juiste reactievergelijking op en verklaar de bufferwerking. De aanpak moet kloppen voordat je gaat rekenen.</p><p class="progress" id="reden-status"></p><h3 id="reden-titel"></h3><p id="reden-vraag"></p><div id="reden-opties" class="actions" role="group" aria-label="Antwoordmogelijkheden"></div><div id="reden-feedback" aria-live="polite"></div><div class="actions"><button type="button" id="reden-volgende" class="primary" disabled>Volgende redeneervraag</button></div></section>
+<section id="oude-casus" class="card hidden"><h3>6-vwo-verdieping · contextopgaven</h3><p>Meerstapsopgaven met het soort redeneringen uit §17.2 van het leerboek. De opgaven zijn zelf geschreven, niet uit het boek overgenomen.</p><div class="veld"><label class="lbl" for="casus">Kies een context</label><select id="casus"></select></div><p id="casus-story"></p><div class="progress" id="casus-count"></div><p id="casus-question"></p><label class="lbl" for="casus-input">Tussenantwoord</label><div class="actions"><input style="max-width:240px" type="text" id="casus-input" inputmode="decimal" placeholder="Bijv. 3,6e-5"><button type="button" class="primary" id="casus-check">Controleer stap</button><button type="button" id="casus-hint">Hint</button><button type="button" id="casus-next" disabled>Volgende stap</button></div><div id="casus-feedback" aria-live="polite"></div><div id="casus-done" class="note"></div></section>
+<section class="card hidden" id="combi-blok"><h3>Gecombineerde 6-vwo-examencasus</h3><p>Analyseer één complete buffersituatie: herken het zuur-basepaar, kies de reactie, stel de molbalans op, bereken [H₃O⁺] en pH en verklaar de uitkomst. Elke stap wordt gecontroleerd.</p><p id="combi-voortgang" class="progress" aria-live="polite"></p><p id="combi-context"></p><label class="lbl" for="combi-antwoord" id="combi-vraag"></label><div id="combi-opties" class="actions" role="group" aria-label="Keuzemogelijkheden"></div><input id="combi-antwoord" type="text" inputmode="decimal" placeholder="Je berekening" style="max-width:320px"><div class="actions"><button type="button" class="primary" id="combi-controleer">Controleer stap</button><button type="button" id="combi-hint">Toon hulp</button><button type="button" id="combi-volgende" disabled>Volgende stap</button><button type="button" id="combi-nieuw">Nieuwe context</button></div><div id="combi-feedback" aria-live="polite"></div><p class="note">De bufferbenadering geldt zolang beide buffercomponenten voldoende aanwezig zijn.</p></section>
+<section class="card hidden" id="vrije-chemie"><h3>Zelf formuleren · reactievergelijking en verklaring</h3><p>Schrijf de reactie volledig uit en verklaar de werking van de buffer. Daarna krijg je een controlemodel. Daarmee beoordeel je je eigen tekst. Een open tekst wordt niet automatisch nagekeken.</p><p id="vrij-context"></p><label class="lbl" for="vrij-reactie">Reactievergelijking (met pijl)</label><input id="vrij-reactie" type="text" placeholder="Bijv. ... + H₃O⁺ → ... + H₂O"><label class="lbl" for="vrij-uitleg">Verklaar waarom de pH beperkt verandert</label><textarea id="vrij-uitleg" style="min-height:105px" placeholder="Beschrijf wat reageert, wat verandert en waarom de pH niet constant blijft."></textarea><div class="actions"><button type="button" id="vrij-bekijk" class="primary">Bekijk controlemodel</button><button type="button" id="vrij-nieuw">Nieuwe situatie</button></div><div id="vrij-model" class="feedback hidden" aria-live="polite"></div></section>
+<section class="card hidden" id="examenblok"><h3>6-vwo zelfstandig · wisselende contextopgaven</h3><p>Je begint met hulp en werkt toe naar een opgave zonder tussenstappen. Gebruik bij bereiden en toevoegen de bufferbenadering. HZ en Z⁻ zijn rekensymbolen; bij NH₄⁺/NH₃ zijn de werkelijke ladingen +1 en 0.</p><p class="progress" id="exam-status" aria-live="polite"></p><h3 id="exam-titel"></h3><p id="exam-context"></p><div id="exam-stappen"></div><div class="actions"><button type="button" id="exam-check" class="primary">Controleer</button><button type="button" id="exam-hint">Hint bij deze stap</button><button type="button" id="exam-next" disabled>Volgende opgave</button></div><div id="exam-feedback" aria-live="polite"></div></section>
 </div>
-</section>
-<section class="panel"><h2>Toepassing: zuurstoftransport in bloed</h2><p>Onderzoek wat extra CO₂ doet met het bicarbonaatevenwicht, waarom de schijnbare zuurconstante bij dezelfde temperatuur gelijk blijft en hoe de pH samenhangt met zuurstofafgifte door hemoglobine.</p><p><a href="./bloed.html">Open het bloedbufferpracticum (ontwikkelversie)</a></p></section>
-<section class="panel"><h2>Bufferpracticum: titreren met en zonder buffer</h2><p>Onderzoek met buret en grafieken de invloed van natronloog op een zuur en een buffer.</p><p><a href="./titreren.html">Open het titratiepracticum (proefversie)</a></p></section>
-<section class="panel"><h2>Ontwerpgrens</h2><p class="note">Het experiment berekent de ideale evenwichts-, massa- en ladingsbalans, inclusief waterautoprotolyse bij 25 °C. Voor fosfaat en carbonaat worden meerdere protolysestappen meegerekend. De traditionele bufferbenadering wordt alleen aanvullend getoond waar beide analytische buffercomponenten aanwezig zijn. Activiteiten, temperatuurafhankelijkheid en eventuele andere nevenreacties ontbreken. Bij carbonaat staat de eerste berekende zuurvorm voor opgelost CO₂ en H₂CO₃ samen. De gebruikte pKz₁ ≈ 6,35 is daarom een schijnbare waarde, geen constante voor uitsluitend H₂CO₃. Er is geen CO₂-uitwisseling met de lucht: dit is een gesloten model. Toevoeging van sterk zuur of base heeft in deze simulatie geen extra vloeistofvolume.</p></section>
+
+<!-- ============ VRIJ PROBEREN ============ -->
+<div id="proberen" class="layout hidden">
+  <div class="left">
+    <section class="card">
+      <div class="kop"><h2>Stel je buffer samen</h2>
+        <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een zuur en zijn base. Stel de concentraties in. Doe er daarna zuur, base of water bij en kijk wat de deeltjes en de pH doen.</p><p>Je instellingen blijven staan als je rechts een ander onderdeel kiest.</p></div></details></div>
+      <div class="veld"><label class="lbl" for="paar">Zuur en geconjugeerde base</label><select id="paar"></select></div>
+      <div class="duo">
+        <div class="veld"><label class="lbl" for="zuurcon">Zuurvorm [HZ] (mol/L)</label><input id="zuurcon" type="number" min="0" max="1" step="0.01" value="0.10" inputmode="decimal"><input id="zuur-slider" aria-label="Zuurconcentratie schuif" type="range" min="0" max="1" step="0.005" value="0.10"></div>
+        <div class="veld"><label class="lbl" for="basecon">Basevorm [Z⁻] (mol/L)</label><input id="basecon" type="number" min="0" max="1" step="0.01" value="0.10" inputmode="decimal"><input id="base-slider" aria-label="Baseconcentratie schuif" type="range" min="0" max="1" step="0.005" value="0.10"></div>
+      </div>
+      <div class="veld" style="max-width:260px"><label class="lbl" for="volume">Beginvolume (mL)</label><input id="volume" type="number" min="50" max="1000" step="50" value="200"></div>
+      <div><button type="button" class="btn sec" id="naar-uitleg">Bekijk de uitleg</button></div>
+    </section>
+    <section class="card">
+      <h2>Meer proeven met buffers</h2>
+      <div class="tegels">
+        <a class="tegel" href="./titreren.html"><strong>Titreren met en zonder buffer</strong><span class="small">Voeg natronloog toe met een buret. Vergelijk een buffer met een gewoon zuur.</span></a>
+        <a class="tegel" href="./bloed.html"><strong>Buffer in je bloed</strong><span class="small">Wat doet extra CO₂ met de pH van bloed en met het zuurstoftransport?</span></a>
+      </div>
+    </section>
+  </div>
+
+  <aside class="viewer-card" aria-label="Wat er in de buffer gebeurt">
+    <div class="phrij"><span class="phbig">pH <span id="ph" aria-live="polite">—</span></span><span id="modelstatus" class="small"></span><span id="ph-compact" hidden></span></div>
+    <div class="vseg buffers-keuze" role="group" aria-label="Kies wat je wilt zien">
+      <button type="button" data-buffer-view="deeltjes" aria-pressed="true">Deeltjes</button><button type="button" data-buffer-view="grafieken" aria-pressed="false">Grafieken</button><button type="button" data-buffer-view="berekening" aria-pressed="false">Berekening</button><button type="button" data-buffer-view="structuur" aria-pressed="false">Structuur</button>
+    </div>
+
+    <div data-buffer-panel="deeltjes" style="display:grid;gap:8px">
+      <div class="pinhead"><span class="zlabel">In het bekerglas (deeltjes)</span>
+        <span class="seg hseg" role="group" aria-label="Weergave van het zure deeltje"><button type="button" data-h="h" aria-pressed="true">H⁺</button><button type="button" data-h="h3o" aria-pressed="false">H₃O⁺</button></span></div>
+      <canvas id="deeltjes" class="pbox" role="img" aria-label="Bewegend deeltjesmodel van de buffer"></canvas>
+      <div class="plegend" id="deeltjes-legenda"></div>
+      <p class="small" id="deeltjes-telling" aria-live="polite"></p>
+      <div class="veld"><label class="lbl" for="voorspelling">Voorspel eerst wat de pH doet (mag ook overslaan)</label><select id="voorspelling"><option value="">Kies: daalt, stijgt of blijft bijna gelijk</option><option value="down">Daalt</option><option value="up">Stijgt</option><option value="same">Blijft bijna gelijk</option></select></div>
+      <div class="ctl">
+        <button type="button" class="btn sec" id="zuur">+ zoutzuur <small>1 mmol H₃O⁺</small></button>
+        <button type="button" class="btn sec" id="base">+ natronloog <small>1 mmol OH⁻</small></button>
+        <button type="button" class="btn sec" id="water">+ water <small>50 mL</small></button>
+      </div>
+      <div id="experiment-feedback" class="feedback" aria-live="polite"></div>
+      <div class="row"><button type="button" class="btn sec" id="reset">Opnieuw</button><button type="button" class="btn sec" id="pauze" aria-pressed="false">Pauzeren</button>
+        <details class="info"><summary aria-label="Wat zie je in het deeltjesvenster?"><span aria-hidden="true">?</span></summary><div>
+          <p>Het venster is een schematisch model. Eén getekend deeltje staat voor een vaste hoeveelheid stof. Hoeveel, zie je onder het venster.</p>
+          <p>Doe je zoutzuur erbij, dan pakt een Z⁻-deeltje de H⁺: er ontstaat HZ. Doe je natronloog erbij, dan pakt OH⁻ een H⁺ van HZ: er ontstaan Z⁻ en water. Een geel kringetje laat zien waar iets reageert.</p>
+          <p>In een buffer is er heel weinig H₃O⁺ en OH⁻ los, veel minder dan HZ en Z⁻. Daarom zie je die meestal niet. Pas als één buffercomponent op is, blijven er losse H⁺ of OH⁻ over.</p>
+          <p>Water is achtergrond: het aantal watermoleculen klopt niet.</p></div></details></div>
+      <div class="veld"><label class="lbl" for="indicator">Indicator (mag ook zonder)</label><select id="indicator"><option value="geen">Geen indicator</option><option value="btb">Broomthymolblauw</option><option value="methyloranje">Methyloranje</option><option value="fenolftaleine">Fenolftaleïne</option><option value="lakmoes">Lakmoes</option></select></div>
+      <p class="small" id="ion-concentraties"></p>
+    </div>
+
+    <div data-buffer-panel="grafieken" hidden style="display:grid;gap:8px">
+      <div class="kop"><span class="zlabel">Concentraties zuur en base</span>
+        <details class="info"><summary aria-label="Hoe lees je deze grafieken?"><span aria-hidden="true">?</span></summary><div><p id="grafiek-uitleg"></p><p>Paars: zuurvorm (doorgetrokken lijn). Blauw: basevorm (gestreept). Alle waarden zijn berekend, niet gemeten.</p><p>Het buffergebied 0,1 ≤ [base]/[zuur] ≤ 10 is een vuistregel. In het ideale model kan de pH buiten 0–14 komen.</p></div></details></div>
+      <svg id="congrafiek" role="img" aria-label="Grafiek concentraties zuurvorm en basevorm" viewBox="0 0 600 320"></svg>
+      <p id="congrafiek-tekst" class="graph-note small"></p>
+      <span class="zlabel">pH bij dezelfde samenstelling</span>
+      <svg id="phgrafiek" role="img" aria-label="Grafiek pH" viewBox="0 0 600 320"></svg>
+      <p id="phgrafiek-tekst" class="graph-note small"></p>
+      <details class="uitklap"><summary>Vergelijk met een ander bufferpaar</summary><div class="veld"><label class="lbl" for="vergelijk-paar">Tweede bufferpaar</label><select id="vergelijk-paar"></select></div><p id="vergelijk-uitkomst" aria-live="polite"></p><p class="note">Zelfde beginverhouding, totale concentratie, toevoegingen en volume. Bij fosfaat en carbonaat tellen ook de andere zuur-basevormen mee.</p></details>
+    </div>
+
+    <div data-buffer-panel="berekening" hidden style="display:grid;gap:8px">
+      <div class="kop"><span class="zlabel">Zo bereken je de pH</span>
+        <details class="info"><summary aria-label="Over deze berekening"><span aria-hidden="true">?</span></summary><div><p>De pH komt uit een exacte evenwichtsberekening. De bufferbenadering (pH ≈ pKz + log([Z⁻]/[HZ])) staat er als extra bij. Die klopt alleen als er genoeg van beide buffercomponenten is.</p></div></details></div>
+      <div class="buffer-stappen" aria-live="polite" id="live-formule"></div>
+      <details class="uitklap"><summary>Bekijk de ingevulde concentratiebreuk</summary><div id="concentratiebreuk" class="formula" aria-live="polite"></div></details>
+      <p id="hoeveelheid" class="small"></p>
+    </div>
+
+    <div data-buffer-panel="structuur" hidden style="display:grid;gap:8px">
+      <span class="zlabel">Structuur en protonoverdracht</span>
+      <svg id="structuur" role="img" aria-label="Schematische structuur van zuur en geconjugeerde base" viewBox="0 0 420 150"></svg>
+      <p id="structuur-noot" class="small"></p>
+    </div>
+  </aside>
+</div>
+
+<details class="card docent uitklap" style="margin-top:20px">
+  <summary>Voor de docent: model en bronnen</summary>
+  <p id="bronnenstatus"></p>
+  <ul id="bronnenlijst"></ul>
+  <p>De acht pKz-waarden zijn gecontroleerd tegen de door de docent aangeleverde screenshots van BINAS tabel 49 (7e editie volgens de docent), T = 298 K. De rekenkern gebruikt deze pKz en berekent Kz = 10^(−pKz). Tabel-Kz en tabel-pKz zijn afzonderlijk afgerond; daardoor kunnen ze iets verschillen. Opgaven gebruiken steeds hun eigen opgegeven waarde.</p>
+  <p>Het experiment berekent de ideale evenwichts-, massa- en ladingsbalans, inclusief waterautoprotolyse bij 25 °C. Voor fosfaat en carbonaat worden meerdere protolysestappen meegerekend. De traditionele bufferbenadering wordt alleen aanvullend getoond waar beide analytische buffercomponenten aanwezig zijn. Activiteiten, temperatuurafhankelijkheid en eventuele andere nevenreacties ontbreken. Bij carbonaat staat de eerste berekende zuurvorm voor opgelost CO₂ en H₂CO₃ samen. De gebruikte pKz₁ ≈ 6,35 is daarom een schijnbare waarde, geen constante voor uitsluitend H₂CO₃. Er is geen CO₂-uitwisseling met de lucht: dit is een gesloten model. Toevoeging van sterk zuur of base heeft in deze simulatie geen extra vloeistofvolume.</p>
+  <p>Het deeltjesvenster is schematisch: één getekend deeltje staat voor minstens 1 mmol, en er zijn nooit meer dan 40 bufferdeeltjes. Losse H₃O⁺ en OH⁻ worden alleen getekend als er minstens die hoeveelheid van is. De tegenionen van het bufferzout worden niet getekend.</p>
+</details>
 </main>
 <script src="../../terug.js" defer></script><script type="module" src="./leerlingweergave.js"></script>
 <script>
