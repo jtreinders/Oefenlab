@@ -73,13 +73,14 @@ export class Box{
 export function eenheid(state){return Math.max(0.001,state.nTotal/MAX_BUFFER);}
 
 // Doelaantallen uit de berekening (evaluate) en de toegevoegde sterke zuren en basen.
-export function doelAantallen(state,r){
-  const u=eenheid(state),rond=n=>Math.max(0,Math.round(n/u+1e-9));
+// opties: unit (mol per deeltje, standaard eenheid(state)), maxIon (hoeveel losse ionen hooguit).
+export function doelAantallen(state,r,{unit,maxIon=MAX_ION}={}){
+  const u=unit||eenheid(state),rond=n=>Math.max(0,Math.round(n/u+1e-9));
   const vrijH=Math.max(0,r.H*r.volume),vrijOH=Math.max(0,r.OH*r.volume);
   return{
     hz:Math.min(MAX_BUFFER,rond(r.acidMoles)),z:Math.min(MAX_BUFFER,rond(r.baseMoles)),
-    h:Math.min(MAX_ION,rond(vrijH)),oh:Math.min(MAX_ION,rond(vrijOH)),
-    cl:Math.min(MAX_ION,rond(state.strongAcid||0)),na:Math.min(MAX_ION,rond(state.strongBase||0))
+    h:Math.min(maxIon,rond(vrijH)),oh:Math.min(maxIon,rond(vrijOH)),
+    cl:Math.min(maxIon,rond(state.strongAcid||0)),na:Math.min(maxIon,rond(state.strongBase||0))
   };
 }
 
