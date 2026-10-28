@@ -1,3 +1,5 @@
+> Actuele herstelronde: zie [herstel-overdracht.md](herstel-overdracht.md) en [acceptatie.md](acceptatie.md). .001/.010 zijn als bron hersteld maar blijven buiten activering. De integratieselectie blijft acht IDs; productie blijft 52/2.7.0. Oudere bevindingen hieronder beschrijven de eerdere bronhead.
+
 # Overdracht acceptatie en integratievoorbereiding 4E
 
 28 oktober 2026. **NO-GO voor bronmerge en productie-integratie.** PR #276

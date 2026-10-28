@@ -18,11 +18,11 @@ Kies één antwoord.
 
 **Correct antwoord:** lengte.
 
-**Oplossingsstrategie:** Je bepaalt lengte. m is de eenheid; een rolmaat is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt meter (m). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de rolmaat bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen m en een rolmaat.
+3. De rapportage-afspraak vraagt meter (m). Van de aangeboden instrumenten voldoet de rolmaat.
 
 **Typische fout:** massa. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -34,7 +34,7 @@ Tier 1; variant grootheid; inhoud massa; seed 10037.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een zak aardappelen is. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoe zwaar een zak aardappelen van ongeveer 2 kilo is. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
@@ -44,11 +44,11 @@ Kies één antwoord.
 
 **Correct antwoord:** massa.
 
-**Oplossingsstrategie:** Je bepaalt massa. kg is de eenheid; een keukenweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt kilogram (kg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de keukenweegschaal tot 5 kg bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen kg en een keukenweegschaal.
+3. De rapportage-afspraak vraagt kilogram (kg). Van de aangeboden instrumenten voldoet de keukenweegschaal tot 5 kg.
 
 **Typische fout:** inhoud. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -70,11 +70,11 @@ Kies één antwoord.
 
 **Correct antwoord:** inhoud.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een maatbeker is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatbeker bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een maatbeker.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de maatbeker.
 
 **Typische fout:** massa. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -86,7 +86,7 @@ Tier 1; variant eenheid; inhoud lengte; seed 10111.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe hoog een deur is. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe hoog een deur is. De rapportage-afspraak is: gebruik meter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -96,11 +96,11 @@ Kies één antwoord.
 
 **Correct antwoord:** m.
 
-**Oplossingsstrategie:** Je bepaalt lengte. m is de eenheid; een rolmaat is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt meter (m). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de rolmaat bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen m en een rolmaat.
+3. De rapportage-afspraak vraagt meter (m). Van de aangeboden instrumenten voldoet de rolmaat.
 
 **Typische fout:** km. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -112,7 +112,7 @@ Tier 1; variant eenheid; inhoud massa; seed 10148.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een zak aardappelen is. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe zwaar een zak aardappelen van ongeveer 2 kilo is. De rapportage-afspraak is: gebruik kilogram. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -122,11 +122,11 @@ Kies één antwoord.
 
 **Correct antwoord:** kg.
 
-**Oplossingsstrategie:** Je bepaalt massa. kg is de eenheid; een keukenweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt kilogram (kg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de keukenweegschaal tot 5 kg bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen kg en een keukenweegschaal.
+3. De rapportage-afspraak vraagt kilogram (kg). Van de aangeboden instrumenten voldoet de keukenweegschaal tot 5 kg.
 
 **Typische fout:** ton. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -138,7 +138,7 @@ Tier 1; variant eenheid; inhoud inhoud; seed 10185.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel water in een drinkbeker past. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoeveel water in een drinkbeker past. De rapportage-afspraak is: gebruik milliliter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -148,11 +148,11 @@ Kies één antwoord.
 
 **Correct antwoord:** ml.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een maatbeker is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatbeker bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een maatbeker.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de maatbeker.
 
 **Typische fout:** l. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -164,7 +164,7 @@ Tier 1; variant instrument; inhoud lengte; seed 10222.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe hoog een deur is. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe hoog een deur is. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
@@ -174,11 +174,11 @@ Kies één antwoord.
 
 **Correct antwoord:** rolmaat.
 
-**Oplossingsstrategie:** Je bepaalt lengte. m is de eenheid; een rolmaat is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt meter (m). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de rolmaat bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen m en een rolmaat.
+3. De rapportage-afspraak vraagt meter (m). Van de aangeboden instrumenten voldoet de rolmaat.
 
 **Typische fout:** maatbeker. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -190,21 +190,21 @@ Tier 1; variant instrument; inhoud massa; seed 10259.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een zak aardappelen is. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe zwaar een zak aardappelen van ongeveer 2 kilo is. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
-- A: keukenweegschaal
+- A: keukenweegschaal tot 5 kg
 - B: maatbeker
 - C: rolmaat
 
-**Correct antwoord:** keukenweegschaal.
+**Correct antwoord:** keukenweegschaal tot 5 kg.
 
-**Oplossingsstrategie:** Je bepaalt massa. kg is de eenheid; een keukenweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt kilogram (kg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de keukenweegschaal tot 5 kg bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen kg en een keukenweegschaal.
+3. De rapportage-afspraak vraagt kilogram (kg). Van de aangeboden instrumenten voldoet de keukenweegschaal tot 5 kg.
 
 **Typische fout:** maatbeker. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -216,7 +216,7 @@ Tier 1; variant instrument; inhoud inhoud; seed 10296.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel water in een drinkbeker past. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoeveel water in een drinkbeker past. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
@@ -226,11 +226,11 @@ Kies één antwoord.
 
 **Correct antwoord:** maatbeker.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een maatbeker is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatbeker bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een maatbeker.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de maatbeker.
 
 **Typische fout:** keukenweegschaal. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -242,23 +242,23 @@ Tier 2; variant grootheid; inhoud lengte; seed 10333.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe dik een munt is. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoe dik een munt van ongeveer 2 millimeter op 0,1 millimeter nauwkeurig is. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
-- A: schuifmaat
+- A: schuifmaat met stap 0,1 mm
 - B: mm
 - C: lengte
 
 **Correct antwoord:** lengte.
 
-**Oplossingsstrategie:** Je bepaalt lengte. mm is de eenheid; een schuifmaat is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt millimeter (mm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de schuifmaat met stap 0,1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mm en een schuifmaat.
+3. De rapportage-afspraak vraagt millimeter (mm). Van de aangeboden instrumenten voldoet de schuifmaat met stap 0,1 mm.
 
-**Typische fout:** schuifmaat. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
+**Typische fout:** schuifmaat met stap 0,1 mm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
 **Waarom dit doel:** Grootheid, eenheid en meetinstrument kiezen is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -268,23 +268,23 @@ Tier 2; variant grootheid; inhoud massa; seed 10370.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar één paperclip is. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoe zwaar één paperclip van ongeveer 1 gram op 0,01 gram nauwkeurig is. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
-- A: precisieweegschaal
+- A: precisieweegschaal met stap 0,01 g
 - B: massa
 - C: g
 
 **Correct antwoord:** massa.
 
-**Oplossingsstrategie:** Je bepaalt massa. g is de eenheid; een precisieweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt gram (g). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de precisieweegschaal met stap 0,01 g bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen g en een precisieweegschaal.
+3. De rapportage-afspraak vraagt gram (g). Van de aangeboden instrumenten voldoet de precisieweegschaal met stap 0,01 g.
 
-**Typische fout:** precisieweegschaal. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
+**Typische fout:** precisieweegschaal met stap 0,01 g. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
 **Waarom dit doel:** Grootheid, eenheid en meetinstrument kiezen is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -294,7 +294,7 @@ Tier 2; variant grootheid; inhoud inhoud; seed 10407.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel limonade in een grote fles past. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoeveel limonade in een fles van ongeveer 1,5 liter past. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
@@ -304,11 +304,11 @@ Kies één antwoord.
 
 **Correct antwoord:** inhoud.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. l is de eenheid; een maatkan is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt liter (l). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatkan bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen l en een maatkan.
+3. De rapportage-afspraak vraagt liter (l). Van de aangeboden instrumenten voldoet de maatkan.
 
 **Typische fout:** maatkan. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -320,7 +320,7 @@ Tier 2; variant eenheid; inhoud lengte; seed 10444.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe dik een munt is. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe dik een munt van ongeveer 2 millimeter op 0,1 millimeter nauwkeurig is. De rapportage-afspraak is: gebruik millimeter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -330,11 +330,11 @@ Kies één antwoord.
 
 **Correct antwoord:** mm.
 
-**Oplossingsstrategie:** Je bepaalt lengte. mm is de eenheid; een schuifmaat is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt millimeter (mm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de schuifmaat met stap 0,1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mm en een schuifmaat.
+3. De rapportage-afspraak vraagt millimeter (mm). Van de aangeboden instrumenten voldoet de schuifmaat met stap 0,1 mm.
 
 **Typische fout:** cm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -346,7 +346,7 @@ Tier 2; variant eenheid; inhoud massa; seed 10481.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar één paperclip is. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe zwaar één paperclip van ongeveer 1 gram op 0,01 gram nauwkeurig is. De rapportage-afspraak is: gebruik gram. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -356,11 +356,11 @@ Kies één antwoord.
 
 **Correct antwoord:** g.
 
-**Oplossingsstrategie:** Je bepaalt massa. g is de eenheid; een precisieweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt gram (g). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de precisieweegschaal met stap 0,01 g bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen g en een precisieweegschaal.
+3. De rapportage-afspraak vraagt gram (g). Van de aangeboden instrumenten voldoet de precisieweegschaal met stap 0,01 g.
 
 **Typische fout:** kg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -372,7 +372,7 @@ Tier 2; variant eenheid; inhoud inhoud; seed 10518.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel limonade in een grote fles past. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoeveel limonade in een fles van ongeveer 1,5 liter past. De rapportage-afspraak is: gebruik liter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -382,11 +382,11 @@ Kies één antwoord.
 
 **Correct antwoord:** l.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. l is de eenheid; een maatkan is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt liter (l). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatkan bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen l en een maatkan.
+3. De rapportage-afspraak vraagt liter (l). Van de aangeboden instrumenten voldoet de maatkan.
 
 **Typische fout:** ml. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -398,23 +398,23 @@ Tier 2; variant instrument; inhoud lengte; seed 10555.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe dik een munt is. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe dik een munt van ongeveer 2 millimeter op 0,1 millimeter nauwkeurig is. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
-- A: rolmaat
+- A: rolmaat met stap 1 mm
 - B: meetlat met centimeterstreepjes
-- C: schuifmaat
+- C: schuifmaat met stap 0,1 mm
 
-**Correct antwoord:** schuifmaat.
+**Correct antwoord:** schuifmaat met stap 0,1 mm.
 
-**Oplossingsstrategie:** Je bepaalt lengte. mm is de eenheid; een schuifmaat is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt millimeter (mm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de schuifmaat met stap 0,1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mm en een schuifmaat.
+3. De rapportage-afspraak vraagt millimeter (mm). Van de aangeboden instrumenten voldoet de schuifmaat met stap 0,1 mm.
 
-**Typische fout:** rolmaat. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
+**Typische fout:** rolmaat met stap 1 mm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
 **Waarom dit doel:** Grootheid, eenheid en meetinstrument kiezen is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -424,21 +424,21 @@ Tier 2; variant instrument; inhoud massa; seed 10592.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar één paperclip is. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe zwaar één paperclip van ongeveer 1 gram op 0,01 gram nauwkeurig is. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
 - A: personenweegschaal
-- B: precisieweegschaal
+- B: precisieweegschaal met stap 0,01 g
 - C: keukenweegschaal met stap 10 g
 
-**Correct antwoord:** precisieweegschaal.
+**Correct antwoord:** precisieweegschaal met stap 0,01 g.
 
-**Oplossingsstrategie:** Je bepaalt massa. g is de eenheid; een precisieweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt gram (g). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de precisieweegschaal met stap 0,01 g bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen g en een precisieweegschaal.
+3. De rapportage-afspraak vraagt gram (g). Van de aangeboden instrumenten voldoet de precisieweegschaal met stap 0,01 g.
 
 **Typische fout:** personenweegschaal. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -450,7 +450,7 @@ Tier 2; variant instrument; inhoud inhoud; seed 10629.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel limonade in een grote fles past. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoeveel limonade in een fles van ongeveer 1,5 liter past. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
@@ -460,11 +460,11 @@ Kies één antwoord.
 
 **Correct antwoord:** maatkan.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. l is de eenheid; een maatkan is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt liter (l). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatkan bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen l en een maatkan.
+3. De rapportage-afspraak vraagt liter (l). Van de aangeboden instrumenten voldoet de maatkan.
 
 **Typische fout:** maatcilinder van 10 ml. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -476,7 +476,7 @@ Tier 3; variant grootheid; inhoud lengte; seed 10666.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
@@ -486,11 +486,11 @@ Kies één antwoord.
 
 **Correct antwoord:** lengte.
 
-**Oplossingsstrategie:** Je bepaalt lengte. cm is de eenheid; een rolmaat van 3 m met millimeterstreepjes is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt centimeter (cm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de rolmaat van 3 m met millimeterstreepjes bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen cm en een rolmaat van 3 m met millimeterstreepjes.
+3. De rapportage-afspraak vraagt centimeter (cm). Van de aangeboden instrumenten voldoet de rolmaat van 3 m met millimeterstreepjes.
 
 **Typische fout:** rolmaat van 3 m met millimeterstreepjes. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -502,7 +502,7 @@ Tier 3; variant grootheid; inhoud massa; seed 10703.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een vrachtwagen met lading is. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoe zwaar een vrachtwagen met lading is. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
@@ -512,11 +512,11 @@ Kies één antwoord.
 
 **Correct antwoord:** massa.
 
-**Oplossingsstrategie:** Je bepaalt massa. ton is de eenheid; een weegbrug is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt ton (ton). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de weegbrug bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ton en een weegbrug.
+3. De rapportage-afspraak vraagt ton (ton). Van de aangeboden instrumenten voldoet de weegbrug.
 
 **Typische fout:** weegbrug. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -528,7 +528,7 @@ Tier 3; variant grootheid; inhoud inhoud; seed 10740.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel water in een grote opslagtank past. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoeveel water je nodig hebt om een lege opslagtank van ongeveer 10000 liter precies te vullen. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
@@ -538,11 +538,11 @@ Kies één antwoord.
 
 **Correct antwoord:** inhoud.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. l is de eenheid; een watermeter is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt liter (l). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de watermeter bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen l en een watermeter.
+3. De rapportage-afspraak vraagt liter (l). Van de aangeboden instrumenten voldoet de watermeter.
 
 **Typische fout:** watermeter. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -554,7 +554,7 @@ Tier 3; variant eenheid; inhoud lengte; seed 10777.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past. De rapportage-afspraak is: gebruik centimeter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -564,11 +564,11 @@ Kies één antwoord.
 
 **Correct antwoord:** cm.
 
-**Oplossingsstrategie:** Je bepaalt lengte. cm is de eenheid; een rolmaat van 3 m met millimeterstreepjes is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt centimeter (cm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de rolmaat van 3 m met millimeterstreepjes bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen cm en een rolmaat van 3 m met millimeterstreepjes.
+3. De rapportage-afspraak vraagt centimeter (cm). Van de aangeboden instrumenten voldoet de rolmaat van 3 m met millimeterstreepjes.
 
 **Typische fout:** mm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -580,7 +580,7 @@ Tier 3; variant eenheid; inhoud massa; seed 10814.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een vrachtwagen met lading is. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe zwaar een vrachtwagen met lading is. De rapportage-afspraak is: gebruik ton. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -590,11 +590,11 @@ Kies één antwoord.
 
 **Correct antwoord:** ton.
 
-**Oplossingsstrategie:** Je bepaalt massa. ton is de eenheid; een weegbrug is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt ton (ton). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de weegbrug bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ton en een weegbrug.
+3. De rapportage-afspraak vraagt ton (ton). Van de aangeboden instrumenten voldoet de weegbrug.
 
 **Typische fout:** kg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -606,7 +606,7 @@ Tier 3; variant eenheid; inhoud inhoud; seed 10851.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel water in een grote opslagtank past. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoeveel water je nodig hebt om een lege opslagtank van ongeveer 10000 liter precies te vullen. De rapportage-afspraak is: gebruik liter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -616,11 +616,11 @@ Kies één antwoord.
 
 **Correct antwoord:** l.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. l is de eenheid; een watermeter is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt liter (l). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de watermeter bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen l en een watermeter.
+3. De rapportage-afspraak vraagt liter (l). Van de aangeboden instrumenten voldoet de watermeter.
 
 **Typische fout:** cl. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -632,7 +632,7 @@ Tier 3; variant instrument; inhoud lengte; seed 10888.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
@@ -642,11 +642,11 @@ Kies één antwoord.
 
 **Correct antwoord:** rolmaat van 3 m met millimeterstreepjes.
 
-**Oplossingsstrategie:** Je bepaalt lengte. cm is de eenheid; een rolmaat van 3 m met millimeterstreepjes is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt centimeter (cm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de rolmaat van 3 m met millimeterstreepjes bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen cm en een rolmaat van 3 m met millimeterstreepjes.
+3. De rapportage-afspraak vraagt centimeter (cm). Van de aangeboden instrumenten voldoet de rolmaat van 3 m met millimeterstreepjes.
 
 **Typische fout:** liniaal van 30 cm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -658,7 +658,7 @@ Tier 3; variant instrument; inhoud massa; seed 10925.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een vrachtwagen met lading is. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe zwaar een vrachtwagen met lading is. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
@@ -668,11 +668,11 @@ Kies één antwoord.
 
 **Correct antwoord:** weegbrug.
 
-**Oplossingsstrategie:** Je bepaalt massa. ton is de eenheid; een weegbrug is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt ton (ton). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de weegbrug bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ton en een weegbrug.
+3. De rapportage-afspraak vraagt ton (ton). Van de aangeboden instrumenten voldoet de weegbrug.
 
 **Typische fout:** personenweegschaal tot 180 kg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -684,7 +684,7 @@ Tier 3; variant instrument; inhoud inhoud; seed 10962.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel water in een grote opslagtank past. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoeveel water je nodig hebt om een lege opslagtank van ongeveer 10000 liter precies te vullen. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
@@ -694,11 +694,11 @@ Kies één antwoord.
 
 **Correct antwoord:** watermeter.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. l is de eenheid; een watermeter is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt liter (l). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de watermeter bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen l en een watermeter.
+3. De rapportage-afspraak vraagt liter (l). Van de aangeboden instrumenten voldoet de watermeter.
 
 **Typische fout:** doseerspuit van 5 ml. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -710,21 +710,21 @@ Tier 4; variant grootheid; inhoud lengte; seed 10999.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe breed het etiket van ongeveer 8 centimeter op een volle fles op 1 millimeter nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoe breed een plat etiket van ongeveer 8 centimeter op 1 millimeter nauwkeurig is. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
 - A: lengte
 - B: cm
-- C: liniaal
+- C: liniaal van 30 cm met stap 1 mm
 
 **Correct antwoord:** lengte.
 
-**Oplossingsstrategie:** Je bepaalt lengte. cm is de eenheid; een liniaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt centimeter (cm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de liniaal van 30 cm met stap 1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen cm en een liniaal.
+3. De rapportage-afspraak vraagt centimeter (cm). Van de aangeboden instrumenten voldoet de liniaal van 30 cm met stap 1 mm.
 
 **Typische fout:** cm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -736,21 +736,21 @@ Tier 4; variant grootheid; inhoud massa; seed 11036.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een meelvoorraad van ongeveer 25 kilo op 100 gram nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoe zwaar een meelvoorraad van ongeveer 25 kilo op 100 gram nauwkeurig is. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
 - A: massa
 - B: kg
-- C: platformweegschaal
+- C: platformweegschaal tot 50 kg met stap 100 g
 
 **Correct antwoord:** massa.
 
-**Oplossingsstrategie:** Je bepaalt massa. kg is de eenheid; een platformweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt kilogram (kg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de platformweegschaal tot 50 kg met stap 100 g bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen kg en een platformweegschaal.
+3. De rapportage-afspraak vraagt kilogram (kg). Van de aangeboden instrumenten voldoet de platformweegschaal tot 50 kg met stap 100 g.
 
 **Typische fout:** kg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -762,21 +762,21 @@ Tier 4; variant grootheid; inhoud inhoud; seed 11073.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel vloeistof in een parfumflesje van ongeveer 20 milliliter op 1 milliliter nauwkeurig past. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoeveel vloeistof in een parfumflesje van ongeveer 20 milliliter op 1 milliliter nauwkeurig past. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
 - A: ml
 - B: inhoud
-- C: maatcilinder
+- C: maatcilinder van 25 ml met stap 1 ml
 
 **Correct antwoord:** inhoud.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een maatcilinder is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatcilinder van 25 ml met stap 1 ml bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een maatcilinder.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de maatcilinder van 25 ml met stap 1 ml.
 
 **Typische fout:** ml. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -788,7 +788,7 @@ Tier 4; variant eenheid; inhoud lengte; seed 11110.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe breed het etiket van ongeveer 8 centimeter op een volle fles op 1 millimeter nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe breed een plat etiket van ongeveer 8 centimeter op 1 millimeter nauwkeurig is. De rapportage-afspraak is: gebruik centimeter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -798,11 +798,11 @@ Kies één antwoord.
 
 **Correct antwoord:** cm.
 
-**Oplossingsstrategie:** Je bepaalt lengte. cm is de eenheid; een liniaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt centimeter (cm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de liniaal van 30 cm met stap 1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen cm en een liniaal.
+3. De rapportage-afspraak vraagt centimeter (cm). Van de aangeboden instrumenten voldoet de liniaal van 30 cm met stap 1 mm.
 
 **Typische fout:** m. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -814,7 +814,7 @@ Tier 4; variant eenheid; inhoud massa; seed 11147.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een meelvoorraad van ongeveer 25 kilo op 100 gram nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe zwaar een meelvoorraad van ongeveer 25 kilo op 100 gram nauwkeurig is. De rapportage-afspraak is: gebruik kilogram. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -824,11 +824,11 @@ Kies één antwoord.
 
 **Correct antwoord:** kg.
 
-**Oplossingsstrategie:** Je bepaalt massa. kg is de eenheid; een platformweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt kilogram (kg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de platformweegschaal tot 50 kg met stap 100 g bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen kg en een platformweegschaal.
+3. De rapportage-afspraak vraagt kilogram (kg). Van de aangeboden instrumenten voldoet de platformweegschaal tot 50 kg met stap 100 g.
 
 **Typische fout:** mg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -840,7 +840,7 @@ Tier 4; variant eenheid; inhoud inhoud; seed 11184.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel vloeistof in een parfumflesje van ongeveer 20 milliliter op 1 milliliter nauwkeurig past. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoeveel vloeistof in een parfumflesje van ongeveer 20 milliliter op 1 milliliter nauwkeurig past. De rapportage-afspraak is: gebruik milliliter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -850,11 +850,11 @@ Kies één antwoord.
 
 **Correct antwoord:** ml.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een maatcilinder is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatcilinder van 25 ml met stap 1 ml bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een maatcilinder.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de maatcilinder van 25 ml met stap 1 ml.
 
 **Typische fout:** m³. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -866,21 +866,21 @@ Tier 4; variant instrument; inhoud lengte; seed 11221.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe breed het etiket van ongeveer 8 centimeter op een volle fles op 1 millimeter nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe breed een plat etiket van ongeveer 8 centimeter op 1 millimeter nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
 - A: meetlat met decimeterstappen
 - B: liniaal van 1 cm
-- C: liniaal
+- C: liniaal van 30 cm met stap 1 mm
 
-**Correct antwoord:** liniaal.
+**Correct antwoord:** liniaal van 30 cm met stap 1 mm.
 
-**Oplossingsstrategie:** Je bepaalt lengte. cm is de eenheid; een liniaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt centimeter (cm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de liniaal van 30 cm met stap 1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen cm en een liniaal.
+3. De rapportage-afspraak vraagt centimeter (cm). Van de aangeboden instrumenten voldoet de liniaal van 30 cm met stap 1 mm.
 
 **Typische fout:** meetlat met decimeterstappen. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -892,21 +892,21 @@ Tier 4; variant instrument; inhoud massa; seed 11258.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar een meelvoorraad van ongeveer 25 kilo op 100 gram nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe zwaar een meelvoorraad van ongeveer 25 kilo op 100 gram nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
 - A: laboratoriumbalans tot 100 g
 - B: personenweegschaal met stap 1 kg
-- C: platformweegschaal
+- C: platformweegschaal tot 50 kg met stap 100 g
 
-**Correct antwoord:** platformweegschaal.
+**Correct antwoord:** platformweegschaal tot 50 kg met stap 100 g.
 
-**Oplossingsstrategie:** Je bepaalt massa. kg is de eenheid; een platformweegschaal is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt kilogram (kg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de platformweegschaal tot 50 kg met stap 100 g bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen kg en een platformweegschaal.
+3. De rapportage-afspraak vraagt kilogram (kg). Van de aangeboden instrumenten voldoet de platformweegschaal tot 50 kg met stap 100 g.
 
 **Typische fout:** laboratoriumbalans tot 100 g. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -918,21 +918,21 @@ Tier 4; variant instrument; inhoud inhoud; seed 11295.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel vloeistof in een parfumflesje van ongeveer 20 milliliter op 1 milliliter nauwkeurig past. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoeveel vloeistof in een parfumflesje van ongeveer 20 milliliter op 1 milliliter nauwkeurig past. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
 - A: watermeter met stappen van 1 l
-- B: maatcilinder
+- B: maatcilinder van 25 ml met stap 1 ml
 - C: maatkan met stappen van 100 ml
 
-**Correct antwoord:** maatcilinder.
+**Correct antwoord:** maatcilinder van 25 ml met stap 1 ml.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een maatcilinder is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de maatcilinder van 25 ml met stap 1 ml bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een maatcilinder.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de maatcilinder van 25 ml met stap 1 ml.
 
 **Typische fout:** watermeter met stappen van 1 l. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -944,7 +944,7 @@ Tier 5; variant grootheid; inhoud lengte; seed 11332.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel twee bijna even dikke plaatjes verschillen. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoeveel twee plaatjes van ongeveer 3 millimeter dik in dikte verschillen, met stappen van 0,1 millimeter. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
@@ -954,11 +954,11 @@ Kies één antwoord.
 
 **Correct antwoord:** lengte.
 
-**Oplossingsstrategie:** Je bepaalt lengte. mm is de eenheid; een schuifmaat met stap 0,1 mm is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt millimeter (mm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de schuifmaat met stap 0,1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mm en een schuifmaat met stap 0,1 mm.
+3. De rapportage-afspraak vraagt millimeter (mm). Van de aangeboden instrumenten voldoet de schuifmaat met stap 0,1 mm.
 
 **Typische fout:** mm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -970,23 +970,23 @@ Tier 5; variant grootheid; inhoud massa; seed 11369.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar één tablet medicijn is. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoe zwaar één tablet medicijn van ongeveer 200 milligram op 1 milligram nauwkeurig is. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
-- A: laboratoriumbalans met stap 1 mg
+- A: laboratoriumbalans tot 1 g met stap 1 mg
 - B: massa
 - C: mg
 
 **Correct antwoord:** massa.
 
-**Oplossingsstrategie:** Je bepaalt massa. mg is de eenheid; een laboratoriumbalans met stap 1 mg is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt milligram (mg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de laboratoriumbalans tot 1 g met stap 1 mg bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mg en een laboratoriumbalans met stap 1 mg.
+3. De rapportage-afspraak vraagt milligram (mg). Van de aangeboden instrumenten voldoet de laboratoriumbalans tot 1 g met stap 1 mg.
 
-**Typische fout:** laboratoriumbalans met stap 1 mg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
+**Typische fout:** laboratoriumbalans tot 1 g met stap 1 mg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
 **Waarom dit doel:** Grootheid, eenheid en meetinstrument kiezen is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -996,23 +996,23 @@ Tier 5; variant grootheid; inhoud inhoud; seed 11406.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel vloeistof je voor een proef met kleine druppels afmeet. Kies een bruikbaar bereik en voldoende kleine stappen. Welke grootheid wil je bepalen?
+**Leerlingopgave:** Je wilt weten hoeveel vloeistof je voor een proef van ongeveer 2 milliliter met stappen van 0,1 milliliter afmeet. Welke grootheid wil je bepalen?
 
 Kies één antwoord.
 
 - A: inhoud
-- B: doseerspuit met stap 0,1 ml
+- B: doseerspuit van 5 ml met stap 0,1 ml
 - C: ml
 
 **Correct antwoord:** inhoud.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een doseerspuit met stap 0,1 ml is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de doseerspuit van 5 ml met stap 0,1 ml bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een doseerspuit met stap 0,1 ml.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de doseerspuit van 5 ml met stap 0,1 ml.
 
-**Typische fout:** doseerspuit met stap 0,1 ml. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
+**Typische fout:** doseerspuit van 5 ml met stap 0,1 ml. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
 **Waarom dit doel:** Grootheid, eenheid en meetinstrument kiezen is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
@@ -1022,7 +1022,7 @@ Tier 5; variant eenheid; inhoud lengte; seed 11443.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel twee bijna even dikke plaatjes verschillen. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoeveel twee plaatjes van ongeveer 3 millimeter dik in dikte verschillen, met stappen van 0,1 millimeter. De rapportage-afspraak is: gebruik millimeter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -1032,11 +1032,11 @@ Kies één antwoord.
 
 **Correct antwoord:** mm.
 
-**Oplossingsstrategie:** Je bepaalt lengte. mm is de eenheid; een schuifmaat met stap 0,1 mm is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt millimeter (mm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de schuifmaat met stap 0,1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mm en een schuifmaat met stap 0,1 mm.
+3. De rapportage-afspraak vraagt millimeter (mm). Van de aangeboden instrumenten voldoet de schuifmaat met stap 0,1 mm.
 
 **Typische fout:** m. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -1048,7 +1048,7 @@ Tier 5; variant eenheid; inhoud massa; seed 11480.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar één tablet medicijn is. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoe zwaar één tablet medicijn van ongeveer 200 milligram op 1 milligram nauwkeurig is. De rapportage-afspraak is: gebruik milligram. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -1058,11 +1058,11 @@ Kies één antwoord.
 
 **Correct antwoord:** mg.
 
-**Oplossingsstrategie:** Je bepaalt massa. mg is de eenheid; een laboratoriumbalans met stap 1 mg is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt milligram (mg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de laboratoriumbalans tot 1 g met stap 1 mg bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mg en een laboratoriumbalans met stap 1 mg.
+3. De rapportage-afspraak vraagt milligram (mg). Van de aangeboden instrumenten voldoet de laboratoriumbalans tot 1 g met stap 1 mg.
 
 **Typische fout:** kg. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -1074,7 +1074,7 @@ Tier 5; variant eenheid; inhoud inhoud; seed 11517.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel vloeistof je voor een proef met kleine druppels afmeet. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?
+**Leerlingopgave:** Je wilt weten hoeveel vloeistof je voor een proef van ongeveer 2 milliliter met stappen van 0,1 milliliter afmeet. De rapportage-afspraak is: gebruik milliliter. Welk eenheidssymbool hoort daarbij?
 
 Kies één antwoord.
 
@@ -1084,11 +1084,11 @@ Kies één antwoord.
 
 **Correct antwoord:** ml.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een doseerspuit met stap 0,1 ml is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de doseerspuit van 5 ml met stap 0,1 ml bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een doseerspuit met stap 0,1 ml.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de doseerspuit van 5 ml met stap 0,1 ml.
 
 **Typische fout:** l. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -1100,7 +1100,7 @@ Tier 5; variant instrument; inhoud lengte; seed 11554.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel twee bijna even dikke plaatjes verschillen. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoeveel twee plaatjes van ongeveer 3 millimeter dik in dikte verschillen, met stappen van 0,1 millimeter. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
@@ -1110,11 +1110,11 @@ Kies één antwoord.
 
 **Correct antwoord:** schuifmaat met stap 0,1 mm.
 
-**Oplossingsstrategie:** Je bepaalt lengte. mm is de eenheid; een schuifmaat met stap 0,1 mm is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt lengte. De rapportage-afspraak vraagt millimeter (mm). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de schuifmaat met stap 0,1 mm bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is lengte. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mm en een schuifmaat met stap 0,1 mm.
+3. De rapportage-afspraak vraagt millimeter (mm). Van de aangeboden instrumenten voldoet de schuifmaat met stap 0,1 mm.
 
 **Typische fout:** rolmaat met stap 1 cm. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -1126,21 +1126,21 @@ Tier 5; variant instrument; inhoud massa; seed 11591.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoe zwaar één tablet medicijn is. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoe zwaar één tablet medicijn van ongeveer 200 milligram op 1 milligram nauwkeurig is. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
 - A: keukenweegschaal met stap 1 g
-- B: laboratoriumbalans met stap 1 mg
+- B: laboratoriumbalans tot 1 g met stap 1 mg
 - C: personenweegschaal met stap 0,1 kg
 
-**Correct antwoord:** laboratoriumbalans met stap 1 mg.
+**Correct antwoord:** laboratoriumbalans tot 1 g met stap 1 mg.
 
-**Oplossingsstrategie:** Je bepaalt massa. mg is de eenheid; een laboratoriumbalans met stap 1 mg is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt massa. De rapportage-afspraak vraagt milligram (mg). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de laboratoriumbalans tot 1 g met stap 1 mg bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is massa. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen mg en een laboratoriumbalans met stap 1 mg.
+3. De rapportage-afspraak vraagt milligram (mg). Van de aangeboden instrumenten voldoet de laboratoriumbalans tot 1 g met stap 1 mg.
 
 **Typische fout:** keukenweegschaal met stap 1 g. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -1152,21 +1152,21 @@ Tier 5; variant instrument; inhoud inhoud; seed 11628.
 
 Leerdoel: Grootheid, eenheid en meetinstrument kiezen.
 
-**Leerlingopgave:** Je wilt weten hoeveel vloeistof je voor een proef met kleine druppels afmeet. Kies een bruikbaar bereik en voldoende kleine stappen. Welk meetinstrument is hiervoor het meest geschikt?
+**Leerlingopgave:** Je wilt weten hoeveel vloeistof je voor een proef van ongeveer 2 milliliter met stappen van 0,1 milliliter afmeet. Kies een bruikbaar bereik en voldoende kleine stappen. Lees de gevraagde grootheid rechtstreeks af; reken niet via een andere grootheid. Welk van deze meetinstrumenten heeft een bruikbaar bereik en voldoende kleine stappen voor dit meetdoel?
 
 Kies één antwoord.
 
 - A: maatbeker met stap 10 ml
 - B: maatkan met stap 100 ml
-- C: doseerspuit met stap 0,1 ml
+- C: doseerspuit van 5 ml met stap 0,1 ml
 
-**Correct antwoord:** doseerspuit met stap 0,1 ml.
+**Correct antwoord:** doseerspuit van 5 ml met stap 0,1 ml.
 
-**Oplossingsstrategie:** Je bepaalt inhoud. ml is de eenheid; een doseerspuit met stap 0,1 ml is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.
+**Oplossingsstrategie:** Je bepaalt inhoud. De rapportage-afspraak vraagt milliliter (ml). Andere eenheden kunnen dezelfde maat uitdrukken, maar voldoen niet aan deze expliciete afspraak. Van deze instrumenten past de doseerspuit van 5 ml met stap 0,1 ml bij het meetdoel. Beoordeel daarvoor bereik en kleinste stap.
 
 1. Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?
 2. De grootheid is inhoud. Een eenheid is een maat; een instrument is het hulpmiddel.
-3. Bij dit meetdoel passen ml en een doseerspuit met stap 0,1 ml.
+3. De rapportage-afspraak vraagt milliliter (ml). Van de aangeboden instrumenten voldoet de doseerspuit van 5 ml met stap 0,1 ml.
 
 **Typische fout:** maatbeker met stap 10 ml. ! Controleer de grootheid én de gevraagde eenheid. Een ander eenheidssymbool verandert de betekenis.
 
@@ -5552,11 +5552,11 @@ Kies één antwoord met eenheid.
 
 **Waarom dit doel:** Kubieke maten en liters verbinden is de primaire handeling. De gevraagde eenheid en bewerking bepalen het doel; onderliggende rekenstappen krijgen geen extra credit.
 
-## 226. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 226. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 1; variant interval; inhoud lengte; seed 18325.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 1 cm. Het resultaat is 43 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5576,13 +5576,13 @@ Kies één antwoord.
 
 **Typische fout:** 42 ≤ werkelijke maat < 44 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 227. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 227. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 1; variant interval; inhoud massa; seed 18362.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 1 g. Het resultaat is 66 g. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5602,13 +5602,13 @@ Kies één antwoord.
 
 **Typische fout:** 65 ≤ werkelijke maat < 67 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 228. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 228. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 1; variant interval; inhoud inhoud; seed 18399.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 1 ml. Het resultaat is 30 ml. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5628,13 +5628,13 @@ Kies één antwoord.
 
 **Typische fout:** 29 ≤ werkelijke maat < 31 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 229. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 229. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 1; variant instrument; inhoud lengte; seed 18436.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 19 cm meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 1 cm hebben. Welk instrument voldoet?
 
@@ -5654,13 +5654,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–18 cm; kleinste stap 1 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 230. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 230. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 1; variant instrument; inhoud massa; seed 18473.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 52 g meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 1 g hebben. Welk instrument voldoet?
 
@@ -5680,13 +5680,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–104 g; kleinste stap 10 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 231. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 231. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 1; variant instrument; inhoud inhoud; seed 18510.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 45 ml meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 1 ml hebben. Welk instrument voldoet?
 
@@ -5706,13 +5706,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–44 ml; kleinste stap 1 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 232. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 232. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 2; variant interval; inhoud lengte; seed 18547.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 0,1 cm. Het resultaat is 7,4 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5732,13 +5732,13 @@ Kies één antwoord.
 
 **Typische fout:** 7,4 ≤ werkelijke maat < 7,5 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 233. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 233. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 2; variant interval; inhoud massa; seed 18584.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 0,1 g. Het resultaat is 7,1 g. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5758,13 +5758,13 @@ Kies één antwoord.
 
 **Typische fout:** 7 ≤ werkelijke maat < 7,2 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 234. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 234. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 2; variant interval; inhoud inhoud; seed 18621.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 0,1 ml. Het resultaat is 1,6 ml. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5784,13 +5784,13 @@ Kies één antwoord.
 
 **Typische fout:** 1,5 ≤ werkelijke maat < 1,7 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 235. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 235. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 2; variant instrument; inhoud lengte; seed 18658.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 1,7 cm meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,1 cm hebben. Welk instrument voldoet?
 
@@ -5810,13 +5810,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–1,6 cm; kleinste stap 0,1 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 236. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 236. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 2; variant instrument; inhoud massa; seed 18695.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 2,6 g meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,1 g hebben. Welk instrument voldoet?
 
@@ -5836,13 +5836,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–5,2 g; kleinste stap 1 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 237. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 237. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 2; variant instrument; inhoud inhoud; seed 18732.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 7,6 ml meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,1 ml hebben. Welk instrument voldoet?
 
@@ -5862,13 +5862,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–7,5 ml; kleinste stap 0,1 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 238. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 238. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 3; variant interval; inhoud lengte; seed 18769.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 0,01 cm. Het resultaat is 0,8 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5888,13 +5888,13 @@ Kies één antwoord.
 
 **Typische fout:** 0,8 ≤ werkelijke maat < 0,81 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 239. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 239. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 3; variant interval; inhoud massa; seed 18806.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 0,01 g. Het resultaat is 0,79 g. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5914,13 +5914,13 @@ Kies één antwoord.
 
 **Typische fout:** 0,79 ≤ werkelijke maat < 0,8 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 240. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 240. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 3; variant interval; inhoud inhoud; seed 18843.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Een maat is afgerond op 0,01 ml. Het resultaat is 0,32 ml. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
 
@@ -5940,13 +5940,13 @@ Kies één antwoord.
 
 **Typische fout:** 0,32 ≤ werkelijke maat < 0,33 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 241. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 241. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 3; variant instrument; inhoud lengte; seed 18880.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 0,46 cm meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 cm hebben. Welk instrument voldoet?
 
@@ -5966,13 +5966,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–0,92 cm; kleinste stap 0,1 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 242. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 242. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 3; variant instrument; inhoud massa; seed 18917.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 0,62 g meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 g hebben. Welk instrument voldoet?
 
@@ -5992,13 +5992,13 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–1,24 g; kleinste stap 0,1 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 243. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 243. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 3; variant instrument; inhoud inhoud; seed 18954.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
 **Leerlingopgave:** Je wilt een maat van ongeveer 0,43 ml meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 ml hebben. Welk instrument voldoet?
 
@@ -6018,319 +6018,319 @@ Kies één antwoord.
 
 **Typische fout:** Bereik 0–0,86 ml; kleinste stap 0,1 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 244. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 244. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 4; variant interval; inhoud lengte; seed 18991.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Een maat is afgerond op 0,01 cm. Het resultaat is 0,17 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
+**Leerlingopgave:** In dit rekenmodel is de aflezing 29,3 cm, afgerond op 0,1 cm. Bij een halve stap rond je naar boven af. Daarnaast is de instrumentfout hoogstens 0,3 cm in beide richtingen. Welk kleinste interval bevat alle mogelijke werkelijke maten volgens dit model?
 
 Kies één antwoord.
 
-- A: 0,165 ≤ werkelijke maat < 0,175 cm
-- B: 0,17 ≤ werkelijke maat < 0,18 cm
-- C: 0,16 ≤ werkelijke maat < 0,18 cm
+- A: 28,95 ≤ werkelijke maat < 29,65 cm
+- B: 28,85 ≤ werkelijke maat < 29,75 cm
+- C: 29 ≤ werkelijke maat < 29,6 cm
 
-**Correct antwoord:** 0,165 ≤ werkelijke maat < 0,175 cm.
+**Correct antwoord:** 28,95 ≤ werkelijke maat < 29,65 cm.
 
-**Oplossingsstrategie:** Bij afronden naar de dichtstbijzijnde 0,01 cm hoort 0,165 ≤ werkelijke maat < 0,175 cm. Extra decimalen in het antwoord maken de oorspronkelijke meting niet preciezer.
+**Oplossingsstrategie:** Het model combineert afronding en een begrensde instrumentfout: 28,95 ≤ werkelijke maat < 29,65 cm. Dit is geen claim over alle fouten van een echt instrument.
 
-1. Een meetgetal is niet automatisch exact. Kijk naar de afrondstap of het instrumentbereik.
-2. De afrondstap is 0,01 cm. De halve stap is 0,005 cm.
-3. Trek de halve stap af en tel die op. De ondergrens telt mee, de bovengrens niet: 0,165 ≤ werkelijke maat < 0,175 cm.
+1. Bepaal eerst de halve afrondstap. De instrumentfout komt daar in beide richtingen bij.
+2. Halve stap 0,05 plus foutgrens 0,3 is 0,35 cm.
+3. Trek 0,35 af van 29,3 en tel deze erbij op: 28,95 ≤ werkelijke maat < 29,65 cm.
 
-**Typische fout:** 0,17 ≤ werkelijke maat < 0,18 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** 28,85 ≤ werkelijke maat < 29,75 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 245. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 245. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 4; variant interval; inhoud massa; seed 19028.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Een maat is afgerond op 0,01 g. Het resultaat is 0,23 g. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
+**Leerlingopgave:** In dit rekenmodel is de aflezing 18,7 g, afgerond op 0,1 g. Bij een halve stap rond je naar boven af. Daarnaast is de instrumentfout hoogstens 0,2 g in beide richtingen. Welk kleinste interval bevat alle mogelijke werkelijke maten volgens dit model?
 
 Kies één antwoord.
 
-- A: 0,23 ≤ werkelijke maat < 0,24 g
-- B: 0,22 ≤ werkelijke maat < 0,24 g
-- C: 0,225 ≤ werkelijke maat < 0,235 g
+- A: 18,45 ≤ werkelijke maat < 18,95 g
+- B: 18,35 ≤ werkelijke maat < 19,05 g
+- C: 18,5 ≤ werkelijke maat < 18,9 g
 
-**Correct antwoord:** 0,225 ≤ werkelijke maat < 0,235 g.
+**Correct antwoord:** 18,45 ≤ werkelijke maat < 18,95 g.
 
-**Oplossingsstrategie:** Bij afronden naar de dichtstbijzijnde 0,01 g hoort 0,225 ≤ werkelijke maat < 0,235 g. Extra decimalen in het antwoord maken de oorspronkelijke meting niet preciezer.
+**Oplossingsstrategie:** Het model combineert afronding en een begrensde instrumentfout: 18,45 ≤ werkelijke maat < 18,95 g. Dit is geen claim over alle fouten van een echt instrument.
 
-1. Een meetgetal is niet automatisch exact. Kijk naar de afrondstap of het instrumentbereik.
-2. De afrondstap is 0,01 g. De halve stap is 0,005 g.
-3. Trek de halve stap af en tel die op. De ondergrens telt mee, de bovengrens niet: 0,225 ≤ werkelijke maat < 0,235 g.
+1. Bepaal eerst de halve afrondstap. De instrumentfout komt daar in beide richtingen bij.
+2. Halve stap 0,05 plus foutgrens 0,2 is 0,25 g.
+3. Trek 0,25 af van 18,7 en tel deze erbij op: 18,45 ≤ werkelijke maat < 18,95 g.
 
-**Typische fout:** 0,23 ≤ werkelijke maat < 0,24 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** 18,35 ≤ werkelijke maat < 19,05 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 246. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 246. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 4; variant interval; inhoud inhoud; seed 19065.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Een maat is afgerond op 0,01 ml. Het resultaat is 0,39 ml. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
+**Leerlingopgave:** In dit rekenmodel is de aflezing 35 ml, afgerond op 0,2 ml. Bij een halve stap rond je naar boven af. Daarnaast is de instrumentfout hoogstens 0,1 ml in beide richtingen. Welk kleinste interval bevat alle mogelijke werkelijke maten volgens dit model?
 
 Kies één antwoord.
 
-- A: 0,38 ≤ werkelijke maat < 0,4 ml
-- B: 0,39 ≤ werkelijke maat < 0,4 ml
-- C: 0,385 ≤ werkelijke maat < 0,395 ml
+- A: 34,9 ≤ werkelijke maat < 35,1 ml
+- B: 34,6 ≤ werkelijke maat < 35,4 ml
+- C: 34,8 ≤ werkelijke maat < 35,2 ml
 
-**Correct antwoord:** 0,385 ≤ werkelijke maat < 0,395 ml.
+**Correct antwoord:** 34,8 ≤ werkelijke maat < 35,2 ml.
 
-**Oplossingsstrategie:** Bij afronden naar de dichtstbijzijnde 0,01 ml hoort 0,385 ≤ werkelijke maat < 0,395 ml. Extra decimalen in het antwoord maken de oorspronkelijke meting niet preciezer.
+**Oplossingsstrategie:** Het model combineert afronding en een begrensde instrumentfout: 34,8 ≤ werkelijke maat < 35,2 ml. Dit is geen claim over alle fouten van een echt instrument.
 
-1. Een meetgetal is niet automatisch exact. Kijk naar de afrondstap of het instrumentbereik.
-2. De afrondstap is 0,01 ml. De halve stap is 0,005 ml.
-3. Trek de halve stap af en tel die op. De ondergrens telt mee, de bovengrens niet: 0,385 ≤ werkelijke maat < 0,395 ml.
+1. Bepaal eerst de halve afrondstap. De instrumentfout komt daar in beide richtingen bij.
+2. Halve stap 0,1 plus foutgrens 0,1 is 0,2 ml.
+3. Trek 0,2 af van 35 en tel deze erbij op: 34,8 ≤ werkelijke maat < 35,2 ml.
 
-**Typische fout:** 0,38 ≤ werkelijke maat < 0,4 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** 34,9 ≤ werkelijke maat < 35,1 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 247. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 247. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 4; variant instrument; inhoud lengte; seed 19102.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Je wilt een maat van ongeveer 0,27 cm meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 cm hebben. Welk instrument voldoet?
+**Leerlingopgave:** Je meet ongeveer 34,3 cm. Je rondt af naar de dichtstbijzijnde schaalstap. De afrondfout mag hoogstens 0,1 cm zijn. Andere fouten laat je in dit model buiten beschouwing. Welk instrument voldoet aan bereik en afrondfout?
 
 Kies één antwoord.
 
-- A: Bereik 0–0,28 cm; kleinste stap 0,01 cm
-- B: Bereik 0–0,26 cm; kleinste stap 0,01 cm
-- C: Bereik 0–0,28 cm; kleinste stap 0,1 cm
+- A: Bereik 0–35,3 cm; kleinste stap 0,2 cm
+- B: Bereik 0–34,2 cm; kleinste stap 0,2 cm
+- C: Bereik 0–35,3 cm; kleinste stap 0,4 cm
 
-**Correct antwoord:** Bereik 0–0,28 cm; kleinste stap 0,01 cm.
+**Correct antwoord:** Bereik 0–35,3 cm; kleinste stap 0,2 cm.
 
-**Oplossingsstrategie:** Bereik 0–0,28 cm; kleinste stap 0,01 cm is geschikt. Een fijnere schaal helpt niet als het bereik te klein is. Dit is instrumentkeuze op specificaties, geen bewijs van fysieke bediening.
+**Oplossingsstrategie:** Bereik 0–35,3 cm; kleinste stap 0,2 cm voldoet. Een halve stap is maximaal 0,1 cm. Een fijn instrument met te klein bereik valt af.
 
-1. Controleer twee voorwaarden: de maat moet binnen het bereik liggen en de stap moet klein genoeg zijn.
-2. Het bereik moet minstens 0,27 cm zijn. De stap mag niet groter zijn dan 0,01 cm.
-3. Dit instrument voldoet aan beide voorwaarden: Bereik 0–0,28 cm; kleinste stap 0,01 cm.
+1. De grootste afrondfout is een halve schaalstap. Leid eerst de maximale stap af.
+2. De stap mag hoogstens 0,2 cm zijn. Het bereik moet minstens 34,3 cm aankunnen.
+3. Controleer beide voorwaarden: Bereik 0–35,3 cm; kleinste stap 0,2 cm.
 
-**Typische fout:** Bereik 0–0,26 cm; kleinste stap 0,01 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** Bereik 0–34,2 cm; kleinste stap 0,2 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 248. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 248. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 4; variant instrument; inhoud massa; seed 19139.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Je wilt een maat van ongeveer 0,56 g meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 g hebben. Welk instrument voldoet?
+**Leerlingopgave:** Je meet ongeveer 61,5 g. Je rondt af naar de dichtstbijzijnde schaalstap. De afrondfout mag hoogstens 0,3 g zijn. Andere fouten laat je in dit model buiten beschouwing. Welk instrument voldoet aan bereik en afrondfout?
 
 Kies één antwoord.
 
-- A: Bereik 0–0,57 g; kleinste stap 0,1 g
-- B: Bereik 0–0,55 g; kleinste stap 0,01 g
-- C: Bereik 0–0,57 g; kleinste stap 0,01 g
+- A: Bereik 0–62,5 g; kleinste stap 0,6 g
+- B: Bereik 0–62,5 g; kleinste stap 1,2 g
+- C: Bereik 0–61,4 g; kleinste stap 0,6 g
 
-**Correct antwoord:** Bereik 0–0,57 g; kleinste stap 0,01 g.
+**Correct antwoord:** Bereik 0–62,5 g; kleinste stap 0,6 g.
 
-**Oplossingsstrategie:** Bereik 0–0,57 g; kleinste stap 0,01 g is geschikt. Een fijnere schaal helpt niet als het bereik te klein is. Dit is instrumentkeuze op specificaties, geen bewijs van fysieke bediening.
+**Oplossingsstrategie:** Bereik 0–62,5 g; kleinste stap 0,6 g voldoet. Een halve stap is maximaal 0,3 g. Een fijn instrument met te klein bereik valt af.
 
-1. Controleer twee voorwaarden: de maat moet binnen het bereik liggen en de stap moet klein genoeg zijn.
-2. Het bereik moet minstens 0,56 g zijn. De stap mag niet groter zijn dan 0,01 g.
-3. Dit instrument voldoet aan beide voorwaarden: Bereik 0–0,57 g; kleinste stap 0,01 g.
+1. De grootste afrondfout is een halve schaalstap. Leid eerst de maximale stap af.
+2. De stap mag hoogstens 0,6 g zijn. Het bereik moet minstens 61,5 g aankunnen.
+3. Controleer beide voorwaarden: Bereik 0–62,5 g; kleinste stap 0,6 g.
 
-**Typische fout:** Bereik 0–0,57 g; kleinste stap 0,1 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** Bereik 0–62,5 g; kleinste stap 1,2 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 249. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 249. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 4; variant instrument; inhoud inhoud; seed 19176.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Je wilt een maat van ongeveer 0,69 ml meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 ml hebben. Welk instrument voldoet?
+**Leerlingopgave:** Je meet ongeveer 106,8 ml. Je rondt af naar de dichtstbijzijnde schaalstap. De afrondfout mag hoogstens 0,4 ml zijn. Andere fouten laat je in dit model buiten beschouwing. Welk instrument voldoet aan bereik en afrondfout?
 
 Kies één antwoord.
 
-- A: Bereik 0–0,7 ml; kleinste stap 0,1 ml
-- B: Bereik 0–0,7 ml; kleinste stap 0,01 ml
-- C: Bereik 0–0,68 ml; kleinste stap 0,01 ml
+- A: Bereik 0–107,8 ml; kleinste stap 0,8 ml
+- B: Bereik 0–107,8 ml; kleinste stap 1,6 ml
+- C: Bereik 0–106,7 ml; kleinste stap 0,8 ml
 
-**Correct antwoord:** Bereik 0–0,7 ml; kleinste stap 0,01 ml.
+**Correct antwoord:** Bereik 0–107,8 ml; kleinste stap 0,8 ml.
 
-**Oplossingsstrategie:** Bereik 0–0,7 ml; kleinste stap 0,01 ml is geschikt. Een fijnere schaal helpt niet als het bereik te klein is. Dit is instrumentkeuze op specificaties, geen bewijs van fysieke bediening.
+**Oplossingsstrategie:** Bereik 0–107,8 ml; kleinste stap 0,8 ml voldoet. Een halve stap is maximaal 0,4 ml. Een fijn instrument met te klein bereik valt af.
 
-1. Controleer twee voorwaarden: de maat moet binnen het bereik liggen en de stap moet klein genoeg zijn.
-2. Het bereik moet minstens 0,69 ml zijn. De stap mag niet groter zijn dan 0,01 ml.
-3. Dit instrument voldoet aan beide voorwaarden: Bereik 0–0,7 ml; kleinste stap 0,01 ml.
+1. De grootste afrondfout is een halve schaalstap. Leid eerst de maximale stap af.
+2. De stap mag hoogstens 0,8 ml zijn. Het bereik moet minstens 106,8 ml aankunnen.
+3. Controleer beide voorwaarden: Bereik 0–107,8 ml; kleinste stap 0,8 ml.
 
-**Typische fout:** Bereik 0–0,7 ml; kleinste stap 0,1 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** Bereik 0–107,8 ml; kleinste stap 1,6 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 250. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 250. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 5; variant interval; inhoud lengte; seed 19213.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Een maat is afgerond op 0,01 cm. Het resultaat is 0,72 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
+**Leerlingopgave:** Twee metingen gebruiken hetzelfde model: alle waarden van aflezing min foutgrens tot aflezing plus foutgrens zijn mogelijk, inclusief de grenzen. Meting A: 84,8 ± 0,4 cm. Meting B: 85,15 ± 0,3 cm. Bepaal het kleinste en grootste mogelijke verschil B − A. Kun je zeker zeggen dat B groter is? Kies de combinatie.
 
 Kies één antwoord.
 
-- A: 0,72 ≤ werkelijke maat < 0,73 cm
-- B: 0,71 ≤ werkelijke maat < 0,73 cm
-- C: 0,715 ≤ werkelijke maat < 0,725 cm
+- A: 0,35 ≤ verschil ≤ 0,35 cm; B is niet zeker groter
+- B: -0,35 ≤ verschil ≤ 1,05 cm; B is niet zeker groter
+- C: -0,35 ≤ verschil ≤ 1,05 cm; B is zeker groter
 
-**Correct antwoord:** 0,715 ≤ werkelijke maat < 0,725 cm.
+**Correct antwoord:** -0,35 ≤ verschil ≤ 1,05 cm; B is niet zeker groter.
 
-**Oplossingsstrategie:** Bij afronden naar de dichtstbijzijnde 0,01 cm hoort 0,715 ≤ werkelijke maat < 0,725 cm. Extra decimalen in het antwoord maken de oorspronkelijke meting niet preciezer.
+**Oplossingsstrategie:** -0,35 ≤ verschil ≤ 1,05 cm; B is niet zeker groter. Twee onzekere metingen aftrekken heft hun onzekerheid niet op; in dit model tel je de foutgrenzen op.
 
-1. Een meetgetal is niet automatisch exact. Kijk naar de afrondstap of het instrumentbereik.
-2. De afrondstap is 0,01 cm. De halve stap is 0,005 cm.
-3. Trek de halve stap af en tel die op. De ondergrens telt mee, de bovengrens niet: 0,715 ≤ werkelijke maat < 0,725 cm.
+1. Voor het kleinste verschil neem je de kleinste B min de grootste A. Voor het grootste verschil doe je het omgekeerde.
+2. Het verschil van de aflezingen is 0,35. De foutgrenzen tellen op tot 0,7 cm.
+3. Dus -0,35 ≤ verschil ≤ 1,05 cm; B is niet zeker groter. Alleen een strikt positieve ondergrens bewijst dat B groter is.
 
-**Typische fout:** 0,72 ≤ werkelijke maat < 0,73 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** 0,35 ≤ verschil ≤ 0,35 cm; B is niet zeker groter. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 251. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 251. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 5; variant interval; inhoud massa; seed 19250.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Een maat is afgerond op 0,01 g. Het resultaat is 0,61 g. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
+**Leerlingopgave:** Twee metingen gebruiken hetzelfde model: alle waarden van aflezing min foutgrens tot aflezing plus foutgrens zijn mogelijk, inclusief de grenzen. Meting A: 95,1 ± 0,3 g. Meting B: 95,3 ± 0,1 g. Bepaal het kleinste en grootste mogelijke verschil B − A. Kun je zeker zeggen dat B groter is? Kies de combinatie.
 
 Kies één antwoord.
 
-- A: 0,6 ≤ werkelijke maat < 0,62 g
-- B: 0,605 ≤ werkelijke maat < 0,615 g
-- C: 0,61 ≤ werkelijke maat < 0,62 g
+- A: -0,2 ≤ verschil ≤ 0,6 g; B is niet zeker groter
+- B: 0,2 ≤ verschil ≤ 0,2 g; B is niet zeker groter
+- C: -0,2 ≤ verschil ≤ 0,6 g; B is zeker groter
 
-**Correct antwoord:** 0,605 ≤ werkelijke maat < 0,615 g.
+**Correct antwoord:** -0,2 ≤ verschil ≤ 0,6 g; B is niet zeker groter.
 
-**Oplossingsstrategie:** Bij afronden naar de dichtstbijzijnde 0,01 g hoort 0,605 ≤ werkelijke maat < 0,615 g. Extra decimalen in het antwoord maken de oorspronkelijke meting niet preciezer.
+**Oplossingsstrategie:** -0,2 ≤ verschil ≤ 0,6 g; B is niet zeker groter. Twee onzekere metingen aftrekken heft hun onzekerheid niet op; in dit model tel je de foutgrenzen op.
 
-1. Een meetgetal is niet automatisch exact. Kijk naar de afrondstap of het instrumentbereik.
-2. De afrondstap is 0,01 g. De halve stap is 0,005 g.
-3. Trek de halve stap af en tel die op. De ondergrens telt mee, de bovengrens niet: 0,605 ≤ werkelijke maat < 0,615 g.
+1. Voor het kleinste verschil neem je de kleinste B min de grootste A. Voor het grootste verschil doe je het omgekeerde.
+2. Het verschil van de aflezingen is 0,2. De foutgrenzen tellen op tot 0,4 g.
+3. Dus -0,2 ≤ verschil ≤ 0,6 g; B is niet zeker groter. Alleen een strikt positieve ondergrens bewijst dat B groter is.
 
-**Typische fout:** 0,6 ≤ werkelijke maat < 0,62 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** 0,2 ≤ verschil ≤ 0,2 g; B is niet zeker groter. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 252. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 252. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 5; variant interval; inhoud inhoud; seed 19287.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Een maat is afgerond op 0,01 ml. Het resultaat is 0,8 ml. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?
+**Leerlingopgave:** Twee metingen gebruiken hetzelfde model: alle waarden van aflezing min foutgrens tot aflezing plus foutgrens zijn mogelijk, inclusief de grenzen. Meting A: 98 ± 0,4 ml. Meting B: 98,5 ± 0,1 ml. Bepaal het kleinste en grootste mogelijke verschil B − A. Kun je zeker zeggen dat B groter is? Kies de combinatie.
 
 Kies één antwoord.
 
-- A: 0,8 ≤ werkelijke maat < 0,81 ml
-- B: 0,795 ≤ werkelijke maat < 0,805 ml
-- C: 0,79 ≤ werkelijke maat < 0,81 ml
+- A: 0 ≤ verschil ≤ 1 ml; B is niet zeker groter
+- B: 0,5 ≤ verschil ≤ 0,5 ml; B is niet zeker groter
+- C: 0 ≤ verschil ≤ 1 ml; B is zeker groter
 
-**Correct antwoord:** 0,795 ≤ werkelijke maat < 0,805 ml.
+**Correct antwoord:** 0 ≤ verschil ≤ 1 ml; B is niet zeker groter.
 
-**Oplossingsstrategie:** Bij afronden naar de dichtstbijzijnde 0,01 ml hoort 0,795 ≤ werkelijke maat < 0,805 ml. Extra decimalen in het antwoord maken de oorspronkelijke meting niet preciezer.
+**Oplossingsstrategie:** 0 ≤ verschil ≤ 1 ml; B is niet zeker groter. Twee onzekere metingen aftrekken heft hun onzekerheid niet op; in dit model tel je de foutgrenzen op.
 
-1. Een meetgetal is niet automatisch exact. Kijk naar de afrondstap of het instrumentbereik.
-2. De afrondstap is 0,01 ml. De halve stap is 0,005 ml.
-3. Trek de halve stap af en tel die op. De ondergrens telt mee, de bovengrens niet: 0,795 ≤ werkelijke maat < 0,805 ml.
+1. Voor het kleinste verschil neem je de kleinste B min de grootste A. Voor het grootste verschil doe je het omgekeerde.
+2. Het verschil van de aflezingen is 0,5. De foutgrenzen tellen op tot 0,5 ml.
+3. Dus 0 ≤ verschil ≤ 1 ml; B is niet zeker groter. Alleen een strikt positieve ondergrens bewijst dat B groter is.
 
-**Typische fout:** 0,8 ≤ werkelijke maat < 0,81 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** 0,5 ≤ verschil ≤ 0,5 ml; B is niet zeker groter. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 253. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 253. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 5; variant instrument; inhoud lengte; seed 19324.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Je wilt een maat van ongeveer 0,5 cm meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 cm hebben. Welk instrument voldoet?
+**Leerlingopgave:** Je meet eerst ongeveer 99,3 cm en daarna ongeveer 100,4 cm met hetzelfde instrument. Beide aflezingen zijn afgerond naar de dichtstbijzijnde schaalstap. De fout in het verschil mag door deze twee afrondingen samen hoogstens 0,3 cm zijn. Andere fouten laat je in dit model buiten beschouwing. Welk instrument voldoet voor beide metingen?
 
 Kies één antwoord.
 
-- A: Bereik 0–0,49 cm; kleinste stap 0,01 cm
-- B: Bereik 0–0,51 cm; kleinste stap 0,01 cm
-- C: Bereik 0–0,51 cm; kleinste stap 0,1 cm
+- A: Bereik 0–100,3 cm; kleinste stap 0,3 cm
+- B: Bereik 0–101,4 cm; kleinste stap 0,3 cm
+- C: Bereik 0–101,4 cm; kleinste stap 0,6 cm
 
-**Correct antwoord:** Bereik 0–0,51 cm; kleinste stap 0,01 cm.
+**Correct antwoord:** Bereik 0–101,4 cm; kleinste stap 0,3 cm.
 
-**Oplossingsstrategie:** Bereik 0–0,51 cm; kleinste stap 0,01 cm is geschikt. Een fijnere schaal helpt niet als het bereik te klein is. Dit is instrumentkeuze op specificaties, geen bewijs van fysieke bediening.
+**Oplossingsstrategie:** Bereik 0–101,4 cm; kleinste stap 0,3 cm voldoet. Twee halve stappen samen is maximaal 0,3 cm. Een fijn instrument met te klein bereik valt af.
 
-1. Controleer twee voorwaarden: de maat moet binnen het bereik liggen en de stap moet klein genoeg zijn.
-2. Het bereik moet minstens 0,5 cm zijn. De stap mag niet groter zijn dan 0,01 cm.
-3. Dit instrument voldoet aan beide voorwaarden: Bereik 0–0,51 cm; kleinste stap 0,01 cm.
+1. Elke aflezing heeft maximaal een halve stap afrondfout. Voor het verschil tel je die twee foutgrenzen op.
+2. De stap mag hoogstens 0,3 cm zijn. Het bereik moet minstens 100,4 cm aankunnen.
+3. Controleer beide voorwaarden: Bereik 0–101,4 cm; kleinste stap 0,3 cm.
 
-**Typische fout:** Bereik 0–0,49 cm; kleinste stap 0,01 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** Bereik 0–100,3 cm; kleinste stap 0,3 cm. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 254. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 254. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 5; variant instrument; inhoud massa; seed 19361.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Je wilt een maat van ongeveer 0,37 g meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 g hebben. Welk instrument voldoet?
+**Leerlingopgave:** Je meet eerst ongeveer 31,6 g en daarna ongeveer 33 g met hetzelfde instrument. Beide aflezingen zijn afgerond naar de dichtstbijzijnde schaalstap. De fout in het verschil mag door deze twee afrondingen samen hoogstens 0,2 g zijn. Andere fouten laat je in dit model buiten beschouwing. Welk instrument voldoet voor beide metingen?
 
 Kies één antwoord.
 
-- A: Bereik 0–0,36 g; kleinste stap 0,01 g
-- B: Bereik 0–0,38 g; kleinste stap 0,1 g
-- C: Bereik 0–0,38 g; kleinste stap 0,01 g
+- A: Bereik 0–32,9 g; kleinste stap 0,2 g
+- B: Bereik 0–34 g; kleinste stap 0,4 g
+- C: Bereik 0–34 g; kleinste stap 0,2 g
 
-**Correct antwoord:** Bereik 0–0,38 g; kleinste stap 0,01 g.
+**Correct antwoord:** Bereik 0–34 g; kleinste stap 0,2 g.
 
-**Oplossingsstrategie:** Bereik 0–0,38 g; kleinste stap 0,01 g is geschikt. Een fijnere schaal helpt niet als het bereik te klein is. Dit is instrumentkeuze op specificaties, geen bewijs van fysieke bediening.
+**Oplossingsstrategie:** Bereik 0–34 g; kleinste stap 0,2 g voldoet. Twee halve stappen samen is maximaal 0,2 g. Een fijn instrument met te klein bereik valt af.
 
-1. Controleer twee voorwaarden: de maat moet binnen het bereik liggen en de stap moet klein genoeg zijn.
-2. Het bereik moet minstens 0,37 g zijn. De stap mag niet groter zijn dan 0,01 g.
-3. Dit instrument voldoet aan beide voorwaarden: Bereik 0–0,38 g; kleinste stap 0,01 g.
+1. Elke aflezing heeft maximaal een halve stap afrondfout. Voor het verschil tel je die twee foutgrenzen op.
+2. De stap mag hoogstens 0,2 g zijn. Het bereik moet minstens 33 g aankunnen.
+3. Controleer beide voorwaarden: Bereik 0–34 g; kleinste stap 0,2 g.
 
-**Typische fout:** Bereik 0–0,36 g; kleinste stap 0,01 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** Bereik 0–32,9 g; kleinste stap 0,2 g. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
-## 255. rk.m.010 — Meetnauwkeurigheid beoordelen
+## 255. rk.m.010 — Meetprecisie en onzekerheid beoordelen
 
 Tier 5; variant instrument; inhoud inhoud; seed 19398.
 
-Leerdoel: Meetnauwkeurigheid beoordelen.
+Leerdoel: Meetprecisie en onzekerheid beoordelen.
 
-**Leerlingopgave:** Je wilt een maat van ongeveer 0,3 ml meten. Het instrument moet deze maat aankunnen en een kleinste stap van hoogstens 0,01 ml hebben. Welk instrument voldoet?
+**Leerlingopgave:** Je meet eerst ongeveer 70,8 ml en daarna ongeveer 74,9 ml met hetzelfde instrument. Beide aflezingen zijn afgerond naar de dichtstbijzijnde schaalstap. De fout in het verschil mag door deze twee afrondingen samen hoogstens 0,2 ml zijn. Andere fouten laat je in dit model buiten beschouwing. Welk instrument voldoet voor beide metingen?
 
 Kies één antwoord.
 
-- A: Bereik 0–0,31 ml; kleinste stap 0,01 ml
-- B: Bereik 0–0,29 ml; kleinste stap 0,01 ml
-- C: Bereik 0–0,31 ml; kleinste stap 0,1 ml
+- A: Bereik 0–75,9 ml; kleinste stap 0,2 ml
+- B: Bereik 0–74,8 ml; kleinste stap 0,2 ml
+- C: Bereik 0–75,9 ml; kleinste stap 0,4 ml
 
-**Correct antwoord:** Bereik 0–0,31 ml; kleinste stap 0,01 ml.
+**Correct antwoord:** Bereik 0–75,9 ml; kleinste stap 0,2 ml.
 
-**Oplossingsstrategie:** Bereik 0–0,31 ml; kleinste stap 0,01 ml is geschikt. Een fijnere schaal helpt niet als het bereik te klein is. Dit is instrumentkeuze op specificaties, geen bewijs van fysieke bediening.
+**Oplossingsstrategie:** Bereik 0–75,9 ml; kleinste stap 0,2 ml voldoet. Twee halve stappen samen is maximaal 0,2 ml. Een fijn instrument met te klein bereik valt af.
 
-1. Controleer twee voorwaarden: de maat moet binnen het bereik liggen en de stap moet klein genoeg zijn.
-2. Het bereik moet minstens 0,3 ml zijn. De stap mag niet groter zijn dan 0,01 ml.
-3. Dit instrument voldoet aan beide voorwaarden: Bereik 0–0,31 ml; kleinste stap 0,01 ml.
+1. Elke aflezing heeft maximaal een halve stap afrondfout. Voor het verschil tel je die twee foutgrenzen op.
+2. De stap mag hoogstens 0,2 ml zijn. Het bereik moet minstens 74,9 ml aankunnen.
+3. Controleer beide voorwaarden: Bereik 0–75,9 ml; kleinste stap 0,2 ml.
 
-**Typische fout:** Bereik 0–0,29 ml; kleinste stap 0,01 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
+**Typische fout:** Bereik 0–74,8 ml; kleinste stap 0,2 ml. ! Een afgeronde meting heeft een interval. Extra cijfers maken de meting niet nauwkeuriger.
 
-**Waarom dit doel:** Meetnauwkeurigheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
+**Waarom dit doel:** Meetprecisie en onzekerheid beoordelen is de primaire handeling. Het antwoord beoordeelt meetinformatie; het bewijst geen instrumentbediening.
 
 ## 256. rk.m.021 — Tijdseenheden en tijdsduur
 

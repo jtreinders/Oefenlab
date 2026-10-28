@@ -41,11 +41,12 @@ export function solve(q){
  if(id==='rk.m.001'){
   // Semantische docentankers, geen import van maker of antwoordmodel.
   const anchors=[
-   ['deur','lengte','m','rolmaat'],['munt','lengte','mm','schuifmaat'],['plank','lengte','cm','rolmaat van 3 m met millimeterstreepjes'],['etiket','lengte','cm','liniaal'],['plaatjes','lengte','mm','schuifmaat met stap 0,1 mm'],
-   ['aardappelen','massa','kg','keukenweegschaal'],['paperclip','massa','g','precisieweegschaal'],['vrachtwagen','massa','ton','weegbrug'],['meelvoorraad','massa','kg','platformweegschaal'],['medicijn','massa','mg','laboratoriumbalans met stap 1 mg'],
-   ['drinkbeker','inhoud','ml','maatbeker'],['limonade','inhoud','l','maatkan'],['opslagtank','inhoud','l','watermeter'],['parfumflesje','inhoud','ml','maatcilinder'],['druppels','inhoud','ml','doseerspuit met stap 0,1 ml']];
+   ['deur','lengte','m','rolmaat'],['munt','lengte','mm','schuifmaat met stap 0,1 mm'],['plank','lengte','cm','rolmaat van 3 m met millimeterstreepjes'],['etiket','lengte','cm','liniaal van 30 cm met stap 1 mm'],['plaatjes','lengte','mm','schuifmaat met stap 0,1 mm'],
+   ['aardappelen','massa','kg','keukenweegschaal tot 5 kg'],['paperclip','massa','g','precisieweegschaal met stap 0,01 g'],['vrachtwagen','massa','ton','weegbrug'],['meelvoorraad','massa','kg','platformweegschaal tot 50 kg met stap 100 g'],['medicijn','massa','mg','laboratoriumbalans tot 1 g met stap 1 mg'],
+   ['drinkbeker','inhoud','ml','maatbeker'],['limonade','inhoud','l','maatkan'],['opslagtank','inhoud','l','watermeter'],['parfumflesje','inhoud','ml','maatcilinder van 25 ml met stap 1 ml'],['vloeistof je voor een proef','inhoud','ml','doseerspuit van 5 ml met stap 0,1 ml']];
   const x=anchors.find(([needle])=>p.includes(needle));if(!x)throw Error('onbekend meetdoel');
-  return {kind:'label',label:x[p.includes('Welke grootheid')?1:p.includes('Welk meetinstrument')?3:2]};
+  if(p.includes('rapportage-afspraak')){const name=match(p,/gebruik ([a-z]+)\./)[1],symbols={millimeter:'mm',centimeter:'cm',meter:'m',gram:'g',kilogram:'kg',milligram:'mg',ton:'ton',milliliter:'ml',liter:'l'};if(!symbols[name])throw Error('onbekende rapportage-eenheid');return {kind:'label',label:symbols[name]};}
+  return {kind:'label',label:x[p.includes('Welke grootheid')?1:3]};
  }
  if(id==='rk.m.002'){
   const anchors=[
@@ -60,6 +61,28 @@ export function solve(q){
   return {kind:'label',label:x[2]};
  }
  if(id==='rk.m.010'){
+  if(p.startsWith('In dit rekenmodel')){
+   const m=match(p,new RegExp(`aflezing ${amount} ${unit}, afgerond op ${amount} ${unit}.*instrumentfout hoogstens ${amount} ${unit}`));
+   if(m[2]!==m[4]||m[2]!==m[6])throw Error('eenheden');
+   const radius=plus(over(read(m[3]),F(2)),read(m[5]));
+   return {kind:'interval',low:minus(read(m[1]),radius),high:plus(read(m[1]),radius),unit:m[2]};
+  }
+  if(p.startsWith('Twee metingen')){
+   const m=match(p,new RegExp(`Meting A: ${amount} ± ${amount} ${unit}\\. Meting B: ${amount} ± ${amount} ${unit}\\.`));
+   if(m[3]!==m[6])throw Error('eenheden');
+   // Vier intervaleindpunten rechtstreeks combineren, zonder makerformule.
+   const minA=minus(read(m[1]),read(m[2])),maxA=plus(read(m[1]),read(m[2])),minB=minus(read(m[4]),read(m[5])),maxB=plus(read(m[4]),read(m[5]));
+   const low=minus(minB,maxA),high=minus(maxB,minA);
+   return {kind:'difference',low,high,unit:m[3],certain:cmp(minB,maxA)>0};
+  }
+  if(p.startsWith('Je meet')){
+   const first=match(p,new RegExp(`(?:eerst )?ongeveer ${amount} ${unit}`));
+   const both=p.includes('daarna'),second=both?match(p,new RegExp(`daarna ongeveer ${amount} ${unit}`)):null;
+   const tolerance=match(p,new RegExp(`hoogstens ${amount} ${unit} zijn`));
+   if(first[2]!==tolerance[2]||both&&second[2]!==first[2])throw Error('eenheden');
+   const measurement=both&&cmp(read(second[1]),read(first[1]))>0?read(second[1]):read(first[1]);
+   return {kind:'instrument',measurement,step:times(read(tolerance[1]),F(both?1:2)),unit:first[2]};
+  }
   if(p.startsWith('Een maat')){const m=match(p,new RegExp(`afgerond op ${amount} ${unit}\\. Het resultaat is ${amount} ${unit}\\.`)),half=over(read(m[1]),F(2));if(m[2]!==m[4])throw Error('eenheden');return {kind:'interval',low:minus(read(m[3]),half),high:plus(read(m[3]),half),unit:m[2]};}
   const m=match(p,new RegExp(`ongeveer ${amount} ${unit} meten.*hoogstens ${amount} ${unit} hebben`));return {kind:'instrument',measurement:read(m[1]),step:read(m[3]),unit:m[2]};
  }
@@ -87,6 +110,10 @@ export function labelCorrect(solution,label){
  if(solution.kind==='number'){const m=new RegExp(`^${amount} ${unit}$`).exec(label);return !!m&&m[2]===solution.unit&&eq(read(m[1]),solution.value);}
  if(solution.kind==='range'){const m=new RegExp(`^${amount} tot ${amount} ${unit}$`).exec(label);return !!m&&m[3]===solution.unit&&eq(read(m[1]),solution.low)&&eq(read(m[2]),solution.high);}
  if(solution.kind==='interval'){const m=new RegExp(`^${amount} ≤ werkelijke maat < ${amount} ${unit}$`).exec(label);return !!m&&m[3]===solution.unit&&eq(read(m[1]),solution.low)&&eq(read(m[2]),solution.high);}
+ if(solution.kind==='difference'){
+  const m=new RegExp(`^${amount} ≤ verschil ≤ ${amount} ${unit}; B is (zeker groter|niet zeker groter)$`).exec(label);
+  return !!m&&m[3]===solution.unit&&eq(read(m[1]),solution.low)&&eq(read(m[2]),solution.high)&&(m[4]==='zeker groter')===solution.certain;
+ }
  if(solution.kind==='instrument'){const m=new RegExp(`^Bereik 0–${amount} ${unit}; kleinste stap ${amount} ${unit}$`).exec(label);return !!m&&m[2]===solution.unit&&m[4]===solution.unit&&cmp(read(m[1]),solution.measurement)>=0&&cmp(read(m[3]),solution.step)<=0;}
  throw Error('onbekende antwoordvorm');
 }

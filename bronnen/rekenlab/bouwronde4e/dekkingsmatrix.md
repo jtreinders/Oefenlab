@@ -20,10 +20,10 @@ Totaal 375 cellen. De massatest gebruikt 625 seeds per cel: 234375 controles. Di
 
 ## Inhoudelijke bewijsgrenzen
 
-- .001: grootheid, eenheid en instrument onderscheiden. Hogere tiers vragen bruikbaar bereik en meetstap en een specifiek meetdoel. Drie domeinen geven spreiding. Geen omrekenbewijs of bewijs van fysieke instrumentbediening.
+- .001: grootheid, expliciet afgesproken rapportage-eenheid en instrument onderscheiden. Hogere tiers vragen bruikbaar bereik en meetstap en een specifiek meetdoel. Drie domeinen geven spreiding. Geen omrekenbewijs of bewijs van fysieke instrumentbediening.
 - .002: zelf een bruikbare referentie kiezen en een aannemelijke bandbreedte herkennen, zonder gegeven vermenigvuldigingsfactor. Hogere tiers vragen delen, meerdere referenties en grenscombinatie. Keuzeherkenning bewijst geen open schatantwoord. Geen exact meetbewijs of zelfstandige procentcredit.
 - .003–007: omzetten, twee maten samenvoegen en verschil na gelijknamig maken; daarnaast zelf invullen versus een foutantwoord verbeteren via keuze. Die keuze is herkenning, geen geschreven uitleg.
-- .010: afrondinterval en instrumentkeuze op bereik/resolutie. Twee echte handelingen; grootheden zijn inhoudsspreiding. Geen fysieke meetvaardigheid.
+- .010: T1–T3 afrondinterval en bereik/resolutie; T4 combineert afronding met foutgrens of leidt resolutie af; T5 bepaalt verschilintervallen en zekerheid of combineert twee afrondfouten bij instrumentkeuze. Grootheden zijn spreiding. Geen fysieke meetvaardigheid.
 - .021: eenheden in beide richtingen, duur en eindtijd bepalen; uurgrens en middernacht zijn relevante tijdstructuren. Voor eenheden zijn de varianten twee richtingen, geen verschillende klokvragen.
 - .024: afstand, tijd en snelheid bepalen; km/min, m/min en m/s zijn echt verschillende noodzakelijke eenheidsroutes.
 - .025: kosten, hoeveelheid en tarief; kg/g, l/ml en m/cm zijn inhoudsspreiding met verschillende conversiefactoren, geen drie algemene evenredigheidsconstructen.

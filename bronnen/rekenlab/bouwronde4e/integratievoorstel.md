@@ -3,7 +3,8 @@
 Dit document bereidt de vervolgstap voor. Het activeert niets. Een afzonderlijke
 integratiebranch en concept-PR mogen volgens deze opdracht pas na geslaagde merge
 van #276 worden aangemaakt. Tot die tijd blijft dit ontwerp binnen de bron-PR.
-Definitieve selectie: acceptatie.md; acht GO's, twee NO-GO's; .002 afzonderlijk.
+Definitieve integratieselectie: acht IDs volgens acceptatie.md. .001/.010 zijn
+als afgebakende bron hersteld, maar blijven buiten deze activering; .002 afzonderlijk.
 Productie blijft 52 vaardigheden, versie 2.7.0 en resultaatcontract 1.0.
 
 ## Pakketten en volgorde

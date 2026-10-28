@@ -1,0 +1,27 @@
+PASS historie chromium 375px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 390px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Een bakker legt op 1 dienblad 2 broodjes. Hoeveel broodjes zijn dat?'
+- 'Een bakker legt op elk van 1 dienbladen 2 broodjes. Hoeveel broodjes zijn dat?'
+
+    at main (/workspace/Oefenlab-4e/bronnen/rekenlab/bouwronde4e/browser-historie.cjs:34:97) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Een bakker legt op 1 dienblad 2 broodjes. Hoeveel broodjes zijn dat?',
+  expected: 'Een bakker legt op elk van 1 dienbladen 2 broodjes. Hoeveel broodjes zijn dat?',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
