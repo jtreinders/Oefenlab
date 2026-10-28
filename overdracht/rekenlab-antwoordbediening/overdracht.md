@@ -46,3 +46,33 @@ Read-only livecontrole van browser/versions.js op jtreinders.nl meldt 2.5.0.
 Een merge bewijst geen livepublicatie. De bestaande nachtworkflow op main is
 nog gepland; #272 is een open voorstel om die tijdelijk uit te zetten.
 Geen handmatige publicatie of wijziging van hosting, secrets of facturering.
+
+## Definitieve lokale eindcontrole
+
+Alle aangevraagde relevante lokale proeven zijn daadwerkelijk afgerond:
+255/255 Rekenlab-modeltests, 82/82 Rekenhuis-modeltests, de brede bestaande
+Chromium-suite (407 + 60 gevallen), de volledige mobiele ingang in beide
+engines (MIME-blokkadereproductie, tien antwoorden, hervatten, tabs, foutopslag,
+30 nieuwe antwoordtoestandscenario's, volledige gedeelde navigatie en 160
+4B-browsergevallen plus 16 echte reeksen), en 80 antwoordvormproeven gevolgd
+door 320 bestaande 4A-browsergevallen en 16 reeksen. Alle logs staan hieronder
+in resultaten/. Geen consolefouten, externe verzoeken of overloop gerapporteerd.
+
+De eerder falende WebKit-teruglink is op de combinatie met actuele main nu
+binnen de volledige navigatieproef geslaagd; die helper is niet aangepast.
+De eerste foutpoging is bewaard en niet als succes geteld. Alle oude
+reken-/sessie-/beheersings- en Rekenhuis-productbestanden zijn bytegelijk aan
+main; uitsluitend de presentatie/knopbediening verandert. Het modelorakel
+controleert exacte oude en huidige sommen, niet dezelfde UI-implementatie.
+
+Visueel geïnspecteerd: korte som op 375, context op 1280 en restvelden in
+WebKit op 390; de automatische matrix controleert alle vijf breedtes. Er zijn
+40 screenshots, waaronder tien onbeantwoorde korte sommen. Geen fysieke
+telefoon- of echte schermlezerproef geclaimd in deze bedieningsronde.
+
+Technisch lokaal GO. GitHub op codecommit 1745fc8: Controle en zip en Rekenlab
+succesvol (runs 40645083158/40645083198). De PR-workflow doet op actuele main
+alleen modellen en bronbouw; browsers zijn daarom hierboven echt lokaal
+uitgevoerd. De aanvullende bewijscommit verandert alleen overdracht/beelden/
+logs. Ook op die definitieve PR-head moeten de vereiste checks groen zijn
+voordat er gemergd wordt. Geen handmatige workflow- of publicatiestart.

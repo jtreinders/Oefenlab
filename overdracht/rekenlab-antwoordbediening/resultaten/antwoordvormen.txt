@@ -8,3 +8,5 @@ Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HO
 PASS webkit 375px: 40 vaardigheid/tier/variantgevallen
 PASS webkit 390px: 40 vaardigheid/tier/variantgevallen
 PASS webkit 430px: 40 vaardigheid/tier/variantgevallen
+PASS webkit 1280px: 40 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 320 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, XP 23→53, geholpen/foute antwoorden buiten zelfstandig bewijs, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
