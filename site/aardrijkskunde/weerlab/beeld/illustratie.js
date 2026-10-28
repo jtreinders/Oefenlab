@@ -10,6 +10,25 @@ function element(tag, attrs = {}, tekst = '') {
   e.textContent = tekst; return e;
 }
 export function startProef(kies, render) {
+  document.body.classList.add('wl-proef');
+  const doorsnede = document.createElement('details');
+  doorsnede.id = 'modelweergave';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Modeldoorsnede bekijken';
+  doorsnede.append(summary);
+  $('#landschap').before(doorsnede);
+  doorsnede.append($('#landschap'));
+  const animatie = document.querySelector('.ol-animatie-bediening');
+  if (animatie) doorsnede.append(animatie);
+  const extra = document.createElement('details'); extra.id = 'modelkeuzes';
+  const kop = document.createElement('summary'); kop.textContent = 'Onderdelen en modellagen'; extra.append(kop);
+  const bediening = document.querySelector('.wl-bediening');
+  bediening.prepend(extra);
+  bediening.querySelectorAll('.wl-groep').forEach(g => extra.append(g));
+  const beeldkeuzes = document.createElement('div'); beeldkeuzes.id = 'beeldkeuzes';
+  for (const e of [document.querySelector('label[for=focus]'), $('#focus'), $('#laagkeuzes')]) beeldkeuzes.append(e);
+  $('#scene').after(beeldkeuzes);
+  document.querySelector('.wl-voet').append($('#proef > p:last-child'));
   $('#proef').hidden = false; $('#illustratie').hidden = false;
   for (const keuze of SCENARIOS) {
     const b = document.createElement('button'); b.type = 'button';
@@ -28,6 +47,9 @@ export function tekenIllustratie(resultaat, lagen) {
   const m = adapteer(resultaat), scene = $('#scene');
   scene.querySelectorAll('g').forEach(g => g.remove());
   const past = [500, 3000].includes(m.invoer.berghoogte);
+  const model = $('#modelweergave');
+  if (!past) { model.open = true; model.dataset.terugval = 'ja'; }
+  else if (model.dataset.terugval) { model.open = false; delete model.dataset.terugval; }
   scene.hidden = !past;
   // SVG hidden is not uniformly implemented; the containing box uses HTML hidden.
   scene.style.display = past ? 'block' : 'none';
@@ -71,7 +93,10 @@ export function tekenIllustratie(resultaat, lagen) {
         }, {once:true}); g.append(img);
       };
       const wolken = m.punten.filter(p => p.wolk);
-      if (wolken.length) weerbeeld('wolk',wolken.reduce((a,b) => a.z>b.z ? a:b),70);
+      // Sample only actual cloudy model points; retain the cloud-zone endpoints.
+      // Spacing controls visual density, never condensation or precipitation.
+      const ankers = wolken.filter((p,i) => i === 0 || i === wolken.length - 1 || i % 16 === 0);
+      for (const p of ankers) weerbeeld('wolk',p,70);
       for (const p of m.punten) if (p.neerslag) weerbeeld(p.neerslag,p,30);
     }
     if (laag.id === 'processen') g.append(element('text', {x:80,y:840,class:'wl-weer-terugval'},'Rivier → zee · infiltratie ↓ (schematisch)'));

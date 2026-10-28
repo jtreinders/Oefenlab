@@ -1,5 +1,7 @@
 # Weerlab A2 — integratie ter beoordeling, 28 oktober 2026
 
+**Vervolg:** [A2.1: bijgewerkte illustratie, compacte proefroute en nieuwe controles](../fase-a2.1/LEESMIJ.md). Hieronder blijft de oorspronkelijke A2-overdracht als historische stand behouden.
+
 Gebaseerd op actuele main `612d67d` (merge PR #262). Geen merge of publicatie uitgevoerd.
 
 ## Bekijken

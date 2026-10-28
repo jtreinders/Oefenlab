@@ -19,9 +19,9 @@ export const ASSETS = Object.freeze({
   bodem:laagasset('bodem','Bodemdoorsnede met grond- en gesteentelagen; grondwater schematisch')
 });
 export const WEERASSETS = Object.freeze({
-  wolk:{src:'beeld/assets/wolk.webp',alt:'Losse geschilderde wolk op berekende condensatiepositie; omvang schematisch',width:160,height:80},
-  regen:{src:'beeld/assets/regen.webp',alt:'Regendruppels op modelneerslagpunt',width:18,height:40},
-  sneeuw:{src:'beeld/assets/sneeuw.webp',alt:'Sneeuwvlokken bij modelneerslag en pakkettemperatuur onder nul',width:18,height:36}
+  wolk:{src:'beeld/assets/wolk.webp',alt:'Losse geschilderde wolk op berekende condensatiepositie; omvang schematisch',width:210,height:105},
+  regen:{src:'beeld/assets/regen.webp',alt:'Regendruppels op modelneerslagpunt',width:28,height:66},
+  sneeuw:{src:'beeld/assets/sneeuw.webp',alt:'Sneeuwvlokken bij modelneerslag en pakkettemperatuur onder nul',width:28,height:60}
 });
 export function assetVoorLaag(id, model) {
   const asset=ASSETS[id];

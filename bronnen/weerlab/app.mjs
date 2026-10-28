@@ -53,7 +53,7 @@ function render() {
   tekenLandschap(svg, res, {
     lagen: zichtbareLagen(), woorden,
     uitlegDoel: st.tab === 'uitleg' ? UITLEG[st.stap].doel : null,
-    smal: svg.getBoundingClientRect().width < 640
+    smal: (svg.getBoundingClientRect().width || (proef ? svg.closest('.wl-beeld').clientWidth : 0)) < 640
   });
   svg.querySelectorAll('[data-onderdeel]').forEach(g => g.setAttribute('data-gekozen', g.dataset.onderdeel === st.onderdeel ? 'ja' : 'nee'));
   if (!svg.querySelector('[data-onderdeel="wolk"]') && st.onderdeel === 'wolk') st.onderdeel = null;

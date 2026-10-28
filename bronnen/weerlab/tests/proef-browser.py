@@ -3,7 +3,7 @@ import json, shutil, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'overdracht/weerlab/fase-a2'
+OUT = ROOT / 'overdracht/weerlab/fase-a2.1'
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = 'http://127.0.0.1:8773'
 URL = BASE + '/aardrijkskunde/weerlab/'
@@ -42,10 +42,15 @@ try:
       const m=adapteer(simuleer({berghoogte:active.startsWith('laag')?500:3000,rv:active.endsWith('droog')?10:95}));
       const actual=Array.from(document.querySelectorAll('#scene [data-weerasset]')).filter(e=>e.dataset.weerasset!=='wolk').map(e=>[+e.dataset.x,e.dataset.weerasset]);
       const expected=m.punten.filter(p=>p.neerslag).map(p=>[p.x,p.neerslag]);
-      return {actual,expected,clouds:document.querySelectorAll('#scene [data-weerasset="wolk"]').length,hasCloud:m.punten.some(p=>p.wolk),text:document.querySelector('#illustratie-waarden').textContent};
+      return {actual,expected,clouds:document.querySelectorAll('#scene [data-weerasset="wolk"]').length,hasCloud:m.punten.some(p=>p.wolk),cloudAnchors:Array.from(document.querySelectorAll('#scene [data-weerasset="wolk"]')).map(e=>+e.dataset.x),expectedCloudAnchors:m.punten.filter(p=>p.wolk).filter((p,i,ps)=>i===0||i===ps.length-1||i%16===0).map(p=>p.x),text:document.querySelector('#illustratie-waarden').textContent};
     }''')
     assert result['actual']==result['expected'],result
-    assert result['clouds']==int(result['hasCloud']),result
+    assert bool(result['clouds'])==result['hasCloud'],result
+    assert result['cloudAnchors']==result['expectedCloudAnchors'],result
+    expect(p.locator('#modelweergave')).not_to_have_attribute('open','')
+    p.locator('#modelweergave summary').click()
+    expect(p.locator('#landschap')).to_be_visible()
+    p.locator('#modelweergave summary').click()
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     height='500' if name.startswith('laag') else '3000'
     for layer in ('relief','water','vegetatie'):
@@ -66,13 +71,17 @@ try:
     c=p.locator(f'[data-illustratielaag="{layer}"]');c.set_checked(False)
     expect(p.locator(f'#scene [data-layer="{layer}"]')).to_have_attribute('visibility','hidden')
     c.set_checked(True)
+   if width==390: p.screenshot(path=str(OUT/'lagen-open-390.png'),full_page=True)
+   if not p.locator('#modelkeuzes').get_attribute('open') == '': p.locator('#modelkeuzes summary').click()
    p.locator('[data-laag="wolken"]').click()
    expect(p.locator('#scene [data-layer="weer"]')).to_have_attribute('visibility','hidden')
    p.locator('[data-laag="wolken"]').click()
+   if width==390: p.screenshot(path=str(OUT/'modelbediening-open-390.png'),full_page=True)
    p.locator('[data-wind="aflandig"]').click()
    expect(p.locator('#status')).to_contain_text('landkant')
    p.locator('#berg').fill('1500');expect(p.locator('#scene')).to_be_hidden()
    expect(p.locator('#illustratie-status')).to_contain_text('geen passende illustratie')
+   expect(p.locator('#landschap')).to_be_visible()
    p.locator('[data-scenario="hoog-vochtig"]').focus();p.keyboard.press('Enter')
    expect(p.locator('#scene')).to_be_visible()
    if width==390:
@@ -80,6 +89,7 @@ try:
      p.locator('#focus').select_option(focus)
      p.screenshot(path=str(OUT/f'focus-{focus}-390.png'),full_page=True)
    p.locator('#tab-uitleg').click()
+   expect(p.locator('#landschap')).to_be_visible()
    for i in range(6):p.locator('#volgende').click()
    p.locator('#zelf').click()
    assert p.evaluate("localStorage.getItem('weerlab_v1')")==stored
