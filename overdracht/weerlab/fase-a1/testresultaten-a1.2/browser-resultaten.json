@@ -1,0 +1,158 @@
+{
+  "resultaat": "geslaagd",
+  "scenario_controles": [
+    {
+      "breedte": 1280,
+      "scenario": "laag-droog",
+      "samenvatting": {
+        "wolkenbasis": null,
+        "wolkenbasisX": null,
+        "regenLoef": 0,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 0,
+        "tempTop": 10.114541832669326,
+        "tempEind": 14.999999999999991,
+        "rvEind": 10.000000000000009,
+        "rStart": 1.0639516632285564,
+        "rEind": 1.0639516632285564,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    },
+    {
+      "breedte": 1280,
+      "scenario": "hoog-droog",
+      "samenvatting": {
+        "wolkenbasis": null,
+        "wolkenbasisX": null,
+        "regenLoef": 0,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 0,
+        "tempTop": -14.312749003984107,
+        "tempEind": 15.00000000000009,
+        "rvEind": 9.999999999999943,
+        "rStart": 1.0639516632285564,
+        "rEind": 1.0639516632285564,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    },
+    {
+      "breedte": 1280,
+      "scenario": "laag-vochtig",
+      "samenvatting": {
+        "wolkenbasis": 98.76655848282496,
+        "wolkenbasisX": 17.71,
+        "regenLoef": 0.7895950174200053,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 0.7895950174200053,
+        "tempTop": 12.081512949945111,
+        "tempEind": 16.966971117275786,
+        "rvEind": 77.05719970452036,
+        "rStart": 10.107540800671284,
+        "rEind": 9.317945783251279,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    },
+    {
+      "breedte": 1280,
+      "scenario": "hoog-vochtig",
+      "samenvatting": {
+        "wolkenbasis": 98.6682594982439,
+        "wolkenbasisX": 14.32,
+        "regenLoef": 5.238576254736483,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 5.238576254736483,
+        "tempTop": -1.4293386023749322,
+        "tempEind": 27.88341040160938,
+        "rvEind": 20.33811764805715,
+        "rStart": 10.107540800671284,
+        "rEind": 4.868964545934801,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    },
+    {
+      "breedte": 390,
+      "scenario": "laag-droog",
+      "samenvatting": {
+        "wolkenbasis": null,
+        "wolkenbasisX": null,
+        "regenLoef": 0,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 0,
+        "tempTop": 10.114541832669326,
+        "tempEind": 14.999999999999991,
+        "rvEind": 10.000000000000009,
+        "rStart": 1.0639516632285564,
+        "rEind": 1.0639516632285564,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    },
+    {
+      "breedte": 390,
+      "scenario": "hoog-droog",
+      "samenvatting": {
+        "wolkenbasis": null,
+        "wolkenbasisX": null,
+        "regenLoef": 0,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 0,
+        "tempTop": -14.312749003984107,
+        "tempEind": 15.00000000000009,
+        "rvEind": 9.999999999999943,
+        "rStart": 1.0639516632285564,
+        "rEind": 1.0639516632285564,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    },
+    {
+      "breedte": 390,
+      "scenario": "laag-vochtig",
+      "samenvatting": {
+        "wolkenbasis": 98.76655848282496,
+        "wolkenbasisX": 17.71,
+        "regenLoef": 0.7895950174200053,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 0.7895950174200053,
+        "tempTop": 12.081512949945111,
+        "tempEind": 16.966971117275786,
+        "rvEind": 77.05719970452036,
+        "rStart": 10.107540800671284,
+        "rEind": 9.317945783251279,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    },
+    {
+      "breedte": 390,
+      "scenario": "hoog-vochtig",
+      "samenvatting": {
+        "wolkenbasis": 98.6682594982439,
+        "wolkenbasisX": 14.32,
+        "regenLoef": 5.238576254736483,
+        "regenLij": 0,
+        "regenZee": 0,
+        "regenTotaal": 5.238576254736483,
+        "tempTop": -1.4293386023749322,
+        "tempEind": 27.88341040160938,
+        "rvEind": 20.33811764805715,
+        "rStart": 10.107540800671284,
+        "rEind": 4.868964545934801,
+        "wolkwaterEind": 0,
+        "waterbalans": 0
+      }
+    }
+  ],
+  "bediening": "touch, Enter, Space, focusselectie; lagen behouden model"
+}

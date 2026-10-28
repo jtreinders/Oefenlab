@@ -1,0 +1,29 @@
+{
+  "viewports": [
+    1280,
+    390
+  ],
+  "controles": [
+    "1280: terug-link naar #vak-aardrijkskunde",
+    "1280: uitleg zeven stappen, markering volgt de stap",
+    "1280: onderdelen openen en sluiten (lijst en landschap)",
+    "1280: berghoogte 0 / 1500 / 3000 geeft geen regen / regen / sneeuw",
+    "1280: windrichting omdraaien",
+    "1280: lagen aan en uit",
+    "1280: toetsenbord (pijltjes, Enter, tabbladen)",
+    "1280: pauzeknop voor de stromen",
+    "1280: keuzes blijven na herladen",
+    "390: terug-link naar #vak-aardrijkskunde",
+    "390: uitleg zeven stappen, markering volgt de stap",
+    "390: onderdelen openen en sluiten (lijst en landschap)",
+    "390: berghoogte 0 / 1500 / 3000 geeft geen regen / regen / sneeuw",
+    "390: windrichting omdraaien",
+    "390: lagen aan en uit",
+    "390: toetsenbord (pijltjes, Enter, tabbladen)",
+    "390: pauzeknop voor de stromen",
+    "390: keuzes blijven na herladen",
+    "opslag geblokkeerd: app werkt",
+    "verminderde beweging: stromen staan stil"
+  ],
+  "resultaat": "geslaagd"
+}

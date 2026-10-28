@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weerlab A1.3 — model en illustratielagen</title>
+<link rel="stylesheet" href="../../../site/gedeeld/oefenlab.css"><link rel="stylesheet" href="demo.css">
+</head><body data-vak="aardrijkskunde"><main class="ol-wrap">
+<h1>Weerlab · landschap in lagen</h1>
+<p><strong>Illustratieproef · ter beoordeling.</strong> Verken de kust, het rivierdal en de bergen. Het oorspronkelijke referentiebeeld ontbreekt nog; overeenkomst daarmee is niet beoordeeld.</p>
+<fieldset><legend>Vier modelscenario’s</legend><div id="scenarios" class="rij"></div></fieldset>
+<div class="focus"><label for="focus">Focusgebied op telefoon</label> <select id="focus"><option value="kust">Zee en kust</option><option value="dal">Rivierdal</option><option value="berg" selected>Bergen en neerslag</option><option value="bodem">Bodemdoorsnede</option></select></div>
+<section aria-labelledby="beeldtitel"><h2 id="beeldtitel">Illustratievenster</h2>
+<p>Vast: zee, kust, vegetatie, water en bodem (laatste twee schematisch). Variabel: bergprofiel, temperatuur, condensatie en neerslag.</p>
+<div class="venster"><svg id="scene" viewBox="0 0 1600 900" role="img" aria-labelledby="scenetitel scenebeschrijving"><title id="scenetitel">Laagstructuur</title><desc id="scenebeschrijving">Geschilderd kust-tot-berglandschap met wisselend reliëf, losse rivier, vegetatie en bodemdoorsnede. Wolken en neerslag volgen het model.</desc></svg>
+</div>
+<p id="weeruitleg">Wolken, regendruppels en sneeuwvlokken verschijnen op modelposities. Hun grootte is illustratief. Rivier, grondwater en begroeiing zijn schematisch of decoratief; de kern berekent geen waterafvoer. Waterdamp is onzichtbaar.</p></section>
+<section aria-labelledby="waarden-titel"><h2 id="waarden-titel">Berekend door de bestaande Weerlab-kern</h2><div id="waarden" aria-live="polite"></div></section>
+<fieldset><legend>Lagen aan en uit</legend><div id="lagen" class="lagen"></div></fieldset>
+<details><summary>Modelprofiel en brongegevens controleren</summary><p>Dit diagram controleert de berekende hoogte. Het is geen landschapillustratie. Horizontaal: 0–50 km. Verticaal: 0–3000 m, vaste schaal.</p><svg id="profiel" viewBox="0 0 1000 340" role="img" aria-label="Berekend bergprofiel op vaste schaal"></svg><pre id="invoer"></pre><ul id="beperkingen"></ul></details>
+<p>Zelfstandige proef buiten de livewebsite. <a href="OVERDRACHT-A1.3.md">Overdracht en beperkingen</a></p>
+</main><script type="module" src="demo.mjs"></script></body></html>

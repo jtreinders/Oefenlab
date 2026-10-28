@@ -1,0 +1,15 @@
+Decode/registratie: assets/lucht.webp
+Decode/registratie: assets/zee-kust.webp
+Decode/registratie: assets/relief-500.webp
+Decode/registratie: assets/water-500.webp
+Decode/registratie: assets/vegetatie-500.webp
+Decode/registratie: assets/bodem.webp
+Decode/registratie: assets/relief-3000.webp
+Decode/registratie: assets/water-3000.webp
+Decode/registratie: assets/vegetatie-3000.webp
+Weerasset: wolk
+Weerasset: regen
+Weerasset: sneeuw
+Contour 500: 771 kolommen, maximale afwijking 0.654 px
+Contour 3000: 865 kolommen, maximale afwijking 1.505 px
+Illustratie-exports, juiste scenario-varianten en beide werkelijke alfasilhouetten geslaagd.
