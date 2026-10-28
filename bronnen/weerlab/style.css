@@ -55,3 +55,61 @@
 @keyframes wl-stroom{to{stroke-dashoffset:-16}}
 
 .wl-voet p{margin:0;max-width:68ch}
+
+/* Afzonderlijke A2-proefmodus; bestaande werkplek en bediening blijven behouden. */
+#proef[hidden], #illustratie[hidden]{display:none}
+#proef{margin-bottom:16px}
+#proef h2,#illustratie h2{font-size:1.15rem;margin-block:8px}
+#proef select{min-height:44px;font:inherit;max-width:100%}
+#illustratielagen label{display:flex;align-items:center;gap:8px;min-height:44px}
+#illustratielagen input{width:20px;height:20px;accent-color:var(--vak)}
+.wl-beeld>#illustratie{margin-inline:0}
+#illustratie>p,#illustratie>h2{margin:12px 16px}
+#scene{width:100%;height:auto;aspect-ratio:16/9}
+#scene.wl-focus{aspect-ratio:4/5}
+.wl-weer-terugval{font:24px 'Atkinson Hyperlegible',sans-serif;fill:var(--ol-ink);stroke:white;stroke-width:5px;paint-order:stroke}
+@media(max-width:600px){#illustratie-waarden{font-size:1rem}#proef .ol-seg{flex-wrap:wrap}}
+
+#proef{gap:8px}#proef p{margin-block:4px;max-width:68ch}
+#laagkeuzes summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
+
+/* A2.1: alleen de expliciete proefroute krijgt deze compactere indeling. */
+.wl-proef .wl-werkplek{grid-template-columns:minmax(0,1fr) minmax(280px,320px)}
+.wl-proef #proef{padding:12px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px}
+.wl-proef #proef h2,.wl-proef #proef>p:first-of-type,.wl-proef #scenarios{grid-column:1/-1}
+.wl-proef #scenarios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.wl-proef #proef>label[for=focus],.wl-proef #focus{display:none}
+.wl-proef #proef>p:last-child{font-size:1rem}
+.wl-proef #illustratie-waarden{padding:10px 12px;background:var(--vak-soft);border-radius:8px;line-height:1.5;font-variant-numeric:tabular-nums}
+.wl-proef summary{min-height:44px;cursor:pointer;align-content:center;font-weight:700}
+.wl-proef #modelweergave{margin:0 16px}
+.wl-proef #modelweergave[open]{margin-inline:0}
+.wl-proef #modelweergave>summary{padding-inline:12px;border:2px solid var(--ol-line);border-radius:8px}
+.wl-proef #modelkeuzes .wl-groep{margin-top:12px}
+.wl-proef .wl-beeldtoelichting{margin:0 16px}
+.wl-proef .wl-beeldtoelichting p{margin-top:0}
+@media(max-width:980px){
+ .wl-proef .wl-werkplek{grid-template-columns:minmax(0,1fr);grid-template-areas:"beeld" "bediening" "paneel"}
+}
+@media(max-width:600px){
+ .wl-proef .wl-kop{gap:4px}.wl-proef .wl-kop .ol-lead{margin-block:4px 8px}
+ .wl-proef #proef{grid-template-columns:1fr;gap:4px;padding:10px 12px;margin-bottom:8px}
+ .wl-proef #scenarios{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .wl-proef #scenarios button{padding:6px;font-size:1rem}
+ .wl-proef #proef>label[for=focus]{display:block;font-weight:700}
+ .wl-proef #focus{display:block;width:100%}
+ .wl-proef .wl-bediening{padding:12px}.wl-proef .wl-werkplek{gap:10px}
+ .wl-proef #illustratie-waarden{margin:8px 12px;font-size:1rem}
+}
+
+.wl-proef #beeldkeuzes{margin:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wl-proef #beeldkeuzes>label,.wl-proef #beeldkeuzes>select{display:none}
+.wl-proef #beeldkeuzes #laagkeuzes{width:100%}
+.wl-proef #beeldkeuzes select{min-height:44px;font:inherit;max-width:100%}
+.wl-proef #proef h2{margin:0}
+@media(max-width:600px){
+ .wl-proef #beeldkeuzes>label{display:block;font-weight:700}
+ .wl-proef #beeldkeuzes>select{display:block;width:100%}
+ .wl-proef .wl-kop .wl-eyebrow{display:none}
+ .wl-proef .wl-kop .ol-title{margin-block:4px}
+}

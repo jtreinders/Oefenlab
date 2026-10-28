@@ -22,6 +22,16 @@
     </details>
   </header>
 
+  <section id="proef" class="ol-card" hidden aria-label="Landschapsproef">
+    <h2>Landschapsproef</h2>
+    <p>Kies een berg en vochtigheid.</p>
+    <div id="scenarios" class="ol-seg" role="group" aria-label="Vier situaties"></div>
+    <label for="focus">Beeld op telefoon</label>
+    <select id="focus"><option value="overzicht">Hele landschap</option><option value="kust">Zee en kust</option><option value="dal">Rivierdal</option><option value="berg">Berg en weer</option><option value="bodem">Bodem</option></select>
+    <details id="laagkeuzes"><summary>Losse illustratielagen</summary><div id="illustratielagen" class="ol-row" role="group" aria-label="Illustratielagen"></div></details>
+    <p><a href="index.html">Terug naar de gewone versie</a></p>
+  </section>
+
   <div class="ol-tabs" role="tablist" aria-label="Werkvorm">
     <button type="button" class="ol-tab" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="true" aria-controls="paneel">Uitleg</button>
     <button type="button" class="ol-tab" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="false" aria-controls="paneel" tabindex="-1">Vrij proberen</button>
@@ -29,6 +39,12 @@
 
   <div class="wl-werkplek">
     <section class="ol-card wl-beeld" aria-label="Landschap in doorsnede">
+      <div id="illustratie" hidden>
+        <svg id="scene" viewBox="0 0 1600 900" role="img" aria-labelledby="scene-titel scene-beschrijving"><title id="scene-titel">Geïllustreerd landschap</title><desc id="scene-beschrijving">Losse landschapslagen. Wolken en neerslag volgen dezelfde berekening als de modeldoorsnede.</desc></svg>
+        <p id="illustratie-status" role="status"></p>
+        <p id="illustratie-waarden"></p>
+        <details class="wl-beeldtoelichting"><summary>Wat toont dit beeld?</summary><p class="ol-muted">Landschap, rivier en grondwater zijn schematisch. Bomen en dorpen zijn decoratief. Sneeuw is een indicatie bij neerslag en pakkettemperatuur ≤ 0 °C; het model berekent geen ijsfase of sneeuwvoorraad.</p></details>
+      </div>
       <svg id="landschap" viewBox="0 0 1000 440" aria-labelledby="landschap-titel landschap-uitleg"><title id="landschap-titel">Doorsnede van zee, berg en binnenland</title><desc id="landschap-uitleg">Klik op een onderdeel voor uitleg.</desc></svg>
       <p class="wl-status" role="status" id="status"></p>
     </section>
