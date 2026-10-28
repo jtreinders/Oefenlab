@@ -4,7 +4,7 @@ Let op: de API noemt inhoudsdimensies `structures`. Lengte/massa/inhoud en mater
 
 | ID | Varianten/handelingen | Inhoudsdimensies | Cellen over 5 tiers |
 |---|---|---|---|
-| rk.m.001 | grootheid, eenheid | lengte, massa, inhoud | 30 |
+| rk.m.001 | grootheid, eenheid, instrument | lengte, massa, inhoud | 45 |
 | rk.m.002 | referentie, bandbreedte | lengte, massa, inhoud | 30 |
 | rk.m.003 | invullen, fout-herstellen | omzetten, samenvoegen, verschil | 30 |
 | rk.m.004 | invullen, fout-herstellen | omzetten, samenvoegen, verschil | 30 |
@@ -16,12 +16,12 @@ Let op: de API noemt inhoudsdimensies `structures`. Lengte/massa/inhoud en mater
 | rk.v.024 | afstand, reistijd, snelheid | km-min, m-min, m-s | 45 |
 | rk.v.025 | kosten, hoeveelheid, tarief | massa, inhoud, lengte | 45 |
 
-Totaal 360 cellen. De volledige massatest gebruikt 625 seeds per cel: 225.000 gecontroleerde opgaven. Automatische bereikbaarheid wordt los getest met 2.048 seeds per vaardigheid/tier. Zie testresultaten.txt voor werkelijke dekking en unieke zichtbare opgaven.
+Totaal 375 cellen. De massatest gebruikt 625 seeds per cel: 234375 controles. Dit zijn geen evenzoveel unieke opgaven. Zie hercontrole-20261028.txt voor werkelijke aantallen.
 
 ## Inhoudelijke bewijsgrenzen
 
-- .001: twee handelingen (grootheid en eenheid kiezen), drie grootheiddomeinen. Een derde kunstmatige handeling is bewust niet toegevoegd. Geen omrekenbewijs.
-- .002: schatting met referentie en expliciete bandbreedte. Drie domeinen leveren spreiding, geen extra structuur. Geen exact meetbewijs of zelfstandige procentcredit.
+- .001: grootheid, eenheid en instrument onderscheiden. Hogere tiers vragen bruikbaar bereik en meetstap en een specifiek meetdoel. Drie domeinen geven spreiding. Geen omrekenbewijs of bewijs van fysieke instrumentbediening.
+- .002: zelf een bruikbare referentie kiezen en een aannemelijke bandbreedte herkennen, zonder gegeven vermenigvuldigingsfactor. Hogere tiers vragen delen, meerdere referenties en grenscombinatie. Keuzeherkenning bewijst geen open schatantwoord. Geen exact meetbewijs of zelfstandige procentcredit.
 - .003–007: omzetten, twee maten samenvoegen en verschil na gelijknamig maken; daarnaast zelf invullen versus een foutantwoord verbeteren via keuze. Die keuze is herkenning, geen geschreven uitleg.
 - .010: afrondinterval en instrumentkeuze op bereik/resolutie. Twee echte handelingen; grootheden zijn inhoudsspreiding. Geen fysieke meetvaardigheid.
 - .021: eenheden in beide richtingen, duur en eindtijd bepalen; uurgrens en middernacht zijn relevante tijdstructuren. Voor eenheden zijn de varianten twee richtingen, geen verschillende klokvragen.

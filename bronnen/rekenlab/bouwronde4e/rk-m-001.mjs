@@ -1,17 +1,18 @@
-import {pick,choiceTask} from './gemeenschappelijk.mjs';
+import {choiceTask} from './gemeenschappelijk.mjs';
 export const structures=['lengte','massa','inhoud'];
-export const meta={id:'rk.m.001',label:'Grootheid en eenheid kiezen',variants:['grootheid','eenheid'],tiers:['alledaags object','maatbereik','specifiek meetdoel','concurrerende objectkenmerken','gelijke symbolen en andere dimensie'],priorKnowledge:['woorden lengte, massa en inhoud']};
+export const meta={id:'rk.m.001',label:'Grootheid, eenheid en meetinstrument kiezen',variants:['grootheid','eenheid','instrument'],tiers:['herkenbaar meetdoel','passende maatorde','bereik en kleinste stap','meetdoel tussen andere kenmerken','kleine verschillen en indirect meten'],priorKnowledge:['woorden lengte, massa en inhoud']};
+// Meetdoelen noemen bewust niet de gezochte grootheid of eenheid.
 const cases={
- lengte:[['de hoogte van een deur','m'],['de dikte van een munt','mm'],['de afstand tussen twee dorpen','km'],['de lengte van een zwembaan','m'],['de breedte van een postzegel','cm']],
- massa:[['de massa van een zak aardappelen','kg'],['de massa van een paperclip','g'],['de massa van een vrachtwagen','ton'],['de massa van een meelvoorraad','kg'],['de massa van een tablet medicijn','mg']],
- inhoud:[['de inhoud van een drinkbeker','ml'],['de inhoud van een fles frisdrank','l'],['de inhoud van een maatlepeltje','ml'],['de inhoud van een watertank','l'],['de inhoud van een klein parfumflesje','ml']]
+ lengte:[['hoe hoog een deur is','m','rolmaat'],['hoe dik een munt is','mm','schuifmaat'],['of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past','cm','rolmaat van 3 m met millimeterstreepjes'],['hoe breed het etiket van ongeveer 8 centimeter op een volle fles op 1 millimeter nauwkeurig is','cm','liniaal'],['hoeveel twee bijna even dikke plaatjes verschillen','mm','schuifmaat met stap 0,1 mm']],
+ massa:[['hoe zwaar een zak aardappelen is','kg','keukenweegschaal'],['hoe zwaar één paperclip is','g','precisieweegschaal'],['hoe zwaar een vrachtwagen met lading is','ton','weegbrug'],['hoe zwaar een meelvoorraad van ongeveer 25 kilo op 100 gram nauwkeurig is','kg','platformweegschaal'],['hoe zwaar één tablet medicijn is','mg','laboratoriumbalans met stap 1 mg']],
+ inhoud:[['hoeveel water in een drinkbeker past','ml','maatbeker'],['hoeveel limonade in een grote fles past','l','maatkan'],['hoeveel water in een grote opslagtank past','l','watermeter'],['hoeveel vloeistof in een parfumflesje van ongeveer 20 milliliter op 1 milliliter nauwkeurig past','ml','maatcilinder'],['hoeveel vloeistof je voor een proef met kleine druppels afmeet','ml','doseerspuit met stap 0,1 ml']]
 };
-const quantities=['lengte','massa','inhoud'];
+const units={lengte:[['cm','km'],['cm','m'],['mm','km'],['mm','m'],['cm','m']],massa:[['g','ton'],['mg','kg'],['g','kg'],['mg','ton'],['g','kg']],inhoud:[['l','m³'],['ml','m³'],['ml','cl'],['l','m³'],['l','cl']]};
+const tools={lengte:[['keukenweegschaal','maatbeker'],['rolmaat','meetlat met centimeterstreepjes'],['liniaal van 30 cm','rolmaat van 3 m met stappen van 10 cm'],['liniaal van 1 cm','meetlat met decimeterstappen'],['liniaal met stap 1 mm','rolmaat met stap 1 cm']],massa:[['rolmaat','maatbeker'],['personenweegschaal','keukenweegschaal met stap 10 g'],['keukenweegschaal tot 5 kg','personenweegschaal tot 180 kg'],['laboratoriumbalans tot 100 g','personenweegschaal met stap 1 kg'],['keukenweegschaal met stap 1 g','personenweegschaal met stap 0,1 kg']],inhoud:[['liniaal','keukenweegschaal'],['doseerspuit van 5 ml','maatcilinder van 10 ml'],['maatbeker van 250 ml','doseerspuit van 5 ml'],['maatkan met stappen van 100 ml','watermeter met stappen van 1 l'],['maatkan met stap 100 ml','maatbeker met stap 10 ml']]};
 export function make(t,v,r,c,s){
- const [object,unit]=cases[s][t-1],tag=pick(r,['Bij een les','Tijdens een practicum','Op een werkblad']);
- const detail=t>=4?' Let op: het gaat alleen om het genoemde meetdoel, niet om andere kenmerken van het object.':'';
- const prompt=`${tag} gaat het om ${object}.${detail} ${v==='grootheid'?'Welke grootheid meet je?':'Welke eenheid is voor dit meetdoel het meest gebruikelijk?'}`;
- const wrong=v==='grootheid'?quantities.filter(x=>x!==s):s==='lengte'?['kg','l']:s==='massa'?['m','ml']:['cm','g'];
- const correct=v==='grootheid'?s:unit;
- return choiceTask(prompt,correct,wrong,r,['Bepaal wat wordt gemeten: hoe lang, hoe zwaar of hoeveel erin past.',`Bij dit meetdoel hoort de grootheid ${s}.`,`Een passende combinatie is ${s} met ${unit}.`],`${object} gaat over ${s}. De gebruikelijke eenheid hier is ${unit}. Geen omrekening nodig.`);
+ const [goal,unit,instrument]=cases[s][t-1],questions={grootheid:'Welke grootheid wil je bepalen?',eenheid:'In welke eenheid geef je dit resultaat het handigst weer?',instrument:'Welk meetinstrument is hiervoor het meest geschikt?'};
+ const prompt=`Je wilt weten ${goal}. ${t>=3?'Kies een bruikbaar bereik en voldoende kleine stappen. ':''}${questions[v]}`;
+ const correct=v==='grootheid'?s:v==='eenheid'?unit:instrument;
+ const wrong=v==='grootheid'?(t===1?structures.filter(x=>x!==s):[unit,instrument]):v==='eenheid'?units[s][t-1]:tools[s][t-1];
+ return choiceTask(prompt,correct,wrong,r,['Vraag je af: wat meet ik, waarin druk ik dat uit en waarmee meet ik het?',`De grootheid is ${s}. Een eenheid is een maat; een instrument is het hulpmiddel.`,`Bij dit meetdoel passen ${unit} en een ${instrument}.`],`Je bepaalt ${s}. ${unit} is de eenheid; een ${instrument} is het hulpmiddel. Kies bij een instrument ook een bereik en stap die bij het meetdoel passen.`);
 }

@@ -1,3 +1,5 @@
+> Actuele aanvulling 28 oktober: .001 heeft nu ook instrumentkeuze en conceptuele tieropbouw. .002 gebruikt referentiekeuze en situatieschattingen; open zelfstandig schatten blijft NO-GO. Er zijn 375 voorbeeldcellen. Zie de herbeoordeling in kritische-review.md en hercontrole-20261028.txt. Oudere aantallen en adviezen hieronder beschrijven de oorspronkelijke ronde.
+
 # Testverslag 4E — werkelijke lokale uitvoer
 
 Datum 28 oktober 2026. Basis-main e4c6416e058fae0b54fc7db55e71974ebadfdbe3.

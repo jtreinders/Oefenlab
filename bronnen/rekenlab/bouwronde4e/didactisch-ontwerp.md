@@ -1,3 +1,5 @@
+> Actuele aanvulling 28 oktober: .001 heeft nu ook instrumentkeuze en conceptuele tieropbouw. .002 gebruikt referentiekeuze en situatieschattingen; open zelfstandig schatten blijft NO-GO. Er zijn 375 voorbeeldcellen. Zie de herbeoordeling in kritische-review.md en hercontrole-20261028.txt. Oudere aantallen en adviezen hieronder beschrijven de oorspronkelijke ronde.
+
 # Didactisch ontwerp 4E
 
 Elf bestaande bank-IDs; geen nieuwe officiële IDs. Het doel gaat over bruikbare rekenhandelingen. Tiers zijn voorlopig, geen leerjaren. De aansluiting op 1F/2F is inhoudelijk en gedeeltelijk, zonder formele normering.

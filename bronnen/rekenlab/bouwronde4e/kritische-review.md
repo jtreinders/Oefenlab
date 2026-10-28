@@ -63,3 +63,47 @@ is niet onafhankelijk in persoon. Geen externe docent of leerling ingeschakeld.
 
 Zie testverslag.md voor de opnieuw uitgevoerde definitieve matrix. Er zijn geen
 bestaande tests verzwakt en geen bestanden onder site/ gewijzigd.
+
+## Herbeoordeling 28 oktober — verrijking .001/.002
+
+De bovenstaande beoordeling beschrijft de oorspronkelijke head 6d4f6fe.
+De twee makers zijn daarna inhoudelijk gewijzigd:
+
+- .001 heeft nu drie handelingen: grootheid, eenheid en instrument kiezen.
+  Tier 1 onderscheidt alledaagse meetdoelen; tier 2 maatorde en passende
+  instrumenten; tier 3 bereik/resolutie; tier 4 hetzelfde object met een ander
+  meetdoel; tier 5 kleine verschillen en kleine meetstappen. Hogere afleiders
+  blijven binnen dezelfde dimensie, met ongeschikte maatorde, bereik of stap.
+  Eenheden en instrumenten fungeren bij de grootheidsvraag als begripsafleiders.
+- .002 vraagt nu zelf een referentie te kiezen of een aannemelijke bandbreedte
+  te herkennen. De expliciet gegeven vermenigvuldigingsfactor en automatische
+  10%-marge zijn verwijderd. De tiers gebruiken bekende maten, referentiekeuze,
+  delen, meerdere referenties en combinatie van onder- en bovengrenzen.
+  Foute bandbreedten zijn nabije, verklaarbare alternatieven.
+
+**.001: GO voor nieuwe didactische acceptatie, nog NO-GO productie.**
+Beoordeel de taal rond meetstap en de keuze van de handigste eenheid met een
+vakdocent. Het zijn 15 inhoudelijke meetdoelen, geen brede gekalibreerde bank.
+Zelf een instrument bedienen of aflezen is niet bewezen.
+
+**.002: de oude vermenigvuldigings-NO-GO is inhoudelijk aangepakt; het brede
+zelfstandig schatten blijft NO-GO voor integratie.** De leerling kiest zelf
+welke referentie past en moet de situatie interpreteren, maar alle antwoorden
+zijn nog keuzes. Een open schatting met verantwoording en passende tolerantie
+is met de huidige exacte getalcorrector niet eerlijk te beoordelen. Daarvoor
+is eerst een didactisch antwoordcontract nodig; er is hier geen nieuwe engine,
+scoringsomweg of ongeautoriseerde kernwijziging gemaakt. Schrijf dit niet als
+volledig herstelde vaardigheid af.
+
+De overige negen makers zijn opnieuw per tier/variant/inhoud doorgelopen in de
+volledige orakelmatrix; hun bronnen zijn ongewijzigd. .003 heeft lineaire,
+.006 kwadratische en .007 kubieke factoren/literbrug; .004/.005/.007 houden echte
+Meetlab-overlap. .010 blijft interval/instrumentkeuze; .021 bevat middernacht
+maar geen kalender; .024 vraagt gemengde eenheden; .025 blijft prijs per maat.
+De eerdere beperkte adviezen en didactische grenzen blijven dus gelden.
+
+Het orakel is onafhankelijk van de generatorimports. Voor betekenisvragen zijn
+handmatig vastgelegde semantische ankertabellen gebruikt; dat is geen externe
+beoordeling. Bij de hoogste schatgrenzen rekent een afzonderlijke BigInt-route
+uit de zichtbare tekst: 12×[0,7;0,8]=[8,4;9,6] m,
+6×[150;200]=[900;1200] g, 5×[150;200]=[750;1000] ml.

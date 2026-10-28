@@ -1,7 +1,8 @@
 import {writeFileSync} from 'node:fs';
 import {generate,publicQuestion,feedback,skills,coverageKeys} from './index.mjs';
 import {solve,answerFromPublic} from './tests/orakel.mjs';
-const lines=['# Reproduceerbare docentvoorbeelden 4E','','Alle 360 vaardigheid/tier/variant/inhoudscellen. Seeds liggen vast. Antwoorden onafhankelijk uit zichtbare tekst gecontroleerd. Dit is materiaal voor docentreview, geen uitgevoerde docent- of leerlingproef.',''];
+const cells=Object.values(coverageKeys).reduce((n,keys)=>n+keys.length*5,0);
+const lines=['# Reproduceerbare docentvoorbeelden 4E','',`Alle ${cells} vaardigheid/tier/variant/inhoudscellen. Seeds liggen vast. Rekenwerk onafhankelijk gecontroleerd; semantische ankertabellen voor .001/.002 zijn reviewkeuzes. Geen uitgevoerde docent- of leerlingproef.`,''];
 let n=0;
 for(const [skillId,m] of Object.entries(skills))for(let tier=1;tier<=5;tier++)for(const variant of m.variants)for(const structure of m.structures){
  const seed=10000+n*37,q=generate({skillId,tier,variant,structure,seed}),p={...publicQuestion(q),skillId},expected=answerFromPublic(p,solve(p));
@@ -15,10 +16,10 @@ for(const [skillId,m] of Object.entries(skills))for(let tier=1;tier<=5;tier++)fo
 writeFileSync(new URL('./voorbeelden.md',import.meta.url),lines.join('\n'));
 const matrix=['# Dekkingsmatrix 4E','','Let op: de API noemt inhoudsdimensies `structures`. Lengte/massa/inhoud en materiaalnamen zijn inhoudsspreiding, geen drie nieuwe denkhandelingen. De bewijsinterpretatie hieronder is leidend. Context, tier en keuzeletter vormen nooit nieuw bewijs.','', '| ID | Varianten/handelingen | Inhoudsdimensies | Cellen over 5 tiers |','|---|---|---|---|'];
 for(const [id,m] of Object.entries(skills))matrix.push(`| ${id} | ${m.variants.join(', ')} | ${m.structures.join(', ')} | ${coverageKeys[id].length*5} |`);
-matrix.push('','Totaal 360 cellen. De volledige massatest gebruikt 625 seeds per cel: 225.000 gecontroleerde opgaven. Automatische bereikbaarheid wordt los getest met 2.048 seeds per vaardigheid/tier. Zie testresultaten.txt voor werkelijke dekking en unieke zichtbare opgaven.','',
+matrix.push('',`Totaal ${cells} cellen. De massatest gebruikt 625 seeds per cel: ${cells*625} controles. Dit zijn geen evenzoveel unieke opgaven. Zie hercontrole-20261028.txt voor werkelijke aantallen.`,'',
 '## Inhoudelijke bewijsgrenzen','',
-'- .001: twee handelingen (grootheid en eenheid kiezen), drie grootheiddomeinen. Een derde kunstmatige handeling is bewust niet toegevoegd. Geen omrekenbewijs.',
-'- .002: schatting met referentie en expliciete bandbreedte. Drie domeinen leveren spreiding, geen extra structuur. Geen exact meetbewijs of zelfstandige procentcredit.',
+'- .001: grootheid, eenheid en instrument onderscheiden. Hogere tiers vragen bruikbaar bereik en meetstap en een specifiek meetdoel. Drie domeinen geven spreiding. Geen omrekenbewijs of bewijs van fysieke instrumentbediening.',
+'- .002: zelf een bruikbare referentie kiezen en een aannemelijke bandbreedte herkennen, zonder gegeven vermenigvuldigingsfactor. Hogere tiers vragen delen, meerdere referenties en grenscombinatie. Keuzeherkenning bewijst geen open schatantwoord. Geen exact meetbewijs of zelfstandige procentcredit.',
 '- .003–007: omzetten, twee maten samenvoegen en verschil na gelijknamig maken; daarnaast zelf invullen versus een foutantwoord verbeteren via keuze. Die keuze is herkenning, geen geschreven uitleg.',
 '- .010: afrondinterval en instrumentkeuze op bereik/resolutie. Twee echte handelingen; grootheden zijn inhoudsspreiding. Geen fysieke meetvaardigheid.',
 '- .021: eenheden in beide richtingen, duur en eindtijd bepalen; uurgrens en middernacht zijn relevante tijdstructuren. Voor eenheden zijn de varianten twee richtingen, geen verschillende klokvragen.',

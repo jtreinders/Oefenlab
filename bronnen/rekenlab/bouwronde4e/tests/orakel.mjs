@@ -39,14 +39,25 @@ export function solve(q){
   return {kind:'number',value,unit:target};
  }
  if(id==='rk.m.001'){
-  const group=/hoogte|dikte|afstand|lengte|breedte/.test(p)?'lengte':/massa/.test(p)?'massa':'inhoud';
-  if(p.includes('Welke grootheid'))return {kind:'label',label:group};
-  const pairs=[['deur','m'],['munt','mm'],['dorpen','km'],['zwembaan','m'],['postzegel','cm'],['aardappelen','kg'],['paperclip','g'],['vrachtwagen','ton'],['meelvoorraad','kg'],['medicijn','mg'],['drinkbeker','ml'],['frisdrank','l'],['maatlepeltje','ml'],['watertank','l'],['parfum','ml']];
-  const found=pairs.find(([needle])=>p.includes(needle));if(!found)throw Error('onbekend object');return {kind:'label',label:found[1]};
+  // Semantische docentankers, geen import van maker of antwoordmodel.
+  const anchors=[
+   ['deur','lengte','m','rolmaat'],['munt','lengte','mm','schuifmaat'],['plank','lengte','cm','rolmaat van 3 m met millimeterstreepjes'],['etiket','lengte','cm','liniaal'],['plaatjes','lengte','mm','schuifmaat met stap 0,1 mm'],
+   ['aardappelen','massa','kg','keukenweegschaal'],['paperclip','massa','g','precisieweegschaal'],['vrachtwagen','massa','ton','weegbrug'],['meelvoorraad','massa','kg','platformweegschaal'],['medicijn','massa','mg','laboratoriumbalans met stap 1 mg'],
+   ['drinkbeker','inhoud','ml','maatbeker'],['limonade','inhoud','l','maatkan'],['opslagtank','inhoud','l','watermeter'],['parfumflesje','inhoud','ml','maatcilinder'],['druppels','inhoud','ml','doseerspuit met stap 0,1 ml']];
+  const x=anchors.find(([needle])=>p.includes(needle));if(!x)throw Error('onbekend meetdoel');
+  return {kind:'label',label:x[p.includes('Welke grootheid')?1:p.includes('Welk meetinstrument')?3:2]};
  }
  if(id==='rk.m.002'){
-  const m=match(p,new RegExp(`ongeveer ${amount} ${unit}\\. De te schatten maat is ongeveer ${amount} keer`));
-  const e=times(read(m[1]),read(m[3]));return p.includes('bandbreedte')?{kind:'range',low:times(e,F(9,10)),high:times(e,F(11,10)),unit:m[2]}:{kind:'number',value:e,unit:m[2]};
+  const anchors=[
+   ['deur is','lichaamslengte van een volwassene: ongeveer 1,8 m','1,5 tot 2,2 m'],['breedte van een lokaal','een grote stap: ongeveer 0,75 m','4 tot 8 m'],['potlood','lange kant van A4: ongeveer 30 cm','15 tot 25 cm'],['vier deuren','deurhoogte: ongeveer 2 m','7 tot 9 m'],['12 grote stappen','grote stap: 0,7 tot 0,8 m','8,4 tot 9,6 m'],
+   ['volle literfles','een liter water: ongeveer 1 kg','0,9 tot 1,1 kg'],['schooltas','een pak suiker: ongeveer 1 kg','3 tot 7 kg'],['halfvol literpak','een liter water: ongeveer 1 kg','0,4 tot 0,6 kg'],['drie pakken suiker','een pak suiker: ongeveer 1 kg','2,8 tot 3,5 kg'],['Zes appels','een appel: 150 tot 200 g','900 tot 1200 g'],
+   ['gewoon drinkglas','een drinkglas: ongeveer 250 ml','200 tot 300 ml'],['emmer','een melkpak: ongeveer 1 l','8 tot 12 l'],['ongeveer halfvol','een vol drinkglas: ongeveer 250 ml','100 tot 150 ml'],['vier drinkglazen','een drinkglas: ongeveer 250 ml','0,8 tot 1,2 l'],['Vijf kopjes','een kopje: 150 tot 200 ml','750 tot 1000 ml']];
+  const x=anchors.find(([needle])=>p.includes(needle));if(!x)throw Error('onbekende schatsituatie');
+  if(p.includes('Welke referentiemaat'))return {kind:'label',label:x[1]};
+  // Bovengrenstaken onafhankelijk met BigInt uit zichtbare aantallen rekenen.
+  const m=/^(Een gang vraagt (12)|Zes appels|Vijf kopjes)/.exec(p);
+  if(m){const n=F(p.startsWith('Een gang')?12:p.startsWith('Zes')?6:5),bounds=match(p,/tussen (\d+(?:,\d+)?) en (\d+(?:,\d+)?) (ml|m|g)\b/);return {kind:'range',low:times(n,read(bounds[1])),high:times(n,read(bounds[2])),unit:bounds[3]};}
+  return {kind:'label',label:x[2]};
  }
  if(id==='rk.m.010'){
   if(p.startsWith('Een maat')){const m=match(p,new RegExp(`afgerond op ${amount} ${unit}\\. Het resultaat is ${amount} ${unit}\\.`)),half=over(read(m[1]),F(2));if(m[2]!==m[4])throw Error('eenheden');return {kind:'interval',low:minus(read(m[3]),half),high:plus(read(m[3]),half),unit:m[2]};}

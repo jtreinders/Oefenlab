@@ -1,3 +1,5 @@
+> Actuele aanvulling 28 oktober: .001 heeft nu ook instrumentkeuze en conceptuele tieropbouw. .002 gebruikt referentiekeuze en situatieschattingen; open zelfstandig schatten blijft NO-GO. Er zijn 375 voorbeeldcellen. Zie de herbeoordeling in kritische-review.md en hercontrole-20261028.txt. Oudere aantallen en adviezen hieronder beschrijven de oorspronkelijke ronde.
+
 # Overdracht 4E en voorstel integratieronde
 
 Basis-main: e4c6416e058fae0b54fc7db55e71974ebadfdbe3, opnieuw opgehaald bij
@@ -89,3 +91,19 @@ De leerlinginterface moet de vaste antwoordeenheid direct naast het veld tonen,
 interpretatievragen als keuzes tonen en hints pas op verzoek vrijgeven.
 Nieuwe bewijsregels en eventuele labels in Rekenhuis horen bij integratie,
 met volledige regressie; hier is geen Rekenhuis-productcode gewijzigd.
+
+## Aanvulling 28 oktober: voorbereiding volgende acceptatie
+
+Lees de herbeoordeling onderaan kritische-review.md als actuele status van
+.001/.002; eerdere tabellen hierboven zijn de historische beoordeling.
+.001 is verrijkt voor didactische acceptatie. .002 heeft nu referentiekeuze en
+situatieschattingen zonder expliciete schaalfactor, maar blijft NO-GO voor
+brede productie-integratie zolang open schatantwoorden en verantwoording niet
+eerlijk beoordeeld worden. Deze ronde kiest bewust geen productieversie.
+
+Er zijn nu 375 voorbeeldcellen door de derde .001-variant. De volledige matrix
+gebruikt 625 seeds per cel: 234.375 controles, geen unieke-opgavenaantal.
+Zie hercontrole-20261028.txt voor werkelijke aantallen en uitslagen.
+Alle wijzigingen blijven in deze bronmap; de overige negen makers, site/,
+sessiearchitectuur, historische versies, registry en Rekenhuis zijn ongewijzigd.
+PR #276 blijft concept; geen productieactivatie, merge of handmatige publicatie.
