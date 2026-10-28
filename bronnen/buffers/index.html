@@ -7,6 +7,7 @@
 <meta name="description" content="Oefen rekenen en redeneren met pH, zuurconstanten en buffers op 6-vwo-niveau.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="./stijl.css">
 </head>
 <body data-vak="scheikunde">
@@ -33,7 +34,7 @@
       <div class="row"><button type="button" class="btn sec" id="vorige">Vorige stap</button><button type="button" class="btn" id="volgende">Volgende stap</button></div>
     </section>
   </div>
-  <aside class="viewer-card">
+  <aside class="viewer-card pad">
     <div class="kop"><span class="zlabel">Het bufferpaar</span>
       <details class="info"><summary aria-label="Wat betekenen HZ en Z⁻?"><span aria-hidden="true">?</span></summary><div><p>HZ en Z⁻ zijn symbolen voor een zuur en zijn base. Andere paren hebben andere ladingen, bijvoorbeeld NH₄⁺ en NH₃. Bij Vrij proberen staan de stoffen voluit.</p></div></details></div>
     <svg class="schema" role="img" aria-label="HZ reageert met water tot Z⁻ en H₃O⁺, en terug" viewBox="0 0 520 120"><rect x="15" y="25" rx="15" width="140" height="65" fill="#e9f5fb" stroke="#17708f"/><text x="85" y="65" text-anchor="middle" font-size="22" fill="#16233b">HZ</text><text x="255" y="69" text-anchor="middle" font-size="30" fill="#16233b">⇌</text><rect x="325" y="25" rx="15" width="170" height="65" fill="#e9f5fb" stroke="#17708f"/><text x="410" y="65" text-anchor="middle" font-size="21" fill="#16233b">Z⁻ + H₃O⁺</text></svg>
@@ -48,14 +49,14 @@
 <section class="card" id="oefenkeuze">
   <h2>Oefenen</h2>
   <p>Kies een onderdeel. Begin bovenaan: daar krijg je de meeste hulp. Verderop krijg je steeds minder hulp.</p>
-  <ol class="stappen" id="oefenlijst">
-    <li data-start="redeneerblok"><span class="nr" aria-hidden="true">1</span><div><strong>Redeneren met buffers</strong><span class="small">Herken het zuur-basepaar en kies de juiste reactie. Meerkeuze.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
-    <li data-start="oefenen"><span class="nr" aria-hidden="true">2</span><div><strong>Rekenen met pH, Kz en buffers</strong><span class="small">Eén som tegelijk, met uitleg per stap. Drie niveaus.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
-    <li data-start="oude-casus"><span class="nr" aria-hidden="true">3</span><div><strong>Contextopgaven</strong><span class="small">Opgaven in stappen, met een hint bij elke stap.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
-    <li data-start="combi-blok"><span class="nr" aria-hidden="true">4</span><div><strong>Examencasus</strong><span class="small">Eén hele buffersituatie, stap voor stap nagekeken.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
-    <li data-start="vrije-chemie"><span class="nr" aria-hidden="true">5</span><div><strong>Zelf formuleren</strong><span class="small">Schrijf de reactie en de verklaring zelf. Vergelijk daarna met een model.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
-    <li data-start="examenblok"><span class="nr" aria-hidden="true">6</span><div><strong>Zelfstandig</strong><span class="small">Hele opgaven. De hulp wordt minder als het goed gaat.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
-    <li data-start="examenvragen-blok"><span class="nr" aria-hidden="true">7</span><div><strong>Examenvragen</strong><span class="small">Vier echte vragen uit het centraal examen vwo, in stappen en met een beeld erbij.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+  <ol class="path" id="oefenlijst">
+    <li data-start="redeneerblok"><span class="lvnum" aria-hidden="true">1</span><div class="lvtxt"><strong>Redeneren met buffers</strong><span class="small">Herken het zuur-basepaar en kies de juiste reactie. Meerkeuze.</span></div><div class="lvact"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="oefenen"><span class="lvnum" aria-hidden="true">2</span><div class="lvtxt"><strong>Rekenen met pH, Kz en buffers</strong><span class="small">Eén som tegelijk, met uitleg per stap. Drie niveaus.</span></div><div class="lvact"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="oude-casus"><span class="lvnum" aria-hidden="true">3</span><div class="lvtxt"><strong>Contextopgaven</strong><span class="small">Opgaven in stappen, met een hint bij elke stap.</span></div><div class="lvact"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="combi-blok"><span class="lvnum" aria-hidden="true">4</span><div class="lvtxt"><strong>Examencasus</strong><span class="small">Eén hele buffersituatie, stap voor stap nagekeken.</span></div><div class="lvact"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="vrije-chemie"><span class="lvnum" aria-hidden="true">5</span><div class="lvtxt"><strong>Zelf formuleren</strong><span class="small">Schrijf de reactie en de verklaring zelf. Vergelijk daarna met een model.</span></div><div class="lvact"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="examenblok"><span class="lvnum" aria-hidden="true">6</span><div class="lvtxt"><strong>Zelfstandig</strong><span class="small">Hele opgaven. De hulp wordt minder als het goed gaat.</span></div><div class="lvact"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="examenvragen-blok"><span class="lvnum" aria-hidden="true">7</span><div class="lvtxt"><strong>Examenvragen</strong><span class="small">Vier echte vragen uit het centraal examen vwo, in stappen en met een beeld erbij.</span></div><div class="lvact"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
   </ol>
   <p class="small">Je voortgang blijft bewaard in deze browser.</p>
 </section>
@@ -92,7 +93,7 @@
     </section>
   </div>
 
-  <aside class="viewer-card" aria-label="Wat er in de buffer gebeurt">
+  <aside class="viewer-card pad" aria-label="Wat er in de buffer gebeurt">
     <div class="phrij"><span class="phbig">pH <span id="ph" aria-live="polite">—</span></span><span id="modelstatus" class="small"></span><span id="ph-compact" hidden></span></div>
     <div class="vseg buffers-keuze" role="group" aria-label="Kies wat je wilt zien">
       <button type="button" data-buffer-view="deeltjes" aria-pressed="true">Deeltjes</button><button type="button" data-buffer-view="grafieken" aria-pressed="false">Grafieken</button><button type="button" data-buffer-view="berekening" aria-pressed="false">Berekening</button><button type="button" data-buffer-view="structuur" aria-pressed="false">Structuur</button>

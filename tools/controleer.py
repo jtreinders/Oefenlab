@@ -119,6 +119,34 @@ for rel in alle_html:
         if not os.path.exists(doel):
             fout(rel, f'bestand bestaat niet: {url}')
 
+# Labstijl (LABSTIJL.md): alleen waarschuwingen, nooit een fout.
+LEREN = set()
+try:
+    for m in re.finditer(r"bestand:\s*'\.\./([^'?#]+)'", open(os.path.join(ROOT, 'leren', 'labs.js'), encoding='utf-8').read()):
+        LEREN.add(m.group(1))
+except OSError:
+    pass
+for rel in alle_html:
+    s = open(os.path.join(ROOT, rel), encoding='utf-8', errors='replace').read()
+    tabs = [n for n in ('Oefenen', 'Vrij proberen', 'Uitleg') if n in s]
+    is_lab = 'class="logo"' in s and ('role="tablist"' in s or 'nav class="tabs"' in s) and len(tabs) >= 2
+    if not is_lab:
+        continue
+    if re.search(r'prefers-color-scheme:\s*dark|data-theme="dark"', s):
+        let_op(rel, 'labstijl: heeft een donkere modus (altijd licht)')
+    for naam in ('Oefenen', 'Vrij proberen', 'Uitleg'):
+        if naam not in s:
+            let_op(rel, f'labstijl: tabblad "{naam}" niet gevonden (Oefenen · Vrij proberen · Uitleg)')
+    if rel in LEREN and 'leren/index.html?lab=' not in s:
+        let_op(rel, 'labstijl: staat in leren/labs.js maar mist de knop "Zo leer je dit"')
+    if 'requestAnimationFrame' in s and not re.search(r'animatie-bediening\.js|deeltjes\.js|Pauzeren|pauze', s, re.I):
+        let_op(rel, 'labstijl: animatie zonder pauzeknop')
+    if 'gedeeld/lab.css' in s:
+        if 'docent' not in s:
+            let_op(rel, 'labstijl: mist het ingeklapte blok "Voor de docent"')
+        if 'site-afspraken' in s:
+            let_op(rel, 'labstijl: laadt lab.css én heeft nog een eigen kopie van de site-afspraken')
+
 # onderdelen.js: elk bestand en plaatje moet bestaan
 od = os.path.join(ROOT, 'onderdelen.js')
 try:

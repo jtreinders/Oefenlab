@@ -23,7 +23,7 @@ function teken(){
   const keuze=maak('div',{class:'vseg',role:'group','aria-label':'Kies een examenvraag'},
     ...EXAMENVRAGEN.map((x,i)=>{const b=maak('button',{type:'button','aria-pressed':String(i===huidig),text:(klaar[x.id]?'✓ ':'')+x.titel});b.onclick=()=>kiesVraag(i);return b;}));
   const links=maak('div',{class:'left'});
-  const rechts=maak('aside',{class:'viewer-card','aria-label':'Beeld bij de vraag'});
+  const rechts=maak('aside',{class:'viewer-card pad','aria-label':'Beeld bij de vraag'});
   links.append(maak('section',{class:'card'},
     maak('h2',{text:v.titel}),
     maak('p',{class:'small'},maak('a',{href:v.url,target:'_blank',rel:'noopener',text:v.bron})),

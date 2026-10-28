@@ -1,0 +1,344 @@
+# LABSTIJL — zo ziet een Oefenlab-lab eruit
+
+*Vastgesteld door JT op 28 oktober 2026. Gebaseerd op de labs die JT het prettigst vindt:
+**Formulelab, Reactielab, Stoffenlab, Titreerlab en Buffers**. Meetlab, Deeltjeslab en Scheidingslab
+zijn uit dezelfde familie. Dit document is leidend voor Codex, Claude en andere assistenten
+(AGENTS.md §6 verwijst ernaar).*
+
+**Snel beginnen:** kopieer `bronnen/lab-sjabloon/index.html` (zie de README daar), laad
+`gedeeld/oefenlab.css` + `gedeeld/lab.css`, en gebruik voor bewegende deeltjes `gedeeld/deeltjes.js`.
+Bij twijfel: open een referentielab of het sjabloon en doe het net zo.
+
+**De vier keuzes van JT (28-10-2026)**
+1. Actiekleur = **vakkleur** (variant B).
+2. **Kalam** in de titel **én** in de kopjes (h2, h3).
+3. Tabbladen als **losse knoppen**; de gekozen tab is gevuld met de vakkleur.
+4. **?-knopjes** voor extra uitleg en een ingeklapt blok **Voor de docent** horen in elk lab.
+
+---
+
+## 0. In het kort (lees dit als je weinig tijd hebt)
+
+1. **Eén scherm, twee helften.** Links het werkblad (vraag, stappen, knoppen). Rechts het beeld
+   (deeltjes, glaswerk, grafiek) dat blijft staan als je scrollt. Op een telefoon staat het beeld bovenaan.
+2. **Drie tabbladen rechtsboven**, als losse knoppen: Oefenen · Vrij proberen · Uitleg. Daarnaast de knop *Zo leer je dit*.
+3. **Titel en kopjes in Kalam**, de titel met een markeerstreep en een klein onderschrift. Alle andere tekst in Atkinson Hyperlegible.
+   Actiekleur = vakkleur.
+4. **Oefenen = een leerpad.** Genummerde stappenkaarten van veel naar weinig hulp. Een ronde is 10 vragen
+   (8 foutloos = beheerst) of 6 vragen (5 foutloos) bij kortere onderdelen. De hulp past zich aan: goed gaat → minder hulp, fout → weer meer hulp.
+5. **Elke vraag in stappen**, met per stap een nummerbol, een korte instructie en een hint.
+6. **Vrij proberen = geen score.** Een opvallende keuzelijst ("Kies een stof"), zelf bouwen, eerst voorspellen.
+7. **Uitleg = Stap voor stap.** Een paar voorbeelden, stipjes voor de voortgang, Vorige/Volgende/Speel alles af.
+   Het beeld rechts loopt mee.
+8. **Het beeld laat het mechanisme zien**, niet alleen de uitkomst: atomen hergroeperen, een H⁺ springt over,
+   een geel kringetje waar iets reageert. Altijd pauzeerbaar; met "minder beweging" staat het stil.
+9. **Het beeld verklapt nooit het antwoord** voordat de leerling het zelf heeft gegeven.
+10. **Rustig:** lichte achtergrond, witte kaarten, dunne lijnen, één actiekleur, geen decoratie.
+11. **Weinig tekst in beeld:** extra uitleg achter een **?-knopje**, modelgrenzen en bronnen in **Voor de docent** (ingeklapt).
+
+---
+
+## 1. Kleur: vakkleur (besluit JT, 28-10-2026)
+
+De labs gebruiken nu dezelfde opbouw, maar twee kleurvarianten:
+
+| | **A. Labgroen** | **B. Vakkleur** |
+|---|---|---|
+| Labs | Formulelab, Reactielab (en tot 28-10 het Titreerlab) | Stoffenlab, Meetlab, Deeltjeslab, Scheidingslab, Buffers, Titreerlab |
+| Actiekleur | groen `#17703f`, wash `#e3f0dd` | `--vak` (scheikunde `#6d28d9`), `--vak-soft` |
+| Achtergrond | gebroken wit `#fbfcf8` | `--ol-bg` `#f3f6fb` (koel lichtgrijs) |
+| Hoofdknop | zwart (`--ink`) | vakkleur |
+| Tabbladen | één pil met lichtgroene achtergrond; gekozen tab wit | losse pillen; gekozen tab vol vakkleur |
+| Kaartrand | 2 px, radius 14 | 1 px, radius 10 |
+| Koppen h2/h3 | Atkinson (na de audit van oktober) | Kalam in Stoffenlab, Atkinson in Buffers |
+
+**Besluit:** variant B, de **vakkleur**, voor alle labs. Uit variant A nemen we de rust over: witte kaarten,
+weinig lijnen, één actiekleur. Variant A (labgroen) gebruik je niet meer voor nieuw werk. Formulelab, Reactielab
+en Massalab worden omgezet als er toch aan gewerkt wordt.
+
+In dit document staan kleuren als variabelen (`--green`, `--wash`), zoals in de bestaande code.
+`gedeeld/lab.css` koppelt die aan `--vak` en `--vak-soft`, dus `--green` *is* de vakkleur.
+
+---
+
+## 2. Pagina-opbouw
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ← Terug naar Scheikunde                                     (terug.js)       │
+│ Formulelab  zouten & moleculen     [score]  [niveau]  (Oefenen|Vrij|Uitleg) [Zo leer je dit] │
+├───────────────────────────────────────┬──────────────────────────────────────┤
+│ .left  (werkblad, kaarten onder elkaar)│ .viewer-card  (sticky)               │
+│ ┌───────────────────────────────────┐ │ ┌──────────────────────────────────┐ │
+│ │ .card  Leerpad / vraag / stap      │ │ │ #stage   het beeld               │ │
+│ └───────────────────────────────────┘ │ │  (3D, canvas of SVG)             │ │
+│ ┌───────────────────────────────────┐ │ ├──────────────────────────────────┤ │
+│ │ .card  volgende stap               │ │ │ .vbar  [Eén deeltje][Stof] … [Symbolen] │
+│ └───────────────────────────────────┘ │ │ .legend  ● positief ion ● negatief ion │
+│                                       │ ├ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤ │
+│                                       │ │ .caption  Al₂(SO₄)₃ · uitleg in 1–2 zinnen │
+│                                       │ └──────────────────────────────────┘ │
+└───────────────────────────────────────┴──────────────────────────────────────┘
+```
+
+- **Breedte:** `.wrap` max 1240 px, zijmarge 16 px, boven 14 px, onder 40 px.
+- **Kop** (`header.top`): flex, wrap, gap 12×20 px. Volgorde: logo · score · (niveau-schakelaar) · tabbladen (rechts uitgelijnd, `margin-left:auto`) · *Zo leer je dit*.
+- **Twee kolommen** (`.layout`): `minmax(0,1.05fr) minmax(0,1fr)`, gap 20 px, `align-items:start`. Het werkblad is net iets breder.
+- **Werkblad** (`.left`): grid, gap 14 px. Alles staat in `.card`s.
+- **Beeldkaart** (`.viewer-card`): `position:sticky; top:10px`. Het beeld (`#stage`) is `min(62vh,520px)` hoog, minstens 260 px.
+- **Onder 880 px** (tablet staand, telefoon): één kolom, beeldkaart bovenaan (`order:-1`), beeld 300 px hoog.
+  - Tijdens een vraag wordt het beeld klein (150 px) en blijft het bovenin plakken; bijschrift en legenda verdwijnen.
+  - Bij Vrij proberen: beeld 190 px en plakkend, zodat je ziet wat je bouwt.
+- **Geen horizontaal scrollen** op 390 px. Brede tabellen (periodiek systeem) krijgen een eigen scrollvak met een hint.
+
+## 3. Vormgeving
+
+### 3.1 Kleuren (variabelen in `:root`)
+
+| Variabele | Waarde | Gebruik |
+|---|---|---|
+| `--paper` | `#fbfcf8` (A) / `--ol-bg` (B) | achtergrond van de pagina en invoervelden |
+| `--card` | `#ffffff` | kaarten, knoppen |
+| `--ink` | `#1d211c` (A) / `--ol-ink` `#16233b` (B) | tekst, randen van deeltjes, hoofdknop (A) |
+| `--muted` | `#5b6558` / `--ol-soft` | kleine tekst, labels |
+| `--line` | `#d9e2d3` / `--ol-line` | randen, scheidingslijnen |
+| `--green` | `#17703f` / `--vak` | actiekleur, hintregels, gekozen chip |
+| `--wash` | `#e3f0dd` / `--vak-soft` | vlak achter de vraag, gekozen kaart, markeerstreep |
+| `--red` | `#b3261e` | **nummerbollen** van stappen en niveaus, pijl in reactievergelijking |
+| `--good` / `--bad` | `#17703f` / `#b3261e` | ✓ en ✗, randen van goed/fout |
+| `--badwash` | `#fbe5e4` | achtergrond van een fout gekozen optie |
+| `--cat` / `--an` | `#8cc4ec` / `#a9da8e` | positief ion (blauw) / negatief ion (groen) |
+| `--metal` / `--nonmetal` | `#a9cbe8` / `#f3df7a` | metaal (blauw) / niet-metaal (geel) in tabellen en chips |
+
+Regels:
+- **Eén actiekleur per lab.** Rood alleen voor nummerbollen, de reactiepijl en ✗.
+- Kleur nooit als enige drager van betekenis: altijd ✓/✗, tekst of een vorm erbij.
+- Contrast tekst ≥ 4,5 : 1. Lichte vulkleuren (wash, cat, an) alleen achter donkere tekst.
+- **Altijd licht.** Geen `prefers-color-scheme: dark`. Zet `color-scheme:light` in `:root`.
+
+### 3.2 Letters
+
+- **Atkinson Hyperlegible** voor alles: tekst, knoppen, koppen. Basis 17 px (`html{font-size:106.25%}` bij een basis van 16 px), regelafstand 1,5.
+- **Kalam (700)** voor de **titel** (`.logo`, 2,1 rem; 1,85 rem onder 480 px), het onderschrift (`small`, 0,5 em, actiekleur)
+  **en de kopjes** h2 en h3 (besluit JT). Nooit voor lopende tekst, hints, knoppen of feedback.
+  - Markeerstreep onder de titel: `background:linear-gradient(transparent 62%, var(--wash) 62%)`.
+- Koppen in Kalam: h2 1,7 rem in een gewone kaart, h3 1,35 rem met een nummerbol ervoor.
+- Tekstblokken maximaal **68 tekens** breed (`max-width:68ch`).
+- Getallen die naast elkaar staan: `font-variant-numeric: tabular-nums`.
+- Formules met echte tekens: H₂O, SO₄²⁻, NH₄⁺ (Unicode sub/sup), geen `<sub>` als het in een `<select>` of canvas moet.
+
+### 3.3 Vormen en ruimte
+
+- Kaarten: wit, rand 1 px `--line`, radius 10 px (`--r`), binnenruimte 16×18 px. (Variant A had 2 px en 14 px.)
+- Knoppen en chips: volledig rond (`border-radius:999px`) voor chips, tabs en segmentknoppen; 10 px voor gewone knoppen.
+- Alles wat je kunt aanklikken is **minstens 44 px hoog**.
+- Focus: 3 px omlijning in de inktkleur, 2 px afstand. Nooit wegpoetsen.
+- Geen schaduwen, behalve de dunne lijn onder de gekozen tab en de schaduw onder een plakkend beeld op de telefoon.
+- Scheiding tussen beeld en bijschrift: een **gestippelde** lijn (`2px dashed var(--line)`).
+
+## 4. Componenten (met klassennamen uit de code)
+
+| Component | Klasse | Hoe het eruitziet en wanneer |
+|---|---|---|
+| Tabbladen | `nav.tabs` + `button[role=tab][aria-selected]` | Losse ronde knoppen met rand; gekozen = gevuld met de vakkleur, witte tekst. Oefenen · Vrij proberen · Uitleg. Altijd deze namen. |
+| Zo leer je dit | `a.leren-link` | Ronde omlijnde knop rechts van de tabs → `../leren/index.html?lab=<id>`. |
+| Score | `.score` | Vet, actiekleur, `aria-live`. Alleen tijdens een ronde. |
+| Niveau-schakelaar | `.seg#niv` | *vmbo / havo/vwo* (Stoffenlab). Alleen als het lab twee niveaus heeft. |
+| Kaart | `.card` | Alles op het werkblad staat in een kaart. |
+| Leerpadlijst | `ol.path > li` | Per niveau: nummerbol `.lvnum` (rood; ✓ groen als beheerst), titel, één zin, voorbeeld in actiekleur (`.lvtxt .ex`), rechts *Start* + stand ("nog niet gedaan"). Het eerstvolgende niveau `li.next` heeft actiekleur-rand en wash-vlak, en een gevulde Start-knop. Stoffenlab: groepskopjes in actiekleur en per niveau de links *Uitleg · Vrij proberen*. |
+| Vraagkop | `.qhead` | "1. Moleculaire stoffen · vraag 1 van 10", label `.tag` (bijv. *naam → formule*), hulpstipjes `.sup` (●●● Met hulp / ●●○ Minder hulp / ●○○ Zelfstandig), rechts link *Stoppen*. |
+| Vraag | `.prompt` | Wash-vlak, gecentreerd: korte vraag (vet, actiekleur) en daaronder het onderwerp heel groot (`clamp(1.7rem,4.5vw,2.5rem)`). Eventueel een kenmerkregel in kleine hoofdletters. |
+| Stapkaart | `.card.step` + `h3 > .num` | Rode nummerbol + titel ("Bouw de stof met deeltjes"), één regel hint, dan de invoer. Een afgeronde stap krijgt een groene bol. |
+| Keuzeknoppen | `.choice` / `.opt` | Grote omlijnde knoppen, vet. Na kiezen: goede rand groen + wash (`.ok`), foute rand rood + `--badwash` (`.no`), alle knoppen uit. |
+| Invoer | `.inrow input` | Groot (1,25 rem), rand 2 px, achtergrond `--paper`. Live voorbeeld eronder (`.preview`). Enter = controleren (zet invoer en knop in een `<form>`). |
+| Knoppen | `.btn` / `.btn.sec` | Hoofdknop gevuld met de vakkleur, tweede knop wit met rand. Volgorde: **Controleer** – Hint – Opnieuw – Volgende. |
+| Feedback | `.fb.good` / `.fb.bad` / `.fb.info` / `.fb.hint` | Eén blok onder de invoer, linkerrand 5 px. Begint met ✓ of ✗ (via `::before`), dan een vet oordeel ("**Goed!**" / "**Niet goed.**"), wat er mis is en wat je nu doet. Leeg blok = onzichtbaar. |
+| Hint | `.hand` / `.hintbtn` | Drie standen, afhankelijk van de hulp: *zichtbaar* (Met hulp), *achter een knop "Hint"* (Minder hulp), *weg* (Zelfstandig). |
+| Volgende | `#nextwrap` | Na een goed antwoord: knop **Volgende vraag →** (laatste vraag: *Bekijk je resultaat*), plus een melding als de hulp verandert. |
+| Resultaat | `.sumgrid` + `.reslist` | Drie grote getallen (goed · fout · hints), daaronder elke vraag met ✓/✗. Bij 8 van 10: onderdeel beheerst; anders "Nog niet gehaald … Oefen dit onderdeel nog een keer." |
+| Keuzelijst Vrij proberen | `.pick` | Opvallend vak: wash, rand 2 px actiekleur. Kopje "Kies een stof (169 stoffen)", één uitlegzin, rij **← [grote keuzelijst] →**. |
+| Segmentknop | `.seg` / `.vseg` | Twee tot vier keuzes in één pil ("Een zout (ionen) / Een molecuul (atomen)"). Gekozen = vol of wash met rand. |
+| Chips bij het beeld | `.vbar .chipbtn` | Klein, rond: *Eén deeltje / Stof (veel deeltjes)*, *2D / 3D*, *Symbolen*, *Draaien*. Gekozen = wash + actiekleur. |
+| Legenda | `.legend` / `.plegend` + `.dot`/`.pk` | Gekleurde bolletjes met een woord. Klein, onder het beeld. |
+| Bijschrift | `.caption` | Onder de stippellijn: de formule groot en vet, daaronder 1–2 zinnen in actiekleur die zeggen wat je ziet. |
+| Lege staat beeld | `.stage-msg` | Grote lichte **?** met "Hier verschijnen de deeltjes" of "Kies deeltjes. Ze verschijnen hier." |
+| Stap voor stap | `.walk` | Kaart met actiekleur-rand: voorbeeldchips (`.wex`), "Stap 1 van 6" + stipjes (`.wdots`, klikbaar), wash-vlak met de stap (`.wstep`), knoppen ← Vorige · **Volgende →** · ▶ Speel alles af. |
+| Beslisschema | `.decide` | Twee vlakken naast elkaar in metaal-blauw en niet-metaal-geel: "Metaal + niet-metaal → ionen → zout" tegenover "Alleen niet-metalen → moleculen". |
+| Tabel | `.uitleg table` | Kop in kleine hoofdletters, grijs; lijnen alleen onder de rijen. |
+| ?-knopje | `.kop` + `details.info` | **Verplicht patroon.** Rond vraagteken naast een kop; klapt een wash-vlak met extra uitleg open. Voor tekst die niet iedereen nodig heeft. Het mag nooit een antwoord verklappen. |
+| Voor de docent | `details.card.docent.uitklap` | **Verplicht in elk lab.** Ingeklapt blok onderaan met modelgrenzen, bronnen en hoe het beeld telt. |
+| Onderdeel-navigatie | knoppen onder de kaart | (Stoffenlab) "← 1. Veilig werken" en "3. Dichtheid →" om door onderdelen te bladeren. |
+
+## 5. Oefenen
+
+**Opbouw van het tabblad**
+1. Kaart **Leerpad** met één zin: *"Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp."*
+2. De lijst met niveaus (4 tot 7). Het laatste niveau is vaak **Alles door elkaar**.
+3. Ingeklapt: **Eigen mix** met instellingen (Formulelab). Openen/dicht onthouden.
+
+**Een ronde**
+- Formulelab en Reactielab: 10 vragen (`ROUND_LEN=10`), **8 foutloos** (`MASTER=8`) = beheerst.
+  Stoffenlab, Meetlab, Deeltjeslab, Scheidingslab, Massalab: 6 vragen, 5 foutloos.
+  Beheerst → ✓ in de lijst en het volgende niveau licht op.
+- **Adaptieve hulp** (`adapt()`): drie standen *Met hulp → Minder hulp → Zelfstandig*.
+  2 goed op rij (vanaf Met hulp) of 3 goed op rij (vanaf Minder hulp) → één stand minder hulp.
+  Eén fout → één stand meer hulp. De leerling ziet dit aan de stipjes en krijgt een zin:
+  *"Goed bezig! Bij de volgende vraag krijg je minder hulp: Minder hulp."*
+- **Elke vraag in stappen.** Eerst begrijpen/bouwen (deeltjes kiezen, atomen tellen), dan het antwoord geven.
+  Bij minder hulp vallen tussenstappen weg; de eindvraag blijft.
+- **Stoppen** kan altijd (link rechts in de vraagkop).
+- Voortgang in `localStorage`, sleutel `<lab>-voortgang` (bijv. `formulelab-voortgang`), altijd in `try{}catch{}`.
+  Instellingen apart (`<lab>-instellingen`).
+
+**Vragen maken**
+- Vragen worden gegenereerd uit een databank (stoffen, reacties), niet met de hand uitgeschreven.
+- Beide richtingen oefenen (naam → formule én formule → naam) met een label dat zegt welke.
+- Afleiders zijn echte denkfouten (bijv. getal vergeten, verkeerde voorvoegsel), geen onzin.
+- Nakijken is vergevingsgezind voor vorm (hoofdletters, spaties, komma/punt) en streng voor inhoud.
+
+## 6. Vrij proberen
+
+- Begint met de zin: *"Hier zijn geen opgaven en geen score."* + wat je hier kunt doen.
+- **Opvallende keuzelijst** (`.pick`) met het aantal ("106 reacties") en pijlen om te bladeren.
+- **Zelf bouwen** (deeltjes kiezen met chips, getallen met − en +), het beeld bouwt live mee.
+- Een **tabel die meetelt** (atoomsoort · vóór · na · ✓/✗) of een lading die naar 0 moet.
+- Hulpknoppen: *Geef een tip*, *Alle getallen op 1*, *Maak de reactie kloppend*.
+- **Voorspel eerst** voordat een animatie afspeelt (Reactielab): drie of vier keuzes, plus *Sla over en speel af*. Voorspellen is nooit verplicht.
+- Bij labs met meerdere onderdelen (Stoffenlab): keuzelijst *Onderdeel* rechtsboven in de kaart, onderaan *Uitleg* en *Oefenen*, en ← vorige / volgende → onderdeel.
+- Bij labs met meerdere weergaven (Buffers): één segmentknop in de beeldkaart (*Deeltjes · Grafieken · Berekening · Structuur*). Instellingen blijven staan als je wisselt.
+
+## 7. Uitleg
+
+- **Stap voor stap** bovenaan (`.walk`): 2–3 voorbeelden als chips + "Andere … kiezen".
+  "Stap 1 van 6" met klikbare stipjes. Elke stap: genummerde titel, 2–3 korte zinnen, vetgedrukte kernwoorden.
+  Knoppen ← Vorige · **Volgende →** · ▶ *Speel alles af*. Pijltjestoetsen werken ook.
+- Het beeld rechts **loopt mee**: bovenin een korte titel van de stap, het beeld past zich per stap aan.
+- Daaronder naslagkaarten: stappenplan (genummerde lijst), beslisschema (`.decide`), tabellen, ionenlijst.
+- Voorbeelden in de tekst zijn klikbaar (`.see`) en tonen de stof in het beeld.
+- Stoffenlab: per onderdeel een *Samenvatting* ("alles van dit onderdeel op een rij"); foto's van echte stoffen met een eerlijk bijschrift.
+
+## 8. Het beeld en de animaties
+
+### 8.1 Soorten beeld
+| Soort | Labs | Techniek |
+|---|---|---|
+| 3D-moleculen en ionen | Formulelab, Reactielab, Stoffenlab | three.js 0.160 via importmap (`../gedeeld/three/…`), OrbitControls |
+| 2D-moleculen (reactie) | Reactielab | SVG; *2D / 3D* schakelaar |
+| Bewegende deeltjes in een vat | Titreerlab, Buffers, Stoffenlab | `<canvas>`, klasse `Box` (Titreerlab) |
+| Glaswerk | Titreerlab, Buffers | SVG: statief, buret met maatstreepjes, erlenmeyer, vergroting van de meniscus |
+| Schematisch / grafiek | Buffers, Stoffenlab | SVG |
+
+### 8.2 Deeltjes tekenen (vaste afspraken)
+- **Bolletjes met een donkere rand** (1,3–1,5 px `--ink`), plat gekleurd, symbool erin als *Symbolen* aan staat.
+- **Atoomkleuren** (zoals Formulelab/Reactielab): H `#f4f4f0` · C `#4a4a4a` · N `#4d8fe0` · O `#ef6a6a` · F `#b6e88f` · S `#f1d03a` · Cl `#5cc35c` · Br `#a8503a` · I `#8a4cc4` · P `#a77ce0` · Na `#b48ce6` · Fe `#d9824f` · Cu `#c98a4a`.
+- **Ionen in een rooster:** positief ion in een blauw kringetje (`--cat`), negatief in groen (`--an`), lading als klein label.
+- **Deeltjesvat (Titreerlab/Buffers):** wit vlak met dikke zwarte rand (2,5 px).
+  watermolecuul = rood bolletje met twee witte H'tjes · H⁺ = klein wit bolletje · H₃O⁺ = water met drie H'tjes en een + ·
+  OH⁻ = rood met één H · Cl⁻ = paars · Na⁺ = groen · zwak zuur = blauw duo met H · geconjugeerde base = blauw duo met −.
+  Schakelaar **H⁺ / H₃O⁺** linksboven het vat; de keuze wordt onthouden.
+- Onder het vat: **legenda** en een **telling** ("23 × zuurvorm · 17 × basevorm · 1 deeltje = 1 mmol").
+  Zeg altijd wat één getekend deeltje voorstelt. Water is achtergrond en wordt niet geteld.
+- Een indicator kleurt **het vat**, niet de deeltjes.
+
+### 8.3 Beweging
+- Deeltjes zweven rustig (willekeurige duwtjes, maximaal ~22 px/s), botsen tegen de wand.
+- Een deeltje dat gaat reageren **vliegt gericht** naar zijn partner (~70 px/s). Nieuwe deeltjes komen **bovenin** binnen, alsof ze uit de buret of pipet vallen.
+- Waar iets reageert: een **geel kringetje** (`rgba(240,180,20)`) dat in ongeveer drie seconden vervaagt.
+- Reactie afspelen (Reactielab): atomen laten los en hergroeperen in ±2,6 s.
+- Stap-voor-stap-uitleg: het beeld wisselt per stap; *Speel alles af* loopt de stappen vanzelf door.
+  (Natuurkunde- en wiskunde-apps gebruiken daarvoor `gedeeld/uitleg-animatie.js`.)
+
+### 8.4 Regels
+- **Elke animatie toont het mechanisme.** Geen decoratieve beweging, geen confetti.
+- **Pauze en opnieuw** via `gedeeld/animatie-bediening.js` (`<script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage">`).
+  Gebruik de klok `OefenlabAnimatie.now()/timeout()/frame()`, dan pauzeert alles tegelijk.
+- **Minder beweging** (`prefers-reduced-motion`): duur ≈ 0, deeltjes staan stil, reacties worden direct afgerond.
+- Animatie loopt alleen als het beeld zichtbaar is (verborgen tab, verborgen pagina = stilstand).
+- **Niet verklappen:** toont een beeld het antwoord (een percentage, een verhouding), laat het dan pas zien
+  nadat de leerling het antwoord gegeven heeft, of zet vraagtekens op de plek van de getallen.
+- Aantallen in het beeld kloppen met de berekening (zelfde rekenkern), binnen de schaal die eronder staat.
+
+## 9. Taal en tekst
+
+- Nederlands, **B1**: korte zinnen, je-vorm, actief, één instructie per zin.
+- Vakterm bij eerste gebruik uitleggen: *"Een geconjugeerde base is het zuur zonder één H⁺."*
+- Zinnen in de hint- en bijschriftstijl zijn kort en concreet: *"Tel de bolletjes per kleur, links en rechts van de pijl."*
+- Vaste knopteksten: **Start** · **Controleer** · **Hint** · **Volgende vraag →** · **Bekijk je resultaat** · **Stoppen** ·
+  **← Vorige** · **Volgende →** · **▶ Speel alles af** · **Opnieuw** · **Pauzeren**.
+- Feedback: ✓ **Goed!** + waarom · ✗ **Niet goed.** + wat er mis is + wat je nu doet · ! voor een hint of waarschuwing.
+- Getallen: komma als decimaalteken, wetenschappelijk als **1,7 × 10⁻⁵** (invoer met `e` mag wel), pH in 2 decimalen.
+- Geen "proefversie", "ontwikkelversie" of technische modeltaal in beeld voor leerlingen; dat hoort in *Voor de docent*.
+
+## 10. Telefoon en toegankelijkheid
+
+- Getest op 390 px en 1280 px. Onder 880 px gestapeld; onder 520 px vallen knoppen in een leerpadkaart onder de tekst.
+- Alles met het toetsenbord: tabs (← → wisselen van tab), chips, stipjes, keuzes; Enter controleert; ← → bladeren in de uitleg (Stoffenlab).
+- `aria-live` op feedback, score en telling. `role="img"` + `aria-label` op canvas en SVG.
+- Gekozen toestand via `aria-pressed` / `aria-selected`, niet alleen via kleur.
+
+## 11. Techniek
+
+- Eén html-bestand per lab (Formulelab, Reactielab), of een map met bron en bouwstap (Buffers, Stoffenlab-familie).
+- Gewone JavaScript, geen framework. Patroon:
+  - één object met de toestand, en per tab een tekenfunctie: `renderOefen()`, `renderVerken()`, `renderUitleg()`;
+  - de tabs roepen `render()` aan; `$()` als kortschrift voor `querySelector`; `esc()` voor tekst in HTML;
+  - databanken (`LEVELS`, `IONS`, `RX`, …) bovenin als constante.
+- Laadt `../gedeeld/oefenlab.css`, dan **`../gedeeld/lab.css`**, dan alleen nog eigen opmaak voor wat écht bij dit lab hoort.
+  `lab.css` bevat alle componenten uit §4 met dezelfde klassennamen. Oudere labs hebben die opmaak nog als kopie
+  met een blok `site-afspraken`; die zetten we per lab om.
+- Bewegende deeltjes: `import {maakBuffervenster, Box} from '../gedeeld/deeltjes.js'` (zie de uitleg bovenin dat bestand).
+  Bouw geen eigen deeltjesvat. Een nieuw soort deeltje voeg je toe in dezelfde tekenstijl.
+- Animaties met tijdstappen (`setTimeout`, reeksen): gebruik `gedeeld/animatie-bediening.js`, dan krijg je pauze en opnieuw.
+- `localStorage` per lab met een eigen voorvoegsel, altijd in `try{}catch{}`; de app werkt ook zonder.
+- Niets van buiten laden. Lettertypen via `oefenlab.css`; three.js uit `gedeeld/three/`.
+
+## 12. Huidige stand per lab (28 oktober 2026)
+
+| Lab | Variant | Koppen | Pauzebalk | Donker | Zo leer je dit |
+|---|---|---|---|---|---|
+| Formulelab | A (groen) | Atkinson | ja | nee | ja |
+| Reactielab | A (groen) | Atkinson | ja | nee | ja |
+| Stoffenlab | B | Kalam | ja | nee | ja |
+| Deeltjeslab, Scheidingslab | B | Kalam | ja | nee | ja |
+| Meetlab | B | Kalam | ja | nee | **nee** |
+| Titreerlab | A-kleuren, sinds 28-10 altijd licht | Atkinson | ja | nee | **nee** |
+| Massalab | A | Atkinson | ja | **ja** | ja |
+| Buffers (index, Titreren, Bloed) | B — **eerste lab op `lab.css` + `deeltjes.js`** | Kalam | eigen pauzeknop | nee | **nee** |
+| Gaslab, Materialenlab (natuurkunde) | B | Kalam | ja | nee | **nee** |
+
+## 13. Checklist voor een nieuw of vernieuwd lab
+
+- [ ] Laadt `gedeeld/oefenlab.css` én `gedeeld/lab.css`; eigen opmaak alleen voor wat bij dit lab hoort.
+- [ ] Titel in Kalam met markeerstreep en onderschrift; kopjes (h2, h3) in Kalam; actiekleur = vakkleur.
+- [ ] Tabs *Oefenen · Vrij proberen · Uitleg* als losse knoppen; *Zo leer je dit* als het lab in `leren/labs.js` staat.
+- [ ] Werkblad links, beeld rechts en plakkend; onder 880 px beeld bovenaan.
+- [ ] Oefenen: leerpadlijst, rondes van 10 (of 6), 8 (of 5) foutloos = beheerst, adaptieve hulp met stipjes, vragen in stappen, *Stoppen*.
+- [ ] Vrij proberen: "geen opgaven en geen score", opvallende keuzelijst, zelf bouwen, voorspellen optioneel.
+- [ ] Uitleg: Stap voor stap met voorbeelden, stipjes, Vorige/Volgende/Speel alles af, beeld loopt mee.
+- [ ] Beeld: deeltjesvat uit `gedeeld/deeltjes.js` of dezelfde kleuren uit §8, legenda, bijschrift, "1 deeltje = …", geel kringetje bij een reactie.
+- [ ] Animatie pauzeerbaar (eigen pauzeknop of `animatie-bediening.js`), stil bij minder beweging, verklapt geen antwoord.
+- [ ] Feedback met ✓/✗/!, vet oordeel en volgende stap; knoppen ≥ 44 px; focus zichtbaar.
+- [ ] Komma's, × 10⁻ⁿ, B1, geen ontwikkeltaal in beeld; modelgrenzen in *Voor de docent*.
+- [ ] Extra uitleg achter ?-knopjes; ingeklapt blok *Voor de docent* onderaan.
+- [ ] Altijd licht, niets van buiten, `localStorage` met voorvoegsel in try/catch.
+- [ ] Bekeken op 390 en 1280 px.
+
+---
+
+## 14. Hoe dit is vastgelegd
+
+| Wat | Waar | Waarvoor |
+|---|---|---|
+| Dit document | `LABSTIJL.md` (root, niet online) | Eén bron van waarheid, met voorbeelden en klassennamen. |
+| Verwijzing | `AGENTS.md` §6 | Elke assistent leest het automatisch. |
+| Gedeelde opmaak | `site/gedeeld/lab.css` | Nieuwe labs laden de stijl in plaats van hem na te bouwen. |
+| Gedeeld deeltjesvat | `site/gedeeld/deeltjes.js` (tests: `bronnen/tests/deeltjes.test.mjs`) | Zelfde deeltjes en beweging in elk lab. |
+| Sjabloon | `bronnen/lab-sjabloon/` | Werkend voorbeeld met alle onderdelen; kopiëren en invullen. |
+| Controle | `tools/controleer.py` (waarschuwingen *LET OP*) | Meldt afwijkingen bij elke pull request. |
+| Referentiebeelden | `bronnen/labstijl/` | Schermafbeeldingen van de referentielabs en het sjabloon. |
+
+**In je opdracht aan Codex** volstaat één zin: *"Volg LABSTIJL.md; begin vanuit bronnen/lab-sjabloon."*
+
+**Bestaande labs** worden per lab omgezet als er toch aan gewerkt wordt, niet in één keer.
+Volgorde van werk bij omzetten: lab.css laden → eigen kopie van de opmaak weghalen → kopjes in Kalam →
+tabs als losse knoppen → ?-knopjes en Voor de docent → controleren op 390 en 1280 px.

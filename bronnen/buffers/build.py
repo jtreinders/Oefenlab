@@ -7,10 +7,14 @@ source = Path(__file__).resolve().parent
 target = source.parents[1] / 'site/scheikunde/buffers'
 files = [*source.glob('*.html'), *source.glob('*.css'), *[p for p in source.glob('*.mjs') if not p.name.endswith('.test.mjs')]]
 expected = {}
+# In de bron verwijzen modules naar ../../site/gedeeld/ (zo werken de tests vanuit bronnen/);
+# op de site is dat ../../gedeeld/.
+SITEPAD = lambda t: t.replace('../../site/gedeeld/', '../../gedeeld/')
 for p in files:
-    expected[p.name] = p.read_bytes()
+    tekst = SITEPAD(p.read_text())
+    expected[p.name] = tekst.encode()
     if p.suffix == '.mjs':
-        expected[p.with_suffix('.js').name] = re.sub(r"(['\"])([^'\"\n]+)\.mjs\1", lambda m: m[1]+m[2]+'.js'+m[1], p.read_text()).encode()
+        expected[p.with_suffix('.js').name] = re.sub(r"(['\"])([^'\"\n]+)\.mjs\1", lambda m: m[1]+m[2]+'.js'+m[1], tekst).encode()
 if '--check' in sys.argv:
     actual = {p.name for p in target.iterdir()}
     assert actual == set(expected), f'Onverwachte/ontbrekende runtimebestanden: {actual ^ set(expected)}'
