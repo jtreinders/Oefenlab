@@ -110,6 +110,17 @@ details.uitklap>summary{cursor:pointer;font-weight:700;min-height:44px;display:f
 .tegel strong{font-size:1.05rem;color:var(--vak)}
 .schema{width:100%;max-width:520px}
 
+.stappen{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.stappen li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:2px solid var(--ol-line);border-radius:10px;background:var(--ol-surface)}
+.stappen li.volgende{border-color:var(--vak);background:var(--vak-soft)}
+.stappen li.volgende .btn{background:var(--vak);border-color:var(--vak);color:#fff}
+.card .stappen li{max-width:none}
+.stappen li div{display:grid;gap:2px}
+.stappen .nr{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--vak);color:#fff;font-weight:700}
+.stappen .st{justify-items:end;text-align:right}
+@media (max-width:520px){.stappen li{grid-template-columns:auto minmax(0,1fr)}.stappen .st{grid-column:1/-1;display:flex!important;justify-content:space-between;align-items:center}}
+#oefenwerk{display:grid;gap:14px;max-width:880px}
+
 /* ---- site-afspraken (oefenlab.css): altijd licht, vakkleur als actiekleur ---- */
 :root,body{--paper:var(--ol-bg);--card:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);
   --green:var(--vak);--wash:var(--vak-soft);--good:var(--ol-good);--bad:var(--ol-bad);--badwash:var(--ol-bad-bg);
@@ -171,7 +182,21 @@ input[type=range]{accent-color:var(--vak)}
 </div>
 
 <!-- ============ OEFENEN ============ -->
-<div class="oefen">
+<div class="oefen hidden" id="oefenwerk">
+<section class="card" id="oefenkeuze">
+  <h2>Oefenen</h2>
+  <p>Kies een onderdeel. Begin bovenaan: daar krijg je de meeste hulp. Verderop krijg je steeds minder hulp.</p>
+  <ol class="stappen" id="oefenlijst">
+    <li data-start="redeneerblok"><span class="nr" aria-hidden="true">1</span><div><strong>Redeneren met buffers</strong><span class="small">Herken het zuur-basepaar en kies de juiste reactie. Meerkeuze.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="oefenen"><span class="nr" aria-hidden="true">2</span><div><strong>Rekenen met pH, Kz en buffers</strong><span class="small">Eén som tegelijk, met uitleg per stap. Drie niveaus.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="oude-casus"><span class="nr" aria-hidden="true">3</span><div><strong>Contextopgaven</strong><span class="small">Opgaven in stappen, met een hint bij elke stap.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="combi-blok"><span class="nr" aria-hidden="true">4</span><div><strong>Examencasus</strong><span class="small">Eén hele buffersituatie, stap voor stap nagekeken.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="vrije-chemie"><span class="nr" aria-hidden="true">5</span><div><strong>Zelf formuleren</strong><span class="small">Schrijf de reactie en de verklaring zelf. Vergelijk daarna met een model.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+    <li data-start="examenblok"><span class="nr" aria-hidden="true">6</span><div><strong>Zelfstandig</strong><span class="small">Hele opgaven. De hulp wordt minder als het goed gaat.</span></div><div class="st"><button type="button" class="btn sec">Start</button><span class="small status"></span></div></li>
+  </ol>
+  <p class="small">Je voortgang blijft bewaard in deze browser.</p>
+</section>
+<div class="row hidden" id="oefenterug"><button type="button" class="btn sec" id="naar-oefenlijst">← Alle onderdelen van Oefenen</button><span class="small" id="oefen-plek"></span></div>
 <section id="oefenen" class="card hidden"><h2>Rekenleerpad – pH, pKz en buffers</h2><p>Reken zelfstandig met pH, [H₃O⁺], Kz, pKz en bufferconcentraties. Op niveau 3 stel je ook een buffer samen vanuit de gewenste pH en de totale concentratie. Vraag per stap uitleg op als je vastloopt.</p><div class="veld"><label class="lbl" for="niveau">Moeilijkheid</label><select id="niveau"><option value="1">1 – pH, [H₃O⁺], pKz en Kz</option><option value="2">2 – plus eenvoudige bufferberekeningen</option><option value="3">3 – inclusief buffers samenstellen uit een gewenste pH</option></select></div><p id="vraagnummer" class="progress" aria-live="polite"></p><p id="vraagtekst"></p><label class="lbl" for="antwoord">Je antwoord (eventueel 1,5e-5)</label><div class="actions"><input style="max-width:230px" id="antwoord" type="text" inputmode="decimal" placeholder="Je antwoord"><button type="button" id="controleer" class="primary">Controleer</button><button type="button" id="hint">Volgende uitlegstap</button><button type="button" id="nieuwe-vraag">Nieuwe vraag</button></div><div id="hulpstappen" class="formula hidden" aria-live="polite"></div><div id="oefen-feedback" aria-live="polite"></div></section>
 <section class="card hidden" id="redeneerblok"><h3>Chemisch redeneren · 6 vwo</h3><p>Herken het zuur-basepaar, stel de juiste reactievergelijking op en verklaar de bufferwerking. De aanpak moet kloppen voordat je gaat rekenen.</p><p class="progress" id="reden-status"></p><h3 id="reden-titel"></h3><p id="reden-vraag"></p><div id="reden-opties" class="actions" role="group" aria-label="Antwoordmogelijkheden"></div><div id="reden-feedback" aria-live="polite"></div><div class="actions"><button type="button" id="reden-volgende" class="primary" disabled>Volgende redeneervraag</button></div></section>
 <section id="oude-casus" class="card hidden"><h3>6-vwo-verdieping · contextopgaven</h3><p>Meerstapsopgaven met het soort redeneringen uit §17.2 van het leerboek. De opgaven zijn zelf geschreven, niet uit het boek overgenomen.</p><div class="veld"><label class="lbl" for="casus">Kies een context</label><select id="casus"></select></div><p id="casus-story"></p><div class="progress" id="casus-count"></div><p id="casus-question"></p><label class="lbl" for="casus-input">Tussenantwoord</label><div class="actions"><input style="max-width:240px" type="text" id="casus-input" inputmode="decimal" placeholder="Bijv. 3,6e-5"><button type="button" class="primary" id="casus-check">Controleer stap</button><button type="button" id="casus-hint">Hint</button><button type="button" id="casus-next" disabled>Volgende stap</button></div><div id="casus-feedback" aria-live="polite"></div><div id="casus-done" class="note"></div></section>
