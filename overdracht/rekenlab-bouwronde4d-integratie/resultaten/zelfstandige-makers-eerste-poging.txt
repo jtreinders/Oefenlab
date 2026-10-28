@@ -129,9 +129,9 @@
 test at bronnen/rekenlab/bouwronde4d/tests/generatoren.test.mjs:45:1
 ✖ parameters, mapping en expliciete activeringsgrens (1.206799ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   true !== false
-  
+
       at TestContext.<anonymous> (file:///workspace/Oefenlab-4d/bronnen/rekenlab/bouwronde4d/tests/generatoren.test.mjs:48:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1382:25)

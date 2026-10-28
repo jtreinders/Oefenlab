@@ -314,9 +314,9 @@ Procentuele veranderingen: 100000 runtimevragen onafhankelijk exact gecontroleer
 test at bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs:110:1
 ✖ Ontwerpindex niet geladen: alleen de acht goedgekeurde nieuwe runtime-IDs bestaan (0.867802ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   52 !== 47
-  
+
       at TestContext.<anonymous> (file:///workspace/Oefenlab-4d/bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs:111:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1382:25)
@@ -335,9 +335,9 @@ test at bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs:110:1
 test at bronnen/rekenlab/optellen-aftrekken/tests/optellen-aftrekken.test.mjs:157:1
 ✖ Bestaande vaardigheden blijven werken: 20 productievaardigheden en 5 getalbegripgeneratoren (0.444081ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   52 !== 47
-  
+
       at TestContext.<anonymous> (file:///workspace/Oefenlab-4d/bronnen/rekenlab/optellen-aftrekken/tests/optellen-aftrekken.test.mjs:159:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1382:25)
@@ -356,9 +356,9 @@ test at bronnen/rekenlab/optellen-aftrekken/tests/optellen-aftrekken.test.mjs:15
 test at bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs:307:1
 ✖ Ongeldige invoer en isolatie: integratie in de app; bestaande vaardigheden ongewijzigd (0.869896ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   '2.7.0' !== '2.6.0'
-  
+
       at TestContext.<anonymous> (file:///workspace/Oefenlab-4d/bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs:312:56)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1382:25)
@@ -377,9 +377,9 @@ test at bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs:307:1
 test at bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs:65:1
 ✖ Ontwerp én runtime geregistreerd; ongeldige parameters en hoge seeds (0.316614ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   '2.7.0' !== '2.6.0'
-  
+
       at TestContext.<anonymous> (file:///workspace/Oefenlab-4d/bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs:66:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1382:25)
