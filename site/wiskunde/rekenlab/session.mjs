@@ -1,4 +1,4 @@
-import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,prerequisiteFor} from './skills.mjs';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,percentChangeIds,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
@@ -57,12 +57,12 @@ export class Practice {
   const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:skills[id].variants,last=state.history.at(-1);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:s.generatorVersion==='2.6.0'?v26Variants[id]:skills[id].variants,last=state.history.at(-1);
   let variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   let seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   // Bied echte afrondstructuren op de actuele tier aan, oudste eerst.
   // Geen lager niveau, soepeler beheersingsdrempel of cosmetische nieuwe variant.
-  if(['2.3.0','2.4.0','2.5.0','2.6.0'].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
+  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0'].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
    const structures=['direction','half','carry','chain-trap','judge','boundary'];
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -75,7 +75,7 @@ export class Practice {
    if(!found)throw Error('Afrondstructuur niet bereikbaar op dit niveau');
   }
   // Alle zes conceptuele structuren aanbieden; contextwissels tellen niet als bewijs.
-  if(['rk.v.005','rk.v.009','rk.v.010'].includes(id)){
+  if(['rk.v.005','rk.v.009','rk.v.010',...percentChangeIds].includes(id)){
    const structures=this.config.coveragePolicies[id].allowedStructures.filter(key=>key.startsWith(variant+':'));
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];

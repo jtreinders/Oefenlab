@@ -46,7 +46,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    for(const id of percentIds)for(const tier of [1,2,3,4,5])for(const variant of skills[id].variants){
     const p=new Practice();p.start({skillIds:[id],sessionId:'percent-browser-'+(++serial),seed:122,now:Date.now()});Object.assign(p.session.pending,{tier,variant,seed:Math.imul(serial,2654435761)>>>0});p.internal=null;
     const q=generate(p.session.pending);await load(p);
-    assert.equal((await saved()).session.pending.generatorVersion,'2.6.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal((await saved()).session.pending.generatorVersion,'2.7.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.answer.values.length);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));}
     if(process.env.REKENLAB_SCREENSHOTS&&(tier===5))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
     await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,1);assert.equal(s.session.results[0].correct,true);assert.equal(s.session.results[0].helped,false);

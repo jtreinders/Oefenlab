@@ -28,7 +28,7 @@ test('onafhankelijk orakel voor alle gegenereerde restopgaven',()=>{
  }
 });
 test('alle actieve vaardigheden en varianten hebben vooraf een antwoordvorm zonder antwoordlek',()=>{
- assert.equal(Object.keys(skills).length,47);let count=0;
+ assert.equal(Object.keys(skills).length,52);let count=0;
  for(const skill of Object.values(skills))for(let tier=1;tier<=5;tier++)for(const variant of skill.variants)for(let seed=1;seed<=40;seed++){
   const q=generate({skillId:skill.id,tier,variant,seed}),before=structuredClone(q),p=publicQuestion(q);
   assert.ok(p.answerForm&&p.answerInstruction,skill.id);assert.equal('answer' in p,false);assert.equal('patterns' in p,false);
@@ -38,7 +38,7 @@ test('alle actieve vaardigheden en varianten hebben vooraf een antwoordvorm zond
   if(q.skillId==='a.divide')assert.match(p.answerInstruction,/heel getal.*niets over/);
   count++;
  }
- console.log(`Taal-/vormmatrix: ${count} opgaven, 47 vaardigheden, 5 tiers en alle varianten.`);
+ console.log(`Taal-/vormmatrix: ${count} opgaven, ${Object.keys(skills).length} vaardigheden, 5 tiers en alle varianten.`);
 });
 test('contextzinnen met 1, 2 en meerdere kinderen en voorwerpen',()=>{
  // Afzonderlijke grammaticale templateproef, zonder nieuwe rekengevallen toe te voegen.

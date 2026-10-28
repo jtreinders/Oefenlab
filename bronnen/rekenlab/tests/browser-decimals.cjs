@@ -49,7 +49,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    for(const id of decimalIds)for(const tier of width===1280?[1,2,3,4,5]:[1,5])for(const variant of skills[id].variants){
     const p=new Practice();p.start({skillIds:[id],sessionId:'decimal-browser-'+(++serial),seed:122,now:Date.now()});Object.assign(p.session.pending,{tier,variant,seed:Math.imul(serial,2654435761)>>>0});p.internal=null;
     const q=generate(p.session.pending);await load(p);
-    assert.equal((await saved()).session.pending.generatorVersion,'2.6.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal((await saved()).session.pending.generatorVersion,'2.7.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     if(q.answer.kind==='number'&&q.data.task!=='place')assert.equal(await pg.locator('#answer').getAttribute('inputmode'),'decimal');
     if(q.data.task==='place'){assert.equal(await pg.locator('[data-choice]').count(),0);await pg.locator('#check').click();await pg.locator('#feedback').filter({hasText:/Wijs eerst/}).waitFor();assert.equal((await saved()).session.results.length,0);}
     if(q.presentation==='decimal-numberline'){assert.ok(await pg.locator('#line-description').textContent());assert.equal(await pg.locator('#integer-line').getAttribute('tabindex'),'0');}

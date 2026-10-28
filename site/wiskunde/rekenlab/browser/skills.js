@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {percentChangeRows,percentChangePolicies} from './procentverandering4d/runtime.js';
 import {percentRows,percentPolicies} from './procenten4c/runtime.js';
 import {ratio4bRows,ratio4bPolicies} from './verhoudingen4b/runtime.js';
 import {ratioRows,ratioPolicies} from './verhoudingen/runtime.js';
@@ -216,6 +217,9 @@ for(const s of ratio4bRows){skills[s.id]=s;coveragePolicies[s.id]=ratio4bPolicie
 export const v25Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 export const percentIds=percentRows.map(s=>s.id);
 for(const s of percentRows){skills[s.id]=s;coveragePolicies[s.id]=percentPolicies[s.id];}
+export const v26Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const percentChangeIds=percentChangeRows.map(s=>s.id);
+for(const s of percentChangeRows){skills[s.id]=s;coveragePolicies[s.id]=percentChangePolicies[s.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.

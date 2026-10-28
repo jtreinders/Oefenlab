@@ -61,6 +61,10 @@ export function learnerText(q){
   instruction='Vul alle gelabelde vakken in. Gebruik exacte getallen, komma’s of breuken zoals 1/2.';
   if(['rk.v.010','rk.v.012'].includes(q.skillId))instruction+=' Vul een procentgetal zonder % in.';
  }
+ if(d.percentChangeTerms&&!d.options){
+  instruction='Vul beide gelabelde vakken in. Gebruik exacte getallen, komma’s of breuken. Schrijf geen eenheid in de vakken.';
+  if(['rk.v.015','rk.v.017','rk.v.018'].includes(q.skillId))instruction+=' Een afname krijgt een minteken. Procentgetallen vul je zonder %-teken in.';
+ }
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
  prompt=prompt.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ +/g,' ').trim();
  return {prompt,answerForm:form,answerInstruction:instruction};

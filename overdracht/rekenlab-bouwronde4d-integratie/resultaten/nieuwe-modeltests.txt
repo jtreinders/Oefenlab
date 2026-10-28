@@ -1,0 +1,16 @@
+Procenten: 100000 runtimevragen onafhankelijk exact gecontroleerd.
+✔ 4D runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek (11930.139613ms)
+✔ 4D G1/G2/G3: doorstroming, hintstatus, verbeteringen, herstel en één primair beheersingsfeit (542.845316ms)
+✔ 4D ondersteuning en inhoudelijk bewijs: lager niveau, hints en één structuur zijn onvoldoende (5.522239ms)
+✔ 4D gemengde reeks: tien eerste antwoorden, idempotent, contract 1.0 en geen b.quantity-credit (8.397021ms)
+✔ 4D herhaalde conceptuele fout: concrete feedback en geen verzonnen voorkennisroute (4.130781ms)
+✔ 4D gesloten cohorten: 40/42 doelen blijven gesloten; .008 inactief (0.666085ms)
+✔ 4D echte beheersingsbonnen: vijf nieuwe IDs, permanente bonus en geen tweede beloning na herbeheersing (1417.864494ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13978.629436
