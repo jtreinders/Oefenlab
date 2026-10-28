@@ -20,19 +20,19 @@ function render(){
    const g=svg('g',{'data-layer':laag.id,'data-bron':laag.bron,visibility:actief[laag.id]?'visible':'hidden'});
    scene.append(g);
    const a=assetVoorLaag(laag.id,m), status=controleerAsset(a,laag,m);
-   $('#asset-'+laag.id).textContent=laag.bron+' · '+(laag.id==='weer'?'losse wolk beschikbaar; regen/sneeuw als modelmarkeringen':laag.id==='processen'?'schematische tekstoverlay':status);
+   $('#asset-'+laag.id).textContent=laag.bron+' · '+(laag.id==='weer'?'losse wolk, regen en sneeuw op modelankers':laag.id==='processen'?'schematische tekstoverlay':status);
    if(status==='beschikbaar'){
-     const img=svg('image',{href:a.src,width:1600,height:900,'aria-label':a.alt});
+     const img=svg('image',{href:a.src,width:1600,height:900,'aria-label':a.alt,'data-variant':a.berghoogte??'vast'});
      img.addEventListener('error',()=>{if(!img.isConnected)return;img.remove();$('#asset-'+laag.id).textContent=laag.bron+' · laden mislukt';},{once:true});g.append(img);
    }
    if(laag.id==='weer'){
      const weerbeeld=(type,p,dy)=>{
        const asset=WEERASSETS[type];
-       if(!controleerWeerasset(asset))return;
+       if(!controleerWeerasset(asset))return null;
        const img=svg('image',{href:asset.src,x:x(p)-asset.width/2,y:y(p)-dy-asset.height,
          width:asset.width,height:asset.height,'aria-label':asset.alt,'data-weerasset':type});
        img.addEventListener('error',()=>{if(!img.isConnected)return;img.remove();$('#asset-weer').textContent='model · weerasset laden mislukt; modelmarkeringen blijven';},{once:true});
-       g.append(img);
+       g.append(img);return img;
      };
      // Alleen bestaande modelintervallen. Geen eigen regen- of wolkenberekening.
      const wolkpunten=m.punten.filter(p=>p.wolk);
@@ -43,13 +43,15 @@ function render(){
      }
      m.punten.forEach(p=>{
        if(p.neerslag){
-         weerbeeld(p.neerslag,p,30);
-         const mark=p.neerslag==='sneeuw'?'×':'│';
-         g.append(svg('text',{x:x(p),y:y(p)-45,fill:'#267ca8','font-size':28,'data-neerslag':p.x,'data-soort':p.neerslag},mark));
+         const mark=svg('text',{x:x(p),y:y(p)-45,fill:'#267ca8','font-size':28,'data-neerslag':p.x,'data-soort':p.neerslag,visibility:'hidden'},p.neerslag==='sneeuw'?'×':'│');
+         const img=weerbeeld(p.neerslag,p,30);
+         if(img)img.addEventListener('error',()=>mark.setAttribute('visibility','visible'),{once:true});
+         else mark.setAttribute('visibility','visible');
+         g.append(mark);
        }
      });
    }
-   if(laag.id==='processen')g.append(svg('text',{x:250,y:780,class:'weerlabel'},'Rivier → zee; infiltratie ↓ grondwater (schematisch, nog zonder illustratie)'));
+   if(laag.id==='processen')g.append(svg('text',{x:250,y:780,class:'weerlabel'},'Rivier → zee · infiltratie ↓ grondwater (schematisch)'));
  }
  const s=m.samenvatting, fmt=(n,d=2)=>n.toLocaleString('nl-NL',{maximumFractionDigits:d,minimumFractionDigits:d});
  $('#waarden').replaceChildren();

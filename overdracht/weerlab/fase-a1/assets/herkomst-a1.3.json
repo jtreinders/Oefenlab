@@ -1,0 +1,219 @@
+{
+  "datum": "2026-10-28",
+  "herkomst": "OpenAI image_gen, tijdens opdracht A1.3. Alle schilderwerk met beeldgeneratie geproduceerd; geen externe stockbeelden.",
+  "referentie_origineel": "wide_high_resolution_illustrated_landscape_scene.png ontbreekt; geen visuele overeenkomst geclaimd.",
+  "productie": "Twaalf gegenereerde PNG-bronnen, tien geregistreerde WebP-lagen. Extra bosbronnen verbeteren complete randen; oorspronkelijke vegetatiebronnen leveren de nederzettingen.",
+  "export": "sharp 0.34.5, kwaliteit 94, sRGB; transparante canvasregistratie. Reliëf: modelprofiel als alfamasker over echt geschilderde rots/grond. Water: geschilderde strook geregistreerd op dalend talwegprofiel; schematisch, geen afvoerberekening. Vegetatie: intacte geschilderde bos-/dorpclusters, geen geometrische bomen. Zie export-assets.mjs.",
+  "bewerkbaar": "masters/landschap-500.ora en landschap-3000.ora: zes echte losse landschapslagen, te openen in bijvoorbeeld Krita/GIMP. Wolk/regen/sneeuw blijven bewust losse modelgeplaatste bestanden.",
+  "rechten": "Tijdens opdracht gegenereerd. Gebruiksvoorwaarden van de beeldgeneratiedienst van toepassing; geen onafhankelijke rechtenaudit.",
+  "bestanden": [
+    {
+      "bestand": "zee-kust.webp",
+      "bytes": 19824,
+      "sha256": "66dfc3ff6d5678262103a934e2341ff2f38a2a342523fb5c12ff7a4105455102",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "relief-500.webp",
+      "bytes": 30038,
+      "sha256": "ed6caa647a725ac5404f3a6b96d859e85fa9bf342e792181aada241ac0098a6d",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "relief-3000.webp",
+      "bytes": 137236,
+      "sha256": "da4c06c302fb141412ccdc67875ab8003f81095987dab9192fbd0ec26163f78b",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "water-500.webp",
+      "bytes": 19420,
+      "sha256": "5d95b0a026ca5f02f2bd89b16219cc7ce1132b50c71636b6ad57cb36005b26f7",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "water-3000.webp",
+      "bytes": 57154,
+      "sha256": "30abec4d20d633a629317a3f7a63e5765bdc6a035d20b0c1b5440e1bf0a5ad68",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "vegetatie-500.webp",
+      "bytes": 47170,
+      "sha256": "99254ec5905b7dd643946bc0a7cf648c7fcb27fb5a8c33e230f6d90743687588",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "vegetatie-3000.webp",
+      "bytes": 71628,
+      "sha256": "4e3b4a6731b8c02a963e7df792da422cddf40f32a15d20ed30d109cc910dd006",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "bodem.webp",
+      "bytes": 290672,
+      "sha256": "822b1e84024950d769ae47bd766f60c93557e3b6ea770382933bcbd15b36cdbc",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "regen.webp",
+      "bytes": 2714,
+      "sha256": "ec7482b9c248d714f9898482892d4e2a2405a6d276dd8af12b9b24418ab0e29f",
+      "afmetingen": [
+        64,
+        96
+      ]
+    },
+    {
+      "bestand": "sneeuw.webp",
+      "bytes": 3112,
+      "sha256": "2c121275393e8c0e1d83a1c32749d953e63628b101534950b4b3a8d0cbdc62e8",
+      "afmetingen": [
+        64,
+        96
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/bodem.png",
+      "bytes": 3496110,
+      "sha256": "15216dd01f71ebd10dfa8525e9193b3242e9863f124d712726b7371a28aad5a1",
+      "afmetingen": [
+        2172,
+        724
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/bos-3000.png",
+      "bytes": 2995092,
+      "sha256": "6f500a8d334f8498a89e35a5303d59e23c8cbbf720d2acd3645bad8779a35824",
+      "afmetingen": [
+        1774,
+        887
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/bos-500.png",
+      "bytes": 2908980,
+      "sha256": "51f9ef1b196416745e3b03ae0e79b4362f742f99f57e6257906b83197a102a4a",
+      "afmetingen": [
+        2071,
+        759
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/regen.png",
+      "bytes": 1078618,
+      "sha256": "d3c226541c0a76f0f5f78c22299f3c901296b282ac62659026b6f4a61bb377ba",
+      "afmetingen": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/relief-3000.png",
+      "bytes": 1438292,
+      "sha256": "9547f628886bde3cc9c8c72c48ee7084d8d1d06d9b5f23cf075f1ae59791c130",
+      "afmetingen": [
+        1672,
+        941
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/relief-500.png",
+      "bytes": 338388,
+      "sha256": "481e1c7d734ef85f3ed0163dd60cc8a86581578cd78b9febf47e7bbaa7acdd9f",
+      "afmetingen": [
+        1672,
+        941
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/sneeuw.png",
+      "bytes": 1407576,
+      "sha256": "78f164a2879b48abfb28de43c5c749079833c5d815ca859e9c9013e20c47cf37",
+      "afmetingen": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/vegetatie-3000.png",
+      "bytes": 3171233,
+      "sha256": "5e1292ac8f23acbbe586b5f11255a118d3299dfd79793aa6d191a99fcc1f7811",
+      "afmetingen": [
+        1774,
+        887
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/vegetatie-500.png",
+      "bytes": 2824601,
+      "sha256": "b64080b9fbde200d725232c6a1e07cdad2114755a7cea07ea4a8b50f1077ff81",
+      "afmetingen": [
+        2073,
+        758
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/water-3000.png",
+      "bytes": 700758,
+      "sha256": "adc8aa74700f8f24911b0b93f2e3483ecd9cdb989dfd4e540b3042b3247d8968",
+      "afmetingen": [
+        1672,
+        941
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/water-500.png",
+      "bytes": 206495,
+      "sha256": "04f196096961718ea9ee12864ee67dc7acbcaaaf0e4e10005aef6a11cffcb114",
+      "afmetingen": [
+        1672,
+        941
+      ]
+    },
+    {
+      "bestand": "originelen/a1.3/zee-kust.png",
+      "bytes": 409685,
+      "sha256": "b33db3957288fd54bb7586a7cac380e7f01a126d19d2e0a0597ad1f06ad843a4",
+      "afmetingen": [
+        1672,
+        941
+      ]
+    },
+    {
+      "bestand": "masters/landschap-3000.ora",
+      "bytes": 4406234,
+      "sha256": "ad64b7b4096a5537a95875b8c379f5fda1f2c6c433352199f83f000bee439c8a"
+    },
+    {
+      "bestand": "masters/landschap-500.ora",
+      "bytes": 3180662,
+      "sha256": "62d47b5d2ece7bd162a4e91909ed6b645b76199e7e59bd0f0bd24c5cd5d55a97"
+    }
+  ]
+}

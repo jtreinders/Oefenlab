@@ -8,14 +8,24 @@ export const LAGEN = Object.freeze([
   {id:'weer', naam:'Wolken en neerslag', bron:'model'},
   {id:'processen', naam:'Procespijlen en labels', bron:'schematisch'}
 ]);
-// Geen verzonnen assetpaden. Leveranciers vullen dit contract met echte exports.
+const laagasset=(naam,alt,extra={})=>Object.freeze({src:'assets/'+naam+'.webp',alt,width:1600,height:900,atmosfeerIngebakken:false,...extra});
+const varianten=(naam,alt,extra={})=>Object.freeze({varianten:Object.freeze(Object.fromEntries([500,3000].map(h=>[h,laagasset(naam+'-'+h,alt+' · '+h+' m',{berghoogte:h,...extra})])))});
 export const ASSETS = Object.freeze({
-  lucht:{src:'assets/lucht.webp',alt:'Wolkenloze geschilderde lucht; decoratief',width:1600,height:900,atmosfeerIngebakken:false}
+  lucht:laagasset('lucht','Wolkenloze geschilderde lucht; decoratief'),
+  zee:laagasset('zee-kust','Geschilderde zee met ondiepten, branding en zand-/rotskust; schematisch'),
+  relief:varianten('relief','Geschilderd reliëf met exact modelprofiel',{profielContract:'weerlab-v1'}),
+  water:varianten('water','Geschilderde rivier naar zee; afvoer schematisch'),
+  vegetatie:varianten('vegetatie','Bossen, akkers en kleine nederzettingen; decoratief'),
+  bodem:laagasset('bodem','Bodemdoorsnede met grond- en gesteentelagen; grondwater schematisch')
 });
-// Transparante symbolen worden per modelpunt geplaatst, nooit als vaste weerplaat.
-export const WEERASSETS = Object.freeze({wolk:{src:'assets/wolk.webp',alt:'Losse geschilderde wolk op berekende condensatiepositie; omvang schematisch',width:160,height:80}, regen:null, sneeuw:null});
+export const WEERASSETS = Object.freeze({
+  wolk:{src:'assets/wolk.webp',alt:'Losse geschilderde wolk op berekende condensatiepositie; omvang schematisch',width:160,height:80},
+  regen:{src:'assets/regen.webp',alt:'Regendruppels op modelneerslagpunt',width:18,height:40},
+  sneeuw:{src:'assets/sneeuw.webp',alt:'Sneeuwvlokken bij modelneerslag en pakkettemperatuur onder nul',width:18,height:36}
+});
 export function assetVoorLaag(id, model) {
-  return id==='relief' ? ASSETS.relief?.varianten?.[model.invoer.berghoogte] : ASSETS[id];
+  const asset=ASSETS[id];
+  return asset?.varianten ? asset.varianten[model.invoer.berghoogte] : asset;
 }
 export function controleerWeerasset(asset) {
   return !!asset?.src && !!asset?.alt && Number.isFinite(asset.width) && asset.width>0 &&

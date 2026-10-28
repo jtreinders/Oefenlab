@@ -1,5 +1,7 @@
 # Illustraties aanleveren voor A1.1
 
+Actueel A1.3: alle tien ontbrekende illustratie-exports zijn gemaakt en gekoppeld, inclusief beide reliëf-/water-/vegetatievarianten. Zie `OVERDRACHT-A1.3.md`, `assets/herkomst-a1.3.json` en de bewerkbare masters in `assets/masters/`. Het oorspronkelijke referentie-PNG blijft ontbreken; visuele beoordeling door de opdrachtgever staat open.
+
 Vervolg A1.2: lucht en losse wolk zijn nu daadwerkelijk gekoppeld. Zie `assets/herkomst.json` voor identiteit en `BEELDPRODUCTIE-A1.2.md` voor concrete opdrachten voor de ontbrekende lagen, hoogteafhankelijke rivier/vegetatie en exacte profielankers. Het originele referentiepanorama blijft ontbreken. Onderstaande registratieafspraken blijven gelden.
 
 De exacte referentie-PNG van 27 oktober ontbreekt. Oudere JPG’s en de bewaarde `landschap.svg` zijn geen vervanging. De SVG blijft uitsluitend historisch aanwezig en wordt nergens geladen.
