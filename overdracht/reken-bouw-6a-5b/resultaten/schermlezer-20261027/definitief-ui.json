@@ -1,0 +1,32 @@
+[
+  {
+    "route": "rekenen/start/index.html",
+    "current": "start",
+    "keyboard": true,
+    "helpFocus": true
+  },
+  {
+    "route": "wiskunde/rekenlab/index.html",
+    "current": "rekenen",
+    "keyboard": true,
+    "helpFocus": true
+  },
+  {
+    "route": "wiskunde/rekenhuis/index.html",
+    "current": "huis",
+    "keyboard": true,
+    "helpFocus": true
+  },
+  {
+    "route": "wiskunde/rekenhuis/index.html#winkel",
+    "current": "winkel",
+    "keyboard": true,
+    "helpFocus": true
+  },
+  {
+    "route": "wiskunde/rekenhuis/album.html",
+    "current": "album",
+    "keyboard": true,
+    "helpFocus": true
+  }
+]

@@ -1,4 +1,9 @@
 name: NaSk Startlab
+# Zuinig met minuten:
+# - Pull request (niet als concept) die het NaSk Startlab verandert: alleen leerdoelen en
+#   overeenstemming bron/site controleren, zonder browser.
+# - De browsertest draait in "Nachtcontrole en publicatie", alleen als het NaSk Startlab sinds de
+#   vorige publicatie veranderd is. Met de hand kan ook via "Run workflow".
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -6,43 +11,42 @@ on:
       - 'bronnen/nask-startlab/**'
       - 'site/natuurkunde/nask-startlab/**'
       - '.github/workflows/nask-startlab.yml'
-  push:
-    branches: ['feature/nask-startlab']
-    paths:
-      - 'bronnen/nask-startlab/**'
-      - 'site/natuurkunde/nask-startlab/**'
-      - '.github/workflows/nask-startlab.yml'
+  workflow_dispatch:
+  workflow_call:
+concurrency:
+  group: nask-startlab-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   leerdoelen-en-browser:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
       - name: Leerdoelen en overeenstemming bron/site controleren
+        timeout-minutes: 3
         run: python3 bronnen/nask-startlab/build.py --check
-      - name: Browser installeren
-        run: |
-          pip install playwright==1.47.0
-          python3 -m playwright install --with-deps chromium
+      - name: Browser klaarzetten
+        if: github.event_name != 'pull_request'
+        uses: ./.github/actions/browser
+        with:
+          versie: 1.47.0
+          python: 'true'
       - name: App en 2D/3D in de browser testen
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 8
         run: |
           python3 -m http.server 8770 --bind 127.0.0.1 --directory site >/tmp/nask-http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
           python3 bronnen/nask-startlab/tests/browser.py
       - name: Schermafbeeldingen bewaren
-        if: always()
+        if: failure() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: nask-startlab-beelden
           path: /tmp/nask-startlab-tests/
           if-no-files-found: ignore
+          retention-days: 7

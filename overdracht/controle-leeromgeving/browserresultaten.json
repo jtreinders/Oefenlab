@@ -1,0 +1,3348 @@
+[
+  {
+    "id": "stoffenlab",
+    "bestand": "../scheikunde/stoffenlab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "t": "Je kunt een stof herkennen aan zijn stofeigenschappen."
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "t": "Je kunt de gevarensymbolen benoemen en informatie over veilig werken opzoeken."
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "t": "Je kunt rekenen met dichtheid."
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "t": "Je kunt met het deeltjesmodel uitleggen wat snelheid en aantrekkingskracht van moleculen doen."
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "t": "Je kunt de fasen, de toestandsaanduidingen en de zes faseovergangen benoemen."
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "t": "Je kunt uitleggen wat een zuivere stof en wat een mengsel is, met voorbeelden."
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "t": "Je kunt aan smeltpunt, kookpunt of een traject zien of iets zuiver is of een mengsel."
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "t": "Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen."
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "t": "Je kunt uitleggen wat een chemische reactie is en een reactieschema opstellen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=eig&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=eig&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=eig&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=vw&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=vw&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=vw&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=rho&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=rho&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=rho&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=kt&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=kt&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=kt&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=re&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=re&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=re&tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../scheikunde/stoffenlab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=stoffenlab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "t": "Je kunt een stof herkennen aan zijn stofeigenschappen."
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "t": "Je kunt de gevarensymbolen benoemen en informatie over veilig werken opzoeken."
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "t": "Je kunt rekenen met dichtheid."
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "t": "Je kunt met het deeltjesmodel uitleggen wat snelheid en aantrekkingskracht van moleculen doen."
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "t": "Je kunt de fasen, de toestandsaanduidingen en de zes faseovergangen benoemen."
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "t": "Je kunt uitleggen wat een zuivere stof en wat een mengsel is, met voorbeelden."
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "t": "Je kunt aan smeltpunt, kookpunt of een traject zien of iets zuiver is of een mengsel."
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "t": "Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen."
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "t": "Je kunt uitleggen wat een chemische reactie is en een reactieschema opstellen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=eig&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=eig&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:eig",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=eig&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=vw&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=vw&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:veilig",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=vw&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=rho&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=rho&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:rho",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=rho&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:deeltjes",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:fasen",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=fa&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=kt&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=kt&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:traject",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=kt&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=re&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=re&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:reactie",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=re&tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../scheikunde/stoffenlab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=stoffenlab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "scheidingslab",
+    "bestand": "../scheikunde/scheidingslab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "t": "Je kunt uitleggen wat een zuivere stof en wat een mengsel is, met voorbeelden."
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "t": "Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen."
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "t": "Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "stap": 0,
+            "url": "../scheikunde/scheidingslab.html"
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "stap": 1,
+            "url": "../scheikunde/scheidingslab.html"
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "stap": 2,
+            "url": "../scheikunde/scheidingslab.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../scheikunde/scheidingslab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=scheidingslab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "t": "Je kunt uitleggen wat een zuivere stof en wat een mengsel is, met voorbeelden."
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "t": "Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen."
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "t": "Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:zuiver",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=zm&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 0,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 1,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:mengsels",
+            "stap": 2,
+            "url": "../scheikunde/stoffenlab.html?onderdeel=mg&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "stap": 0,
+            "url": "../scheikunde/scheidingslab.html"
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "stap": 1,
+            "url": "../scheikunde/scheidingslab.html"
+          },
+          {
+            "key": "stoffen-en-mengsels:scheiden",
+            "stap": 2,
+            "url": "../scheikunde/scheidingslab.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../scheikunde/scheidingslab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=scheidingslab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "deeltjeslab",
+    "bestand": "../scheikunde/deeltjeslab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "t": "Je kunt ontleden en scheiden uit elkaar houden, elementen en verbindingen herkennen en de symbolen van de bekendste elementen noteren."
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "t": "Je kunt met het periodiek systeem werken: metalen en niet-metalen, groepen en perioden, edelgassen, halogenen en de zeven twee-atomige elementen."
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "t": "Je kunt de bouw van een atoom beschrijven en gegevens uit een tekening van een atoom aflezen."
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "t": "Je kunt uitleggen hoe positieve en negatieve ionen ontstaan en de namen en formules van ionen geven."
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "t": "Je kunt uitleggen wat het verschil is tussen een metaal, een moleculaire stof en een zout (vrije, gedeelde of afgegeven elektronen)."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=at&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=at&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=at&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=io&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=io&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=io&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../scheikunde/deeltjeslab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=deeltjeslab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "t": "Je kunt ontleden en scheiden uit elkaar houden, elementen en verbindingen herkennen en de symbolen van de bekendste elementen noteren."
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "t": "Je kunt met het periodiek systeem werken: metalen en niet-metalen, groepen en perioden, edelgassen, halogenen en de zeven twee-atomige elementen."
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "t": "Je kunt de bouw van een atoom beschrijven en gegevens uit een tekening van een atoom aflezen."
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "t": "Je kunt uitleggen hoe positieve en negatieve ionen ontstaan en de namen en formules van ionen geven."
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "t": "Je kunt uitleggen wat het verschil is tussen een metaal, een moleculaire stof en een zout (vrije, gedeelde of afgegeven elektronen)."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:elem",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sv&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ps",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=ps&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=at&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=at&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:atoom",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=at&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=io&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=io&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:ion",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=io&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "stap": 0,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "stap": 1,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:soort",
+            "stap": 2,
+            "url": "../scheikunde/deeltjeslab.html?onderdeel=sz&tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../scheikunde/deeltjeslab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=deeltjeslab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "meetlab",
+    "bestand": "../scheikunde/meetlab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "t": "Je kunt werken met grootheden en eenheden, omrekenen, machten van tien en significante cijfers."
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "t": "Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "stap": 0,
+            "url": "../scheikunde/meetlab.html?onderdeel=sc&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "stap": 1,
+            "url": "../scheikunde/meetlab.html?onderdeel=sc&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "stap": 2,
+            "url": "../scheikunde/meetlab.html?onderdeel=sc&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "stap": 0,
+            "url": "../scheikunde/meetlab.html"
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "stap": 1,
+            "url": "../scheikunde/meetlab.html?tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "stap": 2,
+            "url": "../scheikunde/meetlab.html?tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../scheikunde/meetlab.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "t": "Je kunt werken met grootheden en eenheden, omrekenen, machten van tien en significante cijfers."
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "t": "Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "stap": 0,
+            "url": "../scheikunde/meetlab.html?onderdeel=sc&tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "stap": 1,
+            "url": "../scheikunde/meetlab.html?onderdeel=sc&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:reken",
+            "stap": 2,
+            "url": "../scheikunde/meetlab.html?onderdeel=sc&tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "stap": 0,
+            "url": "../scheikunde/meetlab.html"
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "stap": 1,
+            "url": "../scheikunde/meetlab.html?tab=oefen"
+          },
+          {
+            "key": "stoffen-en-mengsels:procent",
+            "stap": 2,
+            "url": "../scheikunde/meetlab.html?tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../scheikunde/meetlab.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "formulelab",
+    "bestand": "../scheikunde/formulelab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "t": "Je kunt de verhoudingsformule en de naam van een zout opstellen, ook met samengestelde ionen."
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "t": "Je kunt de naam en formule van een moleculaire stof opstellen met Griekse telwoorden."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "stap": 0,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "stap": 1,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "stap": 2,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "stap": 0,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "stap": 1,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "stap": 2,
+            "url": "../scheikunde/formulelab.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../scheikunde/formulelab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=formulelab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "t": "Je kunt de verhoudingsformule en de naam van een zout opstellen, ook met samengestelde ionen."
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "t": "Je kunt de naam en formule van een moleculaire stof opstellen met Griekse telwoorden."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "stap": 0,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "stap": 1,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:zout",
+            "stap": 2,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "stap": 0,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "stap": 1,
+            "url": "../scheikunde/formulelab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:molnaam",
+            "stap": 2,
+            "url": "../scheikunde/formulelab.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../scheikunde/formulelab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=formulelab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "reactielab",
+    "bestand": "../scheikunde/reactielab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "t": "Je kunt atomen tellen in een reactievergelijking en een reactievergelijking kloppend maken."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "stap": 0,
+            "url": "../scheikunde/reactielab.html?tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "stap": 1,
+            "url": "../scheikunde/reactielab.html?tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "stap": 2,
+            "url": "../scheikunde/reactielab.html?tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../scheikunde/reactielab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=reactielab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "t": "Je kunt atomen tellen in een reactievergelijking en een reactievergelijking kloppend maken."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "stap": 0,
+            "url": "../scheikunde/reactielab.html?tab=uitleg"
+          },
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "stap": 1,
+            "url": "../scheikunde/reactielab.html?tab=oefen"
+          },
+          {
+            "key": "stoffen-en-deeltjes:kloppend",
+            "stap": 2,
+            "url": "../scheikunde/reactielab.html?tab=oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../scheikunde/reactielab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=reactielab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "massalab",
+    "bestand": "../scheikunde/massalab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "t": "Je kunt de molecuulmassa en het massapercentage van een atoomsoort berekenen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "stap": 0,
+            "url": "../scheikunde/massalab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "stap": 1,
+            "url": "../scheikunde/massalab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "stap": 2,
+            "url": "../scheikunde/massalab.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../scheikunde/massalab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=massalab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "t": "Je kunt de molecuulmassa en het massapercentage van een atoomsoort berekenen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "stap": 0,
+            "url": "../scheikunde/massalab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "stap": 1,
+            "url": "../scheikunde/massalab.html"
+          },
+          {
+            "key": "stoffen-en-deeltjes:massa",
+            "stap": 2,
+            "url": "../scheikunde/massalab.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../scheikunde/massalab.html",
+        "labknoppen": [
+          {
+            "href": "../leren/index.html?lab=massalab",
+            "visible": true,
+            "role": null
+          }
+        ],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "bloedsomlooplab",
+    "bestand": "../biologie/bloedsomloop/bloedsomlooplab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "t": "Je kunt beschrijven hoe het bloed door het lichaam stroomt, en slagaders, aders en haarvaten benoemen."
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "t": "Je kunt de delen van het hart benoemen en beschrijven hoe het bloed erdoor stroomt."
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "t": "Je kunt benoemen waar bloed uit bestaat, wat elk deel doet en hoe zuurstof vervoerd wordt."
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "t": "Je kunt uitleggen hoe stoffen bij je cellen komen en weer afgevoerd worden, en wat de lever en de nieren doen."
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "t": "Je kunt uitleggen hoe je lichaam ziekteverwekkers afweert en hoe je ziekten voorkomt."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../biologie/bloedsomloop/bloedsomlooplab.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "t": "Je kunt beschrijven hoe het bloed door het lichaam stroomt, en slagaders, aders en haarvaten benoemen."
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "t": "Je kunt de delen van het hart benoemen en beschrijven hoe het bloed erdoor stroomt."
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "t": "Je kunt benoemen waar bloed uit bestaat, wat elk deel doet en hoe zuurstof vervoerd wordt."
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "t": "Je kunt uitleggen hoe stoffen bij je cellen komen en weer afgevoerd worden, en wat de lever en de nieren doen."
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "t": "Je kunt uitleggen hoe je lichaam ziekteverwekkers afweert en hoe je ziekten voorkomt."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:omloop",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:hart",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:bloed",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:transport",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "stap": 0,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html"
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "stap": 1,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          },
+          {
+            "key": "hart-en-bloedvaten:afweer",
+            "stap": 2,
+            "url": "../biologie/bloedsomloop/bloedsomlooplab.html#oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../biologie/bloedsomloop/bloedsomlooplab.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "spijsverteringslab",
+    "bestand": "../biologie/spijsvertering/spijsverteringslab.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "t": "Je kunt de organen van het verteringsstelsel en hun taken noemen."
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "t": "Je kunt uitleggen hoe voedsel verteerd en in het bloed opgenomen wordt."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "stap": 0,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html"
+          },
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "stap": 1,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          },
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "stap": 2,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "stap": 0,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html"
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "stap": 1,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "stap": 2,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../biologie/spijsvertering/spijsverteringslab.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "t": "Je kunt de organen van het verteringsstelsel en hun taken noemen."
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "t": "Je kunt uitleggen hoe voedsel verteerd en in het bloed opgenomen wordt."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "braindump": true,
+            "flashcards": true,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "stap": 0,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html"
+          },
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "stap": 1,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          },
+          {
+            "key": "voeding-en-vertering:stelsel",
+            "stap": 2,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "stap": 0,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html"
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "stap": 1,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          },
+          {
+            "key": "voeding-en-vertering:vertering",
+            "stap": 2,
+            "url": "../biologie/spijsvertering/spijsverteringslab.html#oefen"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../biologie/spijsvertering/spijsverteringslab.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "krachten-tekenen",
+    "bestand": "../natuurkunde/krachten/krachten-tekenen.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "krachten:begrip",
+            "t": "Je kent krachtbegrippen en krachtsoorten."
+          },
+          {
+            "key": "krachten:pijlen",
+            "t": "Je kunt aangrijpingspunt, richting, zin en grootte weergeven."
+          },
+          {
+            "key": "krachten:schalen",
+            "t": "Je kunt met een krachtenschaal rekenen en tekenen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:begrip",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "krachten:pijlen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "krachten:schalen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:begrip",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#uitleg"
+          },
+          {
+            "key": "krachten:begrip",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#uitleg"
+          },
+          {
+            "key": "krachten:begrip",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#uitleg"
+          },
+          {
+            "key": "krachten:pijlen",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau4"
+          },
+          {
+            "key": "krachten:pijlen",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau4"
+          },
+          {
+            "key": "krachten:pijlen",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau4"
+          },
+          {
+            "key": "krachten:schalen",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau5"
+          },
+          {
+            "key": "krachten:schalen",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau5"
+          },
+          {
+            "key": "krachten:schalen",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau5"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../natuurkunde/krachten/krachten-tekenen.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "krachten:begrip",
+            "t": "Je kent krachtbegrippen en krachtsoorten."
+          },
+          {
+            "key": "krachten:pijlen",
+            "t": "Je kunt aangrijpingspunt, richting, zin en grootte weergeven."
+          },
+          {
+            "key": "krachten:schalen",
+            "t": "Je kunt met een krachtenschaal rekenen en tekenen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:begrip",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "krachten:pijlen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "krachten:schalen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:begrip",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#uitleg"
+          },
+          {
+            "key": "krachten:begrip",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#uitleg"
+          },
+          {
+            "key": "krachten:begrip",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#uitleg"
+          },
+          {
+            "key": "krachten:pijlen",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau4"
+          },
+          {
+            "key": "krachten:pijlen",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau4"
+          },
+          {
+            "key": "krachten:pijlen",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau4"
+          },
+          {
+            "key": "krachten:schalen",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau5"
+          },
+          {
+            "key": "krachten:schalen",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau5"
+          },
+          {
+            "key": "krachten:schalen",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-tekenen.html#niveau5"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../natuurkunde/krachten/krachten-tekenen.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "krachten-samenstellen",
+    "bestand": "../natuurkunde/krachten/krachten-samenstellen.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "krachten:resultante",
+            "t": "Je kunt krachten samenstellen, ontbinden en evenwicht beoordelen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:resultante",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:resultante",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart"
+          },
+          {
+            "key": "krachten:resultante",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart"
+          },
+          {
+            "key": "krachten:resultante",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../natuurkunde/krachten/krachten-samenstellen.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "krachten:resultante",
+            "t": "Je kunt krachten samenstellen, ontbinden en evenwicht beoordelen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:resultante",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:resultante",
+            "stap": 0,
+            "url": "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart"
+          },
+          {
+            "key": "krachten:resultante",
+            "stap": 1,
+            "url": "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart"
+          },
+          {
+            "key": "krachten:resultante",
+            "stap": 2,
+            "url": "../natuurkunde/krachten/krachten-samenstellen.html#kopstaart"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../natuurkunde/krachten/krachten-samenstellen.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "hefbomen-katrollen",
+    "bestand": "../natuurkunde/hefbomen-katrollen.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "krachten:momenten",
+            "t": "Je kunt momenten en hefbomen berekenen."
+          },
+          {
+            "key": "krachten:katrollen",
+            "t": "Je kunt krachten, afstanden en arbeid bij ideale takels bepalen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:momenten",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "krachten:katrollen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:momenten",
+            "stap": 0,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:momenten",
+            "stap": 1,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:momenten",
+            "stap": 2,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:katrollen",
+            "stap": 0,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:katrollen",
+            "stap": 1,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:katrollen",
+            "stap": 2,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../natuurkunde/hefbomen-katrollen.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "krachten:momenten",
+            "t": "Je kunt momenten en hefbomen berekenen."
+          },
+          {
+            "key": "krachten:katrollen",
+            "t": "Je kunt krachten, afstanden en arbeid bij ideale takels bepalen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:momenten",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "krachten:katrollen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:momenten",
+            "stap": 0,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:momenten",
+            "stap": 1,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:momenten",
+            "stap": 2,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:katrollen",
+            "stap": 0,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:katrollen",
+            "stap": 1,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          },
+          {
+            "key": "krachten:katrollen",
+            "stap": 2,
+            "url": "../natuurkunde/hefbomen-katrollen.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../natuurkunde/hefbomen-katrollen.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "druk",
+    "bestand": "../natuurkunde/druk.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "krachten:druk",
+            "t": "Je kunt druk en de totale contactoppervlakte berekenen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:druk",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:druk",
+            "stap": 0,
+            "url": "../natuurkunde/druk.html"
+          },
+          {
+            "key": "krachten:druk",
+            "stap": 1,
+            "url": "../natuurkunde/druk.html"
+          },
+          {
+            "key": "krachten:druk",
+            "stap": 2,
+            "url": "../natuurkunde/druk.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../natuurkunde/druk.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "krachten:druk",
+            "t": "Je kunt druk en de totale contactoppervlakte berekenen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "krachten:druk",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "krachten:druk",
+            "stap": 0,
+            "url": "../natuurkunde/druk.html"
+          },
+          {
+            "key": "krachten:druk",
+            "stap": 1,
+            "url": "../natuurkunde/druk.html"
+          },
+          {
+            "key": "krachten:druk",
+            "stap": 2,
+            "url": "../natuurkunde/druk.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../natuurkunde/druk.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "vergelijkingen",
+    "bestand": "../wiskunde/vergelijkingen/index.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "t": "Je kunt eenvoudige lineaire vergelijkingen oplossen."
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "t": "Je kunt vergelijkingen met de letter aan beide kanten oplossen."
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "t": "Je kunt vergelijkingen met haakjes en breuken oplossen."
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "t": "Je kunt balansbewerkingen en equivalente stappen gebruiken."
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "t": "Je kunt een tabel bij een formule maken."
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "t": "Je kunt een grafiek bij een formule tekenen."
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "t": "Je kunt snijpunten bepalen."
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "t": "Je kunt een oplossing met proefwaarden inklemmen."
+          },
+          {
+            "key": "vergelijkingen:context",
+            "t": "Je kunt een oplossing in een context uitleggen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:context",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/2-balans.html"
+          },
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/2-balans.html"
+          },
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/2-balans.html"
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/4-beide-kanten.html"
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/4-beide-kanten.html"
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/4-beide-kanten.html"
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/index.html"
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/index.html"
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/index.html"
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/balansmethode.html"
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/balansmethode.html"
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/balansmethode.html"
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/grafieken.html"
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/grafieken.html"
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/grafieken.html"
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/inklemmen.html"
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/inklemmen.html"
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/inklemmen.html"
+          },
+          {
+            "key": "vergelijkingen:context",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/7-door-elkaar.html"
+          },
+          {
+            "key": "vergelijkingen:context",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/7-door-elkaar.html"
+          },
+          {
+            "key": "vergelijkingen:context",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/7-door-elkaar.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../wiskunde/vergelijkingen/index.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "t": "Je kunt eenvoudige lineaire vergelijkingen oplossen."
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "t": "Je kunt vergelijkingen met de letter aan beide kanten oplossen."
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "t": "Je kunt vergelijkingen met haakjes en breuken oplossen."
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "t": "Je kunt balansbewerkingen en equivalente stappen gebruiken."
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "t": "Je kunt een tabel bij een formule maken."
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "t": "Je kunt een grafiek bij een formule tekenen."
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "t": "Je kunt snijpunten bepalen."
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "t": "Je kunt een oplossing met proefwaarden inklemmen."
+          },
+          {
+            "key": "vergelijkingen:context",
+            "t": "Je kunt een oplossing in een context uitleggen."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vergelijkingen:context",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/2-balans.html"
+          },
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/2-balans.html"
+          },
+          {
+            "key": "vergelijkingen:eenvoudig",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/2-balans.html"
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/4-beide-kanten.html"
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/4-beide-kanten.html"
+          },
+          {
+            "key": "vergelijkingen:beide",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/4-beide-kanten.html"
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/index.html"
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/index.html"
+          },
+          {
+            "key": "vergelijkingen:haakjes",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/index.html"
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/balansmethode.html"
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/balansmethode.html"
+          },
+          {
+            "key": "vergelijkingen:balans",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/balansmethode.html"
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:tabellen",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:grafieken",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/lijnen.html"
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/grafieken.html"
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/grafieken.html"
+          },
+          {
+            "key": "vergelijkingen:snijpunt",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/grafieken.html"
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/inklemmen.html"
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/inklemmen.html"
+          },
+          {
+            "key": "vergelijkingen:inklemmen",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/inklemmen.html"
+          },
+          {
+            "key": "vergelijkingen:context",
+            "stap": 0,
+            "url": "../wiskunde/vergelijkingen/7-door-elkaar.html"
+          },
+          {
+            "key": "vergelijkingen:context",
+            "stap": 1,
+            "url": "../wiskunde/vergelijkingen/7-door-elkaar.html"
+          },
+          {
+            "key": "vergelijkingen:context",
+            "stap": 2,
+            "url": "../wiskunde/vergelijkingen/7-door-elkaar.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../wiskunde/vergelijkingen/index.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  },
+  {
+    "id": "vlakke-figuren",
+    "bestand": "../wiskunde/vlakke-figuren/index.html",
+    "metingen": [
+      {
+        "breedte": 1280,
+        "leerdoelen": [
+          {
+            "key": "vlakke-figuren:namen",
+            "t": "Je kunt vlakke figuren herkennen en hun eigenschappen noemen."
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "t": "Je kunt hoeken berekenen en evenwijdigheid en symmetrie gebruiken."
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "t": "Je kunt omtrek en oppervlakte berekenen."
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "t": "Je kunt rekenen met samengestelde figuren."
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "t": "Je kunt ontbrekende afmetingen berekenen."
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "t": "Je kunt rekenen met schaal en vergrotingsfactor."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "vlakke-figuren:namen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "vlakke-figuren:namen",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/namen.html"
+          },
+          {
+            "key": "vlakke-figuren:namen",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/namen.html"
+          },
+          {
+            "key": "vlakke-figuren:namen",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/namen.html"
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/hoeken-vierhoek.html"
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/hoeken-vierhoek.html"
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/hoeken-vierhoek.html"
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 1280,
+        "terug": "../wiskunde/vlakke-figuren/index.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      },
+      {
+        "breedte": 390,
+        "leerdoelen": [
+          {
+            "key": "vlakke-figuren:namen",
+            "t": "Je kunt vlakke figuren herkennen en hun eigenschappen noemen."
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "t": "Je kunt hoeken berekenen en evenwijdigheid en symmetrie gebruiken."
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "t": "Je kunt omtrek en oppervlakte berekenen."
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "t": "Je kunt rekenen met samengestelde figuren."
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "t": "Je kunt ontbrekende afmetingen berekenen."
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "t": "Je kunt rekenen met schaal en vergrotingsfactor."
+          }
+        ],
+        "strategieen": [
+          {
+            "key": "vlakke-figuren:namen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "braindump": true,
+            "flashcards": false,
+            "toets": true,
+            "inoefenen": true
+          }
+        ],
+        "links": [
+          {
+            "key": "vlakke-figuren:namen",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/namen.html"
+          },
+          {
+            "key": "vlakke-figuren:namen",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/namen.html"
+          },
+          {
+            "key": "vlakke-figuren:namen",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/namen.html"
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/hoeken-vierhoek.html"
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/hoeken-vierhoek.html"
+          },
+          {
+            "key": "vlakke-figuren:hoeken",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/hoeken-vierhoek.html"
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:maten",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:samen",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:ontbreekt",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "stap": 0,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "stap": 1,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          },
+          {
+            "key": "vlakke-figuren:schaal",
+            "stap": 2,
+            "url": "../wiskunde/vlakke-figuren/index.html"
+          }
+        ],
+        "sessies": 8,
+        "leeromgeving_scrollWidth": 390,
+        "terug": "../wiskunde/vlakke-figuren/index.html",
+        "labknoppen": [],
+        "js": [],
+        "ontbreekt": [],
+        "extern": []
+      }
+    ]
+  }
+]
