@@ -1,0 +1,6 @@
+PASS chromium 375px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 390px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 430px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 768px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 1280px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS 15 antwoordtoestandscenario's
