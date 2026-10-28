@@ -50,6 +50,8 @@ nav.tabs button[aria-selected="true"]{background:var(--vak);border-color:var(--v
 .left{min-width:0;display:grid;gap:14px}
 .viewer-card{position:sticky;top:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
 @media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}.viewer-card{position:relative;top:0;order:-1}}
+/* beeldkaart met binnenruimte (Titreerlab, Buffers): kop, keuzeknop, beeld en knoppen onder elkaar */
+.viewer-card.pad{padding:14px 16px;display:grid;gap:10px}
 
 /* ---------- het beeld ---------- */
 .stage{position:relative;height:min(62vh,520px);min-height:260px;touch-action:none}
@@ -69,6 +71,13 @@ nav.tabs button[aria-selected="true"]{background:var(--vak);border-color:var(--v
 .caption .hand{color:var(--vak)}
 .zlabel{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 .pbox{width:100%;height:auto;display:block;border-radius:6px}
+.pinhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hseg button{padding:.15em .7em;font-size:.85rem}
+.grafiek{display:block;width:100%;max-width:520px;height:auto}
+/* knoppen onder een vat of buret: titel + kleine regel eronder ("1 druppel / 0,05 mL") */
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl .btn{display:grid;line-height:1.15;text-align:center;flex:1 1 120px}
+.ctl .btn small{font-weight:400;font-size:.75rem;opacity:.85}
 /* deeltjes in de legenda (zelfde kleuren als gedeeld/deeltjes.js) */
 .pk.w{background:#e8343c;box-shadow:5px -3px 0 -2px #fff,5px -3px 0 -1px #1d211c}
 .pk.h{background:#fff;width:.55em;height:.55em}
@@ -105,7 +114,7 @@ h3{font-size:1.35rem;display:flex;align-items:center;gap:10px}
 select{min-height:44px;width:100%;max-width:100%;padding:.4em .6em;border-radius:10px;border:2px solid var(--line);background:var(--card)}
 input[type=range]{accent-color:var(--vak);width:100%}
 .seg,.vseg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:22px;overflow:hidden;justify-self:start}
-.vseg{display:flex}
+.vseg{display:flex;justify-self:stretch}
 .seg button,.vseg button{flex:1 1 auto;border:0;background:var(--card);padding:.2em 1em;cursor:pointer;font-weight:700;min-height:44px}
 .seg button[aria-pressed="true"],.vseg button[aria-pressed="true"]{background:var(--wash);color:var(--ink);box-shadow:inset 0 0 0 2px var(--vak)}
 

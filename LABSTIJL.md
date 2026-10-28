@@ -303,7 +303,7 @@ Regels:
 | Meetlab | B | Kalam | ja | nee | **nee** |
 | Titreerlab | A-kleuren, sinds 28-10 altijd licht | Atkinson | ja | nee | **nee** |
 | Massalab | A | Atkinson | ja | **ja** | ja |
-| Buffers | B (eigen `stijl.css`) | Atkinson | eigen pauzeknop | nee | **nee** |
+| Buffers (index, Titreren, Bloed) | B — **eerste lab op `lab.css` + `deeltjes.js`** | Kalam | eigen pauzeknop | nee | **nee** |
 | Gaslab, Materialenlab (natuurkunde) | B | Kalam | ja | nee | **nee** |
 
 ## 13. Checklist voor een nieuw of vernieuwd lab

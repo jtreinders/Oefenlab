@@ -6,6 +6,7 @@
 <title>Bufferpracticum – Titreren</title>
 <meta name="description" content="Vergelijk titreren met en zonder buffer op 6-vwo-niveau.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="./stijl.css">
 <link rel="icon" href="data:,">
 <style>
@@ -55,12 +56,12 @@
       <div class="veld"><label class="lbl" for="added">Toegevoegd NaOH (mL)</label><input id="added" type="range" min="0" max="50" step="0.05" value="0"></div>
       <div class="row"><button type="button" class="btn" id="start">Starten</button><button type="button" class="btn sec" id="pause">Pauzeren</button><button type="button" class="btn sec" id="reset">Opnieuw beginnen</button></div>
       <p id="status" class="fb info" role="status"></p>
-      <div class="kop"><span class="small">Meetwaarden en model</span>
-        <details class="info"><summary aria-label="Toon meetwaarden en model"><span aria-hidden="true">?</span></summary><div><p id="values"></p><p>Vast bij 25 °C: pKz = 4,76; reken-Kz = 1,738 × 10⁻⁵. Ideale concentraties, geen activiteitscorrectie of kinetiek. De blauwe vloeistof is een schematische markering: echte NaOH is kleurloos.</p></div></details></div>
+      <div class="kop"><span class="small">Meetwaarden</span>
+        <details class="info"><summary aria-label="Toon meetwaarden en model"><span aria-hidden="true">?</span></summary><div><p id="values"></p><p>pKz = 4,76 bij 25 °C. Meer over het model staat onderaan bij "Voor de docent".</p></div></details></div>
     </section>
   </div>
 
-  <aside class="viewer-card" aria-label="Practicum, grafieken en deeltjes">
+  <aside class="viewer-card pad" aria-label="Practicum, grafieken en deeltjes">
     <div class="phrij"><output id="ph" class="phbig"></output><span id="reading" class="small"></span></div>
     <div class="vseg" role="group" aria-label="Kies wat je wilt zien">
       <button type="button" data-view="apparatus" aria-pressed="true">Practicum</button><button type="button" data-view="charts" aria-pressed="false">Grafieken</button><button type="button" data-view="particles" aria-pressed="false">Deeltjes</button>
@@ -114,5 +115,11 @@
     <p>Een heel verdunde buffer kan weinig base opvangen, ook als de verhouding goed is.</p>
   </section>
 </div>
+<details class="card docent uitklap">
+  <summary>Voor de docent: model en bronnen</summary>
+  <p>Vast bij 25 °C: pKz = 4,76; reken-Kz = 1,738 × 10⁻⁵. Ideale concentraties, geen activiteitscorrectie of kinetiek. Het model lost de massabalans en ladingsbalans op, inclusief waterautoprotolyse, ook bij het equivalentiepunt en bij een overmaat NaOH.</p>
+  <p>De blauwe vloeistof in de buret is een schematische markering: echte natronloog is kleurloos.</p>
+  <p>Deeltjesvenster: schematisch. Eén getekend deeltje staat voor een vaste hoeveelheid stof (onder het venster vermeld); er zijn hooguit 30 losse ionen per soort getekend. Water is achtergrond. Het deeltjesvenster komt uit <code>gedeeld/deeltjes.js</code>.</p>
+</details>
 </main>
 <script src="../../terug.js" defer></script><script type="module" src="./titratie-app.js"></script></body></html>

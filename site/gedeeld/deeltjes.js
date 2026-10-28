@@ -112,7 +112,7 @@ export function maakBuffervenster(canvas){
   // Zet het aantal deeltjes van één soort op n; deeltjes die bij een animatie horen blijven staan.
   function zet(t,n,bezet){
     n=Math.max(0,n);
-    while(box.count(t)<n){const p=box.add(t);if(t==='na'||t==='cl'){p.y=12;p.vy=30;}}
+    while(box.count(t)<n){const p=box.add(t);if(t==='na'||t==='cl'){p.y=12+box.rng()*box.H*.25;p.vy=30;}}
     while(box.count(t)>n){const p=box.P.filter(q=>q.type===t&&!q.target&&!bezet.has(q)).pop();if(!p)break;box.remove(p);}
   }
   // Nieuwe ionen komen bovenin binnen en vliegen naar hun partner.

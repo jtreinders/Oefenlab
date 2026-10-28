@@ -34,7 +34,7 @@ function toonLijst(){
   for(const id of BLOKKEN)document.getElementById(id)?.classList.add('hidden');
   keuze.classList.remove('hidden');terug.classList.add('hidden');
   const eerste=BLOKKEN.find(id=>!geopend.has(id));
-  for(const li of lijst.children){li.querySelector('.status').textContent=status(li.dataset.start);li.classList.toggle('volgende',li.dataset.start===eerste);}
+  for(const li of lijst.children){li.querySelector('.status').textContent=status(li.dataset.start);li.classList.toggle('next',li.dataset.start===eerste);}
 }
 function toonBlok(id){
   for(const b of BLOKKEN)document.getElementById(b)?.classList.toggle('hidden',b!==id);
@@ -47,7 +47,7 @@ function toonBlok(id){
 }
 if(lijst){
   lijst.addEventListener('click',e=>{const b=e.target.closest('button');const li=b?.closest('li');if(li)toonBlok(li.dataset.start);});
-  document.getElementById('naar-oefenlijst').addEventListener('click',()=>{toonLijst();lijst.querySelector('li.volgende button, li button')?.focus();});
+  document.getElementById('naar-oefenlijst').addEventListener('click',()=>{toonLijst();lijst.querySelector('li.next button, li button')?.focus();});
   window.addEventListener('buffers-tab',()=>{if(!document.getElementById('oefenwerk').classList.contains('hidden'))toonLijst();});
   toonLijst();
 }

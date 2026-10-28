@@ -6,6 +6,7 @@
 <title>Bloedbuffer en zuurstoftransport</title>
 <meta name="description" content="Onderzoek het bicarbonaatevenwicht, reactiequotiënt en Bohr-effect in een vereenvoudigd bloedmodel voor 6 vwo.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="./stijl.css">
 <link rel="icon" href="data:,">
 <style>
@@ -55,7 +56,7 @@ output{font-weight:700}
       <p id="verzadigingWaarde" class="summary" aria-live="polite"></p>
     </section>
   </div>
-  <aside class="viewer-card" aria-label="Grafieken">
+  <aside class="viewer-card pad" aria-label="Grafieken">
     <div class="vseg" role="group" aria-label="Kies een grafiek">
       <button type="button" data-grafiek="ph" aria-pressed="true">pH</button><button type="button" data-grafiek="conc" aria-pressed="false">Concentraties</button><button type="button" data-grafiek="hb" aria-pressed="false">Zuurstof</button>
     </div>
@@ -105,11 +106,17 @@ output{font-weight:700}
       <p>Cellen gebruiken zuurstof en maken CO₂. Meer CO₂ kan de pH verlagen. Dan geeft hemoglobine makkelijker zuurstof af. Dat heet het <strong>Bohr-effect</strong>.</p>
     </section>
   </div>
-  <aside class="viewer-card">
+  <aside class="viewer-card pad">
     <span class="zlabel">Hemoglobine</span>
     <svg class="grafiek" viewBox="0 0 430 220" role="img" aria-label="Schematische hemoglobine met weinig en veel zuurstof gebonden"><rect width="430" height="220" rx="12" fill="#f7f7fd"/><g fill="#9e4262" stroke="#71304b" stroke-width="2"><circle cx="98" cy="95" r="60"/><circle cx="324" cy="95" r="60"/></g><g fill="#f2aab5"><circle cx="74" cy="75" r="20"/><circle cx="117" cy="75" r="20"/><circle cx="74" cy="116" r="20"/><circle cx="117" cy="116" r="20"/><circle cx="300" cy="75" r="20"/><circle cx="343" cy="75" r="20"/><circle cx="300" cy="116" r="20"/><circle cx="343" cy="116" r="20"/></g><g fill="#35a3db" stroke="white" stroke-width="2"><circle cx="300" cy="75" r="11"/><circle cx="343" cy="75" r="11"/><circle cx="300" cy="116" r="11"/><circle cx="343" cy="116" r="11"/></g><path d="M174 95 H243 M233 86 L245 95 L233 104" fill="none" stroke="#31445c" stroke-width="4"/><g fill="#25354a" font-size="15" text-anchor="middle"><text x="98" y="191">Weinig O₂</text><text x="324" y="191">Veel O₂</text></g></svg>
     <p class="small">Schematisch: vier bindingsplaatsen. Geen berekend bindingsevenwicht.</p>
   </aside>
 </div>
+<details class="card docent uitklap">
+  <summary>Voor de docent: model en bronnen</summary>
+  <p>Illustratief model van een gesloten compartiment met een vast verschil in sterke ionen, bij 37 °C. Er is geen CO₂-uitwisseling met de lucht; de fysiologie van bloed is complexer.</p>
+  <p>K′z is een schijnbare zuurconstante voor al het opgeloste CO₂ (CO₂(aq) en H₂CO₃ samen). Q wordt berekend vlak na een plotselinge CO₂-toevoeging, met de andere concentraties nog onveranderd; daarna wordt het nieuwe evenwicht berekend. Dit is een gedachte-experiment, geen tijdsmodel.</p>
+  <p>De zuurstofgrafiek gebruikt een didactisch Hill-model (coöperatieve binding), geen medisch meetinstrument. Zuurstofbinding en het bicarbonaatevenwicht zijn aparte modellen; de knoppen Spier en Longen kiezen voorbeeldwaarden voor beide.</p>
+</details>
 </main>
 <script type="module" src="bloed-grafieken.js"></script><script type="module" src="bloed-oefen-ui.js"></script><script type="module" src="bloed-weergave.js"></script><script src="../../terug.js" defer></script></body></html>
