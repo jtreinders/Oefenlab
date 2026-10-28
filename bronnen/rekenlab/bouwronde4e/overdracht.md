@@ -1,3 +1,5 @@
+> Actuele acceptatieronde 28 oktober: lees [acceptatie.md](acceptatie.md) voor de definitieve selectie (acht GO, .001/.010 NO-GO), [voorstel-rk-m-002.md](voorstel-rk-m-002.md) voor open schatten en [integratievoorstel.md](integratievoorstel.md) voor de voorwaardelijke vervolgstap. Productiebasis: 52 actief, 2.7.0. Oudere tellingen en voorlopige adviezen hieronder zijn historisch. Vrijgavestatus en werkelijk uitgevoerde tests staan in acceptatie-overdracht.md.
+
 > Actuele aanvulling 28 oktober: .001 heeft nu ook instrumentkeuze en conceptuele tieropbouw. .002 gebruikt referentiekeuze en situatieschattingen; open zelfstandig schatten blijft NO-GO. Er zijn 375 voorbeeldcellen. Zie de herbeoordeling in kritische-review.md en hercontrole-20261028.txt. Oudere aantallen en adviezen hieronder beschrijven de oorspronkelijke ronde.
 
 # Overdracht 4E en voorstel integratieronde

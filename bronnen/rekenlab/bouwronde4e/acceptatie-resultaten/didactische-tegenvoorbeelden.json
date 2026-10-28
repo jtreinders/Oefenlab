@@ -1,0 +1,108 @@
+{
+  "m001": {
+    "public": {
+      "questionId": "4e-eb3425ca5466ef36",
+      "prompt": "Je wilt weten of een plank van ongeveer 2 meter op 1 millimeter nauwkeurig door een opening past. Kies een bruikbaar bereik en voldoende kleine stappen. In welke eenheid geef je dit resultaat het handigst weer?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "mm"
+          },
+          {
+            "value": "B",
+            "label": "km"
+          },
+          {
+            "value": "C",
+            "label": "cm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "preferred": {
+      "value": "C",
+      "label": "cm"
+    },
+    "objection": "Een plank van circa 2 m op 1 mm nauwkeurig mag in cm én mm worden gerapporteerd."
+  },
+  "m010": {
+    "instrumentPromptsIdentical": true,
+    "instrumentAnswersIdentical": true,
+    "intervalPromptsIdentical": true,
+    "examples": [
+      {
+        "questionId": "4e-6d671075d37433cb",
+        "prompt": "Een maat is afgerond op 0,01 cm. Het resultaat is 0,28 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?",
+        "presentation": "choice",
+        "data": {
+          "options": [
+            {
+              "value": "A",
+              "label": "0,28 ≤ werkelijke maat < 0,29 cm"
+            },
+            {
+              "value": "B",
+              "label": "0,275 ≤ werkelijke maat < 0,285 cm"
+            },
+            {
+              "value": "C",
+              "label": "0,27 ≤ werkelijke maat < 0,29 cm"
+            }
+          ]
+        },
+        "answerForm": "choice",
+        "answerInstruction": "Kies één antwoord."
+      },
+      {
+        "questionId": "4e-75bc9cd203e0fdc4",
+        "prompt": "Een maat is afgerond op 0,01 cm. Het resultaat is 0,28 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?",
+        "presentation": "choice",
+        "data": {
+          "options": [
+            {
+              "value": "A",
+              "label": "0,28 ≤ werkelijke maat < 0,29 cm"
+            },
+            {
+              "value": "B",
+              "label": "0,275 ≤ werkelijke maat < 0,285 cm"
+            },
+            {
+              "value": "C",
+              "label": "0,27 ≤ werkelijke maat < 0,29 cm"
+            }
+          ]
+        },
+        "answerForm": "choice",
+        "answerInstruction": "Kies één antwoord."
+      },
+      {
+        "questionId": "4e-e48f3cf33366c4bd",
+        "prompt": "Een maat is afgerond op 0,01 cm. Het resultaat is 0,28 cm. Bij een halve stap rond je naar boven af. Welk interval hoort bij de werkelijke maat?",
+        "presentation": "choice",
+        "data": {
+          "options": [
+            {
+              "value": "A",
+              "label": "0,28 ≤ werkelijke maat < 0,29 cm"
+            },
+            {
+              "value": "B",
+              "label": "0,275 ≤ werkelijke maat < 0,285 cm"
+            },
+            {
+              "value": "C",
+              "label": "0,27 ≤ werkelijke maat < 0,29 cm"
+            }
+          ]
+        },
+        "answerForm": "choice",
+        "answerInstruction": "Kies één antwoord."
+      }
+    ]
+  }
+}

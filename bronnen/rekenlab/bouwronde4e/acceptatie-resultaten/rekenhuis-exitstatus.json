@@ -1,0 +1,10 @@
+{
+  "browser.cjs": 1,
+  "browser-phase5a.cjs": 0,
+  "browser-phase5b.cjs": 0,
+  "browser-phase5c.cjs": 0,
+  "browser-permanent-bonus.cjs": 0,
+  "browser-phase5g.cjs": 0,
+  "opslagdiagnose": 1,
+  "opslagdiagnoseMetRequests": 1
+}
