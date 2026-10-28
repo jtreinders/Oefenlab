@@ -1,0 +1,70 @@
+"""Zelfstandige A1.1-proef; start eigen server op repositoryroot."""
+import json, shutil, subprocess, sys, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+ROOT=Path(__file__).resolve().parents[3]
+OUT=Path(__file__).resolve().parent/'screenshots'
+OUT.mkdir(exist_ok=True)
+server=subprocess.Popen([sys.executable,'-m','http.server','8773','--bind','127.0.0.1','--directory',str(ROOT)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+rapport=[]
+try:
+ time.sleep(.4)
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+  for width in [1280,390]:
+   ctx=browser.new_context(viewport={'width':width,'height':900},has_touch=width==390)
+   p=ctx.new_page(); fouten=[];netwerk=[]
+   extern=[]
+   p.on('pageerror',lambda e:fouten.append(str(e)))
+   p.on('request',lambda r:extern.append(r.url) if not r.url.startswith(('http://127.0.0.1:8773/','data:','blob:')) else None)
+   p.on('response',lambda r:netwerk.append(r.url) if r.status>=400 else None)
+   p.goto('http://127.0.0.1:8773/overdracht/weerlab/fase-a1/')
+   for sid in ['laag-droog','hoog-droog','laag-vochtig','hoog-vochtig']:
+    knop=p.locator('[data-scenario="'+sid+'"]')
+    if width==390:knop.tap()
+    else:knop.focus();p.keyboard.press('Enter')
+    expect(knop).to_have_attribute('aria-pressed','true')
+    m=p.evaluate('window.weerlabDemo.model')
+    assert m['invoer']['berghoogte']==(500 if sid.startswith('laag') else 3000)
+    assert m['invoer']['rv']==(10 if sid.endswith('droog') else 95)
+    assert p.locator('[data-neerslag]').count()==sum(x['regen']>0 for x in m['punten'])
+    if sid.endswith('droog'):assert p.locator('[data-condensatie]').count()==0
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    p.screenshot(path=str(OUT/f'{sid}-{width}.png'),full_page=True)
+    rapport.append({'breedte':width,'scenario':sid,'samenvatting':m['samenvatting']})
+   for lid in ['lucht','zee','relief','water','vegetatie','bodem','weer','processen']:
+    c=p.locator('[data-laag="'+lid+'"]');voor=p.evaluate('JSON.stringify(window.weerlabDemo.model)')
+    c.focus();p.keyboard.press('Space')
+    expect(p.locator('[data-layer="'+lid+'"]')).to_have_attribute('visibility','visible' if c.is_checked() else 'hidden')
+    assert p.evaluate('JSON.stringify(window.weerlabDemo.model)')==voor
+    c.focus();p.keyboard.press('Space')
+   if width==390:
+    for focus in ['kust','berg','bodem']:
+     p.locator('#focus').select_option(focus)
+     assert p.locator('#scene').get_attribute('viewBox')!='0 0 1600 900'
+     p.screenshot(path=str(OUT/f'focus-{focus}-390.png'),full_page=True)
+    p.locator('#focus').focus();p.keyboard.press('ArrowUp')
+   assert not fouten,fouten
+   assert not netwerk,netwerk
+   assert not extern,extern
+   ctx.close()
+  # Een aangeleverde asset kan ook onleesbaar blijken: meld dit zonder de demo te breken.
+  ctx=browser.new_context()
+  p=ctx.new_page()
+  def assetmodule(route):
+   bron=(Path(__file__).resolve().parent/'assets.mjs').read_text()
+   bron=bron.replace('Object.freeze({});',"Object.freeze({lucht:{src:'data:image/png;base64,AAAA',alt:'Testasset',width:1600,height:900,atmosfeerIngebakken:false}});")
+   route.fulfill(status=200,content_type='text/javascript',body=bron)
+  p.route('**/assets.mjs',assetmodule)
+  p.goto('http://127.0.0.1:8773/overdracht/weerlab/fase-a1/')
+  expect(p.locator('#asset-lucht')).to_contain_text('laden mislukt')
+  expect(p.locator('[data-layer="lucht"] image')).to_have_count(0)
+  p.locator('[data-scenario="hoog-vochtig"]').click()
+  expect(p.locator('#waarden')).to_contain_text('3000 m')
+  ctx.close()
+  browser.close()
+finally:
+ server.terminate();server.wait()
+(Path(__file__).resolve().parent/'browser-resultaten.json').write_text(json.dumps({'resultaat':'geslaagd','scenario_controles':rapport,'bediening':'touch, Enter, Space, focusselectie; lagen behouden model'},ensure_ascii=False,indent=2)+'\n')
+print('A1.1 browser: vier scenario’s, acht lagen, toetsenbord, touch, mobiel en ontbrekende assets geslaagd')
+
