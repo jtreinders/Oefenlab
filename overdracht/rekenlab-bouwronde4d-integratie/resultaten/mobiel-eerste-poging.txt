@@ -1,0 +1,205 @@
+PASS chromium 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS chromium 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 1280px: oorspronkelijke MIME-blokkade gereproduceerd
+PASS webkit 375px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 390px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 430px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS webkit 1280px: tien opgaven, hervatten, export, alle tabs/dropdowns, touch, getalnamen, telhulp, grafiek
+PASS chromium 375px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 390px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 430px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 768px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS chromium 1280px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 375px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 390px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 430px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 768px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS webkit 1280px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten
+PASS 30 antwoordtoestandscenario's
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+chromium 320 layout/hulp OK
+TypeError: Cannot read properties of null (reading '1')
+    at oracle (file:///workspace/Oefenlab-4d/bronnen/rekenlab/bouwronde4c/tests/orakel.mjs:30:65)
+    at fill (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:36:20)
+    at main (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:60:11)
+TypeError: Cannot read properties of null (reading '1')
+    at oracle (file:///workspace/Oefenlab-4d/bronnen/rekenlab/bouwronde4c/tests/orakel.mjs:30:65)
+    at fill (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:36:20)
+    at main (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:60:11)
+Error: chromium procentenmatrix mislukt: 1
+    at ChildProcess.<anonymous> (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:115:80)
+    at Object.onceWrapper (node:events:631:26)
+    at ChildProcess.emit (node:events:509:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+chromium 375 layout/hulp OK
+chromium 390 layout/hulp OK
+chromium 430 layout/hulp OK
+chromium 759 layout/hulp OK
+chromium 760 layout/hulp OK
+chromium 768 layout/hulp OK
+PASS chromium 375px: 20 vaardigheid/tier/variantgevallen
+chromium 1280 layout/hulp OK
+chromium 1920 layout/hulp OK
+Navigatie touch start → rekenen
+Navigatie touch start → huis
+Navigatie touch start → winkel
+Navigatie touch start → album
+Navigatie touch rekenen → start
+Navigatie touch rekenen → huis
+Navigatie touch rekenen → winkel
+Navigatie touch rekenen → album
+Navigatie touch huis → start
+Navigatie touch huis → rekenen
+Navigatie touch huis → winkel
+Navigatie touch huis → album
+Navigatie touch winkel → start
+Navigatie touch winkel → rekenen
+Navigatie touch winkel → huis
+Navigatie touch winkel → album
+Navigatie touch album → start
+Navigatie touch album → rekenen
+Navigatie touch album → huis
+Navigatie touch album → winkel
+Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+Navigatie toetsenbord start → rekenen
+Navigatie toetsenbord start → huis
+Navigatie toetsenbord start → winkel
+Navigatie toetsenbord start → album
+Navigatie toetsenbord rekenen → start
+Navigatie toetsenbord rekenen → huis
+Navigatie toetsenbord rekenen → winkel
+Navigatie toetsenbord rekenen → album
+Navigatie toetsenbord huis → start
+Navigatie toetsenbord huis → rekenen
+Navigatie toetsenbord huis → winkel
+Navigatie toetsenbord huis → album
+Navigatie toetsenbord winkel → start
+Navigatie toetsenbord winkel → rekenen
+PASS chromium 390px: 20 vaardigheid/tier/variantgevallen
+Navigatie toetsenbord winkel → huis
+Navigatie toetsenbord winkel → album
+Navigatie toetsenbord album → start
+Navigatie toetsenbord album → rekenen
+PASS chromium 375px: 50 vaardigheid/tier/variantgevallen
+Navigatie toetsenbord album → huis
+Navigatie toetsenbord album → winkel
+Alle 25 bestemmingcombinaties: toetsenbord actieve pagina zonder reload en browserterugkeer OK
+Actieve reeks: browser terug annuleren bewaart invoer; terug/vooruit behoudt snapshot en vertrekbeveiliging
+PASS webkit 375px: 50 vaardigheid/tier/variantgevallen
+200%/400% reflow, landscape, verkleinde toetsenbordviewport, labels, actieve bestemming en focus OK
+Start/hint/antwoord/Volgende: vertrek wacht; fout blijft op pagina
+PASS chromium 430px: 20 vaardigheid/tier/variantgevallen
+locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#feedback').filter({ hasText: /al beloond/ }) to be visible[22m
+
+    at main (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent.cjs:88:252) {
+  log: [
+    "  - waiting for locator('#feedback').filter({ hasText: /al beloond/ }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+Rest, verhouding, grafiek/schaal en keuze: invoer, sessie en visuele toestand blijven bij annuleren/hulp/native herladen
+Koop: vertrek wacht op dezelfde transactie; mislukte koop blijft staan zonder mutatie
+Ontvangst: vertrek wacht op bevestiging; timeout behoudt retry/export en vereist expliciete verlieskeuze
+main algemene vakuitgangen en terugkeer OK
+chromium none vertrek/opslag OK
+PASS chromium 1280px: 20 vaardigheid/tier/variantgevallen
+chromium quota vertrek/opslag OK
+chromium silent vertrek/opslag OK
+chromium blocked vertrek/opslag OK
+chromium stale vertrek/opslag OK
+PASS chromium 390px: 50 vaardigheid/tier/variantgevallen
+Spelnavigatie: chromium routes, negen breedtes, hulp/focus, veilige vertrekkeuze, vijf opslagmodi, aankoop/plaatsing en geschiedenis geslaagd
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 320 layout/hulp OK
+webkit 375 layout/hulp OK
+PASS webkit 375px: 20 vaardigheid/tier/variantgevallen
+webkit 390 layout/hulp OK
+webkit 430 layout/hulp OK
+webkit 759 layout/hulp OK
+PASS chromium 430px: 50 vaardigheid/tier/variantgevallen
+webkit 760 layout/hulp OK
+PASS webkit 390px: 20 vaardigheid/tier/variantgevallen
+webkit 768 layout/hulp OK
+webkit 1280 layout/hulp OK
+webkit 1920 layout/hulp OK
+Navigatie touch start → rekenen
+Navigatie touch start → huis
+Navigatie touch start → winkel
+Navigatie touch start → album
+Navigatie touch rekenen → start
+Navigatie touch rekenen → huis
+Navigatie touch rekenen → winkel
+Navigatie touch rekenen → album
+PASS webkit 430px: 20 vaardigheid/tier/variantgevallen
+Navigatie touch huis → start
+Navigatie touch huis → rekenen
+Navigatie touch huis → winkel
+Navigatie touch huis → album
+Navigatie touch winkel → start
+Navigatie touch winkel → rekenen
+Navigatie touch winkel → huis
+Navigatie touch winkel → album
+Navigatie touch album → start
+Navigatie touch album → rekenen
+Navigatie touch album → huis
+Navigatie touch album → winkel
+Alle 25 bestemmingcombinaties: touch actieve pagina zonder reload en browserterugkeer OK
+Navigatie toetsenbord start → rekenen
+PASS chromium 1280px: 50 vaardigheid/tier/variantgevallen
+Navigatie toetsenbord start → huis
+Navigatie toetsenbord start → winkel
+Navigatie toetsenbord start → album
+Navigatie toetsenbord rekenen → start
+Navigatie toetsenbord rekenen → huis
+Navigatie toetsenbord rekenen → winkel
+Navigatie toetsenbord rekenen → album
+Navigatie toetsenbord huis → start
+Navigatie toetsenbord huis → rekenen
+Navigatie toetsenbord huis → winkel
+Navigatie toetsenbord huis → album
+PASS procenten: 200 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+Error: webkit procentenmatrix mislukt: 1
+    at ChildProcess.<anonymous> (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent.cjs:107:80)
+    at Object.onceWrapper (node:events:631:26)
+    at ChildProcess.emit (node:events:509:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+Navigatie toetsenbord winkel → start
+Navigatie toetsenbord winkel → rekenen
+Navigatie toetsenbord winkel → huis
+Navigatie toetsenbord winkel → album
+Navigatie toetsenbord album → start
+Navigatie toetsenbord album → rekenen
+Navigatie toetsenbord album → huis
+Navigatie toetsenbord album → winkel
+Alle 25 bestemmingcombinaties: toetsenbord actieve pagina zonder reload en browserterugkeer OK
+Actieve reeks: browser terug annuleren bewaart invoer; terug/vooruit behoudt snapshot en vertrekbeveiliging
+PASS webkit 1280px: 20 vaardigheid/tier/variantgevallen
+PASS verhoudingen: 160 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+200%/400% reflow, landscape, verkleinde toetsenbordviewport, labels, actieve bestemming en focus OK
+Start/hint/antwoord/Volgende: vertrek wacht; fout blijft op pagina
+Rest, verhouding, grafiek/schaal en keuze: invoer, sessie en visuele toestand blijven bij annuleren/hulp/native herladen
+Koop: vertrek wacht op dezelfde transactie; mislukte koop blijft staan zonder mutatie
+Ontvangst: vertrek wacht op bevestiging; timeout behoudt retry/export en vereist expliciete verlieskeuze
+main algemene vakuitgangen en terugkeer OK
+webkit none vertrek/opslag OK
+webkit quota vertrek/opslag OK
+webkit silent vertrek/opslag OK
+webkit blocked vertrek/opslag OK
+webkit stale vertrek/opslag OK
+Spelnavigatie: webkit routes, negen breedtes, hulp/focus, veilige vertrekkeuze, vijf opslagmodi, aankoop/plaatsing en geschiedenis geslaagd
+Error: browser-percent.cjs mislukt: 1
+    at ChildProcess.<anonymous> (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-mobile.cjs:104:80)
+    at Object.onceWrapper (node:events:631:26)
+    at ChildProcess.emit (node:events:509:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)

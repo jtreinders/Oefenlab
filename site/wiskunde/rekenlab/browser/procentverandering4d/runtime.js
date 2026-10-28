@@ -7,6 +7,15 @@ import * as m16 from './rk-v-016.js';
 import * as m17 from './rk-v-017.js';
 import * as m18 from './rk-v-018.js';
 const makers=[m14,m15,m16,m17,m18];
+// Alleen zichtbare eindige breuken als kommagetal; nooit afronden.
+const readable=s=>s.replace(/\b(\d+)\/(\d+)\b/g,(raw,n,d)=>{
+ let a=BigInt(n),b=BigInt(d);if(b===0n)return raw;
+ let x=a,y=b;while(y)[x,y]=[y,x%y];a/=x||1n;b/=x||1n;
+ let rest=b,two=0,five=0;while(rest%2n===0n){rest/=2n;two++;}while(rest%5n===0n){rest/=5n;five++;}
+ if(rest!==1n)return raw;
+ const places=Math.max(two,five),scale=10n**BigInt(places),digits=String(a*scale/b).padStart(places+1,'0');
+ return places?digits.slice(0,-places)+','+digits.slice(-places):digits;
+});
 export const percentChangeRows=makers.map(m=>({...m.meta,module:'V',prerequisites:[]}));
 // Beide handelingen en elke veranderstructuur; context en tier geven geen credit.
 export const percentChangePolicies=Object.fromEntries(makers.map(m=>{
@@ -30,7 +39,9 @@ const terms={
 export function makePercentChangeQuestion(id,tier,variant,random){
  const m=makers.find(m=>m.meta.id===id);
  const q=m.make(tier,variant,random,random(0,1),m.structures[random(0,m.structures.length-1)]);
- q.answer.hints=q.hints;delete q.hints;
+ q.prompt=readable(q.prompt);q.hint=readable(q.hint);
+ q.answer.explanation=readable(q.answer.explanation);
+ q.answer.hints=q.hints.map(readable);delete q.hints;
  q.data={...q.data,percentChangeTerms:terms[id].map(row=>[...row])};
  if(q.answer.kind==='sequence'){
   q.presentation='unit-values';
@@ -38,7 +49,7 @@ export function makePercentChangeQuestion(id,tier,variant,random){
  }
  const values=[...q.prompt.matchAll(/-?\d+(?:[.,]\d+|\/\d+)?/g)].map(([s])=>s.includes('/')?s.split('/').map(Number).reduce((a,b)=>a/b):Number(s.replace(',','.')));
  q.features={...q.features,numberRange:[Math.min(...values),Math.max(...values)],
-  contentKey:q.features.contentKey.replace(`${id}:${tier}:`,`${id}:`),
+  contentKey:q.features.contentKey.replace(`${id}:${tier}:${variant}:`,`${id}:`),
   evidenceSkills:[id],prerequisiteSkills:[],priorKnowledge:m.meta.priorKnowledge,
   operations:['multiply','divide','subtract','interpret'],steps:id==='rk.v.017'?(tier>=4?4:3):2,
   strategy:'old-new-reference-and-change',conceptualComplexity:m.meta.tiers[tier-1],contextComplexity:1};

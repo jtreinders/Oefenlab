@@ -84,3 +84,19 @@ test('4D gesloten historische cohorten tot 47 doelen; .008 inactief',()=>{
  for(const id of ['rk.v.006','rk.v.008'])assert.equal(skills[id],undefined);
 });
 
+
+test('4D exact kommaprocent: drie keer 6,25% zonder afronden of ruime invoergrens',()=>{
+ const q=generate({skillId:'rk.v.017',tier:5,variant:'rekenen',seed:9});
+ assert.match(q.prompt,/6,25%/);assert.equal(ratioOracle(q),'171955/2;20425/1024');
+ assert.ok(check(q,'85977,5;19,9462890625').correct);
+ assert.equal(check(q,'85977,5;19,95').correct,false);
+ assert.equal(check(q,'85977,5').correct,false);
+});
+
+test('4D hetzelfde rekengeval in twee handelingen levert geen tweede inhoudssleutel',()=>{
+ for(const skillId of ratioIds)for(const tier of [1,3,5])for(let seed=0;seed<10;seed++){
+  const a=generate({skillId,tier,seed,variant:'rekenen'}),b=generate({skillId,tier,seed,variant:'beoordelen'});
+  assert.equal(a.features.contentKey,b.features.contentKey);
+  assert.notEqual(a.features.coverageKey,b.features.coverageKey);
+ }
+});

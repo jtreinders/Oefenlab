@@ -31,7 +31,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
    async function ready(){await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});}
-   async function load(p){await pg.goto(base+'/wiskunde/rekenlab/');await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
+   async function load(p){if(pg.url()!==base+'/wiskunde/rekenlab/')await pg.goto(base+'/wiskunde/rekenlab/');await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});assert.deepEqual((await saved()).session.pending,p.session.pending);}
    async function fill(q,method='keyboard'){
     const expected=oracle(q);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}
@@ -43,14 +43,21 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
     catch(error){throw Error(JSON.stringify({engine,width,skillId:q.skillId,tier:q.tier,variant:q.variant,seed:q.seed,expected,feedback:await pg.locator('#feedback').innerText(),pending:(await saved())?.session?.pending})+' '+error.message);}
    }
    let count=0;
-   for(const id of percentIds)for(const tier of [1,2,3,4,5])for(const variant of skills[id].variants){
-    const p=new Practice();p.start({skillIds:[id],sessionId:'percent-browser-'+(++serial),seed:122,now:Date.now()});Object.assign(p.session.pending,{tier,variant,seed:Math.imul(serial,2654435761)>>>0});p.internal=null;
-    const q=generate(p.session.pending);await load(p);
+   for(const id of percentIds)for(const tier of [1,2,3,4,5]){
+    assert.equal(skills[id].variants.length,2);
+    const seed=Math.imul(++serial,2654435761)>>>0,p=new Practice();
+    p.start({skillIds:[id],sessionId:'percent-browser-'+serial,seed,now:Date.now()});
+    p.learner.skills[id].tier=tier;Object.assign(p.session.pending,{tier,variant:skills[id].variants[0],seed});p.internal=null;await load(p);
+    for(const [turn,variant]of skills[id].variants.entries()){
+     if(turn){if(width<1000)await pg.locator('#next').tap();else await pg.locator('#next').press('Enter');await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();}
+     const q=generate((await saved()).session.pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
+     assert.equal(await pg.locator('#check').isVisible(),true);assert.equal(await pg.locator('#check').innerText(),'Controleer');
     assert.equal((await saved()).session.pending.generatorVersion,'2.7.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.answer.values.length);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));}
     if(process.env.REKENLAB_SCREENSHOTS&&(tier===5))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
-    await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,1);assert.equal(s.session.results[0].correct,true);assert.equal(s.session.results[0].helped,false);
+    await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,turn+1);assert.equal(s.session.results[turn].correct,true);assert.equal(s.session.results[turn].helped,false);
     count++;
+    }
    }
    console.log(`PASS ${engine} ${width}px: ${count} vaardigheid/tier/variantgevallen`);total+=count;
    // Echte gemengde reeks. Reload vóór antwoord, na hint, na verbetering en na vijf antwoorden.
@@ -85,7 +92,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    const download=pg.waitForEvent('download');await pg.locator('#export').click();const file=await download;const result=JSON.parse(await fs.readFile(await file.path(),'utf8'));assert.equal(validateResult(result).contractVersion,'1.0');assert.equal(result.allTenCorrect,false);
    await pg.reload();await pg.locator('#result').waitFor();await pg.locator('#reward-status').filter({hasText:/munten|beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
    // Resultaatcontract door de echte Rekenhuis-bestandsimport, zonder dubbele beloning.
-   await pg.goto(base+'/wiskunde/rekenhuis/');await pg.locator('#result-import').setInputFiles({name:'rekenlab.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(result))});await pg.locator('#feedback').filter({hasText:/al beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
+   await pg.goto(base+'/wiskunde/rekenhuis/');await pg.locator('#storage-status').filter({hasText:/bewaard/}).waitFor();await pg.locator('#result-import').setInputFiles({name:'rekenlab.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(result))});await pg.locator('#feedback').filter({hasText:/al beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
    // Tweede reeks volledig zelfstandig juist: 30 munten en herstel na één mislukte opslag.
    await pg.goto(base+'/wiskunde/rekenlab/');await ready();await pg.locator('#again').click();await pg.locator('#module').selectOption('V');assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>s.module==='V').length);await pg.locator('#skill').selectOption(percentIds[0]);await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
    for(let i=0;i<10;i++){await fill(generate((await saved()).session.pending));if(i===9)await pg.evaluate(()=>localStorage.setItem('rekenlab_test_fail_reward','1'));await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}

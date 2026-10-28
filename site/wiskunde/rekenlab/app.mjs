@@ -69,7 +69,7 @@ function render(){
  if(p==='ratio-table'||p==='unit-values'){
   const fields=[...document.querySelectorAll('.ratio-value')];
   for(const [i,field] of fields.entries()){
-   field.enterKeyHint=i<fields.length-1?'next':'done';
+   field.setAttribute('enterkeyhint',i<fields.length-1?'next':'done');
    field.addEventListener('input',saveRatioDraft);
    field.addEventListener('keydown',e=>{if(e.key==='Enter'&&i<fields.length-1){e.preventDefault();fields[i+1].focus();}});
   }

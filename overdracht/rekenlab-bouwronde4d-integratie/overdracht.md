@@ -40,7 +40,7 @@ Per ID minstens zes verschillende inhoudelijke gevallen en alle bovenstaande
 structuren, naast de bestaande G2-grenzen: vanaf tier 3, venster 20, minstens
 12 antwoorden, 85% correct en 70% zelfstandig. Hints en verbeteringen leveren
 geen zelfstandig bewijs. De planner spreidt ontbrekende structuren via de
-bestaande seedzoekroute. Tier/context/keuzeletter geven geen extra inhoudscredit.
+bestaande seedzoekroute. Tier/context/keuzeletter geven geen extra inhoudscredit. Dezelfde wiskundige casus in rekenen en beoordelen heeft één inhoudssleutel; de twee handelingen worden apart via de structuurdekking vereist.
 De tiers zijn voorlopige moeilijkheidsopbouw, geen leerjaar of referentieniveau.
 Een beheersingsfeit claimt geen volledige dekking van elk tier-5-sjabloon.
 
@@ -62,20 +62,23 @@ Pas daarna is 2.7.0 gekozen. De bestaande fixtures zijn niet vernieuwd.
 
 ## Controles en vrijgave
 
-De eerste 7 nieuwe runtime-/G1/G2/G3-/beloningstests slagen, met 100.000
-onafhankelijke runtimevragen, alle tiers/varianten, exact één primair bewijs,
-herbeheersing zonder tweede bonus en permanente bonus zonder formulewijziging.
-Alle drie nieuwe testmodules zitten in de bestaande modelingang.
-De volledige modellen, bronmakers en browserproeven worden nog afgerond.
-Concept-PR, geen merge-GO totdat alle relevante lokale proeven en echte CI
-op de definitieve head slagen. Geen productie- of publicatieclaim.
+Definitieve lokale vrijgave 28 oktober 2026: **GO voor CI/review**.
 
-De mobiele ingang behoudt navigatie en alle 4B/4C/4D-matrices. Onafhankelijke
-matrices gebruiken afzonderlijke poorten en overlappen hun browserwachttijd;
-alle uitkomsten worden met allSettled afgewacht. Geen workflow of timeout
-veranderd, geen suite overgeslagen. Toegankelijkheidscontroles toetsen de
-labelnamen, beschrijvingskoppeling, statusfeedback, focus en toetsenbordroute;
-een echte fysieke schermlezer- of leerlingproef wordt niet impliciet geclaimd.
+- `resultaten/model.txt`: 281/281, geen skips; inclusief 100.000 onafhankelijke runtimevragen, G1/G2/G3, hervatten, eerste antwoorden en ontdubbelde bonnen.
+- `zelfstandige-makers-definitief.txt`: 116/116 en 220.000 4D-vragen; `4b-4c-bronnen.txt`: 239/239 historische brontests.
+- `mobiel.txt` en `mobiel-tijd.txt`: complete mobiele ingang groen in 574,114 seconden, binnen de bestaande grens van 600 seconden. Chromium en WebKit; 375, 390, 430, 768 en 1280 pixels; antwoordtoestanden, navigatie, 4B 160, 4C 400 en 4D 500 gevallen, inclusief 20 echte 4D-reeksen.
+- `browser.cjs.txt`: 407 + 60; `browser-language.cjs.txt`: 80 + 320; `browser-decimals.cjs.txt`: 704 gevallen.
+- `rekenhuis-model.txt`: 82/82; `rekenhuis-5a.txt` en `rekenhuis-5b.txt`: echt transport, opslagherstel en herhaalde import zonder dubbele betaling. De zes volledige Rekenhuis-browsersuites waren reeds groen bij 4C; de Rekenhuis-productcode is ongewijzigd.
+- `repository-browser.txt`: 98 pagina's; uitsluitend twee bekende scrollbarwaarschuwingen bij Schakelingen. Statische controle: 114 HTML-bestanden; bronbouw 47 bestanden en browserbouw 65 modules gelijk aan hun bron; diff zonder whitespacefouten.
+- `reviewbeelden.txt`: 58 gecontroleerde screenshots, zie beelden/README.md. Ook lange context, twee velden, tekentoetsen, primaire Volgende en zichtbare decimale komma's gecontroleerd.
+
+De oudere poginglogs blijven als onderzoeksspoor bewaard; bovenstaande bestanden zijn de definitieve uitslagen. Onderweg hersteld: historische testverwachtingen voor de actieve bank; onafhankelijke orakeldispatch en gereduceerde breuknotatie; fout label voor .015; WebKit-reflectie van enterkeyhint via een expliciet HTML-attribuut; opslaggereedheid vóór bestandimport. Dezelfde rekeninhoud in beide varianten telt slechts één keer als inhoudelijk bewijs.
+
+De eerste volledige mobiele proef slaagde functioneel maar duurde 683 seconden. De definitieve test plant maximaal twee suites tegelijk en toetst de twee varianten via de echte Volgende-route binnen één reeks. Alle scenario's blijven behouden, met extra controle op het tweede antwoord. Geen workflow, tijdlimiet of beoordelingsgrens gewijzigd; geen suite overgeslagen.
+
+Lokale browsers: Playwright 1.62.1, systeem-Chromium en werkelijk uitgevoerd WebKit. CI heeft zijn eigen vastgelegde omgeving. Toegankelijkheidsproeven toetsen namen, rollen, beschrijvingen, statusfeedback en toetsenbordbediening; geen fysieke schermlezerproef of formele WCAG-certificering. Didactische acceptatie blijft voorlopig: keuzevragen bewijzen geen open schriftelijke redenering en er is geen leerlingproef uitgevoerd.
+
+Merge uitsluitend na daadwerkelijk groene verplichte CI op de definitieve head, actuele-maincontrole en opgeloste samenloop. Main en livepublicatie moeten daarna afzonderlijk gecontroleerd worden. Geen handmatige publicatie. Extra lokale, ongetrackte testafbeeldingen zijn niet opgenomen; een te ruime opruimactie is door automatische goedkeuringscontrole geweigerd en niet uitgevoerd.
 
 4E blijft op eigen concept-PR #276. .001 is daar verrijkt voor didactische
 acceptatie; .002 is verbeterd maar breed zelfstandig open schatten blijft NO-GO.

@@ -1,0 +1,17 @@
+Procentuele veranderingen: 100000 runtimevragen onafhankelijk exact gecontroleerd.
+✔ 4D runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek (208607.995573ms)
+✔ 4D G1/G2/G3: doorstroming, hintstatus, verbeteringen, herstel en één primair beheersingsfeit (9401.881574ms)
+✔ 4D ondersteuning en inhoudelijk bewijs: lager niveau, hints en één structuur zijn onvoldoende (122.913778ms)
+✔ 4D gemengde reeks: tien eerste antwoorden, idempotent, contract 1.0 en geen b.quantity-credit (113.139027ms)
+✔ 4D herhaalde conceptuele fout: concrete feedback en geen verzonnen voorkennisroute (64.190372ms)
+✔ 4D gesloten historische cohorten tot 47 doelen; .008 inactief (20.413078ms)
+✔ 4D exact kommaprocent: drie keer 6,25% zonder afronden of ruime invoergrens (1.301608ms)
+✔ 4D echte beheersingsbonnen: vijf nieuwe IDs, permanente bonus en geen tweede beloning na herbeheersing (25160.21114ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 244612.747569
