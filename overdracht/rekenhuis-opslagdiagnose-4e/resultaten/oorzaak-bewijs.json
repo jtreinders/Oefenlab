@@ -1,0 +1,27 @@
+{
+  "source": "eerste-poging.tar.gz: chromium-430-corrupt.json",
+  "playwrightWait": "page.waitForLoadState: Timeout 30000ms exceeded.",
+  "applicationStorage": "! Opslag is geblokkeerd of beschadigd. Je oude opslag blijft staan. Exporteer je voortgang.",
+  "requestCount": 50,
+  "finishedCount": 50,
+  "unbalanced": [],
+  "nativeLifecycle": [
+    {
+      "event": "load",
+      "secondsSinceNavigation": 1.804,
+      "loaderId": "FEBD6D6E38D0DCFDCDC9944A7E904678"
+    },
+    {
+      "event": "networkAlmostIdle",
+      "secondsSinceNavigation": 3.671,
+      "loaderId": "FEBD6D6E38D0DCFDCDC9944A7E904678"
+    },
+    {
+      "event": "networkIdle",
+      "secondsSinceNavigation": 3.671,
+      "loaderId": "FEBD6D6E38D0DCFDCDC9944A7E904678"
+    }
+  ],
+  "pageErrors": [],
+  "note": "Daarna slagen beelddecodering, twee exports en aankoop. Nieuwe diagnose faalde later door onjuiste bytevergelijking van opnieuw gegenereerde proef-UUIDs; dat is geen geslaagde volledige matrix."
+}

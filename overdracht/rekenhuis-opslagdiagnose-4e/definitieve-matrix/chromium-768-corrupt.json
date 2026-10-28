@@ -1,0 +1,2757 @@
+{
+  "engine": "chromium",
+  "version": "154.0.8037.57",
+  "width": 768,
+  "mode": "corrupt",
+  "events": [
+    {
+      "at": 1793215950774,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/?tuinproef=1"
+    },
+    {
+      "at": 1793215950774,
+      "event": "network:requestWillBeSent",
+      "requestId": "43269F1F1B959C74341962974A577E7B",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/?tuinproef=1",
+      "timestamp": 4337.920224
+    },
+    {
+      "at": 1793215950820,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "init",
+      "timestamp": 4337.959011
+    },
+    {
+      "at": 1793215950886,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/oefenlab.css"
+    },
+    {
+      "at": 1793215950886,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/style.css"
+    },
+    {
+      "at": 1793215950886,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.css"
+    },
+    {
+      "at": 1793215950886,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.js"
+    },
+    {
+      "at": 1793215950887,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/app.js"
+    },
+    {
+      "at": 1793215950887,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/terug.js"
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.2",
+      "url": "http://127.0.0.1:39471/gedeeld/oefenlab.css",
+      "timestamp": 4337.964168
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.3",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/style.css",
+      "timestamp": 4337.964544
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.4",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.css",
+      "timestamp": 4337.964601
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.5",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.js",
+      "timestamp": 4337.96466
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.6",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/app.js",
+      "timestamp": 4337.966794
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.7",
+      "url": "http://127.0.0.1:39471/terug.js",
+      "timestamp": 4337.96719
+    },
+    {
+      "at": 1793215950890,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/style.css"
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:loadingFinished",
+      "requestId": "89818.3",
+      "timestamp": 4338.030343
+    },
+    {
+      "at": 1793215950890,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/oefenlab.css"
+    },
+    {
+      "at": 1793215950890,
+      "event": "network:loadingFinished",
+      "requestId": "89818.2",
+      "timestamp": 4338.03181
+    },
+    {
+      "at": 1793215950899,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.css"
+    },
+    {
+      "at": 1793215950900,
+      "event": "network:loadingFinished",
+      "requestId": "89818.4",
+      "timestamp": 4338.032958
+    },
+    {
+      "at": 1793215950910,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen.css"
+    },
+    {
+      "at": 1793215950910,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.9",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen.css",
+      "timestamp": 4338.04531
+    },
+    {
+      "at": 1793215950913,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/?tuinproef=1"
+    },
+    {
+      "at": 1793215950916,
+      "event": "network:loadingFinished",
+      "requestId": "43269F1F1B959C74341962974A577E7B",
+      "timestamp": 4337.932546
+    },
+    {
+      "at": 1793215950916,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/app.js"
+    },
+    {
+      "at": 1793215950916,
+      "event": "network:loadingFinished",
+      "requestId": "89818.6",
+      "timestamp": 4338.033174
+    },
+    {
+      "at": 1793215950916,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.js"
+    },
+    {
+      "at": 1793215950916,
+      "event": "network:loadingFinished",
+      "requestId": "89818.5",
+      "timestamp": 4338.048965
+    },
+    {
+      "at": 1793215950960,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen.css"
+    },
+    {
+      "at": 1793215950960,
+      "event": "network:loadingFinished",
+      "requestId": "89818.9",
+      "timestamp": 4338.067503
+    },
+    {
+      "at": 1793215951184,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-700-normal.woff2"
+    },
+    {
+      "at": 1793215951184,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-400-normal.woff2"
+    },
+    {
+      "at": 1793215951185,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/bricolage-grotesque-latin-800-normal.woff2"
+    },
+    {
+      "at": 1793215951185,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.16",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-700-normal.woff2",
+      "timestamp": 4338.132434
+    },
+    {
+      "at": 1793215951185,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.14",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-400-normal.woff2",
+      "timestamp": 4338.218221
+    },
+    {
+      "at": 1793215951185,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.26",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/bricolage-grotesque-latin-800-normal.woff2",
+      "timestamp": 4338.267666
+    },
+    {
+      "at": 1793215951280,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-700-normal.woff2"
+    },
+    {
+      "at": 1793215951280,
+      "event": "network:loadingFinished",
+      "requestId": "89818.16",
+      "timestamp": 4338.349871
+    },
+    {
+      "at": 1793215951280,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-400-normal.woff2"
+    },
+    {
+      "at": 1793215951280,
+      "event": "network:loadingFinished",
+      "requestId": "89818.14",
+      "timestamp": 4338.354062
+    },
+    {
+      "at": 1793215951280,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/bricolage-grotesque-latin-800-normal.woff2"
+    },
+    {
+      "at": 1793215951280,
+      "event": "network:loadingFinished",
+      "requestId": "89818.26",
+      "timestamp": 4338.354889
+    },
+    {
+      "at": 1793215951280,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/terug.js"
+    },
+    {
+      "at": 1793215951280,
+      "event": "network:loadingFinished",
+      "requestId": "89818.7",
+      "timestamp": 4338.11317
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/permanent-bonus.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/album-ui.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/transactions.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-review.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/config.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/results.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/boosters.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/shop.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/world.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/presets.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/renderer.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/gestures.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-renderer.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-ui.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-config.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-renderer.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-ui.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-quality.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-quality.js"
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.42",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/permanent-bonus.js",
+      "timestamp": 4338.413549
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.43",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/album-ui.js",
+      "timestamp": 4338.415681
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.44",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/transactions.js",
+      "timestamp": 4338.415842
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.45",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-review.js",
+      "timestamp": 4338.415975
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.46",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/config.js",
+      "timestamp": 4338.416141
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.47",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/results.js",
+      "timestamp": 4338.416261
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.48",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/boosters.js",
+      "timestamp": 4338.416365
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.49",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/shop.js",
+      "timestamp": 4338.43581
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.50",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/world.js",
+      "timestamp": 4338.43592
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.51",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage.js",
+      "timestamp": 4338.436056
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.52",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/presets.js",
+      "timestamp": 4338.436179
+    },
+    {
+      "at": 1793215951300,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.53",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/renderer.js",
+      "timestamp": 4338.436261
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.54",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/gestures.js",
+      "timestamp": 4338.436329
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.55",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house.js",
+      "timestamp": 4338.436388
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.56",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-renderer.js",
+      "timestamp": 4338.43647
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.57",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-ui.js",
+      "timestamp": 4338.436582
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.58",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate.js",
+      "timestamp": 4338.436687
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.59",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-config.js",
+      "timestamp": 4338.436762
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.60",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-renderer.js",
+      "timestamp": 4338.436829
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.61",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-ui.js",
+      "timestamp": 4338.436911
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.62",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-quality.js",
+      "timestamp": 4338.436986
+    },
+    {
+      "at": 1793215951301,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.63",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-quality.js",
+      "timestamp": 4338.437093
+    },
+    {
+      "at": 1793215951384,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "firstMeaningfulPaintCandidate",
+      "timestamp": 4338.365678
+    },
+    {
+      "at": 1793215951384,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "firstContentfulPaint",
+      "timestamp": 4338.365678
+    },
+    {
+      "at": 1793215951384,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "firstPaint",
+      "timestamp": 4338.365678
+    },
+    {
+      "at": 1793215951384,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-review.js"
+    },
+    {
+      "at": 1793215951384,
+      "event": "network:loadingFinished",
+      "requestId": "89818.45",
+      "timestamp": 4338.434846
+    },
+    {
+      "at": 1793215951384,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/album-ui.js"
+    },
+    {
+      "at": 1793215951384,
+      "event": "network:loadingFinished",
+      "requestId": "89818.43",
+      "timestamp": 4338.435399
+    },
+    {
+      "at": 1793215951395,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/transactions.js"
+    },
+    {
+      "at": 1793215951396,
+      "event": "network:loadingFinished",
+      "requestId": "89818.44",
+      "timestamp": 4338.436478
+    },
+    {
+      "at": 1793215951396,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/results.js"
+    },
+    {
+      "at": 1793215951396,
+      "event": "network:loadingFinished",
+      "requestId": "89818.47",
+      "timestamp": 4338.435205
+    },
+    {
+      "at": 1793215951396,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/permanent-bonus.js"
+    },
+    {
+      "at": 1793215951397,
+      "event": "network:loadingFinished",
+      "requestId": "89818.42",
+      "timestamp": 4338.437129
+    },
+    {
+      "at": 1793215951398,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/config.js"
+    },
+    {
+      "at": 1793215951398,
+      "event": "network:loadingFinished",
+      "requestId": "89818.46",
+      "timestamp": 4338.444302
+    },
+    {
+      "at": 1793215951398,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/boosters.js"
+    },
+    {
+      "at": 1793215951399,
+      "event": "network:loadingFinished",
+      "requestId": "89818.48",
+      "timestamp": 4338.449774
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/shop.js"
+    },
+    {
+      "at": 1793215951400,
+      "event": "network:loadingFinished",
+      "requestId": "89818.49",
+      "timestamp": 4338.45754
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/world.js"
+    },
+    {
+      "at": 1793215951400,
+      "event": "network:loadingFinished",
+      "requestId": "89818.50",
+      "timestamp": 4338.458242
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/presets.js"
+    },
+    {
+      "at": 1793215951400,
+      "event": "network:loadingFinished",
+      "requestId": "89818.52",
+      "timestamp": 4338.458973
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage.js"
+    },
+    {
+      "at": 1793215951400,
+      "event": "network:loadingFinished",
+      "requestId": "89818.51",
+      "timestamp": 4338.460407
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/renderer.js"
+    },
+    {
+      "at": 1793215951400,
+      "event": "network:loadingFinished",
+      "requestId": "89818.53",
+      "timestamp": 4338.460182
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-renderer.js"
+    },
+    {
+      "at": 1793215951400,
+      "event": "network:loadingFinished",
+      "requestId": "89818.56",
+      "timestamp": 4338.473533
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-config.js"
+    },
+    {
+      "at": 1793215951400,
+      "event": "network:loadingFinished",
+      "requestId": "89818.59",
+      "timestamp": 4338.473976
+    },
+    {
+      "at": 1793215951400,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house.js"
+    },
+    {
+      "at": 1793215951421,
+      "event": "network:loadingFinished",
+      "requestId": "89818.55",
+      "timestamp": 4338.470439
+    },
+    {
+      "at": 1793215951421,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-ui.js"
+    },
+    {
+      "at": 1793215951422,
+      "event": "network:loadingFinished",
+      "requestId": "89818.57",
+      "timestamp": 4338.474453
+    },
+    {
+      "at": 1793215951422,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/gestures.js"
+    },
+    {
+      "at": 1793215951422,
+      "event": "network:loadingFinished",
+      "requestId": "89818.54",
+      "timestamp": 4338.474249
+    },
+    {
+      "at": 1793215951422,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate.js"
+    },
+    {
+      "at": 1793215951422,
+      "event": "network:loadingFinished",
+      "requestId": "89818.58",
+      "timestamp": 4338.474653
+    },
+    {
+      "at": 1793215951422,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-ui.js"
+    },
+    {
+      "at": 1793215951422,
+      "event": "network:loadingFinished",
+      "requestId": "89818.61",
+      "timestamp": 4338.514425
+    },
+    {
+      "at": 1793215951422,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-renderer.js"
+    },
+    {
+      "at": 1793215951422,
+      "event": "network:loadingFinished",
+      "requestId": "89818.60",
+      "timestamp": 4338.47592
+    },
+    {
+      "at": 1793215951422,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-quality.js"
+    },
+    {
+      "at": 1793215951422,
+      "event": "network:loadingFinished",
+      "requestId": "89818.63",
+      "timestamp": 4338.519024
+    },
+    {
+      "at": 1793215951425,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-quality.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:loadingFinished",
+      "requestId": "89818.62",
+      "timestamp": 4338.519198
+    },
+    {
+      "at": 1793215951425,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/rewards.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.64",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/rewards.js",
+      "timestamp": 4338.568694
+    },
+    {
+      "at": 1793215951425,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression-config.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.65",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression-config.js",
+      "timestamp": 4338.568877
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.66",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression.js",
+      "timestamp": 4338.568952
+    },
+    {
+      "at": 1793215951425,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage-fence.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.67",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage-fence.js",
+      "timestamp": 4338.569084
+    },
+    {
+      "at": 1793215951425,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-resolver.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/room-shell.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.68",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-resolver.js",
+      "timestamp": 4338.56928
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.69",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/room-shell.js",
+      "timestamp": 4338.569346
+    },
+    {
+      "at": 1793215951425,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-assets.js"
+    },
+    {
+      "at": 1793215951425,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.70",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-assets.js",
+      "timestamp": 4338.569564
+    },
+    {
+      "at": 1793215951485,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage-fence.js"
+    },
+    {
+      "at": 1793215951485,
+      "event": "network:loadingFinished",
+      "requestId": "89818.67",
+      "timestamp": 4338.627398
+    },
+    {
+      "at": 1793215951489,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/rewards.js"
+    },
+    {
+      "at": 1793215951489,
+      "event": "network:loadingFinished",
+      "requestId": "89818.64",
+      "timestamp": 4338.628547
+    },
+    {
+      "at": 1793215951489,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression.js"
+    },
+    {
+      "at": 1793215951489,
+      "event": "network:loadingFinished",
+      "requestId": "89818.66",
+      "timestamp": 4338.63089
+    },
+    {
+      "at": 1793215951489,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/room-shell.js"
+    },
+    {
+      "at": 1793215951490,
+      "event": "network:loadingFinished",
+      "requestId": "89818.69",
+      "timestamp": 4338.632427
+    },
+    {
+      "at": 1793215951492,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-resolver.js"
+    },
+    {
+      "at": 1793215951492,
+      "event": "network:loadingFinished",
+      "requestId": "89818.68",
+      "timestamp": 4338.632305
+    },
+    {
+      "at": 1793215951492,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression-config.js"
+    },
+    {
+      "at": 1793215951492,
+      "event": "network:loadingFinished",
+      "requestId": "89818.65",
+      "timestamp": 4338.632203
+    },
+    {
+      "at": 1793215951492,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-assets.js"
+    },
+    {
+      "at": 1793215951498,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.71",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-assets.js",
+      "timestamp": 4338.636868
+    },
+    {
+      "at": 1793215951498,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-assets.js"
+    },
+    {
+      "at": 1793215951498,
+      "event": "network:loadingFinished",
+      "requestId": "89818.70",
+      "timestamp": 4338.637192
+    },
+    {
+      "at": 1793215951498,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-assets.js"
+    },
+    {
+      "at": 1793215951498,
+      "event": "network:loadingFinished",
+      "requestId": "89818.71",
+      "timestamp": 4338.642015
+    },
+    {
+      "at": 1793215951498,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-assets.js"
+    },
+    {
+      "at": 1793215951498,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.72",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-assets.js",
+      "timestamp": 4338.642684
+    },
+    {
+      "at": 1793215951512,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-assets.js"
+    },
+    {
+      "at": 1793215951512,
+      "event": "network:loadingFinished",
+      "requestId": "89818.72",
+      "timestamp": 4338.645788
+    },
+    {
+      "at": 1793215951701,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/tree-quality/garden-tree-0.webp"
+    },
+    {
+      "at": 1793215951701,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-shrub-0.webp"
+    },
+    {
+      "at": 1793215951701,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-flowers-0.webp"
+    },
+    {
+      "at": 1793215951701,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-bench-0.webp"
+    },
+    {
+      "at": 1793215951701,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-pond-0.webp"
+    },
+    {
+      "at": 1793215951701,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-fence-0.webp"
+    },
+    {
+      "at": 1793215951702,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-umbrella-0.webp"
+    },
+    {
+      "at": 1793215951702,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-lounger-0.webp"
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.73",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/tree-quality/garden-tree-0.webp",
+      "timestamp": 4338.845125
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.75",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-shrub-0.webp",
+      "timestamp": 4338.845273
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.76",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-flowers-0.webp",
+      "timestamp": 4338.84537
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.77",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-bench-0.webp",
+      "timestamp": 4338.846558
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.78",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-pond-0.webp",
+      "timestamp": 4338.846984
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.79",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-fence-0.webp",
+      "timestamp": 4338.847319
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.80",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-umbrella-0.webp",
+      "timestamp": 4338.847377
+    },
+    {
+      "at": 1793215951702,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.81",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-lounger-0.webp",
+      "timestamp": 4338.847414
+    },
+    {
+      "at": 1793215951763,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/tree-quality/garden-tree-0.webp"
+    },
+    {
+      "at": 1793215951763,
+      "event": "network:loadingFinished",
+      "requestId": "89818.73",
+      "timestamp": 4338.861276
+    },
+    {
+      "at": 1793215951763,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-shrub-0.webp"
+    },
+    {
+      "at": 1793215951763,
+      "event": "network:loadingFinished",
+      "requestId": "89818.75",
+      "timestamp": 4338.856993
+    },
+    {
+      "at": 1793215951764,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-bench-0.webp"
+    },
+    {
+      "at": 1793215951764,
+      "event": "network:loadingFinished",
+      "requestId": "89818.77",
+      "timestamp": 4338.857413
+    },
+    {
+      "at": 1793215951764,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-flowers-0.webp"
+    },
+    {
+      "at": 1793215951764,
+      "event": "network:loadingFinished",
+      "requestId": "89818.76",
+      "timestamp": 4338.857624
+    },
+    {
+      "at": 1793215951768,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-pond-0.webp"
+    },
+    {
+      "at": 1793215951768,
+      "event": "network:loadingFinished",
+      "requestId": "89818.78",
+      "timestamp": 4338.858954
+    },
+    {
+      "at": 1793215951768,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-fence-0.webp"
+    },
+    {
+      "at": 1793215951768,
+      "event": "network:loadingFinished",
+      "requestId": "89818.79",
+      "timestamp": 4338.860159
+    },
+    {
+      "at": 1793215951771,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-umbrella-0.webp"
+    },
+    {
+      "at": 1793215951771,
+      "event": "network:loadingFinished",
+      "requestId": "89818.80",
+      "timestamp": 4338.861673
+    },
+    {
+      "at": 1793215951771,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-lounger-0.webp"
+    },
+    {
+      "at": 1793215951771,
+      "event": "network:loadingFinished",
+      "requestId": "89818.81",
+      "timestamp": 4338.862569
+    },
+    {
+      "at": 1793215951772,
+      "event": "domcontentloaded"
+    },
+    {
+      "at": 1793215951772,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "DOMContentLoaded",
+      "timestamp": 4338.919609
+    },
+    {
+      "at": 1793215951815,
+      "event": "load"
+    },
+    {
+      "at": 1793215951816,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "load",
+      "timestamp": 4338.950785
+    },
+    {
+      "at": 1793215951816,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "firstMeaningfulPaintCandidate",
+      "timestamp": 4338.92292
+    },
+    {
+      "at": 1793215951816,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "firstImagePaint",
+      "timestamp": 4338.92292
+    },
+    {
+      "at": 1793215952273,
+      "event": "idle-result",
+      "success": true,
+      "pending": []
+    },
+    {
+      "at": 1793215952396,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "networkAlmostIdle",
+      "timestamp": 4338.921915
+    },
+    {
+      "at": 1793215952396,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "firstMeaningfulPaint",
+      "timestamp": 4338.92292
+    },
+    {
+      "at": 1793215952396,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "43269F1F1B959C74341962974A577E7B",
+      "name": "networkIdle",
+      "timestamp": 4338.921915
+    },
+    {
+      "at": 1793215953680,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/?tuinproef=1"
+    },
+    {
+      "at": 1793215953680,
+      "event": "network:requestWillBeSent",
+      "requestId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/?tuinproef=1",
+      "timestamp": 4340.82795
+    },
+    {
+      "at": 1793215953760,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "name": "init",
+      "timestamp": 4340.869162
+    },
+    {
+      "at": 1793215953789,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.166",
+      "url": "http://127.0.0.1:39471/gedeeld/oefenlab.css",
+      "timestamp": 4340.870459
+    },
+    {
+      "at": 1793215953789,
+      "event": "network:loadingFinished",
+      "requestId": "89818.166",
+      "timestamp": 4340.870537
+    },
+    {
+      "at": 1793215953789,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.167",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/style.css",
+      "timestamp": 4340.87057
+    },
+    {
+      "at": 1793215953789,
+      "event": "network:loadingFinished",
+      "requestId": "89818.167",
+      "timestamp": 4340.870617
+    },
+    {
+      "at": 1793215953789,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.168",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.css",
+      "timestamp": 4340.870635
+    },
+    {
+      "at": 1793215953789,
+      "event": "network:loadingFinished",
+      "requestId": "89818.168",
+      "timestamp": 4340.870669
+    },
+    {
+      "at": 1793215953789,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.169",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.js",
+      "timestamp": 4340.870685
+    },
+    {
+      "at": 1793215953794,
+      "event": "network:loadingFinished",
+      "requestId": "89818.169",
+      "timestamp": 4340.870715
+    },
+    {
+      "at": 1793215953794,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.170",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/app.js",
+      "timestamp": 4340.870729
+    },
+    {
+      "at": 1793215953794,
+      "event": "network:loadingFinished",
+      "requestId": "89818.170",
+      "timestamp": 4340.870773
+    },
+    {
+      "at": 1793215953794,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.171",
+      "url": "http://127.0.0.1:39471/terug.js",
+      "timestamp": 4340.870786
+    },
+    {
+      "at": 1793215953794,
+      "event": "network:loadingFinished",
+      "requestId": "89818.171",
+      "timestamp": 4340.870818
+    },
+    {
+      "at": 1793215953794,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/oefenlab.css"
+    },
+    {
+      "at": 1793215953794,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/oefenlab.css"
+    },
+    {
+      "at": 1793215953794,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/style.css"
+    },
+    {
+      "at": 1793215953794,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/style.css"
+    },
+    {
+      "at": 1793215953794,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.css"
+    },
+    {
+      "at": 1793215953794,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.css"
+    },
+    {
+      "at": 1793215953794,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.js"
+    },
+    {
+      "at": 1793215953794,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/rekenen/navigatie.js"
+    },
+    {
+      "at": 1793215953794,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/app.js"
+    },
+    {
+      "at": 1793215953794,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/app.js"
+    },
+    {
+      "at": 1793215953794,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/terug.js"
+    },
+    {
+      "at": 1793215953800,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/terug.js"
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:loadingFinished",
+      "requestId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "timestamp": 4340.833417
+    },
+    {
+      "at": 1793215953800,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/?tuinproef=1"
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.173",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen.css",
+      "timestamp": 4340.915937
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:loadingFinished",
+      "requestId": "89818.173",
+      "timestamp": 4340.916091
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.180",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-400-normal.woff2",
+      "timestamp": 4340.919566
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:loadingFinished",
+      "requestId": "89818.180",
+      "timestamp": 4340.919638
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.182",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-700-normal.woff2",
+      "timestamp": 4340.919771
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:loadingFinished",
+      "requestId": "89818.182",
+      "timestamp": 4340.91983
+    },
+    {
+      "at": 1793215953800,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.192",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/bricolage-grotesque-latin-800-normal.woff2",
+      "timestamp": 4340.920143
+    },
+    {
+      "at": 1793215953803,
+      "event": "network:loadingFinished",
+      "requestId": "89818.192",
+      "timestamp": 4340.920199
+    },
+    {
+      "at": 1793215953804,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen.css"
+    },
+    {
+      "at": 1793215953804,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen.css"
+    },
+    {
+      "at": 1793215953804,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-400-normal.woff2"
+    },
+    {
+      "at": 1793215953804,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-400-normal.woff2"
+    },
+    {
+      "at": 1793215953804,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-700-normal.woff2"
+    },
+    {
+      "at": 1793215953804,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-700-normal.woff2"
+    },
+    {
+      "at": 1793215953804,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/bricolage-grotesque-latin-800-normal.woff2"
+    },
+    {
+      "at": 1793215953804,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/gedeeld/lettertypen/bricolage-grotesque-latin-800-normal.woff2"
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.206",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/permanent-bonus.js",
+      "timestamp": 4340.939701
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.206",
+      "timestamp": 4340.93982
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.207",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/album-ui.js",
+      "timestamp": 4340.939902
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.207",
+      "timestamp": 4340.939987
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.208",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/transactions.js",
+      "timestamp": 4340.940122
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.208",
+      "timestamp": 4340.940203
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.209",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-review.js",
+      "timestamp": 4340.940278
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.209",
+      "timestamp": 4340.940351
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.210",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/config.js",
+      "timestamp": 4340.940395
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.210",
+      "timestamp": 4340.940454
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.211",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/results.js",
+      "timestamp": 4340.940493
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.211",
+      "timestamp": 4340.940563
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.212",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/boosters.js",
+      "timestamp": 4340.940615
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.212",
+      "timestamp": 4340.940664
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.213",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/shop.js",
+      "timestamp": 4340.940698
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.213",
+      "timestamp": 4340.940739
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.214",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/world.js",
+      "timestamp": 4340.940769
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:loadingFinished",
+      "requestId": "89818.214",
+      "timestamp": 4340.940813
+    },
+    {
+      "at": 1793215953808,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.215",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage.js",
+      "timestamp": 4340.940856
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.215",
+      "timestamp": 4340.940901
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.216",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/presets.js",
+      "timestamp": 4340.940927
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.216",
+      "timestamp": 4340.940971
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.217",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/renderer.js",
+      "timestamp": 4340.941008
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.217",
+      "timestamp": 4340.941054
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.218",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/gestures.js",
+      "timestamp": 4340.941087
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.218",
+      "timestamp": 4340.941136
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.219",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house.js",
+      "timestamp": 4340.941184
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.219",
+      "timestamp": 4340.941232
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.220",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-renderer.js",
+      "timestamp": 4340.941307
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.220",
+      "timestamp": 4340.941362
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.221",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-ui.js",
+      "timestamp": 4340.941408
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.221",
+      "timestamp": 4340.941466
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.222",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate.js",
+      "timestamp": 4340.941545
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.222",
+      "timestamp": 4340.941611
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.223",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-config.js",
+      "timestamp": 4340.941655
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.223",
+      "timestamp": 4340.941717
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.224",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-renderer.js",
+      "timestamp": 4340.941788
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.224",
+      "timestamp": 4340.941844
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.225",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-ui.js",
+      "timestamp": 4340.941893
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.225",
+      "timestamp": 4340.941948
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.226",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-quality.js",
+      "timestamp": 4340.941997
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.226",
+      "timestamp": 4340.943014
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.227",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-quality.js",
+      "timestamp": 4340.943568
+    },
+    {
+      "at": 1793215953809,
+      "event": "network:loadingFinished",
+      "requestId": "89818.227",
+      "timestamp": 4340.943959
+    },
+    {
+      "at": 1793215953813,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/permanent-bonus.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/permanent-bonus.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/album-ui.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/album-ui.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/transactions.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/transactions.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-review.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-review.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/config.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/config.js"
+    },
+    {
+      "at": 1793215953813,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/results.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/results.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/boosters.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/boosters.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/shop.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/shop.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/world.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/world.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/presets.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/presets.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/renderer.js"
+    },
+    {
+      "at": 1793215953816,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/renderer.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/gestures.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/gestures.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-renderer.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-renderer.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-ui.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-ui.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-config.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-config.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-renderer.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-renderer.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-ui.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-ui.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-quality.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-quality.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-quality.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-quality.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.228",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression-config.js",
+      "timestamp": 4340.952367
+    },
+    {
+      "at": 1793215953819,
+      "event": "network:loadingFinished",
+      "requestId": "89818.228",
+      "timestamp": 4340.952481
+    },
+    {
+      "at": 1793215953819,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression-config.js"
+    },
+    {
+      "at": 1793215953819,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression-config.js"
+    },
+    {
+      "at": 1793215953824,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.229",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression.js",
+      "timestamp": 4340.952711
+    },
+    {
+      "at": 1793215953825,
+      "event": "network:loadingFinished",
+      "requestId": "89818.229",
+      "timestamp": 4340.952766
+    },
+    {
+      "at": 1793215953825,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression.js"
+    },
+    {
+      "at": 1793215953825,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression.js"
+    },
+    {
+      "at": 1793215953825,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.230",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage-fence.js",
+      "timestamp": 4340.952941
+    },
+    {
+      "at": 1793215953825,
+      "event": "network:loadingFinished",
+      "requestId": "89818.230",
+      "timestamp": 4340.952994
+    },
+    {
+      "at": 1793215953825,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.231",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/rewards.js",
+      "timestamp": 4340.95345
+    },
+    {
+      "at": 1793215953825,
+      "event": "network:loadingFinished",
+      "requestId": "89818.231",
+      "timestamp": 4340.953556
+    },
+    {
+      "at": 1793215953825,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage-fence.js"
+    },
+    {
+      "at": 1793215953825,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage-fence.js"
+    },
+    {
+      "at": 1793215953825,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/rewards.js"
+    },
+    {
+      "at": 1793215953825,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/rewards.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.232",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-resolver.js",
+      "timestamp": 4340.953834
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:loadingFinished",
+      "requestId": "89818.232",
+      "timestamp": 4340.95391
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.233",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/room-shell.js",
+      "timestamp": 4340.95397
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:loadingFinished",
+      "requestId": "89818.233",
+      "timestamp": 4340.954044
+    },
+    {
+      "at": 1793215953826,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-resolver.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-resolver.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/room-shell.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/room-shell.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.234",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-assets.js",
+      "timestamp": 4340.954374
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:loadingFinished",
+      "requestId": "89818.234",
+      "timestamp": 4340.954429
+    },
+    {
+      "at": 1793215953826,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-assets.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-assets.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.235",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-assets.js",
+      "timestamp": 4340.95483
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:loadingFinished",
+      "requestId": "89818.235",
+      "timestamp": 4340.95489
+    },
+    {
+      "at": 1793215953826,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-assets.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-assets.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.236",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-assets.js",
+      "timestamp": 4340.955177
+    },
+    {
+      "at": 1793215953826,
+      "event": "network:loadingFinished",
+      "requestId": "89818.236",
+      "timestamp": 4340.955272
+    },
+    {
+      "at": 1793215953826,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-assets.js"
+    },
+    {
+      "at": 1793215953826,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-assets.js"
+    },
+    {
+      "at": 1793215953929,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.237",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/tree-quality/garden-tree-0.webp",
+      "timestamp": 4341.058434
+    },
+    {
+      "at": 1793215953929,
+      "event": "network:loadingFinished",
+      "requestId": "89818.237",
+      "timestamp": 4341.058971
+    },
+    {
+      "at": 1793215953929,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.239",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-shrub-0.webp",
+      "timestamp": 4341.05921
+    },
+    {
+      "at": 1793215953930,
+      "event": "network:loadingFinished",
+      "requestId": "89818.239",
+      "timestamp": 4341.059289
+    },
+    {
+      "at": 1793215953930,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.240",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-flowers-0.webp",
+      "timestamp": 4341.059395
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:loadingFinished",
+      "requestId": "89818.240",
+      "timestamp": 4341.059463
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.241",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-bench-0.webp",
+      "timestamp": 4341.059593
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:loadingFinished",
+      "requestId": "89818.241",
+      "timestamp": 4341.059674
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.242",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-pond-0.webp",
+      "timestamp": 4341.063827
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:loadingFinished",
+      "requestId": "89818.242",
+      "timestamp": 4341.064562
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.243",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-fence-0.webp",
+      "timestamp": 4341.064753
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:loadingFinished",
+      "requestId": "89818.243",
+      "timestamp": 4341.064883
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.244",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-umbrella-0.webp",
+      "timestamp": 4341.065007
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:loadingFinished",
+      "requestId": "89818.244",
+      "timestamp": 4341.068064
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:requestWillBeSent",
+      "requestId": "89818.245",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-lounger-0.webp",
+      "timestamp": 4341.068239
+    },
+    {
+      "at": 1793215953935,
+      "event": "network:loadingFinished",
+      "requestId": "89818.245",
+      "timestamp": 4341.068344
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/tree-quality/garden-tree-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/tree-quality/garden-tree-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-shrub-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-shrub-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-flowers-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-flowers-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-bench-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-bench-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-pond-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-pond-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-fence-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-fence-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-umbrella-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-umbrella-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "request",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-lounger-0.webp"
+    },
+    {
+      "at": 1793215953935,
+      "event": "finished",
+      "url": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-lounger-0.webp"
+    },
+    {
+      "at": 1793215953962,
+      "event": "domcontentloaded"
+    },
+    {
+      "at": 1793215953962,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "name": "DOMContentLoaded",
+      "timestamp": 4341.10945
+    },
+    {
+      "at": 1793215953967,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "name": "firstMeaningfulPaintCandidate",
+      "timestamp": 4340.971244
+    },
+    {
+      "at": 1793215953967,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "name": "firstContentfulPaint",
+      "timestamp": 4340.971244
+    },
+    {
+      "at": 1793215953967,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "name": "firstPaint",
+      "timestamp": 4340.971244
+    },
+    {
+      "at": 1793215953967,
+      "event": "load"
+    },
+    {
+      "at": 1793215953967,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "name": "load",
+      "timestamp": 4341.115344
+    },
+    {
+      "at": 1793215954021,
+      "event": "lifecycle",
+      "frameId": "C0CAEECD962331702C0D3C77410C4BFA",
+      "loaderId": "8360FC16C16CCB7D2C625BB956A400EF",
+      "name": "firstImagePaint",
+      "timestamp": 4341.147177
+    }
+  ],
+  "networkidle": true,
+  "atIdle": {
+    "pending": [],
+    "state": {
+      "ready": "complete",
+      "busy": null,
+      "storageTasks": [
+        {
+          "at": 744.7000000001863,
+          "op": "getItem",
+          "key": "rekenhuis_proef_4d_v1"
+        },
+        {
+          "at": 854.7000000001863,
+          "op": "getItem",
+          "key": "rekenhuis_proef_4d_v1"
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:39471/gedeeld/oefenlab.css",
+          "start": 48.10000000055879,
+          "end": 115.70000000018626
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/style.css",
+          "start": 48.40000000037253,
+          "end": 114.20000000018626
+        },
+        {
+          "name": "http://127.0.0.1:39471/rekenen/navigatie.css",
+          "start": 48.5,
+          "end": 116.90000000037253
+        },
+        {
+          "name": "http://127.0.0.1:39471/rekenen/navigatie.js",
+          "start": 48.60000000055879,
+          "end": 132.80000000074506
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/app.js",
+          "start": 50.80000000074506,
+          "end": 117.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/terug.js",
+          "start": 51.200000000186265,
+          "end": 197.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/gedeeld/lettertypen.css",
+          "start": 129.20000000018626,
+          "end": 151.40000000037253
+        },
+        {
+          "name": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-700-normal.woff2",
+          "start": 216.40000000037253,
+          "end": 433.70000000018626
+        },
+        {
+          "name": "http://127.0.0.1:39471/gedeeld/lettertypen/atkinson-hyperlegible-latin-400-normal.woff2",
+          "start": 302.20000000018626,
+          "end": 437.90000000037253
+        },
+        {
+          "name": "http://127.0.0.1:39471/gedeeld/lettertypen/bricolage-grotesque-latin-800-normal.woff2",
+          "start": 351.70000000018626,
+          "end": 438.80000000074506
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/permanent-bonus.js",
+          "start": 498.80000000074506,
+          "end": 521.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/album-ui.js",
+          "start": 499.6000000005588,
+          "end": 519.3000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/transactions.js",
+          "start": 499.70000000018626,
+          "end": 520.4000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-review.js",
+          "start": 499.90000000037253,
+          "end": 518.7000000001863
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/config.js",
+          "start": 500.1000000005588,
+          "end": 528.2000000001863
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/results.js",
+          "start": 500.20000000018626,
+          "end": 519.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/boosters.js",
+          "start": 519.5,
+          "end": 533.7000000001863
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/shop.js",
+          "start": 519.8000000007451,
+          "end": 541.4000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/world.js",
+          "start": 519.9000000003725,
+          "end": 542.2000000001863
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/presets.js",
+          "start": 520.1000000005588,
+          "end": 542.8000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage.js",
+          "start": 520.1000000005588,
+          "end": 544.3000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/renderer.js",
+          "start": 520.1000000005588,
+          "end": 544.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/gestures.js",
+          "start": 520.2000000001863,
+          "end": 558.2000000001863
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house.js",
+          "start": 520.3000000007451,
+          "end": 554.4000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-renderer.js",
+          "start": 520.4000000003725,
+          "end": 557.4000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/house-ui.js",
+          "start": 520.5,
+          "end": 558.4000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate.js",
+          "start": 520.6000000005588,
+          "end": 558.6000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-config.js",
+          "start": 520.7000000001863,
+          "end": 557.8000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-ui.js",
+          "start": 520.8000000007451,
+          "end": 598.4000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/estate-renderer.js",
+          "start": 520.8000000007451,
+          "end": 559.8000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-quality.js",
+          "start": 520.9000000003725,
+          "end": 603.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-quality.js",
+          "start": 521.1000000005588,
+          "end": 602.9000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/rewards.js",
+          "start": 652.7000000001863,
+          "end": 712.5
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression-config.js",
+          "start": 652.8000000007451,
+          "end": 716.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/progression.js",
+          "start": 652.9000000003725,
+          "end": 714.8000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/storage-fence.js",
+          "start": 653.1000000005588,
+          "end": 711.3000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-resolver.js",
+          "start": 653.2000000001863,
+          "end": 716.3000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/room-shell.js",
+          "start": 653.3000000007451,
+          "end": 716.3000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/tree-assets.js",
+          "start": 653.4000000003725,
+          "end": 721.1000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/visual-assets.js",
+          "start": 720.8000000007451,
+          "end": 725.9000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/browser/garden-assets.js",
+          "start": 726.6000000005588,
+          "end": 729.7000000001863
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/tree-quality/garden-tree-0.webp",
+          "start": 929.1000000005588,
+          "end": 945.2000000001863
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-shrub-0.webp",
+          "start": 929.3000000007451,
+          "end": 940.8000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-flowers-0.webp",
+          "start": 930.2000000001863,
+          "end": 941.6000000005588
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-bench-0.webp",
+          "start": 930.4000000003725,
+          "end": 941.3000000007451
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-pond-0.webp",
+          "start": 930.9000000003725,
+          "end": 942.9000000003725
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-fence-0.webp",
+          "start": 931.3000000007451,
+          "end": 944
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-umbrella-0.webp",
+          "start": 931.3000000007451,
+          "end": 945.5
+        },
+        {
+          "name": "http://127.0.0.1:39471/wiskunde/rekenhuis/assets/garden-quality/garden-lounger-0.webp",
+          "start": 931.4000000003725,
+          "end": 946.4000000003725
+        }
+      ]
+    }
+  },
+  "storage": "! Opslag is geblokkeerd of beschadigd. Je oude opslag blijft staan. Exporteer je voortgang.",
+  "pending": [],
+  "storageTasks": [
+    {
+      "at": 136.8999999994412,
+      "op": "getItem",
+      "key": "rekenhuis_proef_4d_v1"
+    },
+    {
+      "at": 232.19999999925494,
+      "op": "getItem",
+      "key": "rekenhuis_proef_4d_v1"
+    }
+  ],
+  "application": true,
+  "errors": []
+}
