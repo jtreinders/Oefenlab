@@ -6,7 +6,9 @@
 - Oorsprong: in de Weerlab-projectchat op 27 oktober 2026 gegenereerde panoramische illustratie (zee links, kust en rivierdal in het midden, besneeuwde bergen rechts, bodemdoorsnede onder).
 - Beeldgeneratie-ID: `cf7696da-8487-441f-bea8-a4079f50975e`.
 - Bestandsnaam van het gegenereerde bronbeeld: `wide_high_resolution_illustrated_landscape_scene.png`.
-- **Let op:** de PNG is op dit moment nog niet als binair bestand aan deze GitHub-branch toegevoegd. De referentie is daarom vastgelegd via identificatie en gedetailleerde beeldspecificatie, niet via een werkend repo-afbeeldingspad. Voeg het originele bestand toe vóór de visuele implementatie wordt beoordeeld.
+- **Primaire visuele referentie:** [wide_high_resolution_illustrated_landscape_scene.png](../referenties/wide_high_resolution_illustrated_landscape_scene.png). Het originele binaire bestand is op 28 oktober 2026 ongewijzigd opgenomen. SHA-256: `741524b643eb6c5dd90740df3e2deb785487da0f41a2d27d8160e07b6712cb1c`.
+- De overige elf afbeeldingen zijn aanvullende referenties voor detaillering, compositie, landschapsopbouw en educatieve vormgeving. Zie het [overzicht en de herkomstindeling](../referenties/README.md) en het [originele manifest](../referenties/manifest.json).
+- Eigen gegenereerde ontwerpstudies en de screenshot van Weerlab staan los van externe voorbeeldafbeeldingen. Externe voorbeelden zijn uitsluitend studiemateriaal: opname in dit archief geeft geen toestemming voor gebruik op de publieke website.
 
 ## Wat als referentie geldt
 - Hoge illustratieve detaillering, samenhangend breed panorama en natuurlijke dieptewerking; 2D/2,5D, niet fotorealistisch.
@@ -23,7 +25,7 @@
 - De eenvoudige SVG-plaatshouder uit PR #262 als stijlvoorbeeld gebruiken.
 
 ## Eerstvolgende oplevering (A1.1)
-1. Archiveer het exacte referentie-PNG als asset met controleerbare bestandsidentiteit.
+1. Archivering voltooid op 28 oktober 2026: het exacte referentie-PNG en elf aanvullende beelden staan met originele namen en controleerbare bestandsidentiteit in `../referenties/`.
 2. Maak een **weerloze basisplaat**: hetzelfde hoogwaardige landschap, maar zonder wolken, neerslag en atmosferische verschijnselen die kunnen veranderen. Bewaar de bronplaat afzonderlijk.
 3. Bepaal welke elementen werkelijk afzonderlijk getekend of geëxporteerd moeten worden: lucht, reliëf, kust/zee, rivier, vegetatie, bodemdoorsnede, wolken, neerslag, labels.
 4. Maak een proef met ten minste twee verschillende bergprofielen en twee weercondities. Gebruik geen simpele driehoeken of rechthoekige zeevlakken als uiteindelijke beeldtaal.
