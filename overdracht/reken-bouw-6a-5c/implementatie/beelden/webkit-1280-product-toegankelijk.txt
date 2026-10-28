@@ -1,0 +1,4 @@
+- button "Plant bekijken" [expanded]
+- strong: Plant
+- text: "4 munten In bezit: 0 Beschikbaar"
+- button "Koop Plant"

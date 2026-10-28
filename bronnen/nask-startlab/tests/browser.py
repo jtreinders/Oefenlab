@@ -151,7 +151,7 @@ with sync_playwright() as p:
     page.evaluate('window.__nativeRandom=Math.random;Math.random=()=>0.9999')
     for round_index,module in enumerate('CABCDE'):
         page.evaluate('Math.random=()=>'+('0' if round_index==0 else '0.9999'))
-        page.locator('[data-tab="oefen"]').click();page.locator(f'[data-module="{module}"]').click();page.locator('#start-round').click()
+        page.locator('[data-tab="oefen"]').click();page.locator(f'[data-module="{module}"]').click();page.locator('#start-round' if page.locator('#start-round').count() else '#new-round').click()
         for n in range(10 if module=='E' else 6):
             q=by_id[page.locator('#content').get_attribute('data-question')];types.add(q['type']);answer_question(q)
         expect(page.locator('#content')).to_contain_text('✓ Geslaagd')
@@ -209,3 +209,5 @@ subprocess.run([sys.executable, str(Path(__file__).with_name('onderzoeken-browse
 
 
 subprocess.run([sys.executable,str(Path(__file__).with_name('practicum-browser.py')),'--url',args.url,'--out',str(OUT/'ronde3'), *(['--browser',args.browser] if args.browser else [])],check=True)
+
+subprocess.run([sys.executable,str(Path(__file__).with_name('behoud-browser.py')),'--url',args.url,*(['--browser',args.browser] if args.browser else [])],check=True)

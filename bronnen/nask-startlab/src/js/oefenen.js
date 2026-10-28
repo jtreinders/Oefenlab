@@ -7,7 +7,7 @@ import { makeRound, correct } from "./questions.js";
 import { LEARNING_GOALS, MODULES } from "./learning-goals.js";
 import { stage } from "./stage.js";
 import { MATERIALS } from "./data.js";
-export function exercise(host, module, onProgress) {
+export function exercise(host, module, onProgress, state) {
   let questions = [],
     index = 0,
     results = [],
@@ -16,8 +16,10 @@ export function exercise(host, module, onProgress) {
     done = false,
     selected = null,
     order = [],
-    visual = null;
+    visual = null,
+    completed = null;
   function start() {
+    completed = null;
     questions = makeRound(module);
     index = 0;
     results = [];
@@ -30,17 +32,17 @@ export function exercise(host, module, onProgress) {
     const k = q.options.indexOf(opt);
     return q.labels[k] || opt;
   }
-  function renderQuestion() {
+  function renderQuestion(saved) {
     visual?.destroy();
-    attempts = 0;
-    help = false;
-    done = false;
-    selected = null;
+    attempts = saved?.attempts ?? 0;
+    help = saved?.help ?? false;
+    done = saved?.done ?? false;
+    selected = saved?.selected ?? null;
     const q = questions[index];
     host.dataset.question = q.id;
-    order = q.type === "order" ? shuffle(q.answer) : [];
+    order = saved?.order ?? (q.type === "order" ? shuffle(q.answer) : []);
     if (
-      q.type === "order" &&
+      !saved && q.type === "order" &&
       JSON.stringify(order) === JSON.stringify(q.answer)
     )
       order.reverse();
@@ -53,9 +55,7 @@ export function exercise(host, module, onProgress) {
       answer.innerHTML = q.rows
         .map(
           (row, i) =>
-            `<label class="match-row">${esc(row)}<select data-match="${i}"><option value="">Kies…</option>${shuffle(
-              q.options,
-            )
+            `<label class="match-row">${esc(row)}<select data-match="${i}"><option value="">Kies…</option>${(saved?.matchOptions?.[i] ?? shuffle(q.options))
               .map((x) => `<option>${esc(x)}</option>`)
               .join("")}</select></label>`,
         )
@@ -220,6 +220,17 @@ export function exercise(host, module, onProgress) {
     $("#numeric", host)?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") $("#check", host).click();
     });
+    if (saved) {
+      if (q.type === "number") $("#numeric", host).value = saved.numeric;
+      $$("[data-match]", host).forEach((x, i) => x.value = saved.matches[i]);
+      $$("[data-answer]", host).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.answer === selected)));
+      fb.innerHTML = saved.feedback;
+      $("#question-image", host).hidden = saved.imageHidden;
+      if (done) {
+        $$("#check,#hint,#retry,input,select,[data-answer],[data-up],[data-down]", host).forEach(x => x.disabled = true);
+        $("#next", host).disabled = false;
+      }
+    }
     $("#question-title", host).focus();
   }
   function finish() {
@@ -282,6 +293,11 @@ export function exercise(host, module, onProgress) {
       .join(
         "",
       )}</ul>${persisted ? "" : '<p class="attention">Opslaan is niet beschikbaar. Je kunt blijven oefenen; deze voortgang verdwijnt na herladen.</p>'}<div>${btn("Nieuwe ronde", 'id="new-round"', true)}</div></section>`;
+    completed = host.innerHTML;
+    bindReport();
+    onProgress();
+  }
+  function bindReport() {
     $("#new-round", host).onclick = start;
     $$("[data-explain]", host).forEach(
       (b) =>
@@ -293,11 +309,26 @@ export function exercise(host, module, onProgress) {
             }),
           )),
     );
-    onProgress();
   }
   host.innerHTML = `<section class="ol-card"><h2>${MODULES[module]}</h2><p>${module === "E" ? "Tien vragen uit alle vier modules. Geslaagd bij acht zelfstandig goed." : (module==='A'?"Zes vragen: twee per leerdoel. De rondescore is behaald bij vijf zelfstandig goed. Bekijk daarna ook welke leerdoelen nog oefening vragen.":"Zes vragen. Geslaagd bij vijf zelfstandig goed.")} Je begint zonder hulp. Na een fout krijg je uitleg en probeer je het zelf opnieuw.</p><p>Bekijk eerst de uitleg of probeer het lab. Start daarna een ronde om te zien wat je al weet.</p><div>${btn("Start oefenronde", 'id="start-round"', true)}</div></section>`;
   $("#start-round", host).onclick = start;
+  if (state) {
+    ({ questions, index, results, completed } = state);
+    if (completed) { host.innerHTML = completed; bindReport(); }
+    else if (questions.length) renderQuestion(state);
+  }
   return {
+    snapshot() {
+      return {
+        questions, index, results, completed, attempts, help, done, selected,
+        order: [...order],
+        numeric: $("#numeric", host)?.value ?? "",
+        matches: $$("[data-match]", host).map(x => x.value),
+        matchOptions: $$("[data-match]", host).map(x => [...x.options].slice(1).map(o => o.value)),
+        feedback: $("#question-feedback", host)?.innerHTML ?? "",
+        imageHidden: $("#question-image", host)?.hidden ?? false,
+      };
+    },
     destroy() {
       visual?.destroy();
     },

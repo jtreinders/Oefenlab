@@ -11,9 +11,9 @@
 :root{
   --bg:#e9eef5; --surface:#ffffff; --canvas:#fbfcfe; --tray:#eef2f8;
   --ink:#14213a; --muted:#56647d; --line:#cbd5e2;
-  --kracht:#0a66d8; --k1:#0a66d8; --k2:#7a3fc0; --k3:#0f7b6c; --res:#c2410c;
+  --kracht:#0a66d8; --k1:#7a3fc0; --k2:#0f7b6c; --k3:#9a4b00; --res:#0a66d8;
   --good:#14713f; --good-bg:#e2f4ea; --bad:#b3261e; --bad-bg:#fbe7e5;
-  --staal:#9aa8ba; --hout:#c6a06a; --rood:#c8463c; --grond:#b7c3d2; --karton:#d3b78d; --licht:#f4d35e; --pen:#1f4fbf; --mark:#d97706;
+  --staal:#9aa8ba; --hout:#c6a06a; --rood:#c8463c; --grond:#b7c3d2; --karton:#d3b78d; --licht:#f4d35e; --pen:#1f4fbf; --mark:#d97706; --water:rgba(52,134,222,.22);
   --g-fill:#8fa3b3; --g-ink:#17324a; --g-scale:#1565a8; --g-band:#ffe84a; --g-red:#d1124e; --g-disc:#ffffff;
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
@@ -30,7 +30,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4v
 .tab{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:var(--muted);cursor:pointer;margin-bottom:-2px}
 .tab[aria-selected="true"]{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:0 2px 0 var(--surface)}
 
-.niveaus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.niveaus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .niveau{font:inherit;color:inherit;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;min-height:44px}
 .niveau b{font-family:var(--display);font-size:1.5rem;line-height:1;grid-row:span 2;color:var(--muted)}
 .niveau strong{font-size:1rem;line-height:1.2}
@@ -94,6 +94,9 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 .schatknoppen{display:flex;flex-direction:column;gap:6px}
 .schatknoppen .knop{text-align:left}
 .kloonvrij .p-lijn{stroke-dasharray:8 4} .kloonvrij{opacity:.75}
+.punten{margin:0;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+.f-water{fill:var(--water)}
+#pijlen.vaag{opacity:.4}
 
 /* tekening */
 .tray{fill:var(--tray)} .traytekst{fill:var(--muted);font:15px var(--body)}
@@ -173,6 +176,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
     <button class="niveau" id="kopstaart" data-s="kopstaart" aria-pressed="false"><b>2</b><strong>Kop-staartmethode</strong><span>Een kracht klonen en verschuiven.</span></button>
     <button class="niveau" id="parallellogram" data-s="para" aria-pressed="false"><b>3</b><strong>Parallellogram</strong><span>Zelf evenwijdige hulplijnen trekken.</span></button>
     <button class="niveau" id="ontbinden" data-s="ontbind" aria-pressed="false"><b>4</b><strong>Ontbinden</strong><span>Eén kracht splitsen in twee krachten.</span></button>
+    <button class="niveau" id="examen" data-s="examen" aria-pressed="false"><b>5</b><strong>Examenopgaven</strong><span>Zoals op het centraal examen.</span></button>
   </nav>
 
   <div class="opties" id="opties">
@@ -181,6 +185,9 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
     </div>
     <div class="seg" id="optHulp" role="group" aria-label="Hulplijnen" hidden>
       <button data-v="auto" aria-pressed="true">Hulplijnen automatisch evenwijdig</button><button data-v="geo" aria-pressed="false">Met de geodriehoek</button>
+    </div>
+    <div class="seg" id="optExam" role="group" aria-label="Soort examenopgave" hidden>
+      <button data-v="mix" aria-pressed="true">Afwisselend</button><button data-v="kabel" aria-pressed="false">Kabels ontbinden</button><button data-v="res" aria-pressed="false">Resultante</button><button data-v="redeneer" aria-pressed="false">Redeneren</button>
     </div>
     <div class="seg" id="optCtx" role="group" aria-label="Soort tekening">
       <button data-v="0" aria-pressed="true">Alleen pijlen</button><button data-v="1" aria-pressed="false">Met een situatie</button>
@@ -296,10 +303,11 @@ function dLijn(p,l){var dx=l.x2-l.x1,dy=l.y2-l.y1,n=Math.hypot(dx,dy)||1;return 
 function dSeg(p,l){var dx=l.x2-l.x1,dy=l.y2-l.y1,n=dx*dx+dy*dy||1,k=Math.max(0,Math.min(1,((p.x-l.x1)*dx+(p.y-l.y1)*dy)/n));return Math.hypot(p.x-l.x1-k*dx,p.y-l.y1-k*dy)}
 
 /* ---------- toestand ---------- */
-var S={modus:'oefenen',schat:null,vrij:{para:true,kop:false,derde:false,ahoek:20},sec:'lijn',sub:'reken',hulp:'auto',ctx:false,geoAan:false,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0,nr:1,richting:null,lijnAan:false};
+var S={modus:'oefenen',schat:null,vrij:{para:true,kop:false,derde:false,ahoek:20,exA:30,exB:45},sec:'lijn',sub:'reken',hulp:'auto',ctx:false,exam:'mix',geoAan:false,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0,exPunten:0,exMax:0,keuze:null,nr:1,richting:null,lijnAan:false};
 var R=[],L=[],K=null,G={x:126,y:330,r:0},GEN=0,lensZet=function(){};
 function tweeD(){return S.sec!=='lijn'}
-function metLijnen(){return S.sec==='para'||S.sec==='ontbind'}
+function exSoort(){return S.sec==='examen'&&S.taak?S.taak.soort:null}
+function metLijnen(){return S.sec==='para'||S.sec==='ontbind'||exSoort()==='kabel'||exSoort()==='res'}
 function metGeo(){return S.geoAan||(metLijnen()&&S.hulp==='geo')}
 function x0(){return metGeo()?-140:300}
 
@@ -364,10 +372,26 @@ var LIJN=[
  {as:'v',af:42,schalen:[200],r:[-1,1],scene:para,tekst:function(f){return 'Een parachutist is onderweg naar beneden. De zwaartekracht is '+f(0)+', de luchtweerstand is '+f(1)+'.'}},
  {as:'v',af:52,schalen:[2000,5000],r:[1,-1],scene:lift,tekst:function(f){return 'Een lift hangt aan een kabel. De kabel trekt de lift omhoog met '+f(0)+'. De zwaartekracht op de lift is '+f(1)+'.'}},
  {as:'v',af:84,schalen:[10000,20000],r:[1,-1,-1],pos:1,scene:raket,tekst:function(f){return 'Een raket stijgt op. De stuwkracht is '+f(0)+'. De zwaartekracht '+f(1)+' en de luchtweerstand '+f(2)+' werken omlaag.'}},
- {as:'v',af:20,schalen:[1000,2000],r:[1,-1],scene:ballon,tekst:function(f){return 'Een heteluchtballon zweeft boven het land. De opwaartse kracht is '+f(0)+', de zwaartekracht is '+f(1)+'.'}}
+ {as:'v',af:20,schalen:[1000,2000],r:[1,-1],scene:ballon,tekst:function(f){return 'Een heteluchtballon zweeft boven het land. De opwaartse kracht is '+f(0)+', de zwaartekracht is '+f(1)+'.'}},
+ {evenwicht:true,alleenReken:true}
 ];
+/* Boot te water laten (leerdoel 3.3.4): zwaartekracht, spankracht en opwaartse kracht in evenwicht op één lijn. */
+function bootKraan(O){var x=O.x,y=O.y;return '<rect class="f-staal rand" x="300" y="62" width="600" height="10"/>'+L4(x,72,x,170)+'<rect class="f-staal rand" x="'+(x-14)+'" y="170" width="28" height="18" rx="3"/>'+L4(x,188,x,y,'lijn dik')+
+  '<rect class="f-hout rand" x="'+(x-45)+'" y="'+y+'" width="90" height="30" rx="3"/><path class="f-rood rand" d="M'+(x-120)+','+(y+30)+' H'+(x+120)+' L'+(x+88)+','+(y+110)+' H'+(x-88)+' Z"/>'+
+  '<rect class="f-water" x="300" y="'+(y+70)+'" width="600" height="'+(530-y)+'"/>'+L4(300,y+70,900,y+70,'dun')}
+function maakBoot(){
+  var O={x:600,y:240},s=kies([1000,2000,5000]),mz,mo;do{mz=kies(reeks(30,50,5));mo=kies(reeks(10,40,5))}while(mz-mo<10);
+  var Fz=mz/10*s,Fo=mo/10*s,Fs=(mz-mo)/10*s,Z={x:590,y:O.y+66},D={x:610,y:O.y+92};
+  var t={O:O,schaal:s,res:mz-mo,evenwicht:true,label:'A',labelDx:-14,labelDy:-6,tol:2,hoekPos:90,rw:{r:'omhoog',l:'omlaag'},richting:'r',Fres:Fs,Fz:Fz,Fo:Fo,
+    krachten:[{F:Fz,r:-1},{F:Fo,r:1}],doel:[pol(O,90,(mz-mo)/10*U)],scene:bootKraan(O),
+    vast:[{x:Z.x,y:Z.y,hoek:270,mm:mz,kl:'k1',zij:-1,label:'Fz = '+getalTekst(Fz)+' N'},{x:D.x,y:D.y,hoek:90,mm:mo,kl:'k2',zij:1,label:'Fopw = '+getalTekst(Fo)+' N'}],
+    tekst:'Een boot wordt met een kraan te water gelaten. De boot hangt stil en ligt al voor een deel in het water. De zwaartekracht op de boot is '+getalTekst(Fz)+' N. De opwaartse kracht van het water is '+getalTekst(Fo)+' N. De kabel trekt in A aan de boot.',
+    opdracht:'De boot is in evenwicht. Bereken de spankracht in de kabel en kies de richting.'};
+  t.invoer=[{label:'Spankracht',waarde:Fs,tol:0.01}];return t;
+}
 function maakLijn(){
-  var O={x:600,y:300},c=S.ctx?kies(LIJN):null,schaal=kies(c?c.schalen:[10,20,50]),v=!!c&&c.as==='v',af=c?c.af:22,hp=v?90:0,kr,res;
+  var c0=S.ctx?kies(LIJN.filter(function(c){return !c.alleenReken||S.sub==='reken'})):null;if(c0&&c0.evenwicht)return maakBoot();
+  var O={x:600,y:300},c=c0,schaal=kies(c?c.schalen:[10,20,50]),v=!!c&&c.as==='v',af=c?c.af:22,hp=v?90:0,kr,res;
   do{
     var rs=c?c.r:(Math.random()<0.3?[kies([1,-1]),kies([1,-1]),kies([1,-1])]:[kies([1,-1]),kies([1,-1])]);
     kr=rs.map(function(r){return{mm:kies(reeks(10,35,5)),r:r}});
@@ -410,8 +434,8 @@ var TWEED={
      L4(O.x-34,O.y,O.x+300,O.y,'lijn dik')+'<path class="f-ink" d="M'+(O.x+316)+','+O.y+' L'+(O.x+296)+','+(O.y-7)+' L'+(O.x+296)+','+(O.y+7)+' Z"/>'+L4(O.x-34,O.y,O.x-44,O.y-8)+L4(O.x-34,O.y,O.x-44,O.y+8)+L4(O.x-24,O.y,O.x-34,O.y-8)+L4(O.x-24,O.y,O.x-34,O.y+8)},
    tekst:function(w){return 'Een boogschutter heeft de boog gespannen. De pees trekt aan beide kanten even hard aan de pijl: '+w+'.'}}
 };
-function maak2D(){
-  var id=S.ctx?kies(Object.keys(TWEED)):null,c=id?TWEED[id]:{b:0,O:[520,330]},O={x:c.O[0],y:c.O[1]},schaal=kies([10,20,50,100]),a1,a2,m1,m2,T1,T2,V,tussen;
+function maak2D(vastId){
+  var id=vastId||(S.ctx?kies(Object.keys(TWEED)):null),c=id?TWEED[id]:{b:0,O:[520,330]},O={x:c.O[0],y:c.O[1]},schaal=kies([10,20,50,100]),a1,a2,m1,m2,T1,T2,V,tussen;
   do{var d1=kies(reeks(15,70,5)),d2=kies(reeks(15,70,5));m1=kies(reeks(20,45,5));m2=kies(reeks(20,45,5));
     if(c.sym){d2=d1;m2=m1}
     if(id==='lamp')m2=m1*Math.sin(rad(d1))/Math.sin(rad(d2));
@@ -487,7 +511,130 @@ function maakOntbind(){
   t.invoer=[{label:'Kracht langs a',waarde:t.Fa,tol:0.2*schaal},{label:'Kracht langs b',waarde:t.Fb,tol:0.2*schaal}];
   return t;
 }
-function maak(){return S.sec==='lijn'?maakLijn():(S.sec==='ontbind'?maakOntbind():maak2D())}
+/* ---------- examenopgaven: NASK1 GL/TL, onderdeel constructies (V/2) ----------
+   Gebaseerd op het patroon van centraal-examenvragen 2011–2023: kabels aan een haak ontbinden,
+   een resultante construeren, de krachtenschaal bepalen en redeneren over kabelhoeken. */
+function sig3(x){if(!x)return 0;var p=Math.pow(10,2-Math.floor(Math.log10(Math.abs(x))));return Math.round(x*p)/p}
+function getalTekst(x){var r=sig3(x);return Math.abs(r)>=10000&&r===Math.round(r)?String(r).replace(/\B(?=(\d{3})+(?!\d))/g,' '):nl(r)}
+function eh(t){return t.eenheid||'N'}
+function vec(a){return{x:Math.cos(rad(a)),y:-Math.sin(rad(a))}}
+function ontbindLangs(F,a,b){var ua=vec(a),ub=vec(b),d=ua.x*ub.y-ua.y*ub.x;return{ca:(F.x*ub.y-F.y*ub.x)/d,cb:(ua.x*F.y-ua.y*F.x)/d}}
+function binnen(p){return p.x>=318&&p.x<=882&&p.y>=72&&p.y<=588}
+function kabelLabels(P,E1,E2){
+  return '<text class="puntlabel" text-anchor="end" x="'+r1((P.x+E1.x)/2-14)+'" y="'+r1((P.y+E1.y)/2+6)+'">A</text><text class="puntlabel" text-anchor="start" x="'+r1((P.x+E2.x)/2+14)+'" y="'+r1((P.y+E2.y)/2+6)+'">B</text>';
+}
+function haakblok(P){return L4(P.x,64,P.x,P.y-32)+'<rect class="f-staal rand" x="'+(P.x-14)+'" y="'+(P.y-34)+'" width="28" height="18" rx="3"/>'+L4(P.x,P.y-16,P.x,P.y,'lijn dik')}
+function giek(){return '<rect class="f-staal rand" x="300" y="62" width="600" height="10"/>'}
+function plafond(y){var t='<rect class="f-grond rand" x="300" y="'+(y-10)+'" width="600" height="10"/>';for(var x=306;x<900;x+=18)t+=L4(x,y-10,x+8,y-18,'dun');return t}
+function bordTekening(g){var P=g.P;return plafond(80)+L4(P.x,P.y,g.E1.x,g.E1.y)+L4(P.x,P.y,g.E2.x,g.E2.y)+L4(P.x,P.y,P.x,P.y+22)+
+  '<rect class="f-licht rand" style="fill-opacity:.5" x="'+(P.x-62)+'" y="'+(P.y+22)+'" width="124" height="52" rx="4"/><text class="scenetekst" style="opacity:.6" text-anchor="middle" x="'+P.x+'" y="'+(P.y+53)+'">OPEN</text>'+kabelLabels(P,g.E1,g.E2)}
+var KABEL={
+ kraan:{eenheid:'kN',schalen:[2,3,4,5],LF:[3.5,4,4.5],labelDy:-3,labelDx:-20,
+   maak:function(){var P={x:kies(reeks(560,640,10)),y:170},al=kies(reeks(25,50,5)),be=Math.random()<0.5?al:kies(reeks(25,50,5)),H=200;
+     return{P:P,E1:{x:P.x-H*Math.tan(rad(al)),y:P.y+H},E2:{x:P.x+H*Math.tan(rad(be)),y:P.y+H},fh:270}},
+   scene:function(g){var P=g.P,w=Math.max(P.x-g.E1.x,g.E2.x-P.x)+30,y=g.E1.y;
+     return giek()+haakblok(P)+'<rect class="f-grond rand" x="'+r1(P.x-w)+'" y="'+y+'" width="'+r1(2*w)+'" height="28"/>'+L4(P.x-w+12,y+14,P.x+w-12,y+14,'dun')+
+       L4(P.x,P.y,g.E1.x,g.E1.y)+L4(P.x,P.y,g.E2.x,g.E2.y)+'<circle class="f-ink" cx="'+r1(g.E1.x)+'" cy="'+y+'" r="4"/><circle class="f-ink" cx="'+r1(g.E2.x)+'" cy="'+y+'" r="4"/>'+kabelLabels(P,g.E1,g.E2)},
+   tekst:function(F){return 'Een kraan hijst een betonplaat. De plaat hangt met twee kabels aan de haak. De zwaartekracht op de plaat is '+F+'. De kabels trekken dus samen met '+F+' omlaag aan de haak. Die kracht F is in P getekend.'}},
+ vat:{eenheid:'N',schalen:[100,150,200,250],LF:[3,3.5,4],labelDy:-3,labelDx:-20,
+   maak:function(){var al=kies(reeks(30,50,5)),w=95,P={x:600,y:r1(330-w/Math.tan(rad(al)))};return{P:P,E1:{x:600-w,y:330},E2:{x:600+w,y:330},fh:270}},
+   scene:function(g){var P=g.P;return giek()+haakblok(P)+'<rect class="f-staal rand" x="505" y="330" width="190" height="160" rx="10"/>'+L4(505,370,695,370,'dun')+L4(505,450,695,450,'dun')+
+     L4(P.x,P.y,g.E1.x,g.E1.y)+L4(P.x,P.y,g.E2.x,g.E2.y)+'<rect class="f-ink" x="'+(g.E1.x-6)+'" y="324" width="12" height="16" rx="2"/><rect class="f-ink" x="'+(g.E2.x-6)+'" y="324" width="12" height="16" rx="2"/>'+kabelLabels(P,g.E1,g.E2)},
+   tekst:function(F){return 'Een gevuld vat wordt met vatenklemmen verplaatst. Het vat hangt met twee kabels aan een haak. De zwaartekracht op het vat met inhoud is '+F+'. De kabels trekken samen met '+F+' omlaag aan de haak. Die kracht F is in P getekend.'}},
+ boog:{eenheid:'N',schalen:[20,40,50],LF:[3,3.5,4,4.5],labelDy:-12,woord:'peesdeel',
+   maak:function(){var P={x:430,y:300},d=kies(reeks(110,200,10));return{P:P,E1:{x:430+d,y:120},E2:{x:430+d,y:480},fh:0}},
+   scene:function(g){var P=g.P,E1=g.E1,E2=g.E2,tx=E1.x+150;
+     return '<path d="M'+E1.x+','+E1.y+' Q'+tx+','+P.y+' '+E2.x+','+E2.y+'" style="stroke:var(--hout);stroke-width:9;fill:none;stroke-linecap:round"/>'+
+       L4(P.x-40,P.y,tx+20,P.y,'dun')+'<path class="f-ink" d="M'+(tx+34)+','+P.y+' l-16,-6 v12 Z"/>'+L4(P.x,P.y,E1.x,E1.y)+L4(P.x,P.y,E2.x,E2.y)+kabelLabels(P,E1,E2)},
+   tekst:function(F){return 'Een boogschutter heeft de boog gespannen. De pees bestaat uit twee delen: A en B. Vlak voor het loslaten is de resulterende kracht van de pees op de pijl '+F+'. Die kracht F is in P getekend.'}},
+ schepen:{eenheid:'kN',schalen:[5,10],LF:[2.5,3,3.5],ext:true,labelDy:24,
+   maak:function(){var E1={x:400,y:kies([150,160,170])},E2={x:800,y:kies([140,150,165])},P={x:kies(reeks(560,640,10))};P.y=r1(E1.y+(P.x-E1.x)*Math.tan(rad(kies(reeks(18,32,2)))));return{P:P,E1:E1,E2:E2,fh:270}},
+   scene:function(g){var P=g.P,E1=g.E1,E2=g.E2;
+     return '<rect class="f-water" x="300" y="490" width="600" height="110"/>'+L4(300,490,900,490,'dun')+
+       '<path class="f-rood rand" d="M320,465 H480 L455,510 H345 Z"/><path class="f-rood rand" d="M720,465 H880 L855,510 H745 Z"/>'+
+       L4(E1.x,465,E1.x,E1.y,'lijn dik')+L4(E2.x,465,E2.x,E2.y,'lijn dik')+L4(P.x,P.y,E1.x,E1.y)+L4(P.x,P.y,E2.x,E2.y)+
+       L4(P.x,P.y,P.x,P.y+24)+'<rect class="f-hout rand" x="'+(P.x-24)+'" y="'+(P.y+24)+'" width="48" height="36" rx="2"/><circle class="f-staal rand" cx="'+P.x+'" cy="'+P.y+'" r="8"/>'+kabelLabels(P,E1,E2)},
+   tekst:function(F){return 'Bij bevoorrading op zee hangt een kist aan een katrol op een kabel tussen twee schepen. De kracht van de kist op de katrol is '+F+'. Die kracht F is in P getekend.'}},
+ bord:{eenheid:'N',schalen:[50,100,200],LF:[3,3.5,4,4.5],ext:true,labelDy:-9,
+   maak:function(){var P={x:kies(reeks(570,630,10)),y:300},g1=kies(reeks(40,70,5)),g2=kies(reeks(40,70,5));
+     return{P:P,E1:{x:r1(P.x-220/Math.tan(rad(g1))),y:80},E2:{x:r1(P.x+220/Math.tan(rad(g2))),y:80},fh:270}},
+   scene:bordTekening,
+   tekst:function(F){return 'Een reclamebord hangt met twee kabels aan een overkapping. De zwaartekracht op het bord is '+F+'. Die kracht F is in P getekend.'}}
+};
+function maakKabel(){
+  var id=kies(Object.keys(KABEL)),c=KABEL[id],W=c.woord||'kabel',g,s,LF,P,a,b,fa,fb,k,Ca,Cb,T,Fv,ok,n=0;
+  do{
+    g=c.maak();s=kies(c.schalen);LF=kies(c.LF);P=g.P;a=hoekVan(P,g.E1);b=hoekVan(P,g.E2);
+    Fv={x:Math.cos(rad(g.fh))*LF*U,y:-Math.sin(rad(g.fh))*LF*U};k=ontbindLangs(Fv,a,b);
+    fa=k.ca<0;fb=k.cb<0;if(fa){a=norm(a+180);k.ca=-k.ca}if(fb){b=norm(b+180);k.cb=-k.cb}
+    Ca=pol(P,a,k.ca);Cb=pol(P,b,k.cb);T={x:P.x+Fv.x,y:P.y+Fv.y};
+    ok=k.ca/U>=1.3&&k.cb/U>=1.3&&k.ca/U<=7&&k.cb/U<=7&&[Ca,Cb,T].every(binnen);
+  }while(!ok&&++n<300);
+  var vraagB=Math.random()<0.5,E=' '+c.eenheid;
+  return{soort:'kabel',ctx:id,O:P,label:'P',labelDy:c.labelDy,tol:7,naam:'F',schaal:s,eenheid:c.eenheid,scene:c.scene(g),
+    tekst:c.tekst(getalTekst(LF*s)+E),
+    vast:[{x:P.x,y:P.y,hoek:g.fh,mm:LF*10,kl:'k1',label:'F = '+getalTekst(LF*s)+E,kort:'F'}],
+    tips:[T],doel:[vraagB?Cb:Ca],richtingen:[a,b],lijnen:[{hoek:a,door:T,tot:Cb},{hoek:b,door:T,tot:Ca}],
+    Ca:Ca,Cb:Cb,ext:fa||fb,Fa:k.ca/U*s,Fb:k.cb/U*s,Fdoel:(vraagB?k.cb:k.ca)/U*s,kabel:vraagB?'B':'A',woord:W,labelDx:c.labelDx};
+}
+function maakExRes(){
+  var id=kies(['schip','stam','auto']),t=maak2D(id),s=kies(id==='schip'?[20000,25000,50000]:(id==='auto'?[1000,2000,2500]:[200,250,500]));
+  t.soort='res';t.schaal=s;t.eenheid='N';t.tol=7;
+  t.vast.forEach(function(v,i){v.label='F'+SUB[i+1]+' = '+getalTekst(v.mm/10*s)+' N';v.kort='F'+SUB[i+1]});
+  t.tekst=TWEED[id].tekst(t.vast[0].label+' en '+t.vast[1].label);t.Fdoel=afst(t.O,t.doel[0])/U*s;
+  return t;
+}
+function miniKraan(cx,H,tekst){var y=430,w=80,P={x:cx,y:y-H};
+  return L4(cx,64,cx,P.y-30)+'<rect class="f-staal rand" x="'+(cx-12)+'" y="'+(P.y-32)+'" width="24" height="16" rx="3"/>'+L4(cx,P.y-16,cx,P.y,'lijn dik')+
+    L4(cx,P.y,cx-w,y)+L4(cx,P.y,cx+w,y)+'<rect class="f-grond rand" x="'+(cx-w-25)+'" y="'+y+'" width="'+(2*w+50)+'" height="24"/><text class="scenetekst" text-anchor="middle" x="'+cx+'" y="500">'+tekst+'</text>'}
+function miniSchepen(cx,dx,tekst){var l=135,zak=Math.sqrt(l*l-dx*dx),top=170,P={x:cx,y:top+zak};
+  return '<rect class="f-water" x="'+(cx-148)+'" y="455" width="296" height="45"/><path class="f-rood rand" d="M'+(cx-dx-30)+',440 H'+(cx-dx+30)+' L'+(cx-dx+20)+',465 H'+(cx-dx-20)+' Z"/><path class="f-rood rand" d="M'+(cx+dx-30)+',440 H'+(cx+dx+30)+' L'+(cx+dx+20)+',465 H'+(cx+dx-20)+' Z"/>'+
+    L4(cx-dx,440,cx-dx,top,'lijn dik')+L4(cx+dx,440,cx+dx,top,'lijn dik')+L4(cx-dx,top,P.x,P.y)+L4(cx+dx,top,P.x,P.y)+L4(P.x,P.y,P.x,P.y+16)+
+    '<rect class="f-hout rand" x="'+(cx-16)+'" y="'+(P.y+16)+'" width="32" height="24" rx="2"/><circle class="f-staal rand" cx="'+cx+'" cy="'+r1(P.y)+'" r="6"/><text class="scenetekst" text-anchor="middle" x="'+cx+'" y="530">'+tekst+'</text>'}
+function maakRedeneer(){
+  var soort=kies(['kort','steil','som','schepen']),t={soort:'redeneer',O:{x:600,y:300},schaal:1,vast:[],doel:[],tips:[],lijnen:[],richtingen:[],invoer:[],max:1,label:''},X;
+  if(soort==='kort'){var kort=Math.random()<0.5;
+    t.scene=giek()+miniKraan(450,kort?190:110,'Situatie 1')+miniKraan(750,kort?110:190,'Situatie 2');
+    t.tekst='Een kraan hijst twee keer dezelfde betonplaat. De kabels zitten steeds op dezelfde plek aan de plaat vast. Bij situatie 2 zijn de kabels '+(kort?'korter':'langer')+'.';
+    t.opdracht='Hoe groot is de kracht in één kabel bij situatie 2, vergeleken met situatie 1? (1p)';t.keuzes=['Groter','Kleiner','Even groot'];t.goed=kort?0:1;
+    t.hint='Denk aan ontbinden. Wat gebeurt er met de pijlen langs de kabels als de hoek tussen de kabels groter wordt?';
+    t.uitleg=['De zwaartekracht op de plaat is in beide situaties even groot.',(kort?'Met kortere kabels':'Met langere kabels')+' wordt de hoek tussen de kabels '+(kort?'groter':'kleiner')+'.','Hoe groter de hoek tussen de kabels, hoe langer de pijlen langs de kabels als je de zwaartekracht ontbindt.','Dus de kracht in één kabel wordt '+(kort?'groter':'kleiner')+'.'];
+  } else if(soort==='schepen'){var dichter=Math.random()<0.5;
+    t.scene=miniSchepen(450,dichter?125:95,'Situatie 1')+miniSchepen(750,dichter?95:125,'Situatie 2');
+    t.tekst='Een kist hangt aan een katrol op een kabel tussen twee schepen. In situatie 2 varen de schepen '+(dichter?'dichter naar elkaar toe':'verder uit elkaar')+'. De kabel blijft even lang.';
+    t.opdracht='Wat gebeurt er met de spankracht in de kabel? (1p)';t.keuzes=['Groter','Kleiner','Even groot'];t.goed=dichter?1:0;
+    t.hint='Kijk hoe ver de kabel doorhangt. Wordt de hoek tussen de twee kabeldelen groter of kleiner?';
+    t.uitleg=['De kabel blijft even lang. '+(dichter?'Liggen de schepen dichter bij elkaar, dan hangt de kabel verder door.':'Liggen de schepen verder uit elkaar, dan komt de kabel strakker te staan.'),'De hoek tussen de twee kabeldelen wordt '+(dichter?'kleiner':'groter')+'.','Bij een '+(dichter?'kleinere':'grotere')+' hoek tussen de kabels is de spankracht '+(dichter?'kleiner':'groter')+'.'];
+  } else {var gA,gB,P={x:600,y:330};
+    do{gA=kies(reeks(40,70,5));gB=kies(reeks(40,70,5))}while(soort==='steil'&&Math.abs(gA-gB)<15);
+    t.scene=bordTekening({P:P,E1:{x:r1(P.x-250/Math.tan(rad(gA))),y:80},E2:{x:r1(P.x+250/Math.tan(rad(gB))),y:80}});
+    if(soort==='steil'){X=gA>gB?'A':'B';
+      t.tekst='Een reclamebord hangt stil aan twee kabels, A en B. De kabels hangen niet even steil.';
+      t.opdracht='In welke kabel is de spankracht het grootst? (1p)';t.keuzes=['Kabel A','Kabel B','In beide kabels even groot'];t.goed=gA>gB?0:1;
+      t.hint='Ontbind in gedachten de zwaartekracht langs de twee kabels. Welke pijl wordt het langst?';
+      t.uitleg=['Kabel '+X+' hangt steiler: hij maakt een grotere hoek met de horizontaal.','Ontbind je de zwaartekracht langs de twee kabels, dan wordt de pijl langs de steilste kabel het langst.','Dus de spankracht is het grootst in kabel '+X+'.'];
+    } else {
+      t.tekst='Een reclamebord hangt stil aan twee kabels, A en B. FA is de kracht in kabel A. FB is de kracht in kabel B. Fz is de zwaartekracht op het bord.';
+      t.opdracht='Hoe groot is FA + FB, vergeleken met Fz? (1p)';t.keuzes=['FA + FB is groter dan Fz','FA + FB is even groot als Fz','FA + FB is kleiner dan Fz'];t.goed=0;
+      t.hint='De kabels trekken schuin. Helpt de hele kabelkracht om het bord omhoog te houden?';
+      t.uitleg=['De kabels trekken schuin omhoog. Alleen een deel van elke kabelkracht houdt het bord omhoog.','Het andere deel trekt opzij. Die delen heffen elkaar op.','Daarom is FA + FB groter dan Fz. Alleen als beide kabels recht omhoog hangen, is FA + FB precies Fz.'];
+    }
+  }
+  t.opdrachtHTML=t.opdracht;return t;
+}
+function maakExamen(){
+  var soort=S.exam==='mix'?kies(['kabel','kabel','res','redeneer']):S.exam;
+  if(soort==='redeneer')return maakRedeneer();
+  var t=soort==='kabel'?maakKabel():maakExRes(),E=eh(t),LF=t.vast[0].mm/10;
+  t.schaalVraag=Math.random()<0.5;t.invoer=[];
+  if(t.schaalVraag)t.invoer.push({label:'Schaal: 1 cm ≙',waarde:t.schaal,tol:t.schaal*0.1/(LF-0.1),eenheid:E});
+  t.invoer.push({label:t.soort==='kabel'?'Kracht in '+t.woord+' '+t.kabel:'Grootte van de resultante',waarde:t.Fdoel,tol:0.2*t.schaal,eenheid:E});
+  t.max=3+(t.schaalVraag?1:0);
+  t.opdrachtHTML=(t.schaalVraag?'a. Bepaal de krachtenschaal. Meet daarvoor de pijl '+t.vast[0].kort+'. (1p)<br>b. ':'')+
+    (t.soort==='kabel'?'Bepaal met een constructie de kracht in '+t.woord+' '+t.kabel+'. Teken die kracht vanuit P en noteer de grootte. (3p)':'Bepaal met een constructie de resultante van F₁ en F₂. Teken de resultante en noteer de grootte. (3p)');
+  return t;
+}
+function maak(){return S.sec==='lijn'?maakLijn():(S.sec==='ontbind'?maakOntbind():(S.sec==='examen'?maakExamen():maak2D()))}
 
 /* ---------- geodriehoek (dezelfde als in "Geodriehoek oefenen") ---------- */
 (function bouwGeo(){
@@ -644,7 +791,7 @@ function zetBeeld(){
   k.hidden=gev;k.setAttribute('aria-pressed',String(S.geoAan));k.textContent=S.geoAan?'Geodriehoek verbergen':'Geodriehoek tonen';
   $('kloon0').hidden=$('kloon1').hidden=S.sec!=='kopstaart';
   $('lijnknop').hidden=$('lijnweg').hidden=!metLijnen();
-  $('optSub').hidden=S.sec!=='lijn';$('optHulp').hidden=!metLijnen();
+  $('optSub').hidden=S.sec!=='lijn';$('optHulp').hidden=!metLijnen();$('optExam').hidden=S.sec!=='examen';$('optCtx').hidden=S.sec==='examen';
   var b=[];
   if(R.length)b.push('Pijl: sleep de lijn om te verplaatsen en de pijlpunt om te draaien en de lengte te veranderen.');
   if(S.sec==='kopstaart')b.push('Kloon: sleep hem naar de goede plek.');
@@ -660,28 +807,32 @@ var STAPPEN={
 };
 function toon(){
   var t=S.taak,i;GEN++;S.demo=null;wisNotities();document.querySelector('#alles .tray').style.display='';
-  $('scene').innerHTML=t.scene;$('oplossing').innerHTML='';$('lijnen').innerHTML='';$('pijlen').innerHTML='';
+  $('scene').innerHTML=t.scene;$('oplossing').innerHTML='';$('lijnen').innerHTML='';$('pijlen').innerHTML='';$('pijlen').classList.remove('vaag');
   var rl='';(t.richtlijnen||[]).forEach(function(d){var a=pol(t.O,d.hoek,-30),b=pol(t.O,d.hoek,215),c=pol(t.O,d.hoek,232);
     rl+='<line class="richtlijn" x1="'+r1(a.x)+'" y1="'+r1(a.y)+'" x2="'+r1(b.x)+'" y2="'+r1(b.y)+'"/><text class="richtlabel" x="'+r1(c.x)+'" y="'+r1(c.y+6)+'">'+d.label+'</text>'});
   $('richt').innerHTML=rl;
   $('vast').innerHTML=t.vast.map(vastePijl).join('');
-  $('punten').innerHTML='<circle class="punt" cx="'+t.O.x+'" cy="'+t.O.y+'" r="4.5"/><text class="puntlabel" text-anchor="end" x="'+(t.O.x-10)+'" y="'+(t.O.y+(S.sec==='lijn'?24:-9))+'">'+t.label+'</text>';
-  R=[];L=[];K=null;S.klaar=false;S.pogingen=0;S.richting=null;
+  $('punten').innerHTML=t.soort==='redeneer'?'':'<circle class="punt" cx="'+t.O.x+'" cy="'+t.O.y+'" r="4.5"/><text class="puntlabel" text-anchor="end" x="'+(t.O.x+(t.labelDx||-10))+'" y="'+(t.O.y+(t.labelDy||(S.sec==='lijn'?24:-9)))+'">'+t.label+'</text>';
+  R=[];L=[];K=null;S.klaar=false;S.pogingen=0;S.richting=null;S.keuze=null;
   var n=(S.sec==='lijn'&&S.sub==='reken')?0:t.doel.length;for(i=0;i<n;i++)R.push(Pijl());
   tekenKloon();lijnZet(false);zetBeeld();parkeer();
   $('traytekst').textContent=n===0?'':(n===1?'Sleep de pijl naar de tekening':'Sleep de pijlen naar de tekening');
   $('opgavekop').textContent=S.modus==='uitleg'?'Voorbeeld':'Opgave '+S.nr;$('tekst').textContent=t.tekst;
   var meth=S.sec==='kopstaart'?'de kop-staartmethode':'de parallellogrammethode';
-  $('opdracht').textContent=S.sec==='lijn'?(S.sub==='reken'?'Bereken de resulterende kracht.':'Teken de resulterende kracht vanuit Z.'):(S.sec==='ontbind'?t.opdracht:'Teken de resulterende kracht met '+meth+' en bepaal hoe groot hij is.');
-  $('gegevens').innerHTML='<div><dt>Krachtenschaal</dt><dd>1,0 cm ≙ '+nl(t.schaal)+' N</dd></div>';
+  if(S.sec==='examen')$('opdracht').innerHTML=t.opdrachtHTML;
+  else $('opdracht').textContent=S.sec==='lijn'?(S.sub==='reken'?(t.evenwicht?t.opdracht:'Bereken de resulterende kracht.'):'Teken de resulterende kracht vanuit Z.'):(S.sec==='ontbind'?t.opdracht:'Teken de resulterende kracht met '+meth+' en bepaal hoe groot hij is.');
+  $('gegevens').innerHTML=t.soort==='redeneer'?'':'<div><dt>Krachtenschaal</dt><dd>'+(t.schaalVraag?'bepaal je zelf (vraag a)':'1,0 cm ≙ '+(S.sec==='examen'?getalTekst(t.schaal):nl(t.schaal))+' '+eh(t))+'</dd></div>';
+  $('gegevens').hidden=t.soort==='redeneer';
   var st=STAPPEN[S.sec]||[];$('stappen').innerHTML=st.map(function(x){return '<li>'+x+'</li>'}).join('');$('stappen').hidden=!st.length;
   var h='';
   if(S.sec!=='lijn'||S.sub==='reken'){
-    t.invoer.forEach(function(f,j){h+='<label for="in'+j+'">'+f.label+' <span class="veld"><input id="in'+j+'" type="text" inputmode="decimal" autocomplete="off"> N</span></label>'});
+    t.invoer.forEach(function(f,j){h+='<label for="in'+j+'">'+f.label+' <span class="veld"><input id="in'+j+'" type="text" inputmode="decimal" autocomplete="off"> '+(f.eenheid||'N')+'</span></label>'});
+    if(t.keuzes)h+='<div class="schatknoppen" role="group" aria-label="Kies een antwoord">'+t.keuzes.map(function(k,i){return '<button type="button" class="knop stil" data-k="'+i+'" aria-pressed="false">'+k+'</button>'}).join('')+'</div>';
     if(S.sec==='lijn')h+='<div class="rij"><span>Richting</span><div class="seg" id="richting"><button type="button" data-v="l" aria-pressed="false">'+t.rw.l+'</button><button type="button" data-v="r" aria-pressed="false">'+t.rw.r+'</button></div></div>';
   }
   $('invoer').innerHTML=h;$('invoer').hidden=!h;
   [].forEach.call($('invoer').querySelectorAll('input'),function(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter')controleer()})});
+  [].forEach.call($('invoer').querySelectorAll('[data-k]'),function(b){b.addEventListener('click',function(){if(!S.klaar&&!S.demo)kiesKeuze(+b.dataset.k)})});
   [].forEach.call($('invoer').querySelectorAll('#richting button'),function(b){b.addEventListener('click',function(){if(S.klaar)return;S.richting=b.dataset.v;[].forEach.call($('richting').children,function(c){c.setAttribute('aria-pressed',String(c===b))})})});
   window.OefenlabAnimatie.clear(S.wacht);S.afgespeeld=false;zetAfspeelKnop();
   $('feedback').innerHTML='';$('toon').hidden=true;$('doevoor').hidden=false;$('doevoor').disabled=false;$('doevoor').textContent=S.modus==='uitleg'?'Stap voor stap':'Doe voor';$('doevoor').className=S.modus==='uitleg'?'knop':'knop stil';
@@ -689,20 +840,77 @@ function toon(){
   maakSchat();zichtbaarheid();
   score();
 }
-function score(){$('score').textContent='Goed: '+S.goed+' van '+S.gemaakt}
+function score(){$('score').textContent=S.sec==='examen'?'Punten: '+S.exPunten+' van '+S.exMax:'Goed: '+S.goed+' van '+S.gemaakt}
+function kiesKeuze(i){S.keuze=i;[].forEach.call($('invoer').querySelectorAll('[data-k]'),function(c){c.setAttribute('aria-pressed',String(+c.dataset.k===i))})}
+function telExamen(p){var t=S.taak;if(S.sec!=='examen'||!t||t.gescoord)return;t.gescoord=true;S.exPunten+=p;S.exMax+=t.max}
 function nieuw(){if(S.modus==='vrij'){toonVrij();return}S.taak=maak();toon()}
 
 /* ---------- nakijken ---------- */
-function getal(id){var e=$(id);return e?parseFloat(e.value.replace(',','.').trim()):NaN}
+function getal(id){var e=$(id);return e?parseFloat(e.value.replace(/\s/g,'').replace(',','.')):NaN}
 function lijnGoed(sp){return L.some(function(l){var d=hv(hoekVan({x:l.x1,y:l.y1},{x:l.x2,y:l.y2}),sp.hoek);d=Math.min(d,180-d);return d<=2.5&&dLijn(sp.door,l)<=6&&dSeg(sp.tot,l)<=12})}
 function pijlenGoed(){var t=S.taak,ge=[],ok=true;
   t.doel.forEach(function(d){var f=-1;R.forEach(function(p,i){if(f<0&&ge.indexOf(i)<0&&afst(p,t.O)<=8&&afst(p.tip(),d)<=t.tol)f=i});if(f<0)ok=false;else ge.push(f)});return ok}
 function invoerGoed(){return S.taak.invoer.every(function(f,j){var v=getal('in'+j);return !isNaN(v)&&Math.abs(v-f.waarde)<=f.tol+1e-9})}
 function kloonGoed(){return !!K&&afst(K,S.taak.tips[1-K.i])<=8}
 function cm(a,b){return nl(afst(a,b)/U,1)}
+function uitwerkingExamen(){
+  var t=S.taak,r=[],E=' '+eh(t);
+  if(t.soort==='redeneer')r=t.uitleg.slice();
+  else{
+    var LF=t.vast[0].mm/10,laatst=t.invoer[t.invoer.length-1],F=getalTekst(laatst.waarde);
+    if(t.schaalVraag)r.push('a. De pijl '+t.vast[0].kort+' is '+nl(LF,1)+' cm lang. Krachtenschaal: '+getalTekst(LF*t.schaal)+E+' ÷ '+nl(LF,1)+' cm = '+getalTekst(t.schaal)+E+' per cm.');
+    var b=t.schaalVraag?'b. ':'';
+    if(t.soort==='kabel'){
+      r.push(b+(t.ext?'Verleng beide kabels door P. De krachten in de kabels liggen op die verlengde lijnen. ':'')+'Trek door de punt van F een lijn evenwijdig aan '+t.woord+' A en een lijn evenwijdig aan '+t.woord+' B.');
+      r.push('De kracht in '+t.woord+' '+t.kabel+' loopt van P tot het snijpunt van de hulplijn met '+t.woord+' '+t.kabel+(t.ext?' (het verlengde)':'')+'.');
+      r.push(t.woord.charAt(0).toUpperCase()+t.woord.slice(1)+' '+t.kabel+': '+cm(t.O,t.doel[0])+' cm × '+getalTekst(t.schaal)+E+' per cm ≈ '+F+E+'. Goed gerekend van '+getalTekst(laatst.waarde-laatst.tol)+' tot '+getalTekst(laatst.waarde+laatst.tol)+E+'.');
+      r.push('Controle: '+t.woord+' A '+getalTekst(t.Fa)+E+' en '+t.woord+' B '+getalTekst(t.Fb)+E+'. Samen is dat meer dan F, omdat ze schuin lopen.');
+    } else {
+      r.push(b+'Trek door de punt van F₁ een lijn evenwijdig aan F₂ en door de punt van F₂ een lijn evenwijdig aan F₁. De kop-staartmethode mag ook.');
+      r.push('De resultante loopt van P naar het snijpunt van de hulplijnen.');
+      r.push('Resultante: '+cm(t.O,t.doel[0])+' cm × '+getalTekst(t.schaal)+E+' per cm ≈ '+F+E+'. Goed gerekend van '+getalTekst(laatst.waarde-laatst.tol)+' tot '+getalTekst(laatst.waarde+laatst.tol)+E+'.');
+    }
+  }
+  return '<ul class="uitleg"><li>'+r.join('</li><li>')+'</li></ul>';
+}
+function controleerExamen(){
+  var t=S.taak,c=[],tips=[],p=0;
+  if(t.soort==='redeneer'){
+    if(S.keuze==null){meld('Kies eerst een antwoord.');return}
+    var ok=S.keuze===t.goed;c=[['Antwoord (1p)',ok]];p=ok?1:0;tips=[t.hint];
+  } else {
+    var j=0,v;
+    if(t.schaalVraag){v=getal('in0');if(isNaN(v)){meld('Vul eerst de krachtenschaal in (vraag a).');return}
+      var okS=Math.abs(v-t.schaal)<=t.invoer[0].tol+1e-9;c.push(['Krachtenschaal (1p)',okS]);if(okS)p++;j=1;
+      tips.push('Meet de pijl '+t.vast[0].kort+' met de geodriehoek. Reken: krachtenschaal = kracht ÷ lengte in cm.')}
+    v=getal('in'+j);if(isNaN(v)){meld('Vul ook de grootte van de kracht in.');return}
+    var kab=t.soort==='kabel',okC=kab?t.lijnen.every(lijnGoed):t.lijnen.some(lijnGoed),okP=pijlenGoed(),okG=Math.abs(v-t.invoer[j].waarde)<=t.invoer[j].tol+1e-9;
+    c.push([kab?'Ontbinden (1p)':'Constructie (1p)',okC],[kab?'Kracht in '+t.woord+' '+t.kabel+' getekend (1p)':'Resultante getekend (1p)',okP],['Grootte (1p)',okG]);
+    if(okC)p+=1+(okP?1:0)+(okG?1:0);
+    tips.push(kab?(t.ext?'Verleng eerst beide kabels door P. ':'')+'Trek door de punt van F een lijn evenwijdig aan '+t.woord+' A en een lijn evenwijdig aan '+t.woord+' B. Laat de lijnen doorlopen tot ze '+t.woord+' A en B'+(t.ext?' (of het verlengde)':'')+' snijden.':'Trek door de punt van F₁ een lijn evenwijdig aan F₂. Of trek door de punt van F₂ een lijn evenwijdig aan F₁.',
+      kab?'Teken de kracht in '+t.woord+' '+t.kabel+' vanuit P, langs '+t.woord+' '+t.kabel+(t.ext?' (het verlengde)':'')+', tot het snijpunt met de hulplijn.':'Teken de resultante vanuit P tot het snijpunt van de hulplijnen.',
+      'Meet de pijl die je getekend hebt. Reken om: lengte in cm × krachtenschaal.');
+  }
+  S.pogingen++;var eerste=!t.gescoord;telExamen(p);score();
+  var chips='<div class="chips">'+c.map(function(x){return '<span class="chip'+(x[1]?' ok':'')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+'</span>'}).join('')+'</div>';
+  if(c.every(function(x){return x[1]})){
+    if(S.pogingen===1)S.goed++;S.gemaakt++;
+    $('feedback').innerHTML=chips+'<p class="melding goed">✓ Goed! '+(eerste?'Op het examen krijg je hier '+(t.max===1?'het punt':'alle '+t.max+' punten')+'.':'')+'</p>'+uitwerkingExamen();sluitAf();return;
+  }
+  var h=chips+'<p class="melding"><b>✗ Nog niet goed.</b> '+(eerste?'Op het examen had je hier '+p+' van de '+t.max+' punten gekregen.':'Je punten tellen alleen bij de eerste poging.')+'</p>';
+  if(t.soort!=='redeneer'&&!c[t.schaalVraag?1:0][1]&&c.slice(t.schaalVraag?2:1).some(function(x){return x[1]}))h+='<p class="melding">Let op: zonder juiste constructie krijg je op het examen ook geen punten voor de pijl en de grootte.</p>';
+  for(var i=0;i<c.length;i++)if(!c[i][1]){h+='<p class="melding">'+tips[i]+'</p>';break}
+  $('feedback').innerHTML=h;$('toon').hidden=false;
+}
 function uitwerking(){
   var t=S.taak,r=[];
-  if(S.sec==='lijn'){
+  if(S.sec==='examen')return uitwerkingExamen();
+  if(S.sec==='lijn'&&t.evenwicht){
+    r.push('De boot hangt stil, dus de krachten zijn in evenwicht. De nettokracht is 0 N.');
+    r.push('Omlaag: de zwaartekracht '+getalTekst(t.Fz)+' N. Omhoog: de opwaartse kracht '+getalTekst(t.Fo)+' N en de spankracht.');
+    r.push('Omhoog moet samen ook '+getalTekst(t.Fz)+' N zijn. Spankracht = '+getalTekst(t.Fz)+' N − '+getalTekst(t.Fo)+' N = '+getalTekst(t.Fres)+' N, omhoog.');
+    r.push('Hoe dieper de boot in het water zakt, hoe groter de opwaartse kracht en hoe kleiner de spankracht.');
+  } else if(S.sec==='lijn'){
     var re=t.krachten.filter(function(k){return k.r>0}).map(function(k){return nl(k.F)}),li=t.krachten.filter(function(k){return k.r<0}).map(function(k){return nl(k.F)});
     var sr=t.krachten.reduce(function(s,k){return s+(k.r>0?k.F:0)},0),sl=t.krachten.reduce(function(s,k){return s+(k.r<0?k.F:0)},0);
     var cap=function(x){return x.charAt(0).toUpperCase()+x.slice(1)};
@@ -727,11 +935,12 @@ function meld(x){$('feedback').innerHTML='<p class="melding">'+x+'</p>'}
 function controleer(){
   if(S.klaar||S.demo||S.modus!=='oefenen')return;
   if(S.schat&&!S.schat.klaar){meld('Beantwoord eerst de schatvraag.');return}
+  if(S.sec==='examen'){controleerExamen();return}
   var t=S.taak,c,tips=[],twee=S.pogingen>=1,i;
   if(S.sec==='lijn'&&S.sub==='reken'){
     var v=getal('in0');if(isNaN(v)||!S.richting){meld('Vul de grootte in en kies de richting.');return}
     c=[['Grootte',Math.abs(v-t.Fres)<=0.01],['Richting',S.richting===t.richting]];
-    tips=['Tel krachten in dezelfde richting bij elkaar op. Krachten in tegengestelde richting trek je van elkaar af.','De resultante wijst naar de kant waar de krachten samen het grootst zijn.'];
+    tips=t.evenwicht?['De boot is in evenwicht: de nettokracht is 0 N. Dan zijn de krachten omhoog samen even groot als de krachten omlaag. Omhoog werken de spankracht en de opwaartse kracht.','Een kabel kan alleen trekken. Aan welke kant zit de kabel?']:['Tel krachten in dezelfde richting bij elkaar op. Krachten in tegengestelde richting trek je van elkaar af.','De resultante wijst naar de kant waar de krachten samen het grootst zijn.'];
   } else if(S.sec==='lijn'){
     var p=R[0];if(p.y<64){meld('Sleep de pijl eerst naar de tekening.');return}
     c=[['Aangrijpingspunt',afst(p,t.O)<=6],['Richting',hv(p.hoek,t.res>0?t.hoekPos:t.hoekPos+180)<=4],['Grootte',Math.round(p.mm)===Math.abs(t.res)]];
@@ -756,12 +965,14 @@ function controleer(){
 }
 function toonUitwerking(){
   if(S.klaar||S.demo)return;var t=S.taak,h='';
-  if(S.sec==='para'||S.sec==='ontbind')t.lijnen.forEach(function(l){h+='<line class="opl dunner" x1="'+r1(l.door.x)+'" y1="'+r1(l.door.y)+'" x2="'+r1(l.tot.x)+'" y2="'+r1(l.tot.y)+'"/>'});
+  if(S.sec==='examen'){telExamen(0);if(t.soort==='redeneer')kiesKeuze(t.goed);
+    if(t.ext)[t.Ca,t.Cb].forEach(function(q){var e={x:t.O.x+(q.x-t.O.x)*1.15,y:t.O.y+(q.y-t.O.y)*1.15};h+='<line class="opl dunner" x1="'+r1(t.O.x)+'" y1="'+r1(t.O.y)+'" x2="'+r1(e.x)+'" y2="'+r1(e.y)+'"/>'})}
+  if(S.sec==='para'||S.sec==='ontbind'||S.sec==='examen')t.lijnen.forEach(function(l){h+='<line class="opl dunner" x1="'+r1(l.door.x)+'" y1="'+r1(l.door.y)+'" x2="'+r1(l.tot.x)+'" y2="'+r1(l.tot.y)+'"/>'});
   if(S.sec==='kopstaart')h+='<line class="opl dunner" x1="'+r1(t.tips[0].x)+'" y1="'+r1(t.tips[0].y)+'" x2="'+r1(t.doel[0].x)+'" y2="'+r1(t.doel[0].y)+'"/>';
   if(!(S.sec==='lijn'&&S.sub==='reken'))t.doel.forEach(function(d){h+=groenePijl(t.O,d)});
-  $('oplossing').innerHTML=h;
+  $('oplossing').innerHTML=h;if(h&&R.some(function(p){return p.y>64}))$('pijlen').classList.add('vaag');
   S.gemaakt++;
-  $('feedback').innerHTML='<p class="melding">'+(h?'De groene stippellijnen laten de goede tekening zien.':'Zo reken je het uit:')+'</p>'+uitwerking();
+  $('feedback').innerHTML='<p class="melding">'+(h?'De groene stippellijnen laten de goede tekening zien. Jouw pijlen zijn nu lichter getekend.':(t.soort==='redeneer'?'Het goede antwoord is: <b>'+t.keuzes[t.goed]+'</b>.':'Zo reken je het uit:'))+'</p>'+uitwerking();
   sluitAf();
 }
 
@@ -847,9 +1058,20 @@ function bouwDemo(){
   function tipVan(a){return pol(a,a.hoek,a.mm/10*U)}
   var fpts=[O].concat(t.tips||[],t.doel||[],t.vast.map(tipVan));(t.lijnen||[]).forEach(function(l){fpts.push(l.tot)});
   function metZoom(st){if(st.length){var d0=st[0].doe;st[0].doe=na(zoom(fpts,110),d0)}return st}
-  function meet(j,d,naam,kort){var c=cm(O,d),F=nl(Math.round(t.invoer[j].waarde));
-    stap('Meet '+naam+' met de geodriehoek: leg de nul op P en de lange kant langs de pijl. De pijl is '+c+' cm lang, dus '+c+' cm × '+nl(t.schaal)+' N per cm ≈ '+F+' N.',
-      na(mk(O,14),stapGeo(O,norm(-hoekVan(O,d))),mk(d,14),wacht(400),schrijfF(kort+' = '+c+' cm × '+nl(t.schaal)+' N/cm ≈ '+F+' N'),doe(vul(j,F))))}
+  var ex=S.sec==='examen',E=' '+eh(t),sch=ex?getalTekst(t.schaal):nl(t.schaal);
+  function meet(j,d,naam,kort){var c=cm(O,d),F=ex?getalTekst(t.invoer[j].waarde):nl(Math.round(t.invoer[j].waarde));
+    stap('Meet '+naam+' met de geodriehoek: leg de nul op P en de lange kant langs de pijl. De pijl is '+c+' cm lang, dus '+c+' cm × '+sch+E+' per cm ≈ '+F+E+'.',
+      na(mk(O,14),stapGeo(O,norm(-hoekVan(O,d))),mk(d,14),wacht(400),schrijfF(kort+' = '+c+' cm × '+sch+E+'/cm ≈ '+F+E),doe(vul(j,F.replace(/ /g,'')))))}
+  if(ex&&t.soort==='redeneer'){t.uitleg.forEach(function(x,i){stap(x,i===t.uitleg.length-1?doe(function(){kiesKeuze(t.goed)}):null)});return st}
+  if(ex&&t.schaalVraag){var v0=t.vast[0],LF=v0.mm/10,T0=pol(v0,v0.hoek,LF*U);
+    stap('a. Meet de pijl '+v0.kort+' met de geodriehoek. Hij is '+nl(LF,1)+' cm lang. Krachtenschaal: '+getalTekst(LF*t.schaal)+E+' ÷ '+nl(LF,1)+' cm = '+sch+E+' per cm.',
+      na(mk(v0,14),stapGeo({x:v0.x,y:v0.y},norm(-v0.hoek)),mk(T0,14),wacht(400),schrijfF('1 cm ≙ '+sch+E),doe(vul(0,String(t.schaal)))))}
+  if(S.sec==='lijn'&&t.evenwicht){
+    stap('De boot hangt stil. De krachten zijn dus in evenwicht: de nettokracht is 0 N.',na(mk(O,14),wacht(600)));
+    stap('Omlaag werkt alleen de zwaartekracht: '+getalTekst(t.Fz)+' N. Omhoog werken de opwaartse kracht ('+getalTekst(t.Fo)+' N) en de spankracht.',na(doe(function(){t.vast.forEach(function(a){var q=tipVan(a);markeer(q.x,q.y,13)})}),wacht(500),schrijfF('omhoog = omlaag = '+getalTekst(t.Fz)+' N')));
+    stap('Spankracht = '+getalTekst(t.Fz)+' N − '+getalTekst(t.Fo)+' N = '+getalTekst(t.Fres)+' N. De kabel trekt de boot omhoog.',na(schrijfF('Fspan = '+getalTekst(t.Fz)+' − '+getalTekst(t.Fo)+' = '+getalTekst(t.Fres)+' N'),doe(function(){vul(0,nl(t.Fres))();S.richting='r';[].forEach.call($('richting').children,function(c){c.setAttribute('aria-pressed',String(c.dataset.v==='r'))});$('oplossing').innerHTML=groenePijl(O,t.doel[0])}),mk(t.doel[0],14)));
+    return metZoom(st);
+  }
   if(S.sec==='lijn'){
     var rg=lijnRegels(),nt=lijnNotities(),last=rg.length-1;
     rg.forEach(function(x,i){
@@ -868,7 +1090,8 @@ function bouwDemo(){
     stap('Schuif de kloon zonder hem te draaien met zijn staart naar de kop van F₁.',na(mk(t.tips[0],16),function(kl){var a={x:K.x,y:K.y},d=t.tips[0];anim(1400,function(e){K.x=a.x+(d.x-a.x)*e;K.y=a.y+(d.y-a.y)*e;tekenKloon()},kl)}));
     stap('Teken de resultante van P (de staart van F₁) naar de kop van de kloon.',na(mk(O,14),mk(t.doel[0],14),wacht(500),stapPijl(0,t.doel[0])));
   } else {
-    var ont=S.sec==='ontbind',namen=ont?[['de stippellijn a','de punt van '+t.naam],['de stippellijn b','de punt van '+t.naam]]:[['F₁','de punt van F₂'],['F₂','de punt van F₁']];
+    var exK=ex&&t.soort==='kabel',ont=S.sec==='ontbind'||exK,namen=exK?[[t.woord+' A','de punt van F'],[t.woord+' B','de punt van F']]:(ont?[['de stippellijn a','de punt van '+t.naam],['de stippellijn b','de punt van '+t.naam]]:[['F₁','de punt van F₂'],['F₂','de punt van F₁']]);
+    if(exK&&t.ext)stap((t.schaalVraag?'b. ':'')+'De krachten in de kabels liggen hier op het verlengde van de kabels. Verleng daarom eerst beide kabels door P.',na(mk(O,14),wacht(400),stapLijn({door:O,tot:t.Ca}),stapLijn({door:O,tot:t.Cb})));
     t.lijnen.forEach(function(sp,j){
       if(geo){
         stap('Leg de lange kant van de geodriehoek langs '+namen[j][0]+'.',stapGeo(O,norm(-sp.hoek)));
@@ -876,11 +1099,13 @@ function bouwDemo(){
         stap('Trek de hulplijn langs de lange kant.',na(mk(sp.door,14),stapLijn(sp)));
       } else stap('Trek door '+namen[j][1]+' een hulplijn evenwijdig aan '+namen[j][0]+'.',na(mk(sp.door,14),wacht(500),stapLijn(sp)));
     });
-    if(ont){stap('Teken de kracht langs a: van P tot het punt waar de hulplijn de stippellijn a snijdt.',na(mk(t.doel[0],14),wacht(500),stapPijl(0,t.doel[0])));
+    if(exK)stap('Teken de kracht in '+t.woord+' '+t.kabel+': van P tot het punt waar de hulplijn '+t.woord+' '+t.kabel+(t.ext?' (het verlengde)':'')+' snijdt.',na(mk(t.doel[0],14),wacht(500),stapPijl(0,t.doel[0])));
+    else if(ont){stap('Teken de kracht langs a: van P tot het punt waar de hulplijn de stippellijn a snijdt.',na(mk(t.doel[0],14),wacht(500),stapPijl(0,t.doel[0])));
       stap('Teken de kracht langs b: van P tot het punt waar de andere hulplijn de stippellijn b snijdt.',na(mk(t.doel[1],14),wacht(500),stapPijl(1,t.doel[1])))}
     else stap('De hulplijnen snijden elkaar. Teken de resultante van P naar dat snijpunt.',na(mk(t.doel[0],14),wacht(500),stapPijl(0,t.doel[0])));
   }
-  if(S.sec==='ontbind'){meet(0,t.doel[0],'de kracht langs a','Fa');meet(1,t.doel[1],'de kracht langs b','Fb')}
+  if(ex)meet(t.schaalVraag?1:0,t.doel[0],t.soort==='kabel'?'de kracht in '+t.woord+' '+t.kabel:'de resultante',t.soort==='kabel'?'F'+t.kabel:'Fres');
+  else if(S.sec==='ontbind'){meet(0,t.doel[0],'de kracht langs a','Fa');meet(1,t.doel[1],'de kracht langs b','Fb')}
   else meet(0,t.doel[0],'de resultante','Fres');
   return metZoom(st);
 }
@@ -890,7 +1115,7 @@ function volgendeStap(){
   d.bezig=true;$('doevoor').disabled=true;
   s.doe(function(){
     d.bezig=false;d.i++;$('doevoor').disabled=false;
-    if(d.i>=d.st.length){S.demo=null;wisMarkering();var p=document.createElement('p');p.className='melding goed';if(S.modus==='uitleg'){p.textContent='✓ Klaar. Kies Ander voorbeeld, of ga naar Oefenen.';$('doevoor').textContent='Stap voor stap';S.afgespeeld=true}else{S.gemaakt++;p.textContent='✓ Klaar. Probeer de volgende opgave zelf.'}$('feedback').appendChild(p);sluitAf();zetAfspeelKnop();camNaar(volleBox(),1200)}
+    if(d.i>=d.st.length){S.demo=null;wisMarkering();var p=document.createElement('p');p.className='melding goed';if(S.modus==='uitleg'){p.textContent='✓ Klaar. Kies Ander voorbeeld, of ga naar Oefenen.';$('doevoor').textContent='Stap voor stap';S.afgespeeld=true}else{S.gemaakt++;telExamen(0);p.textContent='✓ Klaar. Probeer de volgende opgave zelf.'}$('feedback').appendChild(p);sluitAf();zetAfspeelKnop();camNaar(volleBox(),1200)}
     else{$('doevoor').textContent='Volgende stap ('+(d.i+1)+' van '+d.st.length+')';if(d.auto)S.wacht=window.OefenlabAnimatie.timeout(function(){if(S.demo===d&&d.auto)volgendeStap()},wachttijd(s.tekst))}
   });
 }
@@ -926,22 +1151,24 @@ $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListen
 
 /* ---------- uitleg: korte theorie per onderdeel ---------- */
 var THEORIE={
- lijn:['Krachten op één lijn','<ul><li>Werken de krachten dezelfde kant op? Dan tel je ze op.</li><li>Werken ze tegen elkaar in? Dan trek je de kleinste af van de grootste.</li><li>De resulterende kracht wijst naar de kant die het sterkst trekt of duwt.</li><li>Zijn de krachten even groot en tegengesteld? Dan is de resulterende kracht 0 N.</li><li>Somkracht 0 betekent niet altijd draaievenwicht. Twee tegengestelde krachten op verschillende werklijnen kunnen samen een draaiend effect hebben. Onderzoek dit bij <a href="../hefbomen-katrollen.html">Hefboom in evenwicht</a>, onder Vrij proberen.</li></ul>'],
+ lijn:['Krachten op één lijn','<ul><li>Werken de krachten dezelfde kant op? Dan tel je ze op.</li><li>Werken ze tegen elkaar in? Dan trek je de kleinste af van de grootste.</li><li>De resulterende kracht wijst naar de kant die het sterkst trekt of duwt.</li><li>Zijn de krachten even groot en tegengesteld? Dan is de resulterende kracht 0 N.</li><li>Hangt of staat een voorwerp stil, dan is het in evenwicht. Ken je alle krachten op één na, dan kun je de laatste uitrekenen. Voorbeeld: een boot hangt aan een kraan en ligt deels in het water. Dan geldt: spankracht + opwaartse kracht = zwaartekracht.</li><li>Somkracht 0 betekent niet altijd draaievenwicht. Twee tegengestelde krachten op verschillende werklijnen kunnen samen een draaiend effect hebben. Onderzoek dit bij <a href="../hefbomen-katrollen.html">Hefboom in evenwicht</a>, onder Vrij proberen.</li></ul>'],
  kopstaart:['Kop-staartmethode','<ul><li>Verschuif voor de vectorsom een kopie van de ene kracht. Draai hem niet en maak hem niet langer of korter. Dit is een rekenconstructie: in de echte situatie verplaats je het aangrijpingspunt niet zomaar, want het moment kan dan veranderen.</li><li>Zet de staart van de kopie op de kop (de punt) van de andere kracht.</li><li>De resulterende kracht loopt van het begin van de eerste kracht naar de kop van de kopie.</li><li>Meet de lengte en reken om met de krachtenschaal.</li></ul>'],
  para:['Parallellogrammethode','<ul><li>Beide krachten beginnen in hetzelfde punt P.</li><li>Trek door de punt van F₁ een lijn evenwijdig aan F₂.</li><li>Trek door de punt van F₂ een lijn evenwijdig aan F₁.</li><li>Zo ontstaat een parallellogram. De resulterende kracht loopt van P naar het snijpunt van de lijnen.</li></ul>'],
- ontbind:['Ontbinden','<ul><li>Bij ontbinden splits je één kracht in twee krachten, langs twee richtingen a en b.</li><li>Trek door de punt van de kracht een lijn evenwijdig aan a en een lijn evenwijdig aan b.</li><li>De twee krachten lopen van P tot waar die lijnen a en b snijden.</li><li>Samen hebben ze hetzelfde effect als de oorspronkelijke kracht.</li></ul>']
+ ontbind:['Ontbinden','<ul><li>Bij ontbinden splits je één kracht in twee krachten, langs twee richtingen a en b.</li><li>Trek door de punt van de kracht een lijn evenwijdig aan a en een lijn evenwijdig aan b.</li><li>De twee krachten lopen van P tot waar die lijnen a en b snijden.</li><li>Samen hebben ze hetzelfde effect als de oorspronkelijke kracht.</li></ul>'],
+ examen:['Examenopgaven','<ul><li>Op het centraal examen NaSk1 (GL en TL) stel je krachten samen en ontbind je krachten in constructies. Denk aan kabels aan een haak, een pees van een boog of sleepboten.</li><li>Kabels staan bijna nooit loodrecht op elkaar. Je ontbindt altijd langs de kabels.</li><li>Lopen de kabels van het punt af naar boven, terwijl de kracht omlaag wijst? Verleng de kabels dan eerst door het punt. De krachten in de kabels liggen op die verlengde lijnen.</li><li>Trek door de punt van de kracht een lijn evenwijdig aan elke kabel. De kracht in een kabel loopt van het punt tot het snijpunt.</li><li>Krachtenschaal bepalen: meet de getekende pijl. Krachtenschaal = kracht ÷ lengte in cm.</li><li>Punten: 1 voor de constructie, 1 voor de getekende kracht en 1 voor de grootte. Is de constructie fout? Dan krijg je voor die vraag 0 punten.</li><li>Hoe steiler een kabel, hoe groter de kracht in die kabel. Hoe groter de hoek tussen de kabels, hoe groter de kracht in elke kabel.</li></ul>']
 };
 var VRAGEN={
  lijn:['Maak de resulterende kracht precies 0 N. Hoe lang zijn de pijlen dan?','Wanneer wijst de resulterende kracht naar links?','Zet de derde kracht aan. Verandert de manier van rekenen?'],
  kopstaart:['Maak de hoek tussen F₁ en F₂ steeds groter. Wat gebeurt er met de resultante?','Wanneer is de resultante precies F₁ + F₂?','Kun je de resultante kleiner maken dan F₁?'],
  para:['Maak de hoek tussen F₁ en F₂ steeds groter. Wat gebeurt er met de resultante?','Wanneer is de resultante precies F₁ + F₂?','Zet ook de kop-staartmethode aan. Komen beide methodes op hetzelfde punt uit?'],
- ontbind:['Draai de kracht F. Wanneer is de kracht langs b 0 N?','Wanneer zijn de twee krachten even groot?','Is Fa + Fb gelijk aan F? Waarom wel of niet?']
+ ontbind:['Draai de kracht F. Wanneer is de kracht langs b 0 N?','Wanneer zijn de twee krachten even groot?','Is Fa + Fb gelijk aan F? Waarom wel of niet?'],
+ examen:['Maak beide kabels even steil. Zijn de krachten in A en B dan even groot?','Maak de kabels steeds vlakker. Wat gebeurt er met de krachten in de kabels?','Wanneer is FA + FB precies gelijk aan F?','Sleep de punt van F opzij. Wanneer zou een kabel moeten duwen?']
 };
 
 /* ---------- eerst schatten ---------- */
 function maakSchat(){
   var t=S.taak,box=$('schat'),v,opts,goed,uitleg;S.schat=null;box.innerHTML='';box.hidden=true;
-  if(S.modus!=='oefenen'||S.sec==='lijn')return;
+  if(S.modus!=='oefenen'||S.sec==='lijn'||S.sec==='examen')return;
   if(S.sec==='ontbind'){
     v='Schat eerst: welke van de twee krachten wordt het grootst?';opts=['De kracht langs a','De kracht langs b','Ze zijn ongeveer even groot'];
     goed=Math.abs(t.Fa-t.Fb)<0.08*Math.max(t.Fa,t.Fb)?2:(t.Fa>t.Fb?0:1);
@@ -974,6 +1201,17 @@ function vrijTeken(){
     if(som!==0)h+=vastePijl({x:O.x,y:400,hoek:som>0?0:180,mm:Math.abs(som)/s*10,kl:'res',label:'Fres = '+Math.abs(som)+' N'});
     else h+='<g style="--c:var(--res)"><text class="p-label" x="'+(O.x+12)+'" y="405">Fres = 0 N</text></g>';
     m+=rij('Som',delen+' = '+som+' N')+rij('Resulterende kracht',Math.abs(som)+' N'+(som>0?' naar rechts':(som<0?' naar links':'')));
+  } else if(S.sec==='examen'){
+    var gA=S.vrij.exA,gB=S.vrij.exB,pF=R[0],TF=pF.tip(),Fv={x:TF.x-O.x,y:TF.y-O.y},dA=180-gA,dB=gB;
+    var EA=pol(O,dA,(O.y-80)/Math.sin(rad(gA))),EB=pol(O,dB,(O.y-80)/Math.sin(rad(gB))),k=ontbindLangs(Fv,dA,dB);
+    var CA=pol(O,dA,k.ca),CB=pol(O,dB,k.cb),FA=Math.abs(k.ca)/U*s,FB=Math.abs(k.cb)/U*s,ea={x:O.x-(EA.x-O.x)*0.7,y:O.y-(EA.y-O.y)*0.7},eb={x:O.x-(EB.x-O.x)*0.7,y:O.y-(EB.y-O.y)*0.7};
+    h+=plafond(80)+L4(O.x,O.y,EA.x,EA.y,'lijn dik')+L4(O.x,O.y,EB.x,EB.y,'lijn dik')+kabelLabels(O,EA,EB)+L4(O.x,O.y,ea.x,ea.y,'richtlijn')+L4(O.x,O.y,eb.x,eb.y,'richtlijn');
+    h+='<line class="werklijn" x1="'+r1(TF.x)+'" y1="'+r1(TF.y)+'" x2="'+r1(CA.x)+'" y2="'+r1(CA.y)+'"/><line class="werklijn" x1="'+r1(TF.x)+'" y1="'+r1(TF.y)+'" x2="'+r1(CB.x)+'" y2="'+r1(CB.y)+'"/>';
+    if(Math.abs(k.ca)>=U/10)h+=vastePijl({x:O.x,y:O.y,hoek:hoekVan(O,CA),mm:Math.abs(k.ca)/U*10,kl:'res',label:'FA = '+Math.round(FA)+' N'});
+    if(Math.abs(k.cb)>=U/10)h+=vastePijl({x:O.x,y:O.y,hoek:hoekVan(O,CB),mm:Math.abs(k.cb)/U*10,kl:'res',label:'FB = '+Math.round(FB)+' N'});
+    var duw=[k.ca>0.5?'A':'',k.cb>0.5?'B':''].filter(Boolean);
+    m+=rij('Kracht F',F(pF)+' N')+rij('Hoek kabel A met horizontaal',gA+'°')+rij('Hoek kabel B met horizontaal',gB+'°')+rij('Kracht in kabel A',Math.round(FA)+' N')+rij('Kracht in kabel B',Math.round(FB)+' N')+rij('FA + FB',Math.round(FA+FB)+' N');
+    if(duw.length)m+=rij('Let op','kabel '+duw.join(' en ')+' zou moeten duwen. Dat kan een kabel niet.');
   } else if(S.sec==='ontbind'){
     var a=S.vrij.ahoek,b=a+90,p=R[0],T=p.tip(),fa=p.mm*Math.cos(rad(p.hoek-a)),fb=p.mm*Math.cos(rad(p.hoek-b)),Ca=pol(O,a,fa/10*U),Cb=pol(O,b,fb/10*U);
     [[a,'a'],[b,'b']].forEach(function(d){var q1=pol(O,d[0],-215),q2=pol(O,d[0],215),c=pol(O,d[0],232);h+='<line class="richtlijn" x1="'+r1(q1.x)+'" y1="'+r1(q1.y)+'" x2="'+r1(q2.x)+'" y2="'+r1(q2.y)+'"/><text class="richtlabel" x="'+r1(c.x)+'" y="'+r1(c.y+6)+'">'+d[1]+'</text>'});
@@ -993,10 +1231,12 @@ function vrijTeken(){
 function vrijPaneel(){
   var h='';
   if(S.sec==='lijn')h='<label class="vink" for="vrijDerde"><input type="checkbox" id="vrijDerde"'+(S.vrij.derde?' checked':'')+'> Derde kracht</label>';
+  else if(S.sec==='examen')h=[['A','exA'],['B','exB']].map(function(q){return '<label class="rij" for="vrij'+q[1]+'"><span>Hoek kabel '+q[0]+' met de horizontaal: <b id="vrij'+q[1]+'w">'+S.vrij[q[1]]+'°</b></span><input type="range" id="vrij'+q[1]+'" min="15" max="85" step="5" value="'+S.vrij[q[1]]+'"></label>'}).join('');
   else if(S.sec==='ontbind')h='<label class="rij" for="vrijA"><span>Richting van a: <b id="vrijAw">'+S.vrij.ahoek+'°</b></span><input type="range" id="vrijA" min="0" max="80" step="5" value="'+S.vrij.ahoek+'"></label>';
   else h='<label class="vink" for="vrijPara"><input type="checkbox" id="vrijPara"'+(S.vrij.para?' checked':'')+'> Parallellogram tonen</label><label class="vink" for="vrijKop"><input type="checkbox" id="vrijKop"'+(S.vrij.kop?' checked':'')+'> Kop-staart tonen</label>';
   $('vrijOpties').innerHTML=h;
-  $('vrijUitleg').textContent=S.sec==='lijn'?'Sleep de pijlpunten naar links of rechts. Onderaan zie je de resulterende kracht.':(S.sec==='ontbind'?'Sleep de punt van F en verander de richting van a. De twee krachten langs a en b rekent de app voor je uit.':'Sleep de punten van F₁ en F₂. De resulterende kracht tekent de app voor je.');
+  ['exA','exB'].forEach(function(q){var e=$('vrij'+q);if(e)e.addEventListener('input',function(){S.vrij[q]=+this.value;$('vrij'+q+'w').textContent=this.value+'°';vrijTeken()})});
+  $('vrijUitleg').textContent=S.sec==='examen'?'Een bord hangt aan twee kabels. Verander de hoeken van de kabels en sleep de punt van F. De app ontbindt F langs de kabels.':S.sec==='lijn'?'Sleep de pijlpunten naar links of rechts. Onderaan zie je de resulterende kracht.':(S.sec==='ontbind'?'Sleep de punt van F en verander de richting van a. De twee krachten langs a en b rekent de app voor je uit.':'Sleep de punten van F₁ en F₂. De resulterende kracht tekent de app voor je.');
   $('vrijVragen').innerHTML=VRAGEN[S.sec].map(function(x){return '<li>'+x+'</li>'}).join('');
   if($('vrijDerde'))$('vrijDerde').addEventListener('change',function(){S.vrij.derde=this.checked;toonVrij()});
   if($('vrijPara'))$('vrijPara').addEventListener('change',function(){S.vrij.para=this.checked;vrijTeken()});
@@ -1005,14 +1245,14 @@ function vrijPaneel(){
 }
 function toonVrij(){
   GEN++;S.demo=null;S.klaar=false;S.schat=null;wisNotities();zetAfspeelKnop();
-  var sec=S.sec,O=sec==='lijn'?{x:560,y:0}:(sec==='ontbind'?{x:520,y:330}:{x:470,y:330}),i,p;
-  S.taak={O:O,vast:[],tips:[],doel:[],richtingen:[],schaal:10,scene:'',invoer:[]};
-  ['scene','richt','lijnen','vast','punten','oplossing','pijlen'].forEach(function(id){$(id).innerHTML=''});
+  var sec=S.sec,O=sec==='lijn'?{x:560,y:0}:(sec==='ontbind'?{x:520,y:330}:(sec==='examen'?{x:600,y:280}:{x:470,y:330})),i,p;
+  S.taak={O:O,vast:[],tips:[],doel:[],richtingen:[],schaal:sec==='examen'?25:10,scene:'',invoer:[]};
+  ['scene','richt','lijnen','vast','punten','oplossing','pijlen'].forEach(function(id){$(id).innerHTML=''});$('pijlen').classList.remove('vaag');
   R=[];L=[];K=null;tekenKloon();lijnZet(false);
   if(sec==='kopstaart'){S.vrij.kop=true;S.vrij.para=false}else if(sec==='para'){S.vrij.para=true;S.vrij.kop=false}
   function maakP(kl,naam,x,y,h,mm,hor){p=Pijl({kl:kl,naam:naam,staartVast:true,horizontaal:hor,na:vrijTeken});p.x=x;p.y=y;p.hoek=h;p.mm=mm;R.push(p)}
   if(sec==='lijn'){var init=[[0,40],[180,25],[0,15]],n=S.vrij.derde?3:2;for(i=0;i<n;i++)maakP('k'+(i+1),'F'+SUB[i+1],O.x,[200,260,320][i],init[i][0],init[i][1],true)}
-  else if(sec==='ontbind'){maakP('k1','F',O.x,O.y,50,45,false);$('punten').innerHTML='<circle class="punt" cx="'+O.x+'" cy="'+O.y+'" r="4.5"/><text class="puntlabel" text-anchor="end" x="'+(O.x-10)+'" y="'+(O.y-9)+'">P</text>'}
+  else if(sec==='ontbind'||sec==='examen'){maakP('k1','F',O.x,O.y,sec==='examen'?270:50,sec==='examen'?40:45,false);$('punten').innerHTML='<circle class="punt" cx="'+O.x+'" cy="'+O.y+'" r="4.5"/><text class="puntlabel" text-anchor="end" x="'+(O.x-10)+'" y="'+(O.y-9)+'">P</text>'}
   else{maakP('k1','F₁',O.x,O.y,35,35,false);maakP('k2','F₂',O.x,O.y,330,45,false);$('punten').innerHTML='<circle class="punt" cx="'+O.x+'" cy="'+O.y+'" r="4.5"/><text class="puntlabel" text-anchor="end" x="'+(O.x-10)+'" y="'+(O.y-9)+'">P</text>'}
   zetBeeld();$('traytekst').textContent='';document.querySelector('#alles .tray').style.display='none';
   $('bediening').textContent='Sleep een pijlpunt om de kracht te draaien en langer of korter te maken.'+(metGeo()?' Geodriehoek: sleep het midden om te verplaatsen en een punt om te draaien.':'');
@@ -1053,6 +1293,7 @@ function segment(id,fn){[].forEach.call($(id).children,function(b){b.addEventLis
 segment('optSub',function(v){S.sub=v;nieuw()});
 segment('optHulp',function(v){S.hulp=v;toon()});
 segment('optCtx',function(v){S.ctx=v==='1';nieuw()});
+segment('optExam',function(v){S.exam=v;nieuw()});
 function kiesSec(s,metHash){
   S.sec=s;
   [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(b.dataset.s===s));if(metHash&&b.dataset.s===s&&S.modus==='oefenen'){try{history.replaceState(null,'','#'+b.id)}catch(e){}}});
@@ -1063,7 +1304,7 @@ function kiesSec(s,metHash){
 var hs=(location.hash||'').slice(1),start=document.getElementById(hs);
 kiesSec(start&&start.dataset&&start.dataset.s?start.dataset.s:'lijn',false);
 if(hs==='vrij'||hs==='uitleg')zetModus(hs,false);
-window.KS={S:S,G:G,get R(){return R},get L(){return L},get K(){return K},set K(v){K=v;tekenKloon()},lijn:function(a,b){L.push({x1:a.x,y1:a.y,x2:b.x,y2:b.y,el:el('line',{'class':'werklijn',x1:a.x,y1:a.y,x2:b.x,y2:b.y},$('lijnen'))})},controleer:controleer,nieuw:nieuw,modus:zetModus,klopt:function(){var t=S.taak;if(S.sec==='lijn')return S.sub==='reken'?(invoerGoed()&&S.richting===t.richting):(afst(R[0],t.O)<=6&&afst(R[0].tip(),t.doel[0])<=2);return (S.sec==='kopstaart'?kloonGoed():t.lijnen.every(lijnGoed))&&pijlenGoed()&&invoerGoed()},tekenGeo:tekenGeo};
+window.KS={S:S,G:G,get R(){return R},get L(){return L},get K(){return K},set K(v){K=v;tekenKloon()},lijn:function(a,b){L.push({x1:a.x,y1:a.y,x2:b.x,y2:b.y,el:el('line',{'class':'werklijn',x1:a.x,y1:a.y,x2:b.x,y2:b.y},$('lijnen'))})},controleer:controleer,nieuw:nieuw,modus:zetModus,kies:kiesKeuze,klopt:function(){var t=S.taak;if(S.sec==='examen')return t.soort==='redeneer'?S.keuze===t.goed:((t.soort==='kabel'?t.lijnen.every(lijnGoed):t.lijnen.some(lijnGoed))&&pijlenGoed()&&invoerGoed());if(S.sec==='lijn')return S.sub==='reken'?(invoerGoed()&&S.richting===t.richting):(afst(R[0],t.O)<=6&&afst(R[0].tip(),t.doel[0])<=2);return (S.sec==='kopstaart'?kloonGoed():t.lijnen.every(lijnGoed))&&pijlenGoed()&&invoerGoed()},tekenGeo:tekenGeo};
 OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
 })();
 </script>

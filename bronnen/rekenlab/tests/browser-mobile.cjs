@@ -46,7 +46,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    pg.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
    pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))errors.push('extern '+r.url());if(r.url().endsWith('.mjs'))errors.push('Browser vraagt .mjs op');});
    const saved=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));
-   const tab=async name=>{await pg.locator(`[data-tab="${name}"]`).tap();assert.equal(await pg.locator(`[data-tab="${name}"]`).getAttribute('aria-selected'),'true');};
+   const tab=async name=>{await pg.locator(`[data-tab="${name}"]`).tap();assert.equal(await pg.locator(`[data-tab="${name}"]`).getAttribute('aria-selected'),'true');assert.equal(await pg.locator('.spel-nav').getByRole('link',{name:'Rekenen, huidige spelomgeving',exact:true}).getAttribute('aria-current'),'page');};
    const ready=async()=>{await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled&&!!localStorage.getItem('rekenlab_v1'));};
    await ready();
    for(const mod of ['A','B','C','G','D','all']){await pg.locator('#module').selectOption(mod);assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>mod==='all'||s.module===mod).length);}
@@ -96,9 +96,10 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await browser.close();browser=null;
  }
+ await require('./browser-answer-states.cjs')();
  // Dezelfde CI-ingang controleert gedeelde spelnavigatie in Chromium en WebKit.
  await require('../../rekenhuis/tests/browser-navigation.cjs')();
- // De bestaande CI-ingang controleert ook de nieuwe 4B-vaardigheden in beide engines.
- await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,'browser-ratios4b.cjs')],{stdio:'inherit',env:process.env});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('4B-browsermatrix mislukt: '+code)));});
+ // Beide bestaande 4B- en nieuwe 4C-matrices blijven verplicht.
+ for(const matrix of ['browser-ratios4b.cjs','browser-percent.cjs'])await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:process.env});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));});
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

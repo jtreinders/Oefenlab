@@ -57,6 +57,10 @@ export function learnerText(q){
   instruction=q.data.options?'Kies één antwoord.':q.skillId==='rk.v.004'?'Vul beide vakken in: eerst per eenheid, daarna de gevraagde waarde. Gebruik exacte getallen, komma’s of breuken zoals 1/2.':'Vul elk leeg vak in. Een exact kommagetal of een breuk zoals 1/2 mag ook.';
  }
  if(q.skillId==='rk.v.007')instruction=q.variant==='aanvullen'?'Vul beide vakken in: eerst het geheel, daarna wat nog nodig is. Een exact kommagetal of een breuk mag.':'Vul het oorspronkelijke geheel in. Een exact kommagetal of een breuk mag.';
+ if(['rk.v.010','rk.v.011','rk.v.012','rk.v.013'].includes(q.skillId)&&!d.options){
+  instruction='Vul alle gelabelde vakken in. Gebruik exacte getallen, komma’s of breuken zoals 1/2.';
+  if(['rk.v.010','rk.v.012'].includes(q.skillId))instruction+=' Vul een procentgetal zonder % in.';
+ }
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
  prompt=prompt.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ +/g,' ').trim();
  return {prompt,answerForm:form,answerInstruction:instruction};

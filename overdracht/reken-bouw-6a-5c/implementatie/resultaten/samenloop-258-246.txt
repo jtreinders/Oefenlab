@@ -1,0 +1,8 @@
+53bd5c0cda0423a582eb23695c9a4c5a43bdc0e1
+100644 bb2fb2edfad52363bd1e0de30f9a40287cb41c98 1	bronnen/rekenlab/tests/browser-mobile.cjs
+100644 445b4d23c277884c251e5dcba5ce84c496e467bf 2	bronnen/rekenlab/tests/browser-mobile.cjs
+100644 ed2a09919bb7707e122c5b5e75470e606f58fe46 3	bronnen/rekenlab/tests/browser-mobile.cjs
+
+Auto-merging bronnen/rekenlab/tests/browser-mobile.cjs
+CONFLICT (content): Merge conflict in bronnen/rekenlab/tests/browser-mobile.cjs
+Auto-merging site/wiskunde/rekenlab/index.html

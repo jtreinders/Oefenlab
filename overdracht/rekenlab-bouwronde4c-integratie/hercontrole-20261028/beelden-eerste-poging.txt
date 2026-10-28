@@ -1,0 +1,8 @@
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.ratio-value').first()[22m
+
+    at /tmp/rekenlab-4c-beelden.cjs:2:1501 {
+  log: [ "  - waiting for locator('.ratio-value').first()" ],
+  name: 'TimeoutError'
+}

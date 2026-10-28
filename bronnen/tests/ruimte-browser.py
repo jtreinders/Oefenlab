@@ -47,16 +47,21 @@ with sync_playwright() as pw:
    card.scroll_into_view_if_needed();expect(card.locator('.typering')).to_be_visible()
    assert card.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2')
   actual=page.locator('.niveau-label').all_text_contents()
-  # Elk niveau uit onderdelen.js staat als label op de startpagina; een nieuwe app mag er een label bij geven.
-  verwacht=page.evaluate('window.ONDERDELEN.filter(o=>o.niveau).map(o=>o.niveau)')
+  # Schooltype en bouw vervangen de leerjaarlabels; toets de volledige catalogus.
+  catalogus=page.evaluate('window.ONDERDELEN')
+  school={'vmbo':'Vmbo','havo/vwo':'Havo/vwo','beide':'Vmbo · havo/vwo'}
+  bouw={'onderbouw':'Onderbouw','bovenbouw':'Bovenbouw','beide':'Onderbouw · bovenbouw'}
+  verwacht=[label for o in catalogus for label in [school.get(o.get('schooltype')),bouw.get(o.get('bouw'))] if label]
   assert sorted(actual)==sorted(verwacht),(actual,verwacht)
-  # Bestaande labels blijven behouden (minimaal deze aantallen).
-  assert actual.count('2 vmbo')>=5 and actual.count('3/4 vmbo')>=7 and actual.count('Havo-vwo')>=2,actual
-  assert '2 vmbo / 2 havo-vwo' in actual and 'Voorkennis' in actual,actual
+  assert page.locator('.app-card').count()==len(catalogus)
+  for o in catalogus:
+   card=page.locator('.app-card').filter(has=page.get_by_role('link',name=o['titel'],exact=True))
+   assert card.count()==1,o['titel']
+   assert card.locator('.niveau-label').all_text_contents()==[label for label in [school.get(o.get('schooltype')),bouw.get(o.get('bouw'))] if label],o['titel']
   for label in page.locator('.niveau-label').all():expect(label).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth')<=width+2
   shot('start-'+str(width))
- print('PASS alle 31 tegels, 21 niveaulabels en typeringen gerenderd op desktop en mobiel',flush=True)
+ print('PASS volledige catalogus met afzonderlijke schooltype- en bouwlabels gerenderd op desktop en mobiel',flush=True)
  page.set_viewport_size({'width':1280,'height':900})
  for path in ['natuurkunde/reflections.html','natuurkunde/reflections-en.html','natuurkunde/reflections-kleur.html','natuurkunde/reflections-kleur-en.html','scheikunde/meetlab.html','natuurkunde/schakelingenlab/schakelingenlab.html','natuurkunde/schakelingenlab/practicum.html']:
   go(path);assert page.locator('[data-view="3d"]').count()==0,path

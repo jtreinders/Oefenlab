@@ -12,10 +12,10 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
 - **Deze repository:** de map `site/` is precies wat in `httpdocs` staat. Alles daarbuiten (`tools/`, `bronnen/`,
   dit bestand, `README.md`) komt niet online.
   - `tools/controleer.py` controleert de afspraken hieronder; `tools/browsertest.py` opent elke pagina in een browser.
-  - Bij elke push naar `main` maakt GitHub automatisch `oefenlab-site.zip` (Releases → "Laatste versie van de site").
-  - Elke avond om 23:00 draait "Nachtcontrole en publicatie": als `main` veranderd is, draaien alle controles
-    (ook alle browsertests) en alleen als alles slaagt, gaat de site automatisch naar Mijndomein.
-    Wat je merget, staat dus de volgende ochtend online, niet meteen.
+  - Elke avond om 23:00 draait "Nachtcontrole en publicatie": als `main` veranderd is, draaien de lichte controle
+    en de browsertests van de apps die sinds de vorige publicatie veranderd zijn (bij gedeelde bestanden of workflows: alle).
+    Alleen als alles slaagt, gaat de site automatisch naar Mijndomein en zet GitHub `oefenlab-site.zip` klaar
+    (Releases → "Laatste versie van de site"). Wat je merget, staat dus de volgende ochtend online, niet meteen.
   - `bronnen/` bevat broncode waaruit een app gebouwd wordt (bijvoorbeeld het Ecosysteemlab). Pas je zo'n app aan,
     pas dan de bron aan en bouw het html-bestand in `site/` opnieuw.
 - Elke app is een los html-bestand (of een map met bestanden) dat zonder installatie in de browser werkt.
@@ -38,21 +38,27 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
   `main` wordt automatisch gepubliceerd via de bestaande nachtworkflow. **Agents mogen goedgekeurde wijzigingen zelfstandig mergen** volgens de voorwaarden hieronder; JT hoeft niet iedere merge afzonderlijk te bevestigen.
 - **Autonoom mergebeleid:** toestemming voor de inhoudelijke scope blijft vereist, maar een afzonderlijk merge-akkoord niet. Een agent mag een PR zelfstandig mergen wanneer (1) de scope vooraf is goedgekeurd of het uitsluitend onderhoud/documentatie binnen bestaande afspraken betreft, (2) de PR niet meer draft is, (3) alle vereiste CI- en relevante regressietests groen zijn, (4) de diff en actuele `main` opnieuw zijn gecontroleerd, (5) er geen onopgeloste conflicten, regressies of afhankelijkheden zijn en (6) de wijziging geen nieuwe expliciet voorbehouden beslissing vergt. Een ontbrekende test, onduidelijke scope of onbekend risico betekent: niet mergen, eerst melden.
 - **Volgorde en parallel werk:** inventariseer vóór de merge openstaande PR's en afhankelijkheden van Codex, Claude en andere agents; merge eerst noodzakelijke voorgangers. Werk verouderde branches bij, herhaal tests na conflictoplossing, controleer dat eerder gemergede functionaliteit behouden blijft en voorkom dubbel uitgevoerde wijzigingen. Force-push nooit over andermans werk. Laat bij twijfel de PR open met een concrete blokkade.
-- **Na elke merge:** controleer mergecommit, CI en relevante bestanden op `main`; leg PR-nummer, resultaat en eventuele open punten vast. De bestaande nachtpublicatie kan door een merge automatisch starten: een merge is daarom ook toestemming om deze bestaande publicatieroute te laten lopen, niet om handmatig of versneld te publiceren. Wijzigingen aan hosting, secrets, beveiliging of publicatieworkflows vereisen apart expliciet akkoord.
+- **Na elke merge:** controleer mergecommit en relevante bestanden op `main` (een merge start zelf geen controles meer; de pull request is al gecontroleerd); leg PR-nummer, resultaat en eventuele open punten vast. De bestaande nachtpublicatie kan door een merge automatisch starten: een merge is daarom ook toestemming om deze bestaande publicatieroute te laten lopen, niet om handmatig of versneld te publiceren. Wijzigingen aan hosting, secrets, beveiliging of publicatieworkflows vereisen apart expliciet akkoord.
 - Eén pull request per app of per onderwerp. Titel en beschrijving in het Nederlands, voor een docent zonder programmeerkennis:
   - wat er nieuw of veranderd is, per bestand in een paar zinnen;
   - wat je hebt getest (zie §9) en wat je níet kon testen;
   - voorstellen voor de rest van de site (los van je wijzigingen).
-- Draai vóór je pull request `python3 tools/controleer.py` (moet "geen fouten" geven) en, als het kan,
-  `python3 tools/browsertest.py` en de browsertests in `bronnen/tests/` die bij je wijziging horen.
-  GitHub draait bij een pull request alleen de lichte controle en de tests van de app die je verandert;
-  de volledige browsertests draaien 's avonds. Een fout die jij nu mist, blokkeert dus de publicatie van álle wijzigingen.
+- Draai vóór je pull request `python3 tools/controleer.py` (moet "geen fouten" geven) en de snelle controles zonder browser
+  die bij je app horen (bouwcontroles met `--check`, modeltests met `node --test`).
+- **Draai zelf geen browsertests** (Playwright, `*-browser.py`, `browser*.cjs`, `tools/browsertest.py`), tenzij JT daar
+  in die opdracht expliciet om vraagt. Dat kost JT veel agentbudget. Zet in je pull request welke browsertests bij je
+  wijziging horen; die draaien 's nachts.
+- GitHub draait bij een pull request alleen de lichte controle en de snelle controles (zonder browser) van de app die je verandert.
+  De browsertests draaien 's avonds in de nachtcontrole. Een fout die daar pas naar boven komt, blokkeert de publicatie
+  van álle wijzigingen van die dag. Wil JT eerder zekerheid, dan start hij de workflow van die app met de hand
+  (Actions → workflow → Run workflow → branch kiezen).
 - **Zuinig met GitHub Actions-minuten** (die kosten geld):
   - Open een pull request eerst als **concept (draft)** en zet hem pas op "Ready for review" als hij af is.
     Zolang hij een concept is, draaien er geen controles.
   - Werk lokaal af en push in zo weinig mogelijk keren; elke push naar een open pull request start de controles opnieuw.
   - Voeg geen nieuwe workflows toe en verander bestaande niet, tenzij JT erom vraagt. Een nieuwe controle voor één app
-    draait alleen bij wijzigingen aan die app (`paths:`) en niet bij concepten.
+    draait alleen bij wijzigingen aan die app (`paths:`), niet bij concepten, en zonder browser bij een pull request;
+    de browsertest gaat in de nachtcontrole (`publiceer-automatisch.yml`), alleen als die app veranderd is.
 - Schrijf tests niet met vaste aantallen van de hele site (bijvoorbeeld "precies 22 kaarten"):
   dan faalt de controle bij elke nieuwe app. Vergelijk liever met `onderdelen.js`.
 - Werk je níet in deze repository (bijvoorbeeld in een losse chat)? Lever dan alleen de gewijzigde en nieuwe bestanden als zip,
@@ -157,6 +163,9 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Geen bestanden buiten de app waar je aan werkt "even opruimen".
 
 ## 9. Testen voor je oplevert
+
+Voor agents (Claude, Codex): stap 2 t/m 7 vragen een browser. Doe die alleen als JT er in de opdracht expliciet om vraagt;
+anders controleert de nachtcontrole de browserkant (zie §3). Draai wel altijd `python3 tools/controleer.py`.
 
 1. Start een lokale server in de map `site/`: `python3 -m http.server 8000` en open `http://localhost:8000/`.
    (Niet openen via `file://`; dan werken sommige paden anders.)

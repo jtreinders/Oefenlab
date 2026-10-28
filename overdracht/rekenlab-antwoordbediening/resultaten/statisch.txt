@@ -1,0 +1,5 @@
+Actuele main-basis e4c6416.
+python3 tools/controleer.py: 114 HTML-bestanden, alles in orde.
+python3 bronnen/rekenlab/bouwronde1a/bouw.py --check: 32 in orde.
+python3 bronnen/rekenlab/bouw-browser.py --check: 50 in orde.
+Live read-only: https://jtreinders.nl/wiskunde/rekenlab/browser/versions.js meldt 2.5.0 op 28 oktober 2026. Geen publicatie uitgevoerd.

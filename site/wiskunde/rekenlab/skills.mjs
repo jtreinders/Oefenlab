@@ -1,3 +1,4 @@
+import {percentRows,percentPolicies} from './procenten4c/runtime.mjs';
 import {ratio4bRows,ratio4bPolicies} from './verhoudingen4b/runtime.mjs';
 import {ratioRows,ratioPolicies} from './verhoudingen/runtime.mjs';
 import {decimalRows,decimalPolicies} from './kommagetallen/bouwronde2a/index.mjs';
@@ -211,6 +212,9 @@ for(const s of ratioRows){skills[s.id]=s;coveragePolicies[s.id]=ratioPolicies[s.
 export const v24Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 export const ratio4bIds=ratio4bRows.map(s=>s.id);
 for(const s of ratio4bRows){skills[s.id]=s;coveragePolicies[s.id]=ratio4bPolicies[s.id];}
+export const v25Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const percentIds=percentRows.map(s=>s.id);
+for(const s of percentRows){skills[s.id]=s;coveragePolicies[s.id]=percentPolicies[s.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.
