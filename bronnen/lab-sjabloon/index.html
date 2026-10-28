@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sjabloonlab</title>
+<meta name="description" content="Voorbeeld van een lab in de Oefenlab-labstijl: protonen overdragen tussen een zwak zuur en zijn base.">
+<!-- SJABLOON: kopieer naar site/<vak>/<naam>.html en vervang '../../site/gedeeld/' door '../gedeeld/' (3×). -->
+<link rel="stylesheet" href="../../site/gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../site/gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die écht bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px}
+.stage canvas{height:auto}
+</style>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Sjabloonlab <small>protonen overdragen</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <!-- SJABLOON: alleen als het lab in site/leren/labs.js staat -->
+    <a class="leren-link" href="../leren/index.html?lab=sjabloonlab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Deeltjes in het bekerglas">
+      <div class="stage" id="stage"><canvas id="vat" role="img" aria-label="Bewegende deeltjes: zuurvorm, basevorm en water"></canvas></div>
+      <div class="vbar">
+        <span class="seg hseg" role="group" aria-label="Weergave van het zure deeltje"><button type="button" data-h="h" aria-pressed="true">H⁺</button><button type="button" data-h="h3o" aria-pressed="false">H₃O⁺</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p>Schematisch model: één deeltje staat voor één zuur- of basedeeltje. Water is achtergrond en wordt niet geteld.</p>
+  </details>
+</div>
+<!-- SJABLOON: in site/ hoort hier <script src="../terug.js" defer></script> -->
+<script type="module">
+import {maakBuffervenster,hLabel,zetHModus,hModus} from '../../site/gedeeld/deeltjes.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='sjabloonlab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ---------- het beeld ---------- */
+const vat=maakBuffervenster($('#vat'));
+function legenda(){
+  $('#legenda').innerHTML=[['w','water'],['h',hLabel()],['hz','HZ (zuur)'],['z','Z⁻ (base)'],['oh','OH⁻']]
+    .map(([k,t])=>`<span><i class="pk ${k}"></i>${t}</span>`).join('');
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+document.querySelectorAll('.hseg button').forEach(b=>b.onclick=()=>{zetHModus(b.dataset.h);
+  document.querySelectorAll('.hseg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.h===hModus())));legenda();});
+$('#pauze').onclick=()=>{const aan=!vat.gepauzeerd();vat.pauzeer(aan);$('#pauze').setAttribute('aria-pressed',String(aan));$('#pauze').textContent=aan?'Verder':'Pauzeren';};
+const leeg={hz:0,z:0,h:0,oh:0,cl:0,na:0};
+const zet=(hz,z,soort,extra={})=>vat.sync({...leeg,hz,z,...extra},soort);
+
+/* ---------- tabbladen ---------- */
+let TAB='oefen';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ---------- */
+const LEVELS=[
+  {id:1,title:'Zuur erbij',ex:'H⁺ + Z⁻ → HZ',desc:'Er komt een H⁺ in het bekerglas. Welk deeltje pakt hem op?',soort:'zuur'},
+  {id:2,title:'Base erbij',ex:'OH⁻ + HZ → Z⁻ + H₂O',desc:'Er komt een OH⁻ in het bekerglas. Van welk deeltje pakt hij een H⁺?',soort:'base'},
+  {id:3,title:'Alles door elkaar',ex:'zuur of base?',desc:'Eerst zelf bepalen wat er reageert. Dan tellen.',soort:'mix'},
+];
+const ROUND_LEN=6, MASTER=5, SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}), R=null, Q=null;
+
+function renderOefen(){
+  if(R&&R.klaar) return renderResultaat();
+  if(Q) return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  zet(5,5);caption('HZ ⇌ Z⁻ + H⁺','Kies een onderdeel. In het beeld zie je de deeltjes.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),soort=L.soort==='mix'?(Math.random()<.5?'zuur':'base'):L.soort;
+  const hz=rnd(2,7),z=rnd(2,7);
+  Q={soort,hz,z,stap:0,fout:false,
+     antwoord:soort==='zuur'?hz+1:hz-1,
+     partner:soort==='zuur'?1:0};               // index in de keuzes: 0 = HZ, 1 = Z⁻
+  zet(hz,z);caption(`${hz} × HZ · ${z} × Z⁻`,`Er komt één ${soort==='zuur'?'H⁺':'OH⁻'} bij.`);
+  render();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),ion=Q.soort==='zuur'?'H⁺':'OH⁻';
+  const stap1=`<section class="card step ${Q.stap>0?'done':''}"><h3><span class="num">1</span>Wat reageert?</h3>
+      ${Q.stap===0?hint(Q.soort==='zuur'?'H⁺ zoekt een deeltje dat een H⁺ kan opnemen: een base.':'OH⁻ pakt een H⁺ af van een zuur.'):''}
+      <div class="choices">${['HZ (zuur)','Z⁻ (base)'].map((t,i)=>`<button type="button" class="choice ${Q.stap>0&&i===Q.partner?'ok':''}" data-k="${i}" ${Q.stap>0?'disabled':''}>${t}</button>`).join('')}</div>
+      <div class="fb" id="fb1" aria-live="polite"></div></section>`;
+  const stap2=Q.stap<1?'':`<section class="card step ${Q.stap>1?'done':''}"><h3><span class="num">2</span>Tel na de reactie</h3>
+      ${Q.stap===1?hint(Q.soort==='zuur'?'Eén Z⁻ wordt HZ. Er komt dus één HZ bij.':'Eén HZ wordt Z⁻. Er gaat dus één HZ af.'):''}
+      <form class="inrow" id="f2"><label class="small" for="in2" style="width:100%">Hoeveel HZ zijn er na de reactie?</label>
+        <input id="in2" inputmode="numeric" autocomplete="off" ${Q.stap>1?'disabled':''}><button class="btn" ${Q.stap>1?'disabled':''}>Controleer</button></form>
+      <div class="fb" id="fb2" aria-live="polite"></div><div id="nextwrap"></div></section>`;
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${Q.soort==='zuur'?'zuur erbij':'base erbij'}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">Er zitten ${Q.hz} HZ en ${Q.z} Z⁻ in het bekerglas. Er komt één ${ion} bij.</div><div class="big">Hoeveel HZ zijn er daarna?</div></div>${stap1}${stap2}`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,goed=k===Q.partner;
+    if(goed){b.classList.add('ok');Q.stap=1;
+      // pas nu het beeld laten reageren: het verklapt dan geen antwoord meer
+      zet(Q.soort==='zuur'?Q.hz+1:Q.hz-1,Q.soort==='zuur'?Q.z-1:Q.z+1,Q.soort);
+      caption(Q.soort==='zuur'?'H⁺ + Z⁻ → HZ':'OH⁻ + HZ → Z⁻ + H₂O','Kijk naar het gele kringetje: daar reageert het.');
+      renderVraag();$('#in2')?.focus();
+    }else{b.classList.add('no');Q.fout=true;const fb=$('#fb1');fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${Q.soort==='zuur'?'Een zuur kan geen H⁺ meer opnemen.':'Z⁻ heeft geen H⁺ om af te geven.'} Kies het andere deeltje.`;}
+  });
+  $('#f2')?.addEventListener('submit',e=>{e.preventDefault();
+    const v=Number($('#in2').value.replace(',','.')),fb=$('#fb2');
+    if(!Number.isFinite(v)||$('#in2').value.trim()===''){fb.className='fb hint';fb.textContent='Vul een getal in.';return;}
+    if(v!==Q.antwoord){Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> Je had ${Q.hz} HZ. ${Q.soort==='zuur'?'Er komt er één bij':'Er gaat er één af'}. Probeer het nog eens.`;return;}
+    Q.stap=2;const schoon=!Q.fout;R.res.push({ok:schoon,t:`${Q.hz} HZ + ${ion} → ${Q.antwoord} HZ`});schoon?R.goed++:R.fout++;
+    const melding=adapt(schoon);renderVraag();
+    const f=$('#fb2');f.className='fb good';f.innerHTML=`<b>Goed!</b> ${Q.antwoord} HZ.`;
+    const laatste=R.i===ROUND_LEN-1;
+    $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+    $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+    $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  });
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen ---------- */
+const MENGSELS=[{n:'Evenveel zuur en base',hz:6,z:6},{n:'Veel zuur, weinig base',hz:10,z:2},{n:'Weinig zuur, veel base',hz:2,z:10},{n:'Alleen base',hz:0,z:8}];
+let V={i:0,hz:6,z:6,h:0,oh:0,voorspel:''};
+function renderVrij(){
+  const m=MENGSELS[V.i];
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een mengsel. Doe er zuur of base bij en kijk wat de deeltjes doen.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een mengsel en doe er zuur of base bij.</p>
+    <div class="pick"><div class="picklabel">Kies een mengsel <span>(${MENGSELS.length} mengsels)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorig mengsel">←</button>
+        <select id="vkies" aria-label="Mengsel">${MENGSELS.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${x.n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgend mengsel">→</button></div></div>
+    <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <select id="vpred"><option value="">Wat gebeurt er met het aantal HZ?</option><option value="op">Er komt HZ bij</option><option value="af">Er gaat HZ af</option></select>
+    <div class="actions"><button type="button" class="btn sec" id="vzuur">+ H⁺</button><button type="button" class="btn sec" id="vbase">+ OH⁻</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+    <table class="telling"><thead><tr><th>Deeltje</th><th>Aantal</th></tr></thead><tbody>
+      <tr><td><i class="pk hz"></i> HZ</td><td id="thz">${V.hz}</td></tr><tr><td><i class="pk z"></i> Z⁻</td><td id="tz">${V.z}</td></tr>
+      <tr><td><i class="pk h"></i> los ${hLabel()}</td><td id="th">${V.h}</td></tr><tr><td><i class="pk oh"></i> los OH⁻</td><td id="toh">${V.oh}</td></tr></tbody></table>
+  </section>`;
+  const kies=i=>{V={i,hz:MENGSELS[i].hz,z:MENGSELS[i].z,h:0,oh:0};zet(V.hz,V.z);caption(MENGSELS[i].n,`${V.hz} × HZ · ${V.z} × Z⁻`);renderVrij();};
+  $('#vkies').onchange=e=>kies(+e.target.value);
+  $('#vvor').onclick=()=>kies((V.i-1+MENGSELS.length)%MENGSELS.length);$('#vvol').onclick=()=>kies((V.i+1)%MENGSELS.length);
+  $('#vreset').onclick=()=>kies(V.i);
+  const voeg=soort=>{const voor=V.hz;
+    if(soort==='zuur'){if(V.oh>0)V.oh--;else if(V.z>0){V.z--;V.hz++;}else V.h++;}
+    else{if(V.h>0)V.h--;else if(V.hz>0){V.hz--;V.z++;}else V.oh++;}
+    vat.sync({...leeg,hz:V.hz,z:V.z,h:V.h,oh:V.oh},soort);
+    const p=$('#vpred').value,uit=V.hz>voor?'op':V.hz<voor?'af':'gelijk',fb=$('#vfb');
+    fb.className='fb info';fb.textContent=(soort==='zuur'?'Er kwam een H⁺ bij. ':'Er kwam een OH⁻ bij. ')+(uit==='gelijk'?'Het aantal HZ bleef gelijk: de buffer is op dit punt uitgeput.':`Het aantal HZ ging ${uit==='op'?'omhoog':'omlaag'}.`)+(p?(p===uit?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):'');
+    $('#vpred').value='';['hz','z','h','oh'].forEach(k=>$('#t'+k).textContent=V[k]);
+    caption(MENGSELS[V.i].n,`${V.hz} × HZ · ${V.z} × Z⁻${V.h?` · ${V.h} × los ${hLabel()}`:''}${V.oh?` · ${V.oh} × los OH⁻`:''}`);};
+  $('#vzuur').onclick=()=>voeg('zuur');$('#vbase').onclick=()=>voeg('base');
+  zet(V.hz,V.z,null,{h:V.h,oh:V.oh});caption(m.n,`${V.hz} × HZ · ${V.z} × Z⁻`);
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const WALK=[
+  {t:'1. Een zuur en zijn base',p:'HZ is een zwak zuur. Z⁻ is hetzelfde deeltje zonder één H⁺. Samen heten ze een zuur-basepaar.',s:[5,5]},
+  {t:'2. Er komt zuur bij',p:'Een H⁺ zoekt een base. Hij springt op een Z⁻. Er ontstaat een HZ. Kijk naar het gele kringetje.',s:[6,4],soort:'zuur'},
+  {t:'3. Er komt base bij',p:'Een OH⁻ pakt een H⁺ van een HZ. Er ontstaan Z⁻ en water.',s:[5,5],soort:'base'},
+  {t:'4. Het blijft rustig',p:'Zolang er HZ én Z⁻ is, vangt het mengsel zuur en base op. Pas als een van de twee op is, blijven er losse H⁺ of OH⁻ over.',s:[5,5]},
+];
+let W=0,speel=null;
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Samengevat</h2><div class="decide"><div class="a"><b>Zuur erbij</b><br>H⁺ + Z⁻ → HZ</div><div class="b"><b>Base erbij</b><br>OH⁻ + HZ → Z⁻ + H₂O</div></div></section>`;
+  const ga=i=>{clearTimeout(speel);W=i;const x=WALK[W];
+    if(x.soort){zet(x.soort==='zuur'?5:6,x.soort==='zuur'?5:4);setTimeout(()=>zet(x.s[0],x.s[1],x.soort),300);}else zet(x.s[0],x.s[1]);
+    caption(x.t,x.p);renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{ga(W+1);door();},3500);}};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+legenda();render();
+</script>
+</body>
+</html>

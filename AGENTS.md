@@ -73,6 +73,8 @@ index.html            startpagina; de kaarten komen uit onderdelen.js
 onderdelen.js         lijst van vakken, onderwerpen en onderdelen
 terug.js              zet de link "Terug naar <vak>" in elke app
 gedeeld/oefenlab.css  gedeelde vormgeving
+gedeeld/lab.css       gedeelde opmaak voor labs (zie LABSTIJL.md)
+gedeeld/deeltjes.js   gedeeld bewegend deeltjesvat voor labs (ES-module)
 gedeeld/lettertypen.css + lettertypen/   alle lettertypen, lokaal
 gedeeld/three/        three.js 0.160 (module)
 gedeeld/three-r128/   three.js r128 (oud, niet-module) + GLTFLoader
@@ -118,15 +120,22 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
   Voortgang alleen in `localStorage`, met een prefix per app (bijvoorbeeld `meetlab_`) en altijd in `try { } catch`.
 - Werkt op digibord (1280–1920 breed), laptop, tablet en telefoon (390 px breed, geen horizontaal scrollen).
 
-## 6. Vormgeving (leidend: gedeeld/oefenlab.css)
+## 6. Vormgeving (leidend: gedeeld/oefenlab.css en, voor labs, LABSTIJL.md)
 
+- **Labs** (apps met de tabbladen Oefenen · Vrij proberen · Uitleg en een beeld ernaast) volgen **`LABSTIJL.md`** in de root.
+  Laad `gedeeld/oefenlab.css` én `gedeeld/lab.css`, gebruik voor bewegende deeltjes `gedeeld/deeltjes.js`
+  en begin vanuit het werkende voorbeeld in `bronnen/lab-sjabloon/`. Referentielabs voor opbouw en didactiek: `scheikunde/formulelab.html`,
+  `scheikunde/reactielab.html`, `scheikunde/stoffenlab.html` en `scheikunde/buffers/` (kleur: altijd de vakkleur).
+  Besluit van JT (28-10-2026): actiekleur = vakkleur, Kalam ook in de kopjes, tabbladen als losse knoppen,
+  extra uitleg achter ?-knopjes en een ingeklapt blok *Voor de docent*. Bestaande labs zet je om als je er toch aan werkt.
 - Gebruik de variabelen en klassen uit `oefenlab.css` (`--ol-ink`, `--ol-soft`, `--ol-bg`, `--ol-line`, `--ol-good`, `--ol-bad`,
   `--ol-hint`, `--vak`, `--vak-soft`, `.ol-wrap`, `.ol-card`, enzovoort). Overschrijf ze niet.
 - Vakkleuren: wiskunde `#1d4fd8`, natuurkunde `#c2410c`, scheikunde `#6d28d9`, biologie `#15803d`,
   aardrijkskunde `#7a5a12`, engels `#be185d`. Goed `#17703f`, fout `#b3261e`, hint `#8a5a00`.
 - **Altijd licht.** Geen donkere modus toevoegen.
 - Tekst 17 px, regelafstand 1,5, tekstblokken maximaal 68 tekens breed.
-  Atkinson Hyperlegible voor tekst en knoppen; een eigen letter (bijvoorbeeld Kalam) alleen voor de titel.
+  Atkinson Hyperlegible voor tekst en knoppen; een eigen letter (bijvoorbeeld Kalam) alleen voor de titel
+  (in labs ook voor de kopjes h2 en h3, zie LABSTIJL.md).
 - Knoppen minstens 44 px hoog. Volgorde: **Controleer** (gevuld, vakkleur), dan Hint, Opnieuw, Volgende (omlijnd).
 - Feedback: één blok onder de invoer met ✓, ✗ of !, een vetgedrukt oordeel, wat er mis is en de volgende stap.
   Nooit alleen kleur gebruiken om goed/fout te tonen.
@@ -136,7 +145,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
   knoppen zijn `<button>`, links zijn `<a href>`, afbeeldingen met betekenis hebben een `alt`.
   Animaties respecteren `prefers-reduced-motion` en hebben een pauzeknop.
 - Geen decoratieve animaties, geen emoji als enige uitleg, geen pop-ups bij openen.
-- Kijk voor een voorbeeld naar `wiskunde/geodriehoek.html` (gebruikt de `ol-`-klassen) en `scheikunde/meetlab.html` (gebruikt de variabelen).
+- Kijk voor een voorbeeld naar `wiskunde/geodriehoek.html` (gebruikt de `ol-`-klassen) en, voor labs, naar `bronnen/lab-sjabloon/` en `LABSTIJL.md`.
 
 ## 7. Taal en didactiek
 
