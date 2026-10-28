@@ -96,9 +96,17 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await browser.close();browser=null;
  }
- // Dezelfde CI-ingang controleert gedeelde spelnavigatie in Chromium en WebKit.
- await require('../../rekenhuis/tests/browser-navigation.cjs')();
- // De bestaande CI-ingang controleert ook de nieuwe 4B-vaardigheden in beide engines.
- await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,'browser-ratios4b.cjs')],{stdio:'inherit',env:process.env});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('4B-browsermatrix mislukt: '+code)));});
+ await require('./browser-answer-states.cjs')();
+ // Onafhankelijke origins; maximaal twee suites tegelijk, alle suites blijven verplicht.
+ const suites=[['browser-percent.cjs',8142],['browser-percent-change.cjs',8144],['browser-ratios4b.cjs',8140]];
+ const tasks=[()=>require('../../rekenhuis/tests/browser-navigation.cjs')(),...suites.map(([matrix,port])=>()=>new Promise((resolve,reject)=>{
+  const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port)}});
+  child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));
+ }))];
+ let index=0;const outcomes=[];
+ async function run(){while(true){const i=index++;if(i>=tasks.length)return;try{await tasks[i]();outcomes[i]={status:'fulfilled'};}catch(reason){outcomes[i]={status:'rejected',reason};}}}
+ await Promise.allSettled([run(),run()]);
+ const failed=outcomes.find(r=>r.status==='rejected');if(failed)throw failed.reason;
+ console.log('PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

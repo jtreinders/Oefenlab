@@ -22,3 +22,14 @@ import './ratios-regressions.test.mjs';
 
 import './ratios4b-compat.test.mjs';
 import './ratios4b-regressions.test.mjs';
+
+import './percent-compat.test.mjs';
+import './percent-regressions.test.mjs';
+
+import './historical-sessions.test.mjs';
+
+import './percent-rewards.test.mjs';
+
+import './percent-change-compat.test.mjs';
+import './percent-change-regressions.test.mjs';
+import './percent-change-rewards.test.mjs';

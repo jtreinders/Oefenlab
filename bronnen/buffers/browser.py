@@ -11,6 +11,12 @@ BASE=os.environ.get('BASE_URL','http://127.0.0.1:8766')
 URL=BASE+'/scheikunde/buffers/'
 checks=[]
 
+def start(page, blok):
+    """Open in Oefenen één onderdeel via de lijst (sinds de leerpad-opbouw)."""
+    if page.locator('#oefenterug').is_visible():
+        page.locator('#naar-oefenlijst').click()
+    page.locator(f'#oefenlijst [data-start="{blok}"] button').click()
+
 def record(name):
     checks.append(name)
     print('OK',name,flush=True)
@@ -49,18 +55,19 @@ with sync_playwright() as p:
         assert page.locator('#volgende').is_disabled()
         page.locator('#vorige').click()
         assert 'Stap 4' in page.locator('#stappen-teller').inner_text()
-        for tab,view in [('oefenen','oefenen'),('proberen','proberen'),('uitleg','uitleg')]:
+        for tab,view in [('oefenen','oefenkeuze'),('proberen','proberen'),('uitleg','uitleg')]:
             page.locator(f'[data-tab={tab}]').focus();page.keyboard.press('Space')
             assert page.locator('#'+view).is_visible()
-            assert page.locator(f'[data-tab={tab}]').get_attribute('aria-pressed')=='true'
+            assert page.locator(f'[data-tab={tab}]').get_attribute('aria-selected')=='true'
             assert page.evaluate('document.documentElement.scrollWidth')<=w
             if label!='tablet':
                 page.screenshot(path=str(OUT/f'{label}-{tab}.png'),full_page=True)
         record(f'{label}: drie hoofdonderdelen, screenshots, toetsenbord, uitleg, breedte en lokaal lettertype')
         page.locator('[data-tab=oefenen]').click()
-        # Every original exercise module is visible within the exercise view.
-        for id in ['oude-casus','redeneerblok','combi-blok','vrije-chemie','examenblok']:
-            assert page.locator('#'+id).is_visible()
+        # Elk oorspronkelijk onderdeel is via de lijst in Oefenen te openen.
+        assert page.locator('#oefenkeuze').is_visible()
+        for id in ['oude-casus','redeneerblok','combi-blok','vrije-chemie','examenblok','oefenen']:
+            start(page,id);assert page.locator('#'+id).is_visible()
         for level in [1,2,3]:
             page.locator('#niveau').select_option(str(level))
             for selection in ([.01,.26,.51,.76] if level==1 else [.01,.21,.41,.61,.81,.99] if level==2 else [(i+.1)/10 for i in range(10)]):
@@ -77,6 +84,7 @@ with sync_playwright() as p:
                 assert page.locator('#controleer').is_disabled()
         record(f'{label}: generator op alle drie niveaus, tien vaardigheidstypen, onjuiste invoer, hints en antwoordcontrole')
         page.evaluate('Math.random=()=>.1')
+        start(page,'oude-casus')
         cases=page.evaluate("async ()=>(await import('./verdieping.js')).cases")
         for i,c in enumerate(cases):
             page.locator('#casus').select_option(str(i))
@@ -88,10 +96,12 @@ with sync_playwright() as p:
                 page.locator('#casus-next').click()
             assert 'afgerond' in page.locator('#casus-done').inner_text()
         record(f'{label}: alle vier contexten en dertien tussenstappen voltooid')
+        start(page,'redeneerblok')
         page.locator('#reden-opties button').nth(1).click()
         assert 'Niet correct' in page.locator('#reden-feedback').inner_text()
         page.locator('#reden-volgende').click();page.locator('#reden-opties button').first.click()
         assert 'Correct.' in page.locator('#reden-feedback').inner_text()
+        start(page,'combi-blok')
         page.locator('#combi-nieuw').click()
         combined=page.evaluate("async ()=>(await import('./gecombineerde-casus.js')).makeCombinedCase(()=>.1)")
         page.locator('#combi-controleer').click()
@@ -103,12 +113,14 @@ with sync_playwright() as p:
             assert 'Correct.' in page.locator('#combi-feedback').inner_text()
             page.locator('#combi-volgende').click()
         assert '7 van 7' in page.locator('#combi-voortgang').inner_text()
+        start(page,'vrije-chemie')
         page.locator('#vrij-reactie').fill(combined['equation'])
         page.locator('#vrij-uitleg').fill('De basevorm neemt een proton op; de pH daalt beperkt.')
         page.locator('#vrij-bekijk').click();assert page.locator('#vrij-model').is_visible()
         page.locator('#vrij-nieuw').click();assert page.locator('#vrij-reactie').input_value()==''
         record(f'{label}: redeneervragen, zeven samengestelde stappen en open reactievergelijking/verklaring')
         # Six first-time correct answers advance two levels; original bug advanced again at #4.
+        start(page,'examenblok')
         exam=page.evaluate("async ()=>(await import('./examenopgaven.js')).maakExamenopgave(()=>.1)")
         for i in range(6):
             for j,s in enumerate(exam['steps']):page.locator(f'#exam-in-{j}').fill(str(s['answer']))
@@ -122,6 +134,7 @@ with sync_playwright() as p:
         page.locator('#exam-in-0').fill(str(exam['answer']));page.locator('#exam-check').click();page.locator('#exam-next').click()
         assert 'Hulpniveau 2/3' in page.locator('#exam-status').inner_text()
         page.reload(wait_until='networkidle');page.locator('[data-tab=oefenen]').click()
+        start(page,'examenblok')
         assert 'Hulpniveau 2/3' in page.locator('#exam-status').inner_text()
         assert '0 goed van 0' not in page.locator('#vraagnummer').inner_text()
         record(f'{label}: adaptieve niveaus omhoog/omlaag, zelfstandige eindopgave en voortgang na herladen')
@@ -136,8 +149,8 @@ with sync_playwright() as p:
             assert 'overige evenwichten ontbreken' not in page.locator('#live-formule').inner_text()
             assert page.locator('#structuur title').count()==1
             assert len(page.locator('#structuur-noot').inner_text())>40
-            assert 'H₃O⁺' in page.locator('#deeltjes').text_content()
-            assert 'OH⁻' in page.locator('#deeltjes').text_content()
+            assert 'OH⁻' in page.locator('#deeltjes-legenda').text_content()
+            assert 'mmol' in page.locator('#deeltjes-telling').inner_text()
             page.locator('#voorspelling').select_option('down');page.locator('#zuur').click()
             assert number(page.locator('#ph').inner_text())<before
             assert 'past bij' in page.locator('#experiment-feedback').inner_text() or abs(number(page.locator('#ph').inner_text())-before)<.01
@@ -187,7 +200,7 @@ with sync_playwright() as p:
         context.close()
     blocked=browser.new_context(viewport={'width':390,'height':844})
     blocked.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
-    pg=blocked.new_page();pg.goto(URL);pg.locator('[data-tab=oefenen]').click();pg.locator('#hint').click()
+    pg=blocked.new_page();pg.goto(URL);pg.locator('[data-tab=oefenen]').click();start(pg,'oefenen');pg.locator('#hint').click()
     assert pg.locator('#hulpstappen').is_visible()
     pg.locator('[data-tab=proberen]').click();pg.locator('#base').click();assert pg.locator('#ph').inner_text()!='—'
     record('geblokkeerde localStorage: uitleg, oefenen en experiment blijven bruikbaar')

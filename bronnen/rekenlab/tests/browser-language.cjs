@@ -18,7 +18,7 @@ async function main(){
  }
  server=spawn(process.env.PYTHON||'python3',['-m','http.server','8102','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
  const start=Date.now();while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
- const out=path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
+ const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
  let count=0;
  for(const engine of [chromium,webkit]){
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
@@ -50,7 +50,7 @@ async function main(){
    await pg.locator('#hint').tap();assert.match(await pg.locator('#feedback').innerText(),/hele groepen goed: 2/);assert.doesNotMatch(await pg.locator('#feedback').innerText(),/Vul in: 2 rest 1/);
    await pg.screenshot({path:path.join(out,`rest-decimaal-${engine.name()}-${width}.png`),fullPage:true});
    await input('2','1','✓ Goed');assert.deepEqual((await saved()).learner,before);
-   await input('1','2','nog een hele groep');await input('','1','Je rest klopt');
+   await pg.locator('#reset').tap();await input('1','2','nog een hele groep');await input('','1','Je rest klopt');
    assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await load(5);await input('2','1','✓ Goed');assert.equal((await saved()).session.results[0].correct,true);
    await load(10);await input('2','0','✓ Goed');assert.equal((await saved()).session.results[0].correct,true);

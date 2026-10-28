@@ -1,0 +1,5 @@
+bronnen/rekenlab/tests/browser-mobile.cjs: exit 0
+bronnen/rekenlab/tests/browser-language.cjs: exit 0
+bronnen/rekenlab/tests/browser-decimals.cjs: exit 124
+bronnen/rekenlab/tests/browser-decimals.cjs WebKit 1280px hervat: exit 0
+Einddekking: mobiel, taal/4A, 4B/4C en alle 704 decimalengevallen geslaagd; de onderbroken WebKit-1280-route is volledig herhaald met exit 0.

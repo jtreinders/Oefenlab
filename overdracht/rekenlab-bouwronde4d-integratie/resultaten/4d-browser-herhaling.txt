@@ -1,0 +1,20 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS chromium 375px: 50 vaardigheid/tier/variantgevallen
+PASS webkit 375px: 50 vaardigheid/tier/variantgevallen
+Error: {"engine":"chromium","width":390,"skillId":"rk.v.017","tier":5,"variant":"rekenen","seed":2676017210,"expected":"104401250000000000/1000000000000;19946289062500/1000000000000","feedback":"! Ik herken het getal op plek 1 niet. Gebruik een getal, decimaal of breuk.","pending":null} locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#feedback').filter({ hasText: /✓ Goed/ }) to be visible[22m
+
+    at fill (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:43:24)
+    at async main (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:60:5)
+Error: {"engine":"webkit","width":390,"skillId":"rk.v.017","tier":5,"variant":"rekenen","seed":2676017210,"expected":"104401250000000000/1000000000000;19946289062500/1000000000000","feedback":"! Ik herken het getal op plek 1 niet. Gebruik een getal, decimaal of breuk.","pending":null} locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#feedback').filter({ hasText: /✓ Goed/ }) to be visible[22m
+
+    at fill (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:43:24)
+    at async main (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:60:5)
+Error: chromium procentenmatrix mislukt: 1
+    at ChildProcess.<anonymous> (/workspace/Oefenlab-4d/bronnen/rekenlab/tests/browser-percent-change.cjs:115:80)
+    at Object.onceWrapper (node:events:631:26)
+    at ChildProcess.emit (node:events:509:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)

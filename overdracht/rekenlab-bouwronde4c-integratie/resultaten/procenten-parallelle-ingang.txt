@@ -1,0 +1,6 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS chromium 390px: 50 vaardigheid/tier/variantgevallen
+PASS procenten: 50 browsergevallen; 2 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+PASS webkit 390px: 50 vaardigheid/tier/variantgevallen
+PASS procenten: 50 browsergevallen; 2 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.
+PASS 4C: beide volledige browsermatrices geslaagd.

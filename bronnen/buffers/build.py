@@ -5,7 +5,7 @@ import re
 
 source = Path(__file__).resolve().parent
 target = source.parents[1] / 'site/scheikunde/buffers'
-files = [*source.glob('*.html'), *[p for p in source.glob('*.mjs') if not p.name.endswith('.test.mjs')]]
+files = [*source.glob('*.html'), *source.glob('*.css'), *[p for p in source.glob('*.mjs') if not p.name.endswith('.test.mjs')]]
 expected = {}
 for p in files:
     expected[p.name] = p.read_bytes()

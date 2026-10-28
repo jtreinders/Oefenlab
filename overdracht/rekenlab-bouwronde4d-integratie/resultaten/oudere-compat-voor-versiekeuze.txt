@@ -1,0 +1,10 @@
+✔ 4C historie: 257.500 volledige 2.5.0-opgaven en 42 saves exact gelijk aan actuele main (5679.51445ms)
+✔ 4B historie: 247.500 volledige 2.4.0-opgaven en 40 saves exact gelijk aan actuele main (4519.184983ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10253.135816

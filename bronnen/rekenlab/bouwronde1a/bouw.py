@@ -11,10 +11,18 @@ FILES += [str(p.relative_to(SOURCE)) for folder in ('bouwronde2a','bouwronde2b')
 FILES += ['bouwronde2a/index.mjs']
 FILES += ['bouwronde4a/'+name for name in ('runtime.mjs','rk-v-001.mjs','rk-v-002.mjs','rk-v-003.mjs','rk-v-004.mjs')]
 FILES += ['bouwronde4b/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','rk-v-005.mjs','rk-v-007.mjs')]
+FILES += ['bouwronde4c/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','procenttaken.mjs','rk-v-009.mjs','rk-v-010.mjs','rk-v-011.mjs','rk-v-012.mjs','rk-v-013.mjs')]
+FILES += ['bouwronde4d/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','rk-v-014.mjs','rk-v-015.mjs','rk-v-016.mjs','rk-v-017.mjs','rk-v-018.mjs')]
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith('bouwronde4b/'):
+  if name.startswith('bouwronde4d/'):
+   dest=TARGET.parent/'procentverandering4d'/Path(name).name
+   text=text.replace("'../bouwronde4b/","'../verhoudingen4b/")
+  elif name.startswith('bouwronde4c/'):
+   dest=TARGET.parent/'procenten4c'/Path(name).name
+   text=text.replace("'../bouwronde4b/","'../verhoudingen4b/")
+  elif name.startswith('bouwronde4b/'):
    dest=TARGET.parent/'verhoudingen4b'/Path(name).name
    text=text.replace("'../../../site/wiskunde/rekenlab/","'../").replace("'../bouwronde2a/","'../kommagetallen/bouwronde2a/")
   elif name.startswith('bouwronde4a/'):
