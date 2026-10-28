@@ -57,3 +57,13 @@ Afspraken:
 - In Uitleg rekent de app altijd met de standaardsituatie (berg 1500 m, wind van zee). In Vrij proberen met de keuzes van de leerling.
 - Sneeuw wordt getekend waar het pakketje 0 °C of kouder is. De kern rekent zonder ijsfase.
 - Pauzeren gaat via de gedeelde animatiebediening. Een lege taak (`OefenlabAnimatie.interval`) houdt die bediening zichtbaar; zonder die taak verdwijnt Afspelen na Pauzeren (zie overdracht fase 2).
+
+## A2-proefmodus
+
+`index.html?proef=landschap` integreert de A1.3-lagen zonder de gewone route te vervangen. Zie `overdracht/weerlab/fase-a2/LEESMIJ.md`. De lokale WebP-assets worden door `build.py` meegenomen.
+
+```sh
+node bronnen/weerlab/tests/illustratie.mjs
+python3 bronnen/weerlab/tests/regressie-fixture.py  # bestaande regressie met alleen favicon-204
+python3 bronnen/weerlab/tests/proef-browser.py  # alleen op expliciet verzoek; drie breedtes + screenshots
+```

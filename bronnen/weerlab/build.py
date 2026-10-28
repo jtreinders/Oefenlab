@@ -18,3 +18,5 @@ for map_ in MAPPEN:
         doel.parent.mkdir(parents=True, exist_ok=True)
         doel.write_text(p.read_text(encoding='utf-8').replace('.mjs', '.js'), encoding='utf-8')
 print('Weerlab gebouwd:', DST)
+
+shutil.copytree(SRC / 'beeld/assets', DST / 'beeld/assets')

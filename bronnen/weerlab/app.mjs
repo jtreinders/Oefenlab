@@ -4,7 +4,10 @@ import {simuleer, regenWoord} from './kern/pakketje.mjs';
 import {tekenLandschap, sneeuwInfo} from './beeld/landschap.mjs';
 import {UITLEG, ONDERDELEN, IDEEEN, vochtWoord, warmteZin, statusTekst} from './didactiek/basis.mjs';
 
+import {tekenIllustratie, startProef} from './beeld/illustratie.mjs';
+
 const $ = s => document.querySelector(s);
+const proef = new URLSearchParams(location.search).get('proef') === 'landschap';
 const SLEUTEL = 'weerlab_v1';
 const STANDAARD = {tab: 'uitleg', stap: 0, lagen: {stromen: true, wolken: true, temp: false, grond: false},
   berg: 1500, wind: 'aanlandig', onderdeel: null};
@@ -22,6 +25,7 @@ try {
   }
 } catch (e) { /* geen opslag beschikbaar */ }
 function bewaar() {
+  if (proef) return; // Proefkeuzes overschrijven de gewone instellingen niet.
   try { localStorage.setItem(SLEUTEL, JSON.stringify({tab: st.tab, stap: st.stap, lagen: st.lagen, berg: st.berg, wind: st.wind})); } catch (e) { /* geen opslag */ }
 }
 
@@ -42,13 +46,14 @@ $('#onderdelen').innerHTML = Object.entries(ONDERDELEN)
   .map(([id, o]) => `<button type="button" data-kies="${id}" aria-pressed="false">${o.naam}</button>`).join('');
 
 function render() {
-  const res = simuleer(invoer());
+  const res = simuleer({...invoer(), ...(proef && st.tab === 'vrij' ? {rv:proefRv} : {})});
+  if (proef) tekenIllustratie(res, zichtbareLagen());
   const s = {...res.samenvatting, ...sneeuwInfo(res)};
   const svg = $('#landschap');
   tekenLandschap(svg, res, {
     lagen: zichtbareLagen(), woorden,
     uitlegDoel: st.tab === 'uitleg' ? UITLEG[st.stap].doel : null,
-    smal: svg.getBoundingClientRect().width < 640
+    smal: (svg.getBoundingClientRect().width || (proef ? svg.closest('.wl-beeld').clientWidth : 0)) < 640
   });
   svg.querySelectorAll('[data-onderdeel]').forEach(g => g.setAttribute('data-gekozen', g.dataset.onderdeel === st.onderdeel ? 'ja' : 'nee'));
   if (!svg.querySelector('[data-onderdeel="wolk"]') && st.onderdeel === 'wolk') st.onderdeel = null;
@@ -146,4 +151,10 @@ if (window.OefenlabAnimatie) {
   window.OefenlabAnimatie.restart = render;
   window.OefenlabAnimatie.interval(() => {}, 1000);
 }
+let proefRv = 10;
+if (proef) { st.tab = 'vrij'; st.berg = 500; st.wind = 'aanlandig'; }
+if (proef) startProef(keuze => {
+  st.tab = 'vrij'; st.berg = keuze.invoer.berghoogte; st.wind = keuze.invoer.wind;
+  proefRv = keuze.invoer.rv; render();
+}, render);
 render();

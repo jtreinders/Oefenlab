@@ -14,7 +14,7 @@ for map_ in ['', 'kern', 'beeld', 'didactiek']:
         elif doel.read_text(encoding='utf-8') != p.read_text(encoding='utf-8').replace('.mjs', '.js'):
             fouten.append(f'niet opnieuw gebouwd: {doel.relative_to(ROOT)} (draai build.py)')
 for p in SITE.rglob('*'):
-    if p.is_file():
+    if p.is_file() and p.suffix in ('.html', '.css', '.js'):
         t = p.read_text(encoding='utf-8')
         if re.search(r'(src|href)\s*=\s*["\']?(https?:)?//', t) or re.search(r'import\s*\(?\s*["\']https?:', t):
             fouten.append(f'verwijzing naar buiten in {p.relative_to(ROOT)}')
@@ -49,4 +49,8 @@ if node:
             fouten.append(f'syntaxfout in {p.relative_to(ROOT)}: ' + (r.stderr.strip().splitlines() or ['?'])[-1])
 if fouten:
     raise SystemExit('Structuurcontrole mislukt:\n- ' + '\n- '.join(fouten))
+
+for p in (SRC / 'beeld/assets').glob('*.webp'):
+    assert p.read_bytes() == (SITE / 'beeld/assets' / p.name).read_bytes(), p.name
+
 print('Structuurcontrole Weerlab: in orde')
