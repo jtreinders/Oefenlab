@@ -1,0 +1,7 @@
+{
+  "url": "https://jtreinders.nl/wiskunde/rekenlab/",
+  "versions": "// Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.\n// Alleen geteste versies zijn geschikt voor inhoudelijk bewijs.\nexport const calibratedVersion=version=>['2.0.0','2.1.0','2.2.0','2.3.0','2.4.0','2.5.0'].includes(version);\nexport const generatorVersion='2.5.0';\n",
+  "appSha256": "05e1c364ef1114eb5865a1633700de6415a3256ca41a13c6df0f93fb8e29078d",
+  "hasNextPrimary": false,
+  "hasLargerPrompt": false
+}

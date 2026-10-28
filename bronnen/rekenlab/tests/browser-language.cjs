@@ -18,7 +18,7 @@ async function main(){
  }
  server=spawn(process.env.PYTHON||'python3',['-m','http.server','8102','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
  const start=Date.now();while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
- const out=path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
+ const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
  let count=0;
  for(const engine of [chromium,webkit]){
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});

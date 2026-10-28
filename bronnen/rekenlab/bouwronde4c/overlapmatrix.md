@@ -1,5 +1,8 @@
 # Overlap en vrijgave per vaardigheid
 
+> **Vervolg: integratie PR #246.** De vijf makers zijn inmiddels via `runtime.mjs` aangesloten op de bestaande engine: 47 actieve vaardigheden, generatorversie 2.6.0; .008 blijft inactief. De oorspronkelijke conceptscope hieronder is historisch. Zie het [integratieverslag](../../../overdracht/rekenlab-bouwronde4c-integratie/README.md) voor actuele dekking, browserbewijs en vrijgavegrenzen.
+
+
 | Nieuw doel | Bestaande overlap | Zelfstandige zichtbare handeling | Besluit conceptgenerator |
 | --- | --- | --- | --- |
 | rk.v.009 | rk.v.001 deel/geheel | 100%-referentie kiezen of honderdsten duiden; ook boven 100%; geen kale deelberekening | GO |
