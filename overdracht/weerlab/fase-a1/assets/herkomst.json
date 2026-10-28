@@ -1,0 +1,59 @@
+{
+  "datum": "2026-10-28",
+  "originele_referentie": {
+    "status": "ontbreekt",
+    "naam": "wide_high_resolution_illustrated_landscape_scene.png",
+    "afmetingen": null,
+    "sha256": null
+  },
+  "nieuwe_assets": {
+    "herkomst": "OpenAI image_gen in deze A1.2-opdracht; geen goedgekeurde referentie",
+    "lucht_generatie": "exec-ffda3719-4e04-4464-9b2b-d28962d9fab7",
+    "wolk_generatie": "exec-832b26a1-6d4b-4e0c-bb34-f582b9049f94",
+    "bewerking": "Originele PNG-bestanden bytegelijk gekopieerd; WebP-export met sharp 0.34.5, kwaliteit 90; lucht geregistreerd op 1600x900, wolk proportioneel op 480x240. Geen vervanging van de ontbrekende bronreferentie.",
+    "rechten": "Tijdens opdracht gegenereerd; geen externe stockbron. Gebruiksvoorwaarden van beeldgeneratiedienst van toepassing; geen onafhankelijke rechtenaudit."
+  },
+  "bestanden": [
+    {
+      "bestand": "lucht.webp",
+      "bytes": 18088,
+      "sha256": "f816e361eb7b3554c8d902e1036261dbdde3741178a32e6a9a2ff8d6edb924fd",
+      "afmetingen": [
+        1600,
+        900
+      ]
+    },
+    {
+      "bestand": "originelen/lucht-generatie.png",
+      "bytes": 1520542,
+      "sha256": "6a6cf6829317c04e5318beea3f00dc01ca6068864106e4c28cd1174e8245daa7",
+      "afmetingen": [
+        1672,
+        941
+      ]
+    },
+    {
+      "bestand": "originelen/wolk-generatie.png",
+      "bytes": 970400,
+      "sha256": "37bd75658fe0907aee0628b205d21a6046a9230c2eb3b250d6924858930b0d25",
+      "afmetingen": [
+        1774,
+        887
+      ]
+    },
+    {
+      "bestand": "profielen.json",
+      "bytes": 44301,
+      "sha256": "89660e0b01030d5a6bce04d77b7c41596a0c2f8c16060d83cf387f58116579a7"
+    },
+    {
+      "bestand": "wolk.webp",
+      "bytes": 26262,
+      "sha256": "cd8f7f654dbf362199dcf41ecfe57ec20b332ab73798215d0ed10639f1c3f0a1",
+      "afmetingen": [
+        480,
+        240
+      ]
+    }
+  ]
+}

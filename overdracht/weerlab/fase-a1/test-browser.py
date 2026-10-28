@@ -3,7 +3,7 @@ import json, shutil, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[3]
-OUT=Path(__file__).resolve().parent/'screenshots'
+OUT=Path(__file__).resolve().parent/'screenshots-a1.2'
 OUT.mkdir(exist_ok=True)
 server=subprocess.Popen([sys.executable,'-m','http.server','8773','--bind','127.0.0.1','--directory',str(ROOT)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 rapport=[]
@@ -28,6 +28,9 @@ try:
     assert m['invoer']['berghoogte']==(500 if sid.startswith('laag') else 3000)
     assert m['invoer']['rv']==(10 if sid.endswith('droog') else 95)
     assert p.locator('[data-neerslag]').count()==sum(x['regen']>0 for x in m['punten'])
+    assert p.locator('[data-weerasset="wolk"]').count()==int(any(x['wolk'] for x in m['punten']))
+    assert p.locator('[data-layer="lucht"] image').count()==1
+    assert p.evaluate("async()=>{const img=new Image();img.src='assets/lucht.webp';await img.decode();return img.naturalWidth===1600&&img.naturalHeight===900}")
     if sid.endswith('droog'):assert p.locator('[data-condensatie]').count()==0
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     p.screenshot(path=str(OUT/f'{sid}-{width}.png'),full_page=True)
@@ -39,11 +42,19 @@ try:
     assert p.evaluate('JSON.stringify(window.weerlabDemo.model)')==voor
     c.focus();p.keyboard.press('Space')
    if width==390:
-    for focus in ['kust','berg','bodem']:
+    before_focus=p.evaluate('JSON.stringify(window.weerlabDemo.model)')
+    for focus in ['kust','dal','berg','bodem']:
      p.locator('#focus').select_option(focus)
      assert p.locator('#scene').get_attribute('viewBox')!='0 0 1600 900'
+     assert p.evaluate('JSON.stringify(window.weerlabDemo.model)')==before_focus
+     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
      p.screenshot(path=str(OUT/f'focus-{focus}-390.png'),full_page=True)
     p.locator('#focus').focus();p.keyboard.press('ArrowUp')
+   p.locator('[data-scenario="laag-droog"]').click()
+   first=p.evaluate('window.weerlabDemo.model')
+   p.locator('[data-scenario="hoog-vochtig"]').click()
+   p.locator('[data-scenario="laag-droog"]').click()
+   assert p.evaluate('window.weerlabDemo.model')==first
    assert not fouten,fouten
    assert not netwerk,netwerk
    assert not extern,extern
@@ -53,7 +64,7 @@ try:
   p=ctx.new_page()
   def assetmodule(route):
    bron=(Path(__file__).resolve().parent/'assets.mjs').read_text()
-   bron=bron.replace('Object.freeze({});',"Object.freeze({lucht:{src:'data:image/png;base64,AAAA',alt:'Testasset',width:1600,height:900,atmosfeerIngebakken:false}});")
+   bron=bron.replace("src:'assets/lucht.webp'","src:'data:image/png;base64,AAAA'")
    route.fulfill(status=200,content_type='text/javascript',body=bron)
   p.route('**/assets.mjs',assetmodule)
   p.goto('http://127.0.0.1:8773/overdracht/weerlab/fase-a1/')
@@ -62,8 +73,27 @@ try:
   p.locator('[data-scenario="hoog-vochtig"]').click()
   expect(p.locator('#waarden')).to_contain_text('3000 m')
   ctx.close()
+  ctx=browser.new_context()
+  p=ctx.new_page()
+  p.route('**/assets/lucht.webp',lambda r:r.fulfill(status=404,body='missing'))
+  p.goto('http://127.0.0.1:8773/overdracht/weerlab/fase-a1/')
+  expect(p.locator('#asset-lucht')).to_contain_text('laden mislukt')
+  p.locator('[data-scenario="hoog-vochtig"]').click()
+  expect(p.locator('#waarden')).to_contain_text('3000 m')
+  ctx.close()
+  ctx=browser.new_context()
+  p=ctx.new_page()
+  p.route('**/assets/wolk.webp',lambda r:r.fulfill(status=200,content_type='image/webp',body='broken'))
+  p.goto('http://127.0.0.1:8773/overdracht/weerlab/fase-a1/')
+  p.locator('[data-scenario="hoog-vochtig"]').click()
+  expect(p.locator('#asset-weer')).to_contain_text('laden mislukt')
+  expect(p.locator('[data-weerasset="wolk"]')).to_have_count(0)
+  assert p.locator('[data-neerslag]').count()>0
+  p.locator('[data-scenario="laag-droog"]').click()
+  expect(p.locator('#waarden')).to_contain_text('500 m')
+  ctx.close()
   browser.close()
 finally:
  server.terminate();server.wait()
-(Path(__file__).resolve().parent/'browser-resultaten.json').write_text(json.dumps({'resultaat':'geslaagd','scenario_controles':rapport,'bediening':'touch, Enter, Space, focusselectie; lagen behouden model'},ensure_ascii=False,indent=2)+'\n')
-print('A1.1 browser: vier scenario’s, acht lagen, toetsenbord, touch, mobiel en ontbrekende assets geslaagd')
+(Path(__file__).resolve().parent/'testresultaten-a1.2/browser-resultaten.json').write_text(json.dumps({'resultaat':'geslaagd','scenario_controles':rapport,'bediening':'touch, Enter, Space, focusselectie; lagen behouden model'},ensure_ascii=False,indent=2)+'\n')
+print('A1.2 browser: vier scenario’s, acht lagen, toetsenbord, touch, mobiel en ontbrekende assets geslaagd')

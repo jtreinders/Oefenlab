@@ -1,5 +1,7 @@
 # Illustraties aanleveren voor A1.1
 
+Vervolg A1.2: lucht en losse wolk zijn nu daadwerkelijk gekoppeld. Zie `assets/herkomst.json` voor identiteit en `BEELDPRODUCTIE-A1.2.md` voor concrete opdrachten voor de ontbrekende lagen, hoogteafhankelijke rivier/vegetatie en exacte profielankers. Het originele referentiepanorama blijft ontbreken. Onderstaande registratieafspraken blijven gelden.
+
 De exacte referentie-PNG van 27 oktober ontbreekt. Oudere JPG’s en de bewaarde `landschap.svg` zijn geen vervanging. De SVG blijft uitsluitend historisch aanwezig en wordt nergens geladen.
 
 1. Lever het origineel aan als `wide_high_resolution_illustrated_landscape_scene.png`. Leg bron, rechten, afmetingen en SHA-256 vast; bewaar dit origineel los van bewerkingen.

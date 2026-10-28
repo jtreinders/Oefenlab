@@ -20,10 +20,10 @@ function render(){
    const g=svg('g',{'data-layer':laag.id,'data-bron':laag.bron,visibility:actief[laag.id]?'visible':'hidden'});
    scene.append(g);
    const a=assetVoorLaag(laag.id,m), status=controleerAsset(a,laag,m);
-   $('#asset-'+laag.id).textContent=laag.bron+' · '+(laag.id==='weer'?'modelmarkeringen; illustratie ontbreekt':laag.id==='processen'?'schematische tekstoverlay':status);
+   $('#asset-'+laag.id).textContent=laag.bron+' · '+(laag.id==='weer'?'losse wolk beschikbaar; regen/sneeuw als modelmarkeringen':laag.id==='processen'?'schematische tekstoverlay':status);
    if(status==='beschikbaar'){
      const img=svg('image',{href:a.src,width:1600,height:900,'aria-label':a.alt});
-     img.addEventListener('error',()=>{img.remove();$('#asset-'+laag.id).textContent=laag.bron+' · laden mislukt';},{once:true});g.append(img);
+     img.addEventListener('error',()=>{if(!img.isConnected)return;img.remove();$('#asset-'+laag.id).textContent=laag.bron+' · laden mislukt';},{once:true});g.append(img);
    }
    if(laag.id==='weer'){
      const weerbeeld=(type,p,dy)=>{
@@ -31,15 +31,15 @@ function render(){
        if(!controleerWeerasset(asset))return;
        const img=svg('image',{href:asset.src,x:x(p)-asset.width/2,y:y(p)-dy-asset.height,
          width:asset.width,height:asset.height,'aria-label':asset.alt,'data-weerasset':type});
-       img.addEventListener('error',()=>{img.remove();$('#asset-weer').textContent='model · weerasset laden mislukt; modelmarkeringen blijven';},{once:true});
+       img.addEventListener('error',()=>{if(!img.isConnected)return;img.remove();$('#asset-weer').textContent='model · weerasset laden mislukt; modelmarkeringen blijven';},{once:true});
        g.append(img);
      };
      // Alleen bestaande modelintervallen. Geen eigen regen- of wolkenberekening.
      const wolkpunten=m.punten.filter(p=>p.wolk);
      if(wolkpunten.length){
        const top=wolkpunten.reduce((a,b)=>a.z>b.z?a:b);
-       g.append(svg('text',{x:x(top),y:y(top)-100,class:'weerlabel','text-anchor':'middle','data-condensatie':top.x},'condensatie'));
-       weerbeeld('wolk',top,110);
+       g.append(svg('text',{x:x(top)-110,y:y(top)-80,class:'weerlabel','text-anchor':'end','data-condensatie':top.x},'condensatie'));
+       weerbeeld('wolk',top,70);
      }
      m.punten.forEach(p=>{
        if(p.neerslag){
@@ -71,7 +71,7 @@ function render(){
 }
 function focusgebied(){
  const smal=matchMedia('(max-width:600px)').matches;
- const boxes={kust:'0 100 650 812.5',berg:'500 0 650 812.5',bodem:'450 300 650 812.5'};
+ const boxes={kust:'0 60 650 812.5',dal:'300 60 650 812.5',berg:'520 0 650 812.5',bodem:'450 87.5 650 812.5'};
  $('#scene').setAttribute('viewBox',smal?boxes[$('#focus').value]:'0 0 1600 900');
 }
 $('#focus').addEventListener('change',focusgebied);window.addEventListener('resize',focusgebied);render();

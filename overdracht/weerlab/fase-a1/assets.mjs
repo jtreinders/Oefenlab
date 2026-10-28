@@ -9,9 +9,11 @@ export const LAGEN = Object.freeze([
   {id:'processen', naam:'Procespijlen en labels', bron:'schematisch'}
 ]);
 // Geen verzonnen assetpaden. Leveranciers vullen dit contract met echte exports.
-export const ASSETS = Object.freeze({});
+export const ASSETS = Object.freeze({
+  lucht:{src:'assets/lucht.webp',alt:'Wolkenloze geschilderde lucht; decoratief',width:1600,height:900,atmosfeerIngebakken:false}
+});
 // Transparante symbolen worden per modelpunt geplaatst, nooit als vaste weerplaat.
-export const WEERASSETS = Object.freeze({wolk:null, regen:null, sneeuw:null});
+export const WEERASSETS = Object.freeze({wolk:{src:'assets/wolk.webp',alt:'Losse geschilderde wolk op berekende condensatiepositie; omvang schematisch',width:160,height:80}, regen:null, sneeuw:null});
 export function assetVoorLaag(id, model) {
   return id==='relief' ? ASSETS.relief?.varianten?.[model.invoer.berghoogte] : ASSETS[id];
 }
