@@ -121,3 +121,10 @@ Dit verandert geen 4E-acceptatieadvies: .001 klaar voor didactische herbeoordeli
 beperkingen uit kritische-review.md. Elf kandidaten blijven buiten productie.
 De bestaande 7/7 brontests en 234.375 matrixcontroles zijn uitgevoerd vóór deze
 zuiver documentaire aanvulling; geen maker, voorbeeld of productcode gewijzigd.
+
+Nacontrole: #279 is inmiddels na groene CI 40699719880 (Rekenlab) en
+40699719890 (Controle en zip) gemergd als befe8cdc32ac7af1b435ec9d89b5a1da0c262f9a.
+Main is na ophalen bytegelijk aan de geteste Rekenlab-bronnen: 52 actief,
+2.7.0, historisch 2.6.0-cohort 47 en rk.v.008 inactief. Daarmee is 2.7.0
+bezet; 4E moet bij eventuele integratie eerst dit 52-doelen-cohort bevriezen.
+De livepublicatie liep tijdens de afzonderlijke controle nog op 2.5.0.
