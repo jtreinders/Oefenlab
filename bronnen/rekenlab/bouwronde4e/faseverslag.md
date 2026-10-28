@@ -56,3 +56,37 @@ maten en toepassingsstructuren, geen kunstmatige twaalfde kandidaat.
 exact om; .010 beoordeelt precisie; .021 gebruikt tijdrelaties; .024/.025
 verbinden expliciete referenties met noodzakelijke eenheidsomzetting.
 Zie didactisch-ontwerp.md en de uiteindelijke dekkings- en overlapmatrix.
+
+## Fase 3 — makers en contract
+
+Elf zelfstandige makers en façade gebouwd. Vijf tiers, twee of drie varianten,
+expliciete vaste antwoordeenheid, drie hints, uitleg en foutfeedback. Centrale
+check blijft scorer, rationale kern en RNG blijven gedeeld. Publieke modellen
+geven geen privémodel of vroege hints. Tijd gebruikt 60 en expliciete volgende
+dag; kwadratische en kubieke maatfactoren zijn apart; tarieven noemen per 1
+referentiemaat. Geen productieadapter of engine gebouwd.
+
+## Fase 4 — onafhankelijk pakket
+
+Eigen BigInt-orakel leest zichtbare tekst/opties. Eerst handankers gecontroleerd,
+inclusief hectare, m²/cm², m³/l, uur/min, middernacht, m/s en euro/kg.
+Tijdens ontwikkeling een fout in het orakel zelf hersteld: ha is 10000 m²,
+niet 100 m². Seedmatrix, foute opties, notatie-equivalenten, vaste eenheden,
+factorfouten, afronding en automatische bereikbaarheid toegevoegd. Testuitvoer
+staat in testresultaten.txt; definitieve run volgt na kritische review.
+
+## Fase 5 — materiaal voor docentreview
+
+360 voorbeelden geproduceerd en onafhankelijk nagerekend, één per combinatie
+van ID/tier/variant/inhoudsdimensie. Alle prompts, juiste antwoorden, strategie,
+drie hints en typische foutfeedback opgenomen. Afleiders en tieropbouw zijn
+kritisch beoordeeld. .001/.002 niet stilzwijgend vrijgegeven; twijfel en NO-GO
+staan in ontwerp/review. Geen externe docent- of leerlingproef uitgevoerd.
+
+## Fase 6 — bestaande regressie
+
+Bestaande Rekenlab-modelverzamelaar: 255/255 groen. Rekenhuis: 82/82 groen.
+Repositorycontrole: alles in orde. Browserdistributie 50 en bronbouw 32 bestanden
+in orde met --check; niets herbouwd of gewijzigd. Hints, eerste feiten,
+historische generatoren/saves, G1/G2/G3 en contract 1.0 vallen onder de bestaande
+suites. Browserproeven draaien uitsluitend tegen bestaande productieapp.
