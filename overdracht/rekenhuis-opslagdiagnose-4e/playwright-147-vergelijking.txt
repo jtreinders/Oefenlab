@@ -1,0 +1,5 @@
+Werkelijk uitgevoerd met apart geïnstalleerde Playwright 1.47.0, tijdelijke lokale Python-server en systeem-Chromium; uitvoer uit de tool-procesuitgang:
+{"playwright":"1.47.0","chromium":"154.0.8037.57","mode":"normal","networkidle":true,"pending":[],"images":8,"storage":"Voortgang wordt op dit apparaat bewaard."}
+{"playwright":"1.47.0","chromium":"154.0.8037.57","mode":"blocked","networkidle":true,"pending":[],"images":8,"storage":"! Opslag is geblokkeerd of beschadigd. Je oude opslag blijft staan. Exporteer je voortgang."}
+{"playwright":"1.47.0","chromium":"154.0.8037.57","mode":"corrupt","networkidle":true,"pending":[],"images":8,"storage":"! Opslag is geblokkeerd of beschadigd. Je oude opslag blijft staan. Exporteer je voortgang."}
+Procesuitgang: 0. Dit zijn drie losse probes, geen volledige browserregressie of bewijs dat de intermitterende timingfout ontbreekt.

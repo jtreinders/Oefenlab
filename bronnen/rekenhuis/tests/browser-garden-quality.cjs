@@ -59,6 +59,11 @@ module.exports=async function({browser,base,failures=[],out}){
   if(out)await pg.screenshot({path:path.join(out,`objecten-${width}.png`),fullPage:true});assert.equal(await pg.evaluate(k=>localStorage.getItem(k),key),trialSave);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await context.close();console.log(`4D ${width}px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde`);
  }
- const blocked=await browser.newContext({viewport:{width:390,height:844}});await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));const pg=await blocked.newPage();pg.on('pageerror',e=>failures.push(e.message));await pg.goto(url+'?tuinproef=1');await pg.waitForLoadState('networkidle');assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);assert.match(await pg.locator('#storage-status').textContent(),/geblokkeerd/);const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await blocked.close();
+ const blocked=await browser.newContext({viewport:{width:390,height:844}});await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));const pg=await blocked.newPage();pg.on('pageerror',e=>failures.push(e.message));await pg.goto(url+'?tuinproef=1');
+ // Zonder opslag is er geen schrijftaak om op te wachten. Networkidle kan
+ // uitblijven terwijl alle requests klaar en de UI bruikbaar zijn.
+ // Wacht op de echte proef, gereedheid en geladen beelden; behoud alle controles.
+ await require('./wait-garden-ready.cjs')(pg,/geblokkeerd/);
+ assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);assert.match(await pg.locator('#storage-status').textContent(),/geblokkeerd/);const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await blocked.close();
  assert.deepEqual(failures,[]);console.log('4D: geblokkeerde opslag blijft speelbaar en exporteerbaar');
 };
