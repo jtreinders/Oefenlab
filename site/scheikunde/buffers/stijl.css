@@ -110,7 +110,11 @@ details.uitklap>summary{cursor:pointer;font-weight:700;min-height:44px;display:f
 .stappen .nr{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--vak);color:#fff;font-weight:700}
 .stappen .st{justify-items:end;text-align:right}
 @media (max-width:520px){.stappen li{grid-template-columns:auto minmax(0,1fr)}.stappen .st{grid-column:1/-1;display:flex!important;justify-content:space-between;align-items:center}}
-#oefenwerk{display:grid;gap:14px;max-width:880px}
+#oefenwerk{display:grid;gap:14px}
+#oefenwerk>section.card{max-width:880px}
+.grafiek{display:block;width:100%;max-width:520px;height:auto}
+.examlayout .viewer-card{order:0}
+.buffer-stap .fb strong{display:inline;font-size:inherit;margin:0;color:inherit}
 
 /* ---- site-afspraken (oefenlab.css): altijd licht, vakkleur als actiekleur ---- */
 :root,body{--paper:var(--ol-bg);--card:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);
