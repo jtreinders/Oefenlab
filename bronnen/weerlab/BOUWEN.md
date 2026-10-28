@@ -1,6 +1,6 @@
 # Weerlab — bron, bouwen en controleren
 
-Stand: normale route fase 2; **A3-waterkringloop in proefmodus** via `?proef=landschap`. Zie `overdracht/weerlab/fase-a3/LEESMIJ.md` voor afbakening en resultaten. Publicatiekopie: `site/aardrijkskunde/weerlab/`. Ontwerp: `overdracht/weerlab/`.
+Stand: normale route fase 2; **A3-waterkringloop met A3.1-landschap in proefmodus** via `?proef=landschap`. Zie `overdracht/weerlab/fase-a3/LEESMIJ.md` en `overdracht/weerlab/fase-a3-1/implementatie/LEESMIJ.md` voor afbakening en resultaten. Publicatiekopie: `site/aardrijkskunde/weerlab/`. Ontwerp: `overdracht/weerlab/`.
 
 Geen npm, geen framework, geen bouwstap op de hosting. Node is alleen nodig om de tests te draaien.
 
@@ -8,11 +8,13 @@ Geen npm, geen framework, geen bouwstap op de hosting. Node is alleen nodig om d
 node bronnen/weerlab/tests/model.mjs          # wetenschappelijke tests van de rekenkern
 node bronnen/weerlab/tests/illustratie.mjs    # bestaande adapterregressies
 node bronnen/weerlab/tests/waterkringloop.mjs # A3-processen, grensgevallen en feedback
+node bronnen/weerlab/tests/landschap.mjs     # A3.1-hoogtes, rivier, vegetatie en projectie
 python3 bronnen/weerlab/build.py              # kopieert naar site/aardrijkskunde/weerlab/ (.mjs → .js)
 python3 bronnen/weerlab/tests/structure.py    # bron = site, niets van buiten, tegel en kaartplaatje aanwezig
 python3 bronnen/weerlab/tests/run-browser.py  # echte browser op 1280 en 390 px; schermafbeeldingen in overdracht/weerlab/fase2/
 python3 bronnen/weerlab/tests/proef-browser.py # proefmatrix 1280/768/390, vier scenario’s
 python3 bronnen/weerlab/tests/waterkringloop-browser.py # A3-invoer, tabs, feedback, pijlen/labels
+python3 bronnen/weerlab/tests/landschap-browser.py # A3.1, 1280/768/390 en landschapsfoutpad
 python3 bronnen/weerlab/tests/card.py         # maakt opnieuw site/img/weerlab.jpg (480 × 240) uit het landschap
 node bronnen/weerlab/tests/rapport.mjs        # tabellen en grafiek in overdracht/weerlab/fase1/
 python3 tools/controleer.py && python3 tools/browsertest.py
@@ -75,3 +77,11 @@ python3 bronnen/weerlab/tests/proef-browser.py  # alleen op expliciet verzoek; d
 ## A3-proef
 
 De normale route behoudt bovenstaande fase-2-afspraken. Alleen de proef gebruikt één blijvende invoer in alle tabs, temperatuur/RV/efficiëntie, vier informatieniveaus en oefeningen. De bronmodules `waterkringloop.mjs`, `didactiek/waterkringloop.mjs` en `beeld/waterkringloop.mjs` voegen geen rekenmodel toe. `kern/` en de bestaande weeradapter blijven ongewijzigd. Browsertests alleen uitvoeren wanneer uitdrukkelijk gevraagd, zoals in de A3-opdracht. `proef-browser.py` en historische demo-browserproeven delen poort 8773 en moeten na elkaar draaien.
+
+## A3.1-landschap
+
+`beeld/panorama.mjs` maakt onafhankelijke statische Canvas-lagen. `relief.mjs` en `relief-data.mjs` registreren een schematisch perspectief met invoergestuurde tophoogte en een apart dieptevlak. `klimaatprofielen.mjs` bevat het configureerbare gematigde vegetatievoorbeeld. Geen ijsfase, sneeuwvoorraad of hydrologisch model toegevoegd. Het exacte Gaussprofiel blijft in de bestaande modeldoorsnede staan; de panoramische dalvormen zijn geen nieuw modelterrein.
+
+De ongewijzigde A1/A2-assets blijven als historisch contract bewaard. De actieve proef gebruikt de nieuwe losse reliëf- en vegetatieassets, de bestaande bodemtextuur en modelgeplaatste weerassets. Alleen hoogteverandering bouwt de statische lagen opnieuw. Temperatuur, RV, wind, tab- en labelkeuzes behouden die lagen. Aanwezige weerbeelden en pijlpaden behouden hun DOM-identiteit. Nieuwe weer-/vegetatiebeelden verschijnen in 220 ms; verdwijnende neerslag verdwijnt direct. Pauze en reduced motion schakelen het verschijnen uit. Geen interpolatie van fysieke uitkomsten.
+
+De proef- en A3-browsertests bewaren hun resultaten voortaan in `overdracht/weerlab/fase-a3-1/implementatie/browser/`; zij overschrijven de A3-archiefbeelden niet. A3-browser gebruikt poort 8776, A3.1 poort 8779. De oorspronkelijke gewone browserregressie en pixelvergelijking kunnen via de helpers in `implementatie/` draaien zonder archieven te overschrijven. Alleen de bestaande favicon wordt in testfixtures met 204 beantwoord.

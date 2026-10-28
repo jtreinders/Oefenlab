@@ -1,0 +1,12 @@
+{
+  "resultaat": "geslaagd",
+  "controles": [
+    "1280: screenshots, nul/laag/tussen/hoog, modelregistratie, wind, race, hergebruik, droogte en pauze",
+    "768: screenshots, nul/laag/tussen/hoog, modelregistratie, wind, race, hergebruik, droogte en pauze",
+    "390: screenshots, nul/laag/tussen/hoog, modelregistratie, wind, race, hergebruik, droogte en pauze",
+    "Reduced motion zonder actieve animaties; ontbrekend reliëf geeft bruikbare modeldoorsnede"
+  ],
+  "fouten": [],
+  "extern": [],
+  "ontbrekend": []
+}

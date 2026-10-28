@@ -1,0 +1,9 @@
+1280: invoer rekent door, weer exact gelijk aan kern, vier informatieniveaus en tabbehoud
+1280: alle zeven pijlen en labels onafhankelijk, toetsenbord en pauze
+1280: aflandige vochtinvoer, efficiëntie nul, warme/koude/droge/verzadigde grens en nulberg/tussenhoogte
+1280: vier opdrachten, hints, fout/goedfeedback, bewust instellen, antwoordbehoud en opnieuw
+390: invoer rekent door, weer exact gelijk aan kern, vier informatieniveaus en tabbehoud
+390: alle zeven pijlen en labels onafhankelijk, toetsenbord en pauze
+390: aflandige vochtinvoer, efficiëntie nul, warme/koude/droge/verzadigde grens en nulberg/tussenhoogte
+390: vier opdrachten, hints, fout/goedfeedback, bewust instellen, antwoordbehoud en opnieuw
+Geblokkeerde opslag en verminderde beweging: bruikbaar, geen actieve animaties

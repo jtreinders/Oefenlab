@@ -2,6 +2,8 @@
 
 **Oplevering 1, 28 oktober 2026. Geen technische integratie, merge of publicatie.** JT kiest eerst A, B, C of een combinatie. De afbeeldingen zijn ontwerpstudies, geen screenshots van een werkende nieuwe simulatie.
 
+**Vervolg:** JT gaf daarna akkoord op het voorstel A + B + C. De conceptfase hieronder blijft historisch bewaard. Zie [oplevering 2: geïntegreerd landschap, architectuur, screenshots en tests](implementatie/LEESMIJ.md). Geen merge of publicatie uitgevoerd.
+
 ## Basis en afhankelijkheid
 
 PR [#283](https://github.com/jtreinders/Oefenlab/pull/283) was bij aanvang open en niet gemerged. Deze zelfstandige branch `codex/weerlab-a3-1-landschapsconcepten` begint daarom op de actuele A3-head `f7cdb58fe8c99946756f7e3229814e9738e0df90`. De draft-PR richt zich voorlopig op `codex/weerlab-a3-waterkringloop`: zo toont de review uitsluitend A3.1-conceptbestanden. Na afhandeling van #283 moet de basis opnieuw worden gecontroleerd en de PR naar main worden omgezet; niet zelfstandig over de afhankelijkheid heen mergen.

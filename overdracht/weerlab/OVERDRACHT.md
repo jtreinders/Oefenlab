@@ -1,5 +1,11 @@
 # Weerlab — overdracht (stand 28 oktober 2026)
 
+## Actueel: A3.1-landschap in proefmodus ter eindbeoordeling
+
+Na drie concepten gaf JT akkoord op A als basis, bergdetail van B en dieptewerking van C. Draft-PR #287 integreert dit in dezelfde proefroute, met losse reliëf-, kust-, water-, vegetatie- en bodemlagen. Alle bestaande hoogtes hebben een beeld. Het panoramische terrein is expliciet schematisch; de hoogste elevatie volgt de invoer, de exacte rekenkundige doorsnede blijft beschikbaar. Geen nieuwe kern, hydrologie of sneeuwvoorraad.
+
+Zie [A3.1-implementatie, architectuur voor A4, screenshots op drie breedtes, tests en GO/NO-GO](fase-a3-1/implementatie/LEESMIJ.md). Bestaande A3-functionaliteit gecontroleerd; de gewone route is pixelgelijk aan de A3-basis op desktop en mobiel. PR #283 staat nog open: #287 blijft daarop gebaseerd. Geen merge/publicatie door de agent. GO voor beoordeling in proefmodus en A4a/profielontwerp; geen publicatie of nieuwe regionale modelclaims zonder de afzonderlijke A4-validatie.
+
 ## Actueel: A3-waterkringloop ter beoordeling
 
 A2.1 is gemerged met PR #281, main `c280fa2`. A3 bouwt daarop voort in dezelfde proefroute `?proef=landschap`: onafhankelijke procespijlen en labels, bestaande kernvariabelen, eerste leerlinguitleg en vier voorspelopdrachten. Eén simulatie voor Uitleg, Oefenen en Vrij proberen; tabwisselingen behouden de instellingen. Hydrologie en transpiratie blijven expliciet schematisch. Geen nieuw fysisch model of merge/publicatie door de agent.
