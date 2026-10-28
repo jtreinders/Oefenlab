@@ -107,3 +107,17 @@ Zie hercontrole-20261028.txt voor werkelijke aantallen en uitslagen.
 Alle wijzigingen blijven in deze bronmap; de overige negen makers, site/,
 sessiearchitectuur, historische versies, registry en Rekenhuis zijn ongewijzigd.
 PR #276 blijft concept; geen productieactivatie, merge of handmatige publicatie.
+
+## Afhankelijkheden na integratie 4C
+
+PR #261 en #246 zijn op 28 oktober na daadwerkelijk groene CI gemergd;
+main 16611a9 heeft 47 actieve vaardigheden en generator 2.6.0.
+De afzonderlijke integratie-PR #279 voor 4D heeft lokaal 52 doelen en 2.7.0
+getest en wacht bij deze overdracht op de definitieve verplichte CI.
+Behandel 2.7.0 daarom als gereserveerd voor 4D; kies voor 4E pas een versie
+na controle van actuele main en nieuwe compatibiliteitsfixtures.
+Dit verandert geen 4E-acceptatieadvies: .001 klaar voor didactische herbeoordeling,
+.002 nog NO-GO voor breed zelfstandig open schatten, overige negen met de
+beperkingen uit kritische-review.md. Elf kandidaten blijven buiten productie.
+De bestaande 7/7 brontests en 234.375 matrixcontroles zijn uitgevoerd vóór deze
+zuiver documentaire aanvulling; geen maker, voorbeeld of productcode gewijzigd.
