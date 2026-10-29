@@ -1,117 +1,78 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elektrochemielab – Daniellcel (proefversie)</title><meta name="description" content="Onderzoek de Daniellcel: halfreacties, elektronen, ionentransport en standaardbronspanning voor 6 vwo.">
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrochemielab</title>
+<meta name="description" content="Onderzoek elektrochemische cellen, batterijen, accu’s en brandstofcellen. Oefen met halfreacties, bronspanning, energiedichtheid en de energietransitie.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
-<link rel="stylesheet" href="./daniellcel-design.css"></head><body data-vak="scheikunde"><main><header class="lab-heading"><div><p class="eyebrow">ELEKTROCHEMIELAB <span>6 VWO · HOOFDSTUK 18</span></p><h1>De Daniellcel</h1><p class="sub">Van een redoxreactie naar elektrische energie.</p></div><span class="chapter-tag">Zn / Cu</span></header>
-<div class="tabs" role="tablist" aria-label="Werkvorm"><button data-mode="uitleg" role="tab" aria-selected="true">Uitleg</button><button data-mode="oefenen" role="tab" aria-selected="false">Oefenen</button><button data-mode="vrij" role="tab" aria-selected="false">Vrij proberen</button><button data-mode="rekenen" role="tab" aria-selected="false">Zelf rekenen</button></div>
-<div class="layout"><section class="panel scene-panel"><div class="scene-heading"><h2>Onderzoek de cel</h2><span id="sceneState" class="state-tag">Nog niet verbonden</span></div>
-<figure class="lab-scene"><svg viewBox="0 0 900 510" role="img" aria-labelledby="diagramTitle diagramDesc">
-<title id="diagramTitle">Daniellcel met zink, koper en een KCl-zoutbrug</title>
-<desc id="diagramDesc">Links: zilvergrijze zinkanode in vrijwel kleurloze Zn²⁺-oplossing. Rechts: koperkleurige kathode in blauwe Cu²⁺-oplossing. Elektronen gaan via de uitwendige kring van zink naar koper. In de glazen zoutbrug gaat Cl⁻ naar links en K⁺ naar rechts. De meter toont uitsluitend bij een correct verbonden cel 1,10 V.</desc>
-<defs>
- <linearGradient id="bench" x2="0" y2="1"><stop stop-color="#eef3f8"/><stop offset="1" stop-color="#dbe4ef"/></linearGradient>
- <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#e2edf4" stop-opacity=".6"/><stop offset=".08" stop-color="white" stop-opacity=".85"/><stop offset=".22" stop-color="white" stop-opacity=".06"/><stop offset=".78" stop-color="#d2e2ef" stop-opacity=".1"/><stop offset=".94" stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="#b3c8d8" stop-opacity=".5"/></linearGradient>
- <linearGradient id="liquidZn" x2="0" y2="1"><stop stop-color="#f5fafc" stop-opacity=".3"/><stop offset="1" stop-color="#dceaf1" stop-opacity=".65"/></linearGradient>
- <linearGradient id="liquidCu" x2="0" y2="1"><stop stop-color="#59b9e7" stop-opacity=".48"/><stop offset="1" stop-color="#1489cd" stop-opacity=".72"/></linearGradient>
- <linearGradient id="zincMetal" x1="0" x2="1"><stop stop-color="#647480"/><stop offset=".15" stop-color="#b6c1c9"/><stop offset=".4" stop-color="#f0f3f4"/><stop offset=".66" stop-color="#b6c1c8"/><stop offset="1" stop-color="#71818b"/></linearGradient>
- <linearGradient id="copperMetal" x1="0" x2="1"><stop stop-color="#7c3e23"/><stop offset=".15" stop-color="#bb744b"/><stop offset=".4" stop-color="#f7c291"/><stop offset=".7" stop-color="#d18b59"/><stop offset="1" stop-color="#8e4727"/></linearGradient>
- <linearGradient id="meterCase" x2="0" y2="1"><stop stop-color="#475269"/><stop offset="1" stop-color="#202b3e"/></linearGradient>
- <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#101c2d"/><stop offset="1" stop-color="#16273b"/></linearGradient>
- <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur stdDeviation="6"/></filter>
- <pattern id="metalLines" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h5" stroke="white" stroke-opacity=".16"/></pattern>
- <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10" fill="#6d28d9"/></marker>
-</defs>
-<!-- A quiet lab bench gives the transparent glass a visible edge. -->
-<path d="M0 410Q450 370 900 410V510H0Z" fill="url(#bench)"/>
-<ellipse cx="236" cy="431" rx="160" ry="14" fill="#6b8296" opacity=".17" filter="url(#shadow)"/>
-<ellipse cx="666" cy="431" rx="160" ry="14" fill="#6b8296" opacity=".17" filter="url(#shadow)"/>
-<!-- The instrument's internal path runs below its display. -->
-<g id="externalWire" opacity=".25" fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path d="M175 218V128Q175 90 219 90H338" stroke="#182337" stroke-width="10"/>
- <path d="M562 90H681Q725 90 725 128V218" stroke="#843d32" stroke-width="10"/>
- <path d="M175 218V128Q175 90 219 90H338" stroke="#566075" stroke-width="3"/>
- <path d="M562 90H681Q725 90 725 128V218" stroke="#c37a65" stroke-width="3"/>
-</g>
-<rect x="335" y="33" width="230" height="111" rx="20" fill="#63748b" opacity=".2" filter="url(#shadow)"/>
-<rect x="338" y="25" width="224" height="116" rx="17" fill="url(#meterCase)" stroke="#17243a" stroke-width="2"/>
-<path d="M352 30H548" stroke="#9aa7b9" opacity=".5"/>
-<text x="450" y="46" text-anchor="middle" fill="#fff" font-size="12" letter-spacing="2">DIGITALE VOLTMETER</text>
-<rect x="356" y="55" width="188" height="50" rx="5" fill="#121c2a"/>
-<rect x="360" y="59" width="180" height="42" rx="3" fill="url(#screen)"/>
-<text id="voltmeter" x="450" y="90" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="30" fill="#a5eaff">—</text>
-<text x="450" y="125" text-anchor="middle" fill="#e4e9f3" font-size="11">E° · STANDAARDOMSTANDIGHEDEN</text>
-<circle cx="338" cy="90" r="7" fill="#17243a" stroke="#b8c4d2" stroke-width="2"/><circle cx="562" cy="90" r="7" fill="#a24d3c" stroke="#ecc0af" stroke-width="2"/>
-<path d="M245 62H310" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/><text x="264" y="49" font-size="17" fill="#5421a8">e⁻</text>
-<!-- Liquid bodies and curved surfaces are distinct from the glass walls. -->
-<path d="M100 279Q236 300 372 279V409Q372 434 236 434Q100 434 100 409Z" fill="url(#liquidZn)"/>
-<path d="M530 279Q666 300 802 279V409Q802 434 666 434Q530 434 530 409Z" fill="url(#liquidCu)"/>
-<ellipse cx="236" cy="279" rx="136" ry="19" fill="#edf6f9" fill-opacity=".65" stroke="#bacfdc"/>
-<ellipse cx="666" cy="279" rx="136" ry="19" fill="#88d5f2" fill-opacity=".7" stroke="#459cc6"/>
-<!-- Metallic plates extend into the liquids; the tabs at their tops are cable clips. -->
-<path d="M153 202L193 197V390L153 396Z" fill="url(#zincMetal)" stroke="#667984" stroke-width="1.5"/>
-<path d="M153 202L193 197V390L153 396Z" fill="url(#metalLines)"/>
-<path d="M193 197L199 202V394L193 390Z" fill="#657682"/>
-<path d="M703 197L743 202V396L703 390Z" fill="url(#copperMetal)" stroke="#9e5934" stroke-width="1.5"/>
-<path d="M703 197L743 202V396L703 390Z" fill="url(#metalLines)"/>
-<path d="M743 202L749 198V390L743 396Z" fill="#98512e"/>
-<rect x="161" y="195" width="27" height="33" rx="5" fill="#424d5b" stroke="#a3b2c0"/><path d="M166 204h17m-17 7h17" stroke="#bbc4cc" stroke-width="2"/>
-<rect x="712" y="195" width="27" height="33" rx="5" fill="#a45139" stroke="#e9b59c"/><path d="M717 204h17m-17 7h17" stroke="#f2c1aa" stroke-width="2"/>
-<text x="175" y="257" text-anchor="middle" font-size="20" font-weight="bold" fill="#233545">Zn</text><text x="724" y="257" text-anchor="middle" font-size="20" font-weight="bold" fill="#4b2515">Cu</text>
-<!-- The KCl solution is colourless. Violet is reserved for the chloride model particles. -->
-<g id="bridgeAssembly" opacity=".35" fill="none" stroke-linecap="round">
- <path d="M328 331V222Q328 176 374 176H526Q572 176 572 222V331" stroke="#90a9ba" stroke-width="32"/>
- <path d="M328 331V222Q328 176 374 176H526Q572 176 572 222V331" stroke="#f5fcff" stroke-width="27"/>
- <path id="bridge" d="M328 331V222Q328 176 374 176H526Q572 176 572 222V331" stroke="#c4e3ed" stroke-opacity=".5" stroke-width="19"/>
- <path d="M320 325V222Q320 168 374 168H526Q580 168 580 222V325" stroke="white" stroke-width="3"/>
-</g>
-<text x="450" y="156" text-anchor="middle" font-size="17" fill="#46566d">KCl-zoutbrug</text>
-<!-- Glass rims, curved bottoms, volume marks and reflection strips. -->
-<g fill="url(#glass)" stroke="#9db4c5" stroke-width="2">
- <path d="M94 241V410Q94 443 236 443Q378 443 378 410V241"/>
- <path d="M524 241V410Q524 443 666 443Q808 443 808 410V241"/>
-</g>
-<g fill="none" stroke="#a7bdcd" stroke-width="2"><ellipse cx="236" cy="241" rx="142" ry="21"/><ellipse cx="666" cy="241" rx="142" ry="21"/></g>
-<g fill="none" stroke="white" stroke-linecap="round"><path d="M108 254V403Q108 420 140 425M538 254V403Q538 420 570 425" stroke-width="7" opacity=".8"/><path d="M365 260V399M795 260V399" stroke-width="3" opacity=".7"/><path d="M114 236Q236 215 357 236M544 236Q666 215 787 236" stroke-width="3" opacity=".9"/></g>
-<g stroke="#748d9f" stroke-width="1.5" opacity=".6"><path d="M111 308h19m-19 28h12m-12 28h19m411-56h19m-19 28h12m-12 28h19"/></g>
-<text x="244" y="370" text-anchor="middle" font-size="22" fill="#435d6c">Zn²⁺(aq)</text><text x="648" y="370" text-anchor="middle" font-size="22" fill="#123f62">Cu²⁺(aq)</text>
-<text x="236" y="479" text-anchor="middle" font-size="21" font-weight="bold" fill="#28394c">Zink · anode (−)</text><text x="666" y="479" text-anchor="middle" font-size="21" font-weight="bold" fill="#7a402b">Koper · kathode (+)</text>
-<path id="electronTrack" d="M175 218V128Q175 90 219 90H338V132H562V90H681Q725 90 725 128V218" fill="none" stroke="none"/>
-<g id="electrons" opacity="0" fill="#f7cc54" stroke="#795314" stroke-width="1.5"><circle r="6"/><circle r="6"/><circle r="6"/><circle r="6"/><circle r="6"/><circle r="6"/></g>
-<g id="ions" opacity="0">
- <path id="chlorideTrack" d="M450 176H374Q328 176 328 222V331" fill="none"/>
- <path id="potassiumTrack" d="M450 176H526Q572 176 572 222V331" fill="none"/>
- <g id="chlorideParticles" fill="#7543b4" stroke="white" stroke-width="1.5"><circle r="7"/><circle r="7"/><circle r="7"/></g>
- <g id="potassiumParticles" fill="#06709b" stroke="white" stroke-width="1.5"><circle r="7"/><circle r="7"/><circle r="7"/></g>
- <text x="373" y="213" text-anchor="middle" font-size="18" fill="#65309f">← Cl⁻</text><text x="527" y="213" text-anchor="middle" font-size="18" fill="#075a83">K⁺ →</text>
-</g>
-</svg>
-<div class="legend" aria-label="Legenda"><span><i class="dot electron"></i><strong>e⁻</strong> Zn → Cu</span><span><i class="dot chloride"></i><strong>Cl⁻</strong> naar zink</span><span><i class="dot potassium"></i><strong>K⁺</strong> naar koper</span></div>
-<figcaption>Schematisch transportmodel, niet op schaal. Kleuren en snelheden van de deeltjes zijn modelkeuzes.</figcaption></figure>
-<p class="setup-instruction"><strong>1.</strong> Kies de halfreacties. <strong>2.</strong> Sluit draad en zoutbrug aan. <strong>3.</strong> Speel het transport af.</p>
-</section><section class="panel control-panel" aria-label="Simulatiebesturing en halfreacties"><h2>Simulatiebesturing</h2><div id="controls"><div class="actions connection-actions"><button id="wire" aria-pressed="false">Draad aansluiten</button><button id="salt" aria-pressed="false">Zoutbrug aansluiten</button></div><div class="actions"><button id="play" aria-pressed="false" disabled>Afspelen</button><label for="simulationSpeed" class="speed-label">Snelheid <select id="simulationSpeed" aria-label="Snelheid van deeltjesanimatie"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button id="reset">↺ Herstellen</button></div>
-</div><p class="measurement"><span>Standaardbronspanning</span><output id="meterReading" aria-live="polite">—</output></p><h2>Halfreacties</h2><div class="reaction-pickers"><div><label for="leftReaction">Halfreactie links (Zn)</label><select id="leftReaction"><option value="">Kies…</option><option value="oxidation">Zn(s) → Zn²⁺(aq) + 2 e⁻</option><option value="reduction">Zn²⁺(aq) + 2 e⁻ → Zn(s)</option></select></div><div><label for="rightReaction">Halfreactie rechts (Cu)</label><select id="rightReaction"><option value="">Kies…</option><option value="reduction">Cu²⁺(aq) + 2 e⁻ → Cu(s)</option><option value="oxidation">Cu(s) → Cu²⁺(aq) + 2 e⁻</option></select></div></div><p id="reactionFeedback" class="feedback" aria-live="polite">Kies beide halfreacties om het celproces te onderzoeken.</p>
-<p id="status" class="feedback" aria-live="polite"></p><details class="model-note"><summary>Wat stelt dit model voor?</summary><p>De oplossingen bevatten ook tegenionen; die zijn niet getekend. De zoutbrug houdt beide halfcellen elektrisch neutraal. Deeltjes bewegen in werkelijkheid ook willekeurig; hier zie je alleen de netto transportrichting.</p><p>We gebruiken een ideaal model bij 298 K met standaardactiviteiten (benaderd door 1 mol/L). De meter toont E° = 1,10 V. Een echte voltmeter meet vrijwel zonder stroom; om transport te onderzoeken stelt de uitwendige kring hier ook een belasting voor. De animatie voorspelt geen stroomsterkte, tijdsverloop of uitputting.</p></details></section>
-<section class="panel" id="uitleg"><p class="step" id="counter"></p><h2 id="heading"></h2><p id="description"></p><p class="feedback" id="formula"></p><div class="actions"><button id="prev">Vorige</button><button id="next" class="primary">Volgende</button></div></section>
-<section class="panel hidden" id="oefenen"><p class="step" id="qcounter"></p><h2 id="qtitle"></h2><p id="qtext"></p><form id="form"><div id="options" class="choices"></div><div class="actions"><button class="primary" type="submit">Controleer</button><button id="hint" type="button">Hint</button><button id="advance" type="button" disabled>Volgende vraag</button></div></form><p id="feedback" class="feedback" aria-live="polite"></p></section>
-<section class="panel hidden" id="vrij"><h2>De reacties</h2><p>Oxidatie: Zn(s) → Zn²⁺(aq) + 2 e⁻</p><p>Reductie: Cu²⁺(aq) + 2 e⁻ → Cu(s)</p><p>Totaal: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</p><p id="voltage"></p><p>Bij ontladen neemt de massa van de zinkelektrode af en van de koperelektrode toe. Cl⁻ migreert naar de zinkhalfcel en K⁺ naar de koperhalfcel.</p></section><section class="panel hidden" id="rekenen" aria-label="Rekenopgaven op vwo 6-niveau">
-<h2>Zelf rekenen · vwo 6</h2><p>Werk de stappen uit zonder een antwoord te kiezen. Gebruik de standaardreductiepotentialen uit BINAS.</p>
-<p><strong>1. Halfreacties en elektronen</strong></p>
-<form id="halfForm">
-<label for="znElectrons">Zn(s) → Zn²⁺(aq) + … e⁻. Hoeveel elektronen? </label><input id="znElectrons" type="number" min="1" max="12" required>
-<label for="cuElectrons">Cu²⁺(aq) + … e⁻ → Cu(s). Hoeveel elektronen? </label><input id="cuElectrons" type="number" min="1" max="12" required>
-<button type="submit" class="primary">Controleer halfreacties</button></form>
-<p class="feedback" id="halfFeedback" aria-live="polite">Stel beide halfreacties op.</p>
-<p><strong>2. Bereken de standaardbronspanning</strong></p>
-<form id="voltageForm">
-<label for="oxidator">Welk redoxkoppel werkt als oxidator?</label><select id="oxidator" required><option value="">Kies</option><option value="Cu2_Cu">Cu²⁺/Cu</option><option value="Zn2_Zn">Zn²⁺/Zn</option></select>
-<label for="reductor">Welk redoxkoppel werkt als reductor?</label><select id="reductor" required><option value="">Kies</option><option value="Cu2_Cu">Cu²⁺/Cu</option><option value="Zn2_Zn">Zn²⁺/Zn</option></select>
-<label for="potOx">E° van de oxidator (V)</label><input id="potOx" inputmode="decimal" placeholder="bijvoorbeeld +0,34" required>
-<label for="potRed">E° van de reductor (V)</label><input id="potRed" inputmode="decimal" placeholder="bijvoorbeeld -0,76" required>
-<label for="potCell">E° van de cel (V)</label><input id="potCell" inputmode="decimal" placeholder="bereken zelf" required>
-<button type="submit" class="primary">Controleer berekening</button></form>
-<p class="feedback" id="voltageFeedback" aria-live="polite">Controle per tussenstap. Let op het voorteken.</p>
-</section></div></main>
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage svg{font-family:var(--font-body)}
+.stage svg .t{fill:var(--ink)}
+.stage svg .m{fill:var(--muted)}
+.stage svg .v{fill:var(--vak)}
+.meterlcd{font-family:"Share Tech Mono",ui-monospace,monospace}
+.gegeven{font-size:.92rem;color:var(--ink);background:var(--card);border-radius:8px;padding:6px 10px;margin-top:10px;display:inline-block;font-variant-numeric:tabular-nums}
+.celtabel{width:100%;border-collapse:collapse;font-size:.95rem}
+.celtabel th{width:36%;text-align:left;vertical-align:top;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.celtabel td{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.duo label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+.exlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.exlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.exlist .small{display:block}
+.context{background:var(--wash);border-radius:var(--r);padding:12px 14px;display:grid;gap:8px}
+.context ul{margin:0;padding-left:1.2em}
+.uitwerking{border-left:4px solid var(--line);padding:4px 10px;font-size:.95rem;color:var(--ink)}
+.inrow input.tekst{font-size:1.05rem}
+.inrow .eenheid{align-self:center;font-weight:700;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.schuif{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:8px;align-items:center}
+.schuif output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:520px){.exlist li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Elektrochemielab <small>cellen, accu’s en brandstofcellen</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left" role="tabpanel" aria-live="off"></main>
+    <aside class="viewer-card" aria-label="Het beeld bij de opgave">
+      <div class="stage" id="stage"></div>
+      <div class="vbar">
+        <span class="zlabel" id="vtitel"></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, bronnen en opbouw</summary>
+    <p><b>Leerdoelen.</b> Het leerpad volgt vier blokken: (1) de elektrochemische cel: reductor, oxidator, positieve en negatieve elektrode, elektronen- en ionenstroom, functie van zoutbrug of membraan, bronspanning; (2) batterij, accu en brandstofcel: opladen als elektrolyse, oplaadbaar of niet, halfreacties van brandstoffen; (3) energiedichtheid en kwaliteit van energie (rendement); (4) energietransitie: C/H-verhouding, STEG, biobrandstof, CO₂-opslag.</p>
+    <p><b>Model.</b> Standaardelektrodepotentialen V₀ bij 298 K en p₀, zoals in de gangbare tabellen (Binas, ScienceData). ΔV₀ = V₀(oxidator) − V₀(reductor). Het beeld is schematisch: één bolletje is geen vast aantal deeltjes, snelheden zijn modelkeuzes. Tegenionen in de halfcellen zijn niet getekend. Ionen in zoutbrug en elektrolyt: bij stroomlevering gaan positieve ionen naar de positieve elektrode en negatieve ionen naar de negatieve elektrode; bij opladen en elektrolyse andersom.</p>
+    <p><b>Getallen.</b> Verbrandingswarmtes staan bij elke opgave als gegeven (afgerond, water als vloeistof tenzij anders vermeld), zodat er geen verschil ontstaat tussen tabellenboeken. De energiedichtheid van accu’s is een orde van grootte: praktijkwaarden lopen uiteen per type en jaar. Bronspanningen van staafbatterij (≈ 1,5 V), NiMH (≈ 1,2 V) en lithiumion (≈ 3,6 V) zijn praktijkwaarden, geen berekening.</p>
+    <p><b>Examenopgaven.</b> Eigen opgaven in de stijl van het centraal examen (context, gegevens, deelvragen). Het zijn geen echte examenopgaven. Getallen met significantie worden niet beoordeeld: een antwoord binnen 2 % telt als goed.</p>
+    <p><b>Opbouw.</b> Dit lab vervangt de twee oude proefversies (Daniellcel en Accu en brandstofcel). De oude link <code>energiebronnen.html</code> verwijst door naar dit lab. Het lab is methodeonafhankelijk. Voortgang staat alleen in deze browser (localStorage).</p>
+  </details>
+</div>
+
 <script>
+/* Meldt het als de module niet start (bijvoorbeeld een ontbrekend bestand). */
 (function(){
   var errors=[];
   function show(message){
@@ -119,90 +80,840 @@
     var note=document.createElement("section");
     note.id="lab-start-fout";note.setAttribute("role","alert");
     note.style.cssText="position:relative;z-index:9999;margin:16px;padding:16px;border:2px solid #b42318;border-radius:10px;background:#fff5f3;color:#7a1a13;font:16px/1.5 system-ui";
-    var head=document.createElement("strong");head.textContent="De interactieve module is niet gestart.";
-    var text=document.createElement("p");text.textContent=message+" Controleer of alle bestanden volledig gepubliceerd zijn. Meld deze fouttekst bij de ontwikkelaar.";
+    var head=document.createElement("strong");head.textContent="Het lab is niet gestart.";
+    var text=document.createElement("p");text.textContent=message+" Herlaad de pagina. Lukt het niet, meld dit dan bij je docent.";
     note.append(head,text);document.body.insertBefore(note,document.body.firstChild);
   }
   window.addEventListener("error",function(e){if(!window.__labStarted){errors.push(e.message||"Script laden mislukt");}});
-  window.addEventListener("unhandledrejection",function(e){if(!window.__labStarted){errors.push(String(e.reason||"Onbekende modulefout"));}});
+  window.addEventListener("unhandledrejection",function(e){if(!window.__labStarted){errors.push(String(e.reason||"Onbekende fout"));}});
   window.addEventListener("load",function(){setTimeout(function(){
     if(window.__labStarted)return;
-    show(errors.length?errors.join(" | "):"JavaScript-module niet geladen of voortijdig afgebroken. Mogelijke oorzaak: ontbrekend bestand, Content-Type/MIME, cache of een opstartfout.");
-  },2000);});
+    show(errors.length?errors.join(" | "):"Een bestand is niet geladen.");
+  },2500);});
 })();
 </script>
 <script type="module">
-import {daniellCell,circuitState,formatVoltage,balance} from "./redoxkern.js";
-import {assessHalfReaction,assessVoltage,parseVoltage} from "./oefenkern.js";
-const $=id=>document.getElementById(id),cell=daniellCell();
-if(!balance(cell.total).valid)throw Error("Reactie niet gebalanceerd.");
-let wire=false,salt=false,playing=false,frame=0,step=0,q=0,answered=false,tries=0,selection=null;
-const steps=[
-["Twee halfcellen","Links staat zink in een Zn²⁺-oplossing; rechts staat koper in een Cu²⁺-oplossing.","Zn²⁺/Zn en Cu²⁺/Cu"],
-["De zoutbrug","Sluit de KCl-zoutbrug aan. Door ionentransport wordt ladingsophoping tegengegaan.","Er gaan géén elektronen door de zoutbrug."],
-["De halfreacties","Aan de zinkelektrode vindt oxidatie plaats en aan de koperelektrode reductie.","Zn → Zn²⁺ + 2 e⁻ ; Cu²⁺ + 2 e⁻ → Cu"],
-["Anode en kathode","De zinkanode is negatief, de koperkathode positief. Dat geldt voor deze stroomleverende cel.","Anode = oxidatie; kathode = reductie."],
-["Elektronenstroom","Sluit de draad aan. Elektronen lopen van Zn via de uitwendige stroomkring naar Cu.","De conventionele stroomrichting is tegengesteld."],
-["Ionentransport","Cl⁻ migreert in de zoutbrug naar zink, K⁺ naar koper.","In de zinkhalfcel ontstaan Zn²⁺-ionen."],
-["Massa en concentratie","Zink lost op en de zinkelektrode verliest massa. Koper slaat neer en de koperelektrode wint massa.","[Zn²⁺] neemt toe; [Cu²⁺] neemt af."],
-["De bronspanning","Reken met standaardreductiepotentialen. De uitkomst geldt onder standaardomstandigheden.","E° = 0,34 − (−0,76) = 1,10 V"],
-["Begrijpen","Waarom stopt de doorgaande stroom zonder zoutbrug?","Zonder ionentransport ontstaat ladingsophoping."]
-];
-function showStep(){const s=steps[step];$("counter").textContent="Stap "+(step+1)+" van "+steps.length;$("heading").textContent=s[0];$("description").textContent=s[1];$("formula").textContent=s[2];$("prev").disabled=step===0;$("next").disabled=step===steps.length-1}
-$("prev").onclick=()=>{step--;showStep()};$("next").onclick=()=>{step++;showStep()};
-function stop(){playing=false;lastFrame=null;cancelAnimationFrame(frame);$("play").setAttribute("aria-pressed","false");$("play").textContent=reducedMotion.matches?"Animatie uitgeschakeld":"Afspelen"}
-function reactionState(){const left=$("leftReaction").value,right=$("rightReaction").value;return {left,right,correct:left==="oxidation"&&right==="reduction"}}
-function showCircuit(){const reactions=reactionState();let closed=circuitState({wireConnected:wire,bridgeConnected:salt}).continuousCurrent&&reactions.correct;
-$("reactionFeedback").textContent=reactions.correct?"✓ Goed: zink oxideert (staat elektronen af) en Cu²⁺ wordt gereduceerd (neemt elektronen op).":reactions.left==="reduction"?"✗ Links hoort oxidatie: Zn staat elektronen af. Kies Zn(s) → Zn²⁺(aq) + 2 e⁻.":reactions.right==="oxidation"?"✗ Rechts hoort reductie: Cu²⁺ neemt elektronen op. Kies Cu²⁺(aq) + 2 e⁻ → Cu(s).":"! Selecteer beide halfreacties voor de animatie.";
-$("wire").textContent=wire?"Draad losmaken":"Draad aansluiten";$("salt").textContent=salt?"Zoutbrug losmaken":"Zoutbrug aansluiten";$("wire").setAttribute("aria-pressed",String(wire));$("salt").setAttribute("aria-pressed",String(salt));$("bridge").setAttribute("opacity",salt?"1":".2");$("bridgeAssembly").setAttribute("opacity",salt?"1":".35");$("externalWire").setAttribute("opacity",wire?"1":".25");$("ions").setAttribute("opacity",closed?"1":"0");$("electrons").setAttribute("opacity",closed?"1":"0");$("voltmeter").textContent=closed?formatVoltage(cell.E0):"—";$("meterReading").textContent=closed?formatVoltage(cell.E0):"—";$("play").disabled=!closed||reducedMotion.matches;
-$("status").textContent=closed?"De cel is gesloten en de gekozen halfreacties kloppen. De meter toont de standaardbronspanning.":!reactions.correct?"Controleer eerst de geselecteerde halfreacties. Elektronen- en ionentransport worden nog niet geanimeerd.":wire?"De draad is verbonden maar de zoutbrug ontbreekt.":salt?"De zoutbrug is verbonden maar de draad ontbreekt.":"Sluit draad en zoutbrug aan.";
-$("sceneState").textContent=closed?"✓ Cel gereed":wire&&salt?"! Controleer reacties":"Nog niet verbonden";
-$("sceneState").classList.toggle("is-ready",closed);
-$("reactionFeedback").classList.toggle("is-correct",reactions.correct);$("reactionFeedback").classList.toggle("is-wrong",reactions.left==="reduction"||reactions.right==="oxidation");
-if(!closed)stop()}
-$("leftReaction").onchange=showCircuit;$("rightReaction").onchange=showCircuit;
-$("wire").onclick=()=>{wire=!wire;showCircuit()};$("salt").onclick=()=>{salt=!salt;showCircuit()};
-let x=0,lastFrame=null;function move(pathId,groupId,phase){const path=$(pathId),len=path.getTotalLength(),dots=$(groupId).querySelectorAll("circle");dots.forEach((d,i)=>{const distance=(phase+i*len/dots.length)%len,p=path.getPointAtLength(distance);d.setAttribute("cx",p.x);d.setAttribute("cy",p.y);const edge=Math.min(distance,len-distance,20)/20;d.setAttribute("opacity",String(Math.max(0,Math.min(1,edge))))})}function renderParticles(){move("electronTrack","electrons",x);move("chlorideTrack","chlorideParticles",x*.4);move("potassiumTrack","potassiumParticles",x*.4)}function animate(now){if(!playing)return;if(lastFrame!==null)x+=Math.min(now-lastFrame,50)*.065*Number($("simulationSpeed").value);lastFrame=now;renderParticles();frame=requestAnimationFrame(animate)}
-$("play").onclick=()=>{if(playing)stop();else{playing=true;$("play").setAttribute("aria-pressed","true");$("play").textContent="Pauzeren";frame=requestAnimationFrame(animate)}};
-$("reset").onclick=()=>{stop();$("simulationSpeed").value="1";wire=false;salt=false;$("leftReaction").value="";$("rightReaction").value="";step=0;x=0;renderParticles();showStep();showCircuit()};
-const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");function syncMotion(){if(reducedMotion.matches){stop();$("play").disabled=true;$("play").textContent="Animatie uitgeschakeld";$("play").title="Animatie uitgeschakeld wegens minder beweging"}else{$("play").title="";showCircuit()}}reducedMotion.addEventListener?.("change",syncMotion);if(reducedMotion.matches)syncMotion();
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
-const questions=[
-["Oxidatie","Welke stof staat elektronen af?",["Zn(s)","Cu(s)","Cu²⁺(aq)"],0,"Oxidatie is elektronen afstaan.","Zn → Zn²⁺ + 2 e⁻."],
-["Reductie","Aan welke elektrode vindt reductie plaats?",["Zink","Koper","Zoutbrug"],1,"Reductie is aan de kathode.","Cu²⁺ neemt elektronen op."],
-["Elektronen","In welke richting gaan elektronen door de draad?",["Van Zn naar Cu","Van Cu naar Zn","Van zoutbrug naar Cu"],0,"Zink staat elektronen af.","Elektronen bewegen van zink naar koper."],
-["Zoutbrug","Welk ion migreert naar de zinkhalfcel?",["K⁺","Cl⁻","e⁻"],1,"Bij de zinkelektrode ontstaat positieve lading.","Cl⁻ compenseert positieve lading."],
-["Elektrodemassa","Wat gebeurt er met de koperelektrode bij ontladen?",["Hij wordt zwaarder","Hij wordt lichter","Hij blijft altijd even zwaar"],0,"Cu²⁺ wordt Cu(s).","Koper slaat neer aan de elektrode."],
-["Polariteit","Welke elektrode is negatief?",["Koper","Zink","Zoutbrug"],1,"Oxidatie aan de anode.","De zinkanode is negatief."],
-["Spanning","Bereken E°cel voor Zn/Cu.",["0,42 V","1,10 V","−1,10 V"],1,"E°kathode − E°anode.","0,34 − (−0,76) = 1,10 V."]
-];
-function showQ(){const item=questions[q];$("qcounter").textContent="Vraag "+(q+1)+" van "+questions.length;$("qtitle").textContent=item[0];$("qtext").textContent=item[1];$("options").replaceChildren();item[2].forEach((label,i)=>{const row=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=String(i);radio.checked=selection===i;radio.disabled=answered;radio.onchange=()=>selection=i;row.append(radio,document.createTextNode(label));$("options").append(row)});$("advance").disabled=!answered;$("feedback").textContent=answered?"Goed: "+item[5]:"Kies een antwoord."}
-$("form").onsubmit=e=>{e.preventDefault();if(answered)return;const item=questions[q];if(selection===null){$("feedback").textContent="Kies eerst een antwoord.";return}tries++;if(selection===item[3]){answered=true;showQ()}else{$("feedback").textContent=tries>1?item[4]:"Nog niet correct. Probeer opnieuw."}};
-$("hint").onclick=()=>{$("feedback").textContent=questions[q][4]};
-$("advance").onclick=()=>{if(q===questions.length-1){$("feedback").textContent="Oefenreeks voltooid.";return}q++;answered=false;selection=null;tries=0;showQ()};
-const tabs=[...document.querySelectorAll("[data-mode]")];
-function selectMode(btn){tabs.forEach(b=>{b.setAttribute("aria-selected",String(b===btn));b.tabIndex=b===btn?0:-1});for(const id of ["uitleg","oefenen","vrij","rekenen"])$(id).classList.toggle("hidden",id!==btn.dataset.mode)}
-tabs.forEach((btn,i)=>{btn.id="tab-"+btn.dataset.mode;btn.setAttribute("aria-controls",btn.dataset.mode);btn.tabIndex=i===0?0:-1;const panel=$(btn.dataset.mode);panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",btn.id);btn.onclick=()=>selectMode(btn);btn.onkeydown=e=>{let index;if(e.key==="ArrowRight")index=(i+1)%tabs.length;else if(e.key==="ArrowLeft")index=(i+tabs.length-1)%tabs.length;else if(e.key==="Home")index=0;else if(e.key==="End")index=tabs.length-1;else return;e.preventDefault();tabs[index].focus();selectMode(tabs[index])}});
-$("voltage").textContent="E° = 0,34 − (−0,76) = "+formatVoltage(cell.E0)+" (standaardomstandigheden).";
+import {
+  fmt, fmtSig, volt, parseGetal, klopt, maakToeval,
+  KOPPELS, KOPPEL_IDS, koppelNaam, ZOUTEN, zoutPast, ELEKTRODE_KLEUR,
+  CELLEN, CEL, eigenCel, celToestand,
+  BRANDSTOFFEN, perKg, perL, perM3, co2PerMJ, chVerhouding, ACCU_DICHTHEID,
+  LEVELS, maakVraag, EXAMENS, maakExamen
+} from './elektrokern.js';
+import { assessFreePEMReaction } from './pem-reactieinvoer.js';
 
-// De leerling bepaalt het aantal elektronen bij beide halfreacties. De kern
-// controleert de gehele gestructureerde halfreactie, inclusief ladingsbalans.
-$("halfForm").onsubmit=e=>{e.preventDefault();
- const znCount=Number($("znElectrons").value),cuCount=Number($("cuElectrons").value);
- const zn=Number.isSafeInteger(znCount)&&znCount>0
-   ?assessHalfReaction({couple:"Zn2_Zn",direction:"oxidation",left:[{species:"Zn",count:1}],right:[{species:"Zn2",count:1},{species:"electron",count:znCount}]})
-   :{correct:false,feedback:"Gebruik een positief geheel aantal elektronen."};
- const cu=Number.isSafeInteger(cuCount)&&cuCount>0
-   ?assessHalfReaction({couple:"Cu2_Cu",direction:"reduction",left:[{species:"Cu2",count:1},{species:"electron",count:cuCount}],right:[{species:"Cu",count:1}]})
-   :{correct:false,feedback:"Gebruik een positief geheel aantal elektronen."};
- $("halfFeedback").textContent=(zn.correct?"Zink: correct.":"Zink: "+zn.feedback)+" "+(cu.correct?"Koper: correct.":"Koper: "+cu.feedback);
+/* ---------- hulpjes ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const APP = 'elektrochemielab';
+const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) {} };
+const toeval = maakToeval((Date.now() ^ (Math.random() * 1e9)) >>> 0);
+const minder = matchMedia('(prefers-reduced-motion: reduce)');
+const info = (tekst, label = 'Meer uitleg') => `<details class="info"><summary aria-label="${esc(label)}"><span aria-hidden="true">?</span></summary><div>${tekst}</div></details>`;
+
+/* =====================================================================
+   HET BEELD
+   ===================================================================== */
+const B = { soort: null, cel: null, o: {}, deeltjes: [], pulsen: [], raf: 0, t: 0, laatst: null, pauze: false, loopt: false };
+
+function stopAnim() { cancelAnimationFrame(B.raf); B.raf = 0; B.laatst = null; }
+function startAnim() {
+  stopAnim();
+  if (!B.loopt || B.pauze || minder.matches || document.hidden) { tekenDeeltjes(); return; }
+  const stap = nu => {
+    if (B.laatst !== null) B.t += Math.min(60, nu - B.laatst) / 1000;
+    B.laatst = nu; tekenDeeltjes(); B.raf = requestAnimationFrame(stap);
+  };
+  B.raf = requestAnimationFrame(stap);
+}
+function tekenDeeltjes() {
+  for (const d of B.deeltjes) {
+    const afstand = ((d.fase * d.len) + B.t * d.v) % d.len;
+    const p = d.pad.getPointAtLength(afstand);
+    d.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    const rand = Math.min(afstand, d.len - afstand, 18) / 18;
+    d.el.setAttribute('opacity', B.loopt ? Math.max(0, Math.min(1, rand)).toFixed(2) : '0');
+  }
+  for (const p of B.pulsen) {
+    if (!B.loopt || minder.matches) { p.setAttribute('opacity', '0'); continue; }
+    const f = ((B.t + Number(p.dataset.d)) % 1.8) / 1.8;
+    p.setAttribute('r', (10 + 20 * f).toFixed(1)); p.setAttribute('opacity', (0.9 * (1 - f)).toFixed(2));
+  }
+}
+$('#pauze').onclick = () => {
+  B.pauze = !B.pauze;
+  $('#pauze').setAttribute('aria-pressed', String(B.pauze));
+  $('#pauze').textContent = B.pauze ? 'Verder' : 'Pauzeren';
+  startAnim();
 };
-$("voltageForm").onsubmit=e=>{e.preventDefault();
- const ox=parseVoltage($("potOx").value),red=parseVoltage($("potRed").value),cellValue=parseVoltage($("potCell").value);
- if(!ox.valid||!red.valid||!cellValue.valid){$("voltageFeedback").textContent="Vul drie geldige spanningen in, bijvoorbeeld -0,76 V.";return}
- const result=assessVoltage({oxidator:$("oxidator").value,reductor:$("reductor").value,E0oxidator:ox.value,E0reductor:red.value,E0cell:cellValue.value});
- $("voltageFeedback").textContent=result.correct?"Alle vijf tussenstappen zijn correct. E°cel = 1,10 V.":Object.entries(result.parts).filter(([,correct])=>!correct).map(([key])=>result.feedback[key]).join(" ");
-};
-move("electronTrack","electrons",0);move("chlorideTrack","chlorideParticles",0);move("potassiumTrack","potassiumParticles",0);showStep();showQ();showCircuit();
-window.__labStarted=true;
-</script><script src="../../terug.js" defer></script></body></html>
+minder.addEventListener?.('change', () => { syncPauze(); startAnim(); });
+document.addEventListener('visibilitychange', () => (document.hidden ? stopAnim() : startAnim()));
+function syncPauze() {
+  const k = $('#pauze');
+  k.hidden = !B.loopt;
+  if (minder.matches) { k.disabled = true; k.textContent = 'Beweging staat uit'; } else { k.disabled = false; k.textContent = B.pauze ? 'Verder' : 'Pauzeren'; }
+}
+
+function legenda(items) {
+  const L = {
+    e: '<span><i class="dot" style="background:#f7cc54;border-color:#795314"></i>e⁻ (elektron)</span>',
+    plus: '<span><i class="pk cat"></i>positief ion</span>',
+    min: '<span><i class="pk an"></i>negatief ion</span>',
+    gas: '<span><i class="dot" style="background:#fff"></i>gas of brandstof</span>',
+    puls: '<span><i class="dot" style="background:transparent;border:3px solid rgba(240,180,20,.95)"></i>hier reageert iets</span>'
+  };
+  $('#legenda').innerHTML = items.map(k => L[k]).join('');
+}
+function caption(f, t) { $('#caption').innerHTML = `${f ? `<div class="f">${f}</div>` : ''}${t ? `<div class="hand">${t}</div>` : ''}`; }
+
+/* Een pad omdraaien (alleen M/L/H/V/Q met absolute coördinaten van onze eigen paden). */
+const lijn = pts => 'M' + pts.map(p => p.join(',')).join(' L');
+
+/**
+ * Teken een cel.
+ * o: { modus:'ontladen'|'laden', draad, brug, verborgen (polen nog niet tonen), onthuld, labels:['A','B'], meterVerborgen, meterOnthuld }
+ */
+function toonCel(cel, o = {}) {
+  B.soort = 'cel'; B.cel = cel; B.o = o;
+  const twee = cel.vorm === 'twee';
+  const x = { L: twee ? 110 : 150, R: twee ? 490 : 450 };
+  const st = celToestand(cel, o.modus);
+  const polenBekend = !o.verborgen || o.onthuld;
+  const brugOK = cel.scheiding !== 'zoutbrug' || o.brug;
+  const loopt = !!(o.draad && brugOK && st.stroom && polenBekend && !cel.geenStroom);
+  B.loopt = loopt;
+  const kanten = ['L', 'R'];
+  const elKleur = k => ELEKTRODE_KLEUR[cel[k].elektrode] || '#9aa6b0';
+  const teken = k => {
+    if (cel.geenStroom || !cel.neg) return '';
+    if (!polenBekend) return '?';
+    return cel.neg === k ? '−' : '+';
+  };
+  const proces = k => (polenBekend && st.stroom && !cel.geenStroom ? (st.oxidatieKant === k ? 'oxidatie' : 'reductie') : '');
+  let s = `<svg viewBox="0 0 600 450" role="img" aria-label="${esc(beschrijfCel(cel, o, st, loopt, polenBekend))}">
+  <defs>
+    <marker id="pe-pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#795314"/></marker>
+    <marker id="gas-pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#356d93"/></marker>
+  </defs>`;
+  // draad (vaag als hij niet is aangesloten)
+  s += `<path d="M${x.L},140 V48 H${x.R} V140" fill="none" stroke="#293a50" stroke-width="5" stroke-linejoin="round" opacity="${o.draad ? 1 : 0.22}"/>`;
+  // bakken
+  if (twee) {
+    for (const k of kanten) {
+      const x0 = k === 'L' ? 40 : 340;
+      s += `<path d="M${x0},228 Q${x0 + 110},242 ${x0 + 220},228 V392 Q${x0 + 220},402 ${x0 + 210},402 H${x0 + 10} Q${x0},402 ${x0},392 Z" fill="${cel[k].oplKleur || '#eef3f7'}" opacity=".9"/>`;
+      s += `<path d="M${x0},205 V392 Q${x0},402 ${x0 + 10},402 H${x0 + 210} Q${x0 + 220},402 ${x0 + 220},392 V205" fill="none" stroke="#7f98ab" stroke-width="2.5"/>`;
+      s += `<text x="${k === 'L' ? 172 : 428}" y="382" text-anchor="middle" font-size="15" class="t">${esc(cel[k].opl)}</text>`;
+    }
+  } else {
+    const fuel = cel.brandstofcel;
+    s += `<rect x="60" y="${fuel ? 178 : 196}" width="480" height="${fuel ? 222 : 204}" rx="10" fill="${fuel ? '#f3f6fb' : (cel.L.oplKleur || '#eef3f7')}" opacity=".95"/>`;
+    s += `<path d="M60,175 V392 Q60,402 70,402 H530 Q540,402 540,392 V175" fill="none" stroke="#7f98ab" stroke-width="2.5"/>`;
+    if (cel.L.opl && cel.L.opl === cel.R.opl && cel.scheiding === 'geen') s += `<text x="300" y="380" text-anchor="middle" font-size="16" class="t">${esc(cel.L.opl)}</text>`;
+    else for (const k of kanten) if (cel[k].opl) s += `<text x="${k === 'L' ? 225 : 375}" y="380" text-anchor="middle" font-size="15" class="t">${esc(cel[k].opl)}</text>`;
+  }
+  // scheiding
+  const brugPad = 'M230,330 V192 Q230,166 256,166 H344 Q370,166 370,192 V330';
+  if (cel.scheiding === 'zoutbrug') {
+    const op = o.brug ? 1 : 0.25;
+    s += `<g opacity="${op}" fill="none" stroke-linecap="round"><path d="${brugPad}" stroke="#90a9ba" stroke-width="28"/><path d="${brugPad}" stroke="#f5fcff" stroke-width="23"/><path d="${brugPad}" stroke="#d9eef5" stroke-width="16"/></g>`;
+    s += `<text x="300" y="142" text-anchor="middle" font-size="16" class="m">${esc(cel.scheidingTekst)}${o.brug ? '' : ' – niet geplaatst'}</text>`;
+  } else if (cel.scheiding === 'membraan') {
+    s += `<rect x="291" y="180" width="18" height="218" fill="#e6d9fa" stroke="#7951a6" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s += `<text x="300" y="168" text-anchor="middle" font-size="15" class="m">${esc(cel.scheidingTekst)}</text>`;
+  } else if (cel.scheiding === 'poreus') {
+    s += `<rect x="293" y="198" width="14" height="200" fill="#efe9dc" stroke="#a08a5a" stroke-width="2" stroke-dasharray="3 3"/>`;
+    s += `<text x="300" y="168" text-anchor="middle" font-size="15" class="m">${esc(cel.scheidingTekst)}</text>`;
+  } else {
+    s += `<text x="300" y="168" text-anchor="middle" font-size="15" class="m">${esc(cel.scheidingTekst)}</text>`;
+  }
+  // gassen en brandstof
+  const gasPaden = [];
+  const gasLabel = (tx, ty, t, anchor) => `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="15" font-weight="700" fill="#254f70">${esc(t)}</text>`;
+  if (cel.L.gasIn) { gasPaden.push(['gLi', 'M6,236 H128']); s += `<path d="M6,236 H128" stroke="#356d93" stroke-width="3" marker-end="url(#gas-pijl)"/>` + gasLabel(8, 222, cel.L.gasIn + ' in', 'start'); }
+  if (cel.L.gasUit) { gasPaden.push(['gLu', 'M128,350 H6']); s += `<path d="M128,350 H6" stroke="#356d93" stroke-width="3" marker-end="url(#gas-pijl)"/>` + gasLabel(8, 372, cel.L.gasUit + ' uit', 'start'); }
+  if (cel.R.gasIn) { gasPaden.push(['gRi', 'M594,236 H472']); s += `<path d="M594,236 H472" stroke="#356d93" stroke-width="3" marker-end="url(#gas-pijl)"/>` + gasLabel(592, 222, cel.R.gasIn + ' in', 'end'); }
+  if (cel.R.gasUit) { gasPaden.push(['gRu', 'M472,350 H594']); s += `<path d="M472,350 H594" stroke="#356d93" stroke-width="3" marker-end="url(#gas-pijl)"/>` + gasLabel(592, 372, cel.R.gasUit + ' uit', 'end'); }
+  for (const k of kanten) if (cel[k].bel) {
+    const bx = x[k] + (k === 'L' ? 22 : -22);
+    gasPaden.push(['b' + k, `M${bx},360 V206`]);
+    s += `<text x="${bx + (k === 'L' ? 10 : -10)}" y="222" text-anchor="${k === 'L' ? 'start' : 'end'}" font-size="15" font-weight="700" fill="#254f70">${esc(cel[k].bel)}</text>`;
+  }
+  // elektroden
+  for (const k of kanten) {
+    const c = x[k];
+    s += `<rect x="${c - 13}" y="140" width="26" height="232" rx="3" fill="${elKleur(k)}" stroke="#4b5563" stroke-width="1.5"/>`;
+    const naam = (o.labels ? o.labels[k === 'L' ? 0 : 1] + ': ' : '') + cel[k].elektrode;
+    s += `<text x="${c}" y="424" text-anchor="middle" font-size="18" font-weight="700" class="t">${esc(naam)}</text>`;
+    const pr = proces(k);
+    if (pr) s += `<text x="${c}" y="444" text-anchor="middle" font-size="15" class="v">${pr}</text>`;
+    const tk = teken(k);
+    if (tk) {
+      const bx = c + (k === 'L' ? -34 : 34);
+      s += `<circle cx="${bx}" cy="160" r="16" fill="#fff" stroke="#1d211c" stroke-width="2"/><text x="${bx}" y="${tk === '?' ? 166 : 167}" text-anchor="middle" font-size="${tk === '?' ? 18 : 24}" font-weight="700" class="t">${tk}</text>`;
+    }
+  }
+  // reactiekringen
+  s += `<circle class="puls" data-d="0" cx="${x.L}" cy="300" r="10" fill="none" stroke="rgba(240,180,20,.95)" stroke-width="4" opacity="0"/>`;
+  s += `<circle class="puls" data-d=".9" cx="${x.R}" cy="300" r="10" fill="none" stroke="rgba(240,180,20,.95)" stroke-width="4" opacity="0"/>`;
+  // ionenpaden
+  const ionPad = (naar, y) => {
+    if (cel.scheiding === 'zoutbrug') {
+      const d = y < 290 ? -5 : 5;   // positieve en negatieve ionen elk op hun eigen baan
+      const a = 230 + d, b = 370 - d, t = 166 + d;
+      const heen = `M${a},330 V${t + 26} Q${a},${t} ${a + 26},${t} H${b - 26} Q${b},${t} ${b},${t + 26} V330`;
+      const terug = `M${b},330 V${t + 26} Q${b},${t} ${b - 26},${t} H${a + 26} Q${a},${t} ${a},${t + 26} V330`;
+      return naar === 'R' ? heen : terug;
+    }
+    return naar === 'R' ? `M178,${y} H422` : `M422,${y} H178`;
+  };
+  const paden = [];
+  if (loopt) {
+    paden.push(['pe', `M${x[st.elektronenVan]},140 V48 H${x[st.elektronenNaar]} V140`]);
+    const plusIon = cel.ionen.filter(i => i.q > 0), minIon = cel.ionen.filter(i => i.q < 0);
+    if (plusIon.length) paden.push(['pip', ionPad(st.plusNaar, 262)]);
+    if (minIon.length) paden.push(['pim', ionPad(st.minNaar, 318)]);
+  }
+  for (const [id, d] of [...paden, ...gasPaden]) s += `<path id="${id}" d="${d}" fill="none" stroke="none"/>`;
+  // richtingspijlen voor de elektronen (ook zonder beweging zichtbaar)
+  if (loopt) {
+    const naarRechts = st.elektronenNaar === 'R';
+    const a1 = naarRechts ? [x.L + 14, 212] : [212, x.L + 14];
+    const a2 = naarRechts ? [388, x.R - 14] : [x.R - 14, 388];
+    for (const a of [a1, a2]) s += `<path d="M${a[0]},30 H${a[1]}" stroke="#795314" stroke-width="2.5" marker-end="url(#pe-pijl)"/><text x="${(a[0] + a[1]) / 2}" y="24" text-anchor="middle" font-size="15" fill="#795314">e⁻</text>`;
+  }
+  s += `<g id="deeltjeslaag"></g>`;
+  // meter / spanningsbron
+  const laden = st.laden;
+  s += `<rect x="226" y="14" width="148" height="70" rx="10" fill="#24324a" stroke="#17243a" stroke-width="2"/>`;
+  s += `<rect x="238" y="24" width="124" height="34" rx="4" fill="#101c2d"/>`;
+  s += `<text x="300" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#a5eaff" class="meterlcd">${esc(meterTekst(cel, o, st, loopt))}</text>`;
+  s += `<text x="300" y="76" text-anchor="middle" font-size="12" fill="#e4e9f3" letter-spacing="1">${laden ? (cel.extern ? 'SPANNINGSBRON' : 'LADER') : 'VOLTMETER'}</text>`;
+  if (laden && polenBekend) {
+    const plusKant = cel.neg === 'L' ? 'R' : 'L';
+    s += `<text x="${plusKant === 'L' ? 240 : 360}" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">+</text><text x="${plusKant === 'L' ? 360 : 240}" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">−</text>`;
+  }
+  s += `</svg>`;
+  $('#stage').innerHTML = s;
+
+  // deeltjes aanmaken
+  const laag = $('#deeltjeslaag'), ns = 'http://www.w3.org/2000/svg';
+  B.deeltjes = []; B.pulsen = [...document.querySelectorAll('#stage .puls')];
+  const maak = (padId, n, v, vorm) => {
+    const pad = document.getElementById(padId); if (!pad) return;
+    const len = pad.getTotalLength();
+    for (let i = 0; i < n; i++) {
+      const g = document.createElementNS(ns, 'g'); g.innerHTML = vorm; laag.appendChild(g);
+      B.deeltjes.push({ el: g, pad, len, v, fase: i / n });
+    }
+  };
+  if (loopt) {
+    maak('pe', 6, 70, '<circle r="7" fill="#f7cc54" stroke="#795314" stroke-width="1.5"/>');
+    const plus = cel.ionen.filter(i => i.q > 0), min = cel.ionen.filter(i => i.q < 0);
+    const ionVorm = (ion, kat) => `<circle r="13" fill="${kat ? '#8cc4ec' : '#a9da8e'}" stroke="#1d211c" stroke-width="1.4"/><text y="4" text-anchor="middle" font-size="${ion.t.length > 3 ? 8 : 10}" font-weight="700" fill="#1d211c">${esc(ion.t)}</text>`;
+    if (plus.length) for (let i = 0; i < 3; i++) maak('pip', 1, 26, ionVorm(plus[i % plus.length], true)), B.deeltjes.at(-1).fase = i / 3;
+    if (min.length) for (let i = 0; i < 3; i++) maak('pim', 1, 26, ionVorm(min[i % min.length], false)), B.deeltjes.at(-1).fase = (i + 0.5) / 3;
+    for (const [id] of gasPaden) maak(id, 3, id.startsWith('b') ? 40 : 45, id.startsWith('b') ? '<circle r="5" fill="#fff" stroke="#356d93" stroke-width="1.5"/>' : '<circle r="7" fill="#edfaff" stroke="#254f70" stroke-width="1.5"/>');
+  }
+  syncPauze(); startAnim();
+  legenda(loopt ? ['e', ...(cel.ionen.some(i => i.q > 0) ? ['plus'] : []), ...(cel.ionen.some(i => i.q < 0) ? ['min'] : []), ...(gasPaden.length ? ['gas'] : []), 'puls'] : []);
+  $('#vtitel').textContent = cel.naam;
+}
+function meterTekst(cel, o, st, loopt) {
+  if (o.meterVerborgen && !o.meterOnthuld) return '?,?? V';
+  if (!o.draad) return '—';
+  if (cel.geenStroom) return '0,00 V';
+  if (cel.scheiding === 'zoutbrug' && !o.brug) return '0,00 V';
+  if (!loopt) return '—';
+  if (st.laden) {
+    if (cel.extern) return '≥ ' + fmt(cel.Vmin ?? 0) + ' V';
+    return cel.V ? '> ' + fmt(cel.V) + ' V' : '> ' + fmt(cel.Vprak ?? 0, 1) + ' V';
+  }
+  if (cel.V != null) return fmt(cel.V) + ' V';
+  if (cel.Vprak != null) return '≈ ' + fmt(cel.Vprak, 1) + ' V';
+  return 'stroom';
+}
+function beschrijfCel(cel, o, st, loopt, polen) {
+  let t = `${cel.naam}. Links ${cel.L.elektrode}, rechts ${cel.R.elektrode}. `;
+  if (!polen) return t + 'De polen zijn nog niet bekend.';
+  if (cel.geenStroom) return t + 'Er loopt geen stroom.';
+  t += `De negatieve elektrode is ${cel[cel.neg].elektrode}. `;
+  if (loopt) t += `Elektronen gaan door de draad van ${cel[st.elektronenVan].elektrode} naar ${cel[st.elektronenNaar].elektrode}. Positieve ionen bewegen naar ${cel[st.plusNaar].elektrode}, negatieve ionen naar ${cel[st.minNaar].elektrode}.`;
+  else t += 'Er loopt nog geen stroom.';
+  return t;
+}
+
+/* ---------- staafdiagrammen en ketens ---------- */
+function staafSVG({ titel, rijen, max, eenheid, label }) {
+  const top = 56, h = 450 - top - 30, rh = Math.min(48, h / rijen.length), x0 = 190, w = 360;
+  let s = `<svg viewBox="0 0 600 450" role="img" aria-label="${esc(label || titel)}"><text x="20" y="32" font-size="20" font-weight="700" class="t">${esc(titel)}</text>`;
+  s += `<line x1="${x0}" y1="${top - 6}" x2="${x0}" y2="${top + rijen.length * rh}" stroke="#94a3b8" stroke-width="1.5"/>`;
+  rijen.forEach((r, i) => {
+    const y = top + i * rh, bh = rh * 0.62;
+    s += `<text x="${x0 - 10}" y="${y + bh / 2 + 6}" text-anchor="end" font-size="15" class="t" ${r.nadruk ? 'font-weight="700"' : ''}>${esc(r.naam)}</text>`;
+    if (r.verborgen) {
+      s += `<rect x="${x0}" y="${y}" width="${w * 0.35}" height="${bh}" rx="4" fill="none" style="stroke:var(--vak)" stroke-width="2" stroke-dasharray="6 4"/><text x="${x0 + w * 0.35 + 8}" y="${y + bh / 2 + 6}" font-size="17" font-weight="700" class="v">?</text>`;
+      return;
+    }
+    if (r.van != null) {
+      const a = Math.max(2, (r.van / max) * w), b = Math.max(a + 2, (r.tot / max) * w);
+      s += `<rect x="${x0}" y="${y}" width="${a}" height="${bh}" rx="3" style="fill:var(--vak)"/><rect x="${x0 + a}" y="${y}" width="${b - a}" height="${bh}" rx="3" style="fill:var(--wash);stroke:var(--vak)"/>`;
+      s += `<text x="${x0 + b + 8}" y="${y + bh / 2 + 6}" font-size="15" class="t">${esc(r.tekst)}</text>`;
+      return;
+    }
+    const bw = Math.max(2, Math.min(w, (r.waarde / max) * w));
+    s += `<rect x="${x0}" y="${y}" width="${bw}" height="${bh}" rx="3" style="fill:${r.nadruk ? 'var(--vak)' : 'color-mix(in srgb,var(--vak) 55%,#fff)'}"/>`;
+    const binnen = bw > w * 0.72;
+    s += `<text x="${binnen ? x0 + bw - 8 : x0 + bw + 8}" y="${y + bh / 2 + 6}" text-anchor="${binnen ? 'end' : 'start'}" font-size="15" font-weight="700" style="fill:${binnen ? '#fff' : 'var(--ink)'}">${esc(r.tekst)}</text>`;
+  });
+  s += `<text x="${x0}" y="${450 - 8}" font-size="13" class="m">${esc(eenheid)}</text></svg>`;
+  return s;
+}
+const DRAGERS_KG = ['waterstof', 'methaan', 'octaan', 'ethanol', 'methanol', 'koolstof'];
+function toonEnergie({ maat = 'kg', verberg = null, keuze = null } = {}) {
+  B.soort = 'energie'; B.loopt = false; stopAnim(); B.deeltjes = []; B.pulsen = [];
+  const ids = keuze || DRAGERS_KG;
+  let rijen = [], max, titel, eenheid;
+  if (maat === 'co2') {
+    const lijst = ids.filter(id => BRANDSTOFFEN[id]);
+    rijen = lijst.map(id => ({ naam: BRANDSTOFFEN[id].f + ' ' + BRANDSTOFFEN[id].naam.split(' ')[0], waarde: co2PerMJ(BRANDSTOFFEN[id]), tekst: fmtSig(co2PerMJ(BRANDSTOFFEN[id]), 3) + ' g', verborgen: id === verberg, nadruk: id === verberg }));
+    max = 120; titel = 'CO₂ per MJ verbrandingswarmte'; eenheid = 'gram CO₂ per MJ';
+  } else if (maat === 'L') {
+    const lijst = ids.filter(id => BRANDSTOFFEN[id] && (BRANDSTOFFEN[id].rho || BRANDSTOFFEN[id].gas));
+    rijen = lijst.map(id => { const b = BRANDSTOFFEN[id]; const v = b.rho ? perL(b) : perM3(b) / 1000; return { naam: b.f + (b.gas ? ' (gas, p₀)' : '') + ' ' + b.naam.split(' ')[0], waarde: v, tekst: fmtSig(v, 3) + ' MJ/L', verborgen: id === verberg, nadruk: id === verberg }; });
+    max = 40; titel = 'Energiedichtheid per liter'; eenheid = 'MJ per liter (gassen bij 298 K en p₀)';
+  } else {
+    rijen = ACCU_DICHTHEID.map(a => ({ naam: a.naam, van: a.van, tot: a.tot, tekst: `≈ ${fmt(a.van, 1)}–${fmt(a.tot, 1)} MJ/kg` }));
+    rijen.push(...ids.filter(id => BRANDSTOFFEN[id]).map(id => ({ naam: BRANDSTOFFEN[id].f + ' ' + BRANDSTOFFEN[id].naam.split(' ')[0], waarde: perKg(BRANDSTOFFEN[id]), tekst: fmtSig(perKg(BRANDSTOFFEN[id]), 3) + ' MJ/kg', verborgen: id === verberg, nadruk: id === verberg })));
+    max = 150; titel = 'Energiedichtheid per kilogram'; eenheid = 'MJ per kg (brandstoffen: verbrandingswarmte, water als vloeistof)';
+  }
+  $('#stage').innerHTML = staafSVG({ titel, rijen, max, eenheid });
+  $('#vtitel').textContent = maat === 'co2' ? 'CO₂ en C/H-verhouding' : 'Energiedichtheid';
+  legenda([]); syncPauze();
+}
+function toonKeten(stappen, { verborgen = false, start = 100 } = {}) {
+  B.soort = 'keten'; B.loopt = false; stopAnim(); B.deeltjes = []; B.pulsen = [];
+  const x0 = 40, w = 360;
+  let waarde = start, y = 60;
+  let s = `<svg viewBox="0 0 600 450" role="img" aria-label="Energieketen: ${esc(stappen.map(([n, p]) => n + ' ' + p + ' procent').join(', '))}"><text x="20" y="32" font-size="20" font-weight="700" class="t">Energie door een keten</text>`;
+  s += `<rect x="${x0}" y="${y}" width="${w}" height="34" rx="4" style="fill:var(--vak)"/><text x="${x0 + 10}" y="${y + 23}" font-size="16" font-weight="700" fill="#fff">${start} MJ erin</text>`;
+  const rh = Math.min(110, (450 - 110) / stappen.length);
+  stappen.forEach(([naam, pct], i) => {
+    const nieuw = waarde * pct / 100, laatste = i === stappen.length - 1;
+    const yb = y + 34, yn = yb + rh - 34;
+    const wOud = w * waarde / start, wNieuw = w * nieuw / start;
+    s += `<path d="M${x0},${yb} L${x0},${yn} L${x0 + wNieuw},${yn} L${x0 + wOud},${yb} Z" style="fill:var(--wash);stroke:var(--vak)" stroke-width="1"/>`;
+    s += `<text x="${x0 + 8}" y="${(yb + yn) / 2 + 5}" font-size="15" class="t">${esc(naam)} · ${pct} %</text>`;
+    s += `<path d="M${x0 + wOud - 4},${(yb + yn) / 2} H${x0 + w + 30}" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/><text x="${x0 + w + 36}" y="${(yb + yn) / 2 + 5}" font-size="14" fill="#8a5a00">warmte${verborgen ? '' : ' ' + fmtSig(waarde - nieuw, 3) + ' MJ'}</text>`;
+    const toon = !verborgen;
+    s += `<rect x="${x0}" y="${yn}" width="${Math.max(4, wNieuw)}" height="34" rx="4" style="fill:${laatste ? 'var(--vak)' : 'color-mix(in srgb,var(--vak) 60%,#fff)'}"/>`;
+    s += `<text x="${x0 + Math.max(4, wNieuw) + 8}" y="${yn + 23}" font-size="16" font-weight="700" class="t">${toon ? fmtSig(nieuw, 3) + ' MJ' : '? MJ'}</text>`;
+    waarde = nieuw; y = yn;
+  });
+  s += `</svg>`;
+  $('#stage').innerHTML = s;
+  $('#vtitel').textContent = 'Rendement en kwaliteit';
+  legenda([]); syncPauze();
+}
+function toonSteg() {
+  B.soort = 'steg'; B.loopt = false; stopAnim(); B.deeltjes = []; B.pulsen = [];
+  const blok = (x, y, w, t, k) => `<rect x="${x}" y="${y}" width="${w}" height="46" rx="8" style="fill:${k || '#fff'}" stroke="#475569" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + 29}" text-anchor="middle" font-size="15" class="t">${t}</text>`;
+  const pijl = (d, kleur = '#475569') => `<path d="${d}" fill="none" stroke="${kleur}" stroke-width="2.5" marker-end="url(#sp)"/>`;
+  $('#stage').innerHTML = `<svg viewBox="0 0 600 450" role="img" aria-label="Schema van een STEG-centrale: gasturbine, warmtewisselaar, stoomturbine en twee generatoren.">
+  <defs><marker id="sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+  <text x="20" y="32" font-size="20" font-weight="700" class="t">STEG: stoom- en gasturbine</text>
+  ${blok(20, 70, 150, 'aardgas + lucht', '#f8fafc')}${pijl('M170,93 H222')}${blok(225, 70, 140, 'gasturbine', 'var(--wash)')}${pijl('M365,93 H417')}${blok(420, 70, 160, 'generator → stroom', '#fef3c7')}
+  ${pijl('M295,116 V170')}<text x="305" y="148" font-size="14" class="m">hete gassen</text>
+  ${blok(205, 172, 180, 'warmtewisselaar', '#fde2e2')}${pijl('M385,195 H417', '#2563eb')}<text x="401" y="166" text-anchor="middle" font-size="13" fill="#1d4ed8">stoom</text>
+  ${blok(420, 172, 160, 'stoomturbine', 'var(--wash)')}${pijl('M545,218 V270')}${blok(420, 272, 160, 'generator → stroom', '#fef3c7')}
+  ${pijl('M205,195 H115 V270')}<text x="122" y="258" font-size="14" class="m">afgekoelde gassen</text>${blok(40, 272, 150, 'schoorsteen', '#f1f5f9')}
+  ${pijl('M445,218 V244 H320 V270', '#2563eb')}<text x="370" y="238" text-anchor="middle" font-size="13" fill="#1d4ed8">stoom</text>${blok(220, 272, 140, 'condensor', '#dbeafe')}
+  ${pijl('M260,272 V222', '#2563eb')}<text x="250" y="252" text-anchor="end" font-size="13" fill="#1d4ed8">water</text>
+  <text x="20" y="400" font-size="16" class="t">De restwarmte van de gasturbine maakt stoom.</text>
+  <text x="20" y="424" font-size="16" class="t">Zo wordt meer energie nuttig: rendement boven 60 %.</text></svg>`;
+  $('#vtitel').textContent = 'Elektriciteitscentrale';
+  legenda([]); syncPauze();
+}
+function toonBeeld(b, extra = {}) {
+  if (!b) return;
+  if (b.soort === 'cel') {
+    const cel = typeof b.cel === 'string' ? CEL[b.cel] : b.cel;
+    toonCel(cel, { modus: b.modus || 'ontladen', draad: true, brug: true, verborgen: !!b.verborgen, labels: b.labels, meterVerborgen: !!b.meterVerborgen, ...extra });
+  } else if (b.soort === 'energie') toonEnergie({ maat: b.maat || 'kg', verberg: extra.onthuld ? null : b.verberg });
+  else if (b.soort === 'co2') toonEnergie({ maat: 'co2', verberg: extra.onthuld ? null : b.verberg, keuze: ['koolstof', 'benzeen', 'octaan', 'hexaan', 'butaan', 'propaan', 'ethaan', 'methaan', 'waterstof'] });
+  else if (b.soort === 'keten') toonKeten(b.stappen || [['elektrolyse', 65], ['brandstofcel', 45]], { verborgen: !!b.verborgen && !extra.onthuld });
+  else if (b.soort === 'steg') toonSteg();
+}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+const TABNAMEN = { oefen: 'Oefenen', vrij: 'Vrij proberen', uitleg: 'Uitleg' };
+let TAB = 'vrij';
+const tabKnoppen = [...document.querySelectorAll('nav.tabs button')];
+function kiesTab(tab, focus = false) {
+  TAB = tab;
+  tabKnoppen.forEach(x => { const aan = x.dataset.tab === tab; x.setAttribute('aria-selected', String(aan)); x.tabIndex = aan ? 0 : -1; if (aan && focus) x.focus(); });
+  $('#left').setAttribute('aria-label', TABNAMEN[tab]);
+  clearTimeout(W.speel);
+  B.uitlegStap = -1;
+  render();
+}
+tabKnoppen.forEach((b, i) => {
+  b.onclick = () => kiesTab(b.dataset.tab);
+  b.onkeydown = e => {
+    const n = e.key === 'ArrowRight' ? (i + 1) % 3 : e.key === 'ArrowLeft' ? (i + 2) % 3 : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+    if (n < 0) return; e.preventDefault(); kiesTab(tabKnoppen[n].dataset.tab, true);
+  };
+});
+function render() {
+  document.body.classList.toggle('vraag-actief', TAB === 'oefen' && (!!Q || !!EX));
+  $('#score').hidden = !(TAB === 'oefen' && Q);
+  ({ oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg })[TAB]();
+}
+
+/* =====================================================================
+   OEFENEN: leerpad
+   ===================================================================== */
+const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = { full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig' };
+let PROG = lees('voortgang', {}), EXPROG = lees('examens', {}), R = null, Q = null, EX = null;
+
+function renderOefen() {
+  if (EX) return renderExamen();
+  if (R && R.klaar) return renderResultaat();
+  if (Q) return renderVraag();
+  const next = LEVELS.find(l => !PROG[l.id]?.mastered) || LEVELS.at(-1);
+  toonCel(CEL.daniell, { draad: true, brug: true });
+  caption('Zn + Cu²⁺ → Zn²⁺ + Cu', 'Kies een onderdeel. Bij elke vraag zie je hier de cel of de grafiek.');
+  let groep = '';
+  const items = LEVELS.map(l => {
+    const p = PROG[l.id] || {};
+    let kop = '';
+    if (l.groep !== groep) { groep = l.groep; kop = `<li class="groep">${esc(groep)}</li>`; }
+    return kop + `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum" aria-hidden="true">${p.mastered ? '✓' : l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`;
+  }).join('');
+  const exItems = EXAMENS.map(e => {
+    const p = EXPROG[e.id];
+    return `<li><div><strong>${esc(e.titel)}</strong><span class="small">${p ? `beste: ${p.best} van ${p.n} goed` : 'nog niet gedaan'}</span></div><button type="button" class="btn sec" data-ex="${e.id}">Open</button></li>`;
+  }).join('');
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2>${info('<p>Een ronde heeft 6 vragen. Heb je er 5 foutloos, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p>')}</div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${items}</ol></section>
+    <section class="card"><div class="kop"><h2>Examenopgaven</h2>${info('<p>Grotere opgaven in de stijl van het centraal examen: een context, gegevens en deelvragen a, b, c … Het zijn eigen opgaven, geen echte examens. Sommige opgaven krijgen elke keer nieuwe getallen.</p>')}</div>
+    <p>Oefen met een hele opgave. Je krijgt per deelvraag een hint en daarna de uitwerking.</p>
+    <ul class="exlist">${exItems}</ul></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
+  $('#left').querySelectorAll('[data-ex]').forEach(b => b.onclick = () => openExamen(b.dataset.ex));
+}
+function startRonde(id) { R = { level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: [] }; nieuweVraag(); }
+function nieuweVraag() {
+  const v = maakVraag(R.level, toeval);
+  Q = { ...v, stap: 0, fout: false, pogingen: 0 };
+  toonBeeld(Q.beeld);
+  caption('', Q.beeld.soort === 'cel' ? 'Bekijk de cel. Het beeld laat het antwoord pas zien als je het zelf hebt gegeven.' : 'De grafiek toont de waarde pas als je hem zelf hebt berekend.');
+  render();
+  $('#left .step:not(.done) button.choice, #left .step:not(.done) input')?.focus();
+}
+function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
+function hint(tekst) {
+  if (!tekst || R.support === 'none') return '';
+  if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(tekst)}</p></div>`;
+  return `<p class="hand">${esc(tekst)}</p>`;
+}
+function stapHTML(st, i, actief, klaar, prefix = 'q') {
+  const kop = `<h3><span class="num">${i + 1}</span>${esc(st.vraag)}</h3>`;
+  if (st.soort === 'keuze') {
+    return `<section class="card step ${klaar ? 'done' : ''}">${kop}${actief ? hint(st.hint) : ''}
+      <div class="choices">${st.opties.map((t, k) => `<button type="button" class="choice ${klaar && k === st.goed ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>
+      <div class="fb ${klaar ? 'good' : ''}" id="${prefix}fb${i}" aria-live="polite">${klaar ? `<b>Goed!</b> ${esc(st.goedTekst || '')}` : ''}</div></section>`;
+  }
+  return `<section class="card step ${klaar ? 'done' : ''}">${kop}${actief ? hint(st.hint) : ''}
+    <form class="inrow" data-form="${i}"><label class="small" for="${prefix}in${i}" style="width:100%">Je antwoord${st.eenheid ? ` (${esc(st.eenheid)})` : ''}</label>
+      <input id="${prefix}in${i}" inputmode="decimal" autocomplete="off" ${klaar ? 'disabled' : ''}>${st.eenheid ? `<span class="eenheid" aria-hidden="true">${esc(st.eenheid)}</span>` : ''}<button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form>
+    <div class="fb ${klaar ? 'good' : ''}" id="${prefix}fb${i}" aria-live="polite">${klaar ? `<b>Goed!</b> ${esc(st.goedTekst || '')}` : ''}</div></section>`;
+}
+function renderVraag() {
+  const L = LEVELS.find(l => l.id === (R.level === 10 ? 10 : Q.level)) || LEVELS[0];
+  const titel = R.level === 10 ? `10. Alles door elkaar` : `${L.id}. ${L.title}`;
+  const stappen = Q.stappen.map((st, i) => (i <= Q.stap ? stapHTML(st, i, i === Q.stap, i < Q.stap) : '')).join('');
+  $('#left').innerHTML = `<div class="qhead"><span>${esc(titel)} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.gegeven ? `<div class="gegeven">Gegeven: ${esc(Q.gegeven)}</div>` : ''}</div>${stappen}<div id="nextwrap"></div>`;
+  $('#stop').onclick = () => { R = null; Q = null; render(); };
+  $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  const st = Q.stappen[Q.stap], i = Q.stap;
+  if (!st) return;
+  if (st.soort === 'keuze') {
+    $('#left').querySelectorAll('.step:not(.done) .choice').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, fb = $('#qfb' + i);
+      if (k === st.goed) stapGoed();
+      else {
+        b.classList.add('no'); b.disabled = true; Q.fout = true; Q.pogingen++;
+        fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${esc(st.fout?.[k] || st.hint || 'Lees de vraag nog eens.')} Kies een ander antwoord.`;
+      }
+    });
+  } else {
+    $('#left').querySelector(`[data-form="${i}"]`).onsubmit = e => {
+      e.preventDefault();
+      const ruw = $('#qin' + i).value, w = parseGetal(ruw), fb = $('#qfb' + i);
+      if (w === null) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Een komma mag, en 10-machten als 2,4·10^5.'; return; }
+      if (klopt(w, st.antwoord, st.tol ?? 0.02, !!st.abs)) return stapGoed();
+      Q.fout = true; Q.pogingen++;
+      const d = st.diagnose ? st.diagnose(w) : null;
+      fb.className = 'fb bad';
+      fb.innerHTML = `<b>Niet goed.</b> ${esc(d || (Q.pogingen > 1 || R.support !== 'none' ? st.hint : 'Controleer je berekening.'))} Probeer het nog eens.`;
+    };
+  }
+}
+function stapGoed() {
+  const st = Q.stappen[Q.stap];
+  if (st.onthul || Q.stap === Q.stappen.length - 1) toonBeeld(Q.beeld, { onthuld: true, meterOnthuld: !!st.meterNaGoed || Q.stap === Q.stappen.length - 1 });
+  if (Q.beeld.soort === 'cel' && (st.onthul || Q.stap === Q.stappen.length - 1)) {
+    const c = typeof Q.beeld.cel === 'string' ? CEL[Q.beeld.cel] : Q.beeld.cel, t = celToestand(c, Q.beeld.modus);
+    if (t.reacties) caption(t.reacties.totaal || '', `− : ${t.reacties.neg} · + : ${t.reacties.pos}`);
+  }
+  Q.stap++; Q.pogingen = 0;
+  if (Q.stap < Q.stappen.length) { renderVraag(); $(`#left .step:not(.done) button.choice, #qin${Q.stap}`)?.focus(); return; }
+  // vraag af
+  const schoon = !Q.fout; R.res.push({ ok: schoon, t: Q.samenvatting || Q.big }); schoon ? R.goed++ : R.fout++;
+  const melding = adapt(schoon); renderVraag();
+  const laatste = R.i === ROUND_LEN - 1;
+  $('#nextwrap').innerHTML = `${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; bewaarRonde(); render(); } else nieuweVraag(); };
+  $('#verder').focus();
+  $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
+}
+function adapt(schoon) {
+  const i = SUPPORT.indexOf(R.support);
+  if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  return '';
+}
+function bewaarRonde() { const p = PROG[R.level] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; PROG[R.level] = p; bewaar('voortgang', PROG); }
+function renderResultaat() {
+  $('#score').textContent = '';
+  $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed >= MASTER ? `<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>` : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button><button class="btn sec" id="nogeens">Nog een ronde</button></div></section>`;
+  $('#terug').onclick = () => { R = null; render(); };
+  $('#nogeens').onclick = () => startRonde(R.level);
+  $('#terug').focus();
+}
+
+/* ---------- Oefenen: examenopgaven ---------- */
+function openExamen(id) {
+  const e = maakExamen(id, toeval);
+  EX = { ...e, st: e.stappen.map(() => ({ klaar: false, pogingen: 0, fout: false, uitwerking: false })) };
+  toonExamenBeeld();
+  render(); $('#left h2')?.focus();
+}
+function toonExamenBeeld(onthuld = false) {
+  const b = EX.beeld;
+  if (b.soort === 'cel') { toonCel(CEL[b.cel], { modus: CEL[b.cel].extern ? 'laden' : 'ontladen', draad: true, brug: true, verborgen: !onthuld }); caption(EX.titel, onthuld ? (CEL[b.cel].ontladen || CEL[b.cel].laden).totaal : 'De polen en de stroom verschijnen als je de opgave af hebt.'); }
+  else if (b.soort === 'keten') { toonKeten([['elektrolyse', 65], ['brandstofcel', 45]], { verborgen: !onthuld }); caption(EX.titel, 'Voorbeeldgetallen: zo werkt een keten van rendementen.'); }
+  else if (b.soort === 'co2') { toonEnergie({ maat: 'co2', keuze: ['koolstof', 'octaan', 'methaan', 'waterstof'], verberg: onthuld ? null : 'methaan' }); caption(EX.titel, ''); }
+  else { toonEnergie({ maat: 'kg', verberg: onthuld ? null : 'waterstof' }); caption(EX.titel, ''); }
+}
+function renderExamen() {
+  const n = EX.stappen.length, goed = EX.st.filter(s => s.klaar && !s.fout).length, af = EX.st.filter(s => s.klaar).length;
+  const nieuw = ['koperfolie', 'waterstofauto', 'powertogas'].includes(EX.id);
+  const stap = (st, i) => {
+    const s = EX.st[i];
+    let invoer = '';
+    if (st.soort === 'keuze') invoer = `<div class="choices">${st.opties.map((t, k) => `<button type="button" class="choice ${s.klaar && k === st.goed ? 'ok' : ''} ${s.nee?.includes(k) ? 'no' : ''}" data-ex-k="${i}:${k}" ${s.klaar || s.nee?.includes(k) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
+    else invoer = `<form class="inrow" data-ex-form="${i}"><label class="small" for="exin${i}" style="width:100%">Je antwoord${st.eenheid ? ` (${esc(st.eenheid)})` : ''}</label><input id="exin${i}" class="${st.soort === 'reactie' ? 'tekst' : ''}" ${st.soort === 'reactie' ? `spellcheck="false" placeholder="${esc(st.voorbeeld || '… -> …')}"` : 'inputmode="decimal"'} autocomplete="off" value="${esc(s.waarde || '')}" ${s.klaar ? 'disabled' : ''}>${st.eenheid ? `<span class="eenheid" aria-hidden="true">${esc(st.eenheid)}</span>` : ''}<button class="btn" ${s.klaar ? 'disabled' : ''}>Controleer</button></form>`;
+    return `<section class="card step ${s.klaar ? 'done' : ''}"><h3><span class="num">${esc(st.id)}</span>${esc(st.vraag.replace(/^[a-h]\.\s*/, ''))}</h3>${invoer}
+      <div class="fb ${s.fbKlasse || ''}" id="exfb${i}" aria-live="polite">${s.fbHtml || ''}</div>
+      <div class="actions">${!s.klaar && st.hint ? `<button type="button" class="btn sec" data-ex-hint="${i}">Hint</button>` : ''}${(s.klaar || s.pogingen >= 2) && !s.uitwerking ? `<button type="button" class="btn sec" data-ex-uit="${i}">Toon uitwerking</button>` : ''}</div>
+      ${s.uitwerking ? `<div class="uitwerking"><b>Uitwerking:</b> ${esc(st.uitwerking || '')}</div>` : ''}</section>`;
+  };
+  $('#left').innerHTML = `<div class="qhead"><span>Examenopgave · ${af} van ${n} deelvragen af</span><span class="tag">${esc(EX.onderwerp)}</span><span class="grow"></span><button type="button" class="link" id="stopex">Terug naar het leerpad</button></div>
+    <section class="card"><h2 tabindex="-1">${esc(EX.titel)}</h2><div class="context">${EX.intro.map(p => `<p>${esc(p)}</p>`).join('')}${EX.gegevens.length ? `<div><b>Gegevens</b><ul>${EX.gegevens.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}</div>
+    ${nieuw ? '<div class="actions"><button type="button" class="btn sec" id="nieuwegetallen">Nieuwe getallen</button></div>' : ''}</section>
+    ${EX.stappen.map(stap).join('')}
+    ${af === n ? `<section class="card"><div class="fb good"><b>Opgave af.</b> ${goed} van ${n} deelvragen in één keer goed.</div><div class="actions"><button class="btn" id="exterug">Naar het leerpad</button></div></section>` : ''}`;
+  $('#stopex').onclick = () => { EX = null; render(); };
+  $('#exterug')?.addEventListener('click', () => { EX = null; render(); });
+  $('#nieuwegetallen')?.addEventListener('click', () => openExamen(EX.id));
+  $('#left').querySelectorAll('[data-ex-k]').forEach(b => b.onclick = () => {
+    const [i, k] = b.dataset.exK.split(':').map(Number), st = EX.stappen[i], s = EX.st[i];
+    if (k === st.goed) exGoed(i, '');
+    else { s.nee = [...(s.nee || []), k]; s.fout = true; s.pogingen++; s.fbKlasse = 'fb bad'; s.fbHtml = `<b>Niet goed.</b> ${esc(st.fout?.[k] || st.hint || 'Lees de context nog eens.')} Kies een ander antwoord.`; renderExamen(); $(`[data-ex-k^="${i}:"]:not(:disabled)`)?.focus(); }
+  });
+  $('#left').querySelectorAll('[data-ex-form]').forEach(f => f.onsubmit = e => {
+    e.preventDefault();
+    const i = +f.dataset.exForm, st = EX.stappen[i], s = EX.st[i], ruw = $('#exin' + i).value;
+    s.waarde = ruw;
+    if (st.soort === 'reactie') {
+      const r = assessFreePEMReaction(st.kind, ruw);
+      if (r.correct) return exGoed(i, st.uitwerking);
+      s.fout = true; s.pogingen++; s.fbKlasse = 'fb bad'; s.fbHtml = `<b>Niet goed.</b> ${esc(r.feedback)}`;
+      return renderExamen(), $('#exin' + i)?.focus();
+    }
+    const w = parseGetal(ruw);
+    if (w === null) { s.fbKlasse = 'fb hint'; s.fbHtml = 'Vul een getal in. Een komma mag, en 10-machten als 2,4·10^5.'; return renderExamen(), $('#exin' + i)?.focus(); }
+    if (klopt(w, st.antwoord, st.tol ?? 0.02, !!st.abs)) return exGoed(i, st.uitwerking);
+    s.fout = true; s.pogingen++;
+    const d = st.diagnose ? st.diagnose(w) : null;
+    s.fbKlasse = 'fb bad'; s.fbHtml = `<b>Niet goed.</b> ${esc(d || 'Controleer je berekening en de eenheden.')}${s.pogingen >= 2 ? ' Je kunt nu ook de uitwerking bekijken.' : ' Probeer het nog eens of vraag een hint.'}`;
+    renderExamen(); $('#exin' + i)?.focus();
+  });
+  $('#left').querySelectorAll('[data-ex-hint]').forEach(b => b.onclick = () => { const i = +b.dataset.exHint, s = EX.st[i]; s.fbKlasse = 'fb hint'; s.fbHtml = `<b>Hint:</b> ${esc(EX.stappen[i].hint)}`; renderExamen(); });
+  $('#left').querySelectorAll('[data-ex-uit]').forEach(b => b.onclick = () => { EX.st[+b.dataset.exUit].uitwerking = true; renderExamen(); });
+}
+function exGoed(i, tekst) {
+  const s = EX.st[i];
+  s.klaar = true; s.fbKlasse = 'fb good'; s.fbHtml = `<b>Goed!</b> ${esc(tekst || EX.stappen[i].uitwerking || '')}`;
+  const n = EX.stappen.length;
+  if (EX.st.every(x => x.klaar)) {
+    const goed = EX.st.filter(x => !x.fout).length, p = EXPROG[EX.id] || { best: 0, n };
+    p.best = Math.max(p.best, goed); p.n = n; EXPROG[EX.id] = p; bewaar('examens', EXPROG);
+    toonExamenBeeld(true);
+  }
+  renderExamen();
+  const volgende = EX.st.findIndex(x => !x.klaar);
+  if (volgende >= 0) $(`#exin${volgende}, [data-ex-k^="${volgende}:"]`)?.focus();
+}
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+function PICK_IDS() { return [...CELLEN.map(c => c.id), 'eigen']; }
+const startCel = (() => { const m = location.hash.match(/cel=([a-z]+)/); return m && CEL[m[1]] ? m[1] : 'daniell'; })();
+let V = lees('vrij', null);
+if (!V || typeof V !== 'object') V = {};
+V = { modus: 'cellen', cel: startCel, eigenL: 'Zn', eigenR: 'Ag', zout: 'KNO3', richting: 'ontladen', draad: false, brug: false, voorspel: '', onthuld: false, maat: 'kg', dragers: ['waterstof', 'methaan', 'octaan', 'ethanol', 'methanol'], keten: [65, 45, 90], ...V, draad: false, brug: false, onthuld: false, voorspel: '' };
+if (location.hash.includes('cel=')) V.modus = 'cellen', V.cel = startCel;
+if (!PICK_IDS().includes(V.cel)) V.cel = 'daniell';
+if (!Array.isArray(V.keten) || V.keten.length !== 3) V.keten = [65, 45, 90];
+if (!Array.isArray(V.dragers) || !V.dragers.every(d => BRANDSTOFFEN[d])) V.dragers = ['waterstof', 'methaan', 'octaan', 'ethanol', 'methanol'];
+if (!['cellen', 'energie'].includes(V.modus)) V.modus = 'cellen';
+if (!['kg', 'L', 'co2', 'keten'].includes(V.maat)) V.maat = 'kg';
+if (!KOPPELS[V.eigenL]) V.eigenL = 'Zn';
+if (!KOPPELS[V.eigenR]) V.eigenR = 'Ag';
+if (!ZOUTEN[V.zout]) V.zout = 'KNO3';
+const huidigeCel = () => (V.cel === 'eigen' ? eigenCel(V.eigenL, V.eigenR, V.zout) : CEL[V.cel]);
+const PICK = [...CELLEN.map(c => c.id), 'eigen'];
+function bewaarV() { const { modus, cel, eigenL, eigenR, zout, richting, maat, dragers, keten } = V; bewaar('vrij', { modus, cel, eigenL, eigenR, zout, richting, maat, dragers, keten }); }
+
+function renderVrij() {
+  const modusKnop = (m, t) => `<button type="button" data-vmodus="${m}" aria-pressed="${V.modus === m}">${t}</button>`;
+  const kop = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>${info('<p>Kies een cel en sluit hem aan. Kijk wat de elektronen en de ionen doen. Of vergelijk energiedragers.</p><p>Voorspellen is niet verplicht, maar je leert er meer van.</p>')}</div>
+    <p>Hier zijn geen opgaven en geen score. Bouw een cel, sluit hem aan en kijk wat er gebeurt.</p>
+    <div class="vseg" role="group" aria-label="Wat wil je onderzoeken?">${modusKnop('cellen', 'Cellen')}${modusKnop('energie', 'Energie vergelijken')}</div></section>`;
+  $('#left').innerHTML = kop + (V.modus === 'cellen' ? vrijCellenHTML() : vrijEnergieHTML());
+  $('#left').querySelectorAll('[data-vmodus]').forEach(b => b.onclick = () => { V.modus = b.dataset.vmodus; bewaarV(); renderVrij(); });
+  V.modus === 'cellen' ? koppelVrijCellen() : koppelVrijEnergie();
+}
+function vrijCellenHTML() {
+  const cel = huidigeCel();
+  const groepen = [...new Set(CELLEN.map(c => c.groep))];
+  const opts = groepen.map(g => `<optgroup label="${esc(g)}">${CELLEN.filter(c => c.groep === g).map(c => `<option value="${c.id}" ${V.cel === c.id ? 'selected' : ''}>${esc(c.naam)}</option>`).join('')}</optgroup>`).join('') + `<optgroup label="Zelf bouwen"><option value="eigen" ${V.cel === 'eigen' ? 'selected' : ''}>Bouw zelf een cel met twee halfcellen</option></optgroup>`;
+  const koppelOpt = sel => KOPPEL_IDS.map(k => `<option value="${k}" ${sel === k ? 'selected' : ''}>${esc(koppelNaam(k))} (V₀ = ${esc(volt(KOPPELS[k].V0))})</option>`).join('');
+  const eigen = V.cel === 'eigen' ? `<div class="duo">
+      <label>Linker halfcel<select id="eL">${koppelOpt(V.eigenL)}</select></label>
+      <label>Rechter halfcel<select id="eR">${koppelOpt(V.eigenR)}</select></label>
+      <label>Zout in de zoutbrug<select id="eZ">${Object.entries(ZOUTEN).map(([k, z]) => `<option value="${k}" ${V.zout === k ? 'selected' : ''}>${esc(z.naam)}</option>`).join('')}</select></label></div>
+      ${!zoutPast(V.zout, V.eigenL, V.eigenR) ? `<div class="fb warn"><b>Let op:</b> Cl⁻ uit de zoutbrug vormt een neerslag met ${V.eigenL === 'Ag' || V.eigenR === 'Ag' ? 'Ag⁺ (AgCl)' : 'Pb²⁺ (PbCl₂)'}. Kies liever een nitraat.</div>` : ''}` : '';
+  const kanLaden = cel.laden && !cel.extern;
+  const zb = cel.scheiding === 'zoutbrug';
+  const l = cel.L.elektrode, r = cel.R.elektrode;
+  const vraagVoorspel = cel.extern ? 'Aan welke elektrode verloopt de oxidatie?' : V.richting === 'laden' ? 'Aan welke elektrode verloopt bij opladen de oxidatie?' : 'Welke elektrode wordt de negatieve elektrode?';
+  const st = celToestand(cel, V.richting);
+  const loopt = V.draad && (!zb || V.brug) && st.stroom && !cel.geenStroom;
+  return `<section class="card">
+    <div class="pick"><div class="picklabel">Kies een cel <span>(${PICK.length} keuzes)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="cvor" aria-label="Vorige cel">←</button>
+        <select id="ckies" aria-label="Cel">${opts}</select>
+        <button type="button" class="btn sec" id="cvol" aria-label="Volgende cel">→</button></div>
+      <p class="small">${esc(cel.uitleg || 'Kies twee redoxkoppels. Het lab zoekt de sterkste oxidator en reductor.')}</p></div>
+    ${eigen}
+    ${kanLaden ? `<div class="vseg" role="group" aria-label="Stroom leveren of opladen"><button type="button" data-richting="ontladen" aria-pressed="${V.richting !== 'laden'}">Stroom leveren</button><button type="button" data-richting="laden" aria-pressed="${V.richting === 'laden'}">Opladen</button></div>` : ''}
+    ${cel.geenStroom ? '' : `<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <select id="vpred" ${V.onthuld ? 'disabled' : ''}><option value="">${esc(vraagVoorspel)}</option><option value="L" ${V.voorspel === 'L' ? 'selected' : ''}>links: ${esc(l)}</option><option value="R" ${V.voorspel === 'R' ? 'selected' : ''}>rechts: ${esc(r)}</option></select>`}
+    <div class="actions">
+      <button type="button" class="btn ${V.draad ? 'sec' : ''}" id="vdraad" aria-pressed="${V.draad}">${cel.extern ? (V.draad ? 'Spanningsbron loskoppelen' : 'Spanningsbron aansluiten') : V.richting === 'laden' && kanLaden ? (V.draad ? 'Lader loskoppelen' : 'Lader aansluiten') : (V.draad ? 'Draad losmaken' : 'Draad aansluiten')}</button>
+      ${zb ? `<button type="button" class="btn sec" id="vbrug" aria-pressed="${V.brug}">${V.brug ? 'Zoutbrug weghalen' : 'Zoutbrug plaatsen'}</button>` : ''}
+      <button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+    </section>
+    ${loopt ? celTabelHTML(cel, st) : ''}`;
+}
+function celTabelHTML(cel, st) {
+  const r = st.reacties, neg = cel[cel.neg].elektrode, pos = cel[cel.neg === 'L' ? 'R' : 'L'].elektrode;
+  const plus = cel.ionen.filter(i => i.q > 0).map(i => i.t).join(', '), min = cel.ionen.filter(i => i.q < 0).map(i => i.t).join(', ');
+  const plusNaar = cel[st.plusNaar].elektrode, minNaar = cel[st.minNaar].elektrode;
+  const waarn = (st.laden && cel.waarnemingenLaden) ? cel.waarnemingenLaden : cel.waarnemingen || [];
+  const plek = cel.scheiding === 'zoutbrug' ? 'in de zoutbrug' : cel.scheiding === 'membraan' ? 'door het membraan' : 'in de elektrolyt';
+  return `<section class="card"><div class="kop"><h2>Wat gebeurt er?</h2>${info(cel.scheiding === 'zoutbrug' ? '<p>Een zoutbrug bevat een opgelost zout: de elektrolyt. De ionen sluiten de stroomkring en houden elke oplossing neutraal. Elektronen gaan nooit door de zoutbrug.</p>' : '<p>Elektronen gaan door de draad. Ionen bewegen door de elektrolyt of het membraan. Zo is de stroomkring gesloten.</p>')}</div>
+    <table class="celtabel"><tbody>
+      <tr><th scope="row">Negatieve elektrode (−)</th><td>${esc(neg)}: ${esc(r.neg)} <span class="small">(${st.laden ? 'reductie' : 'oxidatie'})</span></td></tr>
+      <tr><th scope="row">Positieve elektrode (+)</th><td>${esc(pos)}: ${esc(r.pos)} <span class="small">(${st.laden ? 'oxidatie' : 'reductie'})</span></td></tr>
+      ${r.totaal ? `<tr><th scope="row">Totaalreactie</th><td>${esc(r.totaal)}</td></tr>` : ''}
+      <tr><th scope="row">Elektronen</th><td>door de draad van ${esc(cel[st.elektronenVan].elektrode)} naar ${esc(cel[st.elektronenNaar].elektrode)}${st.laden ? ' (de bron duwt ze)' : ''}</td></tr>
+      <tr><th scope="row">Ionen ${plek}</th><td>${plus ? `${esc(plus)} naar ${esc(plusNaar)}` : ''}${plus && min ? '; ' : ''}${min ? `${esc(min)} naar ${esc(minNaar)}` : ''}</td></tr>
+      <tr><th scope="row">${st.laden ? 'Spanning' : 'Bronspanning'}</th><td>${esc(st.laden && !cel.extern ? `De lader moet ${cel.laadspanning || 'meer dan de bronspanning'} leveren. ${cel.Vtekst}` : cel.Vtekst)}</td></tr>
+      ${cel.oplaadbaar !== null && cel.oplaadbaar !== undefined ? `<tr><th scope="row">Oplaadbaar?</th><td>${cel.oplaadbaar ? 'ja' : 'nee'}</td></tr>` : ''}
+    </tbody></table>
+    ${waarn.length ? `<ul>${waarn.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+    ${cel.tip ? `<div class="fb info">${esc(cel.tip)}</div>` : ''}</section>`;
+}
+function tekenVrijCel(meld = '') {
+  const cel = huidigeCel();
+  const zb = cel.scheiding === 'zoutbrug';
+  const st = celToestand(cel, V.richting);
+  const loopt = V.draad && (!zb || V.brug) && st.stroom && !cel.geenStroom;
+  toonCel(cel, { modus: V.richting, draad: V.draad, brug: V.brug, verborgen: !V.onthuld, onthuld: V.onthuld });
+  if (loopt) caption((st.reacties.totaal || cel.naam), `− : ${st.reacties.neg} · + : ${st.reacties.pos}`);
+  else if (cel.geenStroom) caption('ΔV₀ = 0 V', 'Twee keer hetzelfde koppel: er is geen oxidator die sterker is dan de andere.');
+  else if (V.draad && zb && !V.brug) caption('Geen gesloten stroomkring', 'Zonder zoutbrug hoopt lading zich op. De stroom stopt meteen.');
+  else if (!V.draad && zb && V.brug) caption('Geen gesloten stroomkring', 'De zoutbrug zit erin, maar de draad ontbreekt.');
+  else caption(cel.naam, cel.extern ? 'Sluit de spanningsbron aan.' : 'Sluit de draad aan' + (zb ? ' en plaats de zoutbrug.' : '.'));
+  const fb = $('#vfb');
+  if (fb && meld) { fb.className = meld.k; fb.innerHTML = meld.t; }
+}
+function koppelVrijCellen() {
+  const kies = id => { V.cel = id; V.draad = false; V.brug = false; V.onthuld = false; V.voorspel = ''; if (!CEL[id]?.laden || CEL[id]?.extern) V.richting = 'ontladen'; bewaarV(); renderVrij(); };
+  $('#ckies').onchange = e => kies(e.target.value);
+  $('#cvor').onclick = () => kies(PICK[(PICK.indexOf(V.cel) - 1 + PICK.length) % PICK.length]);
+  $('#cvol').onclick = () => kies(PICK[(PICK.indexOf(V.cel) + 1) % PICK.length]);
+  const herbouw = () => { V.draad = false; V.brug = false; V.onthuld = false; V.voorspel = ''; bewaarV(); renderVrij(); };
+  $('#eL')?.addEventListener('change', e => { V.eigenL = e.target.value; herbouw(); });
+  $('#eR')?.addEventListener('change', e => { V.eigenR = e.target.value; herbouw(); });
+  $('#eZ')?.addEventListener('change', e => { V.zout = e.target.value; herbouw(); });
+  $('#left').querySelectorAll('[data-richting]').forEach(b => b.onclick = () => { V.richting = b.dataset.richting; V.draad = false; V.onthuld = false; V.voorspel = ''; bewaarV(); renderVrij(); });
+  $('#vpred')?.addEventListener('change', e => { V.voorspel = e.target.value; });
+  const cel = huidigeCel(), zb = cel.scheiding === 'zoutbrug';
+  const na = () => {
+    const st = celToestand(cel, V.richting);
+    const loopt = V.draad && (!zb || V.brug) && st.stroom && !cel.geenStroom;
+    let meld = null;
+    if (loopt && !V.onthuld) {
+      V.onthuld = true;
+      const juist = cel.extern || V.richting === 'laden' ? st.oxidatieKant : cel.neg;
+      if (V.voorspel) meld = V.voorspel === juist ? { k: 'fb good', t: '<b>Je voorspelling klopt.</b> Kijk in de tabel wat er gebeurt.' } : { k: 'fb bad', t: `<b>Je voorspelling klopte niet.</b> ${cel.extern || V.richting === 'laden' ? 'Oxidatie verloopt bij opladen aan de positieve elektrode: de pluspool van de bron trekt daar elektronen weg.' : 'De sterkste reductor reageert aan de negatieve elektrode: daar komen de elektronen vrij.'}` };
+      else meld = { k: 'fb info', t: 'De stroom loopt. Kijk naar de elektronen in de draad en de ionen in het midden.' };
+    } else if (cel.geenStroom && V.draad) meld = { k: 'fb hint', t: 'Er loopt geen stroom: kies twee verschillende koppels.' };
+    else if (V.draad && zb && !V.brug) meld = { k: 'fb hint', t: 'De meter geeft 0 V: zonder zoutbrug is de kring niet gesloten.' };
+    renderVrij(); tekenVrijCel(meld || '');
+  };
+  $('#vdraad').onclick = () => { V.draad = !V.draad; na(); $('#vdraad')?.focus(); };
+  $('#vbrug')?.addEventListener('click', () => { V.brug = !V.brug; na(); $('#vbrug')?.focus(); });
+  $('#vreset').onclick = () => { V.draad = false; V.brug = false; V.onthuld = false; V.voorspel = ''; renderVrij(); };
+  tekenVrijCel();
+}
+function vrijEnergieHTML() {
+  const maat = (m, t) => `<button type="button" data-maat="${m}" aria-pressed="${V.maat === m}">${t}</button>`;
+  const kandidaten = ['waterstof', 'methaan', 'propaan', 'octaan', 'hexaan', 'benzeen', 'ethanol', 'methanol', 'koolstof'];
+  const chips = kandidaten.map(id => `<button type="button" class="chipbtn" data-drager="${id}" aria-pressed="${V.dragers.includes(id)}">${esc(BRANDSTOFFEN[id].f)} ${esc(BRANDSTOFFEN[id].naam.split(' ')[0])}</button>`).join('');
+  const rij = (i, naam) => `<label class="small" for="k${i}">${naam}</label><div class="schuif"><input type="range" id="k${i}" min="5" max="100" step="5" value="${V.keten[i]}"><output for="k${i}" id="ko${i}">${V.keten[i]} %</output></div>`;
+  const totaal = V.keten.reduce((a, b) => a * b / 100, 100);
+  return `<section class="card"><div class="kop"><h3>Energiedichtheid en CO₂</h3>${info('<p>Energiedichtheid = energie per kg of per liter. Hoe groter, hoe minder massa of ruimte je nodig hebt.</p><p>Bij verbranding komt CO₂ vrij. Hoe meer koolstof per waterstof (C/H-verhouding), hoe meer CO₂ per MJ.</p>')}</div>
+    <div class="vseg" role="group" aria-label="Wat wil je zien?">${maat('kg', 'per kg')}${maat('L', 'per liter')}${maat('co2', 'CO₂ per MJ')}${maat('keten', 'rendement')}</div>
+    ${V.maat === 'keten' ? `<p>Stel de rendementen van drie omzettingen in. Kijk hoeveel van 100 MJ nuttig overblijft.</p>${rij(0, 'Stap 1: elektrolyse')}${rij(1, 'Stap 2: brandstofcel')}${rij(2, 'Stap 3: elektromotor')}<p class="fb info" id="ketentot">Totaal rendement: <b>${fmtSig(totaal, 3)} %</b>. De rest wordt warmte.</p>`
+      : `<p class="small">Kies welke stoffen je vergelijkt.</p><div class="chips">${chips}</div>
+    <table class="celtabel"><thead><tr><th>Stof</th><th>MJ/kg</th><th>C/H</th><th>g CO₂/MJ</th></tr></thead><tbody>${V.dragers.map(id => { const b = BRANDSTOFFEN[id]; return `<tr><td>${esc(b.f)} ${esc(b.naam)}</td><td>${fmtSig(perKg(b), 3)}</td><td>${b.H ? fmt(chVerhouding(b)) : '—'}</td><td>${fmtSig(co2PerMJ(b), 3)}</td></tr>`; }).join('')}</tbody></table>`}
+  </section>`;
+}
+function tekenVrijEnergie() {
+  if (V.maat === 'keten') { toonKeten([['elektrolyse', V.keten[0]], ['brandstofcel', V.keten[1]], ['elektromotor', V.keten[2]]]); caption('Totaal = ' + V.keten.map(k => fmt(k / 100)).join(' × '), 'Rendementen in een keten vermenigvuldig je.'); return; }
+  toonEnergie({ maat: V.maat, keuze: V.dragers });
+  caption(V.maat === 'co2' ? 'g CO₂ per MJ = (aantal C × 44,01) ÷ (verbrandingswarmte in MJ/mol)' : 'energie per kg = verbrandingswarmte ÷ molaire massa', V.maat === 'kg' ? 'Accu’s hebben een veel lagere energiedichtheid dan brandstoffen.' : V.maat === 'L' ? 'Een gas bij gewone druk bevat per liter weinig energie.' : 'Hoe lager de C/H-verhouding, hoe minder CO₂ per MJ.');
+}
+function koppelVrijEnergie() {
+  $('#left').querySelectorAll('[data-maat]').forEach(b => b.onclick = () => { V.maat = b.dataset.maat; bewaarV(); renderVrij(); });
+  $('#left').querySelectorAll('[data-drager]').forEach(b => b.onclick = () => {
+    const id = b.dataset.drager;
+    V.dragers = V.dragers.includes(id) ? V.dragers.filter(x => x !== id) : [...V.dragers, id];
+    if (!V.dragers.length) V.dragers = [id];
+    bewaarV(); renderVrij(); $(`[data-drager="${id}"]`)?.focus();
+  });
+  [0, 1, 2].forEach(i => $('#k' + i)?.addEventListener('input', e => {
+    V.keten[i] = +e.target.value; $('#ko' + i).textContent = V.keten[i] + ' %';
+    $('#ketentot').innerHTML = `Totaal rendement: <b>${fmtSig(V.keten.reduce((a, b) => a * b / 100, 100), 3)} %</b>. De rest wordt warmte.`;
+    bewaarV(); tekenVrijEnergie();
+  }));
+  tekenVrijEnergie();
+}
+
+/* =====================================================================
+   UITLEG: stap voor stap
+   ===================================================================== */
+const WALK = [
+  { t: 'Redox in twee halfcellen', p: 'Bij een gewone redoxreactie geeft de reductor zijn elektronen direct aan de oxidator. In een <b>elektrochemische cel</b> zitten ze apart, in twee <b>halfcellen</b>. Zo kun je de elektronen door een draad laten lopen.', b: () => toonCel(CEL.daniell, { draad: false, brug: false, verborgen: true }) },
+  { t: 'Zoek oxidator en reductor', p: 'Gebruik de tabel met <b>standaardelektrodepotentialen</b> V₀. De sterkste oxidator heeft de hoogste V₀: Cu²⁺ (+0,34 V). De sterkste reductor hoort bij de laagste V₀: Zn (−0,76 V).', b: () => toonCel(CEL.daniell, { draad: false, brug: false, verborgen: true }) },
+  { t: 'Negatieve en positieve elektrode', p: 'Zn staat elektronen af aan de elektrode: die wordt de <b>negatieve elektrode</b> (−). Cu²⁺ neemt elektronen op van de koperelektrode: dat is de <b>positieve elektrode</b> (+).', b: () => toonCel(CEL.daniell, { draad: false, brug: false }) },
+  { t: 'Alleen een draad: geen stroom', p: 'De elektronen willen door de draad van − naar +. Maar zonder zoutbrug ontstaat in de ene halfcel een overschot aan positieve lading. De stroom stopt meteen. De meter wijst 0 V aan.', b: () => toonCel(CEL.daniell, { draad: true, brug: false }) },
+  { t: 'De zoutbrug sluit de kring', p: 'In de <b>zoutbrug</b> zit een opgelost zout, de <b>elektrolyt</b>. Positieve ionen gaan naar de positieve elektrode, negatieve ionen naar de negatieve elektrode. Zo blijft elke oplossing neutraal. Een <b>membraan</b> kan hetzelfde doen.', b: () => toonCel(CEL.daniell, { draad: true, brug: true }) },
+  { t: 'De bronspanning', p: '<b>ΔV₀ = V₀(oxidator) − V₀(reductor)</b> = 0,34 − (−0,76) = 1,10 V. Dat is de <b>bronspanning</b> bij standaardomstandigheden (298 K, p₀).', b: () => toonCel(CEL.daniell, { draad: true, brug: true }) },
+  { t: 'Een batterij', p: 'In een staafbatterij is zink de reductor en bruinsteen (MnO₂) de oxidator. De Zn²⁺-ionen lossen op en blijven niet bij de elektrode. Daarom kun je deze batterij <b>niet opladen</b>.', b: () => toonCel(CEL.zinkbruinsteen, { draad: true }) },
+  { t: 'Een accu levert stroom', p: 'In een loodaccu ontstaat bij stroomlevering aan beide platen vast PbSO₄. Alle stoffen blijven aan de platen zitten. Een zoutbrug is niet nodig: het zwavelzuur is de elektrolyt.', b: () => toonCel(CEL.lood, { draad: true }) },
+  { t: 'Opladen is elektrolyse', p: 'Een lader dwingt de reacties de andere kant op. Dat heet <b>elektrolyse</b>. Plus van de lader aan plus van de accu. De laadspanning moet hoger zijn dan de bronspanning (2,05 V).', b: () => toonCel(CEL.lood, { modus: 'laden', draad: true }) },
+  { t: 'Een brandstofcel', p: 'In een <b>brandstofcel</b> worden brandstof (hier waterstof) en zuurstof steeds aangevoerd. Het membraan laat alleen H⁺ door. De totaalreactie is gelijk aan de verbranding, maar je krijgt elektrische energie.', b: () => toonCel(CEL.pem, { draad: true }) },
+  { t: 'Energiedichtheid', p: 'De <b>energiedichtheid</b> is de energie per kg of per liter. Accu’s hebben een veel lagere energiedichtheid dan brandstoffen. Voor een vliegtuig of vrachtwagen is dat een probleem: veel extra massa.', b: () => toonEnergie({ maat: 'kg' }) },
+  { t: 'Kwaliteit van energie', p: 'Bij elke omzetting wordt een deel van de energie warmte. Dat deel is minder nuttig. De <b>kwaliteit van energie</b> is het nuttige deel. Rendementen in een keten vermenigvuldig je: 0,65 × 0,45 = 0,29.', b: () => toonKeten([['elektrolyse', 65], ['brandstofcel', 45]]) },
+  { t: 'Een elektriciteitscentrale', p: 'Een centrale maakt met warmte stoom. De stoom drijft een turbine en een <b>generator</b> aan. In een <b>STEG-centrale</b> drijven de hete gassen eerst een gasturbine aan. De restwarmte maakt stoom voor een stoomturbine.', b: () => toonSteg() },
+  { t: 'Minder CO₂', p: 'Kies een brandstof met een lage <b>C/H-verhouding</b>. Verhoog het rendement (STEG, <b>warmtekrachtkoppeling</b>). Gebruik biobrandstof of sla CO₂ op. Duurzame energie is onuitputtelijk, niet schadelijk en betaalbaar: dat is de <b>energietransitie</b>.', b: () => toonEnergie({ maat: 'co2', keuze: ['koolstof', 'octaan', 'propaan', 'methaan', 'waterstof'] }) }
+];
+const W = { i: 0, speel: null };
+function renderUitleg() {
+  const w = WALK[W.i];
+  const ex = [['De cel', 0], ['Accu en brandstofcel', 6], ['Energie', 10]];
+  $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex">${ex.map(([t, i]) => `<button type="button" class="chipbtn" data-wex="${i}" aria-pressed="${W.i >= i && (ex.find(x => x[1] > i)?.[1] ?? 99) > W.i}">${t}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W.i + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(WALK[i].t)}" class="${i < W.i ? 'done' : ''} ${i === W.i ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W.i + 1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W.i === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W.i === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Stappenplan: bronspanning</h2><ol>
+      <li>Schrijf op welke deeltjes er zijn. Zoek ze op in de tabel met V₀.</li>
+      <li>De sterkste oxidator (hoogste V₀) reageert aan de positieve elektrode.</li>
+      <li>De sterkste reductor (laagste V₀) reageert aan de negatieve elektrode.</li>
+      <li>Schrijf beide halfreacties op. Maak het aantal elektronen gelijk en tel op.</li>
+      <li>Bereken ΔV₀ = V₀(oxidator) − V₀(reductor). Let op min min.</li></ol></section>
+    <section class="card"><h2>Batterij, accu of brandstofcel?</h2><div class="decide">
+      <div class="a"><b>Batterij</b><br>Stoffen zitten erin. Producten lossen op of verdwijnen: niet oplaadbaar.</div>
+      <div class="b"><b>Accu</b><br>Producten blijven vast aan de elektroden: oplaadbaar. Opladen = elektrolyse.</div>
+      <div class="a"><b>Brandstofcel</b><br>Brandstof en zuurstof worden steeds aangevoerd. Hij raakt niet leeg.</div></div></section>
+    <section class="card uitleg"><h2>Begrippen</h2><table><thead><tr><th>Begrip</th><th>Betekenis</th></tr></thead><tbody>
+      <tr><td>elektrochemische cel</td><td>Zet met een redoxreactie chemische energie om in elektrische energie.</td></tr>
+      <tr><td>halfcel</td><td>Het deel van de cel waar de reactie van de oxidator of de reductor verloopt.</td></tr>
+      <tr><td>negatieve / positieve elektrode</td><td>− : de reductor staat elektronen af. + : de oxidator neemt elektronen op.</td></tr>
+      <tr><td>zoutbrug, elektrolyt, membraan</td><td>Ionen sluiten de stroomkring; het membraan laat alleen bepaalde ionen door.</td></tr>
+      <tr><td>bronspanning</td><td>ΔV₀ = V₀(oxidator) − V₀(reductor), bij standaardomstandigheden.</td></tr>
+      <tr><td>opladen, elektrolyse</td><td>Met elektrische energie een reactie de andere kant op dwingen.</td></tr>
+      <tr><td>brandstofcel</td><td>Cel waaraan steeds brandstof en zuurstof worden toegevoerd.</td></tr>
+      <tr><td>energiedrager</td><td>Stof of systeem waarin energie is opgeslagen, zoals waterstof of een accu.</td></tr>
+      <tr><td>energiedichtheid</td><td>Energie per kg (vaste stoffen), per L (vloeistoffen) of per m³ (gassen).</td></tr>
+      <tr><td>kwaliteit van energie</td><td>Het nuttige deel van de energie. Hoger rendement = hogere kwaliteit.</td></tr>
+      <tr><td>C/H-verhouding</td><td>Aantal C-atomen gedeeld door aantal H-atomen. Lager = minder CO₂ per MJ.</td></tr>
+      <tr><td>STEG, warmtekrachtkoppeling</td><td>Restwarmte nog gebruiken: voor een stoomturbine of om huizen te verwarmen.</td></tr>
+      <tr><td>CO₂-opslag</td><td>CO₂ afvangen en opslaan in de bodem, bijvoorbeeld in lege gasvelden.</td></tr>
+      <tr><td>energietransitie</td><td>De overgang van fossiele naar duurzame energiebronnen.</td></tr>
+    </tbody></table></section>`;
+  const ga = i => { clearTimeout(W.speel); W.i = i; B.uitlegStap = i; WALK[W.i].b(); caption(WALK[W.i].t, WALK[W.i].p.replace(/<[^>]+>/g, '')); renderUitleg(); };
+  $('#wvor').onclick = () => ga(W.i - 1); $('#wvol').onclick = () => ga(W.i + 1);
+  $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wex]').forEach(b => b.onclick = () => ga(+b.dataset.wex));
+  $('#wspeel').onclick = () => { ga(0); const door = () => { if (W.i < WALK.length - 1) W.speel = setTimeout(() => { if (TAB !== 'uitleg') return; ga(W.i + 1); door(); }, minder.matches ? 6000 : 5000); }; door(); };
+  if (!$('#stage svg') || B.uitlegStap !== W.i) { B.uitlegStap = W.i; w.b(); caption(w.t, w.p.replace(/<[^>]+>/g, '')); }
+}
+document.addEventListener('keydown', e => {
+  if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,[role=tab]')) return;
+  if (e.key === 'ArrowRight' && W.i < WALK.length - 1) $('#wvol').click();
+  if (e.key === 'ArrowLeft' && W.i > 0) $('#wvor').click();
+});
+
+/* ---------- start ---------- */
+const hashTab = (location.hash.match(/^#(oefenen|oefen|vrij|uitleg)/) || [])[1];
+B.uitlegStap = -1;
+kiesTab(hashTab === 'oefenen' ? 'oefen' : hashTab || 'vrij');
+window.__labStarted = true;
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

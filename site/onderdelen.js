@@ -409,17 +409,11 @@ window.ONDERDELEN = [
 
   {
     vak: "scheikunde", onderwerp: "elektrochemie",
-    titel: "Elektrochemielab · Daniellcel",
+    titel: "Elektrochemielab",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie", tekst: "Onderzoek de Daniellcel: elektronen- en ionentransport, halfreacties en bronspanning.",
+    soort: "Simulatie", tekst: "Bouw cellen, accu's en brandstofcellen en kijk hoe elektronen en ionen bewegen. Oefen met halfreacties, bronspanning, energiedichtheid en examenopgaven.",
+    plaatje: "img/elektrochemielab.jpg",
     bestand: "scheikunde/elektrochemielab/"
-  },
-  {
-    vak: "scheikunde", onderwerp: "elektrochemie",
-    titel: "Elektrochemielab · Accu en brandstofcel",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie", tekst: "Onderzoek accu's, batterijen en PEM-brandstofcellen. Oefen met halfreacties, deeltjesstromen en berekeningen.",
-    bestand: "scheikunde/elektrochemielab/energiebronnen.html"
   },
 
   {
