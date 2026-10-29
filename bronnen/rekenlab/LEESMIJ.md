@@ -1,3 +1,14 @@
+# Testen (afspraak 29-10-2026)
+
+| Wanneer | Wat | Tijd |
+|---|---|---|
+| Tijdens het werk en bij elke pull request | `sh bronnen/rekenlab/tests/snel.sh` + bouwcontroles met `--check` | ± 1,5 minuut (grens 4) |
+| Elke nacht, als Rekenlab veranderd is | `node --test bronnen/rekenlab/tests/model.test.mjs` (alles, ook historie en volume) + browsermatrices | modellen ± 5,5 minuut (grens 10), totaal grens 35 |
+
+De snelle set slaat alleen zware volumetests over (tienduizenden opgaven, bevroren historische versies, veel seeds).
+Een nieuwe test die langer dan ongeveer 3 seconden duurt, krijgt `(volledig)` in de naam.
+Agents draaien de volledige set en de browsermatrices niet zelf. Zie AGENTS.md §3.
+
 # Rekenlab — 60 vaardigheden, bouwronde 4E
 
 De afzonderlijke integratie [#288](https://github.com/jtreinders/Oefenlab/pull/288)

@@ -48,6 +48,17 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
 - **Draai zelf geen browsertests** (Playwright, `*-browser.py`, `browser*.cjs`, `tools/browsertest.py`), tenzij JT daar
   in die opdracht expliciet om vraagt. Dat kost JT veel agentbudget. Zet in je pull request welke browsertests bij je
   wijziging horen; die draaien 's nachts.
+- **Testtijd Rekenlab en Rekenhuis** (afspraak JT, 29-10-2026):
+  - Tijdens het werk en vóór een pull request draai je alleen `sh bronnen/rekenlab/tests/snel.sh`
+    (doel 2 minuten) en de bouwcontroles met `--check`. Rekenhuis: alleen `node --test bronnen/rekenhuis/tests/model.test.mjs`.
+  - De volledige set (`model.test.mjs`, met historie en volumetests) en alle browsermatrices draaien alleen 's nachts.
+    Draai ze niet zelf, ook niet "voor de zekerheid", tenzij JT erom vraagt.
+  - Een nieuwe test die langer duurt dan ongeveer 3 seconden krijgt `(volledig)` in de naam. Dan draait hij alleen 's nachts.
+  - Grenzen: snelle set 4 minuten bij een pull request, volledige rekenmodellen 10 minuten, de hele nachtelijke
+    Rekenlab-controle 35 minuten. Raakt een test een grens, maak hem dan lichter (minder seeds of gevallen).
+    Verhoog geen timeout zonder akkoord van JT.
+  - Geen bewijsverzamelingen in `overdracht/` (honderden screenshots, logs van miljoenen gevallen).
+    Een pull request noemt in een paar zinnen wat getest is.
 - GitHub draait bij een pull request alleen de lichte controle en de snelle controles (zonder browser) van de app die je verandert.
   De browsertests draaien 's avonds in de nachtcontrole. Een fout die daar pas naar boven komt, blokkeert de publicatie
   van álle wijzigingen van die dag. Wil JT eerder zekerheid, dan start hij de workflow van die app met de hand
