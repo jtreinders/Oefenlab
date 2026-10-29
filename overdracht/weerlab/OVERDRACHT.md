@@ -1,6 +1,12 @@
 # Weerlab — overdracht (stand 28 oktober 2026)
 
-## Actueel: A2-integratie ter beoordeling
+## Actueel: A3-waterkringloop ter beoordeling
+
+A2.1 is gemerged met PR #281, main `c280fa2`. A3 bouwt daarop voort in dezelfde proefroute `?proef=landschap`: onafhankelijke procespijlen en labels, bestaande kernvariabelen, eerste leerlinguitleg en vier voorspelopdrachten. Eén simulatie voor Uitleg, Oefenen en Vrij proberen; tabwisselingen behouden de instellingen. Hydrologie en transpiratie blijven expliciet schematisch. Geen nieuw fysisch model of merge/publicatie door de agent.
+
+Zie [A3-overdracht, modelafbakening, screenshots, tests en GO/NO-GO](fase-a3/LEESMIJ.md). De normale route blijft behouden. Inhoudelijke en visuele beoordeling door JT staat open.
+
+## Historisch: A2-integratie ter beoordeling
 
 PR #262 (A1.3) is gemerged in main `612d67d`. De primaire visuele referentie is inmiddels gearchiveerd; de eerdere melding dat die ontbreekt is achterhaald.
 

@@ -1,14 +1,18 @@
 # Weerlab — bron, bouwen en controleren
 
-Stand: **fase 2** (rekenkern + landschap, tabbladen Uitleg en Vrij proberen, niveau Basis). Publicatiekopie: `site/aardrijkskunde/weerlab/`. Ontwerp: `overdracht/weerlab/`.
+Stand: normale route fase 2; **A3-waterkringloop in proefmodus** via `?proef=landschap`. Zie `overdracht/weerlab/fase-a3/LEESMIJ.md` voor afbakening en resultaten. Publicatiekopie: `site/aardrijkskunde/weerlab/`. Ontwerp: `overdracht/weerlab/`.
 
 Geen npm, geen framework, geen bouwstap op de hosting. Node is alleen nodig om de tests te draaien.
 
 ```sh
 node bronnen/weerlab/tests/model.mjs          # wetenschappelijke tests van de rekenkern
+node bronnen/weerlab/tests/illustratie.mjs    # bestaande adapterregressies
+node bronnen/weerlab/tests/waterkringloop.mjs # A3-processen, grensgevallen en feedback
 python3 bronnen/weerlab/build.py              # kopieert naar site/aardrijkskunde/weerlab/ (.mjs → .js)
 python3 bronnen/weerlab/tests/structure.py    # bron = site, niets van buiten, tegel en kaartplaatje aanwezig
 python3 bronnen/weerlab/tests/run-browser.py  # echte browser op 1280 en 390 px; schermafbeeldingen in overdracht/weerlab/fase2/
+python3 bronnen/weerlab/tests/proef-browser.py # proefmatrix 1280/768/390, vier scenario’s
+python3 bronnen/weerlab/tests/waterkringloop-browser.py # A3-invoer, tabs, feedback, pijlen/labels
 python3 bronnen/weerlab/tests/card.py         # maakt opnieuw site/img/weerlab.jpg (480 × 240) uit het landschap
 node bronnen/weerlab/tests/rapport.mjs        # tabellen en grafiek in overdracht/weerlab/fase1/
 python3 tools/controleer.py && python3 tools/browsertest.py
@@ -67,3 +71,7 @@ node bronnen/weerlab/tests/illustratie.mjs
 python3 bronnen/weerlab/tests/regressie-fixture.py  # bestaande regressie met alleen favicon-204
 python3 bronnen/weerlab/tests/proef-browser.py  # alleen op expliciet verzoek; drie breedtes + screenshots
 ```
+
+## A3-proef
+
+De normale route behoudt bovenstaande fase-2-afspraken. Alleen de proef gebruikt één blijvende invoer in alle tabs, temperatuur/RV/efficiëntie, vier informatieniveaus en oefeningen. De bronmodules `waterkringloop.mjs`, `didactiek/waterkringloop.mjs` en `beeld/waterkringloop.mjs` voegen geen rekenmodel toe. `kern/` en de bestaande weeradapter blijven ongewijzigd. Browsertests alleen uitvoeren wanneer uitdrukkelijk gevraagd, zoals in de A3-opdracht. `proef-browser.py` en historische demo-browserproeven delen poort 8773 en moeten na elkaar draaien.

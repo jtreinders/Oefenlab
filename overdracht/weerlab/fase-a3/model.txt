@@ -1,0 +1,5 @@
+{
+  "resultaat": "geslaagd",
+  "controles": 1241,
+  "rasterGevallen": 216
+}

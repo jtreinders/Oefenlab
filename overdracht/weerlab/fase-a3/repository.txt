@@ -1,0 +1,3 @@
+onderdelen.js: 45 onderdelen in 9 vakken
+114 html-bestanden gecontroleerd
+Alles in orde.

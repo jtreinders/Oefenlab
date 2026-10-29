@@ -1,0 +1,46 @@
+{
+  "views": [
+    {
+      "style": "a",
+      "width": 1280,
+      "loadAndCaptureMs": 2338
+    },
+    {
+      "style": "b",
+      "width": 1280,
+      "loadAndCaptureMs": 3000
+    },
+    {
+      "style": "c",
+      "width": 1280,
+      "loadAndCaptureMs": 11271
+    },
+    {
+      "style": "index",
+      "width": 1280,
+      "loadAndCaptureMs": 2096
+    },
+    {
+      "style": "a",
+      "width": 390,
+      "loadAndCaptureMs": 2244
+    },
+    {
+      "style": "b",
+      "width": 390,
+      "loadAndCaptureMs": 2888
+    },
+    {
+      "style": "c",
+      "width": 390,
+      "loadAndCaptureMs": 3430
+    },
+    {
+      "style": "index",
+      "width": 390,
+      "loadAndCaptureMs": 2090
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

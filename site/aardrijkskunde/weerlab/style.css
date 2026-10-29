@@ -113,3 +113,26 @@
  .wl-proef .wl-kop .wl-eyebrow{display:none}
  .wl-proef .wl-kop .ol-title{margin-block:4px}
 }
+
+/* A3: uitsluitend zichtbaar in de landschapsproef. */
+.wl-proef #kringloop-invoer{grid-column:1/-1;width:100%}
+.wl-proef #waterprocessen{width:100%}
+.wl-procestabel{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px;gap:4px;align-items:center}
+.wl-procestabel small{display:block;color:var(--ol-soft)}
+.wl-procestabel label{min-height:44px;display:grid;place-items:center}
+.wl-procestabel input,.wl-antwoord input{width:22px;height:22px;accent-color:var(--vak);flex-shrink:0}
+.wl-proef .wl-antwoord{display:flex;align-items:center;gap:10px;min-height:44px;padding-block:6px}
+.wl-proef fieldset{min-width:0;border:1px solid var(--ol-line);border-radius:8px;padding:12px}
+.wl-proef select{min-height:44px;max-width:100%;font:inherit}
+.wl-proef input:disabled{opacity:.45}
+.wl-proef input:disabled+output{opacity:.65}
+.wl-proef .wl-legenda{margin:8px 16px;color:var(--ol-ink)}
+.wl-proef .wl-waterpijl{animation:wl-waterpijl 6s linear infinite}
+@keyframes wl-waterpijl{to{stroke-dashoffset:-72}}
+.wl-kringloop-stil .wl-waterpijl,.ol-animatie-pauze .wl-waterpijl{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.wl-proef .wl-waterpijl{animation:none}}
+#kringloop-schema{width:100%;height:auto;background:#f0f8fa}
+.wl-proef .ol-tabs+.wl-hulp{margin-bottom:12px}
+.wl-proef #oefenfeedback:empty{display:none}
+.wl-proef #oefenfeedback{padding:12px;border:2px solid var(--ol-line);border-radius:8px;background:var(--vak-soft)}
+.wl-proef #informatieniveau{width:100%}

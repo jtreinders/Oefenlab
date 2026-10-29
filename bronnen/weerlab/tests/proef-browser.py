@@ -1,14 +1,23 @@
 """A2: echte integratie, gedeelde modeluitkomst, screenshots en foutpaden."""
 import json, shutil, subprocess, sys, time
 from pathlib import Path
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import functools, threading
 from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'overdracht/weerlab/fase-a2.1'
+OUT = ROOT / 'overdracht/weerlab/fase-a3'
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = 'http://127.0.0.1:8773'
 URL = BASE + '/aardrijkskunde/weerlab/'
 errors, external, missing, checks = [], [], [], []
-server = subprocess.Popen([sys.executable,'-m','http.server','8773','--bind','127.0.0.1','--directory',str(ROOT/'site')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+# Alleen de bestaande site-favicon wordt door de testserver afgehandeld.
+class Handler(SimpleHTTPRequestHandler):
+ def do_GET(self):
+  if self.path == '/favicon.ico': self.send_response(204); self.end_headers(); return
+  return super().do_GET()
+ def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',8773),functools.partial(Handler,directory=str(ROOT/'site')))
+threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
  time.sleep(.4)
  with sync_playwright() as pw:
@@ -17,7 +26,7 @@ try:
    ctx = b.new_context(viewport={'width':width,'height':900},has_touch=width==390,locale='nl-NL')
    ctx.route('**/favicon.ico',lambda route:route.fulfill(status=204,body=''))
    p = ctx.new_page()
-   p.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
+   p.on('console',lambda m: errors.append({'tekst':m.text,'locatie':m.location}) if m.type=='error' else None)
    p.on('pageerror',lambda e: errors.append(str(e)))
    p.on('request',lambda r: external.append(r.url) if not r.url.startswith(BASE) else None)
    # The existing site has no favicon. Ignore only the automatic favicon request.
@@ -89,9 +98,9 @@ try:
      p.locator('#focus').select_option(focus)
      p.screenshot(path=str(OUT/f'focus-{focus}-390.png'),full_page=True)
    p.locator('#tab-uitleg').click()
-   expect(p.locator('#landschap')).to_be_visible()
-   for i in range(6):p.locator('#volgende').click()
-   p.locator('#zelf').click()
+   expect(p.locator('#scene')).to_be_visible()
+   expect(p.locator('#paneel')).to_contain_text('Water blijft onderweg')
+   p.locator('#tab-vrij').click()
    assert p.evaluate("localStorage.getItem('weerlab_v1')")==stored
    p.goto(URL);expect(p.locator('#berg-uit')).to_have_text('2200 m')
    checks.append(f'{width}: lagen, wind, tussenhoogte, toetsenbord, uitleg en gewone instellingen behouden')
@@ -114,4 +123,4 @@ try:
  (OUT/'browser-resultaten.json').write_text(json.dumps({'resultaat':'geslaagd','controles':checks,'fouten':errors,'extern':external,'ontbrekend':missing},ensure_ascii=False,indent=2)+'\n')
  print('\n'.join(checks))
 finally:
- server.terminate();server.wait()
+ server.shutdown();server.server_close()
