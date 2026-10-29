@@ -1,0 +1,16 @@
+Onafhankelijke schattingsgrenzen/SI 12614
+✔ handankers: equivalente eenheden, meerdere redelijke antwoorden, geen tekstscore (2.063191ms)
+✔ onafhankelijk integerorakel: taakbanden, grenzen en SI-equivalentie (391.697869ms)
+✔ gesloten en open grenzen exact, ook veel decimalen en onjuiste dimensies (6.986096ms)
+✔ ongeldige invoer wordt niet stilzwijgend omgerekend of afgerond (0.228535ms)
+✔ referentie en coherentie afzonderlijk; buitenband met alternatief gaat naar review (4.712917ms)
+✔ eerste antwoord en hintstatus blijven behouden na verbeteringen; geen muntcontract (2.101248ms)
+✔ taakcontract weigert ongeldige grenzen, referenties en dimensies (0.321055ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 446.407916

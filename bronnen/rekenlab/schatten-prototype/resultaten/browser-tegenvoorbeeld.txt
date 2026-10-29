@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /buiten de taakbanden/. Input:
+
+'✓ Je schatting past binnen een taakband. Je referentiemaat vraagt verdere controle. Een docent beoordeelt je toelichting en eventuele andere aannames.'
+
+    at /workspace/Oefenlab-4f-schatten/bronnen/rekenlab/schatten-prototype/browser.cjs:33:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '✓ Je schatting past binnen een taakband. Je referentiemaat vraagt verdere controle. Een docent beoordeelt je toelichting en eventuele andere aannames.',
+  expected: /buiten de taakbanden/,
+  operator: 'match',
+  diff: 'simple'
+}
