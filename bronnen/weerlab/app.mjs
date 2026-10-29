@@ -29,7 +29,11 @@ try {
 } catch (e) { /* geen opslag beschikbaar */ }
 function bewaar() {
   if (proef) return; // Proefkeuzes overschrijven de gewone instellingen niet.
-  try { localStorage.setItem(SLEUTEL, JSON.stringify({tab: st.tab, stap: st.stap, lagen: st.lagen, berg: st.berg, wind: st.wind})); } catch (e) { /* geen opslag */ }
+  let atlas;
+  try { atlas = JSON.parse(localStorage.getItem(SLEUTEL) || 'null')?.atlas; } catch (e) { /* beschadigde of geblokkeerde opslag */ }
+  try {
+    localStorage.setItem(SLEUTEL, JSON.stringify({tab: st.tab, stap: st.stap, lagen: st.lagen, berg: st.berg, wind: st.wind, ...(atlas ? {atlas} : {})}));
+  } catch (e) { /* geen opslag */ }
 }
 
 const woorden = {vocht: vochtWoord, warmteZin};

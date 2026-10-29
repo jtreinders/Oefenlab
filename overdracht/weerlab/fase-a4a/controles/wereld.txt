@@ -1,0 +1,13 @@
+✔ vijf geografische locaties, één voorbeeld per hoofdgroep, echt bronraster (19.04809ms)
+✔ neerslagraster juist georiënteerd, realistische contrasten en eindige waarden (3.121052ms)
+✔ projectie en volledige classificatie behouden, geen decoratieve zonebanden (1.432623ms)
+✔ alle drie niveaus hebben inhoudelijke vragen en geldig feedbackcontract (0.18293ms)
+✔ nieuwe assets en modules zijn exact uit bron gebouwd (0.851365ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31.854654

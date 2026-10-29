@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "width": 1280,
+      "lagen": 8,
+      "locaties": 5,
+      "opdrachten": 6,
+      "toetsenbord": true,
+      "touch_en_pinch": true,
+      "opslag_geblokkeerd": true,
+      "reduced_motion": true,
+      "navigatie": true
+    },
+    {
+      "width": 768,
+      "lagen": 8,
+      "locaties": 5,
+      "opdrachten": 6,
+      "toetsenbord": true,
+      "touch_en_pinch": true,
+      "opslag_geblokkeerd": true,
+      "reduced_motion": true,
+      "navigatie": true
+    },
+    {
+      "width": 390,
+      "lagen": 8,
+      "locaties": 5,
+      "opdrachten": 6,
+      "toetsenbord": true,
+      "touch_en_pinch": true,
+      "opslag_geblokkeerd": true,
+      "reduced_motion": true,
+      "navigatie": true
+    },
+    {
+      "opslag_behouden": true,
+      "gewone_instellingen_behouden": true,
+      "beschadigde_opslag_hersteld": true
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "external": []
+}
