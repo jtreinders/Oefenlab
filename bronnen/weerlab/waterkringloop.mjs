@@ -33,19 +33,12 @@ export function startWaterkringloop(kies,render) {
 }
 export function updateWaterkringloop(res) {
   const pijlen=PROCESSEN.filter(p=>keuzes[p.id].pijl).map(p=>p.naam).join(', ')||'geen';
-  $('#scene-beschrijving').textContent=`Wolken en neerslag volgen de berekening. Verdamping, afstroming, infiltratie, grondwater en transpiratie zijn schematisch. Geselecteerde procespijlen: ${pijlen}. Pijlen tonen een richting, geen hoeveelheid. Waterdamp is onzichtbaar.`;
+  $('#scene-beschrijving').textContent=`Gematigd zomerlandschap met zee links, een kustvlakte, meanderend rivierdal en meerdere bergruggen rechts. De top volgt de invoer: ${res.invoer.berghoogte} meter. Vormen en afstanden zijn schematisch. Wolken en neerslag volgen de berekening. Verdamping, afstroming, infiltratie, grondwater en transpiratie zijn schematisch. Geselecteerde procespijlen: ${pijlen}. Pijlen tonen een richting, geen hoeveelheid. Waterdamp is onzichtbaar.`;
   for(const input of document.querySelectorAll('[data-invoer]')) {
     const id=input.dataset.invoer;input.value=extraInvoer[id];$('#uit-'+id).textContent=fmt(extraInvoer[id])+' '+input.dataset.eenheid;
     input.disabled=id==='rv'?res.invoer.wind==='aflandig':id==='rvLand'?res.invoer.wind==='aanlandig':false;
   }
-  const past=[500,3000].includes(res.invoer.berghoogte);
-  if(past)tekenKringloop($('#scene'),res,keuzes);
-  // Ook tussenhoogtes behouden een expliciet schematisch procesbeeld, naast
-  // de bestaande exact berekende doorsnede. Geen onjuiste illustratievariant.
-  let schema=$('#kringloop-schema');
-  if(!schema){schema=document.createElementNS('http://www.w3.org/2000/svg','svg');schema.id='kringloop-schema';schema.setAttribute('viewBox','0 0 1600 900');schema.setAttribute('role','img');schema.setAttribute('aria-label','Schematische waterkringloop: zee links, land rechts, ondergrond onderaan. Procesrichtingen zonder hoeveelheden.');$('#modelweergave').after(schema);}
-  schema.style.display=past?'none':'block';
-  if(!past){schema.innerHTML='<path d="M 0 650 H 1600 V 900 H 0Z" fill="#e9dfcb"/><path d="M 0 650 H 380 V 830 H 0Z" fill="#b9dfeb"/><text x="80" y="705" font-size="38">Zee</text><text x="1150" y="705" font-size="38">Land</text><text x="1150" y="870" font-size="38">Ondergrond</text>';tekenKringloop(schema,res,keuzes);}
+  tekenKringloop($('#scene'),res,keuzes);
 }
 export function waterPaneel(res,tab,onderdeel='') {
   const p=$('#paneel');

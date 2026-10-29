@@ -1,0 +1,43 @@
+{
+  "datum": "2026-10-28",
+  "bestanden": [
+    {
+      "bestand": "overdracht/weerlab/fase-a3-1/implementatie/originelen/registratiegids.svg",
+      "bytes": 678,
+      "sha256": "a40aa084c28e8bbaa8e7670100ed1c25403b570848023b71d0fe481972925a41"
+    },
+    {
+      "bestand": "overdracht/weerlab/fase-a3-1/implementatie/originelen/begroeiing-atlas.png",
+      "bytes": 2489485,
+      "sha256": "5c899c36942e9579b5d63e9f6f4c8f522d632052594f98f6967359adfac12429",
+      "breedte": 1774,
+      "hoogte": 887
+    },
+    {
+      "bestand": "overdracht/weerlab/fase-a3-1/implementatie/originelen/relief.png",
+      "bytes": 1773674,
+      "sha256": "e9fdd8ff8c0d66373e34bcfd05aa1d39ae11264c8a9a65efa31a610eaddf6961",
+      "breedte": 1672,
+      "hoogte": 941
+    },
+    {
+      "bestand": "bronnen/weerlab/beeld/assets/begroeiing-atlas.webp",
+      "bytes": 800880,
+      "sha256": "18f275d5685c04a5977794fdaa86d10fcd960b8b3a7b9942f5586c5834f2aeed",
+      "breedte": 1774,
+      "hoogte": 887
+    },
+    {
+      "bestand": "bronnen/weerlab/beeld/assets/relief-gematigd.webp",
+      "bytes": 385590,
+      "sha256": "01d8cf4abe5df4c2fb05f09f6338cf76522a730ff56931c231b8623b1f182d9a",
+      "breedte": 1672,
+      "hoogte": 941
+    },
+    {
+      "bestand": "bronnen/weerlab/beeld/relief-data.mjs",
+      "bytes": 7689,
+      "sha256": "fc3160725aa7ef3f5c6b8961f37f415a0460a78af60f18522aa9a86788ed4267"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+1280: laag-droog, modelankers, varianten, geen overloop
+1280: hoog-droog, modelankers, varianten, geen overloop
+1280: laag-vochtig, modelankers, varianten, geen overloop
+1280: hoog-vochtig, modelankers, varianten, geen overloop
+1280: lagen, wind, tussenhoogte, toetsenbord, uitleg en gewone instellingen behouden
+768: laag-droog, modelankers, varianten, geen overloop
+768: hoog-droog, modelankers, varianten, geen overloop
+768: laag-vochtig, modelankers, varianten, geen overloop
+768: hoog-vochtig, modelankers, varianten, geen overloop
+768: lagen, wind, tussenhoogte, toetsenbord, uitleg en gewone instellingen behouden
+390: laag-droog, modelankers, varianten, geen overloop
+390: hoog-droog, modelankers, varianten, geen overloop
+390: laag-vochtig, modelankers, varianten, geen overloop
+390: hoog-vochtig, modelankers, varianten, geen overloop
+390: lagen, wind, tussenhoogte, toetsenbord, uitleg en gewone instellingen behouden
+Geblokkeerde opslag, reduced motion en ontbrekende sneeuw: model blijft bruikbaar

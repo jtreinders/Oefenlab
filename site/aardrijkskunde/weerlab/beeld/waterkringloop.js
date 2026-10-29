@@ -1,3 +1,4 @@
+import {rivierRoute,modelPunt} from './relief.js';
 import {PROCESSEN} from '../didactiek/waterkringloop.js';
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag,attrs={},text='') => {const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);e.textContent=text;return e;};
@@ -5,21 +6,23 @@ const el = (tag,attrs={},text='') => {const e=document.createElementNS(NS,tag);f
 export function routes(res) {
   const wolk=res.punten.find(p=>p.c>0||p.regen>0);
   const regen=res.punten.find(p=>p.regen>0);
-  const x=p=>p.x*32,y=p=>650-p.z*.16;
-  const helling=[...res.punten].sort((a,b)=>a.x-b.x).filter(p=>p.x>=15&&p.x<=21).reverse();
+  const x=p=>modelPunt(p).x,y=p=>modelPunt(p).y;
+  const rivier=rivierRoute(res.invoer.berghoogte);
+  const water=rivier[Math.floor(rivier.length*.72)].beeld;
+  const rivierPad=rivier.map((p,i)=>`${i?'L':'M'} ${p.beeld.x} ${p.beeld.y}`).join(' ');
   return {
-    verdamping:['M 170 620 C 150 540 190 495 190 440','M 465 631 C 440 590 460 550 465 525'],
+    verdamping:['M 170 740 C 150 650 190 580 190 515',`M ${water.x} ${water.y} C ${water.x-15} ${water.y-45} ${water.x+10} ${water.y-90} ${water.x+10} ${water.y-125}`],
     // Lokale vorming in de wolk; geen opstijgende luchtpijl vanaf het water.
-    condensatie:wolk?[`M ${x(wolk)-85} ${y(wolk)-125} Q ${x(wolk)-40} ${y(wolk)-155} ${x(wolk)+5} ${y(wolk)-125}`]:[],
+    condensatie:wolk?[`M ${x(wolk)-85} ${y(wolk)-80} Q ${x(wolk)-40} ${y(wolk)-105} ${x(wolk)+5} ${y(wolk)-80}`]:[],
     neerslag:regen?[`M ${x(regen)+25} ${y(regen)-95} L ${x(regen)+25} ${y(regen)-5}`]:[],
-    afstroming:[...(res.invoer.berghoogte>0 ? [helling.map((p,i)=>`${i?'L':'M'} ${x(p)} ${y(p)-8}`).join(' ')] : []),'M 560 625 Q 490 635 420 644 Q 350 652 260 655'],
-    infiltratie:['M 1050 652 L 1050 730','M 690 652 L 690 730'],
-    grondwater:['M 1100 790 Q 760 790 400 810 L 290 810'],
-    transpiratie:['M 1210 620 Q 1180 565 1210 515']
+    afstroming:res.invoer.berghoogte>0?[rivierPad]:[],
+    infiltratie:['M 1150 800 L 1150 846','M 690 800 L 690 846'],
+    grondwater:['M 1100 866 Q 760 863 400 870 L 290 870'],
+    transpiratie:['M 1210 760 Q 1180 690 1210 630']
   };
 }
 export function tekenKringloop(svg,res,keuzes) {
-  svg.querySelector('[data-kringloop]')?.remove();
+  const bestaand=svg.querySelector('[data-kringloop]');
   const prefix=svg.id==='scene'?'a3-scene':'a3-schema';
   const g=el('g',{'data-kringloop':'', 'aria-hidden':'true'}),defs=el('defs');
   for(const [id,kleur] of [['water','#176080'],['plant','#276040']]) {
@@ -53,5 +56,19 @@ export function tekenKringloop(svg,res,keuzes) {
       g.append(label);
     }
   }
-  svg.append(g);
+  if(bestaand){
+    // Bewaar bewegende paden bij een invoer- of tabwissel: geen animatiesprong.
+    for(const nieuw of [...g.querySelectorAll('[data-proces]')]){
+      const oud=bestaand.querySelector(`[data-proces="${nieuw.dataset.proces}"]`);
+      if(!oud){bestaand.append(nieuw);continue;}
+      oud.setAttribute('visibility',nieuw.getAttribute('visibility'));
+      const voor=[...oud.children],na=[...nieuw.children];
+      if(voor.length===na.length){
+        na.forEach((p,i)=>{for(const a of p.attributes)voor[i].setAttribute(a.name,a.value);});
+      }else oud.replaceChildren(...na);
+      nieuw.remove();
+    }
+    bestaand.querySelectorAll('[data-proceslabel]').forEach(e=>e.remove());
+    for(const label of [...g.querySelectorAll('[data-proceslabel]')])bestaand.append(label);
+  }else svg.append(g);
 }

@@ -1,0 +1,34 @@
+{
+  "datum": "2026-10-28",
+  "doel": "visuele conceptbeoordeling, geen productieassets",
+  "bestanden": [
+    {
+      "bestand": "concept-a.png",
+      "breedte": 1672,
+      "hoogte": 941,
+      "bytes": 3552805,
+      "sha256": "6aaec9b23bab7f88e61a4205a23eff88697854fe364707ed310b4dce8aedc05f"
+    },
+    {
+      "bestand": "concept-b.png",
+      "breedte": 1672,
+      "hoogte": 941,
+      "bytes": 3639867,
+      "sha256": "21c5e046228fb7a172986b88b8aa0dc70b39fde46766975254d753f97799b37c"
+    },
+    {
+      "bestand": "concept-c.png",
+      "breedte": 1672,
+      "hoogte": 941,
+      "bytes": 3445398,
+      "sha256": "80eb953e081ae5faec5a84ee69c7c4962e93a181a668f9f79c5e4951ae7d5979"
+    },
+    {
+      "bestand": "overzicht.png",
+      "breedte": 2172,
+      "hoogte": 724,
+      "bytes": 2653715,
+      "sha256": "995dda6073d63cb20fe31fa1aef41313c8c9e5d5f46e25cb106d930696944b5a"
+    }
+  ]
+}

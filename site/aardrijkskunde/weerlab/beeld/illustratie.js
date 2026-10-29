@@ -1,8 +1,11 @@
 // A2: alleen een beeldadapter; geen eigen weerberekening of toestand in opslag.
 import {adapteer, SCENARIOS} from './modeladapter.js';
-import {LAGEN, WEERASSETS, assetVoorLaag} from './assets.js';
+import {LAGEN, WEERASSETS} from './assets.js';
+import {modelPunt} from './relief.js';
+import {maakPanorama} from './panorama.js';
 const $ = s => document.querySelector(s);
 const ns = 'http://www.w3.org/2000/svg';
+let getekendeHoogte=null, aanvraag=0;
 const actief = Object.fromEntries(LAGEN.map(l => [l.id, l.id !== 'processen']));
 function element(tag, attrs = {}, tekst = '') {
   const e = document.createElementNS(ns, tag);
@@ -28,6 +31,9 @@ export function startProef(kies, render) {
   const beeldkeuzes = document.createElement('div'); beeldkeuzes.id = 'beeldkeuzes';
   for (const e of [document.querySelector('label[for=focus]'), $('#focus'), $('#laagkeuzes')]) beeldkeuzes.append(e);
   $('#scene').after(beeldkeuzes);
+  const begroeiing=document.createElement('details');begroeiing.id='begroeiing-info';
+  begroeiing.innerHTML='<summary>Begroeiing en hoogte</summary><p>Dit is een gematigd zomerlandschap. In het laagland groeien vooral loofbomen. Hoger volgen gemengd bos, naaldbos, struiken en bergweiden. Op de hoogste hellingen blijven lage planten en rotsen over.</p><p>De grenzen lopen geleidelijk in elkaar over. Ze verschillen per klimaat en regio. Een andere temperatuur of luchtvochtigheid van de lucht laat een bos niet meteen veranderen.</p>';
+  beeldkeuzes.append(begroeiing);
   document.querySelector('.wl-voet').append($('#proef > p:last-child'));
   $('#proef').hidden = false; $('#illustratie').hidden = false;
   for (const keuze of SCENARIOS) {
@@ -45,17 +51,10 @@ export function startProef(kies, render) {
 }
 export function tekenIllustratie(resultaat, lagen) {
   const m = adapteer(resultaat), scene = $('#scene');
-  scene.querySelectorAll('g').forEach(g => g.remove());
-  const past = [500, 3000].includes(m.invoer.berghoogte);
   const model = $('#modelweergave');
-  if (!past) { model.open = true; model.dataset.terugval = 'ja'; }
-  else if (model.dataset.terugval) { model.open = false; delete model.dataset.terugval; }
-  scene.hidden = !past;
-  // SVG hidden is not uniformly implemented; the containing box uses HTML hidden.
-  scene.style.display = past ? 'block' : 'none';
+  scene.hidden=false;scene.style.display='block';
   const melding = $('#illustratie-status');
-  melding.textContent = past ? 'Wolken en neerslag: berekend. Omvang van de wolk: schematisch.' :
-    'Voor deze hoogte is nog geen passende illustratie. Gebruik de modeldoorsnede hieronder, of kies een van de vier situaties.';
+  melding.textContent = `Top volgt de invoer; dalvormen en afstanden zijn schematisch · top ${m.invoer.berghoogte} m. Vegetatie: gematigd klimaatvoorbeeld. Wolkpositie en neerslag: berekend; omvang schematisch. Exacte hoogtes: Modeldoorsnede bekijken.`;
   document.querySelectorAll('[data-scenario]').forEach(b => {
     const keuze = SCENARIOS.find(s => s.id === b.dataset.scenario);
     b.setAttribute('aria-pressed', keuze.invoer.berghoogte === m.invoer.berghoogte && keuze.invoer.rv === m.invoer.rv && m.invoer.wind === 'aanlandig');
@@ -63,42 +62,61 @@ export function tekenIllustratie(resultaat, lagen) {
   const fmt = n => n.toLocaleString('nl-NL', {maximumFractionDigits:2});
   const s = m.samenvatting;
   $('#illustratie-waarden').textContent = `Invoer: ${m.invoer.berghoogte} m · RV boven zee ${m.invoer.rv}% · ${m.invoer.wind === 'aanlandig' ? 'wind van zee' : 'wind van land'}. Berekend: top ${fmt(s.tempTop)} °C · neerslag ${fmt(s.regenTotaal)} g/kg lucht · einde ${fmt(s.tempEind)} °C.`;
-  const boxes = {overzicht:'0 0 1600 900', kust:'0 60 650 812.5', dal:'300 60 650 812.5', berg:'520 0 650 812.5', bodem:'450 87.5 650 812.5'};
+  const boxes = {overzicht:'0 0 1600 900', kust:'0 180 650 720', dal:'340 180 650 720', berg:'850 0 750 820', bodem:'450 180 650 720'};
   const smal = matchMedia('(max-width:600px)').matches;
   scene.setAttribute('viewBox', smal ? boxes[$('#focus').value] : boxes.overzicht);
   scene.classList.toggle('wl-focus', smal && $('#focus').value !== 'overzicht');
-  if (!past) return;
-  const x = p => p.x / 50 * 1600, y = p => 650 - p.z * .16;
+  const x=p=>modelPunt(p).x,y=p=>modelPunt(p).y;
   for (const laag of LAGEN) {
     const zichtbaar = actief[laag.id] && (laag.id !== 'weer' || lagen.wolken) && (laag.id !== 'processen' || lagen.stromen);
-    const g = element('g', {'data-layer':laag.id, visibility:zichtbaar ? 'visible' : 'hidden'});
-    scene.append(g);
-    const a = assetVoorLaag(laag.id,m);
-    if (a) {
-      const img = element('image', {href:a.src, width:1600, height:900, 'data-variant':a.berghoogte ?? 'vast'});
-      img.addEventListener('error', () => {
-        if (!img.isConnected) return;
-        img.remove(); melding.textContent = 'Een illustratielaag kon niet laden. De berekende modeldoorsnede blijft beschikbaar.';
-      }, {once:true});
-      g.append(img);
-    }
+    let g=scene.querySelector(`[data-layer="${laag.id}"]`);
+    if(!g){g=element('g',{'data-layer':laag.id});scene.append(g);}
+    g.setAttribute('visibility',zichtbaar?'visible':'hidden');
+    if(laag.id==='processen')g.replaceChildren();
     if (laag.id === 'weer') {
+      const behouden=new Set(),volgorde=[];
       const weerbeeld = (type,p,dy) => {
         const a = WEERASSETS[type];
-        const img = element('image', {href:a.src,x:x(p)-a.width/2,y:y(p)-dy-a.height,width:a.width,height:a.height,'data-weerasset':type,'data-x':p.x});
-        img.addEventListener('error', () => {
+        const sleutel=type+':'+p.x;
+        let img=[...g.children].find(e=>e.dataset.weersleutel===sleutel);
+        if(!img){img=element('image',{'data-weersleutel':sleutel,class:'wl-weerbeeld'});g.append(img);}
+        behouden.add(img);volgorde.push(img);
+        for(const [k,v] of Object.entries({href:a.src,x:x(p)-a.width/2,y:y(p)-dy-a.height,width:a.width,height:a.height,'data-weerasset':type,'data-x':p.x,'data-z':p.z}))img.setAttribute(k,v);
+        img.onerror=() => {
           if (!img.isConnected) return;
           img.replaceWith(element('text', {x:x(p), y:y(p)-dy, class:'wl-weer-terugval'}, type === 'wolk' ? 'Wolk' : type === 'sneeuw' ? '×' : '│'));
           melding.textContent = 'Een weerillustratie ontbreekt. Tekens tonen de berekende wolken of neerslag.';
-        }, {once:true}); g.append(img);
+        };
       };
       const wolken = m.punten.filter(p => p.wolk);
       // Sample only actual cloudy model points; retain the cloud-zone endpoints.
       // Spacing controls visual density, never condensation or precipitation.
       const ankers = wolken.filter((p,i) => i === 0 || i === wolken.length - 1 || i % 16 === 0);
-      for (const p of ankers) weerbeeld('wolk',p,70);
+      for (const p of ankers) weerbeeld('wolk',p,25);
       for (const p of m.punten) if (p.neerslag) weerbeeld(p.neerslag,p,30);
+      for(const e of [...g.children])if(!behouden.has(e))e.remove();
+      volgorde.forEach((e,i)=>{if(g.children[i]!==e)g.insertBefore(e,g.children[i]||null);});
     }
     if (laag.id === 'processen') g.append(element('text', {x:80,y:840,class:'wl-weer-terugval'},'Rivier → zee · infiltratie ↓ (schematisch)'));
   }
+  const hoogte=m.invoer.berghoogte;
+  if(getekendeHoogte!==hoogte){
+    getekendeHoogte=hoogte;const nummer=++aanvraag;
+    // Oude hoogtebeelden worden nooit onder nieuwe berekende weerankers getoond.
+    for(const id of ['lucht','zee','relief','kust','water','vegetatie','bodem'])scene.querySelector(`[data-layer="${id}"]`).replaceChildren();
+    scene.dataset.landschap='bezig';
+    maakPanorama(hoogte).then(beelden=>{
+      if(nummer!==aanvraag)return;
+      for(const [id,src] of Object.entries(beelden)){
+        const g=scene.querySelector(`[data-layer="${id}"]`);
+        g.replaceChildren(element('image',{href:src,width:1600,height:900,'data-variant':hoogte,class:id==='vegetatie'?'wl-begroeiing':''}));
+      }
+      scene.dataset.landschap='klaar';
+    }).catch(()=>{
+      if(nummer!==aanvraag)return;
+      getekendeHoogte=null;scene.dataset.landschap='fout';model.open=true;
+      melding.textContent='Het landschap kon niet worden getekend. De exacte modeldoorsnede blijft beschikbaar.';
+    });
+  }
+
 }

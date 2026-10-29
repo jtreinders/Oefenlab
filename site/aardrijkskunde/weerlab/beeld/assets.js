@@ -1,7 +1,8 @@
 export const LAGEN = Object.freeze([
   {id:'lucht', naam:'Achtergrondlucht', bron:'decoratief'},
   {id:'zee', naam:'Zee en kustlijn', bron:'schematisch'},
-  {id:'relief', naam:'Bergen en reliëf', bron:'model'},
+  {id:'relief', naam:'Bergen en reliëf', bron:'schematisch'},
+  {id:'kust', naam:'Strand en kustvegetatie', bron:'schematisch'},
   {id:'water', naam:'Rivier en oppervlaktewater', bron:'schematisch'},
   {id:'vegetatie', naam:'Vegetatie en details', bron:'decoratief'},
   {id:'bodem', naam:'Bodem en grondwater', bron:'schematisch'},

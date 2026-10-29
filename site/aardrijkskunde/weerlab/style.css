@@ -136,3 +136,10 @@
 .wl-proef #oefenfeedback:empty{display:none}
 .wl-proef #oefenfeedback{padding:12px;border:2px solid var(--ol-line);border-radius:8px;background:var(--vak-soft)}
 .wl-proef #informatieniveau{width:100%}
+/* A3.1: alleen nieuwe zichtbare lagen lichten kort op; oude regen verdwijnt meteen.
+   Hoogte en berekende waarden worden nooit naar een fictieve toestand bewogen. */
+.wl-proef .wl-weerbeeld,.wl-proef .wl-begroeiing{animation:wl-verschijn .22s ease-out both}
+@keyframes wl-verschijn{from{opacity:.35}to{opacity:1}}
+.wl-kringloop-stil .wl-weerbeeld,.ol-animatie-pauze .wl-weerbeeld,
+.wl-kringloop-stil .wl-begroeiing,.ol-animatie-pauze .wl-begroeiing{animation:none}
+@media(prefers-reduced-motion:reduce){.wl-proef .wl-weerbeeld,.wl-proef .wl-begroeiing{animation:none}}

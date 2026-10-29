@@ -5,8 +5,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import functools, threading
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[3]
-OUT=ROOT/'overdracht/weerlab/fase-a3'
-BASE='http://127.0.0.1:8775'
+OUT=ROOT/'overdracht/weerlab/fase-a3-1/implementatie/browser'
+OUT.mkdir(parents=True,exist_ok=True)
+BASE='http://127.0.0.1:8776'
 errors=[];checks=[];external=[];missing=[]
 # Alleen de bestaande site-favicon wordt door de testserver afgehandeld.
 class Handler(SimpleHTTPRequestHandler):
@@ -14,7 +15,7 @@ class Handler(SimpleHTTPRequestHandler):
   if self.path == '/favicon.ico': self.send_response(204); self.end_headers(); return
   return super().do_GET()
  def log_message(self,*args): pass
-server=ThreadingHTTPServer(('127.0.0.1',8775),functools.partial(Handler,directory=str(ROOT/'site')))
+server=ThreadingHTTPServer(('127.0.0.1',8776),functools.partial(Handler,directory=str(ROOT/'site')))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
  time.sleep(.4)
@@ -92,7 +93,7 @@ try:
     p.locator('#kring-temperatuur').fill(temperature);p.locator('#kring-rvLand').fill(humidity);p.locator('#berg').fill(height)
     assert 'NaN' not in p.locator('#illustratie-waarden').inner_text()
     if height not in ('500','3000'):
-     expect(p.locator('#scene')).to_be_hidden();expect(p.locator('#landschap')).to_be_visible();expect(p.locator('#kringloop-schema')).to_be_visible()
+     expect(p.locator('#scene')).to_be_visible();p.wait_for_function("document.querySelector('#scene').dataset.landschap==='klaar'");expect(p.locator('#scene [data-layer=relief] image')).to_have_attribute('data-variant',height)
    checks.append(f'{width}: aflandige vochtinvoer, efficiëntie nul, warme/koude/droge/verzadigde grens en nulberg/tussenhoogte')
    # Four meaningful exercises; hints, wrong, correct, next and retained answers.
    p.locator('[data-scenario=hoog-vochtig]').click();p.locator('#tab-oefenen').click()

@@ -5,7 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import functools, threading
 from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'overdracht/weerlab/fase-a3'
+OUT = ROOT / 'overdracht/weerlab/fase-a3-1/implementatie/browser'
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = 'http://127.0.0.1:8773'
 URL = BASE + '/aardrijkskunde/weerlab/'
@@ -43,6 +43,7 @@ try:
     p.locator(f'[data-scenario="{name}"]').click()
     expect(p.locator(f'[data-scenario="{name}"]')).to_have_attribute('aria-pressed','true')
     p.wait_for_function("Array.from(document.querySelectorAll('#scene image')).every(i=>!!i.getAttribute('href'))")
+    p.wait_for_function("document.querySelector('#scene').dataset.landschap==='klaar'")
     # Compare the rendered weather anchor sets directly with the unchanged model.
     result = p.evaluate('''async () => {
       const {simuleer}=await import('./kern/pakketje.js');
@@ -88,9 +89,9 @@ try:
    if width==390: p.screenshot(path=str(OUT/'modelbediening-open-390.png'),full_page=True)
    p.locator('[data-wind="aflandig"]').click()
    expect(p.locator('#status')).to_contain_text('landkant')
-   p.locator('#berg').fill('1500');expect(p.locator('#scene')).to_be_hidden()
-   expect(p.locator('#illustratie-status')).to_contain_text('geen passende illustratie')
-   expect(p.locator('#landschap')).to_be_visible()
+   p.locator('#berg').fill('1500');expect(p.locator('#scene')).to_be_visible()
+   expect(p.locator('#illustratie-status')).to_contain_text('schematisch')
+   p.wait_for_function("document.querySelector('#scene').dataset.landschap==='klaar'")
    p.locator('[data-scenario="hoog-vochtig"]').focus();p.keyboard.press('Enter')
    expect(p.locator('#scene')).to_be_visible()
    if width==390:
