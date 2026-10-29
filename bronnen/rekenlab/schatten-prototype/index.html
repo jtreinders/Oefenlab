@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open schatten — zelfstandige proef</title>
+<link rel="stylesheet" href="../../../site/gedeeld/oefenlab.css">
+<style>
+body {margin:0;padding:1rem;font-family:'Atkinson Hyperlegible',sans-serif;font-size:17px;line-height:1.5;background:var(--ol-bg);color:var(--ol-ink)}
+main {max-width:42rem;margin:auto} label {display:block;margin-top:1rem} input,select,textarea,button {box-sizing:border-box;font:inherit;min-height:44px;max-width:100%} input,select,textarea {width:100%;padding:.5rem} textarea {min-height:6rem} button {margin:.7rem .5rem .7rem 0;padding:.5rem 1rem;border:1px solid var(--ol-line);border-radius:.4rem;background:white;color:var(--ol-ink)} button[type=submit] {background:var(--vak);color:white} :focus-visible {outline:3px solid var(--vak);outline-offset:3px} p {overflow-wrap:anywhere} fieldset {margin-top:1rem;border:1px solid var(--ol-line)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<main>
+<h1>Zelf een schatting maken</h1>
+<p>Dit is een losse proef voor een docent. Je verdient hier geen beheersing of munten. Je toelichting wordt door een docent beoordeeld. Je antwoorden blijven alleen in dit open tabblad.</p>
+<label for="task">Situatie</label><select id="task"></select>
+<p id="prompt"></p>
+<form id="estimate-form" novalidate>
+<fieldset><legend>Jouw schatting</legend>
+<label for="value">Schatting als getal</label><input id="value" inputmode="decimal" autocomplete="off" aria-describedby="number-help">
+<p id="number-help">Gebruik een positief getal met een komma of punt. Kies de eenheid apart.</p>
+<label for="unit">Eenheid van je schatting</label><select id="unit"></select>
+</fieldset>
+<fieldset><legend>Jouw referentiemaat</legend>
+<label for="reference">Welke bekende maat gebruik je?</label><select id="reference"></select>
+<label for="reference-value">Maatgetal van je referentie</label><input id="reference-value" inputmode="decimal" autocomplete="off">
+<label for="reference-unit">Eenheid van je referentie</label><select id="reference-unit"></select>
+<label for="count">Hoe vaak past die maat ongeveer?</label><input id="count" inputmode="decimal" autocomplete="off">
+</fieldset>
+<label for="explanation">Leg uit hoe je schat en waarom je uitkomst redelijk is</label><textarea id="explanation" maxlength="2000"></textarea>
+<button type="submit">Beoordeel de redelijkheid</button><button type="button" id="hint">Hint</button>
+<p id="hint-text" hidden></p>
+</form>
+<p id="feedback" role="status" aria-live="polite"></p>
+<p id="first"></p>
+<details><summary>Voor de docent: taakafspraken</summary><pre id="rubric" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+</main>
+<script type="module" src="./ui.mjs"></script>
+</body></html>
