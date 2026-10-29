@@ -12,12 +12,12 @@ export function applyTreeImage(image,rotation){
  image.setAttribute('width',v.size.width);image.setAttribute('height',v.size.height);
  image.dataset.treeQuality='4c';
 }
-export function applyTreeQuality(svg,s){
+export function applyTreeQuality(svg,s,{allGardens=false}={}){
  for(const image of svg.querySelectorAll('image')){
   const rotation=treeRotation(image.getAttribute('href'));if(rotation===null)continue;
   const group=image.closest('[data-instance]');
-  if(group){const item=s.inventory.find(i=>i.id===group.dataset.instance);if(!item||!inTrialGarden(s,item))continue;}
-  else if(s.design.estate.zoneId!=='garden-1')continue;
+  if(!allGardens&&group){const item=s.inventory.find(i=>i.id===group.dataset.instance);if(!item||!inTrialGarden(s,item))continue;}
+  else if(!allGardens&&s.design.estate.zoneId!=='garden-1')continue;
   applyTreeImage(image,rotation);
  }
 }
