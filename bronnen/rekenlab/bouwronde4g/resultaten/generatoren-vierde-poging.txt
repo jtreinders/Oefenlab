@@ -1,0 +1,14 @@
+4G SEEDMATRIX {"executions":37500,"optionJudgements":73125,"numericEquivalents":13125,"cells":{"rk.m.001/1/grootheid/lengte":625,"rk.m.001/1/grootheid/massa":625,"rk.m.001/1/grootheid/inhoud":625,"rk.m.001/1/koppelen/lengte":625,"rk.m.001/1/koppelen/massa":625,"rk.m.001/1/koppelen/inhoud":625,"rk.m.001/2/praktisch/lengte":625,"rk.m.001/2/praktisch/massa":625,"rk.m.001/2/praktisch/inhoud":625,"rk.m.001/2/gelijkwaardig/lengte":625,"rk.m.001/2/gelijkwaardig/massa":625,"rk.m.001/2/gelijkwaardig/inhoud":625,"rk.m.001/3/bereik/lengte":625,"rk.m.001/3/bereik/massa":625,"rk.m.001/3/bereik/inhoud":625,"rk.m.001/3/resolutie/lengte":625,"rk.m.001/3/resolutie/massa":625,"rk.m.001/3/resolutie/inhoud":625,"rk.m.001/4/vergelijk/lengte":625,"rk.m.001/4/vergelijk/massa":625,"rk.m.001/4/vergelijk/inhoud":625,"rk.m.001/4/beste/lengte":625,"rk.m.001/4/beste/massa":625,"rk.m.001/4/beste/inhoud":625,"rk.m.001/5/stapelen/lengte":625,"rk.m.001/5/stapelen/massa":625,"rk.m.001/5/stapelen/inhoud":625,"rk.m.001/5/verschil/lengte":625,"rk.m.001/5/verschil/massa":625,"rk.m.001/5/verschil/inhoud":625,"rk.m.010/1/stap/lengte":625,"rk.m.010/1/stap/massa":625,"rk.m.010/1/stap/inhoud":625,"rk.m.010/1/waarde/lengte":625,"rk.m.010/1/waarde/massa":625,"rk.m.010/1/waarde/inhoud":625,"rk.m.010/2/afronden/lengte":625,"rk.m.010/2/afronden/massa":625,"rk.m.010/2/afronden/inhoud":625,"rk.m.010/2/rapportage/lengte":625,"rk.m.010/2/rapportage/massa":625,"rk.m.010/2/rapportage/inhoud":625,"rk.m.010/3/interval/lengte":625,"rk.m.010/3/interval/massa":625,"rk.m.010/3/interval/inhoud":625,"rk.m.010/3/mogelijk/lengte":625,"rk.m.010/3/mogelijk/massa":625,"rk.m.010/3/mogelijk/inhoud":625,"rk.m.010/4/combineren/lengte":625,"rk.m.010/4/combineren/massa":625,"rk.m.010/4/combineren/inhoud":625,"rk.m.010/4/budget/lengte":625,"rk.m.010/4/budget/massa":625,"rk.m.010/4/budget/inhoud":625,"rk.m.010/5/verschil/lengte":625,"rk.m.010/5/verschil/massa":625,"rk.m.010/5/verschil/inhoud":625,"rk.m.010/5/instrument/lengte":625,"rk.m.010/5/instrument/massa":625,"rk.m.010/5/instrument/inhoud":625},"uniquePrompts":{"rk.m.001":9294,"rk.m.010":15561},"uniqueContents":{"rk.m.001":9294,"rk.m.010":15561}}
+✔ onafhankelijk orakel: handankers en de NO-GO-tegenvoorbeelden uit #290 (1.761606ms)
+✔ alle 60 tier/vorm/dimensiecellen × 625 seeds; ieder optieoordeel en equivalente numerieke notaties (2409.583232ms)
+✔ tierhandelingen verschillen werkelijk en automatische route bereikt alle vormen/dimensies (137.227625ms)
+✔ kritische tweede controle: modelgrenzen, onderbouwing, gelijke keuzes en antwoordlekken (11.080475ms)
+✔ afzonderlijke primaire bewijssleutel, gelijkheid over antwoordvolgorde, parametergrenzen (1.298287ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2610.035113

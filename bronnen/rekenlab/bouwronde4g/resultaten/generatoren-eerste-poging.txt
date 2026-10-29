@@ -1,0 +1,41 @@
+✔ onafhankelijk orakel: handankers en de NO-GO-tegenvoorbeelden uit #290 (1.139868ms)
+✖ alle 60 tier/vorm/dimensiecellen × 625 seeds; ieder optieoordeel en equivalente numerieke notaties (1.913635ms)
+✔ tierhandelingen verschillen werkelijk en automatische route bereikt alle vormen/dimensies (187.741801ms)
+✖ kritische tweede controle: modelgrenzen, onderbouwing, gelijke keuzes en antwoordlekken (0.654557ms)
+✔ afzonderlijke primaire bewijssleutel, gelijkheid over antwoordvolgorde, parametergrenzen (2.378536ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.206877
+
+✖ failing tests:
+
+test at bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:23:1
+✖ alle 60 tier/vorm/dimensiecellen × 625 seeds; ieder optieoordeel en equivalente numerieke notaties (1.913635ms)
+  TypeError: Cannot read properties of undefined (reading 'geometricTolerance')
+      at check (file:///workspace/Oefenlab/site/wiskunde/rekenlab/check.mjs:16:31)
+      at feedback (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/index.mjs:26:46)
+      at TestContext.<anonymous> (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:32:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:62:1
+✖ kritische tweede controle: modelgrenzen, onderbouwing, gelijke keuzes en antwoordlekken (0.654557ms)
+  TypeError: Cannot read properties of undefined (reading 'geometricTolerance')
+      at check (file:///workspace/Oefenlab/site/wiskunde/rekenlab/check.mjs:16:31)
+      at feedback (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/index.mjs:26:46)
+      at TestContext.<anonymous> (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:71:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

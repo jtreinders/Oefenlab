@@ -1,0 +1,6 @@
+PASS chromium 390px volledige 60 cellen
+PASS chromium 1280px volledige 60 cellen
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px volledige 60 cellen
+PASS webkit 1280px volledige 60 cellen
+{"count":240,"openPlans":24,"passed":true}

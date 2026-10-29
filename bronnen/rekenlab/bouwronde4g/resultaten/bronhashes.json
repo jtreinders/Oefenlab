@@ -1,0 +1,11 @@
+{
+  "bronnen/rekenlab/bouwronde4g/voorbeelden.mjs": "f0544fc665bd632af298ef6ddcbdfc0242a2fdc4cedf12a4b911f33c13d1e326",
+  "bronnen/rekenlab/bouwronde4g/rk-m-001.mjs": "4724e1311fa5a6e211c243c494a08035d0668b5f819e7b625b5310d19fca552b",
+  "bronnen/rekenlab/bouwronde4g/gemeenschappelijk.mjs": "dafa238196e0da052d7c90a37d6696d69a1578f42e81ecea28fc74eadad0b85c",
+  "bronnen/rekenlab/bouwronde4g/rk-m-010.mjs": "9602cb42e388afb37898ae1f13826ab524cfafba94d8f9c2002ccca6cc17e801",
+  "bronnen/rekenlab/bouwronde4g/index.mjs": "50d5d9a7060b98aaa9d8ee25d9ad0595232e9b9d7ebe2817795535c887d28555",
+  "bronnen/rekenlab/bouwronde4g/tests/browser.cjs": "c3b2bbdadf8b66ecff0d053a2d98b2d3f0c59d702340875aeac34ba39d5d5ecb",
+  "bronnen/rekenlab/bouwronde4g/tests/orakel.mjs": "bac669e234060a2f1a8d5621f0bfa113d287726e0887e64585a182a50aaa9ed5",
+  "bronnen/rekenlab/bouwronde4g/tests/fixture.html": "11fbb6cc1af09518ce1caaa66eed426b8ab19aea5cecf634d53f964324a1738d",
+  "bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs": "c7582a09eeff7254a9f62f2a9f6ce50d552e9b136d15c19dc365277668de6d9b"
+}

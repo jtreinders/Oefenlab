@@ -1,0 +1,5 @@
+onderdelen.js: 45 onderdelen in 9 vakken
+114 html-bestanden gecontroleerd
+LET OP  scheikunde/massalab.html: labstijl: heeft een donkere modus (altijd licht)
+LET OP  scheikunde/meetlab.html: labstijl: staat in leren/labs.js maar mist de knop "Zo leer je dit"
+Geen fouten, 2 punt(en) om op te letten.

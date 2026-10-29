@@ -1,0 +1,582 @@
+[
+  {
+    "path": "overdracht/rekenhuis-fase5c-beelden/docenttest-1280.png",
+    "testSha256": "ff711ff29a65dd96514767cfa95819402895ed6b50ab7c39a0a81d189ce8aac6",
+    "originalSha256": "ab743ae76f3b5dba776706e61be40c9dccba151f795c943a97257a4e809c341b"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5c-beelden/docenttest-390.png",
+    "testSha256": "ec4fe0ebd29afdd3f1b2c6f519a93c8248111456da8db31b62bd974c8700ab91",
+    "originalSha256": "0d821bd8957d949eaa6bc9608d000a209418d62ead66bdc00384454d042c9e1f"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5c-beelden/docenttest-768.png",
+    "testSha256": "1f57f7f189b8d3e46cee02b9031dda3f2e4f9a0440547c2969fabdf709527803",
+    "originalSha256": "535d8371e6d84571e7cd6115957ab14b8d02c7676394bdc0744049276599e269"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/album-1280.png",
+    "testSha256": "ad8f71fa72cbc6d35ec4f65bbe3503c9727cda03412101d0595a0a1fa2562d9c",
+    "originalSha256": "9fcb4efd830123ca1c4fe8cb123fabf942ffdf36117234e97f43cf50486312e4"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/album-390.png",
+    "testSha256": "148b05b983018e486bef504913adbeedc2922cf6821a6686741a605bb59dd529",
+    "originalSha256": "b8bbef16df9af844b7743c1a591f8a0bfb44d1abad3f9fb546260085f326fbb2"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/album-768.png",
+    "testSha256": "076163e8f4b948f3fe965bb388ffc39e7b6fc8367834b1a3970d48aac5faabe2",
+    "originalSha256": "3959948bde21f43ab83934acf62986bff45c8b22a6bca1c894ea49dea9d6d9b6"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/legacy-1280.png",
+    "testSha256": "66c1b98d97bc7e1b96bab9788129cf0b70204c2995f1ade82d945e4a36af9c62",
+    "originalSha256": "0e056dfaba68d74d58c4f8b09e9279ecb05fc1a75ef69ffef304e2991755474c"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/legacy-390.png",
+    "testSha256": "f137276008a4be8e97ab8d038ba2be8fbe199b8f7aa7dde554a7acede91a05e7",
+    "originalSha256": "ca1c7d21f0c38c6fab07eab5853e69669115e9cb3ce1b60e08aca221c7b0fee4"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/legacy-768.png",
+    "testSha256": "96f6f8d08140dfd57ea3564514922a2d60640b82fd900acbd9f2fea350bdb895",
+    "originalSha256": "a09a23980eaa3d6eec92f03d428ed4ce74f3c0a3ced20010ecd893ffea3d97f9"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/overzicht-1280.png",
+    "testSha256": "e938de36fc21cecd54d4df3022310d34345fa46f6d4ac81a44f6ea92a21f25b0",
+    "originalSha256": "61ad1b1add87b551040a352b1cce791d97c12f607711616e79356e34d4e6c64a"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/overzicht-390.png",
+    "testSha256": "9eb616fb780c406d06b147ef6cbb1a3ca4b874f4a29b9650d02399f7c418e58a",
+    "originalSha256": "5ff87f6b3f5205c507db10d998e8d7d06febc499a7113c434a636fbf0bb7d840"
+  },
+  {
+    "path": "overdracht/rekenhuis-fase5g-1-beelden/overzicht-768.png",
+    "testSha256": "9c9390ad8744b99fe77858ca7cef4fae7942105906316950d1618bce183f8e2b",
+    "originalSha256": "adf123c284d7c6cf3d9e257624aff38abde0b3077f3b7f0a83c7004f6d5f3a86"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-chromium-1280.png",
+    "testSha256": "7baf1a6e4e71c2e1adcd5618efe7790a421b0f82c880e6dacac1b252f52d1514",
+    "originalSha256": "81b0ed1c34aa7205ed56c92bac55fb84b940560f7b118c2923113e8b02107601"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-chromium-390.png",
+    "testSha256": "db698666971e1484c8d834673802d79f997832b8cf06149c907a0c70e2c6e1fc",
+    "originalSha256": "7026541578c85c5805bc86993d8f2f3394c73b50f94742f31cf36186c5531820"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-feedback-eenheid-chromium-1280.png",
+    "testSha256": "c5b4351dc4f656dac44f798aeb1bcfa0b0f7b76eea072c55e702584ccbfade6b",
+    "originalSha256": "a5b32c638478ba61d5812819c575f6d98d8eda959e03f025e42ff7a47963cbe7"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-feedback-eenheid-chromium-390.png",
+    "testSha256": "68dffbb52adc80e81155156862b280c29b99034c0611f1671defc493c8e26d8f",
+    "originalSha256": "6d25d484759a2e1aad281c6a7d3eafe30866c87d958b73cefe58d376852e901f"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-feedback-goed-chromium-1280.png",
+    "testSha256": "328be03a553f33df3ec69d6b8c4c09a9a468554899f557822d58ae1272e7a023",
+    "originalSha256": "8882c649f11ef5dc7f37bd292cd4e4cdf6f957e0a7f8d7f346ccf36d881d340f"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-feedback-goed-chromium-390.png",
+    "testSha256": "e04c0352588fcdb0af578d0e993ac26bca0e6bb7d505b3273fa80757297e9f21",
+    "originalSha256": "739ebf56264fed0e89478570ce694c5ff7de35bb6897cc8d5da02eb0b893f00b"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-vast-veld-chromium-1280.png",
+    "testSha256": "ed22e18cf6ab7228fcaa0ddcbc6a4122cb2b7a5d696ef541b7d377a1b95a4487",
+    "originalSha256": "c8ebe85f96e80180771d9b1de9bd93b4b736c1c219ae80134d4e141b007de4d3"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.003-vast-veld-chromium-390.png",
+    "testSha256": "c7f109865c76a5e568e370dd8e39f2932837b57807e5e0f60f6b51bab286d8e2",
+    "originalSha256": "e21406dc0caad5494152a64fc3eaddaad287f0cb0dc40f4aa14d97e15e38a53e"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-chromium-1280.png",
+    "testSha256": "ce86c16b0a2dc60c56e6127c438cf8d53505ae5b5189dc08134ce0645e1660d3",
+    "originalSha256": "e7282722a222974d8111ac5da56123791008e8cd919553edb5afa835c3cfc132"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-chromium-390.png",
+    "testSha256": "504b832da60a14a602022a456ed2d908161c45f8241a830976766b4ba75f5cc4",
+    "originalSha256": "4d388229043ffb84f0b97f29f53da1e2cfc7a62e64349f30a8116b065cdf3841"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-feedback-eenheid-chromium-1280.png",
+    "testSha256": "cefe87fe7a0733204c5ab0ab92933cfcea94b3ea22b5a7f8b596ce6024b7e113",
+    "originalSha256": "6fb409afe4fd9cdffcbf8ac3ac18edbd4fa001e15d0e2302b0847c45b8695b16"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-feedback-eenheid-chromium-390.png",
+    "testSha256": "6cc652d828284cbe47fb104640e415816df2f63ae1b691ebfc676afc042549a8",
+    "originalSha256": "fe82319d89618057b86aa695b6f5babde64ac41f4018f4150766071602b5cadd"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-feedback-goed-chromium-1280.png",
+    "testSha256": "834c6bc1209fcc5777aeedd8b53ab4f0fd87ee2bd6bdced048e384bca5a6cbba",
+    "originalSha256": "ce8fafd3897478f02f16cec4125afe17202661137f550f7a60837facb5f9a27c"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-feedback-goed-chromium-390.png",
+    "testSha256": "460c6d5324b4b9406e43fca0eed26af416d895c9ccc8362cbcf4fa2ce0b94c34",
+    "originalSha256": "b8010ff944717c74c8487e672a496de4d3b479a7cb898093694b8a89f29ccf17"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-vast-veld-chromium-1280.png",
+    "testSha256": "b0282a60d8c08e8b844b1244eaf7caa127d0a14d96bb07e73ac08081b58cbedc",
+    "originalSha256": "cc8d1869ae4d7097f8da633dbfbd8f0acf68df651d60e427a7f23ec9b653a517"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.004-vast-veld-chromium-390.png",
+    "testSha256": "deb51ee2a01ab224c184730d7aa59783ad37edfa7c1af5dd7b9330f7583bb837",
+    "originalSha256": "d2229bd2a0d2403161e4f9007534683a0d40ff456e968e149f5737d8e90ea5a8"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-chromium-1280.png",
+    "testSha256": "8431f5310543714af462fabb2ea04ca06e9fa797f2b645d48fa0803336c66860",
+    "originalSha256": "8afdae235174b3ccc3f59add5c3a7a54f02a7750f850c366ff6cbcf6564d2ca7"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-chromium-390.png",
+    "testSha256": "cbf66927f6f0b1406d994779c2327fdbb9a5a5b5e5d4848e38245c7e96ea5ba1",
+    "originalSha256": "8831362acfa1cacc285652111eb9c99b82a6739ef4d9cdc69c9d9699350fbce2"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-feedback-eenheid-chromium-1280.png",
+    "testSha256": "64da97ecb8c49383f1a803c40adf87226dcc10bc7e9db1a0c81d8e5e35f7aba9",
+    "originalSha256": "47cb4a9c8c9b65f40672d1e500bf842e23725d300d784be01b8a5cffc685193d"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-feedback-eenheid-chromium-390.png",
+    "testSha256": "4a8f4958a890b2dbf5442986606051ba5b4fa4525747e4413436f11ab0e10842",
+    "originalSha256": "d3a255feb10f96a64797fd61baf7e781931a4b6a8ebab11bacb52a8ae1ddf795"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-feedback-goed-chromium-1280.png",
+    "testSha256": "69cf268352966011bca6be587528aa0b3c96707e8b53e8e8b13da06e2ce8211a",
+    "originalSha256": "08828d055e2e68f06961640882e93efcd213ca61620b37ec02ddee4a5e87e622"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-feedback-goed-chromium-390.png",
+    "testSha256": "7216940f68f3ae2a8c45d6398c5b44771d247afbc9d46dc7416e8b05f14d77c0",
+    "originalSha256": "a7b4fa94e57e0f4d584c5c206677c878e1b7748a210db4e924eb0f99be457300"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-vast-veld-chromium-1280.png",
+    "testSha256": "2c6fcf8b42e5a5fd37200c0eaf86e50ef9c2974fe4cee56dfc43960ca196e2b4",
+    "originalSha256": "452049bb2f899b6cec9326fb752e2c4d6b3cb58b43e7291f6dc90938c168020e"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.005-vast-veld-chromium-390.png",
+    "testSha256": "0a5494564f036abde829f3d8cad2a2999bf9e4cb2b8cc1d8f19e5f5ccc2a0380",
+    "originalSha256": "3c0612f0f0d62590b8987d97c1260660f814e817f16822e13475783f0d2983c8"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-chromium-1280.png",
+    "testSha256": "22fc2c104dd1fd8c420254955f5d65a65e099b7775842753550e507b77946822",
+    "originalSha256": "63ead7a318e058f4c20cc12e7f56cfb95b5e52d4b279dcde3eb00ac9b70c1de6"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-chromium-390.png",
+    "testSha256": "8faa8ba5b3533ec1f6e0418329670a1308087e8157ece7a87980adc8361d5f88",
+    "originalSha256": "169e82fa583a002548c7364f3761cb759bf32cc016c260375af05a19dd5b4ef2"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-feedback-eenheid-chromium-1280.png",
+    "testSha256": "a0a2a99ec816b092a37cf1eb6611cc3bccc14f07238e7808e39b83609ed9ddb8",
+    "originalSha256": "8032519ce96a73c09f2ddf8ac947c258cb1a6a9fe52cdfc6eaad4c0056d5c275"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-feedback-eenheid-chromium-390.png",
+    "testSha256": "952c9f2b84d1d5842361a4f49d18a478e7cc7e6dc27e544f6fa4c8bddc207427",
+    "originalSha256": "6aa441005ff1b74f347fde4a44988f80783f63930fae108a15418037588dba01"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-feedback-goed-chromium-1280.png",
+    "testSha256": "e83af819d2315c1ae9174462b5cb7c0022e0d4854b37c0f0760f26a63021f756",
+    "originalSha256": "5afca47f55e43e103e6dae0180ab3c3f4fb471bed81843caf7b5b889a44c57c4"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-feedback-goed-chromium-390.png",
+    "testSha256": "fbb51830840c34cd096b602353448ba3585cb0ad1cac033509d2a695aeca8420",
+    "originalSha256": "e31d2581b057ad61e17734fed14bc40a1171dd4da3d976153b317a4e9ec44ffa"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-vast-veld-chromium-1280.png",
+    "testSha256": "b63e69cb798b98b613e8da086436983daab4d8c2c144f5c4dd04736a14f08aeb",
+    "originalSha256": "1d027cc9443079efac8df6a4284b78adc2d9f2d6a32e1a73ee39e9e792aadc1d"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.006-vast-veld-chromium-390.png",
+    "testSha256": "c9e7c634f590d2c003dec1e8ce1169ef89975baa392bca8fc71db03c45feb517",
+    "originalSha256": "4e8e5bfffb5ee9d0e8c1553fab66a214783a390783820731fd92bee9965cd4ba"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-chromium-1280.png",
+    "testSha256": "c81bcdc42e7c9e39924b50d9b239ddda69a6ae36eb3d95507016ac5fc96ab459",
+    "originalSha256": "6cf0d666a87af3f9bdbbe035b48e123fc017baad570278ed04b61f5a88fe92ed"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-chromium-390.png",
+    "testSha256": "8c3fbe2aedeebeddbdb591d9801ad10939ad79b81278a9e6118bc1344bd40caa",
+    "originalSha256": "0f99fe34b3b943d4482a55c9060d4ebb6f75d9f4d7ff209503b82a96f47fef69"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-feedback-eenheid-chromium-1280.png",
+    "testSha256": "192a3d72eb7c86848a177c06fbe6d83fcd2ee08c6e94dc39f4594f1c1330fbad",
+    "originalSha256": "f909c0365e5c3913d30fec4a42fed68b9c751f58ae922b40440041670e06ceae"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-feedback-eenheid-chromium-390.png",
+    "testSha256": "433a2423c6ca70ac7e0831ad797ee545c6016ec2ef86396f4849e38f9002a8ab",
+    "originalSha256": "cd71dda93848c9be6c6ca76114090edb1c5d66b10925e1cbb91655e6ca9b863a"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-feedback-goed-chromium-1280.png",
+    "testSha256": "df1ce937de47702403771475b01396e0bbb4c33e6b2028cced091eeda95e6ad8",
+    "originalSha256": "bd8e60072afb602b85e4ca4f0c8dac87e324fd9baed5c6695992fbba963e45ab"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-feedback-goed-chromium-390.png",
+    "testSha256": "95f116f649b647ca5fadfd5287729838a48a12bba55289c233429ee4ed7064ac",
+    "originalSha256": "03053946b0f868ff0fd14c622c1ea4f60c1ff7d0e38c0c0ed33f2ca949773ec2"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-vast-veld-chromium-1280.png",
+    "testSha256": "19a2dcc8b057e098fa7d09ac3ff8015a1acf578edabeaa4cd9df9d7d17344705",
+    "originalSha256": "8e976aa49a8d86b891f6c7c872ee1efbd5b29bbd056ea08f8f2b39d287b84f6c"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.007-vast-veld-chromium-390.png",
+    "testSha256": "7edbb3dd874893fe390e0fcc0fa2f41fb4f27a5642418692e5b80b9cc11f8ba4",
+    "originalSha256": "fe7b0a887732fe392fcf3f1b965db91ef4913e84e7c62b6ca5193752591240f6"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-chromium-1280.png",
+    "testSha256": "41ae56fac88abfd84511c75915b389dc6ee7c3d141da75feb3d84311c4c085ed",
+    "originalSha256": "0d1faa7984d2152c9e777fd9b4dcc63da84369de1328c571d473df188d33a001"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-chromium-390.png",
+    "testSha256": "beb64b31a9ee5dda14690a3e22c38a816c3ecb21d4d451fbcf74c625e3e15621",
+    "originalSha256": "c3429e750897d9ef18328fca4a85ab27775282c5c30cef5a7978ff803ce282d9"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-feedback-eenheid-chromium-1280.png",
+    "testSha256": "dc78415fe7dad59c89e7963f7e6f3cb9b99eca0cd61282ea7034747dc395ccb0",
+    "originalSha256": "d9c38af7216d463f418915046372985eb8cbf764714dc6f877fe19e29e877b6a"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-feedback-eenheid-chromium-390.png",
+    "testSha256": "851c95dd0331c017e358936da6c16be2c4f92e18d8398b7729b7d618f683eace",
+    "originalSha256": "97c4a249272283b6b4e3b00616e7c6acad830c9887d8123916642d2f514814a1"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-feedback-goed-chromium-1280.png",
+    "testSha256": "f484b1a602f89fd745d9751214f6f1b1ceb0de61018d57c89ae73f1a62d5ffc8",
+    "originalSha256": "db7af7104763ecc0f5dcad3a041c0a45b02ba2e1bf50cfdef6dd25d170e75d12"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-feedback-goed-chromium-390.png",
+    "testSha256": "f63e2bd0eeb54b4202e78ab1cd5dc83dd9ebf28abee4c0070fae43f6129809c9",
+    "originalSha256": "7dfcfb906eb554a4349f9bf0b9eba339fdd4a5b66b59e064647324311558e2db"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-vast-veld-chromium-1280.png",
+    "testSha256": "86e4fe55b822bd86eb01778ecf7a6d3c0e49bda7527630caf2ffd7f159a126ea",
+    "originalSha256": "a14bf2a5525c2be63bddda353b5dda6ea9cfda5ebdf83987bd96efb63bfd59ef"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.m.021-vast-veld-chromium-390.png",
+    "testSha256": "005845ee051132c648932e5b5850add21034d4ecb07ff91c0ff682046dc7ee06",
+    "originalSha256": "a1ca8da138e7cdad29ceecb4b99716cadf0fd1fd4f9abc82222367c4806e08d9"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-chromium-1280.png",
+    "testSha256": "d3357ac4524b1f9936686bd1a754063db91b88fedaae13d90f1481228519c504",
+    "originalSha256": "43a134686e120037cda28862631c27aec99ac1643feb19eefe77c8d49cb9345a"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-chromium-390.png",
+    "testSha256": "1e4c59f13075fad262299320a920698f25c1e2c22870b86d9993c65a7c47ad82",
+    "originalSha256": "4d9a936637aabcc0655b7bd0899d2747227ff402f117815392db52eeb3575a66"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-feedback-eenheid-chromium-1280.png",
+    "testSha256": "79e7ed65c1fcfcf812d4e473c9523c6f37cadd80c5edf67d115285a23afdd277",
+    "originalSha256": "a9110e95da447b113fd718e862f83c91df1608cbe179f8fc6c04ee1e4f42c6c8"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-feedback-eenheid-chromium-390.png",
+    "testSha256": "15cec7befd358a0e82e2f28df43c272d6de0c6eaf0f3cb759d8cef0e747fd5b3",
+    "originalSha256": "fbf4aa60f785cc8a435730d30bc47cebf4dae5aa79b2f40c884ad7a195598824"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-feedback-goed-chromium-1280.png",
+    "testSha256": "a2bff7ec5b12b42af67b71002adff67bc3638350b29273c9c373f7cc9e639d42",
+    "originalSha256": "6bcd3c1237a3016b490711275097944b24b7a6ef3de6e6e78ea318f11f92a2ae"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-feedback-goed-chromium-390.png",
+    "testSha256": "d407f57fddd74c93b09dd858a8a162d8c0a83deab5a5b2f05d42f0097be2b818",
+    "originalSha256": "f24bef3cada1285836ab3b25b08776a20a8fde1a200286d35a70d5469c46291e"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-vast-veld-chromium-1280.png",
+    "testSha256": "f633b08447f8dbd14260feef89d3d4b7419bde93ce53bccc269a8f022d9c2f3c",
+    "originalSha256": "040fb860fa06c568cf988490ca5201c73255103d80f7d243a42e37dd90ee7cc8"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.024-vast-veld-chromium-390.png",
+    "testSha256": "c85d75c8b25d166fc40dbfe2bd6029eab8a40fd3ab11f28fa337977c25732672",
+    "originalSha256": "166afdbd83c3ddb3431b4652558b09a6f3751a84b9579f6e1ea2f459a3bbb424"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-chromium-1280.png",
+    "testSha256": "cb22e179174405c688e5057719991ac6891fa9e89b789bcae73e6a691f9debc7",
+    "originalSha256": "64fa9edba93fe896730d659647b982fd87a9a55adb785d38053e60e3f25b2457"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-chromium-390.png",
+    "testSha256": "49c9be758e878256dc93410c89b309f3d1d3a4005b54770aa94946e8ee3b571a",
+    "originalSha256": "7961fe06a65be6fa553bee2adf6fc6378f249449b28853b0f28ac3e0f17dbbb1"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-feedback-eenheid-chromium-1280.png",
+    "testSha256": "de0d7fd38bcfc670893b0f01ca5e8388c0f49c4b35238637e27e7a953d0cbfb1",
+    "originalSha256": "aa3bc89b16884a047278fdf703824cb9d6083b03e2eb4225a9a095a7aed98ddc"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-feedback-eenheid-chromium-390.png",
+    "testSha256": "70691b6a2f9c68204a2bff228e622c0554854ebb13fc12692b11738afd220f51",
+    "originalSha256": "863ae4f06a4e5d0ae36e802f1e558ad8e4881af470e578e62b494a96f5fa4c33"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-feedback-goed-chromium-1280.png",
+    "testSha256": "bb01264bcb46a7391ff68db49dc9de75eb4864eb4f4f5abecb8ce10febb2074d",
+    "originalSha256": "6ac0311a2d2abaecf3aaaa4b5f666abb42967eea754d13335b94c20083cb11a6"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-feedback-goed-chromium-390.png",
+    "testSha256": "ba91a0765df96174ecc6b28deeacc38a509166ed4eb5a3772c79d46ed470dbdd",
+    "originalSha256": "17d923b2b2da0a08b6ab7e50c9a0538bfd6adcfb7615d1c834e0676e0dfd9206"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-vast-veld-chromium-1280.png",
+    "testSha256": "29156537fd302c08ac489fb332d083d8d2f6d280358c6707f3e42fb07f785366",
+    "originalSha256": "5a117ceee10c78059b420a16a577b291efd30f79304c54a645e4d99dae6bb40c"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/rk.v.025-vast-veld-chromium-390.png",
+    "testSha256": "249eff3def136a5e4bcc996495ebe9d1326a65c80bf37c8a03fa787e8e979159",
+    "originalSha256": "9916d2dcd24db2c216ce6a52c065acaba6b227eb73297cfe6292f548e853f775"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/tijd-exacte-breuk-chromium-1280.png",
+    "testSha256": "60242d1294dfe7c338359c7b556d43c9c44500b4186cbcb181aff475fb9fd949",
+    "originalSha256": "8530a3caf24ffb1384ea86d9b3593d54b971ca8daf42057c3419ec2e8a6bd8ba"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief/tijd-exacte-breuk-chromium-390.png",
+    "testSha256": "01e9b66e16ed8279467fd36f56de51b3257a0dcd472c651328b20ecb05579e9d",
+    "originalSha256": "aca1e4eb40d53092f2bb220f0989690360146b9227dd980bddad3a8ce366e8b4"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.003-chromium-1280.png",
+    "testSha256": "22f2a51eb49289018c72965e68bdd57c52e08a04b888a2abfd0bc323b2cc322f",
+    "originalSha256": "50d11b3dfe13247af8f7775e25fe6445317fd9958b89dcfcbdacf2265479168c"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.003-chromium-390.png",
+    "testSha256": "6b19d447254ae02dfb6962325a66cc9b377592469a75328154da1db57f495701",
+    "originalSha256": "5bdfcf9a85f4b22a6292344f8b3821c6d08fa37e0c40e3fb771d5bb91c8d7c70"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.003-webkit-1280.png",
+    "testSha256": "3d27bcae769de3de6555630b11e039e1a25b11b66618aa1f4f67547c97550fe2",
+    "originalSha256": "64de6a92614ee85dc6d98993f61ffe2e6d10dad0a8772ee6b9a12caf8b8f88da"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.003-webkit-390.png",
+    "testSha256": "802a225bfd96fbcd02c43518f7da53c7a4e4e47ce8079a1daf83099a32eb1bf6",
+    "originalSha256": "e05aa770bace8d782be71d9c1f607e1e21865704212f6410427dfa2c3f43b5c5"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.004-chromium-1280.png",
+    "testSha256": "d500f18c81f82f8992390cdbcc3b82506100eda7bf1e4937bf8b3ceda2d68860",
+    "originalSha256": "a6eab64fa9281d284384977f44e553b67f82505450cb0026e84aa0c9a0cf1f0e"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.004-chromium-390.png",
+    "testSha256": "2b23497b0e8b520ce444f75007dc6d185bbe7a25ee0621362dff6c6d9b42dbf8",
+    "originalSha256": "a933665cb6187fc6da591bef94f1eed6d5e7291ff5494bda571652e70d1b21bc"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.004-webkit-1280.png",
+    "testSha256": "5b17f988e5598996ed45eb9ce531bf4fd7e42ddb175f07ebb60348250a645a2a",
+    "originalSha256": "7e729680a385e73a246b2883a68f39424f235c0ee216396ebe704772b5c6b964"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.004-webkit-390.png",
+    "testSha256": "dbc17a7731a77e4532404771b41aa70da141e0b2214484184caf678275508a03",
+    "originalSha256": "96cc20218cd6187a20a481c381f3ebf70fe5c304fa560ee775df1e3d74cdea1f"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.005-chromium-1280.png",
+    "testSha256": "02316d605e635d4ded478cd3f21abdb7c5de93f2ef440896572f1e51b3c7a5ea",
+    "originalSha256": "ce7e1543a1b156ba9f6d78d8ac6fc373be28b33331df2aabb2f92d7be1a605de"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.005-chromium-390.png",
+    "testSha256": "158889ea4103b025fddafcc637de570962a2e69b9cbc385a13615c4d4c2ad86b",
+    "originalSha256": "12541ad0bcc9f62ff9b5932c17133e727fdeaefa5612ebefce6a1c2fc6671075"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.005-webkit-1280.png",
+    "testSha256": "afdf97a59a4886b61de7bd0fdcda26bbda4e3ad41bcf66421df2536563e3167e",
+    "originalSha256": "d0769bd30c7965cb900fefa91050185b4b48cd4018095dd81c5d8722d6994640"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.005-webkit-390.png",
+    "testSha256": "47233d16dd1b4185d46231012be0b93200719e8a15a17157bda458d142df76bd",
+    "originalSha256": "101f0d281b2cb9a14864c1e7acb80d40b6d16801c5b7ca221d55184124546ea4"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.006-chromium-1280.png",
+    "testSha256": "78b21cf0128f6d6370c4190ff52206dd8d9e02e172eac5491f94c3617fde8b31",
+    "originalSha256": "0c635b017bb5b2dd0d21efb82353bee34d6236983ba0833efa7d62e4066a6fb9"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.006-chromium-390.png",
+    "testSha256": "20fb1be5fef460f0134e191a301b922ca6c55c1e50d3e73df685b0083650e54f",
+    "originalSha256": "2b2e84787e2b64179645fa5103f1b93319941a17eb5ce870b01215f1741f3154"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.006-webkit-1280.png",
+    "testSha256": "06bd689895ca9c42657a8f82bbb8a277b005da0c67fb2be50120cd352544cde3",
+    "originalSha256": "9f1c350be9d8aa400e463a20e4ace18bc7d62ec9301a52eb113e88f51f85fa07"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.006-webkit-390.png",
+    "testSha256": "e10aec8cd0ef06d3655a8652ad0be7da0736545cd24e708dbf0fbf033e83418d",
+    "originalSha256": "e8ca9c7083b6adc32bcb153129fa0f9ce2c19b1585f6dc1641d4e87a1470f11a"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.007-chromium-1280.png",
+    "testSha256": "3faf44fd9208b5ff3c656674f8d3d2d92d09a9069c5a013b9400a3affef88e4b",
+    "originalSha256": "516b0a68b0f15286767aa7b2c80fa2e0ab6717c2a91e22d62923a8cfd509a8a4"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.007-chromium-390.png",
+    "testSha256": "fce4008d38012e3a7e31c7da3bc729e94bb695c4152c42f3429bcba5a97b65a4",
+    "originalSha256": "1be185c774df3e4eb456297e706a8091a0a93063c08b54f3ee1d37a0e3bc0efd"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.007-webkit-1280.png",
+    "testSha256": "9b7da551425fa3ce10653d1592091f39ce104e30e6745b4dd94666bad4741306",
+    "originalSha256": "3d4da46f295e9bc50904d2a9498b8dfc512a9db39bf091ebb16666b49f6f7aec"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.021-chromium-1280.png",
+    "testSha256": "f8c0be3cd3e4543afc9c21bdd784306e43293fee87a07c4540c8c372bf83e424",
+    "originalSha256": "b21bf99ca578dd6ab94f70103fc324974a2a1c577084b16952919ce9166fe6ab"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.021-chromium-390.png",
+    "testSha256": "b108e60a19c8d05074526377ef5ef274763c567fc1f13ddad5d9d93da0a684e1",
+    "originalSha256": "57ea0bddc9eb89379bd193af546a3c923100d015c276c8ca709db61331e4383a"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.m.021-webkit-1280.png",
+    "testSha256": "ab7ed2e475e98fa08b0822e50bb27016cf4fb237041839d163a76383e89395c0",
+    "originalSha256": "0b63c30bffa8e48158a22a02af2c48e70be3966c977a3ecca0600780c526c98c"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.024-chromium-1280.png",
+    "testSha256": "555a3e04eb03bf16868f276ce7b40dfba89151fba6f7cbb314e59404f02bb9c1",
+    "originalSha256": "31054fbf3a91ef78ac1342e2eafe8462165b884ae732b7ce441d89c4e0479d14"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.024-chromium-390.png",
+    "testSha256": "c2c3c1889960621cc69ab5a13de4256c51205a799e599f57d5e3ab3bd56b4819",
+    "originalSha256": "9e298666ea3308b1a88c46d7a9a33e4e7f0ab288214bef58925b48b890e6b4ac"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.024-webkit-1280.png",
+    "testSha256": "dce21a99d6d26e6db6215ae95d3d6a1162edabfce159995a47a99801fdb91bb9",
+    "originalSha256": "f7ce16dab43792ada295d5c304ba21ea9e26407d3b3bf8db6f4647b816195efc"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.024-webkit-390.png",
+    "testSha256": "b2151a22d0cc3f692ef7080e8c255ce9cb3c761d51410bef35ab0326c7bb2e98",
+    "originalSha256": "c583ef84cdcbb0feb5a55eed72b1983e3f85dc1afef66455320eded1d690973c"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.025-chromium-1280.png",
+    "testSha256": "3f7ecb8228e2d6e7b1bc6231b038ee945f6231f1564974a66aca5a2ac537005f",
+    "originalSha256": "b197ef0fc11f4004780f1fdeaac7d8b25b2e77f98d570b15c6c08b2697de6017"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.025-chromium-390.png",
+    "testSha256": "d5dab224c3374ece39ad6b4ba39a6da6c1e4ad7b776211171b1b26bb3ee35cd7",
+    "originalSha256": "2cb26ae7a68381a9e51370645c7d787b6ef79bb8340ab68ca080ede287855c5a"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.025-webkit-1280.png",
+    "testSha256": "0b3a795466803d750604d43016ae27501360a98ab16631417129c92586f64730",
+    "originalSha256": "495be8cb7a5c7ba4bd31567b33654f8a00e81a5c7862d2254bc859ea2e26bf95"
+  },
+  {
+    "path": "overdracht/rekenlab-bouwronde4e-integratie/beelden/rk.v.025-webkit-390.png",
+    "testSha256": "5c7770496e9ab946152f99f22538e10732a31d272c47bebe9697551db02d7220",
+    "originalSha256": "71c60dd6f35aaaf492a1fa352d83569a5da310b3783eedc372edcda99d02feaa"
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-chromium-1280.png",
+    "testSha256": "57320dc67eb98818b0ae428b6ca813acbd0e29547e24f02eaa4914ce3f2d7189",
+    "originalSha256": "fe251f6676fe5e138587f45ac044551ab6b45756dc2d23cd4ee66a369fc778a1"
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-chromium-390.png",
+    "testSha256": "1da2aa6f0fcc3c18b7d44c1292f185ec79b4437661ff0200d3e4cea13b1af60a",
+    "originalSha256": "f269acfc2a07c58e25e94599eed38adf4171e9a832aacd93291a001c2080340f"
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-webkit-1280.png",
+    "testSha256": "ead107f956ffa7bbde04880cc4fd371e228afaca64d3f854edcdeaae94d5a1e1",
+    "originalSha256": "1c3045377112a32794ec87fb58dd472a219e4c7f3dc78686ea86a3a3dfc8a758"
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-webkit-390.png",
+    "testSha256": "6f6789f85d30a42b99f48c284703b5226a039f61c806dff40aa9b2b080b4a6e7",
+    "originalSha256": "8bdbb7361d90401e42a09f88df1a29e1b6a26a64b8a843670f711da4daf878db"
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-chromium-375.png",
+    "testSha256": "11ff82e380d8cf68dd207ff15f05e78f6266b458c985c6f633314b5ac7e9b737",
+    "originalSha256": null
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-chromium-430.png",
+    "testSha256": "e8323978082bafd52939564c655be508be3cf669aa2e61c84d005fe964664a2d",
+    "originalSha256": null
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-webkit-375.png",
+    "testSha256": "a8df74fdbc4d15c10175bf5a64f2ea2c4b243645dce54185afc9b583b8ae7574",
+    "originalSha256": null
+  },
+  {
+    "path": "overdracht/rekenlab-taal-antwoordvormen/beelden/rest-decimaal-webkit-430.png",
+    "testSha256": "3e71571a195ea0a9713ad6df83415b9cb3605098b078d95ceb6f40b62fc9f0e3",
+    "originalSha256": null
+  }
+]
