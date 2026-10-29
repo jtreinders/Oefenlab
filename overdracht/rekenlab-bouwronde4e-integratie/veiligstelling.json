@@ -1,0 +1,187 @@
+{
+  "checkpoint": "5ddcd44",
+  "remoteDocumentation": "cff92df",
+  "preservedScreenshots": 68,
+  "results": [
+    {
+      "entry": "beloningen",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "bronmatrix",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "bronnen-4a-4d",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "browser-eenheden-definitief",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "browser-eenheden-eindcontrole",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "browser-eenheden-notatie",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "browser-eenheden-vrijgave",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "browser-historie",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "browser-meten-eerste",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "browser-meten-vast",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "browser-opslag-toetsenbord",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "historie-v22-v26",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "modellen-definitief",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "modellen-eerste",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "planner-seeds",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenhuis-browser-permanent-bonus",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenhuis-browser-phase5a",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenhuis-browser-phase5b",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenhuis-browser-phase5c",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenhuis-browser-phase5g",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenhuis-browser",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenlab-browser-decimals",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenlab-browser-language",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "rekenlab-browser",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "repository",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "runtime-definitief",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "runtime-eerste",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "runtime-final",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "runtime-foutpatronen",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "runtime-g3",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "runtime-getoetst",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "runtime-natuurlijke-start",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "runtime-tweede",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "runtime-uitgebreid",
+      "exit": 1,
+      "classification": "eerdere diagnose, geen vrijgavebewijs"
+    },
+    {
+      "entry": "runtime-volledige-cellen",
+      "exit": 0,
+      "classification": "afgerond"
+    },
+    {
+      "entry": "v27-voor-versiekeuze",
+      "exit": 0,
+      "classification": "afgerond"
+    }
+  ]
+}

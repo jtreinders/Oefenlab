@@ -8,7 +8,7 @@ async function main(){
  const {Practice}=await load('site/wiskunde/rekenlab/session.mjs');
  const {skills,measureIds}=await load('site/wiskunde/rekenlab/skills.mjs');
  const {solve,answerFromPublic}=await load('bronnen/rekenlab/bouwronde4e/tests/orakel.mjs');
- const out=path.join(root,'overdracht/rekenlab-bouwronde4e-integratie/beelden');await fs.mkdir(out,{recursive:true});
+ const out=path.join(root,'overdracht/rekenlab-bouwronde4e-integratie/beelden-definitief');await fs.mkdir(out,{recursive:true});
  const server=spawn(process.env.PYTHON||'python3',['-u','-c',"import http.server,functools,sys;http.server.test(HandlerClass=functools.partial(http.server.SimpleHTTPRequestHandler,directory=sys.argv[1]),ServerClass=http.server.ThreadingHTTPServer,port=0,bind='127.0.0.1')",path.join(root,'site')]);server.stderr.on('data',()=>{});
  let browser,checks=0,serial=0;
  try{
@@ -41,14 +41,27 @@ async function main(){
      await pg.locator('#reset').click();await pg.locator('#answer').fill(value+' kg');await pg.locator('#answer').press('Enter');await pg.locator('#feedback').filter({hasText:/vaste eenheid/}).waitFor();
      assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.results),results);
      // Actuele tweede antwoordvorm en rustig beeld vanaf de paginabovenkant.
-     p.session.pending.variant=skills[id].variants.at(-1);p.internal=null;q=p.question();
+     const alternateSeed=p.session.pending.seed;
+     p.start({skillIds:[id],sessionId:`units-alternate-${++serial}`,seed:1,now:1000});
+     Object.assign(p.session.pending,{variant:skills[id].variants.at(-1),seed:alternateSeed});p.internal=null;q=p.question();
      await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor();
      const alternate=answerFromPublic(q);
      if(q.data.options)await pg.locator(`[data-choice="${alternate}"]`).click();else await pg.locator('#answer').fill(alternate);
-     assert.ok((await pg.locator('footer').innerText()).includes(`${Object.keys(skills).length} vaardigheden`));
+     assert.ok((await pg.getByText('Deze proef bevat',{exact:false}).innerText()).includes(`${Object.keys(skills).length} vaardigheden`));
      await pg.evaluate(()=>scrollTo(0,0));await pg.waitForFunction(()=>scrollY===0);
      await pg.screenshot({path:path.join(out,`${id}-${engine.name()}-${width}.png`),fullPage:true});
      await pg.locator('#check').click();await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
+     if(id==='rk.m.021'){
+      let exact;p.start({skillIds:[id],sessionId:`units-exact-time-${++serial}`,seed:1,now:1000});p.session.pending.variant=skills[id].variants.at(-1);
+      for(let seed=0;seed<500;seed++){p.session.pending.seed=seed;p.internal=null;q=p.question();exact=solve(q);if(q.data.fixedUnit==='uur'&&exact.kind==='number'&&exact.value.d%3n===0n)break;}
+      assert.equal(q.data.fixedUnit,'uur');assert.equal(exact.value.d%3n,0n);
+      await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor();
+      await pg.locator('#fraction-keyboard').click();await pg.keyboard.type(answerFromPublic(q));
+      await pg.reload();await pg.locator('#prompt').waitFor();assert.equal(await pg.locator('#answer').inputValue(),answerFromPublic(q));assert.equal(await pg.locator('#answer').getAttribute('inputmode'),'text');
+      await pg.evaluate(()=>scrollTo(0,0));await pg.waitForFunction(()=>scrollY===0);await pg.screenshot({path:path.join(out,`tijd-exacte-breuk-${engine.name()}-${width}.png`),fullPage:true});
+      await pg.locator('#answer').press('Enter');await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
+      console.log(`PASS ${engine.name()} ${width}px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd`);
+     }
      assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;console.log(`PASS ${engine.name()} ${width}px ${id}: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden`);
     }
     assert.deepEqual(errors,[]);await ctx.close();

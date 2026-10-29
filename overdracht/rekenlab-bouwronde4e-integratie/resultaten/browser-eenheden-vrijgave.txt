@@ -1,0 +1,17 @@
+PASS chromium 390px rk.m.003: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.004: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.005: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.006: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'1/101/6' !== '1/6'
+
+    at main (/workspace/Oefenlab-4e-integratie/bronnen/rekenlab/bouwronde4e-integratie/browser-eenheden-notatie.cjs:58:70) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '1/101/6',
+  expected: '1/6',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

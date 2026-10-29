@@ -1,0 +1,1807 @@
+{
+  "generatorVersion": "2.8.0",
+  "activeSkills": 60,
+  "historicalBoundary": {
+    "generatorVersion": "2.7.0",
+    "activeSkills": 52,
+    "cohort": {
+      "a.mul": [
+        "direct",
+        "context"
+      ],
+      "a.divide": [
+        "direct",
+        "inverse"
+      ],
+      "a.missing": [
+        "left",
+        "right"
+      ],
+      "a.remainder": [
+        "direct",
+        "context"
+      ],
+      "a.context": [
+        "multiply",
+        "divide"
+      ],
+      "a.order": [
+        "product-first",
+        "parentheses"
+      ],
+      "b.recognize": [
+        "strip",
+        "numberline"
+      ],
+      "b.equivalent": [
+        "expand",
+        "missing",
+        "denominator"
+      ],
+      "b.simplify": [
+        "proper",
+        "improper"
+      ],
+      "b.compare": [
+        "same",
+        "different",
+        "same-numerator",
+        "benchmark"
+      ],
+      "b.order": [
+        "ascending",
+        "descending"
+      ],
+      "b.add": [
+        "same",
+        "different"
+      ],
+      "b.subtract": [
+        "same",
+        "different"
+      ],
+      "b.quantity": [
+        "direct",
+        "context"
+      ],
+      "c.read": [
+        "row",
+        "context"
+      ],
+      "c.fill": [
+        "next",
+        "gap"
+      ],
+      "c.point": [
+        "one",
+        "two"
+      ],
+      "c.formula": [
+        "regel",
+        "verband"
+      ],
+      "c.graph": [
+        "regel",
+        "verband"
+      ],
+      "c.interpret": [
+        "value",
+        "growth"
+      ],
+      "rk.g.003": [
+        "digit-value",
+        "place-transform"
+      ],
+      "rk.g.004": [
+        "compare",
+        "order"
+      ],
+      "rk.g.006": [
+        "round-direct",
+        "choose-rounded"
+      ],
+      "rk.g.007": [
+        "direct-fact",
+        "missing-number"
+      ],
+      "rk.g.008": [
+        "sum",
+        "missing-addend"
+      ],
+      "rk.g.009": [
+        "difference",
+        "missing-number"
+      ],
+      "rk.g.002": [
+        "word-to-number",
+        "number-to-name-choice"
+      ],
+      "rk.g.005": [
+        "read-mark",
+        "missing-label"
+      ],
+      "rk.g.036": [
+        "cijferwaarde",
+        "samenstellen",
+        "gelijkwaardig"
+      ],
+      "rk.g.037": [
+        "vergelijken",
+        "kiezen",
+        "aflezen",
+        "stap",
+        "plaatsen"
+      ],
+      "rk.g.038": [
+        "afronden",
+        "grensgeval",
+        "beoordelen",
+        "grens"
+      ],
+      "rk.g.039": [
+        "optellen",
+        "aftrekken",
+        "ontbrekend",
+        "handig",
+        "context"
+      ],
+      "rk.g.042": [
+        "maal",
+        "delen",
+        "ontbrekend",
+        "plaatswaarde"
+      ],
+      "rk.g.040": [
+        "product",
+        "missing",
+        "estimate",
+        "context"
+      ],
+      "rk.g.041": [
+        "exact",
+        "round",
+        "context"
+      ],
+      "rk.g.043": [
+        "to-decimal",
+        "to-fraction",
+        "equivalent",
+        "approximate"
+      ],
+      "rk.v.001": [
+        "relatie",
+        "referentie"
+      ],
+      "rk.v.002": [
+        "gelijke",
+        "afwijkende"
+      ],
+      "rk.v.003": [
+        "vooruit",
+        "schaalstap"
+      ],
+      "rk.v.004": [
+        "direct",
+        "omgekeerd"
+      ],
+      "rk.v.005": [
+        "beoordelen",
+        "verklaren"
+      ],
+      "rk.v.007": [
+        "geheel",
+        "aanvullen"
+      ],
+      "rk.v.009": [
+        "basis",
+        "duiden"
+      ],
+      "rk.v.010": [
+        "viertal",
+        "aanvullen"
+      ],
+      "rk.v.011": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "rk.v.012": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "rk.v.013": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "rk.v.014": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "rk.v.015": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "rk.v.016": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "rk.v.017": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "rk.v.018": [
+        "rekenen",
+        "beoordelen"
+      ]
+    }
+  },
+  "added": [
+    "rk.m.003",
+    "rk.m.004",
+    "rk.m.005",
+    "rk.m.006",
+    "rk.m.007",
+    "rk.m.021",
+    "rk.v.024",
+    "rk.v.025"
+  ],
+  "inactive": [
+    "rk.m.001",
+    "rk.m.002",
+    "rk.m.010",
+    "rk.v.008"
+  ],
+  "skills": {
+    "a.mul": {
+      "id": "a.mul",
+      "module": "A",
+      "label": "Vermenigvuldigen met tafels",
+      "prerequisites": [],
+      "variants": [
+        "direct",
+        "context"
+      ]
+    },
+    "a.divide": {
+      "id": "a.divide",
+      "module": "A",
+      "label": "Exact delen",
+      "prerequisites": [
+        "a.mul"
+      ],
+      "variants": [
+        "direct",
+        "inverse"
+      ]
+    },
+    "a.missing": {
+      "id": "a.missing",
+      "module": "A",
+      "label": "Ontbrekende factor",
+      "prerequisites": [
+        "a.mul"
+      ],
+      "variants": [
+        "left",
+        "right"
+      ]
+    },
+    "a.remainder": {
+      "id": "a.remainder",
+      "module": "A",
+      "label": "Delen met rest",
+      "prerequisites": [
+        "a.divide"
+      ],
+      "variants": [
+        "direct",
+        "context"
+      ]
+    },
+    "a.context": {
+      "id": "a.context",
+      "module": "A",
+      "label": "Een bewerking kiezen",
+      "prerequisites": [
+        "a.mul"
+      ],
+      "variants": [
+        "multiply",
+        "divide"
+      ]
+    },
+    "a.order": {
+      "id": "a.order",
+      "module": "A",
+      "label": "Bewerkingsvolgorde",
+      "prerequisites": [
+        "a.mul"
+      ],
+      "variants": [
+        "product-first",
+        "parentheses"
+      ]
+    },
+    "b.recognize": {
+      "id": "b.recognize",
+      "module": "B",
+      "label": "Breuken herkennen",
+      "prerequisites": [],
+      "variants": [
+        "strip",
+        "numberline"
+      ]
+    },
+    "b.equivalent": {
+      "id": "b.equivalent",
+      "module": "B",
+      "label": "Gelijkwaardige breuken",
+      "prerequisites": [
+        "b.recognize"
+      ],
+      "variants": [
+        "expand",
+        "missing",
+        "denominator"
+      ]
+    },
+    "b.simplify": {
+      "id": "b.simplify",
+      "module": "B",
+      "label": "Breuken vereenvoudigen",
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "variants": [
+        "proper",
+        "improper"
+      ]
+    },
+    "b.compare": {
+      "id": "b.compare",
+      "module": "B",
+      "label": "Breuken vergelijken",
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "variants": [
+        "same",
+        "different",
+        "same-numerator",
+        "benchmark"
+      ]
+    },
+    "b.order": {
+      "id": "b.order",
+      "module": "B",
+      "label": "Breuken ordenen",
+      "prerequisites": [
+        "b.compare"
+      ],
+      "variants": [
+        "ascending",
+        "descending"
+      ]
+    },
+    "b.add": {
+      "id": "b.add",
+      "module": "B",
+      "label": "Breuken optellen",
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "variants": [
+        "same",
+        "different"
+      ]
+    },
+    "b.subtract": {
+      "id": "b.subtract",
+      "module": "B",
+      "label": "Breuken aftrekken",
+      "prerequisites": [
+        "b.equivalent"
+      ],
+      "variants": [
+        "same",
+        "different"
+      ]
+    },
+    "b.quantity": {
+      "id": "b.quantity",
+      "module": "B",
+      "label": "Breuk van een hoeveelheid",
+      "prerequisites": [
+        "a.divide",
+        "b.recognize"
+      ],
+      "variants": [
+        "direct",
+        "context"
+      ]
+    },
+    "c.read": {
+      "id": "c.read",
+      "module": "C",
+      "label": "Tabel aflezen",
+      "prerequisites": [],
+      "variants": [
+        "row",
+        "context"
+      ]
+    },
+    "c.fill": {
+      "id": "c.fill",
+      "module": "C",
+      "label": "Tabel aanvullen",
+      "prerequisites": [
+        "c.read"
+      ],
+      "variants": [
+        "next",
+        "gap"
+      ]
+    },
+    "c.point": {
+      "id": "c.point",
+      "module": "C",
+      "label": "Punten plaatsen",
+      "prerequisites": [
+        "c.read"
+      ],
+      "variants": [
+        "one",
+        "two"
+      ]
+    },
+    "c.formula": {
+      "id": "c.formula",
+      "module": "C",
+      "label": "Formule naar tabel",
+      "prerequisites": [
+        "c.fill",
+        "a.mul"
+      ],
+      "variants": [
+        "regel",
+        "verband"
+      ]
+    },
+    "c.graph": {
+      "id": "c.graph",
+      "module": "C",
+      "label": "Lineaire grafiek tekenen",
+      "prerequisites": [
+        "c.formula",
+        "c.point"
+      ],
+      "variants": [
+        "regel",
+        "verband"
+      ]
+    },
+    "c.interpret": {
+      "id": "c.interpret",
+      "module": "C",
+      "label": "Grafiek interpreteren",
+      "prerequisites": [
+        "c.read"
+      ],
+      "variants": [
+        "value",
+        "growth"
+      ]
+    },
+    "rk.g.003": {
+      "id": "rk.g.003",
+      "module": "G",
+      "label": "Plaatswaarde van gehele getallen",
+      "prerequisites": [],
+      "variants": [
+        "digit-value",
+        "place-transform"
+      ],
+      "tiers": [
+        "0–99: eenheden/tientallen; standaardontbinding, samenstellen met gegeven posities, nul heeft waarde nul.",
+        "0–999: honderden en nul op een positie; dezelfde opdrachtvormen met expliciet H/T/E.",
+        "0–9999: wisselende doelpositie, meerdere nulposities en hergroepering zoals 3 honderden + 12 tientallen + 7 eenheden; alle bewijsstructuren bereikbaar.",
+        "0–99999: standaard en niet-standaard ontbinding binnen gegeven plaatswaarden; terug van plaatswaarden naar getal zonder tussenposities te vergeten.",
+        "0–999999: gecombineerde plaatswaardetransformaties met hergroepering over twee posities; eenvoudige ankers blijven mogelijk."
+      ]
+    },
+    "rk.g.004": {
+      "id": "rk.g.004",
+      "module": "G",
+      "label": "Gehele getallen vergelijken en ordenen",
+      "prerequisites": [
+        "rk.g.003"
+      ],
+      "variants": [
+        "compare",
+        "order"
+      ],
+      "tiers": [
+        "0–20: twee waarden vergelijken, korte oplopende/aflopende lijsten en gelijkheid; geen onbekend rekenresultaat vergelijken.",
+        "0–100: verschillend aantal cijfers, nul en getallen met omgewisselde cijfers; lijsten van drie.",
+        "0–1000: zelfde/andere cijfers, eerste beslissende positie verder rechts, drie à vier waarden; alle vijf bewijsstructuren bereikbaar.",
+        "0–10000: nabije waarden met interne nullen, vier à vijf waarden; richting expliciet en afwisselend.",
+        "0–1000000: rangorde met lange gemeenschappelijke prefix, vier tot zes waarden; niet alleen grotere afstand tussen de waarden."
+      ]
+    },
+    "rk.g.006": {
+      "id": "rk.g.006",
+      "module": "G",
+      "label": "Gehele getallen afronden",
+      "prerequisites": [
+        "rk.g.003"
+      ],
+      "variants": [
+        "round-direct",
+        "choose-rounded"
+      ],
+      "tiers": [
+        "0–100 op tientallen; beide buuruitkomsten en exacte veelvouden met duidelijke doeleenheid.",
+        "0–1000 op tientallen of honderdtallen; de afrondingseenheid wisselt, ook overschrijding van een honderdgrens.",
+        "0–10000: beslissend cijfer lokaliseren, verder-rechts-cijfers negeren voor halve grens; lager/hoger/precies-half allemaal bereikbaar.",
+        "0–100000: doeleenheid als expliciete plaatswaarde in korte functionele context; leerling kiest niet zelf de nauwkeurigheid.",
+        "0–1000000: verschillende afrondingseenheden en overgang naar nieuwe leidende plaatswaarde, bijvoorbeeld 999500 naar 1000000 op duizendtallen."
+      ]
+    },
+    "rk.g.007": {
+      "id": "rk.g.007",
+      "module": "G",
+      "label": "Optel- en aftrekfeiten tot 20",
+      "prerequisites": [],
+      "variants": [
+        "direct-fact",
+        "missing-number"
+      ],
+      "tiers": [
+        "0–5: samenvoegen, verschil en eenvoudige onbekende term; geen negatieve uitkomst.",
+        "0–10: nul, verwisselde addenden en alle onbekendrollen met kleine waarden; geen twee vraagtekens.",
+        "0–20: getalfamilies zonder moeilijke tientaloverschrijding, beide bewerkingen en alle drie onbekendrollen bereikbaar.",
+        "0–20 met tientalovergang; strategie via tien mag als hint worden aangeboden, gebruik ervan wordt niet uit antwoord afgeleid.",
+        "Getalfamilies met dezelfde feiten in verschillende rolvragen en zonder contextsteun; één numeriek antwoord, geen nieuwe grotere getallen als enige differentiatie."
+      ]
+    },
+    "rk.g.008": {
+      "id": "rk.g.008",
+      "module": "G",
+      "label": "Optellen van gehele getallen",
+      "prerequisites": [
+        "rk.g.007"
+      ],
+      "variants": [
+        "sum",
+        "missing-addend"
+      ],
+      "tiers": [
+        "Uitkomst 21–100, meestal zonder tientaloverdracht; eenvoudige tientallen en eenheden, onbekende addend mogelijk.",
+        "Uitkomst <=100: één tientaloverdracht; compenseren zoals 39+6 of aanvullen wordt aangeboden, maar methode vrij.",
+        "Uitkomst <=1000: plaatswaardemenging, enkele/meervoudige overdracht (zoals 299+6) en inverse sommen; alle vier structuren bereikbaar.",
+        "Uitkomst <=10000: interne nullen en hergroepering over meerdere posities, gekozen getallen lokken splitsen/compensatie uit.",
+        "Uitkomst <=100000: gemengde korte toepassingen en ontbrekende term met selectie van hoogstens één relevant optelverband; geen meerstaps-contextclaim."
+      ]
+    },
+    "rk.g.009": {
+      "id": "rk.g.009",
+      "module": "G",
+      "label": "Aftrekken van gehele getallen",
+      "prerequisites": [
+        "rk.g.007"
+      ],
+      "variants": [
+        "difference",
+        "missing-number"
+      ],
+      "tiers": [
+        "Aftrektal 21–100, aftrekker 0..aftrektal; vooral zonder lenen, verschil en onbekendrollen eenvoudig.",
+        "Aftrektal <=100 met één tientalwisseling en aanvullen als alternatief; ook verschil 0.",
+        "Aftrektal <=1000 met lenen door nul (zoals 400-27); direct en beide inversehandelingen bereikbaar.",
+        "Aftrektal <=10000: meerdere nullen en lange hergroepering, nabij elkaar gelegen waarden geschikt voor aanvullen.",
+        "Aftrektal <=100000: korte verschil-/aanvulcontext en gemengde onbekendrollen; algoritme vrij, geen negatieve uitkomst."
+      ]
+    },
+    "rk.g.002": {
+      "id": "rk.g.002",
+      "module": "G",
+      "label": "Gehele getallen lezen en schrijven",
+      "prerequisites": [],
+      "variants": [
+        "word-to-number",
+        "number-to-name-choice"
+      ],
+      "tiers": [
+        "0–20: woord naar cijfers en juiste getalnaam kiezen.",
+        "21–99: omgekeerde woordvolgorde eenheden/tientallen en samengestelde namen.",
+        "0–999: honderd/tiental/eenheid met nulposities, alle structuren bereikbaar.",
+        "0–9999: duizend en honderden onderscheiden met eenduidige standaardgetalnamen.",
+        "0–999999: grotere groepen met nulvakken en wisselende woordstructuur; grotere namen niet enige moeilijkheid, dicht bij elkaar liggende afleiders."
+      ]
+    },
+    "rk.g.005": {
+      "id": "rk.g.005",
+      "module": "G",
+      "label": "Gehele getallen op een getallenlijn",
+      "prerequisites": [
+        "rk.g.004"
+      ],
+      "variants": [
+        "read-mark",
+        "missing-label"
+      ],
+      "tiers": [
+        "0–20 met eenheidsstappen en alle referentie-eindpunten.",
+        "0–100 met stappen 2, 5 of 10 en expliciet beginpunt.",
+        "Bereik <=1000 met niet-nul-begin, ontbrekende tussenlabels en stap bepalen; alle structuren bereikbaar.",
+        "Schalen met spaarzame labels en gegeven gelijkmatige intervallen; gehele stap uit bereik/intervalaantal afleiden.",
+        "Lijnen met grotere getallen tot 1000000 maar korte zichtbare uitsnede, verschil tussen positie en waarde essentieel; geen negatieve/decimale coördinaten."
+      ]
+    },
+    "rk.g.036": {
+      "id": "rk.g.036",
+      "module": "D",
+      "label": "Decimale plaatswaarde",
+      "prerequisites": [],
+      "variants": [
+        "cijferwaarde",
+        "samenstellen",
+        "gelijkwaardig"
+      ],
+      "tiers": [
+        "Eén decimaal: tienden (2,4). Samenstellen uit eenheden en tienden. 0,4 en 0,40 herkennen.",
+        "Twee decimalen: tienden en honderdsten, ook met 0 eenheden (0,57). Een lege tiendenplaats bij samenstellen (3,05). Geld als context.",
+        "Drie decimalen met een nul ertussen (4,072). Samenstellen met gaten en eenvoudig hergroeperen (1 tiende en 13 honderdsten). Eindnullen bij hele getallen (3 = 3,00).",
+        "Twee cijfers vóór de komma, drie erna (31,407). Delen in willekeurige volgorde. Een nul in het midden mag niet weg (1,050 = 1,05, niet 1,5).",
+        "Hetzelfde cijfer op meerdere plaatsen (5,505): waarde per plaatsnaam. Hergroeperen over twee plaatsen. Aantallen in woorden (35 honderdsten = 0,35)."
+      ]
+    },
+    "rk.g.037": {
+      "id": "rk.g.037",
+      "module": "D",
+      "label": "Kommagetallen vergelijken en plaatsen",
+      "prerequisites": [],
+      "variants": [
+        "vergelijken",
+        "kiezen",
+        "aflezen",
+        "stap",
+        "plaatsen"
+      ],
+      "tiers": [
+        "Eén decimaal (0,3 en 0,7; 2,1 en 1,9). Lijn van 0 tot 1 in stappen van 0,1 met 0,5 als extra label.",
+        "Eén tegen twee decimalen: 0,7 en 0,65, 0,4 en 0,40, 0,05 en 0,5. Lijn met stap 0,1, 0,2 of 0,05, niet altijd vanaf 0.",
+        "Tot drie decimalen met nullen (0,305 en 0,35). Lijn binnen één tiende, stap 0,01, 0,02 of 0,05.",
+        "Twee cijfers vóór de komma en gelijk begin (12,48 en 12,479). Lijn met stap 0,25, 0,025 of 0,005 en alleen de eindpunten als label.",
+        "Contexten met maten en geld; vijf getallen kiezen. Lijn met stap 0,001 tot 0,005 over een heel getal heen (1,996 tot 2,004)."
+      ]
+    },
+    "rk.g.038": {
+      "id": "rk.g.038",
+      "module": "D",
+      "label": "Kommagetallen afronden",
+      "prerequisites": [],
+      "variants": [
+        "afronden",
+        "grensgeval",
+        "beoordelen",
+        "grens"
+      ],
+      "tiers": [
+        "Twee decimalen naar één decimaal (3,47 → 3,5). Het beslissende cijfer is nooit 5; er schuift niets door.",
+        "Ook naar een heel getal (6,8 → 7). Precies een 5 als beslissend cijfer (2,45 → 2,5).",
+        "Drie decimalen naar één of twee. Doorschuiven over een 9 (3,996 → 4,00). Stapjesvalkuil (2,349 → 2,3, niet 2,4).",
+        "Geheel deel tot 99. Precies halve gevallen op twee decimalen (1,005 → 1,01). Grenzen met vier decimalen.",
+        "Afronden op 0 tot 3 decimalen. Doorschuiven over het hele getal heen (9,995 → 10,00; 19,96 → 20,0)."
+      ]
+    },
+    "rk.g.039": {
+      "id": "rk.g.039",
+      "module": "D",
+      "label": "Kommagetallen optellen en aftrekken",
+      "prerequisites": [],
+      "variants": [
+        "optellen",
+        "aftrekken",
+        "ontbrekend",
+        "handig",
+        "context"
+      ],
+      "tiers": [
+        "Eén decimaal, zonder over een heel getal te gaan (2,5 + 1,3; 4,8 − 2,3).",
+        "Eén decimaal over een heel getal heen (0,8 + 0,7; 2,3 − 0,6). Geld met twee decimalen.",
+        "Ongelijk aantal decimalen (2,5 + 0,37; 3,4 − 1,25) en van een heel getal af (1 − 0,01). Gelijke lengte met onthouden (2,65 + 0,48).",
+        "Twee en drie decimalen met nullen en meerdere keren onthouden of lenen (4,08 + 2,975; 10 − 3,047).",
+        "Grotere getallen en lange leenketens (12,005 − 3,99; 20 − 0,125). Handig rekenen met drie termen (2,75 + 3,8 + 0,25)."
+      ]
+    },
+    "rk.g.042": {
+      "id": "rk.g.042",
+      "module": "D",
+      "label": "Vermenigvuldigen en delen door 10, 100 en 1000",
+      "prerequisites": [],
+      "variants": [
+        "maal",
+        "delen",
+        "ontbrekend",
+        "plaatswaarde"
+      ],
+      "tiers": [
+        "Maal en gedeeld door 10 met één decimaal (3,7 × 10 = 37; 45 : 10 = 4,5).",
+        "Ook 100: 0,37 × 100 = 37; 4,5 × 100 = 450 (nullen aanvullen); 370 : 100 = 3,7.",
+        "Ook 1000 en nullen na de komma: 37 : 1000 = 0,037; 2,5 × 1000 = 2500; 0,04 × 100 = 4.",
+        "Nullen aan beide kanten: 0,006 × 1000 = 6; 0,305 × 100 = 30,5; 5 : 1000 = 0,005; 60,2 : 100 = 0,602.",
+        "Twee stappen achter elkaar (4,2 × 100 : 1000 = 0,42) en ontbrekende factoren met kleine kommagetallen."
+      ]
+    },
+    "rk.g.040": {
+      "id": "rk.g.040",
+      "module": "D",
+      "label": "Decimale getallen vermenigvuldigen",
+      "prerequisites": [],
+      "variants": [
+        "product",
+        "missing",
+        "estimate",
+        "context"
+      ],
+      "tiers": [
+        "Geheel getal maal tienden; gelijke groepjes en een halve hoeveelheid.",
+        "Twee tienden, waaronder een factor kleiner dan 1.",
+        "Honderdsten maal tienden; duizendsten in het product.",
+        "Ongelijke aantallen decimalen en een factor groter dan 1.",
+        "Twee honderdstengetallen; inverse bewerking en ordecontrole."
+      ]
+    },
+    "rk.g.041": {
+      "id": "rk.g.041",
+      "module": "D",
+      "label": "Decimale getallen delen",
+      "prerequisites": [],
+      "variants": [
+        "exact",
+        "round",
+        "context"
+      ],
+      "tiers": [
+        "Tienden verdelen over een geheel aantal groepen; afronden op één decimaal.",
+        "Een geheel getal delen door tienden, ook door een half; afronden op één decimaal.",
+        "Twee kommagetallen delen door beide evenveel te schalen; twee decimalen.",
+        "Honderdsten delen; een niet-geheel quotiënt en twee decimalen.",
+        "Ongelijke schalen en duizendsten; afronden op drie decimalen zonder tussenafronding."
+      ]
+    },
+    "rk.g.043": {
+      "id": "rk.g.043",
+      "module": "D",
+      "label": "Breuk en decimaal verbinden",
+      "prerequisites": [],
+      "variants": [
+        "to-decimal",
+        "to-fraction",
+        "equivalent",
+        "approximate"
+      ],
+      "tiers": [
+        "Halven, vijfden en tienden verbinden; periodieke derden benaderen op één decimaal.",
+        "Kwarten en twintigsten; een breuk na omzetting vereenvoudigen; twee decimalen.",
+        "Achtsten en veertigsten; drie decimale plaatsen; twee decimalen bij benadering.",
+        "Zestienden en vijfentwintigsten; ongelijke schrijfwijzen; drie decimalen bij benadering.",
+        "Honderdvijfentwintigsten en gemengde aantallen; vier decimalen bij benadering."
+      ]
+    },
+    "rk.v.001": {
+      "id": "rk.v.001",
+      "label": "Verhoudingstaal en referentiegrootheid",
+      "variants": [
+        "relatie",
+        "referentie"
+      ],
+      "tiers": [
+        "twee-delen",
+        "deel-geheel",
+        "omgekeerde-volgorde",
+        "derde-deel",
+        "selectief-geheel"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.002": {
+      "id": "rk.v.002",
+      "label": "Gelijkwaardige verhoudingen herkennen",
+      "variants": [
+        "gelijke",
+        "afwijkende"
+      ],
+      "tiers": [
+        "vermenigvuldigen",
+        "delen",
+        "beide-richtingen",
+        "tussenfactor",
+        "decimale-notatie"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.003": {
+      "id": "rk.v.003",
+      "label": "Verhoudingstabellen schalen",
+      "variants": [
+        "vooruit",
+        "schaalstap"
+      ],
+      "tiers": [
+        "direct",
+        "delen",
+        "via-tussenstap",
+        "twee-ontbrekende-waarden",
+        "rationale-factor"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.004": {
+      "id": "rk.v.004",
+      "label": "Eenheidswaarde berekenen",
+      "variants": [
+        "direct",
+        "omgekeerd"
+      ],
+      "tiers": [
+        "hele-eenheid",
+        "decimale-eenheid",
+        "niet-veelvoud",
+        "deel-eenheid",
+        "omgekeerde-grootheid"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.005": {
+      "id": "rk.v.005",
+      "label": "Evenredig en niet-evenredig onderscheiden",
+      "variants": [
+        "beoordelen",
+        "verklaren"
+      ],
+      "tiers": [
+        "dubbelpaar",
+        "andere-aantallen",
+        "derde-paar",
+        "halve-eenheidsprijs",
+        "rationale-eenheidsprijs"
+      ],
+      "priorKnowledge": [
+        "delen en verhoudingen vergelijken"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.007": {
+      "id": "rk.v.007",
+      "label": "Het geheel uit een breukdeel bepalen",
+      "variants": [
+        "geheel",
+        "aanvullen"
+      ],
+      "tiers": [
+        "eenheidsbreuk",
+        "niet-eenheidsbreuk",
+        "terug-via-een-deel",
+        "gebroken-bekend-deel",
+        "rationaal-geheel"
+      ],
+      "priorKnowledge": [
+        "betekenis van teller en noemer",
+        "exact delen en vermenigvuldigen"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.009": {
+      "id": "rk.v.009",
+      "label": "Procent als honderdste begrijpen",
+      "variants": [
+        "basis",
+        "duiden"
+      ],
+      "tiers": [
+        "heel-en-half",
+        "honderdveld-en-complement",
+        "concurrerende-bases",
+        "groepen-zonder-veld",
+        "meer-dan-een-geheel"
+      ],
+      "priorKnowledge": [
+        "geheel en deel herkennen"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.010": {
+      "id": "rk.v.010",
+      "label": "Breuken, decimalen, verhoudingen en procenten verbinden",
+      "variants": [
+        "viertal",
+        "aanvullen"
+      ],
+      "tiers": [
+        "half-kwart",
+        "tienden-vijfden",
+        "eindige-niet-standaardbreuk",
+        "deel-tegen-overig",
+        "boven-een-equivalent"
+      ],
+      "priorKnowledge": [
+        "breuk en kommagetal lezen",
+        "deel en geheel onderscheiden"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.011": {
+      "id": "rk.v.011",
+      "label": "Percentage van een hoeveelheid berekenen",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "ankerpercentages",
+        "via-een-procent",
+        "samengestelde-percentages",
+        "boven-honderd-en-maten",
+        "niet-triviaal-met-afleider"
+      ],
+      "priorKnowledge": [
+        "exact delen en vermenigvuldigen"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.012": {
+      "id": "rk.v.012",
+      "label": "Deel als percentage van het geheel berekenen",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "expliciete-basis",
+        "concurrerende-voorraad",
+        "niet-standaard-deel",
+        "deel-boven-referentie",
+        "decimalen-en-afleider"
+      ],
+      "priorKnowledge": [
+        "exact delen en vermenigvuldigen"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.013": {
+      "id": "rk.v.013",
+      "label": "Geheel uit een procentdeel berekenen",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "terug-via-anker",
+        "terug-via-een-procent",
+        "geld-en-maten",
+        "boven-honderd-terug",
+        "niet-triviaal-met-afleider"
+      ],
+      "priorKnowledge": [
+        "exact delen en vermenigvuldigen"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.014": {
+      "id": "rk.v.014",
+      "label": "Procentuele toename en afname toepassen",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "anker en eindwaarde",
+        "niet-standaard verandering",
+        "decimale verandering",
+        "resterend percentage duiden",
+        "nettoprijs met afleider"
+      ],
+      "priorKnowledge": [
+        "percentage van een bekende hoeveelheid"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.015": {
+      "id": "rk.v.015",
+      "label": "Procentuele verandering bepalen",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "verschil en oude basis",
+        "daling met richting",
+        "decimale verhouding",
+        "meer dan verdubbeling of sterke daling",
+        "basis kiezen met afleider"
+      ],
+      "priorKnowledge": [
+        "deel als percentage van geheel"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.016": {
+      "id": "rk.v.016",
+      "label": "Terugrekenen na procentuele verandering",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "terug na halve prijs of groei",
+        "delen door niet-ankerfactor",
+        "decimale korting",
+        "sterke groei of korting",
+        "oorspronkelijke prijs kiezen met afleider"
+      ],
+      "priorKnowledge": [
+        "groeifactor bij procentuele verandering"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.017": {
+      "id": "rk.v.017",
+      "label": "Opeenvolgende procentuele veranderingen",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "twee eenvoudige stappen",
+        "verschillende percentages",
+        "gelijke stijging en daling",
+        "drie opeenvolgende stappen",
+        "decimale stappen met gecombineerde verandering"
+      ],
+      "priorKnowledge": [
+        "factor voor één procentuele verandering"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.018": {
+      "id": "rk.v.018",
+      "label": "Procentpunten en relatief verschil onderscheiden",
+      "variants": [
+        "rekenen",
+        "beoordelen"
+      ],
+      "tiers": [
+        "twee percentages vergelijken",
+        "daling met minteken",
+        "decimale percentages",
+        "kleine basis groot relatief verschil",
+        "omgekeerde vergelijkingsrichting"
+      ],
+      "priorKnowledge": [
+        "procentuele verandering met oude basis"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.m.003": {
+      "id": "rk.m.003",
+      "label": "Lengtematen omrekenen",
+      "variants": [
+        "invullen",
+        "fout-herstellen"
+      ],
+      "tiers": [
+        "gehele ankers vooruit",
+        "omgekeerde richting",
+        "halve maten en grotere sprong",
+        "tienden en nieuwe maatrelatie",
+        "honderdsten en meerdere schaalstappen; ook eerdere eenheidsrelaties met honderdsten consolideren"
+      ],
+      "priorKnowledge": [
+        "plaatswaarde en exacte decimale bewerkingen",
+        "betekenis van maatgetal en eenheid"
+      ],
+      "module": "M",
+      "prerequisites": []
+    },
+    "rk.m.004": {
+      "id": "rk.m.004",
+      "label": "Massamaten omrekenen",
+      "variants": [
+        "invullen",
+        "fout-herstellen"
+      ],
+      "tiers": [
+        "gehele ankers vooruit",
+        "omgekeerde richting",
+        "halve maten en grotere sprong",
+        "tienden en nieuwe maatrelatie",
+        "honderdsten en meerdere schaalstappen; ook eerdere eenheidsrelaties met honderdsten consolideren"
+      ],
+      "priorKnowledge": [
+        "plaatswaarde en exacte decimale bewerkingen",
+        "betekenis van maatgetal en eenheid"
+      ],
+      "module": "M",
+      "prerequisites": []
+    },
+    "rk.m.005": {
+      "id": "rk.m.005",
+      "label": "Litermaten omrekenen",
+      "variants": [
+        "invullen",
+        "fout-herstellen"
+      ],
+      "tiers": [
+        "gehele ankers vooruit",
+        "omgekeerde richting",
+        "halve maten en grotere sprong",
+        "tienden en nieuwe maatrelatie",
+        "honderdsten en meerdere schaalstappen; ook eerdere eenheidsrelaties met honderdsten consolideren"
+      ],
+      "priorKnowledge": [
+        "plaatswaarde en exacte decimale bewerkingen",
+        "betekenis van maatgetal en eenheid"
+      ],
+      "module": "M",
+      "prerequisites": []
+    },
+    "rk.m.006": {
+      "id": "rk.m.006",
+      "label": "Oppervlaktematen omrekenen",
+      "variants": [
+        "invullen",
+        "fout-herstellen"
+      ],
+      "tiers": [
+        "gehele ankers vooruit",
+        "omgekeerde richting",
+        "halve maten en grotere sprong",
+        "tienden en nieuwe maatrelatie",
+        "honderdsten en meerdere schaalstappen; ook eerdere eenheidsrelaties met honderdsten consolideren"
+      ],
+      "priorKnowledge": [
+        "plaatswaarde en exacte decimale bewerkingen",
+        "betekenis van eenheidsvierkant"
+      ],
+      "module": "M",
+      "prerequisites": []
+    },
+    "rk.m.007": {
+      "id": "rk.m.007",
+      "label": "Kubieke maten en liters verbinden",
+      "variants": [
+        "invullen",
+        "fout-herstellen"
+      ],
+      "tiers": [
+        "gehele ankers vooruit",
+        "omgekeerde richting",
+        "halve maten en grotere sprong",
+        "tienden en nieuwe maatrelatie",
+        "honderdsten en meerdere schaalstappen; ook eerdere eenheidsrelaties met honderdsten consolideren"
+      ],
+      "priorKnowledge": [
+        "plaatswaarde en exacte decimale bewerkingen",
+        "betekenis van eenheidskubus"
+      ],
+      "module": "M",
+      "prerequisites": []
+    },
+    "rk.m.021": {
+      "id": "rk.m.021",
+      "label": "Tijdseenheden en tijdsduur",
+      "variants": [
+        "omzetten-en-duur",
+        "terugrekenen-en-eindtijd"
+      ],
+      "tiers": [
+        "kwartieren en hele uren",
+        "vijfminutenstappen",
+        "losse minuten",
+        "seconden en langere duur",
+        "decimale uren en gemengde tijd"
+      ],
+      "priorKnowledge": [
+        "kloktijd in 24-uursnotatie",
+        "optellen en aftrekken",
+        "1 uur = 60 minuten"
+      ],
+      "module": "M",
+      "prerequisites": []
+    },
+    "rk.v.024": {
+      "id": "rk.v.024",
+      "label": "Snelheid afstand en tijd verbinden",
+      "variants": [
+        "afstand",
+        "reistijd",
+        "snelheid"
+      ],
+      "tiers": [
+        "hele snelheden en kwartieren",
+        "vijfminutenstappen",
+        "losse minuten",
+        "halve snelheden",
+        "decimale snelheid en korte tijden"
+      ],
+      "priorKnowledge": [
+        "eenheidswaarde",
+        "lengte- en tijdseenheden omrekenen",
+        "constant-snelheidsmodel"
+      ],
+      "module": "V",
+      "prerequisites": []
+    },
+    "rk.v.025": {
+      "id": "rk.v.025",
+      "label": "Prijzen per maat",
+      "variants": [
+        "kosten",
+        "hoeveelheid",
+        "tarief"
+      ],
+      "tiers": [
+        "hele prijs en halve referentie",
+        "hele prijs en kwartreferentie",
+        "halve prijs en tienden",
+        "decimale prijs en twintigsten",
+        "achtsten en gemengde omrekening"
+      ],
+      "priorKnowledge": [
+        "eenheidswaarde",
+        "metrische eenheden",
+        "vermenigvuldigen en delen met decimalen"
+      ],
+      "module": "V",
+      "prerequisites": []
+    }
+  },
+  "coveragePolicies": {
+    "a.mul": {
+      "minContents": 6,
+      "minStructures": 2
+    },
+    "a.divide": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "a.missing": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "a.remainder": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "a.context": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "a.order": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.recognize": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.equivalent": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.simplify": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.compare": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.order": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.add": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.subtract": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "b.quantity": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "c.read": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "c.fill": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "c.point": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "c.formula": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "c.graph": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "c.interpret": {
+      "minContents": 4,
+      "minStructures": 2
+    },
+    "rk.g.003": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "digit-value",
+        "decompose",
+        "compose",
+        "regroup"
+      ]
+    },
+    "rk.g.004": {
+      "minContents": 6,
+      "minStructures": 5,
+      "allowedStructures": [
+        "less",
+        "greater",
+        "equal",
+        "ascending",
+        "descending"
+      ]
+    },
+    "rk.g.006": {
+      "minContents": 6,
+      "minStructures": 3,
+      "allowedStructures": [
+        "lower",
+        "upper",
+        "tie"
+      ]
+    },
+    "rk.g.007": {
+      "minContents": 6,
+      "minStructures": 5,
+      "allowedStructures": [
+        "sum",
+        "difference",
+        "missing-addend",
+        "missing-minuend",
+        "missing-subtrahend"
+      ]
+    },
+    "rk.g.008": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "no-carry",
+        "one-carry",
+        "chain-carry",
+        "missing-addend"
+      ]
+    },
+    "rk.g.009": {
+      "minContents": 6,
+      "minStructures": 5,
+      "allowedStructures": [
+        "no-borrow",
+        "one-borrow",
+        "zero-chain-borrow",
+        "missing-minuend",
+        "missing-subtrahend"
+      ]
+    },
+    "rk.g.002": {
+      "minContents": 6,
+      "minStructures": 3,
+      "allowedStructures": [
+        "small-name",
+        "reversed-tens",
+        "hundreds-or-more"
+      ]
+    },
+    "rk.g.005": {
+      "minContents": 6,
+      "minStructures": 3,
+      "allowedStructures": [
+        "read-mark",
+        "missing-label",
+        "infer-step"
+      ]
+    },
+    "rk.g.036": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "digit-value",
+        "compose",
+        "regroup",
+        "equivalent"
+      ]
+    },
+    "rk.g.037": {
+      "minContents": 6,
+      "minStructures": 5,
+      "allowedStructures": [
+        "compare",
+        "choose-extreme",
+        "read-mark",
+        "infer-step",
+        "place-on-line"
+      ]
+    },
+    "rk.g.038": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "direction",
+        "half",
+        "carry",
+        "chain-trap",
+        "judge",
+        "boundary"
+      ]
+    },
+    "rk.g.039": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "add-carry",
+        "add-unequal",
+        "sub-borrow",
+        "sub-unequal",
+        "missing",
+        "strategy"
+      ]
+    },
+    "rk.g.042": {
+      "minContents": 6,
+      "minStructures": 5,
+      "allowedStructures": [
+        "multiply",
+        "divide",
+        "zeros",
+        "missing",
+        "place-shift"
+      ]
+    },
+    "rk.g.040": {
+      "minContents": 6,
+      "minStructures": 3,
+      "allowedStructures": [
+        "product",
+        "missing",
+        "estimate"
+      ]
+    },
+    "rk.g.041": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "exact",
+        "round"
+      ]
+    },
+    "rk.g.043": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "to-decimal",
+        "to-fraction",
+        "equivalent",
+        "approximate"
+      ]
+    },
+    "rk.v.001": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "relatie",
+        "referentie"
+      ]
+    },
+    "rk.v.002": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "gelijke",
+        "afwijkende"
+      ]
+    },
+    "rk.v.003": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "vooruit",
+        "schaalstap"
+      ]
+    },
+    "rk.v.004": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "per-beginhoeveelheid",
+        "per-eindhoeveelheid"
+      ]
+    },
+    "rk.v.005": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "beoordelen:vaste-verhouding",
+        "beoordelen:startkosten",
+        "beoordelen:afwijkend-paar",
+        "verklaren:vaste-verhouding",
+        "verklaren:startkosten",
+        "verklaren:afwijkend-paar"
+      ]
+    },
+    "rk.v.007": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "geheel",
+        "aanvullen"
+      ]
+    },
+    "rk.v.009": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "basis:verzameling",
+        "basis:inhoud",
+        "duiden:verzameling",
+        "duiden:inhoud"
+      ]
+    },
+    "rk.v.010": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "viertal:deel-geheel",
+        "viertal:deel-overig",
+        "aanvullen:deel-geheel",
+        "aanvullen:deel-overig"
+      ]
+    },
+    "rk.v.011": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "rekenen",
+        "beoordelen"
+      ]
+    },
+    "rk.v.012": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "rekenen",
+        "beoordelen"
+      ]
+    },
+    "rk.v.013": {
+      "minContents": 6,
+      "minStructures": 2,
+      "allowedStructures": [
+        "rekenen",
+        "beoordelen"
+      ]
+    },
+    "rk.v.014": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "rekenen:stijging",
+        "rekenen:daling",
+        "beoordelen:stijging",
+        "beoordelen:daling"
+      ]
+    },
+    "rk.v.015": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "rekenen:stijging",
+        "rekenen:daling",
+        "beoordelen:stijging",
+        "beoordelen:daling"
+      ]
+    },
+    "rk.v.016": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "rekenen:stijging",
+        "rekenen:daling",
+        "beoordelen:stijging",
+        "beoordelen:daling"
+      ]
+    },
+    "rk.v.017": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "rekenen:twee-kortingen",
+        "rekenen:herhaalde-groei",
+        "rekenen:groei-daling",
+        "beoordelen:twee-kortingen",
+        "beoordelen:herhaalde-groei",
+        "beoordelen:groei-daling"
+      ]
+    },
+    "rk.v.018": {
+      "minContents": 6,
+      "minStructures": 4,
+      "allowedStructures": [
+        "rekenen:stijging",
+        "rekenen:daling",
+        "beoordelen:stijging",
+        "beoordelen:daling"
+      ]
+    },
+    "rk.m.003": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "invullen:omzetten",
+        "invullen:samenvoegen",
+        "invullen:verschil",
+        "fout-herstellen:omzetten",
+        "fout-herstellen:samenvoegen",
+        "fout-herstellen:verschil"
+      ],
+      "requiredSignals": [
+        "direction:forward",
+        "direction:inverse",
+        "relation:km|m"
+      ]
+    },
+    "rk.m.004": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "invullen:omzetten",
+        "invullen:samenvoegen",
+        "invullen:verschil",
+        "fout-herstellen:omzetten",
+        "fout-herstellen:samenvoegen",
+        "fout-herstellen:verschil"
+      ],
+      "requiredSignals": [
+        "direction:forward",
+        "direction:inverse",
+        "relation:g|kg",
+        "relation:kg|ton"
+      ]
+    },
+    "rk.m.005": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "invullen:omzetten",
+        "invullen:samenvoegen",
+        "invullen:verschil",
+        "fout-herstellen:omzetten",
+        "fout-herstellen:samenvoegen",
+        "fout-herstellen:verschil"
+      ],
+      "requiredSignals": [
+        "direction:forward",
+        "direction:inverse",
+        "factor:10",
+        "factor:1000"
+      ]
+    },
+    "rk.m.006": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "invullen:omzetten",
+        "invullen:samenvoegen",
+        "invullen:verschil",
+        "fout-herstellen:omzetten",
+        "fout-herstellen:samenvoegen",
+        "fout-herstellen:verschil"
+      ],
+      "requiredSignals": [
+        "direction:forward",
+        "direction:inverse",
+        "factor:100",
+        "factor:10000",
+        "relation:ha|m²"
+      ]
+    },
+    "rk.m.007": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "invullen:omzetten",
+        "invullen:samenvoegen",
+        "invullen:verschil",
+        "fout-herstellen:omzetten",
+        "fout-herstellen:samenvoegen",
+        "fout-herstellen:verschil"
+      ],
+      "requiredSignals": [
+        "direction:forward",
+        "direction:inverse",
+        "cubic",
+        "liter-bridge"
+      ]
+    },
+    "rk.m.021": {
+      "minContents": 6,
+      "minStructures": 6,
+      "allowedStructures": [
+        "omzetten-en-duur:eenheden",
+        "omzetten-en-duur:uurgrens",
+        "omzetten-en-duur:middernacht",
+        "terugrekenen-en-eindtijd:eenheden",
+        "terugrekenen-en-eindtijd:uurgrens",
+        "terugrekenen-en-eindtijd:middernacht"
+      ],
+      "requiredSignals": [
+        "time:forward",
+        "time:inverse"
+      ]
+    },
+    "rk.v.024": {
+      "minContents": 6,
+      "minStructures": 9,
+      "allowedStructures": [
+        "afstand:km-min",
+        "afstand:m-min",
+        "afstand:m-s",
+        "reistijd:km-min",
+        "reistijd:m-min",
+        "reistijd:m-s",
+        "snelheid:km-min",
+        "snelheid:m-min",
+        "snelheid:m-s"
+      ],
+      "requiredSignals": []
+    },
+    "rk.v.025": {
+      "minContents": 6,
+      "minStructures": 9,
+      "allowedStructures": [
+        "kosten:massa",
+        "kosten:inhoud",
+        "kosten:lengte",
+        "hoeveelheid:massa",
+        "hoeveelheid:inhoud",
+        "hoeveelheid:lengte",
+        "tarief:massa",
+        "tarief:inhoud",
+        "tarief:lengte"
+      ],
+      "requiredSignals": []
+    }
+  }
+}

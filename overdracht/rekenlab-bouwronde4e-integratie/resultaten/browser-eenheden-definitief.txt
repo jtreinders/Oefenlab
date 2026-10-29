@@ -1,0 +1,8 @@
+locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('footer')[22m
+
+    at main (/workspace/Oefenlab-4e-integratie/bronnen/rekenlab/bouwronde4e-integratie/browser-eenheden-notatie.cjs:48:44) {
+  log: [ "  - waiting for locator('footer')" ],
+  name: 'TimeoutError'
+}

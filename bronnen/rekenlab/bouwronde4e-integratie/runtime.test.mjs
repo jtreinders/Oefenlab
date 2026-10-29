@@ -10,8 +10,13 @@ import {solve,answerFromPublic,raw,plus,fraction} from '../bouwronde4e/tests/ora
 const version='2.8.0';
 for(const id of measureIds)test(`${id}: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht`,()=>{
  let count=0;const structures=new Set();
- for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants)for(let seed=0;seed<500;seed++){
+ for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants){
+  const keys=defaults.coveragePolicies[id].allowedStructures.filter(k=>k.startsWith(variant+':')),cells=new Map(keys.map(k=>[k,0]));
+  for(let seed=0;seed<5000&&keys.some(k=>cells.get(k)<625);seed++){
   const q=generate({skillId:id,tier,variant,seed,generatorVersion:version}),p=publicQuestion(q),solution=solve(p),answer=answerFromPublic(p,solution);
+  assert.ok(cells.has(q.features.coverageKey));
+  if(cells.get(q.features.coverageKey)>=625)continue;
+  cells.set(q.features.coverageKey,cells.get(q.features.coverageKey)+1);
   assert.equal(check(q,answer).correct,true,`${id} ${tier} ${seed} ${q.prompt}`);
   assert.equal(Object.hasOwn(p,'answer'),false);assert.equal(Object.hasOwn(p,'features'),false);assert.equal(Object.hasOwn(p,'hint'),false);
   assert.equal(Object.hasOwn(p,'measurementEvidence'),false);assert.deepEqual(q.features.evidenceSkills,[id]);
@@ -26,6 +31,8 @@ for(const id of measureIds)test(`${id}: vijf tiers, alle varianten, onafhankelij
    if(Number.isSafeInteger(decimal*1e6))for(const value of [String(decimal),String(decimal).replace('.',',')])assert.equal(check(q,value).correct,true);
   }else for(const o of p.data.options)assert.equal(check(q,o.value).correct,o.value===answer);
   count++;
+  }
+  for(const [key,n] of cells)assert.equal(n,625,`${id} tier ${tier} ${key}: volledige cel ontbreekt`);
  }
  assert.equal(structures.size,5*defaults.coveragePolicies[id].allowedStructures.length);
  console.log(JSON.stringify({id,count,structures:structures.size}));
