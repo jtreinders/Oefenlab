@@ -1,0 +1,4232 @@
+[
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "grootheid",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt weten de lengte van een staaf. Welke grootheid bepaal je?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "massa"
+          },
+          {
+            "value": "B",
+            "label": "inhoud"
+          },
+          {
+            "value": "C",
+            "label": "lengte"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "lengte",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om lengte."
+    ],
+    "explanation": "Het meetdoel gaat over lengte. mm is een eenheid van lengte. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "grootheid",
+    "structure": "lengte",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Je wilt weten de dikte van een plaatje. Welke grootheid bepaal je?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "massa"
+          },
+          {
+            "value": "B",
+            "label": "lengte"
+          },
+          {
+            "value": "C",
+            "label": "inhoud"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "lengte",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om lengte."
+    ],
+    "explanation": "Het meetdoel gaat over lengte. mm is een eenheid van lengte. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "grootheid",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt weten hoe zwaar een blokje is. Welke grootheid bepaal je?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "lengte"
+          },
+          {
+            "value": "B",
+            "label": "inhoud"
+          },
+          {
+            "value": "C",
+            "label": "massa"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "massa",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om massa."
+    ],
+    "explanation": "Het meetdoel gaat over massa. g is een eenheid van massa. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "grootheid",
+    "structure": "massa",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Je wilt weten hoe zwaar een paperclip is. Welke grootheid bepaal je?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "lengte"
+          },
+          {
+            "value": "B",
+            "label": "massa"
+          },
+          {
+            "value": "C",
+            "label": "inhoud"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "massa",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om massa."
+    ],
+    "explanation": "Het meetdoel gaat over massa. g is een eenheid van massa. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "grootheid",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt weten hoeveel vloeistof in een proefbuis past. Welke grootheid bepaal je?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "lengte"
+          },
+          {
+            "value": "B",
+            "label": "massa"
+          },
+          {
+            "value": "C",
+            "label": "inhoud"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "inhoud",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om inhoud."
+    ],
+    "explanation": "Het meetdoel gaat over inhoud. ml is een eenheid van inhoud. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "grootheid",
+    "structure": "inhoud",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Je wilt weten hoeveel vloeistof in een flesje past. Welke grootheid bepaal je?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "lengte"
+          },
+          {
+            "value": "B",
+            "label": "inhoud"
+          },
+          {
+            "value": "C",
+            "label": "massa"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "inhoud",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om inhoud."
+    ],
+    "explanation": "Het meetdoel gaat over inhoud. ml is een eenheid van inhoud. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "koppelen",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt weten de lengte van een staaf. Welke combinatie van grootheid en eenheid past?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "lengte — g"
+          },
+          {
+            "value": "B",
+            "label": "lengte — ml"
+          },
+          {
+            "value": "C",
+            "label": "lengte — mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "lengte — mm",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om lengte, uit te drukken in mm."
+    ],
+    "explanation": "Het meetdoel gaat over lengte. mm is een eenheid van lengte. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "koppelen",
+    "structure": "lengte",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Je wilt weten de dikte van een plaatje. Welke combinatie van grootheid en eenheid past?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "lengte — g"
+          },
+          {
+            "value": "B",
+            "label": "lengte — mm"
+          },
+          {
+            "value": "C",
+            "label": "lengte — ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "lengte — mm",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om lengte, uit te drukken in mm."
+    ],
+    "explanation": "Het meetdoel gaat over lengte. mm is een eenheid van lengte. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "koppelen",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt weten hoe zwaar een blokje is. Welke combinatie van grootheid en eenheid past?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "massa — mm"
+          },
+          {
+            "value": "B",
+            "label": "massa — ml"
+          },
+          {
+            "value": "C",
+            "label": "massa — g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "massa — g",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om massa, uit te drukken in g."
+    ],
+    "explanation": "Het meetdoel gaat over massa. g is een eenheid van massa. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "koppelen",
+    "structure": "massa",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Je wilt weten hoe zwaar een paperclip is. Welke combinatie van grootheid en eenheid past?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "massa — mm"
+          },
+          {
+            "value": "B",
+            "label": "massa — g"
+          },
+          {
+            "value": "C",
+            "label": "massa — ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "massa — g",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om massa, uit te drukken in g."
+    ],
+    "explanation": "Het meetdoel gaat over massa. g is een eenheid van massa. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "koppelen",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt weten hoeveel vloeistof in een proefbuis past. Welke combinatie van grootheid en eenheid past?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "inhoud — mm"
+          },
+          {
+            "value": "B",
+            "label": "inhoud — g"
+          },
+          {
+            "value": "C",
+            "label": "inhoud — ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "inhoud — ml",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om inhoud, uit te drukken in ml."
+    ],
+    "explanation": "Het meetdoel gaat over inhoud. ml is een eenheid van inhoud. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 1,
+    "variant": "koppelen",
+    "structure": "inhoud",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Je wilt weten hoeveel vloeistof in een flesje past. Welke combinatie van grootheid en eenheid past?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "inhoud — mm"
+          },
+          {
+            "value": "B",
+            "label": "inhoud — ml"
+          },
+          {
+            "value": "C",
+            "label": "inhoud — g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "inhoud — ml",
+    "hints": [
+      "Bedenk wat je wilt meten: een afstand, hoe zwaar iets is of hoeveel erin past.",
+      "Een eenheid hoort bij één soort grootheid. Vergelijk de drie grootheden.",
+      "Hier gaat het om inhoud, uit te drukken in ml."
+    ],
+    "explanation": "Het meetdoel gaat over inhoud. ml is een eenheid van inhoud. Dit zegt nog niets over een geschikt instrument.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "praktisch",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet de breedte van een etiket. De verwachte maat is 3 cm. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "m"
+          },
+          {
+            "value": "B",
+            "label": "cm"
+          },
+          {
+            "value": "C",
+            "label": "mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "mm",
+    "hints": [
+      "Een bruikbare eenheid hangt hier af van de gegeven maat én de getalband op het kaartje.",
+      "De referentiemaat staat in cm. Reken die voor elke aangeboden eenheid om; toets daarna de getalband 10 tot en met 100.",
+      "Kies mm: de rapportage 30 mm voldoet aan de getalband."
+    ],
+    "explanation": "Alleen 30 mm voldoet aan de gegeven getalband. De andere eenheden zijn niet fysisch fout; hun getallen zijn 3 cm en 0,03 m.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "praktisch",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet de breedte van een etiket. De verwachte maat is 5,1 cm. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "m"
+          },
+          {
+            "value": "B",
+            "label": "mm"
+          },
+          {
+            "value": "C",
+            "label": "cm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "mm",
+    "hints": [
+      "Een bruikbare eenheid hangt hier af van de gegeven maat én de getalband op het kaartje.",
+      "De referentiemaat staat in cm. Reken die voor elke aangeboden eenheid om; toets daarna de getalband 10 tot en met 100.",
+      "Kies mm: de rapportage 51 mm voldoet aan de getalband."
+    ],
+    "explanation": "Alleen 51 mm voldoet aan de gegeven getalband. De andere eenheden zijn niet fysisch fout; hun getallen zijn 5,1 cm en 0,051 m.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "praktisch",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet een kleine hoeveelheid poeder voor een proef. De verwachte maat is 0,03 g. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "kg"
+          },
+          {
+            "value": "B",
+            "label": "g"
+          },
+          {
+            "value": "C",
+            "label": "mg"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "mg",
+    "hints": [
+      "Een bruikbare eenheid hangt hier af van de gegeven maat én de getalband op het kaartje.",
+      "De referentiemaat staat in g. Reken die voor elke aangeboden eenheid om; toets daarna de getalband 10 tot en met 100.",
+      "Kies mg: de rapportage 30 mg voldoet aan de getalband."
+    ],
+    "explanation": "Alleen 30 mg voldoet aan de gegeven getalband. De andere eenheden zijn niet fysisch fout; hun getallen zijn 0,03 g en 0,00003 kg.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "praktisch",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet een kleine hoeveelheid poeder voor een proef. De verwachte maat is 0,051 g. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "kg"
+          },
+          {
+            "value": "B",
+            "label": "mg"
+          },
+          {
+            "value": "C",
+            "label": "g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "mg",
+    "hints": [
+      "Een bruikbare eenheid hangt hier af van de gegeven maat én de getalband op het kaartje.",
+      "De referentiemaat staat in g. Reken die voor elke aangeboden eenheid om; toets daarna de getalband 10 tot en met 100.",
+      "Kies mg: de rapportage 51 mg voldoet aan de getalband."
+    ],
+    "explanation": "Alleen 51 mg voldoet aan de gegeven getalband. De andere eenheden zijn niet fysisch fout; hun getallen zijn 0,051 g en 0,000051 kg.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "praktisch",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet vloeistof in een klein flesje. De verwachte maat is 3 cl. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "l"
+          },
+          {
+            "value": "B",
+            "label": "cl"
+          },
+          {
+            "value": "C",
+            "label": "ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "ml",
+    "hints": [
+      "Een bruikbare eenheid hangt hier af van de gegeven maat én de getalband op het kaartje.",
+      "De referentiemaat staat in cl. Reken die voor elke aangeboden eenheid om; toets daarna de getalband 10 tot en met 100.",
+      "Kies ml: de rapportage 30 ml voldoet aan de getalband."
+    ],
+    "explanation": "Alleen 30 ml voldoet aan de gegeven getalband. De andere eenheden zijn niet fysisch fout; hun getallen zijn 3 cl en 0,03 l.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "praktisch",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet vloeistof in een klein flesje. De verwachte maat is 5,1 cl. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "l"
+          },
+          {
+            "value": "B",
+            "label": "ml"
+          },
+          {
+            "value": "C",
+            "label": "cl"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "ml",
+    "hints": [
+      "Een bruikbare eenheid hangt hier af van de gegeven maat én de getalband op het kaartje.",
+      "De referentiemaat staat in cl. Reken die voor elke aangeboden eenheid om; toets daarna de getalband 10 tot en met 100.",
+      "Kies ml: de rapportage 51 ml voldoet aan de getalband."
+    ],
+    "explanation": "Alleen 51 ml voldoet aan de gegeven getalband. De andere eenheden zijn niet fysisch fout; hun getallen zijn 5,1 cl en 0,051 l.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "gelijkwaardig",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Op een kaart staat 30 mm. Kaart A vermeldt 30 mm. Kaart B vermeldt 3 cm. Welke kaarten geven dezelfde maat als de oorspronkelijke kaart?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Alleen B"
+          },
+          {
+            "value": "B",
+            "label": "Alleen A"
+          },
+          {
+            "value": "C",
+            "label": "A en B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Een andere eenheid kan dezelfde maat uitdrukken. Controleer beide kaarten afzonderlijk.",
+      "1 cm = 10 mm. Vergelijk na omrekenen met 30 mm.",
+      "De juiste combinatie is: A en B."
+    ],
+    "explanation": "A en B geeft dezelfde maat als 30 mm. Een andere juiste eenheid is geen meetfout; een verkeerde factor verandert de maat wel.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "gelijkwaardig",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Op een kaart staat 51 mm. Kaart A vermeldt 51 mm. Kaart B vermeldt 5,1 cm. Welke kaarten geven dezelfde maat als de oorspronkelijke kaart?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Alleen B"
+          },
+          {
+            "value": "B",
+            "label": "A en B"
+          },
+          {
+            "value": "C",
+            "label": "Alleen A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Een andere eenheid kan dezelfde maat uitdrukken. Controleer beide kaarten afzonderlijk.",
+      "1 cm = 10 mm. Vergelijk na omrekenen met 51 mm.",
+      "De juiste combinatie is: A en B."
+    ],
+    "explanation": "A en B geeft dezelfde maat als 51 mm. Een andere juiste eenheid is geen meetfout; een verkeerde factor verandert de maat wel.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "gelijkwaardig",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Op een kaart staat 30 g. Kaart A vermeldt 30 g. Kaart B vermeldt 0,03 kg. Welke kaarten geven dezelfde maat als de oorspronkelijke kaart?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Alleen B"
+          },
+          {
+            "value": "B",
+            "label": "Alleen A"
+          },
+          {
+            "value": "C",
+            "label": "A en B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Een andere eenheid kan dezelfde maat uitdrukken. Controleer beide kaarten afzonderlijk.",
+      "1 kg = 1000 g. Vergelijk na omrekenen met 30 g.",
+      "De juiste combinatie is: A en B."
+    ],
+    "explanation": "A en B geeft dezelfde maat als 30 g. Een andere juiste eenheid is geen meetfout; een verkeerde factor verandert de maat wel.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "gelijkwaardig",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Op een kaart staat 51 g. Kaart A vermeldt 51 g. Kaart B vermeldt 0,051 kg. Welke kaarten geven dezelfde maat als de oorspronkelijke kaart?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Alleen B"
+          },
+          {
+            "value": "B",
+            "label": "A en B"
+          },
+          {
+            "value": "C",
+            "label": "Alleen A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Een andere eenheid kan dezelfde maat uitdrukken. Controleer beide kaarten afzonderlijk.",
+      "1 kg = 1000 g. Vergelijk na omrekenen met 51 g.",
+      "De juiste combinatie is: A en B."
+    ],
+    "explanation": "A en B geeft dezelfde maat als 51 g. Een andere juiste eenheid is geen meetfout; een verkeerde factor verandert de maat wel.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "gelijkwaardig",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Op een kaart staat 30 ml. Kaart A vermeldt 30 ml. Kaart B vermeldt 3 cl. Welke kaarten geven dezelfde maat als de oorspronkelijke kaart?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Alleen B"
+          },
+          {
+            "value": "B",
+            "label": "Alleen A"
+          },
+          {
+            "value": "C",
+            "label": "A en B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Een andere eenheid kan dezelfde maat uitdrukken. Controleer beide kaarten afzonderlijk.",
+      "1 cl = 10 ml. Vergelijk na omrekenen met 30 ml.",
+      "De juiste combinatie is: A en B."
+    ],
+    "explanation": "A en B geeft dezelfde maat als 30 ml. Een andere juiste eenheid is geen meetfout; een verkeerde factor verandert de maat wel.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 2,
+    "variant": "gelijkwaardig",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Op een kaart staat 51 ml. Kaart A vermeldt 51 ml. Kaart B vermeldt 5,1 cl. Welke kaarten geven dezelfde maat als de oorspronkelijke kaart?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Alleen B"
+          },
+          {
+            "value": "B",
+            "label": "A en B"
+          },
+          {
+            "value": "C",
+            "label": "Alleen A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Een andere eenheid kan dezelfde maat uitdrukken. Controleer beide kaarten afzonderlijk.",
+      "1 cl = 10 ml. Vergelijk na omrekenen met 51 ml.",
+      "De juiste combinatie is: A en B."
+    ],
+    "explanation": "A en B geeft dezelfde maat als 51 ml. Een andere juiste eenheid is geen meetfout; een verkeerde factor verandert de maat wel.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "bereik",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 23–27 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. C: bereik 24–32 mm; resolutie (kleinste afleesstap) 0,5 mm; meettijd 10 s. A: bereik 0–32 mm; resolutie (kleinste afleesstap) 1 mm; meettijd 30 s. B: bereik 0–47 mm; resolutie (kleinste afleesstap) 2 mm; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C"
+          },
+          {
+            "value": "B",
+            "label": "B"
+          },
+          {
+            "value": "C",
+            "label": "A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument C dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A."
+    ],
+    "explanation": "A voldoet aan bereik en resolutie. C dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "bereik",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 36–40 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. A: bereik 37–45 mm; resolutie (kleinste afleesstap) 1,5 mm; meettijd 10 s. C: bereik 0–45 mm; resolutie (kleinste afleesstap) 3 mm; meettijd 30 s. B: bereik 0–60 mm; resolutie (kleinste afleesstap) 6 mm; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B"
+          },
+          {
+            "value": "B",
+            "label": "A"
+          },
+          {
+            "value": "C",
+            "label": "C"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument A dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C."
+    ],
+    "explanation": "C voldoet aan bereik en resolutie. A dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "bereik",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet massa in de doelband 23–27 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. C: bereik 24–32 g; resolutie (kleinste afleesstap) 0,5 g; meettijd 10 s. A: bereik 0–32 g; resolutie (kleinste afleesstap) 1 g; meettijd 30 s. B: bereik 0–47 g; resolutie (kleinste afleesstap) 2 g; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C"
+          },
+          {
+            "value": "B",
+            "label": "B"
+          },
+          {
+            "value": "C",
+            "label": "A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument C dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A."
+    ],
+    "explanation": "A voldoet aan bereik en resolutie. C dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "bereik",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet massa in de doelband 36–40 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. A: bereik 37–45 g; resolutie (kleinste afleesstap) 1,5 g; meettijd 10 s. C: bereik 0–45 g; resolutie (kleinste afleesstap) 3 g; meettijd 30 s. B: bereik 0–60 g; resolutie (kleinste afleesstap) 6 g; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B"
+          },
+          {
+            "value": "B",
+            "label": "A"
+          },
+          {
+            "value": "C",
+            "label": "C"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument A dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C."
+    ],
+    "explanation": "C voldoet aan bereik en resolutie. A dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "bereik",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 23–27 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. C: bereik 24–32 ml; resolutie (kleinste afleesstap) 0,5 ml; meettijd 10 s. A: bereik 0–32 ml; resolutie (kleinste afleesstap) 1 ml; meettijd 30 s. B: bereik 0–47 ml; resolutie (kleinste afleesstap) 2 ml; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C"
+          },
+          {
+            "value": "B",
+            "label": "B"
+          },
+          {
+            "value": "C",
+            "label": "A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument C dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A."
+    ],
+    "explanation": "A voldoet aan bereik en resolutie. C dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "bereik",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 36–40 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. A: bereik 37–45 ml; resolutie (kleinste afleesstap) 1,5 ml; meettijd 10 s. C: bereik 0–45 ml; resolutie (kleinste afleesstap) 3 ml; meettijd 30 s. B: bereik 0–60 ml; resolutie (kleinste afleesstap) 6 ml; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B"
+          },
+          {
+            "value": "B",
+            "label": "A"
+          },
+          {
+            "value": "C",
+            "label": "C"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument A dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C."
+    ],
+    "explanation": "C voldoet aan bereik en resolutie. A dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "resolutie",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 23–27 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. C: bereik 0–26 mm; resolutie (kleinste afleesstap) 0,5 mm; meettijd 10 s. A: bereik 0–32 mm; resolutie (kleinste afleesstap) 1 mm; meettijd 30 s. B: bereik 0–47 mm; resolutie (kleinste afleesstap) 2 mm; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C"
+          },
+          {
+            "value": "B",
+            "label": "B"
+          },
+          {
+            "value": "C",
+            "label": "A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument C dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A."
+    ],
+    "explanation": "A voldoet aan bereik en resolutie. C dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "resolutie",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 36–40 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–39 mm; resolutie (kleinste afleesstap) 1,5 mm; meettijd 10 s. C: bereik 0–45 mm; resolutie (kleinste afleesstap) 3 mm; meettijd 30 s. B: bereik 0–60 mm; resolutie (kleinste afleesstap) 6 mm; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B"
+          },
+          {
+            "value": "B",
+            "label": "A"
+          },
+          {
+            "value": "C",
+            "label": "C"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument A dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C."
+    ],
+    "explanation": "C voldoet aan bereik en resolutie. A dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "resolutie",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet massa in de doelband 23–27 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. C: bereik 0–26 g; resolutie (kleinste afleesstap) 0,5 g; meettijd 10 s. A: bereik 0–32 g; resolutie (kleinste afleesstap) 1 g; meettijd 30 s. B: bereik 0–47 g; resolutie (kleinste afleesstap) 2 g; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C"
+          },
+          {
+            "value": "B",
+            "label": "B"
+          },
+          {
+            "value": "C",
+            "label": "A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument C dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A."
+    ],
+    "explanation": "A voldoet aan bereik en resolutie. C dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "resolutie",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet massa in de doelband 36–40 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–39 g; resolutie (kleinste afleesstap) 1,5 g; meettijd 10 s. C: bereik 0–45 g; resolutie (kleinste afleesstap) 3 g; meettijd 30 s. B: bereik 0–60 g; resolutie (kleinste afleesstap) 6 g; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B"
+          },
+          {
+            "value": "B",
+            "label": "A"
+          },
+          {
+            "value": "C",
+            "label": "C"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument A dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C."
+    ],
+    "explanation": "C voldoet aan bereik en resolutie. A dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "resolutie",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 23–27 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. C: bereik 0–26 ml; resolutie (kleinste afleesstap) 0,5 ml; meettijd 10 s. A: bereik 0–32 ml; resolutie (kleinste afleesstap) 1 ml; meettijd 30 s. B: bereik 0–47 ml; resolutie (kleinste afleesstap) 2 ml; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C"
+          },
+          {
+            "value": "B",
+            "label": "B"
+          },
+          {
+            "value": "C",
+            "label": "A"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument C dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A."
+    ],
+    "explanation": "A voldoet aan bereik en resolutie. C dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 3,
+    "variant": "resolutie",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 36–40 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–39 ml; resolutie (kleinste afleesstap) 1,5 ml; meettijd 10 s. C: bereik 0–45 ml; resolutie (kleinste afleesstap) 3 ml; meettijd 30 s. B: bereik 0–60 ml; resolutie (kleinste afleesstap) 6 ml; meettijd 5 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welk instrument voldoet aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B"
+          },
+          {
+            "value": "B",
+            "label": "A"
+          },
+          {
+            "value": "C",
+            "label": "C"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument B heeft een te grote stap. Instrument A dekt de doelband niet volledig.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C."
+    ],
+    "explanation": "C voldoet aan bereik en resolutie. A dekt de volledige band niet; B heeft een te grove stap. Dit is geen claim over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "vergelijk",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 23–27 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. B: bereik 0–37 mm; resolutie (kleinste afleesstap) 0,5 mm; meettijd 10 s. C: bereik 0–47 mm; resolutie (kleinste afleesstap) 2 mm; meettijd 5 s. A: bereik 0–32 mm; resolutie (kleinste afleesstap) 1 mm; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke instrumenten voldoen aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "A en B"
+          },
+          {
+            "value": "B",
+            "label": "A, B en C"
+          },
+          {
+            "value": "C",
+            "label": "Alleen B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument C heeft een te grote stap. A en B dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A en B."
+    ],
+    "explanation": "A en B zijn beide geschikt. Er is hier geen unieke beste keuze gevraagd. C heeft een te grove resolutie.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "vergelijk",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 36–40 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–60 mm; resolutie (kleinste afleesstap) 6 mm; meettijd 5 s. C: bereik 0–45 mm; resolutie (kleinste afleesstap) 3 mm; meettijd 10 s. B: bereik 0–50 mm; resolutie (kleinste afleesstap) 1,5 mm; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke instrumenten voldoen aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B en C"
+          },
+          {
+            "value": "B",
+            "label": "A, B en C"
+          },
+          {
+            "value": "C",
+            "label": "Alleen B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "B en C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument A heeft een te grote stap. B en C dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: B en C."
+    ],
+    "explanation": "B en C zijn beide geschikt. Er is hier geen unieke beste keuze gevraagd. A heeft een te grove resolutie.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "vergelijk",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet massa in de doelband 23–27 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. B: bereik 0–37 g; resolutie (kleinste afleesstap) 0,5 g; meettijd 10 s. C: bereik 0–47 g; resolutie (kleinste afleesstap) 2 g; meettijd 5 s. A: bereik 0–32 g; resolutie (kleinste afleesstap) 1 g; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke instrumenten voldoen aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "A en B"
+          },
+          {
+            "value": "B",
+            "label": "A, B en C"
+          },
+          {
+            "value": "C",
+            "label": "Alleen B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument C heeft een te grote stap. A en B dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A en B."
+    ],
+    "explanation": "A en B zijn beide geschikt. Er is hier geen unieke beste keuze gevraagd. C heeft een te grove resolutie.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "vergelijk",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet massa in de doelband 36–40 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–60 g; resolutie (kleinste afleesstap) 6 g; meettijd 5 s. C: bereik 0–45 g; resolutie (kleinste afleesstap) 3 g; meettijd 10 s. B: bereik 0–50 g; resolutie (kleinste afleesstap) 1,5 g; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke instrumenten voldoen aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B en C"
+          },
+          {
+            "value": "B",
+            "label": "A, B en C"
+          },
+          {
+            "value": "C",
+            "label": "Alleen B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "B en C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument A heeft een te grote stap. B en C dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: B en C."
+    ],
+    "explanation": "B en C zijn beide geschikt. Er is hier geen unieke beste keuze gevraagd. A heeft een te grove resolutie.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "vergelijk",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 23–27 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. B: bereik 0–37 ml; resolutie (kleinste afleesstap) 0,5 ml; meettijd 10 s. C: bereik 0–47 ml; resolutie (kleinste afleesstap) 2 ml; meettijd 5 s. A: bereik 0–32 ml; resolutie (kleinste afleesstap) 1 ml; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke instrumenten voldoen aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "A en B"
+          },
+          {
+            "value": "B",
+            "label": "A, B en C"
+          },
+          {
+            "value": "C",
+            "label": "Alleen B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "A en B",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument C heeft een te grote stap. A en B dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: A en B."
+    ],
+    "explanation": "A en B zijn beide geschikt. Er is hier geen unieke beste keuze gevraagd. C heeft een te grove resolutie.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "vergelijk",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 36–40 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–60 ml; resolutie (kleinste afleesstap) 6 ml; meettijd 5 s. C: bereik 0–45 ml; resolutie (kleinste afleesstap) 3 ml; meettijd 10 s. B: bereik 0–50 ml; resolutie (kleinste afleesstap) 1,5 ml; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke instrumenten voldoen aan beide eisen?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B en C"
+          },
+          {
+            "value": "B",
+            "label": "A, B en C"
+          },
+          {
+            "value": "C",
+            "label": "Alleen B"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "B en C",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument A heeft een te grote stap. B en C dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: B en C."
+    ],
+    "explanation": "B en C zijn beide geschikt. Er is hier geen unieke beste keuze gevraagd. A heeft een te grove resolutie.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "beste",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 23–27 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. B: bereik 0–37 mm; resolutie (kleinste afleesstap) 0,5 mm; meettijd 10 s. C: bereik 0–47 mm; resolutie (kleinste afleesstap) 2 mm; meettijd 5 s. A: bereik 0–32 mm; resolutie (kleinste afleesstap) 1 mm; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke keuze is het snelst onder de geschikte instrumenten? Kies de keuze met juiste reden.",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B, want A en B voldoen en B kost de minste tijd"
+          },
+          {
+            "value": "B",
+            "label": "C, want de kortste tijd gaat vóór de resolutie-eis"
+          },
+          {
+            "value": "C",
+            "label": "A, want een grotere resolutiestap is altijd beter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "B, want A en B voldoen en B kost de minste tijd",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument C heeft een te grote stap. A en B dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: B, want A en B voldoen en B kost de minste tijd."
+    ],
+    "explanation": "A en B zijn geschikt. Onder de expliciete tijdvoorwaarde wint B met 10 s. A is daardoor niet fysisch onbruikbaar.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "beste",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet lengte in de doelband 36–40 mm. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 mm zijn. Alle instrumenten meten rechtstreeks lengte; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–60 mm; resolutie (kleinste afleesstap) 6 mm; meettijd 5 s. C: bereik 0–45 mm; resolutie (kleinste afleesstap) 3 mm; meettijd 10 s. B: bereik 0–50 mm; resolutie (kleinste afleesstap) 1,5 mm; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke keuze is het snelst onder de geschikte instrumenten? Kies de keuze met juiste reden.",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C, want B en C voldoen en C kost de minste tijd"
+          },
+          {
+            "value": "B",
+            "label": "A, want de kortste tijd gaat vóór de resolutie-eis"
+          },
+          {
+            "value": "C",
+            "label": "B, want de fijnste resolutie gaat altijd vóór de gevraagde meettijd"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C, want B en C voldoen en C kost de minste tijd",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument A heeft een te grote stap. B en C dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C, want B en C voldoen en C kost de minste tijd."
+    ],
+    "explanation": "B en C zijn geschikt. Onder de expliciete tijdvoorwaarde wint C met 10 s. B is daardoor niet fysisch onbruikbaar.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "beste",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet massa in de doelband 23–27 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. B: bereik 0–37 g; resolutie (kleinste afleesstap) 0,5 g; meettijd 10 s. C: bereik 0–47 g; resolutie (kleinste afleesstap) 2 g; meettijd 5 s. A: bereik 0–32 g; resolutie (kleinste afleesstap) 1 g; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke keuze is het snelst onder de geschikte instrumenten? Kies de keuze met juiste reden.",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B, want A en B voldoen en B kost de minste tijd"
+          },
+          {
+            "value": "B",
+            "label": "C, want de kortste tijd gaat vóór de resolutie-eis"
+          },
+          {
+            "value": "C",
+            "label": "A, want een grotere resolutiestap is altijd beter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "B, want A en B voldoen en B kost de minste tijd",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument C heeft een te grote stap. A en B dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: B, want A en B voldoen en B kost de minste tijd."
+    ],
+    "explanation": "A en B zijn geschikt. Onder de expliciete tijdvoorwaarde wint B met 10 s. A is daardoor niet fysisch onbruikbaar.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "beste",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet massa in de doelband 36–40 g. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 g zijn. Alle instrumenten meten rechtstreeks massa; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–60 g; resolutie (kleinste afleesstap) 6 g; meettijd 5 s. C: bereik 0–45 g; resolutie (kleinste afleesstap) 3 g; meettijd 10 s. B: bereik 0–50 g; resolutie (kleinste afleesstap) 1,5 g; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke keuze is het snelst onder de geschikte instrumenten? Kies de keuze met juiste reden.",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C, want B en C voldoen en C kost de minste tijd"
+          },
+          {
+            "value": "B",
+            "label": "A, want de kortste tijd gaat vóór de resolutie-eis"
+          },
+          {
+            "value": "C",
+            "label": "B, want de fijnste resolutie gaat altijd vóór de gevraagde meettijd"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C, want B en C voldoen en C kost de minste tijd",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument A heeft een te grote stap. B en C dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C, want B en C voldoen en C kost de minste tijd."
+    ],
+    "explanation": "B en C zijn geschikt. Onder de expliciete tijdvoorwaarde wint C met 10 s. B is daardoor niet fysisch onbruikbaar.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "beste",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 23–27 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 1 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. B: bereik 0–37 ml; resolutie (kleinste afleesstap) 0,5 ml; meettijd 10 s. C: bereik 0–47 ml; resolutie (kleinste afleesstap) 2 ml; meettijd 5 s. A: bereik 0–32 ml; resolutie (kleinste afleesstap) 1 ml; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke keuze is het snelst onder de geschikte instrumenten? Kies de keuze met juiste reden.",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "B, want A en B voldoen en B kost de minste tijd"
+          },
+          {
+            "value": "B",
+            "label": "C, want de kortste tijd gaat vóór de resolutie-eis"
+          },
+          {
+            "value": "C",
+            "label": "A, want een grotere resolutiestap is altijd beter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "B, want A en B voldoen en B kost de minste tijd",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument C heeft een te grote stap. A en B dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: B, want A en B voldoen en B kost de minste tijd."
+    ],
+    "explanation": "A en B zijn geschikt. Onder de expliciete tijdvoorwaarde wint B met 10 s. A is daardoor niet fysisch onbruikbaar.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "beste",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet inhoud in de doelband 36–40 ml. De hele band moet in één aflezing meetbaar zijn; herhaald aanleggen of overgieten is niet toegestaan. De resolutie mag hoogstens 3 ml zijn. Alle instrumenten meten rechtstreeks inhoud; de vorm van het voorwerp levert geen extra beperking op. A: bereik 0–60 ml; resolutie (kleinste afleesstap) 6 ml; meettijd 5 s. C: bereik 0–45 ml; resolutie (kleinste afleesstap) 3 ml; meettijd 10 s. B: bereik 0–50 ml; resolutie (kleinste afleesstap) 1,5 ml; meettijd 30 s. Er is geen eis aan totale meetfout gegeven; resolutie bewijst die niet. Welke keuze is het snelst onder de geschikte instrumenten? Kies de keuze met juiste reden.",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "C, want B en C voldoen en C kost de minste tijd"
+          },
+          {
+            "value": "B",
+            "label": "A, want de kortste tijd gaat vóór de resolutie-eis"
+          },
+          {
+            "value": "C",
+            "label": "B, want de fijnste resolutie gaat altijd vóór de gevraagde meettijd"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "C, want B en C voldoen en C kost de minste tijd",
+    "hints": [
+      "Toets eerst de volledige doelband en dan de resolutie. Vergelijk pas daarna de tijd als die gevraagd is.",
+      "Instrument A heeft een te grote stap. B en C dekken de doelband en hebben kleine genoeg stappen.",
+      "De keuze die aan de gevraagde voorwaarden voldoet is: C, want B en C voldoen en C kost de minste tijd."
+    ],
+    "explanation": "B en C zijn geschikt. Onder de expliciete tijdvoorwaarde wint C met 10 s. B is daardoor niet fysisch onbruikbaar.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "stapelen",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt de lengte per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde lengte.  Je hebt 8 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 mm. De foutgrens per voorwerp mag hoogstens 0,0125 mm zijn. Instrument A: bereik 0–25,6 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm (afronding inbegrepen). Instrument B: bereik 0–0,8 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de lengte per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde lengte.  Je hebt 8 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 mm. De foutgrens per voorwerp mag hoogstens 0,0125 mm zijn. Instrument A: bereik 0–25,6 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm (afronding inbegrepen). Instrument B: bereik 0–0,8 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A meet je de gezamenlijke maat 12,8 mm en deel je door 8. Hoe groot is de foutgrens per voorwerp? Geef de foutgrens in mm.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/80",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer of 8 voorwerpen samen binnen het bereik passen. De totale foutgrens wordt bij delen door 8 ook gedeeld.",
+      "De controleberekening geeft een foutgrens van 0,0125 mm. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,0125 mm. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "stapelen",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je wilt de lengte per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde lengte.  Je hebt 12 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 mm. De foutgrens per voorwerp mag hoogstens 1/120 mm zijn. Instrument A: bereik 0–38,4 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm (afronding inbegrepen). Instrument B: bereik 0–0,8 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de lengte per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde lengte.  Je hebt 12 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 mm. De foutgrens per voorwerp mag hoogstens 1/120 mm zijn. Instrument A: bereik 0–38,4 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm (afronding inbegrepen). Instrument B: bereik 0–0,8 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A meet je de gezamenlijke maat 19,2 mm en deel je door 12. Hoe groot is de foutgrens per voorwerp? Geef de foutgrens in mm.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/120",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer of 12 voorwerpen samen binnen het bereik passen. De totale foutgrens wordt bij delen door 12 ook gedeeld.",
+      "De controleberekening geeft een foutgrens van 1/120 mm. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 1/120 mm. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "stapelen",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt de massa per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde massa.  Je hebt 8 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 g. De foutgrens per voorwerp mag hoogstens 0,0125 g zijn. Instrument A: bereik 0–25,6 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g (afronding inbegrepen). Instrument B: bereik 0–0,8 g; resolutie 0,01 g; totale foutgrens 0,2 g. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de massa per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde massa.  Je hebt 8 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 g. De foutgrens per voorwerp mag hoogstens 0,0125 g zijn. Instrument A: bereik 0–25,6 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g (afronding inbegrepen). Instrument B: bereik 0–0,8 g; resolutie 0,01 g; totale foutgrens 0,2 g. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A meet je de gezamenlijke maat 12,8 g en deel je door 8. Hoe groot is de foutgrens per voorwerp? Geef de foutgrens in g.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/80",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer of 8 voorwerpen samen binnen het bereik passen. De totale foutgrens wordt bij delen door 8 ook gedeeld.",
+      "De controleberekening geeft een foutgrens van 0,0125 g. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,0125 g. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "stapelen",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je wilt de massa per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde massa.  Je hebt 12 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 g. De foutgrens per voorwerp mag hoogstens 1/120 g zijn. Instrument A: bereik 0–38,4 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g (afronding inbegrepen). Instrument B: bereik 0–0,8 g; resolutie 0,01 g; totale foutgrens 0,2 g. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de massa per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde massa.  Je hebt 12 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 g. De foutgrens per voorwerp mag hoogstens 1/120 g zijn. Instrument A: bereik 0–38,4 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g (afronding inbegrepen). Instrument B: bereik 0–0,8 g; resolutie 0,01 g; totale foutgrens 0,2 g. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A meet je de gezamenlijke maat 19,2 g en deel je door 12. Hoe groot is de foutgrens per voorwerp? Geef de foutgrens in g.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/120",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer of 12 voorwerpen samen binnen het bereik passen. De totale foutgrens wordt bij delen door 12 ook gedeeld.",
+      "De controleberekening geeft een foutgrens van 1/120 g. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 1/120 g. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "stapelen",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt de inhoud per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde inhoud. De vloeistoffen mag je volledig samenvoegen zonder verlies of volumeverandering. Je hebt 8 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 ml. De foutgrens per voorwerp mag hoogstens 0,0125 ml zijn. Instrument A: bereik 0–25,6 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml (afronding inbegrepen). Instrument B: bereik 0–0,8 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de inhoud per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde inhoud. De vloeistoffen mag je volledig samenvoegen zonder verlies of volumeverandering. Je hebt 8 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 ml. De foutgrens per voorwerp mag hoogstens 0,0125 ml zijn. Instrument A: bereik 0–25,6 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml (afronding inbegrepen). Instrument B: bereik 0–0,8 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A meet je de gezamenlijke maat 12,8 ml en deel je door 8. Hoe groot is de foutgrens per voorwerp? Geef de foutgrens in ml.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/80",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer of 8 voorwerpen samen binnen het bereik passen. De totale foutgrens wordt bij delen door 8 ook gedeeld.",
+      "De controleberekening geeft een foutgrens van 0,0125 ml. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,0125 ml. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "stapelen",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je wilt de inhoud per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde inhoud. De vloeistoffen mag je volledig samenvoegen zonder verlies of volumeverandering. Je hebt 12 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 ml. De foutgrens per voorwerp mag hoogstens 1/120 ml zijn. Instrument A: bereik 0–38,4 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml (afronding inbegrepen). Instrument B: bereik 0–0,8 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de inhoud per identiek voorwerp bepalen. De voorwerpen zijn zonder tussenruimte samen te meten, vervormen niet en hebben dezelfde inhoud. De vloeistoffen mag je volledig samenvoegen zonder verlies of volumeverandering. Je hebt 12 voorwerpen. De maat per voorwerp ligt tussen 1,6 en 2,4 ml. De foutgrens per voorwerp mag hoogstens 1/120 ml zijn. Instrument A: bereik 0–38,4 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml (afronding inbegrepen). Instrument B: bereik 0–0,8 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A meet je de gezamenlijke maat 19,2 ml en deel je door 12. Hoe groot is de foutgrens per voorwerp? Geef de foutgrens in ml.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/120",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer of 12 voorwerpen samen binnen het bereik passen. De totale foutgrens wordt bij delen door 12 ook gedeeld.",
+      "De controleberekening geeft een foutgrens van 1/120 ml. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 1/120 ml. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt de toename in lengte bepalen. Een staaf wordt aan het uiteinde verlengd. Het nieuwe deel is niet afneembaar. Vóór verwacht je een maat tussen 12,8 en 14,08 mm; na tussen 24,32 en 26,88 mm. De foutgrens van de toename mag hoogstens 0,2 mm zijn. Instrument A: bereik 0–38,4 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm. Instrument B: bereik 0–6,4 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de toename in lengte bepalen. Een staaf wordt aan het uiteinde verlengd. Het nieuwe deel is niet afneembaar. Vóór verwacht je een maat tussen 12,8 en 14,08 mm; na tussen 24,32 en 26,88 mm. De foutgrens van de toename mag hoogstens 0,2 mm zijn. Instrument A: bereik 0–38,4 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm. Instrument B: bereik 0–6,4 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A lees je voor 12,8 mm en na 25,6 mm. Hoe groot is de foutgrens van het verschil? Geef de foutgrens in mm.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/5",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer het bereik voor zowel voor als na. De twee afzonderlijke foutgrenzen tellen in dit model op.",
+      "De controleberekening geeft een foutgrens van 0,2 mm. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,2 mm. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je wilt de toename in lengte bepalen. Een staaf wordt aan het uiteinde verlengd. Het nieuwe deel is niet afneembaar. Vóór verwacht je een maat tussen 19,2 en 21,12 mm; na tussen 36,48 en 40,32 mm. De foutgrens van de toename mag hoogstens 0,2 mm zijn. Instrument A: bereik 0–57,6 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm. Instrument B: bereik 0–9,6 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de toename in lengte bepalen. Een staaf wordt aan het uiteinde verlengd. Het nieuwe deel is niet afneembaar. Vóór verwacht je een maat tussen 19,2 en 21,12 mm; na tussen 36,48 en 40,32 mm. De foutgrens van de toename mag hoogstens 0,2 mm zijn. Instrument A: bereik 0–57,6 mm; resolutie 0,1 mm; totale foutgrens per aflezing 0,1 mm. Instrument B: bereik 0–9,6 mm; resolutie 0,01 mm; totale foutgrens 0,2 mm. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A lees je voor 19,2 mm en na 38,4 mm. Hoe groot is de foutgrens van het verschil? Geef de foutgrens in mm.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/5",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer het bereik voor zowel voor als na. De twee afzonderlijke foutgrenzen tellen in dit model op.",
+      "De controleberekening geeft een foutgrens van 0,2 mm. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,2 mm. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt de toename in massa bepalen. Aan een houder wordt materiaal toegevoegd. Het materiaal kan daarna niet meer los worden gewogen. Vóór verwacht je een maat tussen 12,8 en 14,08 g; na tussen 24,32 en 26,88 g. De foutgrens van de toename mag hoogstens 0,2 g zijn. Instrument A: bereik 0–38,4 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g. Instrument B: bereik 0–6,4 g; resolutie 0,01 g; totale foutgrens 0,2 g. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de toename in massa bepalen. Aan een houder wordt materiaal toegevoegd. Het materiaal kan daarna niet meer los worden gewogen. Vóór verwacht je een maat tussen 12,8 en 14,08 g; na tussen 24,32 en 26,88 g. De foutgrens van de toename mag hoogstens 0,2 g zijn. Instrument A: bereik 0–38,4 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g. Instrument B: bereik 0–6,4 g; resolutie 0,01 g; totale foutgrens 0,2 g. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A lees je voor 12,8 g en na 25,6 g. Hoe groot is de foutgrens van het verschil? Geef de foutgrens in g.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/5",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer het bereik voor zowel voor als na. De twee afzonderlijke foutgrenzen tellen in dit model op.",
+      "De controleberekening geeft een foutgrens van 0,2 g. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,2 g. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je wilt de toename in massa bepalen. Aan een houder wordt materiaal toegevoegd. Het materiaal kan daarna niet meer los worden gewogen. Vóór verwacht je een maat tussen 19,2 en 21,12 g; na tussen 36,48 en 40,32 g. De foutgrens van de toename mag hoogstens 0,2 g zijn. Instrument A: bereik 0–57,6 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g. Instrument B: bereik 0–9,6 g; resolutie 0,01 g; totale foutgrens 0,2 g. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de toename in massa bepalen. Aan een houder wordt materiaal toegevoegd. Het materiaal kan daarna niet meer los worden gewogen. Vóór verwacht je een maat tussen 19,2 en 21,12 g; na tussen 36,48 en 40,32 g. De foutgrens van de toename mag hoogstens 0,2 g zijn. Instrument A: bereik 0–57,6 g; resolutie 0,1 g; totale foutgrens per aflezing 0,1 g. Instrument B: bereik 0–9,6 g; resolutie 0,01 g; totale foutgrens 0,2 g. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A lees je voor 19,2 g en na 38,4 g. Hoe groot is de foutgrens van het verschil? Geef de foutgrens in g.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/5",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer het bereik voor zowel voor als na. De twee afzonderlijke foutgrenzen tellen in dit model op.",
+      "De controleberekening geeft een foutgrens van 0,2 g. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,2 g. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je wilt de toename in inhoud bepalen. Vloeistof wordt toegevoegd aan een bestaande hoeveelheid. De toegevoegde vloeistof kan daarna niet meer apart worden afgemeten. Er is geen verlies of volumeverandering door mengen. Vóór verwacht je een maat tussen 12,8 en 14,08 ml; na tussen 24,32 en 26,88 ml. De foutgrens van de toename mag hoogstens 0,2 ml zijn. Instrument A: bereik 0–38,4 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml. Instrument B: bereik 0–6,4 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de toename in inhoud bepalen. Vloeistof wordt toegevoegd aan een bestaande hoeveelheid. De toegevoegde vloeistof kan daarna niet meer apart worden afgemeten. Er is geen verlies of volumeverandering door mengen. Vóór verwacht je een maat tussen 12,8 en 14,08 ml; na tussen 24,32 en 26,88 ml. De foutgrens van de toename mag hoogstens 0,2 ml zijn. Instrument A: bereik 0–38,4 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml. Instrument B: bereik 0–6,4 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A lees je voor 12,8 ml en na 25,6 ml. Hoe groot is de foutgrens van het verschil? Geef de foutgrens in ml.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/5",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer het bereik voor zowel voor als na. De twee afzonderlijke foutgrenzen tellen in dit model op.",
+      "De controleberekening geeft een foutgrens van 0,2 ml. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,2 ml. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je wilt de toename in inhoud bepalen. Vloeistof wordt toegevoegd aan een bestaande hoeveelheid. De toegevoegde vloeistof kan daarna niet meer apart worden afgemeten. Er is geen verlies of volumeverandering door mengen. Vóór verwacht je een maat tussen 19,2 en 21,12 ml; na tussen 36,48 en 40,32 ml. De foutgrens van de toename mag hoogstens 0,2 ml zijn. Instrument A: bereik 0–57,6 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml. Instrument B: bereik 0–9,6 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld.",
+      "presentation": "teacher-review",
+      "data": {
+        "review": {
+          "required": true,
+          "prompt": "Beschrijf je eigen instrumentkeuze, handelingen en onderbouwing.",
+          "criteria": [
+            "volledig bereik",
+            "resolutie onderscheiden van foutgrens",
+            "uitvoerbaar meetplan",
+            "foutgrens binnen expliciet model",
+            "aannamen en alternatieven"
+          ]
+        }
+      },
+      "answerForm": "open-plan",
+      "answerInstruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+    },
+    "calculation": {
+      "prompt": "Je wilt de toename in inhoud bepalen. Vloeistof wordt toegevoegd aan een bestaande hoeveelheid. De toegevoegde vloeistof kan daarna niet meer apart worden afgemeten. Er is geen verlies of volumeverandering door mengen. Vóór verwacht je een maat tussen 19,2 en 21,12 ml; na tussen 36,48 en 40,32 ml. De foutgrens van de toename mag hoogstens 0,2 ml zijn. Instrument A: bereik 0–57,6 ml; resolutie 0,1 ml; totale foutgrens per aflezing 0,1 ml. Instrument B: bereik 0–9,6 ml; resolutie 0,01 ml; totale foutgrens 0,2 ml. Alle combinaties van de twee afleesfouten uit hun gesloten foutbanden zijn mogelijk. Er is geen gedeelde constante offset. Maak eerst zelf een meetplan: kies instrument en handelingen. Onderbouw bereik, resolutie, foutgrens en aannamen in eigen woorden. Deze onderbouwing wordt door een docent beoordeeld. Reken daarna het controlegeval uit: met A lees je voor 19,2 ml en na 38,4 ml. Hoe groot is de foutgrens van het verschil? Geef de foutgrens in ml.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "correct": "1/5",
+    "hints": [
+      "Ontwerp eerst de handelingen. Een fijne schaal alleen bewijst geen kleine totale fout.",
+      "Controleer het bereik voor zowel voor als na. De twee afzonderlijke foutgrenzen tellen in dit model op.",
+      "De controleberekening geeft een foutgrens van 0,2 ml. Dit beantwoordt nog niet jouw open meetplan."
+    ],
+    "explanation": "De foutgrens in het controlegeval is 0,2 ml. Een zelfstandig meetplan is daarmee niet automatisch bewezen. Andere uitvoerbare plannen moeten door de docent op hun eigen voorwaarden worden beoordeeld.",
+    "requiresTeacherReview": true
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "stap",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Een meetschaal in mm heeft 3 gelijke intervallen van label 31,5 tot label 33. Hoe groot is één afleesstap?",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 1,5 mm. Deel dat door 3.",
+      "Eén afleesstap op deze schaal is 0,5 mm."
+    ],
+    "explanation": "Eén interval is (33 − 31,5) ÷ 3 = 0,5 mm. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "stap",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een meetschaal in mm heeft 6 gelijke intervallen van label 54,5 tot label 57,5. Hoe groot is één afleesstap?",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 3 mm. Deel dat door 6.",
+      "Eén afleesstap op deze schaal is 0,5 mm."
+    ],
+    "explanation": "Eén interval is (57,5 − 54,5) ÷ 6 = 0,5 mm. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "stap",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Een meetschaal in g heeft 3 gelijke intervallen van label 31,5 tot label 33. Hoe groot is één afleesstap?",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 1,5 g. Deel dat door 3.",
+      "Eén afleesstap op deze schaal is 0,5 g."
+    ],
+    "explanation": "Eén interval is (33 − 31,5) ÷ 3 = 0,5 g. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "stap",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een meetschaal in g heeft 6 gelijke intervallen van label 54,5 tot label 57,5. Hoe groot is één afleesstap?",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 3 g. Deel dat door 6.",
+      "Eén afleesstap op deze schaal is 0,5 g."
+    ],
+    "explanation": "Eén interval is (57,5 − 54,5) ÷ 6 = 0,5 g. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "stap",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Een meetschaal in ml heeft 3 gelijke intervallen van label 31,5 tot label 33. Hoe groot is één afleesstap?",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 1,5 ml. Deel dat door 3.",
+      "Eén afleesstap op deze schaal is 0,5 ml."
+    ],
+    "explanation": "Eén interval is (33 − 31,5) ÷ 3 = 0,5 ml. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "stap",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een meetschaal in ml heeft 6 gelijke intervallen van label 54,5 tot label 57,5. Hoe groot is één afleesstap?",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 3 ml. Deel dat door 6.",
+      "Eén afleesstap op deze schaal is 0,5 ml."
+    ],
+    "explanation": "Eén interval is (57,5 − 54,5) ÷ 6 = 0,5 ml. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "waarde",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Een meetschaal in mm heeft 3 gelijke intervallen van label 31,5 tot label 33. Welke meetwaarde staat op het 2e streepje rechts van 31,5? Het streepje bij 31,5 telt als start, niet als eerste stap.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "65/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 1,5 mm. Deel dat door 3.",
+      "Eén afleesstap op deze schaal is 0,5 mm. Vanaf 31,5 tel je 2 stappen: 32,5 mm."
+    ],
+    "explanation": "Eén interval is (33 − 31,5) ÷ 3 = 0,5 mm. De gevraagde waarde is 31,5 + 2 × 0,5 = 32,5 mm. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "waarde",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een meetschaal in mm heeft 6 gelijke intervallen van label 54,5 tot label 57,5. Welke meetwaarde staat op het 3e streepje rechts van 54,5? Het streepje bij 54,5 telt als start, niet als eerste stap.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "56",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 3 mm. Deel dat door 6.",
+      "Eén afleesstap op deze schaal is 0,5 mm. Vanaf 54,5 tel je 3 stappen: 56 mm."
+    ],
+    "explanation": "Eén interval is (57,5 − 54,5) ÷ 6 = 0,5 mm. De gevraagde waarde is 54,5 + 3 × 0,5 = 56 mm. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "waarde",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Een meetschaal in g heeft 3 gelijke intervallen van label 31,5 tot label 33. Welke meetwaarde staat op het 2e streepje rechts van 31,5? Het streepje bij 31,5 telt als start, niet als eerste stap.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "65/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 1,5 g. Deel dat door 3.",
+      "Eén afleesstap op deze schaal is 0,5 g. Vanaf 31,5 tel je 2 stappen: 32,5 g."
+    ],
+    "explanation": "Eén interval is (33 − 31,5) ÷ 3 = 0,5 g. De gevraagde waarde is 31,5 + 2 × 0,5 = 32,5 g. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "waarde",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een meetschaal in g heeft 6 gelijke intervallen van label 54,5 tot label 57,5. Welke meetwaarde staat op het 3e streepje rechts van 54,5? Het streepje bij 54,5 telt als start, niet als eerste stap.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "56",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 3 g. Deel dat door 6.",
+      "Eén afleesstap op deze schaal is 0,5 g. Vanaf 54,5 tel je 3 stappen: 56 g."
+    ],
+    "explanation": "Eén interval is (57,5 − 54,5) ÷ 6 = 0,5 g. De gevraagde waarde is 54,5 + 3 × 0,5 = 56 g. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "waarde",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Een meetschaal in ml heeft 3 gelijke intervallen van label 31,5 tot label 33. Welke meetwaarde staat op het 2e streepje rechts van 31,5? Het streepje bij 31,5 telt als start, niet als eerste stap.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "65/2",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 1,5 ml. Deel dat door 3.",
+      "Eén afleesstap op deze schaal is 0,5 ml. Vanaf 31,5 tel je 2 stappen: 32,5 ml."
+    ],
+    "explanation": "Eén interval is (33 − 31,5) ÷ 3 = 0,5 ml. De gevraagde waarde is 31,5 + 2 × 0,5 = 32,5 ml. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 1,
+    "variant": "waarde",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een meetschaal in ml heeft 6 gelijke intervallen van label 54,5 tot label 57,5. Welke meetwaarde staat op het 3e streepje rechts van 54,5? Het streepje bij 54,5 telt als start, niet als eerste stap.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "56",
+    "hints": [
+      "Tel gelijke intervallen tussen labels. Een interval is de ruimte tussen twee streepjes.",
+      "Het verschil tussen de labels is 3 ml. Deel dat door 6.",
+      "Eén afleesstap op deze schaal is 0,5 ml. Vanaf 54,5 tel je 3 stappen: 56 ml."
+    ],
+    "explanation": "Eén interval is (57,5 − 54,5) ÷ 6 = 0,5 ml. De gevraagde waarde is 54,5 + 3 × 0,5 = 56 ml. Afleesbaarheid zegt nog niets over totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "afronden",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 mm. Een referentiewaarde is 31,55 mm. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke waarde rapporteer je in mm?",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "63/2",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 31,5 en 32 mm; halverwege is 31,75 mm.",
+      "De gevraagde rapportage is 31,5 mm."
+    ],
+    "explanation": "Rond één keer af op de dichtstbijzijnde stap: 31,5 mm. De resolutie is 0,5 mm; de totale meetfout is niet gegeven.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "afronden",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 mm. Een referentiewaarde is 54,8 mm. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke waarde rapporteer je in mm?",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "55",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 54,5 en 55 mm; halverwege is 54,75 mm.",
+      "De gevraagde rapportage is 55 mm."
+    ],
+    "explanation": "Rond één keer af op de dichtstbijzijnde stap: 55 mm. De resolutie is 0,5 mm; de totale meetfout is niet gegeven.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "afronden",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 g. Een referentiewaarde is 31,55 g. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke waarde rapporteer je in g?",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "63/2",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 31,5 en 32 g; halverwege is 31,75 g.",
+      "De gevraagde rapportage is 31,5 g."
+    ],
+    "explanation": "Rond één keer af op de dichtstbijzijnde stap: 31,5 g. De resolutie is 0,5 g; de totale meetfout is niet gegeven.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "afronden",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 g. Een referentiewaarde is 54,8 g. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke waarde rapporteer je in g?",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "55",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 54,5 en 55 g; halverwege is 54,75 g.",
+      "De gevraagde rapportage is 55 g."
+    ],
+    "explanation": "Rond één keer af op de dichtstbijzijnde stap: 55 g. De resolutie is 0,5 g; de totale meetfout is niet gegeven.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "afronden",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 ml. Een referentiewaarde is 31,55 ml. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke waarde rapporteer je in ml?",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "63/2",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 31,5 en 32 ml; halverwege is 31,75 ml.",
+      "De gevraagde rapportage is 31,5 ml."
+    ],
+    "explanation": "Rond één keer af op de dichtstbijzijnde stap: 31,5 ml. De resolutie is 0,5 ml; de totale meetfout is niet gegeven.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "afronden",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 ml. Een referentiewaarde is 54,8 ml. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke waarde rapporteer je in ml?",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "55",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 54,5 en 55 ml; halverwege is 54,75 ml.",
+      "De gevraagde rapportage is 55 ml."
+    ],
+    "explanation": "Rond één keer af op de dichtstbijzijnde stap: 55 ml. De resolutie is 0,5 ml; de totale meetfout is niet gegeven.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "rapportage",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 mm. Een referentiewaarde is 31,55 mm. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke rapportage volgt deze regel?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "31,5 mm"
+          },
+          {
+            "value": "B",
+            "label": "32 mm"
+          },
+          {
+            "value": "C",
+            "label": "31,55 mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "31,5 mm",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 31,5 en 32 mm; halverwege is 31,75 mm.",
+      "De gevraagde rapportage is 31,5 mm."
+    ],
+    "explanation": "Volgens de resolutie rapporteer je 31,5 mm. 31,55 heeft hier onterechte extra afleescijfers; de andere stap ligt volgens de regel verkeerd.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "rapportage",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 mm. Een referentiewaarde is 54,8 mm. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke rapportage volgt deze regel?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "54,5 mm"
+          },
+          {
+            "value": "B",
+            "label": "55 mm"
+          },
+          {
+            "value": "C",
+            "label": "54,8 mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "55 mm",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 54,5 en 55 mm; halverwege is 54,75 mm.",
+      "De gevraagde rapportage is 55 mm."
+    ],
+    "explanation": "Volgens de resolutie rapporteer je 55 mm. 54,8 heeft hier onterechte extra afleescijfers; de andere stap ligt volgens de regel verkeerd.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "rapportage",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 g. Een referentiewaarde is 31,55 g. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke rapportage volgt deze regel?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "31,5 g"
+          },
+          {
+            "value": "B",
+            "label": "32 g"
+          },
+          {
+            "value": "C",
+            "label": "31,55 g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "31,5 g",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 31,5 en 32 g; halverwege is 31,75 g.",
+      "De gevraagde rapportage is 31,5 g."
+    ],
+    "explanation": "Volgens de resolutie rapporteer je 31,5 g. 31,55 heeft hier onterechte extra afleescijfers; de andere stap ligt volgens de regel verkeerd.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "rapportage",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 g. Een referentiewaarde is 54,8 g. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke rapportage volgt deze regel?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "54,5 g"
+          },
+          {
+            "value": "B",
+            "label": "55 g"
+          },
+          {
+            "value": "C",
+            "label": "54,8 g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "55 g",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 54,5 en 55 g; halverwege is 54,75 g.",
+      "De gevraagde rapportage is 55 g."
+    ],
+    "explanation": "Volgens de resolutie rapporteer je 55 g. 54,8 heeft hier onterechte extra afleescijfers; de andere stap ligt volgens de regel verkeerd.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "rapportage",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 ml. Een referentiewaarde is 31,55 ml. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke rapportage volgt deze regel?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "31,5 ml"
+          },
+          {
+            "value": "B",
+            "label": "32 ml"
+          },
+          {
+            "value": "C",
+            "label": "31,55 ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "31,5 ml",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 31,5 en 32 ml; halverwege is 31,75 ml.",
+      "De gevraagde rapportage is 31,5 ml."
+    ],
+    "explanation": "Volgens de resolutie rapporteer je 31,5 ml. 31,55 heeft hier onterechte extra afleescijfers; de andere stap ligt volgens de regel verkeerd.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 2,
+    "variant": "rapportage",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Een instrument heeft resolutie 0,5 ml. Een referentiewaarde is 54,8 ml. Rapporteer de dichtstbijzijnde instrumentstap; bij precies een halve stap rond je voor deze positieve waarden naar boven. Andere fouten beoordeel je hier niet. Welke rapportage volgt deze regel?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "54,5 ml"
+          },
+          {
+            "value": "B",
+            "label": "55 ml"
+          },
+          {
+            "value": "C",
+            "label": "54,8 ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "55 ml",
+    "hints": [
+      "Zoek de twee aangrenzende veelvouden van de resolutie. Extra cijfers zijn niet automatisch extra nauwkeurigheid.",
+      "De aangrenzende stappen zijn 54,5 en 55 ml; halverwege is 54,75 ml.",
+      "De gevraagde rapportage is 55 ml."
+    ],
+    "explanation": "Volgens de resolutie rapporteer je 55 ml. 54,8 heeft hier onterechte extra afleescijfers; de andere stap ligt volgens de regel verkeerd.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "interval",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Meting: 31,5 ± 0,2 mm. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Geef de ondergrens; bovengrens.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "sequence",
+      "answerInstruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is mm. Gelijkwaardige breuken mogen."
+    },
+    "calculation": null,
+    "correct": "313/10;317/10",
+    "hints": [
+      "De foutgrens is al totaal. Voeg geen extra afrondfout toe.",
+      "Ondergrens = aflezing − foutgrens; bovengrens = aflezing + foutgrens.",
+      "Het gesloten interval is [31,3; 31,7] mm."
+    ],
+    "explanation": "Alle waarden van 31,3 tot en met 31,7 mm zijn mogelijk volgens dit model.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "interval",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Meting: 54,5 ± 0,2 mm. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Geef de ondergrens; bovengrens.",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "sequence",
+      "answerInstruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is mm. Gelijkwaardige breuken mogen."
+    },
+    "calculation": null,
+    "correct": "543/10;547/10",
+    "hints": [
+      "De foutgrens is al totaal. Voeg geen extra afrondfout toe.",
+      "Ondergrens = aflezing − foutgrens; bovengrens = aflezing + foutgrens.",
+      "Het gesloten interval is [54,3; 54,7] mm."
+    ],
+    "explanation": "Alle waarden van 54,3 tot en met 54,7 mm zijn mogelijk volgens dit model.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "interval",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Meting: 31,5 ± 0,2 g. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Geef de ondergrens; bovengrens.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "sequence",
+      "answerInstruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is g. Gelijkwaardige breuken mogen."
+    },
+    "calculation": null,
+    "correct": "313/10;317/10",
+    "hints": [
+      "De foutgrens is al totaal. Voeg geen extra afrondfout toe.",
+      "Ondergrens = aflezing − foutgrens; bovengrens = aflezing + foutgrens.",
+      "Het gesloten interval is [31,3; 31,7] g."
+    ],
+    "explanation": "Alle waarden van 31,3 tot en met 31,7 g zijn mogelijk volgens dit model.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "interval",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Meting: 54,5 ± 0,2 g. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Geef de ondergrens; bovengrens.",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "sequence",
+      "answerInstruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is g. Gelijkwaardige breuken mogen."
+    },
+    "calculation": null,
+    "correct": "543/10;547/10",
+    "hints": [
+      "De foutgrens is al totaal. Voeg geen extra afrondfout toe.",
+      "Ondergrens = aflezing − foutgrens; bovengrens = aflezing + foutgrens.",
+      "Het gesloten interval is [54,3; 54,7] g."
+    ],
+    "explanation": "Alle waarden van 54,3 tot en met 54,7 g zijn mogelijk volgens dit model.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "interval",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Meting: 31,5 ± 0,2 ml. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Geef de ondergrens; bovengrens.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "sequence",
+      "answerInstruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is ml. Gelijkwaardige breuken mogen."
+    },
+    "calculation": null,
+    "correct": "313/10;317/10",
+    "hints": [
+      "De foutgrens is al totaal. Voeg geen extra afrondfout toe.",
+      "Ondergrens = aflezing − foutgrens; bovengrens = aflezing + foutgrens.",
+      "Het gesloten interval is [31,3; 31,7] ml."
+    ],
+    "explanation": "Alle waarden van 31,3 tot en met 31,7 ml zijn mogelijk volgens dit model.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "interval",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Meting: 54,5 ± 0,2 ml. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Geef de ondergrens; bovengrens.",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "sequence",
+      "answerInstruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is ml. Gelijkwaardige breuken mogen."
+    },
+    "calculation": null,
+    "correct": "543/10;547/10",
+    "hints": [
+      "De foutgrens is al totaal. Voeg geen extra afrondfout toe.",
+      "Ondergrens = aflezing − foutgrens; bovengrens = aflezing + foutgrens.",
+      "Het gesloten interval is [54,3; 54,7] ml."
+    ],
+    "explanation": "Alle waarden van 54,3 tot en met 54,7 ml zijn mogelijk volgens dit model.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "mogelijk",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Meting: 31,5 ± 0,2 mm. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Kan de werkelijke waarde 31,3 mm zijn?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Ja, binnen het gesloten interval"
+          },
+          {
+            "value": "B",
+            "label": "Nee, alleen de aflezing zelf is mogelijk"
+          },
+          {
+            "value": "C",
+            "label": "Nee, grenzen tellen nooit mee"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "Ja, binnen het gesloten interval",
+    "hints": [
+      "Bepaal beide grenzen. De aflezing hoeft niet exact de werkelijke waarde te zijn.",
+      "De band loopt van 31,3 tot en met 31,7 mm.",
+      "Vergelijk 31,3 met beide grenzen: Ja, binnen het gesloten interval."
+    ],
+    "explanation": "Het interval is gesloten: [31,3; 31,7] mm. Ja, binnen het gesloten interval.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "mogelijk",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Meting: 54,5 ± 0,2 mm. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Kan de werkelijke waarde 53,8 mm zijn?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Ja, een foutgrens beperkt de waarden niet"
+          },
+          {
+            "value": "B",
+            "label": "Nee, buiten het gesloten interval"
+          },
+          {
+            "value": "C",
+            "label": "Ja, elke waarde in de buurt is mogelijk"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "Nee, buiten het gesloten interval",
+    "hints": [
+      "Bepaal beide grenzen. De aflezing hoeft niet exact de werkelijke waarde te zijn.",
+      "De band loopt van 54,3 tot en met 54,7 mm.",
+      "Vergelijk 53,8 met beide grenzen: Nee, buiten het gesloten interval."
+    ],
+    "explanation": "Het interval is gesloten: [54,3; 54,7] mm. Nee, buiten het gesloten interval.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "mogelijk",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Meting: 31,5 ± 0,2 g. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Kan de werkelijke waarde 31,3 g zijn?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Ja, binnen het gesloten interval"
+          },
+          {
+            "value": "B",
+            "label": "Nee, alleen de aflezing zelf is mogelijk"
+          },
+          {
+            "value": "C",
+            "label": "Nee, grenzen tellen nooit mee"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "Ja, binnen het gesloten interval",
+    "hints": [
+      "Bepaal beide grenzen. De aflezing hoeft niet exact de werkelijke waarde te zijn.",
+      "De band loopt van 31,3 tot en met 31,7 g.",
+      "Vergelijk 31,3 met beide grenzen: Ja, binnen het gesloten interval."
+    ],
+    "explanation": "Het interval is gesloten: [31,3; 31,7] g. Ja, binnen het gesloten interval.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "mogelijk",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Meting: 54,5 ± 0,2 g. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Kan de werkelijke waarde 53,8 g zijn?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Ja, een foutgrens beperkt de waarden niet"
+          },
+          {
+            "value": "B",
+            "label": "Nee, buiten het gesloten interval"
+          },
+          {
+            "value": "C",
+            "label": "Ja, elke waarde in de buurt is mogelijk"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "Nee, buiten het gesloten interval",
+    "hints": [
+      "Bepaal beide grenzen. De aflezing hoeft niet exact de werkelijke waarde te zijn.",
+      "De band loopt van 54,3 tot en met 54,7 g.",
+      "Vergelijk 53,8 met beide grenzen: Nee, buiten het gesloten interval."
+    ],
+    "explanation": "Het interval is gesloten: [54,3; 54,7] g. Nee, buiten het gesloten interval.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "mogelijk",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Meting: 31,5 ± 0,2 ml. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Kan de werkelijke waarde 31,3 ml zijn?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Ja, binnen het gesloten interval"
+          },
+          {
+            "value": "B",
+            "label": "Nee, alleen de aflezing zelf is mogelijk"
+          },
+          {
+            "value": "C",
+            "label": "Nee, grenzen tellen nooit mee"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "Ja, binnen het gesloten interval",
+    "hints": [
+      "Bepaal beide grenzen. De aflezing hoeft niet exact de werkelijke waarde te zijn.",
+      "De band loopt van 31,3 tot en met 31,7 ml.",
+      "Vergelijk 31,3 met beide grenzen: Ja, binnen het gesloten interval."
+    ],
+    "explanation": "Het interval is gesloten: [31,3; 31,7] ml. Ja, binnen het gesloten interval.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "mogelijk",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Meting: 54,5 ± 0,2 ml. De gegeven foutgrens is de totale maximale absolute afwijking, inclusief afronding. Elke waarde tussen beide grenzen is mogelijk, inclusief de grenzen. Kan de werkelijke waarde 53,8 ml zijn?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "Ja, een foutgrens beperkt de waarden niet"
+          },
+          {
+            "value": "B",
+            "label": "Nee, buiten het gesloten interval"
+          },
+          {
+            "value": "C",
+            "label": "Ja, elke waarde in de buurt is mogelijk"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "Nee, buiten het gesloten interval",
+    "hints": [
+      "Bepaal beide grenzen. De aflezing hoeft niet exact de werkelijke waarde te zijn.",
+      "De band loopt van 54,3 tot en met 54,7 ml.",
+      "Vergelijk 53,8 met beide grenzen: Nee, buiten het gesloten interval."
+    ],
+    "explanation": "Het interval is gesloten: [54,3; 54,7] ml. Nee, buiten het gesloten interval.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "combineren",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Aflezing 31,5 mm, afgerond op resolutie 0,5 mm; bij halve stappen naar boven. Daarnaast is er een apart begrensde instrumentfout van maximaal 0,2 mm in beide richtingen. Alle combinaties van de afrondafwijking en deze instrumentfout uit hun banden zijn mogelijk. Andere fouten zijn uitgesloten in dit model. Welk kleinste interval bevat alle mogelijke werkelijke waarden?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "31,05 ≤ werkelijke waarde ≤ 31,95 mm"
+          },
+          {
+            "value": "B",
+            "label": "31,3 ≤ werkelijke waarde < 31,7 mm"
+          },
+          {
+            "value": "C",
+            "label": "31,05 ≤ werkelijke waarde < 31,95 mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "31,05 ≤ werkelijke waarde < 31,95 mm",
+    "hints": [
+      "Gebruik eerst het halfopen afrondinterval. Breid dat uit met de aparte gesloten foutband.",
+      "Halve stap + aparte foutgrens = 0,25 + 0,2 = 0,45 mm.",
+      "Ondergrens inclusief, bovengrens exclusief: 31,05 ≤ werkelijke waarde < 31,95 mm."
+    ],
+    "explanation": "De halfopen afrondband plus de gesloten instrumentfoutband geeft 31,05 ≤ werkelijke waarde < 31,95 mm. Dit is een begrensd rekenmodel, geen statistische standaardonzekerheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "combineren",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Aflezing 54,5 mm, afgerond op resolutie 0,5 mm; bij halve stappen naar boven. Daarnaast is er een apart begrensde instrumentfout van maximaal 0,2 mm in beide richtingen. Alle combinaties van de afrondafwijking en deze instrumentfout uit hun banden zijn mogelijk. Andere fouten zijn uitgesloten in dit model. Welk kleinste interval bevat alle mogelijke werkelijke waarden?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "54,05 ≤ werkelijke waarde ≤ 54,95 mm"
+          },
+          {
+            "value": "B",
+            "label": "54,05 ≤ werkelijke waarde < 54,95 mm"
+          },
+          {
+            "value": "C",
+            "label": "54,3 ≤ werkelijke waarde < 54,7 mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "54,05 ≤ werkelijke waarde < 54,95 mm",
+    "hints": [
+      "Gebruik eerst het halfopen afrondinterval. Breid dat uit met de aparte gesloten foutband.",
+      "Halve stap + aparte foutgrens = 0,25 + 0,2 = 0,45 mm.",
+      "Ondergrens inclusief, bovengrens exclusief: 54,05 ≤ werkelijke waarde < 54,95 mm."
+    ],
+    "explanation": "De halfopen afrondband plus de gesloten instrumentfoutband geeft 54,05 ≤ werkelijke waarde < 54,95 mm. Dit is een begrensd rekenmodel, geen statistische standaardonzekerheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "combineren",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Aflezing 31,5 g, afgerond op resolutie 0,5 g; bij halve stappen naar boven. Daarnaast is er een apart begrensde instrumentfout van maximaal 0,2 g in beide richtingen. Alle combinaties van de afrondafwijking en deze instrumentfout uit hun banden zijn mogelijk. Andere fouten zijn uitgesloten in dit model. Welk kleinste interval bevat alle mogelijke werkelijke waarden?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "31,05 ≤ werkelijke waarde ≤ 31,95 g"
+          },
+          {
+            "value": "B",
+            "label": "31,3 ≤ werkelijke waarde < 31,7 g"
+          },
+          {
+            "value": "C",
+            "label": "31,05 ≤ werkelijke waarde < 31,95 g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "31,05 ≤ werkelijke waarde < 31,95 g",
+    "hints": [
+      "Gebruik eerst het halfopen afrondinterval. Breid dat uit met de aparte gesloten foutband.",
+      "Halve stap + aparte foutgrens = 0,25 + 0,2 = 0,45 g.",
+      "Ondergrens inclusief, bovengrens exclusief: 31,05 ≤ werkelijke waarde < 31,95 g."
+    ],
+    "explanation": "De halfopen afrondband plus de gesloten instrumentfoutband geeft 31,05 ≤ werkelijke waarde < 31,95 g. Dit is een begrensd rekenmodel, geen statistische standaardonzekerheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "combineren",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Aflezing 54,5 g, afgerond op resolutie 0,5 g; bij halve stappen naar boven. Daarnaast is er een apart begrensde instrumentfout van maximaal 0,2 g in beide richtingen. Alle combinaties van de afrondafwijking en deze instrumentfout uit hun banden zijn mogelijk. Andere fouten zijn uitgesloten in dit model. Welk kleinste interval bevat alle mogelijke werkelijke waarden?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "54,05 ≤ werkelijke waarde ≤ 54,95 g"
+          },
+          {
+            "value": "B",
+            "label": "54,05 ≤ werkelijke waarde < 54,95 g"
+          },
+          {
+            "value": "C",
+            "label": "54,3 ≤ werkelijke waarde < 54,7 g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "54,05 ≤ werkelijke waarde < 54,95 g",
+    "hints": [
+      "Gebruik eerst het halfopen afrondinterval. Breid dat uit met de aparte gesloten foutband.",
+      "Halve stap + aparte foutgrens = 0,25 + 0,2 = 0,45 g.",
+      "Ondergrens inclusief, bovengrens exclusief: 54,05 ≤ werkelijke waarde < 54,95 g."
+    ],
+    "explanation": "De halfopen afrondband plus de gesloten instrumentfoutband geeft 54,05 ≤ werkelijke waarde < 54,95 g. Dit is een begrensd rekenmodel, geen statistische standaardonzekerheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "combineren",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Aflezing 31,5 ml, afgerond op resolutie 0,5 ml; bij halve stappen naar boven. Daarnaast is er een apart begrensde instrumentfout van maximaal 0,2 ml in beide richtingen. Alle combinaties van de afrondafwijking en deze instrumentfout uit hun banden zijn mogelijk. Andere fouten zijn uitgesloten in dit model. Welk kleinste interval bevat alle mogelijke werkelijke waarden?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "31,05 ≤ werkelijke waarde ≤ 31,95 ml"
+          },
+          {
+            "value": "B",
+            "label": "31,3 ≤ werkelijke waarde < 31,7 ml"
+          },
+          {
+            "value": "C",
+            "label": "31,05 ≤ werkelijke waarde < 31,95 ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "31,05 ≤ werkelijke waarde < 31,95 ml",
+    "hints": [
+      "Gebruik eerst het halfopen afrondinterval. Breid dat uit met de aparte gesloten foutband.",
+      "Halve stap + aparte foutgrens = 0,25 + 0,2 = 0,45 ml.",
+      "Ondergrens inclusief, bovengrens exclusief: 31,05 ≤ werkelijke waarde < 31,95 ml."
+    ],
+    "explanation": "De halfopen afrondband plus de gesloten instrumentfoutband geeft 31,05 ≤ werkelijke waarde < 31,95 ml. Dit is een begrensd rekenmodel, geen statistische standaardonzekerheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "combineren",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Aflezing 54,5 ml, afgerond op resolutie 0,5 ml; bij halve stappen naar boven. Daarnaast is er een apart begrensde instrumentfout van maximaal 0,2 ml in beide richtingen. Alle combinaties van de afrondafwijking en deze instrumentfout uit hun banden zijn mogelijk. Andere fouten zijn uitgesloten in dit model. Welk kleinste interval bevat alle mogelijke werkelijke waarden?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "54,05 ≤ werkelijke waarde ≤ 54,95 ml"
+          },
+          {
+            "value": "B",
+            "label": "54,05 ≤ werkelijke waarde < 54,95 ml"
+          },
+          {
+            "value": "C",
+            "label": "54,3 ≤ werkelijke waarde < 54,7 ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "54,05 ≤ werkelijke waarde < 54,95 ml",
+    "hints": [
+      "Gebruik eerst het halfopen afrondinterval. Breid dat uit met de aparte gesloten foutband.",
+      "Halve stap + aparte foutgrens = 0,25 + 0,2 = 0,45 ml.",
+      "Ondergrens inclusief, bovengrens exclusief: 54,05 ≤ werkelijke waarde < 54,95 ml."
+    ],
+    "explanation": "De halfopen afrondband plus de gesloten instrumentfoutband geeft 54,05 ≤ werkelijke waarde < 54,95 ml. Dit is een begrensd rekenmodel, geen statistische standaardonzekerheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "budget",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Voor één meting mag de totale absolute fout hoogstens 0,7 mm zijn. De apart begrensde instrumentfout is maximaal 0,2 mm. Afronden op de dichtstbijzijnde stap geeft maximaal een halve resolutiestap extra fout. Alle combinaties van beide foutbronnen zijn mogelijk. Andere fouten zijn uitgesloten; er is voldoende bereik. Hoe groot mag de resolutiestap maximaal zijn in mm?",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1",
+    "hints": [
+      "Trek eerst de apart begrensde instrumentfout van het totale foutbudget af.",
+      "Voor afronden blijft 0,7 − 0,2 = 0,5 mm over. Dat is een halve stap.",
+      "De maximale hele resolutiestap is 2 × 0,5 = 1 mm."
+    ],
+    "explanation": "De halve stap mag hoogstens 0,5 mm zijn. De maximale resolutie is dus 1 mm. Resolutie en totale foutgrens zijn verschillende gegevens.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "budget",
+    "structure": "lengte",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Voor één meting mag de totale absolute fout hoogstens 0,5 mm zijn. De apart begrensde instrumentfout is maximaal 0,4 mm. Afronden op de dichtstbijzijnde stap geeft maximaal een halve resolutiestap extra fout. Alle combinaties van beide foutbronnen zijn mogelijk. Andere fouten zijn uitgesloten; er is voldoende bereik. Hoe groot mag de resolutiestap maximaal zijn in mm?",
+      "presentation": "text",
+      "data": {
+        "unit": "mm"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/5",
+    "hints": [
+      "Trek eerst de apart begrensde instrumentfout van het totale foutbudget af.",
+      "Voor afronden blijft 0,5 − 0,4 = 0,1 mm over. Dat is een halve stap.",
+      "De maximale hele resolutiestap is 2 × 0,1 = 0,2 mm."
+    ],
+    "explanation": "De halve stap mag hoogstens 0,1 mm zijn. De maximale resolutie is dus 0,2 mm. Resolutie en totale foutgrens zijn verschillende gegevens.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "budget",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Voor één meting mag de totale absolute fout hoogstens 0,7 g zijn. De apart begrensde instrumentfout is maximaal 0,2 g. Afronden op de dichtstbijzijnde stap geeft maximaal een halve resolutiestap extra fout. Alle combinaties van beide foutbronnen zijn mogelijk. Andere fouten zijn uitgesloten; er is voldoende bereik. Hoe groot mag de resolutiestap maximaal zijn in g?",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1",
+    "hints": [
+      "Trek eerst de apart begrensde instrumentfout van het totale foutbudget af.",
+      "Voor afronden blijft 0,7 − 0,2 = 0,5 g over. Dat is een halve stap.",
+      "De maximale hele resolutiestap is 2 × 0,5 = 1 g."
+    ],
+    "explanation": "De halve stap mag hoogstens 0,5 g zijn. De maximale resolutie is dus 1 g. Resolutie en totale foutgrens zijn verschillende gegevens.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "budget",
+    "structure": "massa",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Voor één meting mag de totale absolute fout hoogstens 0,5 g zijn. De apart begrensde instrumentfout is maximaal 0,4 g. Afronden op de dichtstbijzijnde stap geeft maximaal een halve resolutiestap extra fout. Alle combinaties van beide foutbronnen zijn mogelijk. Andere fouten zijn uitgesloten; er is voldoende bereik. Hoe groot mag de resolutiestap maximaal zijn in g?",
+      "presentation": "text",
+      "data": {
+        "unit": "g"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is g. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/5",
+    "hints": [
+      "Trek eerst de apart begrensde instrumentfout van het totale foutbudget af.",
+      "Voor afronden blijft 0,5 − 0,4 = 0,1 g over. Dat is een halve stap.",
+      "De maximale hele resolutiestap is 2 × 0,1 = 0,2 g."
+    ],
+    "explanation": "De halve stap mag hoogstens 0,1 g zijn. De maximale resolutie is dus 0,2 g. Resolutie en totale foutgrens zijn verschillende gegevens.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "budget",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Voor één meting mag de totale absolute fout hoogstens 0,7 ml zijn. De apart begrensde instrumentfout is maximaal 0,2 ml. Afronden op de dichtstbijzijnde stap geeft maximaal een halve resolutiestap extra fout. Alle combinaties van beide foutbronnen zijn mogelijk. Andere fouten zijn uitgesloten; er is voldoende bereik. Hoe groot mag de resolutiestap maximaal zijn in ml?",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1",
+    "hints": [
+      "Trek eerst de apart begrensde instrumentfout van het totale foutbudget af.",
+      "Voor afronden blijft 0,7 − 0,2 = 0,5 ml over. Dat is een halve stap.",
+      "De maximale hele resolutiestap is 2 × 0,5 = 1 ml."
+    ],
+    "explanation": "De halve stap mag hoogstens 0,5 ml zijn. De maximale resolutie is dus 1 ml. Resolutie en totale foutgrens zijn verschillende gegevens.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "budget",
+    "structure": "inhoud",
+    "seed": 20261030,
+    "question": {
+      "prompt": "Voor één meting mag de totale absolute fout hoogstens 0,5 ml zijn. De apart begrensde instrumentfout is maximaal 0,4 ml. Afronden op de dichtstbijzijnde stap geeft maximaal een halve resolutiestap extra fout. Alle combinaties van beide foutbronnen zijn mogelijk. Andere fouten zijn uitgesloten; er is voldoende bereik. Hoe groot mag de resolutiestap maximaal zijn in ml?",
+      "presentation": "text",
+      "data": {
+        "unit": "ml"
+      },
+      "answerForm": "number",
+      "answerInstruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is ml. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+    },
+    "calculation": null,
+    "correct": "1/5",
+    "hints": [
+      "Trek eerst de apart begrensde instrumentfout van het totale foutbudget af.",
+      "Voor afronden blijft 0,5 − 0,4 = 0,1 ml over. Dat is een halve stap.",
+      "De maximale hele resolutiestap is 2 × 0,1 = 0,2 ml."
+    ],
+    "explanation": "De halve stap mag hoogstens 0,1 ml zijn. De maximale resolutie is dus 0,2 ml. Resolutie en totale foutgrens zijn verschillende gegevens.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "A = 31,5 ± 0,5 mm; B = 31,85 ± 0,2 mm. Dit zijn totale foutgrenzen. Alle combinaties van waarden uit beide gesloten banden zijn mogelijk; er is geen gemeenschappelijke constante offset. Welke combinatie van kleinste verschil, grootste verschil en conclusie klopt?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "B",
+            "label": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "C",
+            "label": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+    "hints": [
+      "Neem voor het kleinste verschil de kleinste B min de grootste A. Doe het omgekeerde voor het grootste verschil.",
+      "Het afleesverschil is 0,35. De foutgrenzen tellen in dit model op tot 0,7 mm.",
+      "Het verschil ligt in [-0,35; 1,05]. Alleen een ondergrens strikt boven nul bewijst B > A."
+    ],
+    "explanation": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter. Als nul mogelijk is, is groter-zijn niet aangetoond; dat bewijst geen gelijkheid. Een gedeelde constante offset zou bij aftrekken kunnen wegvallen en is hier uitgesloten.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "A = 54,5 ± 0,5 mm; B = 55,2 ± 0,2 mm. Dit zijn totale foutgrenzen. Alle combinaties van waarden uit beide gesloten banden zijn mogelijk; er is geen gemeenschappelijke constante offset. Welke combinatie van kleinste verschil, grootste verschil en conclusie klopt?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "0,7 ≤ B − A ≤ 0,7 mm; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "B",
+            "label": "0 ≤ B − A ≤ 1,4 mm; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "C",
+            "label": "0 ≤ B − A ≤ 1,4 mm; B is aantoonbaar groter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "0 ≤ B − A ≤ 1,4 mm; B is niet aantoonbaar groter",
+    "hints": [
+      "Neem voor het kleinste verschil de kleinste B min de grootste A. Doe het omgekeerde voor het grootste verschil.",
+      "Het afleesverschil is 0,7. De foutgrenzen tellen in dit model op tot 0,7 mm.",
+      "Het verschil ligt in [0; 1,4]. Alleen een ondergrens strikt boven nul bewijst B > A."
+    ],
+    "explanation": "0 ≤ B − A ≤ 1,4 mm; B is niet aantoonbaar groter. Als nul mogelijk is, is groter-zijn niet aangetoond; dat bewijst geen gelijkheid. Een gedeelde constante offset zou bij aftrekken kunnen wegvallen en is hier uitgesloten.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "A = 31,5 ± 0,5 g; B = 31,85 ± 0,2 g. Dit zijn totale foutgrenzen. Alle combinaties van waarden uit beide gesloten banden zijn mogelijk; er is geen gemeenschappelijke constante offset. Welke combinatie van kleinste verschil, grootste verschil en conclusie klopt?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "-0,35 ≤ B − A ≤ 1,05 g; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "B",
+            "label": "0,35 ≤ B − A ≤ 0,35 g; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "C",
+            "label": "-0,35 ≤ B − A ≤ 1,05 g; B is aantoonbaar groter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "-0,35 ≤ B − A ≤ 1,05 g; B is niet aantoonbaar groter",
+    "hints": [
+      "Neem voor het kleinste verschil de kleinste B min de grootste A. Doe het omgekeerde voor het grootste verschil.",
+      "Het afleesverschil is 0,35. De foutgrenzen tellen in dit model op tot 0,7 g.",
+      "Het verschil ligt in [-0,35; 1,05]. Alleen een ondergrens strikt boven nul bewijst B > A."
+    ],
+    "explanation": "-0,35 ≤ B − A ≤ 1,05 g; B is niet aantoonbaar groter. Als nul mogelijk is, is groter-zijn niet aangetoond; dat bewijst geen gelijkheid. Een gedeelde constante offset zou bij aftrekken kunnen wegvallen en is hier uitgesloten.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "A = 54,5 ± 0,5 g; B = 55,2 ± 0,2 g. Dit zijn totale foutgrenzen. Alle combinaties van waarden uit beide gesloten banden zijn mogelijk; er is geen gemeenschappelijke constante offset. Welke combinatie van kleinste verschil, grootste verschil en conclusie klopt?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "0,7 ≤ B − A ≤ 0,7 g; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "B",
+            "label": "0 ≤ B − A ≤ 1,4 g; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "C",
+            "label": "0 ≤ B − A ≤ 1,4 g; B is aantoonbaar groter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "0 ≤ B − A ≤ 1,4 g; B is niet aantoonbaar groter",
+    "hints": [
+      "Neem voor het kleinste verschil de kleinste B min de grootste A. Doe het omgekeerde voor het grootste verschil.",
+      "Het afleesverschil is 0,7. De foutgrenzen tellen in dit model op tot 0,7 g.",
+      "Het verschil ligt in [0; 1,4]. Alleen een ondergrens strikt boven nul bewijst B > A."
+    ],
+    "explanation": "0 ≤ B − A ≤ 1,4 g; B is niet aantoonbaar groter. Als nul mogelijk is, is groter-zijn niet aangetoond; dat bewijst geen gelijkheid. Een gedeelde constante offset zou bij aftrekken kunnen wegvallen en is hier uitgesloten.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "A = 31,5 ± 0,5 ml; B = 31,85 ± 0,2 ml. Dit zijn totale foutgrenzen. Alle combinaties van waarden uit beide gesloten banden zijn mogelijk; er is geen gemeenschappelijke constante offset. Welke combinatie van kleinste verschil, grootste verschil en conclusie klopt?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "-0,35 ≤ B − A ≤ 1,05 ml; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "B",
+            "label": "0,35 ≤ B − A ≤ 0,35 ml; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "C",
+            "label": "-0,35 ≤ B − A ≤ 1,05 ml; B is aantoonbaar groter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "-0,35 ≤ B − A ≤ 1,05 ml; B is niet aantoonbaar groter",
+    "hints": [
+      "Neem voor het kleinste verschil de kleinste B min de grootste A. Doe het omgekeerde voor het grootste verschil.",
+      "Het afleesverschil is 0,35. De foutgrenzen tellen in dit model op tot 0,7 ml.",
+      "Het verschil ligt in [-0,35; 1,05]. Alleen een ondergrens strikt boven nul bewijst B > A."
+    ],
+    "explanation": "-0,35 ≤ B − A ≤ 1,05 ml; B is niet aantoonbaar groter. Als nul mogelijk is, is groter-zijn niet aangetoond; dat bewijst geen gelijkheid. Een gedeelde constante offset zou bij aftrekken kunnen wegvallen en is hier uitgesloten.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "verschil",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "A = 54,5 ± 0,5 ml; B = 55,2 ± 0,2 ml. Dit zijn totale foutgrenzen. Alle combinaties van waarden uit beide gesloten banden zijn mogelijk; er is geen gemeenschappelijke constante offset. Welke combinatie van kleinste verschil, grootste verschil en conclusie klopt?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "0,7 ≤ B − A ≤ 0,7 ml; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "B",
+            "label": "0 ≤ B − A ≤ 1,4 ml; B is niet aantoonbaar groter"
+          },
+          {
+            "value": "C",
+            "label": "0 ≤ B − A ≤ 1,4 ml; B is aantoonbaar groter"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "0 ≤ B − A ≤ 1,4 ml; B is niet aantoonbaar groter",
+    "hints": [
+      "Neem voor het kleinste verschil de kleinste B min de grootste A. Doe het omgekeerde voor het grootste verschil.",
+      "Het afleesverschil is 0,7. De foutgrenzen tellen in dit model op tot 0,7 ml.",
+      "Het verschil ligt in [0; 1,4]. Alleen een ondergrens strikt boven nul bewijst B > A."
+    ],
+    "explanation": "0 ≤ B − A ≤ 1,4 ml; B is niet aantoonbaar groter. Als nul mogelijk is, is groter-zijn niet aangetoond; dat bewijst geen gelijkheid. Een gedeelde constante offset zou bij aftrekken kunnen wegvallen en is hier uitgesloten.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "instrument",
+    "structure": "lengte",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet eerst 31,5 en daarna 32 mm. De foutgrens van het verschil mag hoogstens 0,9 mm zijn. Beide aflezingen ronden op de dichtstbijzijnde resolutiestap af. Beide afrondafwijkingen en beide aparte instrumentfouten kunnen in alle combinaties voorkomen; geen gedeelde constante offset. Andere fouten zijn uitgesloten. Welk instrument voldoet aan bereik en foutbudget?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "bereik 0–34 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm"
+          },
+          {
+            "value": "B",
+            "label": "bereik 0–34 mm; resolutie 0,25 mm; aparte foutgrens per aflezing 0,7 mm"
+          },
+          {
+            "value": "C",
+            "label": "bereik 0–31,5 mm; resolutie 0,25 mm; aparte foutgrens per aflezing 0,1 mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "bereik 0–34 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm",
+    "hints": [
+      "Controleer het bereik voor beide aflezingen. Tel vervolgens de twee halve stappen en de twee aparte foutgrenzen op.",
+      "De foutgrens voor het verschil is één resolutiestap + twee aparte foutgrenzen. Het budget is 0,9 mm.",
+      "Kies bereik 0–34 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm: totale grens 0,5 + 2 × 0,2 = 0,9 mm."
+    ],
+    "explanation": "bereik 0–34 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm voldoet. Het korte instrument kan B niet meten; het andere instrument met voldoende bereik overschrijdt het foutbudget door zijn combinatie van resolutie en aparte foutgrens. De fijne afleesstap alleen garandeert geen totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "instrument",
+    "structure": "lengte",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet eerst 54,5 en daarna 55 mm. De foutgrens van het verschil mag hoogstens 0,9 mm zijn. Beide aflezingen ronden op de dichtstbijzijnde resolutiestap af. Beide afrondafwijkingen en beide aparte instrumentfouten kunnen in alle combinaties voorkomen; geen gedeelde constante offset. Andere fouten zijn uitgesloten. Welk instrument voldoet aan bereik en foutbudget?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "bereik 0–57 mm; resolutie 5 mm; aparte foutgrens per aflezing 0,1 mm"
+          },
+          {
+            "value": "B",
+            "label": "bereik 0–57 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm"
+          },
+          {
+            "value": "C",
+            "label": "bereik 0–54,5 mm; resolutie 0,25 mm; aparte foutgrens per aflezing 0,1 mm"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "bereik 0–57 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm",
+    "hints": [
+      "Controleer het bereik voor beide aflezingen. Tel vervolgens de twee halve stappen en de twee aparte foutgrenzen op.",
+      "De foutgrens voor het verschil is één resolutiestap + twee aparte foutgrenzen. Het budget is 0,9 mm.",
+      "Kies bereik 0–57 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm: totale grens 0,5 + 2 × 0,2 = 0,9 mm."
+    ],
+    "explanation": "bereik 0–57 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm voldoet. Het korte instrument kan B niet meten; het andere instrument met voldoende bereik overschrijdt het foutbudget door zijn combinatie van resolutie en aparte foutgrens. De fijne afleesstap alleen garandeert geen totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "instrument",
+    "structure": "massa",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet eerst 31,5 en daarna 32 g. De foutgrens van het verschil mag hoogstens 0,9 g zijn. Beide aflezingen ronden op de dichtstbijzijnde resolutiestap af. Beide afrondafwijkingen en beide aparte instrumentfouten kunnen in alle combinaties voorkomen; geen gedeelde constante offset. Andere fouten zijn uitgesloten. Welk instrument voldoet aan bereik en foutbudget?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "bereik 0–34 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g"
+          },
+          {
+            "value": "B",
+            "label": "bereik 0–34 g; resolutie 0,25 g; aparte foutgrens per aflezing 0,7 g"
+          },
+          {
+            "value": "C",
+            "label": "bereik 0–31,5 g; resolutie 0,25 g; aparte foutgrens per aflezing 0,1 g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "bereik 0–34 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g",
+    "hints": [
+      "Controleer het bereik voor beide aflezingen. Tel vervolgens de twee halve stappen en de twee aparte foutgrenzen op.",
+      "De foutgrens voor het verschil is één resolutiestap + twee aparte foutgrenzen. Het budget is 0,9 g.",
+      "Kies bereik 0–34 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g: totale grens 0,5 + 2 × 0,2 = 0,9 g."
+    ],
+    "explanation": "bereik 0–34 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g voldoet. Het korte instrument kan B niet meten; het andere instrument met voldoende bereik overschrijdt het foutbudget door zijn combinatie van resolutie en aparte foutgrens. De fijne afleesstap alleen garandeert geen totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "instrument",
+    "structure": "massa",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet eerst 54,5 en daarna 55 g. De foutgrens van het verschil mag hoogstens 0,9 g zijn. Beide aflezingen ronden op de dichtstbijzijnde resolutiestap af. Beide afrondafwijkingen en beide aparte instrumentfouten kunnen in alle combinaties voorkomen; geen gedeelde constante offset. Andere fouten zijn uitgesloten. Welk instrument voldoet aan bereik en foutbudget?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "bereik 0–57 g; resolutie 5 g; aparte foutgrens per aflezing 0,1 g"
+          },
+          {
+            "value": "B",
+            "label": "bereik 0–57 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g"
+          },
+          {
+            "value": "C",
+            "label": "bereik 0–54,5 g; resolutie 0,25 g; aparte foutgrens per aflezing 0,1 g"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "bereik 0–57 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g",
+    "hints": [
+      "Controleer het bereik voor beide aflezingen. Tel vervolgens de twee halve stappen en de twee aparte foutgrenzen op.",
+      "De foutgrens voor het verschil is één resolutiestap + twee aparte foutgrenzen. Het budget is 0,9 g.",
+      "Kies bereik 0–57 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g: totale grens 0,5 + 2 × 0,2 = 0,9 g."
+    ],
+    "explanation": "bereik 0–57 g; resolutie 0,5 g; aparte foutgrens per aflezing 0,2 g voldoet. Het korte instrument kan B niet meten; het andere instrument met voldoende bereik overschrijdt het foutbudget door zijn combinatie van resolutie en aparte foutgrens. De fijne afleesstap alleen garandeert geen totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "instrument",
+    "structure": "inhoud",
+    "seed": 17,
+    "question": {
+      "prompt": "Je meet eerst 31,5 en daarna 32 ml. De foutgrens van het verschil mag hoogstens 0,9 ml zijn. Beide aflezingen ronden op de dichtstbijzijnde resolutiestap af. Beide afrondafwijkingen en beide aparte instrumentfouten kunnen in alle combinaties voorkomen; geen gedeelde constante offset. Andere fouten zijn uitgesloten. Welk instrument voldoet aan bereik en foutbudget?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "bereik 0–34 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml"
+          },
+          {
+            "value": "B",
+            "label": "bereik 0–34 ml; resolutie 0,25 ml; aparte foutgrens per aflezing 0,7 ml"
+          },
+          {
+            "value": "C",
+            "label": "bereik 0–31,5 ml; resolutie 0,25 ml; aparte foutgrens per aflezing 0,1 ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "bereik 0–34 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml",
+    "hints": [
+      "Controleer het bereik voor beide aflezingen. Tel vervolgens de twee halve stappen en de twee aparte foutgrenzen op.",
+      "De foutgrens voor het verschil is één resolutiestap + twee aparte foutgrenzen. Het budget is 0,9 ml.",
+      "Kies bereik 0–34 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml: totale grens 0,5 + 2 × 0,2 = 0,9 ml."
+    ],
+    "explanation": "bereik 0–34 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml voldoet. Het korte instrument kan B niet meten; het andere instrument met voldoende bereik overschrijdt het foutbudget door zijn combinatie van resolutie en aparte foutgrens. De fijne afleesstap alleen garandeert geen totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "instrument",
+    "structure": "inhoud",
+    "seed": 20261029,
+    "question": {
+      "prompt": "Je meet eerst 54,5 en daarna 55 ml. De foutgrens van het verschil mag hoogstens 0,9 ml zijn. Beide aflezingen ronden op de dichtstbijzijnde resolutiestap af. Beide afrondafwijkingen en beide aparte instrumentfouten kunnen in alle combinaties voorkomen; geen gedeelde constante offset. Andere fouten zijn uitgesloten. Welk instrument voldoet aan bereik en foutbudget?",
+      "presentation": "choice",
+      "data": {
+        "options": [
+          {
+            "value": "A",
+            "label": "bereik 0–57 ml; resolutie 5 ml; aparte foutgrens per aflezing 0,1 ml"
+          },
+          {
+            "value": "B",
+            "label": "bereik 0–57 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml"
+          },
+          {
+            "value": "C",
+            "label": "bereik 0–54,5 ml; resolutie 0,25 ml; aparte foutgrens per aflezing 0,1 ml"
+          }
+        ]
+      },
+      "answerForm": "choice",
+      "answerInstruction": "Kies één antwoord."
+    },
+    "calculation": null,
+    "correct": "bereik 0–57 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml",
+    "hints": [
+      "Controleer het bereik voor beide aflezingen. Tel vervolgens de twee halve stappen en de twee aparte foutgrenzen op.",
+      "De foutgrens voor het verschil is één resolutiestap + twee aparte foutgrenzen. Het budget is 0,9 ml.",
+      "Kies bereik 0–57 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml: totale grens 0,5 + 2 × 0,2 = 0,9 ml."
+    ],
+    "explanation": "bereik 0–57 ml; resolutie 0,5 ml; aparte foutgrens per aflezing 0,2 ml voldoet. Het korte instrument kan B niet meten; het andere instrument met voldoende bereik overschrijdt het foutbudget door zijn combinatie van resolutie en aparte foutgrens. De fijne afleesstap alleen garandeert geen totale nauwkeurigheid.",
+    "requiresTeacherReview": false
+  }
+]

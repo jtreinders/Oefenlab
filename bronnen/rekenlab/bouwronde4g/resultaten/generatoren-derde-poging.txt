@@ -1,0 +1,36 @@
+✔ onafhankelijk orakel: handankers en de NO-GO-tegenvoorbeelden uit #290 (0.940769ms)
+✖ alle 60 tier/vorm/dimensiecellen × 625 seeds; ieder optieoordeel en equivalente numerieke notaties (1209.509153ms)
+✔ tierhandelingen verschillen werkelijk en automatische route bereikt alle vormen/dimensies (296.537097ms)
+✔ kritische tweede controle: modelgrenzen, onderbouwing, gelijke keuzes en antwoordlekken (4.451411ms)
+✔ afzonderlijke primaire bewijssleutel, gelijkheid over antwoordvolgorde, parametergrenzen (0.985806ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1555.686678
+
+✖ failing tests:
+
+test at bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:23:1
+✖ alle 60 tier/vorm/dimensiecellen × 625 seeds; ieder optieoordeel en equivalente numerieke notaties (1209.509153ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(q.hints.every(x=>x.length>20))
+  
+      at TestContext.<anonymous> (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:41:81)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

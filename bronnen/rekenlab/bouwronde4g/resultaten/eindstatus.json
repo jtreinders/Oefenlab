@@ -1,0 +1,246 @@
+{
+  "baseline": "8d059caeac7c1fd80e28b7d78efc2c528bfc412c",
+  "active": 60,
+  "productionVersion": "2.8.0",
+  "newSkillsActivated": false,
+  "allRequiredTechnicalChecksPassed": true,
+  "independentDidacticReviewCompleted": false,
+  "seedMatrix": {
+    "executions": 37500,
+    "optionJudgements": 73125,
+    "numericEquivalents": 13125,
+    "decimalNotations": 23682,
+    "cells": {
+      "rk.m.001/1/grootheid/lengte": 625,
+      "rk.m.001/1/grootheid/massa": 625,
+      "rk.m.001/1/grootheid/inhoud": 625,
+      "rk.m.001/1/koppelen/lengte": 625,
+      "rk.m.001/1/koppelen/massa": 625,
+      "rk.m.001/1/koppelen/inhoud": 625,
+      "rk.m.001/2/praktisch/lengte": 625,
+      "rk.m.001/2/praktisch/massa": 625,
+      "rk.m.001/2/praktisch/inhoud": 625,
+      "rk.m.001/2/gelijkwaardig/lengte": 625,
+      "rk.m.001/2/gelijkwaardig/massa": 625,
+      "rk.m.001/2/gelijkwaardig/inhoud": 625,
+      "rk.m.001/3/bereik/lengte": 625,
+      "rk.m.001/3/bereik/massa": 625,
+      "rk.m.001/3/bereik/inhoud": 625,
+      "rk.m.001/3/resolutie/lengte": 625,
+      "rk.m.001/3/resolutie/massa": 625,
+      "rk.m.001/3/resolutie/inhoud": 625,
+      "rk.m.001/4/vergelijk/lengte": 625,
+      "rk.m.001/4/vergelijk/massa": 625,
+      "rk.m.001/4/vergelijk/inhoud": 625,
+      "rk.m.001/4/beste/lengte": 625,
+      "rk.m.001/4/beste/massa": 625,
+      "rk.m.001/4/beste/inhoud": 625,
+      "rk.m.001/5/stapelen/lengte": 625,
+      "rk.m.001/5/stapelen/massa": 625,
+      "rk.m.001/5/stapelen/inhoud": 625,
+      "rk.m.001/5/verschil/lengte": 625,
+      "rk.m.001/5/verschil/massa": 625,
+      "rk.m.001/5/verschil/inhoud": 625,
+      "rk.m.010/1/stap/lengte": 625,
+      "rk.m.010/1/stap/massa": 625,
+      "rk.m.010/1/stap/inhoud": 625,
+      "rk.m.010/1/waarde/lengte": 625,
+      "rk.m.010/1/waarde/massa": 625,
+      "rk.m.010/1/waarde/inhoud": 625,
+      "rk.m.010/2/afronden/lengte": 625,
+      "rk.m.010/2/afronden/massa": 625,
+      "rk.m.010/2/afronden/inhoud": 625,
+      "rk.m.010/2/rapportage/lengte": 625,
+      "rk.m.010/2/rapportage/massa": 625,
+      "rk.m.010/2/rapportage/inhoud": 625,
+      "rk.m.010/3/interval/lengte": 625,
+      "rk.m.010/3/interval/massa": 625,
+      "rk.m.010/3/interval/inhoud": 625,
+      "rk.m.010/3/mogelijk/lengte": 625,
+      "rk.m.010/3/mogelijk/massa": 625,
+      "rk.m.010/3/mogelijk/inhoud": 625,
+      "rk.m.010/4/combineren/lengte": 625,
+      "rk.m.010/4/combineren/massa": 625,
+      "rk.m.010/4/combineren/inhoud": 625,
+      "rk.m.010/4/budget/lengte": 625,
+      "rk.m.010/4/budget/massa": 625,
+      "rk.m.010/4/budget/inhoud": 625,
+      "rk.m.010/5/verschil/lengte": 625,
+      "rk.m.010/5/verschil/massa": 625,
+      "rk.m.010/5/verschil/inhoud": 625,
+      "rk.m.010/5/instrument/lengte": 625,
+      "rk.m.010/5/instrument/massa": 625,
+      "rk.m.010/5/instrument/inhoud": 625
+    },
+    "uniquePrompts": {
+      "rk.m.001": 10170,
+      "rk.m.010": 15561
+    },
+    "uniqueContents": {
+      "rk.m.001": 9063,
+      "rk.m.010": 13776
+    }
+  },
+  "historicalModels": 2167500,
+  "resumedSessions": 291,
+  "checks": [
+    {
+      "name": "modellen",
+      "exit": 0,
+      "seconds": 187.25590217100012,
+      "sha256": "8b9091f62c829874a882b648061dec8d438ccc78138fc103970db5fa0543a824"
+    },
+    {
+      "name": "bronnen",
+      "exit": 0,
+      "seconds": 110.51448265999989,
+      "sha256": "f5af3b93e281f102bc44f5a8958268d84af3f14adbdda077705fa09c75d63805"
+    },
+    {
+      "name": "historie",
+      "exit": 0,
+      "seconds": 22.386586634999958,
+      "sha256": "bf13be33b40d9d75180378a630f30eb60a90960b5caf652b3ce4881d6de16f1c"
+    },
+    {
+      "name": "historie-270",
+      "exit": 0,
+      "seconds": 6.572557814999982,
+      "sha256": "1bd823d6019e15e0e7b2c7fb0767a9bee06cfe7950da09825234892fa54032a5"
+    },
+    {
+      "name": "historie-280",
+      "exit": 0,
+      "seconds": 7.864375733000088,
+      "sha256": "1a461d91ea236f91b38e612c848ab17b9158c866ed589f4a18f61574b68e9f92"
+    },
+    {
+      "name": "herkomst-280",
+      "exit": 0,
+      "seconds": 7.327422991000049,
+      "sha256": "6f6581113c246504c3b1f9af44875b7bec9578b553a002e6547fcecb29f54079"
+    },
+    {
+      "name": "bronnen-rekenlab-bouwronde4e-integratie-browser-meten",
+      "exit": 0,
+      "seconds": 1535.513558501,
+      "sha256": "d8b2b20a7de8e72dc2a95757ee88039b56ab6c3ca0177f7f54bd730106ce8577"
+    },
+    {
+      "name": "bronnen-rekenlab-bouwronde4e-integratie-browser-opslag-toetsenbord",
+      "exit": 0,
+      "seconds": 109.24788106899996,
+      "sha256": "e53b5a4432b839d1216854443edf96cbfaecdf9224e6c5e954dc9a9922623af2"
+    },
+    {
+      "name": "bronnen-rekenlab-bouwronde4e-integratie-browser-eenheden-notatie",
+      "exit": 0,
+      "seconds": 91.28927071099997,
+      "sha256": "a27b2af81504f10f17688a725c62f206a79e70cfdd377591ab11205364e7253c"
+    },
+    {
+      "name": "bronnen-rekenlab-bouwronde4e-browser-historie",
+      "exit": 0,
+      "seconds": 387.6403848120003,
+      "sha256": "6ccdc20d1fc721292956cd057e815c9e561d6de9c94b1c987b2f1a0618ab368e"
+    },
+    {
+      "name": "bronnen-rekenlab-tests-browser",
+      "exit": 0,
+      "seconds": 498.2583737860002,
+      "sha256": "465e1ba229c1d4a73829662be3347cc0fdd1c02561fa0df62155470dea5990d5"
+    },
+    {
+      "name": "bronnen-rekenlab-tests-browser-language",
+      "exit": 0,
+      "seconds": 286.84073448399977,
+      "chromiumExecutable": "/usr/bin/chromium",
+      "isolated": true,
+      "sha256": "42a13fdf4de2891e2d73e773c49039ba82cb0b56539888014cbc9f9052280a2c"
+    },
+    {
+      "name": "bronnen-rekenlab-tests-browser-decimals",
+      "exit": 0,
+      "seconds": 683.9036645589999,
+      "sha256": "a5ca0f5e0d52a3e7c4b92fc760d1975db243a5d2ab77da62bccc20893d895609"
+    },
+    {
+      "name": "bronnen-rekenhuis-tests-browser",
+      "exit": 0,
+      "seconds": 549.142369745,
+      "sha256": "e3124929cfb181d533ba67e78857a981ce94e5eb6335aea71c5f3b2dfba1e4b1"
+    },
+    {
+      "name": "bronnen-rekenhuis-tests-browser-phase5a",
+      "exit": 0,
+      "seconds": 80.78632187500034,
+      "sha256": "bf145f487fc31f5ad914bd6abe648a8dadd11b09f2ef8ba84a242128bbcd4d26"
+    },
+    {
+      "name": "bronnen-rekenhuis-tests-browser-phase5b",
+      "exit": 0,
+      "seconds": 28.550682825999957,
+      "sha256": "aa490f053ffd9d92577e12c798a6cbd1778164ae8d60f4c4d9ddc52adade9b33"
+    },
+    {
+      "name": "bronnen-rekenhuis-tests-browser-phase5c",
+      "exit": 0,
+      "seconds": 9.060768202999952,
+      "sha256": "9cd4e38fe553e7a610fad7a7f21ff5faf2d9ec4df843bf8809825f98613b7752"
+    },
+    {
+      "name": "bronnen-rekenhuis-tests-browser-permanent-bonus",
+      "exit": 0,
+      "seconds": 33.68351277800002,
+      "sha256": "5457d9c65e80dc1ea28ec13d0f6be75c2e0dc2a7fc1197bb7fb32c6b8b668092"
+    },
+    {
+      "name": "bronnen-rekenhuis-tests-browser-phase5g",
+      "exit": 0,
+      "seconds": 10.950648186999842,
+      "sha256": "b69010493356132d56e7476729dd5caa3cfde7e316bc1252f34637fdd82b4f0d"
+    },
+    {
+      "name": "mobiel",
+      "exit": 0,
+      "seconds": 456.0674373440006,
+      "sha256": "fd30fa8305b1d7470f22aa5624c884cb42035a6b74916c4cbd02684dafd92778"
+    },
+    {
+      "name": "browser-bron",
+      "exit": 0,
+      "seconds": 53.72954753299928,
+      "sha256": "7eb22226c00f08e4ac69e5a3908e075fa0123ca02c9d99c504e0ac701c85cc71"
+    },
+    {
+      "name": "generatoren",
+      "exit": 0,
+      "seconds": 1.8266731539997636,
+      "sha256": "3b6dd7a9a9ef8997372d0b10f6019c36efa05758d4930edd0d534f72270da442"
+    },
+    {
+      "name": "voorbeelden",
+      "exit": 0,
+      "seconds": 0.057106307999674755,
+      "sha256": "bb1bc5c7e19d1d96c12b94c1e34001aeac36b060bcf1a0998e10449862ce8f3e"
+    },
+    {
+      "name": "bronbouw",
+      "exit": 0,
+      "seconds": 0.027144454999870504,
+      "sha256": "7542194bf9abd19ec010c92973e2e41e0e491a4681b6506fe611df99b34ce764"
+    },
+    {
+      "name": "browserbouw",
+      "exit": 0,
+      "seconds": 0.029300124999281252,
+      "sha256": "16daf3d789d106d2696acea3bc2e3b05b34a490f8fc43db06656c9b51add36ea"
+    },
+    {
+      "name": "repository",
+      "exit": 0,
+      "seconds": 0.4888902220000091,
+      "sha256": "1314b9f6e8b26a827d102c64c4962fc1ce2ecf1019acc3d77fefb1c661a3cd7d"
+    }
+  ]
+}

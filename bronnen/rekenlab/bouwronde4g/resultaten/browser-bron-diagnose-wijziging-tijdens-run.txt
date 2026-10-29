@@ -1,0 +1,7 @@
+PASS chromium 390px volledige 60 cellen
+PASS chromium 1280px volledige 60 cellen
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Error: Onbekende zichtbare taak: Je meet de breedte van een etiket. De verwachte maat is 0,051 m. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?
+    at solve (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/orakel.mjs:83:8)
+    at answers (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/orakel.mjs:85:36)
+    at main (/workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/browser.cjs:32:19)

@@ -1,0 +1,23 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4G bronproef</title>
+<style>body{font:18px/1.5 sans-serif;margin:16px;max-width:65ch}button,input,textarea{font:inherit;min-height:44px;margin:4px 0;max-width:100%;box-sizing:border-box}button{display:block}textarea{width:100%}#prompt{overflow-wrap:anywhere}:focus-visible{outline:3px solid blue}#response{overflow-wrap:anywhere}</style>
+<h1>Meetvragen — bronproef</h1><p>Alleen testpresentatie; geen sessie, beheersing of beloning.</p><p id="prompt" tabindex="-1"></p><p id="instruction"></p><form id="form"><div id="fields"></div><button id="check">Controleer</button></form><button id="hint">Hint</button><button id="calculation" hidden>Eigen plan bewaard — open controlegeval</button><p id="response" role="status"></p><p id="help"></p>
+<script type="module">
+import {generate,publicQuestion,feedback,hint} from '../index.mjs';
+const $=id=>document.getElementById(id),params=Object.fromEntries(new URLSearchParams(location.search));params.tier=Number(params.tier);params.seed=Number(params.seed);
+const q=generate(params);let p=publicQuestion(q),raw='',level=0,review=false,submittedPlan=null;
+function render(){
+ $('prompt').textContent=p.prompt;$('instruction').textContent=p.answerInstruction;$('fields').replaceChildren();
+ if(p.answerForm==='open-plan'){
+  const label=document.createElement('label');label.htmlFor='answer';label.textContent='Eigen meetplan en onderbouwing';const field=document.createElement('textarea');field.id='answer';$('fields').append(label,field);$('check').textContent='Bewaar eigen plan';
+ }else if(p.data.options){
+  for(const o of p.data.options){const button=document.createElement('button');button.type='button';button.textContent=o.label;button.dataset.value=o.value;button.onclick=()=>{raw=o.value;for(const b of $('fields').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));};$('fields').append(button);}
+ }else{
+  const label=document.createElement('label');label.htmlFor='answer';label.textContent=p.answerForm==='sequence'?'Ondergrens; bovengrens':'Antwoord';const field=document.createElement('input');field.id='answer';const unit=document.createElement('span');unit.textContent=' '+p.data.unit;$('fields').append(label,field,unit);
+ }
+ $('prompt').focus();
+}
+$('form').onsubmit=e=>{e.preventDefault();if(p.answerForm==='open-plan'){if(!$('answer').value.trim()){$('response').textContent='Schrijf eerst je eigen plan.';return;}submittedPlan=$('answer').value;review=true;$('response').textContent='Plan lokaal bewaard voor deze proef; docentbeoordeling blijft nodig. Geen beheersingsbewijs.';$('calculation').hidden=false;return;}const result=feedback(q,p.data.options?raw:$('answer').value);$('response').textContent=result.feedback;};
+$('calculation').onclick=()=>{if(!review)return;p=publicQuestion(q,{phase:'calculation'});$('check').textContent='Controleer';$('calculation').hidden=true;render();};
+$('hint').onclick=()=>{$('help').textContent=hint(q,Math.min(++level,3));};
+window.visibleQuestion=()=>structuredClone(p);window.submittedPlan=()=>submittedPlan;window.ready=true;render();
+</script></html>
