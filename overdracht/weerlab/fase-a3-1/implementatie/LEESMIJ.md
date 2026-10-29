@@ -77,6 +77,6 @@ Niet getest: fysieke apparaten/digibord met daglicht, Safari, echte schermlezer 
 
 ## Afhankelijkheid en GO/NO-GO
 
-Actuele main bij de laatste controle: `19ce85e` (Rekenlab 4E). AGENTS.md is ongewijzigd; geen nieuw parallel Weerlab-werk overgenomen. PR #283 stond bij de hercontrole nog open op `f7cdb58fe8c99946756f7e3229814e9738e0df90`. Draft-PR #287 blijft daarom daarop gebaseerd; niet zelfstandig mergen, retargeten of over die afhankelijkheid heen publiceren. Na afhandeling van #283 de actuele basis opnieuw controleren. Geen gedeelde labstijl, workflows of andere ontwikkelaarsbestanden aangepast.
+Hercontrole 29 oktober 2026: PR #283 is als `26061e9` naar main gesquasht. Alleen de A3.1-commits `14f374b` en `e8e894e` zijn gecherry-pickt op actuele main `b6742b0`. De oude A3-commit is niet opnieuw toegepast. Alle A3.1-bronnen, assets, originelen en overdracht zijn behouden; geen andere apps gewijzigd. Zie [conflictherstel en nieuwe testlogs](../conflictherstel/LEESMIJ.md). PR #287 blijft draft; geen merge of publicatie.
 
 **GO voor beoordeling van A3.1 in proefmodus en voor A4a/verdere uitwerking van verwisselbare regio-profielen.** De lokale rekenkern, laagcompositie en didactiek blijven gedeeld. **NO-GO voor publicatie, vervanging van de gewone route of wetenschappelijke claims over regionale waterbalansen zonder afzonderlijke validatie.** Tropische, droge, mediterrane, continentale en polaire landschappen zijn niet gebouwd; klimaatgemiddelden, mondiale circulatie en sneeuwopslag vragen de in A4 beschreven modellen en aannames.

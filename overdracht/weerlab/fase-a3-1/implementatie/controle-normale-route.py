@@ -1,4 +1,4 @@
-"""Vergelijk normale route met ongewijzigde A3-basis f7cdb58, met animaties stilgezet."""
+"""Vergelijk normale route met actuele main-basis b6742b0 inclusief A3-squash #283, met animaties stilgezet."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import subprocess, threading, functools, shutil, json, os
@@ -12,7 +12,7 @@ class Baseline(SimpleHTTPRequestHandler):
   if self.path=='/favicon.ico': self.send_response(204);self.end_headers();return
   path=self.path.split('?')[0].lstrip('/')
   if path.endswith('/'):path+='index.html'
-  r=subprocess.run(['git','show','f7cdb58fe8c99946756f7e3229814e9738e0df90:site/'+path],cwd=ROOT,capture_output=True)
+  r=subprocess.run(['git','show','b6742b0:site/'+path],cwd=ROOT,capture_output=True)
   self.send_response(200 if r.returncode==0 else 404)
   self.send_header('Content-Type',self.guess_type(path));self.end_headers();self.wfile.write(r.stdout)
  def log_message(self,*args):pass
