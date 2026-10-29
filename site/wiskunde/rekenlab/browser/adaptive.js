@@ -17,7 +17,8 @@ export function mastery(state,config=defaults){
 export function coverageSatisfied(state,config=defaults){
  const policy=(config.coveragePolicies||defaults.coveragePolicies)[state.skillId]||defaults.coveragePolicies[state.skillId];
  const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window).filter(h=>h.correct&&!h.helped&&h.contentKey&&h.coverageKey&&(!policy?.allowedStructures||policy.allowedStructures.includes(h.coverageKey)));
- return !!policy&&new Set(recent.map(h=>h.contentKey)).size>=policy.minContents&&new Set(recent.map(h=>h.coverageKey)).size>=policy.minStructures&&!Object.values(state.tableEvidence||{}).some(e=>e.suspected);
+ const signals=new Set(recent.flatMap(h=>Array.isArray(h.coverageSignals)?h.coverageSignals:[]));
+ return !!policy&&new Set(recent.map(h=>h.contentKey)).size>=policy.minContents&&new Set(recent.map(h=>h.coverageKey)).size>=policy.minStructures&&(!policy.requiredSignals||policy.requiredSignals.every(key=>signals.has(key)))&&!Object.values(state.tableEvidence||{}).some(e=>e.suspected);
 }
 export function focusedTable(state){
  if((state.tableTurn||0)%2!==0)return null;
@@ -44,7 +45,7 @@ export function record(learner,q,result,helped,now,config=defaults,issued=null){
  // opleveren. Alleen een reeds bestaand historisch feit krijgt de overgang.
  if(s.evidenceVersion!==2){s.legacyBridge=!!(s.mastered&&learner.firstMastery[q.skillId]);s.evidenceVersion=2;}
  s.skillId=q.skillId;
- s.history.push({questionId:q.questionId,tier:q.tier,variant:q.variant,correct:result.correct,helped,candidate:result.candidate,at:now,...(calibrated?{generatorVersion:q.generatorVersion,contentKey:q.features.contentKey,coverageKey:q.features.coverageKey}:{})});s.history=s.history.slice(-100);
+ s.history.push({questionId:q.questionId,tier:q.tier,variant:q.variant,correct:result.correct,helped,candidate:result.candidate,at:now,...(calibrated?{generatorVersion:q.generatorVersion,contentKey:q.features.contentKey,coverageKey:q.features.coverageKey,...(Array.isArray(q.features.coverageSignals)?{coverageSignals:[...q.features.coverageSignals]}:{})}:{})});s.history=s.history.slice(-100);
  const variants=calibrated?skills[q.skillId].variants:legacyVariants[q.skillId];s.nextVariant=(variants.indexOf(q.variant)+1)%variants.length;
  if(calibrated&&q.skillId==='a.mul')tableRecord(s,q,result,helped,config);
  s.lastPractice=now;s.streak=result.correct&&!helped&&q.tier>=s.tier?s.streak+1:0;s.errors=!result.correct?s.errors+1:0;

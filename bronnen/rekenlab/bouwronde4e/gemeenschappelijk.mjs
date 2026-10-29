@@ -32,8 +32,10 @@ export function choiceTask(prompt,correct,wrong,r,hints,explanation,code='eenhei
  return finish({...meerkeuze(r,{label:correct},wrong.map(label=>({label,code}))),prompt,instruction:'Kies één antwoord.'},hints,explanation);
 }
 function finish(q,hints,explanation){return {...q,presentation:q.options?'choice':'text',data:q.options?{options:q.options}:{unit:q.unit},hint:hints[0],hints,answer:{...q.answer,explanation},feedbackPatterns};}
-export function conversionTask(meta,t,v,r,c,s,config){
- const [from,to]=pick(r,config.pairs[t-1]),f=R(config.units[from]),g=R(config.units[to]);
+// Optionele runtimegegevens zijn uitsluitend privaat; de ontwerpfaçade blijft gelijk.
+export const withEvidence=(task,model,options)=>options?.runtimeEvidence?{...task,measurementEvidence:model}:task;
+export function conversionTask(meta,t,v,r,c,s,config,options={}){
+ const [from,to]=pick(r,options.consolidate&&t===5?config.pairs.flat():config.pairs[t-1]),f=R(config.units[from]),g=R(config.units[to]);
  const amount=R(t===1?r(1,10)*4:r(11,99),t<3?1:t===3?2:t===4?10:100),converted=div(mul(amount,f),g);
  let value=converted,second=null,prompt=`Reken ${show(amount)} ${from} om naar ${to}.`;
  if(s!=='omzetten'){
@@ -44,5 +46,5 @@ export function conversionTask(meta,t,v,r,c,s,config){
  }
  const factor=div(f,g),hint1=`Zoek de relatie tussen ${from} en ${to}. ${config.rule}`;
  const hints=[hint1,`Eerst naar dezelfde eenheid: 1 ${from} = ${show(factor)} ${to}. ${s==='omzetten'?'Pas deze factor toe op het gegeven getal.':'Reken ook de tweede maat om; kies daarna optellen of aftrekken.'}`,`Bereken: ${s==='omzetten'?`${show(amount)} × ${show(factor)}`:`${show(converted)} ${s==='samenvoegen'?'+':'−'} ${show(second)}`} = ${show(value)} ${to}.`];
- return numericTask({prompt,value,unit:to,variant:v,r,hints,explanation:`${show(amount)} ${from} = ${show(converted)} ${to}. ${s==='omzetten'?'':`De tweede maat is ${show(second)} ${to}. ${show(converted)} ${s==='samenvoegen'?'+':'−'} ${show(second)} = `}${show(value)} ${to}. ${config.rule}`,code:s==='omzetten'?config.code:'optellen',wrong:[div(amount,factor)]});
+ return withEvidence(numericTask({prompt,value,unit:to,variant:v,r,hints,explanation:`${show(amount)} ${from} = ${show(converted)} ${to}. ${s==='omzetten'?'':`De tweede maat is ${show(second)} ${to}. ${show(converted)} ${s==='samenvoegen'?'+':'−'} ${show(second)} = `}${show(value)} ${to}. ${config.rule}`,code:s==='omzetten'?config.code:'optellen',wrong:[div(amount,factor)]}),{kind:'conversion',from,to,first:amount,second,fromScale:f,toScale:g,operation:s},options);
 }

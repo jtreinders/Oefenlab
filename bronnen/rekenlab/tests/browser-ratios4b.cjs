@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'../../..'),port=Number(process.env.REKENLAB_P
 let server,browser;
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
- const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
+ const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {skills,ratio4bIds:ratioIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const {ratioOracle:oldOracle}=await import(pathToFileURL(path.join(root,'bronnen/rekenlab/tests/oracle-ratios.mjs')));
  const {oracle:newOracle}=await import(pathToFileURL(path.join(root,'bronnen/rekenlab/bouwronde4b/tests/orakel.mjs')));
@@ -52,7 +52,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
      if(turn){if(width<1000)await pg.locator('#next').tap();else await pg.locator('#next').press('Enter');await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();}
      const q=generate((await saved()).session.pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
      assert.equal(await pg.locator('#check').isVisible(),true);assert.equal(await pg.locator('#check').innerText(),'Controleer');
-    assert.equal((await saved()).session.pending.generatorVersion,'2.7.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.variant==='aanvullen'?2:1);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));
      if(q.skillId==='rk.v.003')assert.equal(await pg.locator('.ratio-table th[scope="row"]').count(),2);
      if(q.skillId==='rk.v.004'){

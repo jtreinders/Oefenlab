@@ -15,3 +15,5 @@
 @media(max-width:480px){#exercise #prompt.is-short-calculation{padding:14px 16px;margin-block:18px}}
 
 .percent-reference{border-left:4px solid var(--vak);background:var(--vak-soft);padding:12px 16px;border-radius:8px;margin-block:12px}.percent-reference dl{margin:0}.percent-reference dt{font-weight:700}.percent-reference dd{margin:0 0 8px;max-width:62ch}.percent-reference dd:last-child{margin-bottom:0}
+
+.measurement-answer{display:flex;align-items:center;gap:.75rem;max-width:28rem;margin:.5rem 0}.measurement-answer input{min-width:0;flex:1}.measurement-unit{font-size:1.3rem;font-weight:700;white-space:nowrap}
