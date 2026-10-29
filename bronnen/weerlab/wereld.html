@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wereldkaart · Weerlab</title>
+<meta name="description" content="Onderzoek vijf klimaten op de wereldkaart. Vergelijk klimaatligging, mondiale winden en gemiddelde neerslag.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="wereld.css">
+</head>
+<body data-vak="aardrijkskunde">
+<main class="ol-wrap atlas">
+<header class="atlas-kop"><div><p class="atlas-boven">Weerlab · Wereld en water</p><h1 class="ol-title">Een wereld van klimaten</h1><p class="ol-lead">Volg het water. Ontdek waarom elke regio anders is.</p></div><a href="index.html?proef=landschap">Lokaal waterkringlooponderzoek →</a></header>
+<nav class="atlas-tabs" aria-label="Werkvorm"><button data-tab="uitleg" aria-pressed="true">Uitleg</button><button data-tab="oefenen" aria-pressed="false">Oefenen</button><button data-tab="vrij" aria-pressed="false">Vrij proberen</button><details><summary>Hoe leer ik dit?</summary><p>Voorspel waar het nat of droog is. Zet één kaartlaag aan. Vergelijk twee locaties. Verklaar het verschil met lucht die stijgt of daalt. Controleer je verklaring met de andere lagen.</p></details></nav>
+<section id="wereld-route">
+<div class="atlas-intro" id="leerinhoud"></div>
+<div class="atlas-werkplek">
+<section class="atlas-kaart ol-card" aria-labelledby="kaart-titel">
+<div class="atlas-kaartkop"><div><p class="atlas-boven">01 / De klimaatatlas</p><h2 id="kaart-titel">Waar wil je op onderzoek?</h2></div><span id="zoom-status" role="status">Wereldbeeld</span></div>
+<fieldset class="atlas-lagen"><legend>Kaartlagen · onafhankelijk te combineren</legend><label><input type="checkbox" data-layer="klimaat" checked> Köppen-klimaten</label><label><input type="checkbox" data-layer="wind"> Mondiale winden</label><label><input type="checkbox" data-layer="regen"> Gemiddelde neerslag</label></fieldset>
+<div id="wereldkaart" class="atlas-viewport"></div>
+<div class="atlas-bediening" role="group" aria-label="Kaartnavigatie"><button data-map="in" aria-label="Inzoomen">+</button><button data-map="uit" aria-label="Uitzoomen">−</button><button data-map="links" aria-label="Kaart naar het westen">←</button><button data-map="rechts" aria-label="Kaart naar het oosten">→</button><button data-map="boven" aria-label="Kaart naar het noorden">↑</button><button data-map="onder" aria-label="Kaart naar het zuiden">↓</button><button data-map="reset">Hele wereld</button></div>
+<p class="atlas-tip">Sleep om te verplaatsen. Zoom met + en − of met twee vingers. Toetsenbord: focus op de kaart, dan pijltjes, +, − of Home. Kies een letter op de kaart of een locatie hieronder. Een verbindingslijntje wijst naar de exacte plek.</p>
+<div id="legenda" class="atlas-legenda"></div>
+<p id="laag-info" class="atlas-bron" aria-live="polite"></p>
+<div id="locatiekeuzes" class="atlas-locaties" role="group" aria-label="Vijf onderzoekslocaties"></div>
+<p class="atlas-nuance">Elke locatie is één voorbeeld. Binnen elke hoofdgroep bestaan meer klimaattypen. Grenzen zijn geleidelijk en hangen ook af van hoogte en lokale omstandigheden.</p>
+</section>
+<aside id="locatie-info" class="ol-card atlas-profiel" aria-live="polite"></aside>
+</div>
+</section>
+<section id="regio-route" class="ol-card atlas-regio" hidden tabindex="-1"></section>
+<details class="ol-card atlas-docent"><summary>Voor de docent · bronnen en modelgrenzen</summary><p>De kustlijnen komen uit Natural Earth, schaal 1:110 miljoen (publiek domein). De kaart gebruikt een afstandsgetrouwe cilindrische projectie langs de evenaar; oppervlakken nabij de polen lijken groter.</p><p>Köppen: Beck et al. (2018), huidige klimaatkaart 1980–2016, 0,5°-product afgeleid van het 1 km-bronraster (CC BY 4.0), gegroepeerd naar A–E. De volledige broncodes blijven in de gegevens beschikbaar. Dit zijn classificaties van klimaatgemiddelden, geen weerberekeningen.</p><p>Neerslag: GPCP v2.3, satellieten en regenmeters, geleverd door NOAA PSL. Klimaatgemiddelde 1991–2020 in mm/jaar, oorspronkelijke resolutie 2,5°. De brede cellen zeggen niets over lokale buien of kleine eilanden. Data vrij bruikbaar volgens NOAA's gebruiksbeleid; geen garantie van nauwkeurigheid.</p><p>Wind: zelfgetekend onderwijsdiagram van de gemiddelde circulatie. ITCZ = zone waar passaten samenkomen. Getoonde band rond de evenaar is een referentie, geen vaste of actuele ligging. Wind- en drukgordels schuiven door het jaar en verschillen boven land en zee. Lokale wind kan afwijken.</p><p id="data-status">Kaartgegevens worden geladen.</p><p>De regionale fysica volgt in A4b/A4c. De bestaande gematigde scène rekent geen regionale waterbalans, sneeuwvoorraad of smeltenergie.</p></details>
+</main>
+<script type="module" src="wereld.mjs"></script>
+<script src="../../terug.js" data-plek="rechtsonder" defer></script>
+</body>
+</html>

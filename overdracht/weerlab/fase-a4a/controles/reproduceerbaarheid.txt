@@ -1,0 +1,5 @@
+Werelddata: 720×360 Köppen, 144×72 neerslag, 127 landpolygonen
+Module en beide kaart-PNGs zijn bytegelijk na opnieuw genereren uit de gedocumenteerde bronbestanden.
+d5d6044da538e131ffa116d4fae452e86f9c71d8012eb93be41d8f491562dc52 bronnen/weerlab/beeld/werelddata.mjs
+ae408c57708115c16c4608c7a8d0a7c9de4a536d5b8432e3db2497ec26083e00 bronnen/weerlab/beeld/assets/wereld-neerslag.png
+4ea75a53af120752d07798225d452c8a4806ea70baab7cb39269d3d0410bccc6 bronnen/weerlab/beeld/assets/wereld-klimaat.png

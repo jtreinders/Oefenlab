@@ -1,0 +1,14 @@
+{
+  "land.json": {
+    "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+    "bytes": 138160
+  },
+  "Beck_KG_V1_present_0p5.tif": {
+    "sha256": "4dcc0f4a6343af2ac354c4a9676262510c3a96acceab2d992a6c2f5e86659756",
+    "bytes": 32282
+  },
+  "precip.nc": {
+    "sha256": "d31c53ab8180a883bd01442212948c3db4372d481b94a90e69d3d86bb65d7f68",
+    "bytes": 20187988
+  }
+}

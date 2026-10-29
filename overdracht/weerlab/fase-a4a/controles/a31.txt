@@ -1,0 +1,12 @@
+✔ Alle 31 instelbare hoogtes: top en ondergrond blijven op hun eigen schaal (16.832755ms)
+✔ Rivier blijft aangesloten en stroomt bij alle hoogtes naar lagere delen (6.029262ms)
+✔ Ecotonen zijn gemengd, continu en per profiel configureerbaar (1.385373ms)
+✔ Perspectiefprojectie behoudt modelwaarden en is in beide richtingen geldig (17.360323ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.049633

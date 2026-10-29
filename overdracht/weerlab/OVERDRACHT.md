@@ -6,7 +6,14 @@ Na drie concepten gaf JT akkoord op A als basis, bergdetail van B en dieptewerki
 
 Zie [A3.1-implementatie, architectuur voor A4, screenshots op drie breedtes, tests en GO/NO-GO](fase-a3-1/implementatie/LEESMIJ.md). Bestaande A3-functionaliteit gecontroleerd; de gewone route is pixelgelijk aan de A3-basis op desktop en mobiel. PR #283 is als `26061e9` gesquasht naar main. De twee nieuwe A3.1-commits zijn gecontroleerd gecherry-pickt op main `b6742b0`; bestaande A3-bestanden zijn niet opnieuw toegevoegd. Zie [conflictherstel en herhaalde controles](fase-a3-1/conflictherstel/LEESMIJ.md). Geen merge/publicatie door de agent. GO voor beoordeling in proefmodus en A4a/profielontwerp; geen publicatie of nieuwe regionale modelclaims zonder de afzonderlijke A4-validatie.
 
-## Actueel: A3-waterkringloop ter beoordeling
+
+## Actueel: A4a-wereldkaart ter beoordeling
+
+A3 (#283) en A3.1 (#287) zijn gemerged. A4a bouwt op main `f0ba571` en voegt een afzonderlijke klimaatatlas toe via `wereld.html`: echte kustlijnen, onafhankelijke klimaat-/wind-/neerslaglagen, vijf getoetste voorbeeldlocaties, regionale profielroute en eerste oefeningen. Bestaande normale en landschapsroutes blijven behouden. Regionale fysica is nog niet geïmplementeerd; het gematigde voorbeeld krijgt bij bezoek vanuit de atlas een zichtbare afbakening.
+
+Zie [A4a-overdracht, bronnen, screenshots, tests en voorwaardelijk A4b-advies](fase-a4a/LEESMIJ.md). Eigen branch en draft-PR; eerst visuele/geografische beoordeling door JT. Geen merge of publicatie door de agent.
+
+## Historisch: A3-waterkringloop ter beoordeling
 
 A2.1 is gemerged met PR #281, main `c280fa2`. A3 bouwt daarop voort in dezelfde proefroute `?proef=landschap`: onafhankelijke procespijlen en labels, bestaande kernvariabelen, eerste leerlinguitleg en vier voorspelopdrachten. Eén simulatie voor Uitleg, Oefenen en Vrij proberen; tabwisselingen behouden de instellingen. Hydrologie en transpiratie blijven expliciet schematisch. Geen nieuw fysisch model of merge/publicatie door de agent.
 

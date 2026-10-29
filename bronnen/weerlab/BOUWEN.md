@@ -85,3 +85,9 @@ De normale route behoudt bovenstaande fase-2-afspraken. Alleen de proef gebruikt
 De ongewijzigde A1/A2-assets blijven als historisch contract bewaard. De actieve proef gebruikt de nieuwe losse reliëf- en vegetatieassets, de bestaande bodemtextuur en modelgeplaatste weerassets. Alleen hoogteverandering bouwt de statische lagen opnieuw. Temperatuur, RV, wind, tab- en labelkeuzes behouden die lagen. Aanwezige weerbeelden en pijlpaden behouden hun DOM-identiteit. Nieuwe weer-/vegetatiebeelden verschijnen in 220 ms; verdwijnende neerslag verdwijnt direct. Pauze en reduced motion schakelen het verschijnen uit. Geen interpolatie van fysieke uitkomsten.
 
 De proef- en A3-browsertests bewaren hun resultaten voortaan in `overdracht/weerlab/fase-a3-1/implementatie/browser/`; zij overschrijven de A3-archiefbeelden niet. A3-browser gebruikt poort 8776, A3.1 poort 8779. De oorspronkelijke gewone browserregressie en pixelvergelijking kunnen via de helpers in `implementatie/` draaien zonder archieven te overschrijven. Alleen de bestaande favicon wordt in testfixtures met 204 beantwoord.
+
+## A4a-klimaatatlas
+
+`wereld.html` is een afzonderlijke atlaspagina binnen Weerlab. De normale pagina linkt ernaar. De drie datalagen en vijf profielroutes gebruiken uitsluitend lokale bestanden. `klimaatlocaties.mjs` is het centrale profielregister; `beeld/wereldkaart.mjs` is de herbruikbare kaartcomponent. Geen nieuwe regionale fysica. Zie `overdracht/weerlab/fase-a4a/LEESMIJ.md` en `BRONNEN.md` voor bronnen/licenties en het A4b-contract.
+
+Aanvullende snelle controle: `node bronnen/weerlab/tests/wereld.mjs`. Browsercontrole op expliciet verzoek: `python3 bronnen/weerlab/tests/wereld-browser.py`; de helper `regressie-a4a.py` draait bestaande browsertests met afzonderlijke uitvoerpaden. Bronassets worden uitsluitend met `tests/maak-werelddata.py` vernieuwd na beoordeling van bronversie en periode. Hosting heeft geen nieuwe afhankelijkheden.
