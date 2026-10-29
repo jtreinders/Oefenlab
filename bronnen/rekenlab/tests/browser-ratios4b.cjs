@@ -22,7 +22,10 @@ class Host(http.server.SimpleHTTPRequestHandler):
 http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,directory=${JSON.stringify(path.join(root,'site'))})).serve_forever()`;
  server=spawn(process.env.PYTHON||'python3',['-c',python],{stdio:'ignore'});
  for(let i=0;i<100;i++){try{if((await fetch(base+'/wiskunde/rekenlab/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
- let serial=0,total=0,sequences=0;const failures=[];
+ // Houd bij een losse WebKit-run dezelfde sessie-IDs en seeds als na Chromium.
+ // Per breedte: vijf tiers per ID, één onvolledig antwoord en één gemengde reeks.
+ const serialOffset=process.env.REKENLAB_ENGINE==='webkit'?(process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').length*(ratioIds.length*5+2):0;
+ let serial=serialOffset,total=0,sequences=0;const failures=[];
  for(const [engine,type] of Object.entries({chromium,webkit})){
   if(process.env.REKENLAB_ENGINE&&engine!==process.env.REKENLAB_ENGINE)continue;
   browser=await type.launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});

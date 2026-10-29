@@ -1,0 +1,12 @@
+{
+  "baseline": "ed1bcfed3432378eaa67fbf00f399a6407981032",
+  "paths": [
+    "site",
+    "bronnen/rekenhuis",
+    "bronnen/rekenlab/tests/fixtures",
+    "bronnen/rekenlab/bouwronde4e/v27-baseline.json"
+  ],
+  "files": 1271,
+  "sha256": "26d4165c879970baa2edcdf054cbf37f217cf43e34c5e673d07aa1e2d9eca6f8",
+  "gitDiffEmpty": true
+}

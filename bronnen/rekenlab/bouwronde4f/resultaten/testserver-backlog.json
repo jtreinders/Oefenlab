@@ -1,0 +1,14 @@
+[
+  {
+    "queue": 5,
+    "requests": 32,
+    "seconds": 1.2699541549991409,
+    "maxRequestSeconds": 1.246744078998745
+  },
+  {
+    "queue": 128,
+    "requests": 32,
+    "seconds": 0.022987846001342405,
+    "maxRequestSeconds": 0.01300703300148598
+  }
+]

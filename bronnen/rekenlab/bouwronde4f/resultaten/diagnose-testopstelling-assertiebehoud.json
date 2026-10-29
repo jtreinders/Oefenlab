@@ -1,0 +1,21 @@
+[
+  {
+    "path": "bronnen/rekenlab/tests/browser-mobile.cjs",
+    "onlyChanges": [
+      "lokale HTTP request_queue_size=128",
+      "de bestaande navigatieproef per engine in een eigen proces; drie workers; alle uitkomsten verplicht afwachten"
+    ],
+    "allOtherBytesEqual": true,
+    "originalSha256": "23ecd23a5aa31aec7c138010456835f3c8aabbc5d20fa29f7266f056e40dd317",
+    "newSha256": "d6c68c2d0719662eedf828345769d941ff5344a81b6d3ae6b87617dc9cb817eb"
+  },
+  {
+    "path": "bronnen/rekenlab/tests/browser-ratios4b.cjs",
+    "onlyChanges": [
+      "lokale HTTP request_queue_size=128"
+    ],
+    "allOtherBytesEqual": true,
+    "originalSha256": "59df4bd69e58d7a85f79aa755ef958bd1ce496e760f9bb1de6140cb24564df95",
+    "newSha256": "a703e504e3615f841833c7756e5c67795fcab7138089f0b0c1ad4705ef5699e3"
+  }
+]

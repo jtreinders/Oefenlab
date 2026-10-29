@@ -1,0 +1,12 @@
+[
+  {
+    "path": "bronnen/rekenlab/tests/browser-mobile.cjs",
+    "allBytesEqualToOriginalMain": true,
+    "sha256": "23ecd23a5aa31aec7c138010456835f3c8aabbc5d20fa29f7266f056e40dd317"
+  },
+  {
+    "path": "bronnen/rekenlab/tests/browser-ratios4b.cjs",
+    "allBytesEqualToOriginalMain": true,
+    "sha256": "59df4bd69e58d7a85f79aa755ef958bd1ce496e760f9bb1de6140cb24564df95"
+  }
+]

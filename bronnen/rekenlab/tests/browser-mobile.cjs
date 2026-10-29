@@ -101,9 +101,10 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  }
  const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;
  // Onafhankelijke origins; maximaal twee suites tegelijk, alle suites blijven verplicht.
- const suites=[['browser-percent.cjs',8142],['browser-percent-change.cjs',8144],['browser-ratios4b.cjs',8140]];
- const tasks=[()=>require('../../rekenhuis/tests/browser-navigation.cjs')(),...suites.map(([matrix,port])=>()=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port)}});
+ // Verdeel ook de laatste 4B-matrix per engine: dezelfde gevallen op eigen origins.
+ const suites=[['browser-percent.cjs',8142],['browser-percent-change.cjs',8144],['browser-ratios4b.cjs',8140,'chromium'],['browser-ratios4b.cjs',8141,'webkit']];
+ const tasks=[()=>require('../../rekenhuis/tests/browser-navigation.cjs')(),...suites.map(([matrix,port,engine])=>()=>new Promise((resolve,reject)=>{
+  const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port),...(engine?{REKENLAB_ENGINE:engine}:{})}});
   child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));
  }))];
  let index=0;const outcomes=[];

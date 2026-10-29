@@ -1,0 +1,57 @@
+node:internal/child_process:1160
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync git EPERM
+    at Object.spawnSync (node:internal/child_process:1160:20)
+    at spawnSync (node:child_process:928:24)
+    at execFileSync (node:child_process:971:15)
+    at file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4f/baseline-280.mjs:15:24
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'spawnSync git',
+  path: 'git',
+  spawnargs: [
+    'archive',
+    'ed1bcfed3432378eaa67fbf00f399a6407981032',
+    'site/wiskunde/rekenlab'
+  ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [
+    null,
+    Buffer(931840) [Uint8Array] [
+      112, 97, 120,  95, 103, 108, 111, 98, 97, 108, 95, 104,
+      101, 97, 100, 101, 114,   0,   0,  0,  0,   0,  0,   0,
+        0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+        0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+        0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+        0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+        0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+        0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+        0,  0,   0,   0,
+      ... 931740 more items
+    ],
+    Buffer(0) [Uint8Array] []
+  ],
+  pid: 1426,
+  stdout: Buffer(931840) [Uint8Array] [
+    112, 97, 120,  95, 103, 108, 111, 98, 97, 108, 95, 104,
+    101, 97, 100, 101, 114,   0,   0,  0,  0,   0,  0,   0,
+      0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+      0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+      0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+      0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+      0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+      0,  0,   0,   0,   0,   0,   0,  0,  0,   0,  0,   0,
+      0,  0,   0,   0,
+    ... 931740 more items
+  ],
+  stderr: Buffer(0) [Uint8Array] []
+}
+
+Node.js v24.19.0
