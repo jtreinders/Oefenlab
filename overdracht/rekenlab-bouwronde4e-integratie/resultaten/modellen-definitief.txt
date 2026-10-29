@@ -1,0 +1,495 @@
+TAP version 13
+# Subtest: 5G-2: alle elf bonusgrenzen, integer resten en maximum; toekomstige tiende set
+ok 1 - 5G-2: alle elf bonusgrenzen, integer resten en maximum; toekomstige tiende set
+  ---
+  duration_ms: 3.743726
+  type: 'test'
+  ...
+# Subtest: 5G-2: alle sets × scores × niveaus × boosters; bonussen, hints en XP ongemoeid
+ok 2 - 5G-2: alle sets × scores × niveaus × boosters; bonussen, hints en XP ongemoeid
+  ---
+  duration_ms: 56.031735
+  type: 'test'
+  ...
+# Subtest: 5G-2: migratie 1–5 bewaart oude bonnen, saldo, bezit en booster zonder nabetaling
+ok 3 - 5G-2: migratie 1–5 bewaart oude bonnen, saldo, bezit en booster zonder nabetaling
+  ---
+  duration_ms: 26.976919
+  type: 'test'
+  ...
+# Subtest: 5G-2: rest over herladen, nul geschikte antwoorden en bonusstijging; snapshot vóór nieuwe set
+ok 4 - 5G-2: rest over herladen, nul geschikte antwoorden en bonusstijging; snapshot vóór nieuwe set
+  ---
+  duration_ms: 3.950005
+  type: 'test'
+  ...
+# Subtest: 5G-2: oudere/langere backup in beide richtingen behoudt de laatste rest, nooit max of som
+ok 5 - 5G-2: oudere/langere backup in beide richtingen behoudt de laatste rest, nooit max of som
+  ---
+  duration_ms: 46.3687
+  type: 'test'
+  ...
+# Subtest: 5G-2: gelijktijdige ontvangst, gewijzigde replay en oude tab betalen één keer
+ok 6 - 5G-2: gelijktijdige ontvangst, gewijzigde replay en oude tab betalen één keer
+  ---
+  duration_ms: 11.215565
+  type: 'test'
+  ...
+# Subtest: 5G-2: beschadigde bonnen, fracties en ketens geweigerd zonder opslag te vervangen
+ok 7 - 5G-2: beschadigde bonnen, fracties en ketens geweigerd zonder opslag te vervangen
+  ---
+  duration_ms: 33.951922
+  type: 'test'
+  ...
+# Subtest: 5G-2: gemengde reeks en onzekere write-read gevolgd door retry; verschillende tabs delen één rest
+ok 8 - 5G-2: gemengde reeks en onzekere write-read gevolgd door retry; verschillende tabs delen één rest
+  ---
+  duration_ms: 7.929144
+  type: 'test'
+  ...
+# Subtest: 5G-2: alle negen beschikbare sets echt kopen, claimen en met geldige bonnen exporteren
+ok 9 - 5G-2: alle negen beschikbare sets echt kopen, claimen en met geldige bonnen exporteren
+  ---
+  duration_ms: 168.365257
+  type: 'test'
+  ...
+# Subtest: 5G-2: blijvend geblokkeerde readback bewaart de geschreven bon en fractie tot herstel
+ok 10 - 5G-2: blijvend geblokkeerde readback bewaart de geschreven bon en fractie tot herstel
+  ---
+  duration_ms: 5.34606
+  type: 'test'
+  ...
+# Subtest: 5G: exacte twintig levels, tachtig rechten en tien sets uit 5F
+ok 11 - 5G: exacte twintig levels, tachtig rechten en tien sets uit 5F
+  ---
+  duration_ms: 0.242073
+  type: 'test'
+  ...
+# Subtest: 5G: XP onafhankelijk van booster, hulp, beheersing en onder-niveau munten
+ok 12 - 5G: XP onafhankelijk van booster, hulp, beheersing en onder-niveau munten
+  ---
+  duration_ms: 1.378548
+  type: 'test'
+  ...
+# Subtest: 5G: vier eerste antwoorden, twee reeksen en varianten; bewijs blijft
+ok 13 - 5G: vier eerste antwoorden, twee reeksen en varianten; bewijs blijft
+  ---
+  duration_ms: 1.204346
+  type: 'test'
+  ...
+# Subtest: 5G: geen bewijs met hints, onder niveau, één variant of herhaalde vragen
+ok 14 - 5G: geen bewijs met hints, onder niveau, één variant of herhaalde vragen
+  ---
+  duration_ms: 0.620731
+  type: 'test'
+  ...
+# Subtest: 5G: oud schema 1–4 behoudt alle economie en bezit; migratie is idempotent
+ok 15 - 5G: oud schema 1–4 behoudt alle economie en bezit; migratie is idempotent
+  ---
+  duration_ms: 15.511279
+  type: 'test'
+  ...
+# Subtest: 5G: legacysets uit eigen bezit, voorbeelden en duplicaten tellen niet; claims blijven
+ok 16 - 5G: legacysets uit eigen bezit, voorbeelden en duplicaten tellen niet; claims blijven
+  ---
+  duration_ms: 1.736625
+  type: 'test'
+  ...
+# Subtest: 5G: nieuwe set wacht op albumrecht zonder aankopen te blokkeren
+ok 17 - 5G: nieuwe set wacht op albumrecht zonder aankopen te blokkeren
+  ---
+  duration_ms: 0.902413
+  type: 'test'
+  ...
+# Subtest: 5G: dubbele ontvangst/twee tabs en oude backup behouden XP precies eenmaal
+ok 18 - 5G: dubbele ontvangst/twee tabs en oude backup behouden XP precies eenmaal
+  ---
+  duration_ms: 3.984868
+  type: 'test'
+  ...
+# Subtest: 5G: oude/nieuwe baseline menging behoudt hoogwater in beide importvolgorden
+ok 19 - 5G: oude/nieuwe baseline menging behoudt hoogwater in beide importvolgorden
+  ---
+  duration_ms: 3.495144
+  type: 'test'
+  ...
+# Subtest: 5G: beschadigde XP, bewijs, rechten, claims en onbekende versie geweigerd
+ok 20 - 5G: beschadigde XP, bewijs, rechten, claims en onbekende versie geweigerd
+  ---
+  duration_ms: 6.34626
+  type: 'test'
+  ...
+# Subtest: 5G: voldoende XP zonder bewijs stopt op 8; basisbouw blijft open; vier vaardigheden openen 20
+ok 21 - 5G: voldoende XP zonder bewijs stopt op 8; basisbouw blijft open; vier vaardigheden openen 20
+  ---
+  duration_ms: 14.623217
+  type: 'test'
+  ...
+# Subtest: 5G: vier-naar-vijf bewaart tuinplaatsing, booster en alle negen oude sets
+ok 22 - 5G: vier-naar-vijf bewaart tuinplaatsing, booster en alle negen oude sets
+  ---
+  duration_ms: 67.401131
+  type: 'test'
+  ...
+# Subtest: 5A: echte corrector, 0/5/10, niveaus, hulp en stabiele summary-ID’s
+ok 23 - 5A: echte corrector, 0/5/10, niveaus, hulp en stabiele summary-ID’s
+  ---
+  duration_ms: 37.544091
+  type: 'test'
+  ...
+# Subtest: 5A: echte eerste beheersing over reeksen, herhaling geeft geen nieuw feit/bonus
+ok 24 - 5A: echte eerste beheersing over reeksen, herhaling geeft geen nieuw feit/bonus
+  ---
+  duration_ms: 66.436895
+  type: 'test'
+  ...
+# Subtest: 5A: aborted/active, misvormd en dubbele gebeurtenissen wijzigen niets
+ok 25 - 5A: aborted/active, misvormd en dubbele gebeurtenissen wijzigen niets
+  ---
+  duration_ms: 4.373902
+  type: 'test'
+  ...
+# Subtest: 5A: gelijktijdig tien keer dezelfde reeks, twee verschillende reeksen en boosters
+ok 26 - 5A: gelijktijdig tien keer dezelfde reeks, twee verschillende reeksen en boosters
+  ---
+  duration_ms: 34.894357
+  type: 'test'
+  ...
+# Subtest: 5A: falende write/read, beschadiging en ontbrekende Web Locks betalen nooit onbevestigd
+ok 27 - 5A: falende write/read, beschadiging en ontbrekende Web Locks betalen nooit onbevestigd
+  ---
+  duration_ms: 1.635403
+  type: 'test'
+  ...
+# Subtest: 5A: verouderde huis-tab kan beloning niet overschrijven
+ok 28 - 5A: verouderde huis-tab kan beloning niet overschrijven
+  ---
+  duration_ms: 0.600912
+  type: 'test'
+  ...
+# Subtest: 5A: bestaande fase-1/2/3-saves, oudere backup en export/import houden beloningen
+ok 29 - 5A: bestaande fase-1/2/3-saves, oudere backup en export/import houden beloningen
+  ---
+  duration_ms: 108.987276
+  type: 'test'
+  ...
+# Subtest: fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek
+ok 30 - fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve booster identiek
+  ---
+  duration_ms: 1.807682
+  type: 'test'
+  ...
+# Subtest: twintig binnencatalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s
+ok 31 - twintig binnencatalogusitems, twee collecties, tachtig lokale SVG-aanzichten en elf stijl-ID’s
+  ---
+  duration_ms: 2.915774
+  type: 'test'
+  ...
+# Subtest: beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde
+ok 32 - beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde
+  ---
+  duration_ms: 0.722414
+  type: 'test'
+  ...
+# Subtest: vloerkleed, meubels en wandlagen: mengen mag, botsingen binnen een laag niet
+ok 33 - vloerkleed, meubels en wandlagen: mengen mag, botsingen binnen een laag niet
+  ---
+  duration_ms: 0.295603
+  type: 'test'
+  ...
+# Subtest: renderer tekent achterste meubels vóór voorste meubels en gronddecoratie onder meubels
+ok 34 - renderer tekent achterste meubels vóór voorste meubels en gronddecoratie onder meubels
+  ---
+  duration_ms: 0.30648
+  type: 'test'
+  ...
+# Subtest: isometrische omrekening en begrensde camera zijn onafhankelijk van afbeeldingen
+ok 35 - isometrische omrekening en begrensde camera zijn onafhankelijk van afbeeldingen
+  ---
+  duration_ms: 0.538999
+  type: 'test'
+  ...
+# Subtest: beschadigde ontwerpkeuze of camera wordt vóór import afgewezen
+ok 36 - beschadigde ontwerpkeuze of camera wordt vóór import afgewezen
+  ---
+  duration_ms: 4.821473
+  type: 'test'
+  ...
+# Subtest: bouwprijzen, eenmalige betaling en startmunten buiten het bouwlevel
+ok 37 - bouwprijzen, eenmalige betaling en startmunten buiten het bouwlevel
+  ---
+  duration_ms: 268.027252
+  type: 'test'
+  ...
+# Subtest: vier bouwrichtingen sluiten aan; kamerbotsingen worden voor betaling geweigerd
+ok 38 - vier bouwrichtingen sluiten aan; kamerbotsingen worden voor betaling geweigerd
+  ---
+  duration_ms: 1570.347302
+  type: 'test'
+  ...
+# Subtest: deuren en brede doorgangen houden een vrije tegel aan beide kanten
+ok 39 - deuren en brede doorgangen houden een vrije tegel aan beide kanten
+  ---
+  duration_ms: 824.431132
+  type: 'test'
+  ...
+# Subtest: meubels en afwerkingen blijven per kamer; opbergen laat kamerwissel toe
+ok 40 - meubels en afwerkingen blijven per kamer; opbergen laat kamerwissel toe
+  ---
+  duration_ms: 294.808574
+  type: 'test'
+  ...
+# Subtest: verdiepingen worden éénmaal gekocht en hebben kamers en trapverbindingen
+ok 41 - verdiepingen worden éénmaal gekocht en hebben kamers en trapverbindingen
+  ---
+  duration_ms: 375.768992
+  type: 'test'
+  ...
+# Subtest: fase-1- en fase-2-bestanden behouden munten, boosters, meubels, voorbeelden en camera’s
+ok 42 - fase-1- en fase-2-bestanden behouden munten, boosters, meubels, voorbeelden en camera’s
+  ---
+  duration_ms: 3.708271
+  type: 'test'
+  ...
+# Subtest: voorbeelden blijven 6×6 en onafhankelijk van betaalde kamers en doorgangen
+ok 43 - voorbeelden blijven 6×6 en onafhankelijk van betaalde kamers en doorgangen
+  ---
+  duration_ms: 267.710578
+  type: 'test'
+  ...
+# Subtest: huisimport weigert losse kamers, overlap, foute deuren, trappen en bouwbonnen
+ok 44 - huisimport weigert losse kamers, overlap, foute deuren, trappen en bouwbonnen
+  ---
+  duration_ms: 425.456582
+  type: 'test'
+  ...
+# Subtest: overzichtgrenzen en cameraruimte groeien met het huis; andere verdiepingen blijven apart
+ok 45 - overzichtgrenzen en cameraruimte groeien met het huis; andere verdiepingen blijven apart
+  ---
+  duration_ms: 301.536336
+  type: 'test'
+  ...
+# Subtest: zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten
+ok 46 - zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten
+  ---
+  duration_ms: 4.966508
+  type: 'test'
+  ...
+# Subtest: buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen
+ok 47 - buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen
+  ---
+  duration_ms: 2514.111307
+  type: 'test'
+  ...
+# Subtest: voetafdrukken, huiszone en kavelgrenzen worden onafhankelijk van afbeeldingen bewaakt
+ok 48 - voetafdrukken, huiszone en kavelgrenzen worden onafhankelijk van afbeeldingen bewaakt
+  ---
+  duration_ms: 2522.081865
+  type: 'test'
+  ...
+# Subtest: tuinpaden mogen onder gewone tuinmeubels, nooit onder een bouwproject
+ok 49 - tuinpaden mogen onder gewone tuinmeubels, nooit onder een bouwproject
+  ---
+  duration_ms: 2169.49996
+  type: 'test'
+  ...
+# Subtest: buitenkavel kopen: vier richtingen, prijs, aansluiten, dubbel plan en onvoldoende saldo
+ok 50 - buitenkavel kopen: vier richtingen, prijs, aansluiten, dubbel plan en onvoldoende saldo
+  ---
+  duration_ms: 11558.342204
+  type: 'test'
+  ...
+# Subtest: grote projecten passen alleen op sportgrond en mogen niet over de perceelrand steken
+ok 51 - grote projecten passen alleen op sportgrond en mogen niet over de perceelrand steken
+  ---
+  duration_ms: 14218.409558
+  type: 'test'
+  ...
+# Subtest: ieder project heeft zichtbare betaalde fasen en een afzonderlijke voortgang, zonder dubbele betaling
+ok 52 - ieder project heeft zichtbare betaalde fasen en een afzonderlijke voortgang, zonder dubbele betaling
+  ---
+  duration_ms: 15252.747276
+  type: 'test'
+  ...
+# Subtest: afgewezen fase zonder saldo of met oud actienummer wijzigt geen project
+ok 53 - afgewezen fase zonder saldo of met oud actienummer wijzigt geen project
+  ---
+  duration_ms: 3914.03877
+  type: 'test'
+  ...
+# Subtest: project verplaatsen en draaien bewaart de bouwfase en reserveert de volledige eindmaat
+ok 54 - project verplaatsen en draaien bewaart de bouwfase en reserveert de volledige eindmaat
+  ---
+  duration_ms: 2144.134032
+  type: 'test'
+  ...
+# Subtest: huisuitbreiding en tuin houden wederzijds ruimte vrij zonder bestaande functies te blokkeren
+ok 55 - huisuitbreiding en tuin houden wederzijds ruimte vrij zonder bestaande functies te blokkeren
+  ---
+  duration_ms: 2464.654886
+  type: 'test'
+  ...
+# Subtest: fase 1, 2 en 3 migreren verliesvrij; bovenverdieping, bouwlevel en boosters blijven behouden
+ok 56 - fase 1, 2 en 3 migreren verliesvrij; bovenverdieping, bouwlevel en boosters blijven behouden
+  ---
+  duration_ms: 21.783243
+  type: 'test'
+  ...
+# Subtest: beschadigde kavels, locaties, fasen, betalingen en camera worden vóór import geweigerd
+ok 57 - beschadigde kavels, locaties, fasen, betalingen en camera worden vóór import geweigerd
+  ---
+  duration_ms: 2867.963773
+  type: 'test'
+  ...
+# Subtest: wereldkader en camera groeien mee; dieptevolgorde en grondlagen blijven geometrisch
+ok 58 - wereldkader en camera groeien mee; dieptevolgorde en grondlagen blijven geometrisch
+  ---
+  duration_ms: 1857.220601
+  type: 'test'
+  ...
+# Subtest: 72 proefassets behouden bronmaat, vloeranker en oorspronkelijke geometrie; alle verwijzingen zijn lokaal
+ok 59 - 72 proefassets behouden bronmaat, vloeranker en oorspronkelijke geometrie; alle verwijzingen zijn lokaal
+  ---
+  duration_ms: 16.957974
+  type: 'test'
+  ...
+# Subtest: proef beperkt zich tot Cozy-startkamer en eerste tuin; de spelstaat verandert niet
+ok 60 - proef beperkt zich tot Cozy-startkamer en eerste tuin; de spelstaat verandert niet
+  ---
+  duration_ms: 0.70017
+  type: 'test'
+  ...
+# Subtest: voorgestelde tekst-/knopcombinaties halen minimaal 4,5:1 contrast
+ok 61 - voorgestelde tekst-/knopcombinaties halen minimaal 4,5:1 contrast
+  ---
+  duration_ms: 0.272758
+  type: 'test'
+  ...
+# Subtest: het originele, door de opdrachtgever aangeleverde referentiebestand is ongewijzigd vastgelegd
+ok 62 - het originele, door de opdrachtgever aangeleverde referentiebestand is ongewijzigd vastgelegd
+  ---
+  duration_ms: 0.893971
+  type: 'test'
+  ...
+# Subtest: los beoordelingsbestand bevat één valide kamer en tuin, zonder nieuwe gebieden of proefopslagvelden
+ok 63 - los beoordelingsbestand bevat één valide kamer en tuin, zonder nieuwe gebieden of proefopslagvelden
+  ---
+  duration_ms: 3.840618
+  type: 'test'
+  ...
+# Subtest: 4C presenteert dezelfde boom met vier lokale, controleerbare aanzichten en hetzelfde grondcontact
+ok 64 - 4C presenteert dezelfde boom met vier lokale, controleerbare aanzichten en hetzelfde grondcontact
+  ---
+  duration_ms: 1.719108
+  type: 'test'
+  ...
+# Subtest: 4C-beeldadapter gebruikt wereldanker, verandert geen hitgebied en is idempotent via padherkenning
+ok 65 - 4C-beeldadapter gebruikt wereldanker, verandert geen hitgebied en is idempotent via padherkenning
+  ---
+  duration_ms: 0.172368
+  type: 'test'
+  ...
+# Subtest: beoordelingsscènes plaatsen 1/4/16/32 bomen legaal en bewaren normale voortgang
+ok 66 - beoordelingsscènes plaatsen 1/4/16/32 bomen legaal en bewaren normale voortgang
+  ---
+  duration_ms: 114.8933
+  type: 'test'
+  ...
+# Subtest: 4D bewaart acht artikelcontracten, normale beeldpaden en 4C-boommetadata
+ok 67 - 4D bewaart acht artikelcontracten, normale beeldpaden en 4C-boommetadata
+  ---
+  duration_ms: 0.896384
+  type: 'test'
+  ...
+# Subtest: 4D-proefopslag raakt gewone voortgang niet, ook niet bij import of beschadigde proef
+ok 68 - 4D-proefopslag raakt gewone voortgang niet, ook niet bij import of beschadigde proef
+  ---
+  duration_ms: 141.407465
+  type: 'test'
+  ...
+# Subtest: alle acht proefartikelen draaien, verplaatsen en opbergen met ongewijzigde botsingen en saves
+ok 69 - alle acht proefartikelen draaien, verplaatsen en opbergen met ongewijzigde botsingen en saves
+  ---
+  duration_ms: 346.540403
+  type: 'test'
+  ...
+# Subtest: nieuwe beelden hebben gecontroleerde bytes, bronankers, vier richtingen en afgesproken budget
+ok 70 - nieuwe beelden hebben gecontroleerde bytes, bronankers, vier richtingen en afgesproken budget
+  ---
+  duration_ms: 4.887678
+  type: 'test'
+  ...
+# Subtest: 99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3
+ok 71 - 99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3
+  ---
+  duration_ms: 16.419076
+  type: 'test'
+  ...
+# Subtest: alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand
+ok 72 - alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand
+  ---
+  duration_ms: 17.547408
+  type: 'test'
+  ...
+# Subtest: startmunten tellen niet als verdiend; niveaus en bonussen
+ok 73 - startmunten tellen niet als verdiend; niveaus en bonussen
+  ---
+  duration_ms: 0.956624
+  type: 'test'
+  ...
+# Subtest: ×2 en ×3 vermenigvuldigen uitsluitend passende/hogere goede antwoorden
+ok 74 - ×2 en ×3 vermenigvuldigen uitsluitend passende/hogere goede antwoorden
+  ---
+  duration_ms: 1.368132
+  type: 'test'
+  ...
+# Subtest: gemengde reeks, hint, dubbele sessie en eerste beheersing
+ok 75 - gemengde reeks, hint, dubbele sessie en eerste beheersing
+  ---
+  duration_ms: 1.112428
+  type: 'test'
+  ...
+# Subtest: afgebroken en ongeldige resultaten; misvormde invoer wijzigt niets
+ok 76 - afgebroken en ongeldige resultaten; misvormde invoer wijzigt niets
+  ---
+  duration_ms: 2.045287
+  type: 'test'
+  ...
+# Subtest: echte Practice.summary zonder wijzigingen aan rekengenerator
+ok 77 - echte Practice.summary zonder wijzigingen aan rekengenerator
+  ---
+  duration_ms: 3.875861
+  type: 'test'
+  ...
+# Subtest: aankopen, saldo, onbekende producten en unieke inventaris
+ok 78 - aankopen, saldo, onbekende producten en unieke inventaris
+  ---
+  duration_ms: 0.332608
+  type: 'test'
+  ...
+# Subtest: plaatsen, bezetting, rand, draaien, verplaatsen en opbergen
+ok 79 - plaatsen, bezetting, rand, draaien, verplaatsen en opbergen
+  ---
+  duration_ms: 0.349073
+  type: 'test'
+  ...
+# Subtest: opslag, export/import, dubbele resultaten na herstel en beschadiging
+ok 80 - opslag, export/import, dubbele resultaten na herstel en beschadiging
+  ---
+  duration_ms: 4.986626
+  type: 'test'
+  ...
+# Subtest: actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets
+ok 81 - actieve booster en voorraad blijven behouden na export/import; duplicaat verbruikt niets
+  ---
+  duration_ms: 1.50728
+  type: 'test'
+  ...
+# Subtest: plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata
+ok 82 - plaatsing blijft gelijk bij andere afbeelding- en animatiemetadata
+  ---
+  duration_ms: 1.529353
+  type: 'test'
+  ...
+# G2 matrix: 43000 unieke parametersets; nogmaals gegenereerd voor reproduceerbaarheid.
+# Taal-/vormmatrix: 28200 opgaven, 60 vaardigheden, 5 tiers en alle varianten.
