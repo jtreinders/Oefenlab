@@ -1,21 +1,16 @@
 name: Rekenhuis 4D beoordelingspakket
+# Alleen met de hand (Actions → deze workflow → Run workflow → branch kiezen).
+# Dit pakket draait een volledige browsertest en maakt beelden; dat hoort niet bij elke pull request.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'bronnen/rekenhuis/visueel/review-package.cjs'
-      - '.github/workflows/rekenhuis-4d-beoordeling.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   beoordelingspakket:
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -45,12 +40,12 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/review/node_modules
           PYTHON: python3
-          REVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+          REVIEW_SHA: ${{ github.sha }}
         run: node bronnen/rekenhuis/visueel/review-package.cjs
       - name: Beoordelingspakket als downloadbare ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: rekenhuis-4d-beoordelingspakket-${{ github.event.pull_request.head.sha }}
+          name: rekenhuis-4d-beoordelingspakket-${{ github.sha }}
           path: |
             overdracht/rekenhuis-4d-beelden/
             overdracht/REKENHUIS-4D-OPLEVERING.md
