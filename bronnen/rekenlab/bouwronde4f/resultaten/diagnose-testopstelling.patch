@@ -1,0 +1,48 @@
+diff --git a/bronnen/rekenlab/tests/browser-mobile.cjs b/bronnen/rekenlab/tests/browser-mobile.cjs
+index f16b3fe..93aaf75 100644
+--- a/bronnen/rekenlab/tests/browser-mobile.cjs
++++ b/bronnen/rekenlab/tests/browser-mobile.cjs
+@@ -11,6 +11,7 @@ async function main(){
+  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
+  const {skills}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
+  const python=`import http.server,functools
++http.server.ThreadingHTTPServer.request_queue_size=128
+ class Host(http.server.SimpleHTTPRequestHandler):
+  def do_GET(self):
+   if self.path=='/favicon.ico':
+@@ -100,15 +101,20 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
+   await browser.close();browser=null;
+  }
+  const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;
+- // Onafhankelijke origins; maximaal twee suites tegelijk, alle suites blijven verplicht.
++ // Onafhankelijke origins; drie workers, beide navigatie-engines blijven verplicht.
+  const suites=[['browser-percent.cjs',8142],['browser-percent-change.cjs',8144],['browser-ratios4b.cjs',8140]];
+- const tasks=[()=>require('../../rekenhuis/tests/browser-navigation.cjs')(),...suites.map(([matrix,port])=>()=>new Promise((resolve,reject)=>{
++ const navigation=engine=>()=>new Promise((resolve,reject)=>{
++  const entry=JSON.stringify(path.join(root,'bronnen/rekenhuis/tests/browser-navigation.cjs'));
++  const child=spawn(process.execPath,['-e',`require(${entry})().catch(error=>{console.error(error);process.exitCode=1;})`],{stdio:'inherit',env:{...process.env,NAV_CHROMIUM_ONLY:engine==='chromium'?'1':'',NAV_WEBKIT_ONLY:engine==='webkit'?'1':''}});
++  child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('Navigatie '+engine+' mislukt: '+code)));
++ });
++ const tasks=[navigation('chromium'),navigation('webkit'),...suites.map(([matrix,port])=>()=>new Promise((resolve,reject)=>{
+   const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port)}});
+   child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));
+  }))];
+  let index=0;const outcomes=[];
+  async function run(){while(true){const i=index++;if(i>=tasks.length)return;try{await tasks[i]();outcomes[i]={status:'fulfilled'};}catch(reason){outcomes[i]={status:'rejected',reason};}}}
+- await Promise.allSettled([run(),run()]);
++ await Promise.allSettled([run(),run(),run()]);
+  const failed=outcomes.find(r=>r.status==='rejected');if(failed)throw failed.reason;
+  console.log('PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices');
+ }
+diff --git a/bronnen/rekenlab/tests/browser-ratios4b.cjs b/bronnen/rekenlab/tests/browser-ratios4b.cjs
+index bf10473..a09b11d 100644
+--- a/bronnen/rekenlab/tests/browser-ratios4b.cjs
++++ b/bronnen/rekenlab/tests/browser-ratios4b.cjs
+@@ -16,6 +16,7 @@ async function main(){
+  const oracle=q=>['rk.v.005','rk.v.007'].includes(q.skillId)?newOracle(q):oldOracle(q);
+  const {validateResult}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenhuis/results.mjs')));
+  const python=`import http.server,functools
++http.server.ThreadingHTTPServer.request_queue_size=128
+ class Host(http.server.SimpleHTTPRequestHandler):
+  def guess_type(self,p): return 'application/octet-stream' if p.endswith('.mjs') else super().guess_type(p)
+  def log_message(self,*a): pass

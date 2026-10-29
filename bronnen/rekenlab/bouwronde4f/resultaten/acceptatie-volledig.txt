@@ -1,0 +1,15 @@
+001 contractopties 34560
+010 onafhankelijke optiecontroles 56250
+✔ .001 alle 45 cellen en iedere optie: contractuele score, geen fysische vrijgave (91.698724ms)
+✔ .001 tegenvoorbeelden: ontbrekende specificaties zijn echt afwezig (0.503453ms)
+✔ .010 T1–T3 zijn exact dezelfde vraagstructuur na schaalnormalisatie (68.545601ms)
+✔ .010 alle 30 cellen: zelfstandig interval- en specificatieorakel, alle opties (294.481585ms)
+✔ .010 losse tegenvoorbeelden voor grenzen en gecorreleerde fouten (0.359428ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 494.475657

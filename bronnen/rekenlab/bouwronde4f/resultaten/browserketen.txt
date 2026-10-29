@@ -1,0 +1,14 @@
+rekenlab-bouwronde4e-integratie-browser-opslag-toetsenbord 0
+rekenlab-bouwronde4e-integratie-browser-eenheden-notatie 0
+rekenlab-bouwronde4e-browser-historie 0
+rekenlab-tests-browser 0
+rekenlab-bouwronde4e-integratie-browser-meten 0
+rekenlab-tests-browser-language 0
+rekenlab-tests-browser-decimals 0
+rekenhuis-tests-browser 0
+rekenhuis-tests-browser-phase5b 0
+rekenhuis-tests-browser-phase5c 0
+rekenhuis-tests-browser-permanent-bonus 0
+rekenhuis-tests-browser-phase5g 0
+rekenhuis-tests-browser-phase5a 0
+rekenlab-tests-browser-mobile 0

@@ -1,0 +1,16 @@
+[
+  {
+    "path": "bronnen/rekenlab/tests/browser-mobile.cjs",
+    "allOtherBytesEqual": true,
+    "onlyChange": "Dezelfde volledige 4B-matrix als twee verplichte engine-taken, bestaande pool van twee workers",
+    "originalSha256": "23ecd23a5aa31aec7c138010456835f3c8aabbc5d20fa29f7266f056e40dd317",
+    "newSha256": "d97fccbb417753ce1a1e399442ae872c11b27df1bd213d3e776f292d59b2cf8e"
+  },
+  {
+    "path": "bronnen/rekenlab/tests/browser-ratios4b.cjs",
+    "allOtherBytesEqual": true,
+    "onlyChange": "Behoud van oorspronkelijke WebKit-sessieIDs en seeds bij uitvoering per engine",
+    "originalSha256": "59df4bd69e58d7a85f79aa755ef958bd1ce496e760f9bb1de6140cb24564df95",
+    "newSha256": "c1f714b5600a261e166573de674a94fd8b4f2469473efc30408acb438296ff45"
+  }
+]

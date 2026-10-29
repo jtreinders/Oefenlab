@@ -1,0 +1,218 @@
+{
+  "baseline": "ed1bcfed3432378eaa67fbf00f399a6407981032",
+  "active": 60,
+  "generatorVersion": "2.8.0",
+  "decisions": {
+    "rk.m.001": "NO-GO",
+    "rk.m.010": "NO-GO",
+    "rk.m.002": "inactive-separate-prototype"
+  },
+  "historicalModels": 2167500,
+  "resumedSessions": 291,
+  "fullChecks": [
+    {
+      "name": "acceptatie-volledig",
+      "exit": 0,
+      "logSha256": "7fdaedb2a771daa3009be049362ee55eb60593e9bcb174fe14c1b5da70b09167"
+    },
+    {
+      "name": "bronmatrix",
+      "exit": 0,
+      "logSha256": "205d7dcb59250f737103fce44ffdd30924aa5408525c217603bf54630bfa7abc"
+    },
+    {
+      "name": "baseline-vastlegging",
+      "exit": 0,
+      "logSha256": "043bb0d68013e0c492996f17a4fd37f9da116ab1de5876b6791bbaaab94c6b3b"
+    },
+    {
+      "name": "baseline-herkomst",
+      "exit": 0,
+      "logSha256": "6f6581113c246504c3b1f9af44875b7bec9578b553a002e6547fcecb29f54079"
+    },
+    {
+      "name": "baseline-controle",
+      "exit": 0,
+      "logSha256": "1a461d91ea236f91b38e612c848ab17b9158c866ed589f4a18f61574b68e9f92"
+    },
+    {
+      "name": "modellen-volledig",
+      "exit": 0,
+      "logSha256": "27859070fb0df11f822959a3a10d511296133fa7b36951c6934a21e796376c46"
+    },
+    {
+      "name": "bronnen-4a-4d",
+      "exit": 0,
+      "logSha256": "f982ab4a322705f1c3fa25ef5b714307e3cc54d655975dad46a638ddc1d80ef7"
+    },
+    {
+      "name": "historie-oud",
+      "exit": 0,
+      "logSha256": "bf13be33b40d9d75180378a630f30eb60a90960b5caf652b3ce4881d6de16f1c"
+    },
+    {
+      "name": "historie-270",
+      "exit": 0,
+      "logSha256": "1bd823d6019e15e0e7b2c7fb0767a9bee06cfe7950da09825234892fa54032a5"
+    },
+    {
+      "name": "bronbouw",
+      "exit": 0,
+      "logSha256": "7542194bf9abd19ec010c92973e2e41e0e491a4681b6506fe611df99b34ce764"
+    },
+    {
+      "name": "browserbouw",
+      "exit": 0,
+      "logSha256": "16daf3d789d106d2696acea3bc2e3b05b34a490f8fc43db06656c9b51add36ea"
+    },
+    {
+      "name": "repository",
+      "exit": 0,
+      "logSha256": "1314b9f6e8b26a827d102c64c4962fc1ce2ecf1019acc3d77fefb1c661a3cd7d"
+    },
+    {
+      "name": "rekenlab-bouwronde4e-integratie-browser-meten",
+      "exit": 0,
+      "logSha256": "d8b2b20a7de8e72dc2a95757ee88039b56ab6c3ca0177f7f54bd730106ce8577",
+      "timing": {
+        "seconds": 1741.3452884970002,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenlab-bouwronde4e-integratie-browser-opslag-toetsenbord",
+      "exit": 0,
+      "logSha256": "e53b5a4432b839d1216854443edf96cbfaecdf9224e6c5e954dc9a9922623af2",
+      "timing": {
+        "seconds": 185.57794525099996,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenlab-bouwronde4e-integratie-browser-eenheden-notatie",
+      "exit": 0,
+      "logSha256": "a27b2af81504f10f17688a725c62f206a79e70cfdd377591ab11205364e7253c",
+      "timing": {
+        "seconds": 104.40946579499996,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenlab-bouwronde4e-browser-historie",
+      "exit": 0,
+      "logSha256": "6ccdc20d1fc721292956cd057e815c9e561d6de9c94b1c987b2f1a0618ab368e",
+      "timing": {
+        "seconds": 478.9644291970001,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenlab-tests-browser",
+      "exit": 0,
+      "logSha256": "465e1ba229c1d4a73829662be3347cc0fdd1c02561fa0df62155470dea5990d5",
+      "timing": {
+        "seconds": 548.487843467,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenlab-tests-browser-language",
+      "exit": 0,
+      "logSha256": "42a13fdf4de2891e2d73e773c49039ba82cb0b56539888014cbc9f9052280a2c",
+      "timing": {
+        "seconds": 523.144213429,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenlab-tests-browser-decimals",
+      "exit": 0,
+      "logSha256": "a5ca0f5e0d52a3e7c4b92fc760d1975db243a5d2ab77da62bccc20893d895609",
+      "timing": {
+        "seconds": 693.3482738599998,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenlab-tests-browser-mobile",
+      "exit": 0,
+      "logSha256": "31d8d1fafe5b8501640db5f12de624643057010957a5f1e2fbb5ae475da8f7ad",
+      "timing": {
+        "seconds": 567.4598610909998,
+        "exit": 0,
+        "withinWorkflowLimit": true,
+        "chromiumExecutable": "/workspace/.oefenlab-browsers/chromium-1134/chrome-linux/chrome",
+        "rekenhuisBrowser": "/workspace/.oefenlab-browsers/chromium-1134/chrome-linux/chrome"
+      }
+    },
+    {
+      "name": "rekenhuis-tests-browser",
+      "exit": 0,
+      "logSha256": "51d40b623621455f230ac22094b06a4ba1489b4e3402ab66701276e11eb205f0",
+      "timing": {
+        "seconds": 598.9164267590004,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenhuis-tests-browser-phase5a",
+      "exit": 0,
+      "logSha256": "bf145f487fc31f5ad914bd6abe648a8dadd11b09f2ef8ba84a242128bbcd4d26",
+      "timing": {
+        "seconds": 105.14337200499995,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenhuis-tests-browser-phase5b",
+      "exit": 0,
+      "logSha256": "9fd8cf0c3e730981c053cd12f0b5b737716d511c04c63ac5e8f5d3a969068752",
+      "timing": {
+        "seconds": 39.91075109700023,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenhuis-tests-browser-phase5c",
+      "exit": 0,
+      "logSha256": "9cd4e38fe553e7a610fad7a7f21ff5faf2d9ec4df843bf8809825f98613b7752",
+      "timing": {
+        "seconds": 12.659880428999713,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenhuis-tests-browser-permanent-bonus",
+      "exit": 0,
+      "logSha256": "5457d9c65e80dc1ea28ec13d0f6be75c2e0dc2a7fc1197bb7fb32c6b8b668092",
+      "timing": {
+        "seconds": 31.33346868300032,
+        "exit": 0
+      }
+    },
+    {
+      "name": "rekenhuis-tests-browser-phase5g",
+      "exit": 0,
+      "logSha256": "b69010493356132d56e7476729dd5caa3cfde7e316bc1252f34637fdd82b4f0d",
+      "timing": {
+        "seconds": 9.775896922999891,
+        "exit": 0
+      }
+    }
+  ],
+  "allRequiredLocalChecksPassed": true,
+  "diagnosticsNotCounted": [
+    "modellen.txt (samengevouwen testisolatie)",
+    "acceptatie.txt (samengevouwen testisolatie)",
+    "baseline-vastlegging-sandboxfout.txt",
+    "baseline-controle-zonder-fixture.txt",
+    "rekenlab-tests-browser-mobile-621-seconden.txt (functioneel geslaagd, buiten 600 s)",
+    "rekenlab-tests-browser-mobile-631-seconden.txt (functioneel geslaagd, buiten 600 s)",
+    "rekenlab-tests-browser-mobile-621-na-wachtrij.txt (functioneel geslaagd, buiten 600 s)",
+    "rekenlab-tests-browser-mobile-628-vroege-navigatie.txt (functioneel geslaagd, buiten 600 s)",
+    "rekenlab-tests-browser-mobile-626-drie-workers.txt (functioneel geslaagd, buiten 600 s)",
+    "rekenlab-tests-browser-mobile-609-chromium129.txt (functioneel geslaagd, buiten 600 s)"
+  ],
+  "physicalDevicesTested": false,
+  "screenReaderTested": false
+}
