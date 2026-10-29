@@ -1,0 +1,1393 @@
+[
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/LEESMIJ.md",
+    "bytes": 4014,
+    "lines": 67,
+    "sha256": "0e3e3faa7ff5fa8d5d552dafd40e04f7a434d9189d207035acb81006e9c1a7e3",
+    "type": ".md"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/OVERDRACHT.md",
+    "bytes": 11272,
+    "lines": 173,
+    "sha256": "f02903894c4ad4876b24f31408a7ed352dce3e108ad00208a0fd179cf2d5df99",
+    "type": ".md"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/bewaar-beelden.py",
+    "bytes": 1866,
+    "lines": 21,
+    "sha256": "42ab87b986e3182353965dc512d243d07e92aa214895140385f0c5d035be0f21",
+    "type": ".py"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/broncontroles.py",
+    "bytes": 1362,
+    "lines": 16,
+    "sha256": "8cdf633d7136484e83b875a77e8f129ba480aefb06a978e6bcfbb67108f481f6",
+    "type": ".py"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/controleer-behoud.py",
+    "bytes": 1269,
+    "lines": 16,
+    "sha256": "0a5d3db88cac368dd3d5232a10327faac33a4ce5db447747b1c51969cb0c3824",
+    "type": ".py"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/gemeenschappelijk.mjs",
+    "bytes": 807,
+    "lines": 9,
+    "sha256": "dafa238196e0da052d7c90a37d6696d69a1578f42e81ecea28fc74eadad0b85c",
+    "type": ".mjs"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/hercontrole-290.md",
+    "bytes": 4486,
+    "lines": 28,
+    "sha256": "c56d42cf1b70aba0e0844f08132f905f01723b1974b0a1736709b541db17f97b",
+    "type": ".md"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/index.mjs",
+    "bytes": 3277,
+    "lines": 31,
+    "sha256": "50d5d9a7060b98aaa9d8ee25d9ad0595232e9b9d7ebe2817795535c887d28555",
+    "type": ".mjs"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/integratieplan.md",
+    "bytes": 2876,
+    "lines": 40,
+    "sha256": "fe470f0a2e1d8c36d1f33564e31204bd16de290e409748935bf69b66d86e9936",
+    "type": ".md"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/kritische-review.md",
+    "bytes": 6051,
+    "lines": 96,
+    "sha256": "827da57259b41dd620046a6b462fe369e51df5ba4e5fed1ad30818b51995bd52",
+    "type": ".md"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/leerdoelenmatrix.md",
+    "bytes": 7877,
+    "lines": 52,
+    "sha256": "e43edbd5912ccc5af07801dfa88ffbc193aca5e3dffd4f1c2274050c16da07ca",
+    "type": ".md"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/regressie.py",
+    "bytes": 3265,
+    "lines": 32,
+    "sha256": "0a4fc7ddf9ae346e6258c3a1e0098cb6cdffeb91e9901fd9f0d5d9a89746b7ec",
+    "type": ".py"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/beelden-manifest.json",
+    "bytes": 32930,
+    "lines": 582,
+    "sha256": "051f7261157ae1e47636c45da0bded3f60475965c1516bb071477f1326732184",
+    "type": ".json",
+    "jsonType": "list",
+    "keysOrCount": 116
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/behoud.json",
+    "bytes": 88358,
+    "lines": 687,
+    "sha256": "bd60830cacb567b3ae60763ede5d837e758fa15673a5f40f3c63806e6ed630ce",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "baseline",
+      "allExistingTrackedFilesUnchanged",
+      "fingerprints"
+    ],
+    "exit": null,
+    "seconds": null
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronbouw.json",
+    "bytes": 45,
+    "lines": 1,
+    "sha256": "fda8cbd920f3d324de5a5d68ab929dfa64722bf0a12521546ef4b456c7493928",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 0.027144454999870504
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronbouw.txt",
+    "bytes": 38,
+    "lines": 1,
+    "sha256": "7542194bf9abd19ec010c92973e2e41e0e491a4681b6506fe611df99b34ce764",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronhashes.json",
+    "bytes": 1076,
+    "lines": 11,
+    "sha256": "0d9f4fc0c3d6bcb9f6d05024575d9218b14a50e3162b45cab44eb20ed007bfaa",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "bronnen/rekenlab/bouwronde4g/voorbeelden.mjs",
+      "bronnen/rekenlab/bouwronde4g/rk-m-001.mjs",
+      "bronnen/rekenlab/bouwronde4g/gemeenschappelijk.mjs",
+      "bronnen/rekenlab/bouwronde4g/rk-m-010.mjs",
+      "bronnen/rekenlab/bouwronde4g/index.mjs",
+      "bronnen/rekenlab/bouwronde4g/tests/browser.cjs",
+      "bronnen/rekenlab/bouwronde4g/tests/orakel.mjs",
+      "bronnen/rekenlab/bouwronde4g/tests/fixture.html",
+      "bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs"
+    ],
+    "exit": null,
+    "seconds": null
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-permanent-bonus.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "88d2e7e76faa101ff4e0a227f1c04a5d608a1f6f3e5d4b439ccae10f4d942a2f",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 33.68351277800002
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-permanent-bonus.txt",
+    "bytes": 963,
+    "lines": 20,
+    "sha256": "5457d9c65e80dc1ea28ec13d0f6be75c2e0dc2a7fc1197bb7fb32c6b8b668092",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5a.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "113d5bcd5ab91308fe338a017320e5795698d3b32d9afd45189eb1a28258e873",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 80.78632187500034
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5a.txt",
+    "bytes": 2003,
+    "lines": 19,
+    "sha256": "bf145f487fc31f5ad914bd6abe648a8dadd11b09f2ef8ba84a242128bbcd4d26",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5b.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "854f33b9d540156001ce0878d8c1d615dfb4fd661f6ac63b800e9c55b0c3a305",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 28.550682825999957
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5b.txt",
+    "bytes": 7534,
+    "lines": 16,
+    "sha256": "aa490f053ffd9d92577e12c798a6cbd1778164ae8d60f4c4d9ddc52adade9b33",
+    "type": ".txt",
+    "relevantLogLines": [
+      "{\"mode\":\"blocked\",\"stage\":\"mislukte-poging\",\"browserErrors\":[],\"status\":\"! Beloning niet bevestigd. Opslag is geblokkeerd. Er zijn geen munten toegekend. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.\",\"receipts\":[{\"requestId\":\"7f8201f7-f40c-4e8d-82f3-0485194c47d6\",\"sessionId\":\"93472428-8ed8-4ea2-afc0-2a960f638e60\",\"ok\":false,\"message\":\"Opslag is geblokkeerd. Er zijn geen munten toegekend.\"}],\"stored\":null,\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"blocked\",\"stage\":\"retry-bevestigd\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend.\",\"receipts\":[{\"requestId\":\"7f8201f7-f40c-4e8d-82f3-0485194c47d6\",\"sessionId\":\"93472428-8ed8-4ea2-afc0-2a960f638e60\",\"ok\":false,\"message\":\"Opslag is geblokkeerd. Er zijn geen munten toegekend.\"},{\"requestId\":\"8d0842f0-c4b8-40c6-b95d-3bb3146abe3e\",\"sessionId\":\"93472428-8ed8-4ea2-afc0-2a960f638e60\",\"ok\":true,\"alreadyProcessed\":false,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"93472428-8ed8-4ea2-afc0-2a960f638e60\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"blocked\",\"stage\":\"herladen\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.\",\"receipts\":[{\"requestId\":\"383ae755-c565-4727-afd7-240022065396\",\"sessionId\":\"93472428-8ed8-4ea2-afc0-2a960f638e60\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"93472428-8ed8-4ea2-afc0-2a960f638e60\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"silent\",\"stage\":\"mislukte-poging\",\"browserErrors\":[],\"status\":\"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.\",\"receipts\":[{\"requestId\":\"574e505d-cabd-42de-80f2-d360c99baffb\",\"sessionId\":\"1c5f97cf-ae7d-4071-9400-281f0f4efb22\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"}],\"stored\":null,\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"silent\",\"stage\":\"retry-bevestigd\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend.\",\"receipts\":[{\"requestId\":\"574e505d-cabd-42de-80f2-d360c99baffb\",\"sessionId\":\"1c5f97cf-ae7d-4071-9400-281f0f4efb22\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"},{\"requestId\":\"744e798b-5ec4-4b9b-9f20-e6b28d197a33\",\"sessionId\":\"1c5f97cf-ae7d-4071-9400-281f0f4efb22\",\"ok\":true,\"alreadyProcessed\":false,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"1c5f97cf-ae7d-4071-9400-281f0f4efb22\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"silent\",\"stage\":\"herladen\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.\",\"receipts\":[{\"requestId\":\"0a2bea7e-b934-43a6-a2b5-8ca1dc9e087a\",\"sessionId\":\"1c5f97cf-ae7d-4071-9400-281f0f4efb22\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"1c5f97cf-ae7d-4071-9400-281f0f4efb22\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"readback\",\"stage\":\"mislukte-poging\",\"browserErrors\":[],\"status\":\"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.\",\"receipts\":[{\"requestId\":\"978ba506-491f-4720-ab30-4cd954b6e0dd\",\"sessionId\":\"982d7eba-1850-4516-91f3-d8a8ce439b52\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"982d7eba-1850-4516-91f3-d8a8ce439b52\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"readback\",\"stage\":\"retry-bevestigd\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.\",\"receipts\":[{\"requestId\":\"978ba506-491f-4720-ab30-4cd954b6e0dd\",\"sessionId\":\"982d7eba-1850-4516-91f3-d8a8ce439b52\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"},{\"requestId\":\"d1ab07be-e3e4-46f2-8251-49a8f26a230c\",\"sessionId\":\"982d7eba-1850-4516-91f3-d8a8ce439b52\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"982d7eba-1850-4516-91f3-d8a8ce439b52\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+      "{\"mode\":\"readback\",\"stage\":\"herladen\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.\",\"receipts\":[{\"requestId\":\"87d573df-9ada-402f-aaf3-c20c0cb4b36d\",\"sessionId\":\"982d7eba-1850-4516-91f3-d8a8ce439b52\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"982d7eba-1850-4516-91f3-d8a8ce439b52\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5c.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "b4dcb8bc08f393d158e0eaccdd03e8792269a327e1c61705ba058971b11ad8c1",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 9.060768202999952
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5c.txt",
+    "bytes": 391,
+    "lines": 4,
+    "sha256": "9cd4e38fe553e7a610fad7a7f21ff5faf2d9ec4df843bf8809825f98613b7752",
+    "type": ".txt",
+    "relevantLogLines": [
+      "390px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd",
+      "768px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd",
+      "1280px: hulp, spaardoel, toetsenbord plaatsen/draaien/opbergen, herladen, docentlijst hervatten en export geslaagd"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5g.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "70c3fb24e0a795e59ec8042c00866d445aed62ce1b8fb896e91b2ab7bba4c85f",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 10.950648186999842
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser-phase5g.txt",
+    "bytes": 169,
+    "lines": 3,
+    "sha256": "b69010493356132d56e7476729dd5caa3cfde7e316bc1252f34637fdd82b4f0d",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser.json",
+    "bytes": 38,
+    "lines": 1,
+    "sha256": "6bfd248c09ecd6b64f653bd20f0ba2eb39cc38219d92500896f0698e3f4dc65c",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 549.142369745
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenhuis-tests-browser.txt",
+    "bytes": 5325,
+    "lines": 63,
+    "sha256": "e3124929cfb181d533ba67e78857a981ce94e5eb6335aea71c5f3b2dfba1e4b1",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-browser-historie-voor-herhaling.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "94126eb8ec41d173ecc2894619f908d58824c6b3fa3e4e58dee01bce075079e4",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 1,
+    "seconds": 119.30134053100005
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-browser-historie-voor-herhaling.txt",
+    "bytes": 9277,
+    "lines": 95,
+    "sha256": "8a32f7d2f77320c79db032d8e7747fdbaf4da918d99d20f7eda362d064ab53eb",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS historie chromium 1280px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie chromium 1280px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie chromium 1280px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie chromium 1280px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie chromium 1280px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie chromium 1280px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie chromium 1280px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "[pid=7238][err] /workspace/.oefenlab-browsers/webkit-2336/minibrowser-wpe/bin/MiniBrowser: error while loading shared libraries: libharfbuzz-icu.so.0: cannot open shared object file: No such file or directory",
+      "\u001b[2m  - [pid=7238][err] /workspace/.oefenlab-browsers/webkit-2336/minibrowser-wpe/bin/MiniBrowser: error while loading shared libraries: libharfbuzz-icu.so.0: cannot open shared object file: No such file or directory\u001b[22m",
+      "\u001b[2m  - [pid=7238] exception while trying to kill process: Error: kill ESRCH\u001b[22m",
+      "\u001b[2m  - [pid=7238] <process did exit: exitCode=127, signal=null>\u001b[22m",
+      "    '  - [pid=7238][err] /workspace/.oefenlab-browsers/webkit-2336/minibrowser-wpe/bin/MiniBrowser: error while loading shared libraries: libharfbuzz-icu.so.0: cannot open shared object file: No such file or directory',",
+      "    '  - [pid=7238] exception while trying to kill process: Error: kill ESRCH',",
+      "    '  - [pid=7238] <process did exit: exitCode=127, signal=null>',"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-browser-historie.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "b329ebff7e7e4473e7a8cf83aafcb9ae2a6a33382e0ea6fc0ef275370a8fec78",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 387.6403848120003
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-browser-historie.txt",
+    "bytes": 14188,
+    "lines": 122,
+    "sha256": "6ccdc20d1fc721292956cd057e815c9e561d6de9c94b1c987b2f1a0618ab368e",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS historie webkit 768px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 768px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "PASS historie webkit 1280px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs",
+      "{\"historyCases\":120,\"fullRounds\":24,\"fixtureCases\":12,\"versions\":[\"1.0.0\",\"2.0.0\",\"2.1.0\",\"2.2.0\",\"2.3.0\",\"2.4.0\",\"2.5.0\",\"2.6.0\",\"2.7.0\"],\"engines\":[\"chromium\",\"webkit\"],\"widths\":[375,390,430,768,1280],\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-eenheden-notatie-voor-herhaling.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "efed2414980edd70449a99f12e084adaf89b5744d39ddd35b5b3e4cfba65829d",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 1,
+    "seconds": 29.413005988999885
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-eenheden-notatie-voor-herhaling.txt",
+    "bytes": 2837,
+    "lines": 31,
+    "sha256": "9d55d815b18546b44af1d5206236f82e7ff51248313fa4c56b17e6c26edbf26c",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 390px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd",
+      "PASS chromium 390px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 390px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 390px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px rk.m.003: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px rk.m.004: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px rk.m.005: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px rk.m.006: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd",
+      "PASS chromium 1280px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS chromium 1280px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "  name: 'Error'"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-eenheden-notatie.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "d47b76f710b113877dbf041c54d3a1ea47300bfa944970a8d298395e6209961d",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 91.28927071099997
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-eenheden-notatie.txt",
+    "bytes": 3752,
+    "lines": 38,
+    "sha256": "a27b2af81504f10f17688a725c62f206a79e70cfdd377591ab11205364e7253c",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS webkit 390px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 390px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd",
+      "PASS webkit 390px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 390px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 390px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px rk.m.003: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px rk.m.004: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px rk.m.005: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px rk.m.006: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd",
+      "PASS webkit 1280px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "PASS webkit 1280px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden",
+      "{\"checks\":32,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-meten.json",
+    "bytes": 39,
+    "lines": 1,
+    "sha256": "1662918365025953f2dd787c5f55e025b22ae56eec42d0e9da4e7100b7cb0d33",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 1535.513558501
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-meten.txt",
+    "bytes": 89405,
+    "lines": 918,
+    "sha256": "d8b2b20a7de8e72dc2a95757ee88039b56ab6c3ca0177f7f54bd730106ce8577",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS meet webkit 1280px rk.v.025 tier 1 hoeveelheid: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 1 tarief: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 2 kosten: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 2 hoeveelheid: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 2 tarief: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 3 kosten: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 3 hoeveelheid: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 3 tarief: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 4 kosten: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 4 hoeveelheid: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 4 tarief: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 5 kosten: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 5 hoeveelheid: antwoordvorm, feedback, Volgende, hervatten",
+      "PASS meet webkit 1280px rk.v.025 tier 5 tarief: antwoordvorm, feedback, Volgende, hervatten",
+      "{\"checks\":900,\"rounds\":16,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-opslag-toetsenbord-voor-herhaling.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "f9382f241a4f881271926ed5ce93da10cfd800af186f7aa83c36e269926767b9",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 1,
+    "seconds": 32.19404931899999
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-opslag-toetsenbord-voor-herhaling.txt",
+    "bytes": 3218,
+    "lines": 37,
+    "sha256": "944a7bf690b4278323dcb9ba12ebc9c7fd62f6642e6b0fdffaaa06f91a852ecd",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium rk.m.005 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.006 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.007 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.021 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.v.024 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.v.025 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.003 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.004 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.005 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.006 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.007 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.m.021 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.v.024 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS chromium rk.v.025 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "  name: 'Error'"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-opslag-toetsenbord.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "294d4f19418bb0f5a4010145a8bff3f2c5b67d7266f98b79ffd5e8cfe24ef210",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 109.24788106899996
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-bouwronde4e-integratie-browser-opslag-toetsenbord.txt",
+    "bytes": 4498,
+    "lines": 50,
+    "sha256": "e53b5a4432b839d1216854443edf96cbfaecdf9224e6c5e954dc9a9922623af2",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS webkit rk.m.005 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.006 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.007 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.021 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.v.024 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.v.025 blocked: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.003 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.004 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.005 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.006 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.007 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.m.021 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.v.024 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "PASS webkit rk.v.025 corrupt: Enter, focus, fout/hint/verbetering, Volgende, opslaggedrag",
+      "{\"checks\":48,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser-decimals.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "4a3998d47ed03f0caac23284f69912a09a683df2e0874e02323ef8c291121b24",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 683.9036645589999
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser-decimals.txt",
+    "bytes": 755,
+    "lines": 10,
+    "sha256": "a5ca0f5e0d52a3e7c4b92fc760d1975db243a5d2ab77da62bccc20893d895609",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 375px: 64 vaardigheid/tier/variantgevallen",
+      "PASS chromium 390px: 64 vaardigheid/tier/variantgevallen",
+      "PASS chromium 430px: 64 vaardigheid/tier/variantgevallen",
+      "PASS chromium 1280px: 160 vaardigheid/tier/variantgevallen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 375px: 64 vaardigheid/tier/variantgevallen",
+      "PASS webkit 390px: 64 vaardigheid/tier/variantgevallen",
+      "PASS webkit 430px: 64 vaardigheid/tier/variantgevallen",
+      "PASS webkit 1280px: 160 vaardigheid/tier/variantgevallen",
+      "PASS decimalen: 704 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten."
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser-language-645-parallel.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "e50036e926767033a4cbcbdc8ce24b3c6957aac7a492a425826468cd6c544e7c",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 645.5356850209996
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser-language-645-parallel.txt",
+    "bytes": 1116,
+    "lines": 12,
+    "sha256": "42a13fdf4de2891e2d73e773c49039ba82cb0b56539888014cbc9f9052280a2c",
+    "type": ".txt",
+    "relevantLogLines": [
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS 80 invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.",
+      "PASS chromium 375px: 40 vaardigheid/tier/variantgevallen",
+      "PASS chromium 390px: 40 vaardigheid/tier/variantgevallen",
+      "PASS chromium 430px: 40 vaardigheid/tier/variantgevallen",
+      "PASS chromium 1280px: 40 vaardigheid/tier/variantgevallen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 375px: 40 vaardigheid/tier/variantgevallen",
+      "PASS webkit 390px: 40 vaardigheid/tier/variantgevallen",
+      "PASS webkit 430px: 40 vaardigheid/tier/variantgevallen",
+      "PASS webkit 1280px: 40 vaardigheid/tier/variantgevallen",
+      "PASS verhoudingen: 320 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, XP 23→53, geholpen/foute antwoorden buiten zelfstandig bewijs, ontdubbeling en opslagherstel; geen console-/netwerkfouten."
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser-language.json",
+    "bytes": 104,
+    "lines": 1,
+    "sha256": "0a0ab09048275f187f4aea7bd6086701d5758742aebf9db56d24b6d4b90dbd04",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds",
+      "chromiumExecutable",
+      "isolated"
+    ],
+    "exit": 0,
+    "seconds": 286.84073448399977
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser-language.txt",
+    "bytes": 1116,
+    "lines": 12,
+    "sha256": "42a13fdf4de2891e2d73e773c49039ba82cb0b56539888014cbc9f9052280a2c",
+    "type": ".txt",
+    "relevantLogLines": [
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS 80 invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.",
+      "PASS chromium 375px: 40 vaardigheid/tier/variantgevallen",
+      "PASS chromium 390px: 40 vaardigheid/tier/variantgevallen",
+      "PASS chromium 430px: 40 vaardigheid/tier/variantgevallen",
+      "PASS chromium 1280px: 40 vaardigheid/tier/variantgevallen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 375px: 40 vaardigheid/tier/variantgevallen",
+      "PASS webkit 390px: 40 vaardigheid/tier/variantgevallen",
+      "PASS webkit 430px: 40 vaardigheid/tier/variantgevallen",
+      "PASS webkit 1280px: 40 vaardigheid/tier/variantgevallen",
+      "PASS verhoudingen: 320 browsergevallen; 16 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, XP 23→53, geholpen/foute antwoorden buiten zelfstandig bewijs, ontdubbeling en opslagherstel; geen console-/netwerkfouten."
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "9efbdab73c1981e253b7d9c4fb02677dee530e6827527fbaf59d963d7991bd86",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 498.2583737860002
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen-rekenlab-tests-browser.txt",
+    "bytes": 680,
+    "lines": 2,
+    "sha256": "465e1ba229c1d4a73829662be3347cc0fdd1c02561fa0df62155470dea5990d5",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS 1b: 60 aanvullende tier/variant/schermgevallen, toetsenbord/muis/touch, leesbare tekstalternatieven, hintlagen, privé-workerdata, groepnotatie en v2.1-herstel.",
+      "PASS: 407 vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken."
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "50d9c0e6ca251b489e9906b99051337b0f3d4efd04e0bbc7b46aa8d60b2248dd",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 110.51448265999989
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/bronnen.txt",
+    "bytes": 42056,
+    "lines": 428,
+    "sha256": "f5af3b93e281f102bc44f5a8958268d84af3f14adbdda077705fa09c75d63805",
+    "type": ".txt",
+    "relevantLogLines": [
+      "ℹ tests 413",
+      "ℹ pass 413",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-bronhashes.json",
+    "bytes": 1076,
+    "lines": 11,
+    "sha256": "efaf6d26582b53e4ce6b286efd894dfcd61c609ad1a67122b955bc4a1fa1c092",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "bronnen/rekenlab/bouwronde4g/gemeenschappelijk.mjs",
+      "bronnen/rekenlab/bouwronde4g/index.mjs",
+      "bronnen/rekenlab/bouwronde4g/rk-m-001.mjs",
+      "bronnen/rekenlab/bouwronde4g/rk-m-010.mjs",
+      "bronnen/rekenlab/bouwronde4g/tests/browser.cjs",
+      "bronnen/rekenlab/bouwronde4g/tests/fixture.html",
+      "bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs",
+      "bronnen/rekenlab/bouwronde4g/tests/orakel.mjs",
+      "bronnen/rekenlab/bouwronde4g/voorbeelden.mjs"
+    ],
+    "exit": null,
+    "seconds": null
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-diagnose-wijziging-tijdens-run.exit",
+    "bytes": 2,
+    "lines": 1,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "type": ".exit"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-diagnose-wijziging-tijdens-run.txt",
+    "bytes": 676,
+    "lines": 7,
+    "sha256": "396852e33bf64e546a10469b4fe2c0351092080dba535eda26e73fe218d2a597",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px volledige 60 cellen",
+      "PASS chromium 1280px volledige 60 cellen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "Error: Onbekende zichtbare taak: Je meet de breedte van een etiket. De verwachte maat is 0,051 m. Kies een eenheid voor het meetkaartje zodat het getal van 10 tot en met 100 is. Welke eenheid voldoet?",
+      "    at solve (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/orakel.mjs:83:8)",
+      "    at answers (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/orakel.mjs:85:36)",
+      "    at main (/workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/browser.cjs:32:19)"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-budgetafweging.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "0d93b9d7e6856a33119ec97beff35a313b4b9927ccd8206da278e62c8e659d65",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 54.89669357500043
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-budgetafweging.txt",
+    "bytes": 319,
+    "lines": 6,
+    "sha256": "7eb22226c00f08e4ac69e5a3908e075fa0123ca02c9d99c504e0ac701c85cc71",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px volledige 60 cellen",
+      "PASS chromium 1280px volledige 60 cellen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 390px volledige 60 cellen",
+      "PASS webkit 1280px volledige 60 cellen",
+      "{\"count\":240,\"openPlans\":24,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-expliciet-foutmodel.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "603aa9d343084056ffa61e4ec6763cc153dfbc48d2d66cf00a06282c1b6fbed9",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 56.36692019499969
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-expliciet-foutmodel.txt",
+    "bytes": 319,
+    "lines": 6,
+    "sha256": "7eb22226c00f08e4ac69e5a3908e075fa0123ca02c9d99c504e0ac701c85cc71",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px volledige 60 cellen",
+      "PASS chromium 1280px volledige 60 cellen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 390px volledige 60 cellen",
+      "PASS webkit 1280px volledige 60 cellen",
+      "{\"count\":240,\"openPlans\":24,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-herhaling.exit",
+    "bytes": 2,
+    "lines": 1,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "type": ".exit"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-herhaling.txt",
+    "bytes": 319,
+    "lines": 6,
+    "sha256": "7eb22226c00f08e4ac69e5a3908e075fa0123ca02c9d99c504e0ac701c85cc71",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px volledige 60 cellen",
+      "PASS chromium 1280px volledige 60 cellen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 390px volledige 60 cellen",
+      "PASS webkit 1280px volledige 60 cellen",
+      "{\"count\":240,\"openPlans\":24,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-tekstverduidelijking.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "31f2916991499d4652fc1fd096a5bd1a771b424d4fcd733e022fa0ac35c00ee1",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 114.63411902000007
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-tekstverduidelijking.txt",
+    "bytes": 319,
+    "lines": 6,
+    "sha256": "7eb22226c00f08e4ac69e5a3908e075fa0123ca02c9d99c504e0ac701c85cc71",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px volledige 60 cellen",
+      "PASS chromium 1280px volledige 60 cellen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 390px volledige 60 cellen",
+      "PASS webkit 1280px volledige 60 cellen",
+      "{\"count\":240,\"openPlans\":24,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-tijdvariatie.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "43d75baaba9a05c629db942fc0937e7b0dd3c7b1ea2baad11aa6244b158bf3a0",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 129.0553828650004
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron-voor-tijdvariatie.txt",
+    "bytes": 319,
+    "lines": 6,
+    "sha256": "7eb22226c00f08e4ac69e5a3908e075fa0123ca02c9d99c504e0ac701c85cc71",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px volledige 60 cellen",
+      "PASS chromium 1280px volledige 60 cellen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 390px volledige 60 cellen",
+      "PASS webkit 1280px volledige 60 cellen",
+      "{\"count\":240,\"openPlans\":24,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "7d90e988656218dc3dab839de377889180cefb9097a411bbb9ef7123aa49784d",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 53.72954753299928
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browser-bron.txt",
+    "bytes": 319,
+    "lines": 6,
+    "sha256": "7eb22226c00f08e4ac69e5a3908e075fa0123ca02c9d99c504e0ac701c85cc71",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS chromium 390px volledige 60 cellen",
+      "PASS chromium 1280px volledige 60 cellen",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 390px volledige 60 cellen",
+      "PASS webkit 1280px volledige 60 cellen",
+      "{\"count\":240,\"openPlans\":24,\"passed\":true}"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browserbouw.json",
+    "bytes": 45,
+    "lines": 1,
+    "sha256": "707a3aa477699b8b171ed4b3cda84bbdb8e32fb48a159f87ea4eea399fc24115",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 0.029300124999281252
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browserbouw.txt",
+    "bytes": 26,
+    "lines": 1,
+    "sha256": "16daf3d789d106d2696acea3bc2e3b05b34a490f8fc43db06656c9b51add36ea",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/browseromgeving.json",
+    "bytes": 501,
+    "lines": 20,
+    "sha256": "3a09c2f82f4f0cdd6b3887fafc451ad22099df9f0d18ec619d0e03bf40264344",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "node",
+      "playwright",
+      "chromium",
+      "webkit",
+      "chromiumExecutable",
+      "browserCache",
+      "localLibraries",
+      "hostPackageIndexValidationSkipped"
+    ],
+    "exit": null,
+    "seconds": null
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/diagnose-afsluiting-voor-bronhashbewaking.json",
+    "bytes": 8194,
+    "lines": 246,
+    "sha256": "033eca9b79d39e54946971bcccd406e305413d83f67d6898abfe95e8ecd4e818",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "baseline",
+      "active",
+      "productionVersion",
+      "newSkillsActivated",
+      "allRequiredTechnicalChecksPassed",
+      "independentDidacticReviewCompleted",
+      "seedMatrix",
+      "historicalModels",
+      "resumedSessions",
+      "checks"
+    ],
+    "exit": null,
+    "seconds": null
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/eindstatus.json",
+    "bytes": 8197,
+    "lines": 246,
+    "sha256": "b75c6151897f8b0d005089baac4410c3fbab26b0de047fbd1f43edebea2a5f73",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "baseline",
+      "active",
+      "productionVersion",
+      "newSkillsActivated",
+      "allRequiredTechnicalChecksPassed",
+      "independentDidacticReviewCompleted",
+      "seedMatrix",
+      "historicalModels",
+      "resumedSessions",
+      "checks"
+    ],
+    "exit": null,
+    "seconds": null
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/generatoren-derde-poging.txt",
+    "bytes": 1643,
+    "lines": 36,
+    "sha256": "8c3b3049b4cebcd408a15325da43146118c270331e928da8d45e9c688e467f03",
+    "type": ".txt",
+    "relevantLogLines": [
+      "ℹ tests 5",
+      "ℹ pass 4",
+      "ℹ fail 1",
+      "ℹ skipped 0",
+      "✖ failing tests:",
+      "test at bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:23:1",
+      "  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+      "      at TestContext.<anonymous> (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:41:81)",
+      "      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/generatoren-eerste-poging.txt",
+    "bytes": 2574,
+    "lines": 41,
+    "sha256": "1a88466adc19b84b480ab710ce68f18fd53e45c68e83a7b9535a1abacd7ff0ec",
+    "type": ".txt",
+    "relevantLogLines": [
+      "ℹ tests 5",
+      "ℹ pass 3",
+      "ℹ fail 2",
+      "ℹ skipped 0",
+      "✖ failing tests:",
+      "test at bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:23:1",
+      "  TypeError: Cannot read properties of undefined (reading 'geometricTolerance')",
+      "      at TestContext.<anonymous> (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:32:18)",
+      "      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)",
+      "test at bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:62:1",
+      "  TypeError: Cannot read properties of undefined (reading 'geometricTolerance')",
+      "      at TestContext.<anonymous> (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:71:16)",
+      "      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)",
+      "      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/generatoren-tweede-poging.txt",
+    "bytes": 1638,
+    "lines": 36,
+    "sha256": "3f825245702633d2c8b3912f8254bb1d053e17c77f7b659b6ce7fb35cebe2f01",
+    "type": ".txt",
+    "relevantLogLines": [
+      "ℹ tests 5",
+      "ℹ pass 4",
+      "ℹ fail 1",
+      "ℹ skipped 0",
+      "✖ failing tests:",
+      "test at bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:23:1",
+      "  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+      "      at TestContext.<anonymous> (file:///workspace/Oefenlab/bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs:41:81)",
+      "      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/generatoren-vierde-poging.txt",
+    "bytes": 2811,
+    "lines": 14,
+    "sha256": "25e624bbfcb99f25445c067060db53ead6b259fcf59e68d3f193e23b4690b0d7",
+    "type": ".txt",
+    "relevantLogLines": [
+      "ℹ tests 5",
+      "ℹ pass 5",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/generatoren.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "e433dd5152af257e7fcc05775ad63ad76f4810455a3ebae3f3caa536ce32029c",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 1.8266731539997636
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/generatoren.txt",
+    "bytes": 2954,
+    "lines": 15,
+    "sha256": "3b6dd7a9a9ef8997372d0b10f6019c36efa05758d4930edd0d534f72270da442",
+    "type": ".txt",
+    "relevantLogLines": [
+      "ℹ tests 6",
+      "ℹ pass 6",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/herkomst-280.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "5f5aae1181c19d1208efe2244618ed322320a43f119af1c3ef9258b60823dd28",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 7.327422991000049
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/herkomst-280.txt",
+    "bytes": 205,
+    "lines": 1,
+    "sha256": "6f6581113c246504c3b1f9af44875b7bec9578b553a002e6547fcecb29f54079",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/historie-270.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "5ff6a899ce4cdc7a5f80fc118802444620d9a4931ce5ad47054a62e4217beef7",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 6.572557814999982
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/historie-270.txt",
+    "bytes": 100,
+    "lines": 2,
+    "sha256": "1bd823d6019e15e0e7b2c7fb0767a9bee06cfe7950da09825234892fa54032a5",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/historie-280.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "88d10029146c04fffd174f1bc1d0fc486e836617211effb375e006cb4fd95509",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 7.864375733000088
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/historie-280.txt",
+    "bytes": 100,
+    "lines": 2,
+    "sha256": "1a461d91ea236f91b38e612c848ab17b9158c866ed589f4a18f61574b68e9f92",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/historie.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "0836a73b632797dfe8bc77defaaaf0f7d577a99938eb5d57252589792a820934",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 22.386586634999958
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/historie.txt",
+    "bytes": 511,
+    "lines": 9,
+    "sha256": "bf13be33b40d9d75180378a630f30eb60a90960b5caf652b3ce4881d6de16f1c",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/mobiel.json",
+    "bytes": 42,
+    "lines": 1,
+    "sha256": "b5b414c2106c46a355032131984096f7db92d702f38cb90515ce568e8e66b946",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 456.0674373440006
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/mobiel.txt",
+    "bytes": 11674,
+    "lines": 194,
+    "sha256": "fd30fa8305b1d7470f22aa5624c884cb42035a6b74916c4cbd02684dafd92778",
+    "type": ".txt",
+    "relevantLogLines": [
+      "PASS procentuele veranderingen: 250 browsergevallen; 10 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.",
+      "PASS webkit 1280px: 50 vaardigheid/tier/variantgevallen",
+      "PASS chromium 390px: 20 vaardigheid/tier/variantgevallen",
+      "PASS procentuele veranderingen: 250 browsergevallen; 10 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.",
+      "PASS 4D: beide volledige browsermatrices geslaagd.",
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "PASS webkit 375px: 20 vaardigheid/tier/variantgevallen",
+      "PASS chromium 430px: 20 vaardigheid/tier/variantgevallen",
+      "PASS chromium 1280px: 20 vaardigheid/tier/variantgevallen",
+      "PASS webkit 390px: 20 vaardigheid/tier/variantgevallen",
+      "PASS verhoudingen: 80 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.",
+      "PASS webkit 430px: 20 vaardigheid/tier/variantgevallen",
+      "PASS webkit 1280px: 20 vaardigheid/tier/variantgevallen",
+      "PASS verhoudingen: 80 browsergevallen; 8 echte reeksen van tien; hints, verbeteringen, herladen, export/import, muntbedragen, ontdubbeling en opslagherstel; geen console-/netwerkfouten.",
+      "PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/modellen.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "aeb6e16b1106e560746a41ddba6e184fb450b2f8f7c532e473ba396603463079",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 187.25590217100012
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/modellen.txt",
+    "bytes": 39186,
+    "lines": 456,
+    "sha256": "8b9091f62c829874a882b648061dec8d438ccc78138fc103970db5fa0543a824",
+    "type": ".txt",
+    "relevantLogLines": [
+      "✔ grote projecten passen alleen op sportgrond en mogen niet over de perceelrand steken (9843.125768ms)",
+      "✔ alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand (8.548577ms)",
+      "✔ ×2 en ×3 vermenigvuldigen uitsluitend passende/hogere goede antwoorden (0.955871ms)",
+      "✔ G1: hints bewijzen geen voorkennis of geslaagde zelfstandige hercheck (3.208427ms)",
+      "✔ G2: tafeltiers zijn cumulatief; hogere tiers registreren toepassen/splitsen (5.915819ms)",
+      "ℹ tussenstapopgaven: 6000; verdeling: {\"rk.g.008:place-value-mixing\":669,\"rk.g.008:geen\":731,\"rk.g.008:carry-forgotten\":1600,\"rk.g.009:place-value-mixing\":1072,\"rk.g.009:geen\":882,\"rk.g.009:smaller-from-larger\":228,\"rk.g.009:compensation-direction\":585,\"rk.g.009:zero-skipped\":154,\"rk.g.009:borrow-not-reduced\":79}",
+      "ℹ tests 398",
+      "ℹ pass 398",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/repository.json",
+    "bytes": 43,
+    "lines": 1,
+    "sha256": "8220550e50c172e8768e10ef5329792c819efa2435adf86eb1b4d4532c76bdef",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 0.4888902220000091
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/repository.txt",
+    "bytes": 299,
+    "lines": 5,
+    "sha256": "1314b9f6e8b26a827d102c64c4962fc1ce2ecf1019acc3d77fefb1c661a3cd7d",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/voorbeelden.json",
+    "bytes": 45,
+    "lines": 1,
+    "sha256": "497386d2ff1d6be9777a1f1110a1c6ca3c0d794b4d5402db16fd304ba92054f5",
+    "type": ".json",
+    "jsonType": "dict",
+    "keysOrCount": [
+      "exit",
+      "seconds"
+    ],
+    "exit": 0,
+    "seconds": 0.057106307999674755
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/resultaten/voorbeelden.txt",
+    "bytes": 97,
+    "lines": 1,
+    "sha256": "bb1bc5c7e19d1d96c12b94c1e34001aeac36b060bcf1a0998e10449862ce8f3e",
+    "type": ".txt",
+    "relevantLogLines": []
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/rk-m-001.mjs",
+    "bytes": 10628,
+    "lines": 47,
+    "sha256": "4724e1311fa5a6e211c243c494a08035d0668b5f819e7b625b5310d19fca552b",
+    "type": ".mjs"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/rk-m-010.mjs",
+    "bytes": 9735,
+    "lines": 43,
+    "sha256": "9602cb42e388afb37898ae1f13826ab524cfafba94d8f9c2002ccca6cc17e801",
+    "type": ".mjs"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/sluit-controles.py",
+    "bytes": 2837,
+    "lines": 25,
+    "sha256": "7b451b27feaa7d95b23ac790d0116ecbc5ddb5e9738a6055ee3c2cc7e752f9a9",
+    "type": ".py"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/tests/browser.cjs",
+    "bytes": 4324,
+    "lines": 51,
+    "sha256": "c3b2bbdadf8b66ecff0d053a2d98b2d3f0c59d702340875aeac34ba39d5d5ecb",
+    "type": ".cjs"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/tests/fixture.html",
+    "bytes": 3216,
+    "lines": 23,
+    "sha256": "11fbb6cc1af09518ce1caaa66eed426b8ab19aea5cecf634d53f964324a1738d",
+    "type": ".html"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs",
+    "bytes": 11568,
+    "lines": 103,
+    "sha256": "c7582a09eeff7254a9f62f2a9f6ce50d552e9b136d15c19dc365277668de6d9b",
+    "type": ".mjs"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/tests/orakel.mjs",
+    "bytes": 7005,
+    "lines": 90,
+    "sha256": "bac669e234060a2f1a8d5621f0bfa113d287726e0887e64585a182a50aaa9ed5",
+    "type": ".mjs"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/voorbeelden.json",
+    "bytes": 192586,
+    "lines": 4232,
+    "sha256": "564ace17ebca769a231af83afb20ff431e6cb109493cbb0106da8858a4195d82",
+    "type": ".json",
+    "jsonType": "list",
+    "keysOrCount": 120
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/voorbeelden.md",
+    "bytes": 117141,
+    "lines": 2343,
+    "sha256": "9dccfeb551bd8572943a68687b65c96fa17883c5fb2f70478e7ad3e46b8dcdb9",
+    "type": ".md"
+  },
+  {
+    "path": "bronnen/rekenlab/bouwronde4g/voorbeelden.mjs",
+    "bytes": 2545,
+    "lines": 15,
+    "sha256": "f0544fc665bd632af298ef6ddcbdfc0242a2fdc4cedf12a4b911f33c13d1e326",
+    "type": ".mjs"
+  }
+]
