@@ -1,0 +1,85 @@
+{
+  "browser": "systeem-Chromium, desktop; geen echte telefoonmeting",
+  "views": [
+    {
+      "width": 1280,
+      "motion": "reduce",
+      "renderMedianMs": 20.7,
+      "renderMaxMs": 46.3,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    },
+    {
+      "width": 1280,
+      "motion": "no-preference",
+      "renderMedianMs": 21.65,
+      "renderMaxMs": 25.7,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    },
+    {
+      "width": 390,
+      "motion": "reduce",
+      "renderMedianMs": 20.15,
+      "renderMaxMs": 38.7,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    },
+    {
+      "width": 390,
+      "motion": "no-preference",
+      "renderMedianMs": 19.5,
+      "renderMaxMs": 24.2,
+      "canvasCount": 8,
+      "canvasPixels": 1205000
+    }
+  ],
+  "errors": [],
+  "external": []
+}
+{
+  "views": [
+    {
+      "style": "a",
+      "width": 1280,
+      "loadAndCaptureMs": 2338
+    },
+    {
+      "style": "b",
+      "width": 1280,
+      "loadAndCaptureMs": 3000
+    },
+    {
+      "style": "c",
+      "width": 1280,
+      "loadAndCaptureMs": 11271
+    },
+    {
+      "style": "index",
+      "width": 1280,
+      "loadAndCaptureMs": 2096
+    },
+    {
+      "style": "a",
+      "width": 390,
+      "loadAndCaptureMs": 2244
+    },
+    {
+      "style": "b",
+      "width": 390,
+      "loadAndCaptureMs": 2888
+    },
+    {
+      "style": "c",
+      "width": 390,
+      "loadAndCaptureMs": 3430
+    },
+    {
+      "style": "index",
+      "width": 390,
+      "loadAndCaptureMs": 2090
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

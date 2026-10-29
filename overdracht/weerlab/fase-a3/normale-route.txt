@@ -1,0 +1,1 @@
+[{'breedte': 1280, 'pixelgelijk': True, 'afmetingen': [1280, 1187]}, {'breedte': 390, 'pixelgelijk': True, 'afmetingen': [390, 1930]}]
