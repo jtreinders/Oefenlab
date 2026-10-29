@@ -1,3 +1,5 @@
+> Historisch blokkerapport. De werkboom en alle bewijzen zijn hersteld; de lokale eindacceptatie is nu groen. Zie [de actuele overdracht](overdracht.md) en PR #288 voor de werkelijke CI- en mergestatus.
+
 # Overdracht na uitval uitvoeromgeving — 29 oktober 2026
 
 ## Fasestatus

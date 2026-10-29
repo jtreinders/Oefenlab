@@ -1,6 +1,6 @@
 # Definitieve mobiele en desktopbeelden
 
-68 screenshots van de actuele kandidaat met 60 vaardigheden: alle acht IDs, twee antwoordpresentaties, Chromium en WebKit, 390 en 1280 pixels; daarnaast vier exacte tijdsbreuken. De invoer is door de test ingevuld met een onafhankelijk uit de zichtbare tekst berekend antwoord. De screenshots tonen de toestand vóór controle.
+100 screenshots van de actuele kandidaat met 60 vaardigheden: alle acht IDs, twee antwoordpresentaties, Chromium en WebKit, 390 en 1280 pixels; daarnaast vier exacte tijdsbreuken. De invoer is door de test ingevuld met een onafhankelijk uit de zichtbare tekst berekend antwoord. De screenshots tonen de toestand vóór controle.
 
 De volledige aanvullende browseringang `browser-eenheden-notatie.cjs` is groen (`../resultaten/browser-eenheden-eindcontrole.txt`, exit 0). Zij controleert komma/punt/breuk/spaties, Enter, eenheden en behoud van eerste bewijs; voor de tijdsbreuk ook werkelijk typen, herladen en daarna controleren. Voor iedere andere vraagvorm gebruikt de proef een echte nieuwe sessie-identiteit.
 
@@ -28,3 +28,18 @@ Bij hervatting zijn alle acht vaste invoervelden handmatig bekeken in WebKit op 
 - De overgenomen bronzin 'noten kost' is rekenkundig eenduidig, maar kan later taalkundig naar 'noten kosten' worden geredigeerd. De vrijgave claimt geen volledige taalredactie van historische bronzinnen.
 
 Dit zijn Linux-browserbeelden met iPhone-achtige viewportbreedte, geen foto's van een fysieke iPhone of tests met de Safari-app of een echte schermlezer. De werkelijke versies en lokale browserpaden staan in `../omgeving.txt`.
+
+## Feedback en primaire knop bij vrijgave
+
+De herhaalde ingang is groen: `../vrijgave-resultaten/beelden-en-knoppen.txt`. In alle 32 vaardigheid/engine/breedtegevallen is Volgende na goed primair en Controleer verborgen; na een eenheidsfout is Controleer verbeterd antwoord zichtbaar en Volgende secundair. Het eerste bewijs blijft gelijk. De 32 extra Chromiumbeelden tonen deze twee toestanden op 390 en 1280. Handmatig aanvullend bekeken: .003/.005/.007/.v024 goed op 390 en .004/.006/.021/.v025 fout op 1280. Samen met de zestien hoofdbeelden zijn bij hervatting 24 beelden rechtstreeks visueel beoordeeld.
+
+| ID | Goed 390 | Fout 390 | Goed 1280 | Fout 1280 |
+|---|---|---|---|---|
+| rk.m.003 | [goed 390](rk.m.003-feedback-goed-chromium-390.png) | [eenheid 390](rk.m.003-feedback-eenheid-chromium-390.png) | [goed 1280](rk.m.003-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.m.003-feedback-eenheid-chromium-1280.png) |
+| rk.m.004 | [goed 390](rk.m.004-feedback-goed-chromium-390.png) | [eenheid 390](rk.m.004-feedback-eenheid-chromium-390.png) | [goed 1280](rk.m.004-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.m.004-feedback-eenheid-chromium-1280.png) |
+| rk.m.005 | [goed 390](rk.m.005-feedback-goed-chromium-390.png) | [eenheid 390](rk.m.005-feedback-eenheid-chromium-390.png) | [goed 1280](rk.m.005-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.m.005-feedback-eenheid-chromium-1280.png) |
+| rk.m.006 | [goed 390](rk.m.006-feedback-goed-chromium-390.png) | [eenheid 390](rk.m.006-feedback-eenheid-chromium-390.png) | [goed 1280](rk.m.006-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.m.006-feedback-eenheid-chromium-1280.png) |
+| rk.m.007 | [goed 390](rk.m.007-feedback-goed-chromium-390.png) | [eenheid 390](rk.m.007-feedback-eenheid-chromium-390.png) | [goed 1280](rk.m.007-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.m.007-feedback-eenheid-chromium-1280.png) |
+| rk.m.021 | [goed 390](rk.m.021-feedback-goed-chromium-390.png) | [eenheid 390](rk.m.021-feedback-eenheid-chromium-390.png) | [goed 1280](rk.m.021-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.m.021-feedback-eenheid-chromium-1280.png) |
+| rk.v.024 | [goed 390](rk.v.024-feedback-goed-chromium-390.png) | [eenheid 390](rk.v.024-feedback-eenheid-chromium-390.png) | [goed 1280](rk.v.024-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.v.024-feedback-eenheid-chromium-1280.png) |
+| rk.v.025 | [goed 390](rk.v.025-feedback-goed-chromium-390.png) | [eenheid 390](rk.v.025-feedback-eenheid-chromium-390.png) | [goed 1280](rk.v.025-feedback-goed-chromium-1280.png) | [eenheid 1280](rk.v.025-feedback-eenheid-chromium-1280.png) |

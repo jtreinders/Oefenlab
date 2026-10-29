@@ -38,8 +38,14 @@ async function main(){
       await pg.locator('#reset').click();await pg.locator('#answer').fill(input);await pg.locator('#answer').press('Enter');await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
      }
      const results=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.results);assert.equal(results.length,1);assert.equal(results[0].correct,true);
+     assert.ok((await pg.locator('#next').getAttribute('class')).split(/\s+/).includes('ol-btn'));assert.equal(await pg.locator('#check').isVisible(),false);
+     if(engine===chromium){await pg.locator('#next').evaluate(el=>el.scrollIntoView({block:'center'}));await pg.locator('#next').focus();await pg.screenshot({path:path.join(out,`${id}-feedback-goed-${engine.name()}-${width}.png`)});}
+
      await pg.locator('#reset').click();await pg.locator('#answer').fill(value+' kg');await pg.locator('#answer').press('Enter');await pg.locator('#feedback').filter({hasText:/vaste eenheid/}).waitFor();
      assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.results),results);
+     assert.ok((await pg.locator('#next').getAttribute('class')).split(/\s+/).includes('ol-btn-ghost'));assert.ok(await pg.locator('#check').isVisible());
+     if(engine===chromium){await pg.locator('#check').evaluate(el=>el.scrollIntoView({block:'center'}));await pg.locator('#check').focus();await pg.screenshot({path:path.join(out,`${id}-feedback-eenheid-${engine.name()}-${width}.png`)});}
+
      // Actuele tweede antwoordvorm en rustig beeld vanaf de paginabovenkant.
      const alternateSeed=p.session.pending.seed;
      p.start({skillIds:[id],sessionId:`units-alternate-${++serial}`,seed:1,now:1000});
