@@ -1,3 +1,24 @@
+# Rekenlab — 60 vaardigheden, bouwronde 4E
+
+De afzonderlijke integratie [#288](https://github.com/jtreinders/Oefenlab/pull/288)
+bevat acht meetvaardigheden in kandidaatversie **2.8.0**: rk.m.003–rk.m.007,
+rk.m.021, rk.v.024 en rk.v.025. Module **Meten en maten** bevat zes meetdoelen;
+snelheid en prijzen per maat sluiten aan bij **Verhoudingen**. De bestaande
+engine, planner, corrector, G1/G2/G3 en Rekenhuis-ontvanger blijven leidend.
+De vrijgavestatus en werkelijk uitgevoerde tests staan in de
+[4E-integratieoverdracht](../../overdracht/rekenlab-bouwronde4e-integratie/overdracht.md).
+Zonder geslaagde bronmerge, lokale regressies en werkelijke vereiste CI geen merge.
+Geen handmatige publicatie; de uitgeschakelde nachtschema's zijn niet gewijzigd.
+
+Historische versies 1.0.0–2.7.0 en hun sessies blijven behouden. De 2.7.0-grens
+van 52 vaardigheden is vóór deze integratie onafhankelijk bevroren. De
+[actieve matrix](../../overdracht/rekenlab-bouwronde4e-integratie/registry.json)
+beschrijft uitsluitend de geteste kandidaat; de volledige ontwerpmatrix met
+voorlopige bron-/jaarrelaties blijft een ontwerp. rk.m.001/.002/.010 en rk.v.008
+zijn inactief. Bronbouw: 57 bestanden; browserbouw: 75 modules.
+
+De beschrijvingen hieronder blijven als historische bouwoverdrachten bewaard.
+
 # Rekenlab — 40 vaardigheden, bouwronde 4A
 
 Nieuwe sessies gebruiken 2.4.0. Module **Verhoudingen** activeert rk.v.001–rk.v.004

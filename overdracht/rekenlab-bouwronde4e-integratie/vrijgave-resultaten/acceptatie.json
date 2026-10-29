@@ -1,0 +1,45 @@
+{
+  "localAcceptance": "GO",
+  "candidateSkills": 60,
+  "generatorVersion": "2.8.0",
+  "modelTests": 398,
+  "skippedModelTests": 0,
+  "independentNewQuestions": 168750,
+  "historicalModels": 1815000,
+  "historicalResumedSessions": 231,
+  "mobile": {
+    "start": "2026-10-29T06:26:19.248538+00:00",
+    "seconds": 585.5639482010001,
+    "exit": 0,
+    "within600Seconds": true
+  },
+  "freshChecks": {
+    "mobiel": 0,
+    "modellen": 0,
+    "bronmatrix": 0,
+    "historie-oud": 0,
+    "bronbouw": 0,
+    "browserbouw": 0,
+    "repository": 0,
+    "audit": 0,
+    "beelden-en-knoppen": 0
+  },
+  "restoredCompleteChecks": [
+    "browser-meten-vast",
+    "rekenlab-browser-language",
+    "rekenlab-browser-decimals",
+    "browser-historie",
+    "browser-opslag-toetsenbord",
+    "rekenlab-browser",
+    "rekenhuis-browser",
+    "rekenhuis-browser-phase5a",
+    "rekenhuis-browser-phase5b",
+    "rekenhuis-browser-phase5c",
+    "rekenhuis-browser-permanent-bonus",
+    "rekenhuis-browser-phase5g",
+    "bronnen-4a-4d"
+  ],
+  "restoredApplicationByteEqualTo": "5ddcd44",
+  "screenshots": 100,
+  "mergeGate": "Werkelijke vereiste CI op definitieve head; feitelijke CI- en mergegegevens in PR #288"
+}

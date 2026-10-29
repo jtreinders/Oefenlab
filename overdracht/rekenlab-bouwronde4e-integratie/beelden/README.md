@@ -1,0 +1,1 @@
+Deze beelden horen bij de volledige meetmatrix. Sommige eerste beelden bevatten nog de vroegere statische voettekst met 52. De definitieve visuele acceptatie gebruikt uitsluitend ../beelden-definitief/ met 60 vaardigheden. De oorspronkelijke beelden blijven als auditmateriaal bewaard.

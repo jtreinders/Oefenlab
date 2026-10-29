@@ -10,7 +10,7 @@ let server,browser;
 function compact(value){const parts=String(value).split('/');if(parts.length!==2)return String(value);let n=BigInt(parts[0]),d=BigInt(parts[1]),a=n<0n?-n:n,b=d;while(b)[a,b]=[b,a%b];n/=a;d/=a;return d===1n?String(n):`${n}/${d}`;}
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
- const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
+ const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {skills,percentChangeIds:percentIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const {oracle:newOracle}=await import(pathToFileURL(path.join(root,'bronnen/rekenlab/bouwronde4d/tests/orakel.mjs')));
  const oracle=newOracle;
@@ -54,7 +54,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
      if(turn){if(width<1000)await pg.locator('#next').tap();else await pg.locator('#next').press('Enter');await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();}
      const q=generate((await saved()).session.pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
      assert.equal(await pg.locator('#check').isVisible(),true);assert.equal(await pg.locator('#check').innerText(),'Controleer');
-    assert.equal((await saved()).session.pending.generatorVersion,'2.7.0');assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     assert.equal(await pg.getByRole('region',{name:'Begrippen bij procentuele verandering'}).count(),1);
     assert.equal(await pg.locator('#feedback').getAttribute('role'),'status');
     assert.equal(await pg.locator('#prompt').getAttribute('tabindex'),'-1');

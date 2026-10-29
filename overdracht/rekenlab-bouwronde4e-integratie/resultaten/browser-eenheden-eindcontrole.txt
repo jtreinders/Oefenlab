@@ -1,0 +1,38 @@
+PASS chromium 390px rk.m.003: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.004: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.005: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.006: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd
+PASS chromium 390px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 390px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px rk.m.003: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px rk.m.004: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px rk.m.005: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px rk.m.006: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd
+PASS chromium 1280px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS chromium 1280px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS webkit 390px rk.m.003: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 390px rk.m.004: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 390px rk.m.005: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 390px rk.m.006: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 390px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 390px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd
+PASS webkit 390px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 390px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 390px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px rk.m.003: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px rk.m.004: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px rk.m.005: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px rk.m.006: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px rk.m.007: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px tijd: niet-eindige decimaal exact als breuk getypt, herladen en gecontroleerd
+PASS webkit 1280px rk.m.021: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px rk.v.024: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+PASS webkit 1280px rk.v.025: vaste eenheid, komma/punt/breuk/spaties, Enter, eerste bewijs behouden
+{"checks":32,"passed":true}

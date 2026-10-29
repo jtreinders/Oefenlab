@@ -33,3 +33,8 @@ import './percent-rewards.test.mjs';
 import './percent-change-compat.test.mjs';
 import './percent-change-regressions.test.mjs';
 import './percent-change-rewards.test.mjs';
+
+import '../bouwronde4e-integratie/runtime.test.mjs';
+import './measure-compat.test.mjs';
+import '../bouwronde4e-integratie/beloningen.test.mjs';
+import '../bouwronde4e-integratie/planner-seeds.test.mjs';

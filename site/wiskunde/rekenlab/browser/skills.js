@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {measureRows,measurePolicies} from './meten4e/runtime.js';
 import {percentChangeRows,percentChangePolicies} from './procentverandering4d/runtime.js';
 import {percentRows,percentPolicies} from './procenten4c/runtime.js';
 import {ratio4bRows,ratio4bPolicies} from './verhoudingen4b/runtime.js';
@@ -220,6 +221,9 @@ for(const s of percentRows){skills[s.id]=s;coveragePolicies[s.id]=percentPolicie
 export const v26Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 export const percentChangeIds=percentChangeRows.map(s=>s.id);
 for(const s of percentChangeRows){skills[s.id]=s;coveragePolicies[s.id]=percentChangePolicies[s.id];}
+export const v27Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const measureIds=measureRows.map(s=>s.id);
+for(const s of measureRows){skills[s.id]=s;coveragePolicies[s.id]=measurePolicies[s.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.
@@ -236,5 +240,5 @@ export function prerequisiteFor(id,diagnostic){
  if(diagnostic==='remainder-meaning')return null;
  return skills[id].prerequisites[0]||null;
 }
-export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken',G:'Getallen',D:'Kommagetallen',V:'Verhoudingen'};
+export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken',G:'Getallen',D:'Kommagetallen',V:'Verhoudingen',M:'Meten en maten'};
 export const defaults={window:20,minAnswers:12,correctPercent:85,independentPercent:70,minVariants:2,promoteStreak:3,errorStreak:3,prerequisiteSuccesses:2,reviewAfterDays:7,coveragePolicies,tableErrorEvidence:2,tableReviewSuccesses:3,tableReviewFacts:2};

@@ -1,0 +1,13 @@
+Datum UTC: 2026-10-29T05:28:39Z
+Linux: Linux-6.18.55-x86_64-with-glibc2.41
+Node: v24.19.0
+Python: 3.12.14
+Chromium: Chromium 154.0.8037.57 built on Debian GNU/Linux 13 (trixie)
+Chromium-pad: /usr/bin/chromium
+Playwright: 1.62.1
+WebKit: Playwright 26.5 v2336; /workspace/.oefenlab-browsers
+WebKit afhankelijke Debian-bibliotheken lokaal uitgepakt in minibrowser-{gtk,wpe}/sys/lib; geen systeempakketten geïnstalleerd.
+Browsercommando: env PYTHON=python3 REKENLAB_BROWSER=/usr/bin/chromium REKENHUIS_BROWSER=/usr/bin/chromium PLAYWRIGHT_BROWSERS_PATH=/workspace/.oefenlab-browsers PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 node <ingang>
+SKIP_VALIDATE slaat uitsluitend de distributie-index voor systeembibliotheken over; echte WebKit start en voert de proeven uit.
+Emulatie van viewports 375/390/430/768/1280; geen fysieke iPhone, echte Safari-app of schermlezer.
+Lokale HTTP-server, echte statische browser-.js-modules en worker; geen productiepublicatie.

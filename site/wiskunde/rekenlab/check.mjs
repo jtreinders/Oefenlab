@@ -156,6 +156,7 @@ function diagnose(q,raw,r){
   return result(good.length?'partial':missing?'incomplete':'calculation',`${good.length?'Dit klopt al: '+good.map(k=>labels[k]).join(', ')+'. ':''}Controleer de ${labels[bad[0]]}. ${step[bad[0]]}`);
  }
  if(a.kind==='coordinates')return result(!Array.isArray(raw)||!raw.length?'incomplete':'calculation',`Plaats ${a.points.length} punten. Lees per punt eerst x en dan y. Controleer de schaal op beide assen.`);
+ if(a.kind==='number'&&q.data?.fixedUnit&&/[a-z²³]/i.test(s))return result('notation',`Vul alleen het getal in. De vaste eenheid naast het vak is ${q.data.fixedUnit}. Reken eerst naar die eenheid om; typ geen eenheid in het vak.`);
  if(['number','fraction'].includes(a.kind)&&!parse(raw))return result('notation','Ik herken je getal niet. Gebruik cijfers, een komma voor decimalen of een breuk zoals 3/4.');
  return result('calculation',`Je antwoord klopt nog niet. ${learnerHint(q)||'Vul je antwoord terug in de opgave in en controleer de berekening.'}`);
 }

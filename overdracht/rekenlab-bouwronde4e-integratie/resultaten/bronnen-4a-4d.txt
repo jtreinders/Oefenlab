@@ -1,0 +1,2396 @@
+TAP version 13
+# Bouwronde 4A: {"questions":80000,"patterns":112000,"misconceptions":44000,"choices":136000,"reproductions":80000,"contextSwitches":80000,"coverageKeys":40}
+# Subtest: rk.v.001 tier 1 relatie: 2000 seeds
+ok 1 - rk.v.001 tier 1 relatie: 2000 seeds
+  ---
+  duration_ms: 513.715457
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 1 referentie: 2000 seeds
+ok 2 - rk.v.001 tier 1 referentie: 2000 seeds
+  ---
+  duration_ms: 262.416751
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 2 relatie: 2000 seeds
+ok 3 - rk.v.001 tier 2 relatie: 2000 seeds
+  ---
+  duration_ms: 644.509641
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 2 referentie: 2000 seeds
+ok 4 - rk.v.001 tier 2 referentie: 2000 seeds
+  ---
+  duration_ms: 362.164467
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 3 relatie: 2000 seeds
+ok 5 - rk.v.001 tier 3 relatie: 2000 seeds
+  ---
+  duration_ms: 216.874581
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 3 referentie: 2000 seeds
+ok 6 - rk.v.001 tier 3 referentie: 2000 seeds
+  ---
+  duration_ms: 218.383884
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 4 relatie: 2000 seeds
+ok 7 - rk.v.001 tier 4 relatie: 2000 seeds
+  ---
+  duration_ms: 244.762482
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 4 referentie: 2000 seeds
+ok 8 - rk.v.001 tier 4 referentie: 2000 seeds
+  ---
+  duration_ms: 251.895821
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 5 relatie: 2000 seeds
+ok 9 - rk.v.001 tier 5 relatie: 2000 seeds
+  ---
+  duration_ms: 474.146612
+  type: 'test'
+  ...
+# Subtest: rk.v.001 tier 5 referentie: 2000 seeds
+ok 10 - rk.v.001 tier 5 referentie: 2000 seeds
+  ---
+  duration_ms: 418.605099
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 1 gelijke: 2000 seeds
+ok 11 - rk.v.002 tier 1 gelijke: 2000 seeds
+  ---
+  duration_ms: 416.20792
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 1 afwijkende: 2000 seeds
+ok 12 - rk.v.002 tier 1 afwijkende: 2000 seeds
+  ---
+  duration_ms: 297.588388
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 2 gelijke: 2000 seeds
+ok 13 - rk.v.002 tier 2 gelijke: 2000 seeds
+  ---
+  duration_ms: 448.316327
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 2 afwijkende: 2000 seeds
+ok 14 - rk.v.002 tier 2 afwijkende: 2000 seeds
+  ---
+  duration_ms: 252.516291
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 3 gelijke: 2000 seeds
+ok 15 - rk.v.002 tier 3 gelijke: 2000 seeds
+  ---
+  duration_ms: 370.902041
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 3 afwijkende: 2000 seeds
+ok 16 - rk.v.002 tier 3 afwijkende: 2000 seeds
+  ---
+  duration_ms: 228.991547
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 4 gelijke: 2000 seeds
+ok 17 - rk.v.002 tier 4 gelijke: 2000 seeds
+  ---
+  duration_ms: 407.149885
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 4 afwijkende: 2000 seeds
+ok 18 - rk.v.002 tier 4 afwijkende: 2000 seeds
+  ---
+  duration_ms: 240.682111
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 5 gelijke: 2000 seeds
+ok 19 - rk.v.002 tier 5 gelijke: 2000 seeds
+  ---
+  duration_ms: 257.6218
+  type: 'test'
+  ...
+# Subtest: rk.v.002 tier 5 afwijkende: 2000 seeds
+ok 20 - rk.v.002 tier 5 afwijkende: 2000 seeds
+  ---
+  duration_ms: 341.219784
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 1 vooruit: 2000 seeds
+ok 21 - rk.v.003 tier 1 vooruit: 2000 seeds
+  ---
+  duration_ms: 304.793538
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 1 schaalstap: 2000 seeds
+ok 22 - rk.v.003 tier 1 schaalstap: 2000 seeds
+  ---
+  duration_ms: 143.996785
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 2 vooruit: 2000 seeds
+ok 23 - rk.v.003 tier 2 vooruit: 2000 seeds
+  ---
+  duration_ms: 271.061115
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 2 schaalstap: 2000 seeds
+ok 24 - rk.v.003 tier 2 schaalstap: 2000 seeds
+  ---
+  duration_ms: 334.952011
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 3 vooruit: 2000 seeds
+ok 25 - rk.v.003 tier 3 vooruit: 2000 seeds
+  ---
+  duration_ms: 184.019223
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 3 schaalstap: 2000 seeds
+ok 26 - rk.v.003 tier 3 schaalstap: 2000 seeds
+  ---
+  duration_ms: 302.053098
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 4 vooruit: 2000 seeds
+ok 27 - rk.v.003 tier 4 vooruit: 2000 seeds
+  ---
+  duration_ms: 397.160305
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 4 schaalstap: 2000 seeds
+ok 28 - rk.v.003 tier 4 schaalstap: 2000 seeds
+  ---
+  duration_ms: 202.714153
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 5 vooruit: 2000 seeds
+ok 29 - rk.v.003 tier 5 vooruit: 2000 seeds
+  ---
+  duration_ms: 204.601463
+  type: 'test'
+  ...
+# Subtest: rk.v.003 tier 5 schaalstap: 2000 seeds
+ok 30 - rk.v.003 tier 5 schaalstap: 2000 seeds
+  ---
+  duration_ms: 256.735461
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 1 direct: 2000 seeds
+ok 31 - rk.v.004 tier 1 direct: 2000 seeds
+  ---
+  duration_ms: 950.356259
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 1 omgekeerd: 2000 seeds
+ok 32 - rk.v.004 tier 1 omgekeerd: 2000 seeds
+  ---
+  duration_ms: 451.500635
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 2 direct: 2000 seeds
+ok 33 - rk.v.004 tier 2 direct: 2000 seeds
+  ---
+  duration_ms: 729.200495
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 2 omgekeerd: 2000 seeds
+ok 34 - rk.v.004 tier 2 omgekeerd: 2000 seeds
+  ---
+  duration_ms: 697.933935
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 3 direct: 2000 seeds
+ok 35 - rk.v.004 tier 3 direct: 2000 seeds
+  ---
+  duration_ms: 508.484626
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 3 omgekeerd: 2000 seeds
+ok 36 - rk.v.004 tier 3 omgekeerd: 2000 seeds
+  ---
+  duration_ms: 478.673939
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 4 direct: 2000 seeds
+ok 37 - rk.v.004 tier 4 direct: 2000 seeds
+  ---
+  duration_ms: 335.100789
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 4 omgekeerd: 2000 seeds
+ok 38 - rk.v.004 tier 4 omgekeerd: 2000 seeds
+  ---
+  duration_ms: 483.130921
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 5 direct: 2000 seeds
+ok 39 - rk.v.004 tier 5 direct: 2000 seeds
+  ---
+  duration_ms: 502.143779
+  type: 'test'
+  ...
+# Subtest: rk.v.004 tier 5 omgekeerd: 2000 seeds
+ok 40 - rk.v.004 tier 5 omgekeerd: 2000 seeds
+  ---
+  duration_ms: 469.165582
+  type: 'test'
+  ...
+# Subtest: parameters en seedgrenzen
+ok 41 - parameters en seedgrenzen
+  ---
+  duration_ms: 2.54129
+  type: 'test'
+  ...
+# Subtest: volledige gesloten dekking en werkelijk uitgevoerde aantallen
+ok 42 - volledige gesloten dekking en werkelijk uitgevoerde aantallen
+  ---
+  duration_ms: 1.103704
+  type: 'test'
+  ...
+# Bouwronde 4B: {"questions":200000,"patterns":468000,"choices":300000,"reproductions":200000,"contextSwitches":200000,"coverageCombinations":100}
+# Subtest: rk.v.005 tier 1 beoordelen vaste-verhouding: 2000 seeds
+ok 43 - rk.v.005 tier 1 beoordelen vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 1204.557481
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 1 beoordelen startkosten: 2000 seeds
+ok 44 - rk.v.005 tier 1 beoordelen startkosten: 2000 seeds
+  ---
+  duration_ms: 759.174993
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 1 beoordelen afwijkend-paar: 2000 seeds
+ok 45 - rk.v.005 tier 1 beoordelen afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 633.35358
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 1 verklaren vaste-verhouding: 2000 seeds
+ok 46 - rk.v.005 tier 1 verklaren vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 495.845294
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 1 verklaren startkosten: 2000 seeds
+ok 47 - rk.v.005 tier 1 verklaren startkosten: 2000 seeds
+  ---
+  duration_ms: 799.824848
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 1 verklaren afwijkend-paar: 2000 seeds
+ok 48 - rk.v.005 tier 1 verklaren afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 616.29303
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 2 beoordelen vaste-verhouding: 2000 seeds
+ok 49 - rk.v.005 tier 2 beoordelen vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 730.494786
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 2 beoordelen startkosten: 2000 seeds
+ok 50 - rk.v.005 tier 2 beoordelen startkosten: 2000 seeds
+  ---
+  duration_ms: 798.141763
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 2 beoordelen afwijkend-paar: 2000 seeds
+ok 51 - rk.v.005 tier 2 beoordelen afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 907.120855
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 2 verklaren vaste-verhouding: 2000 seeds
+ok 52 - rk.v.005 tier 2 verklaren vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 602.176131
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 2 verklaren startkosten: 2000 seeds
+ok 53 - rk.v.005 tier 2 verklaren startkosten: 2000 seeds
+  ---
+  duration_ms: 685.162494
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 2 verklaren afwijkend-paar: 2000 seeds
+ok 54 - rk.v.005 tier 2 verklaren afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 677.137918
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 3 beoordelen vaste-verhouding: 2000 seeds
+ok 55 - rk.v.005 tier 3 beoordelen vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 447.154806
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 3 beoordelen startkosten: 2000 seeds
+ok 56 - rk.v.005 tier 3 beoordelen startkosten: 2000 seeds
+  ---
+  duration_ms: 657.527952
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 3 beoordelen afwijkend-paar: 2000 seeds
+ok 57 - rk.v.005 tier 3 beoordelen afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 777.961572
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 3 verklaren vaste-verhouding: 2000 seeds
+ok 58 - rk.v.005 tier 3 verklaren vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 801.898357
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 3 verklaren startkosten: 2000 seeds
+ok 59 - rk.v.005 tier 3 verklaren startkosten: 2000 seeds
+  ---
+  duration_ms: 938.489451
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 3 verklaren afwijkend-paar: 2000 seeds
+ok 60 - rk.v.005 tier 3 verklaren afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 678.549385
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 4 beoordelen vaste-verhouding: 2000 seeds
+ok 61 - rk.v.005 tier 4 beoordelen vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 590.862411
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 4 beoordelen startkosten: 2000 seeds
+ok 62 - rk.v.005 tier 4 beoordelen startkosten: 2000 seeds
+  ---
+  duration_ms: 618.536741
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 4 beoordelen afwijkend-paar: 2000 seeds
+ok 63 - rk.v.005 tier 4 beoordelen afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 634.648022
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 4 verklaren vaste-verhouding: 2000 seeds
+ok 64 - rk.v.005 tier 4 verklaren vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 639.947922
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 4 verklaren startkosten: 2000 seeds
+ok 65 - rk.v.005 tier 4 verklaren startkosten: 2000 seeds
+  ---
+  duration_ms: 752.663062
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 4 verklaren afwijkend-paar: 2000 seeds
+ok 66 - rk.v.005 tier 4 verklaren afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 899.137893
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 5 beoordelen vaste-verhouding: 2000 seeds
+ok 67 - rk.v.005 tier 5 beoordelen vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 1066.622532
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 5 beoordelen startkosten: 2000 seeds
+ok 68 - rk.v.005 tier 5 beoordelen startkosten: 2000 seeds
+  ---
+  duration_ms: 710.568336
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 5 beoordelen afwijkend-paar: 2000 seeds
+ok 69 - rk.v.005 tier 5 beoordelen afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 726.95483
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 5 verklaren vaste-verhouding: 2000 seeds
+ok 70 - rk.v.005 tier 5 verklaren vaste-verhouding: 2000 seeds
+  ---
+  duration_ms: 664.177435
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 5 verklaren startkosten: 2000 seeds
+ok 71 - rk.v.005 tier 5 verklaren startkosten: 2000 seeds
+  ---
+  duration_ms: 587.841081
+  type: 'test'
+  ...
+# Subtest: rk.v.005 tier 5 verklaren afwijkend-paar: 2000 seeds
+ok 72 - rk.v.005 tier 5 verklaren afwijkend-paar: 2000 seeds
+  ---
+  duration_ms: 925.052227
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 1 geheel aantal: 2000 seeds
+ok 73 - rk.v.007 tier 1 geheel aantal: 2000 seeds
+  ---
+  duration_ms: 892.951399
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 1 geheel geld: 2000 seeds
+ok 74 - rk.v.007 tier 1 geheel geld: 2000 seeds
+  ---
+  duration_ms: 772.824604
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 1 geheel maat: 2000 seeds
+ok 75 - rk.v.007 tier 1 geheel maat: 2000 seeds
+  ---
+  duration_ms: 825.058016
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 1 aanvullen aantal: 2000 seeds
+ok 76 - rk.v.007 tier 1 aanvullen aantal: 2000 seeds
+  ---
+  duration_ms: 872.831057
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 1 aanvullen geld: 2000 seeds
+ok 77 - rk.v.007 tier 1 aanvullen geld: 2000 seeds
+  ---
+  duration_ms: 929.656881
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 1 aanvullen maat: 2000 seeds
+ok 78 - rk.v.007 tier 1 aanvullen maat: 2000 seeds
+  ---
+  duration_ms: 1013.261459
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 2 geheel aantal: 2000 seeds
+ok 79 - rk.v.007 tier 2 geheel aantal: 2000 seeds
+  ---
+  duration_ms: 817.77842
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 2 geheel geld: 2000 seeds
+ok 80 - rk.v.007 tier 2 geheel geld: 2000 seeds
+  ---
+  duration_ms: 783.587049
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 2 geheel maat: 2000 seeds
+ok 81 - rk.v.007 tier 2 geheel maat: 2000 seeds
+  ---
+  duration_ms: 774.399489
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 2 aanvullen aantal: 2000 seeds
+ok 82 - rk.v.007 tier 2 aanvullen aantal: 2000 seeds
+  ---
+  duration_ms: 1203.369441
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 2 aanvullen geld: 2000 seeds
+ok 83 - rk.v.007 tier 2 aanvullen geld: 2000 seeds
+  ---
+  duration_ms: 1333.779062
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 2 aanvullen maat: 2000 seeds
+ok 84 - rk.v.007 tier 2 aanvullen maat: 2000 seeds
+  ---
+  duration_ms: 1074.191254
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 3 geheel aantal: 2000 seeds
+ok 85 - rk.v.007 tier 3 geheel aantal: 2000 seeds
+  ---
+  duration_ms: 1076.521407
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 3 geheel geld: 2000 seeds
+ok 86 - rk.v.007 tier 3 geheel geld: 2000 seeds
+  ---
+  duration_ms: 606.511935
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 3 geheel maat: 2000 seeds
+ok 87 - rk.v.007 tier 3 geheel maat: 2000 seeds
+  ---
+  duration_ms: 822.639595
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 3 aanvullen aantal: 2000 seeds
+ok 88 - rk.v.007 tier 3 aanvullen aantal: 2000 seeds
+  ---
+  duration_ms: 689.803094
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 3 aanvullen geld: 2000 seeds
+ok 89 - rk.v.007 tier 3 aanvullen geld: 2000 seeds
+  ---
+  duration_ms: 675.692056
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 3 aanvullen maat: 2000 seeds
+ok 90 - rk.v.007 tier 3 aanvullen maat: 2000 seeds
+  ---
+  duration_ms: 554.610015
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 4 geheel aantal: 2000 seeds
+ok 91 - rk.v.007 tier 4 geheel aantal: 2000 seeds
+  ---
+  duration_ms: 663.326471
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 4 geheel geld: 2000 seeds
+ok 92 - rk.v.007 tier 4 geheel geld: 2000 seeds
+  ---
+  duration_ms: 634.588987
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 4 geheel maat: 2000 seeds
+ok 93 - rk.v.007 tier 4 geheel maat: 2000 seeds
+  ---
+  duration_ms: 949.644666
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 4 aanvullen aantal: 2000 seeds
+ok 94 - rk.v.007 tier 4 aanvullen aantal: 2000 seeds
+  ---
+  duration_ms: 1002.165985
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 4 aanvullen geld: 2000 seeds
+ok 95 - rk.v.007 tier 4 aanvullen geld: 2000 seeds
+  ---
+  duration_ms: 937.781976
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 4 aanvullen maat: 2000 seeds
+ok 96 - rk.v.007 tier 4 aanvullen maat: 2000 seeds
+  ---
+  duration_ms: 618.871828
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 5 geheel aantal: 2000 seeds
+ok 97 - rk.v.007 tier 5 geheel aantal: 2000 seeds
+  ---
+  duration_ms: 631.501662
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 5 geheel geld: 2000 seeds
+ok 98 - rk.v.007 tier 5 geheel geld: 2000 seeds
+  ---
+  duration_ms: 1000.919837
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 5 geheel maat: 2000 seeds
+ok 99 - rk.v.007 tier 5 geheel maat: 2000 seeds
+  ---
+  duration_ms: 660.252992
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 5 aanvullen aantal: 2000 seeds
+ok 100 - rk.v.007 tier 5 aanvullen aantal: 2000 seeds
+  ---
+  duration_ms: 792.90723
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 5 aanvullen geld: 2000 seeds
+ok 101 - rk.v.007 tier 5 aanvullen geld: 2000 seeds
+  ---
+  duration_ms: 885.173557
+  type: 'test'
+  ...
+# Subtest: rk.v.007 tier 5 aanvullen maat: 2000 seeds
+ok 102 - rk.v.007 tier 5 aanvullen maat: 2000 seeds
+  ---
+  duration_ms: 865.229353
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 eind verkleinen: 2000 seeds
+ok 103 - rk.v.008 tier 1 eind verkleinen: 2000 seeds
+  ---
+  duration_ms: 762.182423
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 eind vergroten: 2000 seeds
+ok 104 - rk.v.008 tier 1 eind vergroten: 2000 seeds
+  ---
+  duration_ms: 1047.294751
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 factor verkleinen: 2000 seeds
+ok 105 - rk.v.008 tier 1 factor verkleinen: 2000 seeds
+  ---
+  duration_ms: 632.135749
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 factor vergroten: 2000 seeds
+ok 106 - rk.v.008 tier 1 factor vergroten: 2000 seeds
+  ---
+  duration_ms: 697.365358
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 vergelijken verkleinen: 2000 seeds
+ok 107 - rk.v.008 tier 1 vergelijken verkleinen: 2000 seeds
+  ---
+  duration_ms: 686.620632
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 vergelijken vergroten: 2000 seeds
+ok 108 - rk.v.008 tier 1 vergelijken vergroten: 2000 seeds
+  ---
+  duration_ms: 693.096607
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 fout verkleinen: 2000 seeds
+ok 109 - rk.v.008 tier 1 fout verkleinen: 2000 seeds
+  ---
+  duration_ms: 610.019905
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 1 fout vergroten: 2000 seeds
+ok 110 - rk.v.008 tier 1 fout vergroten: 2000 seeds
+  ---
+  duration_ms: 616.949415
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 eind verkleinen: 2000 seeds
+ok 111 - rk.v.008 tier 2 eind verkleinen: 2000 seeds
+  ---
+  duration_ms: 896.769508
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 eind vergroten: 2000 seeds
+ok 112 - rk.v.008 tier 2 eind vergroten: 2000 seeds
+  ---
+  duration_ms: 1581.410287
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 factor verkleinen: 2000 seeds
+ok 113 - rk.v.008 tier 2 factor verkleinen: 2000 seeds
+  ---
+  duration_ms: 931.481882
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 factor vergroten: 2000 seeds
+ok 114 - rk.v.008 tier 2 factor vergroten: 2000 seeds
+  ---
+  duration_ms: 844.807331
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 vergelijken verkleinen: 2000 seeds
+ok 115 - rk.v.008 tier 2 vergelijken verkleinen: 2000 seeds
+  ---
+  duration_ms: 548.426634
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 vergelijken vergroten: 2000 seeds
+ok 116 - rk.v.008 tier 2 vergelijken vergroten: 2000 seeds
+  ---
+  duration_ms: 661.244064
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 fout verkleinen: 2000 seeds
+ok 117 - rk.v.008 tier 2 fout verkleinen: 2000 seeds
+  ---
+  duration_ms: 619.661414
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 2 fout vergroten: 2000 seeds
+ok 118 - rk.v.008 tier 2 fout vergroten: 2000 seeds
+  ---
+  duration_ms: 626.723374
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 eind verkleinen: 2000 seeds
+ok 119 - rk.v.008 tier 3 eind verkleinen: 2000 seeds
+  ---
+  duration_ms: 592.357943
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 eind vergroten: 2000 seeds
+ok 120 - rk.v.008 tier 3 eind vergroten: 2000 seeds
+  ---
+  duration_ms: 786.078276
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 factor verkleinen: 2000 seeds
+ok 121 - rk.v.008 tier 3 factor verkleinen: 2000 seeds
+  ---
+  duration_ms: 771.015727
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 factor vergroten: 2000 seeds
+ok 122 - rk.v.008 tier 3 factor vergroten: 2000 seeds
+  ---
+  duration_ms: 522.761081
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 vergelijken verkleinen: 2000 seeds
+ok 123 - rk.v.008 tier 3 vergelijken verkleinen: 2000 seeds
+  ---
+  duration_ms: 386.40005
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 vergelijken vergroten: 2000 seeds
+ok 124 - rk.v.008 tier 3 vergelijken vergroten: 2000 seeds
+  ---
+  duration_ms: 476.627259
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 fout verkleinen: 2000 seeds
+ok 125 - rk.v.008 tier 3 fout verkleinen: 2000 seeds
+  ---
+  duration_ms: 453.7417
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 3 fout vergroten: 2000 seeds
+ok 126 - rk.v.008 tier 3 fout vergroten: 2000 seeds
+  ---
+  duration_ms: 406.561477
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 eind verkleinen: 2000 seeds
+ok 127 - rk.v.008 tier 4 eind verkleinen: 2000 seeds
+  ---
+  duration_ms: 957.374883
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 eind vergroten: 2000 seeds
+ok 128 - rk.v.008 tier 4 eind vergroten: 2000 seeds
+  ---
+  duration_ms: 950.513544
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 factor verkleinen: 2000 seeds
+ok 129 - rk.v.008 tier 4 factor verkleinen: 2000 seeds
+  ---
+  duration_ms: 952.453874
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 factor vergroten: 2000 seeds
+ok 130 - rk.v.008 tier 4 factor vergroten: 2000 seeds
+  ---
+  duration_ms: 603.075898
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 vergelijken verkleinen: 2000 seeds
+ok 131 - rk.v.008 tier 4 vergelijken verkleinen: 2000 seeds
+  ---
+  duration_ms: 403.524106
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 vergelijken vergroten: 2000 seeds
+ok 132 - rk.v.008 tier 4 vergelijken vergroten: 2000 seeds
+  ---
+  duration_ms: 528.67609
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 fout verkleinen: 2000 seeds
+ok 133 - rk.v.008 tier 4 fout verkleinen: 2000 seeds
+  ---
+  duration_ms: 644.879772
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 4 fout vergroten: 2000 seeds
+ok 134 - rk.v.008 tier 4 fout vergroten: 2000 seeds
+  ---
+  duration_ms: 629.833693
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 eind verkleinen: 2000 seeds
+ok 135 - rk.v.008 tier 5 eind verkleinen: 2000 seeds
+  ---
+  duration_ms: 721.386069
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 eind vergroten: 2000 seeds
+ok 136 - rk.v.008 tier 5 eind vergroten: 2000 seeds
+  ---
+  duration_ms: 796.328974
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 factor verkleinen: 2000 seeds
+ok 137 - rk.v.008 tier 5 factor verkleinen: 2000 seeds
+  ---
+  duration_ms: 673.340833
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 factor vergroten: 2000 seeds
+ok 138 - rk.v.008 tier 5 factor vergroten: 2000 seeds
+  ---
+  duration_ms: 1095.85306
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 vergelijken verkleinen: 2000 seeds
+ok 139 - rk.v.008 tier 5 vergelijken verkleinen: 2000 seeds
+  ---
+  duration_ms: 510.642918
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 vergelijken vergroten: 2000 seeds
+ok 140 - rk.v.008 tier 5 vergelijken vergroten: 2000 seeds
+  ---
+  duration_ms: 505.169589
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 fout verkleinen: 2000 seeds
+ok 141 - rk.v.008 tier 5 fout verkleinen: 2000 seeds
+  ---
+  duration_ms: 429.326761
+  type: 'test'
+  ...
+# Subtest: rk.v.008 tier 5 fout vergroten: 2000 seeds
+ok 142 - rk.v.008 tier 5 fout vergroten: 2000 seeds
+  ---
+  duration_ms: 491.767478
+  type: 'test'
+  ...
+# Subtest: bereikbaarheid zonder geforceerde structuur, per tier en variant
+ok 143 - bereikbaarheid zonder geforceerde structuur, per tier en variant
+  ---
+  duration_ms: 1646.417313
+  type: 'test'
+  ...
+# Subtest: parameters, mapping en expliciete activeringsgrens
+ok 144 - parameters, mapping en expliciete activeringsgrens
+  ---
+  duration_ms: 2.513769
+  type: 'test'
+  ...
+# Subtest: inhoudelijke overlapgrenzen tegenover bestaande makers
+ok 145 - inhoudelijke overlapgrenzen tegenover bestaande makers
+  ---
+  duration_ms: 128.909343
+  type: 'test'
+  ...
+# Subtest: volledige dekking en getelde uitvoering
+ok 146 - volledige dekking en getelde uitvoering
+  ---
+  duration_ms: 0.756034
+  type: 'test'
+  ...
+# Subtest: domeingrenzen en publieke structuurafscherming
+ok 147 - domeingrenzen en publieke structuurafscherming
+  ---
+  duration_ms: 4399.400493
+  type: 'test'
+  ...
+# {"questions":260000,"patterns":540000,"choices":470000,"reproductions":260000,"contextSwitches":260000,"coverageCombinations":130}
+# Subtest: rk.v.009 tier 1 basis verzameling: 2000 seeds
+ok 148 - rk.v.009 tier 1 basis verzameling: 2000 seeds
+  ---
+  duration_ms: 573.403725
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 1 basis inhoud: 2000 seeds
+ok 149 - rk.v.009 tier 1 basis inhoud: 2000 seeds
+  ---
+  duration_ms: 855.031274
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 1 duiden verzameling: 2000 seeds
+ok 150 - rk.v.009 tier 1 duiden verzameling: 2000 seeds
+  ---
+  duration_ms: 583.502581
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 1 duiden inhoud: 2000 seeds
+ok 151 - rk.v.009 tier 1 duiden inhoud: 2000 seeds
+  ---
+  duration_ms: 488.860696
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 2 basis verzameling: 2000 seeds
+ok 152 - rk.v.009 tier 2 basis verzameling: 2000 seeds
+  ---
+  duration_ms: 765.085046
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 2 basis inhoud: 2000 seeds
+ok 153 - rk.v.009 tier 2 basis inhoud: 2000 seeds
+  ---
+  duration_ms: 806.121644
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 2 duiden verzameling: 2000 seeds
+ok 154 - rk.v.009 tier 2 duiden verzameling: 2000 seeds
+  ---
+  duration_ms: 444.273561
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 2 duiden inhoud: 2000 seeds
+ok 155 - rk.v.009 tier 2 duiden inhoud: 2000 seeds
+  ---
+  duration_ms: 658.651491
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 3 basis verzameling: 2000 seeds
+ok 156 - rk.v.009 tier 3 basis verzameling: 2000 seeds
+  ---
+  duration_ms: 1053.237471
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 3 basis inhoud: 2000 seeds
+ok 157 - rk.v.009 tier 3 basis inhoud: 2000 seeds
+  ---
+  duration_ms: 1487.376265
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 3 duiden verzameling: 2000 seeds
+ok 158 - rk.v.009 tier 3 duiden verzameling: 2000 seeds
+  ---
+  duration_ms: 948.462399
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 3 duiden inhoud: 2000 seeds
+ok 159 - rk.v.009 tier 3 duiden inhoud: 2000 seeds
+  ---
+  duration_ms: 802.407856
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 4 basis verzameling: 2000 seeds
+ok 160 - rk.v.009 tier 4 basis verzameling: 2000 seeds
+  ---
+  duration_ms: 749.937062
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 4 basis inhoud: 2000 seeds
+ok 161 - rk.v.009 tier 4 basis inhoud: 2000 seeds
+  ---
+  duration_ms: 594.611201
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 4 duiden verzameling: 2000 seeds
+ok 162 - rk.v.009 tier 4 duiden verzameling: 2000 seeds
+  ---
+  duration_ms: 472.204708
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 4 duiden inhoud: 2000 seeds
+ok 163 - rk.v.009 tier 4 duiden inhoud: 2000 seeds
+  ---
+  duration_ms: 534.511049
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 5 basis verzameling: 2000 seeds
+ok 164 - rk.v.009 tier 5 basis verzameling: 2000 seeds
+  ---
+  duration_ms: 497.16631
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 5 basis inhoud: 2000 seeds
+ok 165 - rk.v.009 tier 5 basis inhoud: 2000 seeds
+  ---
+  duration_ms: 788.440158
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 5 duiden verzameling: 2000 seeds
+ok 166 - rk.v.009 tier 5 duiden verzameling: 2000 seeds
+  ---
+  duration_ms: 883.747065
+  type: 'test'
+  ...
+# Subtest: rk.v.009 tier 5 duiden inhoud: 2000 seeds
+ok 167 - rk.v.009 tier 5 duiden inhoud: 2000 seeds
+  ---
+  duration_ms: 689.015274
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 1 viertal deel-geheel: 2000 seeds
+ok 168 - rk.v.010 tier 1 viertal deel-geheel: 2000 seeds
+  ---
+  duration_ms: 1290.923521
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 1 viertal deel-overig: 2000 seeds
+ok 169 - rk.v.010 tier 1 viertal deel-overig: 2000 seeds
+  ---
+  duration_ms: 1040.204824
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 1 aanvullen deel-geheel: 2000 seeds
+ok 170 - rk.v.010 tier 1 aanvullen deel-geheel: 2000 seeds
+  ---
+  duration_ms: 1813.433288
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 1 aanvullen deel-overig: 2000 seeds
+ok 171 - rk.v.010 tier 1 aanvullen deel-overig: 2000 seeds
+  ---
+  duration_ms: 1783.727474
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 2 viertal deel-geheel: 2000 seeds
+ok 172 - rk.v.010 tier 2 viertal deel-geheel: 2000 seeds
+  ---
+  duration_ms: 988.128382
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 2 viertal deel-overig: 2000 seeds
+ok 173 - rk.v.010 tier 2 viertal deel-overig: 2000 seeds
+  ---
+  duration_ms: 988.385143
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 2 aanvullen deel-geheel: 2000 seeds
+ok 174 - rk.v.010 tier 2 aanvullen deel-geheel: 2000 seeds
+  ---
+  duration_ms: 1446.878355
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 2 aanvullen deel-overig: 2000 seeds
+ok 175 - rk.v.010 tier 2 aanvullen deel-overig: 2000 seeds
+  ---
+  duration_ms: 989.637675
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 3 viertal deel-geheel: 2000 seeds
+ok 176 - rk.v.010 tier 3 viertal deel-geheel: 2000 seeds
+  ---
+  duration_ms: 976.513811
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 3 viertal deel-overig: 2000 seeds
+ok 177 - rk.v.010 tier 3 viertal deel-overig: 2000 seeds
+  ---
+  duration_ms: 723.735795
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 3 aanvullen deel-geheel: 2000 seeds
+ok 178 - rk.v.010 tier 3 aanvullen deel-geheel: 2000 seeds
+  ---
+  duration_ms: 1773.06005
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 3 aanvullen deel-overig: 2000 seeds
+ok 179 - rk.v.010 tier 3 aanvullen deel-overig: 2000 seeds
+  ---
+  duration_ms: 1194.533461
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 4 viertal deel-geheel: 2000 seeds
+ok 180 - rk.v.010 tier 4 viertal deel-geheel: 2000 seeds
+  ---
+  duration_ms: 1100.86337
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 4 viertal deel-overig: 2000 seeds
+ok 181 - rk.v.010 tier 4 viertal deel-overig: 2000 seeds
+  ---
+  duration_ms: 1522.992135
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 4 aanvullen deel-geheel: 2000 seeds
+ok 182 - rk.v.010 tier 4 aanvullen deel-geheel: 2000 seeds
+  ---
+  duration_ms: 1396.763419
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 4 aanvullen deel-overig: 2000 seeds
+ok 183 - rk.v.010 tier 4 aanvullen deel-overig: 2000 seeds
+  ---
+  duration_ms: 1669.759534
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 5 viertal deel-geheel: 2000 seeds
+ok 184 - rk.v.010 tier 5 viertal deel-geheel: 2000 seeds
+  ---
+  duration_ms: 1150.388598
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 5 viertal deel-overig: 2000 seeds
+ok 185 - rk.v.010 tier 5 viertal deel-overig: 2000 seeds
+  ---
+  duration_ms: 1562.833041
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 5 aanvullen deel-geheel: 2000 seeds
+ok 186 - rk.v.010 tier 5 aanvullen deel-geheel: 2000 seeds
+  ---
+  duration_ms: 2136.213716
+  type: 'test'
+  ...
+# Subtest: rk.v.010 tier 5 aanvullen deel-overig: 2000 seeds
+ok 187 - rk.v.010 tier 5 aanvullen deel-overig: 2000 seeds
+  ---
+  duration_ms: 2041.990159
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 1 rekenen aantal: 2000 seeds
+ok 188 - rk.v.011 tier 1 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 943.903587
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 1 rekenen geld: 2000 seeds
+ok 189 - rk.v.011 tier 1 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 969.655054
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 1 rekenen maat: 2000 seeds
+ok 190 - rk.v.011 tier 1 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 1303.21378
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 1 beoordelen aantal: 2000 seeds
+ok 191 - rk.v.011 tier 1 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 907.719745
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 1 beoordelen geld: 2000 seeds
+ok 192 - rk.v.011 tier 1 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 687.847274
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 1 beoordelen maat: 2000 seeds
+ok 193 - rk.v.011 tier 1 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 896.539195
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 2 rekenen aantal: 2000 seeds
+ok 194 - rk.v.011 tier 2 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 904.60735
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 2 rekenen geld: 2000 seeds
+ok 195 - rk.v.011 tier 2 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1449.236546
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 2 rekenen maat: 2000 seeds
+ok 196 - rk.v.011 tier 2 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 1038.913758
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 2 beoordelen aantal: 2000 seeds
+ok 197 - rk.v.011 tier 2 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 1398.008778
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 2 beoordelen geld: 2000 seeds
+ok 198 - rk.v.011 tier 2 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 610.512584
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 2 beoordelen maat: 2000 seeds
+ok 199 - rk.v.011 tier 2 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 790.726996
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 3 rekenen aantal: 2000 seeds
+ok 200 - rk.v.011 tier 3 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1193.180233
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 3 rekenen geld: 2000 seeds
+ok 201 - rk.v.011 tier 3 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 840.910345
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 3 rekenen maat: 2000 seeds
+ok 202 - rk.v.011 tier 3 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 761.219233
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 3 beoordelen aantal: 2000 seeds
+ok 203 - rk.v.011 tier 3 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 559.683108
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 3 beoordelen geld: 2000 seeds
+ok 204 - rk.v.011 tier 3 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 745.578376
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 3 beoordelen maat: 2000 seeds
+ok 205 - rk.v.011 tier 3 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 622.472158
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 4 rekenen aantal: 2000 seeds
+ok 206 - rk.v.011 tier 4 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 731.834168
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 4 rekenen geld: 2000 seeds
+ok 207 - rk.v.011 tier 4 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1246.908325
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 4 rekenen maat: 2000 seeds
+ok 208 - rk.v.011 tier 4 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 1066.379051
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 4 beoordelen aantal: 2000 seeds
+ok 209 - rk.v.011 tier 4 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 768.030517
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 4 beoordelen geld: 2000 seeds
+ok 210 - rk.v.011 tier 4 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 880.010644
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 4 beoordelen maat: 2000 seeds
+ok 211 - rk.v.011 tier 4 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 977.312782
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 5 rekenen aantal: 2000 seeds
+ok 212 - rk.v.011 tier 5 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1354.969514
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 5 rekenen geld: 2000 seeds
+ok 213 - rk.v.011 tier 5 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1346.738399
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 5 rekenen maat: 2000 seeds
+ok 214 - rk.v.011 tier 5 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 1240.126409
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 5 beoordelen aantal: 2000 seeds
+ok 215 - rk.v.011 tier 5 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 1078.630472
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 5 beoordelen geld: 2000 seeds
+ok 216 - rk.v.011 tier 5 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 737.114501
+  type: 'test'
+  ...
+# Subtest: rk.v.011 tier 5 beoordelen maat: 2000 seeds
+ok 217 - rk.v.011 tier 5 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 971.797678
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 1 rekenen aantal: 2000 seeds
+ok 218 - rk.v.012 tier 1 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1711.423299
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 1 rekenen geld: 2000 seeds
+ok 219 - rk.v.012 tier 1 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1487.158253
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 1 rekenen maat: 2000 seeds
+ok 220 - rk.v.012 tier 1 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 1606.86977
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 1 beoordelen aantal: 2000 seeds
+ok 221 - rk.v.012 tier 1 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 1563.694944
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 1 beoordelen geld: 2000 seeds
+ok 222 - rk.v.012 tier 1 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 832.672022
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 1 beoordelen maat: 2000 seeds
+ok 223 - rk.v.012 tier 1 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 921.173158
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 2 rekenen aantal: 2000 seeds
+ok 224 - rk.v.012 tier 2 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1245.205021
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 2 rekenen geld: 2000 seeds
+ok 225 - rk.v.012 tier 2 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 929.90819
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 2 rekenen maat: 2000 seeds
+ok 226 - rk.v.012 tier 2 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 2110.347513
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 2 beoordelen aantal: 2000 seeds
+ok 227 - rk.v.012 tier 2 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 1296.322214
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 2 beoordelen geld: 2000 seeds
+ok 228 - rk.v.012 tier 2 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 924.942562
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 2 beoordelen maat: 2000 seeds
+ok 229 - rk.v.012 tier 2 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 962.241171
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 3 rekenen aantal: 2000 seeds
+ok 230 - rk.v.012 tier 3 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1526.529002
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 3 rekenen geld: 2000 seeds
+ok 231 - rk.v.012 tier 3 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1165.106138
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 3 rekenen maat: 2000 seeds
+ok 232 - rk.v.012 tier 3 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 929.679559
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 3 beoordelen aantal: 2000 seeds
+ok 233 - rk.v.012 tier 3 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 877.07999
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 3 beoordelen geld: 2000 seeds
+ok 234 - rk.v.012 tier 3 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 902.887551
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 3 beoordelen maat: 2000 seeds
+ok 235 - rk.v.012 tier 3 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 992.092758
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 4 rekenen aantal: 2000 seeds
+ok 236 - rk.v.012 tier 4 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 907.262105
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 4 rekenen geld: 2000 seeds
+ok 237 - rk.v.012 tier 4 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1273.442209
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 4 rekenen maat: 2000 seeds
+ok 238 - rk.v.012 tier 4 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 970.124969
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 4 beoordelen aantal: 2000 seeds
+ok 239 - rk.v.012 tier 4 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 890.578906
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 4 beoordelen geld: 2000 seeds
+ok 240 - rk.v.012 tier 4 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 1343.733006
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 4 beoordelen maat: 2000 seeds
+ok 241 - rk.v.012 tier 4 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 1222.081189
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 5 rekenen aantal: 2000 seeds
+ok 242 - rk.v.012 tier 5 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1090.702004
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 5 rekenen geld: 2000 seeds
+ok 243 - rk.v.012 tier 5 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1408.197334
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 5 rekenen maat: 2000 seeds
+ok 244 - rk.v.012 tier 5 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 1231.160783
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 5 beoordelen aantal: 2000 seeds
+ok 245 - rk.v.012 tier 5 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 1577.60023
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 5 beoordelen geld: 2000 seeds
+ok 246 - rk.v.012 tier 5 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 719.771612
+  type: 'test'
+  ...
+# Subtest: rk.v.012 tier 5 beoordelen maat: 2000 seeds
+ok 247 - rk.v.012 tier 5 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 1152.662507
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 1 rekenen aantal: 2000 seeds
+ok 248 - rk.v.013 tier 1 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1521.12345
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 1 rekenen geld: 2000 seeds
+ok 249 - rk.v.013 tier 1 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 2073.965214
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 1 rekenen maat: 2000 seeds
+ok 250 - rk.v.013 tier 1 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 799.669019
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 1 beoordelen aantal: 2000 seeds
+ok 251 - rk.v.013 tier 1 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 718.404323
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 1 beoordelen geld: 2000 seeds
+ok 252 - rk.v.013 tier 1 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 1101.492088
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 1 beoordelen maat: 2000 seeds
+ok 253 - rk.v.013 tier 1 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 513.276301
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 2 rekenen aantal: 2000 seeds
+ok 254 - rk.v.013 tier 2 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1016.265641
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 2 rekenen geld: 2000 seeds
+ok 255 - rk.v.013 tier 2 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1107.718097
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 2 rekenen maat: 2000 seeds
+ok 256 - rk.v.013 tier 2 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 704.217797
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 2 beoordelen aantal: 2000 seeds
+ok 257 - rk.v.013 tier 2 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 941.204673
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 2 beoordelen geld: 2000 seeds
+ok 258 - rk.v.013 tier 2 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 615.022956
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 2 beoordelen maat: 2000 seeds
+ok 259 - rk.v.013 tier 2 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 642.397401
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 3 rekenen aantal: 2000 seeds
+ok 260 - rk.v.013 tier 3 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 671.853111
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 3 rekenen geld: 2000 seeds
+ok 261 - rk.v.013 tier 3 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 678.670682
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 3 rekenen maat: 2000 seeds
+ok 262 - rk.v.013 tier 3 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 545.494773
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 3 beoordelen aantal: 2000 seeds
+ok 263 - rk.v.013 tier 3 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 475.927046
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 3 beoordelen geld: 2000 seeds
+ok 264 - rk.v.013 tier 3 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 980.152217
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 3 beoordelen maat: 2000 seeds
+ok 265 - rk.v.013 tier 3 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 1286.96393
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 4 rekenen aantal: 2000 seeds
+ok 266 - rk.v.013 tier 4 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 631.086063
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 4 rekenen geld: 2000 seeds
+ok 267 - rk.v.013 tier 4 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 1281.690543
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 4 rekenen maat: 2000 seeds
+ok 268 - rk.v.013 tier 4 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 789.44395
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 4 beoordelen aantal: 2000 seeds
+ok 269 - rk.v.013 tier 4 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 716.462936
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 4 beoordelen geld: 2000 seeds
+ok 270 - rk.v.013 tier 4 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 644.364015
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 4 beoordelen maat: 2000 seeds
+ok 271 - rk.v.013 tier 4 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 846.183024
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 5 rekenen aantal: 2000 seeds
+ok 272 - rk.v.013 tier 5 rekenen aantal: 2000 seeds
+  ---
+  duration_ms: 1134.735852
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 5 rekenen geld: 2000 seeds
+ok 273 - rk.v.013 tier 5 rekenen geld: 2000 seeds
+  ---
+  duration_ms: 607.893462
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 5 rekenen maat: 2000 seeds
+ok 274 - rk.v.013 tier 5 rekenen maat: 2000 seeds
+  ---
+  duration_ms: 901.510237
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 5 beoordelen aantal: 2000 seeds
+ok 275 - rk.v.013 tier 5 beoordelen aantal: 2000 seeds
+  ---
+  duration_ms: 1303.220481
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 5 beoordelen geld: 2000 seeds
+ok 276 - rk.v.013 tier 5 beoordelen geld: 2000 seeds
+  ---
+  duration_ms: 953.786505
+  type: 'test'
+  ...
+# Subtest: rk.v.013 tier 5 beoordelen maat: 2000 seeds
+ok 277 - rk.v.013 tier 5 beoordelen maat: 2000 seeds
+  ---
+  duration_ms: 1024.234586
+  type: 'test'
+  ...
+# Subtest: bereikbaarheid zonder geforceerde structuur, per tier en variant
+ok 278 - bereikbaarheid zonder geforceerde structuur, per tier en variant
+  ---
+  duration_ms: 1995.182875
+  type: 'test'
+  ...
+# Subtest: parameters, mapping en expliciete integratiegrens
+ok 279 - parameters, mapping en expliciete integratiegrens
+  ---
+  duration_ms: 3.39205
+  type: 'test'
+  ...
+# Subtest: dekking en telling
+ok 280 - dekking en telling
+  ---
+  duration_ms: 2.095885
+  type: 'test'
+  ...
+# Subtest: primaire denkhandeling, foutieve componenten en domeingrenzen
+ok 281 - primaire denkhandeling, foutieve componenten en domeingrenzen
+  ---
+  duration_ms: 724.063132
+  type: 'test'
+  ...
+# {"questions":220000,"patterns":459312,"choices":330000,"reproductions":220000,"contextSwitches":220000,"coverageCombinations":110}
+# Subtest: rk.v.014 tier 1 rekenen stijging: 2000 seeds
+ok 282 - rk.v.014 tier 1 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1697.185363
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 1 rekenen daling: 2000 seeds
+ok 283 - rk.v.014 tier 1 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1114.717625
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 1 beoordelen stijging: 2000 seeds
+ok 284 - rk.v.014 tier 1 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 917.074631
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 1 beoordelen daling: 2000 seeds
+ok 285 - rk.v.014 tier 1 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 976.856505
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 2 rekenen stijging: 2000 seeds
+ok 286 - rk.v.014 tier 2 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1210.951672
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 2 rekenen daling: 2000 seeds
+ok 287 - rk.v.014 tier 2 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 724.352884
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 2 beoordelen stijging: 2000 seeds
+ok 288 - rk.v.014 tier 2 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 596.586049
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 2 beoordelen daling: 2000 seeds
+ok 289 - rk.v.014 tier 2 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1274.253051
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 3 rekenen stijging: 2000 seeds
+ok 290 - rk.v.014 tier 3 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1505.530196
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 3 rekenen daling: 2000 seeds
+ok 291 - rk.v.014 tier 3 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1439.581568
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 3 beoordelen stijging: 2000 seeds
+ok 292 - rk.v.014 tier 3 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 884.754348
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 3 beoordelen daling: 2000 seeds
+ok 293 - rk.v.014 tier 3 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 992.515315
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 4 rekenen stijging: 2000 seeds
+ok 294 - rk.v.014 tier 4 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 998.439161
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 4 rekenen daling: 2000 seeds
+ok 295 - rk.v.014 tier 4 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 798.665107
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 4 beoordelen stijging: 2000 seeds
+ok 296 - rk.v.014 tier 4 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 1018.391592
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 4 beoordelen daling: 2000 seeds
+ok 297 - rk.v.014 tier 4 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 962.377352
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 5 rekenen stijging: 2000 seeds
+ok 298 - rk.v.014 tier 5 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1008.930311
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 5 rekenen daling: 2000 seeds
+ok 299 - rk.v.014 tier 5 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 896.309457
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 5 beoordelen stijging: 2000 seeds
+ok 300 - rk.v.014 tier 5 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 828.228806
+  type: 'test'
+  ...
+# Subtest: rk.v.014 tier 5 beoordelen daling: 2000 seeds
+ok 301 - rk.v.014 tier 5 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 996.619264
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 1 rekenen stijging: 2000 seeds
+ok 302 - rk.v.015 tier 1 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 988.316865
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 1 rekenen daling: 2000 seeds
+ok 303 - rk.v.015 tier 1 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1776.967313
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 1 beoordelen stijging: 2000 seeds
+ok 304 - rk.v.015 tier 1 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 1590.738867
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 1 beoordelen daling: 2000 seeds
+ok 305 - rk.v.015 tier 1 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1103.674435
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 2 rekenen stijging: 2000 seeds
+ok 306 - rk.v.015 tier 2 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1241.533486
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 2 rekenen daling: 2000 seeds
+ok 307 - rk.v.015 tier 2 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 806.966735
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 2 beoordelen stijging: 2000 seeds
+ok 308 - rk.v.015 tier 2 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 1108.657872
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 2 beoordelen daling: 2000 seeds
+ok 309 - rk.v.015 tier 2 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 962.213116
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 3 rekenen stijging: 2000 seeds
+ok 310 - rk.v.015 tier 3 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1329.982975
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 3 rekenen daling: 2000 seeds
+ok 311 - rk.v.015 tier 3 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1376.302697
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 3 beoordelen stijging: 2000 seeds
+ok 312 - rk.v.015 tier 3 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 907.009938
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 3 beoordelen daling: 2000 seeds
+ok 313 - rk.v.015 tier 3 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1098.091208
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 4 rekenen stijging: 2000 seeds
+ok 314 - rk.v.015 tier 4 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1195.724809
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 4 rekenen daling: 2000 seeds
+ok 315 - rk.v.015 tier 4 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1189.587924
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 4 beoordelen stijging: 2000 seeds
+ok 316 - rk.v.015 tier 4 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 630.771202
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 4 beoordelen daling: 2000 seeds
+ok 317 - rk.v.015 tier 4 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 557.692933
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 5 rekenen stijging: 2000 seeds
+ok 318 - rk.v.015 tier 5 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 953.466249
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 5 rekenen daling: 2000 seeds
+ok 319 - rk.v.015 tier 5 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1341.87971
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 5 beoordelen stijging: 2000 seeds
+ok 320 - rk.v.015 tier 5 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 911.909294
+  type: 'test'
+  ...
+# Subtest: rk.v.015 tier 5 beoordelen daling: 2000 seeds
+ok 321 - rk.v.015 tier 5 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1036.237201
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 1 rekenen stijging: 2000 seeds
+ok 322 - rk.v.016 tier 1 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1200.324223
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 1 rekenen daling: 2000 seeds
+ok 323 - rk.v.016 tier 1 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1150.92885
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 1 beoordelen stijging: 2000 seeds
+ok 324 - rk.v.016 tier 1 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 501.389172
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 1 beoordelen daling: 2000 seeds
+ok 325 - rk.v.016 tier 1 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 638.719987
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 2 rekenen stijging: 2000 seeds
+ok 326 - rk.v.016 tier 2 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 556.623054
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 2 rekenen daling: 2000 seeds
+ok 327 - rk.v.016 tier 2 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 907.141479
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 2 beoordelen stijging: 2000 seeds
+ok 328 - rk.v.016 tier 2 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 520.822889
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 2 beoordelen daling: 2000 seeds
+ok 329 - rk.v.016 tier 2 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1293.848395
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 3 rekenen stijging: 2000 seeds
+ok 330 - rk.v.016 tier 3 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1005.690865
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 3 rekenen daling: 2000 seeds
+ok 331 - rk.v.016 tier 3 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1802.478746
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 3 beoordelen stijging: 2000 seeds
+ok 332 - rk.v.016 tier 3 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 1018.50374
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 3 beoordelen daling: 2000 seeds
+ok 333 - rk.v.016 tier 3 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1103.805036
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 4 rekenen stijging: 2000 seeds
+ok 334 - rk.v.016 tier 4 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 701.736671
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 4 rekenen daling: 2000 seeds
+ok 335 - rk.v.016 tier 4 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1072.926824
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 4 beoordelen stijging: 2000 seeds
+ok 336 - rk.v.016 tier 4 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 1307.097613
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 4 beoordelen daling: 2000 seeds
+ok 337 - rk.v.016 tier 4 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1074.072601
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 5 rekenen stijging: 2000 seeds
+ok 338 - rk.v.016 tier 5 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 933.769634
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 5 rekenen daling: 2000 seeds
+ok 339 - rk.v.016 tier 5 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1202.704294
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 5 beoordelen stijging: 2000 seeds
+ok 340 - rk.v.016 tier 5 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 878.557945
+  type: 'test'
+  ...
+# Subtest: rk.v.016 tier 5 beoordelen daling: 2000 seeds
+ok 341 - rk.v.016 tier 5 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1330.079017
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 1 rekenen twee-kortingen: 2000 seeds
+ok 342 - rk.v.017 tier 1 rekenen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 1274.188362
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 1 rekenen herhaalde-groei: 2000 seeds
+ok 343 - rk.v.017 tier 1 rekenen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 1629.922589
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 1 rekenen groei-daling: 2000 seeds
+ok 344 - rk.v.017 tier 1 rekenen groei-daling: 2000 seeds
+  ---
+  duration_ms: 1267.508128
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 1 beoordelen twee-kortingen: 2000 seeds
+ok 345 - rk.v.017 tier 1 beoordelen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 1183.652764
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 1 beoordelen herhaalde-groei: 2000 seeds
+ok 346 - rk.v.017 tier 1 beoordelen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 1525.255014
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 1 beoordelen groei-daling: 2000 seeds
+ok 347 - rk.v.017 tier 1 beoordelen groei-daling: 2000 seeds
+  ---
+  duration_ms: 1225.359861
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 2 rekenen twee-kortingen: 2000 seeds
+ok 348 - rk.v.017 tier 2 rekenen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 1071.244441
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 2 rekenen herhaalde-groei: 2000 seeds
+ok 349 - rk.v.017 tier 2 rekenen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 1518.265597
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 2 rekenen groei-daling: 2000 seeds
+ok 350 - rk.v.017 tier 2 rekenen groei-daling: 2000 seeds
+  ---
+  duration_ms: 1688.595987
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 2 beoordelen twee-kortingen: 2000 seeds
+ok 351 - rk.v.017 tier 2 beoordelen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 1154.357658
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 2 beoordelen herhaalde-groei: 2000 seeds
+ok 352 - rk.v.017 tier 2 beoordelen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 1045.408539
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 2 beoordelen groei-daling: 2000 seeds
+ok 353 - rk.v.017 tier 2 beoordelen groei-daling: 2000 seeds
+  ---
+  duration_ms: 1086.471276
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 3 rekenen twee-kortingen: 2000 seeds
+ok 354 - rk.v.017 tier 3 rekenen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 913.933459
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 3 rekenen herhaalde-groei: 2000 seeds
+ok 355 - rk.v.017 tier 3 rekenen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 784.807829
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 3 rekenen groei-daling: 2000 seeds
+ok 356 - rk.v.017 tier 3 rekenen groei-daling: 2000 seeds
+  ---
+  duration_ms: 888.910384
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 3 beoordelen twee-kortingen: 2000 seeds
+ok 357 - rk.v.017 tier 3 beoordelen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 827.181754
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 3 beoordelen herhaalde-groei: 2000 seeds
+ok 358 - rk.v.017 tier 3 beoordelen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 682.984389
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 3 beoordelen groei-daling: 2000 seeds
+ok 359 - rk.v.017 tier 3 beoordelen groei-daling: 2000 seeds
+  ---
+  duration_ms: 1104.3898
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 4 rekenen twee-kortingen: 2000 seeds
+ok 360 - rk.v.017 tier 4 rekenen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 1717.436682
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 4 rekenen herhaalde-groei: 2000 seeds
+ok 361 - rk.v.017 tier 4 rekenen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 1393.541302
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 4 rekenen groei-daling: 2000 seeds
+ok 362 - rk.v.017 tier 4 rekenen groei-daling: 2000 seeds
+  ---
+  duration_ms: 1274.502579
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 4 beoordelen twee-kortingen: 2000 seeds
+ok 363 - rk.v.017 tier 4 beoordelen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 928.78783
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 4 beoordelen herhaalde-groei: 2000 seeds
+ok 364 - rk.v.017 tier 4 beoordelen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 1270.106032
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 4 beoordelen groei-daling: 2000 seeds
+ok 365 - rk.v.017 tier 4 beoordelen groei-daling: 2000 seeds
+  ---
+  duration_ms: 950.874241
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 5 rekenen twee-kortingen: 2000 seeds
+ok 366 - rk.v.017 tier 5 rekenen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 1184.587075
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 5 rekenen herhaalde-groei: 2000 seeds
+ok 367 - rk.v.017 tier 5 rekenen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 1468.713901
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 5 rekenen groei-daling: 2000 seeds
+ok 368 - rk.v.017 tier 5 rekenen groei-daling: 2000 seeds
+  ---
+  duration_ms: 1034.684328
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 5 beoordelen twee-kortingen: 2000 seeds
+ok 369 - rk.v.017 tier 5 beoordelen twee-kortingen: 2000 seeds
+  ---
+  duration_ms: 1003.673666
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 5 beoordelen herhaalde-groei: 2000 seeds
+ok 370 - rk.v.017 tier 5 beoordelen herhaalde-groei: 2000 seeds
+  ---
+  duration_ms: 945.858403
+  type: 'test'
+  ...
+# Subtest: rk.v.017 tier 5 beoordelen groei-daling: 2000 seeds
+ok 371 - rk.v.017 tier 5 beoordelen groei-daling: 2000 seeds
+  ---
+  duration_ms: 597.859622
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 1 rekenen stijging: 2000 seeds
+ok 372 - rk.v.018 tier 1 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 910.88514
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 1 rekenen daling: 2000 seeds
+ok 373 - rk.v.018 tier 1 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1420.493604
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 1 beoordelen stijging: 2000 seeds
+ok 374 - rk.v.018 tier 1 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 814.411296
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 1 beoordelen daling: 2000 seeds
+ok 375 - rk.v.018 tier 1 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 897.914822
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 2 rekenen stijging: 2000 seeds
+ok 376 - rk.v.018 tier 2 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1073.715653
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 2 rekenen daling: 2000 seeds
+ok 377 - rk.v.018 tier 2 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1106.040444
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 2 beoordelen stijging: 2000 seeds
+ok 378 - rk.v.018 tier 2 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 1107.789549
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 2 beoordelen daling: 2000 seeds
+ok 379 - rk.v.018 tier 2 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 1078.028886
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 3 rekenen stijging: 2000 seeds
+ok 380 - rk.v.018 tier 3 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1249.810463
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 3 rekenen daling: 2000 seeds
+ok 381 - rk.v.018 tier 3 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1832.686414
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 3 beoordelen stijging: 2000 seeds
+ok 382 - rk.v.018 tier 3 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 1390.217123
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 3 beoordelen daling: 2000 seeds
+ok 383 - rk.v.018 tier 3 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 828.527315
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 4 rekenen stijging: 2000 seeds
+ok 384 - rk.v.018 tier 4 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 849.883057
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 4 rekenen daling: 2000 seeds
+ok 385 - rk.v.018 tier 4 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 815.142037
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 4 beoordelen stijging: 2000 seeds
+ok 386 - rk.v.018 tier 4 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 639.775461
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 4 beoordelen daling: 2000 seeds
+ok 387 - rk.v.018 tier 4 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 850.540728
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 5 rekenen stijging: 2000 seeds
+ok 388 - rk.v.018 tier 5 rekenen stijging: 2000 seeds
+  ---
+  duration_ms: 1535.591345
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 5 rekenen daling: 2000 seeds
+ok 389 - rk.v.018 tier 5 rekenen daling: 2000 seeds
+  ---
+  duration_ms: 1372.071667
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 5 beoordelen stijging: 2000 seeds
+ok 390 - rk.v.018 tier 5 beoordelen stijging: 2000 seeds
+  ---
+  duration_ms: 736.171255
+  type: 'test'
+  ...
+# Subtest: rk.v.018 tier 5 beoordelen daling: 2000 seeds
+ok 391 - rk.v.018 tier 5 beoordelen daling: 2000 seeds
+  ---
+  duration_ms: 504.75632
+  type: 'test'
+  ...
+# Subtest: bereikbaarheid zonder geforceerde structuur, per tier en variant
+ok 392 - bereikbaarheid zonder geforceerde structuur, per tier en variant
+  ---
+  duration_ms: 1669.487121
+  type: 'test'
+  ...
+# Subtest: parameters, mapping en expliciete activeringsgrens
+ok 393 - parameters, mapping en expliciete activeringsgrens
+  ---
+  duration_ms: 5.152083
+  type: 'test'
+  ...
+# Subtest: dekking en telling
+ok 394 - dekking en telling
+  ---
+  duration_ms: 1.302493
+  type: 'test'
+  ...
+# Subtest: primaire denkhandeling, foutieve componenten en domeingrenzen
+ok 395 - primaire denkhandeling, foutieve componenten en domeingrenzen
+  ---
+  duration_ms: 528.501415
+  type: 'test'
+  ...
+# Subtest: vaste tegenvoorbeelden onafhankelijk van toevalsconstructie
+ok 396 - vaste tegenvoorbeelden onafhankelijk van toevalsconstructie
+  ---
+  duration_ms: 0.404206
+  type: 'test'
+  ...
+# Subtest: elk component is vereist, foutmodellen kloppen en geld blijft exact
+ok 397 - elk component is vereist, foutmodellen kloppen en geld blijft exact
+  ---
+  duration_ms: 1472.95679
+  type: 'test'
+  ...
+1..397
+# tests 397
+# suites 0
+# pass 397
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 357703.136777

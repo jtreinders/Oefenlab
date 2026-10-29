@@ -1,0 +1,122 @@
+PASS historie chromium 375px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 375px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 390px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 390px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie chromium 430px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 430px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 768px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie chromium 1280px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS historie webkit 375px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 375px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 390px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 390px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs, volledige reeks
+PASS historie webkit 430px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 430px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 768px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v1-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v2-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v21-origineel: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v22-1.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v22-2.0.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v22-2.1.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v22-2.2.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v23-2.3.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v24-2.4.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v25-2.5.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v26-2.6.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+PASS historie webkit 1280px v27-2.7.0: versie behouden, echt antwoord, Volgende, herladen zonder dubbel bewijs
+{"historyCases":120,"fullRounds":24,"fixtureCases":12,"versions":["1.0.0","2.0.0","2.1.0","2.2.0","2.3.0","2.4.0","2.5.0","2.6.0","2.7.0"],"engines":["chromium","webkit"],"widths":[375,390,430,768,1280],"passed":true}

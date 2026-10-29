@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: rk.m.003: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 1 - rk.m.003: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 646.854704
+  type: 'test'
+  ...
+# Subtest: rk.m.004: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 2 - rk.m.004: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 705.527108
+  type: 'test'
+  ...
+# Subtest: rk.m.005: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 3 - rk.m.005: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 556.042685
+  type: 'test'
+  ...
+# Subtest: rk.m.006: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 4 - rk.m.006: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 530.950855
+  type: 'test'
+  ...
+# Subtest: rk.m.007: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 5 - rk.m.007: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 703.525868
+  type: 'test'
+  ...
+# Subtest: rk.m.021: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 6 - rk.m.021: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 360.023902
+  type: 'test'
+  ...
+# Subtest: rk.v.024: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 7 - rk.v.024: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 221.063739
+  type: 'test'
+  ...
+# Subtest: rk.v.025: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+ok 8 - rk.v.025: contract 1.0, eenmalige eigen beheersingsbonus, permanente en tijdelijke bonus, herstel
+  ---
+  duration_ms: 305.100061
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4505.401178

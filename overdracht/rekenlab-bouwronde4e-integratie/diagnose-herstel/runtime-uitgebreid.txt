@@ -1,0 +1,150 @@
+TAP version 13
+# {"id":"rk.m.003","count":5000,"structures":30}
+# {"id":"rk.m.004","count":5000,"structures":30}
+# {"id":"rk.m.005","count":5000,"structures":30}
+# {"id":"rk.m.006","count":5000,"structures":30}
+# {"id":"rk.m.007","count":5000,"structures":30}
+# {"id":"rk.m.021","count":5000,"structures":30}
+# {"id":"rk.v.024","count":7500,"structures":45}
+# {"id":"rk.v.025","count":7500,"structures":45}
+# {"id":"rk.m.003","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.m.003:candidate-rk.m.003-2:q4","skillId":"rk.m.003","at":1000}}
+# {"id":"rk.m.004","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.m.004:candidate-rk.m.004-2:q4","skillId":"rk.m.004","at":1000}}
+# {"id":"rk.m.005","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.m.005:candidate-rk.m.005-2:q4","skillId":"rk.m.005","at":1000}}
+# {"id":"rk.m.006","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.m.006:candidate-rk.m.006-2:q4","skillId":"rk.m.006","at":1000}}
+# {"id":"rk.m.007","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.m.007:candidate-rk.m.007-2:q4","skillId":"rk.m.007","at":1000}}
+# {"id":"rk.m.021","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.m.021:candidate-rk.m.021-2:q4","skillId":"rk.m.021","at":1000}}
+# {"id":"rk.v.024","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.v.024:candidate-rk.v.024-2:q4","skillId":"rk.v.024","at":1000}}
+# {"id":"rk.v.025","answered":30,"tier":5,"firstMastery":{"eventId":"mastery:rk.v.025:candidate-rk.v.025-2:q4","skillId":"rk.v.025","at":1000}}
+# Subtest: rk.m.003: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 1 - rk.m.003: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 1148.149259
+  type: 'test'
+  ...
+# Subtest: rk.m.004: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 2 - rk.m.004: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 725.674158
+  type: 'test'
+  ...
+# Subtest: rk.m.005: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 3 - rk.m.005: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 621.507747
+  type: 'test'
+  ...
+# Subtest: rk.m.006: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 4 - rk.m.006: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 749.324406
+  type: 'test'
+  ...
+# Subtest: rk.m.007: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 5 - rk.m.007: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 703.462191
+  type: 'test'
+  ...
+# Subtest: rk.m.021: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 6 - rk.m.021: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 790.744116
+  type: 'test'
+  ...
+# Subtest: rk.v.024: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 7 - rk.v.024: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 1112.447893
+  type: 'test'
+  ...
+# Subtest: rk.v.025: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+ok 8 - rk.v.025: vijf tiers, alle varianten, onafhankelijke zichtbare rekenopdracht
+  ---
+  duration_ms: 968.975155
+  type: 'test'
+  ...
+# Subtest: rk.m.003: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 9 - rk.m.003: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 130.51745
+  type: 'test'
+  ...
+# Subtest: rk.m.004: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 10 - rk.m.004: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 129.168492
+  type: 'test'
+  ...
+# Subtest: rk.m.005: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 11 - rk.m.005: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 104.260018
+  type: 'test'
+  ...
+# Subtest: rk.m.006: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 12 - rk.m.006: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 122.631035
+  type: 'test'
+  ...
+# Subtest: rk.m.007: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 13 - rk.m.007: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 104.122517
+  type: 'test'
+  ...
+# Subtest: rk.m.021: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 14 - rk.m.021: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 53.942677
+  type: 'test'
+  ...
+# Subtest: rk.v.024: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 15 - rk.v.024: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 20.805352
+  type: 'test'
+  ...
+# Subtest: rk.v.025: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+ok 16 - rk.v.025: natuurlijke planner bereikt G2 zonder niveau of bewijs te forceren
+  ---
+  duration_ms: 21.346433
+  type: 'test'
+  ...
+# Subtest: zelfde inhoud in andere taakvariant geeft geen tweede inhoudsbewijs; uitgesloten IDs blijven dicht
+not ok 17 - zelfde inhoud in andere taakvariant geeft geen tweede inhoudsbewijs; uitgesloten IDs blijven dicht
+  ---
+  duration_ms: 0.951196
+  type: 'test'
+  location: '/workspace/Oefenlab-4e-integratie/bronnen/rekenlab/bouwronde4e-integratie/runtime.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: `Unexpected token 'r', "rk.m.003:["... is not valid JSON`
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    file:///workspace/Oefenlab-4e-integratie/bronnen/rekenlab/bouwronde4e-integratie/runtime.test.mjs:69:30
+    Array.every (<anonymous>)
+    TestContext.<anonymous> (file:///workspace/Oefenlab-4e-integratie/bronnen/rekenlab/bouwronde4e-integratie/runtime.test.mjs:69:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: primaire structuren zonder verplichte eenheidsrelatie bewijzen geen G2
+ok 18 - primaire structuren zonder verplichte eenheidsrelatie bewijzen geen G2
+  ---
+  duration_ms: 0.923324
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 17
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7668.181351
