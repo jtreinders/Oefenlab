@@ -1,0 +1,108 @@
+{
+  "sourceCommit": "bb4d337dff022eb181699b3cd4a308ee56e1ed3b",
+  "mainBaseline": "8d059caeac7c1fd80e28b7d78efc2c528bfc412c",
+  "changedSourceFiles": 105,
+  "sourceCleanBeforeAndAfter": true,
+  "allCandidateFileHashesMatch": true,
+  "screenshots": 82,
+  "initialQuestionCells": 40,
+  "criticalCases": 40,
+  "casesPerSkill": 20,
+  "optionsOnlyStrategies": 6,
+  "optionsOnlyCorrect": 18000,
+  "examples": 120,
+  "localLinksValid": true,
+  "scopeOnlyReviewFolder": true,
+  "checks": [
+    {
+      "name": "bronmatrix",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs"
+      ],
+      "exit": 0,
+      "seconds": 2.238,
+      "sha256": "303156091233840c096de9cef59b8c6090ff58a9dae3c38033d0406d4c608d29"
+    },
+    {
+      "name": "voorbeelden",
+      "command": [
+        "node",
+        "bronnen/rekenlab/bouwronde4g/voorbeelden.mjs",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.061,
+      "sha256": "bb1bc5c7e19d1d96c12b94c1e34001aeac36b060bcf1a0998e10449862ce8f3e"
+    },
+    {
+      "name": "proeven",
+      "command": [
+        "node",
+        "/workspace/rekenlab-review/overdracht/rekenlab-4g-review/proeven.mjs",
+        "/workspace/rekenlab-291"
+      ],
+      "exit": 0,
+      "seconds": 0.321,
+      "sha256": "828fba24ae0e9f94d60b4b1b4251494f5a3a6d68ea8d5009d9603c69ba783191"
+    },
+    {
+      "name": "g2-proef",
+      "command": [
+        "node",
+        "/workspace/rekenlab-review/overdracht/rekenlab-4g-review/g2-proef.mjs",
+        "/workspace/rekenlab-291"
+      ],
+      "exit": 0,
+      "seconds": 0.049,
+      "sha256": "a0b1666f0b30ed80d93f0b4c6ecb792d0c3ecaaf1999676052210baaa0b0bb69"
+    },
+    {
+      "name": "repository",
+      "command": [
+        "python3",
+        "tools/controleer.py"
+      ],
+      "exit": 0,
+      "seconds": 0.507,
+      "sha256": "1314b9f6e8b26a827d102c64c4962fc1ce2ecf1019acc3d77fefb1c661a3cd7d"
+    },
+    {
+      "name": "bronbouw",
+      "command": [
+        "python3",
+        "bronnen/rekenlab/bouwronde1a/bouw.py",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "sha256": "7542194bf9abd19ec010c92973e2e41e0e491a4681b6506fe611df99b34ce764"
+    },
+    {
+      "name": "browserbouw",
+      "command": [
+        "python3",
+        "bronnen/rekenlab/bouw-browser.py",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.04,
+      "sha256": "16daf3d789d106d2696acea3bc2e3b05b34a490f8fc43db06656c9b51add36ea"
+    },
+    {
+      "name": "indexering",
+      "command": [
+        "python3",
+        "/workspace/rekenlab-review/overdracht/rekenlab-4g-review/indexeer.py",
+        "--source",
+        "/workspace/rekenlab-291"
+      ],
+      "exit": 0,
+      "seconds": 0.033,
+      "sha256": "e56d52f6ad3f6d5cec24074eb168cf01ad7fd367e8208c6a1af89a41f00bb700"
+    }
+  ],
+  "note": "Geen productie-integratie, volledige historische regressieherhaling of groene CI geclaimd."
+}

@@ -1,0 +1,2626 @@
+{
+  "engine": "Chromium",
+  "version": "154.0.8037.57",
+  "errors": [],
+  "externalRequests": 0,
+  "captures": [
+    {
+      "file": "screenshots/001-t1-grootheid-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 1,
+        "variant": "grootheid",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 65,
+        "options": [
+          {
+            "text": "massa",
+            "height": 45.5
+          },
+          {
+            "text": "inhoud",
+            "height": 45.5
+          },
+          {
+            "text": "lengte",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "94470147b23f388c64171829c370086234555d08967da2c17e877db8773af0f1"
+    },
+    {
+      "file": "screenshots/001-t1-koppelen-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 1,
+        "variant": "koppelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 86,
+        "options": [
+          {
+            "text": "lengte — g",
+            "height": 45.5
+          },
+          {
+            "text": "lengte — ml",
+            "height": 45.5
+          },
+          {
+            "text": "lengte — mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "7b557ce93900ea00d8907cbe1e7e9fbe9fa531c5862c4d4c0099d5b088a3c9cb"
+    },
+    {
+      "file": "screenshots/001-t2-praktisch-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 2,
+        "variant": "praktisch",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 164,
+        "options": [
+          {
+            "text": "m",
+            "height": 45.5
+          },
+          {
+            "text": "cm",
+            "height": 45.5
+          },
+          {
+            "text": "mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "f02aee1b35b8c5deb9fdf8a421458f44ab4f7c7f86fbaa13890bfcfc46605281"
+    },
+    {
+      "file": "screenshots/001-t2-gelijkwaardig-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 2,
+        "variant": "gelijkwaardig",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 136,
+        "options": [
+          {
+            "text": "Alleen B",
+            "height": 45.5
+          },
+          {
+            "text": "Alleen A",
+            "height": 45.5
+          },
+          {
+            "text": "A en B",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "7af04e9e817874e82b403bd9972330575a25be2b87759963b1ef27ee93e3f9cc"
+    },
+    {
+      "file": "screenshots/001-t3-bereik-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 3,
+        "variant": "bereik",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 612,
+        "options": [
+          {
+            "text": "C",
+            "height": 45.5
+          },
+          {
+            "text": "B",
+            "height": 45.5
+          },
+          {
+            "text": "A",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "2aee571273a98286bc092b5163a2df809cfd05f43614e80df30fb222e41e4906"
+    },
+    {
+      "file": "screenshots/001-t3-resolutie-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 3,
+        "variant": "resolutie",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 611,
+        "options": [
+          {
+            "text": "C",
+            "height": 45.5
+          },
+          {
+            "text": "B",
+            "height": 45.5
+          },
+          {
+            "text": "A",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "a80cc487444b8c888c9af9c75afbbb343d41747b427c512c5592e0a69d055d74"
+    },
+    {
+      "file": "screenshots/001-t4-vergelijk-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "vergelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 614,
+        "options": [
+          {
+            "text": "A en B",
+            "height": 45.5
+          },
+          {
+            "text": "A, B en C",
+            "height": 45.5
+          },
+          {
+            "text": "Alleen B",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "673afe1ce5cc3bf16dd249416656eb19ce39263979a653b04f75c0aa5b036ddf"
+    },
+    {
+      "file": "screenshots/001-t4-beste-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 923,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 71
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 71
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "b7803f2082ef5c2fb81aa78456743228e44c5ad95d406f24209a250fa6de00ca"
+    },
+    {
+      "file": "screenshots/001-t4-beste-390-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1075,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 71
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 71
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "35debf87b923bf18babc31cf4d37deb3f530fbe05fbf7309c5e11f11d7dedac5"
+    },
+    {
+      "file": "screenshots/001-t4-beste-390-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1184,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 71
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 71
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "682c8eb59b3e3005b75cd2c7aaca9e117c1d99ba9322876fb017ee875a65aeee"
+    },
+    {
+      "file": "screenshots/001-t4-beste-390-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1184,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 71
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 71
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "75076ecd4ba954e552315c0a15fa6d7c097e9791532b4f6ac8b9f84a86ba8f46"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 922,
+        "promptChars": 641,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "cb3bd814e15be066189b5a428ae5c9854580dc11115290400f8de2355370ae41"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-390-plan-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-hint1",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1023,
+        "promptChars": 641,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "3dc5ce0eac7c77aa5a5fe97475f605efc2f05f75c253d66046b27685dea10f90"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-390-plan-vastgelegd.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-vastgelegd",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1186,
+        "promptChars": 641,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "78f51143fdba44d2f8f46e4c4346341de12c4f04ddc684c96cfaac789aa9d2b3"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-390-controlegeval.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "controlegeval",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1023,
+        "promptChars": 804,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "8652cb5bbe1dbe99fa97bd5f9ebcabb4e2c9b9b74e8b7ac8b1004214037d35e4"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 947,
+        "promptChars": 720,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "bfa4034b4933784ef1d083b5024f9251640756761e4f131603c85c4ce27e4660"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-390-plan-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-hint1",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1048,
+        "promptChars": 720,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "8cea21ee6e1773118840df64bee215e6d4ac7749814f8b778635dfd9f5d016b3"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-390-plan-vastgelegd.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-vastgelegd",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1211,
+        "promptChars": 720,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "6e9b986e48d8cdabeb75088c2cef8389abad932b0ed62ff4d13c95434f1b2ba0"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-390-controlegeval.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "controlegeval",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1048,
+        "promptChars": 867,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "366a640a29d24734a65d3d8948a1969cf40c56ffb4e7f913f25cf0d2e5ab855d"
+    },
+    {
+      "file": "screenshots/010-t1-stap-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 1,
+        "variant": "stap",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 106,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "833854408608d12e0a01813bc04b286c79d645999c9d4fd35e978096baf0d865"
+    },
+    {
+      "file": "screenshots/010-t1-waarde-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 1,
+        "variant": "waarde",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 196,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "f94a8c1dd62569da988af4e029d6dc0b985e616d18c1be7f8b068158211cc974"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "8edba943f82068c5bae3c0ee26d9cfe99ed219c77a77598d8158462f06579c45"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-390-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "89e42f53007c52c9d03b6085c3f20b7bccacc4710852ff04576b4f86bae309ef"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-390-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 928,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "900ff0869e8c4e2321450c7cade8ca7387c37c9f2b8e2a507801cad05f72890a"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-390-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "81087e0f250d7362aca4618a5fa09ca268479712a7b6af7e6e392cd262dc3dbf"
+    },
+    {
+      "file": "screenshots/010-t2-rapportage-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "rapportage",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 267,
+        "options": [
+          {
+            "text": "31,5 mm",
+            "height": 45.5
+          },
+          {
+            "text": "32 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,55 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "f0f77c9c5e94c7080b14c02f7db2629ef056b20d0924ca575dc68d8fa2f8da95"
+    },
+    {
+      "file": "screenshots/010-t3-interval-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "interval",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 206,
+        "options": [],
+        "instruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is mm. Gelijkwaardige breuken mogen."
+      },
+      "sha256": "c2c6f77a3b5de63d7c1f8b0a9eb049ac35079e0dcac6faf2cc431c8f512253e5"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "d1cd1de3b615051a94b422a6cdac13a6ae0a04b68347d537de2d2fc499e687ac"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-390-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "351f2c502d3ae4d4faf29e417fb86257e7095dda627f79b1daca4b97b1311189"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-390-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "67bb07982027a846bc0c01aa7303839397a83a43c7f9bd237ea2904142dc00e1"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-390-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "d8315b9de684435a718bd03722aec7cfe6be467b9ee082c34bae37f6543bcf39"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "6f255e95b73d1b6e4e47f0d1238fae2ce7205644b1ad4b0a47ac68fbe29c9818"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-390-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "e6fd90aeaeddb2a8186bc582830293675eaf9efc3a88f7f051895b53d398f69e"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-390-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1006,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "9be8d645f9cd5af16551b2c42723aa8abb272fe6fe5ff6fd88f7135fa3a4df9f"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-390-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 980,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "b9e4d7e59d7c2678fbd3b4d8ae443219c1542827957ac24dc82d7b4134138a41"
+    },
+    {
+      "file": "screenshots/010-t4-budget-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "budget",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 370,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "28fae104b8b48f16178b7130e512911f37c18d42ed8f24a4bccaa4997f3d4c03"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "b58f1d3a4770fd3752e44df5855f57a0b6733aeb2d028a419be7c4c7f7645ff4"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-390-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "010e34ef7a950fe2412e9fe6fc263569cc31d6e9bc28a1b48f714ae6e0c8bad1"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-390-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1006,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "2291c6088869b9b8a5988e177c891f863a984b1cdc9b4ba3d2fd34e330ddbbb6"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-390-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 980,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 71
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "d9108974b8f3cc9f547a5ea65fa919b634549b6e7002d7b43aa49127c4124920"
+    },
+    {
+      "file": "screenshots/010-t5-instrument-390-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "instrument",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 900,
+        "promptChars": 366,
+        "options": [
+          {
+            "text": "bereik 0–34 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm",
+            "height": 71
+          },
+          {
+            "text": "bereik 0–34 mm; resolutie 0,25 mm; aparte foutgrens per aflezing 0,7 mm",
+            "height": 71
+          },
+          {
+            "text": "bereik 0–31,5 mm; resolutie 0,25 mm; aparte foutgrens per aflezing 0,1 mm",
+            "height": 71
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "ffaea25ab6cbc68e7bc109c677d2f6b20d89c22758a8ba7c43fbbffa52e7ca50"
+    },
+    {
+      "file": "screenshots/001-t1-grootheid-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 1,
+        "variant": "grootheid",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 65,
+        "options": [
+          {
+            "text": "massa",
+            "height": 45.5
+          },
+          {
+            "text": "inhoud",
+            "height": 45.5
+          },
+          {
+            "text": "lengte",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "984c4a36a7bdb7e200f8b778dc324bba4ab807f213252e0e852f8a346f363953"
+    },
+    {
+      "file": "screenshots/001-t1-koppelen-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 1,
+        "variant": "koppelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 86,
+        "options": [
+          {
+            "text": "lengte — g",
+            "height": 45.5
+          },
+          {
+            "text": "lengte — ml",
+            "height": 45.5
+          },
+          {
+            "text": "lengte — mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "0e62596a38f4a9da319b4de9c29ec26b970b1b4ff031bdada3b705028b2b1f29"
+    },
+    {
+      "file": "screenshots/001-t2-praktisch-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 2,
+        "variant": "praktisch",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 164,
+        "options": [
+          {
+            "text": "m",
+            "height": 45.5
+          },
+          {
+            "text": "cm",
+            "height": 45.5
+          },
+          {
+            "text": "mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "0bcf692f7f592d4576c6fa86c8748c65ff8500be7024f9c0e1fd41adc6cf8ebd"
+    },
+    {
+      "file": "screenshots/001-t2-gelijkwaardig-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 2,
+        "variant": "gelijkwaardig",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 136,
+        "options": [
+          {
+            "text": "Alleen B",
+            "height": 45.5
+          },
+          {
+            "text": "Alleen A",
+            "height": 45.5
+          },
+          {
+            "text": "A en B",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "0d392b8fc431f655deb9cad53429a09fdbe91398a77b032e75815dac83eea824"
+    },
+    {
+      "file": "screenshots/001-t3-bereik-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 3,
+        "variant": "bereik",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 612,
+        "options": [
+          {
+            "text": "C",
+            "height": 45.5
+          },
+          {
+            "text": "B",
+            "height": 45.5
+          },
+          {
+            "text": "A",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "0be5bdf7eaf07fb194ed4cc42411316a5a34116eb8e667a65d0c8f4e3adf21ec"
+    },
+    {
+      "file": "screenshots/001-t3-resolutie-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 3,
+        "variant": "resolutie",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 611,
+        "options": [
+          {
+            "text": "C",
+            "height": 45.5
+          },
+          {
+            "text": "B",
+            "height": 45.5
+          },
+          {
+            "text": "A",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "7ef33bef1f0c6030a23610636641469f109d10438d163d1225c8f3ed7f3bcb57"
+    },
+    {
+      "file": "screenshots/001-t4-vergelijk-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "vergelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 614,
+        "options": [
+          {
+            "text": "A en B",
+            "height": 45.5
+          },
+          {
+            "text": "A, B en C",
+            "height": 45.5
+          },
+          {
+            "text": "Alleen B",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "70558d2d34c81f31ecbd8cfaf92ea79ccacc058ffd068b0762d69e1cd6aed00f"
+    },
+    {
+      "file": "screenshots/001-t4-beste-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 45.5
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 45.5
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "841e64b989aaab71091924d09fd74bc4785093d56dece5dcd1cb0bf12172b828"
+    },
+    {
+      "file": "screenshots/001-t4-beste-1280-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 45.5
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 45.5
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "34f60754d1db46a591a5eeb3785f55aa95e7dd89a03fb2413904426e99b4fc8e"
+    },
+    {
+      "file": "screenshots/001-t4-beste-1280-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 45.5
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 45.5
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "f04debbe3ccb90f3e8fbf1dff9271c62c6b12afe41144e364375f3fb7dbb921e"
+    },
+    {
+      "file": "screenshots/001-t4-beste-1280-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 4,
+        "variant": "beste",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 661,
+        "options": [
+          {
+            "text": "B, want A en B voldoen en B kost de minste tijd",
+            "height": 45.5
+          },
+          {
+            "text": "C, want de kortste tijd gaat vóór de resolutie-eis",
+            "height": 45.5
+          },
+          {
+            "text": "A, want een grotere resolutiestap is altijd beter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "252b9e4211af67b26d1e36f9ce577655848dcce1d767ff4c0ca6b9bb3ede0c26"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 641,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "5bf8d307595e3ddf7b09123ec38f2eb84c125c5e754df2229f6123fdfdcd3973"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-1280-plan-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-hint1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 641,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "761ae1023bfba1c7884d0d036e90717ff8d55ef444367d57bf1f4bf13f9763f3"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-1280-plan-vastgelegd.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-vastgelegd",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 641,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "85904fa1d20dceae807f5d042c48a031135fd7c2b441e8792fe42c2d648f451d"
+    },
+    {
+      "file": "screenshots/001-t5-stapelen-1280-controlegeval.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "stapelen",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "controlegeval",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 804,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "e8c86ce6c89248eba51ced8ea6e15d2e12995868f7d266e26e8d601442ae54c9"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 720,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "a51405d1dae17deee6d91d6b81c3830e38e50935712a012ac525ab487e5e1406"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-1280-plan-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-hint1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 720,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "4f062d4acf495e1402bd02d67cac92118b8850fb4dec3f1e65f838c6f03b17dc"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-1280-plan-vastgelegd.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "plan-vastgelegd",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 720,
+        "options": [],
+        "instruction": "Kies en onderbouw je meetstrategie in eigen woorden. Docentbeoordeling vereist."
+      },
+      "sha256": "3fbdec88dd35d520cd190024a4c90cdbe58f52a859ebf37c8f68fc7f17195294"
+    },
+    {
+      "file": "screenshots/001-t5-verschil-1280-controlegeval.png",
+      "parameters": {
+        "skillId": "rk.m.001",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "controlegeval",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 867,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "5d9e1998d45d2d644239b9adc859d84c888d2ef092cc9b70c7db62cea4ef4a33"
+    },
+    {
+      "file": "screenshots/010-t1-stap-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 1,
+        "variant": "stap",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 106,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "9d78f62ec4926642886552455de237de21121cae0057fb95f46ab460f972ca91"
+    },
+    {
+      "file": "screenshots/010-t1-waarde-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 1,
+        "variant": "waarde",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 196,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "20a1368ce354b3b01f20f50afe4c727114146855764cbc9c9d30750783b457a1"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "8969b6ab56a55729a5c432dac11be9b8b2bb196a1d6c3ed5633bbb2af132dd5a"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-1280-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "55288c7e59f721a51daa06c9e4de14d626d1fd3efcc34dda21547bc5658c7304"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-1280-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "5cc250d286a8fb1dd9671f26771f7c81493886392f3759f8e367f5f6a132b10a"
+    },
+    {
+      "file": "screenshots/010-t2-afronden-1280-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "afronden",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 266,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "162852400d3b22b195bad104e7a3825cd5545367c73c719352c69f5a984fe572"
+    },
+    {
+      "file": "screenshots/010-t2-rapportage-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 2,
+        "variant": "rapportage",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 267,
+        "options": [
+          {
+            "text": "31,5 mm",
+            "height": 45.5
+          },
+          {
+            "text": "32 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,55 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "b5e9228769fa6084b3fd709a49134757a535fe5ef5adac8be25b1503eb4ba145"
+    },
+    {
+      "file": "screenshots/010-t3-interval-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "interval",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 206,
+        "options": [],
+        "instruction": "Vul de getallen in de gevraagde volgorde in, gescheiden door ;. De vaste eenheid is mm. Gelijkwaardige breuken mogen."
+      },
+      "sha256": "f37e17e8354acd5a81f744a1a756ebe880bbcb95b4d5a3663dd9cd133851ead7"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "1ddfde1880c83db0da91c11c1d90c4ad177f8277002cc114814a5b82837b6a9d"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-1280-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "b99024ac2d84fc5c4b0bdb5eba9d1713d07263f4833344fcb8694f1592fdce82"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-1280-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "a0f1285eb0071cac9e47bbd33173eaac2669defd37f27dd13bf0ff91b5588895"
+    },
+    {
+      "file": "screenshots/010-t3-mogelijk-1280-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 3,
+        "variant": "mogelijk",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 213,
+        "options": [
+          {
+            "text": "Ja, binnen het gesloten interval",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, alleen de aflezing zelf is mogelijk",
+            "height": 45.5
+          },
+          {
+            "text": "Nee, grenzen tellen nooit mee",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "4d94af33d71c3370efdbfb26e78afd0d79e0f39fab5ae552f18229db2082ebb2"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "0ea96eb9e3c9a904ac27945ce401211b3481ba54be0f3d1e83f52dd70afa57dd"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-1280-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "939c5fc12adeb8f406d67174f43aeecfe71eb80fc664fa02f2703bcc500199a3"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-1280-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "fb3393e86b7f4640e77590c7e9ce3964a075f7da5910c7661a888123bd84c18a"
+    },
+    {
+      "file": "screenshots/010-t4-combineren-1280-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "combineren",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 371,
+        "options": [
+          {
+            "text": "31,05 ≤ werkelijke waarde ≤ 31,95 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,3 ≤ werkelijke waarde < 31,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "31,05 ≤ werkelijke waarde < 31,95 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "cd2f962a50832dcd4eec7baeec584daea3085e2c4c6617c8fe6deafb9ac91121"
+    },
+    {
+      "file": "screenshots/010-t4-budget-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 4,
+        "variant": "budget",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 370,
+        "options": [],
+        "instruction": "Vul alleen het getal in. De eenheid bij het antwoordveld is mm. Gebruik een exact getal, een komma of een breuk. Rond niet af."
+      },
+      "sha256": "d40e63394eee7220e50ede45452fe0bbc24f237ba74013e94076baa25d95c040"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "0cc07bc53b2926304da48cdcac0bb8e180c5d2e94e82a30cece07eb2c542307f"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-1280-foutfeedback.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "foutfeedback",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "68b4a03ff4397504c0339d656c047f2d8ec7c6b38e4332c06b7b736a7dec7f8a"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-1280-hint1.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint1",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "55c98d3f051a956a0b8d2e5c3d32347b1879f7ec11508c0c5f544439c2a8740a"
+    },
+    {
+      "file": "screenshots/010-t5-verschil-1280-hint3.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "verschil",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "hint3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 263,
+        "options": [
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "0,35 ≤ B − A ≤ 0,35 mm; B is niet aantoonbaar groter",
+            "height": 45.5
+          },
+          {
+            "text": "-0,35 ≤ B − A ≤ 1,05 mm; B is aantoonbaar groter",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "59e7c6cfc12925cb3e28fa9819708ba0acde5ed26ac15074394693b023d5b67f"
+    },
+    {
+      "file": "screenshots/010-t5-instrument-1280-vraag.png",
+      "parameters": {
+        "skillId": "rk.m.010",
+        "tier": 5,
+        "variant": "instrument",
+        "structure": "lengte",
+        "seed": 17
+      },
+      "state": "vraag",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "metrics": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 900,
+        "promptChars": 366,
+        "options": [
+          {
+            "text": "bereik 0–34 mm; resolutie 0,5 mm; aparte foutgrens per aflezing 0,2 mm",
+            "height": 45.5
+          },
+          {
+            "text": "bereik 0–34 mm; resolutie 0,25 mm; aparte foutgrens per aflezing 0,7 mm",
+            "height": 45.5
+          },
+          {
+            "text": "bereik 0–31,5 mm; resolutie 0,25 mm; aparte foutgrens per aflezing 0,1 mm",
+            "height": 45.5
+          }
+        ],
+        "instruction": "Kies één antwoord."
+      },
+      "sha256": "4522cd619b70d45ec9b1b013443c294d7b8ee42a44adf6a824a97df3a890b9b1"
+    }
+  ]
+}

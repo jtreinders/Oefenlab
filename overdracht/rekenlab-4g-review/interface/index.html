@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onafhankelijke review — Rekenlab 4G</title>
+<link rel="stylesheet" href="/source/site/gedeeld/oefenlab.css">
+<style>
+body{margin:0;padding:16px;font-size:17px;line-height:1.5}main{max-width:68ch;margin:auto}
+button,input,textarea{font:inherit;box-sizing:border-box;max-width:100%;min-height:44px}
+button{padding:8px 12px;margin:4px 4px 4px 0;white-space:normal;text-align:left}
+.option{display:block;width:100%}.option[aria-pressed=true]{outline:3px solid var(--vak)}
+input,textarea{width:100%;padding:8px}textarea{min-height:140px}
+#prompt,#feedback,#help{overflow-wrap:anywhere}#feedback,#help{border-left:4px solid;padding:8px}
+#feedback:empty,#help:empty{display:none}:focus-visible{outline:3px solid var(--vak)}
+small{display:block}h1{font-size:1.5rem}
+</style></head><body data-vak="wiskunde"><main>
+<h1>Rekenlab 4G — review</h1><small>Tijdelijke bronweergave. Geen productie, opslag of beheersingsbewijs.</small>
+<p id="identity"></p><p id="prompt"></p><p id="instruction"></p>
+<form id="form"><div id="fields"></div><button id="check">Controleer</button><button id="hint" type="button">Hint</button></form>
+<button id="calculation" hidden>Open controlegeval na vastleggen plan</button>
+<p id="feedback" role="status"></p><p id="help" role="status"></p>
+</main><script type="module">
+import {generate,publicQuestion,feedback,hint} from '/source/bronnen/rekenlab/bouwronde4g/index.mjs';
+const $=id=>document.getElementById(id),args=Object.fromEntries(new URLSearchParams(location.search));
+args.tier=Number(args.tier||1);args.seed=Number(args.seed||17);args.skillId||='rk.m.010';
+const q=generate(args);let p=publicQuestion(q),raw='',level=0,plan=null;
+function render(){
+ $('identity').textContent=`${q.skillId} · tier ${q.tier} · ${q.variant} · ${q.structure} · seed ${q.seed}`;
+ $('prompt').textContent=p.prompt;$('instruction').textContent=p.answerInstruction;$('fields').replaceChildren();
+ if(p.data.options)for(const o of p.data.options){const b=document.createElement('button');b.type='button';b.className='option';b.textContent=o.label;b.dataset.value=o.value;b.setAttribute('aria-pressed','false');b.onclick=()=>{raw=o.value;for(const x of $('fields').children)x.setAttribute('aria-pressed',String(x===b));};$('fields').append(b);}
+ else{const label=document.createElement('label');label.htmlFor='answer';label.textContent=p.answerForm==='open-plan'?'Eigen meetplan en onderbouwing':p.answerForm==='sequence'?`Ondergrens; bovengrens (${p.data.unit})`:`Antwoord (${p.data.unit})`;const f=document.createElement(p.answerForm==='open-plan'?'textarea':'input');f.id='answer';$('fields').append(label,f);}
+ $('check').textContent=p.answerForm==='open-plan'?'Leg eigen plan vast':'Controleer';
+}
+$('form').onsubmit=e=>{e.preventDefault();if(p.answerForm==='open-plan'){plan=$('answer').value.trim();$('feedback').textContent=plan?'Plan alleen in deze pagina vastgelegd. Docentbeoordeling vereist. Geen automatisch beheersingsbewijs.':'Schrijf eerst je eigen plan.';$('calculation').hidden=!plan;return;}$('feedback').textContent=feedback(q,p.data.options?raw:$('answer').value).feedback;};
+$('hint').onclick=()=>{$('help').textContent=hint(q,Math.min(++level,3));};
+$('calculation').onclick=()=>{if(!plan)return;p=publicQuestion(q,{phase:'calculation'});$('calculation').hidden=true;$('feedback').textContent='';render();};
+window.review={visible:()=>structuredClone(p),plan:()=>plan};render();window.ready=true;
+</script></body></html>

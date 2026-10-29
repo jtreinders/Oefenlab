@@ -1,0 +1,14 @@
+{
+  "scope": "synthetische toekomstige policy, NIET actuele .010-runtime; ID is inactief",
+  "defaults": {
+    "window": 20,
+    "minAnswers": 12,
+    "correctPercent": 85,
+    "independentPercent": 70,
+    "minVariants": 2
+  },
+  "allTenSignalsAtTier5": false,
+  "allTenSignalsAfterTwentyFurtherTier5Answers": false,
+  "tier5OnlyPolicyMasteryWithoutAnyLowerTierHistory": true,
+  "implication": "Alle tien tiergebonden signalen simpel verplicht maken is onbereikbaar; alleen T5 eisen bewijst de lagere handelingen niet."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "vergelijk",
+    "inputs": "alleen publieke antwoordopties; geen opgavegegevens",
+    "trials": 3000,
+    "correct": 3000
+  },
+  {
+    "skillId": "rk.m.001",
+    "tier": 4,
+    "variant": "beste",
+    "inputs": "alleen publieke antwoordopties; geen opgavegegevens",
+    "trials": 3000,
+    "correct": 3000
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 3,
+    "variant": "mogelijk",
+    "inputs": "alleen publieke antwoordopties; geen opgavegegevens",
+    "trials": 3000,
+    "correct": 3000
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 4,
+    "variant": "combineren",
+    "inputs": "alleen publieke antwoordopties; geen opgavegegevens",
+    "trials": 3000,
+    "correct": 3000
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "verschil",
+    "inputs": "alleen publieke antwoordopties; geen opgavegegevens",
+    "trials": 3000,
+    "correct": 3000
+  },
+  {
+    "skillId": "rk.m.010",
+    "tier": 5,
+    "variant": "instrument",
+    "inputs": "alleen publieke antwoordopties; geen opgavegegevens",
+    "trials": 3000,
+    "correct": 3000
+  }
+]
