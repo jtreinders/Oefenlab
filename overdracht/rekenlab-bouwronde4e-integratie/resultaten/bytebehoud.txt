@@ -1,0 +1,2 @@
+Alle historische fixtures inclusief v27-baseline bytegelijk aan actuele main.
+Geen integratiediff in Rekenhuis, gedeelde navigatie, .github, gedeelde stijl, AGENTS.md of LABSTIJL.md.

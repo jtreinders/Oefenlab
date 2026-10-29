@@ -15,6 +15,7 @@ for(const id of measureIds)test(`${id}: vijf tiers, alle varianten, onafhankelij
   assert.equal(check(q,answer).correct,true,`${id} ${tier} ${seed} ${q.prompt}`);
   assert.equal(Object.hasOwn(p,'answer'),false);assert.equal(Object.hasOwn(p,'features'),false);assert.equal(Object.hasOwn(p,'hint'),false);
   assert.equal(Object.hasOwn(p,'measurementEvidence'),false);assert.deepEqual(q.features.evidenceSkills,[id]);
+  for(const wrong of q.patterns){const diagnosed=check(q,wrong.value);assert.equal(diagnosed.correct,false);assert.ok(diagnosed.candidate);assert.ok(diagnosed.feedback.length>15);assert.doesNotMatch(diagnosed.feedback,/undefined|NaN/);}
   assert.ok(q.answer.hints.length>=1);structures.add(`${tier}:${q.features.coverageKey}`);
   if(solution.kind==='number'&&!p.data.options){
    assert.ok(p.data.fixedUnit);assert.ok(p.data.unitName);

@@ -1,0 +1,66 @@
+TAP version 13
+# {"id":"rk.m.003","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# {"id":"rk.m.004","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# {"id":"rk.m.005","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# {"id":"rk.m.006","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# {"id":"rk.m.007","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# {"id":"rk.m.021","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# {"id":"rk.v.024","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# {"id":"rk.v.025","independentSeeds":20,"maxAnswers":30,"allReached":true}
+# Subtest: rk.m.003: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 1 - rk.m.003: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 3739.63174
+  type: 'test'
+  ...
+# Subtest: rk.m.004: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 2 - rk.m.004: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 4080.11636
+  type: 'test'
+  ...
+# Subtest: rk.m.005: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 3 - rk.m.005: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 3509.319473
+  type: 'test'
+  ...
+# Subtest: rk.m.006: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 4 - rk.m.006: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 3096.332169
+  type: 'test'
+  ...
+# Subtest: rk.m.007: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 5 - rk.m.007: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 2771.961953
+  type: 'test'
+  ...
+# Subtest: rk.m.021: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 6 - rk.m.021: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 1229.373274
+  type: 'test'
+  ...
+# Subtest: rk.v.024: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 7 - rk.v.024: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 169.761422
+  type: 'test'
+  ...
+# Subtest: rk.v.025: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+ok 8 - rk.v.025: primaire dekking bereikbaar bij twintig onafhankelijke sessieseeds
+  ---
+  duration_ms: 143.673314
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18990.292501

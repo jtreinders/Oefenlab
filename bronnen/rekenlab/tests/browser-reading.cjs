@@ -1,6 +1,7 @@
 // Aanvullende echte-workerproeven voor de twee 1b-routes. Geen testorakel in de app.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 module.exports=async function readingBrowser({context,fixture,load,saved,fill,skills,Practice,generate,root,base}){
+ const {generatorVersion}=await import('../../../site/wiskunde/rekenlab/versions.mjs');
  let count=0;
  function seedFor(id,tier,variant,predicate){for(let seed=0;seed<5000;seed++){const q=generate({skillId:id,tier,variant,seed});if(predicate(q))return seed;}throw Error('Geen randgeval');}
  function noModels(obj){if(!obj||typeof obj!=='object')return;for(const [k,v] of Object.entries(obj)){assert.ok(!['answer','patterns','hints','explanation'].includes(k),'Antwoordmodel in workerbericht: '+k);noModels(v);}}
@@ -27,7 +28,7 @@ module.exports=async function readingBrowser({context,fixture,load,saved,fill,sk
     const correct=pg.locator(`[data-choice="${q.answer.value}"]`);await correct.focus();await pg.keyboard.press('Space');assert.equal(await correct.getAttribute('aria-pressed'),'true');await pg.locator('#check').press('Enter');await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
    }else if(q.answer.kind==='number'&&+q.answer.value>=1000){await pg.locator('#answer').fill(q.answer.value.replace(/\B(?=(\d{3})+(?!\d))/g,' '));await pg.locator('#check').press('Enter');await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();}
    else await fill(pg,q);
-   assert.match(await pg.locator('#feedback').innerText(),/Uitleg:/);const state=await saved(pg);assert.equal(state.session.results.length,1);assert.equal(state.session.results[0].helped,q.presentation==='whole-numberline');assert.equal(state.session.results[0].generatorVersion,'2.7.0');count++;
+   assert.match(await pg.locator('#feedback').innerText(),/Uitleg:/);const state=await saved(pg);assert.equal(state.session.results.length,1);assert.equal(state.session.results[0].helped,q.presentation==='whole-numberline');assert.equal(state.session.results[0].generatorVersion,generatorVersion);count++;
   }
   await ctx.close();
  }
