@@ -66,6 +66,7 @@
     <p><b>Leerdoelen.</b> Wat enzymen zijn en hoe ze werken; welke omstandigheden de werking beïnvloeden. Concreet: biokatalysator, substraat, co-enzym, actief centrum, (stereo)specificiteit, bindingen in het actieve centrum (vanderwaals, waterstofbrug, ionbinding), induced fit, E + S ⇄ ES ⇄ EP ⇄ E + P als evenwichten, activeringsenergie, pH-optimum (zijgroepen met pKz), temperatuuroptimum (verdubbeling per 10 °C, denaturatie), remming, verzadiging en eiwitstructuur.</p><p><b>pH-model.</b> In de weergave <i>pH-groepen</i> werkt het enzym als zijgroep 1 in de basische vorm en zijgroep 2 in de zure vorm is: activiteit = f(base, 1) × f(zuur, 2), met f uit de pKz. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp. pKz-waarden zoals in de gangbare tabel van aminozuren (25 °C).</p>
     <p><b>Het deeltjesbeeld.</b> Schematisch: vormen zijn symbolen, geen moleculen. Een enzym bindt alleen een substraat met de passende 'sleutel'. Hogere temperatuur: deeltjes bewegen sneller en een gebonden substraat wordt sneller omgezet (ruwweg × 2 per 10 °C). Boven de denaturatietemperatuur ontvouwen enzymen blijvend. Een pH ver van het optimum vervormt het actieve centrum; dat is in dit model omkeerbaar (in werkelijkheid niet altijd). Het beeld gebruikt de bewegingsregels van het gedeelde deeltjesvat.</p>
     <p><b>Getallen.</b> Optima en denaturatietemperaturen zijn orde van grootte (bijvoorbeeld pepsine pH ≈ 2, speekselamylase pH ≈ 7, menselijke enzymen ≈ 37 °C). Energiediagrammen en grafieken gebruiken voorbeeldwaarden. Verzadiging: v = V<sub>max</sub>·[S]/(K<sub>m</sub> + [S]) met K<sub>m</sub> = 2 mmol/L.</p>
+    <p><b>Echte enzymen.</b> Eigen weergave (Oefenlab) van coördinaten uit de Protein Data Bank: adenylaatkinase open (4AKE; Müller e.a., <i>Structure</i> 1996) en gesloten (1AKE; Müller &amp; Schulz, <i>J. Mol. Biol.</i> 1992), HIV-1-protease met remmer (1HVR; Lam e.a., <i>Science</i> 1994). PDB-coördinaten zijn vrij te gebruiken (CC0). Gesloten adenylaatkinase is getekend zonder het gebonden substraat.</p>
     <p><b>Examenopgaven.</b> Eigen opgaven in de stijl van het centraal examen, geen echte examenopgaven. Een getal binnen 2 % telt als goed; significantie wordt niet beoordeeld.</p>
   </details>
 </div>
@@ -501,6 +502,20 @@ function toonStructuur({ stand = 'tertiair' } = {}) {
   legenda([]);
 }
 
+/* echte enzymen: eigen weergave van PDB-structuren */
+function toonEcht({ welk = 'beide' } = {}) {
+  BEELD.soort = 'echt';
+  stopVat(); cancelAnimationFrame(CU.raf); clearInterval(CU.stapTimer);
+  $('#vatwrap').hidden = true; $('#svgwrap').hidden = false; $('#pauze').hidden = true;
+  const adk = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+      <figure style="margin:0"><img src="img/adenylaatkinase-open.png" alt="Adenylaatkinase in de open vorm: het gele en het rode deel staan van de kern af." style="width:100%;height:auto"><figcaption class="small"><b>open</b>: zonder substraat</figcaption></figure>
+      <figure style="margin:0"><img src="img/adenylaatkinase-gesloten.png" alt="Adenylaatkinase in de gesloten vorm: het gele en het rode deel zijn over het actieve centrum gevouwen." style="width:100%;height:auto"><figcaption class="small"><b>gesloten</b>: substraat gebonden (niet getekend)</figcaption></figure></div>`;
+  const hiv = `<figure style="margin:0;text-align:center"><img src="img/hiv-protease-remmer.png" alt="Doorsnede van HIV-protease: twee blauwe eiwitketens met in het midden een gele remmer in het actieve centrum." style="width:100%;height:auto;max-width:440px"><figcaption class="small">HIV-protease (doorsnede) met een <b>remmer</b> (geel) in het actieve centrum</figcaption></figure>`;
+  $('#svgwrap').innerHTML = `<div style="display:grid;gap:10px">${welk !== 'hiv' ? adk : ''}${welk !== 'adk' ? hiv : ''}</div>`;
+  $('#legenda').innerHTML = welk === 'hiv' ? '<span><i class="dot" style="background:#9ec5e8"></i>eiwitketen 1</span><span><i class="dot" style="background:#7aa3d1"></i>eiwitketen 2</span><span><i class="dot" style="background:#fccc1a"></i>remmer</span>'
+    : '<span><i class="dot" style="background:#9ec5e8"></i>kern</span><span><i class="dot" style="background:#f5d173"></i>LID-deel</span><span><i class="dot" style="background:#f29e9e"></i>NMP-deel</span>' + (welk === 'beide' ? '<span><i class="dot" style="background:#fccc1a"></i>remmer</span>' : '');
+}
+
 /* close-up: één enzym in vier stappen (E + S ⇄ ES ⇄ EP ⇄ E + P) */
 const CU = { raf: 0, t: 0, laatst: null, vast: null, labels: true };
 const FASEN = [
@@ -617,7 +632,7 @@ function toonBeeld(b, extra = {}) {
 }
 
 /* ---------- weergavekeuze bij het beeld (alleen bij Vrij proberen) ---------- */
-const VIEWS = [['vat', 'Deeltjes'], ['eenenzym', 'Eén enzym'], ['energie', 'Energie'], ['temperatuur', 'Temperatuur'], ['pH', 'pH'], ['zijgroepen', 'pH-groepen'], ['verzadiging', 'Verzadiging'], ['structuur', 'Eiwit']];
+const VIEWS = [['vat', 'Deeltjes'], ['eenenzym', 'Eén enzym'], ['echt', 'Echt enzym'], ['energie', 'Energie'], ['temperatuur', 'Temperatuur'], ['pH', 'pH'], ['zijgroepen', 'pH-groepen'], ['verzadiging', 'Verzadiging'], ['structuur', 'Eiwit']];
 function syncViews() {
   $('#views').innerHTML = TAB === 'vrij' ? VIEWS.map(([id, t]) => `<button type="button" class="chipbtn" data-view="${id}" aria-pressed="${BEELD.soort === id}">${t}</button>`).join('') : '';
   $('#views').querySelectorAll('[data-view]').forEach(b => b.onclick = () => { V.view = b.dataset.view; bewaarV(); tekenVrijBeeld(); });
@@ -900,6 +915,7 @@ function tekenVrijBeeld() {
   else if (V.view === 'temperatuur') { toonT({ enzym: V.enzym, markeer: vat.T, alle: true }); caption(`activiteit bij ${Math.round(vat.T)} °C: ${Math.round(100 * activiteitT(vat.T, e))} %`, 'Eerst omhoog: deeltjes bewegen sneller. Boven het optimum steil omlaag: het enzym denatureert.'); }
   else if (V.view === 'pH') { toonPh({ enzym: V.enzym, markeer: vat.pH, alle: true }); caption(`activiteit bij pH ${fmt(vat.pH, 1)}: ${Math.round(100 * activiteitPh(vat.pH, e))} %`, 'Elk enzym heeft een eigen pH-optimum, passend bij de plek waar het werkt.'); }
   else if (V.view === 'eenenzym') { toonEenEnzym(); }
+  else if (V.view === 'echt') { toonEcht(); caption('Zo zien echte enzymen eruit', 'Elk bolletje is een atoom. Boven: adenylaatkinase sluit zich als het substraat bindt (induced fit). Onder: een remmer zit vast in het actieve centrum van HIV-protease.'); }
   else if (V.view === 'zijgroepen') { toonZijgroepen({ g1: V.g1, g2: V.g2, pH: vat.pH }); caption(`optimum ≈ pH ${fmt((ZIJGROEPEN[V.g1].pKz + ZIJGROEPEN[V.g2].pKz) / 2, 1)}`, 'Het enzym werkt als beide zijgroepen de goede lading hebben. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp.'); }
   else if (V.view === 'verzadiging') { toonVerzadiging(); caption('v = Vmax·[S] / (Km + [S])', 'Bij veel substraat zijn alle actieve centra bezet: meer substraat helpt dan niet meer (verzadiging). Meer enzym verhoogt het maximum.'); }
   else { const kapot = vat.telling().kapot > 0; toonStructuur({ stand: kapot ? 'gedenatureerd' : 'tertiair' }); caption('Een enzym is een eiwit', kapot ? 'In het vat zijn enzymen gedenatureerd: de vouwing is weg, de keten is nog heel.' : 'De vouwing van de keten maakt het actieve centrum.'); }
@@ -915,6 +931,7 @@ const WALK = [
   { t: 'Het actieve centrum', p: 'Het substraat bindt in een holte van het enzym: het <b>actieve centrum</b>. Alleen een deeltje met de passende vorm en lading bindt. Daarom is een enzym <b>specifiek</b>. Vaak is het ook <b>stereospecifiek</b>: van spiegelbeeld- of cis-trans-isomeren zet het er maar één om.', b: () => toonPas({ vorm: 'vierkant', kandidaten: [{ soort: 'pas', label: 'A' }, { soort: 'spiegel', label: 'B' }, { soort: 'anders', label: 'C' }], onthuld: true }) },
   { t: 'Vier stappen: E + S ⇄ ES ⇄ EP ⇄ E + P', p: 'Het substraat bindt: het <b>enzym-substraatcomplex</b> (ES). Daarbij verandert het enzym iets van vorm (<b>induced fit</b>). In het enzym-productcomplex (EP) is een atoombinding verbroken. Dan laten de producten los. Alle stappen zijn <b>evenwichten</b>.', b: () => toonEenEnzym() },
   { t: 'Hoe zit het substraat vast?', p: 'In het actieve centrum houden <b>vanderwaalsbindingen</b>, <b>waterstofbruggen</b> en <b>ionbindingen</b> het substraat vast. Die bindingen verzwakken een atoombinding in het substraat: zo gaat de reactie sneller.', b: () => toonEenEnzym({ fase: 1 }) },
+  { t: 'Een echt enzym sluit zich', p: 'Zo ziet een echt enzym eruit; elk bolletje is een atoom. Adenylaatkinase heeft twee beweeglijke delen (geel en rood). Als de substraten binden, klappen die delen dicht over het actieve centrum: <b>induced fit</b>.', b: () => toonEcht({ welk: 'adk' }) },
   { t: 'Veel enzymen tegelijk', p: 'In een oplossing werken veel enzymen tegelijk. Elk enzym zet steeds opnieuw substraat om. Kijk naar het gele kringetje en naar de grafiek met het product.', b: () => toonVat({ enzym: 'lactase', nE: 5, nS: 18 }) },
   { t: 'Lagere activeringsenergie', p: 'Een enzym geeft de reactie een andere route met een lagere <b>activeringsenergie</b>. Daardoor verloopt de reactie sneller. Het energieverschil tussen beginstoffen en producten verandert niet.', b: () => toonEnergie() },
   { t: 'Temperatuur', p: 'Bij hogere temperatuur bewegen deeltjes sneller en botsen ze vaker: de reactie gaat sneller. Boven het <b>optimum</b> gaat de activiteit steil omlaag: het enzym denatureert.', b: () => toonT({ enzym: 'amylase', alle: true }) },
@@ -922,6 +939,7 @@ const WALK = [
   { t: 'pH-optimum', p: 'Elk enzym heeft een <b>pH-optimum</b>. Pepsine werkt in de zure maag (pH ≈ 2), speekselamylase bij pH ≈ 7.', b: () => toonPh({ enzym: 'pepsine', alle: true }) },
   { t: 'Waarom de pH uitmaakt', p: 'Zijgroepen in het enzym nemen H⁺ op of staan H⁺ af. Bij een lage pH wordt –COO⁻ ongeladen –COOH; bij een hoge pH wordt –NH₃⁺ ongeladen –NH₂. Dan verdwijnen <b>ionbindingen</b> en verandert de vorm. Het enzym werkt tussen de twee <b>pKz</b>-waarden.', b: () => toonZijgroepen({ g1: 'asp', g2: 'lys', pH: 7 }) },
   { t: 'Remmers', p: 'Een <b>remmer</b> lijkt op het substraat en bezet het actieve centrum zonder te reageren. De reactie gaat trager. Meer substraat verdringt de remmer (competitieve remming).', b: () => toonVat({ enzym: 'amylase', nE: 5, nS: 10, nI: 8 }) },
+  { t: 'Een echte remmer', p: 'Dit is een doorsnede van HIV-protease, een enzym van het hiv-virus. In het actieve centrum zit een <b>remmer</b> (geel): een medicijn dat precies in de holte past en het enzym blokkeert.', b: () => toonEcht({ welk: 'hiv' }) },
   { t: 'Reactiesnelheid', p: 'De snelheid is de helling van de grafiek van product tegen tijd. Meer enzym: steiler begin, evenveel product. Meer substraat: uiteindelijk meer product.', b: () => toonVerloop({ basis: { k: 0.06, eind: 10 }, krommen: [{ k: 0.12, eind: 10, label: 'A', ok: true }, { k: 0.06, eind: 20, label: 'B' }, { k: 0.025, eind: 10, label: 'C' }], onthuld: false }) },
   { t: 'Verzadiging', p: 'Bij veel substraat zijn alle actieve centra bezet. De snelheid kan dan niet verder stijgen: <b>verzadiging</b>. Met meer enzym ligt het maximum hoger.', b: () => toonVerzadiging() },
   { t: 'Enzymen zijn eiwitten', p: 'De <b>primaire structuur</b> is de volgorde van aminozuren (peptidebindingen). De <b>secundaire structuur</b>: helix en plaat (waterstofbruggen). De <b>tertiaire structuur</b>: de 3D-vouwing (bindingen tussen zijketens). Bij denaturatie blijft alleen de primaire structuur over.', b: () => toonStructuur({ stand: 'tertiair' }) }
