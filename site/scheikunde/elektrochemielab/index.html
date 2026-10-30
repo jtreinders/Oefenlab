@@ -33,6 +33,9 @@
 .schuif{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:8px;align-items:center}
 .schuif output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 @media (max-width:520px){.exlist li{grid-template-columns:minmax(0,1fr)}}
+.legUit>summary::-webkit-details-marker{display:none}
+.legUit[open]>summary{background:var(--vak);border-color:var(--vak);color:#fff}
+.legUit ol,.legUit ul{margin:0;padding-left:1.3em;display:grid;gap:4px}
 </style>
 </head>
 <body data-vak="scheikunde">
@@ -98,7 +101,7 @@ import {
   KOPPELS, KOPPEL_IDS, koppelNaam, ZOUTEN, zoutPast, ELEKTRODE_KLEUR,
   CELLEN, CEL, eigenCel, celToestand,
   BRANDSTOFFEN, perKg, perL, perM3, co2PerMJ, chVerhouding, ACCU_DICHTHEID,
-  LEVELS, maakVraag, EXAMENS, maakExamen
+  LEVELS, maakVraag, EXAMENS, maakExamen, legUit
 } from './elektrokern.js';
 import { assessFreePEMReaction } from './pem-reactieinvoer.js';
 
@@ -741,8 +744,23 @@ function vrijCellenHTML() {
       ${zb ? `<button type="button" class="btn sec" id="vbrug" aria-pressed="${V.brug}">${V.brug ? 'Zoutbrug weghalen' : 'Zoutbrug plaatsen'}</button>` : ''}
       <button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div>
+    ${legUitHTML(cel)}
     </section>
     ${loopt ? celTabelHTML(cel, st) : ''}`;
+}
+function legUitHTML(cel) {
+  const u = legUit(cel);
+  if (!u) return '';
+  const laden = V.richting === 'laden' || cel.extern;
+  const lijst = (titel, regels, aan) => regels?.length ? `<h3 style="font-size:1.15rem;margin-top:6px">${titel}${aan ? ' <span class="tag">nu gekozen</span>' : ''}</h3><ol>${regels.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : '';
+  return `<details class="uitklap legUit" id="leguit" ${V.legUit ? 'open' : ''}>
+    <summary class="btn sec" style="display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer">Leg uit</summary>
+    <div class="context" style="margin-top:10px">
+      ${u.intro ? `<p>${esc(u.intro)}</p>` : ''}
+      ${lijst(cel.extern ? 'Wat gebeurt er bij elektrolyse?' : 'Stroom leveren (ontladen)', u.ontladen, !laden && !!u.laden)}
+      ${lijst('Opladen', u.laden, laden && !!u.laden)}
+      ${u.waarom?.length ? `<h3 style="font-size:1.15rem;margin-top:6px">Goed om te weten</h3><ul>${u.waarom.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    </div></details>`;
 }
 function celTabelHTML(cel, st) {
   const r = st.reacties, neg = cel[cel.neg].elektrode, pos = cel[cel.neg === 'L' ? 'R' : 'L'].elektrode;
@@ -788,6 +806,7 @@ function koppelVrijCellen() {
   $('#eZ')?.addEventListener('change', e => { V.zout = e.target.value; herbouw(); });
   $('#left').querySelectorAll('[data-richting]').forEach(b => b.onclick = () => { V.richting = b.dataset.richting; V.draad = false; V.onthuld = false; V.voorspel = ''; bewaarV(); renderVrij(); });
   $('#vpred')?.addEventListener('change', e => { V.voorspel = e.target.value; });
+  $('#leguit')?.addEventListener('toggle', e => { V.legUit = e.target.open; });
   const cel = huidigeCel(), zb = cel.scheiding === 'zoutbrug';
   const na = () => {
     const st = celToestand(cel, V.richting);

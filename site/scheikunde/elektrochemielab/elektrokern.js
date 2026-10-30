@@ -902,3 +902,163 @@ export function maakExamen(id, r = maakToeval()) {
   if (!e) throw new RangeError('Onbekende examenopgave.');
   return { id: e.id, titel: e.titel, onderwerp: e.onderwerp, beeld: e.beeld, ...e.maak(r) };
 }
+
+/* =====================================================================
+   LEG UIT: stap-voor-stap uitleg per cel (Vrij proberen)
+   Elke uitleg: { ontladen:[zinnen], laden:[zinnen]?, waarom:[zinnen]? }
+   ===================================================================== */
+const VASTE_UITLEG = {
+  zinkbruinsteen: {
+    intro: 'In een staafbatterij is de zinken buitenkant de min-pool. In het midden zit een grafietstaaf met bruinsteen (MnO₂) eromheen: de plus-pool. Daartussen zit een vochtige pasta met NH₄Cl.',
+    ontladen: [
+      'Aan het zink (−) geeft zink elektronen af en lost op: Zn → Zn²⁺ + 2 e⁻. Zink is de reductor.',
+      'De elektronen gaan door het apparaat (de draad) naar de grafietstaaf.',
+      'Aan de plus-pool neemt bruinsteen de elektronen op: MnO₂ + H₂O + e⁻ → MnO(OH) + OH⁻. MnO₂ is de oxidator.',
+      'In de pasta bewegen NH₄⁺-ionen naar de plus-pool en Cl⁻-ionen naar het zink. Zo blijft alles neutraal.',
+      'De batterij levert ongeveer 1,5 V.'
+    ],
+    waarom: ['De Zn²⁺-ionen lossen op in de pasta en blijven niet aan het zink zitten. Daardoor kun je de reactie niet terugdraaien: deze batterij is niet oplaadbaar.']
+  },
+  reddingsvest: {
+    intro: 'Aan het lampje zitten een magnesiumstrip en een koperstrip met een laagje vast CuCl. Zolang het vest droog is, gebeurt er niets.',
+    ontladen: [
+      'In zee wordt het zeewater de elektrolyt: de ionen erin sluiten de stroomkring.',
+      'Aan de magnesiumstrip (−) geeft magnesium elektronen af: Mg → Mg²⁺ + 2 e⁻. Magnesium is de reductor.',
+      'De elektronen lopen door het lampje naar de koperstrip.',
+      'Aan de koperstrip (+) neemt CuCl de elektronen op: CuCl + e⁻ → Cu + Cl⁻. CuCl is de oxidator.',
+      'In het zeewater bewegen Na⁺-ionen naar de koperstrip en Cl⁻-ionen naar het magnesium.',
+      'Bronspanning: 0,12 − (−2,37) = 2,49 V.'
+    ],
+    waarom: ['Het magnesium lost op in het zeewater. Je kunt deze batterij niet opladen; hij is bedoeld voor één keer.']
+  },
+  lood: {
+    intro: 'Een loodaccu heeft een plaat van lood (Pb) en een plaat van lood(IV)oxide (PbO₂) in zwavelzuur. Het zwavelzuur (H⁺ en SO₄²⁻) is de elektrolyt.',
+    ontladen: [
+      'Aan de loodplaat (−) geeft lood elektronen af en reageert met sulfaationen tot vast loodsulfaat: Pb + SO₄²⁻ → PbSO₄ + 2 e⁻. Lood is de reductor.',
+      'De elektronen lopen door de draad naar de PbO₂-plaat en laten onderweg het apparaat werken.',
+      'Aan de PbO₂-plaat (+) worden de elektronen opgenomen: PbO₂ + 4 H⁺ + SO₄²⁻ + 2 e⁻ → PbSO₄ + 2 H₂O. PbO₂ is de oxidator.',
+      'In het zuur bewegen H⁺-ionen naar de plus-plaat en SO₄²⁻-ionen naar de min-plaat. Een zoutbrug is niet nodig.',
+      'Beide platen raken bedekt met PbSO₄. Het zuur wordt verbruikt en er ontstaat water: de dichtheid van het zuur daalt.',
+      'Bronspanning: 1,69 − (−0,36) = 2,05 V per cel.'
+    ],
+    laden: [
+      'Sluit plus van de lader aan op plus van de accu (de PbO₂-plaat) en min op min.',
+      'De lader moet meer dan 2,05 V leveren. Dan dwingt hij de reacties de andere kant op: dat heet elektrolyse.',
+      'Aan de loodplaat (−) duwt de lader elektronen erin: PbSO₄ + 2 e⁻ → Pb + SO₄²⁻.',
+      'Aan de PbO₂-plaat (+) trekt de lader elektronen weg: PbSO₄ + 2 H₂O → PbO₂ + 4 H⁺ + SO₄²⁻ + 2 e⁻.',
+      'De platen zijn weer Pb en PbO₂ en er ontstaat weer zwavelzuur: de dichtheid stijgt.'
+    ],
+    waarom: ['PbSO₄ is een vaste stof die op de platen blijft zitten. Bij opladen ligt het dus precies waar het terug moet.', 'De platen houden hun naam: de loodplaat blijft min, de PbO₂-plaat blijft plus. Alleen de reacties en de stroomrichting draaien om.']
+  },
+  nimh: {
+    intro: 'Een NiMH-accu (oplaadbare AA-batterij) heeft een negatieve elektrode van een metaal M dat waterstof vasthoudt (MH) en een positieve elektrode met NiO(OH). Daartussen zit een gel met kaliloog (K⁺ en OH⁻).',
+    ontladen: [
+      'Aan de MH-elektrode (−) staat het metaalhydride elektronen af: MH + OH⁻ → M + H₂O + e⁻. MH is de reductor.',
+      'De elektronen gaan door het apparaat naar de NiO(OH)-elektrode.',
+      'Aan de NiO(OH)-elektrode (+) worden ze opgenomen: NiO(OH) + H₂O + e⁻ → Ni(OH)₂ + OH⁻. NiO(OH) is de oxidator.',
+      'In de gel bewegen OH⁻-ionen naar de min-kant en K⁺-ionen naar de plus-kant.',
+      'De accu levert ongeveer 1,2 V.'
+    ],
+    laden: [
+      'De lader duwt elektronen in de min-kant: M + H₂O + e⁻ → MH + OH⁻.',
+      'De lader trekt elektronen weg uit de plus-kant: Ni(OH)₂ + OH⁻ → NiO(OH) + H₂O + e⁻.',
+      'Daarna kan de accu weer stroom leveren.'
+    ],
+    waarom: ['Alle stoffen die reageren blijven vast aan de elektroden of zitten in de gel. Daarom kun je de reacties honderden keren omdraaien.']
+  },
+  liion: {
+    intro: 'In een lithiumionaccu (telefoon, laptop) zitten lithiumatomen tussen de lagen van grafiet (LiC₆) aan de min-kant. De plus-kant is kobaltoxide (CoO₂). Ertussen zit een scheider met een elektrolyt die Li⁺ doorlaat.',
+    ontladen: [
+      'Aan de grafietkant (−) staat lithium een elektron af en wordt Li⁺: LiC₆ → C₆ + Li⁺ + e⁻.',
+      'Het elektron gaat door het apparaat naar de kobaltoxidekant.',
+      'Het Li⁺-ion gaat door de elektrolyt naar dezelfde kant.',
+      'Aan de kobaltoxidekant (+) komen ze samen: CoO₂ + Li⁺ + e⁻ → LiCoO₂.',
+      'De accu levert ongeveer 3,6 V.'
+    ],
+    laden: [
+      'De lader trekt elektronen weg uit de plus-kant: LiCoO₂ → CoO₂ + Li⁺ + e⁻.',
+      'De Li⁺-ionen gaan terug door de elektrolyt naar het grafiet.',
+      'Aan de min-kant schuiven ze weer tussen de grafietlagen: C₆ + Li⁺ + e⁻ → LiC₆.'
+    ],
+    waarom: ['De Li⁺-ionen pendelen alleen heen en weer tussen de twee kanten en blijven in de accu. Daardoor is hij vaak op te laden.']
+  },
+  pem: {
+    intro: 'Een waterstofbrandstofcel heeft twee poreuze koolstofelektroden met een membraan ertussen. Het membraan laat alleen H⁺-ionen door. Links komt waterstof binnen, rechts zuurstof.',
+    ontladen: [
+      'Aan de waterstofkant (−) staat waterstof elektronen af: H₂ → 2 H⁺ + 2 e⁻. Waterstof is de brandstof en de reductor.',
+      'De elektronen kunnen niet door het membraan. Ze gaan via de draad naar de zuurstofkant en laten onderweg de motor draaien.',
+      'De H⁺-ionen gaan door het membraan naar de zuurstofkant.',
+      'Aan de zuurstofkant (+) komen zuurstof, H⁺ en elektronen samen tot water: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O. Zuurstof is de oxidator.',
+      'Totaal: 2 H₂ + O₂ → 2 H₂O. Dat is dezelfde reactie als de verbranding van waterstof, maar nu krijg je vooral elektrische energie.',
+      'Bronspanning: 1,23 − 0,00 = 1,23 V.'
+    ],
+    waarom: ['Een brandstofcel raakt niet leeg zolang je waterstof en zuurstof blijft aanvoeren. Je laadt hem niet op; je tankt.', 'Het membraan houdt de gassen gescheiden. Zonder membraan zouden waterstof en zuurstof direct (en explosief) met elkaar reageren.']
+  },
+  methanol: {
+    intro: 'Een methanolbrandstofcel lijkt op een waterstofbrandstofcel. Alleen komt aan de min-kant methanol met water binnen.',
+    ontladen: [
+      'Aan de methanolkant (−) reageert methanol met water: CH₃OH + H₂O → CO₂ + 6 H⁺ + 6 e⁻. Methanol is de reductor. CO₂ gaat de cel uit.',
+      'De elektronen gaan via de draad naar de zuurstofkant.',
+      'De H⁺-ionen gaan door het membraan naar de zuurstofkant.',
+      'Aan de zuurstofkant (+): O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O.',
+      'Om de elektronen gelijk te maken neem je de methanolreactie × 2 en de zuurstofreactie × 3 (12 e⁻). Na optellen en wegstrepen: 2 CH₃OH + 3 O₂ → 2 CO₂ + 4 H₂O.'
+    ],
+    waarom: ['De totaalreactie is de verbranding van methanol. Het verschil: de energie komt vrij als elektrische energie in plaats van vooral als warmte.']
+  },
+  elektrolyse: {
+    intro: 'Bij elektrolyse van water staan twee platina-elektroden in water met een beetje Na₂SO₄, zodat het water stroom geleidt. Een spanningsbron levert de energie.',
+    ontladen: [
+      'De pluspool van de bron trekt elektronen weg uit de positieve elektrode. Daar reageert water: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. Er ontstaan zuurstofbelletjes.',
+      'De bron duwt de elektronen naar de negatieve elektrode.',
+      'Daar nemen watermoleculen de elektronen op: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. Er ontstaan waterstofbelletjes.',
+      'In de oplossing bewegen Na⁺-ionen naar de negatieve elektrode en SO₄²⁻-ionen naar de positieve elektrode.',
+      'Totaal: 2 H₂O → 2 H₂ + O₂. Er ontstaat twee keer zoveel waterstof als zuurstof.'
+    ],
+    waarom: ['Water ontleedt niet vanzelf. De bron moet minstens 1,23 V leveren; in de praktijk meer.', 'Het is het omgekeerde van een brandstofcel. Zo kun je met stroom uit zon en wind waterstof maken en energie opslaan.']
+  }
+};
+
+/** Uitleg voor een cel uit twee redoxkoppels (Daniellcel, koper–zilver, eigen cel). */
+function koppelUitleg(cel) {
+  if (cel.geenStroom) return { intro: 'Je hebt twee keer hetzelfde redoxkoppel gekozen.', ontladen: ['Er is geen stof die sterker oxideert dan de andere. Er is dus geen bronspanning en er loopt geen stroom.'] };
+  const O = KOPPELS[cel.oxidator], R = KOPPELS[cel.reductor], Z = ZOUTEN[cel.zout];
+  const negEl = R.elektrode, posEl = O.elektrode;
+  const zin = (k, rol) => (KOPPELS[k].elektrode === 'Pt' ? `de platina-elektrode (die doet zelf niet mee)` : `de ${KOPPELS[k].naam}staaf`);
+  const regels = [
+    `Zoek in de tabel de sterkste oxidator en de sterkste reductor. De sterkste oxidator is ${O.ox} (V₀ = ${volt(O.V0)}). De sterkste reductor is ${R.red} (V₀ = ${volt(R.V0)}).`,
+    `In de halfcel met ${R.red} staat de reductor elektronen af aan ${zin(cel.reductor)}: ${cel.ontladen.neg}. Die elektrode wordt de negatieve elektrode (−).`,
+    `De elektronen lopen door de draad van ${negEl} naar ${posEl}. Elektronen gaan nooit door de zoutbrug.`,
+    `In de andere halfcel neemt ${O.ox} de elektronen op aan ${zin(cel.oxidator)}: ${cel.ontladen.pos}. Dat is de positieve elektrode (+).`,
+    `In de halfcel van de reductor ontstaan positieve ionen (of verdwijnen negatieve). In de halfcel van de oxidator verdwijnt positieve lading. Daarom gaan in de zoutbrug de ${Z.min}-ionen naar de ${R.naam}kant en de ${Z.plus}-ionen naar de ${O.naam}kant. Zo blijven beide oplossingen neutraal.`,
+    `Totaalreactie: ${cel.ontladen.totaal}.`,
+    `Bronspanning: ΔV₀ = ${fmt(O.V0)} − (${fmt(R.V0)}) = ${fmt(cel.V)} V.`
+  ];
+  const waarom = [...(cel.waarnemingen || [])];
+  waarom.push('Zonder zoutbrug hoopt lading zich op en stopt de stroom meteen.');
+  if (cel.tip) waarom.push(cel.tip);
+  return { intro: `Deze cel heeft twee halfcellen: ${R.oplNaam} en ${O.oplNaam}.`, ontladen: regels, waarom };
+}
+
+/** Geeft de uitleg bij een cel, of null. */
+export function legUit(cel) {
+  if (!cel) return null;
+  if (VASTE_UITLEG[cel.id]) return VASTE_UITLEG[cel.id];
+  if (cel.koppels || cel.geenStroom) {
+    if (cel.id === 'ijzercel') {
+      return {
+        intro: 'Links staat een platina-elektrode in een oplossing van ijzer(III)chloride en ijzer(II)chloride. Rechts staat een ijzerstaaf in een keukenzoutoplossing. In de zoutbrug zit NaCl.',
+        ontladen: [
+          'De sterkste oxidator is Fe³⁺ (V₀ = +0,77 V). De sterkste reductor is het ijzer van de staaf (Fe²⁺/Fe: V₀ = −0,44 V).',
+          'Aan de ijzerstaaf (−) staat ijzer elektronen af en lost op: Fe → Fe²⁺ + 2 e⁻.',
+          'De elektronen lopen door de draad naar de platina-elektrode.',
+          'Aan het platina (+) nemen Fe³⁺-ionen de elektronen op: Fe³⁺ + e⁻ → Fe²⁺. Platina zelf doet niet mee; het geeft alleen de elektronen door.',
+          'In de zoutbrug gaan Cl⁻-ionen naar de ijzerstaaf en Na⁺-ionen naar het platina.',
+          'Totaal: 2 Fe³⁺ + Fe → 3 Fe²⁺. Bronspanning: 0,77 − (−0,44) = 1,21 V.'
+        ],
+        waarom: ['De ijzerstaaf wordt lichter en de gele kleur van Fe³⁺ wordt minder.']
+      };
+    }
+    return koppelUitleg(cel);
+  }
+  return null;
+}
