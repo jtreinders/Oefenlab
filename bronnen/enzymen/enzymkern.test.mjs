@@ -30,7 +30,7 @@ test('getallen lezen', () => {
 });
 test('elke gegenereerde vraag is beantwoordbaar', () => {
   const r = K.maakToeval(11);
-  for (let level = 1; level <= 8; level++) for (let i = 0; i < 80; i++) {
+  for (let level = 1; level <= 9; level++) for (let i = 0; i < 80; i++) {
     const v = K.maakVraag(level, r);
     assert.ok(v.stappen.length >= 2 && v.beeld?.soort, 'niveau ' + level);
     for (const s of v.stappen) {

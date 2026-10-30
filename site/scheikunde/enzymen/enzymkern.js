@@ -78,6 +78,21 @@ export function activiteitT(T, e) {
 }
 /** Activiteit bij een pH, 0–1. */
 export const activiteitPh = (pH, e) => Math.exp(-(((pH - e.optPh) / e.breedtePh) ** 2));
+/* Zure en basische zijgroepen (pKz bij 25 °C, zoals in de gangbare tabel van aminozuren).
+   plus: de zure vorm is positief (NH₃⁺-achtig); min: de basische vorm is negatief (COO⁻-achtig). */
+export const ZIJGROEPEN = {
+  asp: { naam: 'asparaginezuur', pKz: 3.9, zuur: '–COOH', base: '–COO⁻', soort: 'min' },
+  glu: { naam: 'glutaminezuur', pKz: 4.3, zuur: '–COOH', base: '–COO⁻', soort: 'min' },
+  his: { naam: 'histidine', pKz: 6.0, zuur: '–His-H⁺', base: '–His', soort: 'plus' },
+  cys: { naam: 'cysteïne', pKz: 8.3, zuur: '–SH', base: '–S⁻', soort: 'min' },
+  lys: { naam: 'lysine', pKz: 10.8, zuur: '–NH₃⁺', base: '–NH₂', soort: 'plus' },
+  tyr: { naam: 'tyrosine', pKz: 10.9, zuur: '–OH', base: '–O⁻', soort: 'min' },
+  arg: { naam: 'arginine', pKz: 12.5, zuur: '–Arg-H⁺', base: '–Arg', soort: 'plus' }
+};
+/** Fractie van een zijgroep in de basische vorm bij een pH. */
+export const fractieBase = (pH, pKz) => 1 / (1 + 10 ** (pKz - pH));
+/** Model: het enzym werkt als zijgroep 1 in de basische (negatieve) vorm is en zijgroep 2 in de zure (positieve) vorm. */
+export const activiteitGroepen = (pH, g1, g2) => fractieBase(pH, ZIJGROEPEN[g1].pKz) * (1 - fractieBase(pH, ZIJGROEPEN[g2].pKz));
 /** Verzadiging: beginsnelheid bij [S] (zelfde vorm als vroeger: Vmax·[S]/(Km+[S])). */
 export function beginsnelheid({ substraat, enzym, km = 2, kcat = 5 }) {
   for (const [k, v] of Object.entries({ substraat, enzym, km, kcat })) if (!Number.isFinite(v) || v < 0 || (k === 'km' && v === 0)) throw new RangeError(k);
@@ -97,10 +112,11 @@ export const LEVELS = [
   { id: 2, groep: 'Hoe werkt een enzym?', title: 'Past het in het actieve centrum?', ex: 'sleutel-slot · spiegelbeeld', desc: 'Kies welk deeltje in het actieve centrum past. Let ook op spiegelbeelden.' },
   { id: 3, groep: 'Hoe werkt een enzym?', title: 'Activeringsenergie', ex: 'Eₐ met en zonder enzym', desc: 'Lees een energiediagram af. Wat verandert een enzym wel en wat niet?' },
   { id: 4, groep: 'Omstandigheden', title: 'Temperatuur en pH', ex: 'optimum · denaturatie', desc: 'Voorspel de activiteit bij een andere temperatuur of pH. Is het effect blijvend?' },
-  { id: 5, groep: 'Omstandigheden', title: 'Remmers', ex: 'remmer bezet het actieve centrum', desc: 'Wat doet een remmer? Wat helpt er tegen een competitieve remmer?' },
-  { id: 6, groep: 'Omstandigheden', title: 'Reactiesnelheid en grafieken', ex: 'helling = snelheid', desc: 'Kies de juiste grafiek en bereken een beginsnelheid.' },
-  { id: 7, groep: 'Enzymen zijn eiwitten', title: 'Eiwitstructuur en denaturatie', ex: 'primair · secundair · tertiair', desc: 'Welke structuur gaat kapot bij denaturatie? Tel peptidebindingen.' },
-  { id: 8, groep: 'Alles samen', title: 'Alles door elkaar', ex: 'enzym · omstandigheden · eiwit', desc: 'Vragen uit alle onderdelen door elkaar.' }
+  { id: 5, groep: 'Omstandigheden', title: 'pH en zijgroepen', ex: 'pH = pKz → 50 % –COO⁻', desc: 'Waarom werkt een enzym niet bij elke pH? Reken met pKz-waarden van zijgroepen.' },
+  { id: 6, groep: 'Omstandigheden', title: 'Remmers', ex: 'remmer bezet het actieve centrum', desc: 'Wat doet een remmer? Wat helpt er tegen een competitieve remmer?' },
+  { id: 7, groep: 'Omstandigheden', title: 'Reactiesnelheid en grafieken', ex: 'helling = snelheid', desc: 'Kies de juiste grafiek, bereken een beginsnelheid en herken verzadiging.' },
+  { id: 8, groep: 'Enzymen zijn eiwitten', title: 'Eiwitstructuur en denaturatie', ex: 'primair · secundair · tertiair', desc: 'Welke structuur gaat kapot bij denaturatie? Tel peptidebindingen.' },
+  { id: 9, groep: 'Alles samen', title: 'Alles door elkaar', ex: 'enzym · omstandigheden · eiwit', desc: 'Vragen uit alle onderdelen door elkaar.' }
 ];
 
 const keuzeStap = (vraag, goedeTekst, afleiders, r, extra = {}) => {
@@ -115,7 +131,39 @@ const groot = s => s[0].toUpperCase() + s.slice(1);
 
 function vraag1(r) {
   const id = r.kies(ENZYM_IDS), e = ENZYMEN[id];
-  const type = r.int(1, 3);
+  const type = r.int(1, 5);
+  if (type === 4) {
+    return {
+      tag: 'binding', ask: `Het substraat van ${e.naam} zit vast in het actieve centrum. Het enzym verandert daarbij een beetje van vorm.`, big: 'Hoe zit het substraat vast?',
+      beeld: { soort: 'eenenzym', fase: 1 },
+      stappen: [
+        keuzeStap('Welke bindingen houden het substraat vast in het actieve centrum?', 'vanderwaalsbindingen, waterstofbruggen en ionbindingen', [
+          { t: 'atoombindingen (covalente bindingen)', uitleg: 'Het substraat moet ook weer los kunnen: het zijn zwakkere bindingen.' },
+          { t: 'peptidebindingen', uitleg: 'Peptidebindingen verbinden de aminozuren in het enzym zelf.' }], r,
+          { hint: 'Het zijn dezelfde soorten bindingen als tussen moleculen: ze kunnen ook weer loslaten.', onthul: true }),
+        keuzeStap('Hoe heet het dat het enzym van vorm verandert als het substraat bindt?', 'induced fit: het actieve centrum past zich aan het substraat aan', [
+          { t: 'denaturatie', uitleg: 'Bij denaturatie gaat de vorm blijvend kapot. Hier verandert de vorm tijdelijk en omkeerbaar.' },
+          { t: 'verzadiging', uitleg: 'Verzadiging: alle actieve centra zijn bezet.' }], r,
+          { hint: 'Kijk in het beeld: de randen van de holte sluiten om het substraat.' })
+      ], samenvatting: 'vanderwaals, H-bruggen en ionbindingen; induced fit'
+    };
+  }
+  if (type === 5) {
+    return {
+      tag: 'evenwicht', ask: `Alle stappen van een enzymreactie zijn evenwichten: E + S ⇄ ES ⇄ EP ⇄ E + P.`, big: 'Wat doet het enzym met het evenwicht?',
+      beeld: { soort: 'eenenzym', fase: 2 },
+      stappen: [
+        keuzeStap('Wat doet een enzym met de ligging van het evenwicht?', 'niets: het evenwicht stelt zich alleen sneller in', [
+          { t: 'het verschuift het evenwicht naar rechts', uitleg: 'Een katalysator versnelt heen- én teruggaande reactie even veel.' },
+          { t: 'het maakt de reactie aflopend', uitleg: 'De richting hangt af van de concentraties van S en P, niet van het enzym.' }], r,
+          { hint: 'Een enzym is een katalysator.', onthul: true }),
+        keuzeStap('Bij katalase ontwijkt het gevormde O₂. Wat betekent dat voor de reactie?', 'Het evenwicht loopt af naar rechts, omdat een product verdwijnt.', [
+          { t: 'De reactie stopt, omdat er geen product meer is.', uitleg: 'Als een product verdwijnt, reageert er juist méér substraat.' },
+          { t: 'Katalase wordt verbruikt.', uitleg: 'Een enzym wordt niet verbruikt.' }], r,
+          { hint: 'Wat doet een evenwicht als je een product weghaalt?' })
+      ], samenvatting: 'enzym: evenwicht sneller ingesteld, ligging gelijk'
+    };
+  }
   if (type === 1) {
     return {
       tag: 'begrippen', ask: `${groot(e.naam)} (${e.waar}) zet ${e.substraat} om: ${e.reactie}.`, big: 'Wie is wie?',
@@ -175,10 +223,10 @@ function vraag2(r) {
         t: `deeltje ${k.label}`,
         uitleg: k.soort === 'spiegel' ? `Deeltje ${k.label} is het spiegelbeeld. Het lijkt op het goede deeltje, maar de groepen zitten aan de verkeerde kant: het past niet.` : `Deeltje ${k.label} heeft een andere vorm. Die past niet in het actieve centrum.` })), r,
         { hint: 'Vergelijk de vorm en de plaats van de groepen met de holte in het enzym.', onthul: true }),
-      keuzeStap('Hoe heet het dat een enzym maar één soort substraat omzet?', 'specificiteit (het enzym is specifiek)', [
-        { t: 'denaturatie', uitleg: 'Denaturatie is het kapotgaan van de vorm van het eiwit.' },
-        { t: 'verzadiging', uitleg: 'Verzadiging: alle actieve centra zijn bezet.' }], r,
-        { hint: 'Elk enzym past maar op één (soort) substraat.' })
+      keuzeStap('Het enzym zet maar één van twee spiegelbeeldisomeren om. Hoe heet die eigenschap?', 'stereospecifiek', [
+        { t: 'gedenatureerd', uitleg: 'Denaturatie is het kapotgaan van de vorm van het eiwit.' },
+        { t: 'verzadigd', uitleg: 'Verzadiging: alle actieve centra zijn bezet.' }], r,
+        { hint: 'Het gaat om de ruimtelijke bouw (stereo-isomerie): spiegelbeeld- of cis-trans-isomeren.' })
     ], samenvatting: `deeltje ${goed} past; het spiegelbeeld niet`
   };
 }
@@ -274,7 +322,22 @@ function vraag4(r) {
 
 function vraag5(r) {
   const id = r.kies(ENZYM_IDS), e = ENZYMEN[id];
-  const type = r.int(1, 2);
+  const type = r.int(1, 3);
+  if (type === 3) {
+    return {
+      tag: 'remmer', ask: 'Het enzym alcoholdehydrogenase zet ethanol om, maar ook methanol. Uit methanol ontstaan giftige stoffen. Bij een methanolvergiftiging geven artsen ethanol.', big: 'Waarom helpt ethanol?',
+      beeld: { soort: 'vat', enzym: 'amylase', demo: 'remmer' },
+      stappen: [
+        keuzeStap('Waarom helpt het om ethanol te geven?', 'Ethanol bezet het actieve centrum; methanol wordt dan minder omgezet.', [
+          { t: 'Ethanol breekt methanol af.', uitleg: 'Ethanol en methanol reageren niet met elkaar. Ze strijden om het enzym.' },
+          { t: 'Ethanol denatureert het enzym.', uitleg: 'Dan zou ook ethanol niet meer worden afgebroken. Het gaat om competitie.' }], r,
+          { hint: 'Beide stoffen passen in hetzelfde actieve centrum.', onthul: true }),
+        keuzeStap('Wat volgt hieruit over de binding van ethanol aan het enzym?', 'Ethanol bindt even sterk of sterker dan methanol.', [
+          { t: 'Ethanol bindt veel zwakker dan methanol.', uitleg: 'Dan zou ethanol het methanol niet verdringen.' }], r,
+          { hint: 'Wie wint de strijd om de plek?' })
+      ], samenvatting: 'ethanol als competitieve remmer bij methanol'
+    };
+  }
   if (type === 1) {
     return {
       tag: 'remmer', ask: `Een stof R lijkt op ${e.substraat}. R bindt in het actieve centrum van ${e.naam}, maar reageert niet.`, big: 'Wat doet R?',
@@ -309,6 +372,22 @@ function vraag5(r) {
 /* Grafiekscenario's voor [P] tegen de tijd. Elke kromme: {label, k, eind} → P(t) = eind·(1 − e^(−k t)) */
 export function kromme(k, eind) { return t => eind * (1 - Math.exp(-k * t)); }
 function vraag6(r) {
+  if (r() < 0.2) {
+    return {
+      tag: 'verzadiging', ask: 'Als iemand veel alcohol drinkt, wordt de alcohol niet sneller afgebroken dan bij een beetje meer alcohol. Het lichaam breekt per uur ongeveer evenveel af.', big: 'Hoe kan dat?',
+      beeld: { soort: 'verzadiging' },
+      stappen: [
+        keuzeStap('Waarom stijgt de afbraaksnelheid niet meer?', 'Alle actieve centra van het enzym zijn bezet (verzadiging).', [
+          { t: 'Het enzym is gedenatureerd door de alcohol.', uitleg: 'Dan zou er helemaal geen afbraak meer zijn.' },
+          { t: 'Alcohol is geen substraat van een enzym.', uitleg: 'Alcohol wordt juist door enzymen afgebroken.' }], r,
+          { hint: 'Kijk in de grafiek: bij veel substraat vlakt de lijn af.', onthul: true }),
+        keuzeStap('Wat zou de afbraak wél versnellen?', 'meer enzym', [
+          { t: 'nog meer alcohol', uitleg: 'Het enzym werkt al op volle snelheid.' },
+          { t: 'koffie drinken', uitleg: 'Dat verandert de hoeveelheid enzym niet.' }], r,
+          { hint: 'Wat bepaalt het maximum in de grafiek?' })
+      ], samenvatting: 'verzadiging: alle actieve centra bezet'
+    };
+  }
   if (r() < 0.55) {
     const scenario = r.kies(['meerEnzym', 'meerSubstraat', 'remmer', 'gekookt', 'kouder']);
     const basis = { k: 0.06, eind: 10 };
@@ -395,9 +474,59 @@ function vraag7(r) {
   };
 }
 
-const MAKERS = { 1: vraag1, 2: vraag2, 3: vraag3, 4: vraag4, 5: vraag5, 6: vraag6, 7: vraag7 };
+function vraagZ(r) {
+  const type = r.int(1, 3);
+  if (type === 1) {
+    const g = r.kies(['asp', 'glu', 'his', 'cys', 'lys']), z = ZIJGROEPEN[g];
+    const d = r.kies([-2, -1, 0, 1, 2]), pH = Math.round((z.pKz + d) * 10) / 10;
+    const pct = 100 * fractieBase(pH, z.pKz);
+    return {
+      tag: 'pKz', ask: `De zijgroep van ${z.naam} (${z.zuur} ⇄ ${z.base} + H⁺) heeft pKz = ${fmt(z.pKz, 1)}. De pH is ${fmt(pH, 1)}.`, big: `Hoeveel procent is ${z.base}?`,
+      beeld: { soort: 'zijgroepen', g1: z.soort === 'min' ? g : 'asp', g2: z.soort === 'plus' ? g : 'lys', pH, verborgen: true },
+      stappen: [
+        keuzeStap(`In welke vorm komt de zijgroep vooral voor bij pH ${fmt(pH, 1)}?`, d < 0 ? `vooral als ${z.zuur} (zure vorm)` : d > 0 ? `vooral als ${z.base} (basische vorm)` : 'evenveel van beide', [
+          `vooral als ${z.zuur} (zure vorm)`, `vooral als ${z.base} (basische vorm)`, 'evenveel van beide'].map(t => ({ t, uitleg: 'pH < pKz: vooral de zure vorm. pH > pKz: vooral de basische vorm. pH = pKz: evenveel.' })), r,
+          { hint: 'Vergelijk de pH met de pKz.' }),
+        { soort: 'getal', vraag: `Hoeveel procent is in de vorm ${z.base}?`, eenheid: '%', antwoord: pct, tol: 0.03,
+          hint: `[B]/[HB] = 10^(pH − pKz) = 10^${fmt(pH - z.pKz, 1)}. Reken dat om naar een percentage van het totaal.`,
+          diagnose: w => (klopt(w, 100 - pct, 0.03) ? 'Dat is het percentage in de zure vorm.' : null),
+          goedTekst: `[B]/[HB] = ${fmtSig(10 ** (pH - z.pKz), 2)} → ${fmtSig(pct, 2)} % ${z.base}`, onthul: true }
+      ], samenvatting: `${z.naam} bij pH ${fmt(pH, 1)}: ${fmtSig(pct, 2)} % ${z.base}`
+    };
+  }
+  if (type === 2) {
+    const g1 = r.kies(['asp', 'glu', 'his']), g2 = r.kies(['lys', 'arg', 'cys', 'tyr'].filter(x => ZIJGROEPEN[x].pKz > ZIJGROEPEN[g1].pKz + 2));
+    const z1 = ZIJGROEPEN[g1], z2 = ZIJGROEPEN[g2], opt = (z1.pKz + z2.pKz) / 2;
+    const p1 = z1.soort === 'min' ? z1.base : z1.base, p2 = z2.soort === 'plus' ? z2.zuur : z2.zuur;
+    return {
+      tag: 'pH-optimum', ask: `In het actieve centrum werkt een enzym alleen als ${z1.naam} als ${z1.base} voorkomt (pKz = ${fmt(z1.pKz, 1)}) én ${z2.naam} als ${z2.zuur} (pKz = ${fmt(z2.pKz, 1)}).`, big: 'Waar ligt het pH-optimum?',
+      beeld: { soort: 'zijgroepen', g1, g2, verborgen: true },
+      stappen: [
+        keuzeStap('Wat gebeurt er bij een heel lage pH?', `${z1.naam} neemt H⁺ op en wordt ${z1.zuur}: het enzym werkt niet meer goed`, [
+          { t: `${z2.naam} staat H⁺ af en wordt ${z2.base}`, uitleg: 'Bij lage pH (veel H⁺) nemen groepen juist H⁺ op.' },
+          { t: 'er verandert niets aan de zijgroepen', uitleg: 'Zijgroepen met een pKz nemen H⁺ op of staan H⁺ af als de pH verandert.' }], r,
+          { hint: 'Bij een lage pH zijn er veel H⁺-ionen. Welke groep neemt er een op?', onthul: true }),
+        { soort: 'getal', vraag: 'Bij welke pH is de activiteit het grootst? (gemiddelde van de twee pKz-waarden)', eenheid: '', antwoord: opt, tol: 0.06, abs: true,
+          hint: 'Het optimum ligt midden tussen de twee pKz-waarden.', goedTekst: `(${fmt(z1.pKz, 1)} + ${fmt(z2.pKz, 1)}) / 2 = ${fmt(opt, 2)}` }
+      ], samenvatting: `${z1.naam} en ${z2.naam}: optimum ≈ pH ${fmt(opt, 1)}`
+    };
+  }
+  const smal = r() < 0.5;
+  return {
+    tag: 'pH-optimum', ask: `Bij enzym X liggen de pKz-waarden van de twee belangrijke zijgroepen ${smal ? 'dicht bij elkaar' : 'ver uit elkaar'}.`, big: 'Hoe ziet de pH-curve eruit?',
+    beeld: { soort: 'zijgroepen', g1: smal ? 'glu' : 'asp', g2: smal ? 'his' : 'lys', verborgen: true },
+    stappen: [
+      keuzeStap('Welk pH-optimum verwacht je?', smal ? 'een scherp (smal) optimum' : 'een vlak (breed) optimum', [smal ? 'een vlak (breed) optimum' : 'een scherp (smal) optimum', 'geen optimum'].map(t => ({ t, uitleg: 'Het enzym werkt tussen de twee pKz-waarden. Liggen die ver uit elkaar, dan werkt het over een breed gebied.' })), r,
+        { hint: 'Het enzym werkt alleen in het gebied tussen de twee pKz-waarden.', onthul: true }),
+      keuzeStap('Welke bindingen in het enzym gaan kapot als de lading van zijgroepen verandert?', 'ionbindingen tussen zijgroepen', ['peptidebindingen', 'atoombindingen in het substraat'].map(t => ({ t, uitleg: 'Een –COO⁻ die H⁺ opneemt, is niet meer geladen: de ionbinding met een + groep verdwijnt.' })), r,
+        { hint: 'Een geladen groep wordt ongeladen. Welke binding hangt van lading af?' })
+    ], samenvatting: smal ? 'pKz dicht bij elkaar: scherp optimum' : 'pKz ver uit elkaar: vlak optimum'
+  };
+}
+
+const MAKERS = { 1: vraag1, 2: vraag2, 3: vraag3, 4: vraag4, 5: vraagZ, 6: vraag5, 7: vraag6, 8: vraag7 };
 export function maakVraag(level, r = maakToeval()) {
-  const l = level === 8 ? r.int(1, 7) : level;
+  const l = level === 9 ? r.int(1, 8) : level;
   return { ...MAKERS[l](r), level: l };
 }
 
@@ -503,6 +632,43 @@ export const EXAMENS = [
     })
   }
 ];
+EXAMENS.push(
+  {
+    id: 'methanol', titel: 'Een vergiftiging met methanol', onderwerp: 'remming', beeld: { soort: 'vat', enzym: 'amylase', demo: 'remmer' },
+    maak: r => ({
+      intro: ['In de lever zet het enzym alcoholdehydrogenase (ADH) ethanol om in ethanal. Daarbij wordt NAD⁺ omgezet in NADH. NAD⁺ is een co-enzym.',
+        'ADH zet ook methanol om. Daarbij ontstaan methanal en methaanzuur, die heel giftig zijn. Bij een methanolvergiftiging krijgt de patiënt ethanol toegediend.'],
+      gegevens: ['ethanol: CH₃CH₂OH; ethanal: CH₃CHO', 'methanol: CH₃OH; methanal: HCHO'],
+      stappen: [
+        keuzeStap('a. Wat is de rol van NAD⁺ bij deze reactie?', 'Het is een co-enzym: een klein molecuul dat het enzym nodig heeft; het neemt H op.', [{ t: 'Het is het substraat van ADH.', uitleg: 'Het substraat is ethanol (of methanol).' }, { t: 'Het is een remmer.', uitleg: 'Zonder NAD⁺ werkt ADH juist niet.' }], r, { id: 'a', uitwerking: 'NAD⁺ is een co-enzym. Het wordt NADH: het neemt waterstof op van het substraat.' }),
+        keuzeStap('b. Is de omzetting van ethanol tot ethanal een oxidatie of een reductie van ethanol?', 'oxidatie', [{ t: 'reductie', uitleg: 'Ethanol staat H af aan NAD⁺; ethanol wordt geoxideerd en NAD⁺ gereduceerd.' }], r, { id: 'b', uitwerking: 'Ethanol staat waterstof (elektronen) af: oxidatie. NAD⁺ wordt gereduceerd tot NADH.' }),
+        keuzeStap('c. Waarom helpt ethanol bij een methanolvergiftiging?', 'Ethanol strijdt met methanol om het actieve centrum van ADH; er ontstaat minder gif.', [{ t: 'Ethanol reageert met methanol tot een onschadelijke stof.', uitleg: 'Ze reageren niet met elkaar; ze strijden om het enzym.' }, { t: 'Ethanol denatureert ADH.', uitleg: 'Dan zou ook ethanol niet meer worden afgebroken.' }], r, { id: 'c', uitwerking: 'Competitieve remming: ethanol bezet de actieve centra, methanol wordt trager omgezet en de nieren kunnen het uitscheiden.' }),
+        keuzeStap('d. Wat volgt hieruit over de binding van ethanol aan ADH, vergeleken met methanol?', 'Ethanol bindt minstens even sterk als methanol.', [{ t: 'Ethanol bindt veel zwakker.', uitleg: 'Dan zou ethanol methanol niet kunnen verdringen.' }], r, { id: 'd', uitwerking: 'Om methanol te verdringen moet ethanol (minstens) even goed binden.' }),
+        keuzeStap('e. Iemand drinkt nog meer alcohol, maar de afbraaksnelheid stijgt niet. Waardoor?', 'Alle actieve centra van ADH zijn bezet: verzadiging.', [{ t: 'ADH is gedenatureerd.', uitleg: 'Dan zou er geen afbraak meer zijn.' }, { t: 'Er is te veel NADH.', uitleg: 'Het gaat om het aantal actieve centra.' }], r, { id: 'e', uitwerking: 'Bij veel substraat zijn alle actieve centra bezet. De snelheid is dan maximaal (verzadiging).' })
+      ]
+    })
+  },
+  {
+    id: 'trypsine', titel: 'Trypsine knipt eiwitten', onderwerp: 'specificiteit', beeld: { soort: 'zijgroepen', g1: 'asp', g2: 'his' },
+    maak: r => {
+      const seq = r.kies(['GAKLMERSTV', 'MKTAWRGLKE', 'PLKSDRAVTG', 'AVRKLESGRT']);
+      const stukken = []; let cur = '';
+      for (let i = 0; i < seq.length; i++) { cur += seq[i]; if ((seq[i] === 'K' || seq[i] === 'R') && i < seq.length - 1) { stukken.push(cur); cur = ''; } }
+      stukken.push(cur);
+      return {
+        intro: ['Het enzym trypsine hydrolyseert peptidebindingen aan de carboxylzijde van lysine (K) en arginine (R). De lange, positief geladen zijketens van K en R passen in een holte (pocket) van het enzym. Onderin die holte zit een negatief geladen zijgroep.',
+          `Een peptide heeft de volgorde (in éénletterafkortingen): ${seq}.`],
+        gegevens: ['K = lysine, R = arginine', 'Trypsine knipt direct na K of R'],
+        stappen: [
+          { id: 'a', soort: 'getal', vraag: 'a. In hoeveel stukken knipt trypsine dit peptide?', eenheid: '', antwoord: stukken.length, tol: 0, abs: true, hint: 'Zoek alle K en R. Na elke K of R (niet aan het eind) komt een knip.', uitwerking: `${stukken.join(' + ')} → ${stukken.length} stukken` },
+          { id: 'b', soort: 'getal', vraag: 'b. Hoeveel watermoleculen zijn daarvoor nodig?', eenheid: 'H₂O', antwoord: stukken.length - 1, tol: 0, abs: true, hint: 'Elke geknipte peptidebinding kost één watermolecuul.', uitwerking: `${stukken.length - 1} peptidebindingen gehydrolyseerd → ${stukken.length - 1} H₂O` },
+          keuzeStap('c. Welke binding houdt de zijketen van lysine vast in de holte?', 'een ionbinding tussen –NH₃⁺ en een –COO⁻ in de holte', [{ t: 'een peptidebinding', uitleg: 'Dan zou het substraat vastzitten aan het enzym.' }, { t: 'een vanderwaalsbinding tussen twee apolaire groepen', uitleg: 'Lysine is geladen; onderin zit een negatieve groep.' }], r, { id: 'c', uitwerking: 'De positieve –NH₃⁺ van lysine en een negatieve –COO⁻ in de holte trekken elkaar aan: een ionbinding.' }),
+          keuzeStap('d. Waarom knipt trypsine niet na glutaminezuur (E)?', 'De zijketen van E is negatief en past niet bij de negatieve groep in de holte.', [{ t: 'E heeft geen zijketen.', uitleg: 'E heeft wel een zijketen (–CH₂CH₂COOH).' }, { t: 'Trypsine knipt overal.', uitleg: 'Trypsine is specifiek.' }], r, { id: 'd', uitwerking: 'Gelijke ladingen stoten elkaar af: een –COO⁻ past niet bij de –COO⁻ in de holte.' })
+        ]
+      };
+    }
+  }
+);
 export function maakExamen(id, r = maakToeval()) {
   const e = EXAMENS.find(x => x.id === id);
   if (!e) throw new RangeError('Onbekende examenopgave.');
