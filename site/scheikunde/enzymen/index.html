@@ -1,18 +1,996 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enzymen – Oefenlab 6 vwo</title><meta name="description" content="Onderzoek enzymwerking, enzym-substraatcomplexen en reactieproducten op 6-vwo-niveau.">
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzymlab</title>
+<meta name="description" content="Kijk hoe enzymen werken: substraat in het actieve centrum, activeringsenergie, temperatuur, pH, remmers en denaturatie. Met oefenvragen en examenopgaven.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0;background:var(--ol-bg);color:var(--ol-ink);font-size:17px}header{background:white;border-bottom:1px solid var(--ol-line);padding:20px max(18px,calc((100vw - 1100px)/2))}main{max-width:1100px;margin:auto;padding:16px}h1{margin:0}h2{font-size:1.25rem}button,select{font:inherit;min-height:44px;border-radius:10px;border:1px solid #bac3d1;padding:8px 12px;color:inherit;background:white;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--vak);outline-offset:2px}button.primary,button[aria-selected=true]{background:var(--vak);border-color:var(--vak);color:white}button:disabled{opacity:.55;cursor:not-allowed}.panel{background:white;border:1px solid var(--ol-line);border-radius:16px;padding:20px;margin:14px 0}.tabs,.controls,.options{display:flex;gap:10px;flex-wrap:wrap}.tabs button{flex:1 1 170px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:18px}.layout>*{min-width:0}svg{display:block;width:100%;height:auto;border:1px solid #dce2ed;border-radius:12px;background:#f7f9ff}.small{font-size:.9rem;color:#475569}.phase{font-weight:700;color:var(--vak)}.hidden{display:none!important}.feedback{min-height:48px;padding:12px;border-radius:10px;background:#eee9fa}.sequence{display:flex;gap:8px;flex-wrap:wrap}.sequence button{flex:1 1 130px}.equation{font-size:1.35rem;font-weight:700;letter-spacing:.02em}ol{padding-left:22px}select{max-width:100%}@media(max-width:750px){.layout{grid-template-columns:1fr}.panel{padding:14px}main{padding:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body data-vak="scheikunde">
-<header><div class="small">Scheikunde · 6 vwo · Ontwikkelversie</div><h1>Enzymen</h1><div class="small">Binding, enzym-substraatcomplex en productvorming</div></header>
-<main>
-<section class="panel"><h2>Onderzoek enzymwerking</h2><p>Hoe bindt een substraat aan het actieve centrum, hoe ontstaat het enzym-substraatcomplex en waarom kan hetzelfde enzym daarna opnieuw werken?</p>
-<div class="tabs" role="tablist" aria-label="Werkvorm"><button data-tab="oefenen" role="tab" aria-selected="false">Oefenen</button><button data-tab="proberen" role="tab" aria-selected="true">Vrij proberen</button><button data-tab="uitleg" role="tab" aria-selected="false">Uitleg</button></div></section>
-<section class="panel" id="proberen" role="tabpanel"><h2>Reactieverloop in drie fasen</h2><p class="small">Een eigen schematische animatie op basis van het principe E + S ⇌ ES → E + P. Vorm en beweging zijn didactisch, geen moleculaire simulatie.</p>
-<div class="layout"><div><svg id="animatie" viewBox="0 0 650 370" role="img" aria-label="Schematische weergave van enzym, substraat en product"><title>Enzymreactie in drie fasen</title></svg>
-<div class="sequence" style="margin-top:12px"><button type="button" data-phase="0">1 · E + S</button><button type="button" data-phase="1">2 · ES-complex</button><button type="button" data-phase="2">3 · E + P</button></div></div>
-<div><div class="phase" id="faseLabel" aria-live="polite"></div><p class="equation" id="vergelijking"></p><p id="faseTekst"></p><div class="controls"><button id="play" class="primary" type="button">Speel animatie af</button><button id="reset" type="button">Opnieuw</button></div><label for="snelheid" style="display:block;margin-top:15px">Afspelen</label><select id="snelheid"><option value="1800">Rustig</option><option value="1100" selected>Normaal</option><option value="700">Snel</option></select><p class="small">De gekozen fase kan ook rechtstreeks worden geopend. Animaties stoppen bij het verlaten van dit tabblad.</p></div></div></section>
-<section class="panel" id="energiePanel"><h2>Energiediagram: wat doet een enzym?</h2><div class="layout"><div><svg id="energiegrafiek" viewBox="0 0 470 238" role="img" aria-label="Energieprofielen met en zonder enzym; de route met enzym heeft een lagere energiebarrière, het begin- en eindniveau zijn gelijk"></svg></div><div><p>Een enzym maakt een reactie mogelijk via een route met een lagere <strong>activeringsenergie</strong>. Het energieverschil tussen beginstoffen en reactieproducten verandert niet.</p><p id="energieToelichting" class="small"></p><p class="small">Schematisch voorbeeld met relatieve energie-eenheden. Niet bedoeld als werkelijke meting of een specifieke enzymreactie.</p></div></div></section><section class="panel" id="kinetiekPanel"><h2>Vrij proberen – enzymkinetiek</h2><div class="layout"><div><svg id="kinetiekGrafiek" viewBox="0 0 470 250" role="img" aria-label="Michaelis-Menten-curve met gemarkeerde substraatconcentratie"></svg><p id="snelheidResult" class="phase" aria-live="polite"></p></div><div><label for="substraat">Substraatconcentratie [S]: <strong id="sWaarde">4.0</strong> mmol/L</label><input id="substraat" type="range" min="0" max="20" step=".5" value="4" style="width:100%"><label for="enzym">Enzymconcentratie: <strong id="eWaarde">2.0</strong> mmol/L</label><input id="enzym" type="range" min="0" max="5" step=".5" value="2" style="width:100%"><p class="small">Vereenvoudigd model: v₀ = kcat·[E]·[S]/(Km + [S]), met Km = 2 mmol/L en kcat = 5 per minuut. Alle concentraties zijn in mmol/L; kcat heeft eenheid min⁻¹. Dit zijn illustratieve waarden, geen metingen.</p></div></div></section><section class="panel" id="omgevingPanel"><h2>Vrij proberen – temperatuur en pH</h2><p>Onderzoek hoe de snelheid in een <strong>illustratief voorbeeldmodel</strong> verandert als temperatuur of pH afwijkt van het gekozen optimum. Verschillende enzymen hebben verschillende optima. De grafiek voorspelt geen werkelijke denaturatie of meetgegevens.</p><div class="layout"><div><svg id="omgevingGrafiek" viewBox="0 0 470 240" role="img" aria-label="Twee schematische relatieve activiteitscurven, voor temperatuur en pH"></svg><p id="omgevingResult" aria-live="polite"></p></div><div><label for="omgevingT">Temperatuur: <strong id="omgevingTWaarde">37 °C</strong></label><input id="omgevingT" type="range" min="0" max="80" step="1" value="37" style="width:100%"><label for="omgevingPh">pH: <strong id="omgevingPhWaarde">7,0</strong></label><input id="omgevingPh" type="range" min="0" max="14" step=".5" value="7" style="width:100%"><p class="small">In dit model is de referentie 37 °C en pH 7,0. De omstandigheden schalen de eerder berekende beginsnelheid; dit is géén algemeen toepasbare formule voor enzymen. Een hoge temperatuur kan een echt enzym blijvend denatureren, terwijl dit model alleen de gekozen omstandigheden laat zien.</p></div></div></section><section class="panel hidden" id="oefenen" role="tabpanel"><h2>Oefenen: begrijp het mechanisme</h2><p id="vraag"></p><div id="antwoorden" class="options"></div><p class="feedback" id="feedback" aria-live="polite">Kies het juiste antwoord.</p><button type="button" class="primary" id="volgende">Volgende vraag</button></section>
-<section class="panel hidden" id="uitleg" role="tabpanel"><h2>Uitleg</h2><ol><li><strong>E + S:</strong> het enzym (E) bezit een actief centrum waar het geschikte substraat (S) kan binden.</li><li><strong>ES:</strong> na binding ontstaat een enzym-substraatcomplex. Enzymen verlagen doorgaans de activeringsenergie van de gekatalyseerde reactie.</li><li><strong>E + P:</strong> het product (P) komt vrij. Het enzym wordt niet verbruikt en kan opnieuw katalyseren.</li></ol><p>Een enzym verandert de ligging van het chemisch evenwicht niet. De tekenvormen zijn symbolisch: het werkelijke mechanisme kan uit meerdere tussenstappen bestaan, en 'sleutel-slot' is een vereenvoudiging. Binding kan gepaard gaan met vormverandering van het actieve centrum (<em>induced fit</em>).</p></section>
-</main><script src="../../terug.js" defer></script><script type="module" src="app.mjs"></script><script type="module" src="energie-ui.mjs"></script><script type="module" src="kinetiek-ui.mjs"></script><script type="module" src="omgeving-ui.mjs"></script></body></html>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:260px;padding:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto}
+.stage svg{font-family:var(--font-body)}
+.stage svg .t{fill:var(--ink)} .stage svg .m{fill:var(--muted)} .stage svg .v{fill:var(--vak)}
+.vbar .chips{display:flex;flex-wrap:wrap;gap:6px}
+.vbar .chipbtn{min-height:40px}
+.telling td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.schuif{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:8px;align-items:center}
+.schuif output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.gegeven{font-size:.92rem;color:var(--ink);background:var(--card);border-radius:8px;padding:6px 10px;margin-top:10px;display:inline-block}
+.exlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.exlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.exlist .small{display:block}
+.context{background:var(--wash);border-radius:var(--r);padding:12px 14px;display:grid;gap:8px}
+.context ul{margin:0;padding-left:1.2em}
+.uitwerking{border-left:4px solid var(--line);padding:4px 10px;font-size:.95rem}
+.inrow .eenheid{align-self:center;font-weight:700;color:var(--muted)}
+@media (max-width:520px){.exlist li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:880px){body.vraag-actief .stage{height:auto;max-height:190px}}
+</style>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Enzymlab <small>hoe enzymen werken</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left" role="tabpanel"></main>
+    <aside class="viewer-card" aria-label="Het beeld">
+      <div class="stage" id="stage">
+        <div id="vatwrap"><canvas id="vat" role="img" aria-label="Bewegende enzymen en substraatdeeltjes"></canvas>
+          <svg id="miniplot" viewBox="0 0 420 92" role="img" aria-label="Aantal productdeeltjes tegen de tijd"></svg></div>
+        <div id="svgwrap" hidden></div>
+      </div>
+      <div class="vbar">
+        <span class="chips" id="views" role="group" aria-label="Wat wil je zien?"></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, bronnen en opbouw</summary>
+    <p><b>Leerdoelen.</b> Wat enzymen zijn en hoe ze werken; welke omstandigheden de werking beïnvloeden. Concreet: biokatalysator, substraat, co-enzym, actief centrum, (stereo)specificiteit, bindingen in het actieve centrum (vanderwaals, waterstofbrug, ionbinding), induced fit, E + S ⇄ ES ⇄ EP ⇄ E + P als evenwichten, activeringsenergie, pH-optimum (zijgroepen met pKz), temperatuuroptimum (verdubbeling per 10 °C, denaturatie), remming, verzadiging en eiwitstructuur.</p><p><b>pH-model.</b> In de weergave <i>pH-groepen</i> werkt het enzym als zijgroep 1 in de basische vorm en zijgroep 2 in de zure vorm is: activiteit = f(base, 1) × f(zuur, 2), met f uit de pKz. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp. pKz-waarden zoals in de gangbare tabel van aminozuren (25 °C).</p>
+    <p><b>Het deeltjesbeeld.</b> Schematisch: vormen zijn symbolen, geen moleculen. Een enzym bindt alleen een substraat met de passende 'sleutel'. Hogere temperatuur: deeltjes bewegen sneller en een gebonden substraat wordt sneller omgezet (ruwweg × 2 per 10 °C). Boven de denaturatietemperatuur ontvouwen enzymen blijvend. Een pH ver van het optimum vervormt het actieve centrum; dat is in dit model omkeerbaar (in werkelijkheid niet altijd). Het beeld gebruikt de bewegingsregels van het gedeelde deeltjesvat.</p>
+    <p><b>Getallen.</b> Optima en denaturatietemperaturen zijn orde van grootte (bijvoorbeeld pepsine pH ≈ 2, speekselamylase pH ≈ 7, menselijke enzymen ≈ 37 °C). Energiediagrammen en grafieken gebruiken voorbeeldwaarden. Verzadiging: v = V<sub>max</sub>·[S]/(K<sub>m</sub> + [S]) met K<sub>m</sub> = 2 mmol/L.</p>
+    <p><b>Echte enzymen.</b> Eigen weergave (Oefenlab) van coördinaten uit de Protein Data Bank: adenylaatkinase open (4AKE; Müller e.a., <i>Structure</i> 1996) en gesloten (1AKE; Müller &amp; Schulz, <i>J. Mol. Biol.</i> 1992), HIV-1-protease met remmer (1HVR; Lam e.a., <i>Science</i> 1994). PDB-coördinaten zijn vrij te gebruiken (CC0). Gesloten adenylaatkinase is getekend zonder het gebonden substraat.</p>
+    <p><b>Examenopgaven.</b> Eigen opgaven in de stijl van het centraal examen, geen echte examenopgaven. Een getal binnen 2 % telt als goed; significantie wordt niet beoordeeld.</p>
+  </details>
+</div>
+
+<script>
+(function(){
+  var errors=[];
+  function show(message){
+    if(document.getElementById("lab-start-fout"))return;
+    var note=document.createElement("section");note.id="lab-start-fout";note.setAttribute("role","alert");
+    note.style.cssText="position:relative;z-index:9999;margin:16px;padding:16px;border:2px solid #b42318;border-radius:10px;background:#fff5f3;color:#7a1a13;font:16px/1.5 system-ui";
+    var head=document.createElement("strong");head.textContent="Het lab is niet gestart.";
+    var text=document.createElement("p");text.textContent=message+" Herlaad de pagina. Lukt het niet, meld dit dan bij je docent.";
+    note.append(head,text);document.body.insertBefore(note,document.body.firstChild);
+  }
+  window.addEventListener("error",function(e){if(!window.__labStarted){errors.push(e.message||"Script laden mislukt");}});
+  window.addEventListener("unhandledrejection",function(e){if(!window.__labStarted){errors.push(String(e.reason||"Onbekende fout"));}});
+  window.addEventListener("load",function(){setTimeout(function(){if(window.__labStarted)return;show(errors.length?errors.join(" | "):"Een bestand is niet geladen.");},2500);});
+})();
+</script>
+<script type="module">
+import { Box } from '../../gedeeld/deeltjes.js';
+import {
+  fmt, fmtSig, parseGetal, klopt, maakToeval,
+  ENZYMEN, ENZYM_IDS, natief, omzetFactor, activiteitT, activiteitPh, beginsnelheid,
+  ENERGIE, ea, reactieEnergie, LEVELS, maakVraag, kromme, EXAMENS, maakExamen,
+  ZIJGROEPEN, fractieBase, activiteitGroepen
+} from './enzymkern.js';
+
+/* ---------- hulpjes ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const APP = 'enzymlab';
+const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) {} };
+const toeval = maakToeval((Date.now() ^ (Math.random() * 1e9)) >>> 0);
+const minder = matchMedia('(prefers-reduced-motion: reduce)');
+const info = t => `<details class="info"><summary aria-label="Meer uitleg"><span aria-hidden="true">?</span></summary><div>${t}</div></details>`;
+const groot = s => s[0].toUpperCase() + s.slice(1);
+
+/* =====================================================================
+   HET DEELTJESBEELD: enzymen en substraat in een vat
+   (bewegingsregels van gedeeld/deeltjes.js, eigen deeltjes in dezelfde tekenstijl)
+   ===================================================================== */
+const RE = 22;                                   // straal van een enzym
+const KLEUR = { S: '#f3d27a', I: '#9b6fd1', X: '#b9c79b', den: '#c9ced6' };
+class EnzymVat extends Box {
+  constructor(canvas) {
+    super(canvas, { w: 420, h: 250 });
+    this.T = 37; this.pH = 7; this.e = ENZYMEN.amylase; this.nP = 0; this.t = 0; this.hist = [{ t: 0, n: 0 }]; this.direct = 0;
+  }
+  vul({ enzym = 'amylase', nE = 6, nS = 18, nI = 0, nX = 0, T, pH } = {}) {
+    this.e = ENZYMEN[enzym]; this.P = []; this.nP = 0; this.t = 0; this.hist = [{ t: 0, n: 0 }];
+    this.T = T ?? this.e.optT; this.pH = pH ?? this.e.optPh;
+    for (let i = 0; i < nE; i++) this.nieuwEnzym();
+    this.voeg('S', nS); this.voeg('I', nI); this.voeg('X', nX);
+  }
+  nieuwEnzym() { const p = this.add('E', 40 + this.rng() * (this.W - 80), 40 + this.rng() * (this.H - 80)); p.vx *= 0.4; p.vy *= 0.4; p.staat = 'vrij'; p.bond = null; return p; }
+  voeg(type, n) { for (let i = 0; i < n; i++) { const p = this.add(type); p.wacht = 0; } }
+  telling() {
+    const E = this.P.filter(p => p.type === 'E');
+    return { enzymen: E.length, kapot: E.filter(p => p.staat === 'kapot').length, bezet: E.filter(p => p.bond).length,
+      geremd: E.filter(p => p.bond?.type === 'I').length, S: this.P.filter(p => p.type === 'S').length + E.filter(p => p.bond?.type === 'S').length, P: this.nP };
+  }
+  plek(e) { return [e.x + Math.cos(e.a) * (RE - 4), e.y + Math.sin(e.a) * (RE - 4)]; }
+  laatVrij(e) { const b = e.bond; if (!b) return; e.bond = null; const [x, y] = this.plek(e); const p = this.add(b.type, x + Math.cos(e.a) * 12, y + Math.sin(e.a) * 12); p.vx = Math.cos(e.a) * 20; p.vy = Math.sin(e.a) * 20; p.wacht = 0.8; }
+  maakProduct(e, x, y) {
+    this.nP++; e.ring = 1;
+    const dx = Math.cos(e.a), dy = Math.sin(e.a);
+    const a = this.add('P1', x + dx * 10 - dy * 6, y + dy * 10 + dx * 6); a.vx = dx * 22 - dy * 12; a.vy = dy * 22 + dx * 12;
+    const b = this.add(this.e.gas ? 'B' : 'P2', x + dx * 10 + dy * 6, y + dy * 10 - dx * 6); b.vx = dx * 22 + dy * 12; b.vy = this.e.gas ? -28 : dy * 22 - dx * 12;
+  }
+  logica(dt, stil) {
+    const e = this.e, ph = activiteitPh(this.pH, e), snel = omzetFactor(this.T, e);
+    // denaturatie: boven Tm ontvouwen enzymen; blijvend
+    const kD = 1.2 / (1 + Math.exp(-(this.T - (e.Tm + 4)) / 1.6));
+    for (const p of this.P) if (p.type === 'E' && p.staat !== 'kapot' && this.rng() < kD * dt) {
+      if (p.bond) this.laatVrij(p);
+      p.staat = 'kapot'; p.ring = 0.6; p.vorm = Array.from({ length: 9 }, () => 0.7 + this.rng() * 0.5);
+    }
+    // gebonden deeltjes: substraat wordt omgezet, remmer laat na een tijd los
+    for (const p of this.P) if (p.type === 'E' && p.bond) {
+      p.bond.tijd -= dt * (p.bond.type === 'S' ? Math.min(6, snel) : 1);
+      if (p.bond.tijd <= 0) { const [x, y] = this.plek(p); if (p.bond.type === 'S') { p.bond = null; this.maakProduct(p, x, y); } else this.laatVrij(p); }
+    }
+    for (const p of this.P) if (p.wacht > 0) p.wacht -= dt;
+    // gas verdwijnt bovenin
+    for (const p of [...this.P]) if (p.type === 'B') { p.vy = -26; if (p.y < 14) this.remove(p); }
+    if (stil) {
+      // minder beweging: geen botsingen; een vrij enzym zet direct een substraat om
+      this.direct += dt * Math.min(6, snel);
+      if (this.direct > 0.8) {
+        this.direct = 0;
+        const vrij = this.P.filter(p => p.type === 'E' && p.staat !== 'kapot' && !p.bond);
+        const s = this.P.find(p => p.type === 'S');
+        if (vrij.length && s && this.rng() < ph) { const en = vrij[Math.floor(this.rng() * vrij.length)]; this.remove(s); const [x, y] = this.plek(en); this.maakProduct(en, x, y); }
+      }
+      return;
+    }
+    // binden in het actieve centrum
+    for (const en of this.P) {
+      if (en.type !== 'E' || en.staat === 'kapot' || en.bond) continue;
+      const [sx, sy] = this.plek(en);
+      for (const q of this.P) {
+        if (!['S', 'I', 'X'].includes(q.type) || q.wacht > 0) continue;
+        const d = Math.hypot(q.x - sx, q.y - sy);
+        if (d > 20) continue;
+        q.wacht = 0.6;
+        if (q.type === 'X' || this.rng() > ph) { const n = Math.hypot(q.x - en.x, q.y - en.y) || 1; q.vx = (q.x - en.x) / n * 22; q.vy = (q.y - en.y) / n * 22; continue; }
+        en.bond = { type: q.type, tijd: q.type === 'S' ? 1.4 : 4 + this.rng() * 2 }; this.remove(q); break;
+      }
+    }
+  }
+  step(dt) {
+    const stil = this.paused || minder.matches;
+    if (!this.paused) {
+      this.t += dt; this.logica(dt, stil);
+      if (this.t - this.hist.at(-1).t >= 0.5) { this.hist.push({ t: this.t, n: this.nP }); if (this.hist.length > 400) this.hist.shift(); }
+    }
+    const f = 1.8 * Math.max(0.3, Math.min(2.4, 0.35 + this.T / 45));
+    for (const p of this.P) if (p.type === 'E') { p.x = Math.min(this.W - RE - 3, Math.max(RE + 3, p.x)); p.y = Math.min(this.H - RE - 3, Math.max(RE + 3, p.y)); }
+    super.step(stil ? dt : dt * f);
+  }
+  /* --- tekenen --- */
+  sleutel(c, vorm, s = 1) { // het passende stukje, wijzend naar +x, begint bij x=0
+    c.beginPath();
+    if (vorm === 'vierkant') c.rect(0, -5.5 * s, 10 * s, 11 * s);
+    else if (vorm === 'driehoek') { c.moveTo(0, -7 * s); c.lineTo(11 * s, 0); c.lineTo(0, 7 * s); c.closePath(); }
+    else c.arc(0, 0, 6 * s, -Math.PI / 2, Math.PI / 2);
+  }
+  deeltje(c, p, x, y, a, type) {
+    c.save(); c.translate(x, y); c.rotate(a); c.lineWidth = 1.4; c.strokeStyle = '#1d211c';
+    const e = this.e, vorm = type === 'X' ? (e.vorm === 'vierkant' ? 'driehoek' : 'vierkant') : e.vorm;
+    if (type === 'S' || type === 'I' || type === 'X') {
+      c.fillStyle = type === 'S' ? KLEUR.S : type === 'I' ? KLEUR.I : KLEUR.X;
+      this.sleutel(c, vorm); c.fill(); c.stroke();
+      c.beginPath();
+      if (type === 'I') { c.moveTo(-2, 0); c.lineTo(-10, -8); c.lineTo(-18, 0); c.lineTo(-10, 8); c.closePath(); }
+      else c.arc(-8, 0, 8, 0, 7);
+      c.fill(); c.stroke();
+    } else if (type === 'EP') {
+      c.fillStyle = e.pKleur[1]; this.sleutel(c, vorm); c.fill(); c.stroke();
+      c.fillStyle = e.pKleur[0]; c.beginPath(); c.arc(-9, 0, 7.5, 0, 7); c.fill(); c.stroke();
+    } else if (type === 'P1') { c.fillStyle = e.pKleur[0]; c.beginPath(); c.arc(0, 0, 7.5, 0, 7); c.fill(); c.stroke(); }
+    else if (type === 'P2') { c.fillStyle = e.pKleur[1]; this.sleutel(c, vorm); c.fill(); c.stroke(); }
+    else if (type === 'B') { c.fillStyle = '#fff'; c.strokeStyle = '#356d93'; c.beginPath(); c.arc(0, 0, 5, 0, 7); c.fill(); c.stroke(); }
+    c.restore();
+  }
+  enzym(c, p) {
+    c.save(); c.translate(p.x, p.y); c.lineWidth = 1.6; c.strokeStyle = '#1d211c';
+    if (p.staat === 'kapot') {
+      c.rotate(p.a); c.fillStyle = KLEUR.den; c.beginPath();
+      p.vorm.forEach((f, i) => { const h = i / p.vorm.length * Math.PI * 2, r = RE * f; i ? c.lineTo(Math.cos(h) * r, Math.sin(h) * r) : c.moveTo(Math.cos(h) * r, Math.sin(h) * r); });
+      c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(-10, -4); c.quadraticCurveTo(-2, 8, 6, -3); c.quadraticCurveTo(10, -9, 14, 2); c.strokeStyle = '#6b7280'; c.stroke();
+      c.restore(); return;
+    }
+    c.rotate(p.a);
+    const dicht = activiteitPh(this.pH, this.e) < 0.35;
+    // lichaam met een inkeping (het actieve centrum) aan de +x-kant; bij een slechte pH is de holte vervormd
+    const h = dicht ? 3.5 : p.bond ? 5.6 : 6.5, d = RE - (dicht ? 6 : 12), a0 = Math.asin(Math.min(0.9, (h + 1.5) / RE)), xr = Math.cos(a0) * RE;
+    c.fillStyle = this.e.kleur; c.beginPath(); c.moveTo(xr, Math.sin(a0) * RE); c.arc(0, 0, RE, a0, Math.PI * 2 - a0);
+    const v = this.e.vorm;
+    if (v === 'vierkant') { c.lineTo(xr, -h); c.lineTo(d, -h); c.lineTo(d, h); c.lineTo(xr, h); }
+    else if (v === 'driehoek') { c.lineTo(xr, -h - 1); c.lineTo(d - 2, 0); c.lineTo(xr, h + 1); }
+    else { c.lineTo(xr, -h); c.arc(xr, 0, h, -Math.PI / 2, Math.PI / 2, true); }
+    c.closePath(); c.fill(); c.stroke();
+    c.restore();
+    if (p.bond) { const k = RE - 1, ep = p.bond.type === 'S' && p.bond.tijd < 0.5; this.deeltje(c, p.bond, p.x + Math.cos(p.a) * k, p.y + Math.sin(p.a) * k, p.a + Math.PI, ep ? 'EP' : p.bond.type); }
+  }
+  draw() {
+    const c = this.ctx; c.clearRect(0, 0, this.W, this.H); c.fillStyle = '#fff'; c.fillRect(0, 0, this.W, this.H);
+    for (const p of this.P) if (p.type === 'E') this.enzym(c, p);
+    for (const p of this.P) if (p.type !== 'E') this.deeltje(c, p, p.x, p.y, p.a, p.type);
+    for (const p of this.P) if (p.ring > 0) { c.beginPath(); c.arc(p.x, p.y, p.type === 'E' ? RE + 6 : 14, 0, 7); c.lineWidth = 2.6; c.strokeStyle = `rgba(240,180,20,${Math.min(1, p.ring * 1.4)})`; c.stroke(); }
+    c.strokeStyle = '#1d211c'; c.lineWidth = 2.5; c.strokeRect(1.5, 1.5, this.W - 3, this.H - 3);
+    c.fillStyle = '#5b6558'; c.font = '600 12px system-ui,sans-serif'; c.fillText(`${fmt(this.T, 0)} °C · pH ${fmt(this.pH, 1)}`, 10, this.H - 10);
+  }
+}
+const vat = new EnzymVat($('#vat'));
+vat.vul();
+
+/* mini-grafiek: aantal productdeeltjes tegen de tijd */
+let laatstePlot = -1;
+function miniPlot() {
+  const h = vat.hist, t1 = Math.max(30, vat.t), t0 = Math.max(0, t1 - 60);
+  const maxN = Math.max(10, ...h.map(p => p.n));
+  const X = t => 40 + (t - t0) / (t1 - t0) * 370, Y = n => 78 - n / maxN * 64;
+  const pts = h.filter(p => p.t >= t0).map(p => `${X(p.t).toFixed(1)},${Y(p.n).toFixed(1)}`);
+  $('#miniplot').innerHTML = `<rect x="0" y="0" width="420" height="92" fill="#fff"/><line x1="40" y1="14" x2="40" y2="78" stroke="#94a3b8"/><line x1="40" y1="78" x2="410" y2="78" stroke="#94a3b8"/>
+    <text x="4" y="20" font-size="11" class="m">${maxN}</text><text x="4" y="80" font-size="11" class="m">0</text>
+    <text x="46" y="12" font-size="12" class="t" font-weight="700">product (aantal deeltjes)</text><text x="410" y="90" font-size="11" text-anchor="end" class="m">tijd (s) · laatste minuut</text>
+    ${pts.length > 1 ? `<polyline points="${pts.join(' ')}" fill="none" style="stroke:var(--vak)" stroke-width="2.5"/>` : ''}`;
+}
+let raf = 0, laatst = null;
+function lus(nu) {
+  if (laatst !== null) vat.step(Math.min(0.05, (nu - laatst) / 1000));
+  laatst = nu;
+  if (Math.floor(vat.t * 2) !== laatstePlot) { laatstePlot = Math.floor(vat.t * 2); miniPlot(); vatTelling(); }
+  raf = requestAnimationFrame(lus);
+}
+function startVat() { cancelAnimationFrame(raf); laatst = null; if (!document.hidden) raf = requestAnimationFrame(lus); }
+function stopVat() { cancelAnimationFrame(raf); raf = 0; }
+document.addEventListener('visibilitychange', () => (document.hidden ? stopVat() : BEELD.soort === 'vat' && startVat()));
+$('#pauze').onclick = () => {
+  if (BEELD.soort === 'eenenzym') { CU.pauze = !CU.pauze; $('#pauze').setAttribute('aria-pressed', String(CU.pauze)); $('#pauze').textContent = CU.pauze ? 'Verder' : 'Pauzeren'; return; }
+  vat.paused = !vat.paused;
+  $('#pauze').setAttribute('aria-pressed', String(vat.paused)); $('#pauze').textContent = vat.paused ? 'Verder' : 'Pauzeren';
+};
+function vatTelling() {
+  const t = vat.telling(), el = $('#vtelling');
+  if (!el) return;
+  el.innerHTML = `<tr><td>Enzymen die werken</td><td>${t.enzymen - t.kapot}</td></tr><tr><td>Gedenatureerde enzymen</td><td>${t.kapot}</td></tr>
+    <tr><td>Enzymen met een remmer erin</td><td>${t.geremd}</td></tr><tr><td>Substraat over</td><td>${t.S}</td></tr><tr><td>Product gevormd</td><td>${t.P}</td></tr>`;
+}
+
+/* =====================================================================
+   SVG-BEELDEN
+   ===================================================================== */
+const BEELD = { soort: 'vat' };
+const W = 420, H = 300;
+function svgBeeld(inhoud, label) {
+  stopVat(); if (BEELD.soort !== 'eenenzym') { cancelAnimationFrame(CU.raf); clearInterval(CU.stapTimer); }
+  $('#vatwrap').hidden = true; $('#svgwrap').hidden = false;
+  $('#svgwrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${inhoud}</svg>`;
+  $('#pauze').hidden = true;
+}
+function toonVat(opties) {
+  BEELD.soort = 'vat'; cancelAnimationFrame(CU.raf); clearInterval(CU.stapTimer);
+  $('#vatwrap').hidden = false; $('#svgwrap').hidden = true; $('#pauze').hidden = false;
+  if (opties) vat.vul(opties);
+  if (minder.matches) { $('#pauze').disabled = true; $('#pauze').textContent = 'Beweging staat uit'; } else { $('#pauze').disabled = false; $('#pauze').textContent = vat.paused ? 'Verder' : 'Pauzeren'; }
+  legenda(['enzym', 'substraat', 'product', ...(vat.P.some(p => p.type === 'I') || opties?.nI ? ['remmer'] : []), ...(vat.P.some(p => p.type === 'X') || opties?.nX ? ['ander'] : []), 'kapot', 'ring']);
+  miniPlot(); startVat();
+}
+function legenda(items) {
+  const d = (k, t, extra = '') => `<span><i class="dot" style="background:${k};${extra}"></i>${t}</span>`;
+  const L = {
+    enzym: d(vat.e.kleur, `enzym (${vat.e.naam})`), substraat: d(KLEUR.S, `substraat (${vat.e.substraat})`), product: d(vat.e.pKleur[0], `product (${vat.e.product})`),
+    remmer: d(KLEUR.I, 'remmer'), ander: d(KLEUR.X, 'ander deeltje (past niet)'), kapot: d(KLEUR.den, 'gedenatureerd enzym'),
+    ring: d('transparent', 'hier reageert iets', 'border:3px solid rgba(240,180,20,.95)'),
+    zonder: d('#b45309', 'zonder enzym'), met: d('var(--vak)', 'met enzym')
+  };
+  $('#legenda').innerHTML = items.map(k => L[k] || '').join('');
+}
+function caption(f, t) { $('#caption').innerHTML = `${f ? `<div class="f">${f}</div>` : ''}${t ? `<div class="hand">${t}</div>` : ''}`; }
+const pijl = (x1, y1, x2, y2, kleur, dik = 2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${kleur}" stroke-width="${dik}" marker-end="url(#pk)" marker-start="url(#pks)"/>`;
+const defs = kleur => `<defs><marker id="pk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${kleur || '#1d211c'}"/></marker><marker id="pks" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10Z" fill="${kleur || '#1d211c'}"/></marker></defs>`;
+
+/* energiediagram */
+function toonEnergie({ E = ENERGIE, vraag = null, onthuld = false } = {}) {
+  BEELD.soort = 'energie';
+  const x0 = 56, x1 = 400, y0 = 30, y1 = 260, top = Math.max(E.topZonder, E.begin, E.eind) + 20;
+  const Y = v => y1 - v / top * (y1 - y0);
+  const pad = topW => { const b = Y(E.begin), e = Y(E.eind), t = Y(topW); return `M${x0 + 10},${b} H120 C170,${b} 175,${t} 228,${t} C281,${t} 286,${e} 336,${e} H${x1}`; };
+  const toon = !vraag || onthuld;
+  const lijnen = [[E.begin, 'begin'], [E.eind, 'eind'], [E.topZonder, 'top'], [E.topMet, 'top']];
+  let s = defs() + `<line x1="${x0}" y1="${y0 - 10}" x2="${x0}" y2="${y1}" stroke="#334155" stroke-width="2"/><line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#334155" stroke-width="2"/>
+    <text x="14" y="${(y0 + y1) / 2}" transform="rotate(-90 14 ${(y0 + y1) / 2})" text-anchor="middle" font-size="13" class="m">energie (kJ/mol)</text><text x="${(x0 + x1) / 2}" y="${y1 + 22}" text-anchor="middle" font-size="13" class="m">reactieverloop</text>`;
+  for (const [v] of lijnen) s += `<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="#cbd5e1" stroke-dasharray="3 4"/><text x="${x0 - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" class="t">${v}</text>`;
+  s += `<path d="${pad(E.topZonder)}" fill="none" stroke="#b45309" stroke-width="3"/><path d="${pad(E.topMet)}" fill="none" style="stroke:var(--vak)" stroke-width="3"/>`;
+  s += `<text x="214" y="${Y(E.topZonder) - 8}" text-anchor="middle" font-size="13" fill="#92400e" font-weight="700">zonder enzym</text><text x="228" y="${Y(E.topMet) - 8}" text-anchor="middle" font-size="13" class="v" font-weight="700">met enzym</text>`;
+  s += `<text x="${x0 + 60}" y="${Y(E.begin) + 18}" font-size="13" class="t">beginstoffen</text><text x="${x1 - 30}" y="${Y(E.eind) + 18}" text-anchor="end" font-size="13" class="t">producten</text>`;
+  if (toon) {
+    s += pijl(92, Y(E.begin), 92, Y(E.topZonder), '#b45309') + pijl(108, Y(E.begin), 108, Y(E.topMet), '#6d28d9');
+    s += pijl(388, Y(E.begin), 388, Y(E.eind), '#1d211c') + `<line x1="336" y1="${Y(E.begin)}" x2="396" y2="${Y(E.begin)}" stroke="#94a3b8" stroke-dasharray="3 3"/>`;
+    s += `<rect x="296" y="26" width="116" height="62" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="304" y="44" font-size="12" fill="#92400e">↕ Eₐ zonder = ${ea(E, false)}</text>
+      <text x="304" y="62" font-size="12" class="v">↕ Eₐ met = ${ea(E, true)}</text>
+      <text x="304" y="80" font-size="12" class="t">↕ ΔE = ${fmt(reactieEnergie(E), 0)}</text>`;
+  }
+  svgBeeld(s, 'Energiediagram met en zonder enzym. Beginniveau ' + E.begin + ', eindniveau ' + E.eind + ', top zonder enzym ' + E.topZonder + ', met enzym ' + E.topMet + ' kJ per mol.');
+  legenda(['zonder', 'met']);
+}
+
+/* temperatuur- en pH-curves */
+function curveSVG({ xMax, xLabel, f, ids, nadruk, markeer, verborgen, zone }) {
+  const x0 = 50, x1 = 404, y0 = 24, y1 = 250;
+  const X = v => x0 + v / xMax * (x1 - x0), Y = a => y1 - a * (y1 - y0);
+  let s = defs();
+  if (zone) s += `<rect x="${X(zone[0])}" y="${y0}" width="${X(zone[1]) - X(zone[0])}" height="${y1 - y0}" fill="#fde2e2" opacity=".7"/><text x="${X(zone[0]) + 4}" y="${y0 + 14}" font-size="12" fill="#991b1b">${zone[2]}</text>`;
+  for (let i = 0; i <= 4; i++) s += `<line x1="${x0}" y1="${Y(i / 4)}" x2="${x1}" y2="${Y(i / 4)}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${Y(i / 4) + 4}" text-anchor="end" font-size="12" class="m">${i * 25}%</text>`;
+  const stap = xMax > 20 ? 10 : 1;
+  for (let v = 0; v <= xMax; v += stap) s += `<text x="${X(v)}" y="${y1 + 16}" text-anchor="middle" font-size="11" class="m">${v}</text>`;
+  s += `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#334155" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#334155" stroke-width="2"/>
+    <text x="${(x0 + x1) / 2}" y="${y1 + 34}" text-anchor="middle" font-size="13" class="m">${xLabel}</text><text x="12" y="${(y0 + y1) / 2}" transform="rotate(-90 12 ${(y0 + y1) / 2})" text-anchor="middle" font-size="13" class="m">activiteit</text>`;
+  const labels = [];
+  for (const id of [...ids].sort((a, b) => (a === nadruk) - (b === nadruk))) {
+    const e = ENZYMEN[id], hoofd = id === nadruk;
+    if (hoofd && verborgen) { s += `<text x="${(x0 + x1) / 2}" y="${(y0 + y1) / 2}" text-anchor="middle" font-size="40" font-weight="700" fill="#cbd5e1">?</text>`; continue; }
+    let d = ''; for (let i = 0; i <= 200; i++) { const v = i / 200 * xMax; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(f(v, e)).toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="${hoofd ? 'var(--vak)' : '#94a3b8'}" style="stroke:${hoofd ? 'var(--vak)' : '#94a3b8'}" stroke-width="${hoofd ? 3.2 : 2}"/>`;
+    let piek = 0; for (let v = 0; v <= xMax; v += xMax / 400) if (f(v, e) > f(piek, e)) piek = v;
+    labels.push({ x: X(piek), t: e.naam.split(' ')[0], hoofd });
+  }
+  const geplaatst = [];
+  for (const l of labels.sort((a, b) => b.hoofd - a.hoofd)) {
+    let y = Y(1) - 6; while (geplaatst.some(g => Math.abs(g.x - l.x) < 90 && g.y === y)) y += 16;
+    geplaatst.push({ x: l.x, y });
+    s += `<text x="${l.x}" y="${y}" text-anchor="middle" font-size="12" ${l.hoofd ? 'class="v" font-weight="700"' : 'class="m"'} paint-order="stroke" stroke="#fff" stroke-width="4">${esc(l.t)}</text>`;
+  }
+  if (markeer != null) {
+    s += `<line x1="${X(markeer)}" y1="${y0}" x2="${X(markeer)}" y2="${y1}" stroke="#1d211c" stroke-width="2" stroke-dasharray="5 4"/>`;
+    if (!verborgen && nadruk) s += `<circle cx="${X(markeer)}" cy="${Y(f(markeer, ENZYMEN[nadruk]))}" r="6" fill="#fff" stroke="#1d211c" stroke-width="2"/>`;
+  }
+  return s;
+}
+function toonT({ enzym, markeer = null, verborgen = false, alle = false }) {
+  BEELD.soort = 'temperatuur';
+  const e = ENZYMEN[enzym];
+  const ids = alle ? ENZYM_IDS.filter(x => x === enzym || x === 'thermo' || x === 'amylase') : [enzym];
+  svgBeeld(curveSVG({ xMax: 100, xLabel: 'temperatuur (°C)', f: activiteitT, ids: [...new Set(ids)], nadruk: enzym, markeer, verborgen, zone: verborgen ? null : [e.Tm, Math.min(100, e.Tm + 18), 'denaturatie'] }),
+    `Activiteit van ${e.naam} tegen de temperatuur. Optimum ongeveer ${e.optT} °C; daarboven daalt de activiteit steil door denaturatie.`);
+  legenda([]);
+}
+function toonPh({ enzym, markeer = null, verborgen = false, extra = null, alle = false }) {
+  BEELD.soort = 'pH';
+  const ids = alle ? ['pepsine', 'amylase'] : [enzym, ...(extra ? [extra] : [])];
+  if (!ids.includes(enzym)) ids.push(enzym);
+  svgBeeld(curveSVG({ xMax: 14, xLabel: 'pH', f: activiteitPh, ids, nadruk: enzym, markeer, verborgen }), `Activiteit tegen de pH. ${ENZYMEN[enzym].naam} werkt het best bij pH ongeveer ${fmt(ENZYMEN[enzym].optPh, 1)}.`);
+  legenda([]);
+}
+
+/* specificiteit: past het deeltje? */
+function sleutelPad(vorm) { // wijst naar links, begint bij x = 0
+  if (vorm === 'vierkant') return 'M0,-14 H-28 V14 H0 Z';
+  if (vorm === 'driehoek') return 'M0,-20 L-32,0 L0,20 Z';
+  return 'M0,-16 A16,16 0 0 0 0,16 Z';
+}
+function holtePad(vorm) { // inkeping in de rand van het enzym (rand op x = 170, midden y = 150)
+  if (vorm === 'vierkant') return 'M170,135 H140 V165 H170';
+  if (vorm === 'driehoek') return 'M170,128 L136,150 L170,172';
+  return 'M170,132 A18,18 0 0 0 170,168';
+}
+function deeltjeSVG(vorm, top, x, y) {
+  return `<g transform="translate(${x} ${y})"><circle cx="18" cy="0" r="16" fill="${KLEUR.S}" stroke="#1d211c" stroke-width="2"/>
+    <path d="${sleutelPad(vorm)}" fill="${KLEUR.S}" stroke="#1d211c" stroke-width="2"/>
+    <line x1="-4" y1="${top * 14}" x2="-4" y2="${top * 19}" stroke="#1d211c" stroke-width="2"/><circle cx="-4" cy="${top * 26}" r="7" fill="#ef6a6a" stroke="#1d211c" stroke-width="1.6"/></g>`;
+}
+function toonPas({ vorm, kandidaten, onthuld = false }) {
+  BEELD.soort = 'pas';
+  let s = `<rect x="20" y="40" width="150" height="220" rx="60" fill="#7aa3d8" stroke="#1d211c" stroke-width="2"/>`;
+  s += `<path d="${holtePad(vorm)}" fill="#fff" stroke="#1d211c" stroke-width="2"/><rect x="168" y="128" width="4" height="44" fill="#fff"/>`;
+  s += `<path d="M170,115 A9,9 0 0 0 170,133" fill="#fff" stroke="#1d211c" stroke-width="2"/><rect x="168" y="115" width="4" height="18" fill="#fff"/>`;
+  s += `<text x="95" y="285" text-anchor="middle" font-size="14" class="t">actief centrum</text>`;
+  const ander = vorm === 'vierkant' ? 'driehoek' : 'vierkant';
+  kandidaten.forEach((k, i) => {
+    const y = 70 + i * 85, v = k.soort === 'anders' ? ander : vorm, top = k.soort === 'spiegel' ? 1 : -1;
+    if (onthuld && k.soort === 'pas') s += deeltjeSVG(v, top, 170, 150);
+    s += `<g opacity="${onthuld && k.soort === 'pas' ? 0.35 : 1}">${deeltjeSVG(v, top, 300, y)}</g>`;
+    s += `<text x="350" y="${y + 8}" font-size="22" font-weight="700" class="t">${k.label}${onthuld ? (k.soort === 'pas' ? ' ✓' : ' ✗') : ''}</text>`;
+    if (onthuld && k.soort !== 'pas') s += `<text x="350" y="${y + 28}" font-size="12" class="m">${k.soort === 'spiegel' ? 'spiegelbeeld' : 'andere vorm'}</text>`;
+  });
+  svgBeeld(s, 'Een actief centrum met een holte en een kleine uitsparing voor een zijgroep, en drie deeltjes A, B en C.');
+  legenda([]);
+}
+
+/* reactieverloop: product tegen de tijd */
+function toonVerloop({ basis, krommen, lijn, onthuld = false }) {
+  BEELD.soort = 'verloop';
+  const x0 = 50, x1 = 404, y0 = 24, y1 = 250;
+  let s = defs();
+  if (lijn) {
+    const tMax = lijn.t * 2, pMax = Math.ceil(lijn.P * 2);
+    const X = t => x0 + t / tMax * (x1 - x0), Y = p => y1 - p / pMax * (y1 - y0);
+    for (let i = 0; i <= pMax; i++) s += `<line x1="${x0}" y1="${Y(i)}" x2="${x1}" y2="${Y(i)}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${Y(i) + 4}" text-anchor="end" font-size="11" class="m">${i}</text>`;
+    for (let t = 0; t <= tMax; t += lijn.t / 2) s += `<text x="${X(t)}" y="${y1 + 16}" text-anchor="middle" font-size="11" class="m">${t}</text>`;
+    const k = 1.6 / lijn.t, eind = lijn.P / (1 - Math.exp(-1.6)) ;
+    let d = ''; for (let i = 0; i <= 100; i++) { const t = i / 100 * tMax; const p = Math.min(lijn.P / lijn.t * t, eind * (1 - Math.exp(-k * t)) + (t < lijn.t ? 0 : 0)); d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(t <= lijn.t ? lijn.P / lijn.t * t : Math.min(pMax * 0.95, lijn.P + (eind - lijn.P) * (1 - Math.exp(-(t - lijn.t) * 2 / lijn.t)))).toFixed(1); }
+    s += `<path d="${d}" fill="none" style="stroke:var(--vak)" stroke-width="3"/><circle cx="${X(lijn.t)}" cy="${Y(lijn.P)}" r="5" fill="#fff" stroke="#1d211c" stroke-width="2"/>`;
+    s += `<line x1="${X(lijn.t)}" y1="${Y(lijn.P)}" x2="${X(lijn.t)}" y2="${y1}" stroke="#94a3b8" stroke-dasharray="4 3"/><line x1="${x0}" y1="${Y(lijn.P)}" x2="${X(lijn.t)}" y2="${Y(lijn.P)}" stroke="#94a3b8" stroke-dasharray="4 3"/>`;
+    s += `<text x="${(x0 + x1) / 2}" y="${y1 + 34}" text-anchor="middle" font-size="13" class="m">tijd (s)</text><text x="12" y="${(y0 + y1) / 2}" transform="rotate(-90 12 ${(y0 + y1) / 2})" text-anchor="middle" font-size="13" class="m">O₂ (mL)</text>`;
+  } else {
+    const tMax = 80, pMax = 22, X = t => x0 + t / tMax * (x1 - x0), Y = p => y1 - p / pMax * (y1 - y0);
+    for (let i = 0; i <= 4; i++) s += `<line x1="${x0}" y1="${Y(i * 5)}" x2="${x1}" y2="${Y(i * 5)}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${Y(i * 5) + 4}" text-anchor="end" font-size="11" class="m">${i * 5}</text>`;
+    const lijnPad = (k, eind) => { const f = kromme(k, eind); let d = ''; for (let i = 0; i <= 100; i++) { const t = i / 100 * tMax; d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(f(t)).toFixed(1); } return d; };
+    s += `<path d="${lijnPad(basis.k, basis.eind)}" fill="none" stroke="#9ca3af" stroke-width="5" opacity=".7"/><text x="${X(78)}" y="${Y(basis.eind) + 16}" text-anchor="end" font-size="12" class="m">oorspronkelijke proef</text>`;
+    const dash = ['', '7 4', '2 4'];
+    krommen.forEach((k, i) => {
+      s += `<path d="${lijnPad(k.k, k.eind)}" fill="none" stroke="${onthuld && k.ok ? '#17703f' : '#1d211c'}" stroke-width="2.6" stroke-dasharray="${dash[i]}"/>`;
+      const tl = 14 + i * 22, f = kromme(k.k, k.eind);
+      s += `<circle cx="${X(tl)}" cy="${Y(f(tl)) - 14}" r="11" fill="#fff" stroke="#1d211c" stroke-width="1.6"/><text x="${X(tl)}" y="${Y(f(tl)) - 9}" text-anchor="middle" font-size="13" font-weight="700" class="t">${k.label}</text>`;
+    });
+    s += `<text x="${(x0 + x1) / 2}" y="${y1 + 34}" text-anchor="middle" font-size="13" class="m">tijd (s)</text><text x="12" y="${(y0 + y1) / 2}" transform="rotate(-90 12 ${(y0 + y1) / 2})" text-anchor="middle" font-size="13" class="m">product (mmol/L)</text>`;
+  }
+  s += `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#334155" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#334155" stroke-width="2"/>`;
+  svgBeeld(s, lijn ? `Grafiek van de hoeveelheid zuurstof tegen de tijd. Na ${lijn.t} s is er ${fmt(lijn.P, 1)} mL.` : 'Grafiek van de hoeveelheid product tegen de tijd: de oorspronkelijke proef en drie lijnen A, B en C.');
+  legenda([]);
+}
+
+/* verzadiging */
+function toonVerzadiging() {
+  BEELD.soort = 'verzadiging';
+  const x0 = 50, x1 = 404, y0 = 24, y1 = 250, sMax = 20, vMax = 22, X = v => x0 + v / sMax * (x1 - x0), Y = v => y1 - v / vMax * (y1 - y0);
+  let s = defs();
+  for (let i = 0; i <= 4; i++) s += `<line x1="${x0}" y1="${Y(i * 5)}" x2="${x1}" y2="${Y(i * 5)}" stroke="#e2e8f0"/><text x="${x0 - 6}" y="${Y(i * 5) + 4}" text-anchor="end" font-size="11" class="m">${i * 5}</text>`;
+  for (let v = 0; v <= sMax; v += 5) s += `<text x="${X(v)}" y="${y1 + 16}" text-anchor="middle" font-size="11" class="m">${v}</text>`;
+  for (const [E, kl, lab] of [[2, 'var(--vak)', '2 eenheden enzym'], [4, '#1d211c', '4 eenheden enzym']]) {
+    let d = ''; for (let i = 0; i <= 100; i++) { const S = i / 100 * sMax; d += (i ? 'L' : 'M') + X(S).toFixed(1) + ' ' + Y(beginsnelheid({ substraat: S, enzym: E }).v).toFixed(1); }
+    const vm = beginsnelheid({ substraat: 1e9, enzym: E }).vmax;
+    s += `<path d="${d}" fill="none" style="stroke:${kl}" stroke-width="3"/><line x1="${x0}" y1="${Y(vm)}" x2="${x1}" y2="${Y(vm)}" style="stroke:${kl}" stroke-dasharray="5 4" opacity=".6"/><text x="${x1 - 4}" y="${Y(vm) - 6}" text-anchor="end" font-size="12" style="fill:${kl}">${lab}: V<tspan font-size="9" dy="3">max</tspan></text>`;
+  }
+  s += `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#334155" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#334155" stroke-width="2"/>
+    <text x="${(x0 + x1) / 2}" y="${y1 + 34}" text-anchor="middle" font-size="13" class="m">substraatconcentratie (mmol/L)</text><text x="12" y="${(y0 + y1) / 2}" transform="rotate(-90 12 ${(y0 + y1) / 2})" text-anchor="middle" font-size="13" class="m">beginsnelheid</text>`;
+  svgBeeld(s, 'Beginsnelheid tegen de substraatconcentratie: de lijn vlakt af tot een maximum (verzadiging). Met twee keer zoveel enzym ligt het maximum twee keer zo hoog.');
+  legenda([]);
+}
+
+/* eiwitstructuur: vier niveaus naast elkaar */
+const AZ_KLEUR = ['#f3d27a', '#8cc4ec', '#a9da8e', '#ef9a9a', '#c9a7e8'];
+function toonStructuur({ stand = 'tertiair' } = {}) {
+  BEELD.soort = 'structuur';
+  const vak = (x, y, titel, id, inhoud) => `<g><rect x="${x}" y="${y}" width="200" height="140" rx="10" fill="${stand === id ? 'var(--wash)' : '#fff'}" style="fill:${stand === id ? 'var(--wash)' : '#fff'};stroke:${stand === id ? 'var(--vak)' : '#cbd5e1'}" stroke-width="${stand === id ? 3 : 1.5}"/><text x="${x + 10}" y="${y + 20}" font-size="13" font-weight="700" class="t">${titel}</text>${inhoud}</g>`;
+  // primair: kralen
+  let prim = ''; for (let i = 0; i < 9; i++) { const x = 22 + i * 21, y = 80 + (i % 2 ? 6 : -6); if (i) prim += `<line x1="${x - 21}" y1="${80 + ((i - 1) % 2 ? 6 : -6)}" x2="${x}" y2="${y}" stroke="#1d211c" stroke-width="2"/>`; prim += `<circle cx="${x}" cy="${y}" r="8" fill="${AZ_KLEUR[i % 5]}" stroke="#1d211c" stroke-width="1.3"/>`; }
+  prim += `<text x="110" y="122" text-anchor="middle" font-size="11" class="m">aminozuren in een rij</text>`;
+  // secundair: helix + plaat
+  let sec = '', d = 'M220,60'; for (let i = 0; i <= 40; i++) { const x = 220 + i * 2.2, y = 85 + Math.sin(i / 40 * Math.PI * 6) * 18; d += ` L${x.toFixed(1)},${y.toFixed(1)}`; }
+  sec += `<path d="${d}" fill="none" style="stroke:var(--vak)" stroke-width="3"/>`;
+  for (let i = 0; i < 3; i++) sec += `<path d="M330,${62 + i * 22} h56 l0,-5 l12,9 l-12,9 l0,-5 h-56 Z" fill="#a9da8e" stroke="#1d211c" stroke-width="1.2" transform="${i % 2 ? `rotate(180 364 ${66 + i * 22})` : ''}"/>`;
+  sec += `<line x1="358" y1="74" x2="358" y2="84" stroke="#ef4444" stroke-dasharray="2 2"/><line x1="368" y1="96" x2="368" y2="106" stroke="#ef4444" stroke-dasharray="2 2"/>`;
+  sec += `<text x="310" y="122" text-anchor="middle" font-size="11" class="m">helix en plaat (H-bruggen)</text>`;
+  // tertiair: gevouwen keten met actief centrum en zwavelbrug
+  const tert = `<g transform="translate(25 75) scale(.7)"><path d="M30,230 C20,170 70,160 80,190 S120,240 140,200 S110,150 150,160 S200,210 170,250 S70,270 60,245" fill="none" style="stroke:var(--vak)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M152,178 q14,-4 18,10 q-10,8 -18,0" fill="#fff" stroke="#1d211c" stroke-width="1.5"/><text x="180" y="196" font-size="15" class="t">actief centrum</text>
+    <line x1="80" y1="192" x2="62" y2="243" stroke="#f1d03a" stroke-width="3"/><text x="30" y="216" font-size="16" class="t">S–S</text></g>
+    <text x="110" y="284" text-anchor="middle" font-size="11" class="m">3D-vouwing van de keten</text>`;
+  // gedenatureerd: losse kronkel
+  let den = 'M220,190'; for (let i = 1; i <= 30; i++) { den += ` L${(220 + i * 6).toFixed(1)},${(200 + Math.sin(i * 1.7) * 18 + Math.cos(i * 0.6) * 10).toFixed(1)}`; }
+  const geden = `<path d="${den}" fill="none" stroke="#9ca3af" stroke-width="4" stroke-linejoin="round"/><text x="310" y="248" text-anchor="middle" font-size="11" class="m">vouwing weg, keten heel</text><text x="310" y="264" text-anchor="middle" font-size="11" class="m">geen actief centrum meer</text>`;
+  svgBeeld(vak(10, 10, 'primaire structuur', 'primair', prim) + vak(210, 10, 'secundaire structuur', 'secundair', sec) + vak(10, 155, 'tertiaire structuur', 'tertiair', tert) + vak(210, 155, 'na denaturatie', 'gedenatureerd', geden),
+    'Vier vakken: primaire structuur (kralen aan een snoer), secundaire structuur (helix en plaat), tertiaire structuur (gevouwen keten met actief centrum) en de keten na denaturatie.');
+  legenda([]);
+}
+
+/* echte enzymen: eigen weergave van PDB-structuren */
+function toonEcht({ welk = 'beide' } = {}) {
+  BEELD.soort = 'echt';
+  stopVat(); cancelAnimationFrame(CU.raf); clearInterval(CU.stapTimer);
+  $('#vatwrap').hidden = true; $('#svgwrap').hidden = false; $('#pauze').hidden = true;
+  const adk = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+      <figure style="margin:0"><img src="img/adenylaatkinase-open.png" alt="Adenylaatkinase in de open vorm: het gele en het rode deel staan van de kern af." style="width:100%;height:auto"><figcaption class="small"><b>open</b>: zonder substraat</figcaption></figure>
+      <figure style="margin:0"><img src="img/adenylaatkinase-gesloten.png" alt="Adenylaatkinase in de gesloten vorm: het gele en het rode deel zijn over het actieve centrum gevouwen." style="width:100%;height:auto"><figcaption class="small"><b>gesloten</b>: substraat gebonden (niet getekend)</figcaption></figure></div>`;
+  const hiv = `<figure style="margin:0;text-align:center"><img src="img/hiv-protease-remmer.png" alt="Doorsnede van HIV-protease: twee blauwe eiwitketens met in het midden een gele remmer in het actieve centrum." style="width:100%;height:auto;max-width:440px"><figcaption class="small">HIV-protease (doorsnede) met een <b>remmer</b> (geel) in het actieve centrum</figcaption></figure>`;
+  $('#svgwrap').innerHTML = `<div style="display:grid;gap:10px">${welk !== 'hiv' ? adk : ''}${welk !== 'adk' ? hiv : ''}</div>`;
+  $('#legenda').innerHTML = welk === 'hiv' ? '<span><i class="dot" style="background:#9ec5e8"></i>eiwitketen 1</span><span><i class="dot" style="background:#7aa3d1"></i>eiwitketen 2</span><span><i class="dot" style="background:#fccc1a"></i>remmer</span>'
+    : '<span><i class="dot" style="background:#9ec5e8"></i>kern</span><span><i class="dot" style="background:#f5d173"></i>LID-deel</span><span><i class="dot" style="background:#f29e9e"></i>NMP-deel</span>' + (welk === 'beide' ? '<span><i class="dot" style="background:#fccc1a"></i>remmer</span>' : '');
+}
+
+/* close-up: één enzym in vier stappen (E + S ⇄ ES ⇄ EP ⇄ E + P) */
+const CU = { raf: 0, t: 0, laatst: null, vast: null, labels: true };
+const FASEN = [
+  ['1', 'E + S', 'Het substraat nadert het actieve centrum.'],
+  ['2', 'ES', 'Enzym-substraatcomplex. Het enzym verandert iets van vorm (induced fit).'],
+  ['3', 'EP', 'Enzym-productcomplex. Een atoombinding in het substraat is verbroken.'],
+  ['4', 'E + P', 'De producten laten los. Het enzym is klaar voor het volgende substraat.']
+];
+function cuSVG(tt) {
+  const fase = Math.min(3, Math.floor(tt)), f = tt - fase, ease = x => x * x * (3 - 2 * x);
+  let off = [0, 0], gap = 0, sluit = 0, uit = 0, prod = false;
+  if (fase === 0) { const e = ease(f); off = [120 * (1 - e), -70 * (1 - e)]; sluit = 0; }
+  if (fase === 1) { sluit = ease(Math.min(1, f * 2)); }
+  if (fase === 2) { sluit = 1; prod = f > 0.35; gap = prod ? 6 * ease(Math.min(1, (f - 0.35) * 2)) : 0; }
+  if (fase === 3) { sluit = 1 - ease(Math.min(1, f * 2)); prod = true; gap = 6; uit = ease(f); }
+  const lip = 7 * sluit;
+  const bind = (fase === 1 && f > 0.3) || fase === 2;
+  const kS = '#f3d27a', kP1 = '#f4a261', kP2 = '#9fd6a6';
+  const cx = 182 + off[0] - gap - 110 * uit, cy = 118 + off[1] - 70 * uit;
+  const qx = 205 + off[0] + gap + 100 * uit, qy = 99 + off[1] - 70 * uit;
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  s += `<circle cx="210" cy="190" r="86" fill="#7aa3d8" stroke="#1d211c" stroke-width="2"/>`;
+  s += `<circle cx="182" cy="118" r="22" fill="#fff" stroke="#1d211c" stroke-width="2"/><rect x="202" y="96" width="44" height="44" fill="#fff" stroke="#1d211c" stroke-width="2"/><rect x="160" y="96" width="86" height="12" fill="#fff"/>`;
+  s += `<circle cx="${150 + lip}" cy="${113 + lip * 0.4}" r="15" fill="#7aa3d8" stroke="#1d211c" stroke-width="2"/><circle cx="${262 - lip}" cy="${113 + lip * 0.4}" r="15" fill="#7aa3d8" stroke="#1d211c" stroke-width="2"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="19" fill="${prod ? kP1 : kS}" stroke="#1d211c" stroke-width="2"/><rect x="${qx}" y="${qy}" width="38" height="38" fill="${prod ? kP2 : kS}" stroke="#1d211c" stroke-width="2"/>`;
+  if (!prod) s += `<line x1="${cx + 19}" y1="${cy}" x2="${qx}" y2="${cy}" stroke="#1d211c" stroke-width="4"/>`;
+  if (bind) {
+    s += `<line x1="166" y1="132" x2="160" y2="140" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3 3"/>`;
+    s += `<text x="224" y="133" text-anchor="middle" font-size="15" font-weight="700" class="t">+</text><text x="224" y="157" text-anchor="middle" font-size="18" font-weight="700" class="t">−</text><line x1="224" y1="137" x2="224" y2="144" stroke="#1d211c" stroke-width="2" stroke-dasharray="2 2"/>`;
+    s += `<line x1="243" y1="106" x2="250" y2="106" stroke="#64748b" stroke-width="2" stroke-dasharray="1 2"/><line x1="243" y1="118" x2="250" y2="118" stroke="#64748b" stroke-width="2" stroke-dasharray="1 2"/><line x1="243" y1="130" x2="250" y2="130" stroke="#64748b" stroke-width="2" stroke-dasharray="1 2"/>`;
+    if (CU.labels) s += `<text x="20" y="190" font-size="13" fill="#b91c1c">waterstofbrug</text><line x1="90" y1="180" x2="158" y2="141" stroke="#b91c1c"/>
+      <text x="236" y="178" font-size="13" class="t">ionbinding</text><text x="290" y="96" font-size="13" class="m">vanderwaals</text><line x1="290" y1="100" x2="252" y2="112" stroke="#64748b"/>`;
+  }
+  if (sluit > 0.5 && fase < 3 && CU.labels) s += `<text x="300" y="138" font-size="12" class="v">enzym sluit</text><text x="300" y="152" font-size="12" class="v">om substraat</text>`;
+  s += `<text x="210" y="235" text-anchor="middle" font-size="16" class="t">enzym (E)</text>`;
+  const delen = ['E + S', 'ES', 'EP', 'E + P'];
+  let x = 46; s += `<text x="${x}" y="296" font-size="18">`;
+  delen.forEach((d, i) => { s += `<tspan font-weight="${i === fase ? 700 : 400}" style="fill:${i === fase ? 'var(--vak)' : '#64748b'}">${d}</tspan>${i < 3 ? '<tspan fill="#64748b">  ⇄  </tspan>' : ''}`; });
+  s += `</text>`;
+  if (fase === 3 && f > 0.3) s += `<text x="52" y="16" font-size="13" class="t">product</text><text x="310" y="16" font-size="13" class="t">product</text>`;
+  if (fase === 0 && f < 0.5) s += `<text x="300" y="18" font-size="13" class="t">substraat (S)</text>`;
+  return { s, fase };
+}
+function toonEenEnzym({ fase = null, labels = true } = {}) {
+  BEELD.soort = 'eenenzym'; CU.vast = fase; CU.labels = labels;
+  cancelAnimationFrame(CU.raf); CU.laatst = null;
+  const teken = () => {
+    const { s, fase: fs } = cuSVG(CU.vast !== null ? CU.vast + 0.8 : CU.t % 4);
+    const svg = $('#svgwrap svg'); if (svg) svg.innerHTML = s;
+    if (CU.vast === null && CU.fase !== fs) { CU.fase = fs; caption(FASEN[fs][1], FASEN[fs][2]); }
+  };
+  svgBeeld('', 'Eén enzym in vier stappen: E + S, ES (enzym-substraatcomplex), EP (enzym-productcomplex) en E + P. In het actieve centrum houden waterstofbruggen, een ionbinding en vanderwaalsbindingen het substraat vast.');
+  $('#pauze').hidden = CU.vast !== null; $('#pauze').textContent = CU.pauze ? 'Verder' : 'Pauzeren';
+  CU.fase = -1; teken();
+  if (CU.vast !== null) return;
+  const lusCU = nu => {
+    if (BEELD.soort !== 'eenenzym') return;
+    if (CU.laatst !== null && !CU.pauze) CU.t += minder.matches ? 0 : Math.min(0.05, (nu - CU.laatst) / 1000) / 2.2;
+    CU.laatst = nu; teken(); CU.raf = requestAnimationFrame(lusCU);
+  };
+  if (minder.matches) { CU.t = Math.floor(CU.t) + 0.85; teken(); CU.stapTimer = setInterval(() => { if (BEELD.soort !== 'eenenzym') return clearInterval(CU.stapTimer); if (!CU.pauze) { CU.t = (Math.floor(CU.t) + 1) % 4 + 0.85; teken(); } }, 3500); }
+  else CU.raf = requestAnimationFrame(lusCU);
+  legenda([]);
+}
+
+/* pH en zijgroepen: twee groepen in het actieve centrum met een pKz */
+function toonZijgroepen({ g1 = 'asp', g2 = 'lys', pH = 7, verborgen = false } = {}) {
+  BEELD.soort = 'zijgroepen';
+  const z1 = ZIJGROEPEN[g1], z2 = ZIJGROEPEN[g2];
+  const f1 = fractieBase(pH, z1.pKz), f2 = 1 - fractieBase(pH, z2.pKz);    // groep 1 basisch, groep 2 zuur
+  const vorm1 = f1 >= 0.5 ? z1.base : z1.zuur, vorm2 = f2 >= 0.5 ? z2.zuur : z2.base;
+  const lad = v => (v.includes('⁻') ? '−' : v.includes('⁺') ? '+' : '');
+  const l1 = lad(vorm1), l2 = lad(vorm2), binding = l1 && l2 && l1 !== l2;
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  s += `<path d="M30,36 C120,20 300,20 390,36" fill="none" stroke="#7aa3d8" stroke-width="12" stroke-linecap="round"/><text x="210" y="13" text-anchor="middle" font-size="12" class="m">eiwitketen bij het actieve centrum</text>`;
+  const groep = (x, vorm, naam, pct) => `<line x1="${x}" y1="40" x2="${x}" y2="72" stroke="#1d211c" stroke-width="3"/>
+    <rect x="${x - 55}" y="72" width="110" height="34" rx="8" fill="${lad(vorm) === '−' ? '#a9da8e' : lad(vorm) === '+' ? '#8cc4ec' : '#f1f5f9'}" stroke="#1d211c" stroke-width="1.6"/>
+    <text x="${x}" y="95" text-anchor="middle" font-size="16" font-weight="700" class="t">${esc(vorm)}</text>
+    <text x="${x}" y="124" text-anchor="middle" font-size="12" class="m">${esc(naam)} · pKz ${fmt(ZIJGROEPEN[g1].naam === naam ? z1.pKz : z2.pKz, 1)}</text>
+    ${verborgen ? '' : `<text x="${x}" y="139" text-anchor="middle" font-size="12" class="v">${pct}</text>`}`;
+  s += groep(120, vorm1, z1.naam, `${fmtSig(100 * f1, 2)} % ${z1.base}`) + groep(300, vorm2, z2.naam, `${fmtSig(100 * f2, 2)} % ${z2.zuur}`);
+  s += binding ? `<line x1="175" y1="89" x2="245" y2="89" stroke="#1d211c" stroke-width="2" stroke-dasharray="5 4"/><text x="210" y="82" text-anchor="middle" font-size="12" class="t">ionbinding</text>`
+    : `<text x="210" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#b91c1c">✗</text><text x="210" y="62" text-anchor="middle" font-size="11" fill="#b91c1c">geen ionbinding</text>`;
+  // grafiek
+  const x0 = 50, x1 = 404, y0 = 160, y1 = 268, X = v => x0 + v / 14 * (x1 - x0), Y = a => y1 - a * (y1 - y0);
+  s += `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#334155" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#334155" stroke-width="2"/>`;
+  for (let v = 0; v <= 14; v += 2) s += `<text x="${X(v)}" y="${y1 + 14}" text-anchor="middle" font-size="11" class="m">${v}</text>`;
+  s += `<text x="${x1}" y="${y1 + 28}" text-anchor="end" font-size="12" class="m">pH</text><text x="${x0 - 6}" y="${y0 + 8}" text-anchor="end" font-size="11" class="m">100%</text><text x="${x0 - 6}" y="${y1}" text-anchor="end" font-size="11" class="m">0%</text>`;
+  for (const z of [z1, z2]) s += `<line x1="${X(z.pKz)}" y1="${y0}" x2="${X(z.pKz)}" y2="${y1}" stroke="#94a3b8" stroke-dasharray="3 3"/><text x="${X(z.pKz)}" y="${y0 - 4}" text-anchor="middle" font-size="11" class="m">pKz ${fmt(z.pKz, 1)}</text>`;
+  if (verborgen) s += `<text x="${(x0 + x1) / 2}" y="${(y0 + y1) / 2 + 12}" text-anchor="middle" font-size="34" font-weight="700" fill="#cbd5e1">?</text>`;
+  else {
+    let d = ''; for (let i = 0; i <= 280; i++) { const v = i / 20; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(activiteitGroepen(v, g1, g2)).toFixed(1); }
+    s += `<path d="${d}" fill="none" style="stroke:var(--vak)" stroke-width="3"/>`;
+  }
+  s += `<line x1="${X(pH)}" y1="${y0}" x2="${X(pH)}" y2="${y1}" stroke="#1d211c" stroke-width="2"/><text x="${X(pH) + 4}" y="${y1 - 6}" font-size="12" font-weight="700" class="t">pH ${fmt(pH, 1)}</text>`;
+  svgBeeld(s, `Twee zijgroepen in het actieve centrum: ${z1.naam} als ${vorm1} en ${z2.naam} als ${vorm2} bij pH ${fmt(pH, 1)}. ${binding ? 'Ze vormen een ionbinding.' : 'Er is geen ionbinding.'}`);
+  legenda([]);
+}
+
+function toonBeeld(b, extra = {}) {
+  if (!b) return;
+  const on = !!extra.onthuld;
+  if (b.soort === 'vat') toonVat({ enzym: b.enzym || 'amylase', nE: 5, nS: 12, nI: b.demo === 'remmer' ? 6 : 0 });
+  else if (b.soort === 'energie') toonEnergie({ E: b.E || ENERGIE, vraag: b.vraag, onthuld: on });
+  else if (b.soort === 'grafiekT') toonT({ enzym: b.enzym, markeer: b.markeer, verborgen: !!b.verborgen && !on });
+  else if (b.soort === 'grafiekPh') toonPh({ enzym: b.enzym, markeer: b.markeer, extra: b.extra, verborgen: !!b.verborgen && !on });
+  else if (b.soort === 'pas') toonPas({ ...b, onthuld: on });
+  else if (b.soort === 'verloop') toonVerloop({ ...b, onthuld: on });
+  else if (b.soort === 'structuur') toonStructuur({ stand: b.stand });
+  else if (b.soort === 'eenenzym') toonEenEnzym({ fase: b.fase ?? null, labels: on || b.fase == null });
+  else if (b.soort === 'zijgroepen') toonZijgroepen({ g1: b.g1, g2: b.g2, pH: b.pH ?? 7, verborgen: !!b.verborgen && !on });
+  else if (b.soort === 'verzadiging') toonVerzadiging();
+  syncViews();
+}
+
+/* ---------- weergavekeuze bij het beeld (alleen bij Vrij proberen) ---------- */
+const VIEWS = [['vat', 'Deeltjes'], ['eenenzym', 'Eén enzym'], ['echt', 'Echt enzym'], ['energie', 'Energie'], ['temperatuur', 'Temperatuur'], ['pH', 'pH'], ['zijgroepen', 'pH-groepen'], ['verzadiging', 'Verzadiging'], ['structuur', 'Eiwit']];
+function syncViews() {
+  $('#views').innerHTML = TAB === 'vrij' ? VIEWS.map(([id, t]) => `<button type="button" class="chipbtn" data-view="${id}" aria-pressed="${BEELD.soort === id}">${t}</button>`).join('') : '';
+  $('#views').querySelectorAll('[data-view]').forEach(b => b.onclick = () => { V.view = b.dataset.view; bewaarV(); tekenVrijBeeld(); });
+}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+let TAB = 'vrij';
+const tabKnoppen = [...document.querySelectorAll('nav.tabs button')];
+function kiesTab(tab, focus = false) {
+  TAB = tab;
+  tabKnoppen.forEach(x => { const aan = x.dataset.tab === tab; x.setAttribute('aria-selected', String(aan)); x.tabIndex = aan ? 0 : -1; if (aan && focus) x.focus(); });
+  clearTimeout(WK.speel); WK.getekend = -1;
+  render();
+}
+tabKnoppen.forEach((b, i) => {
+  b.onclick = () => kiesTab(b.dataset.tab);
+  b.onkeydown = e => { const n = e.key === 'ArrowRight' ? (i + 1) % 3 : e.key === 'ArrowLeft' ? (i + 2) % 3 : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1; if (n < 0) return; e.preventDefault(); kiesTab(tabKnoppen[n].dataset.tab, true); };
+});
+function render() {
+  document.body.classList.toggle('vraag-actief', TAB === 'oefen' && (!!Q || !!EX));
+  $('#score').hidden = !(TAB === 'oefen' && Q);
+  ({ oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg })[TAB]();
+  syncViews();
+}
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = { full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig' };
+let PROG = lees('voortgang', {}), EXPROG = lees('examens', {}), R = null, Q = null, EX = null;
+
+function renderOefen() {
+  if (EX) return renderExamen();
+  if (R && R.klaar) return renderResultaat();
+  if (Q) return renderVraag();
+  const next = LEVELS.find(l => !PROG[l.id]?.mastered) || LEVELS.at(-1);
+  toonVat({ enzym: 'amylase', nE: 5, nS: 14 });
+  caption('E + S → ES → E + P', 'Kies een onderdeel. Bij elke vraag past het beeld zich aan.');
+  let groep = '';
+  const items = LEVELS.map(l => {
+    const p = PROG[l.id] || {};
+    let kop = ''; if (l.groep !== groep) { groep = l.groep; kop = `<li class="groep">${esc(groep)}</li>`; }
+    return kop + `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}"><span class="lvnum" aria-hidden="true">${p.mastered ? '✓' : l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`;
+  }).join('');
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2>${info('<p>Een ronde heeft 6 vragen. Heb je er 5 foutloos, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p>')}</div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p><ol class="path">${items}</ol></section>
+    <section class="card"><div class="kop"><h2>Examenopgaven</h2>${info('<p>Opgaven in de stijl van het centraal examen: context, gegevens en deelvragen. Eigen opgaven, geen echte examens.</p>')}</div>
+    <p>Oefen met een hele opgave. Per deelvraag krijg je een hint en daarna de uitwerking.</p>
+    <ul class="exlist">${EXAMENS.map(e => { const p = EXPROG[e.id]; return `<li><div><strong>${esc(e.titel)}</strong><span class="small">${p ? `beste: ${p.best} van ${p.n} goed` : 'nog niet gedaan'}</span></div><button type="button" class="btn sec" data-ex="${e.id}">Open</button></li>`; }).join('')}</ul></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
+  $('#left').querySelectorAll('[data-ex]').forEach(b => b.onclick = () => openExamen(b.dataset.ex));
+}
+function startRonde(id) { R = { level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: [] }; nieuweVraag(); }
+function nieuweVraag() {
+  Q = { ...maakVraag(R.level, toeval), stap: 0, fout: false, pogingen: 0 };
+  toonBeeld(Q.beeld);
+  caption('', ['vat', 'structuur'].includes(Q.beeld.soort) ? 'Kijk goed naar het beeld.' : 'Het beeld laat het antwoord pas zien als je het zelf hebt gegeven.');
+  render();
+  $('#left .step:not(.done) button.choice, #left .step:not(.done) input')?.focus();
+}
+function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
+function hint(t) { if (!t || R.support === 'none') return ''; if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`; return `<p class="hand">${esc(t)}</p>`; }
+function stapHTML(st, i, actief, klaar) {
+  const kop = `<h3><span class="num">${i + 1}</span>${esc(st.vraag)}</h3>`;
+  if (st.soort === 'keuze') return `<section class="card step ${klaar ? 'done' : ''}">${kop}${actief ? hint(st.hint) : ''}<div class="choices">${st.opties.map((t, k) => `<button type="button" class="choice ${klaar && k === st.goed ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div><div class="fb ${klaar ? 'good' : ''}" id="qfb${i}" aria-live="polite">${klaar ? `<b>Goed!</b> ${esc(st.goedTekst || '')}` : ''}</div></section>`;
+  return `<section class="card step ${klaar ? 'done' : ''}">${kop}${actief ? hint(st.hint) : ''}<form class="inrow" data-form="${i}"><label class="small" for="qin${i}" style="width:100%">Je antwoord${st.eenheid ? ` (${esc(st.eenheid)})` : ''}</label><input id="qin${i}" inputmode="decimal" autocomplete="off" ${klaar ? 'disabled' : ''}>${st.eenheid ? `<span class="eenheid" aria-hidden="true">${esc(st.eenheid)}</span>` : ''}<button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form><div class="fb ${klaar ? 'good' : ''}" id="qfb${i}" aria-live="polite">${klaar ? `<b>Goed!</b> ${esc(st.goedTekst || '')}` : ''}</div></section>`;
+}
+function renderVraag() {
+  const L = LEVELS.find(l => l.id === (R.level === 8 ? 8 : Q.level));
+  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.gegeven ? `<div class="gegeven">Gegeven: ${esc(Q.gegeven)}</div>` : ''}</div>
+    ${Q.stappen.map((st, i) => (i <= Q.stap ? stapHTML(st, i, i === Q.stap, i < Q.stap) : '')).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick = () => { R = null; Q = null; render(); };
+  $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  const st = Q.stappen[Q.stap], i = Q.stap;
+  if (!st) return;
+  if (st.soort === 'keuze') {
+    $('#left').querySelectorAll('.step:not(.done) .choice').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, fb = $('#qfb' + i);
+      if (k === st.goed) return stapGoed();
+      b.classList.add('no'); b.disabled = true; Q.fout = true; Q.pogingen++;
+      fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${esc(st.fout?.[k] || st.hint || 'Lees de vraag nog eens.')} Kies een ander antwoord.`;
+    });
+  } else {
+    $('#left').querySelector(`[data-form="${i}"]`).onsubmit = e => {
+      e.preventDefault();
+      const w = parseGetal($('#qin' + i).value), fb = $('#qfb' + i);
+      if (w === null) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Een komma mag, en 10-machten als 1,0·10^-2.'; return; }
+      if (klopt(w, st.antwoord, st.tol ?? 0.02, !!st.abs)) return stapGoed();
+      Q.fout = true; Q.pogingen++;
+      const d = st.diagnose ? st.diagnose(w) : null;
+      fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${esc(d || (Q.pogingen > 1 || R.support !== 'none' ? st.hint : 'Controleer je antwoord.'))} Probeer het nog eens.`;
+    };
+  }
+}
+function stapGoed() {
+  const st = Q.stappen[Q.stap];
+  if ((st.onthul || Q.stap === Q.stappen.length - 1) && Q.beeld.soort !== 'vat') toonBeeld(Q.beeld, { onthuld: true });
+  Q.stap++; Q.pogingen = 0;
+  if (Q.stap < Q.stappen.length) { renderVraag(); $(`#left .step:not(.done) button.choice, #qin${Q.stap}`)?.focus(); return; }
+  const schoon = !Q.fout; R.res.push({ ok: schoon, t: Q.samenvatting || Q.big }); schoon ? R.goed++ : R.fout++;
+  const melding = adapt(schoon); renderVraag();
+  caption('', Q.samenvatting);
+  const laatste = R.i === ROUND_LEN - 1;
+  $('#nextwrap').innerHTML = `${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; bewaarRonde(); render(); } else nieuweVraag(); };
+  $('#verder').focus();
+  $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
+}
+function adapt(schoon) {
+  const i = SUPPORT.indexOf(R.support);
+  if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  return '';
+}
+function bewaarRonde() { const p = PROG[R.level] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; PROG[R.level] = p; bewaar('voortgang', PROG); }
+function renderResultaat() {
+  $('#score').textContent = '';
+  $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed >= MASTER ? `<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>` : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button><button class="btn sec" id="nogeens">Nog een ronde</button></div></section>`;
+  $('#terug').onclick = () => { R = null; render(); }; $('#nogeens').onclick = () => startRonde(R.level); $('#terug').focus();
+}
+
+/* examenopgaven */
+function openExamen(id) { const e = maakExamen(id, toeval); EX = { ...e, st: e.stappen.map(() => ({ klaar: false, pogingen: 0, fout: false })) }; toonBeeld(EX.beeld); caption(EX.titel, ''); render(); $('#left h2')?.focus(); }
+function renderExamen() {
+  const n = EX.stappen.length, af = EX.st.filter(s => s.klaar).length, goed = EX.st.filter(s => s.klaar && !s.fout).length;
+  const nieuw = ['katalase', 'maag', 'energie', 'trypsine'].includes(EX.id);
+  const stap = (st, i) => {
+    const s = EX.st[i];
+    const invoer = st.soort === 'keuze'
+      ? `<div class="choices">${st.opties.map((t, k) => `<button type="button" class="choice ${s.klaar && k === st.goed ? 'ok' : ''} ${s.nee?.includes(k) ? 'no' : ''}" data-ex-k="${i}:${k}" ${s.klaar || s.nee?.includes(k) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`
+      : `<form class="inrow" data-ex-form="${i}"><label class="small" for="exin${i}" style="width:100%">Je antwoord${st.eenheid ? ` (${esc(st.eenheid)})` : ''}</label><input id="exin${i}" inputmode="decimal" autocomplete="off" value="${esc(s.waarde || '')}" ${s.klaar ? 'disabled' : ''}>${st.eenheid ? `<span class="eenheid" aria-hidden="true">${esc(st.eenheid)}</span>` : ''}<button class="btn" ${s.klaar ? 'disabled' : ''}>Controleer</button></form>`;
+    return `<section class="card step ${s.klaar ? 'done' : ''}"><h3><span class="num">${esc(st.id)}</span>${esc(st.vraag.replace(/^[a-h]\.\s*/, ''))}</h3>${invoer}
+      <div class="fb ${s.fbKlasse || ''}" id="exfb${i}" aria-live="polite">${s.fbHtml || ''}</div>
+      <div class="actions">${!s.klaar && st.hint ? `<button type="button" class="btn sec" data-ex-hint="${i}">Hint</button>` : ''}${(s.klaar || s.pogingen >= 2) && !s.uit ? `<button type="button" class="btn sec" data-ex-uit="${i}">Toon uitwerking</button>` : ''}</div>
+      ${s.uit ? `<div class="uitwerking"><b>Uitwerking:</b> ${esc(st.uitwerking || '')}</div>` : ''}</section>`;
+  };
+  $('#left').innerHTML = `<div class="qhead"><span>Examenopgave · ${af} van ${n} deelvragen af</span><span class="tag">${esc(EX.onderwerp)}</span><span class="grow"></span><button type="button" class="link" id="stopex">Terug naar het leerpad</button></div>
+    <section class="card"><h2 tabindex="-1">${esc(EX.titel)}</h2><div class="context">${EX.intro.map(p => `<p>${esc(p)}</p>`).join('')}${EX.gegevens.length ? `<div><b>Gegevens</b><ul>${EX.gegevens.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}</div>
+    ${nieuw ? '<div class="actions"><button type="button" class="btn sec" id="nieuwegetallen">Nieuwe getallen</button></div>' : ''}</section>
+    ${EX.stappen.map(stap).join('')}
+    ${af === n ? `<section class="card"><div class="fb good"><b>Opgave af.</b> ${goed} van ${n} deelvragen in één keer goed.</div><div class="actions"><button class="btn" id="exterug">Naar het leerpad</button></div></section>` : ''}`;
+  $('#stopex').onclick = () => { EX = null; render(); };
+  $('#exterug')?.addEventListener('click', () => { EX = null; render(); });
+  $('#nieuwegetallen')?.addEventListener('click', () => openExamen(EX.id));
+  $('#left').querySelectorAll('[data-ex-k]').forEach(b => b.onclick = () => {
+    const [i, k] = b.dataset.exK.split(':').map(Number), st = EX.stappen[i], s = EX.st[i];
+    if (k === st.goed) return exGoed(i);
+    s.nee = [...(s.nee || []), k]; s.fout = true; s.pogingen++; s.fbKlasse = 'fb bad'; s.fbHtml = `<b>Niet goed.</b> ${esc(st.fout?.[k] || st.hint || 'Lees de context nog eens.')} Kies een ander antwoord.`;
+    renderExamen(); $(`[data-ex-k^="${i}:"]:not(:disabled)`)?.focus();
+  });
+  $('#left').querySelectorAll('[data-ex-form]').forEach(f => f.onsubmit = e => {
+    e.preventDefault();
+    const i = +f.dataset.exForm, st = EX.stappen[i], s = EX.st[i], ruw = $('#exin' + i).value, w = parseGetal(ruw);
+    s.waarde = ruw;
+    if (w === null) { s.fbKlasse = 'fb hint'; s.fbHtml = 'Vul een getal in. Een komma mag, en 10-machten als 1,0·10^-2.'; return renderExamen(), $('#exin' + i)?.focus(); }
+    if (klopt(w, st.antwoord, st.tol ?? 0.02, !!st.abs)) return exGoed(i);
+    s.fout = true; s.pogingen++;
+    const d = st.diagnose ? st.diagnose(w) : null;
+    s.fbKlasse = 'fb bad'; s.fbHtml = `<b>Niet goed.</b> ${esc(d || 'Controleer je berekening en de eenheden.')}${s.pogingen >= 2 ? ' Je kunt nu ook de uitwerking bekijken.' : ' Probeer het nog eens of vraag een hint.'}`;
+    renderExamen(); $('#exin' + i)?.focus();
+  });
+  $('#left').querySelectorAll('[data-ex-hint]').forEach(b => b.onclick = () => { const i = +b.dataset.exHint; EX.st[i].fbKlasse = 'fb hint'; EX.st[i].fbHtml = `<b>Hint:</b> ${esc(EX.stappen[i].hint)}`; renderExamen(); });
+  $('#left').querySelectorAll('[data-ex-uit]').forEach(b => b.onclick = () => { EX.st[+b.dataset.exUit].uit = true; renderExamen(); });
+}
+function exGoed(i) {
+  const s = EX.st[i]; s.klaar = true; s.fbKlasse = 'fb good'; s.fbHtml = `<b>Goed!</b> ${esc(EX.stappen[i].uitwerking || '')}`;
+  if (EX.st.every(x => x.klaar)) { const n = EX.stappen.length, goed = EX.st.filter(x => !x.fout).length, p = EXPROG[EX.id] || { best: 0, n }; p.best = Math.max(p.best, goed); p.n = n; EXPROG[EX.id] = p; bewaar('examens', EXPROG); toonBeeld(EX.beeld, { onthuld: true }); }
+  renderExamen();
+  const v = EX.st.findIndex(x => !x.klaar); if (v >= 0) $(`#exin${v}, [data-ex-k^="${v}:"]`)?.focus();
+}
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+let V = lees('vrij', null);
+V = { enzym: 'amylase', view: 'vat', g1: 'asp', g2: 'lys', ...(V && typeof V === 'object' ? V : {}) };
+if (!ZIJGROEPEN[V.g1] || ZIJGROEPEN[V.g1].soort !== 'min') V.g1 = 'asp';
+if (!ZIJGROEPEN[V.g2] || ZIJGROEPEN[V.g2].soort !== 'plus') V.g2 = 'lys';
+if (!ENZYMEN[V.enzym]) V.enzym = 'amylase';
+if (!VIEWS.some(([id]) => id === V.view)) V.view = 'vat';
+const bewaarV = () => bewaar('vrij', { enzym: V.enzym, view: V.view, g1: V.g1, g2: V.g2 });
+const PROEVEN = [
+  { id: 'warm', naam: 'Verwarmen en weer afkoelen', vraag: 'Je verwarmt tot ver boven het optimum en koelt daarna weer af. Wat gebeurt er met de activiteit?', opties: ['Hij komt terug na afkoelen.', 'Hij blijft weg: de enzymen zijn kapot.', 'Hij wordt hoger dan eerst.'], goed: 1,
+    uitleg: 'Boven de denaturatietemperatuur ontvouwen de enzymen. Dat is blijvend: na afkoelen werken ze niet meer.',
+    script: e => [[0, { T: e.Tm + 25 }], [5, { T: e.optT }]] },
+  { id: 'koud', naam: 'Afkoelen en weer opwarmen', vraag: 'Je koelt af tot 5 °C en warmt daarna weer op tot het optimum. Wat gebeurt er?', opties: ['Eerst trager, daarna weer normaal.', 'De enzymen gaan kapot door de kou.', 'Er verandert niets.'], goed: 0,
+    uitleg: 'Bij kou bewegen deeltjes langzaam en wordt substraat trager omgezet. Het enzym blijft heel: opwarmen herstelt de activiteit.',
+    script: e => [[0, { T: 5 }], [7, { T: e.optT }]] },
+  { id: 'remmer', naam: 'Remmer erbij, daarna veel substraat', vraag: 'Je voegt eerst een remmer toe en daarna veel substraat. Wat gebeurt er?', opties: ['Eerst trager; met veel substraat weer sneller.', 'De reactie stopt voorgoed.', 'De remmer maakt het sneller.'], goed: 0,
+    uitleg: 'De remmer bezet actieve centra. Met veel substraat wint het substraat vaker de strijd om de plek.',
+    script: () => [[0, { remmer: 10 }], [6, { substraat: 30 }]] },
+  { id: 'ph', naam: 'pH ver van het optimum', vraag: 'Je maakt de oplossing veel zuurder of basischer dan het optimum. Wat gebeurt er met de activiteit?', opties: ['Die daalt sterk.', 'Die stijgt.', 'Die blijft gelijk.'], goed: 0,
+    uitleg: 'Bij een andere pH verandert de lading van groepen in het actieve centrum. Het substraat past slechter (in het beeld: een kleinere holte).',
+    script: e => [[0, { pH: e.optPh < 4 ? 8.5 : 2 }], [7, { pH: e.optPh }]] },
+  { id: 'ander', naam: 'Een ander deeltje toevoegen', vraag: 'Je voegt een deeltje toe met een andere vorm. Wordt het omgezet?', opties: ['Ja, het enzym zet alles om.', 'Nee, het past niet in het actieve centrum.'], goed: 1,
+    uitleg: 'Een enzym is specifiek: alleen een substraat met de passende vorm bindt in het actieve centrum.',
+    script: () => [[0, { ander: 10 }]] }
+];
+let proefTimers = [];
+function renderVrij() {
+  const e = ENZYMEN[V.enzym];
+  const opts = ENZYM_IDS.map(id => `<option value="${id}" ${V.enzym === id ? 'selected' : ''}>${esc(groot(ENZYMEN[id].naam))} (${esc(ENZYMEN[id].substraat)})</option>`).join('');
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>${info('<p>Kies een enzym. Verander temperatuur en pH, of voeg substraat, een remmer of een ander deeltje toe. Kijk wat de enzymen doen en hoe snel er product ontstaat.</p><p>Rechts onder het beeld kun je wisselen tussen deeltjes, energiediagram, grafieken en de eiwitstructuur.</p>')}</div>
+    <p>Hier zijn geen opgaven en geen score. Kies een enzym en verander de omstandigheden.</p>
+    <div class="pick"><div class="picklabel">Kies een enzym <span>(${ENZYM_IDS.length} enzymen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="evor" aria-label="Vorig enzym">←</button><select id="ekies" aria-label="Enzym">${opts}</select><button type="button" class="btn sec" id="evol" aria-label="Volgend enzym">→</button></div>
+      <p class="small">${esc(groot(e.naam))} (${esc(e.waar)}): ${esc(e.reactie)}. Optimum: ongeveer ${e.optT} °C en pH ${fmt(e.optPh, 1)}.</p></div>
+    <label class="small" for="sT">Temperatuur</label><div class="schuif"><input type="range" id="sT" min="0" max="100" step="1" value="${Math.round(vat.T)}"><output id="oT" for="sT">${Math.round(vat.T)} °C</output></div>
+    <label class="small" for="sPh">pH</label><div class="schuif"><input type="range" id="sPh" min="0" max="14" step="0.5" value="${vat.pH}"><output id="oPh" for="sPh">${fmt(vat.pH, 1)}</output></div>
+    <div class="actions"><button type="button" class="btn sec" id="plusS">+ substraat</button><button type="button" class="btn sec" id="plusI">+ remmer</button><button type="button" class="btn sec" id="plusX">+ ander deeltje</button><button type="button" class="btn sec" id="plusE">+ enzym</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <details class="uitklap" id="zgkaart" ${V.view === 'zijgroepen' ? 'open' : ''}><summary>pH en zijgroepen in het actieve centrum</summary>
+      <p class="small">Kies een zijgroep die negatief kan worden en een die positief kan zijn. Het beeld toont hun lading bij de gekozen pH.</p>
+      <div class="duo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
+        <label class="small">Zijgroep 1 (–)<select id="zg1">${Object.entries(ZIJGROEPEN).filter(([, z]) => z.soort === 'min').map(([k, z]) => `<option value="${k}" ${V.g1 === k ? 'selected' : ''}>${esc(z.naam)} (pKz ${fmt(z.pKz, 1)})</option>`).join('')}</select></label>
+        <label class="small">Zijgroep 2 (+)<select id="zg2">${Object.entries(ZIJGROEPEN).filter(([, z]) => z.soort === 'plus').map(([k, z]) => `<option value="${k}" ${V.g2 === k ? 'selected' : ''}>${esc(z.naam)} (pKz ${fmt(z.pKz, 1)})</option>`).join('')}</select></label></div></details>
+    <table class="telling" aria-live="off"><thead><tr><th>In het vat</th><th>Aantal</th></tr></thead><tbody id="vtelling"></tbody></table></section>
+    <section class="card"><div class="kop"><h3>Doe een proef</h3>${info('<p>Kies een proef. Voorspel eerst wat er gebeurt (mag je overslaan). Het lab voert de proef uit in het vat; kijk naar de enzymen en naar de grafiek met het product.</p>')}</div>
+      <label class="small" for="pkies">Proef</label><select id="pkies">${PROEVEN.map((p, i) => `<option value="${i}">${esc(p.naam)}</option>`).join('')}</select>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="small" id="pvraag"></legend><div class="choices" id="popties"></div></fieldset>
+      <div class="actions"><button type="button" class="btn" id="pstart">Voer de proef uit</button></div>
+      <div class="fb" id="pfb" aria-live="polite"></div></section>`;
+  const kies = id => { V.enzym = id; bewaarV(); vat.vul({ enzym: id }); renderVrij(); };
+  $('#ekies').onchange = ev => kies(ev.target.value);
+  $('#evor').onclick = () => kies(ENZYM_IDS[(ENZYM_IDS.indexOf(V.enzym) + ENZYM_IDS.length - 1) % ENZYM_IDS.length]);
+  $('#evol').onclick = () => kies(ENZYM_IDS[(ENZYM_IDS.indexOf(V.enzym) + 1) % ENZYM_IDS.length]);
+  $('#sT').oninput = ev => zet({ T: +ev.target.value });
+  $('#sPh').oninput = ev => zet({ pH: +ev.target.value });
+  for (const [id, k] of [['#zg1', 'g1'], ['#zg2', 'g2']]) $(id).onchange = ev => { V[k] = ev.target.value; V.view = 'zijgroepen'; bewaarV(); tekenVrijBeeld(); };
+  $('#zgkaart').ontoggle = () => { if ($('#zgkaart').open && V.view !== 'zijgroepen') { V.view = 'zijgroepen'; bewaarV(); tekenVrijBeeld(); } };
+  $('#plusS').onclick = () => zet({ substraat: 10 }); $('#plusI').onclick = () => zet({ remmer: 6 }); $('#plusX').onclick = () => zet({ ander: 6 });
+  $('#plusE').onclick = () => { if (vat.P.filter(p => p.type === 'E').length < 10) vat.nieuwEnzym(); vatTelling(); };
+  $('#vreset').onclick = () => { proefTimers.forEach(clearTimeout); vat.vul({ enzym: V.enzym }); renderVrij(); };
+  let voorspel = null;
+  const toonProef = () => {
+    const p = PROEVEN[+$('#pkies').value]; voorspel = null;
+    $('#pvraag').textContent = 'Voorspel eerst (mag ook overslaan): ' + p.vraag;
+    $('#popties').innerHTML = p.opties.map((t, k) => `<button type="button" class="choice" data-p="${k}" aria-pressed="false">${esc(t)}</button>`).join('');
+    $('#popties').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { voorspel = +b.dataset.p; $('#popties').querySelectorAll('[data-p]').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); x.style.borderColor = x === b ? 'var(--vak)' : ''; }); });
+    $('#pfb').className = 'fb'; $('#pfb').textContent = '';
+  };
+  $('#pkies').onchange = toonProef; toonProef();
+  $('#pstart').onclick = () => {
+    const p = PROEVEN[+$('#pkies').value], e = ENZYMEN[V.enzym];
+    proefTimers.forEach(clearTimeout); proefTimers = [];
+    vat.vul({ enzym: V.enzym }); V.view = 'vat'; tekenVrijBeeld();
+    $('#pfb').className = 'fb info'; $('#pfb').innerHTML = 'De proef loopt. Kijk naar de enzymen en naar de grafiek onder het vat.';
+    const stappen = p.script(e), duur = (stappen.at(-1)[0] + 6) * 1000;
+    for (const [t, actie] of stappen) proefTimers.push(setTimeout(() => zet(actie), 1500 + t * 1000));
+    proefTimers.push(setTimeout(() => {
+      const fb = $('#pfb'); if (!fb) return;
+      const vtekst = voorspel === null ? '' : voorspel === p.goed ? '<b>Je voorspelling klopt.</b> ' : '<b>Je voorspelling klopte niet.</b> ';
+      fb.className = voorspel === null ? 'fb info' : voorspel === p.goed ? 'fb good' : 'fb bad';
+      fb.innerHTML = vtekst + esc(p.uitleg);
+    }, 1500 + duur));
+  };
+  tekenVrijBeeld(); vatTelling();
+}
+function zet(a) {
+  if (a.T != null) { vat.T = a.T; const s = $('#sT'); if (s) { s.value = a.T; $('#oT').textContent = Math.round(a.T) + ' °C'; } }
+  if (a.pH != null) { vat.pH = a.pH; const s = $('#sPh'); if (s) { s.value = a.pH; $('#oPh').textContent = fmt(a.pH, 1); } }
+  if (a.substraat) vat.voeg('S', Math.min(a.substraat, Math.max(0, 60 - vat.P.length)));
+  if (a.remmer) vat.voeg('I', a.remmer);
+  if (a.ander) vat.voeg('X', a.ander);
+  vatTelling();
+  if (BEELD.soort === 'vat') legenda(['enzym', 'substraat', 'product', ...(vat.P.some(p => p.type === 'I') ? ['remmer'] : []), ...(vat.P.some(p => p.type === 'X') ? ['ander'] : []), 'kapot', 'ring']);
+  else if (TAB === 'vrij' && ['temperatuur', 'pH', 'zijgroepen'].includes(BEELD.soort)) tekenVrijBeeld();
+}
+function tekenVrijBeeld() {
+  const e = ENZYMEN[V.enzym];
+  if (V.view === 'vat') { toonVat(); caption(e.reactie, `${groot(e.naam)} zet ${e.substraat} om. Het substraat past in de holte: het actieve centrum.`); }
+  else if (V.view === 'energie') { toonEnergie(); caption('Eₐ met enzym < Eₐ zonder enzym', 'Een enzym geeft een route met een lagere activeringsenergie. Begin- en eindniveau blijven gelijk.'); }
+  else if (V.view === 'temperatuur') { toonT({ enzym: V.enzym, markeer: vat.T, alle: true }); caption(`activiteit bij ${Math.round(vat.T)} °C: ${Math.round(100 * activiteitT(vat.T, e))} %`, 'Eerst omhoog: deeltjes bewegen sneller. Boven het optimum steil omlaag: het enzym denatureert.'); }
+  else if (V.view === 'pH') { toonPh({ enzym: V.enzym, markeer: vat.pH, alle: true }); caption(`activiteit bij pH ${fmt(vat.pH, 1)}: ${Math.round(100 * activiteitPh(vat.pH, e))} %`, 'Elk enzym heeft een eigen pH-optimum, passend bij de plek waar het werkt.'); }
+  else if (V.view === 'eenenzym') { toonEenEnzym(); }
+  else if (V.view === 'echt') { toonEcht(); caption('Zo zien echte enzymen eruit', 'Elk bolletje is een atoom. Boven: adenylaatkinase sluit zich als het substraat bindt (induced fit). Onder: een remmer zit vast in het actieve centrum van HIV-protease.'); }
+  else if (V.view === 'zijgroepen') { toonZijgroepen({ g1: V.g1, g2: V.g2, pH: vat.pH }); caption(`optimum ≈ pH ${fmt((ZIJGROEPEN[V.g1].pKz + ZIJGROEPEN[V.g2].pKz) / 2, 1)}`, 'Het enzym werkt als beide zijgroepen de goede lading hebben. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp.'); }
+  else if (V.view === 'verzadiging') { toonVerzadiging(); caption('v = Vmax·[S] / (Km + [S])', 'Bij veel substraat zijn alle actieve centra bezet: meer substraat helpt dan niet meer (verzadiging). Meer enzym verhoogt het maximum.'); }
+  else { const kapot = vat.telling().kapot > 0; toonStructuur({ stand: kapot ? 'gedenatureerd' : 'tertiair' }); caption('Een enzym is een eiwit', kapot ? 'In het vat zijn enzymen gedenatureerd: de vouwing is weg, de keten is nog heel.' : 'De vouwing van de keten maakt het actieve centrum.'); }
+  BEELD.soort = V.view === 'vat' ? 'vat' : V.view;
+  syncViews();
+}
+
+/* =====================================================================
+   UITLEG
+   ===================================================================== */
+const WALK = [
+  { t: 'Een enzym is een biokatalysator', p: 'Een <b>enzym</b> is een eiwit dat een reactie versnelt. Het wordt zelf niet verbruikt. De stof die het omzet heet het <b>substraat</b>. Veel enzymen hebben een <b>co-enzym</b> (een klein organisch molecuul) of een metaalion nodig.', b: () => { toonVat({ enzym: 'amylase', nE: 5, nS: 14 }); } },
+  { t: 'Het actieve centrum', p: 'Het substraat bindt in een holte van het enzym: het <b>actieve centrum</b>. Alleen een deeltje met de passende vorm en lading bindt. Daarom is een enzym <b>specifiek</b>. Vaak is het ook <b>stereospecifiek</b>: van spiegelbeeld- of cis-trans-isomeren zet het er maar één om.', b: () => toonPas({ vorm: 'vierkant', kandidaten: [{ soort: 'pas', label: 'A' }, { soort: 'spiegel', label: 'B' }, { soort: 'anders', label: 'C' }], onthuld: true }) },
+  { t: 'Vier stappen: E + S ⇄ ES ⇄ EP ⇄ E + P', p: 'Het substraat bindt: het <b>enzym-substraatcomplex</b> (ES). Daarbij verandert het enzym iets van vorm (<b>induced fit</b>). In het enzym-productcomplex (EP) is een atoombinding verbroken. Dan laten de producten los. Alle stappen zijn <b>evenwichten</b>.', b: () => toonEenEnzym() },
+  { t: 'Hoe zit het substraat vast?', p: 'In het actieve centrum houden <b>vanderwaalsbindingen</b>, <b>waterstofbruggen</b> en <b>ionbindingen</b> het substraat vast. Die bindingen verzwakken een atoombinding in het substraat: zo gaat de reactie sneller.', b: () => toonEenEnzym({ fase: 1 }) },
+  { t: 'Een echt enzym sluit zich', p: 'Zo ziet een echt enzym eruit; elk bolletje is een atoom. Adenylaatkinase heeft twee beweeglijke delen (geel en rood). Als de substraten binden, klappen die delen dicht over het actieve centrum: <b>induced fit</b>.', b: () => toonEcht({ welk: 'adk' }) },
+  { t: 'Veel enzymen tegelijk', p: 'In een oplossing werken veel enzymen tegelijk. Elk enzym zet steeds opnieuw substraat om. Kijk naar het gele kringetje en naar de grafiek met het product.', b: () => toonVat({ enzym: 'lactase', nE: 5, nS: 18 }) },
+  { t: 'Lagere activeringsenergie', p: 'Een enzym geeft de reactie een andere route met een lagere <b>activeringsenergie</b>. Daardoor verloopt de reactie sneller. Het energieverschil tussen beginstoffen en producten verandert niet.', b: () => toonEnergie() },
+  { t: 'Temperatuur', p: 'Bij hogere temperatuur bewegen deeltjes sneller en botsen ze vaker: de reactie gaat sneller. Boven het <b>optimum</b> gaat de activiteit steil omlaag: het enzym denatureert.', b: () => toonT({ enzym: 'amylase', alle: true }) },
+  { t: 'Denaturatie is blijvend', p: 'Bij hoge temperatuur gaan de zwakke bindingen in het eiwit kapot. De vorm van het actieve centrum is weg: <b>denaturatie</b>. Na afkoelen komt de vorm niet terug. Kijk: de enzymen worden grijs.', b: () => { toonVat({ enzym: 'amylase', nE: 6, nS: 14, T: 60 }); } },
+  { t: 'pH-optimum', p: 'Elk enzym heeft een <b>pH-optimum</b>. Pepsine werkt in de zure maag (pH ≈ 2), speekselamylase bij pH ≈ 7.', b: () => toonPh({ enzym: 'pepsine', alle: true }) },
+  { t: 'Waarom de pH uitmaakt', p: 'Zijgroepen in het enzym nemen H⁺ op of staan H⁺ af. Bij een lage pH wordt –COO⁻ ongeladen –COOH; bij een hoge pH wordt –NH₃⁺ ongeladen –NH₂. Dan verdwijnen <b>ionbindingen</b> en verandert de vorm. Het enzym werkt tussen de twee <b>pKz</b>-waarden.', b: () => toonZijgroepen({ g1: 'asp', g2: 'lys', pH: 7 }) },
+  { t: 'Remmers', p: 'Een <b>remmer</b> lijkt op het substraat en bezet het actieve centrum zonder te reageren. De reactie gaat trager. Meer substraat verdringt de remmer (competitieve remming).', b: () => toonVat({ enzym: 'amylase', nE: 5, nS: 10, nI: 8 }) },
+  { t: 'Een echte remmer', p: 'Dit is een doorsnede van HIV-protease, een enzym van het hiv-virus. In het actieve centrum zit een <b>remmer</b> (geel): een medicijn dat precies in de holte past en het enzym blokkeert.', b: () => toonEcht({ welk: 'hiv' }) },
+  { t: 'Reactiesnelheid', p: 'De snelheid is de helling van de grafiek van product tegen tijd. Meer enzym: steiler begin, evenveel product. Meer substraat: uiteindelijk meer product.', b: () => toonVerloop({ basis: { k: 0.06, eind: 10 }, krommen: [{ k: 0.12, eind: 10, label: 'A', ok: true }, { k: 0.06, eind: 20, label: 'B' }, { k: 0.025, eind: 10, label: 'C' }], onthuld: false }) },
+  { t: 'Verzadiging', p: 'Bij veel substraat zijn alle actieve centra bezet. De snelheid kan dan niet verder stijgen: <b>verzadiging</b>. Met meer enzym ligt het maximum hoger.', b: () => toonVerzadiging() },
+  { t: 'Enzymen zijn eiwitten', p: 'De <b>primaire structuur</b> is de volgorde van aminozuren (peptidebindingen). De <b>secundaire structuur</b>: helix en plaat (waterstofbruggen). De <b>tertiaire structuur</b>: de 3D-vouwing (bindingen tussen zijketens). Bij denaturatie blijft alleen de primaire structuur over.', b: () => toonStructuur({ stand: 'tertiair' }) }
+];
+const WK = { i: 0, speel: null, getekend: -1 };
+function renderUitleg() {
+  const w = WALK[WK.i];
+  $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WK.i + 1} van ${WALK.length}<span class="wdots">${WALK.map((x, i) => `<button type="button" aria-label="Stap ${i + 1}: ${esc(x.t)}" class="${i < WK.i ? 'done' : ''} ${i === WK.i ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${WK.i + 1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WK.i === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WK.i === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card uitleg"><h2>Wat beïnvloedt de snelheid?</h2><table><thead><tr><th>Je verandert</th><th>Effect</th><th>Blijvend?</th></tr></thead><tbody>
+      <tr><td>meer enzym</td><td>sneller; evenveel product</td><td>–</td></tr>
+      <tr><td>meer substraat</td><td>sneller tot verzadiging; meer product</td><td>–</td></tr>
+      <tr><td>lagere temperatuur</td><td>trager</td><td>nee</td></tr>
+      <tr><td>temperatuur ver boven optimum</td><td>enzym denatureert: (bijna) geen reactie</td><td>ja</td></tr>
+      <tr><td>pH ver van optimum</td><td>trager; sterke afwijking kan denatureren</td><td>soms</td></tr>
+      <tr><td>competitieve remmer</td><td>trager; meer substraat helpt</td><td>nee</td></tr></tbody></table></section>
+    <section class="card uitleg"><h2>Begrippen</h2><table><thead><tr><th>Begrip</th><th>Betekenis</th></tr></thead><tbody>
+      <tr><td>enzym</td><td>Eiwit dat als katalysator een reactie versnelt.</td></tr>
+      <tr><td>substraat</td><td>De stof die een enzym omzet.</td></tr>
+      <tr><td>actief centrum</td><td>De plek in het enzym waar het substraat bindt en reageert.</td></tr>
+      <tr><td>enzym-substraatcomplex</td><td>Het enzym met het substraat gebonden in het actieve centrum (ES).</td></tr>
+      <tr><td>specificiteit</td><td>Een enzym zet maar één (soort) substraat om.</td></tr>
+      <tr><td>activeringsenergie</td><td>De energie die nodig is om een reactie op gang te brengen.</td></tr>
+      <tr><td>optimum</td><td>De temperatuur of pH waarbij het enzym het snelst werkt.</td></tr>
+      <tr><td>denaturatie</td><td>Het blijvend verlies van de ruimtelijke vorm van een eiwit.</td></tr>
+      <tr><td>remmer</td><td>Stof die de werking van een enzym vermindert.</td></tr>
+      <tr><td>co-enzym</td><td>Klein organisch molecuul dat een enzym nodig heeft om te werken, zoals NAD⁺.</td></tr>
+      <tr><td>stereospecifiek</td><td>Het enzym zet maar één van twee stereo-isomeren om (spiegelbeeld of cis-trans).</td></tr>
+      <tr><td>induced fit</td><td>Het actieve centrum past zijn vorm aan als het substraat bindt.</td></tr>
+      <tr><td>enzym-productcomplex</td><td>Het enzym met de gevormde producten nog in het actieve centrum (EP).</td></tr>
+      <tr><td>peptidebinding</td><td>Binding tussen twee aminozuren in een eiwitketen.</td></tr></tbody></table></section>`;
+  const ga = i => { clearTimeout(WK.speel); WK.i = i; WK.getekend = i; WALK[i].b(); caption(WALK[i].t, WALK[i].p.replace(/<[^>]+>/g, '')); renderUitleg(); };
+  $('#wvor').onclick = () => ga(WK.i - 1); $('#wvol').onclick = () => ga(WK.i + 1);
+  $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
+  $('#wspeel').onclick = () => { ga(0); const door = () => { if (WK.i < WALK.length - 1) WK.speel = setTimeout(() => { if (TAB !== 'uitleg') return; ga(WK.i + 1); door(); }, 6000); }; door(); };
+  if (WK.getekend !== WK.i) { WK.getekend = WK.i; w.b(); caption(w.t, w.p.replace(/<[^>]+>/g, '')); }
+}
+document.addEventListener('keydown', e => {
+  if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,[role=tab]')) return;
+  if (e.key === 'ArrowRight' && WK.i < WALK.length - 1) $('#wvol').click();
+  if (e.key === 'ArrowLeft' && WK.i > 0) $('#wvor').click();
+});
+
+/* ---------- start ---------- */
+vat.vul({ enzym: V.enzym });
+const hashTab = (location.hash.match(/^#(oefenen|oefen|vrij|uitleg)/) || [])[1];
+kiesTab(hashTab === 'oefenen' ? 'oefen' : hashTab || 'vrij');
+window.__labStarted = true;
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

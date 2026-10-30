@@ -51,7 +51,8 @@ window.VAKKEN = [
     { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
     { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
-    { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" }
+    { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" },
+    { id: "biochemie", naam: "Biochemie", icoon: "blad" }
   ]},
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
@@ -417,11 +418,12 @@ window.ONDERDELEN = [
   },
 
   {
-    vak: "scheikunde", onderwerp: "zuren-basen",
-    titel: "Enzymen",
+    vak: "scheikunde", onderwerp: "biochemie",
+    titel: "Enzymlab",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-    tekst: "Onderzoek enzym-substraatcomplexen, activeringsenergie en reactiesnelheid met interactieve modellen.",
+    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven.",
+    plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"
   },
 
