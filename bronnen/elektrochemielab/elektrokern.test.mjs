@@ -78,3 +78,8 @@ test('examenopgaven zijn compleet', () => {
     }
   }
 });
+
+test('elke cel heeft een uitleg (Leg uit)', () => {
+  for (const c of K.CELLEN) { const u = K.legUit(c); assert.ok(u && u.ontladen.length >= 3, c.id); if (c.laden && !c.extern) assert.ok(u.laden?.length, c.id + ' laden'); }
+  for (const a of K.KOPPEL_IDS) for (const b of K.KOPPEL_IDS) { const u = K.legUit(K.eigenCel(a, b)); assert.ok(u && u.ontladen.length >= 1 && !u.ontladen.some(x => x.includes('undefined')), a + b); }
+});
