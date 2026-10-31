@@ -3,10 +3,12 @@ import {neerslagBij,REGENKLEUREN} from './klimaatdata.mjs';
 import {maakWereldkaart} from './beeld/wereldkaart.mjs';
 import {VRAGEN,NIVEAUS} from './didactiek/wereld.mjs';
 import {scenesVoor} from './beeld/scenes.mjs';
-import {tekenRegio,zetLagen,aanwezigeLagen} from './beeld/regiobeeld.mjs';
+import {tekenRegio,tekenJaar,zetJaarstand,zetLagen,aanwezigeLagen} from './beeld/regiobeeld.mjs';
+import {simuleerJaar,MAANDNAMEN} from './kern/sneeuw.mjs';
+import {NORMALEN} from './klimaatnormalen.mjs';
 import {PROCESNAMEN,STATUSTEKST,SEIZOENNAAM,GRENS} from './didactiek/regio.mjs';
 const $=s=>document.querySelector(s);
-const st={tab:'uitleg',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{}};
+const st={tab:'uitleg',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
 // Zelfde opslagcontract als het lokale Weerlab; onbekende/ongeldige waarden worden genegeerd.
 try {
  const a=JSON.parse(localStorage.getItem('weerlab_v1')||'null')?.atlas;
@@ -19,13 +21,14 @@ try {
   if(a.antwoorden && typeof a.antwoorden==='object')for(const [k,v] of Object.entries(a.antwoorden))if(VRAGEN[k]&&Number.isInteger(v)&&v>=0&&v<VRAGEN[k].opties.length)st.antwoorden[k]=v;
   if(a.seizoen && typeof a.seizoen==='object')for(const [k,v] of Object.entries(a.seizoen))if(scenesVoor(k).some(s=>s.geo.seizoen===v))st.seizoen[k]=v;
   if(locatie(a.vergelijk))st.vergelijk=a.vergelijk;
+  if(a.jaar && typeof a.jaar==='object'){if(Number.isInteger(a.jaar.maand)&&a.jaar.maand>=0&&a.jaar.maand<12)st.jaar.maand=a.jaar.maand;if(Number.isInteger(a.jaar.verschil)&&a.jaar.verschil>=-4&&a.jaar.verschil<=6)st.jaar.verschil=a.jaar.verschil;}
   if(a.regioLagen && typeof a.regioLagen==='object')for(const [k,v] of Object.entries(a.regioLagen))if(typeof v==='boolean'&&/^[a-z]+$/.test(k))st.regioLagen[k]=v;
  }
 } catch {} // De kaart blijft werken bij geblokkeerde of beschadigde opslag.
 function bewaar(){
  let oud={};
  try { const o=JSON.parse(localStorage.getItem('weerlab_v1')||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))oud=o; } catch {}
- try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen}})); } catch {}
+ try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen,jaar:st.jaar}})); } catch {}
 }
 let kaart;
 const regenTekst=p=>Math.round(neerslagBij(p.coord)/10)*10;
@@ -58,6 +61,7 @@ function leerinhoud(){
  $('#atlas-volgende').onclick=()=>{st.vraag=(st.vraag+1)%huidigeVragen().length;leerinhoud();$('#atlas-antwoord').focus();};
 }
 function route(){
+ stopSpeler();
  const id=new URLSearchParams(location.hash.slice(1)).get('regio'),p=locatie(id),regio=$('#regio-route');
  $('#wereld-route').hidden=!!p;regio.hidden=!p;
  if(!p){if(id){history.replaceState(null,'',location.pathname+location.search);$('#data-status').textContent='Onbekende regio. Kies een van de vijf locaties op de kaart.';}if(kaart)requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));return;}
@@ -69,14 +73,22 @@ function route(){
 // ---------- regionaal landschap (A4b.3) ----------
 const sceneVan=id=>{const lijst=scenesVoor(id);return lijst.find(s=>s.geo.seizoen===st.seizoen[id])||lijst[0]||null;};
 const soort=t=>`<span class="atlas-soort">${t}</span>`;
+// Jaarmodus: alleen voor locaties met gemeten maandnormalen én een zomer- en winterbeeld.
+const jaarModus=id=>!!NORMALEN[id]&&scenesVoor(id).length===2;
+const glad=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t);};
+const getal=(v,d=0)=>(Math.abs(v)<.5*10**-d?0:v).toLocaleString('nl-NL',{maximumFractionDigits:d,minimumFractionDigits:d}).replace('-','−');
+let speler=null;
+function stopSpeler(){if(speler){clearInterval(speler);speler=null;}const b=$('#jaar-speel');if(b){b.setAttribute('aria-pressed','false');b.textContent='▶ Speel het jaar af';}const st2=$('#jaar-status');if(st2)st2.setAttribute('aria-live','polite');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeler();});
 function regioHTML(p){
  const lijst=scenesVoor(p.id),sc=sceneVan(p.id);
- const seizoenen=lijst.length>1?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
+ const seizoenen=lijst.length>1&&!jaarModus(p.id)?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
  const andere=LOCATIES.filter(l=>l.id!==p.id);
  return `<a href="#">← Terug naar de wereldkaart</a><p class="atlas-boven">Regionaal onderzoek · ${p.groep} / <span class="atlas-type">${p.type}</span></p><h2>${p.naam}</h2><p class="ol-lead">${p.thema}</p>
  ${sc?`<figure class="atlas-landschap"><div class="atlas-scenekop"><span>${soort('Schematisch')} Getekend landschap</span>${seizoenen}</div>
  <div class="atlas-scenevak"><svg id="regio-scene" viewBox="0 0 1600 900" role="img" aria-labelledby="regio-scene-titel"><title id="regio-scene-titel"></title></svg><p class="atlas-laden" id="regio-laden" role="status">Het landschap wordt getekend…</p></div>
  <figcaption id="regio-onderschrift"></figcaption></figure>
+ ${jaarModus(p.id)?jaarHTML(p):''}
  <details class="atlas-regiolagen"><summary>Lagen in het landschap</summary><div id="regio-lagen"></div></details>
  <div class="atlas-grens"><strong>${GRENS}</strong></div>
  <h3>Begroeiing</h3><p id="regio-begroeiing"></p>
@@ -85,9 +97,52 @@ function regioHTML(p){
  <h3>Vergelijk met een andere regio</h3><label class="atlas-vergelijkkeuze">Vergelijk ${p.naam} met <select id="regio-vergelijk"><option value="">Kies een regio</option>${andere.map(l=>`<option value="${l.id}" ${st.vergelijk===l.id?'selected':''}>${l.groep} · ${l.naam}</option>`).join('')}</select></label><div id="regio-vergelijking" aria-live="polite"></div>
  <p>Wil je zelf rekenen aan opstijgende lucht boven een berg? Open het <a href="index.html?proef=landschap&van=wereld&regio=${p.id}">gematigde voorbeeldlandschap</a>. Daar rekent het model wel, maar voor een algemeen voorbeeld, niet voor ${p.naam}.</p>`;
 }
+function jaarHTML(p){
+ const n=NORMALEN[p.id];
+ return `<section class="atlas-jaar" aria-labelledby="jaar-titel"><h3 id="jaar-titel">Een jaar sneeuw</h3>
+ <p><strong>Voorspel eerst:</strong> in welke maand smelt de sneeuw weg? Speel daarna het jaar af.</p>
+ <div class="atlas-jaarbediening"><button type="button" id="jaar-speel" aria-pressed="false">▶ Speel het jaar af</button>
+ <label class="atlas-jaarmaand">Maand <input type="range" id="jaar-maand" min="0" max="11" step="1" value="${st.jaar.maand}"> <output id="jaar-maandnaam" for="jaar-maand"></output></label></div>
+ <p id="jaar-status" class="atlas-jaarstatus" role="status" aria-live="polite"></p>
+ <div id="jaar-grafiek" class="atlas-jaargrafiek"></div>
+ <label class="atlas-jaarverschil">Wat als het elke maand <output id="jaar-verschiluit" for="jaar-verschil"></output> is? <input type="range" id="jaar-verschil" min="-4" max="6" step="1" value="${st.jaar.verschil}"></label>
+ <p class="atlas-bron">Een gedachte-experiment: elke maand evenveel warmer of kouder. Geen voorspelling van het klimaat. De neerslag blijft gelijk.</p>
+ <details><summary>Tabel met alle maanden</summary><div class="atlas-tabelvak"><table class="atlas-processen" id="jaar-tabel"></table></div></details>
+ <details><summary>Voor de docent</summary><p>${soort('Klimaatgemiddelde')} Maandtemperatuur en -neerslag: ${n.station}, normalen ${n.periode} (${n.ligging}). ${n.bron}</p><p>${soort('Berekend')} Sneeuwval, regen, smelt en sneeuwvoorraad: graaddagenmodel per maand (Hock 2003). Onder −2 °C valt alle neerslag als sneeuw, boven 4 °C alles als regen, daartussen geleidelijk. Smelt = 3 mm water per graad boven 0 °C per dag. Getoetst aan het station: het model geeft 148 mm sneeuw per jaar, gemeten is 144 mm (neerslag min regen).</p><p>Grenzen: maandstappen, dus alle smelt valt in één maand (in werkelijkheid april–mei). Geen zon, wind of bos. ${soort('Schematisch')} Meerijs: in beeld bij een maandgemiddelde onder 0 °C; in werkelijkheid smelt het ijs op grote meren vaak pas in juni. Het landschap toont alleen óf er sneeuw ligt, niet hoe dik.</p></details></section>`;
+}
+// Hydrologisch jaar: schuif 0 = oktober.
+function toonMaand(p){
+ const n=NORMALEN[p.id],r=simuleerJaar(n.temperatuur,n.neerslag,{verschil:st.jaar.verschil}),m=r.maanden[st.jaar.maand];
+ const svg=$('#regio-scene');
+ if(svg?.dataset.landschap==='klaar')zetJaarstand(svg,{sneeuw:glad(0,30,m.voorraad),ijs:m.temperatuur<0?1:0});
+ const naam=m.naam[0].toUpperCase()+m.naam.slice(1);
+ $('#jaar-maand').value=st.jaar.maand;$('#jaar-maandnaam').textContent=naam;
+ $('#jaar-verschil').value=st.jaar.verschil;
+ $('#jaar-verschiluit').textContent=st.jaar.verschil===0?'0 °C warmer':st.jaar.verschil>0?`${st.jaar.verschil} °C warmer`:`${-st.jaar.verschil} °C kouder`;
+ const vorm=m.sneeuwval>m.regen*2?'vooral sneeuw':m.regen>m.sneeuwval*2?'vooral regen':'sneeuw en regen';
+ $('#jaar-status').innerHTML=`<strong>${naam}</strong> · gemiddeld ${getal(m.temperatuur,1)} °C en ${getal(m.neerslag)} mm neerslag ${soort('Klimaatgemiddelde')}${st.jaar.verschil?' (met je verschil)':''}<br>Er valt ${vorm}. Sneeuwvoorraad: <strong>${getal(m.voorraad)} mm water</strong>. Smelt deze maand: ${getal(m.smelt)} mm ${soort('Berekend')}`;
+ const max=Math.max(200,...r.maanden.map(x=>x.voorraad)),B=600,Hh=170,bw=B/12;
+ $('#jaar-grafiek').innerHTML=`<svg viewBox="0 0 ${B} ${Hh+44}" role="img" aria-label="Sneeuwvoorraad per maand, van oktober tot september. Hoogste voorraad ${getal(r.samenvatting.piek)} mm water in ${MAANDNAMEN[r.samenvatting.piekMaand]}.">
+ ${r.maanden.map((x,i)=>{const h=x.voorraad/max*Hh,hs=x.smelt/max*Hh,huidig=i===st.jaar.maand;return `<g><rect x="${i*bw+6}" y="${Hh-h+8}" width="${bw*.55}" height="${h}" fill="#c9dcef" stroke="#4a6f95" stroke-width="1"/><rect x="${i*bw+6+bw*.55}" y="${Hh-hs+8}" width="${bw*.25}" height="${hs}" fill="#2b6aa6"/>${huidig?`<rect x="${i*bw+2}" y="4" width="${bw-4}" height="${Hh+30}" fill="none" stroke="var(--vak)" stroke-width="3" rx="4"/>`:''}<text x="${i*bw+bw/2}" y="${Hh+30}" text-anchor="middle" font-size="20" fill="#16233b">${x.naam.slice(0,3)}</text></g>`;}).join('')}
+ <line x1="0" y1="${Hh+8}" x2="${B}" y2="${Hh+8}" stroke="#55647e"/></svg>
+ <p class="atlas-legendaregel"><span><i style="background:#c9dcef;border:1px solid #4a6f95"></i>Sneeuwvoorraad (mm water)</span><span><i style="background:#2b6aa6"></i>Smelt in die maand</span> ${soort('Berekend')}</p>`;
+ $('#jaar-tabel').innerHTML=`<thead><tr><th scope="col">Maand</th><th scope="col">Temp. (°C)</th><th scope="col">Neerslag</th><th scope="col">Sneeuwval</th><th scope="col">Smelt</th><th scope="col">Voorraad</th></tr></thead><tbody>${r.maanden.map(x=>`<tr${x===m?' aria-current="true"':''}><th scope="row">${x.naam}</th><td>${getal(x.temperatuur,1)}</td><td>${getal(x.neerslag)}</td><td>${getal(x.sneeuwval)}</td><td>${getal(x.smelt)}</td><td>${getal(x.voorraad)}</td></tr>`).join('')}</tbody><caption>Alle hoeveelheden in mm water. Temperatuur en neerslag: klimaatgemiddelde; de rest: berekend.</caption>`;
+}
+function koppelJaar(p){
+ $('#jaar-maand').oninput=e=>{stopSpeler();st.jaar.maand=+e.target.value;toonMaand(p);};
+ $('#jaar-verschil').oninput=e=>{st.jaar.verschil=+e.target.value;toonMaand(p);};
+ $('#jaar-speel').onclick=()=>{
+  if(speler){stopSpeler();return;}
+  const b=$('#jaar-speel');b.setAttribute('aria-pressed','true');b.textContent='❚❚ Pauzeren';
+  $('#jaar-status').setAttribute('aria-live','off'); // niet elke maand voorlezen tijdens afspelen
+  speler=setInterval(()=>{if(!document.body.contains(b)){stopSpeler();return;}st.jaar.maand=(st.jaar.maand+1)%12;toonMaand(p);bewaar();},1300);
+ };
+ toonMaand(p);
+}
 function vulScene(p){
  const sc=sceneVan(p.id);if(!sc)return;
  const svg=$('#regio-scene');
+ if(jaarModus(p.id))return vulJaarScene(p);
  $('#regio-scene-titel').textContent=`${sc.didactiek.titel}. ${sc.didactiek.begroeiing.split('. ')[0]}.`;
  $('#regio-onderschrift').textContent=sc.didactiek.afbakening;
  $('#regio-begroeiing').textContent=sc.didactiek.begroeiing;
@@ -97,6 +152,18 @@ function vulScene(p){
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.seizoen===sc.geo.seizoen));
  const laden=$('#regio-laden');laden.hidden=false;laden.textContent='Het landschap wordt getekend…';
  tekenRegio(svg,sc,st.regioLagen).then(klaar=>{if(klaar)laden.hidden=true;}).catch(()=>{laden.hidden=false;laden.textContent='Het landschap kon niet worden getekend. De tekst hieronder blijft beschikbaar.';});
+}
+function vulJaarScene(p){
+ const [zomer,winter]=scenesVoor(p.id),svg=$('#regio-scene');
+ $('#regio-scene-titel').textContent=`${p.naam} door het jaar. ${zomer.didactiek.begroeiing.split('. ')[0]}.`;
+ $('#regio-onderschrift').textContent='Het zomer- en het winterbeeld vloeien in elkaar over. Of er sneeuw ligt, volgt uit het sneeuwmodel hieronder (berekend). Het landschap zelf is getekend (schematisch).';
+ $('#regio-begroeiing').textContent=zomer.didactiek.begroeiing;
+ $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[zomer.animatie.processen[id].status]}</td></tr>`).join('');
+ $('#regio-lagen').innerHTML=aanwezigeLagen(zomer).map(l=>`<label class="ol-check"><input type="checkbox" data-regiolaag="${l.id}" ${st.regioLagen[l.id]===false?'':'checked'}> ${l.naam}</label>`).join('');
+ document.querySelectorAll('[data-regiolaag]').forEach(c=>c.onchange=()=>{st.regioLagen[c.dataset.regiolaag]=c.checked;zetLagen(svg,st.regioLagen);});
+ const laden=$('#regio-laden');laden.hidden=false;laden.textContent='Het landschap wordt getekend…';
+ koppelJaar(p);
+ tekenJaar(svg,zomer,winter,st.regioLagen).then(klaar=>{if(klaar){laden.hidden=true;toonMaand(p);}}).catch(()=>{laden.hidden=false;laden.textContent='Het landschap kon niet worden getekend. De grafiek en de tabel blijven beschikbaar.';});
 }
 function vulVergelijking(p){
  const doel=$('#regio-vergelijking'),q=locatie(st.vergelijk);
@@ -114,7 +181,7 @@ function vulVergelijking(p){
  if(b)tekenRegio($('#regio-scene-2'),b,{}).catch(()=>{});
 }
 function koppelRegio(p){
- vulScene(p);vulVergelijking(p);
+ stopSpeler();vulScene(p);vulVergelijking(p);
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.onclick=()=>{st.seizoen[p.id]=b.dataset.seizoen;vulScene(p);});
  $('#regio-vergelijk').onchange=e=>{st.vergelijk=e.target.value||null;vulVergelijking(p);};
 }

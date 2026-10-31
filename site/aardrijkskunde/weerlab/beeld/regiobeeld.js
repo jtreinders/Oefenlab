@@ -37,3 +37,35 @@ export async function tekenRegio(svg, scene, zichtbaar = {}) {
 export function zetLagen(svg, zichtbaar = {}) {
   svg.querySelectorAll('g[data-layer]').forEach(g => g.setAttribute('visibility', zichtbaar[g.dataset.layer] === false ? 'hidden' : 'visible'));
 }
+
+/**
+ * Jaarweergave: zomer- en winterlagen van dezelfde locatie op elkaar. zetJaarstand bepaalt per laag
+ * hoeveel winter zichtbaar is. Alleen dekking verandert; het terrein wordt niet opnieuw getekend.
+ */
+export async function tekenJaar(svg, zomer, winter, zichtbaar = {}) {
+  const nummer = (bezig.get(svg) || 0) + 1; bezig.set(svg, nummer);
+  svg.dataset.scene = zomer.geo.locatie + '-jaar'; svg.dataset.landschap = 'bezig';
+  const [bz, bw] = await Promise.all([maakPanorama(1500, zomer), maakPanorama(1500, winter)]);
+  if (bezig.get(svg) !== nummer) return false;
+  const g = el('g', {'data-regiolagen': ''});
+  for (const id of ['lucht', 'zee', 'relief', 'kust', 'water', 'vegetatie', 'bodem']) {
+    const laag = el('g', {'data-layer': id});
+    laag.append(el('image', {href: bz[id], width: 1600, height: 900}));
+    const w = el('image', {href: bw[id], width: 1600, height: 900, 'data-winter': id === 'water' ? 'ijs' : 'sneeuw', class: 'wl-jaarlaag'});
+    laag.append(w); g.append(laag);
+  }
+  const weer = el('g', {'data-layer': 'weer', 'data-schematisch': ''});
+  for (const w of zomer.animatie.wolken || []) weer.append(el('image', {href: WEERASSETS.wolk.src, x: w.x - 105 * w.schaal, y: w.y - 52 * w.schaal, width: 210 * w.schaal, height: 105 * w.schaal, 'data-winter': 'zomerwolk', class: 'wl-jaarlaag'}));
+  g.append(weer);
+  svg.querySelector('g[data-regiolagen]')?.remove();
+  svg.append(g); zetLagen(svg, zichtbaar);
+  svg.dataset.landschap = 'klaar';
+  return true;
+}
+/** sneeuw en ijs tussen 0 en 1. */
+export function zetJaarstand(svg, {sneeuw, ijs}) {
+  svg.querySelectorAll('[data-winter]').forEach(e => {
+    const s = e.dataset.winter, d = s === 'ijs' ? ijs : s === 'zomerwolk' ? 1 - sneeuw : sneeuw;
+    e.setAttribute('opacity', Math.round(d * 1000) / 1000);
+  });
+}

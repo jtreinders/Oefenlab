@@ -36,3 +36,18 @@
 .atlas-vergelijk figure svg{aspect-ratio:16/9;height:auto}
 .atlas-vergelijk figcaption{padding:8px 12px;font-size:15px;background:#fff}
 @media(max-width:760px){.atlas-vergelijk{grid-template-columns:1fr}.atlas-processen{font-size:15px}.atlas-processen th,.atlas-processen td{padding:6px}}
+/* Een jaar sneeuw (Canada) */
+.wl-jaarlaag{transition:opacity .6s ease}
+.atlas-jaar{border:1px solid var(--ol-line);border-radius:10px;padding:14px 16px;background:#fff}
+.atlas-jaar>h3{margin-top:0}
+.atlas-jaarbediening{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.atlas-jaarmaand,.atlas-jaarverschil{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.atlas-jaarmaand{flex-wrap:nowrap}.atlas-jaarmaand input[type=range]{width:min(260px,50vw)}
+.atlas-jaar input[type=range]{width:min(320px,100%);min-height:44px;accent-color:var(--vak)}
+.atlas-jaar output{font-weight:700;min-width:7ch}
+.atlas-jaarstatus{max-width:none!important}
+.atlas-jaargrafiek svg{display:block;width:100%;max-width:640px;height:auto}
+.atlas-legendaregel{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;align-items:center}
+.atlas-legendaregel i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.atlas-tabelvak{overflow-x:auto}
+.atlas-processen caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--ol-soft);padding-top:6px}
+.atlas-processen tr[aria-current=true]{background:var(--vak-soft)}

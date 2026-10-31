@@ -33,7 +33,7 @@ Dit document zegt welke modellen A4c nodig heeft, wat ze aannemen, waar ze ophou
 - **Controle:** 4 tests: bekende waarden (334 kJ, 355 kJ van −10 °C), energiebehoud over 20 combinaties, juiste volgorde (eerst opwarmen, dan smelten bij precies 0 °C, dan warmer water), weigeren van ongeldige invoer.
 - **Didactiek (voorstel):** *Voorspel:* wat kost meer energie, 1 kg ijs van −10 naar 0 °C opwarmen of het daarna smelten? *Verander:* begintemperatuur en energie. *Observeer:* hoeveel smeltwater. *Verklaar:* waarom de ijskap ook bij een warme dag nauwelijks smelt. Gebruik in het scherm wacht op akkoord.
 
-### 2. Sneeuwvoorraad met graaddagen (Canada, Groenland-rand)
+### 2. Sneeuwvoorraad met graaddagen (Canada, Groenland-rand) — **gebouwd als proef voor Canada** (zie CANADA-JAAR.md)
 - **Wat:** per maand: neerslag valt als sneeuw onder een drempeltemperatuur en stapelt op; smelt = graaddagfactor × positieve graaddagen.
 - **Basis:** graaddagenmethode (Hock 2003, *Journal of Hydrology* 282, 104–115). Factoren voor sneeuw liggen grofweg tussen 2 en 6 mm water per °C per dag.
 - **Aannames:** één punt, maandstappen, vaste drempel, vaste factor (instelbaar binnen het literatuurbereik).
