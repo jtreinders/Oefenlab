@@ -68,6 +68,25 @@ test('Sahara: plateau, tafelbergen en duinen; geen permanent water; planten alle
   assert.equal(s.animatie.processen.afstroming.status, 'zeldzaam');
 });
 
+test('Sahara: duinveld heeft gevarieerde ruggen en de wadi blijft droog', () => {
+  const s = SCENES.sahara, v = veld(s), {saErg} = _vormen;
+  // Hoogteverschillen op meerdere dwarsdoorsneden; geen duinen in de reg.
+  const bereik = (a, b, d) => {
+    const hoogtes = [];
+    for (let x = a; x <= b; x += 10) hoogtes.push(v.punt(x, d).z);
+    return Math.max(...hoogtes) - Math.min(...hoogtes);
+  };
+  assert.ok(bereik(1250, 1590, .72) > 20, 'duinruggen blijven zichtbaar');
+  assert.ok(bereik(100, 300, .75) < 15, 'reg blijft overwegend vlak');
+  assert.ok(saErg(1400, .72) > .9 && saErg(250, .72) < .01, 'erg geografisch begrensd');
+  for (let x = 0; x < 1600; x += 32) {
+    for (let d = .3; d <= 1; d += .07) {
+      const water = s.illustratie.water.plek(x, d);
+      if (water) assert.equal(water.stijl, 'droog', 'wadi is geen permanente rivier');
+    }
+  }
+});
+
 test('regio\'s zijn wezenlijk verschillend, niet alleen anders gekleurd', () => {
   const [a, b] = [SCENES.amazone, SCENES.sahara];
   const va = veld(a), vb = veld(b);
