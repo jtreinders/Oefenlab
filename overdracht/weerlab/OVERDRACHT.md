@@ -2,7 +2,7 @@
 
 ## Actueel: A4b regionale scènegenerator (Claude)
 
-A4a (#293) is gemerged. A4b.1 legt een profielcontract en een scènegenerator vast: één scène met vijf gescheiden delen (geo, illustratie, model, animatie, didactiek); de bestaande lagen kiezen per regio een tekenaar. Het gematigde landschap is pixelgelijk gebleven. Nog geen regio's gebouwd. Zie [A4b-architectuur, plan voor de vijf regio's en open vragen](fase-a4b/ARCHITECTUUR.md).
+A4a (#293) is gemerged. A4b.1 legt een profielcontract en een scènegenerator vast: één scène met vijf gescheiden delen (geo, illustratie, model, animatie, didactiek); de bestaande lagen kiezen per regio een tekenaar. Het gematigde landschap is pixelgelijk gebleven. Daarna (ronde 2–4) vijf regio's (Griekenland en Canada met zomer en winter) als getekende, schematische landschappen, en de route wereldkaart → regiopagina met landschap, seizoen, lagen en vergelijken → terug. Het model rekent in de regio's niet. Zie [architectuur en open vragen](fase-a4b/ARCHITECTUUR.md), [ronde 2](fase-a4b/RONDE2-AMAZONE-SAHARA.md), [ronde 3](fase-a4b/RONDE3-GRIEKENLAND-CANADA-GROENLAND.md) en [ronde 4](fase-a4b/RONDE4-INTEGRATIE.md). Draft-PR's #298 → #299 → #300 → ronde 4, in die volgorde.
 
 
 ## Historisch: A3.1-landschap (gemerged als #287)

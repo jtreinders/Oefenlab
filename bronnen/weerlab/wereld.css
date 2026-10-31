@@ -14,3 +14,25 @@
 .atlas-graticule path{opacity:.45}
 
 .atlas-type{text-transform:none}
+/* A4b.3 — regionaal landschap in de atlas */
+.atlas-regio{max-width:1120px}
+.atlas-landschap{margin:0;border:1px solid var(--ol-line);border-radius:10px;overflow:hidden;background:#fff}
+.atlas-scenekop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 14px;font-weight:700}
+.atlas-seizoen{display:flex;gap:6px}
+.atlas-scenevak{position:relative;aspect-ratio:16/9;background:#e8eef1}
+.atlas-scenevak svg,.atlas-vergelijk svg{display:block;width:100%;height:100%}
+.atlas-laden{position:absolute;inset:auto 0 0 0;margin:0!important;max-width:none!important;padding:10px 14px;background:#fffd;font-size:15px}
+.atlas-laden[hidden]{display:none}
+.atlas-landschap figcaption{padding:10px 14px;font-size:15px;color:var(--ol-ink);max-width:none}
+.atlas-soort{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--ol-line);background:var(--ol-bg);color:var(--ol-ink);vertical-align:middle}
+.atlas-regiolagen{border-top:1px solid var(--ol-line);padding-top:6px}
+.atlas-regiolagen #regio-lagen{display:flex;flex-wrap:wrap;gap:0 18px}
+.atlas-processen{border-collapse:collapse;width:100%;font-size:16px}
+.atlas-processen th,.atlas-processen td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--ol-line)}
+.atlas-processen thead th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ol-soft)}
+.atlas-vergelijkkeuze{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.atlas-vergelijk{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}.atlas-vergelijk figure{max-width:620px}
+.atlas-vergelijk figure{margin:0;border:1px solid var(--ol-line);border-radius:10px;overflow:hidden;background:#e8eef1}
+.atlas-vergelijk figure svg{aspect-ratio:16/9;height:auto}
+.atlas-vergelijk figcaption{padding:8px 12px;font-size:15px;background:#fff}
+@media(max-width:760px){.atlas-vergelijk{grid-template-columns:1fr}.atlas-processen{font-size:15px}.atlas-processen th,.atlas-processen td{padding:6px}}
