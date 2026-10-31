@@ -1,13 +1,18 @@
-# Weerlab — overdracht (stand 29 oktober 2026)
+# Weerlab — overdracht (stand 31 oktober 2026)
 
-## Actueel: A3.1-landschap in proefmodus ter eindbeoordeling
+## Actueel: A4b regionale scènegenerator (Claude)
+
+A4a (#293) is gemerged. A4b.1 legt een profielcontract en een scènegenerator vast: één scène met vijf gescheiden delen (geo, illustratie, model, animatie, didactiek); de bestaande lagen kiezen per regio een tekenaar. Het gematigde landschap is pixelgelijk gebleven. Nog geen regio's gebouwd. Zie [A4b-architectuur, plan voor de vijf regio's en open vragen](fase-a4b/ARCHITECTUUR.md).
+
+
+## Historisch: A3.1-landschap (gemerged als #287)
 
 Na drie concepten gaf JT akkoord op A als basis, bergdetail van B en dieptewerking van C. Draft-PR #287 integreert dit in dezelfde proefroute, met losse reliëf-, kust-, water-, vegetatie- en bodemlagen. Alle bestaande hoogtes hebben een beeld. Het panoramische terrein is expliciet schematisch; de hoogste elevatie volgt de invoer, de exacte rekenkundige doorsnede blijft beschikbaar. Geen nieuwe kern, hydrologie of sneeuwvoorraad.
 
 Zie [A3.1-implementatie, architectuur voor A4, screenshots op drie breedtes, tests en GO/NO-GO](fase-a3-1/implementatie/LEESMIJ.md). Bestaande A3-functionaliteit gecontroleerd; de gewone route is pixelgelijk aan de A3-basis op desktop en mobiel. PR #283 is als `26061e9` gesquasht naar main. De twee nieuwe A3.1-commits zijn gecontroleerd gecherry-pickt op main `b6742b0`; bestaande A3-bestanden zijn niet opnieuw toegevoegd. Zie [conflictherstel en herhaalde controles](fase-a3-1/conflictherstel/LEESMIJ.md). Geen merge/publicatie door de agent. GO voor beoordeling in proefmodus en A4a/profielontwerp; geen publicatie of nieuwe regionale modelclaims zonder de afzonderlijke A4-validatie.
 
 
-## Actueel: A4a-wereldkaart ter beoordeling
+## Historisch: A4a-wereldkaart (gemerged als #293)
 
 A3 (#283) en A3.1 (#287) zijn gemerged. A4a bouwt op main `f0ba571` en voegt een afzonderlijke klimaatatlas toe via `wereld.html`: echte kustlijnen, onafhankelijke klimaat-/wind-/neerslaglagen, vijf getoetste voorbeeldlocaties, regionale profielroute en eerste oefeningen. Bestaande normale en landschapsroutes blijven behouden. Regionale fysica is nog niet geïmplementeerd; het gematigde voorbeeld krijgt bij bezoek vanuit de atlas een zichtbare afbakening.
 

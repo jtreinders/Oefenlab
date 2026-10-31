@@ -1,11 +1,11 @@
 // A2: alleen een beeldadapter; geen eigen weerberekening of toestand in opslag.
 import {adapteer, SCENARIOS} from './modeladapter.js';
 import {LAGEN, WEERASSETS} from './assets.js';
-import {modelPunt} from './relief.js';
 import {maakPanorama} from './panorama.js';
+import {GEMATIGDE_SCENE} from './scenes.js';
 const $ = s => document.querySelector(s);
 const ns = 'http://www.w3.org/2000/svg';
-let getekendeHoogte=null, aanvraag=0;
+let getekendeHoogte=null, getekendeScene=null, aanvraag=0;
 const actief = Object.fromEntries(LAGEN.map(l => [l.id, l.id !== 'processen']));
 function element(tag, attrs = {}, tekst = '') {
   const e = document.createElementNS(ns, tag);
@@ -32,7 +32,7 @@ export function startProef(kies, render) {
   for (const e of [document.querySelector('label[for=focus]'), $('#focus'), $('#laagkeuzes')]) beeldkeuzes.append(e);
   $('#scene').after(beeldkeuzes);
   const begroeiing=document.createElement('details');begroeiing.id='begroeiing-info';
-  begroeiing.innerHTML='<summary>Begroeiing en hoogte</summary><p>Dit is een gematigd zomerlandschap. In het laagland groeien vooral loofbomen. Hoger volgen gemengd bos, naaldbos, struiken en bergweiden. Op de hoogste hellingen blijven lage planten en rotsen over.</p><p>De grenzen lopen geleidelijk in elkaar over. Ze verschillen per klimaat en regio. Een andere temperatuur of luchtvochtigheid van de lucht laat een bos niet meteen veranderen.</p>';
+  begroeiing.innerHTML='<summary>Begroeiing en hoogte</summary><p>'+GEMATIGDE_SCENE.didactiek.begroeiing+'</p><p>De grenzen lopen geleidelijk in elkaar over. Ze verschillen per klimaat en regio. Een andere temperatuur of luchtvochtigheid van de lucht laat een bos niet meteen veranderen.</p>';
   beeldkeuzes.append(begroeiing);
   document.querySelector('.wl-voet').append($('#proef > p:last-child'));
   $('#proef').hidden = false; $('#illustratie').hidden = false;
@@ -49,7 +49,8 @@ export function startProef(kies, render) {
   }
   $('#focus').onchange = render;
 }
-export function tekenIllustratie(resultaat, lagen) {
+export function tekenIllustratie(resultaat, lagen, regio = GEMATIGDE_SCENE) {
+  const modelPunt = regio.illustratie.geometrie.modelPunt;
   const m = adapteer(resultaat), scene = $('#scene');
   const model = $('#modelweergave');
   scene.hidden=false;scene.style.display='block';
@@ -100,12 +101,12 @@ export function tekenIllustratie(resultaat, lagen) {
     if (laag.id === 'processen') g.append(element('text', {x:80,y:840,class:'wl-weer-terugval'},'Rivier → zee · infiltratie ↓ (schematisch)'));
   }
   const hoogte=m.invoer.berghoogte;
-  if(getekendeHoogte!==hoogte){
-    getekendeHoogte=hoogte;const nummer=++aanvraag;
+  if(getekendeHoogte!==hoogte||getekendeScene!==regio.id){
+    getekendeHoogte=hoogte;getekendeScene=regio.id;const nummer=++aanvraag;
     // Oude hoogtebeelden worden nooit onder nieuwe berekende weerankers getoond.
     for(const id of ['lucht','zee','relief','kust','water','vegetatie','bodem'])scene.querySelector(`[data-layer="${id}"]`).replaceChildren();
     scene.dataset.landschap='bezig';
-    maakPanorama(hoogte).then(beelden=>{
+    maakPanorama(hoogte,regio).then(beelden=>{
       if(nummer!==aanvraag)return;
       for(const [id,src] of Object.entries(beelden)){
         const g=scene.querySelector(`[data-layer="${id}"]`);

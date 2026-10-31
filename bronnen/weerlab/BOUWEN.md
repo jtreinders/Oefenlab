@@ -9,6 +9,7 @@ node bronnen/weerlab/tests/model.mjs          # wetenschappelijke tests van de r
 node bronnen/weerlab/tests/illustratie.mjs    # bestaande adapterregressies
 node bronnen/weerlab/tests/waterkringloop.mjs # A3-processen, grensgevallen en feedback
 node bronnen/weerlab/tests/landschap.mjs     # A3.1-hoogtes, rivier, vegetatie en projectie
+node bronnen/weerlab/tests/scene.mjs         # A4b-profielcontract en scènegenerator
 python3 bronnen/weerlab/build.py              # kopieert naar site/aardrijkskunde/weerlab/ (.mjs → .js)
 python3 bronnen/weerlab/tests/structure.py    # bron = site, niets van buiten, tegel en kaartplaatje aanwezig
 python3 bronnen/weerlab/tests/run-browser.py  # echte browser op 1280 en 390 px; schermafbeeldingen in overdracht/weerlab/fase2/
@@ -91,3 +92,11 @@ De proef- en A3-browsertests bewaren hun resultaten voortaan in `overdracht/weer
 `wereld.html` is een afzonderlijke atlaspagina binnen Weerlab. De normale pagina linkt ernaar. De drie datalagen en vijf profielroutes gebruiken uitsluitend lokale bestanden. `klimaatlocaties.mjs` is het centrale profielregister; `beeld/wereldkaart.mjs` is de herbruikbare kaartcomponent. Geen nieuwe regionale fysica. Zie `overdracht/weerlab/fase-a4a/LEESMIJ.md` en `BRONNEN.md` voor bronnen/licenties en het A4b-contract.
 
 Aanvullende snelle controle: `node bronnen/weerlab/tests/wereld.mjs`. Browsercontrole op expliciet verzoek: `python3 bronnen/weerlab/tests/wereld-browser.py`; de helper `regressie-a4a.py` draait bestaande browsertests met afzonderlijke uitvoerpaden. Bronassets worden uitsluitend met `tests/maak-werelddata.py` vernieuwd na beoordeling van bronversie en periode. Hosting heeft geen nieuwe afhankelijkheden.
+
+## A4b-scènegenerator
+
+`beeld/scene-contract.mjs` legt vast wat een scène is: vijf gescheiden delen `geo`, `illustratie`, `model`, `animatie`, `didactiek`. `valideerScene()` weigert natuurkundige namen in tekenparameters, tekentermen in het model, invoer die de kern niet kent en koppelingen zonder registratie. `modelInvoer()` is de enige brug naar `simuleer()`.
+
+`beeld/scenes.mjs` is het register van scèneprofielen (nu alleen `gematigd`). `beeld/panorama.mjs` kiest per laag een tekenaar uit `TEKENAARS` op basis van het profiel; een regio voegt een profiel en zo nodig een nieuwe tekenaar toe, nooit een kopie van de scène. `tekenIllustratie(res, lagen, scene)` neemt de scène optioneel mee; zonder scène het gematigde voorbeeld.
+
+Wijzig je een tekenaar die het gematigde voorbeeld gebruikt, controleer dan dat dat beeld pixelgelijk blijft (zie `overdracht/weerlab/fase-a4b/ARCHITECTUUR.md` §3). Snelle controle: `node bronnen/weerlab/tests/scene.mjs`.
