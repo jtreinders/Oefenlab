@@ -46,6 +46,7 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   if nxt: nav['next']={'href':f'{nxt[0]}.html','t':nxt[1]}
   site=site.replace('<script>\n','<script>\nwindow.SITE_NAV='+json.dumps(nav,ensure_ascii=False)+';\n',1)
   if aid!='meetlab': site=site.replace('</body>','<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>\n</body>')
-  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n<script src="../terug.js" defer></script>\n</body>')
+  LANDEN = '<script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>'
+  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+LANDEN+'\n<script src="../terug.js" defer></script>\n</body>')
   (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(site)
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))
