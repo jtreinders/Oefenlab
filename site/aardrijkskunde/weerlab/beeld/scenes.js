@@ -67,3 +67,6 @@ export const GEMATIGDE_SCENE = diepVries({
 
 export const SCENES = Object.freeze(Object.fromEntries([GEMATIGDE_SCENE, ...REGIOSCENES].map(s => [s.id, s])));
 export const scene = id => SCENES[id] || null;
+
+/** Alle scènes van één locatie uit het register (bijvoorbeeld zomer en winter), zomer eerst. */
+export const scenesVoor = locatieId => Object.values(SCENES).filter(s => s.geo.locatie === locatieId).sort((a, b) => (a.geo.seizoen === 'winter') - (b.geo.seizoen === 'winter'));

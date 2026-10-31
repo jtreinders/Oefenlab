@@ -170,5 +170,6 @@ export async function maakPanorama(hoogte,scene=GEMATIGDE_SCENE){
   if(plan[id]!==null)TEKENAARS[id][plan[id]](lagen[id].getContext('2d'),hoogte,il,geo,assets);
  }
  const exports=Object.fromEntries(Object.entries(lagen).map(([id,c])=>[id,c.toDataURL('image/png')]));
- cache.set(key,exports);if(cache.size>2)cache.delete(cache.keys().next().value);return exports;
+ // Vier composities: genoeg voor twee regio's met elk twee seizoenen (vergelijken) zonder opnieuw tekenen.
+ cache.set(key,exports);if(cache.size>4)cache.delete(cache.keys().next().value);return exports;
 }

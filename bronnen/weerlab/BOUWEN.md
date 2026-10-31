@@ -101,3 +101,5 @@ Aanvullende snelle controle: `node bronnen/weerlab/tests/wereld.mjs`. Browsercon
 `beeld/scenes.mjs` is het register van scèneprofielen (nu alleen `gematigd`). `beeld/panorama.mjs` kiest per laag een tekenaar uit `TEKENAARS` op basis van het profiel; een regio voegt een profiel en zo nodig een nieuwe tekenaar toe, nooit een kopie van de scène. `tekenIllustratie(res, lagen, scene)` neemt de scène optioneel mee; zonder scène het gematigde voorbeeld.
 
 Wijzig je een tekenaar die het gematigde voorbeeld gebruikt, controleer dan dat dat beeld pixelgelijk blijft (zie `overdracht/weerlab/fase-a4b/ARCHITECTUUR.md` §3). Snelle controle: `node bronnen/weerlab/tests/scene.mjs`.
+
+Regio's: `beeld/regioscenes.mjs` (profielen), `beeld/procedureel.mjs` (hoogteveld, water, planten, bodem), `beeld/regiobeeld.mjs` (weergave in de atlas), `didactiek/regio.mjs` (teksten). De regiopagina is `wereld.html#regio=<id>`. Snelle controle: `node bronnen/weerlab/tests/regio.mjs`.

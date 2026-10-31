@@ -142,3 +142,22 @@ test('seizoensparen: zelfde locatie en reliëf, ander beeld', () => {
     assert.notEqual(zo.didactiek.afbakening, wi.didactiek.afbakening);
   }
 });
+
+test('atlaskoppeling: elke locatie heeft een scène, seizoenen in vaste volgorde, alleen zinvolle lagen', async () => {
+  const {scenesVoor} = await import('../beeld/scenes.mjs');
+  const {aanwezigeLagen} = await import('../beeld/regiobeeld.mjs');
+  const {STATUSTEKST, PROCESNAMEN} = await import('../didactiek/regio.mjs');
+  for (const p of LOCATIES) {
+    const lijst = scenesVoor(p.id);
+    assert.ok(lijst.length >= 1, `${p.id} heeft een landschap`);
+    if (lijst.length > 1) assert.deepEqual(lijst.map(s => s.geo.seizoen), ['zomer', 'winter']);
+    for (const s of lijst) {
+      const lagen = aanwezigeLagen(s).map(l => l.id);
+      assert.equal(lagen.includes('zee'), s.illustratie.zee.aanwezig, `${s.id}: zeeschakelaar alleen bij zee`);
+      assert.equal(lagen.includes('weer'), s.animatie.wolken.length > 0, `${s.id}: geen wolkenschakelaar zonder wolken`);
+      assert.equal(lagen.includes('vegetatie'), s.illustratie.vegetatie.soort !== 'geen');
+      for (const id of Object.keys(PROCESNAMEN)) assert.ok(STATUSTEKST[s.animatie.processen[id].status], `${s.id}.${id}`);
+    }
+  }
+  assert.deepEqual(scenesVoor('atlantis'), []);
+});

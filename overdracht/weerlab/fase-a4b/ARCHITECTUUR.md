@@ -79,6 +79,8 @@ Voor elke regio gelden de bestaande procespijlen met een status per proces, bijv
 
 ## 5. Plan A4b.3 — route en vergelijken
 
+*Bijgesteld in ronde 4: het landschap staat op de regiopagina van de atlas, niet in de A3-proef. Zie RONDE4-INTEGRATIE.md.*
+
 - `wereld.html#regio=<id>` toont het profiel (bestaat al) en krijgt de knop **Bekijk het landschap**.
 - Het regionale landschap opent in de bestaande pagina: `index.html?proef=landschap&regio=<id>&van=wereld`. Dezelfde tabs, dezelfde bediening. Alleen instellingen uit `instelbaar(scene)` zijn zichtbaar; geen schuif zonder gevolg.
 - **Terug naar de wereldkaart** gaat naar `wereld.html#regio=<id>`. Kaartlagen en zoom staan al in `weerlab_v1.atlas`; de regio wordt daar als laatst bekeken bijgehouden. Geen nieuwe opslagsleutel.

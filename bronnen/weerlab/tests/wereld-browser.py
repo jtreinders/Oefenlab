@@ -30,7 +30,7 @@ try:
     p.locator(f'[data-kies-locatie={id}]').tap();expect(p.locator('#locatie-info h2')).to_have_text(name)
     expect(p.locator(f'[data-location={id}]')).to_have_attribute('aria-pressed','true')
     p.locator('#locatie-info .atlas-actie').click();expect(p.locator('#regio-route')).to_be_visible();expect(p.locator('#wereld-route')).to_be_hidden()
-    expect(p.locator('#regio-route')).to_contain_text('nog geen regionale simulatie')
+    expect(p.locator('#regio-route')).to_contain_text('geen simulatie')
     p.locator('#regio-route > a').click();expect(p.locator('#wereld-route')).to_be_visible()
    # Elke laag onafhankelijk, alle acht combinaties; kaart- en geselecteerde toestand behouden.
    for mask in range(8):
