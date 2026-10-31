@@ -108,7 +108,13 @@ const saHoogte = (x, d) => {
     h = Math.max(h, vlak + hoog * glad(1.3, .82, q) ** 1.5 * (1 + .08 * (fbm(x / 20, d * 50) - .5)));
   }
   const e = saErg(x, d);
-  if (e > 0) h += e * 70 * kam(x / 240 + d * 2.4, d * 6.5, 3) ** 1.7;
+  // Duinenvelden: verschillende golflengtes en een kleinere secundaire kam.
+  // De erg blijft begrensd tot de bestaande zone, de reg blijft overwegend vlak.
+  if (e > 0) {
+    const hoofdkam = kam(x / 240 + d * 2.4, d * 6.5, 3) ** 1.7;
+    const zijkam = kam(x / 105 - d * 1.6, d * 11, 2) ** 2;
+    h += e * (57 * hoofdkam + 11 * zijkam);
+  }
   return h - 4 * glad(1.3, .1, saU(x, d)) * (1 - saPlateau(x, d));
 };
 const SAHARA = {
@@ -128,10 +134,12 @@ const SAHARA = {
         if (z > 30 && e < .2) {
           // Zandsteen: donkere woestijnvernis bovenop, rode wanden met horizontale lagen, puin aan de voet.
           if (h < .9) return meng(rgb('#4c3223'), rgb('#6a4630'), n);
-          const laag = Math.sin(z * .2 + fbm(x / 420, 1) * 1.2) > .25 ? .5 : 0;
+          // Doorlopende maar licht golvende zandsteenlagen in plaats van een uniforme wand.
+          const laag = Math.sin(z * .24 + fbm(x / 310, d * 7) * 1.6) > .18 ? .48 : .08;
           return meng(meng(rgb('#87492c'), rgb('#c0824f'), laag + n * .25), rgb('#6e4a35'), glad(60, 15, z) * .6);
         }
-        const vlek = glad(.45, .7, fbm(x / 210, d * 6));
+        // Afwisseling van donkere steenwoestijn en warmere zandige afzettingen.
+        const vlek = glad(.38, .72, fbm(x / 210, d * 6));
         const reg = meng(meng(rgb('#8d6a48'), rgb('#6e5139'), n > .8 ? 1 : n * .3), rgb('#c79a64'), vlek * .55);
         return meng(reg, meng(rgb('#d9984f'), rgb('#f1c27d'), klem(z / 70)), glad(.05, .35, e));
       }},
