@@ -8,13 +8,13 @@ const geenModel = ontbreekt => ({koppeling: 'geen', invoer: {}, ontbreekt});
 
 // ====================================================================== AMAZONE
 // Midden-Amazonië langs de Solimões: vlak laagland, brede bruine rivier (wit water vol slib),
-// een kronkelmeer met donker water, overstroomd oeverbos en een gesloten kronendak.
+// een meer in de uiterwaarden met donker water, overstroomd oeverbos en een gesloten kronendak.
 const AM = {
   // Rivier dwars door het beeld (zoals op een schuine luchtfoto), met bochten.
   rivierD: x => .6 + .07 * Math.sin(x / 300 + .9) + .025 * Math.sin(x / 115 + 2),
   rivierB: x => .11 + .02 * Math.sin(x / 410),
-  // Kronkelmeer: een afgesneden rivierbocht (hoefijzervorm) in de voorgrond.
-  meer: (x, d) => { const dx = (x - 1150) / 300, dd = (d - .8) / .085, r = Math.hypot(dx, dd); return r < 1 && r > .55 && dd > -.3 ? Math.min(1 - r, r - .55) * 4.4 : 0; },
+  // Meer in de uiterwaarden (várzea): langgerekt, ondiep, met donker water, in de voorgrond.
+  meer: (x, d) => { const dx = (x - 1150) / 300, dd = (d - .8) / .07, r = Math.hypot(dx, dd); return r < 1 ? 1 - r : 0; },
   meerRand: (x, d) => Math.hypot((x - 1150) / 300, (d - .8) / .085)
 };
 const amU = (x, d) => Math.abs(d - AM.rivierD(x)) / (AM.rivierB(x) / 2);
@@ -38,7 +38,7 @@ const AMAZONE = {
       // Zandbanken alleen in de binnenbocht; elders donkere bosbodem onder het kronendak.
       kleur: (z, h, x, d, n) => { const u = amU(x, d), binnen = Math.cos(x / 290 + .9) * (d - AM.rivierD(x)) > 0; if (u < 1.45 && u > .9 && binnen) return meng(rgb('#d2bb91'), rgb('#a8956b'), n * .4); if (u < 1.25 && u > .9) return meng(rgb('#6d6145'), rgb('#4f4a33'), n); return meng(rgb('#1d361d'), rgb('#2b4727'), n); }},
     water: {soort: 'hoogteveld',
-      plek: (x, d) => { const u = amU(x, d); if (u < 1) return {kern: 1 - u, ver: d < AM.rivierD(x)}; const m = AM.meer(x, d); return m > 0 ? {kern: m, stijl: 'meer', ver: AM.meerRand(x, d) > .78 === d < .8} : null; },
+      plek: (x, d) => { const u = amU(x, d); if (u < 1) return {kern: 1 - u, ver: d < AM.rivierD(x)}; const m = AM.meer(x, d); return m > 0 ? {kern: m, stijl: 'meer', ver: d < .8} : null; },
       // Wit water: lichtbruin door slib. Het kronkelmeer heeft helder, donker water.
       stijl: {rand: '#6e5634', midden: '#a9733e', glans: '#eadcc0', lucht: '#d3e0e2', spiegeling: .32, rimpel: .32, oeverspiegel: '#34482c', korrel: 3, nevel: '#cdd9d3', nevelSterkte: .8,
         varianten: {meer: {rand: '#34442e', midden: '#26322a', glans: '#b9cbc0', lucht: '#b3c8c4', spiegeling: .4, rimpel: .06, oeverspiegel: '#1c2a1c', korrel: 3}}}},
@@ -50,8 +50,8 @@ const AMAZONE = {
         bloei: {vorm: 'kroon', b: 96, h: 96, varianten: 2, kleuren: ['#d6b13c', '#c9a43a']}
       },
       kies: (x, d, z, h, n) => {
-        const u = amU(x, d), mr = AM.meerRand(x, d); if (u < 1.12 || (mr > .5 && mr < 1.08)) return null;
-        if (mr > .38 && mr < 1.3) return {soort: 'kroon', maat: 22 + 12 * n(6)};
+        const u = amU(x, d), mr = AM.meerRand(x, d); if (u < 1.12 || mr < 1.08) return null;
+        if (mr < 1.35) return {soort: 'kroon', maat: 22 + 12 * n(6)};
         const t = n(5);
         // Oeverstrook: lagere palmen en oeverbos, zodat de rivier zichtbaar blijft.
         if (u < 1.9) return t < .45 ? {soort: 'palm', maat: 34 + 14 * n(6)} : {soort: 'kroon', maat: 24 + 10 * n(6)};
@@ -186,6 +186,228 @@ const SAHARA = {
   }
 };
 
-export const REGIOSCENES = Object.freeze([diepVries(AMAZONE), diepVries(SAHARA)]);
+
+// ====================================================================== GRIEKENLAND
+// Argolis (Peloponnesos): golf aan de linkerkant, smalle kustvlakte met olijfgaarden,
+// heuvels met struikgewas (maquis), kalksteenbergen en een seizoensbeek die naar zee loopt.
+const GR = {
+  kustX: d => 250 + 430 * d ** 1.1 + 70 * Math.sin(d * 9 + 1) + 60 * (fbm(d * 14, 2.5) - .5) + 25 * (fbm(d * 60, 7) - .5),
+  beekX: d => 1020 - 260 * glad(.3, 1, d) + 60 * Math.sin(d * 11),
+  beekMond: () => .97
+};
+const grLand = (x, d) => (x - GR.kustX(d)) / 300;
+const grHoogte = (x, d) => {
+  const l = grLand(x, d);
+  if (l < 0) return -6 + 4 * glad(-.15, 0, l);
+  const bergen = 430 * glad(.35, 1.7, l) * (.45 + .35 * kam(x / 260, d * 4.5, 4) + .2 * kam(x / 95, d * 11, 3)) + 30 * fbm(x / 60, d * 30) * glad(.2, .8, l);
+  const heuvels = 40 * fbm(x / 140, d * 9) * glad(.08, .5, l);
+  const ver = 240 * glad(.085, .045, d) * (.45 + .55 * kam(x / 230, 7.7, 4)); // bergen aan de overkant van de golf
+  const beek = 10 * glad(1.2, 0, Math.abs(x - GR.beekX(d)) / (8 + 40 * d)) * glad(.58, 1, d);
+  return Math.max(2 * glad(0, .05, l) + heuvels + bergen - beek, ver);
+};
+const grBeek = (x, d) => { if (d < .6 || grLand(x, d) < 0) return 1e9; return Math.abs(x - GR.beekX(d)) / ((4 + 22 * d ** 1.5) / 2); };
+const grZee = (x, d) => { const l = grLand(x, d); return l < 0 && d > .075 ? {kern: klem(-l * 6)} : null; };
+function griekenland(seizoen) {
+  const zomer = seizoen === 'zomer';
+  const gras = zomer ? ['#c8ac68', '#a98d50'] : ['#8ea25a', '#728a45'];
+  return {
+    id: 'griekenland-' + seizoen,
+    status: 'ontwerp',
+    geo: {locatie: 'griekenland', seizoen, omschrijving: 'Argolis, Peloponnesos: golf, kustvlakte, heuvels en kalksteenbergen'},
+    illustratie: {
+      weergave: 'Schematisch perspectief van een mediterrane kust. Vormen en afstanden zijn niet op schaal; geen gemeten terrein.',
+      assets: {},
+      geometrie: {soort: 'hoogteveld', spec: {horizon: 470, rijen: 320, macht: 1.5, schaal: 1, hoogte: grHoogte}},
+      lucht: {soort: 'verloop', verloop: zomer ? [[0, '#3f7fc0'], [.5, '#8fbbdc'], [.66, '#dfe8e6'], [1, '#efe8d6']] : [[0, '#7c97b0'], [.5, '#a9bccb'], [.66, '#d4dbde'], [1, '#e2e2da']], zon: zomer ? {x: 1250, y: 120, straal: 280, kleur: '#ffffff'} : {x: 380, y: 230, straal: 260, kleur: '#fff1d8'}},
+      zee: {aanwezig: true, soort: 'hoogteveld', plek: grZee,
+        stijl: {rand: '#5aa2b4', midden: zomer ? '#1f6f9a' : '#3a6f88', glans: '#d9ebf0', glansKans: .996, lucht: zomer ? '#cfe2ec' : '#c9d4db', spiegeling: .35, rimpel: .12, korrel: 3, nevel: zomer ? '#dfe6e3' : '#d6dcdd', nevelSterkte: .75, varianten: {}}},
+      kust: {aanwezig: true, soort: 'hoogteveld-strand',
+        plek: (x, d) => { const l = grLand(x, d); return l >= 0 && l < .035 && d > .2 ? {kern: 1 - l / .035} : null; },
+        stijl: {rand: '#cdb88f', midden: '#e3d4ae', korrel: 10, nevel: '#e2e4dc', nevelSterkte: .7, varianten: {}}},
+      terrein: {soort: 'hoogteveld', nevel: zomer ? '#dfe6e3' : '#d6dcdd', nevelSterkte: .55, korrel: 7, licht: [.85, .7, .45, .5],
+        kleur: (z, h, x, d, n) => {
+          if (d < .09 && grLand(x, d) < 0) return meng(rgb('#a7aaa6'), rgb('#8f938f'), n);
+          // Kalksteen: lichtgrijs, met plekken struikgewas; lager gras en akkers.
+          const steen = glad(170, 320, z) + glad(2.4, 4, h) * .4;
+          const laag = meng(rgb(gras[0]), rgb(gras[1]), n);
+          const struiken = glad(.42, .68, fbm(x / 70, d * 20)) * glad(10, 50, z) * (1 - glad(220, 320, z));
+          return meng(meng(laag, rgb('#7a8452'), struiken), meng(rgb('#bdb4a1'), rgb('#9c9384'), n), klem(steen));
+        }},
+      water: {soort: 'hoogteveld',
+        plek: (x, d) => { const u = grBeek(x, d); if (u >= 1) return null; return zomer ? {kern: 1 - u, stijl: 'droog'} : {kern: 1 - u}; },
+        stijl: {rand: '#6e8a74', midden: '#4f8aa0', glans: '#e8efe9', lucht: '#cdd8dc', spiegeling: .3, korrel: 4, nevel: '#d6dcdd', nevelSterkte: .7,
+          varianten: {droog: {rand: '#9c8f74', midden: '#c4b89c'}}}},
+      vegetatie: {soort: 'hoogteveld-planten', pogingen: 26000, nevel: zomer ? '#dfe6e3' : '#d6dcdd',
+        sprites: {
+          olijf: {vorm: 'olijf', b: 70, h: 64, varianten: 6, kleuren: ['#7f8d63', '#8b9870', '#73815a']},
+          maquis: {vorm: 'struik', b: 60, h: 40, varianten: 8, kleuren: ['#4c6436', '#5a7040', '#465c33', '#62774a']},
+          frygana: {vorm: 'struik', b: 50, h: 30, varianten: 5, kleuren: zomer ? ['#8f8a5c', '#9c9566', '#7f7c52'] : ['#6f7c4c', '#7d8a55']},
+          den: {vorm: 'acacia', b: 110, h: 100, varianten: 4, kleuren: ['#4c6a3a', '#577544']},
+          cipres: {vorm: 'cipres', b: 30, h: 110, varianten: 4, kleuren: ['#2f4a2a', '#36532f']},
+          pol: {vorm: 'pol', b: 40, h: 30, varianten: 4, kleuren: zomer ? ['#d0b878', '#c2a86a'] : ['#93a55e', '#87994f']}
+        },
+        kies: (x, d, z, h, n) => {
+          const l = grLand(x, d), t = n(5);
+          if (l < .03 || d < .09) return null;
+          if (grBeek(x, d) < 1.8) return t < .25 ? {soort: 'maquis', maat: 20 + 8 * n(6)} : t < .3 ? {soort: 'cipres', maat: 40 + 10 * n(6)} : null;
+          // Olijfgaard in rijen op de kustvlakte.
+          if (z < 14 && l < .5) { const rx = (x / 30) % 1, rd = (d * 70) % 1; return Math.abs(rx - .5) < .14 && Math.abs(rd - .5) < .18 ? {soort: 'olijf', maat: 22 + 6 * n(6)} : t < .01 ? {soort: 'cipres', maat: 45 + 12 * n(6)} : null; }
+          if (z < 120) { if (t < .012) return {soort: 'den', maat: 42 + 14 * n(6)}; if (t < .42) return {soort: 'maquis', maat: 16 + 10 * n(6)}; return t < .5 ? {soort: 'pol', maat: 10 + 5 * n(6)} : null; }
+          if (z < 230) return t < .2 ? {soort: 'frygana', maat: 10 + 6 * n(6)} : null;
+          return t < .05 ? {soort: 'frygana', maat: 8 + 4 * n(6)} : null;
+        }},
+      bodem: {soort: 'procedurele-lagen', basis: '#9a6a48', dikte: 15, lagen: ['#7d5638', '#a5643f', '#b97a4f', '#c8b79a', '#b9b2a2'], dek: zomer ? ['#a99358', '#8c7a4b'] : ['#6b7e44', '#5b6a3c'], steen: '#c9c3b4', zeeTot: 360, zeeKleur: '#2f7898', grondwater: zomer ? [880, 900] : [862, 900]}
+    },
+    model: geenModel(['seizoensverschuiving van druk- en windsystemen', 'bodemwater en uitdroging', 'neerslag door reliëf in de winter', 'beekafvoer', 'waterbalans']),
+    animatie: {
+      weer: zomer ? 'geen' : 'schematisch',
+      overgangMs: 220,
+      wolken: zomer ? [] : [{x: 1080, y: 190, schaal: 1.3}, {x: 1300, y: 230, schaal: 1.1}, {x: 860, y: 250, schaal: .9}, {x: 1480, y: 170, schaal: .9}, {x: 520, y: 220, schaal: .8}],
+      buien: [],
+      processen: {
+        verdamping: {status: 'zoals-getekend', anker: [300, 640]},
+        condensatie: {status: zomer ? 'zeldzaam' : 'seizoensgebonden', anker: [1100, 180]},
+        neerslag: {status: 'seizoensgebonden', anker: [1150, 300]},
+        afstroming: {status: 'seizoensgebonden', anker: [900, 650]},
+        infiltratie: {status: 'seizoensgebonden', anker: [1200, 790]},
+        grondwater: {status: 'zoals-getekend', anker: [900, 875]},
+        transpiratie: {status: 'zoals-getekend', anker: [700, 700]}
+      }
+    },
+    didactiek: {
+      titel: 'Griekenland · mediterraan klimaat · ' + seizoen,
+      afbakening: zomer
+        ? 'Schematisch landschap van de Argolis in de zomer. Er wordt niets berekend. Het is heet en droog: de beek staat droog en het gras is verdord.'
+        : 'Schematisch landschap van de Argolis in de winter. Er wordt niets berekend. Westelijke storingen brengen wolken en regen, vooral tegen de bergen. De beek voert water.',
+      begroeiing: 'Op de kustvlakte staan olijfgaarden in rijen en enkele cipressen. Op de heuvels groeit groenblijvend struikgewas (maquis) met hier en daar een den. Hoger op de kalksteen blijven lage, stekelige struikjes (frygana) en kale rots over. De planten zijn aangepast aan droge zomers.'
+    }
+  };
+}
+
+// ====================================================================== CANADA
+// Noord-Saskatchewan, Canadees Schild: laag, afgerond rotsland met veel meren, boreaal naaldbos.
+const CA = {meer: (x, d) => fbm(x / 230, d * 5.5 + 3) - .06 * Math.sin(x / 400)};
+const caMeer = (x, d) => CA.meer(x, d) < .4 && d > .12;
+const caHoogte = (x, d) => {
+  const m = CA.meer(x, d);
+  const knop = 32 * glad(.58, .78, fbm(x / 90, d * 14 + 9)) ;
+  const golf = 16 * fbm(x / 200, d * 8) + 5 * fbm(x / 40, d * 40);
+  return d <= .12 ? golf + knop : (golf + knop) * glad(.4, .5, m) - 2 * glad(.42, .36, m);
+};
+function canada(seizoen) {
+  const zomer = seizoen === 'zomer';
+  const nevel = zomer ? '#d5e1e4' : '#dde5ec';
+  return {
+    id: 'canada-' + seizoen,
+    status: 'ontwerp',
+    geo: {locatie: 'canada', seizoen, omschrijving: 'Noord-Saskatchewan: Canadees Schild met meren en boreaal bos'},
+    illustratie: {
+      weergave: 'Schematisch perspectief van boreaal bos met meren. Vormen en afstanden zijn niet op schaal; geen gemeten terrein.',
+      assets: {},
+      geometrie: {soort: 'hoogteveld', spec: {horizon: 440, rijen: 320, macht: 1.5, schaal: .85, hoogte: caHoogte}},
+      lucht: {soort: 'verloop', verloop: zomer ? [[0, '#5a8fc4'], [.5, '#a5c7e0'], [.6, '#dfe9ec'], [1, '#e8ede6']] : [[0, '#8fa8c4'], [.5, '#c3d2df'], [.6, '#e9eef2'], [1, '#eef1f2']], zon: zomer ? {x: 1150, y: 140, straal: 280, kleur: '#ffffff'} : {x: 1280, y: 400, straal: 300, kleur: '#ffe9c8'}},
+      zee: {aanwezig: false},
+      kust: {aanwezig: false},
+      terrein: {soort: 'hoogteveld', nevel, nevelSterkte: .82, korrel: zomer ? 12 : 7, licht: zomer ? [.8, .6, .55, .42] : [-.6, .6, .5, .55],
+        kleur: (z, h, x, d, n) => {
+          const rots = glad(20, 32, z) + glad(1.8, 2.8, h) * .5;
+          const grond = zomer ? meng(rgb('#3b4e2c'), rgb('#556a3a'), n) : meng(rgb('#f3f6fa'), rgb('#e1e8f0'), n * .5);
+          return meng(grond, zomer ? meng(rgb('#a0908a'), rgb('#7f736e'), n) : meng(rgb('#8d8a8e'), rgb('#e6ebf0'), .45), klem(rots) * (zomer ? 1 : .55));
+        }},
+      water: {soort: 'hoogteveld',
+        plek: (x, d) => caMeer(x, d) ? {kern: glad(.4, .3, CA.meer(x, d)), ver: false, stijl: zomer ? undefined : 'ijs'} : null,
+        stijl: {rand: '#2f4a4f', midden: '#2b5a78', glans: '#e8f0f2', lucht: '#c7d9e4', spiegeling: .45, rimpel: .1, oeverspiegel: '#1e3324', korrel: 3, nevel, nevelSterkte: .75,
+          varianten: {ijs: {rand: '#c5d2dd', midden: '#e9eff4', lucht: '#ffffff', spiegeling: .15, korrel: 5}}}},
+      vegetatie: {soort: 'hoogteveld-planten', pogingen: 30000, nevel,
+        sprites: {
+          spar: {vorm: 'naald', b: 50, h: 110, varianten: 8, kleuren: ['#24402c', '#2c4a31', '#1f3a28', '#335236'], sneeuw: zomer ? 0 : .8},
+          den: {vorm: 'naald', b: 60, h: 90, varianten: 5, kleuren: ['#3c5a35', '#46653b'], sneeuw: zomer ? 0 : .7},
+          berk: zomer ? {vorm: 'berk', b: 60, h: 90, varianten: 5, kleuren: ['#6f9440', '#7da24a', '#5f8838']} : {vorm: 'berk-kaal', b: 60, h: 90, varianten: 4, kleuren: ['#ffffff']}
+        },
+        kies: (x, d, z, h, n) => {
+          const m = CA.meer(x, d), t = n(5);
+          if (caMeer(x, d) || (m < .43 && d > .12)) return null;
+          if (z > 26 && h > 1.6) return t < .15 ? {soort: 'den', maat: 34 + 10 * n(6)} : null;
+          if (m < .48) return t < .45 ? {soort: 'berk', maat: 36 + 12 * n(6)} : t < .8 ? {soort: 'spar', maat: 44 + 16 * n(6)} : null;
+          return t < .8 ? {soort: 'spar', maat: 46 + 22 * n(6)} : t < .86 ? {soort: 'berk', maat: 36 + 10 * n(6)} : null;
+        }},
+      bodem: {soort: 'procedurele-lagen', basis: '#7a6a5a', dikte: 14, lagen: zomer ? ['#2e2a22', '#b7b0a2', '#9c5f34', '#8a7c6a', '#8f8a86'] : ['#e9eef4', '#2e2a22', '#b7b0a2', '#9c5f34', '#8f8a86'], dek: zomer ? ['#3b4e2c', '#2e3b24'] : ['#f6f8fb', '#dfe7ef'], steen: '#8f8a86', grondwater: [872, 900]}
+    },
+    model: geenModel(['ijsfase', 'sneeuwvoorraad', 'dooi en smeltwater', 'bevroren bodem', 'seizoensafvoer', 'tijd en seizoenen']),
+    animatie: {
+      weer: 'schematisch',
+      overgangMs: 220,
+      wolken: zomer ? [{x: 300, y: 210, schaal: .9}, {x: 820, y: 250, schaal: .75}, {x: 1380, y: 200, schaal: 1}] : [],
+      buien: [],
+      processen: {
+        verdamping: {status: 'seizoensgebonden', anker: [600, 600]},
+        condensatie: {status: 'zoals-getekend', anker: [820, 200]},
+        neerslag: {status: 'zoals-getekend', anker: [820, 300]},
+        afstroming: {status: 'seizoensgebonden', anker: [400, 650]},
+        infiltratie: {status: 'seizoensgebonden', anker: [1100, 790]},
+        grondwater: {status: 'zoals-getekend', anker: [900, 875]},
+        transpiratie: {status: 'seizoensgebonden', anker: [1200, 560]}
+      }
+    },
+    didactiek: {
+      titel: 'Binnenland van Canada · landklimaat · ' + seizoen,
+      afbakening: zomer
+        ? 'Schematisch landschap van Noord-Saskatchewan in de korte zomer. Er wordt niets berekend. De meren zijn open; het smeltwater van de winter is grotendeels afgevoerd.'
+        : 'Schematisch landschap van Noord-Saskatchewan in de lange winter. Er wordt niets berekend. Neerslag valt als sneeuw en blijft liggen; de meren zijn bevroren. Hoeveel sneeuw er ligt, berekent dit beeld niet.',
+      begroeiing: 'Boreaal naaldbos van sparren en dennen. Langs de meren groeien berken, die in de winter kaal zijn. Op de afgeronde rotsknoppen van het Canadees Schild staan alleen enkele dennen.'
+    }
+  };
+}
+
+// ====================================================================== GROENLAND
+// Binnenland van de Groenlandse ijskap (± 3000 m): vrijwel vlak, sneeuw en ijs, geen planten,
+// geen vloeibaar water. Aan de horizon rechts enkele rotstoppen (nunatakken) richting de ijsrand.
+const grlHoogte = (x, d) => 14 * fbm(x / 600, d * 3) + 2 * fbm(x / 90, d * 25) + 150 * glad(.1, .03, d) * glad(980, 1120, x) * glad(1590, 1460, x) * kam(x / 60, 3.3, 3) ** 2.4;
+const GROENLAND = {
+  id: 'groenland',
+  status: 'ontwerp',
+  geo: {locatie: 'groenland', omschrijving: 'Binnenland van de Groenlandse ijskap'},
+  illustratie: {
+    weergave: 'Schematisch perspectief van een ijskap. Vormen en afstanden zijn niet op schaal; de rotstoppen aan de horizon liggen in werkelijkheid honderden kilometers verder.',
+    assets: {},
+    geometrie: {soort: 'hoogteveld', spec: {horizon: 520, rijen: 300, macht: 1.6, schaal: 1, hoogte: grlHoogte}},
+    lucht: {soort: 'verloop', verloop: [[0, '#3f6fa8'], [.45, '#8fb0d2'], [.62, '#dfe7ee'], [.7, '#f4eee6'], [1, '#f2f3f4']], zon: {x: 1330, y: 420, straal: 320, kleur: '#fff2dc'}},
+    zee: {aanwezig: false},
+    kust: {aanwezig: false},
+    terrein: {soort: 'hoogteveld', nevel: '#eaf0f5', nevelSterkte: .6, korrel: 4, licht: [-.9, .4, .3, .86],
+      kleur: (z, h, x, d, n) => {
+        if (d < .1 && z > 22 && h > .9) return meng(rgb('#4b4a52'), rgb('#6a6670'), n);
+        // Sneeuwribbels (sastrugi): lange, smalle ruggen dwars op de wind.
+        const ribbel = glad(.55, .8, ruis2(x / 70, d * 120)) * .08;
+        return meng(meng(rgb('#ffffff'), rgb('#eef3f9'), n * .5), rgb('#c4d5e8'), ribbel * 1.5);
+      }},
+    water: {soort: 'geen'},
+    vegetatie: {soort: 'geen'},
+    bodem: {soort: 'procedurele-lagen', basis: '#c3d8ea', dikte: 16, lagen: ['#eef3f8', '#dbe7f1', '#c3d8ea', '#a9c8e2', '#5c6068'], dek: ['#f7f9fc', '#e6eef6'], steen: null, korrel: .15}
+  },
+  model: geenModel(['ijsfase', 'sneeuw- en ijsvoorraad', 'smeltenergie', 'sublimatie', 'ijsstroming', 'tijd en seizoenen']),
+  animatie: {
+    weer: 'geen',
+    overgangMs: 220,
+    wolken: [],
+    buien: [],
+    processen: {
+      verdamping: {status: 'zeldzaam', anker: [600, 650]},
+      condensatie: {status: 'zoals-getekend', anker: [700, 200]},
+      neerslag: {status: 'zoals-getekend', anker: [700, 320]},
+      afstroming: {status: 'niet-van-toepassing'},
+      infiltratie: {status: 'niet-van-toepassing'},
+      grondwater: {status: 'niet-van-toepassing'},
+      transpiratie: {status: 'niet-van-toepassing'}
+    }
+  },
+  didactiek: {
+    titel: 'Groenland · ijsklimaat',
+    afbakening: 'Schematisch landschap van het binnenland van de ijskap. Er wordt niets berekend. Hier smelt vrijwel niets: sneeuw stapelt zich op en wordt ijs. Smeltwater ontstaat vooral lager, bij de ijsrand, honderden kilometers verderop.',
+    begroeiing: 'Er groeien hier geen planten. De ijskap is ongeveer 3 kilometer dik. De donkere toppen aan de horizon zijn rotsen die door het ijs steken (nunatakken), dichter bij de rand van de ijskap.'
+  }
+};
+
+export const REGIOSCENES = Object.freeze([AMAZONE, SAHARA, griekenland('zomer'), griekenland('winter'), canada('zomer'), canada('winter'), GROENLAND].map(diepVries));
 // Alleen voor tests: rivier- en wadilijn als functie van de diepte.
-export const _vormen = {AM, SA, amU, saU, saErg};
+export const _vormen = {AM, SA, amU, saU, saErg, GR, grLand, grBeek, CA, caMeer};

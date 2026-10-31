@@ -127,25 +127,27 @@ function atlasZones(c,h,il,geo,img){
 // Eén hoogteveld per scène, gedeeld door reliëf, water en vegetatie, zodat alles op hetzelfde terrein staat.
 const velden=new WeakMap();
 const veldVan=geo=>{if(!velden.has(geo))velden.set(geo,maakHoogteveld(geo.spec));return velden.get(geo);};
-function terreinVeld(c,il,geo){const t=il.terrein;tekenHoogteveld(c,veldVan(geo),{kleur:t.kleur,licht:t.licht,nevel:rgb(t.nevel),nevelSterkte:t.nevelSterkte,korrel:t.korrel});}
-function waterVeld(c,il,geo){const w=il.water;tekenWaterveld(c,veldVan(geo),w.plek,{...w.stijl,nevel:w.stijl.nevel&&rgb(w.stijl.nevel)});}
+function terreinVeld(c,il,geo){const t=il.terrein;tekenHoogteveld(c,veldVan(geo),{kleur:t.kleur,licht:t.licht,overslaan:il.zee.plek,nevel:rgb(t.nevel),nevelSterkte:t.nevelSterkte,korrel:t.korrel});}
+// Zee, strand en oppervlaktewater gebruiken dezelfde vlaktekenaar: een plekfunctie en een stijl.
+function vlakVeld(c,deel,geo){tekenWaterveld(c,veldVan(geo),deel.plek,{...deel.stijl,nevel:deel.stijl.nevel&&rgb(deel.stijl.nevel)});}
+function waterVeld(c,il,geo){vlakVeld(c,il.water,geo);}
 function plantVeld(c,il,geo){
  const v=il.vegetatie,veld=veldVan(geo),bank=maakSpritebank(v.sprites,rgb(v.nevel));
- tekenPlantveld(c,veld,bank,v.kies,{pogingen:v.pogingen,inWater:(x,d)=>!!il.water.plek?.(x,d),schaduw:true});
+ tekenPlantveld(c,veld,bank,v.kies,{pogingen:v.pogingen,inWater:(x,d)=>!!(il.water.plek?.(x,d)||il.zee.plek?.(x,d)),schaduw:true});
 }
 
 // Register van tekenaars. Elke tekenaar krijgt (context, h, illustratie, geometrie, assets).
 // Een regio voegt hier een nieuwe soort toe; bestaande soorten veranderen dan niet.
 export const TEKENAARS = {
  lucht:{verloop:(c,h,il)=>luchtVerloop(c,il)},
- zee:{standaard:(c,h,il)=>zee(c,il)},
+ zee:{standaard:(c,h,il)=>zee(c,il),hoogteveld:(c,h,il,geo)=>vlakVeld(c,il.zee,geo)},
  relief:{'asset-contour':(c,h,il,geo,a)=>terreinAsset(c,h,il,geo,a.relief),hoogteveld:(c,h,il,geo)=>terreinVeld(c,il,geo)},
- kust:{standaard:(c,h,il,geo,a)=>kust(c,il,a.vegetatie)},
+ kust:{standaard:(c,h,il,geo,a)=>kust(c,il,a.vegetatie),'hoogteveld-strand':(c,h,il,geo)=>vlakVeld(c,il.kust,geo)},
  water:{rivier:(c,h,il,geo)=>rivier(c,h,il,geo),hoogteveld:(c,h,il,geo)=>waterVeld(c,il,geo),geen:()=>{}},
  vegetatie:{'atlas-zones':(c,h,il,geo,a)=>atlasZones(c,h,il,geo,a.vegetatie),'hoogteveld-planten':(c,h,il,geo)=>plantVeld(c,il,geo),geen:()=>{}},
- bodem:{'asset-lagen':(c,h,il,geo,a)=>bodemLagen(c,il,a.bodem),'procedurele-lagen':(c,h,il)=>tekenBodemlagen(c,il.bodem,il.zee.aanwezig?500:0)}
+ bodem:{'asset-lagen':(c,h,il,geo,a)=>bodemLagen(c,il,a.bodem),'procedurele-lagen':(c,h,il)=>tekenBodemlagen(c,il.bodem,il.bodem.zeeTot||0)}
 };
-const SOORT={lucht:il=>il.lucht.soort,zee:il=>il.zee.aanwezig?'standaard':null,relief:il=>il.terrein.soort,kust:il=>il.kust.aanwezig?'standaard':null,water:il=>il.water.soort,vegetatie:il=>il.vegetatie.soort,bodem:il=>il.bodem.soort};
+const SOORT={lucht:il=>il.lucht.soort,zee:il=>il.zee.aanwezig?(il.zee.soort||'standaard'):null,relief:il=>il.terrein.soort,kust:il=>il.kust.aanwezig?(il.kust.soort||'standaard'):null,water:il=>il.water.soort,vegetatie:il=>il.vegetatie.soort,bodem:il=>il.bodem.soort};
 /** Welke tekenaar elke laag gebruikt; null = laag blijft leeg (bijvoorbeeld geen zee). Gooit bij een onbekende soort. */
 export function laagPlan(scene){
  const il=scene.illustratie;

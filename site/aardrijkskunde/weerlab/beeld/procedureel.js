@@ -54,7 +54,7 @@ export function maakHoogteveld(spec) {
 
 /**
  * Tekent het terrein van een hoogteveld pixel voor pixel, ver naar dichtbij.
- * opt: {kleur(z,helling,x,d,n) → [r,g,b], licht:[lx,ld], nevel:[r,g,b], nevelSterkte, korrel, tot}
+ * opt: {kleur(z,helling,x,d,n) → [r,g,b], licht:[lx,ld,sterkte,minimum] (lx > 0: van links; ld > 0: van voren), nevel, nevelSterkte, korrel, tot, overslaan(x,d)}
  */
 export function tekenHoogteveld(c, veld, opt) {
   const img = c.getImageData(0, 0, W, H), px = img.data, {rijen, ds, y, z} = veld;
@@ -62,10 +62,11 @@ export function tekenHoogteveld(c, veld, opt) {
   for (let r = 0; r < rijen; r++) {
     const d = ds[r], r2 = Math.min(rijen - 1, r + 1), haze = ns * (1 - d) ** 2.2;
     for (let x = 0; x < W; x++) {
+      if (opt.overslaan && opt.overslaan(x, d)) continue; // bijvoorbeeld zee: die ligt in een eigen laag
       const i = r * W + x, y0 = y[i], y1 = r === rijen - 1 ? tot : Math.max(y[r2 * W + x], y0 + 1);
       const xa = x > 1 ? x - 2 : x, xb = x < W - 2 ? x + 2 : x;
       const dzx = (z[r * W + xb] - z[r * W + xa]) / (xb - xa), dzd = (z[r2 * W + x] - z[i]) * (rijen / 80);
-      const helling = Math.hypot(dzx, dzd), licht = klem(.66 - lx * dzx * sterkte + ld * dzd * .35 * sterkte, minimum, 1.14);
+      const helling = Math.hypot(dzx, dzd), licht = klem(.66 - lx * dzx * sterkte - ld * dzd * .35 * sterkte, minimum, 1.14); // ld > 0: licht van voren
       let kl = opt.kleur(z[i], helling, x, d, hash2(x, r));
       kl = [kl[0] * licht, kl[1] * licht, kl[2] * licht];
       if (nev) kl = meng(kl, nev, haze);
@@ -94,7 +95,7 @@ export function tekenWaterveld(c, veld, water, stijl) {
       const y0 = y[i], y1 = r === rijen - 1 ? veld.voor + 2 : Math.max(y[r2 * W + x], y0 + 1);
       const st = w.stijl ? stijl.varianten[w.stijl] : stijl;
       let kl = meng(rgb(st.rand), rgb(st.midden), glad(0, .55, w.kern));
-      const glans = st.glans && hash2(x >> 2, r) > .985 - .02 * d ? .5 : 0;
+      const glans = st.glans && hash2(x >> 2, r) > (st.glansKans ?? .985) - .02 * d ? .5 : 0;
       if (glans) kl = meng(kl, rgb(st.glans), glans);
       // Bij een lage kijkhoek (ver weg) weerspiegelt water meer lucht.
       if (st.spiegeling) kl = meng(kl, rgb(st.lucht), st.spiegeling * (1 - .65 * d));
@@ -165,6 +166,23 @@ export const PLANTVORMEN = {
     c.fillStyle = css(donker, .85); c.beginPath(); c.ellipse(b * .5, h * .42, b * .42, h * .06, 0, 0, 7); c.fill();
     for (let i = 0; i < 70; i++) { const x = .1 + .8 * n(i), y = .4 - .07 * n(i + 80) - .03 * Math.sin((x - .1) / .8 * Math.PI); c.fillStyle = css(meng(donker, meng(basis, licht, n(i + 9)), .3 + .7 * (1 - (y - .3) * 6))); c.beginPath(); c.ellipse(b * x, h * y, b * (.02 + .02 * n(i + 40)), h * (.012 + .01 * n(i + 60)), 0, 0, 7); c.fill(); }
   },
+  // Olijfboom: korte, kronkelige stam, ronde grijsgroene kroon.
+  olijf(c, b, h, kl, n) {
+    const basis = rgb(kl), licht = meng(basis, [235, 235, 210], .35), donker = meng(basis, [30, 35, 25], .5);
+    c.strokeStyle = '#5f5446'; c.lineWidth = b * .06; c.beginPath(); c.moveTo(b * .5, h); c.quadraticCurveTo(b * .42, h * .78, b * .5, h * .58); c.stroke();
+    for (let i = 0; i < 26; i++) { const a = n(i) * 6.28, r = Math.sqrt(n(i + 30)) * .3; blob(c, b * (.5 + Math.cos(a) * r), h * (.4 + Math.sin(a) * r * .7), b * (.07 + .05 * n(i + 60)), basis, licht, donker); }
+  },
+  // Cipres: smalle, donkere zuil.
+  cipres(c, b, h, kl, n) {
+    const basis = rgb(kl), licht = meng(basis, [200, 215, 170], .25), donker = meng(basis, [5, 15, 5], .5);
+    for (let i = 0; i < 30; i++) { const t = i / 29, w = b * .2 * Math.sin(Math.PI * (.08 + .92 * t)) ** .7; blob(c, b * (.5 + (n(i) - .5) * w / b), h * (.04 + .9 * t), Math.max(1, w * (.7 + .3 * n(i + 40))), basis, licht, donker); }
+  },
+  // Kale berk in de winter: witte stam, fijne takken.
+  'berk-kaal'(c, b, h, kl, n) {
+    c.strokeStyle = '#ece8df'; c.lineWidth = b * .045; c.beginPath(); c.moveTo(b * .5, h); c.lineTo(b * .5, h * .25); c.stroke();
+    c.strokeStyle = 'rgba(90,70,60,.75)'; c.lineWidth = 1;
+    for (let i = 0; i < 18; i++) { const y = h * (.25 + .5 * n(i)), s = n(i + 20) > .5 ? 1 : -1; c.beginPath(); c.moveTo(b * .5, y); c.quadraticCurveTo(b * (.5 + s * .15), y - h * .08, b * (.5 + s * (.18 + .2 * n(i + 40))), y - h * (.12 + .08 * n(i + 60))); c.stroke(); }
+  },
   struik(c, b, h, kl, n) {
     const basis = rgb(kl), licht = meng(basis, [235, 230, 170], .3), donker = meng(basis, [25, 25, 10], .55);
     for (let i = 0; i < 12; i++) blob(c, b * (.2 + .6 * n(i)), h * (.62 + .25 * n(i + 20)), b * (.1 + .08 * n(i + 40)), basis, licht, donker);
@@ -190,6 +208,13 @@ export const PLANTVORMEN = {
   }
 };
 
+// Sneeuw op takken: witte vlekken alleen waar de plant zelf al getekend is (bovenkanten).
+function sneeuwlaag(c, b, h, sterkte, n) {
+  c.save(); c.globalCompositeOperation = 'source-atop';
+  for (let i = 0; i < 60; i++) { const x = n(i + 300) * b, y = n(i + 400) * h; c.fillStyle = `rgba(246,249,252,${sterkte * (.55 + .45 * n(i + 500))})`; c.beginPath(); c.ellipse(x, y, b * (.04 + .05 * n(i + 600)), h * .018, 0, 0, 7); c.fill(); }
+  c.restore();
+}
+
 /** Vooraf getekende varianten per vorm, kleur en nevelniveau. */
 export function maakSpritebank(soorten, nevel, niveaus = 5) {
   const bank = {};
@@ -197,7 +222,7 @@ export function maakSpritebank(soorten, nevel, niveaus = 5) {
     bank[naam] = [];
     for (let v = 0; v < def.varianten; v++) {
       const kl = def.kleuren[v % def.kleuren.length], n = i => hash2(v * 97 + i, naam.length * 13);
-      const basis = sprite(def.b, def.h, (c, b, h) => PLANTVORMEN[def.vorm](c, b, h, kl, n));
+      const basis = sprite(def.b, def.h, (c, b, h) => { PLANTVORMEN[def.vorm](c, b, h, kl, n); if (def.sneeuw) sneeuwlaag(c, b, h, def.sneeuw, n); });
       bank[naam].push(Array.from({length: niveaus}, (_, l) => {
         if (!nevel || l === 0) return basis;
         return sprite(def.b, def.h, c => { c.drawImage(basis, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = css(nevel, l / niveaus * .85); c.fillRect(0, 0, def.b, def.h); });
@@ -238,8 +263,9 @@ export function tekenBodemlagen(c, b, zeeBreedte = 0) {
     for (let x = 0; x <= W; x += 8) c.lineTo(x, 820 + j * b.dikte + 4 * Math.sin(x / 210 + j * 1.7) + 3 * (ruis2(x / 90, j) - .5));
     c.lineTo(W, H); c.lineTo(0, H); c.fill();
   }
-  for (let i = 0; i < 9000; i++) { c.fillStyle = i % 2 ? 'rgba(255,248,230,.16)' : 'rgba(30,25,20,.18)'; c.fillRect(hash2(i, 1) * W, 822 + hash2(i, 2) * 78, 1 + hash2(i, 3) * 4, 1); }
-  for (let i = 0; i < 160; i++) { const x = hash2(i, 5) * W, y = 830 + hash2(i, 6) * 66, r = 1.5 + hash2(i, 7) * 3.5; c.fillStyle = css(rgb(b.steen), .7); c.beginPath(); c.ellipse(x, y, r * 1.4, r, 0, 0, 7); c.fill(); }
+  for (let i = 0; i < 9000 * (b.korrel ?? 1); i++) { c.fillStyle = i % 2 ? 'rgba(255,248,230,.16)' : 'rgba(30,25,20,.18)'; c.fillRect(hash2(i, 1) * W, 822 + hash2(i, 2) * 78, 1 + hash2(i, 3) * 4, 1); }
+  if (b.steen) for (let i = 0; i < 160; i++) { const x = zeeBreedte + hash2(i, 5) * (W - zeeBreedte), y = 830 + hash2(i, 6) * 66, r = 1.5 + hash2(i, 7) * 3.5; c.fillStyle = css(rgb(b.steen), .7); c.beginPath(); c.ellipse(x, y, r * 1.4, r, 0, 0, 7); c.fill(); }
   if (b.grondwater) { const [y0, y1] = b.grondwater; const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(70,120,150,0)'); g.addColorStop(.5, 'rgba(70,120,150,.32)'); g.addColorStop(1, 'rgba(70,120,150,.12)'); c.fillStyle = g; c.fillRect(zeeBreedte, y0, W - zeeBreedte, y1 - y0); }
+  if (zeeBreedte && b.zeeKleur) { const g = c.createLinearGradient(0, 817, 0, 900); g.addColorStop(0, b.zeeKleur); g.addColorStop(1, 'rgba(40,80,110,.0)'); c.fillStyle = g; c.fillRect(0, 817, zeeBreedte, 50); }
   c.fillStyle = b.dek[0]; c.fillRect(zeeBreedte, 817, W - zeeBreedte, 5); c.fillStyle = b.dek[1]; c.fillRect(zeeBreedte, 821, W - zeeBreedte, 3);
 }

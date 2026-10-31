@@ -29,7 +29,7 @@ test('regionale scènes: geldig contract, eigen locatie, geen rekenmodel en geen
   }
 });
 
-test('Amazone: vlak laagland, grote rivier en kronkelmeer, regenwoud zonder naaldbomen', () => {
+test('Amazone: vlak laagland, grote rivier en meer, regenwoud zonder naaldbomen', () => {
   const s = SCENES.amazone, v = veld(s), {AM, amU} = _vormen;
   let max = 0; for (let i = 0; i < v.z.length; i++) max = Math.max(max, v.z[i]);
   assert.ok(max < 40, `laagland: hoogste tekenwaarde ${max.toFixed(1)}`);
@@ -38,7 +38,7 @@ test('Amazone: vlak laagland, grote rivier en kronkelmeer, regenwoud zonder naal
     const d = AM.rivierD(x); assert.ok(s.illustratie.water.plek(x, d), `rivier bij x=${x}`);
     assert.ok(v.punt(x, d).z <= v.punt(x, Math.max(0, d - .2)).z + 1e-6, 'rivier ligt lager dan het bos erachter');
   }
-  assert.ok([...Array(400)].some((_, i) => s.illustratie.water.plek(900 + i, .8)?.stijl === 'meer'), 'kronkelmeer aanwezig');
+  assert.ok([...Array(400)].some((_, i) => s.illustratie.water.plek(900 + i, .8)?.stijl === 'meer'), 'meer in de uiterwaarden aanwezig');
   const soorten = vormen(s);
   assert.ok(soorten.has('kroon') && soorten.has('palm') && !soorten.has('naald') && !soorten.has('acacia'));
   // Geen bomen in de rivier; het bos is dicht.
@@ -86,4 +86,59 @@ test('hoogteveld: voorrand loopt uit naar de bodem en verborgen delen worden her
   // Achter een hoge rand (plateau van voren gezien) is laag terrein verborgen.
   const v = maakHoogteveld({horizon: 500, rijen: 100, hoogte: (x, d) => d > .5 && d < .55 ? 300 : 0});
   assert.equal(v.zichtbaar(800, .3), false); assert.equal(v.zichtbaar(800, .8), true);
+});
+
+test('Griekenland: zee links, kustvlakte met olijfgaarden, maquis; beek droog in de zomer, water in de winter', () => {
+  const zo = SCENES['griekenland-zomer'], wi = SCENES['griekenland-winter'], {GR, grLand, grBeek} = _vormen;
+  assert.equal(zo.geo.locatie, 'griekenland'); assert.equal(wi.geo.locatie, 'griekenland');
+  for (let d = .2; d <= 1; d += .1) { assert.ok(zo.illustratie.zee.plek(GR.kustX(d) - 40, d), `zee bij d=${d.toFixed(1)}`); assert.equal(zo.illustratie.zee.plek(GR.kustX(d) + 40, d), null); }
+  const v = veld(zo);
+  assert.ok(v.punt(1400, .45).z > 150, 'bergen in het binnenland');
+  const soorten = vormen(zo);
+  for (const s of ['olijf', 'struik', 'cipres']) assert.ok(soorten.has(s), s);
+  assert.ok(!soorten.has('kroon') && !soorten.has('palm') && !soorten.has('naald'));
+  // Olijven alleen laag op de kustvlakte.
+  for (let i = 0; i < 8000; i++) { const x = n(i)(1) * 1600, d = .2 + n(i)(2) * .8, z = v.punt(x, d).z; const k = zo.illustratie.vegetatie.kies(x, d, z, 0, n(i)); if (k?.soort === 'olijf') assert.ok(z < 14 && grLand(x, d) < .5); }
+  // Seizoen: zelfde beekbedding; zomer droog, winter water.
+  let droog = 0, nat = 0;
+  for (let x = 600; x < 1200; x += 2) for (let d = .6; d <= 1; d += .02) { if (grBeek(x, d) < 1) { if (zo.illustratie.water.plek(x, d).stijl === 'droog') droog++; if (!wi.illustratie.water.plek(x, d).stijl) nat++; } }
+  assert.ok(droog > 20 && droog === nat);
+  assert.equal(zo.animatie.weer, 'geen'); assert.equal(wi.animatie.weer, 'schematisch');
+  assert.equal(zo.animatie.processen.neerslag.status, 'seizoensgebonden');
+});
+
+test('Canada: veel meren en boreaal naaldbos; winter met ijs, sneeuw en kale berken', () => {
+  const zo = SCENES['canada-zomer'], wi = SCENES['canada-winter'], {caMeer} = _vormen;
+  let meer = 0, alles = 0;
+  for (let x = 0; x < 1600; x += 8) for (let d = .15; d <= 1; d += .02) { alles++; if (caMeer(x, d)) { meer++; assert.equal(wi.illustratie.water.plek(x, d).stijl, 'ijs'); assert.equal(zo.illustratie.water.plek(x, d).stijl, undefined); } }
+  assert.ok(meer / alles > .15 && meer / alles < .6, `merenrijk: ${(100 * meer / alles).toFixed(0)}%`);
+  assert.ok(veld(zo).z.every(z => z < 60), 'laag, afgerond rotsland');
+  const vz = vormen(zo), vw = vormen(wi);
+  assert.ok(vz.has('naald') && vz.has('berk') && !vz.has('palm') && !vz.has('kroon') && !vz.has('olijf'));
+  assert.ok(vw.has('berk-kaal') && !vw.has('berk'));
+  assert.ok(wi.illustratie.vegetatie.sprites.spar.sneeuw > 0 && !zo.illustratie.vegetatie.sprites.spar.sneeuw);
+  let spar = 0, berk = 0;
+  for (let i = 0; i < 6000; i++) { const k = zo.illustratie.vegetatie.kies(n(i)(1) * 1600, .2 + .8 * n(i)(2), 5, .2, n(i)); if (k?.soort === 'spar') spar++; if (k?.soort === 'berk') berk++; }
+  assert.ok(spar > 2 * berk, 'naaldbos overheerst');
+  assert.ok(wi.model.ontbreekt.includes('sneeuwvoorraad'), 'sneeuw is getekend, niet berekend');
+});
+
+test('Groenland: ijskap zonder water en planten; rotstoppen alleen aan de horizon', () => {
+  const s = SCENES.groenland, v = veld(s);
+  assert.equal(s.illustratie.water.soort, 'geen'); assert.equal(s.illustratie.vegetatie.soort, 'geen');
+  for (const p of ['afstroming', 'infiltratie', 'grondwater', 'transpiratie']) assert.equal(s.animatie.processen[p].status, 'niet-van-toepassing');
+  for (let x = 0; x < 1600; x += 20) for (let d = .15; d <= 1; d += .05) assert.ok(v.punt(x, d).z < 25, 'vrijwel vlak op de locatie');
+  let top = 0; for (let x = 1100; x < 1500; x += 5) top = Math.max(top, v.punt(x, .05).z);
+  assert.ok(top > 40, 'nunatakken aan de horizon');
+  assert.match(s.didactiek.afbakening, /ijsrand/);
+});
+
+test('seizoensparen: zelfde locatie en reliëf, ander beeld', () => {
+  for (const loc of ['griekenland', 'canada']) {
+    const [zo, wi] = [SCENES[loc + '-zomer'], SCENES[loc + '-winter']];
+    assert.equal(zo.geo.locatie, wi.geo.locatie);
+    assert.equal(zo.illustratie.geometrie.spec.hoogte, wi.illustratie.geometrie.spec.hoogte, 'zelfde terrein');
+    assert.notDeepEqual(zo.illustratie.lucht.verloop, wi.illustratie.lucht.verloop);
+    assert.notEqual(zo.didactiek.afbakening, wi.didactiek.afbakening);
+  }
 });
