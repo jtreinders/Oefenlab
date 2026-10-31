@@ -11,6 +11,7 @@ node bronnen/weerlab/tests/waterkringloop.mjs # A3-processen, grensgevallen en f
 node bronnen/weerlab/tests/landschap.mjs     # A3.1-hoogtes, rivier, vegetatie en projectie
 node bronnen/weerlab/tests/scene.mjs         # A4b-profielcontract en scènegenerator
 node bronnen/weerlab/tests/regio.mjs         # A4b-regio's: contract, plausibiliteit, hoogteveld
+node bronnen/weerlab/tests/fase.mjs          # A4c-faseovergangsenergie (nog niet in beeld)
 python3 bronnen/weerlab/build.py              # kopieert naar site/aardrijkskunde/weerlab/ (.mjs → .js)
 python3 bronnen/weerlab/tests/structure.py    # bron = site, niets van buiten, tegel en kaartplaatje aanwezig
 python3 bronnen/weerlab/tests/run-browser.py  # echte browser op 1280 en 390 px; schermafbeeldingen in overdracht/weerlab/fase2/
