@@ -273,7 +273,7 @@ function tekenBaan() {
   if (vergroot) tekst(`${b.N} vergroot getekend`, 10, H - 10, { grootte: 12, kleur: K.soft, vet: false });
 }
 function tekenEnergie() {
-  const b = S.b, m = S.m, L = 58, R = 16, T = 18, B = 36, w = W - L - R, h = H - T - B;
+  const b = S.b, m = S.m, L = 78, R = 16, T = 18, B = 36, w = W - L - R, h = H - T - B;
   const rMax = Math.max(S.rmax * 1.15, b.R * 3), Eg = r => -G * m * b.M / r, Emin = Eg(b.R) * 1.06;
   const Etot = S.stil && S.v === undefined && !S.ellips ? null : 0.5 * m * S.v0 * S.v0 + Eg(S.r0);
   const Emax = Math.max(0, Etot ?? 0) + Math.abs(Emin) * 0.18;
@@ -284,7 +284,7 @@ function tekenEnergie() {
   tekst(fmt(Eg(b.R), 2), L - 6, Y(Eg(b.R)) + 5, { uitlijn: 'right', grootte: 11, vet: false }); tekst('R', X(b.R), Y(0) + 18, { uitlijn: 'center', grootte: 12, vet: false });
   ctx.strokeStyle = K.ink; ctx.lineWidth = 2.2; ctx.beginPath();
   for (let i = 0; i <= 200; i++) { const r = b.R + (rMax - b.R) * i / 200; i ? ctx.lineTo(X(r), Y(Eg(r))) : ctx.moveTo(X(r), Y(Eg(r))); } ctx.stroke();
-  tekst('E<sub>g</sub> = −G·m·M/r', X(rMax) - 4, Y(Eg(rMax)) + 20, { uitlijn: 'right', grootte: 13, achter: true });
+  { const rl = b.R + (rMax - b.R) * 0.12; tekst('E<sub>g</sub> = −G·m·M/r', X(rl) + 12, Y(Eg(rl)) + 4, { grootte: 13, achter: true }); }
   const r = Math.hypot(S.st.x, S.st.y), v = Math.hypot(S.st.vx, S.st.vy);
   if (Etot !== null) {
     ctx.setLineDash([6, 4]); ctx.strokeStyle = K.vak; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(b.R), Y(Etot)); ctx.lineTo(L + w, Y(Etot)); ctx.stroke(); ctx.setLineDash([]);
