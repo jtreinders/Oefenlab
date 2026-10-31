@@ -12,7 +12,7 @@ const geenModel = ontbreekt => ({koppeling: 'geen', invoer: {}, ontbreekt});
 const AM = {
   // Rivier dwars door het beeld (zoals op een schuine luchtfoto), met bochten.
   rivierD: x => .6 + .07 * Math.sin(x / 300 + .9) + .025 * Math.sin(x / 115 + 2),
-  rivierB: x => .11 + .02 * Math.sin(x / 410),
+  rivierB: x => .11 + .02 * Math.sin(x / 410) + .008 * (fbm(x / 83, 4.7) - .5),
   // Meer in de uiterwaarden (várzea): langgerekt, ondiep, met donker water, in de voorgrond.
   meer: (x, d) => { const dx = (x - 1150) / 300, dd = (d - .8) / .07, r = Math.hypot(dx, dd); return r < 1 ? 1 - r : 0; },
   meerRand: (x, d) => Math.hypot((x - 1150) / 300, (d - .8) / .085)
@@ -38,27 +38,27 @@ const AMAZONE = {
       // Zandbanken alleen in de binnenbocht; elders donkere bosbodem onder het kronendak.
       kleur: (z, h, x, d, n) => { const u = amU(x, d), binnen = Math.cos(x / 290 + .9) * (d - AM.rivierD(x)) > 0; if (u < 1.45 && u > .9 && binnen) return meng(rgb('#d2bb91'), rgb('#a8956b'), n * .4); if (u < 1.25 && u > .9) return meng(rgb('#6d6145'), rgb('#4f4a33'), n); return meng(rgb('#1d361d'), rgb('#2b4727'), n); }},
     water: {soort: 'hoogteveld',
-      plek: (x, d) => { const u = amU(x, d); if (u < 1) return {kern: 1 - u, ver: d < AM.rivierD(x)}; const m = AM.meer(x, d); return m > 0 ? {kern: m, stijl: 'meer', ver: d < .8} : null; },
+      plek: (x, d) => { const u = amU(x, d); if (u < 1) return {kern: 1 - u, ver: d < AM.rivierD(x), stijl: fbm(x / 240, d * 35) > .54 ? 'slib' : undefined}; const m = AM.meer(x, d); return m > 0 ? {kern: m, stijl: 'meer', ver: d < .8} : null; },
       // Wit water: lichtbruin door slib. Het kronkelmeer heeft helder, donker water.
-      stijl: {rand: '#6e5634', midden: '#a9733e', glans: '#eadcc0', lucht: '#d3e0e2', spiegeling: .32, rimpel: .32, oeverspiegel: '#34482c', korrel: 3, nevel: '#cdd9d3', nevelSterkte: .8,
-        varianten: {meer: {rand: '#34442e', midden: '#26322a', glans: '#b9cbc0', lucht: '#b3c8c4', spiegeling: .4, rimpel: .06, oeverspiegel: '#1c2a1c', korrel: 3}}}},
-    vegetatie: {soort: 'hoogteveld-planten', pogingen: 30000, nevel: '#cdd9d3',
+      stijl: {rand: '#6e5634', midden: '#ac8757', glans: '#eadcc0', lucht: '#d3e0e2', spiegeling: .32, rimpel: .18, oeverspiegel: '#34482c', korrel: 3, nevel: '#cdd9d3', nevelSterkte: .8,
+        varianten: {slib: {rand: '#756344', midden: '#bd9a65', glans: '#e4d9ba', lucht: '#cbd8d7', spiegeling: .25, rimpel: .15, oeverspiegel: '#34482c'}, meer: {rand: '#34442e', midden: '#26322a', glans: '#b9cbc0', lucht: '#b3c8c4', spiegeling: .4, rimpel: .06, oeverspiegel: '#1c2a1c', korrel: 3}}}},
+    vegetatie: {soort: 'hoogteveld-planten', pogingen: 23000, nevel: '#cdd9d3',
       sprites: {
-        kroon: {vorm: 'kroon', b: 96, h: 96, varianten: 18, kleuren: ['#2f5a2a', '#3d6b2f', '#4f7a35', '#5f8a3a', '#356a3a', '#6e9440', '#45632c', '#2d4f2e', '#587d34']},
-        reus: {vorm: 'reus', b: 140, h: 150, varianten: 5, kleuren: ['#4c7533', '#5f8640', '#3f6a33']},
+        kroon: {vorm: 'tropen-kroon', b: 160, h: 120, varianten: 32, kleuren: ['#2f5a2a', '#3d6b2f', '#4f7a35', '#5f8a3a', '#356a3a', '#6e9440', '#45632c', '#2d4f2e', '#587d34']},
+        reus: {vorm: 'tropen-reus', b: 180, h: 180, varianten: 12, kleuren: ['#4c7533', '#5f8640', '#3f6a33']},
         palm: {vorm: 'palm', b: 80, h: 110, varianten: 6, kleuren: ['#3f6d32', '#527c38']},
-        bloei: {vorm: 'kroon', b: 96, h: 96, varianten: 2, kleuren: ['#d6b13c', '#c9a43a']}
+        bloei: {vorm: 'tropen-kroon', b: 160, h: 120, varianten: 4, kleuren: ['#8b9951', '#a7a46a']}
       },
       kies: (x, d, z, h, n) => {
         const u = amU(x, d), mr = AM.meerRand(x, d); if (u < 1.12 || mr < 1.08) return null;
         if (mr < 1.35) return {soort: 'kroon', maat: 22 + 12 * n(6)};
         const t = n(5);
         // Oeverstrook: lagere palmen en oeverbos, zodat de rivier zichtbaar blijft.
-        if (u < 1.9) return t < .45 ? {soort: 'palm', maat: 34 + 14 * n(6)} : {soort: 'kroon', maat: 24 + 10 * n(6)};
-        if (t < .012) return {soort: 'reus', maat: 62 + 18 * n(6)};
-        if (t < .02) return {soort: 'bloei', maat: 36 + 10 * n(6)};
-        if (t < .03) return {soort: 'palm', maat: 40 + 12 * n(6)};
-        return {soort: 'kroon', maat: 36 + 22 * n(6)};
+        if (u < 1.9) return t < .16 ? {soort: 'palm', maat: 34 + 14 * n(6)} : {soort: 'kroon', maat: 23 + 23 * n(6)};
+        if (t < .038) return {soort: 'reus', maat: 76 + 30 * n(6)};
+        if (t < .046) return {soort: 'bloei', maat: 36 + 10 * n(6)};
+        if (t < .06) return {soort: 'palm', maat: 40 + 12 * n(6)};
+        return {soort: 'kroon', maat: 37 + 30 * n(6)};
       }},
     bodem: {soort: 'procedurele-lagen', basis: '#9a5432', dikte: 15, lagen: ['#3b2b1d', '#8d4a2a', '#a65b33', '#bb7a42', '#c99f62'], dek: ['#2f3b22', '#4a3a24'], steen: '#8a6a50', grondwater: [852, 900]}
   },

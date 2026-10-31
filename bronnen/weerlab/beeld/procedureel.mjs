@@ -123,7 +123,46 @@ function blob(c, x, y, r, kl, lichtKl, schaduwKl) {
   g.addColorStop(0, css(lichtKl)); g.addColorStop(.55, css(kl)); g.addColorStop(1, css(schaduwKl));
   c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
 }
+// Amazone: asymmetrische takgroepen met een fijn, onregelmatig bladmozaïek.
+// Alleen nieuwe tropische vormen gebruiken deze tekenaar; bestaande regio's blijven gelijk.
+function tropenkroon(c, b, h, kl, n, reus = false) {
+  const basis = rgb(kl), donker = meng(basis, [9, 25, 20], .64);
+  const cx = .43 + n(301) * .12, cy = reus ? .32 : .48;
+  if (reus) {
+    c.strokeStyle = '#645b46'; c.lineWidth = b * .025;
+    c.beginPath(); c.moveTo(b * .5, h); c.quadraticCurveTo(b * .46, h * .65, b * cx, h * cy); c.stroke();
+  }
+  const groepen = Array.from({length: 13}, (_, i) => {
+    const a = n(i + 20) * 6.283, r = Math.sqrt(n(i + 50));
+    return {x: cx + Math.cos(a) * r * .29, y: cy + Math.sin(a) * r * .18,
+      rx: .10 + n(i + 80) * .10, ry: .07 + n(i + 110) * .08};
+  }).sort((a, b) => a.y - b.y);
+  for (let j = 0; j < groepen.length; j++) {
+    const g = groepen[j];
+    if (reus) {
+      c.strokeStyle = '#514d39'; c.lineWidth = b * .012;
+      c.beginPath(); c.moveTo(b * cx, h * .61); c.lineTo(b * g.x, h * g.y); c.stroke();
+    }
+    c.fillStyle = css(donker); c.beginPath();
+    for (let k = 0; k <= 32; k++) {
+      const a = k / 32 * 6.283, r = .82 + n(j * 37 + k + 500) * .18;
+      const x = b * (g.x + Math.cos(a) * g.rx * r), y = h * (g.y + Math.sin(a) * g.ry * r);
+      if (!k) c.moveTo(x, y); else c.lineTo(x, y);
+    }
+    c.closePath(); c.fill();
+    for (let k = 0; k < 190; k++) {
+      const a = n(j * 211 + k + 900) * 6.283, r = Math.sqrt(n(j * 211 + k + 4000));
+      const x = g.x + Math.cos(a) * g.rx * r * .95, y = g.y + Math.sin(a) * g.ry * r * .9;
+      const licht = klem(.65 - Math.cos(a) * r * .22 - Math.sin(a) * r * .38);
+      const kleur = meng(donker, meng(basis, [189, 202, 119], .24 + n(k + j * 43) * .14), licht);
+      c.fillStyle = css(kleur, .85); c.beginPath();
+      c.ellipse(b * x, h * y, b * (.008 + n(k + 700) * .016), h * (.006 + n(k + 800) * .012), -.35, 0, 6.283); c.fill();
+    }
+  }
+}
 export const PLANTVORMEN = {
+  'tropen-kroon': (c,b,h,kl,n) => tropenkroon(c,b,h,kl,n),
+  'tropen-reus': (c,b,h,kl,n) => tropenkroon(c,b,h,kl,n,true),
   // Kroon in een gesloten kronendak: bloemkoolachtige koepel van kleine klonten, geen zichtbare stam.
   // Licht van linksboven; de onderrand blijft donker zodat kronen elkaar overlappen met diepte.
   kroon(c, b, h, kl, n) {

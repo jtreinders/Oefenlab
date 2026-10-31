@@ -40,7 +40,7 @@ test('Amazone: vlak laagland, grote rivier en meer, regenwoud zonder naaldbomen'
   }
   assert.ok([...Array(400)].some((_, i) => s.illustratie.water.plek(900 + i, .8)?.stijl === 'meer'), 'meer in de uiterwaarden aanwezig');
   const soorten = vormen(s);
-  assert.ok(soorten.has('kroon') && soorten.has('palm') && !soorten.has('naald') && !soorten.has('acacia'));
+  assert.ok(soorten.has('tropen-kroon') && soorten.has('tropen-reus') && soorten.has('palm') && !soorten.has('naald') && !soorten.has('acacia'));
   // Geen bomen in de rivier; het bos is dicht.
   let bomen = 0;
   for (let i = 0; i < 4000; i++) { const x = n(i)(1) * 1600, d = n(i)(2); const k = s.illustratie.vegetatie.kies(x, d, 0, 0, n(i)); if (amU(x, d) < 1) assert.equal(k, null); else if (k) bomen++; }
