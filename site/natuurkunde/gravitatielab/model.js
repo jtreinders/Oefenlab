@@ -827,15 +827,27 @@ export const LEVELS = [
 export const ALLE_GENS = LEVELS.slice(0, 7).flatMap(l => l.gens);
 
 /** Maakt een vraag voor een niveau. Bij niveau 8: om en om een examencontext en een gewone vraag. */
-export function maakVraag(levelId, i = 0, taal = 'coach') {
+export function maakVraag(levelId, i = 0, taal = 'coach', vermijd = []) {
   const L = LEVELS.find(l => l.id === levelId);
-  let gen;
-  if (L.mix) gen = i % 2 === 0 ? kies(L.gens) : kies(ALLE_GENS);
-  else gen = kies(L.gens);
+  // afwisseling binnen een ronde: liefst een soort vraag die nog niet geweest is
+  const uit = lijst => { const vrij = lijst.filter(g => !vermijd.includes(g.name)); return kies(vrij.length ? vrij : lijst); };
+  const gen = L.mix ? (i % 2 === 0 ? uit(L.gens) : uit(ALLE_GENS)) : uit(L.gens);
   const q = gen === gKModel ? gKModel(taal) : gen(taal);
+  q.gen = gen.name; q.taal = taal;
   q.legUit = LEGUIT[gen.name] || null;
   q.steps.forEach(s => { if (s.t === 'model') s.t = 'choice', s.isModel = true; });
   if (!q.steps.some(s => s.kern)) q.steps[q.steps.length - 1].kern = true;
   return opschonen(q);
+}
+/** Zet een modelvraag om naar de andere modelleeromgeving (Coach ↔ Excel). Zelfde regel, zelfde afleiders. */
+export function wisselTaal(q, naar) {
+  if (!q.code || q.taal === naar) return q;
+  const van = q.taal, paren = [];
+  MODEL[van].forEach((r, i) => paren.push([r[1], MODEL[naar][i][1]]));
+  Object.values(MODEL_FOUT).forEach(f => f[van].forEach((t, i) => paren.push([t, f[naar][i]])));
+  const kaart = new Map(paren);
+  q.steps.forEach(st => { if (st.isModel) { st.opties = st.opties.map(o => kaart.get(o) ?? o); if (st.uitw) st.uitw = kaart.get(st.uitw) ?? st.uitw; } });
+  q.code.regels = MODEL[naar]; q.taal = naar;
+  return q;
 }
 export const GENERATORS = { gFBereken, gFFactor, gFOrden, gGOpp, gGHoogte, gGFactor, gGDichtheid, gNPaar, gNStoelen, gNLancering, gEEg, gEEsc, gEBehoud, gEFactor, gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos, gNGewicht, gCZweef, gCConstructie, gKUitkomst, gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet };

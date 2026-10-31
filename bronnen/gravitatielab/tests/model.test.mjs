@@ -82,3 +82,16 @@ test('alle generatoren maken geldige vragen (vaste seeds)', () => {
   M.zetSeed(1);
   for (const L of M.LEVELS) for (let i = 0; i < 6; i++) assert.ok(M.maakVraag(L.id, i, 'excel').steps.some(s => s.kern));
 });
+
+test('modelvraag wisselt tussen Coach en Excel zonder het antwoord te veranderen', () => {
+  for (let s = 1; s <= 30; s++) {
+    M.zetSeed(s); const q = M.opschonen(M.GENERATORS.gKModel('coach'));
+    if (!q.code || q.code.leeg === null) continue;
+    q.taal = 'coach'; const st = q.steps[0]; st.isModel = true; const goedIndex = st.goed;
+    M.wisselTaal(q, 'excel');
+    assert.equal(st.opties[goedIndex], M.MODEL.excel[q.code.leeg][1]);
+    assert.ok(st.opties.every(o => !o.includes(':=')), 'alles in Excel-vorm');
+    M.wisselTaal(q, 'coach');
+    assert.equal(st.opties[goedIndex], M.MODEL.coach[q.code.leeg][1]);
+  }
+});
