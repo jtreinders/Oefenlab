@@ -29,6 +29,9 @@
 @media (max-width:520px){.ctlrij{grid-template-columns:minmax(0,1fr) auto}.ctlrij input[type=range]{grid-column:1/-1;order:3}}
 .telling td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .taalrij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem}
+.taalvb{font-family:"Share Tech Mono",ui-monospace,monospace;background:var(--wash);border-radius:6px;padding:.25em .6em;font-size:.95rem}
+#voordoenrij{border-top:1px dashed var(--line);padding-top:12px}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
 .choice{font-weight:600}
 .prompt .big{font-size:clamp(1.25rem,3.2vw,1.8rem)}
 .formules td:first-child{white-space:nowrap}
@@ -162,6 +165,7 @@ function toonScene(d, cap) {
   if (d.type === 'slinger') { SLINGER = SLINGER || M.maakSlinger(); s.k = d.stil ? 0 : 0; s.loopt = !d.stil; s.frame = d.frame || 'zon'; }
   S = s;
   if (d.view) zetView(d.view, false);
+  { const eb = document.querySelector('[data-view="energie"]'); eb.disabled = s.type !== 'baan'; eb.title = eb.disabled ? 'Het energiediagram hoort bij een baan' : ''; if (eb.disabled && VIEW === 'energie') zetView('baan', false); }
   $('#stagemsg').hidden = d.type !== 'leeg';
   if (d.type === 'leeg') $('#stagemsg').innerHTML = `<div><b>?</b>${d.msg || 'Hier verschijnt het beeld'}</div>`;
   if (cap) caption(cap[0], cap[1]);
@@ -289,7 +293,7 @@ function tekenBaan() {
     tekenHemellichaam(ctx, S.satHL, sx, sy, rs, { rot: rotVan(S.satHL, st.t), licht: S.body === 'zon' ? hz : null });
   } else if (/satelliet|ISS|lift|sonde|Rosetta|geostationair/i.test(S.label || '')) tekenSatelliet(ctx, sx, sy, hz, 1.1);
   else bol(sx, sy, 5.5, S.satKl || '#fff', K.ruimte ? '#eef2f8' : K.ink);
-  if (S.label) tekst(S.label, sx + 9, sy - 9, { grootte: 13, achter: true });
+  if (S.label) { const rechts = sx > W - 100; tekst(S.label, rechts ? sx - 10 : sx + 10, sy - 10, { grootte: 13, achter: true, uitlijn: rechts ? 'right' : 'left' }); }
   // tijd en status
   if (!S.stil) tekst(`t = ${fmtTijd(st.t)}`, 10, 20, { grootte: 13, kleur: K.soft, vet: false });
   if (S.status === 'neer') tekst('Neergestort', W - 10, 20, { uitlijn: 'right', kleur: K.rood });
@@ -336,9 +340,10 @@ function tekenTwee() {
     if (rij.kop) tekst(rij.kop, 10, y - 30, { grootte: 13, kleur: K.soft });
     let Lf = basisL * rij.f; if (Lf > W * 0.3) { Lf = W * 0.3; afgekapt = true; } if (Lf < 8) { Lf = 8; afgekapt = true; }
     if (PIJLEN) {
-      pijl(x2 - r2, y, x2 - r2 - Lf, y, K.vak, S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`);
-      if (S.paar || S.vergelijk) pijl(x1 + r1, y, x1 + r1 + Lf, y, K.vak, 'F');
-      else if (S.half) tekst('?', x1 + r1 + 14, y + 6, { grootte: 20, kleur: K.vak });
+      pijl(x2 - r2, y, x2 - r2 - Lf, y, K.vak, '');
+      tekst(S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`, x2 - r2 - Lf / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
+      if (S.paar || S.vergelijk) { pijl(x1 + r1, y, x1 + r1 + Lf, y, K.vak, ''); tekst('F', x1 + r1 + Lf / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true }); }
+      else if (S.half) tekst('?', x1 + r1 + 16, y - 12, { grootte: 20, kleur: K.vak });
       if (S.versnelling) { const amax = 1 / Math.min(rij.m1, rij.m2); pijl(x1, y - r1 - 10, x1 - basisL * (1 / rij.m1) / amax, y - r1 - 10, K.v, 'a', 2.5); pijl(x2, y - r2 - 10, x2 + basisL * (1 / rij.m2) / amax, y - r2 - 10, K.v, 'a', 2.5); }
     }
   }
@@ -438,7 +443,7 @@ function bindTaal(id, opnieuw) { document.querySelectorAll(`#${id} [data-taal]`)
 let TAB = 'oefen';
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
 document.querySelector('nav.tabs').addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const tabs = [...document.querySelectorAll('nav.tabs button')], i = tabs.findIndex(t => t.dataset.tab === TAB), j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; kiesTab(tabs[j].dataset.tab); tabs[j].focus(); });
-function kiesTab(t) { TAB = t; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); if (t === 'vrij') startVrij(); if (t === 'uitleg') gaWalk(WI, true); render(); }
+function kiesTab(t) { stopSpelen(); VD++; if (Q) Q.speelt = false; TAB = t; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); if (t === 'vrij') startVrij(); if (t === 'uitleg') gaWalk(WI, true); render(); }
 function render() { document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q); $('#score').hidden = !(TAB === 'oefen' && R && !R.klaar); ({ oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg })[TAB](); }
 
 /* =====================================================================
@@ -458,14 +463,17 @@ function renderOefen() {
       <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best !== undefined ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
-    <div class="taalrij"><span>Computermodel (onderdeel 7) in:</span>${taalKnop('taalO')}</div>
+    <div class="taalrij"><span>Computermodel in:</span>${taalKnop('taalO')}<code class="taalvb">${esc(M.MODEL[INST.taal][5][1])}</code></div>
+    <p class="small">Zo ziet een regel van het baanmodel eruit. Je gebruikt het model in onderdeel 7, bij Uitleg → Ellipsen en Kepler en bij Vrij proberen → Het rekenmodel.</p>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   bindTaal('taalO', renderOefen);
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
 }
 function startRonde(id) { $('#score').textContent = ''; R = { level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: [] }; nieuweVraag(); }
 function nieuweVraag() {
-  Q = M.maakVraag(R.level, R.i, INST.taal);
+  VD++;
+  Q = M.maakVraag(R.level, R.i, INST.taal, R.gebruikt || (R.gebruikt = []));
+  R.gebruikt.push(Q.gen);
   Q.vis = R.support === 'none' ? Q.steps.filter(s => s.kern) : Q.steps.slice();
   Q.stap = 0; Q.fout = false; Q.pogingen = 0; Q.klaar = false;
   zetView(Q.scene.view || 'baan');
@@ -491,18 +499,23 @@ function stapHtml(s, i) {
 }
 function renderVraag() {
   const L = M.LEVELS.find(l => l.id === R.level);
-  const code = Q.code ? modelHtml(INST.taal, { M: '5.972E24', m: '1000', x: '7.371E6', y: '0', vx: '0', vy: '7400', dt: '10' }, Q.code.leeg) : '';
+  if (Q.code && Q.taal !== INST.taal) M.wisselTaal(Q, INST.taal);
+  const code = Q.code ? `<div class="taalrij"><span>Model in:</span>${taalKnop('taalQ')}</div>${modelHtml(INST.taal, { M: '5.972E24', m: '1000', x: '7.371E6', y: '0', vx: '0', vy: '7400', dt: '10' }, Q.code.leeg)}` : '';
   $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div>${Q.ctx ? `<div class="ctx">${Q.ctx}</div>` : ''}${Q.bron ? `<div class="bron">${Q.bron}</div>` : ''}</div>
-    ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}<div id="nextwrap"></div>`;
-  $('#stop').onclick = () => { R = null; Q = null; render(); };
+    ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}
+    ${Q.klaar ? '' : `<div class="actions" id="voordoenrij">${Q.speelt ? `<span class="small" aria-live="polite">Wordt voorgedaan…</span><button type="button" class="btn sec" id="overslaan">⏭ Toon alles direct</button>` : `<button type="button" class="btn sec" id="voordoen">▶ Doe alles voor</button><span class="small">Telt niet als foutloos.</span>`}</div>`}<div id="nextwrap"></div>`;
+  $('#stop').onclick = () => { VD++; R = null; Q = null; render(); };
+  bindTaal('taalQ', renderVraag);
+  $('#voordoen')?.addEventListener('click', voordoen);
+  $('#overslaan')?.addEventListener('click', () => { Q.direct = true; });
   $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
   const tkStap = Q.vis.find(x => x.t === 'teken');
   if (tkStap && Q.vis.indexOf(tkStap) <= Q.stap) {
     const nieuw = !Q.tk; if (nieuw) Q.tk = maakTekenveld(tkStap, { toonWaarde: R.support === 'full' });
     $('[data-tkh]')?.appendChild(Q.tk.el); if (nieuw) Q.tk.centreer();
   }
-  const s = Q.vis[Q.stap]; if (!s || Q.klaar) return;
+  const s = Q.vis[Q.stap]; if (!s || Q.klaar || Q.speelt) return;
   const fb = $('#fb' + Q.stap);
   if (s.t === 'teken') { $('#tkcheck').onclick = () => { const r = Q.tk.controleer();
       if (r.ok) { Q.tk.toonConstructie(); volgendeStap(); } else { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${r.melding}`; } }; return; }
@@ -522,15 +535,34 @@ function renderVraag() {
     $('#toon')?.addEventListener('click', () => { s.gegeven = fmt(s.ans, 3); Q.fout = true; volgendeStap(); });
   }
 }
-function volgendeStap() {
+let VD = 0;
+/* Doe alles voor: elke stap wordt één voor één voorgedaan, met de hint als uitleg en daarna het antwoord. */
+function voordoen() {
+  const gen = ++VD; Q.voorgedaan = true; Q.fout = true; Q.speelt = true; renderVraag();
+  const wacht = ms => new Promise(r => setTimeout(r, RM || Q?.direct ? 0 : ms));
+  (async () => {
+    while (Q && gen === VD && Q.stap < Q.vis.length) {
+      const s = Q.vis[Q.stap], i = Q.stap, fb = $('#fb' + i);
+      document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+      if (fb) { fb.className = 'fb info'; fb.innerHTML = `<b>Zo doe je het.</b> ${s.hint || ''}`; }
+      await wacht(1800); if (gen !== VD || !Q) return;
+      if (s.t === 'choice') $(`.step:last-of-type .choice[data-k="${s.goed}"]`)?.classList.add('ok');
+      else if (s.t === 'num') { const t = fmt(s.ans, 3), inp = $('#in' + i); if (inp) inp.value = t; s.gegeven = t; }
+      else if (s.t === 'teken') { Q.tk.toonConstructie(!RM && !Q.direct); await wacht(1400); }
+      await wacht(1200); if (gen !== VD || !Q) return;
+      volgendeStap(true);
+    }
+  })();
+}
+function volgendeStap(doorVoordoen = false) {
   Q.stap++; Q.pogingen = 0;
   if (Q.stap < Q.vis.length) { renderVraag(); document.querySelector('.step:last-of-type')?.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); return; }
-  Q.klaar = true; const schoon = !Q.fout; R.res.push({ ok: schoon, t: kaal(Q.res) }); schoon ? R.goed++ : R.fout++;
+  Q.klaar = true; Q.speelt = false; const schoon = !Q.fout; R.res.push({ ok: schoon, t: (Q.voorgedaan ? 'voorgedaan: ' : '') + kaal(Q.res) }); schoon ? R.goed++ : R.fout++;
   const melding = adapt(schoon);
   toonScene(Q.naScene, ['Zo ziet het eruit', kaal(Q.res)]);
   renderVraag();
   const laatste = R.i === ROUND_LEN - 1;
-  $('#nextwrap').innerHTML = `<div class="fb ${schoon ? 'good' : 'info'}"><b>${schoon ? 'Goed!' : 'Klaar.'}</b> ${schoon ? 'Alle stappen in één keer goed.' : 'Je had onderweg een fout. Lees de uitwerking nog eens.'}</div>${melding}${legUitBlok('Leg uit', Q.legUit, 'lu-vraag')}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#nextwrap').innerHTML = `<div class="fb ${schoon ? 'good' : 'info'}"><b>${schoon ? 'Goed!' : Q.voorgedaan ? 'Voorgedaan.' : 'Klaar.'}</b> ${schoon ? 'Alle stappen in één keer goed.' : Q.voorgedaan ? 'Lees de uitwerking bij elke stap. Probeer de volgende vraag zelf.' : 'Je had onderweg een fout. Lees de uitwerking nog eens.'}</div>${melding}${legUitBlok('Leg uit', Q.legUit, 'lu-vraag')}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
   $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; bewaarRonde(); render(); } else nieuweVraag(); };
   $('#verder').focus({ preventScroll: true });
   $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
@@ -753,9 +785,22 @@ const REEKSEN = [
     { t: 'Gezien vanaf de zon', p: 'Jupiter beweegt met 13 km/s om de zon. Na de passage beweegt de sonde <b>mee met Jupiter</b>. Vanaf de zon gezien heeft hij snelheid gewonnen.', sc: { type: 'slinger', frame: 'zon' } },
     { t: 'Waar komt de energie vandaan?', p: 'De sonde krijgt bewegingsenergie van Jupiter. Jupiter is zo zwaar dat zijn eigen snelheid daardoor niet merkbaar verandert.', sc: { type: 'slinger', frame: 'zon' } }] }
 ];
-let WR = 0, WI = 0, SPEEL = null;
-function gaWalk(i, alleenBeeld = false) {
-  clearTimeout(SPEEL); WI = i; const w = REEKSEN[WR].stappen[WI];
+let WR = 0, WI = 0, SPEEL = null, SPEELT = null;
+function stopSpelen() { clearTimeout(SPEEL); SPEELT = null; }
+function speel(soort) { stopSpelen(); if (soort === 'alles') WR = 0; gaWalk(0, false, true); SPEELT = soort; renderUitleg(); plan(); }
+function plan() {
+  clearTimeout(SPEEL);
+  SPEEL = setTimeout(() => {
+    if (!SPEELT || TAB !== 'uitleg') { SPEELT = null; return; }
+    if (PAUZE) return plan();
+    if (WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1, false, true);
+    else if (SPEELT === 'alles' && WR < REEKSEN.length - 1) { WR++; gaWalk(0, false, true); }
+    else { SPEELT = null; renderUitleg(); return; }
+    plan();
+  }, RM ? 9000 : 7500);
+}
+function gaWalk(i, alleenBeeld = false, doorSpeler = false) {
+  if (!doorSpeler) stopSpelen(); WI = i; const w = REEKSEN[WR].stappen[WI];
   toonScene(w.sc, [w.t, kaal(w.p).split('. ')[0] + '.']);
   if (!alleenBeeld) renderUitleg();
 }
@@ -766,7 +811,8 @@ function renderUitleg() {
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
     ${w.model ? `<div class="taalrij">${taalKnop('taalU')}</div>${modelHtml(INST.taal, { M: '5.972E24', m: '1000', x: '0', y: E(HL.aarde.R + 1e6), vx: '-8200', vy: '0', dt: w.sc.stappen ? E(M.omloop(HL.aarde, M.baanInfo(HL.aarde, HL.aarde.R + 1e6, 8200).a) / w.sc.stappen) : '5' })}` : ''}
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${SPEELT === 'reeks' ? '■ Stop' : '▶ Speel deze reeks af'}</button></div>
+    <div class="actions"><button type="button" class="btn ${SPEELT === 'alles' ? 'sec' : ''}" id="walles">${SPEELT === 'alles' ? '■ Stop met afspelen' : '▶ Speel de hele uitleg af'}</button>${SPEELT === 'alles' ? `<span class="small" aria-live="polite">Onderwerp ${WR + 1} van ${REEKSEN.length} · stap ${WI + 1} van ${rk.stappen.length}. Pauzeren kan onder het beeld.</span>` : '<span class="small">Alle 6 onderwerpen achter elkaar, met het beeld.</span>'}</div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
       <table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
         <tr><td>F<sub>g</sub> = G·m·M/r²</td><td>gravitatiekracht; r tussen de middelpunten</td></tr>
@@ -785,7 +831,8 @@ function renderUitleg() {
   $('#left').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { WR = +b.dataset.r; gaWalk(0); });
   $('#wvor').onclick = () => gaWalk(WI - 1); $('#wvol').onclick = () => gaWalk(WI + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => gaWalk(+b.dataset.w));
-  $('#wspeel').onclick = () => { gaWalk(0); const door = () => { if (WI < REEKSEN[WR].stappen.length - 1) SPEEL = setTimeout(() => { if (!PAUZE) { gaWalk(WI + 1); } door(); }, 7000); }; door(); };
+  $('#wspeel').onclick = () => { if (SPEELT === 'reeks') { stopSpelen(); renderUitleg(); } else speel('reeks'); };
+  $('#walles').onclick = () => { if (SPEELT === 'alles') { stopSpelen(); renderUitleg(); } else speel('alles'); };
 }
 document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
   if (e.key === 'ArrowRight' && WI < REEKSEN[WR].stappen.length - 1) gaWalk(WI + 1); if (e.key === 'ArrowLeft' && WI > 0) gaWalk(WI - 1); });
