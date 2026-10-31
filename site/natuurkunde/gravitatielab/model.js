@@ -535,7 +535,7 @@ function gSMassa() {
       { t: 'num', kern: true, titel: `Bereken de massa van ${cb.n}`, hint: 'T in seconden, r in meter.', label: 'M =', eenheid: 'kg', ans: M,
         diag: [[4 * Math.PI ** 2 * mb.baan.r ** 3 / (G * Td ** 2), 'Je hebt T in dagen ingevuld. Reken om naar seconden.'], [4 * Math.PI ** 2 * mb.baan.r ** 3 / (G * (mb.baan.T / 3600) ** 2), 'Je hebt T in uren ingevuld.']],
         uitw: `M = 4π² · (${fmt(mb.baan.r, 4)})³ / (${F(G, '', 4)} · (${fmt(mb.baan.T, 4)})²) = ${F(M, 'kg')} (tabel: ${F(cb.M, 'kg')})` }],
-    scene: { type: 'baan', body: mb.baan.om, r: mb.baan.r, stil: true, label: mb.N, satKl: mb.kl }, naScene: { type: 'baan', body: mb.baan.om, r: mb.baan.r, label: mb.N, satKl: mb.kl }, res: `${cb.N}: M = ${F(M, 'kg')}` };
+    scene: { type: 'baan', body: mb.baan.om, r: mb.baan.r, stil: true, label: mb.N, satKl: mb.kl, satHL: k }, naScene: { type: 'baan', body: mb.baan.om, r: mb.baan.r, label: mb.N, satKl: mb.kl, satHL: k }, res: `${cb.N}: M = ${F(M, 'kg')}` };
 }
 function gSAfleiding() {
   return { tag: 'afleiden', ask: 'Leid de derde wet van Kepler af voor een cirkelbaan.', big: 'r³ / T² = G·M / (4π²)',
@@ -712,15 +712,49 @@ function exExoplaneet() {
     scene: { type: 'leeg', msg: 'Kepler-18 en zijn planeten' }, naScene: { type: 'baan', body: 'zon', r: r3 * AE, label: 'planeet d' }, res: `Kepler-18: M = ${F(M, 'kg')}` };
 }
 
+
+/* ===== aanvullingen: gewicht, zweefmolen, uitkomst van het model ===== */
+function gNGewicht() {
+  const m = tussen(45, 90, 5), a = tussen(0.5, 2.5, 0.1), op = rnd() < 0.5, g = 9.81, Fn = m * (op ? g + a : g - a);
+  return { tag: 'gewicht', ask: `Je staat (${m} kg) op een weegschaal in een lift. De lift versnelt ${op ? 'omhoog' : 'omlaag'} met ${fmt(a, 2)} m/s².`, big: 'Hoe groot is je gewicht?',
+    steps: [
+      { t: 'choice', titel: 'Wat is gewicht?', hint: 'Gewicht en zwaartekracht werken op verschillende voorwerpen.', ...opties('De kracht van jou op de vloer (of weegschaal)', ['De kracht van de aarde op jou', 'Je massa in kg', 'De kracht van de vloer op jou'], { 'De kracht van de aarde op jou': 'Dat is de zwaartekracht. Gewicht is de kracht op je <b>ondersteuning</b>.', 'Je massa in kg': 'Gewicht is een kracht, in newton.', 'De kracht van de vloer op jou': 'Dat is de normaalkracht. Gewicht is zijn reactiekracht (derde wet).' }), uitw: 'Gewicht = kracht op de ondersteuning. Volgens de derde wet even groot als de normaalkracht op jou.' },
+      { t: 'num', kern: true, titel: 'Bereken de normaalkracht op jou en dus je gewicht', hint: `Tweede wet: F<sub>n</sub> − F<sub>z</sub> = m·a (omhoog positief). ${op ? 'a wijst omhoog.' : 'a wijst omlaag: neem a negatief.'}`, label: 'gewicht =', eenheid: 'N', ans: Fn,
+        diag: [[m * g, 'Dat is je gewicht in een stilstaande lift. De lift versnelt.'], [m * (op ? g - a : g + a), 'Let op de richting van de versnelling.']], uitw: `F<sub>n</sub> = m·(g ${op ? '+' : '−'} a) = ${m} · (9,81 ${op ? '+' : '−'} ${fmt(a, 2)}) = ${fmt(Fn, 3)} N` }],
+    scene: { type: 'twee', m1: 6, m2: 1, l1: 'vloer', l2: 'jij', half: true }, naScene: { type: 'twee', m1: 6, m2: 1, l1: 'vloer', l2: 'jij', paar: true }, res: `gewicht in lift = ${fmt(Fn, 3)} N` };
+}
+function gCZweef() {
+  const r = tussen(4, 9, 0.5), T = tussen(4, 9, 0.5), g = 9.81, v = 2 * Math.PI * r / T, tan = v * v / (r * g), alfa = Math.atan(tan) * 180 / Math.PI;
+  return { tag: 'constructie', ask: `In een zweefmolen hangt een stoeltje aan een ketting. Het draait rond op ${fmt(r, 2)} m van de as, met een omlooptijd van ${fmt(T, 2)} s.`,
+    big: 'Onder welke hoek met de verticaal hangt de ketting?',
+    steps: [
+      { t: 'num', titel: 'Bereken de baansnelheid', hint: 'v = 2πr/T', label: 'v =', eenheid: 'm/s', ans: v, uitw: `v = ${fmt(v, 3)} m/s` },
+      { t: 'choice', titel: 'Welke krachten werken er, en wat is hun som?', hint: 'Maak een constructie: de spankracht en de zwaartekracht geven samen een resultante.',
+        ...opties('F<sub>s</sub> en F<sub>z</sub>; samen geven ze F<sub>mpz</sub>, horizontaal naar de as', ['F<sub>s</sub>, F<sub>z</sub> en F<sub>mpz</sub>; samen nul', 'Alleen F<sub>s</sub>; die is gelijk aan F<sub>mpz</sub>'], { 'F<sub>s</sub>, F<sub>z</sub> en F<sub>mpz</sub>; samen nul': 'F<sub>mpz</sub> is geen extra kracht. Hij is de resultante.', 'Alleen F<sub>s</sub>; die is gelijk aan F<sub>mpz</sub>': 'De zwaartekracht werkt ook. De ketting hangt schuin.' }),
+        uitw: 'In de constructie: tan α = F<sub>mpz</sub>/F<sub>z</sub> = v²/(r·g).' },
+      { t: 'num', kern: true, titel: 'Bereken de hoek α met de verticaal', hint: 'tan α = v²/(r·g). De massa valt weg.', label: 'α =', eenheid: '°', ans: alfa, tol: 0.02,
+        diag: [[90 - alfa, 'Dat is de hoek met de horizontaal.'], [Math.atan(v / (r * g)) * 180 / Math.PI, 'Je bent het kwadraat van v vergeten.']], uitw: `tan α = ${fmt(v, 3)}² / (${fmt(r, 2)} · 9,81) = ${fmt(tan, 3)} → α = ${fmt(alfa, 3)}°` }],
+    scene: { type: 'cirkel', obj: 'stoeltje', kracht: '', stil: true }, naScene: { type: 'cirkel', obj: 'stoeltje', kracht: 'F<sub>mpz</sub>' }, res: `zweefmolen: α = ${fmt(alfa, 3)}°` };
+}
+function gKUitkomst() {
+  const f = kies([0.8, 1, 1.2, 1.5]), soort = f === 1 ? 'Een cirkel' : f < 1 ? 'Een ellips die dichter bij de aarde komt' : f < Math.SQRT2 ? 'Een ellips die verder van de aarde komt' : 'Geen gesloten baan: de satelliet ontsnapt';
+  const af = ['Een cirkel', 'Een ellips die dichter bij de aarde komt', 'Een ellips die verder van de aarde komt', 'Geen gesloten baan: de satelliet ontsnapt'].filter(x => x !== soort);
+  return { tag: 'model analyseren', ask: `In het baanmodel is de beginsnelheid ${f === 1 ? 'precies' : fmt(f, 2) + ' keer'} de snelheid voor een cirkelbaan, loodrecht op de straal.`, big: 'Welke baan geeft het model?',
+    steps: [
+      { t: 'choice', kern: true, titel: 'Voorspel de uitkomst van het model', hint: 'Vergelijk met v<sub>cirkel</sub> = √(GM/r) en v<sub>ontsnap</sub> = √2 · v<sub>cirkel</sub>.', ...opties(soort, af), uitw: `v<sub>ontsnap</sub> = ${fmt(Math.SQRT2, 3)} × v<sub>cirkel</sub>. Bij ${fmt(f, 2)} × v<sub>cirkel</sub>: ${soort.toLowerCase()}.` },
+      { t: 'choice', titel: 'Hoe controleer je met het model of de tijdstap klein genoeg is?', hint: 'Een goed model geeft dezelfde uitkomst als je dt verandert.', ...opties('Maak dt kleiner en kijk of de baan gelijk blijft', ['Maak dt groter: dan rekent het model sneller', 'Kijk of de grafiek mooi glad is'], { 'Kijk of de grafiek mooi glad is': 'Ook een verkeerde baan kan glad zijn.' }), uitw: 'Blijft de uitkomst gelijk bij een kleinere dt, dan is dt klein genoeg.' }],
+    scene: { type: 'baan', body: 'aarde', h: 1.0e6, stil: true, label: 'satelliet' }, naScene: { type: 'baan', body: 'aarde', h: 1.0e6, v: f * vCirkel(HL.aarde, HL.aarde.R + 1e6), label: 'satelliet' }, res: `model: ${soort.toLowerCase()}` };
+}
+
 /* ---------------------------------------------------------------- leerpad */
 export const LEVELS = [
   { id: 1, title: 'Gravitatiekracht', ex: 'F<sub>g</sub> = G·m·M/r²', desc: 'Bereken de aantrekkingskracht tussen twee massa’s. Redeneer: wat als r twee keer zo groot wordt?', gens: [gFBereken, gFBereken, gFFactor, gFOrden] },
   { id: 2, title: 'Valversnelling', ex: 'g = G·M/R²', desc: 'Hoe hangt g af van de massa en de straal van een planeet? En hoe groot is g op hoogte?', gens: [gGOpp, gGHoogte, gGFactor, gGDichtheid] },
-  { id: 3, title: 'Krachtenparen', ex: 'F<sub>A op B</sub> = −F<sub>B op A</sub>', desc: 'Derde wet van Newton: herken actie en reactie, en reken met even grote krachten en verschillende massa’s.', gens: [gNPaar, gNPaar, gNStoelen, gNLancering] },
+  { id: 3, title: 'Krachtenparen', ex: 'F<sub>A op B</sub> = −F<sub>B op A</sub>', desc: 'Derde wet van Newton: herken actie en reactie, reken met even grote krachten, en het verschil tussen gewicht en zwaartekracht.', gens: [gNPaar, gNPaar, gNStoelen, gNLancering, gNGewicht] },
   { id: 4, title: 'Gravitatie-energie en ontsnappen', ex: 'E<sub>g</sub> = −G·m·M/r', desc: 'Reken met gravitatie-energie, energiebehoud en de ontsnappingssnelheid.', gens: [gEEg, gEEsc, gEEsc, gEBehoud, gEFactor] },
-  { id: 5, title: 'Cirkelbeweging', ex: 'v = 2πr/T · F<sub>mpz</sub> = m·v²/r', desc: 'Baansnelheid en middelpuntzoekende kracht. Welke kracht levert F<sub>mpz</sub>?', gens: [gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis] },
+  { id: 5, title: 'Cirkelbeweging', ex: 'v = 2πr/T · F<sub>mpz</sub> = m·v²/r', desc: 'Baansnelheid en middelpuntzoekende kracht. Welke kracht levert F<sub>mpz</sub>?', gens: [gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gCZweef] },
   { id: 6, title: 'Satellieten en manen', ex: 'F<sub>g</sub> = F<sub>mpz</sub> · r³/T² = GM/4π²', desc: 'Baansnelheid, omlooptijd, geostationaire baan en de massa van een planeet uit de baan van een maan.', gens: [gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos] },
-  { id: 7, title: 'Ellipsbanen en modellen', ex: 'E<sub>k</sub> + E<sub>g</sub> = constant', desc: 'Snelheid en energie in een ellipsbaan, Kepler, gebonden of niet, en het computermodel van een baan.', gens: [gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, gKModel] },
+  { id: 7, title: 'Ellipsbanen en modellen', ex: 'E<sub>k</sub> + E<sub>g</sub> = constant', desc: 'Snelheid en energie in een ellipsbaan, Kepler, gebonden of niet, en het computermodel van een baan.', gens: [gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, gKModel, gKUitkomst] },
   { id: 8, title: 'Examentraining', ex: 'contexten uit examens', desc: 'Alles door elkaar, met langere opgaven naar examens en echte missies.', gens: [exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet], mix: true }
 ];
 export const ALLE_GENS = LEVELS.slice(0, 7).flatMap(l => l.gens);
@@ -736,4 +770,4 @@ export function maakVraag(levelId, i = 0, taal = 'coach') {
   if (!q.steps.some(s => s.kern)) q.steps[q.steps.length - 1].kern = true;
   return opschonen(q);
 }
-export const GENERATORS = { gFBereken, gFFactor, gFOrden, gGOpp, gGHoogte, gGFactor, gGDichtheid, gNPaar, gNStoelen, gNLancering, gEEg, gEEsc, gEBehoud, gEFactor, gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos, gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet };
+export const GENERATORS = { gFBereken, gFFactor, gFOrden, gGOpp, gGHoogte, gGFactor, gGDichtheid, gNPaar, gNStoelen, gNLancering, gEEg, gEEsc, gEBehoud, gEFactor, gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos, gNGewicht, gCZweef, gKUitkomst, gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet };

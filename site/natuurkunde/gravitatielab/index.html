@@ -75,6 +75,7 @@
 <script src="../../terug.js" defer></script>
 <script type="module">
 import * as M from './model.js';
+import { tekenHemellichaam, tekenStaart, tekenSatelliet, ROTATIE } from './planeten.js';
 const { HL, G, AE, gm, fmt, fmtE } = M;
 
 /* ---------- hulpjes ---------- */
@@ -86,6 +87,7 @@ const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.string
 const INST = lees('instellingen', { taal: 'coach' });
 const zetTaal = t => { INST.taal = t; bewaar('instellingen', INST); };
 const RM = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const rotVan = (k, t) => ROTATIE[k] ? 2 * Math.PI * (t || 0) / ROTATIE[k] : 0;
 const kaal = h => String(h).replace(/<[^>]+>/g, '');
 function fmtTijd(s) {
   if (s < 120) return fmt(s, 3) + ' s'; if (s < 2 * 3600) return fmt(s / 60, 3) + ' min';
@@ -133,7 +135,7 @@ function toonScene(d, cap) {
   K = KL();
   const s = { ...d, leeftijd: 0 };
   if (d.type === 'val') return toonScene({ type: 'baan', body: d.body, h: HL[d.body].R * 0.6, v: 0, label: `g = ${fmt(d.g, 3)} m/s²` }, cap);
-  if (d.type === 'ellips') return toonScene({ type: 'baan', body: 'zon', ellips: true, perken: d.perken, stil: d.stil, rp: d.rp || 1.5e11, ra: d.ra || 5.2e11, label: 'komeet', satKl: '#8f8a80', view: d.view }, cap);
+  if (d.type === 'ellips') return toonScene({ type: 'baan', body: 'zon', ellips: true, perken: d.perken, stil: d.stil, rp: d.rp || 1.5e11, ra: d.ra || 5.2e11, label: 'komeet', satKl: '#8f8a80', satHL: 'komeet', view: d.view }, cap);
   if (d.type === 'baan') bouwBaan(s);
   if (d.type === 'cirkel') { s.th = Math.PI / 2; s.loopt = !d.stil; s.gebroken = null; s.t = 0; }
   if (d.type === 'slinger') { SLINGER = SLINGER || M.maakSlinger(); s.k = d.stil ? 0 : 0; s.loopt = !d.stil; s.frame = d.frame || 'zon'; }
@@ -221,7 +223,7 @@ function teken() {
 function tekenBaan() {
   const b = S.b, k = S.kader, sc = Math.min((W - 20) / k.w, (H - 20) / k.h);
   const X = x => W / 2 + (x - k.cx) * sc, Y = y => H / 2 - (y - k.cy) * sc;
-  const Rpx = b.R * sc, vergroot = Rpx < 6, rp = Math.max(Rpx, 6);
+  const minR = S.body === 'zon' ? 9 : 7, Rpx = b.R * sc, vergroot = Rpx < minR, rp = Math.max(Rpx, minR);
   // spookbaan: bij 'minder beweging' of een ellips de hele baan gestippeld
   if ((RM && !S.stil) || (S.ellips)) {
     ctx.setLineDash([5, 5]); ctx.strokeStyle = K.line; ctx.lineWidth = 2; ctx.beginPath();
@@ -241,8 +243,7 @@ function tekenBaan() {
     if ((S.stappen || 1500) < 100) S.spoor.forEach(p => { ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 2.5, 0, 7); ctx.fillStyle = K.vak; ctx.fill(); });
   }
   // hemellichaam
-  bol(X(0), Y(0), rp, b.kl);
-  if (b === HL.jupiter || b === HL.saturnus) { ctx.save(); ctx.beginPath(); ctx.arc(X(0), Y(0), rp - 1, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(160,110,60,.35)'; ctx.fillRect(X(0) - rp, Y(0) - rp * 0.35, rp * 2, rp * 0.22); ctx.fillRect(X(0) - rp, Y(0) + rp * 0.15, rp * 2, rp * 0.16); ctx.restore(); }
+  tekenHemellichaam(ctx, S.body, X(0), Y(0), rp, { rot: S.draai ? (S.hoekAarde || 0) : rotVan(S.body, S.st.t) });
   if (S.draai || S.kabel) { const h = (S.hoekAarde || 0) + Math.PI / 2, px = X(0) + Math.cos(h) * rp, py = Y(0) - Math.sin(h) * rp;
     if (S.kabel) { ctx.strokeStyle = K.soft; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); const L = S.r0 * 1.25 * sc; ctx.lineTo(X(0) + Math.cos(h) * L, Y(0) - Math.sin(h) * L); ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 6 * Math.cos(h) - 5 * Math.sin(h), py + 6 * Math.sin(h) - 5 * Math.cos(h)); ctx.lineTo(px - 6 * Math.cos(h) + 5 * Math.sin(h), py + 6 * Math.sin(h) + 5 * Math.cos(h)); ctx.closePath(); ctx.fillStyle = K.ink; ctx.fill(); }
@@ -257,7 +258,13 @@ function tekenBaan() {
     const v = Math.hypot(st.vx, st.vy);
     if (!S.stil && v > 0 && S.status !== 'neer') { const Lv = Math.max(12, basis * v / S.vmax); pijl(sx, sy, sx + st.vx / v * Lv, sy - st.vy / v * Lv, K.v, 'v'); }
   }
-  bol(sx, sy, 5.5, S.satKl || '#fff');
+  const hz = Math.atan2(Y(0) - sy, X(0) - sx);
+  if (S.satHL) {
+    const rs = Math.max(S.satHL === 'komeet' ? 4 : 6, HL[S.satHL].R * sc);
+    if (S.satHL === 'komeet' && S.body === 'zon') tekenStaart(ctx, sx, sy, hz + Math.PI, Math.min(W, H) * 0.3 * Math.min(1, (S.info.rp || r) / r) ** 1.5, rs);
+    tekenHemellichaam(ctx, S.satHL, sx, sy, rs, { rot: rotVan(S.satHL, st.t), licht: S.body === 'zon' ? hz : null });
+  } else if (/satelliet|ISS|lift|sonde|Rosetta|geostationair/i.test(S.label || '')) tekenSatelliet(ctx, sx, sy, hz, 1.1);
+  else bol(sx, sy, 5.5, S.satKl || '#fff');
   if (S.label) tekst(S.label, sx + 9, sy - 9, { grootte: 13, achter: true });
   // tijd en status
   if (!S.stil) tekst(`t = ${fmtTijd(st.t)}`, 10, 20, { grootte: 13, kleur: K.soft, vet: false });
@@ -289,6 +296,7 @@ function tekenEnergie() {
   if (S.status === 'weg') tekst('Ontsnapt', W - 10, T + 14, { uitlijn: 'right', kleur: K.ek });
   if (S.status === 'neer') tekst('Neergestort', W - 10, T + 14, { uitlijn: 'right', kleur: '#b3261e' });
 }
+const HLSLEUTEL = { 'de aarde': 'aarde', aarde: 'aarde', 'de maan': 'maan', maan: 'maan', 'de zon': 'zon', zon: 'zon', Jupiter: 'jupiter', Io: 'io' };
 function tekenTwee() {
   const rijen = S.vergelijk ? [{ m1: 1, m2: 1, f: 1, rF: 1, y: H * 0.3, kop: 'eerst' }, { m1: S.m1, m2: S.m2, f: S.m1 * S.m2 / (S.rFactor ** 2), rF: S.rFactor, y: H * 0.72, kop: 'nu' }] : [{ m1: S.m1, m2: S.m2, f: 1, rF: 1, y: H * 0.5 }];
   const mmax = Math.max(...rijen.flatMap(r => [r.m1, r.m2])), basisL = W * 0.14;
@@ -298,7 +306,8 @@ function tekenTwee() {
     const r1 = 12 + 26 * Math.cbrt(rij.m1 / mmax), r2 = 12 + 26 * Math.cbrt(rij.m2 / mmax);
     ctx.setLineDash([4, 4]); ctx.strokeStyle = K.line; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x1, y + 52); ctx.lineTo(x2, y + 52); ctx.stroke(); ctx.setLineDash([]);
     tekst(S.vergelijk ? `r × ${fmt(rij.rF, 2)}` : 'r', W / 2, y + 48, { uitlijn: 'center', grootte: 12, kleur: K.soft, vet: false });
-    bol(x1, y, r1, '#a9cbe8'); bol(x2, y, r2, '#f3df7a');
+    const k1 = HLSLEUTEL[S.l1], k2 = HLSLEUTEL[S.l2];
+    k1 ? tekenHemellichaam(ctx, k1, x1, y, r1) : bol(x1, y, r1, '#a9cbe8'); k2 ? tekenHemellichaam(ctx, k2, x2, y, r2) : bol(x2, y, r2, '#f3df7a');
     tekst(S.l1, x1, y + r1 + 18, { uitlijn: 'center', grootte: 13 }); tekst(S.l2, x2, y + r2 + 18, { uitlijn: 'center', grootte: 13 });
     if (rij.kop) tekst(rij.kop, 10, y - 30, { grootte: 13, kleur: K.soft });
     let Lf = basisL * rij.f; if (Lf > W * 0.3) { Lf = W * 0.3; afgekapt = true; } if (Lf < 8) { Lf = 8; afgekapt = true; }
@@ -348,12 +357,12 @@ function tekenSlinger() {
   const k = S.kaders[S.frame], sc = Math.min((W - 20) / k.w, (H - 30) / k.h), X = x => W / 2 + (x - k.cx) * sc, Y = y => H / 2 + 6 - (y - k.cy) * sc;
   if (zon) { ctx.setLineDash([6, 6]); ctx.strokeStyle = K.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(planeet(0).x), Y(0)); ctx.lineTo(X(planeet(D.pf.length - 1).x), Y(0)); ctx.stroke(); ctx.setLineDash([]); }
   ctx.strokeStyle = K.vak; ctx.lineWidth = 2; ctx.beginPath(); for (let j = 0; j <= i; j++) { const p = pos(j); j ? ctx.lineTo(X(p.x), Y(p.y)) : ctx.moveTo(X(p.x), Y(p.y)); } ctx.stroke();
-  const q = planeet(i), rpx = Math.max(b.R * sc, 7); bol(X(q.x), Y(q.y), rpx, b.kl);
+  const q = planeet(i), rpx = Math.max(b.R * sc, 9); tekenHemellichaam(ctx, 'jupiter', X(q.x), Y(q.y), rpx, { rot: S.k * 0.03 });
   tekst('Jupiter', X(q.x), Y(q.y) + rpx + 15, { uitlijn: 'center', grootte: 12, kleur: K.soft, achter: true });
   if (zon && PIJLEN) pijl(X(q.x), Y(q.y) - rpx - 6, X(q.x) - 38, Y(q.y) - rpx - 6, K.soft, 'v<sub>J</sub>', 2.5);
   const p = pos(i), v = Math.hypot(p.vx, p.vy);
   if (PIJLEN) pijl(X(p.x), Y(p.y), X(p.x) + p.vx / 3e4 * 70, Y(p.y) - p.vy / 3e4 * 70, K.v, 'v');
-  bol(X(p.x), Y(p.y), 5, '#fff'); tekst('sonde', X(p.x) + 8, Y(p.y) - 8, { grootte: 12, achter: true });
+  tekenSatelliet(ctx, X(p.x), Y(p.y), Math.atan2(Y(q.y) - Y(p.y), X(q.x) - X(p.x)), 0.9); tekst('sonde', X(p.x) + 8, Y(p.y) - 8, { grootte: 12, achter: true });
   tekst(zon ? 'Gezien vanaf de zon' : 'Gezien vanaf Jupiter', 10, 20, { grootte: 13, kleur: K.soft });
   tekst(`v = ${fmt(v / 1e3, 3)} km/s`, W - 10, 20, { uitlijn: 'right', kleur: K.v });
   if (rpx > b.R * sc) tekst('Jupiter vergroot getekend', 10, H - 10, { grootte: 12, kleur: K.soft, vet: false });
@@ -514,11 +523,11 @@ const SIT = [
   { n: 'Newtons kanon: horizontaal schieten', body: 'aarde', a: 400, aMax: 3000, v: 6.0, vMax: 13, label: 'kogel', uitleg: 'Schiet de kogel horizontaal weg. Hoe snel moet hij gaan om niet meer neer te komen?' },
   { n: 'Geostationaire satelliet', body: 'aarde', a: 35786, aMax: 60000, v: null, vMax: 6, label: 'satelliet', draai: true },
   { n: 'Recht omhoog: ontsnappen?', body: 'aarde', a: 0, aMax: 3000, v: 10, vMax: 14, hoek: 90, label: 'raket' },
-  { n: 'De maan om de aarde', body: 'aarde', a: 377700, aMax: 600000, v: 1.02, vMax: 2, label: 'maan', m: HL.maan.M, satKl: HL.maan.kl },
+  { n: 'De maan om de aarde', body: 'aarde', a: 377700, aMax: 600000, v: 1.02, vMax: 2, label: 'maan', m: HL.maan.M, satKl: HL.maan.kl, satHL: 'maan' },
   { n: 'Satelliet om Mars', body: 'mars', a: 300, aMax: 3000, v: null, vMax: 7, label: 'satelliet' },
   { n: 'Een rotsblok op Phobos', body: 'phobos', a: 0, aMax: 20, v: 9, vMax: 15, ms: true, label: 'rotsblok', m: 1000 },
-  { n: 'De aarde om de zon', body: 'zon', ae: true, a: 1, aMax: 5, v: 29.8, vMax: 60, label: 'aarde', m: HL.aarde.M, satKl: HL.aarde.kl },
-  { n: 'Komeet 67P om de zon', body: 'zon', ae: true, a: 1.243, aMax: 6, v: 38.0, vMax: 60, label: 'komeet', m: 1.0e13, satKl: '#8f8a80' },
+  { n: 'De aarde om de zon', body: 'zon', ae: true, a: 1, aMax: 5, v: 29.8, vMax: 60, label: 'aarde', m: HL.aarde.M, satKl: HL.aarde.kl, satHL: 'aarde' },
+  { n: 'Komeet 67P om de zon', body: 'zon', ae: true, a: 1.243, aMax: 6, v: 34.2, vMax: 60, label: 'komeet', m: 1.0e13, satKl: '#8f8a80', satHL: 'komeet' },
   { n: 'Zwaartekrachtslinger langs Jupiter', slinger: true },
   { n: 'Steen aan een touw (proef)', touw: true }
 ];
@@ -533,7 +542,7 @@ function startVrij(i = V.i) {
   const b = HL[s.body]; V.v = s.v ?? +(M.vCirkel(b, vrijR(s)) / (s.ms ? 1 : kmps)).toFixed(s.ms ? 2 : 3);
   voorbeeld();
 }
-function baanDesc(s, stil) { return { type: 'baan', body: s.body, r: vrijR(s), v: vrijV(s), hoek: V.hoek, stil, label: s.label, m: s.m || 1000, satKl: s.satKl, draai: s.draai, stappen: V.stappen }; }
+function baanDesc(s, stil) { return { type: 'baan', body: s.body, r: vrijR(s), v: vrijV(s), hoek: V.hoek, stil, label: s.label, m: s.m || 1000, satKl: s.satKl, satHL: s.satHL, draai: s.draai, stappen: V.stappen }; }
 function voorbeeld() { const s = SIT[V.i]; toonScene(baanDesc(s, true), [s.n, 'Stel de beginwaarden in, voorspel en druk op Lanceer.']); DIRTY = true; }
 function renderVrij() {
   const s = SIT[V.i];
