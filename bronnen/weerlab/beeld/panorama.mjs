@@ -4,6 +4,7 @@
 // De generator leest alleen `illustratie`; model, animatie en didactiek blijven buiten beeld.
 import {GEMATIGDE_SCENE} from './scenes.mjs';
 import {ruis,klem} from './relief.mjs';
+import {maakHoogteveld,tekenHoogteveld,tekenWaterveld,maakSpritebank,tekenPlantveld,tekenBodemlagen,rgb} from './procedureel.mjs';
 const W=1600,H=900;
 const canvas=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c;};
 const pad=(c,ps)=>{c.beginPath();ps.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));};
@@ -14,7 +15,7 @@ function laad(naam){if(!geladen.has(naam))geladen.set(naam,new Promise((resolve,
 function luchtVerloop(c,il){
  const g=c.createLinearGradient(0,0,0,760);for(const [t,k] of il.lucht.verloop)g.addColorStop(t,k);c.fillStyle=g;c.fillRect(0,0,W,H);
  const z=il.lucht.zon;if(!z)return;
- const l=c.createRadialGradient(z.x,z.y,0,z.x,z.y,z.straal);l.addColorStop(0,z.kleur+'88');l.addColorStop(1,z.kleur+'00');c.fillStyle=l;c.fillRect(0,0,650,550);
+ const l=c.createRadialGradient(z.x,z.y,0,z.x,z.y,z.straal);l.addColorStop(0,z.kleur+'88');l.addColorStop(1,z.kleur+'00');c.fillStyle=l;c.fillRect(Math.max(0,z.x-z.straal),Math.max(0,z.y-z.straal),z.straal*2,z.straal*2);
 }
 // ---------- zee ----------
 function zee(c,il){
@@ -122,16 +123,27 @@ function atlasZones(c,h,il,geo,img){
  c.globalAlpha=1;
 }
 
+// ---------- hoogteveld (regionale scènes) ----------
+// Eén hoogteveld per scène, gedeeld door reliëf, water en vegetatie, zodat alles op hetzelfde terrein staat.
+const velden=new WeakMap();
+const veldVan=geo=>{if(!velden.has(geo))velden.set(geo,maakHoogteveld(geo.spec));return velden.get(geo);};
+function terreinVeld(c,il,geo){const t=il.terrein;tekenHoogteveld(c,veldVan(geo),{kleur:t.kleur,licht:t.licht,nevel:rgb(t.nevel),nevelSterkte:t.nevelSterkte,korrel:t.korrel});}
+function waterVeld(c,il,geo){const w=il.water;tekenWaterveld(c,veldVan(geo),w.plek,{...w.stijl,nevel:w.stijl.nevel&&rgb(w.stijl.nevel)});}
+function plantVeld(c,il,geo){
+ const v=il.vegetatie,veld=veldVan(geo),bank=maakSpritebank(v.sprites,rgb(v.nevel));
+ tekenPlantveld(c,veld,bank,v.kies,{pogingen:v.pogingen,inWater:(x,d)=>!!il.water.plek?.(x,d),schaduw:true});
+}
+
 // Register van tekenaars. Elke tekenaar krijgt (context, h, illustratie, geometrie, assets).
 // Een regio voegt hier een nieuwe soort toe; bestaande soorten veranderen dan niet.
 export const TEKENAARS = {
  lucht:{verloop:(c,h,il)=>luchtVerloop(c,il)},
  zee:{standaard:(c,h,il)=>zee(c,il)},
- relief:{'asset-contour':(c,h,il,geo,a)=>terreinAsset(c,h,il,geo,a.relief)},
+ relief:{'asset-contour':(c,h,il,geo,a)=>terreinAsset(c,h,il,geo,a.relief),hoogteveld:(c,h,il,geo)=>terreinVeld(c,il,geo)},
  kust:{standaard:(c,h,il,geo,a)=>kust(c,il,a.vegetatie)},
- water:{rivier:(c,h,il,geo)=>rivier(c,h,il,geo),geen:()=>{}},
- vegetatie:{'atlas-zones':(c,h,il,geo,a)=>atlasZones(c,h,il,geo,a.vegetatie),geen:()=>{}},
- bodem:{'asset-lagen':(c,h,il,geo,a)=>bodemLagen(c,il,a.bodem)}
+ water:{rivier:(c,h,il,geo)=>rivier(c,h,il,geo),hoogteveld:(c,h,il,geo)=>waterVeld(c,il,geo),geen:()=>{}},
+ vegetatie:{'atlas-zones':(c,h,il,geo,a)=>atlasZones(c,h,il,geo,a.vegetatie),'hoogteveld-planten':(c,h,il,geo)=>plantVeld(c,il,geo),geen:()=>{}},
+ bodem:{'asset-lagen':(c,h,il,geo,a)=>bodemLagen(c,il,a.bodem),'procedurele-lagen':(c,h,il)=>tekenBodemlagen(c,il.bodem,il.zee.aanwezig?500:0)}
 };
 const SOORT={lucht:il=>il.lucht.soort,zee:il=>il.zee.aanwezig?'standaard':null,relief:il=>il.terrein.soort,kust:il=>il.kust.aanwezig?'standaard':null,water:il=>il.water.soort,vegetatie:il=>il.vegetatie.soort,bodem:il=>il.bodem.soort};
 /** Welke tekenaar elke laag gebruikt; null = laag blijft leeg (bijvoorbeeld geen zee). Gooit bij een onbekende soort. */

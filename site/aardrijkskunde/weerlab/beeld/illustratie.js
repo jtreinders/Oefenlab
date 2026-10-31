@@ -55,6 +55,10 @@ export function tekenIllustratie(resultaat, lagen, regio = GEMATIGDE_SCENE) {
   const model = $('#modelweergave');
   scene.hidden=false;scene.style.display='block';
   const melding = $('#illustratie-status');
+  // Regionale scène zonder koppeling met de kern: weer is getekend, niet berekend.
+  const regionaal = regio.model.koppeling === 'geen';
+  scene.dataset.scene = regio.id; scene.classList.toggle('wl-regio', regionaal);
+  const begroeiingTekst = $('#begroeiing-info p'); if (begroeiingTekst) begroeiingTekst.textContent = regio.didactiek.begroeiing;
   melding.textContent = `Top volgt de invoer; dalvormen en afstanden zijn schematisch · top ${m.invoer.berghoogte} m. Vegetatie: gematigd klimaatvoorbeeld. Wolkpositie en neerslag: berekend; omvang schematisch. Exacte hoogtes: Modeldoorsnede bekijken.`;
   document.querySelectorAll('[data-scenario]').forEach(b => {
     const keuze = SCENARIOS.find(s => s.id === b.dataset.scenario);
@@ -62,14 +66,15 @@ export function tekenIllustratie(resultaat, lagen, regio = GEMATIGDE_SCENE) {
   });
   const fmt = n => n.toLocaleString('nl-NL', {maximumFractionDigits:2});
   const s = m.samenvatting;
-  $('#illustratie-waarden').textContent = `Invoer: ${m.invoer.berghoogte} m · RV boven zee ${m.invoer.rv}% · ${m.invoer.wind === 'aanlandig' ? 'wind van zee' : 'wind van land'}. Berekend: top ${fmt(s.tempTop)} °C · neerslag ${fmt(s.regenTotaal)} g/kg lucht · einde ${fmt(s.tempEind)} °C.`;
+  if (regionaal) { melding.textContent = regio.didactiek.afbakening; $('#illustratie-waarden').textContent = 'In dit landschap rekent het model niet. Wolken en neerslag zijn getekend (schematisch).'; }
+  else $('#illustratie-waarden').textContent = `Invoer: ${m.invoer.berghoogte} m · RV boven zee ${m.invoer.rv}% · ${m.invoer.wind === 'aanlandig' ? 'wind van zee' : 'wind van land'}. Berekend: top ${fmt(s.tempTop)} °C · neerslag ${fmt(s.regenTotaal)} g/kg lucht · einde ${fmt(s.tempEind)} °C.`;
   const boxes = {overzicht:'0 0 1600 900', kust:'0 180 650 720', dal:'340 180 650 720', berg:'850 0 750 820', bodem:'450 180 650 720'};
   const smal = matchMedia('(max-width:600px)').matches;
   scene.setAttribute('viewBox', smal ? boxes[$('#focus').value] : boxes.overzicht);
   scene.classList.toggle('wl-focus', smal && $('#focus').value !== 'overzicht');
   const x=p=>modelPunt(p).x,y=p=>modelPunt(p).y;
   for (const laag of LAGEN) {
-    const zichtbaar = actief[laag.id] && (laag.id !== 'weer' || lagen.wolken) && (laag.id !== 'processen' || lagen.stromen);
+    const zichtbaar = actief[laag.id] && (laag.id !== 'weer' || lagen.wolken || regionaal) && (laag.id !== 'processen' || lagen.stromen);
     let g=scene.querySelector(`[data-layer="${laag.id}"]`);
     if(!g){g=element('g',{'data-layer':laag.id});scene.append(g);}
     g.setAttribute('visibility',zichtbaar?'visible':'hidden');
@@ -89,12 +94,23 @@ export function tekenIllustratie(resultaat, lagen, regio = GEMATIGDE_SCENE) {
           melding.textContent = 'Een weerillustratie ontbreekt. Tekens tonen de berekende wolken of neerslag.';
         };
       };
-      const wolken = m.punten.filter(p => p.wolk);
+      if (regionaal) {
+        // Schematisch weer uit het scèneprofiel; geen modelpunten.
+        const schema = (sleutel, href, x, y, b, h, type) => {
+          let img=[...g.children].find(e=>e.dataset.weersleutel===sleutel);
+          if(!img){img=element('image',{'data-weersleutel':sleutel,class:'wl-weerbeeld','data-schematisch':''});g.append(img);}
+          behouden.add(img);volgorde.push(img);
+          for(const [k,v] of Object.entries({href,x,y,width:b,height:h,'data-weerasset':type}))img.setAttribute(k,v);
+        };
+        (regio.animatie.wolken||[]).forEach((w,i)=>schema('schema-wolk:'+i,WEERASSETS.wolk.src,w.x-105*w.schaal,w.y-52*w.schaal,210*w.schaal,105*w.schaal,'wolk'));
+        (regio.animatie.buien||[]).forEach((b,i)=>{const a=WEERASSETS[b.soort];for(let k=0;k*a.width<b.breedte;k++)for(let r=0;r<3;r++)schema(`schema-bui:${i}:${k}:${r}`,a.src,b.x-b.breedte/2+k*a.width+(r%2)*a.width/2,b.y+r*a.height*.9,a.width,a.height,b.soort);});
+      }
+      const wolken = regionaal ? [] : m.punten.filter(p => p.wolk);
       // Sample only actual cloudy model points; retain the cloud-zone endpoints.
       // Spacing controls visual density, never condensation or precipitation.
       const ankers = wolken.filter((p,i) => i === 0 || i === wolken.length - 1 || i % 16 === 0);
       for (const p of ankers) weerbeeld('wolk',p,25);
-      for (const p of m.punten) if (p.neerslag) weerbeeld(p.neerslag,p,30);
+      if (!regionaal) for (const p of m.punten) if (p.neerslag) weerbeeld(p.neerslag,p,30);
       for(const e of [...g.children])if(!behouden.has(e))e.remove();
       volgorde.forEach((e,i)=>{if(g.children[i]!==e)g.insertBefore(e,g.children[i]||null);});
     }
