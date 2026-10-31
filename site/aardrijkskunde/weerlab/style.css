@@ -143,3 +143,6 @@
 .wl-kringloop-stil .wl-weerbeeld,.ol-animatie-pauze .wl-weerbeeld,
 .wl-kringloop-stil .wl-begroeiing,.ol-animatie-pauze .wl-begroeiing{animation:none}
 @media(prefers-reduced-motion:reduce){.wl-proef .wl-weerbeeld,.wl-proef .wl-begroeiing{animation:none}}
+
+/* A4b: regionale scène zonder rekenmodel. De procespijlen horen bij het gematigde voorbeeld en blijven tot ronde 4 verborgen. */
+#scene.wl-regio [data-kringloop]{display:none}

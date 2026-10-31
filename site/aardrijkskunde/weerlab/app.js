@@ -5,9 +5,12 @@ import {tekenLandschap, sneeuwInfo} from './beeld/landschap.js';
 import {UITLEG, ONDERDELEN, IDEEEN, vochtWoord, warmteZin, statusTekst} from './didactiek/basis.js';
 
 import {tekenIllustratie, startProef} from './beeld/illustratie.js';
+import {scene as sceneVan, GEMATIGDE_SCENE} from './beeld/scenes.js';
 
 const $ = s => document.querySelector(s);
 const proef = new URLSearchParams(location.search).get('proef') === 'landschap';
+// A4b: regionale scène bekijken in de proef (?scene=<id>). Ronde 4 koppelt dit aan de wereldkaart.
+const regioScene = (proef && sceneVan(new URLSearchParams(location.search).get('scene'))) || GEMATIGDE_SCENE;
 // De normale route laadt de nieuwe proefmodules niet.
 const kringloop = proef ? await import('./waterkringloop.js') : null;
 const {extraInvoer, startWaterkringloop, updateWaterkringloop, waterPaneel} = kringloop || {};
@@ -54,7 +57,7 @@ $('#onderdelen').innerHTML = Object.entries(ONDERDELEN)
 
 function render() {
   const res = simuleer({...invoer(), ...(proef ? extraInvoer : {})});
-  if (proef) { tekenIllustratie(res, zichtbareLagen()); updateWaterkringloop(res); }
+  if (proef) { tekenIllustratie(res, zichtbareLagen(), regioScene); updateWaterkringloop(res); }
   const s = {...res.samenvatting, ...sneeuwInfo(res)};
   const svg = $('#landschap');
   tekenLandschap(svg, res, {

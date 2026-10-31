@@ -1,8 +1,9 @@
 // A4b — register van scèneprofielen voor de generator in panorama.js.
 // Elk profiel volgt beeld/scene-contract.js: geo · illustratie · model · animatie · didactiek.
-// Alleen het gematigde voorbeeld bestaat al; de vijf regio's volgen in A4b.2 met hetzelfde contract.
+// Het gematigde voorbeeld plus de regionale scènes uit regioscenes.js, allemaal met hetzelfde contract.
 import {GEMATIGD, vegetatieKeuze} from './klimaatprofielen.js';
 import {contourY, landPunt, rivierRoute, modelPunt, PROJECTIE} from './relief.js';
+import {REGIOSCENES} from './regioscenes.js';
 
 const diepVries = o => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); Object.values(o).forEach(diepVries); } return o; };
 
@@ -64,5 +65,5 @@ export const GEMATIGDE_SCENE = diepVries({
   }
 });
 
-export const SCENES = Object.freeze({[GEMATIGDE_SCENE.id]: GEMATIGDE_SCENE});
+export const SCENES = Object.freeze(Object.fromEntries([GEMATIGDE_SCENE, ...REGIOSCENES].map(s => [s.id, s])));
 export const scene = id => SCENES[id] || null;
