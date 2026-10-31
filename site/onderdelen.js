@@ -43,7 +43,8 @@ window.VAKKEN = [
     { id: "krachten",      naam: "Krachten",      icoon: "pijl" },
     { id: "licht",         naam: "Licht",         icoon: "lichtstraal" },
     { id: "straling",      naam: "Straling",      icoon: "straling" },
-    { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" }
+    { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
+    { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" }
   ]},
   { id: "scheikunde", naam: "Scheikunde", kleur: "#0f766e", onderwerpen: [
     { id: "stoffen",     naam: "Stoffen en mengsels", icoon: "deeltjes" },
@@ -303,6 +304,15 @@ window.ONDERDELEN = [
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
     bestand: "natuurkunde/materialenlab.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "gravitatie",
+    titel: "Gravitatielab",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Leerpad",
+    tekst: "Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
+    plaatje: "img/gravitatielab.jpg",
+    bestand: "natuurkunde/gravitatielab/index.html"
   },
 
   /* ================= Scheikunde ================= */
