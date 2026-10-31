@@ -29,15 +29,20 @@ def controleer(bestanden, productie=False):
                 beeld.load()
                 breedte, hoogte = beeld.size
                 alpha = beeld.mode in ("RGBA", "LA") or "transparency" in beeld.info
+                alpha_values = list(beeld.convert("RGBA").getchannel("A").getdata())
+                volledig_transparant = sum(a == 0 for a in alpha_values) / len(alpha_values)
         except Exception as exc:
             fouten.append(f"{naam}: onleesbaar ({exc})")
             continue
         resultaten.append({"bestand": naam, "breedte": breedte, "hoogte": hoogte,
-                           "bytes": len(data), "transparant": alpha})
+                           "bytes": len(data), "transparant": alpha,
+                           "fractie_volledig_transparant": round(volledig_transparant, 3)})
         if breedte <= 0 or hoogte <= 0:
             fouten.append(f"{naam}: ongeldige afmetingen")
         if len(data) > MAX_BYTES:
             fouten.append(f"{naam}: groter dan {MAX_BYTES} bytes")
+        if productie and volledig_transparant < 0.05:
+            fouten.append(f"{naam}: minder dan 5% echt transparante pixels; controleer alpha-mat")
         if productie and not alpha:
             fouten.append(f"{naam}: geen alfakanaal; platte RGB-afbeelding is geen productiebeeldlaag")
     if not resultaten:
