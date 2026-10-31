@@ -69,6 +69,8 @@ test('alle generatoren maken geldige vragen (vaste seeds)', () => {
           const getypt = terugSup(M.fmt(st.ans, 4)).replace(' × 10', 'e');
           assert.ok(M.controleer(st, getypt).ok, `${naam}: eigen antwoord ${getypt}`);
           for (const [w] of st.diag || []) assert.ok(!M.dichtbij(w, st.ans, st.tol ?? 0.03), `${naam}: diagnose gelijk aan antwoord`);
+        } else if (st.t === 'teken') {
+          assert.ok(st.Fz > 0 && st.schaal > 0 && st.alfa > 0 && st.alfa < 60 && Math.abs(st.Fs * Math.cos(st.alfa * Math.PI / 180) - st.Fz) < 1e-6, `${naam}: tekenstap`);
         } else {
           assert.ok(st.opties.length >= 2 && st.goed >= 0 && st.goed < st.opties.length, `${naam}: opties`);
           assert.equal(new Set(st.opties).size, st.opties.length, `${naam}: dubbele opties`);
@@ -76,6 +78,7 @@ test('alle generatoren maken geldige vragen (vaste seeds)', () => {
       }
     }
   }
+  for (const k of Object.keys(M.GENERATORS)) assert.ok(M.LEGUIT[k]?.length, `${k}: Leg uit-tekst`);
   M.zetSeed(1);
   for (const L of M.LEVELS) for (let i = 0; i < 6; i++) assert.ok(M.maakVraag(L.id, i, 'excel').steps.some(s => s.kern));
 });

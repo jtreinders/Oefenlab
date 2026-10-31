@@ -32,6 +32,12 @@
 .choice{font-weight:600}
 .prompt .big{font-size:clamp(1.25rem,3.2vw,1.8rem)}
 .formules td:first-child{white-space:nowrap}
+.legUit>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;justify-self:start}
+.legUit>summary::-webkit-details-marker{display:none}
+.legUit[open]>summary{background:var(--vak);border-color:var(--vak);color:#fff}
+.legUit .lucontent{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--wash);display:grid;gap:6px}
+.legUit ul{margin:0;padding-left:1.3em;display:grid;gap:5px;max-width:68ch}
+#nextwrap{display:grid;gap:10px}
 </style>
 </head>
 <body data-vak="natuurkunde">
@@ -67,6 +73,9 @@
     <p><b>Leerdoelen (vwo bovenbouw, gravitatie).</b> Gravitatiekracht en valversnelling aan een planeetoppervlak; derde wet van Newton en krachtenparen; gravitatie-energie en ontsnappingssnelheid; eenparige cirkelbeweging en middelpuntzoekende kracht; satellietbanen, geostationaire baan en de derde wet van Kepler; snelheid en energie in een ellipsbaan; banen analyseren met een numeriek model. Niveau 5 bevat ook een opgave met twee krachten (verticale draaimolen); in het centraal examen levert volgens de syllabus maar één kracht F<sub>mpz</sub>.</p>
     <p><b>Opdrachttypen.</b> Zoals in gangbare lesmethoden: berekenen (de meeste vragen), uitleggen en beredeneren (keuze met een reden), afleiden (stap voor stap kiezen), ordenen, en een computermodel aanvullen in Coach- of Excel-vorm. Elke vraag gaat in stappen; bij minder hulp vallen tussenstappen weg. Foute antwoorden krijgen een gerichte melding bij bekende denkfouten (h in plaats van R + h, kwadraat vergeten, km niet omgerekend, de 2 in v<sub>ontsnap</sub> vergeten, T in uren).</p>
     <p><b>Het model.</b> De simulator rekent met het computermodel dat leerlingen zelf maken: eerst a = F<sub>g</sub>/m, dan v := v + a·dt, dan x := x + v·dt (semi-impliciete Euler). Met de keuze voor de tijdstap zie je wat een te grote dt doet. De centrale massa staat stil; luchtweerstand, de draaiing van de aarde en de aantrekking van andere hemellichamen tellen niet mee. Kleine hemellichamen worden vergroot getekend; dat staat dan in het beeld. Bij de zwaartekrachtslinger beweegt Jupiter eenparig rechtdoor (geen zon in het model).</p>
+    <p><b>Beeld.</b> Banen worden getekend tegen een donkere sterrenhemel; dat is een bewuste afwijking van ‘altijd licht’ (besluit 31-10-2026), omdat planeten daar beter uitkomen. Het energiediagram, de krachtenparen en de cirkelbewegingen op aarde blijven licht. De hemellichamen zijn belichte, draaiende bollen met een eigen oppervlak; ze zijn niet op schaal.</p>
+    <p><b>Constructies.</b> In onderdeel 5 tekent de leerling de schuine kracht (zweefmolen, racemotor) zo dat de som met F<sub>z</sub> horizontaal is, meet F<sub>mpz</sub> met de geodriehoek en rekent v uit. Geodriehoek en vergrootglas zijn overgenomen uit Krachten tekenen. Goed bij een richting binnen 3° en een verticaal deel binnen 1,2 mm van F<sub>z</sub>; meten binnen 6 %.</p>
+    <p><b>Leg uit.</b> Na elke opgave, bij elke situatie in Vrij proberen en bij elke uitlegreeks staat een knop <i>Leg uit</i> met extra uitleg over de natuurkunde en het beeld.</p>
     <p><b>Waarden.</b> G = 6,674 × 10⁻¹¹ N m² kg⁻²; massa’s en stralen afgerond zoals in de gangbare tabellenboeken. Getallen worden goed gerekend binnen 3 %.</p>
     <p><b>Examens.</b> Niveau 8 bevat opgaven in eigen woorden naar examencontexten: vwo 2016-I (Ruimtelift: geostationaire hoogte), vwo 2016-II (zwaartekrachtslinger langs Jupiter), vwo 2026-II (Sporen op Phobos: ontsnappingssnelheid en cirkelbaan aan het oppervlak), plus Rosetta/67P, Laplace en Kepler-18. Andere vwo-examenopgaven met gravitatie of cirkelbewegingen om in de klas te gebruiken (titels, niet door dit lab nagerekend): LEO-satelliet (2022-II), Kunstmatige meteoroïden (2024-II), Gravitron (2018-II), Looping (2021-II), Ruimtewiel (2008-I). De examens staan op examenblad.nl.</p>
     <p><b>Niet in dit lab.</b> De voorkennis (bewegingsdiagrammen, tweede wet, energiebehoud) komt in een apart lab. Voortgang blijft alleen in deze browser (localStorage).</p>
@@ -76,6 +85,7 @@
 <script type="module">
 import * as M from './model.js';
 import { tekenHemellichaam, tekenStaart, tekenSatelliet, ROTATIE } from './planeten.js';
+import { maakTekenveld } from './tekenveld.js';
 const { HL, G, AE, gm, fmt, fmtE } = M;
 
 /* ---------- hulpjes ---------- */
@@ -99,8 +109,19 @@ function fmtTijd(s) {
    ===================================================================== */
 const cv = $('#cv'), ctx = cv.getContext('2d');
 let W = 300, H = 300, S = { type: 'leeg', msg: '' }, VIEW = 'baan', PIJLEN = true, PAUZE = false, DIRTY = true;
-const KL = () => { const cs = getComputedStyle(document.body); return { vak: cs.getPropertyValue('--vak').trim() || '#c2410c', wash: cs.getPropertyValue('--vak-soft').trim() || '#fbe9df', ink: '#16233b', line: '#c9d4e5', soft: '#5b6578', v: '#1d4fd8', ek: '#0f766e', geel: 'rgba(240,180,20,' }; };
-let K = KL();
+const KL = () => { const cs = getComputedStyle(document.body); return { vak: cs.getPropertyValue('--vak').trim() || '#c2410c', wash: cs.getPropertyValue('--vak-soft').trim() || '#fbe9df', ink: '#16233b', line: '#c9d4e5', soft: '#5b6578', v: '#1d4fd8', ek: '#0f766e', geel: 'rgba(240,180,20,', bg: '#fff', achter: 'rgba(255,255,255,.85)', rood: '#b3261e', perk: 'rgba(194,65,12,', ruimte: false }; };
+/* Donkere ruimte bij banen (bewuste afwijking van 'altijd licht', besluit JT 31-10-2026): lichtere tinten voor contrast. */
+const KR = { vak: '#ff8a4c', wash: '#3a2419', ink: '#eef2f8', line: 'rgba(200,215,240,.4)', soft: '#b4bfd2', v: '#8cbcff', ek: '#5fd6bd', geel: 'rgba(255,200,60,', bg: '#0a1222', achter: 'rgba(10,18,34,.78)', rood: '#ff8080', perk: 'rgba(255,138,76,', ruimte: true };
+let KDAG = KL(), K = KDAG;
+let STERREN = null;
+function sterren() {
+  if (STERREN && STERREN.w === W && STERREN.h === H) return STERREN.c;
+  const c = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+  const x = c.getContext('2d'); x.scale(dpr, dpr); const g = x.createRadialGradient(W * 0.3, H * 0.2, 0, W * 0.5, H * 0.5, Math.max(W, H)); g.addColorStop(0, '#13213b'); g.addColorStop(1, '#070d19'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  let z = 12345; const r = () => (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for (let i = 0, n = Math.round(W * H / 1800); i < n; i++) { const a = 0.25 + 0.7 * r() ** 2, s = r() < 0.08 ? 1.5 : 0.5 + r() * 0.7; x.fillStyle = `rgba(${220 + r() * 35 | 0},${225 + r() * 30 | 0},255,${a})`; x.beginPath(); x.arc(r() * W, r() * H, s, 0, 7); x.fill(); }
+  STERREN = { w: W, h: H, c }; return c;
+}
 function maat() {
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
   W = Math.max(200, r.width); H = Math.max(140, r.height);
@@ -114,7 +135,7 @@ function tekst(html, x, y, { kleur = K.ink, grootte = 14, uitlijn = 'left', vet 
   const font = (sub) => `${vet ? 700 : 400} ${sub ? Math.round(grootte * 0.72) : grootte}px "Atkinson Hyperlegible", system-ui, sans-serif`;
   let breed = 0; delen.forEach(d => { ctx.font = font(d.sub); d.w = ctx.measureText(d.t).width; breed += d.w; });
   let x0 = uitlijn === 'center' ? x - breed / 2 : uitlijn === 'right' ? x - breed : x;
-  if (achter) { ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0 - 3, y - grootte + 1, breed + 6, grootte + 6); }
+  if (achter) { ctx.fillStyle = K.achter; ctx.fillRect(x0 - 3, y - grootte + 1, breed + 6, grootte + 6); }
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   delen.forEach(d => { ctx.font = font(d.sub); ctx.fillStyle = kleur; ctx.fillText(d.t, x0, y + (d.sub ? grootte * 0.28 : 0)); x0 += d.w; });
 }
@@ -132,7 +153,7 @@ function kringetje(x, y, leeftijd) { const a = Math.max(0, 1 - leeftijd / 3); if
 /* ---------- scène bouwen ---------- */
 let SLINGER = null;
 function toonScene(d, cap) {
-  K = KL();
+  KDAG = KL();
   const s = { ...d, leeftijd: 0 };
   if (d.type === 'val') return toonScene({ type: 'baan', body: d.body, h: HL[d.body].R * 0.6, v: 0, label: `g = ${fmt(d.g, 3)} m/s²` }, cap);
   if (d.type === 'ellips') return toonScene({ type: 'baan', body: 'zon', ellips: true, perken: d.perken, stil: d.stil, rp: d.rp || 1.5e11, ra: d.ra || 5.2e11, label: 'komeet', satKl: '#8f8a80', satHL: 'komeet', view: d.view }, cap);
@@ -212,7 +233,10 @@ function stap(dt) {
 
 /* ---------- tekenen ---------- */
 function teken() {
-  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const ruimte = (S.type === 'baan' && VIEW !== 'energie') || S.type === 'slinger';
+  K = ruimte ? KR : KDAG; $('#stage').style.background = K.bg;
+  ctx.clearRect(0, 0, W, H);
+  if (ruimte) ctx.drawImage(sterren(), 0, 0, W, H); else { ctx.fillStyle = K.bg; ctx.fillRect(0, 0, W, H); }
   if (S.type === 'baan') VIEW === 'energie' ? tekenEnergie() : tekenBaan();
   else if (S.type === 'twee') tekenTwee();
   else if (S.type === 'orden') tekenOrden();
@@ -234,7 +258,7 @@ function tekenBaan() {
     for (let i = 0; i + 1 < S.perkMarks.length; i++) {
       const a = S.perkMarks[i], z = S.perkMarks[i + 1]; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
       for (let j = a; j <= z && j < S.spoor.length; j++) ctx.lineTo(X(S.spoor[j].x), Y(S.spoor[j].y));
-      ctx.closePath(); ctx.fillStyle = i % 2 ? 'rgba(194,65,12,.10)' : 'rgba(194,65,12,.22)'; ctx.fill();
+      ctx.closePath(); ctx.fillStyle = i % 2 ? K.perk + '.14)' : K.perk + '.3)'; ctx.fill();
     }
   }
   // spoor
@@ -264,11 +288,11 @@ function tekenBaan() {
     if (S.satHL === 'komeet' && S.body === 'zon') tekenStaart(ctx, sx, sy, hz + Math.PI, Math.min(W, H) * 0.3 * Math.min(1, (S.info.rp || r) / r) ** 1.5, rs);
     tekenHemellichaam(ctx, S.satHL, sx, sy, rs, { rot: rotVan(S.satHL, st.t), licht: S.body === 'zon' ? hz : null });
   } else if (/satelliet|ISS|lift|sonde|Rosetta|geostationair/i.test(S.label || '')) tekenSatelliet(ctx, sx, sy, hz, 1.1);
-  else bol(sx, sy, 5.5, S.satKl || '#fff');
+  else bol(sx, sy, 5.5, S.satKl || '#fff', K.ruimte ? '#eef2f8' : K.ink);
   if (S.label) tekst(S.label, sx + 9, sy - 9, { grootte: 13, achter: true });
   // tijd en status
   if (!S.stil) tekst(`t = ${fmtTijd(st.t)}`, 10, 20, { grootte: 13, kleur: K.soft, vet: false });
-  if (S.status === 'neer') tekst('Neergestort', W - 10, 20, { uitlijn: 'right', kleur: '#b3261e' });
+  if (S.status === 'neer') tekst('Neergestort', W - 10, 20, { uitlijn: 'right', kleur: K.rood });
   if (S.status === 'weg') tekst('Ontsnapt: hij komt niet meer terug', W - 10, 20, { uitlijn: 'right', kleur: K.ek });
   if (vergroot) tekst(`${b.N} vergroot getekend`, 10, H - 10, { grootte: 12, kleur: K.soft, vet: false });
 }
@@ -294,7 +318,7 @@ function tekenEnergie() {
   }
   bol(X(Math.min(r, rMax)), Y(Eg(Math.max(r, b.R))), 6, S.satKl || '#fff');
   if (S.status === 'weg') tekst('Ontsnapt', W - 10, T + 14, { uitlijn: 'right', kleur: K.ek });
-  if (S.status === 'neer') tekst('Neergestort', W - 10, T + 14, { uitlijn: 'right', kleur: '#b3261e' });
+  if (S.status === 'neer') tekst('Neergestort', W - 10, T + 14, { uitlijn: 'right', kleur: K.rood });
 }
 const HLSLEUTEL = { 'de aarde': 'aarde', aarde: 'aarde', 'de maan': 'maan', maan: 'maan', 'de zon': 'zon', zon: 'zon', Jupiter: 'jupiter', Io: 'io' };
 function tekenTwee() {
@@ -381,6 +405,7 @@ function lus(ts) {
 requestAnimationFrame(lus);
 
 function legenda() {
+  const K = KDAG;
   let h = '';
   if (S.type === 'baan' && VIEW === 'energie') h = `<span><i class="dot" style="background:${K.ink}"></i>E<sub>g</sub>: gravitatie-energie</span><span><i class="dot" style="background:${K.vak}"></i>E<sub>tot</sub>: totale energie</span><span><i class="dot" style="background:${K.ek}"></i>E<sub>k</sub>: bewegingsenergie</span>`;
   else if (S.type === 'baan' || S.type === 'slinger') h = `<span><i class="dot" style="background:${K.vak}"></i>F<sub>g</sub>: gravitatiekracht</span><span><i class="dot" style="background:${K.v}"></i>v: snelheid</span><span><i class="dot" style="background:${K.vak};border-radius:2px;height:.25em"></i>afgelegde baan</span>`;
@@ -449,12 +474,19 @@ function nieuweVraag() {
 }
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hintHtml(t) { if (!t || R.support === 'none') return ''; if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`; return `<p class="hand">${t}</p>`; }
+const LU_OPEN = {};
+function legUitBlok(titel, regels, id, intro = '') {
+  if (!regels || !regels.length) return '';
+  return `<details class="uitklap legUit" id="${id}" ${LU_OPEN[id] ? 'open' : ''}><summary class="btn sec">${titel}</summary><div class="lucontent">${intro ? `<p>${intro}</p>` : ''}<ul>${regels.map(r => `<li>${r}</li>`).join('')}</ul></div></details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.classList?.contains('legUit')) LU_OPEN[e.target.id] = e.target.open; }, true);
 function stapHtml(s, i) {
   const af = i < Q.stap, actief = i === Q.stap;
   let body = '';
-  if (s.t === 'choice') body = `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''}" data-k="${k}" ${!actief ? 'disabled' : ''}>${s.isModel ? `<code>${esc(o)}</code>` : o}</button>`).join('')}</div>`;
+  if (s.t === 'teken') body = `<div data-tkh></div>${actief ? '<div class="actions"><button type="button" class="btn" id="tkcheck">Controleer</button></div>' : ''}`;
+  else if (s.t === 'choice') body = `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''}" data-k="${k}" ${!actief ? 'disabled' : ''}>${s.isModel ? `<code>${esc(o)}</code>` : o}</button>`).join('')}</div>`;
   else body = `<form class="inrow" data-form="${i}"><label class="small" for="in${i}" style="width:100%">${s.label} … ${s.eenheid}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${!actief ? 'disabled' : ''} value="${af && s.gegeven ? esc(s.gegeven) : ''}"><button class="btn" ${!actief ? 'disabled' : ''}>Controleer</button></form>`;
-  return `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span>${s.titel}</h3>${actief ? hintHtml(s.hint) : ''}${body}
+  return `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span><span>${s.titel}</span></h3>${actief ? hintHtml(s.hint) : ''}${body}
     <div class="fb" id="fb${i}" aria-live="polite"></div>${af && s.uitw ? `<p class="uitw">${s.uitw}</p>` : ''}${actief && s.t === 'num' && Q.pogingen >= 2 ? `<button type="button" class="link" id="toon">Toon de uitwerking (telt als fout)</button>` : ''}</section>`;
 }
 function renderVraag() {
@@ -465,8 +497,15 @@ function renderVraag() {
     ${code}${Q.vis.slice(0, Q.stap + 1).map((s, i) => stapHtml(s, i)).join('')}<div id="nextwrap"></div>`;
   $('#stop').onclick = () => { R = null; Q = null; render(); };
   $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  const tkStap = Q.vis.find(x => x.t === 'teken');
+  if (tkStap && Q.vis.indexOf(tkStap) <= Q.stap) {
+    const nieuw = !Q.tk; if (nieuw) Q.tk = maakTekenveld(tkStap, { toonWaarde: R.support === 'full' });
+    $('[data-tkh]')?.appendChild(Q.tk.el); if (nieuw) Q.tk.centreer();
+  }
   const s = Q.vis[Q.stap]; if (!s || Q.klaar) return;
   const fb = $('#fb' + Q.stap);
+  if (s.t === 'teken') { $('#tkcheck').onclick = () => { const r = Q.tk.controleer();
+      if (r.ok) { Q.tk.toonConstructie(); volgendeStap(); } else { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${r.melding}`; } }; return; }
   if (s.t === 'choice') $('#left').querySelectorAll(`.step:last-of-type .choice`).forEach(b => b.onclick = () => {
     const k = +b.dataset.k;
     if (k === s.goed) { b.classList.add('ok'); volgendeStap(); }
@@ -491,7 +530,7 @@ function volgendeStap() {
   toonScene(Q.naScene, ['Zo ziet het eruit', kaal(Q.res)]);
   renderVraag();
   const laatste = R.i === ROUND_LEN - 1;
-  $('#nextwrap').innerHTML = `<div class="fb ${schoon ? 'good' : 'info'}"><b>${schoon ? 'Goed!' : 'Klaar.'}</b> ${schoon ? 'Alle stappen in één keer goed.' : 'Je had onderweg een fout. Lees de uitwerking nog eens.'}</div>${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#nextwrap').innerHTML = `<div class="fb ${schoon ? 'good' : 'info'}"><b>${schoon ? 'Goed!' : 'Klaar.'}</b> ${schoon ? 'Alle stappen in één keer goed.' : 'Je had onderweg een fout. Lees de uitwerking nog eens.'}</div>${melding}${legUitBlok('Leg uit', Q.legUit, 'lu-vraag')}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
   $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; bewaarRonde(); render(); } else nieuweVraag(); };
   $('#verder').focus({ preventScroll: true });
   $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
@@ -530,6 +569,28 @@ const SIT = [
   { n: 'Komeet 67P om de zon', body: 'zon', ae: true, a: 1.243, aMax: 6, v: 34.2, vMax: 60, label: 'komeet', m: 1.0e13, satKl: '#8f8a80', satHL: 'komeet' },
   { n: 'Zwaartekrachtslinger langs Jupiter', slinger: true },
   { n: 'Steen aan een touw (proef)', touw: true }
+];
+
+const SIT_LU = [
+  ['De satelliet valt steeds naar de aarde, maar beweegt zo snel opzij dat hij de aarde mist.', 'F<sub>g</sub> wijst steeds naar het midden; v staat er loodrecht op. Daardoor verandert alleen de richting, niet de grootte van de snelheid.', 'Probeer: maak de hoogte groter en klik op Cirkelbaan-snelheid. De snelheid wordt kleiner en de omlooptijd langer.'],
+  ['Newton bedacht dit gedachte-experiment: een kanon op een heel hoge berg.', 'Langzaam valt de kogel terug. Vanaf 7,7 km/s (op 400 km) valt hij om de aarde heen.', 'Probeer 7, 8, 9, 10 en 11 km/s. Bij welke snelheid ontsnapt hij? Vergelijk met de ontsnappingssnelheid in de tabel.'],
+  ['De satelliet draait in een etmaal rond, net zo snel als de aarde om haar as. Het driehoekje op de aarde blijft onder hem.', 'Dat lukt alleen op één hoogte: ongeveer 36 000 km boven de evenaar.', 'Probeer: maak de hoogte kleiner en klik op Cirkelbaan-snelheid. De satelliet loopt dan voor op de aarde.'],
+  ['Recht omhoog geeft geen baan: de raket valt terug langs dezelfde lijn, of hij ontsnapt.', 'Ontsnappen gaat vanaf v = √(2GM/R): op aarde 11,2 km/s (zonder luchtweerstand).', 'Bekijk het met de knop Energie: waar E<sub>k</sub> nul wordt, keert de raket om.'],
+  ['De maan doet 27,3 dagen over een rondje, op 384 000 km.', 'De aarde trekt aan de maan, en de maan even hard aan de aarde (derde wet).', 'Probeer: geef de maan meer snelheid. Vanaf ongeveer 1,44 km/s ontsnapt hij.'],
+  ['Mars is lichter dan de aarde. Een satelliet om Mars gaat daarom langzamer.', 'Vergelijk de cirkelbaan-snelheid op 300 km hoogte met die bij de aarde (7,7 km/s).'],
+  ['Phobos is zo klein dat een rotsblok van 11 m/s al ontsnapt. Dat is de snelheid van een snelle hardloper.', 'Bij ongeveer 8 m/s draait het blok vlak boven het oppervlak rond.', 'Dit is de context van de examenopgave Sporen op Phobos (vwo 2026-II).'],
+  ['De aarde beweegt met bijna 30 km/s om de zon.', 'De baan is bijna een cirkel. De zon en de aarde zijn vergroot getekend; op schaal zie je ze niet.', 'Probeer: 1 AE en 42 km/s. Dan ontsnapt de aarde uit het zonnestelsel.'],
+  ['De komeet heeft een langgerekte ellips: van 1,24 AE tot 5,7 AE, in 6,4 jaar.', 'Dicht bij de zon gaat hij het snelst en verdampt er ijs: dan groeit de staart. De staart wijst altijd van de zon af.', 'Bekijk ook de energie: E<sub>k</sub> en E<sub>g</sub> wisselen, E<sub>tot</sub> blijft gelijk.'],
+  ['Kijk eerst vanaf Jupiter: de snelheid vóór en na is even groot. Alleen de richting draait.', 'Kijk dan vanaf de zon: na de passage beweegt de sonde mee met Jupiter en is hij sneller geworden.', 'Zo bereikten Voyager en Cassini de buitenste planeten.'],
+  ['De spankracht in het touw levert F<sub>mpz</sub> = m·v²/r.', 'Maak T kleiner (sneller draaien): de kracht neemt sterk toe, met het kwadraat van v.', 'Laat het touw breken: de steen gaat rechtdoor langs de raaklijn.']
+];
+const REEKS_LU = [
+  ['De pijlen zijn de krachten van de twee massa’s op elkaar. Ze zijn altijd even lang.', 'Bij “twee keer zo ver” worden de pijlen vier keer zo kort.', 'In het energiediagram is E<sub>g</sub> de kromme lijn: steil dichtbij, vlak ver weg.'],
+  ['Alle kogels starten op dezelfde plek, horizontaal, met een andere snelheid.', 'De oranje pijl (F<sub>g</sub>) wijst altijd naar het midden van de aarde. De blauwe pijl (v) wijst waar de kogel heen gaat.', 'In de cirkelbaan staan de twee pijlen steeds loodrecht op elkaar; in de ellips niet.'],
+  ['De zwarte kromme is E<sub>g</sub>. De oranje stippellijn is E<sub>tot</sub>. De groene balk is E<sub>k</sub>: het verschil tussen die twee.', 'Waar de groene balk nul is, keert het voorwerp om.', 'Ligt E<sub>tot</sub> onder nul, dan komt het voorwerp altijd terug.'],
+  ['De kracht (oranje) wijst altijd naar het midden, de snelheid (blauw) langs de cirkel.', 'Het gele kringetje laat zien waar het touw breekt.', 'Bij een satelliet is het dezelfde beweging; alleen levert de gravitatie de kracht.'],
+  ['De vlakjes worden in gelijke tijden doorlopen. Ze zijn even groot: smal en lang ver weg, breed en kort dichtbij.', 'Bij een grote tijdstap zie je losse punten: de rekenstappen van het model. Daartussen rekent het model niet.'],
+  ['De oranje lijn is de baan van de sonde. De gestippelde lijn is de baan van Jupiter.', 'Kijk rechtsboven naar de snelheid. Vanaf Jupiter is die aan het eind gelijk aan het begin. Vanaf de zon is hij groter.']
 ];
 let V = { i: 0, a: null, v: null, hoek: 0, stappen: 1500, frame: 'zon', voorspel: '', touw: { r: 0.3, T: 0.8, m: 0.025 } };
 function vrijR(s) { const b = HL[s.body]; return s.ae ? Math.max(V.a, 0.05) * AE : b.R + Math.max(V.a * km, b.R * 0.0005); }
@@ -587,7 +648,7 @@ function renderVrij() {
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige situatie">←</button>
         <select id="vkies" aria-label="Situatie">${SIT.map((x, i) => `<option value="${i}" ${i === V.i ? 'selected' : ''}>${x.n}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende situatie">→</button></div></div>
-    ${inhoud}</section>`;
+    ${inhoud}${legUitBlok('Leg uit', SIT_LU[V.i], 'lu-vrij-' + V.i)}</section>`;
   const kies = i => { startVrij(i); renderVrij(); };
   $('#vkies').onchange = e => kies(+e.target.value);
   $('#vvor').onclick = () => kies((V.i - 1 + SIT.length) % SIT.length); $('#vvol').onclick = () => kies((V.i + 1) % SIT.length);
@@ -705,7 +766,7 @@ function renderUitleg() {
     <div class="wprog">Stap ${WI + 1} van ${rk.stappen.length}<span class="wdots">${rk.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < WI ? 'done' : ''} ${i === WI ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${WI + 1}. ${w.t}</h3><p>${w.p}</p></div>
     ${w.model ? `<div class="taalrij">${taalKnop('taalU')}</div>${modelHtml(INST.taal, { M: '5.972E24', m: '1000', x: '0', y: E(HL.aarde.R + 1e6), vx: '-8200', vy: '0', dt: w.sc.stappen ? E(M.omloop(HL.aarde, M.baanInfo(HL.aarde, HL.aarde.R + 1e6, 8200).a) / w.sc.stappen) : '5' })}` : ''}
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === rk.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div>${legUitBlok('Leg uit: wat zie je in het beeld?', REEKS_LU[WR], 'lu-uitleg-' + WR)}</section>
     <section class="card uitleg"><h2>Formules</h2>
       <table class="formules"><thead><tr><th>Formule</th><th>Betekenis</th></tr></thead><tbody>
         <tr><td>F<sub>g</sub> = G·m·M/r²</td><td>gravitatiekracht; r tussen de middelpunten</td></tr>

@@ -746,13 +746,80 @@ function gKUitkomst() {
     scene: { type: 'baan', body: 'aarde', h: 1.0e6, stil: true, label: 'satelliet' }, naScene: { type: 'baan', body: 'aarde', h: 1.0e6, v: f * vCirkel(HL.aarde, HL.aarde.R + 1e6), label: 'satelliet' }, res: `model: ${soort.toLowerCase()}` };
 }
 
+
+/* ===== constructie: krachten tekenen bij een cirkelbeweging (zweefmolen, racemotor) ===== */
+function gCConstructie() {
+  const motor = rnd() < 0.45, g = 9.81;
+  const m = motor ? tussen(250, 300, 10) : tussen(60, 90, 5), schaal = motor ? 750 : 200;
+  const alfa = motor ? 90 - tussen(40, 55, 1) : tussen(25, 42, 1), r = motor ? tussen(40, 120, 5) : tussen(5, 9, 0.5);
+  const Fz = m * g, Fm = Fz * Math.tan(alfa * Math.PI / 180), Fs = Fz / Math.cos(alfa * Math.PI / 180), v = Math.sqrt(Fm * r / m);
+  const naam = motor ? 'F<sub>w</sub> (kracht van de weg)' : 'F<sub>s</sub>';
+  return { tag: 'constructie', ask: motor ? `Een racemotor met rijder (${m} kg) hangt schuin in een bocht met een straal van ${r} m. De kracht van de weg op de motor werkt langs de lijn van het contactpunt naar het zwaartepunt Z.` : `Een stoeltje met inzittende (${m} kg) van een zweefmolen hangt schuin aan een ketting. Het draait in een cirkel met een straal van ${fmt(r, 2)} m.`,
+    big: 'Construeer de middelpuntzoekende kracht.', ctx: `Schaal: 1 cm ≙ ${schaal} N · F<sub>z</sub> = ${fmt(Fz, 3)} N is al getekend.`,
+    steps: [
+      { t: 'teken', kern: true, titel: `Teken ${naam}`, hint: `${naam} werkt langs de ${motor ? 'lijn van het contactpunt naar Z' : 'ketting'}. Maak hem zo lang dat ${naam} + F<sub>z</sub> horizontaal naar het midden wijst: het verticale deel moet even groot zijn als F<sub>z</sub>.`,
+        context: motor ? 'motor' : 'zweef', alfa, Fz, schaal, naam, Fs, uitw: `${naam} = ${fmt(Fs, 3)} N, onder ${alfa}° met de verticaal. Kop-staart met F<sub>z</sub> geeft een horizontale resultante: F<sub>mpz</sub>.` },
+      { t: 'num', kern: true, titel: 'Meet F<sub>mpz</sub> in de tekening', hint: 'Leg de nul van de geodriehoek op het aangrijpingspunt, langs de resultante. Lees de lengte af in cm en reken om met de schaal. Het vergrootglas helpt bij het aflezen.', label: 'F<sub>mpz</sub> =', eenheid: 'N', ans: Fm, tol: 0.06,
+        diag: [[Fm / schaal, 'Dat is de lengte in cm. Vermenigvuldig met de schaal.'], [Fs, `Dat is ${naam}. Meet de horizontale resultante.`]], uitw: `F<sub>mpz</sub> = F<sub>z</sub> · tan ${alfa}° = ${fmt(Fm, 3)} N (${fmt(Fm / schaal, 2)} cm)` },
+      { t: 'num', kern: true, titel: 'Bereken de snelheid', hint: 'F<sub>mpz</sub> = m·v²/r → v = √(F<sub>mpz</sub>·r/m)', label: 'v =', eenheid: 'm/s', ans: v, tol: 0.06,
+        diag: [[Fm * r / m, 'Je bent de wortel vergeten.']], uitw: `v = √(${fmt(Fm, 3)} · ${fmt(r, 3)} / ${m}) = ${fmt(v, 3)} m/s${motor ? ` (${fmt(v * 3.6, 3)} km/h)` : ''}` }],
+    scene: { type: 'cirkel', obj: motor ? 'motor' : 'stoeltje', kracht: '', stil: true, centrum: motor ? 'middelpunt bocht' : 'as' }, naScene: { type: 'cirkel', obj: motor ? 'motor' : 'stoeltje', kracht: 'F<sub>mpz</sub>', centrum: motor ? 'middelpunt bocht' : 'as', toonV: `${fmt(v, 3)} m/s` },
+    res: `${motor ? 'racemotor' : 'zweefmolen'}: F_mpz = ${fmt(Fm, 3)} N` };
+}
+
+/* ===== Leg uit: extra uitleg na een opgave ===== */
+const S_ = t => t.replace(/_([a-z]+|tot)/g, '<sub>$1</sub>');
+export const LEGUIT = Object.fromEntries(Object.entries({
+  gFBereken: ['Elke twee massa’s trekken elkaar aan. De kracht werkt langs de lijn tussen de middelpunten.', 'r is de afstand tussen de middelpunten. Bij een satelliet: r = R + h.', 'Twee keer zo ver weg geeft een vier keer zo kleine kracht.', 'G is heel klein. Je merkt gravitatie pas bij een enorme massa, zoals een planeet.'],
+  gFFactor: ['Schrijf het als verhouding: F₂/F₁ = (m₂/m₁) · (M₂/M₁) · (r₁/r₂)².', 'Factoren van de massa’s vermenigvuldig je. De afstandsfactor deel je, in het kwadraat.', 'Controleer met gezond verstand: verder weg betekent altijd een kleinere kracht.'],
+  gFOrden: ['G is in alle situaties gelijk. Die hoef je niet in te vullen.', 'Reken per situatie m₁·m₂/r² uit en vergelijk die getallen.', 'De afstand weegt zwaar, want hij staat in het kwadraat.'],
+  gGOpp: ['Aan het oppervlak is de zwaartekracht de gravitatiekracht: m·g = G·m·M/R².', 'De massa m valt weg. Daarom vallen alle voorwerpen even snel (zonder lucht).', 'Een zware planeet heeft niet altijd een grote g: een grote straal maakt g kleiner.'],
+  gGHoogte: ['g neemt af met 1/r². Op een paar honderd km hoogte is dat nog maar een klein verschil.', 'Bij het ISS (410 km) is g nog 8,7 m/s²: bijna 90 % van de waarde op aarde.', 'Pas op een afstand zo groot als de straal van de aarde wordt g echt veel kleiner.'],
+  gGFactor: ['g = G·M/R². Een factor in M geeft dezelfde factor in g.', 'Een factor in R telt in het kwadraat, onder de deelstreep.'],
+  gGDichtheid: ['Van een kleine planetoïde ken je vaak alleen de grootte en de dichtheid.', 'Massa = dichtheid × volume, met V = 4/3·π·r³.', 'Bij gelijke dichtheid is g evenredig met r. Een kleine planetoïde heeft dus een heel kleine g.'],
+  gNPaar: ['Een krachtenpaar gaat altijd over twee voorwerpen: A op B en B op A.', 'De krachten zijn even groot en tegengesteld, ook als de massa’s heel verschillend zijn.', 'Ze heffen elkaar niet op: ze werken op verschillende voorwerpen.', 'De versnelling verschilt wel: a = F/m. Daarom beweegt de aarde nauwelijks als een appel valt.'],
+  gNStoelen: ['Beide leerlingen krijgen een even grote kracht (derde wet).', 'De lichtste krijgt de grootste versnelling (tweede wet): a = F/m.', 'm·a is voor beide gelijk. Zo blijft ook de impuls behouden.'],
+  gNLancering: ['Tijdens het duwen werken even grote, tegengestelde krachten even lang.', 'Daarom krijgen sonde en lander een even grote impulsverandering m·Δv, de andere kant op.', 'De zware sonde krijgt daardoor maar een kleine snelheid.'],
+  gNGewicht: ['Zwaartekracht: de aarde trekt aan jou. Gewicht: jij duwt op de vloer.', 'Volgens de derde wet is je gewicht even groot als de normaalkracht van de vloer op jou.', 'Versnelt de lift omhoog, dan is F_n groter dan F_z: je voelt je zwaarder.', 'In vrije val is F_n = 0. Je bent gewichtloos, terwijl de zwaartekracht gewoon werkt.'],
+  gEEg: ['Afspraak: op oneindige afstand is E_g = 0.', 'Dichterbij komen levert energie op. Daarom is E_g negatief.', 'Let op: bij E_g deel je door r, bij F_g door r².', 'Dicht bij het oppervlak geeft het verschil in E_g hetzelfde als m·g·Δh.'],
+  gEEsc: ['Ontsnappen betekent: oneindig ver komen, met snelheid nul.', 'Daar zijn E_k en E_g allebei 0. Bij de lancering geldt dus ½mv² − GmM/R = 0.', 'De massa van de raket valt weg: elk voorwerp heeft dezelfde ontsnappingssnelheid.', 'In het energiediagram ligt de lijn E_tot dan precies op 0.'],
+  gEBehoud: ['Bij een grote hoogte is g onderweg niet constant. Dan mag m·g·h niet.', 'Gebruik E_k + E_g = constant, met E_g = −GmM/r.', 'm valt weg: je hoeft de massa van de sonde niet te weten.'],
+  gEFactor: ['v = √(2GM/R): een factor in M of R komt onder de wortel.', 'Vier keer zoveel massa geeft dus maar twee keer zo’n grote ontsnappingssnelheid.'],
+  gCV: ['In één omlooptijd T legt het voorwerp één omtrek af: 2πr.', 'Reken T om naar seconden en r naar meter.', '“n toeren per minuut” betekent T = 60/n seconde.'],
+  gCFmpz: ['Een bocht vraagt een kracht naar het midden: F_mpz = m·v²/r.', 'Twee keer zo hard rijden vraagt vier keer zoveel kracht.', 'Bij een auto levert de wrijving die kracht. Is de wrijving te klein, dan rijdt de auto rechtdoor.'],
+  gCWelke: ['F_mpz is geen extra kracht. Het is de naam voor de som van de echte krachten, als die naar het midden wijst.', 'Zoek steeds: welke kracht wijst naar het middelpunt van de cirkel?', 'Een middelpuntvliedende kracht bestaat niet. Wat je in een bocht voelt, is je traagheid.'],
+  gCFactor: ['Werk met F_mpz = m·v²/r en v = 2πr/T.', 'Samen geeft dat F_mpz = 4π²·m·r/T².', 'Kijk dus goed wat er gelijk blijft: v of T.'],
+  gCBreek: ['Zolang het touw trekt, verandert de richting van de snelheid steeds.', 'Na het breken werkt er (horizontaal) geen kracht meer. Volgens de eerste wet gaat de steen rechtdoor.', 'Die rechte lijn is de raaklijn op het moment van breken.'],
+  gCKermis: ['Teken eerst de krachten: F_z wijst altijd omlaag, F_n wijst van de stoel naar je toe.', 'De som van de krachten wijst naar het middelpunt en is gelijk aan m·v²/r.', 'Onderin moet F_n ook F_z opheffen: daar voel je je het zwaarst.'],
+  gCZweef: ['Op het stoeltje werken twee krachten: F_s langs de ketting en F_z omlaag.', 'Hun som is F_mpz, horizontaal naar de as.', 'Uit de constructie: tan α = F_mpz/F_z = v²/(r·g). De massa valt weg: een leeg en een vol stoeltje hangen even schuin.'],
+  gCConstructie: ['Twee krachten werken op het voorwerp. Hun som moet horizontaal naar het midden wijzen: dat is F_mpz.', 'Teken de krachten kop-staart: begin de tweede pijl bij de punt van de eerste. De resultante loopt van het begin van de eerste naar de punt van de tweede.', 'Het verticale deel van de schuine kracht heft F_z op. Het horizontale deel is F_mpz.', 'Bij de racemotor geldt hetzelfde: hoe schuiner de motor, hoe groter F_mpz en hoe sneller hij door de bocht kan.'],
+  gSV: ['Bij een satelliet levert de gravitatiekracht de middelpuntzoekende kracht.', 'G·m·M/r² = m·v²/r geeft v = √(GM/r). De massa van de satelliet valt weg.', 'Hoe hoger de baan, hoe langzamer de satelliet.'],
+  gST: ['Combineer v = √(GM/r) met v = 2πr/T, of gebruik direct r³/T² = GM/4π².', 'r is de afstand tot het middelpunt: r = R + h.', 'Het ISS doet ongeveer anderhalf uur over een rondje, de maan bijna een maand.'],
+  gSGeo: ['Geostationair: dezelfde omlooptijd als de draaiing van de aarde, en boven de evenaar.', 'Uit r³/T² = GM/4π² volgt één vaste baanstraal: ongeveer 42 000 km vanaf het middelpunt.', 'Trek de straal van de aarde eraf voor de hoogte: ongeveer 36 000 km.'],
+  gSMassa: ['Uit de baan van een maan bepaal je de massa van de planeet.', 'De massa van de maan zelf valt weg in F_g = F_mpz.', 'Zo is ook de massa van de zon bepaald: uit de baan van de aarde.'],
+  gSAfleiding: ['Begin bij de krachten: F_g = F_mpz.', 'Werk m en een factor r weg: v² = GM/r.', 'Vervang v door 2πr/T en breng alles met r en T naar links.'],
+  gSGewichtloos: ['Gewichtloos betekent niet: zonder zwaartekracht.', 'ISS en astronaut vallen allebei steeds naar de aarde. Ze bewegen zo snel opzij dat ze de aarde blijven missen.', 'Alles valt even snel. De astronaut duwt dus niet op de vloer: zijn gewicht is nul.'],
+  gKSnel: ['De totale energie in de baan blijft gelijk.', 'Dicht bij de zon is E_g het laagst (het meest negatief), dus E_k het grootst.', 'Dat zegt ook de perkenwet: in gelijke tijden gelijke oppervlakken.'],
+  gKVisviva: ['Er werkt alleen gravitatie: E_k + E_g blijft gelijk.', 'Schrijf ½v₁² − GM/r₁ = ½v₂² − GM/r₂. De massa van de komeet valt weg.', 'v·r = constant mag alleen in het perihelium en aphelium, waar v loodrecht op r staat.'],
+  gKKepler3: ['Voor alles wat om dezelfde massa draait, is r³/T² gelijk (bij een ellips: a³/T²).', 'Bij een verhouding hoef je niet om te rekenen naar m en s, zolang je overal dezelfde eenheden gebruikt.', 'Bij een ellips is de lange as 2a = r_P + r_A.'],
+  gKGebonden: ['E_tot < 0: de baan is gesloten (cirkel of ellips).', 'E_tot ≥ 0: het voorwerp ontsnapt.', 'De richting maakt voor de energie niet uit. Ze bepaalt wel de vorm van de baan.'],
+  gKModel: ['Het model rekent in kleine stapjes dt.', 'Elke stap: eerst de afstand r, dan de kracht en de versnelling, dan de nieuwe snelheid, dan de nieuwe plaats.', 'De versnelling wijst naar het middelpunt: a_x = −(x/r)·a, en zo ook voor y.', 'Is dt te groot, dan schuift de baan op. Controleer altijd met een kleinere dt.'],
+  gKUitkomst: ['Precies v_cirkel: een cirkel. Iets sneller: een ellips die verder weg gaat. Iets langzamer: een ellips die dichterbij komt.', 'Vanaf √2 · v_cirkel ontsnapt het voorwerp.', 'Klopt de uitkomst niet met je verwachting? Kijk eerst naar dt en de beginwaarden.'],
+  exRuimtelift: ['Elk punt van de kabel draait mee met de aarde: T = 24 uur.', 'Alleen op geostationaire hoogte is F_g precies genoeg voor F_mpz.', 'Hoger is F_g te klein: de kabel trekt de lift naar binnen. Lager is F_g te groot: de kabel houdt hem omhoog.'],
+  exPhobos: ['Phobos is zo licht dat een rotsblok bijna kan wegrollen.', 'Bij v = √(gR) vliegt het blok in een baan vlak boven het oppervlak.', 'Tussen die snelheid en v_ontsnap: een ellipsbaan. Daarboven ontsnapt het blok.'],
+  exSlinger: ['Vanaf Jupiter gezien is de snelheid vóór en na even groot (energiebehoud).', 'Vanaf de zon tel je de snelheid van Jupiter erbij op. Na het omkeren beweegt de sonde mee met Jupiter.', 'De winst komt van Jupiter. Die is zo zwaar dat hij er niets van merkt.'],
+  exRosetta: ['Een komeet is klein en licht: alle snelheden zijn heel laag.', 'Rosetta deed bijna 6 dagen over een rondje op maar 10 km.', 'Philae was langzamer dan de ontsnappingssnelheid. Hij maakte een lange sprong en viel terug.'],
+  exLaplace: ['Laplace redeneerde in 1796 met de wetten van Newton: is v_ontsnap groter dan de lichtsnelheid, dan kan licht niet weg.', 'Bij gelijke dichtheid is v_ontsnap evenredig met R: een grotere ster houdt alles beter vast.', 'Zo’n ster noemen we nu een zwart gat. De echte verklaring komt uit de relativiteitstheorie.'],
+  exExoplaneet: ['Uit één planeet volgt de massa van de ster: M = 4π²r³/(GT²).', 'Voor een tweede planeet om dezelfde ster geldt dezelfde r³/T².', 'Kepler-18 blijkt bijna even zwaar als de zon.']
+}).map(([k, v]) => [k, v.map(S_)]));
+
 /* ---------------------------------------------------------------- leerpad */
 export const LEVELS = [
   { id: 1, title: 'Gravitatiekracht', ex: 'F<sub>g</sub> = G·m·M/r²', desc: 'Bereken de aantrekkingskracht tussen twee massa’s. Redeneer: wat als r twee keer zo groot wordt?', gens: [gFBereken, gFBereken, gFFactor, gFOrden] },
   { id: 2, title: 'Valversnelling', ex: 'g = G·M/R²', desc: 'Hoe hangt g af van de massa en de straal van een planeet? En hoe groot is g op hoogte?', gens: [gGOpp, gGHoogte, gGFactor, gGDichtheid] },
   { id: 3, title: 'Krachtenparen', ex: 'F<sub>A op B</sub> = −F<sub>B op A</sub>', desc: 'Derde wet van Newton: herken actie en reactie, reken met even grote krachten, en het verschil tussen gewicht en zwaartekracht.', gens: [gNPaar, gNPaar, gNStoelen, gNLancering, gNGewicht] },
   { id: 4, title: 'Gravitatie-energie en ontsnappen', ex: 'E<sub>g</sub> = −G·m·M/r', desc: 'Reken met gravitatie-energie, energiebehoud en de ontsnappingssnelheid.', gens: [gEEg, gEEsc, gEEsc, gEBehoud, gEFactor] },
-  { id: 5, title: 'Cirkelbeweging', ex: 'v = 2πr/T · F<sub>mpz</sub> = m·v²/r', desc: 'Baansnelheid en middelpuntzoekende kracht. Welke kracht levert F<sub>mpz</sub>?', gens: [gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gCZweef] },
+  { id: 5, title: 'Cirkelbeweging', ex: 'v = 2πr/T · F<sub>mpz</sub> = m·v²/r', desc: 'Baansnelheid en middelpuntzoekende kracht. Welke kracht levert F<sub>mpz</sub>?', gens: [gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gCZweef, gCConstructie, gCConstructie] },
   { id: 6, title: 'Satellieten en manen', ex: 'F<sub>g</sub> = F<sub>mpz</sub> · r³/T² = GM/4π²', desc: 'Baansnelheid, omlooptijd, geostationaire baan en de massa van een planeet uit de baan van een maan.', gens: [gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos] },
   { id: 7, title: 'Ellipsbanen en modellen', ex: 'E<sub>k</sub> + E<sub>g</sub> = constant', desc: 'Snelheid en energie in een ellipsbaan, Kepler, gebonden of niet, en het computermodel van een baan.', gens: [gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, gKModel, gKUitkomst] },
   { id: 8, title: 'Examentraining', ex: 'contexten uit examens', desc: 'Alles door elkaar, met langere opgaven naar examens en echte missies.', gens: [exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet], mix: true }
@@ -766,8 +833,9 @@ export function maakVraag(levelId, i = 0, taal = 'coach') {
   if (L.mix) gen = i % 2 === 0 ? kies(L.gens) : kies(ALLE_GENS);
   else gen = kies(L.gens);
   const q = gen === gKModel ? gKModel(taal) : gen(taal);
+  q.legUit = LEGUIT[gen.name] || null;
   q.steps.forEach(s => { if (s.t === 'model') s.t = 'choice', s.isModel = true; });
   if (!q.steps.some(s => s.kern)) q.steps[q.steps.length - 1].kern = true;
   return opschonen(q);
 }
-export const GENERATORS = { gFBereken, gFFactor, gFOrden, gGOpp, gGHoogte, gGFactor, gGDichtheid, gNPaar, gNStoelen, gNLancering, gEEg, gEEsc, gEBehoud, gEFactor, gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos, gNGewicht, gCZweef, gKUitkomst, gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet };
+export const GENERATORS = { gFBereken, gFFactor, gFOrden, gGOpp, gGHoogte, gGFactor, gGDichtheid, gNPaar, gNStoelen, gNLancering, gEEg, gEEsc, gEBehoud, gEFactor, gCV, gCFmpz, gCWelke, gCFactor, gCBreek, gCKermis, gSV, gST, gSGeo, gSMassa, gSAfleiding, gSGewichtloos, gNGewicht, gCZweef, gCConstructie, gKUitkomst, gKSnel, gKVisviva, gKKepler3, gKGebonden, gKModel, exRuimtelift, exPhobos, exSlinger, exRosetta, exLaplace, exExoplaneet };
