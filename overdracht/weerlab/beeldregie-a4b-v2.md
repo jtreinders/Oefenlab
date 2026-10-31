@@ -27,3 +27,6 @@ In de ontwerpchat zijn twee nieuwe, afzonderlijk uitgesneden referentiebeelden g
 
 ## Acceptatie
 NO-GO voor publicatie totdat de assets in een aparte PR zijn opgenomen, de volledige Weerlab-browserregressies slagen en de visuele docentbeoordeling is afgerond.
+
+## Beeldproef v3 — technische status
+Een volgende, meer gedetailleerde panoramaproef is gemaakt met afzonderlijke Amazone- en Sahara-crops, plus geoptimaliseerde WebP-weergaven voor 1672/1280/768/390 px en een SHA-256-manifest. De bestanden zijn als `weerlab-beeldproef-v3.zip` in de ontwerpchat beschikbaar, **niet in GitHub**. Het panorama bevat nog ingebakken neerslag/nevel, rivier en vegetatie en mag daarom niet als interactieve achtergrond in de live app worden gebruikt. De volgende implementatie-PR moet juist transparante, onafhankelijk renderbare reliëf-/vegetatie-/waterlagen aanleveren; gebruik v3 alleen als stijlnorm. Geen sitebestanden gewijzigd.
