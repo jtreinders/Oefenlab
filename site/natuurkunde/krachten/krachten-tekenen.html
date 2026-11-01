@@ -6,6 +6,7 @@
 <meta name="description" content="Oefen met krachtpijlen, meten en rekenen. Bekijk de uitleg stap voor stap.">
 <title>Krachten tekenen</title>
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
 <style>
 /* Layout: tabbladen Oefenen / Vrij proberen / Uitleg; tekenveld links als werkblad, kaart rechts. */
 :root{
@@ -21,15 +22,10 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
-.wrap{max-width:1360px;margin:0 auto;padding-inline:16px;padding-block:24px 40px;display:flex;flex-direction:column;gap:18px}
-header{display:flex;flex-direction:column;gap:6px}
-h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;text-wrap:balance}
-.lead{margin:0;max-width:68ch;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:14px 40px;display:flex;flex-direction:column;gap:16px}
 
-.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line)}
-.tab{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:var(--muted);cursor:pointer;margin-bottom:-2px}
-.tab[aria-selected="true"]{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:0 2px 0 var(--surface)}
 
+#niveaus{display:none!important}
 .niveaus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .niveau{font:inherit;color:inherit;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;min-height:44px}
 .niveau b{font-family:var(--display);font-size:1.5rem;line-height:1;grid-row:span 2;color:var(--muted)}
@@ -39,17 +35,17 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4v
 .niveau[aria-pressed="true"] b{color:var(--kracht)}
 
 .niveaus{grid-template-columns:repeat(4,minmax(0,1fr))}
-.werk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.werk{display:grid;grid-template-columns:minmax(300px,410px) minmax(0,1fr);gap:20px;align-items:start}
+.paneel{order:-1}
+.veldkader{position:sticky;top:10px}
 .veldkader{min-width:0;display:flex;flex-direction:column;gap:8px}
 #veld{display:block;width:100%;height:auto;min-width:600px;max-height:660px;background:var(--canvas);border:1px solid var(--line);border-radius:10px;user-select:none;-webkit-user-select:none}
 .bediening{margin:0;font-size:1rem;color:var(--muted);max-width:68ch}
 
 .paneel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
 .paneelkop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-h2{margin:0;font-family:var(--display);font-weight:600;font-size:1.3rem}
-h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.1rem}
 .paneel p{margin:0}
-.score{font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.score{font-size:1rem;font-weight:700;color:var(--vak);font-variant-numeric:tabular-nums}
 #opdracht{font-weight:700}
 .gegevens{margin:0;display:flex;flex-direction:column;gap:6px}
 .gegevens div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px;font-size:1rem}
@@ -59,11 +55,12 @@ h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.1rem}
 .theorie{display:flex;flex-direction:column;gap:8px;font-size:1rem}
 .theorie ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px}
 .knoppen{display:flex;flex-wrap:wrap;gap:8px}
-.knop{font:inherit;font-weight:700;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
-.knop.hoofd{background:var(--ink);color:var(--surface)}
+.knop{font:inherit;font-weight:700;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.knop:hover{border-color:var(--vak)}
+.knop.hoofd{background:var(--vak);border-color:var(--vak);color:#fff}
 .knop.stil{border-color:var(--line);font-weight:400}
 .knop.klein{font-size:.95rem;padding:6px 12px}
-.knop[aria-pressed="true"]{border-color:var(--kracht);color:var(--kracht);font-weight:700}
+.knop[aria-pressed="true"]{border-color:var(--vak);background:var(--vak-soft);color:var(--ink);font-weight:700}
 .knop:hover{opacity:.85}
 .knop:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -119,7 +116,7 @@ details .theorie{padding-top:4px}
 #lensHit{touch-action:none;cursor:move}
 #gScale text{font-family:var(--body)}
 
-@media (max-width:900px){ .werk{grid-template-columns:minmax(0,1fr)} .niveaus{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:900px){ .werk{grid-template-columns:minmax(0,1fr)} .paneel{order:0} .veldkader{position:relative;top:0} .niveaus{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:440px){ .niveau span{display:none} .tab{padding:8px 12px} }
 
 .ondertitel{margin:0;font-size:1.1rem;font-weight:700;line-height:1.4;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--mark);border-radius:8px;padding:10px 14px;max-width:none}
@@ -156,12 +153,26 @@ details .theorie{padding-top:4px}
 .speelknop:hover{border-color:var(--ink)}
 .kladblok{position:absolute;left:10px;top:10px;max-width:min(62%,440px);padding:6px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font:600 1.45rem/1.25 "Caveat","Comic Sans MS",cursive;color:var(--pen);pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .vervolg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:2px solid var(--line);padding-top:16px}
-.vervolg a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}
-.vervolg a.verder{background:var(--ink);color:var(--surface);margin-left:auto}
+.vervolg a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);background:var(--surface);font-weight:700;text-decoration:none}
+.vervolg a:hover{border-color:var(--vak)}
+.vervolg a.verder{margin-left:auto}
 .vervolg a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* Aansluiting op de gedeelde Oefenlab-stijl; diagramkleuren blijven onderscheidbaar. */
 :root{--bg:var(--ol-bg);--surface:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--good:var(--ol-good);--bad:var(--ol-bad);--good-bg:var(--ol-good-bg);--bad-bg:var(--ol-bad-bg);--body:var(--ol-font)}
 .niveau[aria-pressed="true"]{border-color:var(--vak)}
+/* leerpad in het smalle werkblad */
+#leerpad{display:grid;gap:12px}
+#leerpad .path li{grid-template-columns:auto minmax(0,1fr)}
+#leerpad .lvact{grid-column:1/-1;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}
+#leerpad .lvnum{width:1.8em;height:1.8em;font-size:.95rem}
+.leerpadzin{color:var(--vak);margin:0}
+#rondekop{margin-bottom:-4px}
+#hintknop{justify-self:start}
+body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytekst,body.leerpad-actief .fijn,body.leerpad-actief #geo,body.leerpad-actief #lens,body.leerpad-actief .onderveld .knoppen,body.leerpad-actief .mobieltip{display:none}
+@media (max-width:900px){body.leerpad-actief .veldkader{display:none}}
+.vb-tabel{border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.vb-tabel td,.vb-tabel th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vb-tabel th{background:var(--vak-soft)}
 .som-label{font:700 16px var(--body);fill:currentColor;paint-order:stroke;stroke:var(--canvas);stroke-width:4px;pointer-events:none}
 .som-lijn{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 4;pointer-events:none}
 #somHulp,#somCursor{pointer-events:none}
@@ -176,16 +187,15 @@ details .theorie{padding-top:4px}
 <body data-vak="natuurkunde">
 
 <div class="wrap">
-  <header>
-    <h1>Krachten tekenen</h1>
-    <p class="lead">Een kracht teken je als een pijl. De pijl begint op het aangrijpingspunt: de plek waar de kracht werkt. De werklijn geeft de richting aan. De punt geeft de zin aan: waarheen de kracht wijst. Hoe langer de pijl, hoe groter de kracht.</p>
+  <header class="top">
+    <h1 class="logo">Krachten tekenen <small>pijlen op schaal</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button class="tab" role="tab" id="tab-oefenen" data-m="oefenen" aria-selected="true">Oefenen</button>
+      <button class="tab" role="tab" id="tab-vrij" data-m="vrij" aria-selected="false">Vrij proberen</button>
+      <button class="tab" role="tab" id="tab-uitleg" data-m="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=krachten-tekenen">Zo leer je dit</a>
   </header>
-
-  <div class="tabs" role="tablist" aria-label="Onderdeel van de app">
-    <button class="tab" role="tab" id="tab-oefenen" data-m="oefenen" aria-selected="true">Oefenen</button>
-    <button class="tab" role="tab" id="tab-vrij" data-m="vrij" aria-selected="false">Vrij proberen</button>
-    <button class="tab" role="tab" id="tab-uitleg" data-m="uitleg" aria-selected="false">Uitleg</button>
-  </div>
 
   <nav class="niveaus" id="niveaus" aria-label="Niveau kiezen">
     <button class="niveau" id="niveau0" data-n="0" aria-pressed="true"><b>1</b><strong>Krachten herkennen</strong><span>Welke kracht? Wat doet hij?</span></button>
@@ -262,18 +272,23 @@ details .theorie{padding-top:4px}
     </div>
 
     <aside class="paneel">
+      <div id="leerpad" hidden></div>
+      <div class="qhead" id="rondekop" hidden></div>
       <div class="theorie" id="blokUitleg" hidden>
-        <h2>Zo teken je een kracht</h2>
+        <div class="kop"><h2>Zo teken je een kracht</h2><details class="info"><summary aria-label="Hoe werkt de uitleg?"><span aria-hidden="true">?</span></summary><div><p>Klik op <b>Afspelen</b>. De uitleg loopt dan vanzelf van begin tot eind. Je kunt pauzeren.</p><p>Liever in je eigen tempo? Klik op <b>Stap voor stap</b> en daarna steeds op <b>Volgende stap</b>.</p></div></details></div>
         <details id="samenvatting" open><summary>Samenvatting</summary><div class="theorie">
         <ul>
-          <li>De pijl begint op het <b>aangrijpingspunt</b>: de plek waar de kracht werkt.</li>
-          <li>De werklijn geeft de <b>richting</b> aan, bijvoorbeeld verticaal. De pijlpunt geeft de <b>zin</b> aan, bijvoorbeeld omlaag.</li>
-          <li>De <b>lengte</b> laat zien hoe groot de kracht is. De krachtenschaal zegt hoeveel newton 1 cm is.</li>
+          <li>Een kracht heeft een <b>aangrijpingspunt</b>, een <b>richting</b> en een <b>grootte</b>. Daarom teken je een kracht als een pijl. Zo'n grootheid heet een <b>vector</b>.</li>
+          <li>De pijl begint op het aangrijpingspunt: de plek waar de kracht werkt.</li>
+          <li>De pijl wijst in de richting van de kracht, bijvoorbeeld omlaag.</li>
+          <li>De <b>lengte</b> laat zien hoe groot de kracht is. De krachtenschaal zegt hoeveel newton 1 cm is. Kracht meet je in <b>newton</b> (N); het symbool is F.</li>
+          <li>Extra: de lijn waarop de pijl ligt, heet de <b>werklijn</b>. Waarheen de pijlpunt wijst, noemen sommige boeken de <b>zin</b>.</li>
         </ul>
         <h3>Krachten herkennen</h3>
         <ul>
           <li>Een kracht kun je niet zien. Je ziet wel wat hij doet: de <b>snelheid</b> verandert, de <b>bewegingsrichting</b> verandert of de <b>vorm</b> verandert.</li>
-          <li>Soorten krachten: zwaartekracht, normaalkracht, spankracht, veerkracht, spierkracht, wrijvingskracht, opwaartse kracht, luchtweerstand en magnetische kracht.</li>
+          <li>Soorten krachten: zwaartekracht, normaalkracht, spankracht, veerkracht, spierkracht, wrijvingskracht, opwaartse kracht, luchtweerstand, magnetische kracht en elektrische kracht.</li>
+          <li>Twee magneten: een noordpool en een zuidpool trekken elkaar aan. Twee gelijke polen stoten elkaar af. Bij elektrische lading: + en − trekken elkaar aan, gelijke ladingen stoten elkaar af.</li>
           <li>Hangt of staat een voorwerp stil, dan houdt een andere kracht de zwaartekracht in evenwicht. Die kracht ontstaat doordat iets wordt uitgerekt (veer, touw) of ingedrukt (tafel, vloer).</li>
         </ul>
         <h3>Waar begint de pijl?</h3>
@@ -287,22 +302,26 @@ details .theorie{padding-top:4px}
         <ul>
           <li>Zwaartekracht: F = m × g. Met g = 10 N/kg en de massa in kg.</li>
           <li>Lengte van de pijl = kracht ÷ krachtenschaal.</li>
+          <li>Je kunt ook een verhoudingstabel gebruiken. Bijvoorbeeld bij 1 cm ≙ 20 N en een kracht van 70 N:
+            <table class="vb-tabel"><tr><th>lengte (cm)</th><td>1</td><td>3,5</td></tr><tr><th>kracht (N)</th><td>20</td><td>70</td></tr></table>
+            Je deelt beide getallen door hetzelfde: 70 ÷ 20 = 3,5. De pijl wordt 3,5 cm.</li>
           <li>Kies je zelf de schaal? Kies een rond getal waarbij de pijl niet te kort en niet te lang wordt, bijvoorbeeld tussen 1,5 cm en 7 cm.</li>
         </ul>
         </div></details>
         <h3>Stap voor stap</h3>
-        <p>Klik op Afspelen. De uitleg loopt dan vanzelf van begin tot eind, en je kunt pauzeren. Liever in je eigen tempo? Klik op Stap voor stap.</p>
+        <p>Klik op Afspelen of op Stap voor stap. De pijl wordt dan in de tekening voorgedaan.</p>
       </div>
 
       <div class="theorie" id="blokVrij" hidden>
-        <h2>Vrij proberen</h2>
-        <p>Hier is geen opgave en geen score. Kijk hoe lengte en kracht bij elkaar horen.</p>
+        <div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Zo bedien je het"><span aria-hidden="true">?</span></summary><div><p>Sleep de pijl naar de tekening. Sleep de pijlpunt om de richting en de lengte te veranderen.</p><p>Met het toetsenbord: Tab naar de pijl en gebruik de pijltjestoetsen.</p></div></details></div>
+        <p>Hier zijn geen opgaven en geen score. Kijk hoe lengte en kracht bij elkaar horen.</p>
         <label class="rij" for="vrijScene">Tekening <select id="vrijScene"></select></label>
         <label class="rij" for="vrijSchaal">1 cm ≙ <select id="vrijSchaal"></select></label>
         <label class="vink" for="vrijGetal"><input type="checkbox" id="vrijGetal" checked> Getal bij de pijl</label>
         <dl class="gegevens" id="vrijMeting"></dl>
       </div>
 
+      <div id="taakblok" style="display:contents">
       <section id="somTools" aria-label="Krachten optellen" hidden>
         <h2>Krachten optellen</h2>
         <label for="somSoort">Oefenvorm <select id="somSoort"><option value="mix">Afwisselend</option><option value="lijn">Op één lijn</option><option value="schuin">Schuine krachten</option></select></label>
@@ -321,6 +340,7 @@ details .theorie{padding-top:4px}
       <p id="opdracht"></p>
       <dl class="gegevens" id="gegevens"></dl>
       <p class="tip" id="tip"></p>
+      <button type="button" class="link hintbtn" id="hintknop" hidden>Hint</button>
       <div class="invoer" id="invoer" hidden>
         <label for="inLengte">Lengte van de pijl <span class="veld"><input id="inLengte" type="text" inputmode="decimal" autocomplete="off"> cm</span></label>
         <label for="inKracht">Grootte van de kracht <span class="veld"><input id="inKracht" type="text" inputmode="decimal" autocomplete="off"> N</span></label>
@@ -339,10 +359,19 @@ details .theorie{padding-top:4px}
         <button class="knop" id="ander" hidden>Ander voorbeeld</button>
       </div>
       <div id="feedback" aria-live="polite"></div>
+      </div>
     </aside>
   </main>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en links</summary>
+    <p><b>Aansluiting.</b> Nova nask 3TL H3 §3.1–3.2 (3.1.1–3.1.4 krachten herkennen en tekenen, zwaartepunt; 3.2.4 eigen krachtenschaal) en §3.3 (3.3.1–3.3.2 evenwicht). 4TL H10 §10.1 (10.1.1 effecten, 10.1.3 vector op schaal, 10.1.4 krachten benoemen, 10.1.6 magneten en lading aantrekken of afstoten). Voor basis en kader: vmbo-B H4 §4.1–4.2 (met verhoudingstabel).</p>
+    <p><b>Leerpad.</b> Een ronde is 6 opgaven; 5 in één keer goed is beheerst. Na 2 (Met hulp) of 3 (Minder hulp) goede antwoorden op rij wordt de hulp minder, na een fout weer meer. De hulp gaat over de tip bij de opgave: Met hulp zichtbaar, Minder hulp achter een knop, Zelfstandig weg. De niveaus zelf bouwen de hulp ook af (getal bij de pijl → meten → zelf het punt → zelf de schaal). Doe voor en Toon uitwerking tellen als niet foutloos. Voortgang alleen in deze browser.</p>
+    <p><b>Model.</b> Nakijkmarges: aangrijpingspunt 6 px (14 px als je het punt zelf kiest), richting 4°, lengte exact bij "Getal bij de pijl" en 1 mm bij meten. Normaalkracht midden op het contactvlak; opwaartse kracht in het drukkingspunt. Tekeningen zijn schematisch en eigen werk.</p>
+    <p><b>Links.</b> <code>#niveau0</code> tot en met <code>#niveau7</code> starten direct een ronde van dat niveau (de oude links blijven werken); <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad.</p>
+  </details>
   <nav class="vervolg" id="vervolg" aria-label="Andere onderdelen">
     <a href="index.html">← Krachtenoverzicht</a>
+    <a href="veren-krachtmeters.html">Veren en krachtmeters →</a>
     <a class="verder" href="krachten-samenstellen.html">Krachten samenstellen →</a>
   <a href="../hefbomen-katrollen.html">Hefbomen en katrollen →</a>
   </nav>
@@ -537,7 +566,7 @@ function maak(i){
 function decimalen(schaal){var st=schaal/10;return st>=1?0:(st>=0.1?1:2)}
 
 /* ---------- niveau Krachten herkennen (leerdoelen 3.1.1, 3.1.2, 3.3.1 en 3.3.2) ---------- */
-var KRACHTSOORTEN=['zwaartekracht','normaalkracht','spankracht','veerkracht','spierkracht','wrijvingskracht','opwaartse kracht','luchtweerstand','magnetische kracht'];
+var KRACHTSOORTEN=['zwaartekracht','normaalkracht','spankracht','veerkracht','spierkracht','wrijvingskracht','opwaartse kracht','luchtweerstand','magnetische kracht','elektrische kracht'];
 var KRACHTUITLEG={
  'zwaartekracht':'De aarde trekt aan alles. Die zwaartekracht wijst altijd recht omlaag en grijpt aan in het zwaartepunt.',
  'normaalkracht':'Een ondergrond duwt terug tegen een voorwerp dat erop staat of ligt. Die normaalkracht staat loodrecht op het oppervlak.',
@@ -547,7 +576,8 @@ var KRACHTUITLEG={
  'wrijvingskracht':'Twee oppervlakken schuren langs elkaar. De wrijvingskracht werkt tegen de beweging in.',
  'opwaartse kracht':'Water duwt omhoog tegen een voorwerp dat erin ligt. Dat is de opwaartse kracht.',
  'luchtweerstand':'Beweeg je door de lucht, dan duwt de lucht tegen je in. Dat is de luchtweerstand.',
- 'magnetische kracht':'Een magneet trekt aan ijzer en staal, zonder dat ze elkaar raken. Dat is de magnetische kracht.'
+ 'magnetische kracht':'Een magneet trekt aan ijzer en staal, zonder dat ze elkaar raken. Dat is de magnetische kracht.',
+ 'elektrische kracht':'Elektrisch geladen voorwerpen trekken elkaar aan of stoten elkaar af, zonder dat ze elkaar raken. Dat is de elektrische kracht.'
 };
 function soortVan(i){var f=BANK[i][1];return {zwaarte:'zwaartekracht',normaal:'normaalkracht',span:'spankracht',haak:'veerkracht',trek:'spankracht',duw:'spierkracht',wrijving:'wrijvingskracht',opwaarts:'opwaartse kracht',lucht:'luchtweerstand'}[f]}
 var ONTSTAAN=['Een veer wordt uitgerekt.','Een touw of snoer wordt uitgerekt.','De ondergrond wordt een beetje ingedrukt.','Het water wordt opzij geduwd.','De lucht wordt opzij geduwd.'];
@@ -590,9 +620,28 @@ function mengOpties(goed,pool,n){var r=[goed],rest=pool.filter(function(x){retur
 function pijlSvg(p,hoek,mm,label){var v=pijlvorm(p.x,p.y,hoek,mm),tx=v.tx+v.dx*14+(Math.abs(v.dx)<0.3?12:0),ty=v.ty+v.dy*16+5;
   return '<line class="p-lijn" x1="'+r1(p.x)+'" y1="'+r1(p.y)+'" x2="'+r1(v.bx)+'" y2="'+r1(v.by)+'"/><polygon class="p-kop" points="'+v.kop+'"/><circle class="p-staart" cx="'+r1(p.x)+'" cy="'+r1(p.y)+'" r="5"/>'+(label?'<text class="p-waarde" x="'+r1(tx)+'" y="'+r1(ty)+'">'+label+'</text>':'')}
 var HERKEN={vorige:null};
+/* magneten en elektrische lading: trekken ze aan of stoten ze af? (H10 10.1.6) */
+function poolStaaf(x,y,a,b){function h(px,q){return '<rect class="rand" x="'+px+'" y="'+y+'" width="70" height="44" style="fill:'+(q==='N'?'#b03a2e':'#2f5f9e')+'"/><text class="scenetekst" x="'+(px+35)+'" y="'+(y+29)+'" text-anchor="middle" style="fill:#fff">'+q+'</text>'}return h(x,a)+h(x+70,b)}
+function maakPool(){
+  var mag=Math.random()<0.6,L,R,gelijk,sc,tekst,uitleg,soort;
+  if(mag){L=kies(['N','Z']);R=kies(['N','Z']);gelijk=L===R;
+    sc='<path class="lijn" d="M320 420H880"/>'+poolStaaf(380,376,L==='N'?'Z':'N',L)+poolStaaf(680,376,R,R==='N'?'Z':'N');
+    tekst='Twee staafmagneten liggen met de '+(L==='N'?'noordpool':'zuidpool')+' en de '+(R==='N'?'noordpool':'zuidpool')+' naar elkaar toe. N is de noordpool, Z de zuidpool.';
+    uitleg=gelijk?'Twee gelijke polen stoten elkaar af.':'Een noordpool en een zuidpool trekken elkaar aan.';soort='magnetische kracht'}
+  else{L=kies(['+','−']);R=kies(['+','−']);gelijk=L===R;
+    sc='<path class="dun" d="M470 150V300 M730 150V300"/><circle class="f-licht rand" cx="470" cy="340" r="40"/><circle class="f-licht rand" cx="730" cy="340" r="40"/><text class="scenetekst" x="470" y="352" text-anchor="middle" style="font-size:36px">'+L+'</text><text class="scenetekst" x="730" y="352" text-anchor="middle" style="font-size:36px">'+R+'</text>';
+    tekst='Twee geladen balletjes hangen aan een draadje. Het linker is '+(L==='+'?'positief':'negatief')+' geladen, het rechter '+(R==='+'?'positief':'negatief')+'.';
+    uitleg=gelijk?'Gelijke ladingen stoten elkaar af.':'Een positieve en een negatieve lading trekken elkaar aan.';soort='elektrische kracht'}
+  var o=mengOpties(soort,KRACHTSOORTEN.filter(function(x){return x!=='zwaartekracht'||Math.random()<0.5}),4);
+  if(o.indexOf(soort)<0)o[0]=soort;
+  return{herken:'pool',scene:sc,punt:null,hoek:0,mm:0,label:'',tekst:tekst,pijlen:'',
+    vragen:[{vraag:'Trekken ze elkaar aan of stoten ze elkaar af?',opties:['ze trekken elkaar aan','ze stoten elkaar af'],goed:gelijk?1:0,uitleg:uitleg},
+            {vraag:'Welke kracht werkt hier?',opties:o,goed:o.indexOf(soort),uitleg:KRACHTUITLEG[soort]}]};
+}
 function maakHerken(){
   var soort,t;
-  do{soort=kies(['kracht','kracht','evenwicht','effect','effect'])}while(soort===HERKEN.vorige&&Math.random()<0.6);HERKEN.vorige=soort;
+  do{soort=kies(['kracht','kracht','evenwicht','effect','effect','pool'])}while(soort===HERKEN.vorige&&Math.random()<0.6);HERKEN.vorige=soort;
+  if(soort==='pool')return maakPool();
   if(soort==='effect'){
     var e=kies(EFFECTEN),v=[{vraag:'Waaraan zie je dat hier een kracht werkt?',opties:EFFECT.slice(),goed:e.goed,uitleg:e.uitleg}];
     if(e.kracht){var o=mengOpties(e.kracht,KRACHTSOORTEN,4);v.push({vraag:'Welke kracht zorgt hiervoor?',opties:o,goed:o.indexOf(e.kracht),uitleg:KRACHTUITLEG[e.kracht]})}
@@ -615,7 +664,7 @@ function toonHerken(){
   $('pijl').setAttribute('hidden','');$('tray').style.display='none';$('traytekst').textContent='';
   $('oplossing').innerHTML='';$('herkenPijlen').innerHTML=t.pijlen;
   $('opdracht').textContent=t.vragen.length>1?'Beantwoord de vragen hieronder.':t.vragen[0].vraag;
-  $('gegevens').innerHTML='';$('tip').textContent=t.herken==='effect'?'Een kracht kun je niet zien. Je ziet wel wat hij doet.':'Kijk waar de pijl begint en welke kant hij op wijst.';
+  $('gegevens').innerHTML='';$('tip').textContent=t.herken==='pool'?'Kijk welke polen of ladingen naar elkaar toe wijzen. Zijn ze gelijk of verschillend?':t.herken==='effect'?'Een kracht kun je niet zien. Je ziet wel wat hij doet.':'Kijk waar de pijl begint en welke kant hij op wijst.';
   $('bediening').textContent='Bekijk de tekening en kies bij elke vraag één antwoord.';
   $('keuzes').innerHTML=t.vragen.map(function(v,j){return '<fieldset class="keuzegroep"><legend>'+(t.vragen.length>1?(j+1)+'. ':'')+v.vraag+'</legend><div class="keuzeknoppen">'+v.opties.map(function(o,i){return '<button type="button" class="knop stil" data-v="'+j+'" data-i="'+i+'" aria-pressed="false">'+o.charAt(0).toUpperCase()+o.slice(1)+'</button>'}).join('')+'</div></fieldset>'}).join('');
   $('keuzes').hidden=false;
@@ -629,13 +678,14 @@ function controleerHerken(){
   S.pogingen++;
   var ok=t.vragen.map(function(v,j){return S.keuzes[j]===v.goed}),c=chips(ok.map(function(x,j){return [t.vragen.length>1?'Vraag '+(j+1):'Antwoord',x]}));
   if(ok.every(Boolean)){if(S.pogingen===1)S.goed++;S.gemaakt++;fb.innerHTML=c+'<p class="melding goed">'+(S.pogingen===1?'✓ Goed, in één keer!':'✓ Goed!')+'</p>'+uitlegHerken();sluitAf();return}
-  var tip=t.herken==='effect'?'Vergelijk het begin en het eind. Gaat het voorwerp sneller of langzamer, een andere kant op, of krijgt het een andere vorm?':
+  var tip=t.herken==='pool'?'Gelijke polen of gelijke ladingen stoten elkaar af. Verschillende trekken elkaar aan.':t.herken==='effect'?'Vergelijk het begin en het eind. Gaat het voorwerp sneller of langzamer, een andere kant op, of krijgt het een andere vorm?':
     t.herken==='evenwicht'?'Wat raakt het voorwerp aan: een veer, een touw, een ondergrond, water of lucht? Daar komt de andere kracht vandaan.':'Waar begint de pijl en welke kant wijst hij op? Wat raakt het voorwerp daar aan?';
   fb.innerHTML=c+'<p class="melding"><b>✗ Nog niet goed.</b></p><p class="melding">'+tip+'</p>';$('toon').hidden=false;
 }
 function toonUitwerkingHerken(){var t=S.taak;t.vragen.forEach(function(v,j){kiesHerken(j,v.goed)});S.gemaakt++;$('feedback').innerHTML='<p class="melding">De goede antwoorden zijn gekozen.</p>'+uitlegHerken();sluitAf()}
 function stappenHerken(){var t=S.taak,st=[];
   if(t.herken==='effect')st.push({tekst:'Vergelijk het begin en het eind. '+t.vragen[0].uitleg,doe:doe(function(){kiesHerken(0,t.vragen[0].goed)})});
+  else if(t.herken==='pool')st.push({tekst:'Kijk welke polen of ladingen naar elkaar toe wijzen.',doe:function(k){markeer(600,322,40);k()}});
   else st.push({tekst:t.herken==='evenwicht'?'De blauwe pijl is de zwaartekracht. Er moet nog een kracht zijn die omhoog wijst, anders zou het voorwerp vallen.':'Kijk waar de pijl begint en welke kant hij op wijst.',doe:function(k){if(t.punt)markeer(t.punt.x,t.punt.y,16);k()}});
   t.vragen.forEach(function(v,j){if(t.herken==='effect'&&j===0)return;st.push({tekst:v.opties[v.goed].charAt(0).toUpperCase()+v.opties[v.goed].slice(1)+'. '+v.uitleg,doe:doe(function(){kiesHerken(j,v.goed)})})});
   return st}
@@ -873,7 +923,7 @@ function toonOpgave(){
   var g='<div><dt>Krachtenschaal</dt><dd>1,0 cm ≙ '+nl(t.schaal)+' N</dd></div>';
   if(t.soort!=='gegeven'&&t.soort!=='som'&&!L.meet)g+='<div><dt>Zwaartekracht</dt><dd>g = 10 N/kg</dd></div>';
   $('gegevens').innerHTML=g;
-  $('tip').textContent=L.meet?'Leg de geodriehoek langs de pijl, met de nul op het begin van de pijl. Lees de lengte af bij de pijlpunt.':L.geo?'Reken eerst uit hoe lang de pijl moet worden. Meet de lengte daarna met de geodriehoek.':'Het getal bij de pijl verandert mee als je de pijl langer of korter maakt.';
+  $('tip').textContent=L.meet?'Leg de geodriehoek langs de pijl, met de nul op het begin van de pijl. Lees de lengte af bij de pijlpunt. Reken daarna om met de krachtenschaal, of met een verhoudingstabel.':L.geo?'Reken eerst uit hoe lang de pijl moet worden. Meet de lengte daarna met de geodriehoek.':'Het getal bij de pijl verandert mee als je de pijl langer of korter maakt.';
   if(t.som){$('opdracht').textContent='Bereken de resultante en teken die op schaal vanuit P. '+(t.som.schuin?'Teken eerst de twee hulplijnen.':'Bij 0 N kies je Geen resultantepijl.');$('gegevens').innerHTML+='<div><dt>F₁</dt><dd>'+nl(t.som.vectors[0].F)+' N</dd></div><div><dt>F₂</dt><dd>'+nl(t.som.vectors[1].F)+' N</dd></div>'; }
   if(L.schaal){$('gegevens').innerHTML=$('gegevens').innerHTML.replace(/1,0 cm ≙ [^<]*/,'kies je zelf');$('opdracht').textContent='Kies een handige krachtenschaal. Teken daarna de '+t.kracht+' vanuit '+t.label+'.';$('tip').textContent='Kies een rond getal, zo dat de pijl tussen 1,5 cm en 7 cm lang wordt. Reken daarna: lengte = kracht ÷ schaal.'}
   if(t.herken)toonHerken();
@@ -1218,10 +1268,115 @@ function kiesNiveau(n,metHash){
 }
 [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.addEventListener('click',function(){kiesNiveau(+b.dataset.n,true)})});
 
+/* ---------- leerpad: rondes van 6, 5 foutloos = beheerst, hulp past zich aan (LABSTIJL §5) ---------- */
+var APP='krachten-tekenen';
+function lees(k,f){try{var v=JSON.parse(localStorage.getItem(APP+'-'+k)||'null');return v==null?f:v}catch(e){return f}}
+function bewaar(k,v){try{localStorage.setItem(APP+'-'+k,JSON.stringify(v))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var LEVELS=[
+ {n:0,title:'Krachten herkennen',desc:'Welke kracht? Wat doet hij? Trekken of afstoten?',ex:'zwaartekracht, spankracht, magneet …'},
+ {n:1,title:'Getal bij de pijl',desc:'De pijl laat zien hoeveel newton hij is.',ex:'aangrijpingspunt, richting en grootte'},
+ {n:2,title:'Meten met de geodriehoek',desc:'Reken de lengte uit en meet zelf.',ex:'lengte = kracht ÷ schaal'},
+ {n:3,title:'Zelf het aangrijpingspunt',desc:'Het punt staat niet in de tekening.',ex:'zwaartekracht begint in Z'},
+ {n:4,title:'Alles zelf',desc:'Meten en zelf het punt kiezen.',ex:'punt, richting en lengte'},
+ {n:7,title:'Zelf de schaal kiezen',desc:'Kies een handige krachtenschaal.',ex:'pijl tussen 1,5 en 7 cm'},
+ {n:5,title:'Pijl meten',desc:'Meet een pijl en bereken de kracht.',ex:'kracht = lengte × schaal'},
+ {n:6,title:'Krachten optellen',desc:'Op één lijn en met een parallellogram.',ex:'de resultante tekenen'}
+];
+function levelVan(n){return LEVELS.filter(function(l){return l.n===n})[0]}
+function nummer(n){return LEVELS.indexOf(levelVan(n))+1}
+var ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+var PROG=lees('voortgang',{}),R=null;
+function info(label,html){return '<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>'}
+function zetHash(h){try{history.replaceState(null,'',h||(location.pathname+location.search))}catch(e){}}
+function oefStaat(){
+  var oef=S.modus==='oefenen',pad=oef&&(!R||R.klaar);
+  $('leerpad').hidden=!pad;$('taakblok').hidden=pad;document.body.classList.toggle('leerpad-actief',pad);
+  if(pad){afbreken();$('scene').innerHTML=sDoos();['herkenPijlen','punten','oplossing','notities','markering'].forEach(function(id){$(id).innerHTML=''});$('bediening').textContent='Kies links een onderdeel. In deze tekening teken je straks de krachtpijlen.'}$('rondekop').hidden=!(oef&&R&&!R.klaar);
+  if(oef&&!R)renderLeerpad();else if(oef&&R&&R.klaar)renderResultaat();
+  score();
+}
+function renderLeerpad(){
+  var next=LEVELS.filter(function(l){return !(PROG[l.n]&&PROG[l.n].mastered)})[0]||LEVELS[LEVELS.length-1];
+  $('leerpad').innerHTML='<div class="kop"><h2>Leerpad</h2>'+info('Hoe werkt de hulp?','<p>Je begint <b>Met hulp</b>: bij elke opgave staat een tip.</p><p>Gaat het goed, dan krijg je <b>Minder hulp</b> (de tip zit achter een knop) en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p><p>Kom je er niet uit? Klik op <b>Doe voor</b>. Die opgave telt dan niet als foutloos.</p>')+'</div>'+
+    '<p class="leerpadzin">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
+    '<ol class="path">'+LEVELS.map(function(l,i){var p=PROG[l.n]||{};
+      return '<li class="'+(p.mastered?'mastered ':'')+(l===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':i+1)+'</span><div class="lvtxt"><strong>'+l.title+'</strong><span class="small">'+l.desc+'</span><span class="ex">'+l.ex+'</span></div>'+
+        '<div class="lvact"><button type="button" class="btn sec" data-start="'+l.n+'" aria-label="Start '+esc(l.title)+'">Start</button><span class="small">'+(p.mastered?'beheerst':(p.best?'beste: '+p.best+' van '+ROUND_LEN:'nog niet gedaan'))+'</span></div></li>'}).join('')+'</ol>'+
+    '<p class="small">Een ronde is '+ROUND_LEN+' opgaven. Heb je er '+MASTER+' in één keer goed, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p>';
+  [].forEach.call($('leerpad').querySelectorAll('[data-start]'),function(b){b.addEventListener('click',function(){startRonde(+b.dataset.start,true)})});
+}
+function startRonde(n,metHash){
+  R={level:n,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],taakRef:null,af:false,terug:false};
+  if(S.modus!=='oefenen')zetModus('oefenen',false);
+  oefStaat();kiesNiveau(n,false);S.nr=1;S.taak=null;nieuweOpgave();
+  if(metHash)zetHash('#niveau'+n);
+  var e=$('taakblok').querySelector('h2');if(e)e.scrollIntoView({block:'nearest'});
+}
+function supportDots(){var i=SUPPORT.indexOf(R.support);return '<span class="sup" title="Hoeveel hulp je krijgt">'+[0,1,2].map(function(k){return '<i class="'+(k<=2-i?'on':'')+'"></i>'}).join('')+' '+SUP_LABEL[R.support]+'</span>'}
+function rondekop(){var L=levelVan(R.level);
+  $('rondekop').innerHTML='<span>'+nummer(R.level)+'. '+L.title+' · opgave '+(R.i+1)+' van '+ROUND_LEN+'</span>'+supportDots()+'<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button>';
+  $('stop').addEventListener('click',function(){R=null;zetHash('');oefStaat()});
+}
+function naToon(){
+  var inRonde=S.modus==='oefenen'&&R&&!R.klaar;
+  $('hintknop').hidden=true;
+  if(!inRonde){$('tip').hidden=S.modus!=='oefenen';return}
+  if(S.taak!==R.taakRef){R.taakRef=S.taak;R.goedVoor=S.goed;R.gepoogd=false;R.af=false}
+  $('opgavekop').textContent='Opgave '+(R.i+1)+' van '+ROUND_LEN;
+  rondekop();
+  var tip=$('tip');tip.hidden=R.support!=='full';$('hintknop').hidden=R.support!=='medium'||!tip.textContent;
+  $('volgende').hidden=!R.af;$('opnieuw').hidden=R.af;
+  score();
+}
+function naRonde(){
+  if(!(S.modus==='oefenen'&&R&&!R.klaar)||R.af||S.taak!==R.taakRef)return;
+  R.af=true;var schoon=S.goed>R.goedVoor&&!R.gepoogd;
+  R.res.push({ok:schoon,t:($('opdracht').textContent||$('tekst').textContent||'Opgave').slice(0,140)});
+  if(schoon)R.goed++;else R.fout++;
+  var melding=adapt(schoon),laatste=R.i===ROUND_LEN-1;
+  if(melding){var d=document.createElement('div');d.innerHTML=melding;$('feedback').appendChild(d.firstChild)}
+  $('volgende').hidden=false;$('volgende').textContent=laatste?'Bekijk je resultaat':'Volgende opgave →';$('volgende').className='knop hoofd';$('opnieuw').hidden=true;
+  rondekop();score();
+}
+function adapt(schoon){
+  var i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;var nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return '<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>'+SUP_LABEL[R.support]+'</b>.</div>'}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return '<div class="fb info">Bij de volgende opgave krijg je weer meer hulp: <b>'+SUP_LABEL[R.support]+'</b>.</div>'}}
+  return '';
+}
+function renderResultaat(){
+  var L=levelVan(R.level);
+  $('leerpad').innerHTML='<h2>Resultaat: '+L.title+'</h2><div class="sumgrid"><div><b>'+R.goed+'</b>goed</div><div><b>'+R.fout+'</b>met een fout</div><div><b>'+R.hints+'</b>hints</div></div>'+
+    (R.goed>=MASTER?'<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>':'<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt '+MASTER+' van de '+ROUND_LEN+' opgaven foutloos nodig. Oefen dit onderdeel nog een keer.</div>')+
+    '<ul class="reslist">'+R.res.map(function(r){return '<li><span class="mk '+(r.ok?'ok':'no')+'">'+(r.ok?'✓':'✗')+'</span>'+esc(r.t)+'</li>'}).join('')+'</ul>'+
+    '<div class="actions"><button type="button" class="btn" id="naarPad">Naar het leerpad</button><button type="button" class="btn sec" id="nogeens">Nog een keer</button></div>';
+  $('naarPad').addEventListener('click',function(){R=null;zetHash('');oefStaat()});
+  $('nogeens').addEventListener('click',function(){startRonde(R.level,true)});
+}
+/* bestaande functies aanvullen, zonder ze te veranderen */
+var _toonOpgave=toonOpgave;toonOpgave=function(){_toonOpgave();naToon()};
+var _sluitAf=sluitAf;sluitAf=function(){_sluitAf();naRonde()};
+var _controleer=controleer;controleer=function(){_controleer();if(R&&!S.klaar&&S.pogingen>0)R.gepoogd=true};
+var _score=score;score=function(){if(S.modus==='oefenen'&&R&&!R.klaar){$('score').textContent=R.goed+' van '+(R.i+(R.af?1:0))+' foutloos'}else _score()};
+var _nieuw=nieuweOpgave;nieuweOpgave=function(){if(S.modus==='oefenen'&&R&&!R.klaar&&R.terug&&R.taakRef){R.terug=false;S.taak=R.taakRef;toonOpgave();return}_nieuw()};
+var _zetModus=zetModus;zetModus=function(m,metHash){if(R&&S.modus==='oefenen'&&m!=='oefenen')R.terug=true;_zetModus(m,metHash);if(m==='oefenen'&&metHash&&R&&!R.klaar)zetHash('#niveau'+R.level);else if(m==='oefenen'&&metHash)zetHash('');oefStaat()};
+$('hintknop').addEventListener('click',function(){$('tip').hidden=false;this.hidden=true;if(R)R.hints++});
+$('volgende').addEventListener('click',function(e){
+  if(!(S.modus==='oefenen'&&R&&!R.klaar))return;
+  e.stopImmediatePropagation();
+  if(!R.af)return;
+  R.i++;
+  if(R.i>=ROUND_LEN){R.klaar=true;var p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);zetHash('');oefStaat();window.scrollTo({top:0});return}
+  if(S.niveau!==6&&S.niveau!==0)S.pos++;S.nr++;_nieuw();
+},true);
+$('controleer').removeEventListener('click',_controleer);$('controleer').addEventListener('click',function(){controleer()});
+
 somUI=Optellen.mount({task:function(){return S.taak},mode:function(){return S.modus},locked:function(){return S.klaar||!!S.demo||S.modus==='vrij'},sync:tekenPijl,stopDrag:afbreken,check:controleer,newTask:function(){GEN++;S.demo=null;S.somNr=0;S.taak=maakSom();toonOpgave()}});
 var h=location.hash||'',m=/^#niveau([0-7])$/.exec(h);
 kiesNiveau(m?+m[1]:0,false);
 zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
+if(m)startRonde(+m[1],false);
 var bootBediening=document.createElement('div');bootBediening.id='bootBediening';bootBediening.hidden=true;
 bootBediening.innerHTML='<label>Massa boot (kg) <input id="bootMassa" type="range" min="100" max="2500" step="20" value="420"></label><label>Dichtheid vloeistof (kg/m³) <input id="bootRho" type="range" min="800" max="1200" step="20" value="1000"></label><output id="bootMeting"></output><p class="tip">De massa bepaalt de diepgang. De losse pijl is jouw tekening: zet die zelf op de boot.</p>';
 $('blokVrij').appendChild(bootBediening);
@@ -1230,7 +1385,7 @@ function bootChange(){BOOT.mass=+$('bootMassa').value;BOOT.rho=+$('bootRho').val
 function bootControls(){bootBediening.hidden=!(S.modus==='vrij'&&+$('vrijScene').value===7);}
 $('vrijScene').addEventListener('change',bootControls);document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',bootControls)});bootChange();
 OefenlabAnimatie.restart=()=>{GEN++;S.demo=null;doeVoor(true);};
-window.KT={optellen:Optellen,nieuweSom:function(){S.taak=maakSom();toonOpgave()},bank:BANK,maak:maak,boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus,kiesHerken:kiesHerken,niveau:kiesNiveau,herken:maakHerken};
+window.KT={start:startRonde,ronde:function(){return R},optellen:Optellen,nieuweSom:function(){S.taak=maakSom();toonOpgave()},bank:BANK,maak:maak,boat:bootState,S:S,P:P,G:G,toon:function(i){S.taak=maak(i);toonOpgave()},teken:function(){tekenPijl();tekenGeo()},controleer:controleer,modus:zetModus,kiesHerken:kiesHerken,niveau:kiesNiveau,herken:maakHerken};
 })();
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
