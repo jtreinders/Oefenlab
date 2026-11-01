@@ -61,7 +61,7 @@
 .lijn{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round}
 .dun{stroke:var(--ink);stroke-width:1;fill:none}
 .raster{stroke:var(--line);stroke-width:1;fill:none}
-.veer{stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linejoin:round}
+
 .wijzer{stroke:var(--rood);stroke-width:2.5}
 .t{fill:var(--ink);font:13px var(--body)}
 .t-klein{fill:var(--ink);font:11px var(--body)}
@@ -163,7 +163,7 @@
 
     <aside class="viewer-card" aria-label="Tekening">
       <div class="stage" id="stage">
-        <svg id="veld" viewBox="0 0 600 600" role="group" aria-labelledby="veldBeschrijving"><title id="veldBeschrijving">Tekening van de proef</title><g id="alles"><g id="tekening"></g></g>
+        <svg id="veld" viewBox="0 0 600 600" role="group" aria-labelledby="veldBeschrijving"><title id="veldBeschrijving">Tekening van de proef</title><defs><linearGradient id="veerGlans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a5464"/><stop offset=".42" stop-color="#dfe4ea"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#6f7a8a"/></linearGradient></defs><g id="alles"><g id="tekening"></g></g>
           <g id="lens" hidden>
             <clipPath id="lensClip"><circle r="86"/></clipPath>
             <g clip-path="url(#lensClip)" pointer-events="none"><circle r="86" style="fill:var(--canvas)"/><use id="lensUse" href="#alles"/></g>
@@ -212,9 +212,14 @@ function T(x,y,s,k,anker){return '<text class="'+(k||'t')+'" x="'+r1(x)+'" y="'+
 /* ---------- tekenonderdelen ---------- */
 var PX=18,Y0=70; /* 18 px per cm; de bovenkant van de veer en de nul van de liniaal liggen op Y0 */
 function statief(xh){return '<rect class="f-staal rand" x="50" y="560" width="300" height="14" rx="3"/><rect class="f-staal rand" x="64" y="40" width="10" height="520"/><rect class="f-staal rand" x="64" y="40" width="'+(xh-50)+'" height="10"/>'+L4(xh,50,xh,Y0)}
-function veerPad(x,y1,y2,w){var lead=8,n=14,L=Math.max(10,y2-y1-2*lead),st=L/n,d='M'+r1(x)+' '+r1(y1)+'V'+r1(y1+lead);
-  for(var i=0;i<n;i++)d+='L'+r1(x+(i%2?-1:1)*w/2)+' '+r1(y1+lead+st*(i+0.5));
-  return '<path class="veer" d="'+d+'L'+r1(x)+' '+r1(y2-lead)+'V'+r1(y2)+'"/>'}
+/* veer als spiraal: achterste helften donker en dun, voorste helften met glans (zoals een echte schroefveer) */
+function veerPad(x,y1,y2,w){var lead=8,n=12,L=Math.max(10,y2-y1-2*lead),p=L/n,r=w/2,e=Math.min(w*0.22,Math.max(1.5,p*0.6)),k=10,a,h,i,th,achter='',voor='',ya=y1+lead;
+  function pt(t){return r1(x+r*Math.cos(t))+' '+r1(ya+p*t/(2*Math.PI)+e*Math.sin(t))}
+  for(a=0;a<2*n;a++){var d='M'+pt(a*Math.PI);for(i=1;i<=k;i++){th=(a+i/k)*Math.PI;d+='L'+pt(th)}
+    if(a%2===0)voor+='<path d="'+d+'"/>';else achter+='<path d="'+d+'"/>'}
+  var draad='M'+r1(x)+' '+r1(y1)+'V'+r1(ya)+'L'+r1(x+r)+' '+r1(ya)+'M'+r1(x+r)+' '+r1(y2-lead)+'L'+r1(x)+' '+r1(y2-lead)+'V'+r1(y2);
+  return '<g class="veer" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+draad+'" style="stroke:var(--ink)" stroke-width="2.2"/>'+
+    '<g style="stroke:#5d6878" stroke-width="1.7">'+achter+'</g><g style="stroke:var(--ink)" stroke-width="3.6">'+voor+'</g><g stroke="url(#veerGlans)" stroke-width="2">'+voor+'</g></g>'}
 function elastiekPad(x,y1,y2){return '<path d="M'+x+' '+y1+'C'+(x+10)+' '+(y1+(y2-y1)*.3)+' '+(x-10)+' '+(y1+(y2-y1)*.7)+' '+x+' '+y2+'" style="fill:none;stroke:var(--rood);stroke-width:5;stroke-linecap:round"/>'}
 function gewichten(x,y,n,label){var t=L4(x,y,x,y+8),i;for(i=0;i<n;i++)t+='<rect class="f-staal rand" x="'+(x-20)+'" y="'+(y+8+i*9)+'" width="40" height="8" rx="2"/>';
   return t+(label&&n?T(x+28,y+12+n*4.5,label,'t-klein'):'')}
