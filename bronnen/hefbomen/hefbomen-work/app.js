@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),num=(x,d=1)=>Number(x).toLocaleString('nl-NL',{maximumFractionDigits:d}),parse=s=>Number(String(s).trim().replace(',','.')),rad=x=>x*Math.PI/180;
 const model=window.HefbomenModel,pulleyKinds=model.kinds;
 const topics=[{name:'Draaipunt en arm',goals:'Draaipunt en arm'},{name:'Moment en draairichting',goals:'Moment en draairichting'},{name:'Hefboom in evenwicht',goals:'Momenten in evenwicht'},{name:'Werktuigen herkennen',goals:'Werktuigen'},{name:'De balk weegt mee',goals:'Zwaartepunt en eigen gewicht'},{name:'Katrollen en takels',goals:'Katrollen en takels'}];
-const toolsData=[{name:'Flessenopener',kind:'enkele',why:'Eén hefboom: het steunpunt op de dop is D. De hand werkt bij B; de dop werkt bij A. De vorm is schematisch.'},{name:'Steeksleutel',kind:'enkele',why:'Eén hefboom: het draaipunt is het midden van de bout. Je hand oefent de werkkracht uit aan het uiteinde.'},{name:'Snoeischaar',kind:'dubbele',why:'Twee hefbomen zijn draaibaar verbonden bij D. Elk handvat hoort bij één snijblad.'},{name:'Notenkraker',kind:'dubbele',why:'Twee hefbomen zijn verbonden bij D. De noot zit tussen de bekken, dicht bij D.'}];
+const toolsData=[{name:'Flessenopener',kind:'enkele',why:'Eén hefboom: het steunpunt op de dop is D. De hand werkt in het werkpunt B; de dop zit in het lastpunt A. De vorm is schematisch.'},{name:'Steeksleutel',kind:'enkele',why:'Eén hefboom: het draaipunt is het midden van de bout. Je hand oefent de werkkracht uit aan het uiteinde.'},{name:'Snoeischaar',kind:'dubbele',why:'Twee hefbomen zijn draaibaar verbonden bij D. Elk handvat hoort bij één snijblad.'},{name:'Notenkraker',kind:'dubbele',why:'Twee hefbomen zijn verbonden bij D. De noot zit tussen de bekken, dicht bij D.'}];
 let topic=0,mode='explain',c={},step=0,task=null,index=0,solved=false,usedHelp=false,failedAttempts=0,stats={},armDraw=null,drawingArm=false,firstPoint=null,geo={x:390,y:345,angle:0,show:false},motion={t:0,running:false,last:0},raf=0,explainRunning=false,timer=0,tilt=0;
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
 try{const p=JSON.parse(localStorage.getItem('hefbomen_progress')||'{}');if(p&&typeof p==='object'&&!Array.isArray(p))stats=p;}catch{}
@@ -19,10 +19,10 @@ function setMode(m){resetScene();mode=m;step=0;c=defaults(topic);solved=false;do
 function theory(){return [
  '<p>Het draaipunt heet <b>D</b>. Verleng de krachtpijl tot een <b>werklijn</b>. De arm <b>l</b> is de kortste afstand van D tot die lijn.</p><p>Meet dus loodrecht op de werklijn. Bij een schuine kracht is de arm meestal korter dan de afstand langs de balk.</p>',
  '<p>Het <b>moment</b> beschrijft het draaiende effect van een kracht: <b>M = F · l</b>. Een grotere kracht of grotere arm geeft een groter moment.</p><p>Een moment kan linksom of rechtsom werken. Een kracht door D heeft arm 0 en dus moment 0.</p>',
- '<p>Een hefboom is in draaievenwicht als alle momenten linksom samen even groot zijn als alle momenten rechtsom samen.</p><p>Bij twee tegengestelde momenten: <b>F₁ · l₁ = F₂ · l₂</b>. Vergelijk momenten, niet alleen krachten.</p>',
- '<p>Een <b>enkele hefboom</b> bestaat uit één hefboom. Een <b>dubbele hefboom</b> bestaat uit twee hefbomen die draaibaar met elkaar verbonden zijn.</p><p>‘Dubbel’ betekent niet dat er aan twee kanten van D een kracht werkt. Een wip is ook één hefboom.</p>',
+ '<p>Een hefboom is in draaievenwicht als alle momenten linksom samen even groot zijn als alle momenten rechtsom samen.</p><p>Bij twee tegengestelde momenten: <b>F₁ · l₁ = F₂ · l₂</b>. Vergelijk momenten, niet alleen krachten.</p><p>Bij een werktuig heet dit de <b>hefboomregel</b>: <b>werkkracht × werkarm = last × lastarm</b>. De <b>werkkracht</b> oefen jij uit. De <b>last</b> is de kracht die de hefboom op het voorwerp uitoefent. Werkarm en lastarm zijn hun armen tot D.</p>',
+ '<p>Een <b>enkele hefboom</b> bestaat uit één hefboom. Een <b>dubbele hefboom</b> bestaat uit twee hefbomen die draaibaar met elkaar verbonden zijn.</p><p>‘Dubbel’ betekent niet dat er aan twee kanten van D een kracht werkt. Een wip is ook één hefboom.</p><p>Elke hefboom heeft een <b>draaipunt</b> D, een <b>werkpunt</b> (waar jij de werkkracht uitoefent, in de tekening B) en een <b>lastpunt</b> (waar de last zit, in de tekening A). Hoe langer de <b>werkarm</b> en hoe korter de <b>lastarm</b>, hoe meer je kracht wordt vergroot.</p>',
  '<p>Het <b>zwaartepunt Z</b> is het aangrijpingspunt van de resulterende zwaartekracht. Bij onze gelijkmatige balk ligt Z midden op de balk.</p><p>Als de werklijn van Fz door D loopt, is het moment van Fz nul. Anders moet je het moment van de balk zelf meerekenen.</p>',
- '<p>Een <b>vaste katrol</b> blijft op dezelfde plek. Een <b>losse katrol</b> beweegt met de last mee. Een takel combineert vaste en losse katrollen.</p><p>Tel de touwdelen die de bewegende last dragen. Bij <b>n</b> dragende delen is de trekkracht <b>F<sub>last</sub> / n</b>. Voor 1 m stijgen trek je n meter touw.</p>'
+ '<p>Een <b>vaste katrol</b> blijft op dezelfde plek. Een <b>losse katrol</b> beweegt met de last mee. Een takel combineert vaste en losse katrollen.</p><p>Tel de touwdelen die de bewegende last dragen. Bij <b>n</b> dragende delen is de trekkracht <b>F<sub>last</sub> / n</b>. Voor 1 m stijgen trek je n meter touw.</p><p>Je boek zegt: een takel met n katrollen maakt de hijskracht n keer zo groot en de hijsafstand n keer zo klein. Bij de takels in het boek is het aantal katrollen gelijk aan het aantal dragende touwdelen.</p>'
  ][topic];}
 function steps(){const a=model.arm(c.pivot,c.point,c.angle),b=model.balance(effective()),p=model.pulley(pulleyKinds[c.kind].n,c.load,1);return [
  ['Zoek D: hier kan de balk draaien.','Verleng de krachtpijl tot een werklijn. De kracht blijft dezelfde.','Trek vanaf D de kortste lijn naar de werklijn. De hoek bij de werklijn is 90°.','De arm is '+num(a.l,2)+' m. Bij een schuine kracht meet je niet langs de balk.'],
@@ -132,7 +132,7 @@ function extraTask(variant,q){const second=variant===(topic===5?9:5);
 function prepareTask(){c=defaults(topic);const j=index,variant=j%(topic===5?12:topic===3||topic===4?6:8),choicesDir=['linksom','rechtsom','evenwicht'];const q=(question,answer,unit,hint,solution,extra={})=>({question,answer,unit,hint,solution,...extra});
 if(topic===0&&variant<4){c.pivot=.5;c.point=2.5;c.angle=[-90,-30,-45,0][variant];const a=model.arm(c.pivot,c.point,c.angle);task=q('Teken de loodrechte arm vanuit D naar de werklijn. Bepaal daarna de lengte van de arm in meter.',a.l,'m','Verleng eerst de krachtpijl. De kortste afstand van D tot die werklijn is de arm. Bij de werklijn hoort een hoek van 90°.','De arm is '+num(a.l,2)+' m. De getekende arm moet in D beginnen en loodrecht op de werklijn eindigen.',{construct:true,given:'D: 0,5 m · A: 2,5 m vanaf links. Meet in de tekening; rekenen met sinus is niet nodig.'});}
 if(topic===1&&variant<4){c.pivot=.5;c.point=2.5;c.F=40+10*(j%5);const M=c.F*2;if(variant===0)task=q('Bereken het moment van deze kracht.',M,'N·m','Gebruik M = F · l. Zet de arm in meter.','M = '+c.F+' × 2 = '+M+' N·m.');if(variant===1)task=q('Het moment is '+M+' N·m en de arm is 2 m. Bereken de kracht.',c.F,'N','Schrijf F = M / l.','F = '+M+' / 2 = '+c.F+' N.',{hide:'F'});if(variant===2)task=q('Een kracht van '+c.F+' N heeft een moment van '+M+' N·m. Bereken de arm.',2,'m','Gebruik l = M / F.','l = '+M+' / '+c.F+' = 2 m.');if(variant===3){c.angle=90;task=q('Welke draairichting veroorzaakt deze kracht om D?','linksom','','Kijk waar de kracht aangrijpt en naar welke kant de pijl wijst.','De rechterkant wordt omhooggeduwd: het moment werkt linksom.',{choices:choicesDir});}}
-if(topic===2&&variant<4){c.left=.5;c.right=2;c.F1=100;c.F2=200;const l1=1,l2=.5;if(variant===0)task=q('Bereken F₂ zodat de hefboom in evenwicht is.',200,'N','F₁ · l₁ = F₂ · l₂. Deel het linkermoment door l₂.','100 × 1 = F₂ × 0,5 → F₂ = 200 N.',{hide:'F2',given:'F₁ = 100 N · l₁ = 1 m · l₂ = 0,5 m.'});if(variant===1)task=q('Met F₁ = 100 N, l₁ = 1 m en F₂ = 200 N is de hefboom in evenwicht. Bereken l₂.',.5,'m','Gebruik l₂ = F₁ · l₁ / F₂.','l₂ = 100 × 1 / 200 = 0,5 m.');if(variant===2){c.F2=100;task=q('Welke kant draait deze hefboom op als je hem loslaat?','linksom','','Bereken beide momenten. Links is de arm groter.','Linksom: 100 × 1 = 100 N·m. Rechtsom: 100 × 0,5 = 50 N·m. Dus linksom.',{choices:choicesDir});}if(variant===3){c.left=.5;c.right=2.5;c.F1=c.F2=100;c.couple=true;task=q('De twee krachten zijn even groot en tegengesteld: hun som is 0 N. Is er ook draaievenwicht?','nee, linksom','','Bekijk het moment van elke kracht afzonderlijk. Werken ze elkaar tegen of juist mee?','Beide momenten werken linksom: 100 + 100 = 200 N·m. Somkracht 0 betekent dus niet automatisch draaievenwicht.',{choices:['ja, evenwicht','nee, linksom','nee, rechtsom']});}}
+if(topic===2&&variant<4){c.left=.5;c.right=2;c.F1=100;c.F2=200;const l1=1,l2=.5;if(variant===0)task=q('Bereken F₂ zodat de hefboom in evenwicht is. Gebruik de hefboomregel.',200,'N','F₁ · l₁ = F₂ · l₂, oftewel werkkracht × werkarm = last × lastarm. Deel het linkermoment door l₂.','100 × 1 = F₂ × 0,5 → F₂ = 200 N.',{hide:'F2',given:'F₁ = 100 N · l₁ = 1 m · l₂ = 0,5 m.'});if(variant===1)task=q('Met F₁ = 100 N, l₁ = 1 m en F₂ = 200 N is de hefboom in evenwicht. Bereken l₂.',.5,'m','Gebruik l₂ = F₁ · l₁ / F₂.','l₂ = 100 × 1 / 200 = 0,5 m.');if(variant===2){c.F2=100;task=q('Welke kant draait deze hefboom op als je hem loslaat?','linksom','','Bereken beide momenten. Links is de arm groter.','Linksom: 100 × 1 = 100 N·m. Rechtsom: 100 × 0,5 = 50 N·m. Dus linksom.',{choices:choicesDir});}if(variant===3){c.left=.5;c.right=2.5;c.F1=c.F2=100;c.couple=true;task=q('De twee krachten zijn even groot en tegengesteld: hun som is 0 N. Is er ook draaievenwicht?','nee, linksom','','Bekijk het moment van elke kracht afzonderlijk. Werken ze elkaar tegen of juist mee?','Beide momenten werken linksom: 100 + 100 = 200 N·m. Somkracht 0 betekent dus niet automatisch draaievenwicht.',{choices:['ja, evenwicht','nee, linksom','nee, rechtsom']});}}
 if(topic===3&&variant<4){c.tool=variant;task=q('Is dit werktuig een enkele of een dubbele hefboom?',toolsData[c.tool].kind,'','Tel afzonderlijke hefbomen die draaibaar met elkaar verbonden zijn. Tel niet het aantal armen.',toolsData[c.tool].why,{choices:['enkele','dubbele']});}
 if(topic===4&&variant<4){c.left=.2;c.right=2.8;c.pivot=.8;c.mass=10;c.F1=200;c.F2=25;if(variant===0)task=q('Deze gelijkmatige balk is 3 m lang. Waar ligt het zwaartepunt, gemeten vanaf het linkeruiteinde?',1.5,'m','Bij deze balk is de massa gelijkmatig over de lengte verdeeld.','Z ligt op 3 / 2 = 1,5 m vanaf links.',{hide:'Z'});if(variant===1){c.pivot=1.5;task=q('D ligt recht onder Z. Moet je het moment van de zwaartekracht op de balk meerekenen?','nee, het moment is nul','','Bepaal de afstand van D tot de verticale werklijn van Fz.','De werklijn van Fz gaat door D. De arm en het moment zijn nul. De zwaartekracht zelf is niet nul.',{choices:['ja, het moment is niet nul','nee, het moment is nul']});}if(variant===2)task=q('Bereken F₂ voor evenwicht. Reken de zwaartekracht op de balk mee.',25,'N','Linksom is 200 × 0,6. Rechtsom werken F₂ en de zwaartekracht op de balk.','Fz = 10 × 10 = 100 N. 200 × 0,6 = 100 × 0,7 + F₂ × 2. Dus F₂ = (120 − 70) / 2 = 25 N.',{hide:'F2',given:'D: 0,8 m · F₁: op 0,2 m · F₂: op 2,8 m · balkmassa 10 kg.'});if(variant===3)task=q('Bereken het moment van alleen de zwaartekracht op de balk om D.',70,'N·m','Eerst Fz = m · g. Daarna de arm: de afstand van D tot Z.','Fz = 10 × 10 = 100 N. lz = 1,5 − 0,8 = 0,7 m. Mz = 100 × 0,7 = 70 N·m rechtsom.');}
 if(topic===5&&variant<8){const kinds=['fixed','loose','two','four','four','two','loose','four'];c.kind=kinds[variant];c.load=20;const n=pulleyKinds[c.kind].n;if(variant===0)task=q('Blijft de katrol op zijn plaats, of beweegt hij met de last mee?','vaste katrol','','Kijk naar de bevestiging van de as.','De as zit aan de bovenbalk vast. Dit is een vaste katrol. De benodigde trekkracht blijft 200 N.',{choices:['vaste katrol','losse katrol']});if(variant===1)task=q('Hoeveel touwdelen dragen de losse katrol met de last?',2,'touwdelen','Kijk naar beide kanten van de losse katrol.','Twee touwdelen trekken de bewegende katrol omhoog. Dus n = 2.');if(variant===2)task=q('Bereken de trekkracht om deze last met constante snelheid te hijsen.',100,'N','Bereken eerst Flast = m · g. Verdeel die kracht over de dragende delen.','Flast = 20 × 10 = 200 N. Twee dragende delen: Ftrek = 200 / 2 = 100 N.');if(variant===3)task=q('Bereken de trekkracht bij deze takel.',50,'N','Tel de dragende delen van het onderste blok.','Vier dragende delen: Ftrek = 200 / 4 = 50 N.');if(variant===4)task=q('Je trekt 1,2 m touw door deze takel. Hoe ver stijgt de last?',.3,'m','De getrokken touwlengte wordt verdeeld over vier dragende delen.','h = 1,2 / 4 = 0,30 m.');if(variant===5)task=q('De last moet 0,4 m stijgen. Hoeveel touw trek je door deze takel?',.8,'m','De takel heeft twee dragende delen.','s = n · h = 2 × 0,4 = 0,8 m.');if(variant===6)task=q('Je voegt aan deze losse katrol één vaste omloopkatrol toe, alleen om omlaag te kunnen trekken. Verandert de benodigde trekkracht?','nee','','Tel de dragende delen vóór en na de toevoeging.','Er blijven twee dragende touwdelen. De vaste omloopkatrol verandert alleen de trekrichting.',{choices:['ja, die halveert','nee','ja, die verdubbelt']});if(variant===7){c.load=30;task=q('Je trekt met 75 N aan het vrije touw. Hoe groot mag de totale lastkracht zijn bij constante snelheid?',300,'N','Elke dragende touwtak trekt met dezelfde spanning als aan het vrije eind.','Flast = n × Ftrek = 4 × 75 = 300 N.',{hide:'load'});}}
@@ -220,8 +220,95 @@ function setupLabPointers(){
  });
 }
 
+/* ---------- leerpad: rondes van 6, 5 foutloos = beheerst, hulp past zich aan (LABSTIJL §5) ----------
+   Een laag om de bestaande oefeningen heen. Zonder ronde (en in de tests) werkt alles zoals voorheen. */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+const PAD_DESC=['Waar is D? Hoe lang is de loodrechte arm?','Bereken M = F · l. Linksom of rechtsom?','De hefboomregel: werkkracht × werkarm = last × lastarm.','Enkele of dubbele hefboom? Waar zitten D, werkpunt en lastpunt?','Waar ligt Z? Moet je het gewicht van de balk meerekenen?','Vaste en losse katrol, takels, trekkracht en touwlengte.'];
+const PAD_EX=['de arm staat loodrecht op de werklijn','M = F × l','F₁ · l₁ = F₂ · l₂','flessenopener, snoeischaar, kruiwagen','Z in het midden van een homogene balk','Ftrek = Flast ÷ n'];
+let ronde=null,pad={};
+try{const p=JSON.parse(localStorage.getItem('hefbomen-katrollen-voortgang')||'{}');if(p&&typeof p==='object')pad=p;}catch{}
+function bewaarPad(){try{localStorage.setItem('hefbomen-katrollen-voortgang',JSON.stringify(pad));}catch{}}
+const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const info=(label,html)=>'<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>';
+function inRonde(){return mode==='practice'&&ronde&&!ronde.klaar;}
+function oefStaat(){
+ const oef=mode==='practice',leeg=oef&&(!ronde||ronde.klaar);
+ $('leerpad').hidden=!leeg;$('taakblok').hidden=leeg;$('rondekop').hidden=!inRonde();$('topics').hidden=oef;document.body.classList.toggle('leerpad-actief',leeg);
+ ['level','contextTask'].forEach(id=>$(id).hidden=!!inRonde());document.querySelector('label[for="level"]').hidden=!!inRonde();
+ if(leeg)(ronde?renderResultaat:renderLeerpad)();else if(inRonde())rondeUI();
+}
+function renderLeerpad(){
+ const next=topics.find((t,i)=>!(pad[i]&&pad[i].mastered))||topics[topics.length-1];
+ $('leerpad').innerHTML='<div class="kop"><h2>Leerpad</h2>'+info('Hoe werkt de hulp?','<p>Je begint <b>Met hulp</b>: de hint staat bij de opgave.</p><p>Gaat het goed, dan krijg je <b>Minder hulp</b> (de hint zit achter een knop) en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p><p>Kom je er niet uit? Kies <b>Bekijk uitwerking</b>. Die opgave telt dan niet als foutloos.</p>')+'</div>'+
+  '<p class="leerpadzin">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
+  '<ol class="path">'+topics.map((t,i)=>{const p=pad[i]||{};return '<li class="'+(p.mastered?'mastered ':'')+(t===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':i+1)+'</span><div class="lvtxt"><strong>'+t.name+'</strong><span class="small">'+PAD_DESC[i]+'</span><span class="ex">'+PAD_EX[i]+'</span></div><div class="lvact"><button type="button" class="btn sec" data-start="'+i+'" aria-label="Start '+esc(t.name)+'">Start</button><span class="small">'+(p.mastered?'beheerst':p.best?'beste: '+p.best+' van '+ROUND_LEN:'nog niet gedaan')+'</span></div></li>';}).join('')+'</ol>'+
+  '<p class="small">Een ronde is '+ROUND_LEN+' opgaven. Heb je er '+MASTER+' in één keer goed, dan beheers je het onderwerp. Je voortgang blijft bewaard in deze browser.</p>';
+ $('leerpad').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(t){
+ ronde={level:t,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],af:false,afIndex:-1,idx:0};
+ if(mode!=='practice')setMode('practice');pickTopic(t);
+ try{history.replaceState(null,'','#niveau'+(t+1));}catch{}
+}
+function supportDots(){const i=SUPPORT.indexOf(ronde.support);return '<span class="sup" title="Hoeveel hulp je krijgt">'+[0,1,2].map(k=>'<i class="'+(k<=2-i?'on':'')+'"></i>').join('')+' '+SUP_LABEL[ronde.support]+'</span>';}
+function rondeUI(){
+ $('rondekop').innerHTML='<span>'+(ronde.level+1)+'. '+topics[ronde.level].name+' · opgave '+(ronde.i+1)+' van '+ROUND_LEN+'</span>'+supportDots()+'<span class="grow"></span><span class="score">'+ronde.goed+' van '+(ronde.i+(ronde.af?1:0))+' foutloos</span><button type="button" class="link" id="stop">Stoppen</button>';
+ $('stop').onclick=()=>{ronde=null;try{history.replaceState(null,'',location.pathname+location.search);}catch{}oefStaat();};
+ $('hint').hidden=ronde.support==='none';
+ $('newTask').textContent=ronde.af?(ronde.i===ROUND_LEN-1?'Bekijk je resultaat':'Volgende opgave →'):'Volgende';
+ $('newTask').className=ronde.af?'ol-btn':'ol-btn-ghost';
+}
+function adapt(schoon){
+ const i=SUPPORT.indexOf(ronde.support);
+ if(schoon){ronde.streak++;const nodig=ronde.support==='full'?2:3;if(i<2&&ronde.streak>=nodig){ronde.support=SUPPORT[i+1];ronde.streak=0;return '<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>'+SUP_LABEL[ronde.support]+'</b>.</div>';}}
+ else{ronde.streak=0;if(i>0){ronde.support=SUPPORT[i-1];return '<div class="fb info">Bij de volgende opgave krijg je weer meer hulp: <b>'+SUP_LABEL[ronde.support]+'</b>.</div>';}}
+ return '';
+}
+function rondeAf(schoon){
+ if(!inRonde()||ronde.af)return;
+ ronde.af=true;ronde.afIndex=index;ronde.res.push({ok:schoon,t:task.question});schoon?ronde.goed++:ronde.fout++;
+ const melding=adapt(schoon);if(melding)$('feedback').insertAdjacentHTML('afterend','<div id="rondeMelding">'+melding+'</div>');
+ rondeUI();
+}
+function renderResultaat(){
+ const t=topics[ronde.level];
+ $('leerpad').innerHTML='<h2>Resultaat: '+t.name+'</h2><div class="sumgrid"><div><b>'+ronde.goed+'</b>goed</div><div><b>'+ronde.fout+'</b>met een fout</div><div><b>'+ronde.hints+'</b>hints</div></div>'+
+  (ronde.goed>=MASTER?'<div class="fb good"><b>Onderwerp beheerst.</b> Ga verder met het volgende onderwerp.</div>':'<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt '+MASTER+' van de '+ROUND_LEN+' opgaven foutloos nodig. Oefen dit onderwerp nog een keer.</div>')+
+  '<ul class="reslist">'+ronde.res.map(r=>'<li><span class="mk '+(r.ok?'ok':'no')+'">'+(r.ok?'✓':'✗')+'</span>'+esc(r.t)+'</li>').join('')+'</ul>'+
+  '<div class="actions"><button type="button" class="btn" id="naarPad">Naar het leerpad</button><button type="button" class="btn sec" id="nogeens">Nog een keer</button></div>';
+ $('naarPad').onclick=()=>{ronde=null;oefStaat();};$('nogeens').onclick=()=>startRonde(ronde.level);
+}
+/* bestaande functies aanvullen */
+{
+ const _makeTask=makeTask;makeTask=function(){
+  if(inRonde())$('level').value=ronde.support==='full'?'help':'independent';
+  _makeTask();
+  document.getElementById('rondeMelding')?.remove();
+  if(inRonde()){ronde.idx=index;ronde.af=ronde.afIndex===index;oefStaat();if(ronde.af){$('check').disabled=true;feedback('Deze opgave heb je al gedaan. Kies Volgende opgave.');}}
+ };
+ const _check=check;check=function(){const voor=solved;_check();if(inRonde()&&!voor&&solved)rondeAf(failedAttempts===0);};
+ const _solution=solution;solution=function(){const voor=solved;_solution();if(inRonde()&&!voor)rondeAf(false);};
+ const _setMode=setMode;setMode=function(m){
+  _setMode(m);
+  if(m==='practice'&&inRonde()&&(topic!==ronde.level||index!==ronde.idx)){const i=ronde.idx;pickTopic(ronde.level);index=i;makeTask();}
+  oefStaat();
+ };
+ $('check').onclick=()=>check();$('solution').onclick=()=>solution();$('answer').onkeydown=e=>{if(e.key==='Enter')check();};
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>setMode(b.dataset.tab);});
+ const _hint=$('hint').onclick;$('hint').onclick=()=>{if(inRonde())ronde.hints++;_hint();};
+ const _new=$('newTask').onclick;$('newTask').onclick=()=>{
+  if(inRonde()){
+   if(!ronde.af){feedback('Maak eerst deze opgave af. Kom je er niet uit? Kies Bekijk uitwerking.','hint');return;}
+   ronde.i++;
+   if(ronde.i>=ROUND_LEN){ronde.klaar=true;const p=pad[ronde.level]||{};p.best=Math.max(p.best||0,ronde.goed);if(ronde.goed>=MASTER)p.mastered=true;pad[ronde.level]=p;bewaarPad();document.getElementById('rondeMelding')?.remove();try{history.replaceState(null,'',location.pathname+location.search);}catch{}oefStaat();window.scrollTo?.({top:0});return;}
+  }
+  _new();
+ };
+}
+
 setupLabPointers();setupRopePointer();
 pickTopic(0);
-window.Hefbomen={model,select:pickTopic,mode:setMode,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
+{const m=/^#niveau([1-6])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
+window.Hefbomen={model,select:pickTopic,mode:setMode,start:startRonde,ronde:()=>ronde,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
 OefenlabAnimatie.restart=()=>{$('resetMotion').click();if(mode==='explain')$('restartExplain').click();};
 })();
