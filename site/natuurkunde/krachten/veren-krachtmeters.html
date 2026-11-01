@@ -6,94 +6,55 @@
 <title>Veren en krachtmeters</title>
 <meta name="description" content="Onderzoek hoe een veer uitrekt, lees krachtmeters af en ontdek dat de zwaartekracht op andere planeten anders is.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
 <style>
-/* Layout zoals Krachten tekenen: tabbladen, niveaus, tekenveld links en opdrachtkaart rechts. */
+/* Alleen opmaak die bij dit lab hoort. De rest staat in gedeeld/lab.css (zie LABSTIJL.md). */
 :root{
-  --bg:#e9eef5; --surface:#ffffff; --canvas:#fbfcfe; --tray:#eef2f8;
-  --ink:#14213a; --muted:#55647e; --line:#c9d4e5;
-  --kracht:#0a66d8; --k1:#7a3fc0; --k2:#0f7b6c; --good:#17703f; --good-bg:#e2f4ea; --bad:#b3261e; --bad-bg:#fbe7e5;
-  --staal:#9aa8ba; --hout:#c6a06a; --rood:#c8463c; --grond:#b7c3d2; --karton:#d3b78d; --licht:#f4d35e; --liniaal:#f6e7bf; --mark:#d97706; --water:rgba(52,134,222,.24);
-  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-  --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --surface:var(--ol-surface); --canvas:#fbfcfe; --body:var(--ol-font);
+  --kracht:#0a66d8; --k1:#7a3fc0; --k2:#0f7b6c;
+  --staal:#9aa8ba; --hout:#c6a06a; --rood:#c8463c; --grond:#b7c3d2; --karton:#d3b78d; --licht:#f4d35e; --liniaal:#f6e7bf; --water:rgba(52,134,222,.24);
 }
-*{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
-.wrap{max-width:1360px;margin:0 auto;padding-inline:16px;padding-block:24px 40px;display:flex;flex-direction:column;gap:18px}
-header{display:flex;flex-direction:column;gap:6px}
-h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;text-wrap:balance}
-.lead{margin:0;max-width:68ch;color:var(--muted)}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);align-items:flex-end}
-.tab{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:var(--muted);cursor:pointer;margin-bottom:-2px}
-.tab[aria-selected="true"]{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:0 2px 0 var(--surface)}
-.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:0 0 4px auto;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
-.leren-link:hover{border-color:currentColor}
-.niveaus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.niveau{font:inherit;color:inherit;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;min-height:44px}
-.niveau b{font-family:var(--display);font-size:1.5rem;line-height:1;grid-row:span 2;color:var(--muted)}
-.niveau strong{font-size:1rem;line-height:1.2}
-.niveau span{font-size:.9rem;color:var(--muted);line-height:1.25}
-.niveau[aria-pressed="true"] b{color:var(--kracht)}
-.werk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-.veldkader{min-width:0;display:flex;flex-direction:column;gap:8px}
-#veld{display:block;width:100%;height:auto;max-height:640px;background:var(--canvas);border:1px solid var(--line);border-radius:10px}
-.bediening{margin:0;font-size:1rem;color:var(--muted);max-width:68ch}
-.paneel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
-.paneelkop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-h2{margin:0;font-family:var(--display);font-weight:600;font-size:1.3rem}
-h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.1rem}
-.paneel p{margin:0}
-.score{font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums}
-#opdracht{font-weight:700}
-.gegevens{margin:0;display:flex;flex-direction:column;gap:6px}
-.gegevens div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px;font-size:1rem}
+/* het beeld: een vierkante tekening die je moet kunnen aflezen */
+.stage{height:min(80vh,600px);background:var(--canvas);touch-action:auto}
+@media (max-width:880px){
+  .stage,body.vraag-actief .stage{height:auto;aspect-ratio:1/1;min-height:0}
+  body.vraag-actief .viewer-card{position:relative;box-shadow:none}
+  body.vraag-actief .caption{display:block}
+}
+.caption .hand{font-size:.95rem}
+/* opgave en stappen */
+.gegevens{margin:0;display:grid;gap:4px}
+.gegevens div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:4px;font-size:.95rem}
 .gegevens dt{color:var(--muted)}
 .gegevens dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-.tip{font-size:1rem;color:var(--muted)}
-.invoer{display:flex;flex-direction:column;gap:8px}
-.invoer label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1rem}
-.invoer .veld{display:flex;align-items:center;gap:6px;font-weight:700}
-.invoer input{font:inherit;width:6em;text-align:right;padding:6px 8px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--canvas);color:var(--ink)}
-.keuzegroep{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}
-.keuzegroep legend{font-weight:700;padding:0;margin-bottom:6px}
-.keuzeknoppen{display:flex;flex-direction:column;gap:6px}
-.keuzeknoppen .knop{text-align:left;font-weight:400}
-.keuzeknoppen .knop[aria-pressed="true"]{font-weight:700}
-.knoppen{display:flex;flex-wrap:wrap;gap:8px}
-.knop{font:inherit;font-weight:700;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
-.knop.hoofd{background:var(--ink);color:var(--surface)}
-.knop.stil{border-color:var(--line);font-weight:400}
-.knop[aria-pressed="true"]{border-color:var(--kracht);color:var(--kracht)}
-.knop:hover{opacity:.85}
-.knop:disabled{opacity:.5;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#feedback{display:flex;flex-direction:column;gap:8px}
+.inrow label{flex-basis:100%;font-weight:700}
+.step.enkel .inrow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#blokUitleg{display:grid;gap:14px}
+.inrow input{flex:1 1 140px;max-width:12em;text-align:right}
+.inrow .eenheid{align-self:center;font-weight:700;min-width:3.5em}
+.keuze legend{font-weight:700;padding:0;margin-bottom:8px}
+.keuze{border:0;margin:0;padding:0;min-width:0}
+.choices.kolom{flex-direction:column}
+.choices.kolom .choice{flex:none}
+.choice[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.95rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--bad-bg);color:var(--bad)}
-.chip.ok{background:var(--good-bg);color:var(--good)}
-.melding{font-size:1rem}
-.melding.goed{color:var(--good);font-weight:700}
-.uitleg{margin:0;padding-left:1.3em;font-size:1rem;display:flex;flex-direction:column;gap:4px}
-.theorie{display:flex;flex-direction:column;gap:8px;font-size:1rem}
-.theorie ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px}
-.theorie p{max-width:68ch}
-details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
-.rij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:1rem}
-.rij select{font:inherit;min-height:44px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--canvas);color:var(--ink);max-width:65%}
-.onderveld{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
-.onderveld .bediening{flex:1 1 300px;min-width:0}
-.knop.klein{font-size:.95rem;padding:6px 12px}
-#lensHit{cursor:move;touch-action:none}
-#lensHit:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
-.gewicht{cursor:grab;touch-action:none}
-.gewicht:focus-visible{outline:none}
-.gewicht:focus-visible .gw-vorm{stroke:var(--kracht);stroke-width:3}
-.sleepbaar{cursor:ns-resize;touch-action:none}
-.vink{display:flex;align-items:center;gap:8px;min-height:44px;font-size:1rem}
-.vink input{width:22px;height:22px}
-.vervolg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:2px solid var(--line);padding-top:16px}
-.vervolg a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}
-.vervolg a.verder{background:var(--ink);color:var(--surface);margin-left:auto}
+.chip{font-size:.9rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--badwash);color:var(--bad)}
+.chip.ok{background:var(--ol-good-bg);color:var(--good)}
+.uitleg-lijst{margin:6px 0 0;padding-left:1.3em;display:grid;gap:4px}
+.meetreeks svg{width:100%;max-width:300px;height:auto;background:var(--canvas);border:1px solid var(--line);border-radius:8px}
+/* vrij proberen */
+.rij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;font-weight:700}
+.rij select{width:auto;flex:1 1 200px;max-width:100%}
+.vink{display:flex;align-items:center;gap:8px;min-height:44px}
+.vink input{width:22px;height:22px;accent-color:var(--vak)}
+.onderzoek{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.naslag details{border-top:1px solid var(--line);padding-top:4px}
+.naslag ul{margin:0 0 8px;padding-left:1.2em;display:grid;gap:3px}
+.vervolg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}
+.vervolg a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none;background:var(--card)}
+.vervolg a:hover{border-color:var(--vak)}
+.vervolg a.verder{margin-left:auto}
 /* tekening */
 .f-staal{fill:var(--staal)} .f-hout{fill:var(--hout)} .f-rood{fill:var(--rood)} .f-grond{fill:var(--grond)} .f-karton{fill:var(--karton)} .f-licht{fill:var(--licht)} .f-canvas{fill:var(--canvas)} .f-ink{fill:var(--ink)} .f-water{fill:var(--water)} .f-liniaal{fill:var(--liniaal)}
 .rand{stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
@@ -108,94 +69,53 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 .t-label{fill:var(--ink);font:700 15px var(--body);paint-order:stroke;stroke:var(--canvas);stroke-width:4px}
 .grafieklijn{stroke-width:2.5;fill:none}
 .punt-g{stroke:var(--ink);stroke-width:1.2}
-@media (max-width:1000px){ .niveaus{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:900px){ .werk{grid-template-columns:minmax(0,1fr)} .niveaus{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:440px){ .niveau span{display:none} .tab{padding:8px 12px} .leren-link{margin-left:0} }
-/* Aansluiting op de gedeelde Oefenlab-stijl. */
-:root{--bg:var(--ol-bg);--surface:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--good:var(--ol-good);--bad:var(--ol-bad);--good-bg:var(--ol-good-bg);--bad-bg:var(--ol-bad-bg);--body:var(--ol-font)}
-.niveau[aria-pressed="true"]{border-color:var(--vak)}
+#lensHit{cursor:move;touch-action:none}
+#lensHit:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.gewicht{cursor:grab;touch-action:none}
+.gewicht:focus-visible{outline:none}
+.gewicht:focus-visible .gw-vorm{stroke:var(--kracht);stroke-width:3}
+.sleepbaar{cursor:ns-resize;touch-action:none}
 </style>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
-  <header>
-    <h1>Veren en krachtmeters</h1>
-    <p class="lead">Een kracht kun je niet zien, maar wel meten. Hang je gewichtjes aan een veer, dan rekt de veer uit. Hoe groter de kracht, hoe groter de uitrekking. Daarop werkt een krachtmeter.</p>
+  <header class="top">
+    <h1 class="logo">Veren en krachtmeters <small>uitrekken, meten en wegen</small></h1>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" class="tab" role="tab" data-m="oefenen" aria-selected="true">Oefenen</button>
+      <button type="button" class="tab" role="tab" data-m="vrij" aria-selected="false">Vrij proberen</button>
+      <button type="button" class="tab" role="tab" data-m="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=veren-krachtmeters">Zo leer je dit</a>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Onderdeel van de app">
-    <button class="tab" role="tab" id="tab-oefenen" data-m="oefenen" aria-selected="true">Oefenen</button>
-    <button class="tab" role="tab" id="tab-vrij" data-m="vrij" aria-selected="false">Vrij proberen</button>
-    <button class="tab" role="tab" id="tab-uitleg" data-m="uitleg" aria-selected="false">Uitleg</button>
-    <a class="leren-link" href="../../leren/index.html?lab=veren-krachtmeters">Zo leer je dit</a>
-  </div>
+  <div class="layout">
+    <main class="left">
+      <div id="blokOefen"></div>
 
-  <nav class="niveaus" id="niveaus" aria-label="Niveau kiezen">
-    <button class="niveau" id="niveau1" data-n="1" aria-pressed="true"><b>1</b><strong>Veer uitrekken</strong><span>Meet de lengte en de uitrekking.</span></button>
-    <button class="niveau" id="niveau2" data-n="2" aria-pressed="false"><b>2</b><strong>Grafiek van een veer</strong><span>Aflezen, voorspellen, slap of stug.</span></button>
-    <button class="niveau" id="niveau3" data-n="3" aria-pressed="false"><b>3</b><strong>Krachtmeter</strong><span>Aflezen en de goede meter kiezen.</span></button>
-    <button class="niveau" id="niveau4" data-n="4" aria-pressed="false"><b>4</b><strong>Elastisch of plastisch</strong><span>Extra: komt de vorm terug?</span></button>
-    <button class="niveau" id="niveau5" data-n="5" aria-pressed="false"><b>5</b><strong>Zwaartekracht elders</strong><span>Extra: g op de maan en planeten.</span></button>
-  </nav>
-
-  <main class="werk">
-    <div class="veldkader">
-      <svg id="veld" viewBox="0 0 600 600" role="group" aria-labelledby="veldBeschrijving"><title id="veldBeschrijving">Tekenveld</title><g id="alles"><g id="tekening"></g></g>
-        <g id="lens" hidden>
-          <clipPath id="lensClip"><circle r="86"/></clipPath>
-          <g clip-path="url(#lensClip)" pointer-events="none"><circle r="86" style="fill:var(--canvas)"/><use id="lensUse" href="#alles"/></g>
-          <circle r="86" fill="none" style="stroke:var(--ink)" stroke-width="4"/><circle r="88.5" fill="none" style="stroke:var(--surface)" stroke-width="1.5"/>
-          <circle id="lensHit" r="88" fill="#000" fill-opacity="0" tabindex="0" role="group" aria-label="Vergrootglas. Verplaats met slepen of met de pijltjestoetsen."/>
-        </g>
-      </svg>
-      <div class="onderveld"><p class="bediening" id="bediening"></p><div class="knoppen"><button class="knop stil klein" id="lensknop" aria-pressed="true">Vergrootglas</button></div></div>
-    </div>
-
-    <aside class="paneel">
-      <div class="theorie" id="blokUitleg" hidden>
-        <h2>Zo werkt het</h2>
-        <details open><summary>Een veer uitrekken</summary><div class="theorie"><ul>
-          <li>Hang je een gewichtje aan een spiraalveer, dan wordt de veer langer.</li>
-          <li>De <b>uitrekking</b> is hoeveel centimeter de veer langer wordt: uitrekking = lengte nu − lengte zonder gewicht.</li>
-          <li>Wordt de kracht 2× zo groot, dan wordt de uitrekking ook 2× zo groot. Dat heet een <b>recht evenredig</b> verband. De grafiek is een rechte lijn door de oorsprong.</li>
-          <li>Een <b>slappe veer</b> rekt makkelijk uit. Een <b>stugge veer</b> rekt moeilijk uit. In de grafiek loopt de lijn van de stugge veer minder steil.</li>
-          <li>De kracht op de veer is hier de zwaartekracht op de gewichtjes: F<sub>z</sub> = m × g, met m in kg en g = 10 N/kg.</li>
-        </ul></div></details>
-        <details><summary>De krachtmeter</summary><div class="theorie"><ul>
-          <li>In een krachtmeter zit een spiraalveer. Een wijzer beweegt mee met de veer. Op de schaalverdeling lees je de kracht af in newton (N).</li>
-          <li>Kijk eerst hoeveel newton één klein streepje is.</li>
-          <li>Kleine krachten meet je met een krachtmeter met een slappe veer (klein bereik). Grote krachten meet je met een stugge veer (groot bereik).</li>
-          <li>Kies de krachtmeter met het kleinste bereik dat nog groot genoeg is. Dan meet je het nauwkeurigst en rek je de veer niet te ver uit.</li>
-          <li>Hangt een voorwerp aan de krachtmeter in water, dan wijst de meter minder aan. Het verschil is de opwaartse kracht.</li>
-        </ul></div></details>
-        <details><summary>Extra: elastisch of plastisch</summary><div class="theorie"><ul>
-          <li><b>Elastische</b> vervorming: na het loslaten krijgt het voorwerp zijn oude vorm terug. Voorbeelden: een veer, een elastiekje, een trampoline.</li>
-          <li><b>Plastische</b> vervorming: het voorwerp houdt een andere vorm. Voorbeelden: klei, een deuk in een auto, een te ver uitgerekte veer.</li>
-          <li>Rek je een veer te ver uit, dan is hij <b>overrekt</b>. Hij wordt dan niet meer zo kort als eerst.</li>
-          <li>Een elastiek rekt niet recht evenredig uit. De grafiek is geen rechte lijn.</li>
-        </ul></div></details>
-        <details><summary>Extra: zwaartekracht elders</summary><div class="theorie"><ul>
-          <li>Op aarde is g = 10 N/kg (precies: 9,8 N/kg). Op de maan is g veel kleiner: 1,6 N/kg.</li>
-          <li>De waarde van g hangt af van de planeet of maan: van de massa en de grootte ervan.</li>
-          <li>Je <b>massa</b> blijft overal hetzelfde. De <b>zwaartekracht</b> op je verandert wel.</li>
-          <li>Met een krachtmeter kun je g bepalen: g = F<sub>z</sub> ÷ m.</li>
-        </ul></div></details>
-        <p>Probeer het zelf onder Vrij proberen, of oefen bij Oefenen. Daar kun je bij elke opgave op Doe voor klikken.</p>
-      </div>
-
-      <div class="theorie" id="blokVrij" hidden>
-        <h2>Vrij proberen</h2>
-        <p>Hier is geen opgave en geen score. Pak een gewichtje van de plank en hang het aan veer 1 of veer 2. Je kunt tot drie gewichtjes onder elkaar hangen.</p>
-        <label class="rij" for="vrijVeer1">Veer 1 <select id="vrijVeer1"></select></label>
-        <label class="rij" for="vrijVeer2">Veer 2 <select id="vrijVeer2"></select></label>
-        <label class="rij" for="vrijPlaneet">Plaats <select id="vrijPlaneet"></select></label>
+      <section class="card" id="blokVrij" hidden>
+        <div class="kop"><h2>Vrij proberen</h2>
+          <details class="info"><summary aria-label="Zo bedien je het"><span aria-hidden="true">?</span></summary><div>
+            <p>Sleep een gewichtje van de plank naar een veer. Sleep het terug om het weg te halen.</p>
+            <p>Met het toetsenbord: ga met Tab naar een gewichtje. Druk op 1 of 2 om het aan een veer te hangen, of op 0 om het terug te leggen.</p>
+            <p>De rode lijn kun je omhoog en omlaag schuiven. Zo vergelijk je de lengtes.</p>
+          </div></details>
+        </div>
+        <p>Hier zijn geen opgaven en geen score. Pak een gewichtje van de plank en hang het aan veer 1 of veer 2. Je kunt tot drie gewichtjes onder elkaar hangen.</p>
+        <div class="pick">
+          <div class="picklabel">Kies je veren <span>(5 soorten)</span></div>
+          <label class="rij" for="vrijVeer1">Veer 1 <select id="vrijVeer1"></select></label>
+          <label class="rij" for="vrijVeer2">Veer 2 <select id="vrijVeer2"></select></label>
+          <label class="rij" for="vrijPlaneet">Plaats <select id="vrijPlaneet"></select></label>
+        </div>
         <label class="vink" for="vrijL0"><input type="checkbox" id="vrijL0"> Lengte zonder gewicht tonen</label>
         <label class="vink" for="vrijLijn"><input type="checkbox" id="vrijLijn"> Verplaatsbare lijn</label>
-        <div class="knoppen"><button class="knop stil" id="vrijHerstel">Alles terug op de plank</button></div>
+        <div class="actions"><button type="button" class="btn sec" id="vrijHerstel">Alles terug op de plank</button></div>
         <dl class="gegevens" id="vrijMeting"></dl>
-        <p class="tip" id="vrijMelding" aria-live="polite"></p>
+        <p class="fb info" id="vrijMelding" aria-live="polite"></p>
         <h3>Onderzoek</h3>
-        <ul class="uitleg">
+        <ul class="onderzoek">
           <li>Hang 50 g en daarna 100 g aan dezelfde veer. Wat gebeurt er met de uitrekking?</li>
           <li>Bepaal de massa van een blok met een vraagteken. Vergelijk de uitrekking met die van de bekende gewichtjes.</li>
           <li>Vergelijk de slappe en de stugge veer. Welke lijn in de grafiek is het steilst?</li>
@@ -203,25 +123,71 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
           <li>Rek de veer heel ver uit en haal de gewichtjes weer weg. Wordt de veer weer even lang?</li>
           <li>Neem dezelfde gewichtjes mee naar de maan. Wat verandert er, en wat niet?</li>
         </ul>
-      </div>
+      </section>
 
-      <div class="paneelkop" id="kop"><h2 id="opgavekop">Opgave 1</h2><span class="score" id="score">Goed: 0 van 0</span></div>
-      <p id="tekst"></p>
-      <p id="opdracht"></p>
-      <dl class="gegevens" id="gegevens"></dl>
-      <p class="tip" id="tip"></p>
-      <div class="invoer" id="invoer"></div>
-      <div id="keuzes"></div>
-      <div class="knoppen" id="knoppen">
-        <button class="knop hoofd" id="controleer">Controleer</button>
-        <button class="knop stil" id="doevoor">Doe voor</button>
-        <button class="knop" id="opnieuw">Opnieuw</button>
-        <button class="knop" id="volgende">Volgende opgave</button>
-        <button class="knop stil" id="toon" hidden>Toon uitwerking</button>
+      <div id="blokUitleg" hidden>
+        <section class="card walk" id="walk"></section>
+        <section class="card naslag">
+          <h2>Alles op een rij</h2>
+          <details open><summary>Een veer uitrekken</summary><ul>
+            <li>Hang je een gewichtje aan een spiraalveer, dan wordt de veer langer.</li>
+            <li>De <b>uitrekking</b> is hoeveel centimeter de veer langer wordt: uitrekking = lengte nu − lengte zonder gewicht.</li>
+            <li>Wordt de kracht 2× zo groot, dan wordt de uitrekking ook 2× zo groot. Dat heet een <b>recht evenredig</b> verband. De grafiek is een rechte lijn door de oorsprong.</li>
+            <li>Een <b>slappe veer</b> rekt makkelijk uit. Een <b>stugge veer</b> rekt moeilijk uit. In de grafiek loopt de lijn van de stugge veer minder steil.</li>
+            <li>De kracht op de veer is hier de zwaartekracht op de gewichtjes: F<sub>z</sub> = m × g, met m in kg en g = 10 N/kg.</li>
+            <li>Reken gram eerst om naar kilogram: deel door 1000. Bijvoorbeeld 250 g = 0,25 kg.</li>
+          </ul></details>
+          <details><summary>De krachtmeter</summary><ul>
+            <li>In een krachtmeter zit een spiraalveer. Een ander woord voor krachtmeter is <b>veerunster</b>.</li>
+            <li>Een wijzer beweegt mee met de veer. Op de schaalverdeling lees je de kracht af in newton (N).</li>
+            <li>Kijk eerst hoeveel newton één klein streepje is.</li>
+            <li>Kleine krachten meet je met een krachtmeter met een slappe veer (klein bereik). Grote krachten meet je met een stugge veer (groot bereik).</li>
+            <li>Kies de krachtmeter met het kleinste bereik dat nog groot genoeg is. Dan meet je het nauwkeurigst en rek je de veer niet te ver uit.</li>
+            <li>Hangt een voorwerp aan de krachtmeter in water, dan wijst de meter minder aan. Het verschil is de opwaartse kracht.</li>
+          </ul></details>
+          <details><summary>Extra: elastisch of plastisch</summary><ul>
+            <li><b>Elastische</b> vervorming: na het loslaten krijgt het voorwerp zijn oude vorm terug. Voorbeelden: een veer, een elastiekje, een trampoline.</li>
+            <li><b>Plastische</b> vervorming: het voorwerp houdt een andere vorm. Voorbeelden: klei, een deuk in een auto, een te ver uitgerekte veer.</li>
+            <li>Rek je een veer te ver uit, dan is hij <b>overrekt</b>. Hij wordt dan niet meer zo kort als eerst.</li>
+            <li>Een elastiek rekt niet recht evenredig uit. De grafiek is geen rechte lijn.</li>
+          </ul></details>
+          <details><summary>Extra: zwaartekracht elders</summary><ul>
+            <li>Op aarde is g = 10 N/kg (precies: 9,8 N/kg). Op de maan is g veel kleiner: 1,6 N/kg.</li>
+            <li>De waarde van g hangt af van de planeet of maan: van de massa en de grootte ervan.</li>
+            <li>Je <b>massa</b> blijft overal hetzelfde. De <b>zwaartekracht</b> op je verandert wel.</li>
+            <li>Met een krachtmeter kun je g bepalen: g = F<sub>z</sub> ÷ m.</li>
+          </ul></details>
+        </section>
       </div>
-      <div id="feedback" aria-live="polite"></div>
+    </main>
+
+    <aside class="viewer-card" aria-label="Tekening">
+      <div class="stage" id="stage">
+        <svg id="veld" viewBox="0 0 600 600" role="group" aria-labelledby="veldBeschrijving"><title id="veldBeschrijving">Tekening van de proef</title><g id="alles"><g id="tekening"></g></g>
+          <g id="lens" hidden>
+            <clipPath id="lensClip"><circle r="86"/></clipPath>
+            <g clip-path="url(#lensClip)" pointer-events="none"><circle r="86" style="fill:var(--canvas)"/><use id="lensUse" href="#alles"/></g>
+            <circle r="86" fill="none" style="stroke:var(--ink)" stroke-width="4"/><circle r="88.5" fill="none" style="stroke:var(--surface)" stroke-width="1.5"/>
+            <circle id="lensHit" r="88" fill="#000" fill-opacity="0" tabindex="0" role="group" aria-label="Vergrootglas. Verplaats met slepen of met de pijltjestoetsen."/>
+          </g>
+        </svg>
+      </div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="lensknop" aria-pressed="true">Vergrootglas</button>
+        <span class="grow"></span>
+      </div>
+      <div class="caption" id="bediening" aria-live="polite"></div>
     </aside>
-  </main>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en bronnen</summary>
+    <p><b>Aansluiting.</b> Nova nask 3TL H3 §3.2 (3.2.1 uitrekking en kracht, 3.2.2 krachtmeter of veerunster, 3.2.3 zwaartekracht berekenen, 3.2.5 g op andere planeten) en de proeven 1, 2, 3 en 5. Ook 4TL H10 §10.1 (10.1.2 een geschikte krachtmeter kiezen, 10.1.5 zwaartekracht) en, voor basis en kader, vmbo-B H4 §4.3.</p>
+    <p><b>Leerpad.</b> Een ronde is 6 vragen; 5 in één keer goed is beheerst. De hulp past zich aan: na 2 (vanaf Met hulp) of 3 (vanaf Minder hulp) goede antwoorden op rij wordt de hulp minder, na een fout weer meer. Met hulp en Minder hulp: de vraag in stappen. Zelfstandig: alle antwoorden in één keer. "Doe voor" en "Toon uitwerking" tellen als niet foutloos. De voortgang staat alleen in deze browser (localStorage).</p>
+    <p><b>Model.</b> Veren rekken recht evenredig uit (0,5 tot 3 cm per newton). Het elastiek volgt u = 3·F<sup>0,6</sup> en is dus niet recht evenredig. Een veer die verder uitrekt dan zijn maximum, blijft langer: 0,4 × het teveel, hoogstens 3 cm. g: aarde 10 N/kg (9,8), maan 1,6, Mars 3,7, Venus 8,9, Jupiter 24,8 N/kg. Krachtmeters: bereik 1 tot 50 N, steeds 50 schaaldelen. De tekeningen zijn schematisch en eigen werk.</p>
+    <p><b>Links.</b> <code>#niveau1</code> tot en met <code>#niveau6</code> starten direct een ronde; <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad.</p>
+  </details>
+
   <nav class="vervolg" id="vervolg" aria-label="Andere onderdelen">
     <a href="krachten-tekenen.html">← Krachten tekenen</a>
     <a href="index.html">Krachtenoverzicht</a>
@@ -377,7 +343,7 @@ function maak3(){
   }
   k=kies(reeks(6,47,1));v=Math.round(k*M.d*1000)/1000;var gram=Math.round(v*100*1000)/1000;
   var sc5=kmeter(240,90,M.R,M.d,v,blokje('?'));
-  return{scene:sc5,lens:{x:248,y:90+20+v/M.d*6},tekst:'Een blokje hangt stil aan een krachtmeter met een bereik van '+nl(M.R)+' N.',opdracht:'Lees de krachtmeter af. Bereken daarna de massa van het blokje.',
+  return{scene:sc5,lens:{x:248,y:90+20+v/M.d*6},tekst:'Een blokje hangt stil aan een krachtmeter (veerunster) met een bereik van '+nl(M.R)+' N.',opdracht:'Lees de krachtmeter af. Bereken daarna de massa van het blokje.',
     gegevens:[['Bereik',nl(M.R)+' N'],['g','10 N/kg']],tip:'Kijk eerst hoeveel newton één klein streepje is. Het vergrootglas helpt bij het aflezen.',
     velden:[{label:'Kracht',eenheid:'N',waarde:v,tol:M.d/2+1e-9},{label:'Massa',eenheid:'g',waarde:gram,tol:M.d*50+1e-9}],
     tips:['Tussen twee getallen zitten 5 streepjes. Eén streepje is '+nl(M.d)+' N. Tel vanaf het getal boven de wijzer.','m = F ÷ g = '+nl(v)+' N ÷ 10 N/kg = '+nl(v/10)+' kg. Reken om naar gram: × 1000.'],
@@ -385,6 +351,9 @@ function maak3(){
 }
 
 /* ---------- niveau 4: elastisch of plastisch ---------- */
+function overrektScene(L0,u,blijf){var x=[130,300,470],sc=L4(40,50,560,50)+'<rect class="f-staal rand" x="40" y="40" width="520" height="10"/>';
+  [[L0,0,'zonder gewicht'],[L0+u,6,'veel gewicht'],[L0+blijf,0,'gewicht weer weg']].forEach(function(q,i){var yb=Y0+q[0]*PX*0.75;sc+=L4(x[i],50,x[i],Y0)+veerPad(x[i],Y0,yb,22)+(q[1]?gewichten(x[i],yb,q[1],''):'')+T(x[i],555,q[2],'t-vet','middle')+T(x[i],578,nl(q[0],1)+' cm','t','middle')});
+  return sc}
 function voorNa(voor,na){return T(170,110,'voor','t-vet','middle')+T(430,110,'na het loslaten','t-vet','middle')+L4(300,90,300,520,'raster')+voor+na}
 var VORMEN=[
  {t:'Je rekt een veer een klein stukje uit en laat hem los.',a:0,s:function(){return voorNa(L4(170,140,170,150)+veerPad(170,150,330,24),L4(430,140,430,150)+veerPad(430,150,330,24))},w:'De veer is na het loslaten weer even lang als eerst.'},
@@ -399,9 +368,7 @@ var VORMEN=[
 function maak4(){
   var soort=kies(['vorm','vorm','overrekt','elastiek']);
   if(soort==='overrekt'){
-    var L0=kies([8,10,12]),u=kies([12,14,16]),blijf=kies([1.5,2,2.5,3]),x=[130,300,470];
-    var sc=L4(40,50,560,50)+'<rect class="f-staal rand" x="40" y="40" width="520" height="10"/>';
-    [[L0,0,'zonder gewicht'],[L0+u,6,'veel gewicht'],[L0+blijf,0,'gewicht weer weg']].forEach(function(q,i){var yb=Y0+q[0]*PX*0.75;sc+=L4(x[i],50,x[i],Y0)+veerPad(x[i],Y0,yb,22)+(q[1]?gewichten(x[i],yb,q[1],''):'')+T(x[i],555,q[2],'t-vet','middle')+T(x[i],578,nl(q[0],1)+' cm','t','middle')});
+    var L0=kies([8,10,12]),u=kies([12,14,16]),blijf=kies([1.5,2,2.5,3]),sc=overrektScene(L0,u,blijf);
     return{scene:sc,tekst:'Een veer is zonder gewicht '+nl(L0,1)+' cm lang. Je hangt er veel te veel gewicht aan. Daarna haal je het gewicht weer weg.',opdracht:'Beantwoord de vraag en bereken hoeveel langer de veer blijvend is geworden.',gegevens:[],
       tip:'Vergelijk de eerste en de laatste veer.',velden:[{label:'Blijvend langer',eenheid:'cm',waarde:blijf,tol:0.05}],
       vragen:[{vraag:'Hoe is de veer vervormd?',opties:['Elastisch: hij krijgt zijn oude vorm terug.','Plastisch: hij blijft langer.'],goed:1}],
@@ -458,48 +425,6 @@ function maak5(){
     uitleg:['Je massa blijft overal 80 kg. Op '+p.naam+' is Fz = 80 × '+nl(p.g)+' = '+nl(80*p.g)+' N, op aarde 800 N.','De waarde van g hangt af van de massa en de grootte van de planeet of maan.']};
 }
 var MAAK={1:maak1,2:maak2,3:maak3,4:maak4,5:maak5};
-
-/* ---------- opgave tonen en nakijken ---------- */
-function toon(){
-  var t=S.taak;S.klaar=false;S.pogingen=0;S.keuzes=(t.vragen||[]).map(function(){return null});
-  $('tekening').innerHTML=t.scene;if(t.lens){LENS.x=t.lens.x;LENS.y=t.lens.y}lensZet(!!t.lens);
-  $('opgavekop').textContent='Opgave '+S.nr;$('tekst').textContent=t.tekst;$('opdracht').textContent=t.opdracht;
-  $('gegevens').innerHTML=(t.gegevens||[]).map(function(g){return '<div><dt>'+g[0]+'</dt><dd>'+g[1]+'</dd></div>'}).join('');
-  $('tip').textContent=t.tip||'';
-  $('invoer').innerHTML=(t.velden||[]).map(function(v,i){return '<label for="in'+i+'">'+v.label+' <span class="veld"><input id="in'+i+'" type="text" inputmode="decimal" autocomplete="off"> '+v.eenheid+'</span></label>'}).join('');
-  [].forEach.call($('invoer').querySelectorAll('input'),function(e){e.addEventListener('keydown',function(ev){if(ev.key==='Enter')controleer()})});
-  $('keuzes').innerHTML=(t.vragen||[]).map(function(v,j){return '<fieldset class="keuzegroep"><legend>'+v.vraag+'</legend><div class="keuzeknoppen">'+v.opties.map(function(o,i){return '<button type="button" class="knop stil" data-v="'+j+'" data-i="'+i+'" aria-pressed="false">'+o+'</button>'}).join('')+'</div></fieldset>'}).join('');
-  [].forEach.call($('keuzes').querySelectorAll('button'),function(b){b.addEventListener('click',function(){if(!S.klaar)kiesKeuze(+b.dataset.v,+b.dataset.i)})});
-  $('feedback').innerHTML='';$('toon').hidden=true;
-  $('controleer').disabled=false;$('controleer').className='knop hoofd';$('volgende').className='knop';$('doevoor').disabled=false;
-  $('bediening').textContent=(t.velden&&t.velden.length?'Vul je antwoorden in. Gebruik een komma of een punt voor decimalen. ':'')+(t.vragen&&t.vragen.length?'Kies bij elke vraag één antwoord.':'');
-  score();
-}
-function kiesKeuze(v,i){S.keuzes[v]=i;[].forEach.call($('keuzes').querySelectorAll('[data-v="'+v+'"]'),function(c){c.setAttribute('aria-pressed',String(+c.dataset.i===i))})}
-function score(){$('score').textContent='Goed: '+S.goed+' van '+S.gemaakt}
-function chips(c){return '<div class="chips">'+c.map(function(x){return '<span class="chip'+(x[1]?' ok':'')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+'</span>'}).join('')+'</div>'}
-function uitlegLijst(t){return '<ul class="uitleg"><li>'+t.uitleg.join('</li><li>')+'</li></ul>'}
-function sluitAf(){S.klaar=true;$('controleer').disabled=true;$('controleer').className='knop';$('volgende').className='knop hoofd';$('toon').hidden=true;$('doevoor').disabled=true;score()}
-function controleer(){
-  if(S.klaar||S.modus!=='oefenen')return;
-  var t=S.taak,c=[],i;
-  for(i=0;i<(t.velden||[]).length;i++)if(isNaN(getal('in'+i))){$('feedback').innerHTML='<p class="melding">Vul eerst alle vakjes in.</p>';return}
-  if(S.keuzes.some(function(k){return k===null})){$('feedback').innerHTML='<p class="melding">Kies eerst bij elke vraag een antwoord.</p>';return}
-  (t.velden||[]).forEach(function(v,i){c.push([v.label,Math.abs(getal('in'+i)-v.waarde)<=v.tol+1e-9])});
-  (t.vragen||[]).forEach(function(v,j){c.push([(t.vragen.length>1?'Vraag '+(j+1):'Antwoord'),S.keuzes[j]===v.goed])});
-  S.pogingen++;
-  if(c.every(function(x){return x[1]})){
-    if(S.pogingen===1)S.goed++;S.gemaakt++;
-    $('feedback').innerHTML=chips(c)+'<p class="melding goed">'+(S.pogingen===1?'✓ Goed, in één keer!':'✓ Goed!')+'</p>'+uitlegLijst(t)+(t.naGoed?t.naGoed():'');sluitAf();return;
-  }
-  var h=chips(c)+'<p class="melding"><b>✗ Nog niet goed.</b></p>';
-  for(i=0;i<c.length;i++)if(!c[i][1]){h+='<p class="melding">'+(t.tips[i]||'Kijk nog eens goed.')+'</p>';break}
-  $('feedback').innerHTML=h;$('toon').hidden=false;
-}
-function vulAntwoorden(){var t=S.taak;(t.velden||[]).forEach(function(v,i){$('in'+i).value=nl(v.waarde)});(t.vragen||[]).forEach(function(v,j){kiesKeuze(j,v.goed)})}
-function toonUitwerking(){if(S.klaar)return;vulAntwoorden();S.gemaakt++;$('feedback').innerHTML='<p class="melding">Zo had het moeten zijn:</p>'+uitlegLijst(S.taak);sluitAf()}
-function doeVoor(){if(S.klaar)return;vulAntwoorden();S.gemaakt++;$('feedback').innerHTML='<p class="melding">Zo los je deze opgave op:</p><ol class="uitleg"><li>'+(S.taak.tip?S.taak.tip+'</li><li>':'')+S.taak.uitleg.join('</li><li>')+'</li></ol><p class="melding">Probeer de volgende opgave zelf.</p>';sluitAf()}
-function nieuweOpgave(){S.taak=MAAK[S.niveau]();toon()}
 
 /* ---------- vrij proberen: twee veren, gewichtjes op een plank (zoals een practicumopstelling) ---------- */
 var VRIJVEREN=[
@@ -635,39 +560,240 @@ function uitlegScene(){var L0=10,c=1.5,t=statief(170)+'<rect class="f-staal rand
   [[170,2],[380,4]].forEach(function(q){var u=q[1]*0.5*c,yb=Y0+(L0+u)*PX;t+=veerPad(q[0],Y0,yb,24)+gewichten(q[0],yb,q[1],'')+T(q[0],yb+q[1]*9+34,q[1]+' × 50 g = '+nl(q[1]*0.5)+' N','t-vet','middle')+T(q[0],yb+q[1]*9+54,'uitrekking '+nl(u,1)+' cm','t','middle')});
   return t+T(480,140,'2× zoveel kracht','t-vet','middle')+T(480,160,'= 2× zoveel uitrekking','t-vet','middle')}
 
-/* ---------- tabbladen en niveaus ---------- */
-function zetModus(m,metHash){
-  S.modus=m;var oef=m==='oefenen',uit=m==='uitleg',vrij=m==='vrij';
-  [].forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',String(b.dataset.m===m));b.tabIndex=b.dataset.m===m?0:-1});
-  $('niveaus').hidden=!oef;$('blokUitleg').hidden=!uit;$('blokVrij').hidden=!vrij;
-  ['kop','tekst','opdracht','gegevens','tip','invoer','keuzes','knoppen','feedback'].forEach(function(id){$(id).hidden=!oef});
-  if(metHash){try{history.replaceState(null,'',oef?'#niveau'+S.niveau:'#'+m)}catch(e){}}
-  if(oef)nieuweOpgave();
-  else if(vrij){$('bediening').textContent='Sleep een gewichtje van de plank naar een veer. Met het toetsenbord: Tab naar een gewichtje en druk op 1 of 2 om het aan een veer te hangen, of op 0 om het terug te leggen.';lensZet(false);LENS.x=215;LENS.y=420;vrijTeken()}
-  else{lensZet(false);$('tekening').innerHTML=uitlegScene();$('bediening').textContent='Twee dezelfde veren. Rechts hangt 2× zoveel gewicht: de uitrekking is ook 2× zo groot.'}
+/* ---------- leerpad: rondes van 6, 5 foutloos = beheerst, hulp past zich aan (LABSTIJL §5) ---------- */
+var APP='veren-krachtmeters';
+function lees(k,f){try{var v=JSON.parse(localStorage.getItem(APP+'-'+k)||'null');return v==null?f:v}catch(e){return f}}
+function bewaar(k,v){try{localStorage.setItem(APP+'-'+k,JSON.stringify(v))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var LEVELS=[
+ {id:1,title:'Veer uitrekken',desc:'Lees de lengte af. Bereken de uitrekking en de kracht.',ex:'uitrekking = lengte − lengte zonder gewicht'},
+ {id:2,title:'Grafiek van een veer',desc:'Aflezen, voorspellen, slap of stug.',ex:'2× zoveel kracht → 2× zoveel uitrekking'},
+ {id:3,title:'Krachtmeter',desc:'Aflezen en de goede krachtmeter kiezen.',ex:'eerst: hoeveel newton is één streepje?'},
+ {id:4,title:'Elastisch of plastisch',desc:'Extra: komt de vorm terug?',ex:'veer, klei, deuk, elastiek'},
+ {id:5,title:'Zwaartekracht elders',desc:'Extra: g op de maan en de planeten.',ex:'op de maan is g = 1,6 N/kg'},
+ {id:6,title:'Alles door elkaar',desc:'Veren, grafieken en krachtmeters gemengd.',ex:'onderdeel 1, 2 en 3'}
+];
+MAAK[6]=function(){return MAAK[kies([1,2,3])]()};
+var ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+var PROG=lees('voortgang',{}),R=null;
+
+function info(label,html){return '<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>'}
+function caption(f,t){$('bediening').innerHTML=(f?'<div class="f">'+f+'</div>':'')+(t?'<div class="hand">'+t+'</div>':'')}
+function zetHash(h){try{history.replaceState(null,'',h||(location.pathname+location.search))}catch(e){}}
+function scoreZet(){var s=$('score'),aan=S.modus==='oefenen'&&!!R&&!R.klaar;s.hidden=!aan;if(aan)s.textContent=R.goed+' van '+(R.i+(S.klaar?1:0))+' foutloos'}
+
+function renderOefen(){
+  document.body.classList.toggle('vraag-actief',!!(R&&!R.klaar));scoreZet();
+  if(R&&R.klaar)return renderResultaat();
+  if(R){tekenTaak();return renderVraag()}
+  var next=LEVELS.filter(function(l){return !(PROG[l.id]&&PROG[l.id].mastered)})[0]||LEVELS[LEVELS.length-1];
+  lensZet(false);$('tekening').innerHTML=uitlegScene();
+  caption('Kies een onderdeel','Werk van boven naar beneden. In het beeld zie je de proef.');
+  $('blokOefen').innerHTML='<section class="card"><div class="kop"><h2>Leerpad</h2>'+info('Hoe werkt de hulp?',
+      '<p>Je begint <b>Met hulp</b>: de vraag gaat in stappen en bij elke stap staat een tip.</p><p>Gaat het goed, dan krijg je <b>Minder hulp</b> (de tip zit achter een knop) en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p><p>Kom je er niet uit? Klik op <b>Doe voor</b>. Die vraag telt dan niet als foutloos.</p>')+'</div>'+
+    '<p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
+    '<ol class="path">'+LEVELS.map(function(l){var p=PROG[l.id]||{};
+      return '<li class="'+(p.mastered?'mastered ':'')+(l===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':l.id)+'</span>'+
+        '<div class="lvtxt"><strong>'+l.title+'</strong><span class="small">'+l.desc+'</span><span class="ex">'+l.ex+'</span></div>'+
+        '<div class="lvact"><button type="button" class="btn sec" data-start="'+l.id+'" aria-label="Start '+esc(l.title)+'">Start</button><span class="small">'+(p.mastered?'beheerst':(p.best?'beste: '+p.best+' van '+ROUND_LEN:'nog niet gedaan'))+'</span></div></li>'}).join('')+'</ol>'+
+    '<p class="small">Een ronde is '+ROUND_LEN+' vragen. Heb je er '+MASTER+' in één keer goed, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>';
+  [].forEach.call($('blokOefen').querySelectorAll('[data-start]'),function(b){b.addEventListener('click',function(){startRonde(+b.dataset.start,true)})});
 }
-function kiesNiveau(n,metHash){S.niveau=n;S.nr=1;
-  [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
-  if(metHash){try{history.replaceState(null,'','#niveau'+n)}catch(e){}}
-  if(S.modus==='oefenen')nieuweOpgave()}
-[].forEach.call(document.querySelectorAll('.tab'),function(b){b.addEventListener('click',function(){zetModus(b.dataset.m,true)})});
-document.querySelector('.tabs').addEventListener('keydown',function(e){
-  var tabs=[].slice.call(document.querySelectorAll('.tab')),i=tabs.indexOf(document.activeElement),n;if(i<0)return;
+function startRonde(id,metHash){
+  R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};S.niveau=id;S.reeks=null;
+  if(metHash)zetHash('#niveau'+id);
+  nieuweVraag();
+}
+function nieuweVraag(){
+  S.taak=MAAK[R.level]();S.klaar=false;S.fout=false;S.stap=0;S.ant={};S.eind='';S.toonKnop=false;
+  S.keuzes=(S.taak.vragen||[]).map(function(){return null});S.nr=R.i+1;
+  tekenTaak();renderOefen();
+  var e=$('blokOefen').querySelector('input,.choice');if(e&&S.modus==='oefenen')e.focus({preventScroll:true});
+}
+function tekenTaak(){
+  var t=S.taak;$('tekening').innerHTML=t.scene;if(t.lens){LENS.x=t.lens.x;LENS.y=t.lens.y}lensZet(!!t.lens);
+  caption('',(t.lens?'Schuif het vergrootglas over de wijzer. ':'')+(t.velden&&t.velden.length?'Gebruik een komma of een punt voor decimalen.':'Kies bij elke vraag één antwoord.'));
+}
+/* een opgave bestaat uit stappen: eerst de invulvakken, dan de meerkeuzevragen; tips[k] hoort bij stap k */
+function stappen(t){return (t.velden||[]).map(function(v,i){return{soort:'veld',v:v,i:i}}).concat((t.vragen||[]).map(function(v,j){return{soort:'keuze',v:v,j:j}}))}
+function supportDots(){var i=SUPPORT.indexOf(R.support);return '<span class="sup" title="Hoeveel hulp je krijgt">'+[0,1,2].map(function(k){return '<i class="'+(k<=2-i?'on':'')+'"></i>'}).join('')+' '+SUP_LABEL[R.support]+'</span>'}
+function hint(tekst){
+  if(!tekst||R.support==='none')return '';
+  if(R.support==='medium')return '<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>'+tekst+'</p></div>';
+  return '<p class="hand">'+tekst+'</p>';
+}
+function veldHtml(st,k,af){var v=st.v,w=S.ant[k]!=null?S.ant[k]:'';
+  return '<label for="in'+k+'">'+v.label+'</label><input id="in'+k+'" type="text" inputmode="decimal" autocomplete="off" value="'+esc(w)+'"'+(af?' disabled':'')+'><span class="eenheid">'+v.eenheid+'</span>'}
+function keuzeHtml(st,k,af){var v=st.v,gekozen=S.keuzes[st.j];
+  return '<fieldset class="keuze"><legend>'+v.vraag+'</legend><div class="choices'+(v.opties.some(function(o){return o.length>28})?' kolom':'')+'">'+
+    v.opties.map(function(o,i){var c=af&&i===v.goed?' ok':(S.zelf&&gekozen===i?' gekozen':'');
+      return '<button type="button" class="choice'+c+'" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(gekozen===i)+'"'+(af?' disabled':'')+'>'+o+'</button>'}).join('')+'</div></fieldset>'}
+function renderVraag(){
+  var t=S.taak,L=LEVELS[R.level-1],st=stappen(t),zelf=R.support==='none';S.zelf=zelf;
+  var h='<div class="qhead"><span>'+L.id+'. '+L.title+' · vraag '+(R.i+1)+' van '+ROUND_LEN+'</span>'+supportDots()+'<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>';
+  h+='<section class="card"><p>'+t.tekst+'</p>'+((t.gegevens||[]).length?'<dl class="gegevens">'+t.gegevens.map(function(g){return '<div><dt>'+g[0]+'</dt><dd>'+g[1]+'</dd></div>'}).join('')+'</dl>':'')+
+     '<div class="prompt"><div class="ask">'+t.opdracht+'</div></div>'+(R.support==='full'&&t.tip?'<p class="hand">'+t.tip+'</p>':'')+'</section>';
+  if(zelf&&!S.klaar){
+    h+='<section class="card step"><h3><span class="num">1</span>Jouw antwoorden</h3><form id="fAll" class="step" novalidate>'+
+      st.map(function(s,k){return s.soort==='veld'?'<div class="inrow">'+veldHtml(s,k,false)+'</div>':keuzeHtml(s,k,false)}).join('')+
+      '<div class="actions"><button class="btn">Controleer</button></div></form><div class="fb" id="fbAll" aria-live="polite"></div></section>';
+  }else{
+    var tot=S.klaar?st.length:Math.min(S.stap,st.length-1);
+    for(var k=0;k<=tot&&k<st.length;k++){var s=st[k],af=S.klaar||k<S.stap;
+      h+='<section class="card step enkel'+(af?' done':'')+'"><h3><span class="num">'+(k+1)+'</span>'+(s.soort==='veld'?s.v.label:(st.length>1?'Vraag':'Kies'))+'</h3>'+
+        (af?'':hint(t.tips&&t.tips[k]))+
+        (s.soort==='veld'?'<form class="inrow" data-k="'+k+'" novalidate>'+veldHtml(s,k,af)+(af?'':'<button class="btn">Controleer</button>')+'</form>':keuzeHtml(s,k,af))+
+        '<div class="fb" id="fb'+k+'" aria-live="polite"></div></section>';
+    }
+  }
+  h+=S.klaar?'<section class="card" id="eind">'+S.eind+'</section>':
+    '<div class="actions" id="acties"><button type="button" class="btn sec" id="doevoor">Doe voor</button>'+(S.toonKnop?'<button type="button" class="btn sec" id="toon">Toon uitwerking</button>':'')+'<button type="button" class="btn sec" id="opnieuw">Opnieuw</button></div>';
+  $('blokOefen').innerHTML=h;scoreZet();
+  var B=$('blokOefen');
+  $('stop').addEventListener('click',function(){R=null;S.taak=null;zetHash('');renderOefen()});
+  [].forEach.call(B.querySelectorAll('[data-hint]'),function(b){b.addEventListener('click',function(){b.nextElementSibling.hidden=false;R.hints++;b.remove()})});
+  [].forEach.call(B.querySelectorAll('form.inrow[data-k]'),function(f){f.addEventListener('submit',function(e){e.preventDefault();controleerStap(+f.dataset.k)})});
+  [].forEach.call(B.querySelectorAll('.choice:not([disabled])'),function(b){b.addEventListener('click',function(){kiesStap(+b.dataset.k,+b.dataset.i,b)})});
+  if($('fAll'))$('fAll').addEventListener('submit',function(e){e.preventDefault();controleer()});
+  if($('doevoor'))$('doevoor').addEventListener('click',doeVoor);
+  if($('toon'))$('toon').addEventListener('click',toonUitwerking);
+  if($('opnieuw'))$('opnieuw').addEventListener('click',function(){S.stap=0;S.ant={};S.keuzes=S.keuzes.map(function(){return null});renderVraag()});
+  if($('verder'))$('verder').addEventListener('click',volgende);
+}
+function fout(fbId,tekst){S.fout=true;var fb=$(fbId);fb.className='fb bad';fb.innerHTML='<b>Niet goed.</b> '+tekst;
+  if(!S.toonKnop){S.toonKnop=true;var a=$('acties');if(a&&!$('toon')){var b=document.createElement('button');b.type='button';b.className='btn sec';b.id='toon';b.textContent='Toon uitwerking';b.addEventListener('click',toonUitwerking);a.insertBefore(b,$('opnieuw'))}}}
+function controleerStap(k){
+  if(S.klaar)return;var s=stappen(S.taak)[k],w=getal('in'+k),fb=$('fb'+k);
+  if(isNaN(w)){fb.className='fb hint';fb.textContent='Vul eerst een getal in.';return}
+  if(Math.abs(w-s.v.waarde)>s.v.tol+1e-9)return fout('fb'+k,(S.taak.tips[k]||'Kijk nog eens goed.'));
+  S.ant[k]=$('in'+k).value;volgendeStap(k);
+}
+function kiesStap(k,i,b){
+  if(S.klaar)return;var s=stappen(S.taak)[k];
+  if(S.zelf){kiesKeuze(s.j,i);return}
+  if(i!==s.v.goed){b.classList.add('no');b.disabled=true;return fout('fb'+k,(S.taak.tips[k]||'Kies een ander antwoord.'))}
+  S.keuzes[s.j]=i;volgendeStap(k);
+}
+function volgendeStap(k){
+  var st=stappen(S.taak);S.stap=k+1;
+  if(S.stap>=st.length)return klaarGoed();
+  renderVraag();var e=$('in'+S.stap)||$('blokOefen').querySelector('.choice:not([disabled])');if(e)e.focus({preventScroll:true});
+}
+function kiesKeuze(j,i){S.keuzes[j]=i;[].forEach.call($('blokOefen').querySelectorAll('.choice'),function(c){var s=stappen(S.taak)[+c.dataset.k];if(s.j===j)c.setAttribute('aria-pressed',String(+c.dataset.i===i))})}
+function chips(c){return '<div class="chips">'+c.map(function(x){return '<span class="chip'+(x[1]?' ok':'')+'">'+(x[1]?'✓ ':'✗ ')+x[0]+'</span>'}).join('')+'</div>'}
+function uitlegLijst(t,ol){var tag=ol?'ol':'ul';return '<'+tag+' class="uitleg-lijst"><li>'+t.uitleg.join('</li><li>')+'</li></'+tag+'>'}
+/* Zelfstandig: alles in één keer nakijken, zoals vroeger */
+function controleer(){
+  if(S.klaar||S.modus!=='oefenen'||!R)return;
+  var t=S.taak,st=stappen(t),c=[],fb=$('fbAll')||$('fb'+S.stap);
+  if(!S.zelf){var k=S.stap;if(st[k]&&st[k].soort==='veld')controleerStap(k);return}
+  for(var i=0;i<st.length;i++){if(st[i].soort==='veld'&&isNaN(getal('in'+i))){fb.className='fb hint';fb.textContent='Vul eerst alle vakjes in.';return}}
+  if(S.keuzes.some(function(x){return x===null})){fb.className='fb hint';fb.textContent='Kies eerst bij elke vraag een antwoord.';return}
+  st.forEach(function(s,k){if(s.soort==='veld'){S.ant[k]=$('in'+k).value;c.push([s.v.label,Math.abs(getal('in'+k)-s.v.waarde)<=s.v.tol+1e-9])}
+    else c.push([(t.vragen.length>1?'Vraag '+(s.j+1):'Antwoord'),S.keuzes[s.j]===s.v.goed])});
+  if(c.every(function(x){return x[1]}))return klaarGoed();
+  var eerste=0;while(c[eerste][1])eerste++;
+  fout('fbAll',chips(c)+'<p>'+(t.tips[eerste]||'Kijk nog eens goed.')+'</p>');
+}
+function afronden(schoon,kop){
+  S.klaar=true;R.res.push({ok:schoon,t:S.taak.opdracht});if(schoon)R.goed++;else R.fout++;
+  var melding=adapt(schoon),laatste=R.i===ROUND_LEN-1;
+  S.eind=kop+melding+'<div class="actions"><button type="button" class="btn" id="verder">'+(laatste?'Bekijk je resultaat':'Volgende vraag →')+'</button></div>';
+  renderVraag();document.body.classList.remove('vraag-actief');var v=$('verder');if(v)v.focus({preventScroll:true});
+}
+function klaarGoed(){var t=S.taak;afronden(!S.fout,'<div class="fb good"><b>Goed!</b>'+(S.fout?'':' In één keer.')+uitlegLijst(t)+'</div>'+(t.naGoed?'<div class="meetreeks">'+t.naGoed()+'</div>':''))}
+function vulAntwoorden(){var t=S.taak;stappen(t).forEach(function(s,k){if(s.soort==='veld')S.ant[k]=nl(s.v.waarde);else S.keuzes[s.j]=s.v.goed})}
+function toonUitwerking(){if(S.klaar)return;vulAntwoorden();S.fout=true;afronden(false,'<div class="fb info"><b>Zo had het moeten zijn:</b>'+uitlegLijst(S.taak)+'</div>')}
+function doeVoor(){if(S.klaar)return;vulAntwoorden();S.fout=true;
+  afronden(false,'<div class="fb info"><b>Zo los je deze opgave op:</b><ol class="uitleg-lijst">'+(S.taak.tip?'<li>'+S.taak.tip+'</li>':'')+'<li>'+S.taak.uitleg.join('</li><li>')+'</li></ol><p>Probeer de volgende opgave zelf.</p></div>')}
+function adapt(schoon){
+  var i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;var nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return '<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>'+SUP_LABEL[R.support]+'</b>.</div>'}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return '<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>'+SUP_LABEL[R.support]+'</b>.</div>'}}
+  return '';
+}
+function volgende(){R.i++;if(R.i>=ROUND_LEN){R.klaar=true;bewaarRonde();S.taak=null;renderOefen();window.scrollTo({top:0})}else nieuweVraag()}
+function bewaarRonde(){var p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG)}
+function renderResultaat(){
+  var L=LEVELS[R.level-1];
+  $('blokOefen').innerHTML='<section class="card"><h2>Resultaat: '+L.title+'</h2>'+
+    '<div class="sumgrid"><div><b>'+R.goed+'</b>goed</div><div><b>'+R.fout+'</b>met een fout</div><div><b>'+R.hints+'</b>hints</div></div>'+
+    (R.goed>=MASTER?'<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>':'<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt '+MASTER+' van de '+ROUND_LEN+' vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>')+
+    '<ul class="reslist">'+R.res.map(function(r){return '<li><span class="mk '+(r.ok?'ok':'no')+'">'+(r.ok?'✓':'✗')+'</span>'+esc(r.t)+'</li>'}).join('')+'</ul>'+
+    '<div class="actions"><button type="button" class="btn" id="terug">Naar het leerpad</button><button type="button" class="btn sec" id="nogeens">Nog een keer</button></div></section>';
+  $('terug').addEventListener('click',function(){R=null;zetHash('');renderOefen()});
+  $('nogeens').addEventListener('click',function(){startRonde(R.level,true)});
+}
+
+/* ---------- uitleg: stap voor stap, het beeld loopt mee ---------- */
+function sceneTweeVeren(c,a,b){return grafiek(90,520,440,420,8,12,1,2,[{f:function(F){return F*a},kleur:'var(--k1)',label:'slappe veer',punten:[[2,2*a],[4,4*a]],dy:-6},{f:function(F){return F*b},kleur:'var(--k2)',label:'stugge veer',punten:[[2,2*b],[4,4*b],[6,6*b]],dy:-6}],c)}
+var WALK=[
+ {t:'1. Een veer rekt uit',p:'Hang je gewichtjes aan een spiraalveer, dan wordt hij langer. De <b>uitrekking</b> is hoeveel centimeter hij langer wordt: lengte nu − lengte zonder gewicht.',
+  s:function(){return sceneVeer(10,3,3,100)},f:'13,0 cm − 10,0 cm = 3,0 cm',c:'De veer was zonder gewicht 10,0 cm. Nu is hij 13,0 cm.'},
+ {t:'2. Twee keer zoveel kracht',p:'Hang je er 2× zoveel gewicht aan, dan wordt de uitrekking ook 2× zo groot. Dat heet <b>recht evenredig</b>.',
+  s:uitlegScene,f:'2× zoveel kracht = 2× zoveel uitrekking',c:'Twee dezelfde veren. Rechts hangt 2× zoveel gewicht.'},
+ {t:'3. De grafiek',p:'Zet je de metingen in een grafiek, dan krijg je een <b>rechte lijn door de oorsprong</b>. Zo herken je een recht evenredig verband.',
+  s:function(){return grafiek(90,520,440,420,8,12,1,2,[{f:function(F){return F*1.5},kleur:'var(--kracht)',punten:[[2,3],[4,6],[6,9]]}],'Grafiek van een veer')},f:'rechte lijn door (0, 0)',c:'Bij 0 N is de uitrekking 0 cm. Bij 4 N is hij 6 cm.'},
+ {t:'4. Slap of stug',p:'Een <b>slappe veer</b> rekt makkelijk uit. Een <b>stugge veer</b> rekt moeilijk uit. De lijn van de stugge veer loopt minder steil.',
+  s:function(){return sceneTweeVeren('Twee veren vergeleken',2,0.6)},f:'stug = minder steil',c:'Bij 4 N rekt de slappe veer 8 cm uit, de stugge maar 2,4 cm.'},
+ {t:'5. De krachtmeter',p:'In een krachtmeter zit een veer. Een ander woord is <b>veerunster</b>. Kijk eerst hoeveel newton één klein streepje is. Tel dan de streepjes tot de wijzer.',
+  s:function(){LENS.x=248;LENS.y=90+20+23*6;lensZet(true);return kmeter(240,90,5,0.1,2.3,blokje(''))},f:'1 streepje = 0,1 N → 2,3 N',c:'Het vergrootglas staat op de wijzer. Je kunt het verschuiven.'},
+ {t:'6. Kies de goede krachtmeter',p:'Reken eerst uit hoe groot de kracht ongeveer is. Kies dan de krachtmeter met het <b>kleinste bereik</b> dat nog groot genoeg is. Dan meet je het nauwkeurigst.',
+  s:function(){var sc='';[METERS[0],METERS[2],METERS[4]].forEach(function(m,i){sc+=kmeter(120+i*180,70,m.R,m.d,null,null)+T(120+i*180,520,'krachtmeter '+'ABC'[i],'t-vet','middle')});return sc},f:'300 g → 3 N → krachtmeter B (5 N)',c:'A is te klein. Met C meet je minder nauwkeurig.'},
+ {t:'7. Zwaartekracht berekenen',p:'Reken gram eerst om naar kilogram: deel door 1000. Gebruik dan <b>F<sub>z</sub> = m × g</b>, met g = 10 N/kg op aarde.',
+  s:function(){return kmeter(240,90,5,0.1,2.5,blokje('250 g'))},f:'250 g = 0,25 kg → 0,25 × 10 = 2,5 N',c:'De krachtmeter wijst ook 2,5 N aan.'},
+ {t:'8. Elastisch of plastisch',p:'Krijgt een voorwerp zijn oude vorm terug, dan is de vervorming <b>elastisch</b>. Blijft de vorm anders, dan is ze <b>plastisch</b>. Een overrekte veer blijft langer.',
+  s:function(){return overrektScene(10,14,2)},f:'10,0 cm → 12,0 cm: plastisch',c:'De veer is overrekt. Hij wordt niet meer zo kort als eerst.'},
+ {t:'9. Zwaartekracht elders',p:'Op de maan is g veel kleiner: 1,6 N/kg. Je <b>massa</b> blijft overal hetzelfde. De <b>zwaartekracht</b> op je verandert wel.',
+  s:function(){return planeetAchtergrond(PLAATSEN[1])+'<rect class="f-karton rand" x="250" y="470" width="100" height="80" rx="8"/>'+T(300,515,'80 kg','t-vet','middle')},f:'80 kg × 1,6 N/kg = 128 N',c:'Op aarde is dat 80 × 10 = 800 N. De massa blijft 80 kg.'}
+];
+var W=0,speel=null;
+function stopSpelen(){if(speel){clearTimeout(speel);speel=null}}
+function renderUitleg(){
+  var w=WALK[W];
+  $('walk').innerHTML='<div class="kop"><h2>Stap voor stap</h2>'+info('Waarom g = 10 N/kg?','<p>Precies is g op aarde 9,8 N/kg. In je boek en in dit lab reken je met 10 N/kg. Dat rekent makkelijker en het verschil is klein.</p>')+'</div>'+
+    '<div class="wprog">Stap '+(W+1)+' van '+WALK.length+'<span class="wdots">'+WALK.map(function(_,i){return '<button type="button" aria-label="Stap '+(i+1)+'" class="'+(i<W?'done ':'')+(i===W?'on':'')+'" data-w="'+i+'"></button>'}).join('')+'</span></div>'+
+    '<div class="wstep"><h3>'+w.t+'</h3><p>'+w.p+'</p></div>'+
+    '<div class="actions"><button type="button" class="btn sec" id="wvor"'+(W===0?' disabled':'')+'>← Vorige</button><button type="button" class="btn" id="wvol"'+(W===WALK.length-1?' disabled':'')+'>Volgende →</button>'+
+    '<button type="button" class="btn sec" id="wspeel" aria-pressed="'+(!!speel)+'">'+(speel?'Pauzeren':'▶ Speel alles af')+'</button></div>';
+  lensZet(false);$('tekening').innerHTML=w.s();caption(w.f,w.c);
+  $('wvor').addEventListener('click',function(){stopSpelen();gaNaar(W-1)});
+  $('wvol').addEventListener('click',function(){stopSpelen();gaNaar(W+1)});
+  [].forEach.call($('walk').querySelectorAll('[data-w]'),function(b){b.addEventListener('click',function(){stopSpelen();gaNaar(+b.dataset.w)})});
+  $('wspeel').addEventListener('click',function(){
+    if(speel){stopSpelen();renderUitleg();return}
+    if(W===WALK.length-1)W=0;
+    var door=function(){speel=setTimeout(function(){if(S.modus!=='uitleg'||document.hidden){stopSpelen();return}if(W<WALK.length-1){W++;door();renderUitleg()}else{stopSpelen();renderUitleg()}},6000)};
+    door();renderUitleg();$('wspeel').focus();
+  });
+}
+function gaNaar(i){W=Math.max(0,Math.min(WALK.length-1,i));renderUitleg()}
+document.addEventListener('keydown',function(e){if(S.modus!=='uitleg'||(e.target.closest&&e.target.closest('input,select,textarea,#veld')))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1){stopSpelen();gaNaar(W+1)}else if(e.key==='ArrowLeft'&&W>0){stopSpelen();gaNaar(W-1)}});
+
+/* ---------- tabbladen ---------- */
+function zetModus(m,metHash){
+  S.modus=m;var oef=m==='oefenen',uit=m==='uitleg',vrij=m==='vrij';if(!uit)stopSpelen();
+  [].forEach.call(document.querySelectorAll('nav.tabs [role=tab]'),function(b){b.setAttribute('aria-selected',String(b.dataset.m===m));b.tabIndex=b.dataset.m===m?0:-1});
+  $('blokOefen').hidden=!oef;$('blokUitleg').hidden=!uit;$('blokVrij').hidden=!vrij;
+  if(!oef)document.body.classList.remove('vraag-actief');scoreZet();
+  if(metHash)zetHash(oef?(R&&!R.klaar?'#niveau'+R.level:''):'#'+m);
+  if(oef)renderOefen();
+  else if(vrij){caption('Twee veren en een plank met gewichtjes','Sleep een gewichtje naar een veer. De meetpunten komen in de grafiek.');lensZet(false);LENS.x=215;LENS.y=420;vrijTeken()}
+  else renderUitleg();
+}
+function kiesNiveau(n,metHash){if(S.modus!=='oefenen')zetModus('oefenen',false);startRonde(n,metHash)}
+[].forEach.call(document.querySelectorAll('nav.tabs [role=tab]'),function(b){b.addEventListener('click',function(){zetModus(b.dataset.m,true)})});
+document.querySelector('nav.tabs').addEventListener('keydown',function(e){
+  var tabs=[].slice.call(document.querySelectorAll('nav.tabs [role=tab]')),i=tabs.indexOf(document.activeElement),n;if(i<0)return;
   if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else return;
   e.preventDefault();tabs[n].click();tabs[n].focus()});
-[].forEach.call(document.querySelectorAll('.niveau'),function(b){b.addEventListener('click',function(){kiesNiveau(+b.dataset.n,true)})});
-$('controleer').addEventListener('click',controleer);
-$('toon').addEventListener('click',toonUitwerking);
-$('doevoor').addEventListener('click',doeVoor);
-$('opnieuw').addEventListener('click',function(){if(S.klaar)nieuweOpgave();else toon()});
-$('volgende').addEventListener('click',function(){S.nr++;nieuweOpgave()});
 (function(){var n=$('vervolg');if(n&&/claude/i.test(location.hostname))n.hidden=true})();
-var h=location.hash||'',m=/^#niveau([1-5])$/.exec(h);
-S.niveau=m?+m[1]:1;[].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===S.niveau))});
-zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
-window.VK={S:S,maak:MAAK,nieuw:nieuweOpgave,controleer:controleer,kies:kiesKeuze,modus:zetModus,niveau:kiesNiveau,vrij:vrijTeken};
+var h=location.hash||'',m=/^#niveau([1-6])$/.exec(h);
+if(m){zetModus('oefenen',false);startRonde(+m[1],false)}
+else zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
+window.VK={S:S,maak:MAAK,nieuw:function(){if(!R)startRonde(S.niveau||1,false);else nieuweVraag()},controleer:controleer,kies:kiesKeuze,modus:zetModus,niveau:kiesNiveau,vrij:vrijTeken,start:startRonde,ronde:function(){return R}};
 })();
-
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
 <script src="../../terug.js" defer></script>
