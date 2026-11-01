@@ -1,0 +1,293 @@
+{
+  "profile": "cozy-trial",
+  "source": "bronnen/rekenhuis/assets/generate-cozy.mjs",
+  "origin": "Eigen vectorillustraties, voortgebouwd op generate-assets.mjs; geen externe beelden.",
+  "projection": "screenX=(x-y)*40; screenY=(x+y)*20-z",
+  "size": {
+    "width": 320,
+    "height": 320
+  },
+  "viewBox": [
+    -160,
+    -180,
+    320,
+    320
+  ],
+  "anchor": {
+    "x": 160,
+    "y": 180
+  },
+  "light": "linksboven; zijvlakken worden na geometrische rotatie belicht",
+  "items": [
+    {
+      "id": "chair",
+      "asset": "cozy-chair",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 70,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-chair-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-chair-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-chair-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-chair-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "asset": "cozy-desk",
+      "footprint": [
+        2,
+        1
+      ],
+      "height": 57,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-desk-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-desk-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-desk-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-desk-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "plant",
+      "asset": "cozy-plant",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 95,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-plant-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-plant-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-plant-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-plant-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "bed",
+      "asset": "cozy-bed",
+      "footprint": [
+        1,
+        2
+      ],
+      "height": 63,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-bed-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-bed-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-bed-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-bed-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "cabinet",
+      "asset": "cozy-cabinet",
+      "footprint": [
+        2,
+        1
+      ],
+      "height": 120,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-cabinet-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-cabinet-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-cabinet-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-cabinet-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "asset": "cozy-lamp",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 115,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-lamp-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-lamp-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-lamp-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-lamp-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "sofa",
+      "asset": "cozy-sofa",
+      "footprint": [
+        2,
+        1
+      ],
+      "height": 65,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-sofa-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-sofa-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-sofa-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-sofa-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "rug",
+      "asset": "cozy-rug",
+      "footprint": [
+        3,
+        2
+      ],
+      "height": 2,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-rug-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-rug-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-rug-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-rug-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "side-table",
+      "asset": "cozy-side-table",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 38,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-side-table-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-side-table-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-side-table-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-side-table-3.svg"
+        }
+      ]
+    },
+    {
+      "id": "wall-art",
+      "asset": "cozy-wall-art",
+      "footprint": [
+        2,
+        1
+      ],
+      "height": 115,
+      "views": [
+        {
+          "rotation": 0,
+          "href": "assets/cozy-trial/cozy-wall-art-0.svg"
+        },
+        {
+          "rotation": 1,
+          "href": "assets/cozy-trial/cozy-wall-art-1.svg"
+        },
+        {
+          "rotation": 2,
+          "href": "assets/cozy-trial/cozy-wall-art-2.svg"
+        },
+        {
+          "rotation": 3,
+          "href": "assets/cozy-trial/cozy-wall-art-3.svg"
+        }
+      ]
+    }
+  ]
+}

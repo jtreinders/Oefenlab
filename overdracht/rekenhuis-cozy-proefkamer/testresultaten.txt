@@ -1,0 +1,4 @@
+390px: kopen, plaatsen, vier rotaties, verplaatsen, overlap afgewezen, opbergen, bewaren, herladen, export/import, standaardweergave: OK
+768px: kopen, plaatsen, vier rotaties, verplaatsen, overlap afgewezen, opbergen, bewaren, herladen, export/import, standaardweergave: OK
+1280px: kopen, plaatsen, vier rotaties, verplaatsen, overlap afgewezen, opbergen, bewaren, herladen, export/import, standaardweergave: OK
+Geen browserfouten, HTTP-fouten of horizontale overflow. Chromium 129.0.6668.29, Linux, DPR 1.
