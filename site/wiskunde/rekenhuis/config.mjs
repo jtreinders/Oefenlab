@@ -3,8 +3,8 @@ import {outdoorCatalog,outdoorProjects} from './estate-config.mjs';
 export const rules = Object.freeze({startCoins:25, answers:{below:1,appropriate:2,above:3},
   completed:5,perfect:5,mastery:20,boostedRelations:['appropriate','above'],
   boosters:{double:{name:'×2-booster',multiplier:2,series:1,price:12},triple:{name:'×3-booster',multiplier:3,series:1,price:24}}});
-export const styles = ['cozy-nature','scandinavisch','industrieel','modern','klassiek','bohemian','landelijk','retro','japandi','hardcore-gaming','neon-cyber'];
-export const collections = {'cozy-nature':'Cozy & Nature','hardcore-gaming':'Hardcore Gaming'};
+export const styles = ['cozy-nature','scandinavisch','industrieel','modern','klassiek','bohemian','landelijk','retro','japandi','hardcore-gaming','neon-cyber','urban-street'];
+export const collections = {'cozy-nature':'Cozy & Nature','hardcore-gaming':'Hardcore Gaming','urban-street':'Urban & Street'};
 export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur',garden:'Tuin & buiten',play:'Buitenspelen','outdoor-water':'Water in de tuin'};
 export const catalogCollections={...collections,garden:'Tuin & buiten'};
 const item=(id,name,price,width,depth,category,asset,height,layer='furniture')=>({id,name,price,width,depth,category,asset,height,layer});
@@ -33,9 +33,14 @@ const gaming=[
  item('gaming-sofa','Gamingbank',18,2,1,'seating','gaming-sofa',65),
  item('gaming-wall-art','E-sports-wanddecoratie',10,2,1,'decor','gaming-wall-art',115,'wall')
 ];
-export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.map(i=>({...i,style:'hardcore-gaming'}))].map(i=>Object.freeze({
+const urban=[
+ item('urban-desk','Industrieel bureau',16,2,1,'tables','urban-desk',86),
+ item('urban-shelf','Stalen boekenkast',14,2,1,'storage','urban-shelf',118),
+ item('urban-sofa','Petrolkleurige bank',20,2,1,'seating','urban-sofa',70)
+];
+export const catalog = [...urban.map(i=>({...i,style:'urban-street'})),...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.map(i=>({...i,style:'hardcore-gaming'}))].map(i=>Object.freeze({
  ...i,kind:'furniture',locations:['indoor'],rotations:i.layer==='wall'?[0,3]:[0,1,2,3],variants:['standaard'],assetVersion:2,
- visual:{views:[0,1,2,3].map(r=>`assets/${i.asset}-${r}.svg`),size:{width:320,height:320},anchor:{x:160,y:180},
+ visual:{views:[0,1,2,3].map(r=>i.style==='urban-street'?`assets/urban-trial/${i.asset}-${r}.svg`:`assets/${i.asset}-${r}.svg`),size:{width:320,height:320},anchor:{x:160,y:180},
  animation:i.category==='lighting'?{kind:'light',duration:1200}:null}
 }));
 catalog.push(...outdoorCatalog);
