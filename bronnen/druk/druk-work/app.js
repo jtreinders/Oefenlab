@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('nl-NL',{maximumSignificantDigits:6}).format(n),parse=s=>/^[-+]?\d*(?:[.,]\d+)?$/.test(String(s).trim())&&String(s).trim()!==''?Number(String(s).trim().replace(',','.')):NaN;
 const pressure=(F,A)=>F/(A/10000),topics=['Kracht en oppervlakte','Rekenen met druk','Eenheden omrekenen','Druk in de praktijk'],goals=['Kracht en oppervlakte','Druk berekenen','Eenheden','Toepassen'];
 const lessons=[
-['Een kracht kan een materiaal vervormen. Vergelijk steeds hetzelfde materiaal onder dezelfde omstandigheden.','De oranje pijl stelt de kracht voor. Bij dezelfde oppervlakte geeft een grotere kracht een grotere druk.','De blauwe lijn stelt het contactoppervlak voor. Dezelfde kracht over een groter oppervlak geeft een kleinere druk.','Druk combineert beide: p = F / A. Twee keer zoveel kracht én twee keer zoveel oppervlakte geven dezelfde druk.'],
+['Een kracht kan een materiaal vervormen. Hoe groot dat vervormend effect is, hangt af van twee dingen: de grootte van de kracht en de grootte van het oppervlak. Vergelijk steeds hetzelfde materiaal onder dezelfde omstandigheden.','De oranje pijl stelt de kracht voor. Bij dezelfde oppervlakte geeft een grotere kracht een grotere druk.','De blauwe lijn stelt het contactoppervlak voor. Dezelfde kracht over een groter oppervlak geeft een kleinere druk.','Druk combineert beide: p = F / A. Twee keer zoveel kracht én twee keer zoveel oppervlakte geven dezelfde druk.'],
 ['Druk is kracht per oppervlakte-eenheid. We gebruiken het symbool p.','Bereken druk met p = F / A. Bij 200 N op 100 cm² is p = 2 N/cm².','Zoek je de kracht? Gebruik F = p · A. Zoeken we de oppervlakte, dan is A = F / p.','Controleer de eenheden. N en cm² leveren N/cm². N en m² leveren Pa, want 1 Pa = 1 N/m².'],
 ['Een vierkante meter bevat 100 × 100 = 10.000 vierkante centimeter. Dus 1 m² = 10.000 cm².','Voor dezelfde kracht is het getal voor de oppervlakte in m² 10.000 keer kleiner dan in cm².','Daarom is het drukgetal in Pa 10.000 keer groter: 1 N/cm² = 10.000 Pa.','Van N/cm² naar Pa: × 10.000. Van Pa naar N/cm²: ÷ 10.000. Bijvoorbeeld 2 N/cm² = 20.000 Pa.'],
 ['Sneeuwschoenen verdelen dezelfde kracht over meer sneeuw. De gemiddelde druk wordt kleiner.','Een brede fundering verdeelt de kracht van een gebouw over een groter oppervlak. De druk op de grond wordt kleiner.','Een scherp mes of een smalle punt heeft een klein contactoppervlak. Bij dezelfde kracht is de druk groter.','Kijk altijd naar de totale contactoppervlakte én de kracht. Alleen een grotere massa vertelt nog niet welke situatie de grootste druk geeft.']];
@@ -48,6 +48,98 @@ $('inputMode').onchange=()=>{const next=$('inputMode').value;['A','B'].forEach(k
 $('context').onchange=()=>{context=$('context').value;const pointed=context==='knife'||context==='pin';if(pointed&&inputMode==='mass'){$('inputMode').value='force';$('inputMode').onchange();}$('inputMode').disabled=pointed;$('contextNote').textContent=pointed?'Vergelijk twee contactvlakken onder dezelfde aangelegde kracht. De vorm is schematisch.':context==='snow'?'Vergelijk de totale oppervlakte van twee schoenen met die van twee sneeuwschoenen.':context==='foundation'?'Vergelijk twee funderingen die dezelfde kracht over een andere oppervlakte verdelen.':'Vergelijk twee blokken op hetzelfde materiaal.';const values=pointed?[20,1,.02]:context==='snow'?[600,300,1200]:context==='foundation'?[100000,10000,40000]:[200,100,200];$('sameForce').checked=true;$('forceB').disabled=true;['A','B'].forEach((k,i)=>{$('force'+k).value=String(values[0]/(inputMode==='mass'?10:1));$('area'+k).value=String(values[i+1]);$('unit'+k).value='cm2';units[k]='cm2';});apply();};
 $('saveTrial').onclick=()=>{if(dirty)return;history.push({...c});if(history.length>5)history.shift();historyRender();feedback('Vergelijking toegevoegd aan de tabel.');};$('clearTrials').onclick=()=>{history=[];historyRender();feedback('De vergelijkingstabel is leeg.');};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();stopLesson();}});
-window.Druk={model:{pressure,parse},select,mode:setMode,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,task,solved,assisted,stats,fraction,running,dirty,history}))};select(0);setMode('explain');
+/* ---------- leerpad: één ronde = alle opgaven van een onderwerp, hulp past zich aan (LABSTIJL §5) ----------
+   Een laag om de bestaande oefeningen heen. Zonder ronde (en in de tests) werkt alles zoals voorheen. */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+const PAD_DESC=['Wat gebeurt er met de druk als kracht of oppervlakte verandert?','Bereken p = F / A, F = p · A en A = F / p.','Van N/cm² naar Pa en terug.','Sneeuwschoenen, fundering, mes en punaise.'];
+const PAD_EX=['twee keer zoveel kracht: twee keer zoveel druk','p = F / A','1 N/cm² = 10.000 Pa','druk klein houden of juist groot maken'];
+let ronde=null,pad={};
+try{const p=JSON.parse(localStorage.getItem('druk-voortgang')||'{}');if(p&&typeof p==='object')pad=p;}catch{}
+const bewaarPad=()=>{try{localStorage.setItem('druk-voortgang',JSON.stringify(pad));}catch{}};
+const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const info=(label,html)=>'<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>';
+const rondeLen=t=>bank[t].length,beheerst=t=>bank[t].length-1;
+const inRonde=()=>mode==='practice'&&ronde&&!ronde.klaar;
+function oefStaat(){
+ const oef=mode==='practice',leeg=oef&&(!ronde||ronde.klaar);
+ $('leerpad').hidden=!leeg;$('taakblok').hidden=leeg;$('rondekop').hidden=!inRonde();$('topics').hidden=oef;document.body.classList.toggle('leerpad-actief',leeg);
+ ['level'].forEach(id=>$(id).hidden=!!inRonde());document.querySelector('label[for="level"]').hidden=!!inRonde();
+ if(leeg)(ronde?renderResultaat:renderLeerpad)();else if(inRonde())rondeUI();
+}
+function renderLeerpad(){
+ const next=topics.find((t,i)=>!(pad[i]&&pad[i].mastered))||topics[topics.length-1];
+ $('leerpad').innerHTML='<div class="kop"><h2>Leerpad</h2>'+info('Hoe werkt de hulp?','<p>Je begint <b>Met hulp</b>: de hint staat bij de opgave.</p><p>Gaat het goed, dan krijg je <b>Minder hulp</b> (de hint zit achter een knop) en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p><p>Kom je er niet uit? Kies <b>Bekijk uitwerking</b>. Die opgave telt dan niet als foutloos.</p>')+'</div>'+
+  '<p class="leerpadzin">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
+  '<ol class="path">'+topics.map((t,i)=>{const p=pad[i]||{};return '<li class="'+(p.mastered?'mastered ':'')+(t===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':i+1)+'</span><div class="lvtxt"><strong>'+t+'</strong><span class="small">'+PAD_DESC[i]+'</span><span class="ex">'+PAD_EX[i]+'</span></div><div class="lvact"><button type="button" class="btn sec" data-start="'+i+'" aria-label="Start '+esc(t)+'">Start</button><span class="small">'+(p.mastered?'beheerst':p.best?'beste: '+p.best+' van '+rondeLen(i):'nog niet gedaan')+'</span></div></li>';}).join('')+'</ol>'+
+  '<p class="small">Een ronde is alle opgaven van een onderwerp (5 of 6). Heb je ze op één na allemaal in één keer goed, dan beheers je het onderwerp. Je voortgang blijft bewaard in deze browser.</p>';
+ $('leerpad').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(t){
+ ronde={level:t,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],af:false,gepoogd:false,start:index[t]};
+ if(mode!=='practice')setMode('practice');select(t);
+ try{history.replaceState(null,'','#niveau'+(t+1));}catch{}
+}
+function supportDots(){const i=SUPPORT.indexOf(ronde.support);return '<span class="sup" title="Hoeveel hulp je krijgt">'+[0,1,2].map(k=>'<i class="'+(k<=2-i?'on':'')+'"></i>').join('')+' '+SUP_LABEL[ronde.support]+'</span>';}
+function rondeUI(){
+ const n=rondeLen(ronde.level);
+ $('rondekop').innerHTML='<span>'+(ronde.level+1)+'. '+topics[ronde.level]+' · opgave '+(ronde.i+1)+' van '+n+'</span>'+supportDots()+'<span class="grow"></span><span class="score">'+ronde.goed+' van '+(ronde.i+(ronde.af?1:0))+' foutloos</span><button type="button" class="link" id="stop">Stoppen</button>';
+ $('stop').onclick=()=>{ronde=null;try{history.replaceState(null,'',location.pathname+location.search);}catch{}oefStaat();};
+ $('hint').hidden=ronde.support==='none';
+ $('next').textContent=ronde.af?(ronde.i===n-1?'Bekijk je resultaat':'Volgende opgave →'):'Volgende';$('next').className=ronde.af?'ol-btn':'ol-btn-ghost';
+}
+function adapt(schoon){
+ const i=SUPPORT.indexOf(ronde.support);
+ if(schoon){ronde.streak++;const nodig=ronde.support==='full'?2:3;if(i<2&&ronde.streak>=nodig){ronde.support=SUPPORT[i+1];ronde.streak=0;return '<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>'+SUP_LABEL[ronde.support]+'</b>.</div>';}}
+ else{ronde.streak=0;if(i>0){ronde.support=SUPPORT[i-1];return '<div class="fb info">Bij de volgende opgave krijg je weer meer hulp: <b>'+SUP_LABEL[ronde.support]+'</b>.</div>';}}
+ return '';
+}
+function rondeAf(schoon){
+ if(!inRonde()||ronde.af)return;
+ ronde.af=true;ronde.res.push({ok:schoon,t:task.q});schoon?ronde.goed++:ronde.fout++;
+ const melding=adapt(schoon);if(melding)$('feedback').insertAdjacentHTML('afterend','<div id="rondeMelding">'+melding+'</div>');
+ rondeUI();
+}
+function renderResultaat(){
+ const t=ronde.level,n=rondeLen(t),m=beheerst(t);
+ $('leerpad').innerHTML='<h2>Resultaat: '+topics[t]+'</h2><div class="sumgrid"><div><b>'+ronde.goed+'</b>goed</div><div><b>'+ronde.fout+'</b>met een fout</div><div><b>'+ronde.hints+'</b>hints</div></div>'+
+  (ronde.goed>=m?'<div class="fb good"><b>Onderwerp beheerst.</b> Ga verder met het volgende onderwerp.</div>':'<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt '+m+' van de '+n+' opgaven foutloos nodig. Oefen dit onderwerp nog een keer.</div>')+
+  '<ul class="reslist">'+ronde.res.map(r=>'<li><span class="mk '+(r.ok?'ok':'no')+'">'+(r.ok?'✓':'✗')+'</span>'+esc(r.t)+'</li>').join('')+'</ul>'+
+  '<div class="actions"><button type="button" class="btn" id="naarPad">Naar het leerpad</button><button type="button" class="btn sec" id="nogeens">Nog een keer</button></div>';
+ $('naarPad').onclick=()=>{ronde=null;oefStaat();};$('nogeens').onclick=()=>startRonde(ronde.level);
+}
+/* bestaande functies aanvullen */
+{
+ const _newTask=newTask;newTask=function(){
+  if(inRonde())$('level').value=ronde.support==='full'?'help':'independent';
+  _newTask();
+  document.getElementById('rondeMelding')?.remove();
+  if(inRonde()){
+   if(ronde.af&&ronde.taak===task){solved=true;$('check').disabled=true;feedback('Deze opgave heb je al gedaan. Kies Volgende opgave.');}
+   else{ronde.taak=task;ronde.af=false;ronde.gepoogd=false;}
+   oefStaat();
+  }
+ };
+ const _setMode=setMode;setMode=function(m){
+  _setMode(m);
+  if(m==='practice'&&inRonde()&&topic!==ronde.level){select(ronde.level);}
+  oefStaat();
+ };
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>setMode(b.dataset.tab);});
+ const _check=$('check').onclick;$('check').onclick=()=>{const voor=solved;_check();
+  if(!inRonde()||voor)return;
+  if(solved)rondeAf(!ronde.gepoogd);else if(/Nog niet goed/.test($('feedback').textContent))ronde.gepoogd=true;};
+ const _hint=$('hint').onclick;$('hint').onclick=()=>{if(inRonde())ronde.hints++;_hint();};
+ const _sol=$('solution').onclick;$('solution').onclick=()=>{const voor=solved;_sol();if(inRonde()&&!voor)rondeAf(false);};
+ const _next=$('next').onclick;$('next').onclick=()=>{
+  if(inRonde()){
+   if(!ronde.af){feedback('Maak eerst deze opgave af. Kom je er niet uit? Kies Bekijk uitwerking.');return;}
+   ronde.i++;
+   if(ronde.i>=rondeLen(ronde.level)){ronde.klaar=true;const p=pad[ronde.level]||{};p.best=Math.max(p.best||0,ronde.goed);if(ronde.goed>=beheerst(ronde.level))p.mastered=true;pad[ronde.level]=p;bewaarPad();document.getElementById('rondeMelding')?.remove();try{history.replaceState(null,'',location.pathname+location.search);}catch{}oefStaat();window.scrollTo?.({top:0});return;}
+  }
+  _next();
+ };
+}
+
+window.Druk={start:startRonde,ronde:()=>ronde,model:{pressure,parse},select,mode:setMode,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,task,solved,assisted,stats,fraction,running,dirty,history}))};select(0);setMode('explain');{const m=/^#niveau([1-4])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
 OefenlabAnimatie.restart=()=>{$('reset').click();if(mode==='explain')$('restart').click();};
 })();
