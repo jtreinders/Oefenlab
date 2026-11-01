@@ -247,6 +247,10 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
       <div class="qhead" id="rondekop" hidden></div>
       <div class="theorie" id="blokUitleg" hidden>
         <div class="kop"><h2 id="uitlegKop">Uitleg</h2><details class="info"><summary aria-label="Hoe werkt de uitleg?"><span aria-hidden="true">?</span></summary><div><p>Kies boven een onderdeel in het leerpad, of blader met Ander voorbeeld.</p><p>Klik op <b>Afspelen</b>: de uitleg loopt vanzelf en je kunt pauzeren. Of klik op <b>Stap voor stap</b>.</p></div></details></div>
+        <div class="pick">
+          <label class="picklabel" for="uitlegSec">Kies een onderdeel <span>(5 onderdelen)</span></label>
+          <div class="pickrow"><select id="uitlegSec"><option value="lijn">1. Op één lijn (nettokracht)</option><option value="kopstaart">2. Kop-staartmethode</option><option value="para">3. Parallellogram</option><option value="ontbind">4. Ontbinden</option><option value="examen">5. Examenopgaven</option></select></div>
+        </div>
         <details id="samenvatting" open><summary>Samenvatting</summary><div class="theorie" id="uitlegTekst"></div></details>
         <h3>Stap voor stap</h3>
         <p>Klik op Afspelen. De uitleg loopt dan vanzelf van begin tot eind, en je kunt pauzeren. Liever in je eigen tempo? Klik op Stap voor stap.</p>
@@ -254,6 +258,12 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
       <div class="theorie" id="blokVrij" hidden>
         <div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Zo bedien je het"><span aria-hidden="true">?</span></summary><div><p>Sleep de pijlpunten om de krachten te veranderen. De resultante (nettokracht) rekent mee.</p><p>Met het toetsenbord: Tab naar een pijl en gebruik de pijltjestoetsen.</p></div></details></div>
         <p>Hier zijn geen opgaven en geen score. <span id="vrijUitleg"></span></p>
+        <div class="pick">
+          <label class="picklabel" for="vrijSec">Kies wat je onderzoekt <span>(4 situaties)</span></label>
+          <div class="pickrow"><button type="button" class="btn sec" id="vrijVor" aria-label="Vorige situatie">←</button>
+            <select id="vrijSec"><option value="lijn">Op één lijn (nettokracht)</option><option value="para">Onder een hoek (resultante)</option><option value="ontbind">Ontbinden in twee richtingen</option><option value="examen">Ontbinden langs twee kabels</option></select>
+            <button type="button" class="btn sec" id="vrijVol" aria-label="Volgende situatie">→</button></div>
+        </div>
         <div id="vrijOpties"></div>
         <dl class="gegevens" id="vrijMeting"></dl>
         <h3>Onderzoek</h3>
@@ -317,7 +327,7 @@ function dLijn(p,l){var dx=l.x2-l.x1,dy=l.y2-l.y1,n=Math.hypot(dx,dy)||1;return 
 function dSeg(p,l){var dx=l.x2-l.x1,dy=l.y2-l.y1,n=dx*dx+dy*dy||1,k=Math.max(0,Math.min(1,((p.x-l.x1)*dx+(p.y-l.y1)*dy)/n));return Math.hypot(p.x-l.x1-k*dx,p.y-l.y1-k*dy)}
 
 /* ---------- toestand ---------- */
-var S={modus:'oefenen',schat:null,vrij:{para:true,kop:false,derde:false,ahoek:20,exA:30,exB:45},sec:'lijn',sub:'reken',hulp:'auto',ctx:false,exam:'mix',geoAan:false,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0,exPunten:0,exMax:0,keuze:null,nr:1,richting:null,lijnAan:false};
+var S={modus:'oefenen',schat:null,vrij:{para:true,kop:false,derde:false,ahoek:20,bhoek:90,exA:30,exB:45},sec:'lijn',sub:'reken',hulp:'auto',ctx:false,exam:'mix',geoAan:false,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0,exPunten:0,exMax:0,keuze:null,nr:1,richting:null,lijnAan:false};
 var R=[],L=[],K=null,G={x:126,y:330,r:0},GEN=0,lensZet=function(){};
 function tweeD(){return S.sec!=='lijn'}
 function exSoort(){return S.sec==='examen'&&S.taak?S.taak.soort:null}
@@ -1211,7 +1221,7 @@ var VRAGEN={
  lijn:['Maak de resulterende kracht precies 0 N. Hoe lang zijn de pijlen dan?','Wanneer wijst de resulterende kracht naar links?','Zet de derde kracht aan. Verandert de manier van rekenen?'],
  kopstaart:['Maak de hoek tussen F₁ en F₂ steeds groter. Wat gebeurt er met de resultante?','Wanneer is de resultante precies F₁ + F₂?','Kun je de resultante kleiner maken dan F₁?'],
  para:['Maak de hoek tussen F₁ en F₂ steeds groter. Wat gebeurt er met de resultante?','Wanneer is de resultante precies F₁ + F₂?','Zet ook de kop-staartmethode aan. Komen beide methodes op hetzelfde punt uit?'],
- ontbind:['Draai de kracht F. Wanneer is de kracht langs b 0 N?','Wanneer zijn de twee krachten even groot?','Is Fa + Fb gelijk aan F? Waarom wel of niet?'],
+ ontbind:['Draai de kracht F. Wanneer is de kracht langs b 0 N?','Maak de hoek tussen a en b kleiner. Wat gebeurt er met Fa en Fb?','Wanneer zijn de twee krachten even groot?','Is Fa + Fb gelijk aan F? Waarom wel of niet?'],
  examen:['Maak beide kabels even steil. Zijn de krachten in A en B dan even groot?','Maak de kabels steeds vlakker. Wat gebeurt er met de krachten in de kabels?','Wanneer is FA + FB precies gelijk aan F?','Sleep de punt van F opzij. Wanneer zou een kabel moeten duwen?']
 };
 
@@ -1247,10 +1257,10 @@ function vrijTeken(){
   function F(p){return Math.round(p.mm/10*s)}
   if(S.sec==='lijn'){
     var som=0,delen='';R.forEach(function(p,i){var f=F(p)*(p.hoek===0?1:-1);som+=f;delen+=(i?(f<0?' − ':' + '):(f<0?'−':''))+Math.abs(f)+' N'});
-    h+='<line class="dun" x1="'+O.x+'" y1="170" x2="'+O.x+'" y2="430"/><text class="scenetekst" x="'+(O.x-14)+'" y="405" text-anchor="end">resultante</text>';
-    if(som!==0)h+=vastePijl({x:O.x,y:400,hoek:som>0?0:180,mm:Math.abs(som)/s*10,kl:'res',label:'Fres = '+Math.abs(som)+' N'});
-    else h+='<g style="--c:var(--res)"><text class="p-label" x="'+(O.x+12)+'" y="405">Fres = 0 N</text></g>';
-    m+=rij('Som',delen+' = '+som+' N')+rij('Resulterende kracht',Math.abs(som)+' N'+(som>0?' naar rechts':(som<0?' naar links':'')));
+    h+='<line class="dun" x1="'+O.x+'" y1="170" x2="'+O.x+'" y2="430"/><text class="scenetekst" x="'+(O.x-14)+'" y="405" text-anchor="end">nettokracht</text>';
+    if(som!==0)h+=vastePijl({x:O.x,y:400,hoek:som>0?0:180,mm:Math.abs(som)/s*10,kl:'res',label:'Fnetto = '+Math.abs(som)+' N'});
+    else h+='<g style="--c:var(--res)"><text class="p-label" x="'+(O.x+12)+'" y="405">Fnetto = 0 N</text></g>';
+    m+=rij('Som',delen+' = '+som+' N')+rij('Nettokracht',Math.abs(som)+' N'+(som>0?' naar rechts':(som<0?' naar links':'')));
   } else if(S.sec==='examen'){
     var gA=S.vrij.exA,gB=S.vrij.exB,pF=R[0],TF=pF.tip(),Fv={x:TF.x-O.x,y:TF.y-O.y},dA=180-gA,dB=gB;
     var EA=pol(O,dA,(O.y-80)/Math.sin(rad(gA))),EB=pol(O,dB,(O.y-80)/Math.sin(rad(gB))),k=ontbindLangs(Fv,dA,dB);
@@ -1263,12 +1273,12 @@ function vrijTeken(){
     m+=rij('Kracht F',F(pF)+' N')+rij('Hoek kabel A met horizontaal',gA+'°')+rij('Hoek kabel B met horizontaal',gB+'°')+rij('Kracht in kabel A',Math.round(FA)+' N')+rij('Kracht in kabel B',Math.round(FB)+' N')+rij('FA + FB',Math.round(FA+FB)+' N');
     if(duw.length)m+=rij('Let op','kabel '+duw.join(' en ')+' zou moeten duwen. Dat kan een kabel niet.');
   } else if(S.sec==='ontbind'){
-    var a=S.vrij.ahoek,b=a+90,p=R[0],T=p.tip(),fa=p.mm*Math.cos(rad(p.hoek-a)),fb=p.mm*Math.cos(rad(p.hoek-b)),Ca=pol(O,a,fa/10*U),Cb=pol(O,b,fb/10*U);
+    var a=S.vrij.ahoek,b=a+S.vrij.bhoek,p=R[0],T=p.tip(),kk=ontbindLangs({x:T.x-O.x,y:T.y-O.y},a,b),fa=kk.ca/U*10,fb=kk.cb/U*10,Ca=pol(O,a,kk.ca),Cb=pol(O,b,kk.cb);
     [[a,'a'],[b,'b']].forEach(function(d){var q1=pol(O,d[0],-215),q2=pol(O,d[0],215),c=pol(O,d[0],232);h+='<line class="richtlijn" x1="'+r1(q1.x)+'" y1="'+r1(q1.y)+'" x2="'+r1(q2.x)+'" y2="'+r1(q2.y)+'"/><text class="richtlabel" x="'+r1(c.x)+'" y="'+r1(c.y+6)+'">'+d[1]+'</text>'});
     h+='<line class="werklijn" x1="'+r1(T.x)+'" y1="'+r1(T.y)+'" x2="'+r1(Ca.x)+'" y2="'+r1(Ca.y)+'"/><line class="werklijn" x1="'+r1(T.x)+'" y1="'+r1(T.y)+'" x2="'+r1(Cb.x)+'" y2="'+r1(Cb.y)+'"/>';
     if(Math.abs(fa)>=1)h+=vastePijl({x:O.x,y:O.y,hoek:fa>=0?a:a+180,mm:Math.abs(fa),kl:'res',label:'Fa = '+Math.round(Math.abs(fa)/10*s)+' N'});
     if(Math.abs(fb)>=1)h+=vastePijl({x:O.x,y:O.y,hoek:fb>=0?b:b+180,mm:Math.abs(fb),kl:'res',label:'Fb = '+Math.round(Math.abs(fb)/10*s)+' N'});
-    m+=rij('Kracht F',F(p)+' N')+rij('Hoek tussen F en a',Math.round(hv(p.hoek,a))+'°')+rij('Kracht langs a',Math.round(Math.abs(fa)/10*s)+' N')+rij('Kracht langs b',Math.round(Math.abs(fb)/10*s)+' N');
+    m+=rij('Kracht F',F(p)+' N')+rij('Hoek tussen a en b',S.vrij.bhoek+'°')+rij('Hoek tussen F en a',Math.round(hv(p.hoek,a))+'°')+rij('Kracht langs a',Math.round(Math.abs(fa)/10*s)+' N')+rij('Kracht langs b',Math.round(Math.abs(fb)/10*s)+' N')+rij('Fa + Fb',Math.round((Math.abs(fa)+Math.abs(fb))/10*s)+' N');
   } else {
     var p1=R[0],p2=R[1],T1=p1.tip(),T2=p2.tip(),V={x:T1.x+T2.x-O.x,y:T1.y+T2.y-O.y},len=afst(O,V)/U*10;
     if(S.vrij.para)h+='<line class="werklijn" x1="'+r1(T1.x)+'" y1="'+r1(T1.y)+'" x2="'+r1(V.x)+'" y2="'+r1(V.y)+'"/><line class="werklijn" x1="'+r1(T2.x)+'" y1="'+r1(T2.y)+'" x2="'+r1(V.x)+'" y2="'+r1(V.y)+'"/>';
@@ -1282,16 +1292,17 @@ function vrijPaneel(){
   var h='';
   if(S.sec==='lijn')h='<label class="vink" for="vrijDerde"><input type="checkbox" id="vrijDerde"'+(S.vrij.derde?' checked':'')+'> Derde kracht</label>';
   else if(S.sec==='examen')h=[['A','exA'],['B','exB']].map(function(q){return '<label class="rij" for="vrij'+q[1]+'"><span>Hoek kabel '+q[0]+' met de horizontaal: <b id="vrij'+q[1]+'w">'+S.vrij[q[1]]+'°</b></span><input type="range" id="vrij'+q[1]+'" min="15" max="85" step="5" value="'+S.vrij[q[1]]+'"></label>'}).join('');
-  else if(S.sec==='ontbind')h='<label class="rij" for="vrijA"><span>Richting van a: <b id="vrijAw">'+S.vrij.ahoek+'°</b></span><input type="range" id="vrijA" min="0" max="80" step="5" value="'+S.vrij.ahoek+'"></label>';
+  else if(S.sec==='ontbind')h='<label class="rij" for="vrijA"><span>Richting van a: <b id="vrijAw">'+S.vrij.ahoek+'°</b></span><input type="range" id="vrijA" min="0" max="80" step="5" value="'+S.vrij.ahoek+'"></label><label class="rij" for="vrijB"><span>Hoek tussen a en b: <b id="vrijBw">'+S.vrij.bhoek+'°</b></span><input type="range" id="vrijB" min="30" max="150" step="5" value="'+S.vrij.bhoek+'"></label>';
   else h='<label class="vink" for="vrijPara"><input type="checkbox" id="vrijPara"'+(S.vrij.para?' checked':'')+'> Parallellogram tonen</label><label class="vink" for="vrijKop"><input type="checkbox" id="vrijKop"'+(S.vrij.kop?' checked':'')+'> Kop-staart tonen</label>';
   $('vrijOpties').innerHTML=h;
   ['exA','exB'].forEach(function(q){var e=$('vrij'+q);if(e)e.addEventListener('input',function(){S.vrij[q]=+this.value;$('vrij'+q+'w').textContent=this.value+'°';vrijTeken()})});
-  $('vrijUitleg').textContent=S.sec==='examen'?'Een bord hangt aan twee kabels. Verander de hoeken van de kabels en sleep de punt van F. De app ontbindt F langs de kabels.':S.sec==='lijn'?'Sleep de pijlpunten naar links of rechts. Onderaan zie je de resulterende kracht.':(S.sec==='ontbind'?'Sleep de punt van F en verander de richting van a. De twee krachten langs a en b rekent de app voor je uit.':'Sleep de punten van F₁ en F₂. De resulterende kracht tekent de app voor je.');
+  $('vrijUitleg').textContent=S.sec==='examen'?'Een bord hangt aan twee kabels. Verander de hoeken van de kabels en sleep de punt van F. De app ontbindt F langs de kabels.':S.sec==='lijn'?'Sleep de pijlpunten naar links of rechts. Onderaan zie je de resulterende kracht.':(S.sec==='ontbind'?'Sleep de punt van F. Verander de richting van a en de hoek tussen a en b. De twee krachten langs a en b rekent de app voor je uit.':'Sleep de punten van F₁ en F₂. De resulterende kracht tekent de app voor je.');
   $('vrijVragen').innerHTML=VRAGEN[S.sec].map(function(x){return '<li>'+x+'</li>'}).join('');
   if($('vrijDerde'))$('vrijDerde').addEventListener('change',function(){S.vrij.derde=this.checked;toonVrij()});
   if($('vrijPara'))$('vrijPara').addEventListener('change',function(){S.vrij.para=this.checked;vrijTeken()});
   if($('vrijKop'))$('vrijKop').addEventListener('change',function(){S.vrij.kop=this.checked;vrijTeken()});
   if($('vrijA'))$('vrijA').addEventListener('input',function(){S.vrij.ahoek=+this.value;$('vrijAw').textContent=this.value+'°';vrijTeken()});
+  if($('vrijB'))$('vrijB').addEventListener('input',function(){S.vrij.bhoek=+this.value;$('vrijBw').textContent=this.value+'°';vrijTeken()});
 }
 function toonVrij(){
   GEN++;S.demo=null;S.klaar=false;S.schat=null;wisNotities();zetAfspeelKnop();
@@ -1322,6 +1333,7 @@ function zichtbaarheid(){
   $('ander').hidden=!uit;$('afspelen').hidden=!uit;
   if(vrij)['kloon0','kloon1','lijnknop','lijnweg'].forEach(function(id){$(id).hidden=true});
   if(uit){$('uitlegKop').textContent=THEORIE[S.sec][0];$('uitlegTekst').innerHTML=THEORIE[S.sec][1]}
+  $('vrijSec').value=S.sec==='kopstaart'?'para':S.sec;$('uitlegSec').value=S.sec;
 }
 function zetModus(m,metHash){
   S.modus=m;GEN++;S.demo=null;
@@ -1351,6 +1363,10 @@ function kiesSec(s,metHash){
   nieuw();
 }
 [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.addEventListener('click',function(){kiesSec(b.dataset.s,true)})});
+$('vrijSec').addEventListener('change',function(){kiesSec(this.value,false)});
+$('uitlegSec').addEventListener('change',function(){kiesSec(this.value,false)});
+function vrijStap(d){var o=[].map.call($('vrijSec').options,function(x){return x.value}),i=o.indexOf($('vrijSec').value);kiesSec(o[(i+d+o.length)%o.length],false)}
+$('vrijVor').addEventListener('click',function(){vrijStap(-1)});$('vrijVol').addEventListener('click',function(){vrijStap(1)});
 /* ---------- leerpad: rondes van 6, 5 foutloos = beheerst, hulp past zich aan (LABSTIJL §5) ---------- */
 var APP='krachten-samenstellen';
 function lees(k,f){try{var v=JSON.parse(localStorage.getItem(APP+'-'+k)||'null');return v==null?f:v}catch(e){return f}}
@@ -1440,7 +1456,7 @@ var _toon=toon;toon=function(){_toon();naToon()};
 var _sluitAf=sluitAf;sluitAf=function(){_sluitAf();naRonde()};
 var _controleer=controleer;controleer=function(){_controleer();if(RONDE&&!S.klaar&&S.pogingen>0)RONDE.gepoogd=true};
 var _score=score;score=function(){if(S.modus==='oefenen'&&RONDE&&!RONDE.klaar){$('score').textContent=RONDE.goed+' van '+(RONDE.i+(RONDE.af?1:0))+' foutloos'+(S.sec==='examen'?' · '+S.exPunten+' van '+S.exMax+' punten':'')}else _score()};
-var _nieuw=nieuw;nieuw=function(){if(S.modus==='oefenen'&&RONDE&&!RONDE.klaar&&RONDE.terug&&RONDE.taakRef){RONDE.terug=false;S.taak=RONDE.taakRef;toon();return}_nieuw()};
+var _nieuw=nieuw;nieuw=function(){if(S.modus==='oefenen'&&RONDE&&!RONDE.klaar&&RONDE.terug&&RONDE.taakRef){RONDE.terug=false;S.sec=RONDE.level;[].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(b.dataset.s===S.sec))});S.taak=RONDE.taakRef;toon();return}_nieuw()};
 var _zetModus=zetModus;zetModus=function(m,metHash){if(RONDE&&S.modus==='oefenen'&&m!=='oefenen')RONDE.terug=true;_zetModus(m,metHash);if(m==='oefenen'&&metHash)zetHash(RONDE&&!RONDE.klaar?'#'+levelVan(RONDE.level).id:'');oefStaat()};
 $('hintknop').addEventListener('click',function(){$('stappen').hidden=false;this.hidden=true;if(RONDE)RONDE.hints++});
 $('volgende').addEventListener('click',function(e){
