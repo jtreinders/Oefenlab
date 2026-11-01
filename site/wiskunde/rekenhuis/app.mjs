@@ -28,6 +28,8 @@ const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boom
 const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
 const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
 const $=id=>document.getElementById(id);
+if(urbanTrial){const option=document.createElement('option');option.value='urban-street';option.textContent='Urban & Street';$('filter-style').append(option);}
+
 let storage;try{storage=window.localStorage;}catch{}
 const loaded=gardenTrial?loadGardenTrial(storage):load(storage);
 const gameKey=gardenTrial?GARDEN_KEY:KEY;
