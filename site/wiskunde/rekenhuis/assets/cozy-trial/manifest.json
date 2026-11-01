@@ -1,5 +1,12 @@
 {
   "profile": "cozy-trial",
+  "revision": 2,
+  "materials": [
+    "gebogen tweekleurige bladeren met nerven",
+    "bekleding met hoekspanning en zijplooien",
+    "eikennerf met knoesten"
+  ],
+  "shadows": "vloercontact en lokale slagschaduw, schermlicht linksboven in alle rotaties",
   "source": "bronnen/rekenhuis/assets/generate-cozy.mjs",
   "origin": "Eigen vectorillustraties, voortgebouwd op generate-assets.mjs; geen externe beelden.",
   "projection": "screenX=(x-y)*40; screenY=(x+y)*20-z",
@@ -17,6 +24,29 @@
     "x": 160,
     "y": 180
   },
+  "outdoor": [
+    {
+      "id": "garden-path",
+      "footprint": [
+        1,
+        1
+      ],
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "anchor": {
+        "x": 512,
+        "y": 240
+      },
+      "views": [
+        "assets/cozy-trial/cozy-garden-path-0.svg",
+        "assets/cozy-trial/cozy-garden-path-1.svg",
+        "assets/cozy-trial/cozy-garden-path-2.svg",
+        "assets/cozy-trial/cozy-garden-path-3.svg"
+      ]
+    }
+  ],
   "light": "linksboven; zijvlakken worden na geometrische rotatie belicht",
   "items": [
     {

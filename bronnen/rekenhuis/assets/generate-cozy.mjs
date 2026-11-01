@@ -37,23 +37,55 @@ function create(id,w,d,rotation){
   }add(top,p[1],'#3c332c',.6);
  }
  function leg(x,y,z=0,height=35,mat='wood'){box(x,y,z,.075,.075,height,mat);}
- function grain(x,y,z,width,depth,light=false){for(let i=1;i<9;i++){const yy=y+depth*i/9;line([[x+.04,yy,z],[x+width*.3,yy+.012,z],[x+width*.7,yy-.013,z],[x+width-.04,yy,z]],light?'#e5c494':'#835c3e',.55,.38);}}
+ function grain(x,y,z,width,dep,light=false){
+  for(let i=1;i<11;i++){const yy=y+dep*i/11;line([[x+.025,yy,z],[x+width*.22,yy+.015,z+.08],[x+width*.45,yy-.018,z],[x+width*.72,yy+.014,z],[x+width-.025,yy,z]],light?'#ffe1a0':'#74411e',i%3?.4:.65,.32);}
+  // Elliptische knoesten liggen in het houtvlak en draaien met het meubel mee.
+  for(const r of [1,.58]){const knot=[];for(let i=0;i<=20;i++){const t=i*Math.PI/10;knot.push([x+width*.64+Math.cos(t)*width*.085*r,y+dep*.43+Math.sin(t)*dep*.08*r,z+.12]);}line(knot,'#74411e',.5,.43);}
+ }
  function seat(x,y,z,width,dep,mat='sage',thickness=10){
  const seatStart=faces.length,pal=palettes[mat];
  const rim=(zz,inset)=>[[x+inset+.04,y+inset,zz],[x+width-inset-.04,y+inset,zz],[x+width-inset,y+inset+.06,zz],[x+width-inset,y+dep-inset-.06,zz],[x+width-inset-.04,y+dep-inset,zz],[x+inset+.04,y+dep-inset,zz],[x+inset,y+dep-inset-.06,zz],[x+inset,y+inset+.06,zz]];
  const low=rim(z,.025),mid=rim(z+thickness*.55,0),top=rim(z+thickness,.035);
  for(let i=0;i<8;i++){const j=(i+1)%8;const aa=turn(mid[i]),bb=turn(mid[j]);if((bb[0]-aa[0])-(bb[1]-aa[1])>0)continue;add([low[i],low[j],mid[j],mid[i]],pal[2]);add([mid[i],mid[j],top[j],top[i]],pal[0]);}
  add(top,pal[1]);line([...rim(z+thickness+.1,.045),rim(z+thickness+.1,.045)[0]],pal[2],.65,.8);
+ // Kleine plooien volgen de bolle bovenrand en de zichtbare zijvlakken.
+ for(const [cx,cy,sx,sy] of [[x,y,1,1],[x+width,y,-1,1],[x+width,y+dep,-1,-1],[x,y+dep,1,-1]]){
+  line([[cx+sx*.07,cy+sy*.07,z+thickness+.16],[cx+sx*Math.min(.16,width*.25),cy+sy*Math.min(.14,dep*.25),z+thickness+.5]],pal[2],.65,.36);
+ }
+ for(let i=1;i<6;i++){
+  const xx=x+width*i/6,yy=y+dep*i/6;
+  const visibleY=turn([xx,y+dep,0])[0]+turn([xx,y+dep,0])[1]>turn([xx,y,0])[0]+turn([xx,y,0])[1];
+  const edgeY=visibleY?y+dep:y;
+  line([[xx-.018,edgeY,z+thickness*.38],[xx+.018,edgeY,z+thickness*.68],[xx,edgeY+(visibleY?-.035:.035),z+thickness]],pal[2],.6,.38);
+  const visibleX=turn([x+width,yy,0])[0]+turn([x+width,yy,0])[1]>turn([x,yy,0])[0]+turn([x,yy,0])[1];
+  const edgeX=visibleX?x+width:x;
+  line([[edgeX,yy-.02,z+thickness*.32],[edgeX,yy+.015,z+thickness*.65],[edgeX+(visibleX?-.035:.035),yy,z+thickness]],pal[2],.55,.35);
+ }
  for(const face of faces.slice(seatStart))face.key+=.8;
  for(let i=1;i<9;i++)line([[x+.08,y+dep*i/10,z+thickness+.3],[x+width-.08,y+dep*i/10,z+thickness+.3]],pal[0],.35,.3);
  }
  function book(x,y,z,width=.09,depth=.34,height=20,color='#b6684e'){
   box(x,y,z,width,depth,height,[color,color,'#a66e52']);line([[x+.01,y+depth,z+height*.3],[x+width-.01,y+depth,z+height*.3]],'#f5e8c8',.7);line([[x+.01,y+depth,z+height*.75],[x+width-.01,y+depth,z+height*.75]],'#f5e8c8',.7);
  }
- function stem(x,y,z,top,leanX=.03,leanY=.02){line([[x,y,z],[x+leanX*.3,y+leanY*.3,z+(top-z)*.5],[x+leanX,y+leanY,top]],'#506d44',1.5);}
+ function stem(x,y,z,top,leanX=.03,leanY=.02){line([[x,y,z],[x+leanX*.3,y+leanY*.3,z+(top-z)*.5],[x+leanX,y+leanY,top]],'#315d2c',1.35);}
+ function leaf(base,tip,width,tone=0){
+  // Een gebogen blad met twee belichte helften; alle punten zijn wereldcoördinaten.
+  const dx=tip[0]-base[0],dy=tip[1]-base[1],len=Math.hypot(dx,dy)||1,nx=-dy/len*width,ny=dx/len*width;
+  const mid=[base[0]+dx*.56,base[1]+dy*.56,base[2]+(tip[2]-base[2])*.7+3];
+  const left=[mid[0]+nx,mid[1]+ny,mid[2]],right=[mid[0]-nx,mid[1]-ny,mid[2]-2];
+  const q=project(base),t=project(tip),l=project(left),r=project(right),m=project(mid);
+  const colors=['#308937','#82bd42','#267b35','#4fa33b'],key=(depth(base)+depth(tip))/2;
+  faces.push({key,order:serial++,svg:`<g data-material="organic-leaf"><path d="M${q}Q${l} ${t}Q${r} ${q}Z" fill="${colors[tone%4]}" stroke="#155e2c" stroke-width=".5"/><path d="M${q}Q${l} ${t}Q${m} ${q}Z" fill="#a5d35b" opacity=".28"/><path d="M${q}Q${m} ${t}" fill="none" stroke="#c0da73" stroke-width=".65" opacity=".8"/></g>`});
+  for(const f of [.35,.57,.74]){const c=[base[0]+dx*f,base[1]+dy*f,base[2]+(tip[2]-base[2])*f+2];line([c,[c[0]+nx*.5,c[1]+ny*.5,c[2]+3]],'#b4cf67',.35,.45);}
+ }
  function foliage(x,y,z,small=false){
-  const rad=small?.12:.21;cylinder(x,y,0,rad,small?15:23,'clay');cylinder(x,y,small?14:22,rad*.9,2,'soil');
-  for(let i=0;i<7;i++){const a=i*.9,xx=x+Math.cos(a)*rad*.4,yy=y+Math.sin(a)*rad*.4,zz=z+i%3*8;stem(x,y,small?16:24,zz,xx-x,yy-y);ellipse([xx,yy,zz],small?6:11,small?3.5:5.5,i%2?'#82bd42':'#155e2c',i*32,'#375a3a');}
+  const rad=small?.12:.21;cylinder(x,y,0,rad,small?15:23,'clay');cylinder(x,y,small?14:22,rad*1.06,2,'clay');cylinder(x,y,small?16:24,rad*.86,1,'soil');
+  for(let i=0;i<17;i++){
+   const a=i*2.399,reach=(small?.2:.43)*(i%3===0?.72:1),zz=z-24+(i%5)*7;
+   const tip=[x+Math.cos(a)*reach,y+Math.sin(a)*reach,zz],base=[x+Math.cos(a)*.025,y+Math.sin(a)*.025,small?17:25];
+   const joint=[x+Math.cos(a)*reach*.32,y+Math.sin(a)*reach*.32,zz-13];
+   stem(...base,joint[2],joint[0]-x,joint[1]-y);leaf(joint,tip,small?.07:.14,i);
+  }
  }
  function lamp(gaming=false){
   cylinder(.5,.5,0,.24,3,gaming?'steel':'darkWood');cylinder(.5,.5,3,.035,83,gaming?'steel':'wood');
@@ -119,7 +151,7 @@ function create(id,w,d,rotation){
   case 'gaming-chair':chair(true);break;
   case 'cozy-desk':desk();break;
   case 'gaming-desk':desk(true);break;
-  case 'cozy-plant':foliage(.5,.5,70);for(let i=0;i<8;i++){const xx=.5+.25*Math.cos(i*2),yy=.5+.25*Math.sin(i*2),zz=98-i*5;stem(.5,.5,23,zz,xx-.5,yy-.5);ellipse([xx,yy,zz],14,6.5,i%2?'#82bd42':'#308937',i*40,'#375a3a');}break;
+  case 'cozy-plant':foliage(.5,.5,82);for(let i=0;i<5;i++){const a=i*2.4,tip=[.5+Math.cos(a)*.27,.5+Math.sin(a)*.27,101-i*3];stem(.5,.5,25,tip[2]-14,(tip[0]-.5)*.3,(tip[1]-.5)*.3);leaf([.5,.5,tip[2]-18],tip,.12,i+1);}break;
   case 'cozy-lamp':lamp();break;
   case 'cozy-sofa':sofa();break;
   case 'gaming-sofa':sofa(true);break;
@@ -128,7 +160,10 @@ function create(id,w,d,rotation){
   case 'cozy-wall-art':wallArt();break;
   case 'gaming-wall-art':wallArt(true);break;
   case 'cozy-bed':{
-   for(const [x,y]of [[.1,.1],[.83,.1],[.1,1.8],[.83,1.8]])leg(x,y,0,15,'darkWood');box(.06,.07,14,.88,1.87,9,'wood');box(.07,.05,23,.86,.09,43,'wood');grain(.08,.06,67,.82,.07);seat(.09,.17,23,.82,1.68,'cream',14);seat(.14,.27,37,.72,.37,'cream',9);seat(.09,.72,37,.82,1.14,'sage',7);for(let i=0;i<7;i++)line([[.14+i*.1,.75,43],[.14+i*.1,1.78,43]],'#75886a',.75,.55);box(.06,1.87,19,.88,.07,12,'wood');break;
+   for(const [x,y]of [[.1,.1],[.83,.1],[.1,1.8],[.83,1.8]])leg(x,y,0,15,'darkWood');box(.06,.07,14,.88,1.87,9,'wood');box(.07,.05,23,.86,.09,43,'wood');grain(.08,.06,67,.82,.07);seat(.09,.17,23,.82,1.68,'cream',14);seat(.14,.27,37,.72,.37,'cream',9);seat(.09,.72,37,.82,1.14,'sage',7);for(let i=0;i<7;i++){
+    const x=.15+i*.1;line([[x,.76,44.3],[x+.018,1.04,44.6],[x-.014,1.34,44.2],[x+.01,1.76,44.3]],'#315d2c',.65,.4);
+    line([[x+.018,.78,44.5],[x+.028,1.09,44.6],[x+.012,1.7,44.4]],'#c1db85',.8,.55);
+   }line([[.13,.8,44.6],[.5,.81,45],[.87,.8,44.6]],'#e0e8b0',1.4,.8);box(.06,1.87,19,.88,.07,12,'wood');break;
   }
   case 'cozy-rug':{
    add([[.06,.08,.5],[2.94,.08,.5],[2.94,1.92,.5],[.06,1.92,.5]],'#c5b292','#8f8068',.6);
@@ -168,7 +203,11 @@ function create(id,w,d,rotation){
   }
  }
  const rotatedW=rotation%2?d:w,rotatedD=rotation%2?w:d,cx=(rotatedW-rotatedD)*20,cy=(rotatedW+rotatedD)*10;
- const shadow=id.includes('wall-art')||id.includes('rug')?'':`<ellipse cx="${fmt(cx+4)}" cy="${fmt(cy+5)}" rx="${fmt((rotatedW+rotatedD)*16)}" ry="${fmt((rotatedW+rotatedD)*6)}" fill="#13201e" opacity=".16" filter="url(#shadow)"/>`;
+ const shadow=id.includes('wall-art')||id.includes('rug')?'':(()=>{
+  const floor=[[0,0,0],[w,0,0],[w,d,0],[0,d,0]].map(project),offset= id==='cozy-plant'?[7,5]:[5,4];
+  const cast=floor.map(([x,y])=>`${fmt(x+offset[0])},${fmt(y+offset[1])}`).join(' ');
+  return `<g data-light="screen-upper-left" pointer-events="none"><polygon points="${cast}" fill="#283619" opacity=".13" filter="url(#shadow)"/><polygon points="${floor.map(p=>p.join(',')).join(' ')}" fill="#302619" opacity=".12" filter="url(#shadow)"/></g>`;
+ })();
  // Occlusion is decided at the actual projected overlap, not the average center
  // of a tall panel. This prevents books appearing through the back of a cabinet.
  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
@@ -213,5 +252,20 @@ function create(id,w,d,rotation){
 }
 for(const [id,width,depth,height]of models.filter(([id])=>id.startsWith('cozy-')))for(let rotation=0;rotation<4;rotation++)await writeFile(new URL(`${id}-${rotation}.svg`,target),create(id,width,depth,rotation));
 
+// Terrastegels blijven exact binnen het bestaande 1×1 tuinpadartikel.
+function paving(rotation){
+ const turn=([x,y,z])=>rotation===0?[x,y,z]:rotation===1?[1-y,x,z]:rotation===2?[1-x,1-y,z]:[y,1-x,z];
+ const pt=v=>{const [x,y,z]=turn(v);return `${fmt((x-y)*40)},${fmt((x+y)*20-z)}`;};
+ let shapes='';
+ for(let x=0;x<2;x++)for(let y=0;y<2;y++){
+  const a=.018+x*.49,b=.018+y*.49,c=a+.474,d=b+.474;
+  shapes+=`<polygon points="${[[a,b,0],[c,b,0],[c,d,0],[a,d,0]].map(pt).join(' ')}" fill="#746b52"/><polygon points="${[[a,b,1.8],[c,b,1.8],[c,d,1.8],[a,d,1.8]].map(pt).join(' ')}" fill="${(x+y)%2?'#d6bd8e':'#c9ac7d'}" stroke="#907b59" stroke-width=".55"/>`;
+  shapes+=`<path d="M${pt([a+.015,d-.015,1.9])}L${pt([a+.015,b+.015,1.9])}L${pt([c-.015,b+.015,1.9])}" fill="none" stroke="#f5deb0" stroke-width=".65"/>`;
+  for(let k=0;k<5;k++){const xx=a+.05+(k*.079)% .35,yy=b+.08+(k*.113)%.32;shapes+=`<path d="M${pt([xx,yy,1.95])}l1 .35" stroke="#8a785d" opacity=".32" stroke-width=".5"/>`;}
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="-512 -240 1024 768" role="img" aria-label="Cozy natuurstenen tuinpad, aanzicht ${rotation+1}">${shapes}</svg>\n`;
+}
+for(let r=0;r<4;r++)await writeFile(new URL(`cozy-garden-path-${r}.svg`,target),paving(r));
+
 const {catalog}=await import('../../../site/wiskunde/rekenhuis/config.mjs');
-await writeFile(new URL('manifest.json',target),JSON.stringify({profile:'cozy-trial',source:'bronnen/rekenhuis/assets/generate-cozy.mjs',origin:'Eigen vectorillustraties, voortgebouwd op generate-assets.mjs; geen externe beelden.',projection:'screenX=(x-y)*40; screenY=(x+y)*20-z',size:{width:320,height:320},viewBox:[-160,-180,320,320],anchor:{x:160,y:180},light:'linksboven; zijvlakken worden na geometrische rotatie belicht',items:catalog.filter(i=>i.style==='cozy-nature').map(i=>({id:i.id,asset:i.asset,footprint:[i.width,i.depth],height:i.height,views:[0,1,2,3].map(rotation=>({rotation,href:`assets/cozy-trial/${i.asset}-${rotation}.svg`}))}))},null,2)+'\n');
+await writeFile(new URL('manifest.json',target),JSON.stringify({profile:'cozy-trial',revision:2,materials:['gebogen tweekleurige bladeren met nerven','bekleding met hoekspanning en zijplooien','eikennerf met knoesten'],shadows:'vloercontact en lokale slagschaduw, schermlicht linksboven in alle rotaties',source:'bronnen/rekenhuis/assets/generate-cozy.mjs',origin:'Eigen vectorillustraties, voortgebouwd op generate-assets.mjs; geen externe beelden.',projection:'screenX=(x-y)*40; screenY=(x+y)*20-z',size:{width:320,height:320},viewBox:[-160,-180,320,320],anchor:{x:160,y:180},outdoor:[{id:'garden-path',footprint:[1,1],size:{width:1024,height:768},anchor:{x:512,y:240},views:[0,1,2,3].map(r=>`assets/cozy-trial/cozy-garden-path-${r}.svg`)}],light:'linksboven; zijvlakken worden na geometrische rotatie belicht',items:catalog.filter(i=>i.style==='cozy-nature').map(i=>({id:i.id,asset:i.asset,footprint:[i.width,i.depth],height:i.height,views:[0,1,2,3].map(rotation=>({rotation,href:`assets/cozy-trial/${i.asset}-${rotation}.svg`}))}))},null,2)+'\n');

@@ -1,0 +1,12 @@
+Nulmeting main da8a0c3 / ronde 1: muisklik bed (300,100) kiest wanddecoratie, gereproduceerd.
+390px DPR 1: oud/nieuw, standaard + proef: bed muis, wanddecoratie touch, toetsenbord, Gaming, Neon-afwezigheid; eigen bed vier rotaties, wanddecoratie twee rotaties en opbergen/herladen: OK
+390px DPR 2: oud/nieuw, standaard + proef: bed muis, wanddecoratie touch, toetsenbord, Gaming, Neon-afwezigheid; eigen bed vier rotaties, wanddecoratie twee rotaties en opbergen/herladen: OK
+768px DPR 1: oud/nieuw, standaard + proef: bed muis, wanddecoratie touch, toetsenbord, Gaming, Neon-afwezigheid; eigen bed vier rotaties, wanddecoratie twee rotaties en opbergen/herladen: OK
+768px DPR 2: oud/nieuw, standaard + proef: bed muis, wanddecoratie touch, toetsenbord, Gaming, Neon-afwezigheid; eigen bed vier rotaties, wanddecoratie twee rotaties en opbergen/herladen: OK
+1280px DPR 1: oud/nieuw, standaard + proef: bed muis, wanddecoratie touch, toetsenbord, Gaming, Neon-afwezigheid; eigen bed vier rotaties, wanddecoratie twee rotaties en opbergen/herladen: OK
+1280px DPR 2: oud/nieuw, standaard + proef: bed muis, wanddecoratie touch, toetsenbord, Gaming, Neon-afwezigheid; eigen bed vier rotaties, wanddecoratie twee rotaties en opbergen/herladen: OK
+Chromium 129.0.6668.29, Linux; touch emulatie, geen fysiek iOS. Geen browser-/HTTP-fouten of horizontale overflow.
+
+Bedieningsroute browser-cozy.py: 390/768/1280 px, DPR 1 en 2: kopen, plaatsen, vier rotaties, verplaatsen, overlap afgewezen, opbergen, herladen, export/import, inventaris en terug naar standaard: alle zes combinaties geslaagd.
+Modelset bestaande 82 tests geslaagd; drie aanvullende Cozy-regressies apart geslaagd en aan modelset toegevoegd.
+Repositorycontrole: geen fouten, twee bestaande waarschuwingen. Browserdistributie: 41 modules in orde.

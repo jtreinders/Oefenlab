@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {objectHitPolygon} from './hit-geometry.js';
 import {resolveVisual} from './visual-resolver.js';
 import {product} from './config.js';
 import {footprint,project,fits} from './world.js';
@@ -76,7 +77,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
   const item=product(i.catalogId),p=i.placement,v=resolveVisual(item,p.rotation,profile),origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
   const g=make('g',{'data-instance':i.id,'data-catalog':i.catalogId,class:'furniture'+(selected===i.id?' selected':'')+(i.powered===false?' powered-off':' powered-on'),role:'button',tabindex:'0','aria-label':`${item.name}, kolom ${p.x+1}, rij ${p.y+1}. Kies om te verplaatsen.`, 'aria-pressed':String(selected===i.id)},objects);
   const a=project(p.x,p.y),b=project(p.x+w,p.y),c=project(p.x+w,p.y+d),e=project(p.x,p.y+d);
-  make('polygon',{points:points([[a.x,a.y-h],[b.x,b.y-h],[c.x,c.y-h],[c.x,c.y],[e.x,e.y],[e.x,e.y-h]]),class:'object-hit'},g);
+  make('polygon',{points:objectHitPolygon(item,p),class:'object-hit'},g);
   make('polygon',{points:floorPolygon(p.x,p.y,w,d),class:'selection-ring'},g);
   if(item.visual.animation?.kind==='light')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2,rx:42,ry:21,class:'light-glow',fill:style==='hardcore-gaming'?'#f5fcff':'#ffe3a0'},g);
   make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);

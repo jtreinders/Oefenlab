@@ -1,3 +1,4 @@
+import './cozy.test.mjs';
 import './permanent-bonus.test.mjs';
 import './phase5g.test.mjs';
 import './phase5a.test.mjs';

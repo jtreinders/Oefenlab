@@ -3,16 +3,17 @@ import asyncio,json,os,subprocess
 from pathlib import Path
 from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parents[3]
-OUT=ROOT/'overdracht/rekenhuis-cozy-proefkamer/beelden'
+OUT=Path(os.environ.get('COZY_OUTPUT',str(ROOT/'overdracht/rekenhuis-cozy-proefkamer/beelden')))
+DPR=int(os.environ.get('COZY_DPR','1'))
 BASE=os.environ.get('REKENHUIS_URL','http://localhost:8099/wiskunde/rekenhuis/')
 async def main():
- OUT.mkdir(exist_ok=True)
+ OUT.mkdir(exist_ok=True,parents=True)
  errors=[];results=[]
  async with async_playwright() as p:
   browser=await p.chromium.launch(executable_path=os.environ.get('REKENHUIS_BROWSER','/workspace/.oefenlab-browsers/chromium-1134/chrome-linux/chrome'),args=['--no-sandbox'])
   version=browser.version
   async def opened(width,trial,fixture=None):
-   page=await browser.new_page(viewport={'width':width,'height':1000},accept_downloads=True)
+   page=await browser.new_page(viewport={'width':width,'height':1000},accept_downloads=True,device_scale_factor=DPR,has_touch=True)
    if fixture:await page.add_init_script('if(!localStorage.getItem("rekenhuis_v1"))localStorage.setItem("rekenhuis_v1",'+json.dumps(json.dumps(fixture))+');')
    page.on('pageerror',lambda e:errors.append(str(e)))
    page.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
@@ -96,5 +97,5 @@ async def main():
   await browser.close()
  assert not errors,errors
  print('\n'.join(results));print('Geen browserfouten, ontbrekende bestanden of horizontale overflow.')
- if not os.environ.get('COZY_IMAGES_ONLY'):(OUT.parent/'testresultaten.txt').write_text('\n'.join(results)+f'\nGeen browserfouten, HTTP-fouten of horizontale overflow. Chromium {version}, Linux, DPR 1.\n')
+ if not os.environ.get('COZY_IMAGES_ONLY'):(OUT.parent/'testresultaten.txt').write_text('\n'.join(results)+f'\nGeen browserfouten, HTTP-fouten of horizontale overflow. Chromium {version}, Linux, DPR {DPR}.\n')
 asyncio.run(main())

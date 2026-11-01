@@ -33,3 +33,11 @@ Deze afzonderlijke generator maakt 140 eigen SVG-aanzichten in `site/wiskunde/re
 De projectie blijft exact gelijk: `(x-y)*40, (x+y)*20-z`. De grotere afbeeldingsmaat is `1024 × 768`, `viewBox="-512 -240 1024 768"`, vloeranker `(512,240)`. De catalogus bevat de logische maat, hoogte, locatie, laag en vier paden; projectfasen verwijzen naar hun eigen aanzichten. De plaatsingscode kent geen getekende objectvorm. Vervangende illustraties of sprites kunnen hetzelfde vloeranker/voetafdrukcontract gebruiken, zonder de geldigheidscontrole te herschrijven. Nieuwe animatietypen vragen alleen een uitbreiding van de renderer; de bestaande lichtanimatie heeft pauze en reduced motion.
 
 Het door JT aangeleverde concept is richtinggevend voor een rijker, samenhangend landgoed: natuurlijke materialen, beplanting, herkenbare objecten en een duidelijk huis-/tuin-/sportoverzicht. De huidige vectorillustraties zijn bewerkbare eigen spelassets. Ze evenaren niet het schilderachtige detailniveau van dat eindbeeld. Geen rasterachtergrond of decoratief totaalbeeld vervangt de werkelijke, afzonderlijk plaatsbare objecten.
+
+## Optionele Cozy-proef, ronde 2 (#322)
+
+`node bronnen/rekenhuis/assets/generate-cozy.mjs` genereert veertig binnenaanzichten en vier natuurstenen tuinpadaanzichten in `site/wiskunde/rekenhuis/assets/cozy-trial/`, plus `manifest.json` (revisie 2). Alleen `?cozyproef=1` kiest deze beelden. Binnenmaat/anker blijven 320×320/(160,180); het bestaande tuinpad behoudt 1024×768/(512,240) en zijn 1×1-footprint.
+
+De generator bevat gebogen bladeren met twee materiaalhelften en nerven, stofplooien in de geroteerde oppervlakken, eikennerf/knoesten en vloercontact met een lokale slagschaduw naar rechtsonder. De schaduwprojectie gebruikt de werkelijk geroteerde vloercontour met dezelfde schermlichtregie in vier aanzichten. Vast raamgroen en de stenen fundering staan in `cozy-shell.mjs`; plaatsbaar groen blijft een afzonderlijke sprite. De resolver laat standaardbeelden, Hardcore Gaming en Neon & Cyber ongemoeid. Het enige buitenartikel met een proefvervanging is `garden-path`.
+
+Beoordeling, reproduceerbare browsertest en apparaatbeperkingen: `overdracht/rekenhuis-cozy-proefkamer/beoordeling.md`. Geen algemene uitrol zonder beeldbeoordeling.
