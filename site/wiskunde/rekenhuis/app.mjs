@@ -21,7 +21,8 @@ import {bindEstateUI} from './estate-ui.mjs';
 import {applyVisualQuality,qualityThumbnails,qualityApplies} from './visual-quality.mjs';
 import {applyTreeQuality,treeThumbnails} from './tree-quality.mjs';
 const gardenTrial=new URLSearchParams(location.search).get('tuinproef')==='1';
-const profile=gardenTrial?'garden-4d':'standard';
+const cozyTrial=new URLSearchParams(location.search).get('cozyproef')==='1';
+const profile=cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
 const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
 const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
 const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
@@ -168,7 +169,7 @@ function render(){
  document.querySelector('.coordinate-details').hidden=overview();
  document.querySelector('.coordinate-details > p').textContent=outside()?'Tab naar het perceel en gebruik de pijltjes. Enter of spatie plaatst het gekozen object. Rij en kolom horen bij de gekozen buitenkavel. Een project past alleen op een sportkavel. Tuinpaden mogen onder tuinmeubels liggen.':'Tab naar de vloer en gebruik de pijltjes. Enter of spatie plaatst je gekozen meubel. Je kunt ook de vakjes gebruiken. Wanddecoratie past aan een achterwand; een vloerkleed kan onder meubels liggen.';
  $('garden-trial').hidden=!gardenTrial;
- $('visual-trial').hidden=!visualTrial||treeTrial;$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
+ $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial;if(cozyTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
  houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeCandidate||(treeTrial&&outside()&&zone().id==='garden-1'))treeThumbnails($('collection-panel'));renderSceneOnly();
  if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
  if(focusedObject)[...$('world').querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===focusedObject)?.focus({preventScroll:true});

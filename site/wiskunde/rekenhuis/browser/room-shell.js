@@ -1,9 +1,10 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {cozyArchitecture} from './cozy-shell.js';
 import {project} from './world.js';
 const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
 const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
-export function roomShell(room,world,prefix='room'){
+export function roomShell(room,world,prefix='room',profile='standard'){
  const {width:w,depth:d}=room,dark=room.style==='hardcore-gaming';
  const floor={oak:'#c6a27b',ash:'#ded3b9',dark:'#696763'}[room.floorFinish]??'#c6a27b';
  const wall={cream:'#eee7d9',sage:'#c2cbb9',charcoal:'#41464a'}[room.wallFinish]??'#eee7d9',shade={cream:'#d9d1bf',sage:'#a8b5a0',charcoal:'#30363b'}[room.wallFinish]??'#d9d1bf',trim=room.wallFinish==='charcoal'?'#69747b':'#faf7ed';
@@ -41,5 +42,5 @@ export function roomShell(room,world,prefix='room'){
  svg+=`<g clip-path="url(#${prefix}-floor)">${boards}</g>`;
  for(const c of doors){const a=c.at-(c.axis==='x'?room.y:room.x),x=c.axis==='x'?(c.line===room.x?0:w-.1):a,y=c.axis==='y'?(c.line===room.y?0:d-.1):a;svg+=polygon([p(x,y),p(x+(c.axis==='y'?c.width:.1),y),p(x+(c.axis==='y'?c.width:.1),y+(c.axis==='x'?c.width:.1)),p(x,y+(c.axis==='x'?c.width:.1))],dark?'#c1c9cc':'#e8d3a8','class="door-threshold"');}
  svg+=`<path d="M${p(0,d)}L${p(w,d)}L${p(w,0)}" fill="none" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
- return svg;
+ return profile==='cozy-trial'&&room.style==='cozy-nature'?cozyArchitecture(room,svg,prefix):svg;
 }

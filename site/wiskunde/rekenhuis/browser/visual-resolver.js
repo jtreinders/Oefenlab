@@ -3,6 +3,7 @@
 import {gardenAssets} from './visual-assets.js';
 export const visualProfiles=Object.freeze({'garden-4d':gardenAssets});
 export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0}={}){
+ if(profile==='cozy-trial'&&item.style==='cozy-nature')return {href:`assets/cozy-trial/${item.asset}-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  const view=visualProfiles[profile]?.[item.id]?.[rotation];
  if(view)return view;
  const v=item.visual;
