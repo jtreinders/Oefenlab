@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Massalab</title>
-<meta name="description" content="Oefen massa in u, massapercentage en welk zout er ontstaat, stap voor stap.">
+<meta name="description" content="Oefen massa in u, massapercentage, massaverhouding, de verhoudingstabel, overmaat en welk zout er ontstaat, stap voor stap.">
 <link rel="stylesheet" href="../gedeeld/lettertypen.css">
 <style>
 /* Layout: werkblad links (vraag + stappen), 3D-deeltjesvenster rechts (sticky); op telefoon gestapeld */
@@ -12,21 +12,11 @@
   --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
   --green:#17703f; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
   --cat:#8cc4ec; --cat-ink:#164d73; --an:#a9da8e; --an-ink:#2b5f1c;
-  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#c3303a; --badwash:#fbe5e4;
+  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#17703f; --bad:#b3261e; --badwash:#fbe5e4;
   --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
   --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:14px;
+  --r:14px; color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
-  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
-  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
-  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#131712; --card:#1a1f19; --ink:#ecf1e7; --muted:#a6b0a0; --line:#2e382b;
-  --green:#71d39c; --wash:#1f2f22; --red:#ff6468; --red-ink:#1a0d0d;
-  --cat:#3c76a3; --cat-ink:#cfe7fa; --an:#4c8a3a; --an-ink:#dff3d4;
-  --metal:#2e5373; --nonmetal:#6c5f22; --good:#71d39c; --bad:#ff7b80; --badwash:#3a1c1e; color-scheme:dark}
 html,body{height:100%}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
@@ -339,6 +329,14 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
 
+.ombars{display:grid;gap:6px}
+.omrow{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.omrow>span{text-align:right;font-weight:700}
+.ombar{position:relative;height:26px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;display:flex;
+  background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--line) 6px 9px)}
+.omused{display:block;height:100%;border-right:2px solid var(--ink)}
+.omover{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-weight:700;font-size:.85rem;background:var(--card);padding:0 4px;border-radius:4px}
+.vtab .op{white-space:nowrap;font-size:.9rem}
 .hbar.grow .hseg{transition:flex-basis .6s ease,opacity .4s}
 .wmass{display:block;font-variant-numeric:tabular-nums}
 .wmass .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -789,8 +787,25 @@ function makeItem(type){
   const C=Object.assign({},CANDS[ci],{how});
   // meet: metingen bij een proef
   const m1=Math.round((1.5+Math.random()*8)*100)/100, frac=pctOf(target,C.m)/100, m2=Math.round(m1/frac*100)/100;
+  if(type==='mv'){ return {type,rx:pick(VB)}; }
+  if(type==='vt'){ const rx=pick(VB), n=slots(rx).length, a=Math.random()*n|0; let b=Math.random()*(n-1)|0; if(b>=a) b++;
+    const unit=Math.random()<.5?'kg':'g', given=unit==='kg'?r1(1+Math.random()*9):Math.round(5+Math.random()*95);
+    return {type,rx,a,b,unit,given,want:given*mvOf(rx,b)/mvOf(rx,a)}; }
+  if(type==='om'){ const rx=pick(VB2), lim=Math.random()<.5?0:1, exc=1-lim;
+    let mLim=0,need=0,mExc=0,guard=0;
+    do{ mLim=Math.round(4+Math.random()*36); need=mLim*mvOf(rx,exc)/mvOf(rx,lim); mExc=Math.round(need*(1.4+Math.random()*1.4)); }while((mExc-need<1||mExc>300||need<.5)&&guard++<50);
+    return {type,rx,lim,exc,mLim,mExc,react:need,rest:mExc-need,unit:'g'}; }
   return {type:'meet',C,target,m1,m2,given:m1/m2*100};
 }
+/* §8.3 rekenen aan verbrandingsreacties: massaverhouding, verhoudingstabel en overmaat (Nova 4TL NaSk2 H8) */
+const VB=RX_OK.filter(r=>r.L.some(t=>t.f==='O2')); // reacties met zuurstof: verbrandingen
+const VB2=VB.filter(r=>r.L.length===2);
+const mvOf=(rx,i)=>rx.sol[i]*massOf(slots(rx)[i].f); // getal ervoor × molecuulmassa
+const show=x=>nl(x,Math.abs(x)<1?3:Math.abs(x)<10?2:1);
+const fmtM=(x,u)=>u==='kg'?nl(x,1):(Number.isInteger(x)?String(x):show(x));
+const okRel=(v,w)=>Number.isFinite(v)&&Math.abs(v-w)<=Math.max(.02*Math.abs(w),.051);
+const isBegin=(rx,i)=>i<rx.L.length;
+const ratioTxt=(rx,idxs)=>idxs.map(i=>uniF(slots(rx)[i].f)).join(' : ')+' = '+idxs.map(i=>nl(mvOf(rx,i))).join(' : ');
 
 /* ============================================================
    LEERPAD, HULP EN VOORTGANG
@@ -799,16 +814,20 @@ const LEVELS=[
  {id:1,type:'mm',title:'Massa van een deeltje',ex:'H₂O: 2 × 1,0 + 16,0 = 18,0 u',desc:'Tel de atomen, zoek de atoommassa op in Binas en tel alles op. De massa is in u (atomaire massa-eenheid).'},
  {id:2,type:'pct',title:'Massapercentage van een atoomsoort',ex:'Fe in Fe₂O₃ = 111,6 / 159,6 × 100% = 69,9%',desc:'Hoeveel procent van de massa komt van één atoomsoort? Massa van dat deel gedeeld door de totale massa, × 100%.'},
  {id:3,type:'rx',title:'Massa’s bij een reactie',ex:'CH₄ + 2 O₂ → CO₂ + 2 H₂O: 80,0 u → 80,0 u',desc:'Bereken de massa vóór en na de pijl. Wat valt op? Daarna het massapercentage van één stof.'},
+ {id:7,type:'mv',title:'Massaverhouding bij een reactie',ex:'C + O₂ → CO₂: 12,0 : 32,0 : 44,0',desc:'Vermenigvuldig de molecuulmassa van elke stof met het getal ervoor (de coëfficiënt). Zo vind je de verhouding waarin de stoffen reageren.'},
+ {id:8,type:'vt',title:'Rekenen met de verhoudingstabel',ex:'3,0 kg houtskool → 11 kg CO₂',desc:'Zet de massaverhouding in een verhoudingstabel. Reken zo uit hoeveel er van een andere stof reageert of ontstaat.'},
+ {id:9,type:'om',title:'Overmaat',ex:'10 g H₂ + 20 g O₂ → 7,5 g H₂ over',desc:'Welke stof raakt als eerste op? Reken uit hoeveel er van de andere stof reageert en hoeveel er overblijft.'},
  {id:4,type:'cmp',title:'Welk zout? Vergelijk massapercentages',ex:'69,9% ijzer: FeO, Fe₂O₃ of Fe₃O₄?',desc:'Bereken voor elke mogelijke formule het massapercentage van het metaal en kies de formule die past. Daarna de naam.'},
  {id:5,type:'meet',title:'Welk zout? Uit meetresultaten',ex:'6,35 g koper → 7,95 g koperoxide',desc:'Bereken uit je meetresultaten het massapercentage van het metaal. Welk zout is er ontstaan?'},
- {id:6,type:'mixall',title:'Door elkaar',ex:'massa, massapercentage, reacties en zouten',desc:'Herhaling: opgaven uit alle eerdere stappen door elkaar. Zo onthoud je het beter.'},
+ {id:6,type:'mixall',title:'Door elkaar',ex:'massa, massapercentage, reacties, verhoudingen en zouten',desc:'Herhaling: opgaven uit alle eerdere stappen door elkaar. Zo onthoud je het beter.'},
 ];
 const ROUND_LEN=6, MASTER=5;
+const lvNr=l=>LEVELS.indexOf(l)+1; // nummer in het leerpad; l.id blijft de sleutel voor de bewaarde voortgang
 const SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 const loadJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}};
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 let PROG=loadJ('massalab-voortgang',{});
-let MIX=Object.assign({mm:true,pct:true,rx:true,cmp:false,meet:false,support:'adapt',count:6},loadJ('massalab-mix',{}));
+let MIX=Object.assign({mm:true,pct:true,rx:true,mv:true,vt:true,om:true,cmp:false,meet:false,support:'adapt',count:6},loadJ('massalab-mix',{}));
 let tab='oefen', round=null, Q=null; const tally={ok:0,tot:0};
 const left=$('#left');
 function setScore(){ $('#score').textContent=tally.tot?`✓ ${tally.ok} van ${tally.tot} foutloos`:''; }
@@ -817,10 +836,10 @@ function hint(text){ const h=Q?Q.support:'full'; if(h==='none') return '';
   return `<p class="hand" style="margin:0">${text}</p>`; }
 function supportDots(){ const i=SUPPORT.indexOf(round.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[round.support]}</span>`; }
 function startRound(level){
-  if(level==='mix'){ const types=['mm','pct','rx','cmp','meet'].filter(t=>MIX[t]); const qs=[]; for(let i=0;i<MIX.count;i++) qs.push(makeItem(types[i%types.length]));
+  if(level==='mix'){ const types=['mm','pct','rx','mv','vt','om','cmp','meet'].filter(t=>MIX[t]); const qs=[]; for(let i=0;i<MIX.count;i++) qs.push(makeItem(types[i%types.length]));
     round={level:'mix',qs:qs.sort(()=>Math.random()-.5),i:0,results:[],support:MIX.support==='adapt'?'full':MIX.support,adaptive:MIX.support==='adapt',streak:0}; }
-  else { const L=LEVELS.find(l=>l.id===level); const qs=[]; let guard=0; const mixT=['mm','pct','rx','cmp','meet',['pct','rx','cmp'][Math.random()*3|0]].sort(()=>Math.random()-.5);
-    while(qs.length<ROUND_LEN&&guard++<200){ const it=makeItem(L.type==='mixall'?mixT[qs.length]:L.type); const k=JSON.stringify([it.f,it.e,it.rx&&it.rx.key,it.target,it.side]); if(!qs.some(q=>q.k===k)||guard>100){ it.k=k; qs.push(it);} }
+  else { const L=LEVELS.find(l=>l.id===level); const qs=[]; let guard=0; const mixT=['mm','pct','rx','mv','vt','om','cmp','meet'].sort(()=>Math.random()-.5).slice(0,ROUND_LEN);
+    while(qs.length<ROUND_LEN&&guard++<200){ const it=makeItem(L.type==='mixall'?mixT[qs.length]:L.type); const k=JSON.stringify([it.f,it.e,it.rx&&it.rx.key,it.target,it.side,it.a,it.b]); if(!qs.some(q=>q.k===k)||guard>100){ it.k=k; qs.push(it);} }
     round={level,qs,i:0,results:[],support:'full',adaptive:true,streak:0}; }
   tally.ok=0;tally.tot=0;setScore(); startQuestion();
 }
@@ -829,6 +848,9 @@ function stepsFor(it,sup){
   if(it.type==='pct') return [sup==='none'?'total':'table','pct'];
   if(it.type==='rx') return [sup==='none'?'rxtot':'rxtable','behoud','rxpct'];
   if(it.type==='cmp') return ['cands','choose','name'];
+  if(it.type==='mv') return ['mvtab'];
+  if(it.type==='vt') return sup==='none'?['vtab']:['mvpair','vtab'];
+  if(it.type==='om') return ['mvpair','omchoose','omreact','omrest'];
   return ['meet','cands','choose','name'];
 }
 function startQuestion(){
@@ -858,6 +880,21 @@ function barSVG(groups,{total,hiEl=null}={}){ // groups: [{atoms:[el...]}] — H
 const atomsOf=f=>{ const out=[]; elOrder(f).forEach(e=>{ for(let k=0;k<parseFormula(f)[e];k++) out.push(e); }); return out; };
 function legendHTML(f,showMass){ return `<div class="mleg">${elOrder(f).map(e=>{const n=parseFormula(f)[e];return `<span><i class="sw" style="background:${COLOR[e]}"></i>${n} × ${e}${showMass?` = ${nl(n*AM[e])} u`:''}</span>`;}).join('')}</div>`; }
 
+/* rechts bij massaverhouding, verhoudingstabel en overmaat */
+function ratioView(it){
+  const rx=it.rx, S=slots(rx), all=S.map((_,i)=>i), isQ=it===Q;
+  const known=k=>it.showAll||(isQ&&(Q.done||Q.stepOk[k]));
+  const grp=side=>rx[side].map((t,j)=>{const c=rx.sol[(side==='L'?0:rx.L.length)+j];const a=[];for(let k=0;k<c;k++)a.push(...atomsOf(t.f));return {atoms:a};});
+  const T=Math.max(...['L','R'].map(sd=>rx[sd].reduce((s,t,j)=>s+mvOf(rx,(sd==='L'?0:rx.L.length)+j),0)));
+  let h=`<div class="barlbl">Massaverhouding${known('mvtab')||known('mvpair')?`: <b>${ratioTxt(rx,it.type==='mv'?all:it.type==='vt'?[it.a,it.b]:[0,1])}</b>`:''}</div>
+    ${barSVG(grp('L'),{total:T})}${barSVG(grp('R'),{total:T})}`;
+  if(it.type==='vt'&&known('vtab')) h+=`<div class="hand">${fmtM(it.given,it.unit)} ${it.unit} ${esc(name(S[it.a].f))} → ${show(it.want)} ${it.unit} ${esc(name(S[it.b].f))}</div>`;
+  if(it.type==='om'){ const m=[]; m[it.lim]=it.mLim; m[it.exc]=it.mExc; const max=Math.max(...m), shownR=known('omreact');
+    h+=`<div class="barlbl" style="margin-top:6px">Wat je hebt (g)</div><div class="ombars">${[0,1].map(i=>{ const used=i===it.lim?it.mLim:it.react, w=m[i]/max*100;
+      return `<div class="omrow"><b>${fmt(S[i].f)}</b><div class="ombar" style="width:${w.toFixed(1)}%">${shownR?`<span class="omused" style="width:${(used/m[i]*100).toFixed(1)}%;background:${COLOR[elOrder(S[i].f)[0]]}"></span>${i===it.exc?'<span class="omover">over</span>':''}`:''}</div><span>${m[i]} g</span></div>`;}).join('')}</div>
+      <p class="small" style="margin:4px 0 0">${shownR?`Gekleurd: reageert. Gestreept: blijft over (${show(it.rest)} g ${esc(name(S[it.exc].f))}, de overmaat).`:'Welke stof raakt als eerste op?'}</p>`; }
+  return h;
+}
 function renderView(){
   const st=$('#mview'), bars=$('#bars'), cap=$('#caption'), play=$('#vPlay');
   play.hidden=true; if(view2) view2.el.innerHTML='';
@@ -873,10 +910,11 @@ function renderView(){
     cap.innerHTML=`<div><span class="f">${fmt(it.f)}</span> · ${esc(name(it.f))}</div><div class="small">Elk stukje van de staaf is één atoom. Hoe zwaarder het atoom, hoe breder het stukje.</div>`;
     return;
   }
-  if(it.type==='rx'){
+  if(it.rx){
     const rx=it.rx; sceneRx=rx;
     if(!view2){ view2=new View2D(st); }
     st.innerHTML=''; st.appendChild(view2.el); view2.render(buildScene(rx,rx.sol),{interactive:false}); play.hidden=false;
+    if(it.type!=='rx'){ bars.innerHTML=ratioView(it); cap.innerHTML=`<div><span class="f">${eqHTML(rx,rx.sol)}</span></div>`; return; }
     const done=it.showAll||(it===Q&&(Q.stepOk.rxtable||Q.stepOk.rxtot||Q.done));
     const grp=side=>rx[side].map((t,j)=>{const c=rx.sol[(side==='L'?0:rx.L.length)+j];const a=[];for(let k=0;k<c;k++)a.push(...atomsOf(t.f));return {atoms:a};});
     const tot=side=>rx[side].reduce((s,t,j)=>s+rx.sol[(side==='L'?0:rx.L.length)+j]*massOf(t.f),0);
@@ -908,7 +946,7 @@ function renderOefen(){
   const next=LEVELS.find(l=>!(PROG[l.id]&&PROG[l.id].mastered))||LEVELS[LEVELS.length-1];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
     <div><h2>Leerpad</h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
-    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':lvNr(l)}</span>
       <div class="lvtxt"><b>${l.title}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
       <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small" style="margin:0">Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser.</p></section>
@@ -934,6 +972,11 @@ function promptHTML(q){
   if(q.type==='mm') return `<div class="ask">Bereken de massa van één ${SUB[q.f].kind==='salt'?'formule-eenheid':'molecuul'}</div><div class="big">${fmt(q.f)}</div><div class="kind">${esc(name(q.f))}</div>`;
   if(q.type==='pct') return `<div class="ask">Bereken het massapercentage ${esc(EL_NAME[q.e])} in</div><div class="big">${fmt(q.f)}</div><div class="kind">${esc(name(q.f))}${q.ctx?' · '+esc(q.ctx):''}</div>`;
   if(q.type==='rx'){ const t=slots(q.rx)[q.ti]; return `<div class="ask">Welk percentage van de massa van de ${q.side==='L'?'beginstoffen':'reactieproducten'} is ${esc(name(t.f))}?</div><div class="big eqbig">${eqHTML(q.rx,q.rx.sol)}</div>${q.rx.ctx?`<div class="kind">${esc(q.rx.ctx)}</div>`:''}`; }
+  if(q.type==='mv') return `<div class="ask">Bepaal de massaverhouding van de stoffen in deze reactie.</div><div class="big eqbig">${eqHTML(q.rx,q.rx.sol)}</div>${q.rx.ctx?`<div class="kind">${esc(q.rx.ctx)}</div>`:''}`;
+  if(q.type==='vt'){ const S=slots(q.rx), A=S[q.a], B=S[q.b];
+    return `<div class="ask">Er ${isBegin(q.rx,q.a)?'reageert':'ontstaat'} <b>${fmtM(q.given,q.unit)} ${q.unit}</b> ${esc(name(A.f))}. Hoeveel ${q.unit} ${esc(name(B.f))} ${isBegin(q.rx,q.b)?'reageert er':'ontstaat er'}?</div><div class="big eqbig">${eqHTML(q.rx,q.rx.sol)}</div>${q.rx.ctx?`<div class="kind">${esc(q.rx.ctx)}</div>`:''}`; }
+  if(q.type==='om'){ const S=slots(q.rx), m=[]; m[q.lim]=q.mLim; m[q.exc]=q.mExc;
+    return `<div class="ask">Je laat <b>${m[0]} g</b> ${esc(name(S[0].f))} en <b>${m[1]} g</b> ${esc(name(S[1].f))} met elkaar reageren. Welke stof is in overmaat? Hoe groot is de overmaat?</div><div class="big eqbig">${eqHTML(q.rx,q.rx.sol)}</div>${q.rx.ctx?`<div class="kind">${esc(q.rx.ctx)}</div>`:''}`; }
   const C=q.C;
   if(q.type==='cmp') return `<div class="ask">Een ${EL_NAME[C.m]}${XPROD[C.x]} wordt onderzocht. Het bevat <b>${nl(q.given)} massa%</b> ${EL_NAME[C.m]}.</div><div class="big eqbig">${C.c.map(fmt).join(' <span class="or">of</span> ')}?</div><div class="kind">welk zout is het?</div>`;
   return `<div class="ask">Proef: ${esc(C.how)}. Je weegt het ${EL_NAME[C.m]} vóór en het ${EL_NAME[C.m]}${XPROD[C.x]} na de proef.</div>
@@ -941,7 +984,7 @@ function promptHTML(q){
 }
 function renderQuestion(){
   const q=Q, L=LEVELS.find(l=>l.id===round.level);
-  left.innerHTML=`<div class="qhead"><span>${L?L.id+'. '+L.title:'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}</span>${supportDots()}<span class="grow"></span><button class="link" id="binasbtn" type="button">Binas: atoommassa’s</button><button class="link" id="stop">Stoppen</button></div>
+  left.innerHTML=`<div class="qhead"><span>${L?lvNr(L)+'. '+L.title:'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}</span>${supportDots()}<span class="grow"></span><button class="link" id="binasbtn" type="button">Binas: atoommassa’s</button><button class="link" id="stop">Stoppen</button></div>
     <div class="binas card" id="binas" hidden></div>
     <div class="prompt">${promptHTML(q)}</div>${q.steps.map(s=>`<div id="wrap-${s}"></div>`).join('')}<div id="nextwrap"></div>`;
   $('#stop').onclick=()=>{Q=null;round=null;renderOefen();};
@@ -953,7 +996,7 @@ function renderQuestion(){
 function binasHTML(){
   const els=Object.keys(AM).sort((a,b)=>ZN[a]-ZN[b]);
   return `<div class="small" style="margin-bottom:6px"><b>Relatieve atoommassa (u)</b> zoals in Binas</div><div class="btab">${els.map(e=>`<span><b>${e}</b> ${EL_NAME[e]||''}<em>${nl(AM[e])}</em></span>`).join('')}</div>`; }
-function renderStep(i){ const s=Q.steps[i], n=i+1, f={table:stTable,total:stTotal,pct:stPct,rxtable:stRxTable,rxtot:stRxTot,behoud:stBehoud,rxpct:stRxPct,cands:stCands,choose:stChoose,name:stName,meet:stMeet}[s]; f(n,`#wrap-${s}`); }
+function renderStep(i){ const s=Q.steps[i], n=i+1, f={table:stTable,total:stTotal,pct:stPct,rxtable:stRxTable,rxtot:stRxTot,behoud:stBehoud,rxpct:stRxPct,mvtab:stMvTab,mvpair:stMvPair,vtab:stVtab,omchoose:stOmChoose,omreact:stOmReact,omrest:stOmRest,cands:stCands,choose:stChoose,name:stName,meet:stMeet}[s]; f(n,`#wrap-${s}`); }
 const isDone=s=>Q.steps.indexOf(s)<Q.si||Q.done;
 function advance(){ Q.stepOk[Q.steps[Q.si]]=true; Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(false); return; } renderStep(Q.si); const el=$('#wrap-'+Q.steps[Q.si]); el&&el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
 function fbSet(id,k,m){ const e=$(id); if(!e) return; e.className='fb '+k; e.innerHTML=m; }
@@ -1112,7 +1155,7 @@ function stCands(n,sel){
     return `<tr><td>${fmt(f)}</td>${cols==='all'?`<td>${inp('cM-'+f,done?nl(M):q.vals['cM-'+f],{dis:done,label:'massa '+f})}</td><td>${inp('cm-'+f,done?nl(mm):q.vals['cm-'+f],{dis:done,label:'massa '+C.m+' in '+f})}</td>`:''}
       <td>${givenPct?`<span class="given">${nl(p)}</span>`:inp('cp-'+f,done?nl(p):q.vals['cp-'+f],{w:'5em',dis:done,label:'massapercentage '+C.m+' in '+f})} %</td></tr>`; };
   $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>${givenPct?'Massapercentages van de mogelijke zouten':'Bereken het massapercentage '+EL_NAME[C.m]+' in elk zout'}</span></h3>
-    ${givenPct?'<p class="small" style="margin:0">Deze percentages heb je bij onderdeel 4 leren uitrekenen.</p>':hint(`Per formule: massa van de formule-eenheid (Binas), massa van het ${EL_NAME[C.m]} erin (aantal × ${nl(AM[C.m])}), en dan deel / totaal × 100%.`)}
+    ${givenPct?`<p class="small" style="margin:0">Deze percentages heb je bij onderdeel ${lvNr(LEVELS.find(l=>l.type==='cmp'))} leren uitrekenen.</p>`:hint(`Per formule: massa van de formule-eenheid (Binas), massa van het ${EL_NAME[C.m]} erin (aantal × ${nl(AM[C.m])}), en dan deel / totaal × 100%.`)}
     <div class="tbl"><table class="ctab mtab"><thead><tr><th>formule</th>${cols==='all'?'<th>massa (u)</th><th>massa '+C.m+' (u)</th>':''}<th>massa% ${C.m}</th></tr></thead><tbody>${C.c.map(row).join('')}</tbody></table></div>
     ${givenPct?'':`<div class="actions"><button class="btn chk" type="button">Controleer</button></div>`}<div class="fb" id="fb-cand"></div></section>`;
   if(givenPct){ if(!done) window.OefenlabAnimatie.timeout(()=>{ if(Q===q&&!isDone('cands')){ Q.stepOk.cands=true; Q.si++; renderView(); renderStep(Q.si);} },0); return; }
@@ -1151,12 +1194,90 @@ function stName(n,sel){
     else { q.mist++; b.classList.add('no'); b.disabled=true; fbSet('#fb-nm','bad','Nog niet. '+(q.support==='none'?'':'Reken de lading van het metaalion uit met de formule.')); } });
 }
 
+/* ---------- §8.3 massaverhouding (stappenplan Nova: vergelijking → molecuulmassa → × coëfficiënt) ---------- */
+function mvRows(n,sel,idxs,key,title){
+  const q=Q, rx=q.rx, S=slots(rx), full=q.support==='full', done=isDone(key);
+  const row=i=>{ const t=S[i], M=massOf(t.f); return `<tr><td>${fmt(t.f)}</td><td class="num2">${rx.sol[i]}</td><td class="op">×</td>
+    <td>${full?`<span class="given">${nl(M)}</span>`:inp(key+'M-'+i,done?nl(M):q.vals[key+'M-'+i],{w:'5.5em',dis:done,label:'molecuulmassa '+t.f})}</td><td class="op">=</td>
+    <td>${inp(key+'m-'+i,done?nl(mvOf(rx,i)):q.vals[key+'m-'+i],{dis:done,label:'massaverhouding '+t.f})}</td></tr>`; };
+  const okTxt=`<b>Klopt!</b> De massaverhouding ${ratioTxt(rx,idxs)}.`;
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>${title}</span></h3>
+    ${hint(`Stap 1: de reactievergelijking staat erboven. Stap 2: ${full?'de molecuulmassa staat er al bij':'bereken de molecuulmassa van elke stof met Binas'}. Stap 3: vermenigvuldig de molecuulmassa met de coëfficiënt (het getal vóór de formule). Staat er geen getal, dan is de coëfficiënt 1.`)}
+    <div class="tbl"><table class="ctab mtab"><thead><tr><th>stof</th><th>coëfficiënt</th><th></th><th>molecuulmassa (u)</th><th></th><th>verhouding</th></tr></thead><tbody>${idxs.map(row).join('')}</tbody></table></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-${key}"></div></section>`;
+  if(done){ fbSet('#fb-'+key,'good',okTxt); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ let msg=null; const set=m=>{if(!msg)msg=m;};
+    idxs.forEach(i=>{ const t=S[i], M=massOf(t.f);
+      if(!full){ const v=num(q.vals[key+'M-'+i]), ok=near(v,M,.15); mark(key+'M-'+i,ok); if(!ok) set(`Bereken de molecuulmassa van ${fmt(t.f)}: ${elOrder(t.f).map(e=>`${parseFormula(t.f)[e]} × ${e}`).join(' + ')}.`); }
+      const v=num(q.vals[key+'m-'+i]), ok=near(v,mvOf(rx,i),.2); mark(key+'m-'+i,ok);
+      if(!ok) set(Number.isNaN(v)?`Vul de verhouding van ${fmt(t.f)} in.`:near(v,M,.15)&&rx.sol[i]>1?`Vergeet de coëfficiënt niet: er staat ${rx.sol[i]} vóór ${fmt(t.f)}. Reken ${rx.sol[i]} × ${nl(M)}.`:`Verhouding = coëfficiënt × molecuulmassa. Reken die van ${fmt(t.f)} nog eens uit.`); });
+    if(msg){ q.mist++; fbSet('#fb-'+key,'bad',msg); revealBtn(sel,()=>revealStep(key,(a,b)=>mvRows(a,b,idxs,key,title),n,sel,`De massaverhouding ${ratioTxt(rx,idxs)}.`,'#fb-'+key)); return; }
+    lock(sel); fbSet('#fb-'+key,'good',okTxt); advance(); };
+}
+function stMvTab(n,sel){ mvRows(n,sel,slots(Q.rx).map((_,i)=>i),'mvtab','Bepaal de massaverhouding'); }
+function stMvPair(n,sel){ const q=Q, idx=q.type==='vt'?[q.a,q.b]:[0,1].sort((x,y)=>x-y);
+  mvRows(n,sel,idx,'mvpair',`Massaverhouding van ${idx.map(i=>esc(name(slots(q.rx)[i].f))).join(' en ')}`); }
+/* verhoudingstabel: de gegeven massa staat naast de verhouding van stof A; dezelfde factor geldt voor stof B */
+function vtStep(sel,{n,key,title,ia,ib,given,unit,want,onOk}){
+  const q=Q, rx=q.rx, S=slots(rx), A=S[ia], B=S[ib], mA=mvOf(rx,ia), mB=mvOf(rx,ib), fac=given/mA, sup=q.support, done=isDone(key);
+  const workTxt=`${fmtM(given,unit)} ${unit} / ${nl(mA)} = ${show(fac)}; ${show(fac)} × ${nl(mB)} = <b>${show(want)} ${unit}</b> ${esc(name(B.f))}.`;
+  const facRow=sup==='full'?`<p style="margin:0" class="inrow2"><span>factor = ${fmtM(given,unit)} / ${nl(mA)} =</span> ${inp(key+'f',done?show(fac):q.vals[key+'f'],{dis:done,label:'factor'})}</p>`:'';
+  const table=sup==='none'?`<div class="inrow2"><label>massa ${esc(name(B.f))} ${inp(key+'a',done?show(want):q.vals[key+'a'],{dis:done,label:'massa '+B.f})} ${unit}</label></div>`
+    :`<div class="tbl"><table class="ctab mtab vtab"><thead><tr><th>stof</th><th>verhouding</th><th class="op"></th><th>massa (${unit})</th></tr></thead><tbody>
+      <tr><td>${fmt(A.f)}</td><td class="num2">${nl(mA)}</td><td class="op">${sup==='full'?'× factor →':'→'}</td><td><span class="given">${fmtM(given,unit)}</span></td></tr>
+      <tr><td>${fmt(B.f)}</td><td class="num2">${nl(mB)}</td><td class="op">${sup==='full'?'× factor →':'→'}</td><td>${inp(key+'a',done?show(want):q.vals[key+'a'],{dis:done,label:'massa '+B.f})}</td></tr></tbody></table></div>`;
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>${title}</span></h3>
+    ${hint(sup==='full'?`Zet de massaverhouding in een verhoudingstabel. Deel de gegeven massa door het getal van ${fmt(A.f)}: dat is de factor. Vermenigvuldig het getal van ${fmt(B.f)} met dezelfde factor.`:`Gebruik een verhoudingstabel met de massaverhouding ${fmt(A.f)} : ${fmt(B.f)} = ${nl(mA)} : ${nl(mB)}.`)}
+    ${facRow}${table}
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-${key}"></div></section>`;
+  if(done){ fbSet('#fb-'+key,'good','<b>Klopt!</b> '+workTxt); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ let msg=null; const set=m=>{if(!msg)msg=m;};
+    if(sup==='full'){ const f=num(q.vals[key+'f']), ok=okRel(f,fac); mark(key+'f',ok); if(!ok) set(okRel(f,mA/given)?`Andersom: deel de gegeven massa (${fmtM(given,unit)}) door de verhouding (${nl(mA)}).`:`De factor is de gegeven massa gedeeld door de verhouding van ${fmt(A.f)}: ${fmtM(given,unit)} / ${nl(mA)}.`); }
+    const a=num(q.vals[key+'a']), ok=okRel(a,want); mark(key+'a',ok);
+    if(!ok) set(Number.isNaN(a)?'Vul de massa in.':okRel(a,given*mA/mB)?`Je hebt de verhouding omgedraaid. Reken: ${fmtM(given,unit)} / ${nl(mA)} × ${nl(mB)}.`
+      :okRel(a,given*massOf(B.f)/massOf(A.f))&&(rx.sol[ia]>1||rx.sol[ib]>1)?'Je bent de coëfficiënten vergeten. Gebruik de massaverhouding, niet alleen de molecuulmassa’s.'
+      :okRel(a,given)?'De massa’s zijn niet gelijk. Stoffen reageren in een vaste massaverhouding: gebruik die.'
+      :`Nog niet goed. Deel ${fmtM(given,unit)} door ${nl(mA)} en vermenigvuldig met ${nl(mB)}.`);
+    if(msg){ q.mist++; fbSet('#fb-'+key,'bad',msg); revealBtn(sel,()=>revealStep(key,(x,y)=>vtStep(y,{n:x,key,title,ia,ib,given,unit,want,onOk}),n,sel,workTxt,'#fb-'+key)); return; }
+    lock(sel); fbSet('#fb-'+key,'good','<b>Klopt!</b> '+workTxt); onOk(); };
+}
+function stVtab(n,sel){ const q=Q, B=slots(q.rx)[q.b];
+  vtStep(sel,{n,key:'vtab',title:`Hoeveel ${q.unit} ${esc(name(B.f))} ${isBegin(q.rx,q.b)?'reageert':'ontstaat'}?`,ia:q.a,ib:q.b,given:q.given,unit:q.unit,want:q.want,onOk:advance}); }
+function stOmChoose(n,sel){
+  const q=Q, S=slots(q.rx), done=isDone('omchoose'), L=S[q.lim], X=S[q.exc];
+  const why=`Voor ${q.mLim} g ${esc(name(L.f))} heb je ${show(q.react)} g ${esc(name(X.f))} nodig. Je hebt ${q.mExc} g ${esc(name(X.f))}: dat is meer dan genoeg. Dus ${esc(name(L.f))} raakt als eerste op.`;
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Welke stof raakt als eerste op?</span></h3>
+    ${hint('Begin met schatten. Kijk naar de massaverhouding: van welke stof heb je veel nodig, van welke weinig? Vergelijk dat met wat je hebt.')}
+    <div class="choices">${[0,1].map(i=>`<button class="choice" data-i="${i}">${esc(name(S[i].f))}</button>`).join('')}</div><div class="fb" id="fb-omc"></div></section>`;
+  const bs=document.querySelectorAll(sel+' .choice');
+  if(done){ bs.forEach(b=>{b.disabled=true;if(+b.dataset.i===q.lim)b.classList.add('ok');}); fbSet('#fb-omc','good',why+` De andere stof, ${esc(name(X.f))}, is in overmaat.`); return; }
+  bs.forEach(b=>b.onclick=()=>{ if(+b.dataset.i===q.lim){ b.classList.add('ok'); bs.forEach(x=>x.disabled=true); fbSet('#fb-omc','good',`<b>Goed!</b> ${esc(name(X.f))} is in overmaat: daarvan blijft iets over. Die stof reken je nu uit.`); advance(); }
+    else { q.mist++; b.classList.add('no'); b.disabled=true; fbSet('#fb-omc','bad',`Nog niet. ${q.support==='none'?'':why}`); } });
+}
+function stOmReact(n,sel){ const q=Q, S=slots(q.rx);
+  vtStep(sel,{n,key:'omreact',title:`Hoeveel gram ${esc(name(S[q.exc].f))} reageert met ${q.mLim} g ${esc(name(S[q.lim].f))}?`,ia:q.lim,ib:q.exc,given:q.mLim,unit:'g',want:q.react,onOk:advance}); }
+function stOmRest(n,sel){
+  const q=Q, X=slots(q.rx)[q.exc], done=isDone('omrest'), txt=`${q.mExc} g − ${show(q.react)} g = <b>${show(q.rest)} g</b> ${esc(name(X.f))} blijft over.`;
+  $(sel).innerHTML=`<section class="card step ${done?'done':''}"><h3><span class="num">${n}</span><span>Hoe groot is de overmaat?</span></h3>
+    ${hint(`overmaat = massa ${esc(name(X.f))} die je had − massa ${esc(name(X.f))} die reageert`)}
+    <div class="inrow2"><label>overmaat ${esc(name(X.f))} ${inp('omr',done?show(q.rest):q.vals.omr,{dis:done,label:'overmaat'})} g</label></div>
+    <div class="actions"><button class="btn chk" type="button">Controleer</button></div><div class="fb" id="fb-omr"></div></section>`;
+  if(done){ fbSet('#fb-omr','good','<b>Klopt!</b> '+txt); return; }
+  wireInputs(sel);
+  $(sel+' .chk').onclick=()=>{ const v=num(q.vals.omr), ok=Number.isFinite(v)&&Math.abs(v-q.rest)<=Math.max(.02*q.react,.051); mark('omr',ok);
+    if(ok){ lock(sel); fbSet('#fb-omr','good','<b>Klopt!</b> '+txt); advance(); return; }
+    q.mist++; fbSet('#fb-omr','bad',okRel(v,q.react)?'Dat is de massa die reageert. De overmaat is wat er overblijft: trek af van wat je had.':okRel(v,q.mExc)?'Dat is wat je had. Een deel daarvan reageert. Trek dat deel eraf.':'Nog niet goed. Overmaat = wat je had − wat reageert.');
+    revealBtn(sel,()=>{ q.revealed=true; lock(sel); fbSet('#fb-omr','bad',txt); advance(); }); };
+}
+
 /* ---------- afronden ---------- */
 function finish(revealed){
   const q=Q; q.done=true; const clean=!q.revealed&&q.mist===0;
   round.results.push({q,clean,revealed:q.revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean); renderView(); renderNext();
-  if(q.type==='rx'&&!reduced&&view2) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) view2.play(buildScene(q.rx,q.rx.sol)); },400);
+  if(q.rx&&!reduced&&view2) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) view2.play(buildScene(q.rx,q.rx.sol)); },400);
 }
 function renderNext(){
   const last=round.i===round.qs.length-1;
@@ -1166,16 +1287,19 @@ function renderNext(){
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
   window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
 }
-function qLabel(q){ if(q.type==='mm') return `massa ${fmt(q.f)}`; if(q.type==='pct') return `massa% ${q.e} in ${fmt(q.f)}`; if(q.type==='rx') return `massa% ${fmt(slots(q.rx)[q.ti].f)} in ${eqHTML(q.rx,q.rx.sol)}`; return `${nl(q.given)}% ${q.C.m} → ${fmt(q.target)}`; }
+function qLabel(q){ if(q.type==='mm') return `massa ${fmt(q.f)}`; if(q.type==='pct') return `massa% ${q.e} in ${fmt(q.f)}`; if(q.type==='rx') return `massa% ${fmt(slots(q.rx)[q.ti].f)} in ${eqHTML(q.rx,q.rx.sol)}`;
+  if(q.type==='mv') return `massaverhouding ${eqHTML(q.rx,q.rx.sol)}`;
+  if(q.type==='vt') return `${fmtM(q.given,q.unit)} ${q.unit} ${fmt(slots(q.rx)[q.a].f)} → ${show(q.want)} ${q.unit} ${fmt(slots(q.rx)[q.b].f)}`;
+  if(q.type==='om') return `overmaat: ${show(q.rest)} g ${fmt(slots(q.rx)[q.exc].f)}`; return `${nl(q.given)}% ${q.C.m} → ${fmt(q.target)}`; }
 function renderSummary(){
   const R=round.results, clean=R.filter(r=>r.clean).length, rev=R.filter(r=>r.revealed).length, fix=R.length-clean-rev, L=LEVELS.find(l=>l.id===round.level);
   if(L&&!round.saved){ const p=PROG[L.id]||{}; p.best=Math.max(p.best||0,clean); if(clean>=MASTER) p.mastered=true; PROG[L.id]=p; saveJ('massalab-voortgang',PROG); round.saved=true; }
-  const nextL=L&&clean>=MASTER?LEVELS.find(l=>l.id===L.id+1):null;
-  const verdict=!L?'':clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${nextL.id}. ${nextL.title}.`:'Je beheerst alles.'}</div>`:`<div class="fb bad">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig.</div>`;
+  const nextL=L&&clean>=MASTER?LEVELS[LEVELS.indexOf(L)+1]||null:null;
+  const verdict=!L?'':clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${lvNr(nextL)}. ${nextL.title}.`:'Je beheerst alles.'}</div>`:`<div class="fb bad">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig.</div>`;
   left.innerHTML=`<section class="card" style="display:grid;gap:14px"><h2>Resultaat${L?': '+L.title:''}</h2>
     <div class="sumgrid"><div><b>${clean}</b>foutloos</div><div><b>${fix}</b>na verbeteren</div><div><b>${rev}</b>antwoord bekeken</div></div>${verdict}
     <ul class="reslist">${R.map(r=>`<li><span class="mk ${r.clean?'ok':'no'}">${r.clean?'✓':r.revealed?'✗':'~'}</span><span>${qLabel(r.q)}</span><span class="small">${SUP_LABEL[r.support].toLowerCase()}</span></li>`).join('')}</ul>
-    <div class="actions">${nextL?`<button class="btn" id="nextlvl">Naar ${nextL.id}. ${nextL.title}</button>`:''}<button class="btn ${nextL?'sec':''}" id="again">Nog een keer</button><button class="btn sec" id="home">Naar het leerpad</button></div></section>`;
+    <div class="actions">${nextL?`<button class="btn" id="nextlvl">Naar ${lvNr(nextL)}. ${nextL.title}</button>`:''}<button class="btn ${nextL?'sec':''}" id="again">Nog een keer</button><button class="btn sec" id="home">Naar het leerpad</button></div></section>`;
   if(nextL) $('#nextlvl').onclick=()=>startRound(nextL.id);
   $('#again').onclick=()=>startRound(round.level); $('#home').onclick=()=>{round=null;renderOefen();};
 }
@@ -1193,8 +1317,10 @@ function renderVerken(){
     <div class="fb" id="ownfb"></div>
     <div class="inrow2"><label>of kies een stof <select id="vf">${(VK_LIST.includes(vkF)?'':`<option value="${esc(vkF)}" selected>${uniF(vkF)} (zelf getypt)</option>`)+VK_LIST.map(f=>`<option value="${f}" ${f===vkF?'selected':''}>${uniF(f)} – ${esc(name(f))}</option>`).join('')}</select></label>
       <label>atoomsoort <select id="ve">${elOrder(vkF).map(e=>`<option value="${e}" ${e===vkE?'selected':''}>${e} – ${EL_NAME[e]}</option>`).join('')}</select></label></div>
-    ${workedHTML(vkF,vkE)}</section>`;
-  $('#vf').onchange=()=>{ vkF=$('#vf').value; renderVerken(); }; $('#ve').onchange=()=>{ vkE=$('#ve').value; renderVerken(); };
+    ${workedHTML(vkF,vkE)}</section>
+  ${rxCalcHTML()}`;
+  $('#vf').onchange=()=>{ vkF=$('#vf').value; vkMode='stof'; renderVerken(); }; $('#ve').onchange=()=>{ vkE=$('#ve').value; vkMode='stof'; renderVerken(); };
+  wireRxCalc();
   $('#ownf').onsubmit=e=>{ e.preventDefault(); const raw=$('#ownin').value.replace(/\s+/g,'').replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d));
     const fbk=(m)=>{ const x=$('#ownfb'); x.className='fb bad'; x.innerHTML=m; };
     if(!raw){ fbk('Typ eerst een formule, bijvoorbeeld CaCO3.'); return; }
@@ -1204,7 +1330,28 @@ function renderVerken(){
     if(!SUB[raw]) SUB[raw]={f:raw,name:raw,kind:'salt',given:false,own:true};
     vkF=raw; vkE=els[0]; renderVerken(); };
   if(SUB[vkF]&&SUB[vkF].own){ const x=$('#ownfb'); x.className='fb info'; x.innerHTML='Deze formule staat niet in de lijst. De tekening rechts laat de atomen los zien, niet hoe ze echt vastzitten.'; }
-  VK={type:'pct',f:vkF,e:vkE,showAll:true}; renderView();
+  VK=vkMode==='rx'?{type:'mv',rx:VB.find(r=>r.key===vkRx)||VB[0],showAll:true}:{type:'pct',f:vkF,e:vkE,showAll:true}; renderView();
+}
+/* Vrij proberen: rekenen met een reactie (massaverhouding en verhoudingstabel) */
+let vkMode='stof', vkRx='C + O2 -> CO2', vkS=0, vkM='3,0', vkU='kg';
+function rxCalcHTML(){
+  const rx=VB.find(r=>r.key===vkRx)||VB[0], S=slots(rx); if(vkS>=S.length) vkS=0;
+  const m=num(vkM), fac=m/mvOf(rx,vkS);
+  return `<section class="card" style="display:grid;gap:12px"><h2>Rekenen met een reactie</h2>
+    <p style="margin:0">Kies een reactie en een stof. Vul een massa in. Je ziet de massaverhouding en hoeveel er van elke stof reageert of ontstaat.</p>
+    <div class="inrow2"><label>reactie <select id="vrx">${VB.map(r=>`<option value="${esc(r.key)}" ${r===rx?'selected':''}>${esc(eqText(r,r.sol))}${r.ctx?' – '+esc(r.ctx):''}</option>`).join('')}</select></label></div>
+    <div class="inrow2"><label>stof <select id="vrs">${S.map((t,i)=>`<option value="${i}" ${i===vkS?'selected':''}>${uniF(t.f)} – ${esc(name(t.f))}</option>`).join('')}</select></label>
+      <label>massa ${inp('vrm',vkM,{label:'massa'})}</label><label>eenheid <select id="vru">${['g','kg','ton'].map(u=>`<option ${u===vkU?'selected':''}>${u}</option>`).join('')}</select></label></div>
+    <div class="tbl"><table class="ctab mtab"><thead><tr><th>stof</th><th>coëfficiënt × molecuulmassa</th><th>verhouding</th><th>massa (${esc(vkU)})</th></tr></thead><tbody>
+    ${S.map((t,i)=>`<tr class="${i===vkS?'hi':''}"><td>${fmt(t.f)}</td><td class="num2">${rx.sol[i]} × ${nl(massOf(t.f))}</td><td class="num2">${nl(mvOf(rx,i))}</td><td class="num2">${Number.isFinite(fac)&&m>0?show(fac*mvOf(rx,i)):'?'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small" style="margin:0">${Number.isFinite(fac)&&m>0?`Factor: ${esc(vkM)} / ${nl(mvOf(rx,vkS))} = ${show(fac)}. Elke verhouding × deze factor geeft de massa.`:'Vul een massa in, bijvoorbeeld 3,0.'} De massa’s vóór en na de pijl zijn samen even groot.</p></section>`;
+}
+function wireRxCalc(){
+  const go=()=>{ const id=document.activeElement&&document.activeElement.id; vkMode='rx'; renderVerken(); if(id) document.getElementById(id)?.focus(); };
+  $('#vrx').onchange=()=>{ vkRx=$('#vrx').value; vkS=0; go(); };
+  $('#vrs').onchange=()=>{ vkS=+$('#vrs').value; go(); };
+  $('#vru').onchange=()=>{ vkU=$('#vru').value; go(); };
+  const mi=$('#vrm'); mi.onchange=()=>{ vkM=mi.value; go(); }; mi.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); vkM=mi.value; go(); } };
 }
 function workedHTML(f,e){ const c=parseFormula(f), M=massOf(f);
   return `<div class="tbl"><table class="ctab mtab"><thead><tr><th>atoomsoort</th><th>aantal</th><th></th><th>atoommassa (u)</th><th></th><th>massa (u)</th></tr></thead><tbody>
@@ -1226,6 +1373,21 @@ function renderUitleg(){
     <p style="margin:0">Bij een reactie verdwijnen er geen atomen en komen er geen bij. Daarom is de massa van de beginstoffen gelijk aan de massa van de reactieproducten: de <b>wet van behoud van massa</b>.</p>
     <p style="margin:0">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O: vóór 16,0 + 2 × 32,0 = 80,0 u, na 44,0 + 2 × 18,0 = 80,0 u. CO<sub>2</sub> is 44,0 / 80,0 × 100% = 55,0% van de massa van de producten.</p>
     <p class="small" style="margin:0">Voor havo/vwo: als één product het gewenste product is, heet dit percentage de <i>atoomeconomie</i>.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Massaverhouding</h2>
+    <p style="margin:0">Stoffen reageren altijd in een vaste verhouding. Die verhouding in gram heet de <b>massaverhouding</b>. Zo bepaal je die in drie stappen:</p>
+    <ol class="steps"><li>Noteer de reactievergelijking.</li><li>Bepaal de molecuulmassa van de stoffen (Binas).</li><li>Vermenigvuldig de molecuulmassa met de coëfficiënt: het getal vóór de formule. Staat er geen getal, dan is het 1.</li></ol>
+    <p style="margin:0">Houtskool verbranden: C + O<sub>2</sub> → CO<sub>2</sub>. Molecuulmassa’s 12,0, 32,0 en 44,0 u. Alle coëfficiënten zijn 1. De massaverhouding is <b>12,0 : 32,0 : 44,0</b>.</p>
+    <p style="margin:0">Waterstof verbranden: 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O. 2 × 2,0 : 1 × 32,0 : 2 × 18,0 = 4,0 : 32 : 36. Dat is hetzelfde als <b>1,0 : 8,0 : 9,0</b>.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Verder rekenen met een verhoudingstabel</h2>
+    <p style="margin:0">Hoeveel CO<sub>2</sub> ontstaat er bij de verbranding van 3,0 kg houtskool? Zet de massaverhouding in een verhoudingstabel.</p>
+    <div class="tbl"><table class="ctab mtab"><thead><tr><th>stof</th><th>verhouding</th><th class="op"></th><th>massa (kg)</th></tr></thead><tbody>
+      <tr><td>C</td><td class="num2">12,0</td><td class="op">× 0,25 →</td><td class="num2">3,0</td></tr>
+      <tr><td>CO<sub>2</sub></td><td class="num2">44,0</td><td class="op">× 0,25 →</td><td class="num2"><b>11</b></td></tr></tbody></table></div>
+    <p style="margin:0">De factor is 3,0 / 12,0 = 0,25. Met dezelfde factor: 44,0 × 0,25 = 11 kg koolstofdioxide.</p></section>
+  <section class="card" style="display:grid;gap:10px"><h2>Overmaat</h2>
+    <p style="margin:0">Na een reactie is er vaak nog wat van een beginstof over. De hoeveelheid beginstof die overblijft, heet de <b>overmaat</b>.</p>
+    <ol class="steps"><li>Schat: van welke stof heb je veel nodig, van welke weinig?</li><li>Bepaal welke stof als eerste opraakt. Die zet je in de verhoudingstabel.</li><li>Reken uit hoeveel er van de andere stof reageert.</li><li>Overmaat = wat je had − wat reageert.</li></ol>
+    <p style="margin:0">10 g waterstof en 20 g zuurstof (verhouding 1,0 : 8,0). Met 20 g zuurstof reageert 20 / 8,0 = 2,5 g waterstof. De zuurstof raakt eerst op. De overmaat is 10 − 2,5 = <b>7,5 g waterstof</b>.</p></section>
   <section class="card" style="display:grid;gap:10px"><h2>Welk zout is er ontstaan?</h2>
     <p style="margin:0">Sommige metalen vormen meer dan één zout met hetzelfde niet-metaal, zoals FeO en Fe<sub>2</sub>O<sub>3</sub>. Met een massapercentage zie je welk zout het is.</p>
     <p style="margin:0"><b>Manier 1: vergelijken.</b> Bereken voor elke mogelijke formule het massapercentage van het metaal. Kies de formule die het dichtst bij je meting ligt. FeO: 77,7% ijzer, Fe<sub>2</sub>O<sub>3</sub>: 69,9%, Fe<sub>3</sub>O<sub>4</sub>: 72,3%.</p>
@@ -1306,6 +1468,8 @@ function wtCandView(C,given,shownUpTo,win){
 function ML_WALK(){
   const f='Fe2O3', C=CANDS[0], given=72.3, rx=RX_OK.find(r=>r.key==='CH4 + 2 O2 -> CO2 + 2 H2O');
   const tot=side=>rx[side].reduce((s,t,j)=>s+rx.sol[(side==='L'?0:rx.L.length)+j]*massOf(t.f),0);
+  const hk=VB.find(r=>r.key==='C + O2 -> CO2'), kg=VB.find(r=>r.key==='2 H2 + O2 -> 2 H2O');
+  const omKG={type:'om',rx:kg,lim:1,exc:0,mLim:20,mExc:10,react:2.5,rest:7.5,unit:'g'};
   return [
   {label:'Massapercentage ijzer in Fe₂O₃', steps:[
     {t:'1. De vraag',h:'<p>Hoeveel procent van de massa van ijzer(III)oxide, Fe<sub>2</sub>O<sub>3</sub>, komt van het ijzer?</p><p class="formula">massapercentage = <span class="frac"><span>massa van het deel</span><span>totale massa</span></span> × 100%</p>',go:()=>wtMassView(f,'Fe',0)},
@@ -1323,6 +1487,14 @@ function ML_WALK(){
     {t:'4. Bereken Fe₃O₄',h:`<p class="wmass">3 × 55,8 = 167,4 u ijzer; totaal 167,4 + 64,0 = 231,4 u<br>167,4 / 231,4 × 100% = <b>${nl(pctOf('Fe3O4','Fe'))}%</b></p>`,go:()=>wtCandView(C,given,3)},
     {t:'5. Kies de formule die past',h:'<p>72,3% past bij <b>Fe<sub>3</sub>O<sub>4</sub></b>. Het zout heet ijzer(II,III)oxide: er zitten Fe<sup>2+</sup>- én Fe<sup>3+</sup>-ionen in.</p>',go:()=>wtCandView(C,given,3,'Fe3O4')},
   ]},
+  {label:'Massaverhouding en overmaat', steps:[
+    {t:'1. De reactie',h:`<p>Houtskool verbrandt: ${eqHTML(hk,hk.sol)}. In welke verhouding reageren de stoffen?</p>`,go:()=>{ VK={type:'mv',rx:hk}; renderView(); }},
+    {t:'2. Molecuulmassa’s',h:'<p class="wmass">C: 12,0 u · O<sub>2</sub>: 2 × 16,0 = 32,0 u · CO<sub>2</sub>: 12,0 + 2 × 16,0 = 44,0 u</p>',go:()=>{ VK={type:'mv',rx:hk}; renderView(); }},
+    {t:'3. Keer de coëfficiënt',h:'<p>Alle coëfficiënten zijn 1. De massaverhouding is <b>12,0 : 32,0 : 44,0</b>.</p><p>In de staven rechts is elk atoom een stukje, zo breed als zijn massa.</p>',go:()=>{ VK={type:'mv',rx:hk,showAll:true}; renderView(); }},
+    {t:'4. De verhoudingstabel',h:'<p>Hoeveel CO<sub>2</sub> ontstaat uit 3,0 kg houtskool?</p><p class="wmass">factor = 3,0 / 12,0 = 0,25<br>CO<sub>2</sub>: 44,0 × 0,25 = <b>11 kg</b></p>',dur:6,go:()=>{ VK={type:'vt',rx:hk,a:0,b:2,unit:'kg',given:3,want:11,showAll:true}; renderView(); }},
+    {t:'5. Overmaat: schat eerst',h:'<p>Je mengt 10 g waterstof en 20 g zuurstof: '+eqHTML(kg,kg.sol)+'.</p><p>De massaverhouding is 4,0 : 32 = 1,0 : 8,0. Je hebt veel meer zuurstof nodig dan waterstof. Je houdt dus waarschijnlijk waterstof over.</p>',dur:7,go:()=>{ VK=Object.assign({},omKG,{showAll:false}); renderView(); }},
+    {t:'6. Reken de overmaat uit',h:'<p>De zuurstof raakt als eerste op. Met 20 g zuurstof reageert 20 / 8,0 = 2,5 g waterstof.</p><p class="wmass">overmaat = 10 − 2,5 = <b>7,5 g waterstof</b></p>',dur:7,go:()=>{ VK=Object.assign({},omKG,{showAll:true}); renderView(); }},
+  ]},
   {label:'Massa bij een reactie', steps:[
     {t:'1. De reactie',h:`<p>Methaan verbrandt: ${eqHTML(rx,rx.sol)}. Wat gebeurt er met de massa?</p>`,go:()=>{ VK={type:'rx',rx,showAll:false}; renderView(); }},
     {t:'2. Massa vóór de pijl',h:`<p class="wmass">CH<sub>4</sub>: 16,0 u · 2 O<sub>2</sub>: 2 × 32,0 = 64,0 u<br>samen <b>${nl(tot('L'))} u</b></p>`,go:()=>{ VK={type:'rx',rx,showAll:true}; renderView(); }},
@@ -1337,13 +1509,13 @@ function ML_WALK(){
 function render(){ const note=document.getElementById('walkSceneNote');if(note)note.hidden=tab!=='uitleg'; if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const [id,t] of [['#tab-oefen','oefen'],['#tab-verken','verken'],['#tab-uitleg','uitleg']])
   $(id).onclick=()=>{ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); if(t!=='oefen') VK=null; render(); };
-$('#vPlay').onclick=()=>{ const it=tab==='oefen'?Q:VK; if(it&&it.type==='rx'&&view2) view2.play(buildScene(it.rx,it.rx.sol)); };
+$('#vPlay').onclick=()=>{ const it=tab==='oefen'?Q:VK; if(it&&it.rx&&view2) view2.play(buildScene(it.rx,it.rx.sol)); };
 render();
 window.OefenlabRuimteData=()=>{
  const it=tab==='oefen'?Q:VK;if(!it)return null;
  const item=(f,pos=[0,0,0])=>({geo:geomOf(f),pos,color:COLOR,label:uniF(f)});
  if(it.f)return [item(it.f)];
- if(it.type==='rx'){const data=buildScene(it.rx,it.rx.sol).mols.map(m=>item(m.f,m.pos));data.animation=view2?.raf?{start:view2.olStart,duration:view2.olDuration,pairs:view2.olPairs,color:COLOR}:null;return data;}
+ if(it.rx){const data=buildScene(it.rx,it.rx.sol).mols.map(m=>item(m.f,m.pos));data.animation=view2?.raf?{start:view2.olStart,duration:view2.olDuration,pairs:view2.olPairs,color:COLOR}:null;return data;}
  if(it.C){let x=0;return it.C.c.map(f=>{const a=item(f,[x,0,0]);x+=geomOf(f).w+2;return a;});}
  return null;
 };
