@@ -371,6 +371,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/reactielab.html"
   },
   {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Reactiesnelheidslab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Ontdek hoe soort stof, verdelingsgraad, concentratie, temperatuur en een katalysator een reactie sneller maken. Met metingen in een grafiek en voedsel bewaren.",
+    plaatje: "img/reactiesnelheidslab.jpg",
+    bestand: "scheikunde/reactiesnelheid/"
+  },
+  {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Meetlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",

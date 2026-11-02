@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactiesnelheidslab</title>
+<meta name="description" content="Ontdek hoe soort stof, verdelingsgraad, concentratie, temperatuur en een katalysator de reactiesnelheid bepalen, en waarom voedsel langzamer bederft in de koelkast.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px}
+.stage canvas{width:100%;height:auto;display:block;border:2.5px solid var(--ol-ink,#1d211c);border-radius:6px;background:#fff}
+.gwrap{padding:6px 14px 0}
+.gwrap svg{display:block;width:100%;height:auto}
+.gwrap .ax{stroke:#1d211c;stroke-width:1.2}
+.gwrap .grid{stroke:#d9e2d3;stroke-width:1}
+.gwrap .nu{fill:none;stroke:var(--vak);stroke-width:2.6;stroke-linejoin:round}
+.gwrap .vorig{fill:none;stroke:#5b6558;stroke-width:2;stroke-dasharray:6 4}
+.gwrap text{font-size:11px;fill:#1d211c;font-family:inherit}
+.instel{display:grid;gap:10px}
+.instel .rij{display:grid;gap:4px}
+.instel .rij>span{font-weight:700}
+.seg{flex-wrap:wrap}
+.lvt{font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo>div{border:2px solid var(--ol-line,#d9e2d3);border-radius:10px;padding:10px;text-align:center;font-weight:700}
+.qgraf{max-width:420px}
+@media (max-width:880px){body.vraag-actief .gwrap{display:none}}
+</style>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Reactiesnelheidslab <small>sneller of langzamer?</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=reactiesnelheidslab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Deeltjes in het bekerglas en de grafiek">
+      <div class="stage" id="stage"><canvas id="vat" role="img" aria-label="Bewegende deeltjes die botsen op een vaste stof onderin"></canvas></div>
+      <div class="vbar">
+        <span class="small" id="klok" aria-live="off"></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="opnieuw">Opnieuw</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="gwrap"><svg id="graf" viewBox="0 0 360 170" role="img" aria-label="Grafiek: hoeveelheid gas tegen de tijd"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en aansluiting</summary>
+    <p><b>Aansluiting.</b> Nova nask 4TL H8 §8.6 Reactiesnelheid: 8.6.1 (vijf factoren: soort stof, verdelingsgraad, concentratie, temperatuur, katalysator) en 8.6.2 (bederven en conserveren van voedsel). De proeven volgen de practica van het hoofdstuk: spijker of staalwol, magnesium in natuur- of schoonmaakazijn, waterstofperoxide met mangaan(IV)oxide.</p>
+    <p><b>Model.</b> Schematisch botsingsmodel: bewegende deeltjes botsen op een vaste stof onderin; alleen deeltjes aan de buitenkant kunnen reageren. Eén getekend deeltje staat voor een hoeveelheid stof; één belletje voor een beetje gas. Reactievergelijkingen en aantallen kloppen niet één op één (zo geeft één botsing hier één belletje). Nova TL gebruikt het botsingsmodel niet; het lab laat het zien als verklaring achter de vijf factoren. Activeringsenergie zit er bewust niet in.</p>
+    <p><b>Zelfde grafiek, ander tempo.</b> In de magnesiumproef is er altijd genoeg zuur. Daarom eindigen alle metingen even hoog (alle magnesium reageert); alleen de helling verschilt.</p>
+  </details>
+</div>
+<script type="module">
+import {Box} from '../../gedeeld/deeltjes.js';
+import {Model, rekenDoor, standaard, TEMP, STOF, R, W, H, BODEM} from './model.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='reactiesnelheidslab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const pick=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const stil=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+
+/* ---------- het vat: Box uit gedeeld/deeltjes.js, met eigen deeltjes ---------- */
+class Vat extends Box{
+  constructor(canvas){super(canvas,{w:W,h:H});this.model=new Model();this.vorig=null;this.vorigNaam='';}
+  draw(){
+    const c=this.ctx,P=this.model.P;c.clearRect(0,0,W,H);c.fillStyle=this.model.opt.proef==='mg'?'#f4f8fc':'#f6f9fd';c.fillRect(0,0,W,H);
+    c.fillStyle='#e9eef2';c.fillRect(0,BODEM,W,H-BODEM);c.strokeStyle='#9aa6b8';c.lineWidth=1;c.beginPath();c.moveTo(0,BODEM);c.lineTo(W,BODEM);c.stroke();
+    const ball=(x,y,r,f,s='#1d211c')=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();c.lineWidth=1.3;c.strokeStyle=s;c.stroke();};
+    const hb=(x,y)=>ball(x,y,2.8,'#fff');
+    for(const p of P){const {x,y}=p,a=p.a||0,off=(ang,d)=>[x+Math.cos(a+ang)*d,y+Math.sin(a+ang)*d];
+      switch(p.type){
+        case 'm':ball(x,y,R.m,STOF[this.model.opt.stof].kleur);break;
+        case 'k':c.beginPath();c.roundRect?c.roundRect(x-R.k,y-R.k,R.k*2,R.k*2,3):c.rect(x-R.k,y-R.k,R.k*2,R.k*2);c.fillStyle='#5a3a22';c.fill();c.lineWidth=1.3;c.strokeStyle='#1d211c';c.stroke();break;
+        case 'a':ball(...off(Math.PI,5),R.a-1,'#2aa6d6','#17708f');ball(x,y,R.a-1,'#2aa6d6','#17708f');hb(...off(0,R.a+1.5));break;
+        case 'p':ball(...off(Math.PI,4),4.6,'#e8343c');ball(...off(0,4),4.6,'#e8343c');hb(...off(Math.PI*.6,8));hb(...off(-Math.PI*.4,8));break;
+        case 'g':if(p.soort==='h2'){hb(x-2.6,y);hb(x+2.6,y);}else{ball(x-3,y,3.4,'#e8343c');ball(x+3,y,3.4,'#e8343c');}
+          c.beginPath();c.arc(x,y,7.5,0,7);c.lineWidth=1;c.strokeStyle='rgba(77,143,224,.8)';c.stroke();break;}
+      if(p.ring>0){c.beginPath();c.arc(x,y,13,0,7);c.lineWidth=2.2;c.strokeStyle=`rgba(240,180,20,${Math.min(1,p.ring*1.4)})`;c.stroke();}
+    }
+  }
+}
+const vat=new Vat($('#vat'));
+let loopt=true, laatst=performance.now(), onTick=null;
+function lus(nu){const dt=Math.min(.05,(nu-laatst)/1000);laatst=nu;
+  if(loopt&&!document.hidden){const m=vat.model;if(m.t<60&&!(m.klaar()&&!m.P.some(p=>p.type==='g'))){
+    if(stil()){for(let k=0;k<4;k++)m.step(dt/4);}else m.step(dt);
+    onTick&&onTick(m);}}
+  vat.draw();tekenGraf();requestAnimationFrame(lus);}
+requestAnimationFrame(lus);
+$('#pauze').onclick=()=>{loopt=!loopt;$('#pauze').setAttribute('aria-pressed',String(!loopt));$('#pauze').textContent=loopt?'Pauzeren':'Verder';};
+$('#opnieuw').onclick=()=>start(vat.model.opt,{bewaarVorige:false});
+
+/* een meting starten; de vorige meting blijft als stippellijn staan */
+function naam(o){ if(o.proef==='mg') return `${STOF[o.stof].naam}${o.verdeling==='poeder'?'poeder':'lint'} · ${o.conc==='hoog'?'schoonmaakazijn':'natuurazijn'} · ${TEMP[o.temp].t}`;
+  return `waterstofperoxide · ${o.kat==='geen'?'zonder bruinsteen':o.kat==='weinig'?'spatelpunt bruinsteen':'theelepel bruinsteen'} · ${TEMP[o.temp].t}`; }
+function start(o,{bewaarVorige=true}={}){
+  if(bewaarVorige&&vat.model.t>1&&vat.model.opt.proef===(o.proef||'mg')){vat.vorig=vat.model.punten.slice();vat.vorigNaam=naam(vat.model.opt);}
+  else if(vat.model.opt.proef!==(o.proef||'mg')){vat.vorig=null;}
+  vat.model.reset(o);legenda();
+}
+function legenda(){const m=vat.model,o=m.opt;
+  const item=(sw,t)=>`<span>${sw}${t}</span>`, sw=(bg,ex='')=>`<i class="pk" style="background:${bg};${ex}"></i>`;
+  $('#legenda').innerHTML=o.proef==='mg'?item(sw('#2aa6d6'),'zuurdeeltje')+item(sw(STOF[o.stof].kleur),STOF[o.stof].naam+'atoom')+item(sw('#fff','border-color:#4d8fe0'),'belletje waterstofgas')
+    :item(sw('#e8343c'),'waterstofperoxide')+item(sw('#5a3a22','border-radius:3px'),'bruinsteen (katalysator)')+item(sw('#fff','border-color:#4d8fe0'),'belletje zuurstofgas');}
+function tekenGraf(){
+  const m=vat.model,T=60,Y=Math.max(m.totaal,(vat.vorig||[]).reduce((a,p)=>Math.max(a,p[1]),0)),x=t=>40+t/T*305,y=g=>140-g/Y*125;
+  const lijn=pts=>pts.map(([t,g],i)=>`${i?'L':'M'}${x(Math.min(t,T)).toFixed(1)} ${y(g).toFixed(1)}`).join('');
+  let s='';for(let t=0;t<=T;t+=10)s+=`<line class="grid" x1="${x(t)}" y1="15" x2="${x(t)}" y2="140"/><text x="${x(t)}" y="154" text-anchor="middle">${t}</text>`;
+  s+=`<line class="ax" x1="40" y1="140" x2="345" y2="140"/><line class="ax" x1="40" y1="15" x2="40" y2="140"/>`;
+  s+=`<text x="345" y="167" text-anchor="end">tijd (s)</text><text x="6" y="12">gas</text>`;
+  if(vat.vorig)s+=`<path class="vorig" d="${lijn(vat.vorig)}"/>`;
+  s+=`<path class="nu" d="${lijn([...m.punten,[m.t,m.gas]])}"/>`;
+  $('#graf').innerHTML=s;
+  $('#klok').textContent=`${Math.min(60,Math.floor(m.t))} s · ${m.gas} ${m.gas===1?'belletje':'belletjes'} gas`;
+  $('#graf').setAttribute('aria-label',`Grafiek: na ${Math.floor(m.t)} seconden ${m.gas} belletjes gas.${vat.vorig?' Stippellijn: de vorige meting ('+vat.vorigNaam+').':''}`);
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- tabbladen ---------- */
+let TAB='oefen';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));onTick=null;clearTimeout(speel);renderUitleg.gestart=false;render();});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ============================================================
+   OEFENEN
+   ============================================================ */
+const FACT=['soort stof','verdelingsgraad','concentratie','temperatuur','katalysator'];
+const FUITLEG={'soort stof':'Elke stof reageert met zijn eigen snelheid.','verdelingsgraad':'Hoe fijner de stof, hoe meer buitenkant. Dan zijn er meer plekken waar deeltjes kunnen botsen.','concentratie':'Meer deeltjes in dezelfde ruimte: ze botsen vaker.','temperatuur':'Hoe warmer, hoe sneller de deeltjes bewegen. Ze botsen vaker en harder.','katalysator':'Een katalysator versnelt de reactie en wordt zelf niet verbruikt.'};
+const SIT=[ // situatie → factor
+ ['Staalwol brandt fel in een vlam. Een ijzeren spijker niet.','verdelingsgraad'],
+ ['Fijn zaagsel in de lucht kan ontploffen. Een houten balk brandt rustig.','verdelingsgraad'],
+ ['Suikerpoeder lost sneller op dan een suikerklontje.','verdelingsgraad'],
+ ['Magnesium reageert heftig met schoonmaakazijn en rustig met natuurazijn.','concentratie'],
+ ['In zuivere zuurstof brandt een gloeiende houtspaander fel op.','concentratie'],
+ ['Aardappelen worden sneller gaar in kokend water dan bij 80 °C.','temperatuur'],
+ ['Melk wordt sneller zuur buiten de koelkast.','temperatuur'],
+ ['Platina in de uitlaat zet giftige gassen sneller om. Het platina blijft achter.','katalysator'],
+ ['Bruinsteen laat waterstofperoxide snel ontleden. Na afloop is er evenveel bruinsteen.','katalysator'],
+ ['Zout op de weg laat een fiets sneller roesten. Het zout zelf verandert niet.','katalysator'],
+ ['Benzine verbrandt veel sneller dan zware stookolie.','soort stof'],
+ ['Natrium reageert in een paar seconden met water. IJzer roest in weken.','soort stof'],
+ ['Magnesium reageert snel met zuur, ijzer heel langzaam.','soort stof'],
+ ['In de zomer bederft vlees sneller dan in de winter.','temperatuur'],
+ ['Geconcentreerd zoutzuur lost kalk sneller op dan verdund zoutzuur.','concentratie'],
+];
+const VERGELIJK=[ // [A, B, snelste 0/1, factor]
+ ['magnesiumpoeder in zuur','een magnesiumlint in zuur',0,'verdelingsgraad'],
+ ['een suikerklontje in thee','kristalsuiker in thee',1,'verdelingsgraad'],
+ ['magnesium in natuurazijn','magnesium in schoonmaakazijn',1,'concentratie'],
+ ['zuur bij 10 °C','zuur bij 40 °C',1,'temperatuur'],
+ ['melk bij 20 °C','melk bij 5 °C',0,'temperatuur'],
+ ['waterstofperoxide met bruinsteen','waterstofperoxide zonder bruinsteen',0,'katalysator'],
+ ['magnesium in zuur','ijzer in zuur',0,'soort stof'],
+ ['een blok hout in het kampvuur','houtsnippers in het kampvuur',1,'verdelingsgraad'],
+ ['een spatelpunt bruinsteen','geen bruinsteen',0,'katalysator'],
+ ['benzine in een motor','zware stookolie in een motor',0,'soort stof'],
+];
+const GRAFPAAR={ // factor → [snel, langzaam]
+ 'verdelingsgraad':['magnesiumpoeder','magnesiumlint'],'concentratie':['schoonmaakazijn','natuurazijn'],
+ 'temperatuur':['bij 40 °C','bij 20 °C'],'katalysator':['met bruinsteen','zonder bruinsteen'],'soort stof':['magnesium','ijzer']};
+const VOEDSEL=[ // [situatie, goed, foute opties, uitleg]
+ ['Je bewaart melk in de koelkast.','Bij een lage temperatuur groeien bacteriën langzamer.',['In de koelkast komt geen zuurstof bij de melk.','De kou doodt alle bacteriën.'],'Bij ongeveer 5 °C vermenigvuldigen bacteriën zich veel minder snel. Ze zijn niet dood.'],
+ ['Vlees zit vacuüm verpakt.','Er kan geen zuurstof bij het vlees.',['Het vlees wordt in de verpakking koud.','Er zit extra zout in de verpakking.'],'Zonder zuurstof kunnen micro-organismen die zuurstof nodig hebben niet groeien.'],
+ ['Haring wordt gepekeld (in zout gelegd).','De hoge concentratie zout remt bacteriën en schimmels.',['Zout maakt de haring koud.','Zout is een katalysator.'],'Bij een hoge concentratie zout kunnen bacteriën en schimmels niet goed groeien.'],
+ ['Augurken zitten in azijn.','De hoge concentratie zuur remt bacteriën en schimmels.',['Azijn maakt de augurken zoet.','Azijn haalt alle zuurstof weg.'],'Bij een hoge concentratie zuur kunnen micro-organismen niet goed groeien.'],
+ ['Jam bevat veel suiker.','De hoge concentratie suiker remt bacteriën en schimmels.',['Suiker is een katalysator.','Suiker maakt de jam warm.'],'Bij een hoge concentratie suiker kunnen micro-organismen niet goed groeien.'],
+ ['UHT-melk is heel kort verhit tot een hoge temperatuur.','Bij een hoge temperatuur gaan de bacteriën dood.',['Bij een hoge temperatuur groeien bacteriën sneller.','De melk wordt dikker en bederft daardoor niet.'],'Bij veel hogere temperaturen dan 37 °C gaan bacteriën dood. Daarna blijft de verpakte melk lang goed.'],
+ ['Erwten liggen in de diepvries.','Als het water bevroren is, kunnen bacteriën zich niet vermenigvuldigen.',['In de diepvries is het donker.','Bevroren erwten bevatten geen bacteriën meer.'],'Bevroren water kunnen bacteriën niet gebruiken. Zo blijft voedsel maanden tot jaren goed.'],
+ ['Bessenlikeur bederft bijna niet.','De hoge concentratie alcohol remt bacteriën en schimmels.',['Alcohol is een katalysator.','Likeur staat altijd in de koelkast.'],'Bij een hoge concentratie alcohol kunnen micro-organismen niet goed groeien.'],
+];
+const LEVELS=[
+ {id:1,type:'fac',title:'Welke factor?',ex:'staalwol of spijker → verdelingsgraad',desc:'Lees een situatie. Welke van de vijf factoren zorgt voor het verschil in snelheid?'},
+ {id:2,type:'cmp',title:'Sneller of langzamer?',ex:'poeder of lint?',desc:'Twee situaties. Welke reageert sneller, en door welke factor?'},
+ {id:3,type:'graf',title:'Lees de grafiek',ex:'de steilste lijn is de snelste reactie',desc:'Twee metingen in één grafiek. Welke lijn hoort waarbij? En wat zegt de grafiek?'},
+ {id:4,type:'voed',title:'Voedsel bewaren',ex:'koelkast, zout, vacuüm',desc:'Waarom bederft voedsel zo langzamer? Kies de goede verklaring.'},
+ {id:5,type:'mix',title:'Door elkaar',ex:'alles door elkaar',desc:'Herhaling: opgaven uit alle onderdelen door elkaar. Zo onthoud je het beter.'},
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),RND=null,Q=null;
+
+function maakVraag(type,gebruikt){
+  if(type==='fac'){let s;do s=pick(SIT);while(gebruikt.has(s[0])&&gebruikt.size<SIT.length);gebruikt.add(s[0]);
+    return {type,tekst:s[0],steps:[{k:'f',vraag:'Welke factor zorgt voor het verschil?',opts:FACT,goed:FACT.indexOf(s[1]),hint:'Vraag je af wat er verschilt: de stof zelf, hoe fijn hij is, hoeveel er in de oplossing zit, de temperatuur, of een stof die niet opraakt.',uitleg:FUITLEG[s[1]]}]};}
+  if(type==='cmp'){let s;do s=pick(VERGELIJK);while(gebruikt.has(s[0])&&gebruikt.size<VERGELIJK.length);gebruikt.add(s[0]);
+    return {type,tekst:`<div class="duo"><div>A: ${esc(s[0])}</div><div>B: ${esc(s[1])}</div></div>`,steps:[
+      {k:'s',vraag:'Welke reageert sneller?',opts:['A','B'],goed:s[2],hint:'Denk aan de deeltjes: waar botsen ze vaker of harder?',uitleg:`${s[2]?'B':'A'} reageert sneller.`},
+      {k:'f',vraag:'Door welke factor?',opts:FACT,goed:FACT.indexOf(s[3]),hint:'Wat is het enige verschil tussen A en B?',uitleg:FUITLEG[s[3]]}]};}
+  if(type==='graf'){const f=pick(Object.keys(GRAFPAAR)),[snel,traag]=GRAFPAAR[f],snelIsA=Math.random()<.5,kS=.14+Math.random()*.05,kT=kS/(2.4+Math.random());
+    const v2=Math.random()<.5;
+    return {type,tekst:`Twee metingen: <b>${esc(snel)}</b> en <b>${esc(traag)}</b>. Er reageert telkens evenveel ${f==='katalysator'?'waterstofperoxide':'metaal'}.`,graf:{a:snelIsA?kS:kT,b:snelIsA?kT:kS},steps:[
+      {k:'l',vraag:`Welke lijn hoort bij ${esc(snel)}?`,opts:['lijn A','lijn B'],goed:snelIsA?0:1,hint:'Een snelle reactie geeft in het begin veel gas: de lijn loopt steil omhoog.',uitleg:`De lijn van ${esc(snel)} loopt het steilst: daar ontstaat per seconde het meeste gas. Dat komt door de ${f}.`},
+      v2?{k:'e',vraag:'Waarom eindigen beide lijnen even hoog?',opts:['Er reageert evenveel stof, dus er ontstaat evenveel gas.','De snelle reactie stopt eerder, dus er ontstaat minder gas.','Het gas ontsnapt bij de snelle reactie.'],goed:0,hint:'Wat bepaalt hoeveel gas er in totaal ontstaat: de snelheid of de hoeveelheid stof?',uitleg:'De hoeveelheid gas hangt af van hoeveel stof er reageert. De snelheid bepaalt alleen hoe snel je bij het eind bent.'}
+        :{k:'h',vraag:'Waaraan zie je in een grafiek dat een reactie snel gaat?',opts:['De lijn loopt steil omhoog.','De lijn eindigt hoger.','De lijn begint later.'],goed:0,hint:'Kijk naar het begin van de lijnen.',uitleg:'Hoe steiler de lijn, hoe meer gas er per seconde ontstaat: hoe hoger de reactiesnelheid.'}]};}
+  let s;do s=pick(VOEDSEL);while(gebruikt.has(s[0])&&gebruikt.size<VOEDSEL.length);gebruikt.add(s[0]);
+  const opts=shuffle([s[1],...s[2]]);
+  return {type:'voed',tekst:esc(s[0]),steps:[{k:'v',vraag:'Waarom bederft het zo langzamer?',opts,goed:opts.indexOf(s[1]),hint:'Bederf komt meestal door micro-organismen. Wat remt hun groei hier?',uitleg:s[3]}]};
+}
+function grafSVG(g){const x=t=>40+t/60*300,y=v=>120-v*100;const lijn=k=>{let d='';for(let t=0;t<=60;t+=2)d+=`${t?'L':'M'}${x(t).toFixed(1)} ${y(1-Math.exp(-k*t)).toFixed(1)}`;return d;};
+  return `<svg class="qgraf" viewBox="0 0 360 150" role="img" aria-label="Grafiek met lijn A en lijn B: gas tegen de tijd">${[0,20,40,60].map(t=>`<line x1="${x(t)}" y1="15" x2="${x(t)}" y2="120" stroke="#d9e2d3"/><text x="${x(t)}" y="134" font-size="11" text-anchor="middle">${t}</text>`).join('')}
+   <line x1="40" y1="120" x2="345" y2="120" stroke="#1d211c"/><line x1="40" y1="15" x2="40" y2="120" stroke="#1d211c"/><text x="345" y="147" font-size="11" text-anchor="end">tijd (s)</text><text x="4" y="12" font-size="11">gas</text>
+   <path d="${lijn(g.a)}" fill="none" stroke="var(--vak)" stroke-width="2.6"/><path d="${lijn(g.b)}" fill="none" stroke="#1d211c" stroke-width="2.2" stroke-dasharray="6 4"/>
+   <text x="${x(10)+6}" y="${y(1-Math.exp(-g.a*10))+(g.a>g.b?-6:14)}" font-size="12" font-weight="700" fill="var(--vak)">A</text><text x="${x(10)+6}" y="${y(1-Math.exp(-g.b*10))+(g.b>g.a?-6:14)}" font-size="12" font-weight="700">B</text></svg>`;}
+
+function renderOefen(){
+  if(RND&&RND.klaar) return renderResultaat();
+  if(Q) return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  if(vat.model.t>58||vat.model.opt.proef!=='mg'){start({proef:'mg',verdeling:'poeder'},{bewaarVorige:false});}
+  caption('Reactiesnelheid','Hoe snel verdwijnen de beginstoffen en ontstaan de reactieproducten?');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde heeft ${ROUND_LEN} vragen. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){const L=LEVELS.find(l=>l.id===id),g=new Set(),types=['fac','cmp','graf','voed'];
+  const qs=[];for(let i=0;i<ROUND_LEN;i++)qs.push(maakVraag(L.type==='mix'?types[i%4]:L.type,g));
+  RND={level:id,qs:L.type==='mix'?shuffle(qs):qs,i:0,goed:0,fout:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){Q=Object.assign({},RND.qs[RND.i],{stap:0,fout:false,mis:0});render();}
+function supportDots(){const i=SUPPORT.indexOf(RND.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[RND.support]}</span>`;}
+function hint(t){if(RND.support==='none')return '';if(RND.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;return `<p class="hand">${t}</p>`;}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===RND.level);
+  const stappen=Q.steps.map((s,n)=>{ if(n>Q.stap) return '';const klaar=n<Q.stap;
+    return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${n+1}</span>${s.vraag}</h3>${!klaar?hint(s.hint):''}
+      <div class="choices">${s.opts.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-s="${n}" data-k="${i}" ${klaar?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      <div class="fb" id="fb${n}" aria-live="polite">${klaar?'':''}</div></section>`;}).join('');
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${RND.i+1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${Q.tekst}</div>${Q.graf?grafSVG(Q.graf):''}</div>${stappen}<div id="nextwrap"></div>`;
+  Q.steps.forEach((s,n)=>{if(n<Q.stap){const f=$('#fb'+n);f.className='fb good';f.innerHTML='<b>Goed.</b> '+s.uitleg;}});
+  $('#stop').onclick=()=>{RND=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>kies(+b.dataset.s,+b.dataset.k,b));
+}
+function kies(n,k,b){const s=Q.steps[n],fb=$('#fb'+n);
+  if(k===s.goed){Q.stap++;if(Q.stap<Q.steps.length){renderVraag();$('#left').querySelector(`[data-s="${Q.stap}"]`)?.focus();return;}
+    renderVraag();const schoon=!Q.fout;RND.res.push({ok:schoon,t:Q.steps.map(x=>x.opts[x.goed]).join(' · ')});schoon?RND.goed++:RND.fout++;
+    const melding=adapt(schoon),laatste=RND.i===ROUND_LEN-1;
+    $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+    $('#verder').onclick=()=>{RND.i++;if(RND.i>=ROUND_LEN){RND.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+    $('#score').textContent=`${RND.goed} van ${RND.i+1} foutloos`;return;}
+  Q.fout=true;Q.mis++;b.classList.add('no');b.disabled=true;fb.className='fb bad';
+  fb.innerHTML=`<b>Niet goed.</b> ${Q.mis>=2||RND.support==='full'?s.hint:'Kies een ander antwoord.'}`;
+}
+function adapt(schoon){const i=SUPPORT.indexOf(RND.support);
+  if(schoon){RND.streak++;const nodig=RND.support==='full'?2:3;if(i<2&&RND.streak>=nodig){RND.support=SUPPORT[i+1];RND.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[RND.support]}</b>.</div>`;}}
+  else{RND.streak=0;if(i>0){RND.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[RND.support]}</b>.</div>`;}}
+  return '';}
+function bewaarRonde(){const L=LEVELS.find(l=>l.id===RND.level);if(!L)return;const p=PROG[L.id]||{};p.best=Math.max(p.best||0,RND.goed);if(RND.goed>=MASTER)p.mastered=true;PROG[L.id]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){$('#score').textContent='';const L=LEVELS.find(l=>l.id===RND.level),nxt=RND.goed>=MASTER?LEVELS[LEVELS.indexOf(L)+1]:null;
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat: ${L.title}</h2>
+    <div class="sumgrid"><div><b>${RND.goed}</b>foutloos</div><div><b>${RND.fout}</b>met een fout</div></div>
+    ${RND.goed>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nxt?`Ga door naar ${nxt.id}. ${nxt.title}.`:'Je beheerst alles.'}</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig.</div>`}
+    <ul class="reslist">${RND.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions">${nxt?`<button class="btn" id="nxt">Naar ${nxt.id}. ${nxt.title}</button>`:''}<button class="btn ${nxt?'sec':''}" id="nog">Nog een keer</button><button class="btn sec" id="terug">Naar het leerpad</button></div></section>`;
+  if(nxt)$('#nxt').onclick=()=>startRonde(nxt.id);$('#nog').onclick=()=>startRonde(RND.level);$('#terug').onclick=()=>{RND=null;render();};}
+
+/* ============================================================
+   VRIJ PROBEREN
+   ============================================================ */
+let VO=Object.assign(standaard(),lees('instelling',{}));
+function seg(naam,label,opts){return `<div class="rij"><span>${label}</span><span class="seg" role="group" aria-label="${label}">${opts.map(([v,t])=>`<button type="button" data-${naam}="${v}" aria-pressed="${VO[naam]===v}">${t}</button>`).join('')}</span></div>`;}
+function renderVrij(){
+  const mg=VO.proef==='mg';
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een proef en de omstandigheden. Druk op Start. De grafiek laat zien hoeveel gas er ontstaat. Je vorige meting blijft als stippellijn staan, zodat je kunt vergelijken.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Verander één ding tegelijk en vergelijk met je vorige meting.</p>
+    <div class="instel">
+      ${seg('proef','Proef',[['mg','Metaal in azijn'],['h2o2','Waterstofperoxide']])}
+      ${mg?seg('stof','Soort stof',[['mg','magnesium'],['fe','ijzer']])+seg('verdeling','Verdelingsgraad',[['lint','lint (grof)'],['poeder','poeder (fijn)']])+seg('conc','Concentratie',[['laag','natuurazijn'],['hoog','schoonmaakazijn']])
+        :seg('kat','Katalysator',[['geen','geen bruinsteen'],['weinig','spatelpunt'],['veel','theelepel']])+seg('conc','Concentratie',[['laag','laag'],['hoog','hoog']])}
+      ${seg('temp','Temperatuur',[['koud','10 °C'],['kamer','20 °C'],['warm','40 °C']])}
+    </div>
+    <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <select id="vpred"><option value="">Gaat het sneller of langzamer dan je vorige meting?</option><option value="sneller">sneller</option><option value="langzamer">langzamer</option><option value="gelijk">ongeveer even snel</option></select>
+    <div class="actions"><button type="button" class="btn" id="vstart">Start de meting</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+  </section>`;
+  $('#left').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=Object.keys(b.dataset)[0];VO[k]=b.dataset[k];bewaar('instelling',VO);
+    if(k==='proef'){start(VO,{bewaarVorige:false});caption(naam(VO),'Nieuwe proef: er is nog geen vorige meting.');}renderVrij();});
+  $('#vstart').onclick=()=>{const voor=vat.model.opt.proef===VO.proef&&vat.model.t>1?{pts:vat.model.punten,n:naam(vat.model.opt)}:null,pred=$('#vpred').value;
+    start(VO);caption(naam(VO),voor?'Stippellijn: je vorige meting. Doorgetrokken lijn: deze meting.':'Kijk naar de grafiek: hoe steiler, hoe sneller.');
+    const fb=$('#vfb');fb.className='fb info';fb.textContent='De meting loopt…';
+    onTick=m=>{if(m.t<20)return;onTick=null;
+      if(!voor){fb.textContent='Verander nu één ding en start opnieuw. Dan kun je vergelijken.';return;}
+      const bij=(pts,t)=>{let g=0;for(const [tt,gg] of pts){if(tt<=t)g=gg;}return g;},a=m.gas,b=bij(voor.pts,m.t);
+      const uit=a>b*1.3+1?'sneller':a<b/1.3-1?'langzamer':'gelijk';
+      fb.innerHTML=`Na ${Math.floor(m.t)} s: nu ${a} belletjes, vorige meting ${b}. Deze reactie gaat <b>${uit==='gelijk'?'ongeveer even snel':uit}</b>.${pred?(pred===uit?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):''}`;};};
+}
+
+/* ============================================================
+   UITLEG: stap voor stap
+   ============================================================ */
+const WALK=[
+ {t:'1. Wat is reactiesnelheid?',p:'Reactiesnelheid is het tempo waarmee beginstoffen verdwijnen en reactieproducten ontstaan. Hier reageert magnesium met azijn. Er ontstaat waterstofgas: de belletjes. Hoe steiler de grafiek, hoe sneller de reactie.',o:{proef:'mg'}},
+ {t:'2. Deeltjes moeten botsen',p:'Een reactie gebeurt als deeltjes tegen elkaar botsen. Alleen de atomen aan de buitenkant van het magnesium kunnen geraakt worden. Bij het gele kringetje ontstaat een belletje gas.',o:{proef:'mg'}},
+ {t:'3. Verdelingsgraad',p:'Poeder heeft veel meer buitenkant dan een lint. Er zijn meer plekken om te botsen, dus de reactie gaat sneller. De stippellijn is de vorige meting met een lint.',o:{proef:'mg',verdeling:'poeder'},vorig:{proef:'mg'}},
+ {t:'4. Concentratie',p:'In schoonmaakazijn zitten meer zuurdeeltjes in dezelfde ruimte dan in natuurazijn. Ze botsen vaker op het magnesium: de reactie gaat sneller.',o:{proef:'mg',conc:'hoog'},vorig:{proef:'mg'}},
+ {t:'5. Temperatuur',p:'Bij 40 °C bewegen de deeltjes sneller dan bij 20 °C. Ze botsen vaker en harder: de reactie gaat sneller. In de kou gaat alles juist langzamer.',o:{proef:'mg',temp:'warm'},vorig:{proef:'mg'}},
+ {t:'6. Soort stof',p:'IJzer reageert veel langzamer met azijn dan magnesium. Elke stof heeft zijn eigen snelheid. Daarom moet je bij de pomp ook de goede brandstof tanken.',o:{proef:'mg',stof:'fe'},vorig:{proef:'mg'}},
+ {t:'7. Katalysator',p:'Waterstofperoxide ontleedt vanzelf heel langzaam. Met bruinsteen gaat het snel: er ontstaat zuurstofgas. Het bruinsteen raakt niet op: tel maar, er blijven evenveel blokjes. Zo’n stof heet een katalysator.',o:{proef:'h2o2',kat:'veel'},vorig:{proef:'h2o2',kat:'geen'}},
+ {t:'8. Voedsel bewaren',p:'Bederf komt door micro-organismen, zoals bacteriën. In de koelkast (laag) groeien ze langzamer, in de diepvries niet. Een hoge concentratie zout, suiker, zuur of alcohol remt ze. In een vacuümverpakking komt geen zuurstof.',o:{proef:'mg',temp:'koud'},vorig:{proef:'mg'}},
+];
+let WI=0,speel=null;
+function renderUitleg(){
+  const w=WALK[WI];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>De vijf factoren</h2>
+    <table class="telling"><thead><tr><th>Factor</th><th>Sneller als …</th></tr></thead><tbody>
+      <tr><td>soort stof</td><td>de stof uit zichzelf snel reageert (magnesium sneller dan ijzer)</td></tr>
+      <tr><td>verdelingsgraad</td><td>de stof fijner verdeeld is (poeder, staalwol)</td></tr>
+      <tr><td>concentratie</td><td>er meer deeltjes in dezelfde ruimte zijn</td></tr>
+      <tr><td>temperatuur</td><td>het warmer is</td></tr>
+      <tr><td>katalysator</td><td>er een katalysator bij is; die raakt zelf niet op</td></tr></tbody></table></section>
+    <section class="card"><h2>Conserveren</h2><p>Voedsel langer houdbaar maken heet <b>conserveren</b>. Dat kan door koelen of invriezen, door veel zout, suiker, zuur of alcohol toe te voegen, door kort sterk te verhitten (UHT) of door de zuurstof weg te halen (vacuüm). Hulpstoffen die in de EU zijn goedgekeurd, hebben een E-nummer, zoals vitamine C (E300).</p></section>`;
+  const ga=i=>{clearTimeout(speel);WI=i;const x=WALK[WI];
+    if(x.vorig){const v=rekenDoor(x.vorig,60);vat.vorig=v.punten;vat.vorigNaam=naam(v.opt);}else vat.vorig=null;
+    vat.model.reset(x.o);legenda();caption(x.t.replace(/^\d+\.\s*/,''),x.vorig?'Stippellijn: '+naam(Object.assign(standaard(),x.vorig))+'. Doorgetrokken: '+naam(vat.model.opt)+'.':naam(vat.model.opt));renderUitleg();};
+  WALK.ga=ga;
+  $('#wvor').onclick=()=>ga(WI-1);$('#wvol').onclick=()=>ga(WI+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WI<WALK.length-1){speel=setTimeout(()=>{ga(WI+1);door();},9000);}};door();};
+  if(!renderUitleg.gestart){renderUitleg.gestart=true;ga(WI);}
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
+
+start({proef:'mg',verdeling:'poeder'},{bewaarVorige:false});
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
