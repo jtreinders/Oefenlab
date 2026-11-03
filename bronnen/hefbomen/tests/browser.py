@@ -62,7 +62,7 @@ with sync_playwright() as pw:
   page.locator('[data-animatie-pauze]').click();value=state(page)['c']['pull'];page.wait_for_timeout(150);assert state(page)['c']['pull']==value;page.locator('[data-animatie-pauze]').click();page.wait_for_function('(v)=>Hefbomen.getState().c.pull>v',arg=value)
   page.evaluate('Hefbomen.select(0)');assert not state(page)['motion']['running'];page.click('#geoToggle');assert page.locator('#geo').is_visible();page.locator('#geo').focus();old=page.locator('#geo').get_attribute('transform');page.keyboard.press('ArrowRight');assert old!=page.locator('#geo').get_attribute('transform')
   # New assessed interaction, numerical alternative and preserved state across views.
-  page.evaluate('Hefbomen.select(2);Hefbomen.mode("practice")')
+  page.evaluate('Hefbomen.select(2);Hefbomen.mode("practice");Hefbomen.vrijOefenen()')
   page.select_option('#level','independent')
   for _ in range(6):page.click('#newTask')
   page.click('#check');assert not state(page)['solved']
@@ -75,8 +75,8 @@ with sync_playwright() as pw:
   page.screenshot(path=f'/tmp/hefbomen-{width}.png',full_page=True)
   print(f'PASS {width}px: '+('touch-emulatie' if touch else 'muis')+', toetsenbord, zes 3D-takels, camera, pauze/hervatten, bouwvalidatie en geodriehoek',flush=True);ctx.close()
  ctx,page=open_page(1280,reduced_motion='reduce');free(page,5);page.click('#animate');assert state(page)['c']['pull']==1 and not state(page)['motion']['running']
- page.evaluate('Hefbomen.mode("practice")');page.click('#solution');saved=page.evaluate('localStorage.getItem("hefbomen_progress")');page.reload();assert page.evaluate('localStorage.getItem("hefbomen_progress")')==saved;ctx.close()
- ctx=b.new_context();page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.add_init_script('Object.defineProperty(window,"localStorage",{get(){throw Error("blocked")}})');page.goto(args.url+'/natuurkunde/hefbomen-katrollen.html');page.wait_for_function('window.Hefbomen');page.evaluate('Hefbomen.mode("practice")');page.click('#solution');assert state(page)['stats']['0']['done']==1;ctx.close();b.close()
+ page.evaluate('Hefbomen.mode("practice");Hefbomen.vrijOefenen()');page.click('#solution');saved=page.evaluate('localStorage.getItem("hefbomen_progress")');page.reload();assert page.evaluate('localStorage.getItem("hefbomen_progress")')==saved;ctx.close()
+ ctx=b.new_context();page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.add_init_script('Object.defineProperty(window,"localStorage",{get(){throw Error("blocked")}})');page.goto(args.url+'/natuurkunde/hefbomen-katrollen.html');page.wait_for_function('window.Hefbomen');page.evaluate('Hefbomen.mode("practice");Hefbomen.vrijOefenen()');page.click('#solution');assert state(page)['stats']['0']['done']==1;ctx.close();b.close()
 assert not errors,errors
 assert not missing,missing
 assert not external,external
