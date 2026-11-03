@@ -1,5 +1,8 @@
 # AGENTS.md — Oefenlab (jtreinders.nl)
 
+**Didactisch besluit 31-10-2026 (gaat vóór oudere starttabafspraken):** labs met Uitleg/Oefenen/Vrij proberen starten standaard in **Vrij proberen**, conform #316; expliciete deeplinks, hervatten en apart beoordeelde uitzonderingen gaan vóór. De huidige knopvolgorde **Oefenen · Vrij proberen · Uitleg** blijft voorlopig; een herordening is nog niet vastgesteld. De klik-na-laden uit #316 is tijdelijk: bij gerichte werkzaamheden liever rechtstreeks de beginwerkvorm initialiseren, zonder onbedoelde reset. Voortgang en vrije invoer moeten bij werkvormwissels bewaard blijven. *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = contextuele ondersteuning. Lees ook `LABSTIJL.md` en `overdracht/ONTWERPSTANDAARD.md`. De eerdere beschrijving van automatische nachtpublicatie hieronder is historisch: volgens PR #272 is deze uitgeschakeld; ga **niet** uit van automatische publicatie of nachtelijke browsertests, controleer de actuele workflows voordat je zulke claims doet.
+
+
 Instructies voor ChatGPT, Codex en andere AI-assistenten die aan deze site werken.
 Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vragen.
 
