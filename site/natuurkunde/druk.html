@@ -72,29 +72,34 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();sto
 const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 const PAD_DESC=['Wat gebeurt er met de druk als kracht of oppervlakte verandert?','Bereken p = F / A, F = p · A en A = F / p.','Van N/cm² naar Pa en terug.','Sneeuwschoenen, fundering, mes en punaise.'];
 const PAD_EX=['twee keer zoveel kracht: twee keer zoveel druk','p = F / A','1 N/cm² = 10.000 Pa','druk klein houden of juist groot maken'];
-let ronde=null,pad={};
+let ronde=null,pad={},vrijOef=false;
 try{const p=JSON.parse(localStorage.getItem('druk-voortgang')||'{}');if(p&&typeof p==='object')pad=p;}catch{}
 const bewaarPad=()=>{try{localStorage.setItem('druk-voortgang',JSON.stringify(pad));}catch{}};
 const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const info=(label,html)=>'<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>';
 const rondeLen=t=>bank[t].length,beheerst=t=>bank[t].length-1;
-const inRonde=()=>mode==='practice'&&ronde&&!ronde.klaar;
+const inRonde=()=>mode==='practice'&&ronde&&!ronde.klaar,inVrij=()=>mode==='practice'&&!ronde&&vrijOef;
 function oefStaat(){
- const oef=mode==='practice',leeg=oef&&(!ronde||ronde.klaar);
- $('leerpad').hidden=!leeg;$('taakblok').hidden=leeg;$('rondekop').hidden=!inRonde();$('topics').hidden=oef;document.body.classList.toggle('leerpad-actief',leeg);
+ const oef=mode==='practice',leeg=oef&&(!ronde||ronde.klaar)&&!inVrij();
+ $('leerpad').hidden=!leeg;$('taakblok').hidden=leeg;$('rondekop').hidden=!(inRonde()||inVrij());$('topics').hidden=oef&&!inVrij();document.body.classList.toggle('leerpad-actief',leeg);
  ['level'].forEach(id=>$(id).hidden=!!inRonde());document.querySelector('label[for="level"]').hidden=!!inRonde();
+ $('hint').hidden=false;
  if(leeg)(ronde?renderResultaat:renderLeerpad)();else if(inRonde())rondeUI();
+ else if(inVrij()){$('rondekop').innerHTML='<span>Vrij oefenen · zonder ronde en zonder leerpad</span><span class="grow"></span><button type="button" class="link" id="stop">Naar het leerpad</button>';$('stop').onclick=()=>{vrijOef=false;oefStaat();};$('next').textContent='Volgende';$('next').className='ol-btn-ghost';}
 }
 function renderLeerpad(){
  const next=topics.find((t,i)=>!(pad[i]&&pad[i].mastered))||topics[topics.length-1];
  $('leerpad').innerHTML='<div class="kop"><h2>Leerpad</h2>'+info('Hoe werkt de hulp?','<p>Je begint <b>Met hulp</b>: de hint staat bij de opgave.</p><p>Gaat het goed, dan krijg je <b>Minder hulp</b> (de hint zit achter een knop) en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p><p>Kom je er niet uit? Kies <b>Bekijk uitwerking</b>. Die opgave telt dan niet als foutloos.</p>')+'</div>'+
   '<p class="leerpadzin">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
   '<ol class="path">'+topics.map((t,i)=>{const p=pad[i]||{};return '<li class="'+(p.mastered?'mastered ':'')+(t===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':i+1)+'</span><div class="lvtxt"><strong>'+t+'</strong><span class="small">'+PAD_DESC[i]+'</span><span class="ex">'+PAD_EX[i]+'</span></div><div class="lvact"><button type="button" class="btn sec" data-start="'+i+'" aria-label="Start '+esc(t)+'">Start</button><span class="small">'+(p.mastered?'beheerst':p.best?'beste: '+p.best+' van '+rondeLen(i):'nog niet gedaan')+'</span></div></li>';}).join('')+'</ol>'+
-  '<p class="small">Een ronde is alle opgaven van een onderwerp (5 of 6). Heb je ze op één na allemaal in één keer goed, dan beheers je het onderwerp. Je voortgang blijft bewaard in deze browser.</p>';
+  '<p class="small">Een ronde is alle opgaven van een onderwerp (5 of 6). Heb je ze op één na allemaal in één keer goed, dan beheers je het onderwerp. Je voortgang blijft bewaard in deze browser.</p>'+
+  '<p class="small">Liever zelf kiezen? <button type="button" class="link" id="vrijOefenen">Oefen vrij, zonder ronde</button>: je kiest zelf het onderwerp en de hulp.</p>';
+ $('vrijOefenen').onclick=()=>vrijOefenen();
  $('leerpad').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
+function vrijOefenen(){ronde=null;vrijOef=true;if(mode!=='practice')setMode('practice');else newTask();oefStaat();}
 function startRonde(t){
- ronde={level:t,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],af:false,gepoogd:false,start:index[t]};
+ vrijOef=false;ronde={level:t,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],af:false,gepoogd:false,start:index[t]};
  if(mode!=='practice')setMode('practice');select(t);
  try{history.replaceState(null,'','#niveau'+(t+1));}catch{}
 }
@@ -159,7 +164,7 @@ function renderResultaat(){
  };
 }
 
-window.Druk={start:startRonde,ronde:()=>ronde,model:{pressure,parse},select,mode:setMode,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,task,solved,assisted,stats,fraction,running,dirty,history}))};select(0);setMode('explain');{const m=/^#niveau([1-4])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
+window.Druk={start:startRonde,vrijOefenen,ronde:()=>ronde,model:{pressure,parse},select,mode:setMode,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,task,solved,assisted,stats,fraction,running,dirty,history}))};select(0);setMode('explain');{const m=/^#niveau([1-4])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
 OefenlabAnimatie.restart=()=>{$('reset').click();if(mode==='explain')$('restart').click();};
 })();
 </script><script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>

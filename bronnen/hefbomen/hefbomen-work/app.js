@@ -225,29 +225,36 @@ function setupLabPointers(){
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 const PAD_DESC=['Waar is D? Hoe lang is de loodrechte arm?','Bereken M = F · l. Linksom of rechtsom?','De hefboomregel: werkkracht × werkarm = last × lastarm.','Enkele of dubbele hefboom? Waar zitten D, werkpunt en lastpunt?','Waar ligt Z? Moet je het gewicht van de balk meerekenen?','Vaste en losse katrol, takels, trekkracht en touwlengte.'];
 const PAD_EX=['de arm staat loodrecht op de werklijn','M = F × l','F₁ · l₁ = F₂ · l₂','flessenopener, snoeischaar, kruiwagen','Z in het midden van een homogene balk','Ftrek = Flast ÷ n'];
-let ronde=null,pad={};
+let ronde=null,pad={},vrijOef=false;
 try{const p=JSON.parse(localStorage.getItem('hefbomen-katrollen-voortgang')||'{}');if(p&&typeof p==='object')pad=p;}catch{}
 function bewaarPad(){try{localStorage.setItem('hefbomen-katrollen-voortgang',JSON.stringify(pad));}catch{}}
 const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const info=(label,html)=>'<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>';
 function inRonde(){return mode==='practice'&&ronde&&!ronde.klaar;}
+function inVrij(){return mode==='practice'&&!ronde&&vrijOef;}
 function oefStaat(){
- const oef=mode==='practice',leeg=oef&&(!ronde||ronde.klaar);
- $('leerpad').hidden=!leeg;$('taakblok').hidden=leeg;$('rondekop').hidden=!inRonde();$('topics').hidden=oef;document.body.classList.toggle('leerpad-actief',leeg);
+ const oef=mode==='practice',leeg=oef&&(!ronde||ronde.klaar)&&!inVrij();
+ $('leerpad').hidden=!leeg;$('taakblok').hidden=leeg;$('rondekop').hidden=!(inRonde()||inVrij());$('topics').hidden=oef&&!inVrij();document.body.classList.toggle('leerpad-actief',leeg);
  ['level','contextTask'].forEach(id=>$(id).hidden=!!inRonde());document.querySelector('label[for="level"]').hidden=!!inRonde();
+ $('hint').hidden=false;
  if(leeg)(ronde?renderResultaat:renderLeerpad)();else if(inRonde())rondeUI();
+ else if(inVrij()){$('rondekop').innerHTML='<span>Vrij oefenen · zonder ronde en zonder leerpad</span><span class="grow"></span><button type="button" class="link" id="stop">Naar het leerpad</button>';$('stop').onclick=()=>{vrijOef=false;oefStaat();};$('newTask').textContent='Volgende';$('newTask').className='ol-btn-ghost';}
 }
 function renderLeerpad(){
  const next=topics.find((t,i)=>!(pad[i]&&pad[i].mastered))||topics[topics.length-1];
  $('leerpad').innerHTML='<div class="kop"><h2>Leerpad</h2>'+info('Hoe werkt de hulp?','<p>Je begint <b>Met hulp</b>: de hint staat bij de opgave.</p><p>Gaat het goed, dan krijg je <b>Minder hulp</b> (de hint zit achter een knop) en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p><p>Kom je er niet uit? Kies <b>Bekijk uitwerking</b>. Die opgave telt dan niet als foutloos.</p>')+'</div>'+
   '<p class="leerpadzin">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
   '<ol class="path">'+topics.map((t,i)=>{const p=pad[i]||{};return '<li class="'+(p.mastered?'mastered ':'')+(t===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':i+1)+'</span><div class="lvtxt"><strong>'+t.name+'</strong><span class="small">'+PAD_DESC[i]+'</span><span class="ex">'+PAD_EX[i]+'</span></div><div class="lvact"><button type="button" class="btn sec" data-start="'+i+'" aria-label="Start '+esc(t.name)+'">Start</button><span class="small">'+(p.mastered?'beheerst':p.best?'beste: '+p.best+' van '+ROUND_LEN:'nog niet gedaan')+'</span></div></li>';}).join('')+'</ol>'+
-  '<p class="small">Een ronde is '+ROUND_LEN+' opgaven. Heb je er '+MASTER+' in één keer goed, dan beheers je het onderwerp. Je voortgang blijft bewaard in deze browser.</p>';
+  '<p class="small">Een ronde is '+ROUND_LEN+' opgaven. Heb je er '+MASTER+' in één keer goed, dan beheers je het onderwerp. Een volgende ronde gaat verder met nieuwe opgaven. Je voortgang blijft bewaard in deze browser.</p>'+
+  '<p class="small">Liever zelf kiezen? <button type="button" class="link" id="vrijOefenen">Oefen vrij, zonder ronde</button>: je kiest zelf het onderwerp en de hulp, en je krijgt ook de extra context- en verdiepingsopgaven.</p>';
+ $('vrijOefenen').onclick=()=>vrijOefenen();
  $('leerpad').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
+function vrijOefenen(){ronde=null;vrijOef=true;if(mode!=='practice')setMode('practice');else{makeTask();}oefStaat();}
 function startRonde(t){
- ronde={level:t,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],af:false,afIndex:-1,idx:0};
+ ronde={level:t,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],af:false,afIndex:-1,idx:0};vrijOef=false;
  if(mode!=='practice')setMode('practice');pickTopic(t);
+ if(pad[t]&&pad[t].volgende){index=pad[t].volgende;makeTask();}
  try{history.replaceState(null,'','#niveau'+(t+1));}catch{}
 }
 function supportDots(){const i=SUPPORT.indexOf(ronde.support);return '<span class="sup" title="Hoeveel hulp je krijgt">'+[0,1,2].map(k=>'<i class="'+(k<=2-i?'on':'')+'"></i>').join('')+' '+SUP_LABEL[ronde.support]+'</span>';}
@@ -300,7 +307,7 @@ function renderResultaat(){
   if(inRonde()){
    if(!ronde.af){feedback('Maak eerst deze opgave af. Kom je er niet uit? Kies Bekijk uitwerking.','hint');return;}
    ronde.i++;
-   if(ronde.i>=ROUND_LEN){ronde.klaar=true;const p=pad[ronde.level]||{};p.best=Math.max(p.best||0,ronde.goed);if(ronde.goed>=MASTER)p.mastered=true;pad[ronde.level]=p;bewaarPad();document.getElementById('rondeMelding')?.remove();try{history.replaceState(null,'',location.pathname+location.search);}catch{}oefStaat();window.scrollTo?.({top:0});return;}
+   if(ronde.i>=ROUND_LEN){ronde.klaar=true;const p=pad[ronde.level]||{};p.volgende=index+1;p.best=Math.max(p.best||0,ronde.goed);if(ronde.goed>=MASTER)p.mastered=true;pad[ronde.level]=p;bewaarPad();document.getElementById('rondeMelding')?.remove();try{history.replaceState(null,'',location.pathname+location.search);}catch{}oefStaat();window.scrollTo?.({top:0});return;}
   }
   _new();
  };
@@ -309,6 +316,6 @@ function renderResultaat(){
 setupLabPointers();setupRopePointer();
 pickTopic(0);
 {const m=/^#niveau([1-6])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
-window.Hefbomen={model,select:pickTopic,mode:setMode,start:startRonde,ronde:()=>ronde,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
+window.Hefbomen={model,select:pickTopic,mode:setMode,start:startRonde,vrijOefenen,ronde:()=>ronde,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,step,task,solved,index,stats,armDraw,motion,tilt}))};
 OefenlabAnimatie.restart=()=>{$('resetMotion').click();if(mode==='explain')$('restartExplain').click();};
 })();
