@@ -62,7 +62,11 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
  const activeTile=document.activeElement?.closest('svg')===svg&&document.activeElement.dataset.x!==undefined?{x:document.activeElement.dataset.x,y:document.activeElement.dataset.y}:null;
  const room=board.world.rooms.find(r=>r.id===roomId),w=room.width,d=room.depth;
  svg.setAttribute('viewBox',`${300-d*40-100} -95 ${40*(w+d)+200} ${20*(w+d)+280}`);
- svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${(profile==='cozy-trial'&&style==='cozy-nature'||profile==='urban-trial'&&style==='cozy-nature'||profile==='urban-trial'&&style==='urban-street')?roomShell({...room,style:profile==='urban-trial'?'urban-street':style,width:room.width??6,depth:room.depth??6},board.world,'room',profile):room.x===undefined?roomSvg(style):roomShell(room,board.world)}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
+ const urban=profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style);
+ const architecture=urban||profile==='cozy-trial'&&style==='cozy-nature'
+  ?roomShell({...room,style:urban?'urban-street':style},board.world,'room',profile)
+  :room.x===undefined?roomSvg(style):roomShell(room,board.world);
+ svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${architecture}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
  const scene=svg.querySelector('#scene');
  scene.classList.toggle('animations-paused',paused);
  const make=(tag,attrs,parent)=>{const el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el;};

@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {product} from '../../../site/wiskunde/rekenhuis/config.mjs';
 
 const base=new URL('../../../site/wiskunde/rekenhuis/assets/urban-trial/',import.meta.url);
 const manifest=JSON.parse(await readFile(new URL('illustrations.json',base),'utf8'));
@@ -14,12 +15,18 @@ test('Urban & Street: drie losse modellen met vier aanzichten',async()=>{
  for(const id of expected){
   const model=manifest.models[id];
   assert.equal(model.views.length,4);
+  assert.equal(model.height,product(id).height);
+  assert.equal(model.width,product(id).width);
+  assert.equal(model.depth,product(id).depth);
+  const drawings=[];
   for(const [r,path] of model.views.entries()){
    assert.equal(path,`assets/urban-trial/${id}-${r}.svg`);
    const svg=await readFile(new URL(`${id}-${r}.svg`,base),'utf8');
    assert.match(svg,/width="320" height="320" viewBox="-160 -180 320 320"/);
    assert.match(svg,/<polygon /);
-   assert.doesNotMatch(svg,/<script|<image|https?:\/\//i);
+   drawings.push(svg.replace(/aria-label="[^"]*"/,''));
+   assert.doesNotMatch(svg,/<script|<image|(?:href|src)="https?:/i);
   }
+  assert.equal(new Set(drawings).size,4,`${id}: vier verschillende geometrische aanzichten`);
  }
 });

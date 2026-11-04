@@ -1,17 +1,24 @@
-// Urban & Street: zelfstandige bronillustraties, nog niet aangesloten op de catalogus.
+// Urban & Street: bronillustraties voor de optionele Urban-proef.
 // Run: node bronnen/rekenhuis/assets/generate-urban.mjs
 import {mkdir,writeFile} from 'node:fs/promises';
 const output=new URL('../../../site/wiskunde/rekenhuis/assets/urban-trial/',import.meta.url);
 await mkdir(output,{recursive:true});
 const C={steel:'#39434a',edge:'#20272c',shine:'#89939a',wood:'#9c6744',light:'#d8a36d',shadow:'#5f3e2c',fabric:'#247982',fabricLight:'#4ba6ac',fabricDark:'#154e56',brick:'#ad513c',cream:'#e8ded0',dark:'#292e32'};
-const models=[{id:'urban-desk',w:2,d:1,h:65},{id:'urban-shelf',w:2,d:1,h:118},{id:'urban-sofa',w:2,d:1,h:70}];
+const models=[{id:'urban-desk',w:2,d:1,h:86},{id:'urban-shelf',w:2,d:1,h:118},{id:'urban-sofa',w:2,d:1,h:70}];
 function draw(m,r){
  const rot=([x,y,z])=>r===0?[x,y,z]:r===1?[m.d-y,x,z]:r===2?[m.w-x,m.d-y,z]:[y,m.w-x,z];
  const pr=p=>{const [x,y,z]=rot(p);return [Number(((x-y)*40).toFixed(2)),Number(((x+y)*20-z).toFixed(2))]};
  const P=a=>a.map(v=>pr(v).join(',')).join(' ');
  const faces=[];
  function face(points,fill,stroke=C.edge){const t=points.map(rot),depth=t.reduce((a,p)=>a+p[0]+p[1]+p[2]/35,0)/t.length;faces.push({depth,svg:`<polygon points="${P(points)}" fill="${fill}" stroke="${stroke}" stroke-width=".8" stroke-linejoin="round"/>`});}
- function box(x,y,z,w,d,h,top,front,side){face([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top);face([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],front);face([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],side);face([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]],side);face([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],front);}
+ function box(x,y,z,w,d,h,top,front,side){
+  face([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top);
+  const visible=(nx,ny)=>{for(let n=0;n<r;n++)[nx,ny]=[-ny,nx];return nx+ny>0;};
+  if(visible(0,1))face([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],front);
+  if(visible(1,0))face([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],side);
+  if(visible(-1,0))face([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]],side);
+  if(visible(0,-1))face([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],front);
+ }
  // Contact shadow, in the same projected coordinate system.
  let shadow=`<ellipse cx="${(pr([m.w/2,m.d/2,0]))[0]}" cy="${(pr([m.w/2,m.d/2,0]))[1]+4}" rx="58" ry="18" fill="#182026" opacity=".17"/>`;
  if(m.id==='urban-desk'){

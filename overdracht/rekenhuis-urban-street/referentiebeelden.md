@@ -9,6 +9,10 @@ Status: 1 november 2026. Dit register onderscheidt **daadwerkelijk opgeslagen be
 3. **Drie plaatsbare Urban-objecten, elk vier aanzichten** — [urban-trial/illustrations.json](../../site/wiskunde/rekenhuis/assets/urban-trial/illustrations.json) en de twaalf SVG-bestanden in dezelfde map. Dit zijn echte spelassets; bron: [generate-urban.mjs](../../bronnen/rekenhuis/assets/generate-urban.mjs).
 4. **Cozy-proefkamer als technisch precedent** — [beoordeling](../rekenhuis-cozy-proefkamer/beoordeling.md) en [1280 px-browserbeeld](../rekenhuis-cozy-proefkamer/ronde-2/1280-dpr1-kamer.png). Niet gebruiken als Urban-kleurreferentie.
 
+## Echte browserbeelden van de proef, 4 november 2026
+
+Zie [screenshots/](screenshots/) en [de beoordeling](beoordeling.md): volledige kamer en winkel op 390/768/1280 px, materiaalbeelden, dezelfde inrichting zonder proefschil en twaalf rotatiebeelden. Gemaakt met lokaal Chromium via `bronnen/rekenhuis/tests/browser-urban.py`; geen gegenereerde conceptafbeeldingen.
+
 ## Nog niet in de repository
 
 Het eerder in de chat gegenereerde **Urban & Street-conceptbeeld** (isometrische jongerenkamer met baksteen, beton, sportdecoratie, skateboard en meubels) is visueel besproken, maar het afbeeldingsbestand is niet via de huidige GitHub-bestandstools als ongewijzigd origineel overgezet. Het is daarom **niet** als vastgelegd GitHub-bestand geregistreerd. Het concept bevat relatief veel gamingapparatuur/neon en is geen definitieve stijlstandaard. Een kopie van dat origineel moet apart als afbeelding worden toegevoegd voordat we het als blijvende bron kunnen aanwijzen.
