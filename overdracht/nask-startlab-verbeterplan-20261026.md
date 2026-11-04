@@ -1,3 +1,5 @@
+> **Actualisatie 31 oktober 2026:** De oorspronkelijke aanbeveling *Uitleg als start* is achterhaald door het latere, gemergde besluit #316 (*Vrij proberen als standaardstart*). PR #270 heeft oefenrondes per module behouden; daarmee zijn Onderzoeken, Practicum en Meten niet automatisch opgelost. De vervolgopdracht is toestandbehoud in deze routes, inclusief invoer, proefopstelling en feedback. Verander de startkeuze niet terug naar Uitleg. Expliciete deeplinks en hervatten gaan voor. Dit document blijft voor overige technische bevindingen geldig.
+
 # NaSk Startlab — analyse en uitvoerbaar verbeterplan
 
 Datum: 26 oktober 2026; eindcontrole en samenloop bijgewerkt op 27 oktober. Status: **Voorstel klaar; geen implementatie-akkoord**.

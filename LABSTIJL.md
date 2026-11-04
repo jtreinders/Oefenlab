@@ -1,5 +1,8 @@
 # LABSTIJL — zo ziet een Oefenlab-lab eruit
 
+> **Aanvulling JT, 31 oktober 2026.** Start bij labs met de drie werkvormen standaard op **Vrij proberen** (PR #316). Een expliciete URL-keuze, hervatte sessie of gedocumenteerde didactische uitzondering gaat vóór de standaardstart. De *plaats* en volgorde van de knoppen blijven vooralsnog **Oefenen · Vrij proberen · Uitleg**: herordening pas na afzonderlijke visuele/didactische beoordeling. Het automatische na-laad-klikscript uit #316 is een tijdelijke implementatie en moet bij gerichte labwerkzaamheden worden vervangen door rechtstreekse eerste initialisatie, zonder dubbele render en zonder verlies van toestand. Behoud werkvormspecifieke antwoorden, hints, pogingen, feedback en vrije-proefinstellingen bij wisselen. *Zo leer je dit* is een aparte leerstrategie-ingang (niet een vierde werkvormtab), *Uitleg* behandelt vakinhoud en *Hulp* ondersteunt de actieve handeling. Pas dit niet automatisch op spellen, leerpaden, Rekenen, Weerlab met parallel werk, Straling of Reflections toe; behoud bestaande functies. Publicatie en regressiechecks moeten afzonderlijk worden geverifieerd.
+
+
 *Vastgesteld door JT op 28 oktober 2026. Gebaseerd op de labs die JT het prettigst vindt:
 **Formulelab, Reactielab, Stoffenlab, Titreerlab en Buffers**. Meetlab, Deeltjeslab en Scheidingslab
 zijn uit dezelfde familie. Dit document is leidend voor Codex, Claude en andere assistenten

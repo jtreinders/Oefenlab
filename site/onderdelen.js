@@ -371,6 +371,24 @@ window.ONDERDELEN = [
     bestand: "scheikunde/reactielab.html"
   },
   {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Reactiesnelheidslab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Ontdek hoe soort stof, verdelingsgraad, concentratie, temperatuur en een katalysator een reactie sneller maken. Met metingen in een grafiek en voedsel bewaren.",
+    plaatje: "img/reactiesnelheidslab.jpg",
+    bestand: "scheikunde/reactiesnelheid/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Verbrandingslab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen.",
+    plaatje: "img/verbrandingslab.jpg",
+    bestand: "scheikunde/verbranding/"
+  },
+  {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Meetlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",

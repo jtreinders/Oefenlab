@@ -1,5 +1,8 @@
 # Ontwerpstandaard Oefenlab
 
+> **Actualisatie 31 oktober 2026 — latere besluiten zijn leidend.** Voor bestaande labs geldt vanaf PR #316 standaard **Vrij proberen** als eerste werkvorm (behalve deeplinks, hervatten en expliciet beoordeelde uitzonderingen). De bestaande zichtbare knopvolgorde **Oefenen · Vrij proberen · Uitleg** uit `LABSTIJL.md` blijft voorlopig ongewijzigd; de eerdere voorkeur Uitleg → Oefenen → Vrij proberen is een **open visueel/didactisch besluit**, geen opdracht tot sitebrede ombouw. Actiekleur = vakkleur, conform het besluit van 28 oktober; de werkvormkleuren hieronder zijn historische proefkleuren, geen huidige productienorm. Zie `LABSTIJL.md` en `AGENTS.md`. Elke oudere, hiermee strijdige passage in dit document is historisch.
+
+
 Vastgelegd: 23 oktober 2026. Status: Afgesproken. Dit is de centrale bron voor ontwerpafspraken. Uitvoering en bewijs staan in [het werkregister](ONTWERP-WERKREGISTER.md); het [implementatieplan](HOMEPAGE-B-IMPLEMENTATIEPLAN.md) beschrijft fase 2. De [ontwikkelafspraken](ONTWIKKELAFSPRAKEN.md) blijven gelden voor scope en goedkeuring. Een afspraak betekent geen automatische aanpassing van bestaande apps.
 
 ## Algemene vormgeving
@@ -20,6 +23,9 @@ Zoeken en filteren op vak, niveau en type horen bij de homepage. De huidige lett
 De huidige homepage wordt in fase 1 niet vervangen. Een gemergede proefpagina is geen productiehomepage en geen bewijs van publicatie op de hosting.
 
 ## Individuele applicaties
+
+**Huidige uitvoeringsvolgorde:** eerst betrouwbare publicatie en regressiecontrole herstellen; vervolgens de negen ontbrekende bestaande ingangen naar *Zo leer je dit* en aangetoonde leerhulpfouten; daarna toestandbehoud voor NaSk Startlab Onderzoeken, Practicum en Meten; vervolgens het tijdelijke starttabscript van #316 per lab vervangen door initialisatie vóór de eerste render, met voorrang voor expliciete URL's en hervatten; pas daarna de knopvolgorde visueel/didactisch beoordelen en gefaseerd toepassen. Geen massale restyling. *Zo leer je dit* is leerstrategie, *Uitleg* vakinhoud en *Hulp* contextuele assistentie; het is geen verplicht vierde tabblad.
+
 
 Standaardvolgorde: **Uitleg → Oefenen → Vrij proberen**. De leerling mag vrij wisselen; de eerst geopende werkvorm mag per lab verschillen. Bewaar invoer en voortgang bij wisselen. Een waarschuwing voor verlies is geen vervanging voor dit bewaarvereiste.
 

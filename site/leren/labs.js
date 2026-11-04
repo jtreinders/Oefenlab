@@ -38,7 +38,11 @@ window.LEREN_LABS = [
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }] },
 
   { id: 'massalab', titel: 'Massalab', vak: 'scheikunde', bestand: '../scheikunde/massalab.html',
-    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }] },
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }, { bank: 'verbrandingen', ld: ['massav', 'overmaat'] }] },
+  { id: 'reactiesnelheidslab', titel: 'Reactiesnelheidslab', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/index.html',
+    banken: [{ bank: 'verbrandingen', ld: ['snelheid', 'voedsel'] }] },
+  { id: 'verbrandingslab', titel: 'Verbrandingslab', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',
+    banken: [{ bank: 'verbrandingen', ld: ['voorw', 'versch', 'brandstof', 'blussen', 'onvol', 'milieu'] }] },
 
   /* ---------- biologie ---------- */
   { id: 'bloedsomlooplab', titel: 'Bloedsomlooplab', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
