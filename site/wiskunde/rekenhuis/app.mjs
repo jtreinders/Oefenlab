@@ -22,11 +22,14 @@ import {applyVisualQuality,qualityThumbnails,qualityApplies} from './visual-qual
 import {applyTreeQuality,treeThumbnails} from './tree-quality.mjs';
 const gardenTrial=new URLSearchParams(location.search).get('tuinproef')==='1';
 const cozyTrial=new URLSearchParams(location.search).get('cozyproef')==='1';
-const profile=cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
+const urbanTrial=new URLSearchParams(location.search).get('urbanproef')==='1';
+const profile=urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
 const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
 const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
 const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
 const $=id=>document.getElementById(id);
+if(urbanTrial){const option=document.createElement('option');option.value='urban-street';option.textContent='Urban & Street';$('filter-style').append(option);}
+
 let storage;try{storage=window.localStorage;}catch{}
 const loaded=gardenTrial?loadGardenTrial(storage):load(storage);
 const gameKey=gardenTrial?GARDEN_KEY:KEY;
@@ -90,7 +93,7 @@ function openPanel(kind){
  if(location.hash==='#winkel')location.hash='';
  panel=panel===kind?null:kind;render();if(panel&&innerWidth<760)$('collection-panel').scrollIntoView({block:'nearest'});
 }
-function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return (!gardenTrial||!outside()||gardenIds.includes(p.id))&&p.locations.includes(outside()?'outdoor':'indoor')&&($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
+function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return (urbanTrial||p.style!=='urban-street'||!!i.catalogId)&&(!gardenTrial||!outside()||gardenIds.includes(p.id))&&p.locations.includes(outside()?'outdoor':'indoor')&&($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
 function renderLists(){
  $('collection-panel').hidden=!panel;$('builder-layout').classList.toggle('has-panel',!!panel);$('shop-panel').hidden=panel!=='shop';$('inventory-panel').hidden=panel!=='inventory';$('panel-title').textContent=panel==='inventory'?'Jouw inventaris':'Winkel';
  for(const [id,kind]of [['open-shop','shop'],['open-inventory','inventory']])$(id).setAttribute('aria-expanded',String(panel===kind));
@@ -101,7 +104,7 @@ function renderLists(){
  $('shop-panel').prepend($('shop-count'));
  $('shop-count').textContent=filtered(catalog).length+' voorwerpen · '+(outside()?'Tuin & buiten':'Binnen');
  $('shop-categories').replaceChildren();
- for(const [id,label]of [['all','Alle voorwerpen'],...Object.entries(categories).filter(([id])=>catalog.some(p=>p.category===id&&p.locations.includes(outside()?'outdoor':'indoor'))) ]){
+ for(const [id,label]of [['all','Alle voorwerpen'],...Object.entries(categories).filter(([id])=>catalog.some(p=>p.category===id&&p.locations.includes(outside()?'outdoor':'indoor')&&(urbanTrial||p.style!=='urban-street'))) ]){
   const category=button(label,()=>{$('filter-category').value=id;shopLimit=24;detailOpen=false;render();},'category:'+id);
   category.setAttribute('aria-pressed',String($('filter-category').value===id));$('shop-categories').append(category);
  }
@@ -169,7 +172,7 @@ function render(){
  document.querySelector('.coordinate-details').hidden=overview();
  document.querySelector('.coordinate-details > p').textContent=outside()?'Tab naar het perceel en gebruik de pijltjes. Enter of spatie plaatst het gekozen object. Rij en kolom horen bij de gekozen buitenkavel. Een project past alleen op een sportkavel. Tuinpaden mogen onder tuinmeubels liggen.':'Tab naar de vloer en gebruik de pijltjes. Enter of spatie plaatst je gekozen meubel. Je kunt ook de vakjes gebruiken. Wanddecoratie past aan een achterwand; een vloerkleed kan onder meubels liggen.';
  $('garden-trial').hidden=!gardenTrial;
- $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial;if(cozyTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
+ $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial&&!urbanTrial;if(urbanTrial){$('visual-trial').querySelector('strong').textContent='Urban & Street · meubelproef';$('visual-trial').querySelector('p').textContent='Baksteen, beton, hout en staal met drie Urban-meubels. Alleen zichtbaar via deze proeflink. Je voortgang wordt normaal bewaard.';}if(cozyTrial&&!urbanTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
  houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeCandidate||(treeTrial&&outside()&&zone().id==='garden-1'))treeThumbnails($('collection-panel'));renderSceneOnly();
  if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
  if(focusedObject)[...$('world').querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===focusedObject)?.focus({preventScroll:true});

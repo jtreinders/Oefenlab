@@ -1,0 +1,66 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,product} from '../../../site/wiskunde/rekenhuis/config.mjs';
+import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
+
+test('Urban heeft drie afzonderlijke artikelen met vier aanzichten',()=>{
+ const items=catalog.filter(item=>item.style==='urban-street');
+ assert.equal(items.length,3);
+ for(const item of items){assert.equal(item.visual.views.length,4);assert.equal(item.rotations.length,4);}
+ assert.equal(product('desk').style,'cozy-nature');
+});
+
+test('Urban-proef wijzigt uitsluitend de visuele kamerschil',()=>{
+ const room={id:'room-1',style:'urban-street',width:6,depth:6,wallFinish:'cream',floorFinish:'oak'};
+ const world={rooms:[room],doors:[]};
+ const standard=roomShell(room,world,'test','standard');
+ const urban=roomShell(room,world,'test','urban-trial');
+ assert.notEqual(standard,urban);
+ assert.match(urban,/urban-floor/);
+ assert.equal(room.style,'urban-street');
+});
+
+import {collections} from '../../../site/wiskunde/rekenhuis/config.mjs';
+import {newGame,importGame,exportGame} from '../../../site/wiskunde/rekenhuis/storage.mjs';
+import {reward} from '../../../site/wiskunde/rekenhuis/rewards.mjs';
+import {simulate} from '../../../site/wiskunde/rekenhuis/results.mjs';
+import {buy} from '../../../site/wiskunde/rekenhuis/shop.mjs';
+import {place,store} from '../../../site/wiskunde/rekenhuis/world.mjs';
+import {readFileSync} from 'node:fs';
+
+test('Urban blijft buiten actieve collecties en verandert bestaande saves of voorbeelden niet',()=>{
+ assert.deepEqual(Object.keys(collections),['cozy-nature','hardcore-gaming']);
+ const old=JSON.parse(readFileSync(new URL('./fixtures/phase5.json',import.meta.url)));
+ const restored=importGame(JSON.stringify(old));
+ for(const key of ['inventory','coins','spentCoins','earnedCoins','design'])assert.deepEqual(restored[key],old[key],key);
+ const fresh=newGame();
+ for(const style of Object.keys(collections)){
+  assert.equal(fresh.design.examples[style].length,20);
+  assert.ok(fresh.design.examples[style].every(i=>!i.catalogId.startsWith('urban-')));
+ }
+ assert.deepEqual(importGame(exportGame(restored)),restored);
+});
+
+test('Urban aankopen, alle draaiingen, botsing, verplaatsen en export/import behouden saldo en bezit',()=>{
+ const s=newGame();reward(s,simulate());const start=s.coins;
+ const a=buy(s,'urban-desk','urban-owned'),b=buy(s,'urban-shelf','urban-other');
+ assert.equal(s.coins,start-30);
+ place(s,a,'room-1',1,1,0);assert.throws(()=>place(s,b,'room-1',1,1,0));
+ for(const r of [1,2,3,0]){place(s,a,'room-1',2,2,r);assert.deepEqual(importGame(exportGame(s)),s);}
+ store(s,a);assert.equal(s.inventory[0].placement,null);
+ place(s,a,'room-1',4,4,0);assert.deepEqual(importGame(exportGame(s)),s);
+});
+
+test('Urban-materiaal blijft proefgebonden; Gaming en Cozy-schillen blijven gelijk',()=>{
+ for(const style of Object.keys(collections)){
+  const room={id:'r',style,width:6,depth:6,x:0,y:0,floorId:'f',floorFinish:'oak',wallFinish:'cream'};
+  const world={rooms:[room],doors:[]};
+  assert.equal(roomShell(room,world,'r','urban-trial'),roomShell(room,world,'r','standard'));
+ }
+ const room={id:'r',style:'urban-street',width:4,depth:4,x:0,y:0,floorId:'f'};
+ const world={rooms:[room],doors:[{from:'r',to:'next',axis:'y',line:0,at:1,width:1,kind:'door'}]};
+ const shell=roomShell(room,world,'r','urban-trial');
+ assert.match(shell,/#ad513c/);assert.match(shell,/#858789/);assert.match(shell,/#39434a/);assert.match(shell,/#9c6744/);
+ assert.match(shell,/urban-north-1-91/);assert.match(shell,/door-threshold/);
+ assert.doesNotMatch(shell,/NaN|undefined/);
+});

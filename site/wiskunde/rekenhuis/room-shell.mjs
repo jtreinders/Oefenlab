@@ -1,9 +1,11 @@
 import {cozyArchitecture} from './cozy-shell.mjs';
+import {urbanArchitecture} from './urban-shell.mjs';
 import {project} from './world.mjs';
 const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
 const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
 export function roomShell(room,world,prefix='room',profile='standard'){
+ const urban=profile==='urban-trial'&&room.style==='urban-street';
  const {width:w,depth:d}=room,dark=room.style==='hardcore-gaming';
  const floor={oak:'#c6a27b',ash:'#ded3b9',dark:'#696763'}[room.floorFinish]??'#c6a27b';
  const wall={cream:'#eee7d9',sage:'#c2cbb9',charcoal:'#41464a'}[room.wallFinish]??'#eee7d9',shade={cream:'#d9d1bf',sage:'#a8b5a0',charcoal:'#30363b'}[room.wallFinish]??'#d9d1bf',trim=room.wallFinish==='charcoal'?'#69747b':'#faf7ed';
@@ -14,7 +16,19 @@ export function roomShell(room,world,prefix='room',profile='standard'){
   const n=side==='west'?d:w,edge=side==='west'?room.x:room.y,axis=side==='west'?'x':'y',origin=side==='west'?room.y:room.x;
   const openings=doors.filter(c=>c.axis===axis&&c.line===edge).map(c=>({...c,start:c.at-origin,end:c.at-origin+c.width})).sort((a,b)=>a.start-b.start);
   const q=(t,z)=>side==='west'?p(0,t,z):p(t,0,z);
-  const segment=(start,end,bottom=0,top=145)=>polygon([q(start,bottom),q(end,bottom),q(end,top),q(start,top)],`url(#${prefix}-wall)`,'stroke="'+wall+'" stroke-width=".6"');
+  const segment=(start,end,bottom=0,top=145)=>{
+   const shape=[q(start,bottom),q(end,bottom),q(end,top),q(start,top)];
+   if(!urban)return polygon(shape,`url(#${prefix}-wall)`,'stroke="'+wall+'" stroke-width=".6"');
+   // Texture belongs to each solid wall segment, before window and door trim.
+   const id=`${prefix}-urban-${side}-${start}-${bottom}`;
+   let texture='';
+   if(side==='north')for(let z=bottom+1;z<top;z+=16){
+    texture+=`<path d="M${q(start,z)}L${q(end,z)}"/>`;
+    for(let t=start+(Math.round(z/16)%2)*.42;t<end;t+=.84)texture+=`<path d="M${q(t,z)}L${q(t,Math.min(top,z+16))}"/>`;
+   }
+   else for(let t=start+.85;t<end;t+=1.65)texture+=`<path d="M${q(t,bottom)}L${q(t,top)}"/>`;
+   return polygon(shape,side==='north'?'#ad513c':'#858789')+`<defs><clipPath id="${id}">${polygon(shape,'white')}</clipPath></defs><g clip-path="url(#${id})" fill="none" stroke="${side==='north'?'#e4b59d':'#60696e'}" stroke-width=".75" opacity=".65">${texture}</g>`;
+  };
   let cursor=0;
   for(const c of openings){svg+=segment(cursor,c.start)+segment(c.start,c.end,91);svg+=`<path d="M${q(c.start,0)}L${q(c.start,91)}L${q(c.end,91)}L${q(c.end,0)}" stroke="${trim}" stroke-width="5" fill="none"/>`;
    if(c.kind==='door'){const inset=c.start+.12;svg+=polygon([q(inset,2),q(inset,86),side==='west'?p(.28,c.end-.14,86):p(c.end-.14,.28,86),side==='west'?p(.28,c.end-.14,2):p(c.end-.14,.28,2)],dark?'#4b5157':'#b78c61','stroke="'+trim+'" stroke-width="1"');}
@@ -41,5 +55,5 @@ export function roomShell(room,world,prefix='room',profile='standard'){
  svg+=`<g clip-path="url(#${prefix}-floor)">${boards}</g>`;
  for(const c of doors){const a=c.at-(c.axis==='x'?room.y:room.x),x=c.axis==='x'?(c.line===room.x?0:w-.1):a,y=c.axis==='y'?(c.line===room.y?0:d-.1):a;svg+=polygon([p(x,y),p(x+(c.axis==='y'?c.width:.1),y),p(x+(c.axis==='y'?c.width:.1),y+(c.axis==='x'?c.width:.1)),p(x,y+(c.axis==='x'?c.width:.1))],dark?'#c1c9cc':'#e8d3a8','class="door-threshold"');}
  svg+=`<path d="M${p(0,d)}L${p(w,d)}L${p(w,0)}" fill="none" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
- return profile==='cozy-trial'&&room.style==='cozy-nature'?cozyArchitecture(room,svg,prefix):svg;
+ return profile==='urban-trial'&&room.style==='urban-street'?urbanArchitecture(room,svg,prefix):profile==='cozy-trial'&&room.style==='cozy-nature'?cozyArchitecture(room,svg,prefix):svg;
 }

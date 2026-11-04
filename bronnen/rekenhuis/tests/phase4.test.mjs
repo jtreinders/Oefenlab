@@ -14,7 +14,7 @@ import {orderedDrawables} from '../../../site/wiskunde/rekenhuis/estate-renderer
 export function funded(){const s=newGame();for(let n=0;n<1000;n++)reward(s,simulate({relation:'above'}));s.design.mode='own';return s;}
 const sports=s=>buyParcel(s,{id:'sport-zone',anchorId:'garden-1',direction:'east',kind:'projects'});
 test('zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten',()=>{
- assert.equal(outdoorCatalog.length,16);assert.equal(outdoorProjects.length,6);assert.equal(catalog.length,36);let count=0;
+ assert.equal(outdoorCatalog.length,16);assert.equal(outdoorProjects.length,6);assert.deepEqual(catalog.filter(i=>i.locations.includes('outdoor')).map(i=>i.id),outdoorCatalog.map(i=>i.id));let count=0;
  for(const item of [...outdoorCatalog,...outdoorProjects])for(const views of item.stages?item.stages.map(s=>s.views):[item.visual.views])for(const view of views){const path=new URL('../../../site/wiskunde/rekenhuis/'+view,import.meta.url);assert.ok(existsSync(path));const svg=readFileSync(path,'utf8');assert.match(svg,/viewBox="-512 -240 1024 768"/);assert.doesNotMatch(svg,/<script|(?:href|src)="https?:|@import/);count++;}assert.equal(count,140);
 });
 test('buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen',()=>{

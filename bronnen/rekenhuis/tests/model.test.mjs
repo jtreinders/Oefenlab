@@ -1,3 +1,5 @@
+import './urban-assets.test.mjs';
+import './urban-integration.test.mjs';
 import './cozy.test.mjs';
 import './permanent-bonus.test.mjs';
 import './phase5g.test.mjs';

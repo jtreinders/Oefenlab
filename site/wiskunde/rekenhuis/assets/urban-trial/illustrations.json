@@ -1,0 +1,47 @@
+{
+  "profile": "urban-trial",
+  "source": "generate-urban.mjs",
+  "size": {
+    "width": 320,
+    "height": 320
+  },
+  "anchor": {
+    "x": 160,
+    "y": 180
+  },
+  "models": {
+    "urban-desk": {
+      "width": 2,
+      "depth": 1,
+      "height": 86,
+      "views": [
+        "assets/urban-trial/urban-desk-0.svg",
+        "assets/urban-trial/urban-desk-1.svg",
+        "assets/urban-trial/urban-desk-2.svg",
+        "assets/urban-trial/urban-desk-3.svg"
+      ]
+    },
+    "urban-shelf": {
+      "width": 2,
+      "depth": 1,
+      "height": 118,
+      "views": [
+        "assets/urban-trial/urban-shelf-0.svg",
+        "assets/urban-trial/urban-shelf-1.svg",
+        "assets/urban-trial/urban-shelf-2.svg",
+        "assets/urban-trial/urban-shelf-3.svg"
+      ]
+    },
+    "urban-sofa": {
+      "width": 2,
+      "depth": 1,
+      "height": 70,
+      "views": [
+        "assets/urban-trial/urban-sofa-0.svg",
+        "assets/urban-trial/urban-sofa-1.svg",
+        "assets/urban-trial/urban-sofa-2.svg",
+        "assets/urban-trial/urban-sofa-3.svg"
+      ]
+    }
+  }
+}
