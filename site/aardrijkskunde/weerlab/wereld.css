@@ -31,11 +31,11 @@
 .atlas-processen th,.atlas-processen td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--ol-line)}
 .atlas-processen thead th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ol-soft)}
 .atlas-vergelijkkeuze{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.atlas-vergelijk{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}.atlas-vergelijk figure{max-width:620px}
+.atlas-vergelijk{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}.atlas-vergelijk figure{max-width:620px}
 .atlas-vergelijk figure{margin:0;border:1px solid var(--ol-line);border-radius:10px;overflow:hidden;background:#e8eef1}
 .atlas-vergelijk figure svg{aspect-ratio:16/9;height:auto}
 .atlas-vergelijk figcaption{padding:8px 12px;font-size:15px;background:#fff}
-@media(max-width:760px){.atlas-vergelijk{grid-template-columns:1fr}.atlas-processen{font-size:15px}.atlas-processen th,.atlas-processen td{padding:6px}}
+@media(max-width:760px){.atlas-vergelijk{grid-template-columns:minmax(0,1fr)}.atlas-processen{font-size:15px}.atlas-processen th,.atlas-processen td{padding:6px}}
 /* Een jaar sneeuw (Canada) */
 .wl-jaarlaag{transition:opacity .6s ease}
 .atlas-jaar{border:1px solid var(--ol-line);border-radius:10px;padding:14px 16px;background:#fff}
@@ -51,3 +51,7 @@
 .atlas-tabelvak{overflow-x:auto}
 .atlas-processen caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--ol-soft);padding-top:6px}
 .atlas-processen tr[aria-current=true]{background:var(--vak-soft)}
+
+/* Vergelijken moet ook met lange regiobenamingen op een telefoon passen. */
+.atlas-vergelijkkeuze select{max-width:100%;min-width:0}
+.atlas-vergelijk .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
