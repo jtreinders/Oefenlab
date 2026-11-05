@@ -335,7 +335,7 @@ function renderVraag() {
     if (!klaar) html += hint(SUB(st.hint));
     if (st.opts) html += `<div class="choices">${st.opts.map((o, k) => `<button type="button" class="choice ${klaar && o === st.a ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
     else html += `<form class="inrow" data-f="${i}"><input inputmode="decimal" autocomplete="off" aria-label="${esc(st.l.replace(/_/g, ' '))}" ${klaar ? `disabled value="${G(st.a, 3)}"` : ''}><span>${st.unit}</span><button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form>`;
-    html += `<div class="fb ${klaar ? 'good' : ''}" id="fb${i}" aria-live="polite">${klaar ? `<b>✓ Goed.</b> ${SUB(st.uitleg)}` : ''}</div></section>`;
+    html += `<div class="fb ${klaar ? 'good' : ''}" id="fb${i}" aria-live="polite">${klaar ? `<b>Goed.</b> ${SUB(st.uitleg)}` : ''}</div></section>`;
   });
   html += `<div id="nextwrap"></div>`;
   $('#left').innerHTML = html;
@@ -352,11 +352,11 @@ function renderVraag() {
     P.verberg = {}; if (P.t < P.T) speel(); else teken_();
     renderVraag();
   };
-  const fout = (txt) => { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>✗ Niet goed.</b> ${txt}`; };
+  const fout = (txt) => { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${txt}`; };
   if (st.opts) $('#left').querySelectorAll('.choice:not([disabled])').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (st.opts[k] === st.a) goed(); else { b.classList.add('no'); fout(SUB(st.hint)); } });
   else $(`form[data-f="${Q.stap}"]`).addEventListener('submit', e => {
     e.preventDefault(); const inp = e.target.querySelector('input'), v = leesGetal(inp.value);
-    if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = '<b>!</b> Vul een getal in. Gebruik een komma of een punt, zonder eenheid.'; return; }
+    if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = 'Vul een getal in. Gebruik een komma of een punt, zonder eenheid.'; return; }
     if (klopt(v, st.a, st.tol)) goed(); else fout(SUB(st.hint) + (Math.abs(v - st.a * 3.6) < .02 * Math.abs(st.a * 3.6) || Math.abs(v * 3.6 - st.a) < .02 * Math.abs(st.a) ? ' Let op de eenheid: m/s of km/h?' : ''));
   });
 }

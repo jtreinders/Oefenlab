@@ -210,9 +210,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Verkeerslab",
-    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
+    schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "beta",
     soort: "Simulatie",
-    tekst: "Test je reactietijd met een auto, trein, fietser of hardloper. Onderzoek wat snelheid, remkracht en massa veranderen aan de reactieafstand en remweg.",
+    tekst: "Bereken reactieafstand, remweg en stopafstand. Test de tweesecondenregel, de APK-remtest en wat kreukelzone, gordel en airbag doen bij een botsing.",
     plaatje: "img/verkeerslab.jpg",
     bestand: "natuurkunde/verkeerslab.html"
   },
