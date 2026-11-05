@@ -41,3 +41,6 @@ import '../bouwronde4e-integratie/planner-seeds.test.mjs';
 
 // Inactieve instrument- en bewijsproef; geen productieplannerwijziging.
 import "../bouwronde4i/tests/model.test.mjs";
+
+// Lokale open-antwoorddossiers; geen resultaatcontractwijziging.
+import "../open-antwoorden/tests/contract.test.mjs";
