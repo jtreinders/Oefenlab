@@ -1,0 +1,92 @@
+# Ideeënregister nieuwe en uit te breiden Oefenlabs
+
+Laatst bijgewerkt: 2026-11-03. Status: **ideeën, geen bouwopdrachten**.
+
+## Doel en werkwijze
+
+Centrale ideeënlijst voor ChatGPT, Claude en Codex. Voorkeur voor interactieve visualisaties, animaties, variabelen, directe feedback en onderzoekend leren. Raadpleeg vóór uitwerking altijd de actuele `site/onderdelen.js`, applicatiecode en relevante `overdracht/`-documenten; controleer ook open PR's. **Bestaand** betekent hier geregistreerd in de site, niet functioneel gevalideerd of volledig gepubliceerd. **Uitbreiding/gedeeltelijke overlap** is een eerste inventarisatie, geen definitieve scope.
+
+Voorgestelde leerstructuur: *Kijken → Vrij proberen → Onderzoeken → Begrijpen*, waar passend binnen bestaande tabs **Oefenen · Vrij proberen · Uitleg**. Houd vakinhoudelijke modellen en hun beperkingen zichtbaar.
+
+## Ideeën per vak
+
+### Natuurkunde
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-001 | Lichtlab (optica) | uitbreiding | Reflections / Reflections Kleur | Spiegels, lenzen, breking; invalshoek, brekingsindex en brandpuntsafstand. |
+| I-002 | Stroomkringlab | bestaand | Schakelingenlab / Practicum elektriciteit | Bouw schakelingen; spanning, weerstand, serie en parallel. |
+| I-003 | Bewegingslab | uitbreiding | Verkeerslab / krachtenapps | Kracht, massa, wrijving, beginsnelheid en lanceerhoek; beweging plus grafieken. |
+| I-004 | Gaslab | bestaand | Gaslab | Deeltjesmodel, gasdruk en gaswetten; temperatuur, volume en hoeveelheid gas. |
+| I-005 | Quantummechanicalab | nieuw | — | Golf-deeltje-dualiteit, interferentie, tunneling, waarschijnlijkheidsdichtheid; parameters en meetopstelling. Modellen zorgvuldig afbakenen. |
+| I-006 | Sterrenkundelab | nieuw | — | Planetenbanen, zwaartekracht, seizoenen, maanfasen, sterren en licht; massa, afstand, baanhelling en tijd. |
+
+### Scheikunde
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-007 | Evenwichtslab | uitbreiding | Buffers / Amfolyten | Dynamisch chemisch evenwicht; concentratie, temperatuur en bij gasreacties druk. |
+| I-008 | Reactiesnelheidslab | uitbreiding | Enzymen / Reactielab | Botsingsmodel; concentratie, temperatuur, contactoppervlak, katalysator. |
+
+### Biologie
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-009 | Osmoselab | nieuw | — | Watertransport, turgor en plasmolyse; concentraties en membraaneigenschappen. |
+| I-010 | Bloedsomlooplab | bestaand | Bloedsomlooplab | Bloedstromen, hartkleppen; hartfrequentie, slagvolume, vaatweerstand als mogelijke verdieping. |
+| I-011 | Fotosyntheselab | gedeeltelijke overlap | Ecosysteemlab | Fotosynthesesnelheid; lichtintensiteit, CO₂ en temperatuur, beperkende factor. |
+
+### Aardrijkskunde en wiskunde
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-012 | Platentektonieklab | nieuw | — | Plaatgrenzen, subductie, vulkanisme en aardbevingen; plaatbeweging en dichtheid. |
+| I-013 | Functielab | gedeeltelijke overlap | Vergelijkingen oplossen / Kwadratische vergelijkingen | Grafiekparameters, nulpunten, toppen, hellingen en goniometrie. |
+| I-014 | Kanslab | nieuw | — | Galtonbord, dobbelstenen, steekproeven; kansverdeling en aantal herhalingen. |
+
+### Geschiedenis
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-015 | Tijdreislab | nieuw | — | Historische kaartlagen, veranderende grenzen, handelsroutes en tijdlijn; tijd, regio en thema. |
+| I-016 | Industriële Revolutielab | nieuw | — | Simuleer groei van industriestad; fabrieken, lonen, huisvesting, arbeidswetgeving. Historisch model expliciet maken. |
+| I-017 | Handelslab | nieuw | — | Historische handelsroutes, kolonisatie, slavernij en economische gevolgen; tijd, transport en politieke macht. |
+
+### Maatschappijleer
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-018 | DemocratieLab | nieuw | — | Stemmen, zetelverdeling en coalitievorming; partijpercentages, standpunten, hypothetische kiesregels. |
+| I-019 | Samenlevingslab | nieuw | — | Gemeentebestuur en begroting; belastingen, woningbouw, onderwijs, veiligheid, sport. |
+| I-020 | Medialab | nieuw | — | Verspreiding van berichten/desinformatie in netwerken; deelkans, broncontrole, aanbevelingsregels. |
+
+### Talen
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-021 | Nederlandse grammatica / Zinsbouwlab NL | nieuw | — | Woordvolgorde, zinsdelen, werkwoordsvormen, hoofd- en bijzinnen; slepen en direct feedback. |
+| I-022 | Engelse grammatica / Zinsbouwlab EN | nieuw | Engelse literatuur (ander onderwerp) | Tijden, zinsbouw, vraagzinnen, ontkenning; grammaticale transformaties. |
+| I-023 | Duitse grammatica / Zinsbouwlab DE | nieuw | — | Naamvallen, lidwoorden, werkwoordplaatsing, bijzinnen; zichtbare zinsstructuur. |
+| I-024 | Franse grammatica / Zinsbouwlab FR | nieuw | — | Werkwoordstijden, ontkenning, vraagzinnen, voornaamwoorden en congruentie. |
+| I-025 | Nederlandse grammatica uitgelegd in het Arabisch | nieuw | — | Nederlandse grammatica met Arabischtalige instructie, contrastieve voorbeelden en optioneel tweetalige uitleg; expliciet doelgroep/niveau bepalen. |
+| I-026 | Gesprekslab (meertalig) | nieuw | — | Vertakkende gesprekken; situatie, taalniveau, formaliteit en woordkeuze. |
+| I-027 | Uitspraaklab (meertalig) | nieuw | — | Klankduur, klemtoon, toonhoogte en spectrogram; microfoon/spraakanalyse vraagt privacy- en kwaliteitscontrole. |
+
+### Lichamelijke opvoeding
+
+| ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
+|---|---|---|---|---|
+| I-028 | Bewegingsanalyselab | nieuw | — | 2D/3D beweging en gewrichtshoeken; houding, snelheid, afzet en balans. |
+| I-029 | Tactieklab | nieuw | — | Spelers en looplijnen bij teamsport; opstelling, balbeweging en verdediging. |
+| I-030 | Trainingslab | nieuw | — | Trainingsbelasting, intensiteit, duur en herstel; model is geen individueel medisch advies. |
+
+## Prioritering (voorlopig)
+
+- Nieuwe richtingen met veel visuele/experimentele potentie: **DemocratieLab, Medialab, Tijdreislab, Osmoselab, Platentektonieklab, Kanslab**.
+- Aanvullende expliciete wensen van de eigenaar: **Nederlandse, Engelse, Duitse en Franse grammatica; Nederlandse grammatica in het Arabisch; quantummechanica; sterrenkunde**. Nog geen prioriteitsvolgorde of afbakening vastgesteld.
+- Overweeg één gedeelde grammatica-engine met afzonderlijke talen en leerdoelen; voorkom dat taalspecifieke regels te sterk worden vereenvoudigd.
+- Voor historische/maatschappelijke simulaties: onderscheid feiten, aannames, scenario's en normatieve keuzes; voorkom schijnprecisie.
+
+## Intake bij verdere uitwerking
+
+Noteer per idee: doelgroep/schoolniveau, leerdoelen, wat de leerling ziet, welke variabelen instelbaar zijn, welke feedback en grafieken verschijnen, aansluiting op bestaande labs, wetenschappelijke/didactische modelgrenzen, toegankelijkheid en technische complexiteit. Wijzig de website pas na een apart ontwikkelbesluit. Werk bij voorkeur via eigen branch en PR.
