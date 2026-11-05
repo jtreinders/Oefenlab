@@ -20,7 +20,7 @@ De contactschaduw volgt de werkelijk geroteerde vloercontour met een kleine vast
 - Standaardschil ter vergelijking: `{breedte}-standaard.png`.
 - Los geplaatste objecten: `{breedte}-urban-{bed,chair,rug}-{0,1,2,3}.png`.
 
-Dit zijn directe Chromium-screenshots, zonder beeldbewerking. Touch is ingeschakeld, DPR 1, viewporthoogte 1000. Referenties blijven de goedgekeurde concept-JPG, de Urban-referentiekaart en de ronde-1-beelden in `../screenshots/`. De illustraties zijn herkenbare eenvoudige vectorobjecten, geen gelijkwaardige vervanging van het schilderachtige concept. Materiaaltextuur, verlichting en decoratie horen bij ronde 3.
+Dit zijn directe Chromium-screenshots, zonder beeldbewerking. De drie volledige paginabeelden zijn na de laatste tekstcorrectie vastgelegd met `browser-urban-audit.py` en `REKENHUIS_AUDIT_SCREENSHOTS=overdracht/rekenhuis-urban-street/ronde-2`: hetzelfde geplaatste bezit in een modelmatig opgebouwd testspel, zonder selectie. De overige beelden komen uit de interactieve browserproef. Touch is ingeschakeld, DPR 1, viewporthoogte 1000. Referenties blijven de goedgekeurde concept-JPG, de Urban-referentiekaart en de ronde-1-beelden in `../screenshots/`. De illustraties zijn herkenbare eenvoudige vectorobjecten, geen gelijkwaardige vervanging van het schilderachtige concept. Materiaaltextuur, verlichting en decoratie horen bij ronde 3.
 
 ## Controle-uitkomsten
 
@@ -30,8 +30,17 @@ Dit zijn directe Chromium-screenshots, zonder beeldbewerking. Touch is ingeschak
 - Browserbouwcontroles: **42 Rekenhuis- en 75 Rekenlab-modules in orde**.
 - Sitecontrole: **geen fouten**; bestaande Meetlab-leerhulpwaarschuwing buiten scope.
 - Definitieve `browser-urban.py`: **390, 768 en 1280 px geslaagd**. Zes aankopen, 24 rotaties per breedte, samen plaatsen, touchselectie, verplaatsen/opbergen, echte bestandsdownload en -import, herladen, oude voorbeelden en afscherming zonder parameter. Geen pageerror of HTTP-fout.
-- De uitgebreide algemene browsersuite en de twee koppelingssuites lopen nog. Dit is nog geen mergeverklaring.
+- `browser.cjs`: **volledig geslaagd**, met opslagversies 1–5, muis/touch/toetsenbord, huizen/verdiepingen, tuin/sport, 4B/4C/4D en echte bestandsimport. Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken. Renderproeven: 36 meubels ×10 124 ms; 12 kamers/24 meubels ×10 106 ms; landgoed ×10 246 ms.
+- `browser-phase5a.cjs`: **geslaagd**. Echte corrector, 0/5/10 goede antwoorden op drie breedtes, beheersing, quota/locks/corruptie, timeout/herstel en dubbele ontvangers. Geen console-/netwerkfouten.
+- `browser-phase5b.cjs`: **geslaagd**. Twintig zichtbare sommen per breedte, hervatten, beloning, kopen, plaatsen en beide apps herladen; blocked/silent/readback met retry exact één bon en geen dubbele betaling. Geen console-/netwerkfouten.
+- `browser-urban-audit.py`: drie breedtes geslaagd, zes geladen afbeeldingen, geen console-/laadfouten, externe verzoeken of horizontale overloop. Definitieve audit na tekstcorrectie: 30 renders **256/175/162 ms** (390/768/1280). Geen claim over echte hardwareprestaties.
+
+De eerste aangepaste Urban-browserrun stopte op een fout in het testscript (deselecteren na import had geen selectie meer); dit is hersteld en de definitieve volledige run slaagt. De visuele review vond bovendien een bedekt kussen en gedeeltelijk verdwenen kleedstrepen; beide tekenfouten zijn vóór de definitieve beelden hersteld.
+
+**PR #347:** lokale acceptatie compleet; GitHub Actions en definitieve mergecontrole volgen. Geen productiepublicatie.
 
 De definitieve beelden zijn visueel bekeken op alle drie breedtes; alle twaalf nieuwe aanzichten zijn naast elkaar beoordeeld. Ankers blijven gelijk, bed/kussen en stoelrug draaien mee, het patroon blijft zichtbaar op de vloer. Geen logische overlap tussen meubels; bij de gecombineerde opstelling bedekt de kast vanuit de vaste kijkrichting een deel van het bureau. Alle objecten zijn daarom ook los vastgelegd. De schil is rustig en industrieel, maar beton, hout, staal en stof missen nog de fijnere textuur en lichtkwaliteit van het concept. Safari/Firefox en echte mobiele hardware zijn niet getest.
 
 Actuele main `77deaca` opnieuw gecontroleerd en zonder conflict opgenomen: alleen het ideeënregister (#337) en een Weerlab-bewijsscript (#345), geen gewijzigde appbestanden of noodzakelijke Rekenhuis-voorganger.
+
+Open PR’s #348–350 zijn nieuwe Rekenlab-bronproeven en geen voorgangers voor deze wijziging; #346 betreft Weerlab. Hun werk is ongemoeid gelaten.

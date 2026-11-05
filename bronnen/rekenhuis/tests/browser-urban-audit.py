@@ -33,6 +33,9 @@ validateGame(s);console.log(JSON.stringify(s));
    await page.goto(BASE+'?urbanproef=1');await page.wait_for_load_state('networkidle')
    assert await page.locator('#objects image').count()==6
    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   if os.environ.get('REKENHUIS_AUDIT_SCREENSHOTS'):
+    out=ROOT/os.environ['REKENHUIS_AUDIT_SCREENSHOTS'];out.mkdir(parents=True,exist_ok=True)
+    await page.screenshot(path=str(out/f'{width}-kamer.png'),full_page=True)
    timing=await page.evaluate("""async()=>{
 const {renderScene}=await import('./renderer.mjs');
 const s=JSON.parse(localStorage.getItem('rekenhuis_v1')),svg=document.querySelector('#world');
