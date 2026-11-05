@@ -26,6 +26,7 @@ TOETSLAB.add({
   {id:'versneld',t:'Je kunt rekenen aan een eenparig versnelde beweging: de eindsnelheid en de afstand in twee stappen.',lab:BL},
   {id:'val',t:'Je kunt uitleggen dat een vallend voorwerp zonder luchtweerstand eenparig versneld beweegt met g = 9,8 m/s², en ermee rekenen.',lab:BL},
   {id:'vertraagd',t:'Je kunt rekenen aan een eenparig vertraagde beweging: de vertraging, de eindsnelheid en de afstand.',lab:BL},
+  {id:'stopafstand',t:'Je kunt de stopafstand berekenen als reactieafstand + remweg, en uitleggen waar die van afhangen.',lab:['../natuurkunde/verkeerslab.html','Oefen dit in het Verkeerslab']},
   {id:'grafieken',t:'Je kunt bij een eenparige, versnelde en vertraagde beweging het juiste (s,t)- en (v,t)-diagram kiezen.',lab:BL},
  ],
  vragen:[
@@ -78,6 +79,13 @@ TOETSLAB.add({
  {id:'bw38',rtti:'T2',ld:'grafieken',type:'mc',q:'Een (v,t)-diagram is een horizontale lijn op 0 m/s. Wat doet het voorwerp?',opts:['Het staat stil.','Het beweegt eenparig.','Het versnelt.','Het remt.'],a:0,ftag:{1:'diagram'},uitleg:'v = 0 m/s de hele tijd: het voorwerp staat stil.'},
  {id:'bw39',rtti:'I',ld:'grafieken',type:'open',p:2,q:'Een (s,t)-diagram en een (v,t)-diagram van dezelfde eenparige beweging zien er verschillend uit. Beschrijf beide en leg het verschil uit.',model:'Het (s,t)-diagram is een schuine rechte lijn: de afstand neemt elke seconde evenveel toe. Het (v,t)-diagram is een horizontale lijn: de snelheid blijft gelijk.',punten:[['(s,t): schuine rechte lijn, afstand neemt gelijkmatig toe',1],['(v,t): horizontale lijn, snelheid constant',1]],ftag:'diagram'},
  {id:'bw40',rtti:'T2',ld:'grafieken',type:'jo',q:'Een auto remt eenparig vertraagd tot stilstand. Juist of onjuist?',rij:[['Het (v,t)-diagram is een rechte lijn die daalt tot 0.',true],['Het (s,t)-diagram wordt steeds vlakker.',true],['Het (s,t)-diagram daalt tot 0.',false]],p:2,ftag:'diagram'},
+ /* ---------- stopafstand ---------- */
+ {id:'bw41',rtti:'R',ld:'stopafstand',type:'mc',q:'Wat is de stopafstand?',opts:['reactieafstand + remweg','alleen de remweg','reactietijd + remtijd','de afstand tot de auto voor je'],a:0,uitleg:'De stopafstand is de totale afstand die je nodig hebt om tot stilstand te komen: eerst de reactieafstand, dan de remweg.'},
+ {id:'bw42',rtti:'T1',ld:'stopafstand',type:'getal',q:'Een automobilist rijdt 90 km/h. Zijn reactietijd is 1,2 s. Bereken de reactieafstand.',a:30,tol:.05,eenheid:'m',ftag:'eenheid',fouten:[[108,'Je hebt met km/h gerekend. 90 km/h = 25 m/s.']],uitleg:'90 km/h = 25 m/s. Reactieafstand = 25 × 1,2 = 30 m.'},
+ {id:'bw43',rtti:'T2',ld:'stopafstand',type:'getal',q:'Een auto rijdt 20 m/s. De reactietijd is 1,0 s en de remvertraging is 5,0 m/s². Bereken de stopafstand.',a:60,tol:.05,eenheid:'m',ftag:'vgem',fouten:[[20,'Dat is alleen de reactieafstand. Tel de remweg erbij.'],[100,'Je hebt de remweg met 20 m/s berekend. Gebruik v<sub>gem</sub> = 10 m/s.']],uitleg:'Reactieafstand = 20 × 1,0 = 20 m. Remtijd = 20 / 5,0 = 4,0 s. Remweg = 10 × 4,0 = 40 m. Stopafstand = 20 + 40 = 60 m.'},
+ {id:'bw44',rtti:'R',ld:'stopafstand',type:'koppel',q:'Koppel de oorzaak aan wat er groter wordt.',paren:[['alcohol of vermoeidheid','reactieafstand'],['nat of glad wegdek','remweg'],['gladde banden','remweg'],['bellen tijdens het rijden','reactieafstand']],uitleg:'Alles wat je later laat reageren, maakt de reactieafstand groter. Alles wat de grip vermindert, maakt de remweg groter.'},
+ {id:'bw45',rtti:'I',ld:'stopafstand',type:'open',p:2,q:'Leg uit waarom de remweg vier keer zo groot wordt als je twee keer zo hard rijdt.',model:'Bij twee keer zo hoge snelheid duurt het remmen twee keer zo lang (t = v / a). De gemiddelde snelheid tijdens het remmen is ook twee keer zo groot. Remweg = v<sub>gem</sub> · t wordt dus 2 × 2 = 4 keer zo groot.',punten:[['de remtijd wordt 2 keer zo groot',1],['v<sub>gem</sub> wordt ook 2 keer zo groot, dus 2 × 2 = 4',1]]},
+ {id:'bw46',rtti:'T1',ld:'stopafstand',type:'mc',q:'Wat gebeurt er met de reactieafstand als je twee keer zo hard rijdt?',opts:['twee keer zo groot','vier keer zo groot','blijft gelijk','twee keer zo klein'],a:0,uitleg:'Tijdens het reageren rijd je met constante snelheid: reactieafstand = v · t. Twee keer zo snel is twee keer zo ver.'},
  ]
 });
 })();

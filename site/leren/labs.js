@@ -55,6 +55,9 @@ window.LEREN_LABS = [
   { id: 'bewegingslab', titel: 'Bewegingslab', vak: 'natuurkunde', bestand: '../natuurkunde/bewegingslab/index.html',
     banken: [{ bank: 'bewegingen', ld: ['vastleggen', 'stdiagram', 'eenheden', 'eenparig', 'versnelling', 'versneld', 'val', 'vertraagd', 'grafieken'] }] },
 
+  { id: 'verkeerslab', titel: 'Verkeerslab', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html',
+    banken: [{ bank: 'bewegingen', ld: ['stopafstand'] }, { bank: 'kracht-en-beweging', ld: ['veiligheid'] }] },
+
   { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',
     banken: [{ bank: 'krachten', ld: ['begrip', 'pijlen', 'schalen'] }] },
 

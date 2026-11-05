@@ -17,11 +17,13 @@
    - fase: stand van benen en trappers (0 … 1, één pas of één omwenteling). Gebruik
      fase = afstand / paslengte.
    - remlicht:true laat de achterlichten oplichten; vaart:0…1 tekent fartlijnen achter het voertuig.
+   - wielblur:0…1 maakt de spaken onscherp bij hoge snelheid (zo lijken snelle wielen niet stil te staan).
    Alle tekeningen zijn gewone SVG-tekst: geen afbeeldingen van buiten, geen merknamen.
    ===================================================================== */
 
 const INK = '#1d2433';
 const f = n => (Math.round(n * 100) / 100).toString();
+let BLUR = 0; // 0 … 1: bewegingsonscherpte van de wielen bij hoge snelheid (zie teken, optie wielblur)
 
 /* ---------- verlopen: één keer per <svg> opnemen ---------- */
 export function voertuigDefs() {
@@ -47,7 +49,7 @@ function wiel(cx, cy, r, hoek, o = {}) {
   const sp = o.spaken || 5, band = o.band ?? Math.max(3, r * .28), velg = r - band;
   let s = `<g transform="translate(${f(cx)} ${f(cy)})">`;
   s += `<circle r="${f(r)}" fill="url(#vt-band)" stroke="${INK}" stroke-width="1.5"/>`;
-  s += `<g transform="rotate(${f(hoek * 180 / Math.PI)})">`;
+  s += `<g transform="rotate(${f(hoek * 180 / Math.PI)})"${BLUR ? ` opacity="${f(1 - BLUR * .8)}"` : ''}>`;
   if (o.profiel !== false) { const n = Math.max(8, Math.round(r * .9)); for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n; s += `<line x1="${f(Math.cos(a) * (r - 1.5))}" y1="${f(Math.sin(a) * (r - 1.5))}" x2="${f(Math.cos(a) * (r - band * .55))}" y2="${f(Math.sin(a) * (r - band * .55))}" stroke="#5b616b" stroke-width="${f(Math.max(1, r * .06))}"/>`; } }
   if (o.dun) {
     s += `<circle r="${f(velg)}" fill="none" stroke="#c3ccd8" stroke-width="2"/>`;
@@ -58,7 +60,9 @@ function wiel(cx, cy, r, hoek, o = {}) {
     for (let k = 0; k < sp; k++) { const a = k * 2 * Math.PI / sp; s += `<path d="M${f(Math.cos(a - .18) * velg * .3)} ${f(Math.sin(a - .18) * velg * .3)} L${f(Math.cos(a - .1) * velg * .92)} ${f(Math.sin(a - .1) * velg * .92)} L${f(Math.cos(a + .1) * velg * .92)} ${f(Math.sin(a + .1) * velg * .92)} L${f(Math.cos(a + .18) * velg * .3)} ${f(Math.sin(a + .18) * velg * .3)} Z" fill="#7d8899"/>`; }
     s += `<circle cx="${f(velg * .72)}" cy="0" r="${f(Math.max(1.4, r * .07))}" fill="#d1124e"/>`;
   }
-  s += `</g><circle r="${f(Math.max(2, r * .16))}" fill="#5b616b" stroke="${INK}" stroke-width="1"/></g>`;
+  s += `</g>`;
+  if (BLUR) s += `<circle r="${f(r - band * .4)}" fill="none" stroke="#7d8899" stroke-width="${f(band * .8)}" opacity="${f(BLUR * .5)}"/><circle r="${f(velg * .85)}" fill="#c3ccd8" opacity="${f(BLUR * .55)}"/>`;
+  s += `<circle r="${f(Math.max(2, r * .16))}" fill="#5b616b" stroke="${INK}" stroke-width="1"/></g>`;
   return s;
 }
 
@@ -212,6 +216,7 @@ const TEKEN = {
 export function teken(naam, o = {}) {
   const fn = TEKEN[naam]; if (!fn) throw Error('Onbekend voertuig: ' + naam);
   const s = o.schaal ?? 1, r = o.richting ?? 1, rot = o.draai ? ` rotate(${f(o.draai)})` : '';
+  BLUR = Math.max(0, Math.min(1, o.wielblur || 0));
   return `<g class="voertuig ${naam}" transform="translate(${f(o.x || 0)} ${f(o.y || 0)})${rot} scale(${f(s * r)} ${f(s)})">${fn(o)}</g>`;
 }
 

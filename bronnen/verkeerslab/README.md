@@ -1,19 +1,19 @@
-# verkeerslab — originele bronnen
+# Verkeerslab — bronnen
 
-De volledige laatste leerlingpagina staat in ../../site/natuurkunde/verkeerslab.html. Python 3, geen extra Python-pakketten nodig. Vanuit deze map:
+Sinds november 2026 is het Verkeerslab herschreven in labstijl. Er is **geen bouwstap** meer:
+de bron is de pagina zelf.
 
-```sh
-mkdir -p verkeerslab-deliverables/natuurkunde
-python3 verkeerslab-work/build.py
-```
+- `site/natuurkunde/verkeerslab.html` — pagina (labstijl: Oefenen · Vrij proberen · Uitleg).
+- `site/natuurkunde/verkeerslab-app.js` — alle logica (ES-module). Gebruikt `site/gedeeld/voertuigen.js` voor de tekeningen.
+- `tests/browser.cjs` — browsercontrole (alleen op verzoek of vóór een merge):
+  start in `site/` `python3 -m http.server 8765` en draai `node bronnen/verkeerslab/tests/browser.cjs`.
 
-Uitvoer: verkeerslab-deliverables/natuurkunde/verkeerslab.html binnen deze bronnenmap. Bouwbron: shell.html + style.css + app.js. Deze samenvoeging is bij overdracht byte-identiek gecontroleerd aan de geleverde pagina. Het originele build-script is niet aangepast aan de nieuwe repositorystructuur.
+Onderdelen in Vrij proberen: reageren en remmen (met reactietest), de tweesecondenregel, de APK-remtest
+met banden en wegdek, een botsing met kreukelzone, gordel en airbag, en een veilige snelheid kiezen.
+Het leerpad heeft 8 niveaus. Toetslab: bank `bewegingen` (leerdoel `stopafstand`) en bank `kracht-en-beweging` (leerdoel `veiligheid`).
 
-De overige scripts in verkeerslab-work zijn oorspronkelijke ontwikkel-/testhulpmiddelen; voer patch-/uitbreidingsscripts niet opnieuw blind op de al bijgewerkte bronnen uit. Tests gebruiken jsdom (in de oude omgeving 30.1.2), SVG-renderhulpmiddelen tevens sharp. Testpaden verwachten de oude werkmapstructuur. Vanuit deze map is die voor de hoofdtest na bouwen als volgt te maken:
+## Historisch
 
-```sh
-npm install --prefix ecology-test-deps jsdom@30.1.2
-node verkeerslab-work/test.cjs
-```
-
-Geen node_modules of browserinstallaties meegeleverd. Testresultaten en browserbeperkingen staan in ../../overdracht/verkeerslab.md en de oorspronkelijke wijzigingenlijst.
+`verkeerslab-work/` bevat de oude bouwbron (shell.html + style.css + app.js, met `build.py` en `test.cjs`).
+Die hoort bij de versie van vóór november 2026 en bouwt níet meer de huidige pagina. Niet opnieuw draaien:
+het zou de nieuwe pagina overschrijven. De oorspronkelijke wijzigingenlijst staat in `WIJZIGINGEN-oorspronkelijk.md`.
