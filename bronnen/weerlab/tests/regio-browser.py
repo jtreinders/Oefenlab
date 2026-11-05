@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[3];OUT=Path(os.environ.get('WEERLAB_BROWSER_OUT','/tmp/weerlab-regiomatrix'));OUT.mkdir(parents=True,exist_ok=True)
-BASE='http://127.0.0.1:8783';results=[];failures=[];skipped=[]
+BASE='http://127.0.0.1:8783';results=[];checks=[];failures=[];skipped=[]
 class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 server=ThreadingHTTPServer(('127.0.0.1',8783),functools.partial(Handler,directory=str(ROOT/'site')))
@@ -45,12 +45,13 @@ with sync_playwright() as pw:
      p.locator('#regio-route > a').focus();p.keyboard.press('Enter');expect(p.locator('#wereld-route')).to_be_visible()
      p.locator('[data-tab=uitleg]').click();p.locator('[data-tab=oefenen]').click();p.locator('[data-tab=vrij]').click();overflow(p)
      assert not errors,errors;assert not missing,missing;assert not external,external
+     checks.append({'engine':engine,'width':width,'region':region})
     except Exception as e:failures.append({'engine':engine,'width':width,'region':region,'error':str(e)});print(failures[-1],flush=True)
    try:
-    p.goto(BASE+'/aardrijkskunde/weerlab/index.html?proef=landschap');ready(p,'#scene');overflow(p);p.locator('#scene').screenshot(path=str(OUT/f'{engine}-a31-{width}.png'));results.append({'engine':engine,'width':width,'region':'a31','screenshot':f'{engine}-a31-{width}.png'})
+    p.goto(BASE+'/aardrijkskunde/weerlab/index.html?proef=landschap');ready(p,'#scene');overflow(p);p.locator('#scene').screenshot(path=str(OUT/f'{engine}-a31-{width}.png'));results.append({'engine':engine,'width':width,'region':'a31','screenshot':f'{engine}-a31-{width}.png'});assert not errors,errors;assert not missing,missing;checks.append({'engine':engine,'width':width,'region':'a31'})
    except Exception as e:failures.append({'engine':engine,'width':width,'region':'a31','error':str(e)})
    ctx.close();print(engine,width,'gereed',flush=True)
   b.close()
 server.shutdown();server.server_close()
-(OUT/'results.json').write_text(json.dumps({'results':results,'failures':failures,'skipped':skipped},indent=2));print('Geslaagd:',len(results),'mislukt:',len(failures),'overgeslagen:',len(skipped),flush=True)
+(OUT/'results.json').write_text(json.dumps({'checks':checks,'results':results,'failures':failures,'skipped':skipped},indent=2));print('Geslaagd:',len(checks),'mislukt:',len(failures),'overgeslagen:',len(skipped),flush=True)
 raise SystemExit(bool(failures))

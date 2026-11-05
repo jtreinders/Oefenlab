@@ -129,3 +129,14 @@ te behouden. Ook die helper schrijft naar bestaande A4a-uitvoermappen: commit
 gegenereerde historische screenshots niet opnieuw. `card.py`, `rapport.mjs` en
 `maak-werelddata.py` zijn uitvoergeneratoren, geen aanvullende acceptatietests;
 vernieuw kaartplaatje of brondata alleen wanneer dat inhoudelijk nodig is.
+
+Reproduceerbare Amazone-prestatiemeting (Chromium):
+`python3 bronnen/weerlab/tests/prestaties-browser.py` (eigen server, poort 8784).
+Deze meet driemaal de koude generator en cacheherhaling op een 390px-viewport.
+Uitvoer: `/tmp/weerlab-prestaties.json`; overschrijf met `WEERLAB_PERF_OUT`.
+Vergelijk desgewenst met vóór #313 via `WEERLAB_PERF_BASELINE=ab14886^`:
+alleen de twee historische tekenmodules worden in de testbrowser onderschept.
+Geen bronbestanden worden teruggezet. RSS is de som van de door die Chromium-
+instantie gemelde processen op Linux, inclusief browseroverhead; GPU-geheugen is
+niet apart gemeten. Voer voor vergelijkbare absolute tijden zonder gelijktijdige
+browserproeven uit. De meting stelt geen mobiele hardwareprestatie vast.

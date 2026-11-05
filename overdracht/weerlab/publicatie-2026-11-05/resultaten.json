@@ -1,0 +1,893 @@
+{
+  "model": {
+    "geslaagd": 1241,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "illustratie": {
+    "geslaagd": 8,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "waterkringloop": {
+    "geslaagd": 8,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "landschap": {
+    "geslaagd": 4,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "scene": {
+    "geslaagd": 8,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "regio": {
+    "geslaagd": 11,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "sneeuw": {
+    "geslaagd": 5,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "fase": {
+    "geslaagd": 4,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "wereld": {
+    "geslaagd": 5,
+    "mislukt": 0,
+    "overgeslagen": 0
+  },
+  "eerste_regiorun": {
+    "geslaagd": 10,
+    "mislukt": 1,
+    "overgeslagen": 0,
+    "hersteld": "meerdere doorsneden voor duinruggen; herhaling 11/11 geslaagd"
+  },
+  "browser_suites": [
+    {
+      "suite": "normaal",
+      "exit": 0,
+      "seconds": 26.5,
+      "tail": "{\n  \"viewports\": [\n    1280,\n    390\n  ],\n  \"controles\": [\n    \"1280: terug-link naar #vak-aardrijkskunde\",\n    \"1280: uitleg zeven stappen, markering volgt de stap\",\n    \"1280: onderdelen openen en sluiten (lijst en landschap)\",\n    \"1280: berghoogte 0 / 1500 / 3000 geeft geen regen / regen / sneeuw\",\n    \"1280: windrichting omdraaien\",\n    \"1280: lagen aan en uit\",\n    \"1280: toetsenbord (pijltjes, Enter, tabbladen)\",\n    \"1280: pauzeknop voor de stromen\",\n    \"1280: keuzes blijven na herladen\",\n    \"390: terug-link naar #vak-aardrijkskunde\",\n    \"390: uitleg zeven stappen, markering volgt de stap\",\n    \"390: onderdelen openen en sluiten (lijst en landschap)\",\n    \"390: berghoogte 0 / 1500 / 3000 geeft geen regen / regen / sneeuw\",\n    \"390: windrichting omdraaien\",\n    \"390: lagen aan en uit\",\n    \"390: toetsenbord (pijltjes, Enter, tabbladen)\",\n    \"390: pauzeknop voor de stromen\",\n    \"390: keuzes blijven na herladen\",\n    \"opslag geblokkeerd: app werkt\",\n    \"verminderde beweging: stromen staan stil\"\n  ],\n  \"resultaat\": \"geslaagd\"\n}\n"
+    },
+    {
+      "suite": "proef",
+      "exit": 0,
+      "seconds": 42.4,
+      "tail": "1280: laag-droog, modelankers, varianten, geen overloop\n1280: hoog-droog, modelankers, varianten, geen overloop\n1280: laag-vochtig, modelankers, varianten, geen overloop\n1280: hoog-vochtig, modelankers, varianten, geen overloop\n1280: lagen, wind, tussenhoogte, toetsenbord, uitleg en gewone instellingen behouden\n768: laag-droog, modelankers, varianten, geen overloop\n768: hoog-droog, modelankers, varianten, geen overloop\n768: laag-vochtig, modelankers, varianten, geen overloop\n768: hoog-vochtig, modelankers, varianten, geen overloop\n768: lagen, wind, tussenhoogte, toetsenbord, uitleg en gewone instellingen behouden\n390: laag-droog, modelankers, varianten, geen overloop\n390: hoog-droog, modelankers, varianten, geen overloop\n390: laag-vochtig, modelankers, varianten, geen overloop\n390: hoog-vochtig, modelankers, varianten, geen overloop\n390: lagen, wind, tussenhoogte, toetsenbord, uitleg en gewone instellingen behouden\nGeblokkeerde opslag, reduced motion en ontbrekende sneeuw: model blijft bruikbaar\n"
+    },
+    {
+      "suite": "a3",
+      "exit": 0,
+      "seconds": 88.5,
+      "tail": "1280: invoer rekent door, weer exact gelijk aan kern, vier informatieniveaus en tabbehoud\n1280: alle zeven pijlen en labels onafhankelijk, toetsenbord en pauze\n1280: aflandige vochtinvoer, efficiëntie nul, warme/koude/droge/verzadigde grens en nulberg/tussenhoogte\n1280: vier opdrachten, hints, fout/goedfeedback, bewust instellen, antwoordbehoud en opnieuw\n390: invoer rekent door, weer exact gelijk aan kern, vier informatieniveaus en tabbehoud\n390: alle zeven pijlen en labels onafhankelijk, toetsenbord en pauze\n390: aflandige vochtinvoer, efficiëntie nul, warme/koude/droge/verzadigde grens en nulberg/tussenhoogte\n390: vier opdrachten, hints, fout/goedfeedback, bewust instellen, antwoordbehoud en opnieuw\nGeblokkeerde opslag en verminderde beweging: bruikbaar, geen actieve animaties\n"
+    },
+    {
+      "suite": "a31",
+      "exit": 0,
+      "seconds": 84.0,
+      "tail": "1280: screenshots, nul/laag/tussen/hoog, modelregistratie, wind, race, hergebruik, droogte en pauze\n768: screenshots, nul/laag/tussen/hoog, modelregistratie, wind, race, hergebruik, droogte en pauze\n390: screenshots, nul/laag/tussen/hoog, modelregistratie, wind, race, hergebruik, droogte en pauze\nReduced motion zonder actieve animaties; ontbrekend reliëf geeft bruikbare modeldoorsnede\n"
+    },
+    {
+      "suite": "wereld",
+      "exit": 0,
+      "tail": "A4a browser: drie breedtes, vijf locaties, acht laagcombinaties, zes vragen, toetsenbord, touch en navigatie geslaagd\n"
+    }
+  ],
+  "regiomatrix": {
+    "checks": [
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "amazone"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "sahara"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "griekenland"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "canada"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "groenland"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "a31"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "amazone"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "sahara"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "griekenland"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "canada"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "groenland"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "a31"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "amazone"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "sahara"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "griekenland"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "canada"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "groenland"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "a31"
+      }
+    ],
+    "results": [
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "amazone",
+        "season": "standaard",
+        "render_ms": 15783,
+        "heap": {
+          "used": 15473782,
+          "total": 26109666
+        },
+        "screenshot": "chromium-amazone-standaard-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "sahara",
+        "season": "standaard",
+        "render_ms": 89,
+        "heap": {
+          "used": 25831233,
+          "total": 35869621
+        },
+        "screenshot": "chromium-sahara-standaard-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "griekenland",
+        "season": "zomer",
+        "render_ms": 4761,
+        "heap": {
+          "used": 40758989,
+          "total": 51587681
+        },
+        "screenshot": "chromium-griekenland-zomer-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "griekenland",
+        "season": "winter",
+        "render_ms": 4761,
+        "heap": {
+          "used": 40758989,
+          "total": 51587681
+        },
+        "screenshot": "chromium-griekenland-winter-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "canada",
+        "season": "zomer",
+        "render_ms": 7850,
+        "heap": {
+          "used": 74257108,
+          "total": 92392920
+        },
+        "screenshot": "chromium-canada-zomer-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "canada",
+        "season": "winter",
+        "render_ms": 7850,
+        "heap": {
+          "used": 74257108,
+          "total": 92392920
+        },
+        "screenshot": "chromium-canada-winter-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "groenland",
+        "season": "standaard",
+        "render_ms": 2333,
+        "heap": {
+          "used": 50309806,
+          "total": 87058350
+        },
+        "screenshot": "chromium-groenland-standaard-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "region": "a31",
+        "screenshot": "chromium-a31-390.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "amazone",
+        "season": "standaard",
+        "render_ms": 6873,
+        "heap": {
+          "used": 26339314,
+          "total": 38153626
+        },
+        "screenshot": "chromium-amazone-standaard-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "sahara",
+        "season": "standaard",
+        "render_ms": 169,
+        "heap": {
+          "used": 30983956,
+          "total": 40834088
+        },
+        "screenshot": "chromium-sahara-standaard-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "griekenland",
+        "season": "zomer",
+        "render_ms": 4940,
+        "heap": {
+          "used": 34801318,
+          "total": 45827430
+        },
+        "screenshot": "chromium-griekenland-zomer-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "griekenland",
+        "season": "winter",
+        "render_ms": 4940,
+        "heap": {
+          "used": 34801318,
+          "total": 45827430
+        },
+        "screenshot": "chromium-griekenland-winter-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "canada",
+        "season": "zomer",
+        "render_ms": 5060,
+        "heap": {
+          "used": 68043519,
+          "total": 86895307
+        },
+        "screenshot": "chromium-canada-zomer-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "canada",
+        "season": "winter",
+        "render_ms": 5060,
+        "heap": {
+          "used": 68043519,
+          "total": 86895307
+        },
+        "screenshot": "chromium-canada-winter-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "groenland",
+        "season": "standaard",
+        "render_ms": 2144,
+        "heap": {
+          "used": 49990160,
+          "total": 86271632
+        },
+        "screenshot": "chromium-groenland-standaard-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "region": "a31",
+        "screenshot": "chromium-a31-768.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "amazone",
+        "season": "standaard",
+        "render_ms": 8819,
+        "heap": {
+          "used": 18001876,
+          "total": 27726764
+        },
+        "screenshot": "chromium-amazone-standaard-1280.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "sahara",
+        "season": "standaard",
+        "render_ms": 56,
+        "heap": {
+          "used": 37826153,
+          "total": 49743609
+        },
+        "screenshot": "chromium-sahara-standaard-1280.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "griekenland",
+        "season": "zomer",
+        "render_ms": 2561,
+        "heap": {
+          "used": 47923816,
+          "total": 57609968
+        },
+        "screenshot": "chromium-griekenland-zomer-1280.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "griekenland",
+        "season": "winter",
+        "render_ms": 2561,
+        "heap": {
+          "used": 47923816,
+          "total": 57609968
+        },
+        "screenshot": "chromium-griekenland-winter-1280.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "canada",
+        "season": "zomer",
+        "render_ms": 3706,
+        "heap": {
+          "used": 73747332,
+          "total": 92917208
+        },
+        "screenshot": "chromium-canada-zomer-1280.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "canada",
+        "season": "winter",
+        "render_ms": 3706,
+        "heap": {
+          "used": 73747332,
+          "total": 92917208
+        },
+        "screenshot": "chromium-canada-winter-1280.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "groenland",
+        "season": "standaard",
+        "render_ms": 949,
+        "heap": {
+          "used": 57400698,
+          "total": 89417714
+        },
+        "screenshot": "chromium-groenland-standaard-1280.png"
+      },
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "region": "a31",
+        "screenshot": "chromium-a31-1280.png"
+      }
+    ],
+    "failures": [],
+    "skipped": [
+      {
+        "engine": "firefox",
+        "reason": "browser niet geïnstalleerd"
+      },
+      {
+        "engine": "webkit",
+        "reason": "browser niet geïnstalleerd"
+      }
+    ]
+  },
+  "live": [
+    {
+      "file": "waterkringloop.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "db96592833323c2b804627e8550781b483681c50136b834ca14a5a8b6dca7fbe"
+    },
+    {
+      "file": "klimaatdata.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "8bcdb5d6111f82a9502e10bf222bbf2504a36ca45862979e5364abd422ffabd1"
+    },
+    {
+      "file": "wereld.html",
+      "http": 200,
+      "equal": true,
+      "sha256": "88a5f46198bc567c3e2e32020bf22e448de4b0cda1ca8a8774926d9c3fc949c1"
+    },
+    {
+      "file": "start.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "6b16d80c6b16c89eadaab7f742989e53730820d92b105f0ad8e7772a373c51d7"
+    },
+    {
+      "file": "klimaatlocaties.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "9e35998e3543046077953b904355aabc04df9aa7d9693cf0ccba2c4b22241ee6"
+    },
+    {
+      "file": "index.html",
+      "http": 200,
+      "equal": true,
+      "sha256": "e84afb0a37427ac91a043fcf3744fe515992ca776f04c34ba83b5d21dfff7b31"
+    },
+    {
+      "file": "wereld.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "cf06010e3a8ce7fa17b31d12b0e47ef77efa5097a8b69511c0b02edbdd991038"
+    },
+    {
+      "file": "wereld.css",
+      "http": 200,
+      "equal": false,
+      "sha256": "115bae01c3120b766da664838782b8c30d17f64eef28e7d4d72fcc2c26850f82"
+    },
+    {
+      "file": "style.css",
+      "http": 200,
+      "equal": true,
+      "sha256": "c28274641a6b29022be5f12044a5eaa23a8a9448d14d696bc89035ccbe79526d"
+    },
+    {
+      "file": "app.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "a4bc8078a6f249a13496e01c210b2e8c65862b4694793577c61bc9346cb0125c"
+    },
+    {
+      "file": "klimaatnormalen.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "36c1b0f888e5be076f719c718febb951860ebf82b9f77b10d88f6a99477b6d36"
+    },
+    {
+      "file": "kern/fase.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "e8ecc44b01a734c10f079f6360d21fd4ec14838d51219cd19cace137195d390c"
+    },
+    {
+      "file": "kern/pakketje.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "aaa0669df8c283b91dc85c6c7ab4a96c54728998db3ece7105d80036effeea50"
+    },
+    {
+      "file": "kern/landschap.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "774cd17c1c2af4b2f016cd7984f447f72807fca13d794bdc80fee55a3af4e2be"
+    },
+    {
+      "file": "kern/sneeuw.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "6a1b4269528b5f5bf92657dcd842d6f383f5f2d94ff00e2ec83f826a960651cd"
+    },
+    {
+      "file": "kern/thermo.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "23773c8aa9889052d0737de0f492164f553c86430c53a10e0b00dcc6f85314b5"
+    },
+    {
+      "file": "kern/eenheden.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "bf5bfa71d714e8fc67b9decdec49f434e0d2d952c5b1f9168b3237f341be2ce2"
+    },
+    {
+      "file": "beeld/waterkringloop.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "502bd81cb260bff83801dbfd9d01172d981bace0ed2435eff9d2818f99b0f6e7"
+    },
+    {
+      "file": "beeld/panorama.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "b0d26d6e262b0a82d3a1980a3bada979d82f283467291d12196b6fa85ebcaa23"
+    },
+    {
+      "file": "beeld/assets.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "7db3a8223f9728674b36ebe3035a3cac8372e2bead5d74cf87ab9fd74d55946b"
+    },
+    {
+      "file": "beeld/modeladapter.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "4c7b977fe778f306f4d94ec1232813661157e1af2263b5019724219b2e965c52"
+    },
+    {
+      "file": "beeld/regiobeeld.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "e40af4bacc3935cf196975c28915757209f139a412b136c7b7b472c8315030f7"
+    },
+    {
+      "file": "beeld/scene-contract.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "556b2a575578aee3174ce41ca42031f713277356142de49cb7b665f5e5f117cb"
+    },
+    {
+      "file": "beeld/klimaatprofielen.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "7e54e6d4f33fad999c6b25aa9d00807b751cea368ccd9cb258d4ebae189f1116"
+    },
+    {
+      "file": "beeld/scenes.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "11166c1f42132b05a71f244da411b6f2463c24dffb7b4d6abf845b6c4c090dfa"
+    },
+    {
+      "file": "beeld/relief-data.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "fc3160725aa7ef3f5c6b8961f37f415a0460a78af60f18522aa9a86788ed4267"
+    },
+    {
+      "file": "beeld/illustratie.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "97a28625fd1e8fea8343b24c7dda4826549e66bcda8186f3e8275b134b265584"
+    },
+    {
+      "file": "beeld/procedureel.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "1ea765ea64911128c162b45a71b1d8f6f9f1823a1f9fac415834ebf76540c691"
+    },
+    {
+      "file": "beeld/regioscenes.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "06fcc4f5b8c90cb02210c14310daa47d5811db9f6ef25c66f9bff022bedcb98b"
+    },
+    {
+      "file": "beeld/wereldkaart.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "27cd413048f45748f1804ebed367d2c0a9bfed92260e5f1589261331f2644531"
+    },
+    {
+      "file": "beeld/landschap.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "9e14fb5140ce572ca8bc446a5da4d072fcc3a521e53a5bf5d671a7d17dd0e24c"
+    },
+    {
+      "file": "beeld/relief.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "577435166bf387612dd68c9faaf7a2367aa8af15df8aab50c39f30938d6c3409"
+    },
+    {
+      "file": "beeld/werelddata.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "d5d6044da538e131ffa116d4fae452e86f9c71d8012eb93be41d8f491562dc52"
+    },
+    {
+      "file": "didactiek/waterkringloop.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "8ab71ed73bd63cd54d3423fb2be6f07ef24a7f18d3ac2c52e816452c7ddc5d12"
+    },
+    {
+      "file": "didactiek/basis.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "776f270ce393d28c4d2c07606fa5912939db53a5f80d520c8ae706ff13e85ac5"
+    },
+    {
+      "file": "didactiek/wereld.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "b4eb741935986b3b9290ced5df96b163e57f87bbad5f44cfcee33d91e52c9acf"
+    },
+    {
+      "file": "didactiek/regio.js",
+      "http": 200,
+      "equal": true,
+      "sha256": "c5d56489a7108d06548fd7259597c4227b7cf88f8c3af9fa9fd078edad3a76d2"
+    },
+    {
+      "file": "beeld/assets/wereld-klimaat.png",
+      "http": 200,
+      "equal": true,
+      "sha256": "4ea75a53af120752d07798225d452c8a4806ea70baab7cb39269d3d0410bccc6"
+    },
+    {
+      "file": "beeld/assets/regen.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "ec7482b9c248d714f9898482892d4e2a2405a6d276dd8af12b9b24418ab0e29f"
+    },
+    {
+      "file": "beeld/assets/vegetatie-3000.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "4e3b4a6731b8c02a963e7df792da422cddf40f32a15d20ed30d109cc910dd006"
+    },
+    {
+      "file": "beeld/assets/bodem.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "822b1e84024950d769ae47bd766f60c93557e3b6ea770382933bcbd15b36cdbc"
+    },
+    {
+      "file": "beeld/assets/vegetatie-500.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "99254ec5905b7dd643946bc0a7cf648c7fcb27fb5a8c33e230f6d90743687588"
+    },
+    {
+      "file": "beeld/assets/relief-500.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "ed6caa647a725ac5404f3a6b96d859e85fa9bf342e792181aada241ac0098a6d"
+    },
+    {
+      "file": "beeld/assets/lucht.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "f816e361eb7b3554c8d902e1036261dbdde3741178a32e6a9a2ff8d6edb924fd"
+    },
+    {
+      "file": "beeld/assets/relief-3000.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "da4c06c302fb141412ccdc67875ab8003f81095987dab9192fbd0ec26163f78b"
+    },
+    {
+      "file": "beeld/assets/zee-kust.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "2aab37b909098544547f84eb4c9f7ec85c8a1825f5a3be08f7dbe865a146704c"
+    },
+    {
+      "file": "beeld/assets/relief-gematigd.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "01d8cf4abe5df4c2fb05f09f6338cf76522a730ff56931c231b8623b1f182d9a"
+    },
+    {
+      "file": "beeld/assets/wereld-neerslag.png",
+      "http": 200,
+      "equal": true,
+      "sha256": "ae408c57708115c16c4608c7a8d0a7c9de4a536d5b8432e3db2497ec26083e00"
+    },
+    {
+      "file": "beeld/assets/sneeuw.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "2c121275393e8c0e1d83a1c32749d953e63628b101534950b4b3a8d0cbdc62e8"
+    },
+    {
+      "file": "beeld/assets/wolk.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "cd8f7f654dbf362199dcf41ecfe57ec20b332ab73798215d0ed10639f1c3f0a1"
+    },
+    {
+      "file": "beeld/assets/water-500.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "74c82407c8e43203454701a83d12e2b8c5b28f91b67f37d978846183f5fc3fc5"
+    },
+    {
+      "file": "beeld/assets/water-3000.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "74c82407c8e43203454701a83d12e2b8c5b28f91b67f37d978846183f5fc3fc5"
+    },
+    {
+      "file": "beeld/assets/begroeiing-atlas.webp",
+      "http": 200,
+      "equal": true,
+      "sha256": "18f275d5685c04a5977794fdaa86d10fcd960b8b3a7b9942f5586c5834f2aeed"
+    }
+  ],
+  "prestaties": [
+    {
+      "cold_ms": 5666.400000000023,
+      "warm_ms": 0,
+      "same": true,
+      "heap": 27063748,
+      "run": 1,
+      "version": "voor-313",
+      "browser_rss_bytes": 549732352
+    },
+    {
+      "cold_ms": 4735.199999999953,
+      "warm_ms": 0,
+      "same": true,
+      "heap": 21264697,
+      "run": 2,
+      "version": "actueel",
+      "browser_rss_bytes": 592846848
+    },
+    {
+      "cold_ms": 6149.79999999993,
+      "warm_ms": 0,
+      "same": true,
+      "heap": 27437860,
+      "run": 3,
+      "version": "voor-313",
+      "browser_rss_bytes": 552128512
+    },
+    {
+      "cold_ms": 6990.5,
+      "warm_ms": 0,
+      "same": true,
+      "heap": 20373541,
+      "run": 4,
+      "version": "actueel",
+      "browser_rss_bytes": 599351296
+    }
+  ],
+  "prestaties_officieel": [
+    {
+      "cold_ms": 4379.899999999907,
+      "warm_ms": 0,
+      "same": true,
+      "heap": 21247961,
+      "run": 1,
+      "version": "actueel",
+      "browser_rss_bytes": 583884800
+    },
+    {
+      "cold_ms": 6086.399999999907,
+      "warm_ms": 0,
+      "same": true,
+      "heap": 21906177,
+      "run": 2,
+      "version": "actueel",
+      "browser_rss_bytes": 591347712
+    },
+    {
+      "cold_ms": 10732.199999999953,
+      "warm_ms": 0,
+      "same": true,
+      "heap": 20359561,
+      "run": 3,
+      "version": "actueel",
+      "browser_rss_bytes": 599879680
+    }
+  ],
+  "algemene_browsercontrole": {
+    "paginas_geslaagd": 103,
+    "breedtes": [
+      1280,
+      390
+    ],
+    "pagina_breedte_combinaties": 206,
+    "mislukt": 0,
+    "overgeslagen": 0,
+    "waarschuwingen": [
+      "bekende overflow Schakelingenlab practicum 625px bij390",
+      "bekende overflow Schakelingenlab 674px bij390"
+    ]
+  },
+  "canada_jaarbediening": {
+    "geslaagd": 3,
+    "mislukt": 0,
+    "overgeslagen": 0,
+    "breedtes": [
+      390,
+      768,
+      1280
+    ],
+    "controle": "maand wijzigt tijdens spelen, blijft stil tijdens pauze, wijzigt na hervatten"
+  },
+  "main_basis": "77deaca93f85d9ef48e21078e341804e587e035d",
+  "live_browser": {
+    "errors": [
+      {
+        "text": "Failed to load resource: the server responded with a status of 404 ()",
+        "location": {
+          "url": "https://jtreinders.nl/favicon.ico",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      }
+    ],
+    "http_errors": [],
+    "scene": "amazone",
+    "overflow": false,
+    "bekende_uitzondering": "favicon.ico 404, geen app-asset"
+  },
+  "screenshots_herhaling_bytegelijk": 24
+}
