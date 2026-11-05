@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 const output=new URL('../../../site/wiskunde/rekenhuis/assets/urban-trial/',import.meta.url);
 await mkdir(output,{recursive:true});
 const C={steel:'#39434a',edge:'#20272c',shine:'#89939a',wood:'#9c6744',light:'#d8a36d',shadow:'#5f3e2c',fabric:'#247982',fabricLight:'#4ba6ac',fabricDark:'#154e56',brick:'#ad513c',cream:'#e8ded0',dark:'#292e32'};
-const models=[{id:'urban-desk',w:2,d:1,h:86},{id:'urban-shelf',w:2,d:1,h:118},{id:'urban-sofa',w:2,d:1,h:70}];
+const models=[{id:'urban-desk',w:2,d:1,h:86},{id:'urban-shelf',w:2,d:1,h:118},{id:'urban-sofa',w:2,d:1,h:70},{id:'urban-bed',w:1,d:2,h:66},{id:'urban-chair',w:1,d:1,h:79},{id:'urban-rug',w:3,d:2,h:3}];
 function draw(m,r){
  const rot=([x,y,z])=>r===0?[x,y,z]:r===1?[m.d-y,x,z]:r===2?[m.w-x,m.d-y,z]:[y,m.w-x,z];
  const pr=p=>{const [x,y,z]=rot(p);return [Number(((x-y)*40).toFixed(2)),Number(((x+y)*20-z).toFixed(2))]};
@@ -31,6 +31,19 @@ function draw(m,r){
   for(const x of [0,1.88])for(const y of [.06,.84])box(x,y,0,.1,.1,118,C.shine,C.steel,C.edge);
   for(const z of [7,42,78,110])box(.03,.02,z,1.94,.96,5,C.light,C.wood,C.shadow);
   for(let i=0;i<9;i++){const x=.12+i*.18;box(x,.22,12+(i%3)*3,.12,.35,22+(i%4)*4,[C.brick,C.fabric,C.cream,C.steel][i%4],C.shadow,C.edge);}
+ }else if(m.id==='urban-bed'){
+  for(const x of [.04,.82])for(const y of [.08,1.8])box(x,y,0,.12,.12,24,C.steel,C.edge,C.dark);
+  box(.03,.05,20,.94,1.9,13,C.wood,C.shadow,C.edge);
+  box(.08,.2,33,.84,1.64,12,C.fabricLight,C.fabric,C.fabricDark);
+  box(.06,.02,28,.88,.16,38,C.light,C.wood,C.shadow);
+  box(.18,.35,45,.64,.37,5,C.cream,C.cream,C.shadow);
+ }else if(m.id==='urban-chair'){
+  for(const x of [.13,.76])for(const y of [.12,.74])box(x,y,0,.1,.1,40,C.steel,C.edge,C.dark);
+  box(.06,.05,39,.88,.88,9,C.fabricLight,C.fabric,C.fabricDark);
+  box(.07,.79,42,.86,.14,37,C.fabricLight,C.fabric,C.fabricDark);
+ }else if(m.id==='urban-rug'){
+  box(.02,.02,0,2.96,1.96,2,C.fabricLight,C.fabric,C.fabricDark);
+  for(let i=0;i<5;i++)box(.1+i*.58,.16,2,.12,1.68,.5,i%2?C.cream:C.fabricDark,C.fabricDark,C.fabricDark);
  }else{
   for(const x of [.1,1.68])box(x,.12,0,.18,.75,12,C.steel,C.edge,C.dark);
   box(.03,.05,12,1.94,.9,24,C.fabricLight,C.fabric,C.fabricDark);
@@ -44,4 +57,4 @@ function draw(m,r){
 const manifest={profile:'urban-trial',source:'generate-urban.mjs',size:{width:320,height:320},anchor:{x:160,y:180},models:{}};
 for(const m of models){manifest.models[m.id]={width:m.w,depth:m.d,height:m.h,views:[]};for(let r=0;r<4;r++){const name=`${m.id}-${r}.svg`;await writeFile(new URL(name,output),draw(m,r));manifest.models[m.id].views.push(`assets/urban-trial/${name}`);}}
 await writeFile(new URL('illustrations.json',output),JSON.stringify(manifest,null,2)+'\n');
-console.log('Urban & Street: 12 aanzichten voor 3 losse meubeltypen gegenereerd.');
+console.log('Urban & Street: 24 aanzichten voor 6 losse meubeltypen gegenereerd.');
