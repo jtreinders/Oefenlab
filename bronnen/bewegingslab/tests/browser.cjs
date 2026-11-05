@@ -7,7 +7,8 @@ const {chromium} = require('playwright');
     const p = await b.newPage({viewport: {width: W, height: 900}});
     p.on('pageerror', e => fouten.push(W + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') fouten.push(W + ': ' + m.text()); });
     await p.goto(`http://localhost:${poort}/natuurkunde/bewegingslab/`); await p.waitForTimeout(300);
-    for (const k of ['scooter', 'auto', 'hardloper', 'fietser', 'karretje', 'bal']) { await p.selectOption('#vkies', k); await p.click('#vgo'); await p.waitForTimeout(200); }
+    const keys = await p.$$eval('#vkies option', os => os.map(o => o.value));
+    for (const k of keys) { await p.selectOption('#vkies', k); for (const r of await p.$$('[data-sch]')) await r.evaluate(el => { if (el.tagName === 'INPUT') { el.value = el.max; el.dispatchEvent(new Event('input')); } }); await p.click('#vgo'); await p.waitForTimeout(150); if (/NaN|undefined/.test(await p.innerHTML('#scene'))) fouten.push(W + ': NaN in ' + k); }
     // alle tien onderdelen: een volledige ronde goed beantwoorden
     for (let lv = 1; lv <= 10; lv++) {
       await p.evaluate(() => Bewegingslab.kiesTab('oefen')); await p.click(`[data-start="${lv}"]`);
@@ -36,5 +37,5 @@ const {chromium} = require('playwright');
   }
   await b.close();
   if (fouten.length) { console.error(fouten.join('\n')); process.exit(1); }
-  console.log('PASS bewegingslab: 6 situaties, 10 onderdelen × 6 vragen, voortgang, uitleg; 390 en 1280 px');
+  console.log('PASS bewegingslab: alle situaties, 10 onderdelen × 6 vragen, voortgang, uitleg; 390 en 1280 px');
 })();

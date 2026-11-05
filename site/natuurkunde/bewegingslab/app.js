@@ -16,14 +16,20 @@ const SUB = t => String(t).replace(/v_(gem|e|b)/g, 'v<sub>$1</sub>');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- situaties ---------- */
+/* ctrl: welke schuifjes bij Vrij proberen horen. Een constante beweging heeft geen versnelling om in te stellen. */
 const SCEN = {
-  scooter: {naam: 'Scooter trekt op', vt: 'scooter', vb: 0, a: 2, T: 5, dt: .5, schaal: 1, grond: 'straat', vbMax: 15},
-  auto: {naam: 'Auto rijdt met constante snelheid', vt: 'auto', vb: 14, a: 0, T: 4, dt: .5, schaal: .78, grond: 'straat', vbMax: 30},
-  hardloper: {naam: 'Sprinter op de atletiekbaan', vt: 'hardloper', vb: 9, a: 0, T: 4, dt: .5, schaal: 1.05, grond: 'baan', vbMax: 11},
-  fietser: {naam: 'Fietser remt af', vt: 'fietser', vb: 8, a: -2, T: 5, dt: .5, schaal: .95, grond: 'fietspad', vbMax: 12},
-  karretje: {naam: 'Karretje op een schuine luchtkussenbaan', vt: 'karretje', vb: 0, a: .4, T: 3, dt: .25, schaal: 1.4, grond: 'baan-lk', vbMax: 1.5},
-  bal: {naam: 'Vallende bal (valbeweging)', vt: 'bal', vb: 0, a: 10, T: 1, dt: .1, schaal: 1, grond: 'val', vbMax: 5, val: true},
+  scooter: {naam: 'Scooter trekt op', vt: 'scooter', vb: 0, a: 2, T: 5, dt: .5, schaal: 1, grond: 'straat', ctrl: ['vb', 'a'], vbMax: 10, aMin: .5, aMax: 4},
+  auto: {naam: 'Auto rijdt met constante snelheid', vt: 'auto', vb: 14, a: 0, T: 4, dt: .5, schaal: .78, grond: 'straat', ctrl: ['vb'], vbMin: 2, vbMax: 30},
+  hardloper: {naam: 'Sprinter met constante snelheid', vt: 'hardloper', vb: 9, a: 0, T: 4, dt: .5, schaal: 1.05, grond: 'baan', ctrl: ['vb'], vbMin: 2, vbMax: 11},
+  sprintstart: {naam: 'Sprinter komt uit de startblokken', vt: 'hardloper', vb: 0, a: 4, T: 2.5, dt: .25, schaal: 1.05, grond: 'baan', ctrl: ['a'], aMin: 1, aMax: 8, start: true},
+  fietser: {naam: 'Fietser remt af', vt: 'fietser', vb: 8, a: -2, T: 4.5, dt: .5, schaal: .95, grond: 'fietspad', ctrl: ['vb', 'vert'], vbMin: 2, vbMax: 12, aMin: .5, aMax: 4},
+  karretje: {naam: 'Karretje op een schuine luchtkussenbaan', vt: 'karretje', vb: 0, hoek: 3, T: 3, dt: .25, schaal: 1.4, grond: 'baan-lk', ctrl: ['vb', 'hoek'], vbMax: 1},
+  bal: {naam: 'Bal valt van een toren', vt: 'bal', vb: 0, a: 10, h: 5, dt: .1, schaal: 1, grond: 'val', ctrl: ['h', 'g'], val: true},
 };
+const versnHoek = h => Math.round(9.8 * Math.sin(h * Math.PI / 180) * 100) / 100;   // a = g · sin(hoek), zonder wrijving
+const valTijd = (h, a, vb = 0) => (-vb + Math.sqrt(vb * vb + 2 * a * h)) / a;           // tijd tot de grond
+SCEN.karretje.a = versnHoek(SCEN.karretje.hoek);
+SCEN.bal.T = valTijd(SCEN.bal.h, SCEN.bal.a);
 const SKEYS = Object.keys(SCEN);
 
 /* ---------- toestand van het beeld ---------- */
@@ -31,13 +37,14 @@ let P = null;          // {key, vb, a, T, dt, m (model), t, spelend, tempo, flit
 let gTyp = 'st', raf = 0, laatst = 0, flitsTot = 0, toonFlitsen = true;
 function zetBeeld(key, o = {}) {
   const S = SCEN[key];
-  const vb = o.vb ?? S.vb, a = o.a ?? S.a, T = o.T ?? S.T, dt = o.dt ?? S.dt;
+  const vb = o.vb ?? S.vb, hoek = o.hoek ?? S.hoek, a = o.a ?? (hoek != null ? versnHoek(hoek) : S.a), h = o.h ?? S.h, T = o.T ?? (S.val ? valTijd(h, a, vb) : S.T), dt = o.dt ?? S.dt;
   stopSpel();
-  P = {key, S, vb, a, T, dt, m: beweging({vb, a, T}), t: o.t ?? 0, tempo: P?.tempo || 1, verberg: o.verberg || {}, label: o.label};
+  P = {key, S, vb, a, T, dt, h, hoek, m: beweging({vb, a, T}), t: Math.min(o.t ?? 0, T), tempo: P?.tempo || 1, verberg: o.verberg || {}, label: o.label};
   P.fl = flitsen(T, dt);
   // schaal: past de hele beweging in beeld (met een nette meetlat)
   const sMax = Math.max(P.m.sEind, S.val ? 1 : 2);
-  P.lat = stap(sMax * 1.05, 8); P.sMax = Math.ceil(sMax * 1.08 / P.lat) * P.lat;
+  if (S.val) { P.sMax = h; P.lat = stap(h, 6); }
+  else { P.lat = stap(sMax * 1.05, 8); P.sMax = Math.ceil(sMax * 1.08 / P.lat) * P.lat; }
   $('#terug').max = T; $('#terug').value = P.t;
   if (o.g) gTyp = o.g;
   document.querySelectorAll('.gkeus button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === gTyp)));
@@ -70,55 +77,64 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopS
 /* ---------- het beeld tekenen ---------- */
 const X0 = 70, X1 = 735, GROND = 226;
 function tekenGrond(S) {
-  if (S.val) {
-    return `<rect x="0" y="0" width="800" height="320" fill="#f3f7fb"/><path d="M40 300 V30 H160 V300" fill="#d9c7a8" stroke="#8d6c43" stroke-width="2"/>` +
-      Array.from({length: 9}, (_, i) => `<path d="M40 ${50 + i * 28} H160" stroke="#b9a47e"/>`).join('') +
-      `<rect x="160" y="34" width="130" height="10" fill="#9ea6b2" stroke="#55647e"/><rect x="0" y="300" width="800" height="20" fill="#cfd8c3"/>`;
+  if (S.val) { // toren van de grond (y = 296) tot de rand waar de bal vanaf valt (y = 44)
+    let t = `<rect x="0" y="0" width="800" height="296" fill="#f3f7fb"/><rect x="0" y="296" width="800" height="24" fill="#9bbf7a"/><path d="M0 296 H800" stroke="#5f8a45" stroke-width="2"/>`;
+    t += `<path d="M150 296 V60 L170 44 H286 V56 H180 V296 Z" fill="#d9c7a8" stroke="#8d6c43" stroke-width="2"/>`;
+    for (let y = 70; y < 290; y += 24) t += `<path d="M150 ${y} H180" stroke="#b9a47e"/>`;
+    for (let y = 80; y < 280; y += 60) t += `<rect x="157" y="${y}" width="16" height="24" rx="3" fill="#dcebf7" stroke="#8d6c43"/>`;
+    return t + `<path d="M286 44 V56" stroke="#8d6c43" stroke-width="2"/><text x="214" y="38" text-anchor="middle" class="scenetxt" style="font-size:13px">toren, ${G(P.h, 1)} m hoog</text>`;
   }
   const lucht = `<rect x="0" y="0" width="800" height="${GROND}" fill="#f3f7fb"/>`;
   if (S.grond === 'baan') return lucht + `<rect x="0" y="${GROND}" width="800" height="22" fill="#b5523b"/><path d="M0 ${GROND + 2} H800 M0 ${GROND + 20} H800" stroke="#fff" stroke-width="2"/>`;
   if (S.grond === 'fietspad') return lucht + `<rect x="0" y="${GROND}" width="800" height="22" fill="#b9564a"/><path d="M0 ${GROND + 1} H800" stroke="#fff" stroke-width="2" stroke-dasharray="20 14"/>`;
-  if (S.grond === 'baan-lk') return lucht + `<rect x="20" y="${GROND}" width="760" height="12" rx="3" fill="url(#vt-staal)" stroke="#55647e"/>` + Array.from({length: 40}, (_, i) => `<circle cx="${30 + i * 19}" cy="${GROND + 6}" r="1.4" fill="#55647e"/>`).join('') + `<rect x="20" y="${GROND + 12}" width="760" height="14" fill="#c6a06a"/><text x="760" y="${GROND - 8}" text-anchor="end" class="scenetxt" style="font-size:13px">de baan loopt iets af →</text>`;
+  if (S.grond === 'baan-lk') return `<rect x="20" y="240" width="760" height="32" rx="3" fill="url(#vt-staal)" stroke="#55647e" stroke-width="1.5"/><path d="M20 240 H780" stroke="#3a3f47" stroke-width="2"/>`;
   return lucht + `<rect x="0" y="${GROND}" width="800" height="22" fill="#6b7480"/><path d="M0 ${GROND + 11} H800" stroke="#fff" stroke-width="2.5" stroke-dasharray="26 18"/>`;
 }
 function meetlat() {
-  const px = (X1 - X0) / P.sMax; let s = `<g class="as"><line x1="${X0}" y1="262" x2="${X1}" y2="262" stroke="#1d2433" stroke-width="1.5"/>`;
+  const lk = P.S.grond === 'baan-lk', Y = lk ? 242 : 262, d = lk ? -8 : 0;
+  const px = (X1 - X0) / P.sMax; let s = `<g class="as"${lk ? ' style="font-size:12px"' : ''}><line x1="${X0}" y1="${Y}" x2="${X1}" y2="${Y}" stroke="#1d2433" stroke-width="1.5"/>`;
   const klein = P.lat / 5;
   for (let k = 0; k * klein <= P.sMax + 1e-9; k++) {
     const x = X0 + k * klein * px, groot = k % 5 === 0;
-    s += `<line x1="${x}" y1="262" x2="${x}" y2="${groot ? 274 : 268}" stroke="#1d2433" stroke-width="${groot ? 1.4 : .8}"/>`;
-    if (groot) s += `<text x="${x}" y="292" text-anchor="middle">${G(k * klein)}</text>`;
+    s += `<line x1="${x}" y1="${Y}" x2="${x}" y2="${Y + (groot ? 12 : 6) + d / 2}" stroke="#1d2433" stroke-width="${groot ? 1.4 : .8}"/>`;
+    if (groot) s += `<text x="${x}" y="${lk ? Y + 26 : 292}" text-anchor="middle" ${lk ? 'style="font-size:12px"' : ''}>${G(k * klein)}</text>`;
   }
-  return s + `<text x="${X1}" y="312" text-anchor="end" class="lbl">s (m)</text></g>`;
+  return s + (lk ? '' : `<text x="${X1}" y="312" text-anchor="end" class="lbl">s (m)</text>`) + '</g>';
 }
 function meetlatV() {
-  const Y0 = 44, Y1 = 296, px = (Y1 - Y0) / P.sMax; let s = `<g class="as"><line x1="330" y1="${Y0}" x2="330" y2="${Y1}" stroke="#1d2433" stroke-width="1.5"/>`;
+  const Y0 = 44, Y1 = 296, px = (Y1 - Y0) / P.sMax; let s = `<g class="as"><line x1="345" y1="${Y0}" x2="345" y2="${Y1}" stroke="#1d2433" stroke-width="1.5"/>`;
   const klein = P.lat / 5;
   for (let k = 0; k * klein <= P.sMax + 1e-9; k++) {
     const y = Y0 + k * klein * px, groot = k % 5 === 0;
-    s += `<line x1="330" y1="${y}" x2="${groot ? 344 : 338}" y2="${y}" stroke="#1d2433" stroke-width="${groot ? 1.4 : .8}"/>`;
-    if (groot) s += `<text x="352" y="${y + 5}">${G(k * klein)}</text>`;
+    s += `<line x1="345" y1="${y}" x2="${groot ? 359 : 353}" y2="${y}" stroke="#1d2433" stroke-width="${groot ? 1.4 : .8}"/>`;
+    if (groot) s += `<text x="367" y="${y + 5}">${G(k * klein)}</text>`;
   }
-  return s + `<text x="352" y="30" class="lbl">s (m) ↓</text></g>`;
+  return s + `<text x="367" y="30" class="lbl">s (m) ↓</text></g>`;
 }
 function voertuigOp(sm, t, spook) {
   const S = P.S, vt = S.vt, maat = MATEN[vt] || {};
   if (S.val) {
     const y = 44 + sm * (296 - 44) / P.sMax;
-    return `<g ${spook ? 'opacity=".42"' : ''}>${teken('bal', {x: 290, y: y + 13, straal: 13, wiel: sm * 2})}<line x1="306" y1="${y}" x2="330" y2="${y}" stroke="#d1124e" stroke-width="${spook ? 2 : 3}"/></g>`;
+    return `<g ${spook ? 'opacity=".42"' : ''}>${teken('bal', {x: 304, y, straal: 13, wiel: sm * 2})}<line x1="318" y1="${y}" x2="345" y2="${y}" stroke="#d1124e" stroke-width="${spook ? 2 : 3}"/></g>`;
   }
   const x = X0 + sm * (X1 - X0) / P.sMax;
   const opt = {x, y: GROND + (S.grond === 'baan-lk' ? 0 : 6), schaal: S.schaal, wiel: wielHoek(sm, maat.wiel || .3) * (vt === 'scooter' ? 1 : 1), fase: sm / (vt === 'fietser' ? 4.5 : maat.pas || 2.2), remlicht: P.a < 0 && P.m.v(t) > 0};
-  if (vt === 'karretje') opt.y = GROND;
+  if (S.start) opt.start = t <= 1e-6 ? 1 : Math.max(0, .9 - P.m.v(t) / 7);
+  if (vt === 'karretje') { opt.y = 240; return `<g ${spook ? 'opacity=".42"' : ''}>${teken(vt, opt)}</g>`; }
   return `<g ${spook ? 'opacity=".42"' : ''}>${teken(vt, opt)}</g><path d="M${x} 256 l-5 -9 h10 Z" fill="#d1124e" ${spook ? 'opacity=".75"' : ''}/>`;
 }
+/* de luchtkussenbaan staat echt schuin: baan, meetlat en karretje draaien mee */
+const schuin = (S, inhoud) => S.grond === 'baan-lk' ? `<g transform="rotate(${(P.hoek || 0).toFixed(2)} 780 272)">${inhoud}</g>` : inhoud;
 function teken_(nu = performance.now()) {
   if (!P) return;
   const S = P.S;
-  let s = voertuigDefs() + tekenGrond(S) + (S.val ? meetlatV() : meetlat());
+  let w = tekenGrond(S) + (S.val ? meetlatV() : meetlat());
   const gezien = P.fl.filter(f => f <= P.t + 1e-9);
-  if (toonFlitsen) gezien.forEach(f => { if (f < P.t - 1e-6 || !P.spelend) s += voertuigOp(P.m.s(f), f, true); });
-  s += voertuigOp(P.m.s(P.t), P.t, false);
+  if (toonFlitsen) gezien.forEach(f => { if (f < P.t - 1e-6 || !P.spelend) w += voertuigOp(P.m.s(f), f, true); });
+  w += voertuigOp(P.m.s(P.t), P.t, false);
+  if (S.start) w += `<g transform="translate(${X0} ${GROND + 6})"><path d="M-30 0 L-18 -14 L-10 0 Z M-8 0 L2 -12 L8 0 Z" fill="#7d8899" stroke="#1d2433" stroke-width="1.2" opacity="${P.t > 0 ? .9 : 0}"/></g>`;
+  let s = voertuigDefs() + (S.grond === 'baan-lk' ? (() => { const r = (P.hoek || 0) * Math.PI / 180, yl = 272 - 740 * Math.sin(r);
+    return `<rect x="0" y="0" width="800" height="320" fill="#f3f7fb"/><rect x="0" y="300" width="800" height="20" fill="#c6a06a"/><path d="M0 300 H800" stroke="#8d6c43" stroke-width="2"/><rect x="752" y="270" width="16" height="30" fill="#7d8899"/><rect x="28" y="${yl.toFixed(1)}" width="44" height="${(300 - yl).toFixed(1)}" fill="#b98c58" stroke="#6b4a2a"/><text x="50" y="296" text-anchor="middle" class="scenetxt" style="font-size:12px">blokje</text><text x="790" y="24" text-anchor="end" class="scenetxt" style="font-size:13px">helling ${G(P.hoek, 1)}° · a = ${G(P.a)} m/s²</text>`; })() : '') + schuin(S, w);
   s += `<text x="${S.val ? 790 : 16}" y="24" ${S.val ? 'text-anchor="end"' : ''} class="scenetxt" style="font-weight:700">${esc(P.label || S.naam)}</text>`;
   s += `<text x="${S.val ? 790 : 16}" y="46" ${S.val ? 'text-anchor="end"' : ''} class="scenetxt">${P.verberg.t ? '' : `t = ${G(P.t)} s · `}flits elke ${G(P.dt)} s</text>`;
   if (nu < flitsTot) { const o = Math.min(.92, (flitsTot - nu) / 110 * 1.4); s += `<rect x="0" y="0" width="800" height="320" fill="#fff" opacity="${o.toFixed(2)}"/>`; }
@@ -372,10 +388,10 @@ function renderResultaat() {
 /* =====================================================================
    VRIJ PROBEREN – kies een situatie, stel de beweging in, maak een stroboscoopfoto
    ===================================================================== */
-let VR = {key: 'scooter', vb: null, a: null, dt: null, voorspel: ''};
+let VR = {key: 'scooter'};
 function renderVrij() {
   const S = SCEN[VR.key];
-  const vb = VR.vb ?? S.vb, a = VR.a ?? S.a, dt = VR.dt ?? S.dt;
+  const dt = VR.dt ?? S.dt;
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een situatie en stel de beweging in. Klik op <b>Afspelen</b>. Bij elke flits blijft een foto staan: zo ontstaat een stroboscoopfoto. Onder het beeld groeit de grafiek mee. Met <b>Terugkijken</b> spoel je terug, net als bij een video.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score.</p>
@@ -383,9 +399,7 @@ function renderVrij() {
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige situatie">←</button>
         <select id="vkies" aria-label="Situatie">${SKEYS.map(k => `<option value="${k}" ${k === VR.key ? 'selected' : ''}>${SCEN[k].naam}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende situatie">→</button></div></div>
-    <div class="schuif"><span><label for="svb">Beginsnelheid v<sub>b</sub></label><output id="ovb">${G(vb)} m/s · ${G(vb * 3.6, 1)} km/h</output></span><input type="range" id="svb" min="0" max="${S.vbMax}" step="${S.vbMax > 5 ? .5 : .05}" value="${vb}"></div>
-    ${S.val ? `<div class="schuif"><span><label for="sa">Valversnelling g</label><output id="oa">${G(a, 1)} m/s²</output></span><select id="sa"><option value="10" ${a === 10 ? 'selected' : ''}>10 m/s² (afgerond, zoals in opdrachten)</option><option value="9.8" ${a === 9.8 ? 'selected' : ''}>9,8 m/s² (op aarde)</option><option value="1.6" ${a === 1.6 ? 'selected' : ''}>1,6 m/s² (op de maan)</option></select></div>`
-      : `<div class="schuif"><span><label for="sa">Versnelling a</label><output id="oa">${G(a)} m/s² · ${soort(a)}</output></span><input type="range" id="sa" min="${VR.key === 'karretje' ? -1 : -4}" max="${VR.key === 'karretje' ? 1 : 4}" step="${VR.key === 'karretje' ? .05 : .25}" value="${a}"></div>`}
+    ${schuifjes(S)}
     <div class="schuif"><span><label for="sdt">Tijd tussen de flitsen</label><output id="odt">${G(dt)} s</output></span><input type="range" id="sdt" min="${S.val ? .05 : .1}" max="1" step="${S.val ? .05 : .1}" value="${dt}"></div>
     <label class="small" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="vflits" ${toonFlitsen ? 'checked' : ''} style="width:22px;height:22px"> Stroboscoopfoto maken (flitsen)</label>
     <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
@@ -393,13 +407,12 @@ function renderVrij() {
     <div class="actions"><button type="button" class="btn" id="vgo">▶ Maak de opname</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div></section>
     <section class="card"><h2>Meettabel</h2><p class="small">Bij elke flits komt er een rij bij: de tijd en de afstand vanaf de start.</p><div id="vtabel"></div></section>`;
-  const herstel = () => { zetBeeld(VR.key, {vb: VR.vb ?? S.vb, a: VR.a ?? S.a, dt: VR.dt ?? S.dt, T: T_(VR)}); };
-  const kiesS = k => { VR = {key: k, vb: null, a: null, dt: null}; zetBeeld(k); caption(SCEN[k].naam, 'Klik op Afspelen of Maak de opname.'); renderVrij(); };
+  const herstel = () => { zetBeeld(VR.key, instel(VR)); };
+  const kiesS = k => { VR = {key: k}; zetBeeld(k, instel(VR)); caption(SCEN[k].naam, 'Klik op Afspelen of Maak de opname.'); renderVrij(); };
   $('#vkies').onchange = e => kiesS(e.target.value);
   $('#vvor').onclick = () => kiesS(SKEYS[(SKEYS.indexOf(VR.key) - 1 + SKEYS.length) % SKEYS.length]);
   $('#vvol').onclick = () => kiesS(SKEYS[(SKEYS.indexOf(VR.key) + 1) % SKEYS.length]);
-  $('#svb').oninput = e => { VR.vb = Number(e.target.value); $('#ovb').textContent = `${G(VR.vb)} m/s · ${G(VR.vb * 3.6, 1)} km/h`; herstel(); };
-  $('#sa').oninput = $('#sa').onchange = e => { VR.a = Number(e.target.value); $('#oa').textContent = S.val ? `${G(VR.a, 1)} m/s²` : `${G(VR.a)} m/s² · ${soort(VR.a)}`; herstel(); };
+  $('#left').querySelectorAll('[data-sch]').forEach(el => el.oninput = el.onchange = () => { VR[el.dataset.sch] = Number(el.value); $('#o' + el.dataset.sch).innerHTML = uitSchuif(el.dataset.sch, VR[el.dataset.sch]); herstel(); });
   $('#sdt').oninput = e => { VR.dt = Number(e.target.value); $('#odt').textContent = G(VR.dt) + ' s'; herstel(); };
   $('#vflits').onchange = e => { toonFlitsen = e.target.checked; teken_(); };
   $('#vgo').onclick = () => {
@@ -412,7 +425,41 @@ function renderVrij() {
   caption(S.naam, `Flits elke ${G(dt)} s. ${S.val ? 'De bal valt zonder luchtweerstand.' : 'Het rode streepje onder elke foto is het meetpunt.'}`);
   vrijTabel();
 }
-const T_ = V => { const S = SCEN[V.key], vb = V.vb ?? S.vb, a = V.a ?? S.a; if (S.val) return Math.min(2, Math.max(1, Math.sqrt(10 / Math.max(a, .5)))); if (a < 0 && vb > 0) return Math.min(8, Math.ceil(vb / -a + .5)); return S.T; };
+/* de schuifjes die bij een situatie horen; een constante beweging heeft geen versnelling */
+const SCH = {
+  vb: S => ['Beginsnelheid v<sub>b</sub>', S.vbMin ?? 0, S.vbMax, S.vbMax > 5 ? .5 : .05, S.vb],
+  a: S => ['Versnelling a', S.aMin, S.aMax, .25, S.a],
+  vert: S => ['Vertraging (remmen)', S.aMin, S.aMax, .25, -S.a],
+  hoek: S => ['Helling van de baan', 1, 6, .5, S.hoek],
+  h: S => ['Hoogte van de toren', 2, 20, 1, S.h],
+};
+function uitSchuif(k, v) {
+  if (k === 'vb') return `${G(v)} m/s · ${G(v * 3.6, 1)} km/h`;
+  if (k === 'a') return `${G(v)} m/s²`;
+  if (k === 'vert') return `${G(v)} m/s²`;
+  if (k === 'hoek') return `${G(v, 1)}° → a = ${G(versnHoek(v))} m/s²`;
+  if (k === 'h') return `${G(v)} m`;
+  if (k === 'g') return `${G(v, 1)} m/s²`;
+  return G(v);
+}
+function schuifjes(S) {
+  let h = S.ctrl.filter(k => SCH[k]).map(k => { const [lab, mi, ma, st, std] = SCH[k](S), v = VR[k] ?? std;
+    return `<div class="schuif"><span><label for="s${k}">${lab}</label><output id="o${k}">${uitSchuif(k, v)}</output></span><input type="range" id="s${k}" data-sch="${k}" min="${mi}" max="${ma}" step="${st}" value="${v}"></div>`; }).join('');
+  if (S.ctrl.includes('g')) { const g = VR.g ?? S.a; h += `<div class="schuif"><span><label for="sg">Valversnelling g</label><output id="og">${G(g, 1)} m/s²</output></span><select id="sg" data-sch="g"><option value="10" ${g === 10 ? 'selected' : ''}>10 m/s² (afgerond, zoals in opdrachten)</option><option value="9.8" ${g === 9.8 ? 'selected' : ''}>9,8 m/s² (op aarde)</option><option value="1.6" ${g === 1.6 ? 'selected' : ''}>1,6 m/s² (op de maan)</option></select></div>`; }
+  if (!S.ctrl.includes('a') && !S.ctrl.includes('vert') && !S.ctrl.includes('hoek') && !S.ctrl.includes('g')) h += '<p class="small">Deze beweging is eenparig: de snelheid blijft gelijk, de versnelling is 0 m/s².</p>';
+  return h;
+}
+function instel(V) {
+  const S = SCEN[V.key], o = {dt: V.dt ?? S.dt};
+  if (S.ctrl.includes('vb')) o.vb = V.vb ?? S.vb;
+  if (S.ctrl.includes('a')) o.a = V.a ?? S.a;
+  if (S.ctrl.includes('vert')) o.a = -(V.vert ?? -S.a);
+  if (S.ctrl.includes('hoek')) o.hoek = V.hoek ?? S.hoek;
+  if (S.ctrl.includes('h')) o.h = V.h ?? S.h;
+  if (S.ctrl.includes('g')) o.a = V.g ?? S.a;
+  if (S.ctrl.includes('vert')) { const vb = o.vb ?? S.vb; o.T = Math.min(9, Math.ceil(vb / -o.a * 2 + 1) / 2); }
+  return o;
+}
 function vrijTabel() {
   const el = $('#vtabel'); if (!el || !P) return;
   const rij = P.fl.filter(t => t <= P.t + 1e-9);

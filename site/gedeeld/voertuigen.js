@@ -154,6 +154,20 @@ const TEKEN = {
     return s;
   },
   hardloper(o) {
+    const k = o.kleur || '#d1124e', st = Math.max(0, Math.min(1, o.start || 0));
+    if (st >= .98) { // "klaar … af": in de startblokken, handen op de grond, heupen omhoog
+      return schaduw(34, 5) +
+        `<path d="M-34 0 L-22 -14 L-14 0 Z M-12 0 L-2 -12 L4 0 Z" fill="#7d8899" stroke="${INK}" stroke-width="1.2"/>` +
+        `<path d="M-6 -44 L-22 -22 L-24 -10" stroke="#b88566" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-30 -9 l10 2" stroke="#3a3f47" stroke-width="6" stroke-linecap="round"/>` +
+        `<path d="M24 -46 L28 -22 L30 0" stroke="#b88566" stroke-width="6" stroke-linecap="round" fill="none"/>` +
+        `<path d="M-12 -40 L22 -50 L28 -40 L-6 -32 Z" fill="${k}" stroke="${INK}" stroke-width="1.6"/><path d="M-14 -46 h14 v12 h-14 Z" fill="#22304a"/>` +
+        `<circle cx="38" cy="-52" r="10" fill="url(#vt-huid)" stroke="${INK}" stroke-width="1.5"/><path d="M30 -58 Q38 -66 47 -56" fill="#3a2a20"/>` +
+        `<path d="M-6 -44 L4 -24 L-4 -12" stroke="url(#vt-huid)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-8 -11 l11 2" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` +
+        `<path d="M24 -46 L32 -22 L34 0" stroke="url(#vt-huid)" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+    }
+    return `<g transform="rotate(${f(st * 36)})">` + TEKEN.loper(o) + '</g>';
+  },
+  loper(o) {
     const fase = (o.fase || 0) * 2 * Math.PI, k = o.kleur || '#d1124e';
     const heup = {x: 0, y: -62 - Math.abs(Math.sin(fase)) * 4}, schouder = {x: 6, y: heup.y - 42};
     const been = (d, achter) => {
