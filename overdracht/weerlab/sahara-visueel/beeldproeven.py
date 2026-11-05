@@ -34,6 +34,15 @@ with sync_playwright() as pw:
         page.locator("#locatie-info .atlas-actie").click()
         expect(page.locator("#regio-route")).to_be_visible()
         expect(page.locator("#wereld-route")).to_be_hidden()
+        # De route is zichtbaar voordat de asynchrone Canvas-lagen klaar zijn.
+        page.wait_for_function(
+            "document.querySelector('#regio-scene')?.dataset.landschap === 'klaar'",
+            timeout=60000,
+        )
+        expect(page.locator('#regio-laden')).to_be_hidden()
+        page.evaluate("document.fonts.ready")
+        expect(page.locator('#regio-scene [data-regiolagen] image')).to_have_count(7)
+        assert page.locator('[data-regiolaag=weer]').count() == 0
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "horizontale overflow"
         page.locator("#regio-route").screenshot(path=str(uit / f"sahara-regio-{breedte}.png"))
         page.screenshot(path=str(uit / f"sahara-pagina-{breedte}.png"), full_page=True)
