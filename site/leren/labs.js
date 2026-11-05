@@ -52,6 +52,9 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
+  { id: 'bewegingslab', titel: 'Bewegingslab', vak: 'natuurkunde', bestand: '../natuurkunde/bewegingslab/index.html',
+    banken: [{ bank: 'bewegingen', ld: ['vastleggen', 'stdiagram', 'eenheden', 'eenparig', 'versnelling', 'versneld', 'val', 'vertraagd', 'grafieken'] }] },
+
   { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',
     banken: [{ bank: 'krachten', ld: ['begrip', 'pijlen', 'schalen'] }] },
 

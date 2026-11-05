@@ -200,6 +200,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Bewegingslab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging.",
+    plaatje: "img/bewegingslab.jpg",
+    bestand: "natuurkunde/bewegingslab/"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "beweging",
     titel: "Verkeerslab",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
     soort: "Simulatie",
