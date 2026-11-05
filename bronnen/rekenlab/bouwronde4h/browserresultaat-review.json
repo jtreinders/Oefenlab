@@ -1,0 +1,16 @@
+{
+  "engine": "Chromium",
+  "widths": [
+    390,
+    1280
+  ],
+  "cases": 4,
+  "screenshots": [
+    "rekenlab-4i/bronnen/rekenlab/bouwronde4i/beelden/zelfstandig-meetplan-390.png",
+    "rekenlab-open/bronnen/rekenlab/open-antwoorden/beelden/open-schatting-390.png",
+    "rekenlab-4i/bronnen/rekenlab/bouwronde4i/beelden/zelfstandig-meetplan-1280.png",
+    "rekenlab-open/bronnen/rekenlab/open-antwoorden/beelden/open-schatting-1280.png"
+  ],
+  "errors": [],
+  "limits": "Geen WebKit, fysieke apparaten of schermlezer; geen productiematrix"
+}
