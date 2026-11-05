@@ -16,8 +16,8 @@ test('4I: eerste antwoord, hulp en docentfeedback blijven aan juiste planversie 
  const q=planTask();assert.equal(q.check('1/80').primaryEvidenceEligible,false);assert.equal(q.check('1/80').evidenceEligible,false);assert.doesNotMatch(planTask({structure:'inhoud'}).prompt,/voorwerpen|zonder tussenruimte/);
 });
 test('4I: bewijsbehoud is bereikbaar zonder lager bewijs als promotie te gebruiken; G3 vereist nieuw bewijs',()=>{
- const day=86400000,signals=['aflezen','afronden','interval','budget','besluit'],policy={skillId:'rk.m.010',signals,now:day},events=signals.flatMap((signal,i)=>[0,1].map(k=>({skillId:policy.skillId,signal,tier:i+1,first:true,helped:false,correct:true,at:100+k,contentKey:signal+k})));
- const result=evidenceStatus(events,policy);assert.equal(result.complete,true);assert.equal(result.promotionEligible,false);
+ const day=86400000,signals=['aflezen','afronden','interval','budget','besluit'],policy={skillId:'rk.m.010',signals,signalTiers:Object.fromEntries(signals.map((s,i)=>[s,i+1])),now:day},events=signals.flatMap((signal,i)=>[0,1].map(k=>({skillId:policy.skillId,signal,tier:i+1,first:true,helped:false,correct:true,at:100+k,contentKey:signal+k})));
+ assert.equal(evidenceStatus(events.map(e=>({...e,tier:1})),policy).complete,false);const result=evidenceStatus(events,policy);assert.equal(result.complete,true);assert.equal(result.promotionEligible,false);
  assert.equal(evidenceStatus(events.filter(e=>e.tier===5),policy).complete,false);assert.equal(evidenceStatus(events,{...policy,now:9*day}).complete,false);assert.equal(evidenceStatus(events,{...policy,since:1000}).complete,false);
  assert.equal(evidenceStatus([...events,{...events[0],at:200,correct:false}],policy).complete,false);
  assert.equal(evidenceStatus(events.map(e=>({...e,helped:true})),policy).complete,false);assert.equal(evidenceStatus(events.map(e=>({...e,first:false})),policy).complete,false);assert.equal(evidenceStatus(events.map(e=>({...e,skillId:'ander'})),policy).complete,false);

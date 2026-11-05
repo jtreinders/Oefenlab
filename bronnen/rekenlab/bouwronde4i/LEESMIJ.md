@@ -97,3 +97,29 @@ node bronnen/rekenlab/bouwronde4i/review.mjs
 ```
 
 De tests zijn aangesloten op de bestaande modeltest-ingang; geen nieuwe workflow.
+
+## Uitgevoerde controle en beelden
+
+Snelle bestaande set plus 4I: **188/188 in 70,81 s**. De drie gerichte modeltests
+zijn na aanscherping van hulpstatus, leesbare docentpreview en minimale
+signaaltier opnieuw geslaagd. Bronbouw 57 / browserbouw 75 bestanden in orde;
+repositorycontrole geen fouten, bestaand aandachtspunt Meetlab ongewijzigd.
+Geen volledige historische of productiebrowsermatrix herhaald.
+
+De ene beperkte bronbrowsercampagne omvatte 390/1280 px: vergelijk/beste en het
+meetplan, inclusief eerste plan vóór controleberekening, toetsenbordindiening,
+correcte deelberekening zonder planbewijs en versiegebonden docentfeedback.
+Na visuele inspectie is alleen de docentweergave leesbaarder gemaakt en gericht
+bijgewerkt, zonder brede herhaling. Geen pagina-/HTTP-fouten, externe requests of
+overloop. Beelden zijn daadwerkelijk beoordeeld op invoerbaarheid en leesbaarheid.
+Lange mobiele formulieren vragen veel scrollen; dit blijft een productiepunt.
+
+- Instrumentvergelijking: [mobiel](beelden/instrumentvergelijking-390.png),
+  [desktop](beelden/instrumentvergelijking-1280.png).
+- Zelfstandig meetplan: [mobiel](beelden/zelfstandig-meetplan-390.png),
+  [desktop](beelden/zelfstandig-meetplan-1280.png).
+
+Volledig browserresultaat staat bij 4H; de scriptinvoer kan afzonderlijke
+checkouts A/B/C gebruiken. Geen WebKit, fysieke apparaten, schermlezer of
+onafhankelijke docent-/leerlingvrijgave geclaimd. Draft-CI is geen groen bewijs.
+Zie [integratievoorstel](integratievoorstel.md) voor D en de vrijgavevoorwaarden.
