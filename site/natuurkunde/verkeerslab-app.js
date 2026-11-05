@@ -381,6 +381,8 @@ function zetDeel(d, stil) {
   if (d === 'apk') { extra = {}; draw(0, 50 / 3.6, null, {vehicle: 'car'}); $('phase').textContent = 'Remtest'; $('signal').className = 'signal'; $('signal').textContent = 'Kies de toestand en het wegdek'; caption('Remtest en wegdek', 'APK-eis: remvertraging minstens 5,8 m/s².'); }
   if (d === 'botsing') { botsTeken(0, botsWaarden()); $('phase').textContent = 'Botsproef'; $('signal').className = 'signal'; $('signal').textContent = 'Kies de veiligheidsmiddelen en start'; caption('Kreukelzone, gordel en airbag', 'Hoe langer de afremafstand, hoe kleiner de kracht.'); }
   if (d === 'veilig') { $('ovv').textContent = $('vv').value + ' km/h'; extra = {mist: WEER[$('vweer').value].mist}; draw(0, $('vv').value / 3.6, null, {vehicle: 'car', mist: extra.mist}); $('phase').textContent = 'Veilige snelheid'; $('signal').className = 'signal'; $('signal').textContent = 'Kies je snelheid en rijd'; caption('Een veilige snelheid', 'Kun je stoppen binnen de afstand die je kunt overzien?'); }
+  const uitleg = {twee: 'Stel je snelheid en de afstand tot je voorligger in. Kies daarna Rijd en meet.', apk: 'Kies de remmen, de banden en het wegdek. Kies daarna Remtest.', botsing: 'Kies of de auto een kreukelzone heeft en of de inzittende een gordel en een airbag heeft. Kies daarna Botsproef.', veilig: 'Kies de weg, de omstandigheden, het verkeer en je snelheid. Kies daarna Rijd.'};
+  if (uitleg[d]) feedback(uitleg[d]);
 }
 function caption(f, t) { $('caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
