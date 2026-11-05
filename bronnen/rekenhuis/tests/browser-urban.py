@@ -6,7 +6,7 @@ import asyncio,json,os,subprocess
 from pathlib import Path
 from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parents[3]
-OUT=ROOT/'overdracht/rekenhuis-urban-street/screenshots'
+OUT=ROOT/'overdracht/rekenhuis-urban-street/ronde-2'
 BASE=os.environ.get('REKENHUIS_URL','http://localhost:8099/wiskunde/rekenhuis/')
 BROWSER=os.environ.get('REKENHUIS_BROWSER','/workspace/.oefenlab-browsers/chromium-1134/chrome-linux/chrome')
 async def main():
@@ -29,13 +29,13 @@ async def main():
    await page.add_init_script('if(!localStorage.getItem("rekenhuis_v1"))localStorage.setItem("rekenhuis_v1",'+json.dumps(json.dumps(fixture))+');')
    await page.goto(BASE+'?urbanproef=1');await ready(page)
    await page.locator('#open-shop').click();await page.locator('#filter-style').select_option('urban-street')
-   assert await page.locator('[data-product]').count()==3
+   assert await page.locator('[data-product]').count()==6
    await shot(page,f'{width}-winkel.png')
-   for name in ['Industrieel bureau','Stalen boekenkast','Petrolkleurige bank']:
+   for name in ['Industrieel bureau','Stalen boekenkast','Petrolkleurige bank','Industrieel bed','Petrolkleurige stoel','Grafisch vloerkleed']:
     await page.get_by_role('button',name='Koop '+name,exact=True).click();await ready(page)
-   s=await ready(page);assert len(s['inventory'])==3;assert s['coins']==fixture['coins']-50
+   s=await ready(page);assert len(s['inventory'])==6;assert s['coins']==fixture['coins']-85
    await page.locator('#shop-place').click();await ready(page)
-   for id,name,x,y in [('urban-desk','Industrieel bureau',1,3),('urban-shelf','Stalen boekenkast',4,1),('urban-sofa','Petrolkleurige bank',4,4)]:
+   for id,name,x,y in [('urban-rug','Grafisch vloerkleed',2,3),('urban-bed','Industrieel bed',1,1),('urban-chair','Petrolkleurige stoel',3,2),('urban-desk','Industrieel bureau',3,1),('urban-shelf','Stalen boekenkast',5,2),('urban-sofa','Petrolkleurige bank',4,5)]:
     await page.get_by_role('button',name=name+' · opgeborgen',exact=True).click();await ready(page)
     if await page.locator('#collection-panel').is_visible():await page.locator('#close-panel').click()
     if not await page.locator('#tile-x').is_visible():await page.locator('.coordinate-details summary').click()
@@ -44,9 +44,25 @@ async def main():
      await page.locator('#rotate').click();s=await ready(page)
      obj=next(i for i in s['inventory'] if i['catalogId']==id);assert obj['placement']['rotation']==rotation
      assert await page.locator(f'#objects [data-catalog="{id}"] image').get_attribute('href')==f'assets/urban-trial/{id}-{rotation}.svg'
-     if width==1280:await shot(page,f'{id}-{rotation}.png','.room-stage')
+     if width==1280 or id in ['urban-bed','urban-chair','urban-rug']:await shot(page,f'{width}-{id}-{rotation}.png','.room-stage')
+    await page.locator('#store').click();await ready(page)
     if id!='urban-sofa':await page.locator('#open-inventory').click()
-   await page.locator('#cancel').click();s=await ready(page)
+   for id,name,x,y in [('urban-rug','Grafisch vloerkleed',2,3),('urban-bed','Industrieel bed',1,1),('urban-chair','Petrolkleurige stoel',3,2),('urban-desk','Industrieel bureau',3,1),('urban-shelf','Stalen boekenkast',5,2),('urban-sofa','Petrolkleurige bank',4,5)]:
+    await page.locator('#open-inventory').click()
+    await page.get_by_role('button',name=name+' · opgeborgen',exact=True).click();await ready(page)
+    if await page.locator('#collection-panel').is_visible():await page.locator('#close-panel').click()
+    if not await page.locator('#tile-x').is_visible():await page.locator('.coordinate-details summary').click()
+    await page.locator('#tile-x').fill(str(x));await page.locator('#tile-y').fill(str(y));await page.get_by_role('button',name='Plaats op tegel',exact=True).click();s=await ready(page)
+    assert next(i for i in s['inventory'] if i['catalogId']==id)['placement'] is not None
+   # Real export and file import, keeping all six owned articles.
+   async with page.expect_download() as saved:
+    await page.locator('#export').click()
+   download=await saved.value
+   exported=Path(await download.path()).read_text()
+   assert json.loads(exported)==s
+   await page.locator('#import').set_input_files({'name':'urban.json','mimeType':'application/json','buffer':exported.encode()})
+   assert await ready(page)==s
+   s=await ready(page)
    await shot(page,f'{width}-kamer.png');await shot(page,f'{width}-materialen.png','.room-stage')
    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    await page.reload();assert await ready(page)==s
@@ -69,7 +85,7 @@ async def main():
     await page.locator('#room-mode').select_option(mode);await ready(page)
     assert await page.locator('#objects [data-instance]').count()==10
     assert not await page.locator('#world [id*="urban"]').count()
-   await page.close();print(f'{width}px: winkel, aankoop, 12 rotaties, plaatsen, touchselectie, verplaatsen, opbergen, herladen, proefafscherming en Cozy/Gaming OK',flush=True)
+   await page.close();print(f'{width}px: winkel, aankoop, 24 rotaties, plaatsen, touchselectie, verplaatsen, opbergen, herladen, proefafscherming en Cozy/Gaming OK',flush=True)
   await browser.close()
  assert not errors,errors
 asyncio.run(main())

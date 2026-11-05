@@ -42,6 +42,39 @@
         "assets/urban-trial/urban-sofa-2.svg",
         "assets/urban-trial/urban-sofa-3.svg"
       ]
+    },
+    "urban-bed": {
+      "width": 1,
+      "depth": 2,
+      "height": 66,
+      "views": [
+        "assets/urban-trial/urban-bed-0.svg",
+        "assets/urban-trial/urban-bed-1.svg",
+        "assets/urban-trial/urban-bed-2.svg",
+        "assets/urban-trial/urban-bed-3.svg"
+      ]
+    },
+    "urban-chair": {
+      "width": 1,
+      "depth": 1,
+      "height": 79,
+      "views": [
+        "assets/urban-trial/urban-chair-0.svg",
+        "assets/urban-trial/urban-chair-1.svg",
+        "assets/urban-trial/urban-chair-2.svg",
+        "assets/urban-trial/urban-chair-3.svg"
+      ]
+    },
+    "urban-rug": {
+      "width": 3,
+      "depth": 2,
+      "height": 3,
+      "views": [
+        "assets/urban-trial/urban-rug-0.svg",
+        "assets/urban-trial/urban-rug-1.svg",
+        "assets/urban-trial/urban-rug-2.svg",
+        "assets/urban-trial/urban-rug-3.svg"
+      ]
     }
   }
 }

@@ -1,6 +1,8 @@
 # Urban & Street — uitvoeringskader
 
-Status 4 november 2026: **werkende, technisch herstelde proef; uitsluitend via `?urbanproef=1`**. Actuele resultaten en visuele grenzen staan in [beoordeling.md](beoordeling.md). De onderstaande oorspronkelijke opdracht blijft als kader bewaard.
+Status ronde 2, 5 november 2026: zie [ronde-2/beoordeling.md](ronde-2/beoordeling.md) en [PR #347](https://github.com/jtreinders/Oefenlab/pull/347). Bed, stoel en vloerkleed zijn toegevoegd aan de afgeschermde proef. Ronde 3 start pas na volledige technische afronding en merge.
+
+Historische status 4 november 2026: **werkende, technisch herstelde proef; uitsluitend via `?urbanproef=1`**. Actuele resultaten en visuele grenzen staan in [beoordeling.md](beoordeling.md). De onderstaande oorspronkelijke opdracht blijft als kader bewaard.
 
 ## Oorspronkelijke nulmeting, 1 november 2026
 - `site/wiskunde/rekenhuis/config.mjs` bevat alleen actieve cataloguscollecties `cozy-nature` en `hardcore-gaming`. `urban-street` bestaat **niet** als actieve collectie. De lijst `styles` bevat wel meer historische labels, maar dat zijn geen koopbare Urban-artikelen.

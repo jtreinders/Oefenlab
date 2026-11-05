@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {catalog,product} from '../../../site/wiskunde/rekenhuis/config.mjs';
 import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
 
-test('Urban heeft drie afzonderlijke artikelen met vier aanzichten',()=>{
+test('Urban heeft zes afzonderlijke artikelen met vier aanzichten',()=>{
  const items=catalog.filter(item=>item.style==='urban-street');
- assert.equal(items.length,3);
+ assert.equal(items.length,6);
  for(const item of items){assert.equal(item.visual.views.length,4);assert.equal(item.rotations.length,4);}
  assert.equal(product('desk').style,'cozy-nature');
 });
@@ -63,4 +63,27 @@ test('Urban-materiaal blijft proefgebonden; Gaming en Cozy-schillen blijven geli
  assert.match(shell,/#ad513c/);assert.match(shell,/#858789/);assert.match(shell,/#39434a/);assert.match(shell,/#9c6744/);
  assert.match(shell,/urban-north-1-91/);assert.match(shell,/door-threshold/);
  assert.doesNotMatch(shell,/NaN|undefined/);
+});
+
+import {fits} from '../../../site/wiskunde/rekenhuis/world.mjs';
+import {orderedInstances} from '../../../site/wiskunde/rekenhuis/renderer.mjs';
+test('Ronde 2: prijzen, voetafdruk, vier rotaties en vloerlaag blijven stabiel',()=>{
+ const s=newGame();for(let n=0;n<3;n++)reward(s,simulate());
+ const start=s.coins;
+ const ids=['urban-bed','urban-chair','urban-rug'];
+ const owned=ids.map((id,n)=>buy(s,id,`round2-${n}`));
+ assert.equal(s.coins,start-35);
+ for(const [n,id]of ids.entries()){
+  const p=product(id);assert.deepEqual([p.price,p.width,p.depth],[[18,1,2],[9,1,1],[8,3,2]][n]);
+  for(const r of [0,1,2,3]){place(s,owned[n],'room-1',1,1,r);assert.deepEqual(importGame(exportGame(s)),s);store(s,owned[n]);}
+ }
+ place(s,owned[2],'room-1',1,1,0);
+ place(s,owned[0],'room-1',1,1,0);
+ assert.equal(fits(s,s.inventory[1],'room-1',1,1,0),false);
+ place(s,owned[1],'room-1',3,1,0);
+ const secondRug=buy(s,'urban-rug','round2-second-rug');
+ assert.equal(fits(s,s.inventory.find(i=>i.id===secondRug),'room-1',1,1,0),false);
+ assert.equal(product('urban-rug').layer,'floor');
+ assert.equal(orderedInstances(s.inventory)[0].catalogId,'urban-rug');
+ assert.deepEqual(importGame(exportGame(s)),s);
 });
