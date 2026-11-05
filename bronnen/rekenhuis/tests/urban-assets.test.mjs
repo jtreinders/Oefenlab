@@ -5,9 +5,9 @@ import {product} from '../../../site/wiskunde/rekenhuis/config.mjs';
 
 const base=new URL('../../../site/wiskunde/rekenhuis/assets/urban-trial/',import.meta.url);
 const manifest=JSON.parse(await readFile(new URL('illustrations.json',base),'utf8'));
-const expected=['urban-desk','urban-shelf','urban-sofa'];
+const expected=['urban-bed','urban-chair','urban-desk','urban-rug','urban-shelf','urban-sofa'];
 
-test('Urban & Street: drie losse modellen met vier aanzichten',async()=>{
+test('Urban & Street: zes losse modellen met vier aanzichten',async()=>{
  assert.equal(manifest.profile,'urban-trial');
  assert.deepEqual(manifest.size,{width:320,height:320});
  assert.deepEqual(manifest.anchor,{x:160,y:180});
@@ -29,4 +29,9 @@ test('Urban & Street: drie losse modellen met vier aanzichten',async()=>{
   }
   assert.equal(new Set(drawings).size,4,`${id}: vier verschillende geometrische aanzichten`);
  }
+});
+
+import {execFileSync} from 'node:child_process';
+test('Urban-assets komen exact uit de bron-generator',()=>{
+ execFileSync(process.execPath,[new URL('../assets/generate-urban.mjs',import.meta.url).pathname,'--check']);
 });
