@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewegingslab</title>
+<meta name="description" content="Maak een stroboscoopfoto van een beweging, teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:0;touch-action:auto}
+#scene,#grafiek{display:block;width:100%;height:auto;background:#fbfcfe}
+#scene{border-bottom:1px solid var(--line)}
+.scenetxt{font-size:15px;fill:#1d2433}
+.as text{font-size:14px;fill:#1d2433}
+.as .lbl{font-weight:700}
+.bedien{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}
+.bedien label{font-size:.9rem;display:flex;align-items:center;gap:6px}
+.bedien input[type=range]{flex:1 1 160px;min-height:44px;accent-color:var(--vak)}
+.bedien select{min-height:44px;border:2px solid var(--line);border-radius:8px;font:inherit;background:#fff;padding:0 6px}
+.uitlees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 12px 8px;font-variant-numeric:tabular-nums}
+.uitlees div{border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff;font-size:.9rem}
+.uitlees b{display:block;font-size:1.1rem}
+.gkeus{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 12px 0}
+.gkeus button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 .9em;font:inherit;font-weight:700;cursor:pointer}
+.gkeus button[aria-pressed=true]{background:var(--vak);border-color:var(--vak);color:#fff}
+.meettabel{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.95rem}
+.meettabel th,.meettabel td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right}
+.meettabel th:first-child,.meettabel td:first-child{text-align:left}
+.meettabel tr.nieuw td{background:var(--vak-soft)}
+.schuif{display:grid;gap:2px;margin:6px 0}
+.schuif span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:700}
+.schuif input{width:100%;min-height:40px;accent-color:var(--vak)}
+.formule{font-size:1.15rem;font-weight:700;background:var(--vak-soft);border-radius:8px;padding:6px 10px;display:inline-block}
+.drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.drie div{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;font-size:.9rem}
+@media (max-width:880px){body.vraag-actief .stage{height:auto}.uitlees{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Bewegingslab <small>snelheid, versnelling en grafieken</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=bewegingslab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De beweging en de grafiek">
+      <div class="stage" id="stage">
+        <svg id="scene" viewBox="0 0 800 320" role="img" aria-label="De beweging met een stroboscoopfoto"></svg>
+        <div class="bedien">
+          <button type="button" class="btn" id="speel">▶ Afspelen</button>
+          <button type="button" class="btn sec" id="opnieuw">Opnieuw</button>
+          <label>Tempo <select id="tempo"><option value="1">gewoon</option><option value=".5">½ × (vertraagd)</option><option value=".25">¼ × (vertraagd)</option></select></label>
+          <label style="flex:1 1 100%">Terugkijken <input type="range" id="terug" min="0" max="5" step="0.01" value="0" aria-label="Tijd in de opname"><output id="terugt">0,00 s</output></label>
+        </div>
+        <div class="uitlees" id="uitlees" aria-live="off"></div>
+        <div class="gkeus" role="group" aria-label="Kies de grafiek">
+          <span class="small">Grafiek:</span>
+          <button type="button" data-g="st" aria-pressed="true">(s,t)</button>
+          <button type="button" data-g="vt" aria-pressed="false">(v,t)</button>
+          <button type="button" data-g="at" aria-pressed="false">(a,t)</button>
+        </div>
+        <svg id="grafiek" viewBox="0 0 800 300" role="img" aria-label="Grafiek van de beweging"></svg>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en bronnen</summary>
+    <p><b>Aansluiting.</b> Nova natuurkunde 4 vmbo-GT (TL), H15 Bewegingen: §15.1 bewegingen onderzoeken (stroboscopische foto, video, tabel, (s,t)-diagram, v<sub>gem</sub> = s/t, m/s ↔ km/h), §15.2 snelheid en versnelling ((v,t)-diagram, eenparig, versnelling a = Δv/t), §15.3 eenparig versneld (v<sub>e</sub> = v<sub>b</sub> + a·t, s = v<sub>gem</sub>·t, luchtkussenbaan, valbeweging met g = 9,8 m/s², in opdrachten 10 m/s²), §15.4 eenparig vertraagd (vertraging, v<sub>e</sub> = v<sub>b</sub> − a·t). De stopafstand van §15.4 staat in het Verkeerslab. Op verzoek is ook een (a,t)-diagram toegevoegd.</p>
+    <p><b>Model.</b> Beweging langs een rechte lijn met constante versnelling. Een vertraagde beweging stopt bij v = 0 en blijft daarna stilstaan. Geen luchtweerstand. De voertuigen zijn voor de leesbaarheid vergroot getekend; de afstanden langs de meetlat kloppen met het model. De rode streep onder elke foto is het meetpunt.</p>
+    <p><b>Stroboscoop.</b> Bij elke flits wordt het beeld even wit; daarna blijft de positie van dat moment als foto staan, terwijl het voertuig doorrijdt. Met "minder beweging" verschijnen de foto's zonder flits. De tijd tussen de flitsen is in te stellen bij Vrij proberen.</p>
+    <p><b>Leerpad.</b> Tien onderdelen, rondes van 6 opgaven, 5 foutloos = beheerst. Vragen hebben stappen; de hulp past zich aan. Voortgang alleen in deze browser (<code>bewegingslab-voortgang</code>).</p>
+  </details>
+  <nav class="row small" aria-label="Andere apps"><a href="../verkeerslab.html">Verkeerslab: reageren en remmen</a></nav>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
