@@ -105,3 +105,27 @@ Aanvullende snelle controle: `node bronnen/weerlab/tests/wereld.mjs`. Browsercon
 Wijzig je een tekenaar die het gematigde voorbeeld gebruikt, controleer dan dat dat beeld pixelgelijk blijft (zie `overdracht/weerlab/fase-a4b/ARCHITECTUUR.md` §3). Snelle controle: `node bronnen/weerlab/tests/scene.mjs`.
 
 Regio's: `beeld/regioscenes.mjs` (profielen), `beeld/procedureel.mjs` (hoogteveld, water, planten, bodem), `beeld/regiobeeld.mjs` (weergave in de atlas), `didactiek/regio.mjs` (teksten). De regiopagina is `wereld.html#regio=<id>`. Snelle controle: `node bronnen/weerlab/tests/regio.mjs`.
+
+
+## Publicatieregressie regio’s (5 november 2026)
+
+`python3 bronnen/weerlab/tests/regio-browser.py` start zelf een lokale server op
+poort 8783. De proef controleert alle vijf regio’s, zomer/winter in Griekenland en
+Canada, afzonderlijke landschapslagen, vergelijken zonder horizontale overflow,
+terugnavigatie, Canadese jaarbediening en het oorspronkelijke A3.1-landschap op
+390, 768 en 1280 px. Canada gebruikt juli (zomer) en februari (winter) uit het
+bestaande sneeuwmodel. Screenshots en `results.json` staan standaard in
+`/tmp/weerlab-regiomatrix`; kies een andere map met `WEERLAB_BROWSER_OUT`.
+Chromium gebruikt waar beschikbaar de systeembrowser. Firefox en WebKit worden
+alleen uitgevoerd als hun Playwright-binaries aanwezig zijn; ontbrekende browsers
+worden expliciet als overgeslagen gerapporteerd. De meting `render_ms` omvat
+navigatie, landschap, lettertypen en beelddecodering; heap is uitsluitend de
+JavaScript-heap, geen volledig proces- of GPU-geheugen. Dit is geen meting op een
+fysieke telefoon.
+
+De oude browserproeven blijven nodig voor de volledige regressie. Gebruik
+`regressie-a4a.py normaal`, `proef`, `a3` en `a31` om de historische A2/A3-archieven
+te behouden. Ook die helper schrijft naar bestaande A4a-uitvoermappen: commit
+gegenereerde historische screenshots niet opnieuw. `card.py`, `rapport.mjs` en
+`maak-werelddata.py` zijn uitvoergeneratoren, geen aanvullende acceptatietests;
+vernieuw kaartplaatje of brondata alleen wanneer dat inhoudelijk nodig is.
