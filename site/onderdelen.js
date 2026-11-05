@@ -217,6 +217,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/verkeerslab.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "beweging",
+    titel: "Kracht-en-bewegingslab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
+    soort: "Simulatie",
+    tekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder.",
+    plaatje: "img/kracht-en-beweging.jpg",
+    bestand: "natuurkunde/kracht-en-beweging/"
+  },
+  {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten tekenen",
     schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "beta",

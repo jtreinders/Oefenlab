@@ -18,6 +18,7 @@
      fase = afstand / paslengte.
    - remlicht:true laat de achterlichten oplichten; vaart:0…1 tekent fartlijnen achter het voertuig.
    - wielblur:0…1 maakt de spaken onscherp bij hoge snelheid (zo lijken snelle wielen niet stil te staan).
+   - stroomlijn: fietser gebukt:true, auto dakkoffer:true, vrachtwagen spoiler:true.
    Alle tekeningen zijn gewone SVG-tekst: geen afbeeldingen van buiten, geen merknamen.
    ===================================================================== */
 
@@ -90,7 +91,8 @@ const TEKEN = {
       `<path d="M80 -40 Q90 -38 91 -30 L82 -30 Z" fill="#fff6c8" stroke="${INK}" stroke-width="1.2"/>` +
       `<rect x="-92" y="-40" width="7" height="11" rx="2" fill="${o.remlicht ? '#ff2a1a' : '#9c1c18'}" stroke="${INK}" stroke-width="1"/>` + (o.remlicht ? `<circle cx="-96" cy="-34" r="11" fill="#ff3b2a" opacity=".35"/>` : '') +
       `<rect x="-92" y="-20" width="184" height="8" rx="3" fill="#3a3f47"/>` +
-      wiel(-56, -15, 16, w) + wiel(58, -15, 16, w);
+      wiel(-56, -15, 16, w) + wiel(58, -15, 16, w) +
+      (o.dakkoffer ? `<path d="M-38 -79 L-34 -92 Q-30 -98 -18 -98 H24 Q34 -98 36 -88 L38 -79 Z" fill="#2b2e33" stroke="${INK}" stroke-width="1.8"/><path d="M-30 -92 H30" stroke="#5b616b" stroke-width="2"/>` : '');
   },
   vrachtwagen(o) {
     const k = o.kleur || '#1d4fd8', w = o.wiel || 0;
@@ -100,7 +102,8 @@ const TEKEN = {
       `<path d="M96 -96 L114 -96 Q126 -94 134 -70 L96 -70 Z" fill="url(#vt-glas)" stroke="${INK}" stroke-width="1.6"/><rect x="142" y="-48" width="8" height="10" rx="2" fill="#fff6c8" stroke="${INK}"/>` +
       `<rect x="-152" y="-40" width="6" height="12" rx="2" fill="${o.remlicht ? '#ff2a1a' : '#9c1c18'}" stroke="${INK}"/>` +
       `<rect x="-150" y="-26" width="300" height="8" rx="3" fill="#3a3f47"/>` +
-      wiel(-118, -16, 17, w) + wiel(-82, -16, 17, w) + wiel(110, -16, 17, w);
+      wiel(-118, -16, 17, w) + wiel(-82, -16, 17, w) + wiel(110, -16, 17, w) +
+      (o.spoiler ? `<path d="M100 -103 Q86 -124 52 -122 L52 -116 Q80 -116 92 -103 Z" fill="${k}" stroke="${INK}" stroke-width="1.8"/><path d="M100 -103 Q86 -124 52 -122 L52 -116 Q80 -116 92 -103 Z" fill="url(#vt-lak)"/>` : '');
   },
   trekker(o) {
     const w = o.wiel || 0;
@@ -151,9 +154,11 @@ const TEKEN = {
     s += `<path d="M${A.x} ${A.y} L${T.x} ${T.y} L${zadel.x} ${zadel.y + 6} Z M${T.x} ${T.y} L${stuur.x - 4} ${stuur.y + 12} L${zadel.x} ${zadel.y + 6} M${stuur.x - 4} ${stuur.y + 12} L${B.x} ${B.y}" stroke="${k}" stroke-width="5" fill="none" stroke-linejoin="round"/>`;
     s += `<path d="M${zadel.x - 10} ${zadel.y + 2} H${zadel.x + 8}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M${stuur.x - 4} ${stuur.y + 4} L${stuur.x + 6} ${stuur.y} Q${stuur.x + 14} ${stuur.y + 2} ${stuur.x + 10} ${stuur.y + 10}" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
     s += `<circle cx="${T.x}" cy="${T.y}" r="6" fill="#c3ccd8" stroke="${INK}" stroke-width="1.5"/>` + ped.map(p => `<line x1="${T.x}" y1="${T.y}" x2="${f(p.x)}" y2="${f(p.y)}" stroke="${INK}" stroke-width="3"/>`).join('');
-    s += `<path d="M${heup.x} ${heup.y} Q${heup.x + 14} ${heup.y - 30} ${stuur.x - 8} ${stuur.y - 30}" stroke="#d1124e" stroke-width="16" stroke-linecap="round" fill="none"/>`;
-    s += `<path d="M${stuur.x - 12} ${stuur.y - 30} L${stuur.x + 6} ${stuur.y - 4}" stroke="url(#vt-huid)" stroke-width="6" stroke-linecap="round"/>`;
-    s += `<circle cx="${stuur.x - 2}" cy="${stuur.y - 44}" r="10" fill="url(#vt-huid)" stroke="${INK}" stroke-width="1.5"/><path d="M${stuur.x - 14} ${stuur.y - 46} Q${stuur.x - 4} ${stuur.y - 62} ${stuur.x + 10} ${stuur.y - 48} Z" fill="#f2c230" stroke="${INK}" stroke-width="1.5"/>`;
+    /* rechtop of gebukt (gestroomlijnd): de romp kantelt naar voren */
+    const sch = o.gebukt ? {x: stuur.x + 2, y: stuur.y - 14} : {x: stuur.x - 8, y: stuur.y - 30}, ho = o.gebukt ? {x: stuur.x + 14, y: stuur.y - 24} : {x: stuur.x - 2, y: stuur.y - 44};
+    s += `<path d="M${heup.x} ${heup.y} Q${heup.x + (o.gebukt ? 20 : 14)} ${heup.y - (o.gebukt ? 22 : 30)} ${sch.x} ${sch.y}" stroke="#d1124e" stroke-width="16" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="M${sch.x - 4} ${sch.y} L${stuur.x + 6} ${stuur.y - 4}" stroke="url(#vt-huid)" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<circle cx="${ho.x}" cy="${ho.y}" r="10" fill="url(#vt-huid)" stroke="${INK}" stroke-width="1.5"/><path d="M${ho.x - 12} ${ho.y - 2} Q${ho.x - 2} ${ho.y - 18} ${ho.x + 12} ${ho.y - 4} Z" fill="#f2c230" stroke="${INK}" stroke-width="1.5"/>`;
     s += been(ped[0], false);
     return s;
   },
@@ -201,14 +206,20 @@ const TEKEN = {
     return `<g transform="translate(0 ${-r})"><circle r="${r}" fill="${k}" stroke="${INK}" stroke-width="2"/><g transform="rotate(${f(a)})"><path d="M${-r} 0 Q0 ${-r * .5} ${r} 0 M0 ${-r} Q${r * .5} 0 0 ${r}" stroke="${INK}" stroke-width="1.6" fill="none" opacity=".75"/></g><circle r="${r}" fill="url(#vt-bal)"/></g>`;
   },
   skateboarder(o) {
+    /* door de knieën gezakt, armen uit voor evenwicht; plank met kicktails, trucks en wieltjes */
     const w = o.wiel || 0, k = o.kleur || '#6d28d9';
-    return schaduw(36, 5) + fart(-36, 110, o.vaart) +
-      `<path d="M-38 -12 Q-42 -16 -36 -16 H36 Q42 -16 38 -12 Z" fill="#c6a06a" stroke="${INK}" stroke-width="1.8"/>` +
-      wiel(-24, -6, 6, w, {spaken: 3, band: 2, profiel: false}) + wiel(24, -6, 6, w, {spaken: 3, band: 2, profiel: false}) +
-      `<path d="M-14 -16 L-10 -42 L2 -60 M14 -16 L16 -40 L2 -60" stroke="#22304a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
-      `<path d="M-4 -60 Q-6 -84 4 -96 L14 -92 Q18 -76 10 -58 Z" fill="${k}" stroke="${INK}" stroke-width="1.6"/>` +
-      `<path d="M6 -88 L-18 -74 M10 -88 L34 -80" stroke="url(#vt-huid)" stroke-width="6" stroke-linecap="round"/>` +
-      `<circle cx="10" cy="-106" r="10" fill="url(#vt-huid)" stroke="${INK}" stroke-width="1.5"/><path d="M-1 -108 Q8 -122 21 -108 Z" fill="#1d4fd8" stroke="${INK}" stroke-width="1.5"/>`;
+    let s = schaduw(36, 5) + fart(-40, 110, o.vaart);
+    s += `<path d="M-22 -9 h10 l-3 -5 h-4 Z M12 -9 h10 l-3 -5 h-4 Z" fill="#9aa6b6" stroke="${INK}" stroke-width="1"/>`;
+    s += wiel(-17, -6, 6, w, {spaken: 3, band: 2, profiel: false}) + wiel(17, -6, 6, w, {spaken: 3, band: 2, profiel: false});
+    s += `<path d="M-46 -24 Q-44 -15 -34 -15 H34 Q44 -15 46 -24 Q42 -19 34 -19 H-34 Q-42 -19 -46 -24 Z" fill="#c6a06a" stroke="${INK}" stroke-width="1.8"/><path d="M-34 -18 H34" stroke="#1d2433" stroke-width="1.6" opacity=".55"/>`;
+    const been = (hx, kx, ky, ax, achter) => `<path d="M${hx} -62 L${kx} ${ky} L${ax} -24" stroke="${achter ? '#22304a' : '#2f3a4f'}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    s += been(-2, -20, -42, -18, true) + `<path d="M-28 -21 Q-28 -27 -20 -27 H-10 Q-6 -27 -6 -21 Z" fill="#3a3f47" stroke="${INK}" stroke-width="1"/>`;
+    s += `<path d="M2 -94 L-14 -82 L-30 -90" stroke="#b88566" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    s += `<path d="M-8 -60 Q-12 -82 -2 -100 Q8 -104 16 -98 Q20 -80 10 -60 Z" fill="${k}" stroke="${INK}" stroke-width="1.6"/><path d="M-8 -60 Q-12 -82 -2 -100 Q8 -104 16 -98 Q20 -80 10 -60 Z" fill="url(#vt-lak)" opacity=".6"/>`;
+    s += been(4, 20, -44, 16, false) + `<path d="M8 -21 Q8 -27 16 -27 H26 Q30 -27 30 -21 Z" fill="#1d2433" stroke="${INK}" stroke-width="1"/>`;
+    s += `<path d="M10 -94 L26 -84 L42 -92" stroke="url(#vt-huid)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    s += `<circle cx="10" cy="-114" r="11" fill="url(#vt-huid)" stroke="${INK}" stroke-width="1.5"/><path d="M-2 -114 Q-2 -130 11 -130 Q24 -130 23 -116 Q12 -120 -2 -114 Z" fill="#1d4fd8" stroke="${INK}" stroke-width="1.5"/><path d="M0 -114 L4 -104" stroke="${INK}" stroke-width="1.2"/><circle cx="16" cy="-112" r="1.6" fill="${INK}"/>`;
+    return s;
   }
 };
 
