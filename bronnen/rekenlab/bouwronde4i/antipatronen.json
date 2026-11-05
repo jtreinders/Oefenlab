@@ -1,0 +1,40 @@
+[
+  {
+    "variant": "vergelijk",
+    "trials": 3000,
+    "leakingCombinationOrReasonOptionsRemoved": 3000,
+    "suitableCounts": {
+      "0": 726,
+      "1": 729,
+      "2": 774,
+      "3": 771
+    },
+    "blindStrategies": {
+      "allYes": 0,
+      "allNo": 0,
+      "firstOnly": 0,
+      "secondResolution": 0
+    },
+    "decisionOnlyUniformBinaryBaselineExpectedCorrect": 5.859375,
+    "baselineLimitation": "Beslissingen zijn gecorreleerd; deze binaire baseline is alleen beschrijvend en geldt NIET voor het volledige antwoord met eigen getallen."
+  },
+  {
+    "variant": "beste",
+    "trials": 3000,
+    "leakingCombinationOrReasonOptionsRemoved": 3000,
+    "suitableCounts": {
+      "0": 726,
+      "1": 729,
+      "2": 774,
+      "3": 771
+    },
+    "blindStrategies": {
+      "allYes": 0,
+      "allNo": 0,
+      "firstOnly": 0,
+      "secondResolution": 0
+    },
+    "decisionOnlyUniformBinaryBaselineExpectedCorrect": 0.732421875,
+    "baselineLimitation": "Beslissingen zijn gecorreleerd; deze binaire baseline is alleen beschrijvend en geldt NIET voor het volledige antwoord met eigen getallen."
+  }
+]

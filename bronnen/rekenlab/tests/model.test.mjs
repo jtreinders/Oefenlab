@@ -38,3 +38,6 @@ import '../bouwronde4e-integratie/runtime.test.mjs';
 import './measure-compat.test.mjs';
 import '../bouwronde4e-integratie/beloningen.test.mjs';
 import '../bouwronde4e-integratie/planner-seeds.test.mjs';
+
+// Inactieve instrument- en bewijsproef; geen productieplannerwijziging.
+import "../bouwronde4i/tests/model.test.mjs";
