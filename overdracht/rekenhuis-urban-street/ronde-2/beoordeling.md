@@ -37,7 +37,7 @@ Dit zijn directe Chromium-screenshots, zonder beeldbewerking. De drie volledige 
 
 De eerste aangepaste Urban-browserrun stopte op een fout in het testscript (deselecteren na import had geen selectie meer); dit is hersteld en de definitieve volledige run slaagt. De visuele review vond bovendien een bedekt kussen en gedeeltelijk verdwenen kleedstrepen; beide tekenfouten zijn vóór de definitieve beelden hersteld.
 
-**PR #347:** lokale acceptatie compleet; GitHub Actions en definitieve mergecontrole volgen. Geen productiepublicatie.
+**PR #347:** gemerged als `a73059c`; relevante bestanden op main gelijk aan geaccepteerde head `c64d298`. [Algemene CI](https://github.com/jtreinders/Oefenlab/actions/runs/42124872769) en [Rekenhuis-CI](https://github.com/jtreinders/Oefenlab/actions/runs/42124872741) geslaagd. Geen productiepublicatie.
 
 De definitieve beelden zijn visueel bekeken op alle drie breedtes; alle twaalf nieuwe aanzichten zijn naast elkaar beoordeeld. Ankers blijven gelijk, bed/kussen en stoelrug draaien mee, het patroon blijft zichtbaar op de vloer. Geen logische overlap tussen meubels; bij de gecombineerde opstelling bedekt de kast vanuit de vaste kijkrichting een deel van het bureau. Alle objecten zijn daarom ook los vastgelegd. De schil is rustig en industrieel, maar beton, hout, staal en stof missen nog de fijnere textuur en lichtkwaliteit van het concept. Safari/Firefox en echte mobiele hardware zijn niet getest.
 
