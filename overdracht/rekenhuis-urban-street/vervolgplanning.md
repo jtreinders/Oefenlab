@@ -1,5 +1,7 @@
 # Urban & Street — overdracht en voorstel ronde 4
 
+Uitvoering van de hierna beschreven huisreparatie en tweede indeling: [resultaten ronde 4](ronde-4/resultaten.md). De overige materiaal- en catalogusvoorstellen hieronder zijn niet uitgevoerd.
+
 6 november 2026. **Ronde 2 en ronde 3 zijn afgerond en gemerged. Ronde 4 is niet gebouwd. Geen productiepublicatie uitgevoerd.** Deze overdracht is gebaseerd op de actuele GitHub-main, niet op oudere workspace-zipbestanden of ontbrekende chatbeelden.
 
 ## 1. Actuele staat en vrijgave
