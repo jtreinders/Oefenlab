@@ -5,9 +5,9 @@ import {product} from '../../../site/wiskunde/rekenhuis/config.mjs';
 
 const base=new URL('../../../site/wiskunde/rekenhuis/assets/urban-trial/',import.meta.url);
 const manifest=JSON.parse(await readFile(new URL('illustrations.json',base),'utf8'));
-const expected=['urban-bed','urban-chair','urban-desk','urban-rug','urban-shelf','urban-sofa'];
+const expected=['urban-bed','urban-chair','urban-desk','urban-floor-lamp','urban-rug','urban-shelf','urban-skateboard','urban-sofa','urban-sport-poster'];
 
-test('Urban & Street: zes losse modellen met vier aanzichten',async()=>{
+test('Urban & Street: negen losse modellen met vier aanzichten',async()=>{
  assert.equal(manifest.profile,'urban-trial');
  assert.deepEqual(manifest.size,{width:320,height:320});
  assert.deepEqual(manifest.anchor,{x:160,y:180});

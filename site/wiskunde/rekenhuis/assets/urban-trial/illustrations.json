@@ -75,6 +75,39 @@
         "assets/urban-trial/urban-rug-2.svg",
         "assets/urban-trial/urban-rug-3.svg"
       ]
+    },
+    "urban-skateboard": {
+      "width": 1,
+      "depth": 1,
+      "height": 12,
+      "views": [
+        "assets/urban-trial/urban-skateboard-0.svg",
+        "assets/urban-trial/urban-skateboard-1.svg",
+        "assets/urban-trial/urban-skateboard-2.svg",
+        "assets/urban-trial/urban-skateboard-3.svg"
+      ]
+    },
+    "urban-sport-poster": {
+      "width": 2,
+      "depth": 1,
+      "height": 115,
+      "views": [
+        "assets/urban-trial/urban-sport-poster-0.svg",
+        "assets/urban-trial/urban-sport-poster-1.svg",
+        "assets/urban-trial/urban-sport-poster-2.svg",
+        "assets/urban-trial/urban-sport-poster-3.svg"
+      ]
+    },
+    "urban-floor-lamp": {
+      "width": 1,
+      "depth": 1,
+      "height": 124,
+      "views": [
+        "assets/urban-trial/urban-floor-lamp-0.svg",
+        "assets/urban-trial/urban-floor-lamp-1.svg",
+        "assets/urban-trial/urban-floor-lamp-2.svg",
+        "assets/urban-trial/urban-floor-lamp-3.svg"
+      ]
     }
   }
 }

@@ -1,5 +1,7 @@
 # Urban & Street — technische en visuele beoordeling
 
+**Vervolg ronde 3:** zie [de actuele vergelijking en voorbeeldkamer](ronde-3/beoordeling.md).
+
 **Vervolg 5 november 2026:** ronde 2 met bed, stoel en kleed staat in [PR #347](https://github.com/jtreinders/Oefenlab/pull/347). Zie [de actuele ronde-2-beoordeling](ronde-2/beoordeling.md) voor status, tests en beelden. De onderstaande beoordeling is de historische basis van PR #324.
 
 4 november 2026. PR #324; branch `design/rekenhuis-urban-street-20261101`. Beoordeeld als **afgeschermde proef met drie meubels**, niet als voltooide collectie. Geen zelfstandige productiepublicatie.

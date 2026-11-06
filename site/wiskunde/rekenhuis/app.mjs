@@ -2,6 +2,7 @@ import {factorText,multiplierBps} from './permanent-bonus.mjs';
 import {renderAlbum} from './album-ui.mjs';
 import {updateGame,receiveResult,mergeRewardHistory} from './transactions.mjs';
 import {GARDEN_KEY,gardenIds,loadGardenTrial} from './garden-review.mjs';
+import {URBAN_DEMO_KEY,loadUrbanExample} from './urban-review.mjs';
 import {catalog,product,rules,collections,categories,catalogCollections} from './config.mjs';
 import {simulate} from './results.mjs';
 import {activate} from './boosters.mjs';
@@ -23,16 +24,17 @@ import {applyTreeQuality,treeThumbnails} from './tree-quality.mjs';
 const gardenTrial=new URLSearchParams(location.search).get('tuinproef')==='1';
 const cozyTrial=new URLSearchParams(location.search).get('cozyproef')==='1';
 const urbanTrial=new URLSearchParams(location.search).get('urbanproef')==='1';
+const urbanExample=urbanTrial&&!gardenTrial&&new URLSearchParams(location.search).get('urbanvoorbeeld')==='1';
 const profile=urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
 const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
 const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
 const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
 const $=id=>document.getElementById(id);
-if(urbanTrial){const option=document.createElement('option');option.value='urban-street';option.textContent='Urban & Street';$('filter-style').append(option);}
+if(urbanTrial){const option=document.createElement('option');option.value='urban-street';option.textContent='Urban & Street';$('filter-style').append(option);$('room-style').querySelector('option[value="cozy-nature"]').textContent='Urban & Street';}
 
 let storage;try{storage=window.localStorage;}catch{}
-const loaded=gardenTrial?loadGardenTrial(storage):load(storage);
-const gameKey=gardenTrial?GARDEN_KEY:KEY;
+const loaded=urbanExample?loadUrbanExample(storage):gardenTrial?loadGardenTrial(storage):load(storage);
+const gameKey=urbanExample?URBAN_DEMO_KEY:gardenTrial?GARDEN_KEY:KEY;
 let state=loaded.state,writable=loaded.writable,selected=null,rotation=0,lastResult=null,externalChange=false;
 let expectedRaw;try{expectedRaw=storage.getItem(gameKey);}catch{}
 const shopProgress=document.createElement('p');shopProgress.id='shop-progress';shopProgress.className='shop-progress';shopProgress.setAttribute('role','status');shopProgress.textContent='Aankoop verwerken…';shopProgress.hidden=true;document.querySelector('main').before(shopProgress);
@@ -85,7 +87,7 @@ function button(label,fn,key=label){const b=document.createElement('button');b.c
 function renderSceneOnly(){if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode,profile});else if(overview())renderHouse($('world'),state,camera,profile);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden,profile});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});if((treeTrial||treeCandidate)&&outside())applyTreeQuality($('world'),state,{allGardens:treeCandidate});$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
 function sceneSoon(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;renderSceneOnly();});}
 function setPreview(p){if(!p||!chosen()||overview()){preview=null;}else preview={...p,valid:outside()?fitsOutdoor(state,chosen(),p.x,p.y,rotation):fits(board(),chosen(),roomId(),p.x,p.y,rotation)};sceneSoon();}
-function select(id){const i=activeItems().find(i=>i.id===id);if(!i)return;if(!outside()&&state.design.mode==='own'&&(overview()||i.placement&&i.placement.roomId!==roomId()))openRoom(i.placement?.roomId??roomId());draft=null;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+' gekozen. Versleep het of kies een vrije tegel.');}
+function select(id){const i=activeItems().find(i=>i.id===id);if(!i)return;if(!outside()&&state.design.mode==='own'&&(overview()||i.placement&&i.placement.roomId!==roomId()))openRoom(i.placement?.roomId??roomId());draft=null;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+(product(i.catalogId).avoidWindows?' gekozen. Kies een achterwand zonder raam. Naar de andere wand? Berg de poster op, draai hem en kies een nieuwe plek.':' gekozen. Versleep het of kies een vrije tegel.'));}
 async function choose(x,y){if(!selected||overview()){tell('Kies eerst een object in de kamer, winkel of inventaris.',true);return;}const pending=draft;const tx=await transact(s=>outside()?(pending?startProject(s,pending.catalogId,pending.projectId,x,y,rotation):placeOutdoor(s,selected,x,y,rotation)):place(workspace(s),selected,roomId(),x,y,rotation));if(tx.ok){if(pending){draft=null;selected=tx.result;render();}preview=null;tell(pending?'Eerste bouwfase betaald en gebouwd. Selecteer het project om verder te bouwen.':'Object geplaatst. Je kunt het opnieuw verplaatsen.');}return tx.ok;}
 function setMode(mode){draft=null;selected=null;preview=null;panMode=false;cell=mode==='own'&&state.design.estate.view==='estate'?{x:zone().x,y:zone().y}:{x:0,y:0};camera={...savedCamera({...state,design:{...state.design,mode}})};transact(s=>{s.design.mode=mode;});}
 function openPanel(kind){
@@ -171,8 +173,11 @@ function render(){
  $('world').setAttribute('aria-label',outside()?'Isometrisch landgoed':'Isometrische kamer');
  document.querySelector('.coordinate-details').hidden=overview();
  document.querySelector('.coordinate-details > p').textContent=outside()?'Tab naar het perceel en gebruik de pijltjes. Enter of spatie plaatst het gekozen object. Rij en kolom horen bij de gekozen buitenkavel. Een project past alleen op een sportkavel. Tuinpaden mogen onder tuinmeubels liggen.':'Tab naar de vloer en gebruik de pijltjes. Enter of spatie plaatst je gekozen meubel. Je kunt ook de vakjes gebruiken. Wanddecoratie past aan een achterwand; een vloerkleed kan onder meubels liggen.';
+ if(urbanTrial&&style==='cozy-nature')$('room-kicker').textContent='Urban & Street';
+ $('urban-example').hidden=!urbanTrial;
+ if(urbanTrial){$('urban-example').href=urbanExample?'?urbanproef=1':'?urbanproef=1&urbanvoorbeeld=1';$('urban-example').textContent=urbanExample?'Terug naar je eigen kamer':'Open ingerichte voorbeeldkamer';}
  $('garden-trial').hidden=!gardenTrial;
- $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial&&!urbanTrial;if(urbanTrial){$('visual-trial').querySelector('strong').textContent='Urban & Street · meubelproef';$('visual-trial').querySelector('p').textContent='Baksteen, beton, hout en staal met losse Urban-meubels. Alleen zichtbaar via deze proeflink. Je voortgang wordt normaal bewaard.';}if(cozyTrial&&!urbanTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
+ $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial&&!urbanTrial;if(urbanTrial){$('visual-trial').querySelector('strong').textContent='Urban & Street · meubelproef';$('visual-trial').querySelector('p').textContent=urbanExample?'Een ingerichte jongerenkamer om zelf te veranderen. Dit voorbeeld bewaart zijn eigen voortgang. Je gewone spel blijft apart.':'Baksteen, beton, hout en staal met losse Urban-meubels. Alleen zichtbaar via deze proeflink. Je voortgang wordt normaal bewaard.';}if(cozyTrial&&!urbanTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
  houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeCandidate||(treeTrial&&outside()&&zone().id==='garden-1'))treeThumbnails($('collection-panel'));renderSceneOnly();
  if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
  if(focusedObject)[...$('world').querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===focusedObject)?.focus({preventScroll:true});
@@ -232,7 +237,7 @@ $('import').onchange=()=>readFile($('import'),async text=>{
  }finally{setTransactionBusy(false);}
 });
 $('result-import').onchange=()=>readFile($('result-import'),text=>receive(JSON.parse(text)));
-window.addEventListener('storage',e=>{if(e.key===(gardenTrial?GARDEN_KEY:KEY)||e.key===null){externalChange=true;tell('Een ander tabblad heeft de voortgang gewijzigd. Herlaad voordat je verdergaat.',true);}});
+window.addEventListener('storage',e=>{if(e.key===gameKey||e.key===null){externalChange=true;tell('Een ander tabblad heeft de voortgang gewijzigd. Herlaad voordat je verdergaat.',true);}});
 $('rules').textContent=`Goed onder niveau: ${rules.answers.below}. Passend: ${rules.answers.appropriate}. Hoger: ${rules.answers.above}. Fout: 0. Tien afgerond: +${rules.completed}. Alles goed: +${rules.perfect}. Eerste beheersing: +${rules.mastery}. Boosters tellen alleen voor goede passende/hogere antwoorden. Eén geschikte reeks bevat minstens één passende/hogere opgave. Startmunten tellen niet mee als verdiende munten.`;
 for(const option of $('relation').options)option.textContent+=` · ${rules.answers[option.value]} munt(en)`;
 const houseUI=bindHouseUI({getState:()=>state,transact,tell,navigate:openRoom,clear:clearNavigation});

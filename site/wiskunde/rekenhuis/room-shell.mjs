@@ -1,6 +1,6 @@
 import {cozyArchitecture} from './cozy-shell.mjs';
 import {urbanArchitecture} from './urban-shell.mjs';
-import {project} from './world.mjs';
+import {project,hasWestWindow} from './world.mjs';
 const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
 const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
@@ -11,6 +11,7 @@ export function roomShell(room,world,prefix='room',profile='standard'){
  const wall={cream:'#eee7d9',sage:'#c2cbb9',charcoal:'#41464a'}[room.wallFinish]??'#eee7d9',shade={cream:'#d9d1bf',sage:'#a8b5a0',charcoal:'#30363b'}[room.wallFinish]??'#d9d1bf',trim=room.wallFinish==='charcoal'?'#69747b':'#faf7ed';
  const outline=[p(0,0),p(w,0),p(w,d),p(0,d)],defs=`<defs><clipPath id="${prefix}-floor">${polygon(outline,'white')}</clipPath><linearGradient id="${prefix}-wall" x2="1" y2="1"><stop stop-color="${wall}"/><stop offset="1" stop-color="${shade}"/></linearGradient></defs>`;
  let svg=defs+polygon([p(0,d),p(w,d),p(w,0),p(w,0,-12),p(w,d,-12),p(0,d,-12)],dark?'#272d32':'#9a7654');
+ let hasWindow=false;
  const doors=(world.doors??[]).filter(c=>c.from===room.id||c.to===room.id);
  for(const side of ['west','north']){
   const n=side==='west'?d:w,edge=side==='west'?room.x:room.y,axis=side==='west'?'x':'y',origin=side==='west'?room.y:room.x;
@@ -22,12 +23,21 @@ export function roomShell(room,world,prefix='room',profile='standard'){
    // Texture belongs to each solid wall segment, before window and door trim.
    const id=`${prefix}-urban-${side}-${start}-${bottom}`;
    let texture='';
-   if(side==='north')for(let z=bottom+1;z<top;z+=16){
-    texture+=`<path d="M${q(start,z)}L${q(end,z)}"/>`;
-    for(let t=start+(Math.round(z/16)%2)*.42;t<end;t+=.84)texture+=`<path d="M${q(t,z)}L${q(t,Math.min(top,z+16))}"/>`;
+   if(side==='north')for(let row=0,z=bottom;z<top;row++,z+=16){
+    for(let col=-1,t=start-(row%2)*.42;t<end;col++,t+=.84){
+     const a=t+.025,b=t+.815,lo=z+1,hi=Math.min(top,z+15);
+     const color=['#ad513c','#b65a43','#a64d3b','#b15d47','#a65340'][((row*7+col*3)%5+5)%5];
+     texture+=polygon([q(a,lo),q(b,lo),q(b,hi),q(a,hi)],color,'stroke="#733d30" stroke-opacity=".3" stroke-width=".45"');
+     if((row+col)%4===0)texture+=`<path d="M${q(a+.06,hi-2)}L${q(Math.min(b,a+.4),hi-2)}" stroke="#edb398" stroke-width=".6" opacity=".3"/>`;
+    }
    }
-   else for(let t=start+.85;t<end;t+=1.65)texture+=`<path d="M${q(t,bottom)}L${q(t,top)}"/>`;
-   return polygon(shape,side==='north'?'#ad513c':'#858789')+`<defs><clipPath id="${id}">${polygon(shape,'white')}</clipPath></defs><g clip-path="url(#${id})" fill="none" stroke="${side==='north'?'#e4b59d':'#60696e'}" stroke-width=".75" opacity=".65">${texture}</g>`;
+   else{
+    // Rustige betonstructuur als hergebruikt patroon, geen filter of honderden DOM-spikkels.
+    texture+=polygon(shape,`url(#${id}-grain)`);
+    for(let t=start+.85;t<end;t+=1.65)texture+=`<path d="M${q(t,bottom)}L${q(t,top)}" stroke="#60696e" stroke-width=".7" opacity=".5"/>`;
+    for(const z of [44,96])if(z>bottom&&z<top)texture+=`<path d="M${q(start,z)}L${q(end,z)}" stroke="#c6c5c0" stroke-width=".65" opacity=".3"/>`;
+   }
+   return polygon(shape,side==='north'?'#ad513c':'#858789')+`<defs><clipPath id="${id}">${polygon(shape,'white')}</clipPath><pattern id="${id}-grain" width="23" height="19" patternUnits="userSpaceOnUse"><path d="M2 5l4 1m11 7l3-1M7 17l2-.5" stroke="#e1ded5" stroke-width=".6" opacity=".2"/><path d="M13 3l2 .5m-12 9l3-.5" stroke="#464d50" stroke-width=".7" opacity=".14"/><path d="M0 1h23v18H0Z" fill="#c6c5c0" opacity=".035"/></pattern></defs><g clip-path="url(#${id})">${texture}</g>`;
   };
   let cursor=0;
   for(const c of openings){svg+=segment(cursor,c.start)+segment(c.start,c.end,91);svg+=`<path d="M${q(c.start,0)}L${q(c.start,91)}L${q(c.end,91)}L${q(c.end,0)}" stroke="${trim}" stroke-width="5" fill="none"/>`;
@@ -38,11 +48,15 @@ export function roomShell(room,world,prefix='room',profile='standard'){
   svg+=`<path d="M${q(0,145)}L${q(n,145)}" stroke="${trim}" stroke-width="3"/>`;
   for(const [a,b]of [[0,...openings.map(c=>c.end)],[...openings.map(c=>c.start),n]].reduce((pairs,arr,i)=>i?pairs.map((pair,j)=>[pair[0],arr[j]]):arr.map(a=>[a]),[]))svg+=`<path d="M${q(a,3)}L${q(b,3)}" stroke="${trim}" stroke-width="6"/>`;
   // Een raam staat alleen op een ononderbroken buiten-/achterwand, nooit over een deur.
-  const exteriorWest=!world.rooms.some(other=>other.id!==room.id&&other.floorId===room.floorId&&other.x+other.width===room.x&&other.y<room.y+d&&other.y+other.depth>room.y);
-  if(side==='west'&&!openings.length&&exteriorWest){
+  if(side==='west'&&hasWestWindow(room,world)){
+   hasWindow=true;
    const glass=[q(.75,39),q(3.3,39),q(3.3,117),q(.75,117)];svg+=polygon(glass,'#c7dfd7',`stroke="${trim}" stroke-width="7"`);
    svg+=polygon([q(.85,43),q(3.2,43),q(3.2,74),q(2.5,88),q(1.7,62),q(1.25,83),q(.85,72)],'#73967a');
    svg+=`<path d="M${q(2.02,39)}L${q(2.02,117)}M${q(.75,78)}L${q(3.3,78)}" stroke="${trim}" stroke-width="3"/>`;
+   if(urban){
+    svg+=`<path d="M${q(.68,35)}L${q(.68,121)}L${q(3.37,121)}" fill="none" stroke="#20272c" stroke-width="2" opacity=".6"/>`;
+    svg+=polygon([q(.65,35),q(3.4,35),p(.2,3.4,33),p(.2,.65,33)],'#a9a9a2','stroke="#55595e" stroke-width=".7"');
+   }
   }
   if(dark)svg+=`<path d="M${q(0,130)}L${q(n,130)}" stroke="#8e2728" stroke-width="2.5"/>`;
  }
@@ -55,5 +69,5 @@ export function roomShell(room,world,prefix='room',profile='standard'){
  svg+=`<g clip-path="url(#${prefix}-floor)">${boards}</g>`;
  for(const c of doors){const a=c.at-(c.axis==='x'?room.y:room.x),x=c.axis==='x'?(c.line===room.x?0:w-.1):a,y=c.axis==='y'?(c.line===room.y?0:d-.1):a;svg+=polygon([p(x,y),p(x+(c.axis==='y'?c.width:.1),y),p(x+(c.axis==='y'?c.width:.1),y+(c.axis==='x'?c.width:.1)),p(x,y+(c.axis==='x'?c.width:.1))],dark?'#c1c9cc':'#e8d3a8','class="door-threshold"');}
  svg+=`<path d="M${p(0,d)}L${p(w,d)}L${p(w,0)}" fill="none" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
- return profile==='urban-trial'&&room.style==='urban-street'?urbanArchitecture(room,svg,prefix):profile==='cozy-trial'&&room.style==='cozy-nature'?cozyArchitecture(room,svg,prefix):svg;
+ return profile==='urban-trial'&&room.style==='urban-street'?urbanArchitecture(room,svg,prefix,{hasWindow}):profile==='cozy-trial'&&room.style==='cozy-nature'?cozyArchitecture(room,svg,prefix):svg;
 }
