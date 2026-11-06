@@ -28,9 +28,24 @@ test('sneeuw en dooi bewaren water; opwarming kan alleen aanwezige sneeuw smelte
  const dooi=waterDag(koud.eind,{temperatuur:10,potentieel:0});nabij(dooi.flux.smelt,10);nabij(dooi.balans.residu,0);
  assert.equal(waterDag(leeg,{temperatuur:45}).flux.smelt,0);
 });
-test('begroeiing verdeelt bodemverlies, verandert geen opgelegde potentiële vraag',()=>{
- const a=waterDag({...leeg,bodem:10},{vegetatie:0}),b=waterDag({...leeg,bodem:10},{vegetatie:1});
- nabij(a.flux.verdamping,b.flux.verdamping);nabij(a.flux.transpiratie,0);nabij(b.flux.bodemverdamping,0);nabij(a.flux.bodemverdamping,b.flux.transpiratie);
+test('bedekking verandert plantvraag en ET; vochtstress begrenst elk verlies',()=>{
+ const voorraad={...leeg,bodem:90};
+ const a=waterDag(voorraad,{vegetatie:0,wateraandeel:0}),b=waterDag(voorraad,{vegetatie:1,wateraandeel:0});
+ nabij(a.flux.transpiratie,0);nabij(b.flux.bodemverdamping,0);
+ nabij(a.flux.verdamping,1.4);nabij(b.flux.verdamping,4);
+ const droog=waterDag({...leeg,bodem:6},{vegetatie:1,wateraandeel:0});
+ nabij(droog.flux.verdamping,.4);assert.ok(droog.flux.verdamping<=droog.begin.bodem);
+ for(const vegetatie of [0,.1,.9,1])for(const bodem of [0,.01,2,60,150]){
+  const r=waterDag({...leeg,bodem},{vegetatie,potentieel:15});
+  assert.ok(r.flux.verdamping<=r.flux.verdampingsvraag+1e-10);
+  assert.ok(r.flux.verdampingsvraag<=r.flux.potentieel+1e-10);nabij(r.balans.residu,0);
+ }
+});
+test('minder bos in Amazone verandert waterverdeling zonder neerslagfeedback',()=>{
+ const p=waterProfiel('amazone'),a=waterReeks(p.voorraad,p.parameters),b=waterReeks(p.voorraad,{...p.parameters,vegetatie:0});
+ assert.ok(b.totaal.transpiratie<a.totaal.transpiratie);
+ assert.ok(b.totaal.verdamping<a.totaal.verdamping);assert.ok(b.eind.bodem>a.eind.bodem);
+ assert.ok(b.totaal.afvoer>a.totaal.afvoer);nabij(a.totaal.neerslag,b.totaal.neerslag);
 });
 test('deterministisch, invoer blijft behouden, 1 mm is één liter per m²',()=>{
  const p=waterProfiel('amazone'),before=JSON.stringify(p),a=waterReeks(p.voorraad,p.parameters);assert.deepEqual(a,waterReeks(p.voorraad,p.parameters));assert.equal(JSON.stringify(p),before);
