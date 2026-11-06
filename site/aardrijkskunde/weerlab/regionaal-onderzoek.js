@@ -45,15 +45,19 @@ export function herstelOnderzoek(id,bewaard={}){
  return {onderzoeksvraag:typeof bewaard?.onderzoeksvraag==='string'?bewaard.onderzoeksvraag.slice(0,2000):'',vrijeConclusie:typeof bewaard?.vrijeConclusie==='string'?bewaard.vrijeConclusie.slice(0,2000):'',grafiek:Object.hasOwn(GRAFIEKEN,bewaard?.grafiek)?bewaard.grafiek:'bodem',dooidag:Number.isInteger(bewaard?.dooidag)&&bewaard.dooidag>=1&&bewaard.dooidag<=30?bewaard.dooidag:16,seizoen,variabele,waarde,lagen,processen,opdrachten:herstelOpdrachten(bewaard?.opdrachten),pauze:bewaard?.pauze===true,dag:Number.isInteger(bewaard?.dag)&&bewaard.dag>=1&&bewaard.dag<=30?bewaard.dag:1};
 }
 // Begrensde gedeelde cache: dag, pijlen en pauze veranderen geen dagreeks.
-const reeksen=new Map();
-const vries=o=>{if(o&&typeof o==='object'){Object.values(o).forEach(vries);Object.freeze(o);}return o;};
+const reeksen=new Map(),standaardreeksen=new Map();
+const vries=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.values(o).forEach(vries);Object.freeze(o);}return o;};
 export function berekenOnderzoek(id,toestand){
  const s=herstelOnderzoek(id,toestand),p=waterProfiel(id,s.seizoen),v=VARIABELEN[s.variabele];
  const key=JSON.stringify([id,s.seizoen,s.variabele,s.waarde]);
  if(reeksen.has(key)){const r=reeksen.get(key);reeksen.delete(key);reeksen.set(key,r);return r;}
  const voorraad=s.variabele==='beginbodem'?{...p.voorraad,bodem:s.waarde}:p.voorraad;
  const parameters=s.variabele==='beginbodem'?p.parameters:{...p.parameters,[s.variabele]:s.waarde/v.factor};
- const r=vries({standaard:waterReeks(p.voorraad,p.parameters),gewijzigd:waterReeks(voorraad,parameters)});
+ const profielKey=id+'|'+s.seizoen;
+ if(!standaardreeksen.has(profielKey))standaardreeksen.set(profielKey,vries(waterReeks(p.voorraad,p.parameters)));
+ const standaard=standaardreeksen.get(profielKey);
+ const gewijzigd=s.waarde===standaardWaarde(id,s.seizoen,s.variabele)?standaard:vries(waterReeks(voorraad,parameters));
+ const r=vries({standaard,gewijzigd});
  reeksen.set(key,r);if(reeksen.size>16)reeksen.delete(reeksen.keys().next().value);
  return r;
 }

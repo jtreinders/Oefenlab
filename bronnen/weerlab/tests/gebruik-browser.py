@@ -35,8 +35,14 @@ with sync_playwright() as pw:
   assert p.locator('#water-grafiek svg').get_attribute('aria-label');assert p.locator('#water-feedback').get_attribute('role')=='status'
   p.locator('#water-pauze').click();p.emulate_media(reduced_motion='no-preference');p.wait_for_function("getComputedStyle(document.querySelector('.water-stroom')).animationPlayState==='paused'")
   p.locator('#water-pauze').click();p.wait_for_function("getComputedStyle(document.querySelector('.water-stroom')).animationPlayState==='running'");p.emulate_media(reduced_motion='reduce')
-  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');p.locator('#water-opdrachten').screenshot(path=str(OUT/f'opdrachten-{width}.png'))
-  p.locator('[data-tab=vrij]').click();p.locator('#water-vrij').screenshot(path=str(OUT/f'vrij-{width}.png'));p.locator('.atlas-landschap').screenshot(path=str(OUT/f'landschap-{width}.png'));p.locator('#water-grafiek').screenshot(path=str(OUT/f'grafiek-{width}.png'))
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  # Bewijsbeelden gebruiken een voltooide echte opdracht en berekende waarden.
+  p.locator('#water-niveau').select_option('basis');p.locator('#water-volgende').click();p.locator('#water-volgende').click()
+  p.locator('#water-voorspel').select_option('lager');p.locator('#water-klaarzetten').click();p.locator('#water-schuif').fill('0');p.locator('[name=water-verklaring][value="0"]').check()
+  conclusie=p.evaluate("""async()=>{const {berekenOnderzoek,herstelOnderzoek}=await import('./regionaal-onderzoek.js');const r=berekenOnderzoek('amazone',herstelOnderzoek('amazone',{variabele:'vegetatie',waarde:0}));return `Bij 0% vegetatie is de afvoer ${Math.round(r.gewijzigd.totaal.afvoer)} mm, bij 90% ${Math.round(r.standaard.totaal.afvoer)} mm. Minder transpiratie laat hier meer water over voor opslag en afvoer. Dit model berekent geen bos-regenfeedback.`;}""")
+  p.locator('#water-conclusie').fill(conclusie);p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
+  p.locator('#water-conclusie').evaluate('e=>e.scrollTop=0');p.locator('#water-opdrachten').screenshot(path=str(OUT/f'opdrachten-{width}.png'))
+  p.locator('[data-tab=vrij]').click();p.locator('#water-eigenvraag').fill('Wat gebeurt er met de afvoer als de vegetatiebedekking afneemt?');p.locator('#water-vrijeconclusie').fill(conclusie);p.locator('#water-vrijeconclusie').evaluate('e=>e.scrollTop=0');p.locator('#water-vrij').screenshot(path=str(OUT/f'vrij-{width}.png'));p.locator('.atlas-landschap').screenshot(path=str(OUT/f'landschap-{width}.png'));p.locator('#water-grafiek').screenshot(path=str(OUT/f'grafiek-{width}.png'))
   assert not errors,errors;rows.append({'width':width,'controls':len(controls),'ok':True});ctx.close();print(width,'werkvormen en toegankelijkheid geslaagd',flush=True)
  b.close()
 server.shutdown();server.server_close();(OUT/'gebruik.json').write_text(json.dumps(rows,indent=2)+'\n')

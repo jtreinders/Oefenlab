@@ -13,6 +13,8 @@ biedt negen opdrachten (drie per niveau), dus 45 regionale plaatsingen.
 | Canada | Geen sneeuwval, toch grondwaterafvoer | Sneeuwopslag, dooi en afvoerreactie | Snelle versus totale zomerafvoer |
 | Groenland | Modeldrempel bij het vriespunt | Uitputting seizoenssneeuw | Sneeuwbalans versus bestaand landijs |
 
+De voorspelling en feedback benoemen expliciet de gemeten grootheid en referentie,
+ook als een opdracht meerdere waterstromen laat vergelijken.
 Elke opdracht vraagt voorspellen, één variabele zelf veranderen, uitkomsten
 vergelijken en een oorzaak verklaren. Regionale seizoensopdrachten zetten het
 vereiste seizoen klaar en controleren dat het bij beoordeling nog geldt.

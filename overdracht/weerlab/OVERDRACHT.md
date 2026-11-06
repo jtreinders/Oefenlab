@@ -1,6 +1,13 @@
 # Weerlab — overdracht (stand 31 oktober 2026)
 
 
+## Actueel: A4d, 6 november 2026
+
+Zie [A4d-eindrapport](fase-a4d/EINDRAPPORT.md) voor de afgeronde ontwikkelronde,
+PR’s, wetenschappelijke grenzen, tests, prestatievergelijking en drie screenshotbladen.
+De regionale functies blijven in de expliciete waterbalansproef. Geen handmatige
+productiepublicatie gestart; main en de live hosting zijn afzonderlijk benoemd.
+
 ## Publicatiecontrole 5 november 2026
 
 Zie [publicatierapport, resultaten en vergelijkingsbeelden](publicatie-2026-11-05/LEESMIJ.md).

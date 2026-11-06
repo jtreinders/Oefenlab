@@ -99,3 +99,14 @@ Oorspronkelijke kern: 1241 controles, 216 rastergevallen. Regionale balans,
 onderzoek, opdrachten en vergelijking: 17 Node-tests geslaagd. Bouwstructuur
 en algemene sitecontrole worden vóór de PR gecontroleerd. Verdere A4d-resultaten
 komen in het eindrapport; A4c-getallen hierboven blijven de historische nulmeting.
+
+## Aanvullende correctie uit de eindcontrole
+
+Het bestaande Canadese **maandmodel** (dus niet de regionale dagbalans) liet
+ongeldige instellingen door: `ddf: Infinity` of `startMaand: 1.5` leverden in A4c
+`NaN` als sneeuwvoorraad. Dit is rechtstreeks gereproduceerd met de module uit
+`2554c5c`. A4d weigert niet-eindige maandgegevens, negatieve neerslag, ongeldige
+maandindices, drempels en onbekende instellingen. Geldige stationsuitkomsten
+blijven behouden. Iedere maand toont in de data nu de echte beginvoorraad;
+een jaarbalans telt de overgedragen sneeuw mee. Nieuwe tests controleren ook
+blijvend accumulerende sneeuw na het aanloopjaar; dat is geen evenwichtstoestand.

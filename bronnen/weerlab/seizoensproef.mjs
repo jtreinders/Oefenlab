@@ -12,7 +12,7 @@ export function koppelSeizoensproef(host,id,raw,opslaan){
  host.innerHTML=`<details><summary>Doorlopend onderzoek: winter naar dooi</summary>
  <p>Voorspel: valt de grootste afvoer vóór of na het begin van de dooi? Verander de dooidag en vergelijk sneeuwvoorraad, smeltwater en afvoer.</p>
  <label>Begin dooi op dag <output data-dooidag></output><input data-dooischuif type="range" min="1" max="30" step="1" aria-label="Eerste dag met dooi"></label>
- <p>Beide reeksen starten met dezelfde wintervoorraad. Bij Winter blijft de wintertemperatuur gelden. Bij Dooi wordt het vanaf de gekozen dag 5 °C. Voorraden lopen zonder reset door; neerslag en verdampingsvraag blijven gelijk. Dit is een opgelegde overgang, geen berekend voorjaar of klimaatvoorspelling.</p>
+ <p>Beide reeksen starten met dezelfde wintervoorraad. Bij Winter blijft de wintertemperatuur gelden. Bij Dooi wordt het vanaf de gekozen dag 5 °C. Voorraden lopen zonder reset door; neerslag en verdampingsvraag blijven gelijk. Dit is een opgelegde overgang, geen berekend voorjaar of klimaatvoorspelling. Dit afzonderlijke onderzoek verandert de proef en het landschap hierboven niet.</p>
  <div data-dooigrafiek></div><p data-dooibalans role="status"></p>
  ${id==='groenland'?'<p><strong>Bestaand landijs blijft buiten de berekening.</strong> Alleen seizoenssneeuw smelt. Smeltwater komt tijdelijk in de oppervlaktevoorraad en voert richting zee af. De ijskap kan in deze proef niet verdwijnen; er is geen berekende ijsmassa, ijsstroming of oud-ijsverlies.</p>':'<p>Het model berekent geen bevroren bodem. In werkelijkheid kan vorst infiltratie beperken; trek daaruit geen conclusie met deze proef.</p>'}
  </details>`;
