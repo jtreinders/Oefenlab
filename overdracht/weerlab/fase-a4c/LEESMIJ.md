@@ -93,3 +93,22 @@ procesfilters, pauze/herladen/hervatten en wisselende reduced-motionvoorkeur
 getest. DOM-identiteit van het landschap blijft behouden bij modelwijzigingen.
 Screenshots van modelbediening en proceslaag gemaakt en mobiel visueel bekeken;
 na beoordeling tabellen vast ingedeeld zodat alle kolommen op de telefoon passen.
+
+PR #355 gemergd als `6f13aa5`; bronmodule en atlaskoppeling op main gecontroleerd.
+
+## E — onderzoeksopdrachten
+
+Zes opdrachten, twee per niveau: herkennen/beschrijven, verklaren/vergelijken,
+onderzoeken/modelleren. Voorspelling vastleggen, proef klaarzetten, zelf één
+schuif wijzigen, tabellen vergelijken en een inhoudelijke verklaring kiezen.
+Een verkeerde voorspelling wordt gebruikt voor reflectie; de verklaring bepaalt
+de inhoudelijke feedback. Hints, volgende en behoud van keuzes werken zonder
+score of beheersingsclaim. Vochtterugkoppeling wordt expliciet als ontbrekend
+onderzocht, niet uit een ongewijzigd regencijfer ontkend.
+
+Drie nieuwe Node-testgroepen slagen. Browser: alle zes opdrachten in beide
+regio's op drie breedtes, verkeerde en juiste verklaringen, hints, proef
+klaarzetten, herladen en antwoordbehoud geslaagd (36 opdrachtuitvoeringen).
+Geen scriptfouten; screenshots per regio/breedte gemaakt. De verklaringopties
+zijn radioknoppen met volledige tekst, zodat mobiel geen lange keuzelijsttekst
+wordt afgekapt. Structuur- en algemene controle slagen.

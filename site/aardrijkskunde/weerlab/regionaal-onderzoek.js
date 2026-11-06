@@ -1,3 +1,4 @@
+import {herstelOpdrachten,koppelOpdrachten} from './didactiek/regionaal-onderzoek.js';
 // Onderzoeksbediening los van atlas en landschap; alleen in expliciete proefmodus.
 import {waterReeks} from './kern/regionaal-water.js';
 import {WATERPROFIELEN,waterProfiel} from './regionale-profielen.js';
@@ -26,7 +27,7 @@ export function herstelOnderzoek(id,bewaard={}){
  const lagen={},processen={};
  for(const k of Object.keys(GROEPEN))lagen[k]=bewaard?.lagen?.[k]!==false;
  for(const p of PROCESSEN)processen[p.id]=bewaard?.processen?.[p.id]!==false;
- return {seizoen,variabele,waarde,lagen,processen,pauze:bewaard?.pauze===true,dag:Number.isInteger(bewaard?.dag)&&bewaard.dag>=1&&bewaard.dag<=30?bewaard.dag:1};
+ return {seizoen,variabele,waarde,lagen,processen,opdrachten:herstelOpdrachten(bewaard?.opdrachten),pauze:bewaard?.pauze===true,dag:Number.isInteger(bewaard?.dag)&&bewaard.dag>=1&&bewaard.dag<=30?bewaard.dag:1};
 }
 export function berekenOnderzoek(id,toestand){
  const s=herstelOnderzoek(id,toestand),p=waterProfiel(id,s.seizoen),v=VARIABELEN[s.variabele];
@@ -47,11 +48,12 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan){
  <fieldset class="water-keuzes"><legend>Afzonderlijke processen</legend>${PROCESSEN.map(p=>`<label><input type="checkbox" data-waterproces="${p.id}"> ${p.naam}</label>`).join('')}</fieldset></details>
  <div class="atlas-tabelvak"><table class="atlas-processen" id="water-tabel"></table></div>
  <div class="atlas-tabelvak"><table class="atlas-processen" id="water-voorraad"></table></div>
- <p id="water-balans"></p>
+ <p id="water-balans"></p><section id="water-opdrachten"></section>
  <details><summary>Voor de docent · aannames en grenzen</summary><p>Alle hoeveelheden zijn millimeters water over het hele modelgebied; 1 mm = 1 liter per m². Dagstappen, vier voorraden: oppervlaktewater, bodemwater, grondwater en sneeuw. De tabel toont afgeronde 30-daagse sommen; de massabalans gebruikt onafgeronde waarden. Afronding kan een klein verschil in de getoonde optelling geven.</p>
  <p>De regio begint met expliciet gekozen onderwijswaarden. Neerslag is opgelegd, niet afgeleid van de jaarlijkse klimaatkaart. Potentiële verdamping is een vaste vraag, geen berekening uit temperatuur. Openwateraandeel verdeelt die vraag; bodemwater begrenst bodemverdamping en transpiratie. Vegetatie verdeelt deze twee verliezen, maar verandert hier hun som niet. Geen berekende terugkoppeling tussen bos en regen.</p>
  <p>Infiltratie is begrensd door aanbod, doorlatendheid en bodemruimte (capaciteit 150 mm). Dagelijks stroomt 20% van bodemwater boven 60% capaciteit naar grondwater; 80% van resterend oppervlaktewater en 3% van grondwater stroomt uit het gebied. Dit zijn onderwijsparameters, geen lokale bodemmetingen.</p>
  <p>Condensatie en wolken blijven schematisch: het model heeft geen atmosfeervoorraad, convectie of vochttransport. Het model berekent geen interceptie, capillaire opstijging, sublimatie, irrigatie, rivieraanvoer van buiten het gebied, diepe aquifers, landijsstroming of energiebalans. Het bestaande rivierbeeld is decoratief, geen berekende waterstand. Pijlen tonen richting, geen schaal of snelheid; hun locatie is schematisch.</p></details>`;
+ let opdrachten=null;
  const bewaar=()=>opslaan({...s,lagen:{...s.lagen},processen:{...s.processen}});
  function invoer(){
   const v=VARIABELEN[s.variabele],p=waterProfiel(id,s.seizoen);
@@ -82,6 +84,7 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan){
    return `<path data-waterpijl="${p.id}" d="${p.pad}" fill="none" stroke="#165e8c" stroke-width="6" stroke-dasharray="14 9" marker-end="url(#water-pijlpunt)" visibility="${zichtbaar?'visible':'hidden'}" class="${p.schematisch?'water-schematisch':'water-stroom'}"><title>${p.naam}: ${p.schematisch?'schematisch':getal(d.flux[p.id])+' mm op deze dag (berekend onderwijsmodel)'}</title></path>`;
   }).join('')}`;
   overlay.classList.toggle('water-pauze',s.pauze||reduced.matches);
+  opdrachten?.ververs();
   bewaar();
  }
  $('#water-variabele').onchange=e=>{s.variabele=e.target.value;const v=VARIABELEN[s.variabele];s.waarde=waterProfiel(id,s.seizoen).parameters[s.variabele]*v.factor;invoer();teken();};
@@ -92,5 +95,6 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan){
  for(const e of host.querySelectorAll('[data-watergroep]'))e.onchange=()=>{s.lagen[e.dataset.watergroep]=e.checked;teken();};
  for(const e of host.querySelectorAll('[data-waterproces]'))e.onchange=()=>{s.processen[e.dataset.waterproces]=e.checked;teken();};
  reduced.addEventListener('change',teken);invoer();teken();
+ opdrachten=koppelOpdrachten($('#water-opdrachten'),id,s.opdrachten,{lees:()=>s,kies:variabele=>{s.variabele=variabele;s.waarde=waterProfiel(id,s.seizoen).parameters[variabele]*VARIABELEN[variabele].factor;invoer();teken();$('#water-schuif').focus();},reken:v=>berekenOnderzoek(id,{...s,variabele:v.variabele,waarde:v.waarde}),bewaar:o=>{s.opdrachten=o;bewaar();}});
  return ()=>{reduced.removeEventListener('change',teken);overlay.remove();};
 }
