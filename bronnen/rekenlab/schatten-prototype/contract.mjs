@@ -11,7 +11,7 @@ function decimal(s){
  const [a,b='']=s.trim().replace(',','.').split('.');return rat(BigInt(a+b),10n**BigInt(b.length));
 }
 function positive(s){const r=decimal(s);return r&&r.n>0n?r:null;}
-function normalize(s,u){const n=positive(s),unit=units[u];return n&&unit?mul(n,rat(unit[1],unit[2])):null;}
+function normalize(s,u){const n=positive(s),unit=Object.hasOwn(units,u)?units[u]:null;return n&&unit?mul(n,rat(unit[1],unit[2])):null;}
 const within=(x,b)=>{const lo=cmp(x,decimal(b.low)),hi=cmp(x,decimal(b.high));return (lo>0||lo===0&&b.lowClosed)&&(hi<0||hi===0&&b.highClosed);};
 export function validateTask(task){
  if(!task||typeof task.id!=='string'||!['lengte','massa','inhoud'].includes(task.dimension)||!Array.isArray(task.bands)||!task.bands.length||!Array.isArray(task.references)||!task.references.length||!decimal(task.coherenceAbsolute))throw Error('Ongeldig taakcontract');
@@ -25,7 +25,7 @@ export function assess(task,response){
  const result={contractVersion,taskId:task.id,number:'invalid',unit:'invalid',reference:'missing',coherence:'unassessed',reasoning:'missing',decision:'revise',evidenceEligible:false};
  if(!response||typeof response!=='object')return result;
  const estimate=response.estimate,reference=response.reference;
- const dimension=units[estimate?.unit]?.[0];
+ const dimension=(Object.hasOwn(units,estimate?.unit)?units[estimate.unit]?.[0]:undefined);
  result.unit=dimension===task.dimension?'compatible':dimension?'wrong-dimension':'invalid';
  const value=positive(estimate?.value);
  result.number=value?'unassessed':'invalid';
@@ -38,7 +38,7 @@ export function assess(task,response){
  const ref=normalize(reference?.value,reference?.unit),count=positive(reference?.count);
  if(reference?.id==='custom')result.reference='manual-review';
  else if(!model)result.reference='missing';
- else if(units[reference?.unit]?.[0]!==task.dimension||!ref||!count)result.reference='invalid';
+ else if((Object.hasOwn(units,reference?.unit)?units[reference.unit]?.[0]:undefined)!==task.dimension||!ref||!count)result.reference='invalid';
  else if(within(ref,{...model,lowClosed:true,highClosed:true})&&cmp(count,decimal(model.countLow))>=0&&cmp(count,decimal(model.countHigh))<=0){
   result.reference='supported';
   result.coherence=cmp(distance(normalized,mul(ref,count)),decimal(task.coherenceAbsolute))<=0?'consistent':'review';

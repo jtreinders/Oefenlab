@@ -1,0 +1,36 @@
+{
+  "engine": "Chromium",
+  "widths": [
+    390,
+    1280
+  ],
+  "cases": 30,
+  "errors": [],
+  "scaleAccessibility": [
+    {
+      "width": 390,
+      "variant": "wijzer",
+      "accessibleScale": "- img \"Meetschaal in mm. Pijl bij een ongemarkeerd streepje. Gebruik de labels en tel de intervallen.\": 94 102 110",
+      "decision": "NO-GO: alleen globale SVG-naam, geen afleesroute"
+    },
+    {
+      "width": 390,
+      "variant": "verschoven",
+      "accessibleScale": "- img \"Meetschaal in mm. Pijl bij een ongemarkeerd streepje. Gebruik de labels en tel de intervallen.\": 78 86 94",
+      "decision": "NO-GO: alleen globale SVG-naam, geen afleesroute"
+    },
+    {
+      "width": 1280,
+      "variant": "wijzer",
+      "accessibleScale": "- img \"Meetschaal in mm. Pijl bij een ongemarkeerd streepje. Gebruik de labels en tel de intervallen.\": 94 102 110",
+      "decision": "NO-GO: alleen globale SVG-naam, geen afleesroute"
+    },
+    {
+      "width": 1280,
+      "variant": "verschoven",
+      "accessibleScale": "- img \"Meetschaal in mm. Pijl bij een ongemarkeerd streepje. Gebruik de labels en tel de intervallen.\": 78 86 94",
+      "decision": "NO-GO: alleen globale SVG-naam, geen afleesroute"
+    }
+  ],
+  "limits": "Geen echte schermlezer. WebKit start niet wegens ontbrekende hostbibliotheken. Geen historische browsermatrix."
+}

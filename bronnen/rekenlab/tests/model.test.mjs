@@ -47,3 +47,6 @@ import "../bouwronde4i/tests/model.test.mjs";
 
 // Lokale open-antwoorddossiers; geen resultaatcontractwijziging.
 import "../open-antwoorden/tests/contract.test.mjs";
+
+// Onafhankelijke handankers uit de afrondingsreview.
+import "../fase1-review/risicos.test.mjs";

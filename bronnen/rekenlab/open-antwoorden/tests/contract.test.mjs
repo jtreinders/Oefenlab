@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {taskIds,task,assessResponse} from '../assessment.mjs';import {readArchive,writeArchive} from '../archive.mjs';import {createRecord,submit,markHelp,review} from '../../bouwronde4i/review-record.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {taskIds,task,assessResponse,taskVersions} from '../assessment.mjs';import {readArchive,writeArchive} from '../archive.mjs';import {createRecord,submit,markHelp,review} from '../../bouwronde4i/review-record.mjs';
 const response=(value='2',unit='m')=>({estimate:{value,unit},reference:{id:'persoon',value:'1.8',unit:'m',count:'1.1'},explanation:'Iets hoger dan een persoon. Een andere deur kan een andere maat hebben.'});
 test('Open antwoorden: bestaande taaktoleranties, eenheden, referenties en aannamen behouden',()=>{
  const a=assessResponse('schatting-deur',response()),b=assessResponse('schatting-deur',response('200','cm'));assert.deepEqual(a,b);assert.equal(a.evidenceEligible,false);assert.equal(a.reasoning,'manual-review');assert.equal(assessResponse('schatting-deur',response('2','kg')).unit,'wrong-dimension');
@@ -6,7 +6,21 @@ test('Open antwoorden: bestaande taaktoleranties, eenheden, referenties en aanna
  for(const id of taskIds){assert.ok(task(id).rubric);assert.equal(assessResponse(id,{}).evidenceEligible,false);}
 });
 test('Open antwoorden: lokale overdracht bewaart eerste versie, hulp en versiegebonden feedback',()=>{
- let s=submit(createRecord('schatting-deur'),response());s=submit(markHelp(s),response('210','cm'));s=review(s,s.attempts[0].id,{aannamen:'bespreken'},'Onderbouw de deurkeuze.');const back=readArchive(writeArchive(s),taskIds);assert.deepEqual(back,s);assert.equal(back.attempts[0].helped,false);assert.equal(back.attempts[1].helped,true);assert.equal(back.reviews[0].evidenceEligible,false);
+ let s=submit(createRecord('schatting-deur',taskVersions['schatting-deur']),response());s=submit(markHelp(s),response('210','cm'));s=review(s,s.attempts[0].id,{aannamen:'bespreken'},'Onderbouw de deurkeuze.');const back=readArchive(writeArchive(s),taskIds);assert.deepEqual(back.attempts,s.attempts);assert.deepEqual(back.events,s.events);assert.equal(back.reviews[0].origin,'import-unverified');assert.equal(back.attempts[0].helped,false);assert.equal(back.attempts[1].helped,true);assert.equal(back.reviews[0].evidenceEligible,false);
  const fake={...s,contractVersion:'1.0'};assert.throws(()=>readArchive(JSON.stringify(fake),taskIds));assert.throws(()=>readArchive(writeArchive(s),['meetplan']));assert.throws(()=>readArchive('x'.repeat(1000001),taskIds));
  const changed=structuredClone(s);changed.reviews[0].attemptId='ander';assert.throws(()=>readArchive(JSON.stringify(changed),taskIds));changed.reviews=[];changed.attempts[1].id='overgeschreven';assert.throws(()=>readArchive(JSON.stringify(changed),taskIds));
 });
+
+test('Open antwoorden: gewijzigde taak, beschadigde structuren en vervalste claims krijgen geen status',()=>{
+ let s=submit(createRecord('schatting-deur',taskVersions['schatting-deur']),response());
+ s=markHelp(s,'Vergelijk met een passende referentiemaat.');s=submit(s,response('210','cm'));
+ const raw=()=>structuredClone(s);
+ for(const mutate of [x=>x.taskVersion='toekomst',x=>x.contractVersion='local-review-1',x=>x.attempts[1].helped=false,x=>x.attempts[0].response={methode:'andere taak'},x=>x.events[0].afterAttempt=99,x=>x.events=null]){const x=raw();mutate(x);assert.throws(()=>readArchive(JSON.stringify(x),taskIds));}
+ for(const bad of ['{','null','[]','{}'])assert.throws(()=>readArchive(bad,taskIds));
+ const fake={...s,correct:true,mastered:true,evidenceEligible:true};fake.attempts[0].correct=true;
+ const imported=readArchive(JSON.stringify(fake),taskIds);assert.equal('correct' in imported,false);assert.equal('mastered' in imported,false);assert.equal('correct' in imported.attempts[0],false);
+ assert.equal(imported.events[0].text,'Vergelijk met een passende referentiemaat.');
+ assert.deepEqual(readArchive(writeArchive(imported),taskIds),imported);
+});
+
+test('Open antwoorden: ongeldige eenheden uit bestanden veroorzaken geen prototype-eigenschappen of crash',()=>{for(const unit of ['constructor','__proto__','toString','onbekend']){const r=response();r.reference.unit=unit;assert.doesNotThrow(()=>assessResponse('schatting-deur',r));assert.notEqual(assessResponse('schatting-deur',r).reference,'supported');r.estimate.unit=unit;assert.equal(assessResponse('schatting-deur',r).unit,'invalid');}});

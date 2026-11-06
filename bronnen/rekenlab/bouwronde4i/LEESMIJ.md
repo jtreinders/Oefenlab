@@ -1,3 +1,5 @@
+> Hercontrole 6 november 2026: zie [fase-1-review](../fase1-review/LEESMIJ.md). Deze herstelbranch gebruikt `local-review-2`, met taakversie, hulplog en ongeverifieerde importnotities. De oudere testtellingen hieronder beschrijven de oorspronkelijke oplevering. Geen productie- of mergevrijgave.
+
 # Rekenlab 4I — instrumentkeuze en eigen meetplan
 
 Zelfstandige inactieve bronproef voor rk.m.001. Geen productie-integratie.
