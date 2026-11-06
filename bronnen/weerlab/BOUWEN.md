@@ -149,3 +149,11 @@ de procedurele fallback actief. Vernieuwen na bewuste wijziging van de vormen:
 `python3 bronnen/weerlab/tests/maak-sprite-atlas.py`, daarna opnieuw bouwen.
 De prestatieproef meet nu ook lagen, PNG-export, decodering en zeven PNG-hashes.
 `WEERLAB_PERF_BASELINE=31f3ae3` vergelijkt met de A4c-uitgangsversie.
+
+## Afzonderlijke regionale waterbalans (A4c)
+
+`node bronnen/weerlab/tests/regionaal-water.mjs` bewaakt de dag- en reeksbalans,
+voorraden, grenzen, ongeldige invoer en reproduceerbaarheid. Deze kern gebruikt
+uitsluitend expliciete onderwijsparameters uit `regionale-profielen.mjs`.
+Geen lokale klimaatvoorspelling en geen vervanging van de regenschaduwkern.
+Ontwerp en uitgesloten processen: `overdracht/weerlab/fase-a4c/ONTWERP.md`.
