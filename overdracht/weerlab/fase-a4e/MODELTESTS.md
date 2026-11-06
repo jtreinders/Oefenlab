@@ -18,8 +18,8 @@ herhalen geeft identieke resultaten, doorgaan per maand geeft exact dezelfde
 uitkomst als één traject. Herhaalde wisseling tussen alle profielen lekt geen
 modeltoestand. Dit zijn expliciete parameterovergangen, geen gekalibreerd jaar.
 
-Alle vijftien bestaande Node-testbestanden zijn ook geslaagd. Er is geen nieuwe
-rekenfout aangetoond die een wijziging van de waterkern rechtvaardigt. Daarom
-geen cosmetische modelcorrectie of ongefundeerde regionale herkalibratie.
+Alle vijftien bestaande Node-testbestanden zijn ook geslaagd. De eerste eigenschappen toonden geen nieuwe massafout aan. De aanvullende
+invoeraudit vond daarna wel een stilzwijgend ingevuld ontbrekend dagobject;
+zie [de afzonderlijke correctie](MODELCORRECTIE.md). Geen ongefundeerde regionale herkalibratie.
 De browsermatrix controleert de zichtbare dagwaarden tegen opnieuw berekende
 kernuitkomsten, met maximaal 0,0051 mm verschil vanwege twee decimalen.

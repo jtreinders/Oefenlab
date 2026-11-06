@@ -44,7 +44,8 @@ window.VAKKEN = [
     { id: "licht",         naam: "Licht",         icoon: "lichtstraal" },
     { id: "straling",      naam: "Straling",      icoon: "straling" },
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
-    { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" }
+    { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
+    { id: "heelal",        naam: "Heelal",        icoon: "ster" }
   ]},
   { id: "scheikunde", naam: "Scheikunde", kleur: "#0f766e", onderwerpen: [
     { id: "stoffen",     naam: "Stoffen en mengsels", icoon: "deeltjes" },
@@ -322,6 +323,15 @@ window.ONDERDELEN = [
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
     bestand: "natuurkunde/materialenlab.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "heelal",
+    titel: "Schaal van het universum",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Leerpad",
+    tekst: "Zoom steeds tien keer verder uit: van jezelf via de aarde, de zon en de Melkweg naar Laniakea en het hele waarneembare heelal. Met schaalmodellen, reistijden en lichttijd.",
+    plaatje: "img/schaal-universum.jpg",
+    bestand: "natuurkunde/schaal-universum/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "gravitatie",
