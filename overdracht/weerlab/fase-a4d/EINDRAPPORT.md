@@ -40,7 +40,7 @@ Open #308–#310 waren geen noodzakelijke voorgangers en blijven ongemoeid.
 | D | Expliciete dagtrajecten, sneeuwopslag/dooi zonder voorraadreset, ijsafbakening | [#363](https://github.com/jtreinders/Oefenlab/pull/363), `c6b612e` |
 | F | Vijftien regionale opdrachten, rekenverschillen, vergelijking en eigen conclusies | [#364](https://github.com/jtreinders/Oefenlab/pull/364), `44ecbf4` |
 | G | Drie werkvormen met behoud van regio/invoer, toegankelijke namen, focus en mobiel | [#365](https://github.com/jtreinders/Oefenlab/pull/365), `7fa5f51` |
-| H | Gedeelde referentiereeksen, correctie sneeuwjaar, volledige controles, metingen en overdracht | Deze overdrachts-PR; definitieve merge via GitHub |
+| H | Gedeelde referentiereeksen, correctie sneeuwjaar, volledige controles, metingen en overdracht | [#366](https://github.com/jtreinders/Oefenlab/pull/366), definitieve merge-SHA via PR |
 
 Iedere stap gebruikt een eigen branch/PR. Gereedmelding volgt na lokale controles;
 mergen gebeurt na groene CI, controle van diff, actuele main en open PR's.

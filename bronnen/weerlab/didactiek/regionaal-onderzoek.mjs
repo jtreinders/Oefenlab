@@ -18,6 +18,7 @@ export const SNEEUWOPDRACHTEN=Object.freeze([
 ]);
 export const opdrachtenVoor=id=>[...(['canada','groenland'].includes(id)?SNEEUWOPDRACHTEN:OPDRACHTEN),...(REGIONALE_OPDRACHTEN[id]||[])];
 const opties=['hoger','lager','gelijk'];
+const MEETNAMEN=Object.freeze({afvoer:'totale afvoer over 30 dagen',afstroming:'oppervlakkige afstroming over 30 dagen',transpiratie:'transpiratie over 30 dagen',verdamping:'werkelijke evapotranspiratie over 30 dagen',opslag:'opslagverandering over 30 dagen',neerslag:'neerslag over 30 dagen',sneeuwval:'sneeuwval over 30 dagen',smelt:'hoeveelheid smeltwater over 30 dagen',bodem:'bodemwatervoorraad na 30 dagen'});
 const veilig=v=>typeof v==='string'?v.slice(0,2000):'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function herstelOpdrachten(raw){
@@ -38,7 +39,7 @@ export function koppelOpdrachten(host,id,raw,{lees,kies,reken,bewaar}){
   if(a.modelKey&&a.modelKey!==modelKey()){a.feedback='Instellingen gewijzigd. Controleer je verklaring opnieuw.';a.modelKey=modelKey();}
   host.innerHTML=`<h3>Onderzoeksopdrachten</h3><label>Niveau <select id="water-niveau">${Object.entries(NIVEAUS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
   <p><strong>${s.nummer+1}/${lijst.length} · ${v.titel}</strong></p><p>${v.vraag}</p>
-  <label>1. Voorspel het verschil <select id="water-voorspel"><option value="">Kies je voorspelling</option>${opties.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></label>
+  <label>1. Voorspel de ${MEETNAMEN[v.meet]} · ${v.vergelijk?'Amazone vergeleken met Sahara':'Nieuw vergeleken met Basis'} <select id="water-voorspel"><option value="">Kies je voorspelling</option>${opties.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></label>
   <p><button type="button" id="water-klaarzetten">2. Zet deze proef klaar</button></p>
   ${v.vergelijk?'<p>De proef zet de standaard Sahara als referentie klaar in de regiovergelijking. Reken met de ET-sommen van Amazone en Sahara; hun andere beginvoorwaarden verschillen.</p>':''}<p>3. Verander alleen de genoemde schuifregelaar. Vergelijk de twee kolommen in de tabel. Bekijk ook de beginsituatie en de voorraden.</p>
   <fieldset id="water-verklaar"><legend>4. Welke verklaring past?</legend>${v.opties.map((o,i)=>`<label><input type="radio" name="water-verklaring" value="${i}"> ${o}</label>`).join('')}</fieldset>
@@ -62,7 +63,7 @@ export function koppelOpdrachten(host,id,raw,{lees,kies,reken,bewaar}){
    if(a.verklaring===null){meld('! Kies ook een verklaring bij de getallen.');return;}
    const berekend=reken(v);if(berekend.referentieGeldig===false){meld('! Herstel de standaard Sahara rechts via Herstel rechts. Kies Sahara als vergelijkingsregio. Controleer daarna opnieuw.');return;}const r=uitkomstOpdracht(berekend,v);
    if(v.reken){const tekst=(a.berekening||'').trim().replace(',','.').replace('−','-');if(!/^-?\d+(?:\.\d+)?$/.test(tekst)||Math.abs(Number(tekst)-r.verschil)>.51){meld('! Bereken eerst het verschil met de twee getallen: Nieuw minus Basis'+(v.vergelijk?' (Amazone minus Sahara)':'')+'. Rond af op hele mm en controleer het minteken.');return;}}
-   const meting=`De uitkomst is ${r.richting}: ${v.vergelijk?'referentie Sahara':'standaard'} ${Math.round(r.standaard)} en gewijzigd ${Math.round(r.gewijzigd)} mm over 30 dagen.`;
+   const meting=`De ${MEETNAMEN[v.meet]} is ${r.richting}: ${v.vergelijk?'referentie Sahara':'standaard'} ${Math.round(r.standaard)} en gewijzigd ${Math.round(r.gewijzigd)} mm over 30 dagen.`;
    meld(a.verklaring===v.goed?`✓ Goed verklaard. ${meting} ${a.voorspelling===r.richting?'Je voorspelling past bij de uitkomst.':'Je voorspelling week af. Gebruik dit verschil om je idee bij te stellen.'} ${v.uitleg}`:`✗ Kijk nog eens. ${meting} ${v.hint}`);
   };
   $('#water-hint').onclick=()=>{meld('! '+v.hint);};
