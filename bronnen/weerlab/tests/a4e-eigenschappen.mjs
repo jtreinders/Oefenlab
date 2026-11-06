@@ -21,6 +21,8 @@ test('alle acht profielen: 366 wisselende dagen, externe balans en maandvensters
     const f=d.flux;
     nabij(som(d.begin)+f.neerslag,som(d.eind)+f.verdamping+f.afvoer);
     assert.ok(f.verdamping<=som(d.begin)+f.neerslag+1e-9);
+    assert.ok(f.waterverdamping<=d.begin.oppervlak+f.regen+f.smelt+1e-9);
+    assert.ok(f.verdamping<=d.begin.oppervlak+d.begin.bodem+f.regen+f.smelt+1e-9);
     assert.ok(f.verdamping<=f.verdampingsvraag+1e-9&&f.verdampingsvraag<=f.potentieel+1e-9);
     assert.ok(f.smelt<=d.begin.sneeuw+f.sneeuwval+1e-9);
     assert.ok(f.transpiratie+f.bodemverdamping<=d.begin.bodem+f.infiltratie+1e-9);

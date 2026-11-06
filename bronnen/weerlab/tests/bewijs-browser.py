@@ -20,7 +20,7 @@ with sync_playwright() as pw:
   p.locator('#regio-vergelijk').select_option('sahara');pair(p)
   p.locator('.water-vergelijkbeelden').screenshot(path=str(OUT/f'twee-landschappen-{width}.png'));p.locator('#water-onderzoek').screenshot(path=str(OUT/f'onderzoek-definitief-{width}.png'));p.locator('#water-vergelijk-model').screenshot(path=str(OUT/f'vergelijk-definitief-{width}.png'))
   p.evaluate("location.hash='regio=sahara'");ready(p);p.locator('#regio-vergelijk').select_option('amazone');pair(p);p.locator('#water-rechts-schuif').fill('25')
-  p.evaluate("location.hash='regio=amazone'");ready(p);expect(p.locator('#water-schuif')).to_have_value('25');expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Instellingen gewijzigd');expect(p.locator('#water-opdrachtfeedback')).not_to_contain_text('Goed verklaard')
+  p.evaluate("location.hash='regio=amazone'");ready(p);expect(p.locator('#water-schuif')).to_have_value('25');expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Opdracht of instellingen gewijzigd');expect(p.locator('#water-opdrachtfeedback')).not_to_contain_text('Goed verklaard')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');assert not errors,errors;ctx.close();print(width,'feedbackbehoud en opnieuw beoordelen geslaagd',flush=True)
  b.close()
 server.shutdown();server.server_close()

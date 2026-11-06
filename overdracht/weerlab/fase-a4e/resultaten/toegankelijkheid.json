@@ -1,0 +1,374 @@
+[
+  {
+    "width": 390,
+    "route": "wereld.html",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 25
+  },
+  {
+    "width": 390,
+    "route": "wereld.html",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 25
+  },
+  {
+    "width": 390,
+    "route": "wereld.html",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 26
+  },
+  {
+    "width": 390,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 390,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 390,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 390,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 390,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 390,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 390,
+    "touch_slider": true,
+    "keyboard": true,
+    "focus": true,
+    "reduced_motion": true
+  },
+  {
+    "width": 768,
+    "route": "wereld.html",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 25
+  },
+  {
+    "width": 768,
+    "route": "wereld.html",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 25
+  },
+  {
+    "width": 768,
+    "route": "wereld.html",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 26
+  },
+  {
+    "width": 768,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 768,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 768,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 768,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 768,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 768,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 768,
+    "touch_slider": true,
+    "keyboard": true,
+    "focus": true,
+    "reduced_motion": true
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 25
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 25
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 17
+      }
+    ],
+    "passes": 26
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html?proef=waterbalans#regio=amazone",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "vrij",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "uitleg",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 1280,
+    "route": "wereld.html?proef=waterbalans#regio=groenland",
+    "tab": "oefenen",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 13
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "width": 1280,
+    "touch_slider": true,
+    "keyboard": true,
+    "focus": true,
+    "reduced_motion": true
+  }
+]
