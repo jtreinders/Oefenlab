@@ -30,7 +30,7 @@ export function tekenGrafiek(a,b,keuze='bodem',namen){
  const patronen=g.series.length===4?['7 5','2 4','','10 3 2 3']:['7 5',''];
  const symbolen=g.series.length===4?['┄┄','····','━━','━·━']:['┄┄','━━'];
  return `<figure class="water-grafiek"><figcaption><strong>${g.naam}</strong> · berekend onderwijsmodel</figcaption>
- <svg viewBox="0 0 400 230" role="img" aria-label="${esc(g.naam)}, ${g.eenheid}, dagen 0 tot ${g.dagen}. Dezelfde schaal voor alle reeksen. Exacte waarden staan in de uitklapbare tabel.">
+ <svg viewBox="0 0 400 230" role="img" aria-label="${esc(g.naam)}, ${g.eenheid}, dagen 0 tot ${g.dagen}. Dezelfde schaal voor alle reeksen. Dagwaarden, afgerond op twee decimalen, staan in de uitklapbare tabel.">
  <text x="58" y="22">${g.eenheid}</text>
  ${[0,.5,1].map(f=>`<line x1="58" x2="384" y1="${y(f*g.maximum)}" y2="${y(f*g.maximum)}" stroke="#bcc5cd"/><text x="50" y="${y(f*g.maximum)+6}" text-anchor="end">${getal(f*g.maximum)}</text>`).join('')}
  ${[0,10,20,30].filter(d=>d<=g.dagen).map(d=>`<text x="${x(d)}" y="210" text-anchor="middle">${d}</text>`).join('')}
