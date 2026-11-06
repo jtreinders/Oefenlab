@@ -255,13 +255,13 @@ function sneeuwlaag(c, b, h, sterkte, n) {
 }
 
 /** Vooraf getekende varianten per vorm, kleur en nevelniveau. */
-export function maakSpritebank(soorten, nevel, niveaus = 5) {
+export function maakSpritebank(soorten, nevel, niveaus = 5, atlas = null) {
   const bank = {};
   for (const [naam, def] of Object.entries(soorten)) {
     bank[naam] = [];
     for (let v = 0; v < def.varianten; v++) {
       const kl = def.kleuren[v % def.kleuren.length], n = i => hash2(v * 97 + i, naam.length * 13);
-      const basis = sprite(def.b, def.h, (c, b, h) => { PLANTVORMEN[def.vorm](c, b, h, kl, n); if (def.sneeuw) sneeuwlaag(c, b, h, def.sneeuw, n); });
+      const basis = sprite(def.b, def.h, (c, b, h) => { if(atlas){c.drawImage(atlas.beeld,...atlas.vakken[naam][v],0,0,b,h);return;} PLANTVORMEN[def.vorm](c, b, h, kl, n); if (def.sneeuw) sneeuwlaag(c, b, h, def.sneeuw, n); });
       bank[naam].push(Array.from({length: niveaus}, (_, l) => {
         if (!nevel || l === 0) return basis;
         return sprite(def.b, def.h, c => { c.drawImage(basis, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = css(nevel, l / niveaus * .85); c.fillRect(0, 0, def.b, def.h); });

@@ -1,0 +1,110 @@
+[
+  {
+    "cold_ms": 1588.2000000000116,
+    "warm_ms": 0.10000000000582077,
+    "decode_ms": 72.59999999997672,
+    "layers": {
+      "lucht": 2.8000000000174623,
+      "relief": 503.5,
+      "water": 166.10000000000582,
+      "vegetatie": 729.1000000000058,
+      "bodem": 17.20000000001164
+    },
+    "encode_ms": 167.79999999998836,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "heap": 20319740,
+    "run": 1,
+    "version": "baseline",
+    "browser_rss_bytes": 638406656
+  },
+  {
+    "cold_ms": 972,
+    "warm_ms": 0,
+    "decode_ms": 72.60000000000582,
+    "layers": {
+      "lucht": 3,
+      "relief": 412.79999999998836,
+      "water": 141.5,
+      "vegetatie": 249.89999999999418,
+      "bodem": 3.1000000000058208
+    },
+    "encode_ms": 153.19999999998254,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "heap": 36778316,
+    "run": 2,
+    "version": "actueel",
+    "browser_rss_bytes": 610496512
+  },
+  {
+    "cold_ms": 1440.1000000000058,
+    "warm_ms": 0,
+    "decode_ms": 64.89999999999418,
+    "layers": {
+      "lucht": 1.8999999999941792,
+      "relief": 426.5,
+      "water": 141.39999999999418,
+      "vegetatie": 694.5,
+      "bodem": 16.10000000000582
+    },
+    "encode_ms": 158.60000000000582,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "heap": 20501592,
+    "run": 3,
+    "version": "baseline",
+    "browser_rss_bytes": 640794624
+  },
+  {
+    "cold_ms": 1032.3999999999942,
+    "warm_ms": 0,
+    "decode_ms": 60.79999999998836,
+    "layers": {
+      "lucht": 1.8000000000174623,
+      "relief": 408.5,
+      "water": 160.70000000001164,
+      "vegetatie": 288,
+      "bodem": 2.8000000000174623
+    },
+    "encode_ms": 160.89999999999418,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "heap": 36565640,
+    "run": 4,
+    "version": "actueel",
+    "browser_rss_bytes": 606035968
+  }
+]

@@ -1,0 +1,377 @@
+{
+  "checks": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "amazone"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "sahara"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "griekenland"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "canada"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "groenland"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "a31"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "amazone"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "sahara"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "griekenland"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "canada"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "groenland"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "a31"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "amazone"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "sahara"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "griekenland"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "canada"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "groenland"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "a31"
+    }
+  ],
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "amazone",
+      "season": "standaard",
+      "render_ms": 2047,
+      "heap": {
+        "used": 30246347,
+        "total": 39204863
+      },
+      "screenshot": "chromium-amazone-standaard-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "sahara",
+      "season": "standaard",
+      "render_ms": 34,
+      "heap": {
+        "used": 48227555,
+        "total": 60213587
+      },
+      "screenshot": "chromium-sahara-standaard-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "griekenland",
+      "season": "zomer",
+      "render_ms": 1249,
+      "heap": {
+        "used": 47710844,
+        "total": 58141536
+      },
+      "screenshot": "chromium-griekenland-zomer-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "griekenland",
+      "season": "winter",
+      "render_ms": 1249,
+      "heap": {
+        "used": 47710844,
+        "total": 58141536
+      },
+      "screenshot": "chromium-griekenland-winter-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "canada",
+      "season": "zomer",
+      "render_ms": 2147,
+      "heap": {
+        "used": 80988389,
+        "total": 99758177
+      },
+      "screenshot": "chromium-canada-zomer-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "canada",
+      "season": "winter",
+      "render_ms": 2147,
+      "heap": {
+        "used": 80988389,
+        "total": 99758177
+      },
+      "screenshot": "chromium-canada-winter-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "groenland",
+      "season": "standaard",
+      "render_ms": 481,
+      "heap": {
+        "used": 97381012,
+        "total": 132395080
+      },
+      "screenshot": "chromium-groenland-standaard-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "region": "a31",
+      "screenshot": "chromium-a31-390.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "amazone",
+      "season": "standaard",
+      "render_ms": 1893,
+      "heap": {
+        "used": 30932969,
+        "total": 39204897
+      },
+      "screenshot": "chromium-amazone-standaard-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "sahara",
+      "season": "standaard",
+      "render_ms": 26,
+      "heap": {
+        "used": 48226893,
+        "total": 60737909
+      },
+      "screenshot": "chromium-sahara-standaard-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "griekenland",
+      "season": "zomer",
+      "render_ms": 1174,
+      "heap": {
+        "used": 46240912,
+        "total": 56563212
+      },
+      "screenshot": "chromium-griekenland-zomer-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "griekenland",
+      "season": "winter",
+      "render_ms": 1174,
+      "heap": {
+        "used": 46240912,
+        "total": 56563212
+      },
+      "screenshot": "chromium-griekenland-winter-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "canada",
+      "season": "zomer",
+      "render_ms": 1910,
+      "heap": {
+        "used": 79610109,
+        "total": 99758177
+      },
+      "screenshot": "chromium-canada-zomer-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "canada",
+      "season": "winter",
+      "render_ms": 1910,
+      "heap": {
+        "used": 79610109,
+        "total": 99758177
+      },
+      "screenshot": "chromium-canada-winter-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "groenland",
+      "season": "standaard",
+      "render_ms": 434,
+      "heap": {
+        "used": 98738020,
+        "total": 132395148
+      },
+      "screenshot": "chromium-groenland-standaard-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "region": "a31",
+      "screenshot": "chromium-a31-768.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "amazone",
+      "season": "standaard",
+      "render_ms": 1565,
+      "heap": {
+        "used": 30812750,
+        "total": 39204902
+      },
+      "screenshot": "chromium-amazone-standaard-1280.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "sahara",
+      "season": "standaard",
+      "render_ms": 32,
+      "heap": {
+        "used": 49265955,
+        "total": 59692807
+      },
+      "screenshot": "chromium-sahara-standaard-1280.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "griekenland",
+      "season": "zomer",
+      "render_ms": 1268,
+      "heap": {
+        "used": 48667270,
+        "total": 57879746
+      },
+      "screenshot": "chromium-griekenland-zomer-1280.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "griekenland",
+      "season": "winter",
+      "render_ms": 1268,
+      "heap": {
+        "used": 48667270,
+        "total": 57879746
+      },
+      "screenshot": "chromium-griekenland-winter-1280.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "canada",
+      "season": "zomer",
+      "render_ms": 1928,
+      "heap": {
+        "used": 83167981,
+        "total": 99234221
+      },
+      "screenshot": "chromium-canada-zomer-1280.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "canada",
+      "season": "winter",
+      "render_ms": 1928,
+      "heap": {
+        "used": 83167981,
+        "total": 99234221
+      },
+      "screenshot": "chromium-canada-winter-1280.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "groenland",
+      "season": "standaard",
+      "render_ms": 455,
+      "heap": {
+        "used": 99183612,
+        "total": 131346548
+      },
+      "screenshot": "chromium-groenland-standaard-1280.png"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "region": "a31",
+      "screenshot": "chromium-a31-1280.png"
+    }
+  ],
+  "failures": [],
+  "skipped": [
+    {
+      "engine": "firefox",
+      "reason": "browser niet ge\u00efnstalleerd"
+    },
+    {
+      "engine": "webkit",
+      "reason": "browser niet ge\u00efnstalleerd"
+    }
+  ]
+}

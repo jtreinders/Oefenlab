@@ -140,3 +140,44 @@ Geen bronbestanden worden teruggezet. RSS is de som van de door die Chromium-
 instantie gemelde processen op Linux, inclusief browseroverhead; GPU-geheugen is
 niet apart gemeten. Voer voor vergelijkbare absolute tijden zonder gelijktijdige
 browserproeven uit. De meting stelt geen mobiele hardwareprestatie vast.
+
+## A4c-prestaties
+
+De optionele `beeld/assets/amazone-sprites.png` bevat verliesvrije basisplanten
+uit de bestaande tekenaars, geen vereenvoudigde bosweergave. Bij laadfalen blijft
+de procedurele fallback actief. Vernieuwen na bewuste wijziging van de vormen:
+`python3 bronnen/weerlab/tests/maak-sprite-atlas.py`, daarna opnieuw bouwen.
+De prestatieproef meet nu ook lagen, PNG-export, decodering en zeven PNG-hashes.
+`WEERLAB_PERF_BASELINE=31f3ae3` vergelijkt met de A4c-uitgangsversie.
+
+## Afzonderlijke regionale waterbalans (A4c)
+
+`node bronnen/weerlab/tests/regionaal-water.mjs` bewaakt de dag- en reeksbalans,
+voorraden, grenzen, ongeldige invoer en reproduceerbaarheid. Deze kern gebruikt
+uitsluitend expliciete onderwijsparameters uit `regionale-profielen.mjs`.
+Geen lokale klimaatvoorspelling en geen vervanging van de regenschaduwkern.
+Ontwerp en uitgesloten processen: `overdracht/weerlab/fase-a4c/ONTWERP.md`.
+
+A4c-proef: `wereld.html?proef=waterbalans#regio=amazone` (ook Sahara).
+Snelle controles: `node bronnen/weerlab/tests/onderzoek.mjs` en
+`node bronnen/weerlab/tests/onderzoeksopdrachten.mjs`.
+Browser op expliciet verzoek: `onderzoek-browser.py` en `opdrachten-browser.py`
+in dezelfde testmap. Uitvoer naar `/tmp/weerlab-onderzoek`, instelbaar via
+`WEERLAB_ONDERZOEK_OUT`. De proef bewaart instellingen in de bestaande atlasopslag.
+
+De A4c-proef ondersteunt nu alle vijf regio's; Griekenland, Canada en Groenland
+hebben afzonderlijke zomer-/winteronderwijsvoorbeelden. `seizoenen-browser.py`
+controleert hun processen, dooi en behoud van de gewone Canadese maandroute.
+Canada/Groenland gebruiken sneeuwopdrachten; Groenland biedt geen bodemschuiven.
+
+## A4c-vergelijking en eindcontrole
+
+`node bronnen/weerlab/tests/vergelijken.mjs` controleert alle 25 modelparen.
+Op expliciet browserverzoek: `vergelijken-browser.py` (30 combinaties) en
+`bewijs-browser.py` (feedbackbehoud, opnieuw beoordelen, screenshots).
+`eindregressie.py` draait de vijf historische browserroutes achtereenvolgens en
+schrijft naar `/tmp/weerlab-eindregressie`, zonder hun archiefbeelden te overschrijven.
+`panorama-browser.py` vergelijkt alle 70 lagen met `31f3ae3`, plus atlasfallback,
+vierplaats-LRU, gedeelde opbouw en foutherstel. De prestatieproef gebruikt bij
+voor/na drie afwisselende runs en meet nu ook heap na expliciete GC.
+Volledige resultaten en beperkingen: `overdracht/weerlab/fase-a4c/EINDRAPPORT.md`.
