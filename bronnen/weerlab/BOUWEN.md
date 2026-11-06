@@ -157,3 +157,10 @@ voorraden, grenzen, ongeldige invoer en reproduceerbaarheid. Deze kern gebruikt
 uitsluitend expliciete onderwijsparameters uit `regionale-profielen.mjs`.
 Geen lokale klimaatvoorspelling en geen vervanging van de regenschaduwkern.
 Ontwerp en uitgesloten processen: `overdracht/weerlab/fase-a4c/ONTWERP.md`.
+
+A4c-proef: `wereld.html?proef=waterbalans#regio=amazone` (ook Sahara).
+Snelle controles: `node bronnen/weerlab/tests/onderzoek.mjs` en
+`node bronnen/weerlab/tests/onderzoeksopdrachten.mjs`.
+Browser op expliciet verzoek: `onderzoek-browser.py` en `opdrachten-browser.py`
+in dezelfde testmap. Uitvoer naar `/tmp/weerlab-onderzoek`, instelbaar via
+`WEERLAB_ONDERZOEK_OUT`. De proef bewaart instellingen in de bestaande atlasopslag.
