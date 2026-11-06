@@ -21,3 +21,21 @@ test('koude regio’s hebben passende sneeuwopdrachten met toegestane variabelen
   const s={...herstelOnderzoek(id),variabele:v.variabele,waarde:v.waarde};const r=uitkomstOpdracht(berekenOnderzoek(id,s),v);assert.ok(Number.isFinite(r.gewijzigd));
  }
 });
+test('vijftien regionale onderzoeken zijn uitvoerbaar, verdeeld over vijf regio’s en drie niveaus',async()=>{
+ const {REGIONALE_OPDRACHTEN}=await import('../didactiek/regionale-opdrachten.mjs');const {variabelenVoor}=await import('../regionaal-onderzoek.mjs');
+ const ids=new Set();let count=0;
+ for(const [id,lijst] of Object.entries(REGIONALE_OPDRACHTEN)){
+  for(const niveau of Object.keys(NIVEAUS))assert.equal(lijst.filter(v=>v.niveau===niveau).length,1);
+  for(const v of lijst){count++;assert.ok(!ids.has(v.id));ids.add(v.id);const param=variabelenVoor(id)[v.variabele];assert.ok(param);assert.ok(v.waarde>=param.min&&v.waarde<=param.max);
+   const s=herstelOnderzoek(id,{seizoen:v.seizoen,variabele:v.variabele,waarde:v.waarde});const r=berekenOnderzoek(id,s);
+   const data=v.vergelijk?{standaard:berekenOnderzoek(v.vergelijk,herstelOnderzoek(v.vergelijk)).standaard,gewijzigd:r.gewijzigd}:r;
+   const u=uitkomstOpdracht(data,v);assert.ok(Number.isFinite(u.verschil));assert.ok(Math.abs(data.gewijzigd.balans.residu)<1e-8);
+   if(v.niveau==='modelleren')assert.equal(v.reken,true);
+  }
+ }
+ assert.equal(count,15);
+});
+test('eigen conclusie en rekenantwoord blijven tekst en overleven herstel',()=>{
+ const r=herstelOpdrachten({niveau:'modelleren',nummer:2,antwoorden:{'sahara-reserve':{conclusie:'<script> is leerlingtekst, geen HTML',berekening:'−12,4',voorspelling:'lager'}}});
+ assert.equal(r.nummer,2);assert.equal(r.antwoorden['sahara-reserve'].conclusie,'<script> is leerlingtekst, geen HTML');assert.equal(r.antwoorden['sahara-reserve'].berekening,'−12,4');assert.deepEqual(herstelOpdrachten(r),r);
+});

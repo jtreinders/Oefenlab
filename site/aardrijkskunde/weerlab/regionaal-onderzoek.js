@@ -57,7 +57,7 @@ export function berekenOnderzoek(id,toestand){
  reeksen.set(key,r);if(reeksen.size>16)reeksen.delete(reeksen.keys().next().value);
  return r;
 }
-export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=>{}){
+export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=>{},kiesVergelijking=()=>{}){
  const s=herstelOnderzoek(id,bewaard),$=q=>host.querySelector(q),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.setAttribute('viewBox','0 0 1600 900');overlay.classList.add('water-overlay');overlay.setAttribute('role','img');overlay.setAttribute('aria-label','Schematische procespijlen bij de berekende dag. Richting en plaats zijn getekend; geen stroomsnelheid.');scenevak.append(overlay);
  host.innerHTML=`<h3>Onderzoek de waterbalans · proef</h3>
@@ -125,6 +125,6 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
  reduced.addEventListener('change',teken);kiesSeizoen(s.seizoen);invoer();teken();
  if(['canada','groenland'].includes(id))koppelSeizoensproef($('#water-seizoensproef'),id,s.dooidag,dag=>{s.dooidag=dag;bewaar();});
  grafiek=koppelGrafiek($('#water-grafiek'),()=>{const r=berekenOnderzoek(id,s);return [r.standaard,r.gewijzigd];});
- opdrachten=koppelOpdrachten($('#water-opdrachten'),id,s.opdrachten,{lees:()=>s,kies:variabele=>{s.variabele=variabele;s.waarde=standaardWaarde(id,s.seizoen,variabele);invoer();teken();$('#water-schuif').focus();},reken:v=>berekenOnderzoek(id,{...s,variabele:v.variabele,waarde:v.waarde}),bewaar:o=>{s.opdrachten=o;bewaar();}});
+ opdrachten=koppelOpdrachten($('#water-opdrachten'),id,s.opdrachten,{lees:()=>s,kies:(variabele,seizoen,vergelijk)=>{if(seizoen){s.seizoen=seizoen;kiesSeizoen(seizoen);}s.variabele=variabele;s.waarde=standaardWaarde(id,s.seizoen,variabele);invoer();teken();if(vergelijk)kiesVergelijking(vergelijk);$('#water-schuif').focus();},reken:v=>{const r=berekenOnderzoek(id,{...s,seizoen:v.seizoen||s.seizoen,variabele:v.variabele,waarde:v.waarde});return v.vergelijk?{standaard:berekenOnderzoek(v.vergelijk,herstelOnderzoek(v.vergelijk)).standaard,gewijzigd:r.gewijzigd}:r;},bewaar:o=>{s.opdrachten=o;bewaar();}});
  return ()=>{reduced.removeEventListener('change',teken);overlay.remove();};
 }
