@@ -2,8 +2,11 @@
 // Urban & Street: uitsluitend de visuele kamerschil in de optionele proefmodus.
 // Behoudt de originele kamer, deuren, collision geometry en plaatsingsregels.
 import {project} from './world.js';
-const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
+const p=(x,y,z=0)=>{const q=project(x,y);return `${Number(q.x.toFixed(2))},${Number((q.y-z).toFixed(2))}`;};
 const poly=(pts,fill,extra='')=>`<polygon points="${pts.join(' ')}" fill="${fill}" ${extra}/>`;
+// Uitsluitend onveranderlijke materiaalmarkup; maximaal zestien geometrieën.
+// De dynamische basis (deuren, afwerking) wordt nooit opgeslagen in deze cache.
+const materialCache=new Map();
 export function urbanArchitecture(room,base,prefix,{hasWindow=false}={}){
  const {width:w,depth:d}=room;
  // Vervang uitsluitend materiaalkleuren in de gegenereerde architectuur.
@@ -15,6 +18,9 @@ export function urbanArchitecture(room,base,prefix,{hasWindow=false}={}){
  // Ondoorzichtige plankkleuren mogen de bestaande deurdrempels niet bedekken.
  const thresholds=(base.match(/<polygon[^>]*class="door-threshold"[^>]*\/>/g)??[]).join('');
  base=base.replace(/<polygon[^>]*class="door-threshold"[^>]*\/>/g,'');
+ const key=JSON.stringify([w,d,prefix,hasWindow]);
+ let overlay=materialCache.get(key);
+ if(!overlay){
  let detail='';
  // Houten vloer: fijne nerven en lichte slijtage op afzonderlijke planken.
  const floor=[];
@@ -38,5 +44,9 @@ export function urbanArchitecture(room,base,prefix,{hasWindow=false}={}){
  const outline=[p(0,0),p(w,0),p(w,d),p(0,d)];
  detail+=`<clipPath id="${prefix}-urban-floor">${poly(outline,'white')}</clipPath><g clip-path="url(#${prefix}-urban-floor)">${floor.join('')}<path d="M${p(0,d)}L${p(0,0)}L${p(w,0)}" fill="none" stroke="#283237" stroke-width="9" opacity=".10"/>${hasWindow?`<defs><linearGradient id="${prefix}-urban-daylight" x2="1" y2="1"><stop stop-color="#fff3cf" stop-opacity=".13"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient></defs>${poly([p(0,.8),p(0,3.25),p(Math.min(w,3.6),Math.min(d,4.8)),p(Math.min(w,3.6),2.1)],`url(#${prefix}-urban-daylight)`)}`:''}</g>`;
  detail+=`<path d="M${p(0,d)}L${p(w,d)}L${p(w,0)}" fill="none" stroke="#39434a" stroke-width="2"/>`;
- return base+`<g pointer-events="none">${detail}</g>`+thresholds;
+ overlay=`<g pointer-events="none">${detail}</g>`;
+ if(materialCache.size>=16)materialCache.delete(materialCache.keys().next().value);
+ materialCache.set(key,overlay);
+ }
+ return base+overlay+thresholds;
 }
