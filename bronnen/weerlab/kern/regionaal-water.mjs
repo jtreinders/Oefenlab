@@ -45,11 +45,17 @@ export function waterDag(voorraad,invoer={}){
  const verdamping=waterverdamping+bodemverdamping+transpiratie,afvoer=afstroming+grondwaterstroming,opslag=som(eind)-som(begin);
  return {begin,eind,parameters:p,flux:{potentieel:p.potentieel,verdampingsvraag:p.potentieel*p.wateraandeel+vraag,neerslag:p.neerslag,regen,sneeuwval,smelt,waterverdamping,bodemverdamping,transpiratie,infiltratie,percolatie,afstroming,grondwaterstroming,verdamping,afvoer},balans:{neerslag:p.neerslag,verdamping,afvoer,opslag,residu:p.neerslag-verdamping-afvoer-opslag}};
 }
-export function waterReeks(voorraad,parameters={},dagen=30){
- if(!Number.isInteger(dagen)||dagen<1||dagen>366)throw new RangeError('Aantal dagen: 1–366');
+// Een expliciete rij dagparameters geeft de voorraad zonder reset door.
+// Geen afleiding van seizoenen of weer uit klimaatgemiddelden.
+export function waterTraject(voorraad,dagparameters){
+ if(!Array.isArray(dagparameters)||dagparameters.length<1||dagparameters.length>366)throw new RangeError('Dagparameters: 1–366 dagen');
  let stand=voorraad;const reeks=[];
- for(let d=0;d<dagen;d++){const stap=waterDag(stand,parameters);reeks.push(stap);stand=stap.eind;}
+ for(const parameters of dagparameters){const stap=waterDag(stand,parameters);reeks.push(stap);stand=stap.eind;}
  const totaal=Object.fromEntries(Object.keys(reeks[0].flux).map(k=>[k,reeks.reduce((s,r)=>s+r.flux[k],0)]));
  const opslag=som(stand)-som(reeks[0].begin);
  return {dagen:reeks,begin:reeks[0].begin,eind:stand,totaal,balans:{neerslag:totaal.neerslag,verdamping:totaal.verdamping,afvoer:totaal.afvoer,opslag,residu:totaal.neerslag-totaal.verdamping-totaal.afvoer-opslag}};
+}
+export function waterReeks(voorraad,parameters={},dagen=30){
+ if(!Number.isInteger(dagen)||dagen<1||dagen>366)throw new RangeError('Aantal dagen: 1–366');
+ return waterTraject(voorraad,Array.from({length:dagen},()=>parameters));
 }
