@@ -84,3 +84,14 @@
 .water-vergelijkbeelden figcaption{font-size:15px}
 .water-vergelijk-tabellen table{table-layout:fixed;overflow-wrap:anywhere}
 @media(max-width:600px){.water-vergelijkbeelden{grid-template-columns:minmax(0,1fr)}}
+
+/* A4d: dezelfde nulas en eenheid voor vergelijkbare dagreeksen. */
+.water-grafiek{margin:1rem 0;max-width:640px;min-width:0}
+.water-grafiek svg{display:block;width:100%;max-width:560px;height:auto;background:#fff}
+.water-grafiek svg text{font-size:18px;fill:var(--ol-ink)}
+.water-grafieklegenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;padding:0}
+.water-grafieklegenda span{font-size:22px;font-weight:700}
+.water-grafiek details{max-width:100%}
+.water-grafiek .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
+.water-grafiek select,[data-grafiekkeuze]{max-width:100%;min-height:44px}
+.water-grafiek .atlas-processen th:first-child{width:15%}

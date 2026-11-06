@@ -4,9 +4,9 @@ import {waterProfiel,WATERPROFIELEN} from '../regionale-profielen.mjs';
 test('één variabele verandert, identieke beginvoorraad en onveranderde referentie',()=>{
  for(const id of Object.keys(WATERPROFIELEN))for(const [variabele,v] of Object.entries(variabelenVoor(id))){
   const s=herstelOnderzoek(id,{variabele,waarde:v.max}),p=waterProfiel(id),r=berekenOnderzoek(id,s);
-  assert.deepEqual(r.standaard.begin,r.gewijzigd.begin);
+  if(variabele==='beginbodem'){assert.equal(r.gewijzigd.begin.bodem,v.max);for(const k of ['oppervlak','grondwater','sneeuw'])assert.equal(r.standaard.begin[k],r.gewijzigd.begin[k]);}else assert.deepEqual(r.standaard.begin,r.gewijzigd.begin);
   for(const k of Object.keys(r.standaard.dagen[0].parameters))if(k!==variabele)assert.equal(r.standaard.dagen[0].parameters[k],r.gewijzigd.dagen[0].parameters[k]);
-  assert.equal(r.gewijzigd.dagen[0].parameters[variabele],v.max/v.factor);
+  if(variabele!=='beginbodem')assert.equal(r.gewijzigd.dagen[0].parameters[variabele],v.max/v.factor);
   assert.deepEqual(r.standaard,berekenOnderzoek(id,herstelOnderzoek(id)).standaard);
  }
 });
@@ -21,4 +21,12 @@ test('alle procesgroepen en berekende fluxen bestaan; condensatie blijft schemat
  const r=berekenOnderzoek('amazone',herstelOnderzoek('amazone'));
  for(const p of PROCESSEN){assert.ok(Object.hasOwn(GROEPEN,p.groep));if(!p.schematisch)assert.ok(Object.hasOwn(r.gewijzigd.dagen[0].flux,p.id));}
  assert.equal(PROCESSEN.find(p=>p.id==='condensatie').schematisch,true);
+});
+
+test('dag, pauze en filters hergebruiken een onveranderlijke dagreeks; begrensde cache',()=>{
+ const s=herstelOnderzoek('amazone'),a=berekenOnderzoek('amazone',s);
+ assert.equal(a,berekenOnderzoek('amazone',{...s,dag:30,pauze:true,lagen:{bodem:false}}));
+ assert.throws(()=>{a.gewijzigd.eind.bodem=0;});
+ for(let waarde=20;waarde<40;waarde++)berekenOnderzoek('amazone',{...s,waarde});
+ assert.notEqual(a,berekenOnderzoek('amazone',s));
 });
