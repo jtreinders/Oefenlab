@@ -1,3 +1,5 @@
+import {koppelOnderzoek} from './regionaal-onderzoek.mjs';
+import {WATERPROFIELEN} from './regionale-profielen.mjs';
 import {LOCATIES,GROEPEN,locatie} from './klimaatlocaties.mjs';
 import {neerslagBij,REGENKLEUREN} from './klimaatdata.mjs';
 import {maakWereldkaart} from './beeld/wereldkaart.mjs';
@@ -8,11 +10,14 @@ import {simuleerJaar,MAANDNAMEN} from './kern/sneeuw.mjs';
 import {NORMALEN} from './klimaatnormalen.mjs';
 import {PROCESNAMEN,STATUSTEKST,SEIZOENNAAM,GRENS} from './didactiek/regio.mjs';
 const $=s=>document.querySelector(s);
-const st={tab:'uitleg',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
+const waterproef=new URLSearchParams(location.search).get('proef')==='waterbalans';
+let stopOnderzoek=null;
+const st={water:{},tab:'uitleg',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
 // Zelfde opslagcontract als het lokale Weerlab; onbekende/ongeldige waarden worden genegeerd.
 try {
  const a=JSON.parse(localStorage.getItem('weerlab_v1')||'null')?.atlas;
  if(a && typeof a==='object') {
+  if(a.water&&typeof a.water==='object'&&!Array.isArray(a.water))for(const id of Object.keys(WATERPROFIELEN))if(a.water[id]&&typeof a.water[id]==='object')st.water[id]=a.water[id];
   if(['uitleg','oefenen','vrij'].includes(a.tab))st.tab=a.tab;
   if(locatie(a.gekozen))st.gekozen=a.gekozen;
   if(a.lagen)for(const k of Object.keys(st.lagen))if(typeof a.lagen[k]==='boolean')st.lagen[k]=a.lagen[k];
@@ -28,7 +33,7 @@ try {
 function bewaar(){
  let oud={};
  try { const o=JSON.parse(localStorage.getItem('weerlab_v1')||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))oud=o; } catch {}
- try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen,jaar:st.jaar}})); } catch {}
+ try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen,jaar:st.jaar,water:st.water}})); } catch {}
 }
 let kaart;
 const regenTekst=p=>Math.round(neerslagBij(p.coord)/10)*10;
@@ -61,6 +66,7 @@ function leerinhoud(){
  $('#atlas-volgende').onclick=()=>{st.vraag=(st.vraag+1)%huidigeVragen().length;leerinhoud();$('#atlas-antwoord').focus();};
 }
 function route(){
+ stopOnderzoek?.();stopOnderzoek=null;
  stopSpeler();
  const id=new URLSearchParams(location.hash.slice(1)).get('regio'),p=locatie(id),regio=$('#regio-route');
  $('#wereld-route').hidden=!!p;regio.hidden=!p;
@@ -88,6 +94,8 @@ function regioHTML(p){
  ${sc?`<figure class="atlas-landschap"><div class="atlas-scenekop"><span>${soort('Schematisch')} Getekend landschap</span>${seizoenen}</div>
  <div class="atlas-scenevak"><svg id="regio-scene" viewBox="0 0 1600 900" role="img" aria-labelledby="regio-scene-titel"><title id="regio-scene-titel"></title></svg><p class="atlas-laden" id="regio-laden" role="status">Het landschap wordt getekend…</p></div>
  <figcaption id="regio-onderschrift"></figcaption></figure>
+ ${waterproef&&WATERPROFIELEN[p.id]?'<section id="water-onderzoek" class="water-onderzoek"></section>':''}
+ ${!waterproef&&WATERPROFIELEN[p.id]?`<p><a href="?proef=waterbalans#regio=${p.id}">Probeer de regionale waterbalans (onderwijsmodel) →</a></p>`:''}
  ${jaarModus(p.id)?jaarHTML(p):''}
  <details class="atlas-regiolagen"><summary>Lagen in het landschap</summary><div id="regio-lagen"></div></details>
  <div class="atlas-grens"><strong>${GRENS}</strong></div>
@@ -182,6 +190,7 @@ function vulVergelijking(p){
 }
 function koppelRegio(p){
  stopSpeler();vulScene(p);vulVergelijking(p);
+ if(waterproef&&WATERPROFIELEN[p.id])stopOnderzoek=koppelOnderzoek($('#water-onderzoek'),document.querySelector('.atlas-scenevak'),p.id,st.water[p.id],s=>{st.water[p.id]=s;bewaar();});
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.onclick=()=>{st.seizoen[p.id]=b.dataset.seizoen;vulScene(p);});
  $('#regio-vergelijk').onchange=e=>{st.vergelijk=e.target.value||null;vulVergelijking(p);};
 }

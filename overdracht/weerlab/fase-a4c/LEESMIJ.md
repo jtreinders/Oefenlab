@@ -68,3 +68,28 @@ Deze stap is nog niet aan de interface gekoppeld.
 
 PR #353 gemergd als `63bca73`; mergecommit en beide tekenmodules op main
 gecontroleerd. Lichte GitHub-CI groen; browser/zip bewust overgeslagen in CI.
+
+PR #354 gemergd als `538ad7f`, na groene CI en opnieuw gecontroleerde main;
+modelbestand op main gelijk aan de geteste branch.
+
+## C/D — proceslaag en onderzoek voor Amazone/Sahara
+
+Werkende proef via `wereld.html?proef=waterbalans#regio=amazone` of `sahara`.
+De normale regiopagina heeft een expliciete proeflink. Neerslag, vegetatie en
+doorlatendheid zijn afzonderlijk instelbaar; kiezen van een andere variabele
+herstelt de vorige afwijking. Beide 30-daagse reeksen beginnen gelijk. Dagkiezer,
+voorraadtabel, sluitende balans, proces- en categorieschakelaars, pauze/hervatten,
+reduced motion en opslag in het bestaande `weerlab_v1.atlas` werken.
+
+De afzonderlijke SVG-proceslaag verandert het landschap niet. Regen en de
+waterstromen volgen dagfluxen; nulfluxen zijn verborgen. Condensatie is een
+schematische pijl bij opgelegde neerslag, geen berekende wolkenvorming. Een
+veranderde bosbedekking is een gedachte-experiment; zichtbare bomen zijn decor.
+
+Drie nieuwe Node-testgroepen en de zeven modeltestgroepen slagen. Browsertest
+op 390/768/1280: zes regio/breedtecombinaties geslaagd, plus corrupte/geblokkeerde
+opslag. Echte toetsenbordpijlen, werkvormwissels, herladen, onafhankelijke
+procesfilters, pauze/herladen/hervatten en wisselende reduced-motionvoorkeur
+getest. DOM-identiteit van het landschap blijft behouden bij modelwijzigingen.
+Screenshots van modelbediening en proceslaag gemaakt en mobiel visueel bekeken;
+na beoordeling tabellen vast ingedeeld zodat alle kolommen op de telefoon passen.
