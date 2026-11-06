@@ -2,7 +2,7 @@
 
 Basis: actuele main `3b9049f`, inclusief ronde 4, PR #359 (`c985fd4`). Open PR's #348/#349/#350 betreffen Rekenlab en #308/#309/#310 Weerlab; geen noodzakelijke voorgangers. Eigen branch `feature/rekenhuis-urban-ronde5-visueel`.
 
-De beelden in [voor](voor/) zijn echte lokale Chromium-screenshots van deze basis, DPR 1, viewporthoogte 1000, touch aan. Beide oorspronkelijke routes zijn op 390/768/1280 vastgelegd, ook in het huisoverzicht. Negen objectkaarten tonen ieder vier SVG-aanzichten, ongeschaald 320×320 per vak. Bij de poster zijn alleen 0 en 3 plaatsbaar. Alle 36 bronaanzichten zijn op grenzen gecontroleerd met `getBBox()`; geen overschrijding gevonden.
+De beelden in [voor](voor/) zijn echte lokale Chromium-screenshots van deze basis, DPR 1, viewporthoogte 1000, touch aan. Beide oorspronkelijke routes zijn op 390/768/1280 vastgelegd, ook in het huisoverzicht. Negen objectkaarten tonen ieder vier SVG-aanzichten, op een gelijke detailuitsnede vóór/na, met 320×320 per vak. Bij de poster zijn alleen 0 en 3 plaatsbaar. Alle 36 bronaanzichten zijn op grenzen gecontroleerd met `getBBox()`; geen overschrijding gevonden.
 
 | Prioriteit | Aspect | Nulmeting ronde 4 | Soort / ingreep |
 |---|---|---|---|

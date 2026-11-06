@@ -1,0 +1,85 @@
+{
+  "sourceHead": "e100a3524d54e36d547ba4c4115d5bfbd633aace",
+  "basis": "3b9049f",
+  "dateUTC": "2026-11-06T17:46:42.353717+00:00",
+  "checks": [
+    {
+      "name": "model",
+      "exitCode": 0,
+      "passed": 101,
+      "durationMs": 159648.921387
+    },
+    {
+      "name": "5a",
+      "exitCode": 0
+    },
+    {
+      "name": "urban",
+      "exitCode": 0
+    },
+    {
+      "name": "rekenlab",
+      "exitCode": 0,
+      "passed": 185,
+      "durationMs": 92364.620149
+    },
+    {
+      "name": "5b",
+      "exitCode": 0
+    },
+    {
+      "name": "rooms",
+      "exitCode": 0
+    },
+    {
+      "name": "firefox",
+      "exitCode": 0
+    },
+    {
+      "name": "rekenlab-volledig",
+      "exitCode": 0,
+      "passed": 316,
+      "durationMs": 271727.407802
+    },
+    {
+      "name": "generator",
+      "exitCode": 0
+    },
+    {
+      "name": "bouw-huis",
+      "exitCode": 0
+    },
+    {
+      "name": "bouw-lab",
+      "exitCode": 0
+    },
+    {
+      "name": "website",
+      "exitCode": 0
+    },
+    {
+      "name": "browser",
+      "exitCode": 0
+    },
+    {
+      "name": "capture",
+      "exitCode": 0
+    },
+    {
+      "name": "performance",
+      "exitCode": 0
+    },
+    {
+      "name": "performance-reverse",
+      "exitCode": 0
+    },
+    {
+      "name": "details",
+      "exitCode": 0
+    }
+  ],
+  "uniqueModelTests": 417,
+  "firefox": "153.0, gerichte kamermatrix met muis",
+  "webkit": "Niet startbaar: ontbrekende systeembibliotheken; afhankelijkheden niet als root te installeren",
+  "nonUrbanShellComparisons": 108
+}

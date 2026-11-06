@@ -1,0 +1,26 @@
+[
+  {
+    "version": "ronde3",
+    "assets": 36,
+    "bytes": 319667,
+    "gzipBytesSeparateFiles": 59522,
+    "svgElements": 2586,
+    "rotation0Bytes": 80207
+  },
+  {
+    "version": "ronde4",
+    "assets": 36,
+    "bytes": 319667,
+    "gzipBytesSeparateFiles": 59522,
+    "svgElements": 2586,
+    "rotation0Bytes": 80207
+  },
+  {
+    "version": "ronde5",
+    "assets": 36,
+    "bytes": 386079,
+    "gzipBytesSeparateFiles": 76968,
+    "svgElements": 3028,
+    "rotation0Bytes": 96793
+  }
+]
