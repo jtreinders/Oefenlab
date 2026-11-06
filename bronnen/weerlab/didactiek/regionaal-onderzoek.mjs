@@ -33,10 +33,10 @@ export function uitkomstOpdracht(r,v){
 export function koppelOpdrachten(host,id,raw,{lees,kies,reken,bewaar}){
  const s=herstelOpdrachten(raw),$=q=>host.querySelector(q);
  const slaOp=()=>bewaar(s);
- const modelKey=()=>JSON.stringify(['a4d-et1',lees().seizoen,lees().variabele,lees().waarde]);
+ const modelKey=()=>JSON.stringify(['a4e-opdracht1',lees().seizoen,lees().variabele,lees().waarde]);
  function render(){
   const lijst=opdrachtenVoor(id).filter(v=>v.niveau===s.niveau),v=lijst[s.nummer],a=s.antwoorden[v.id]||={voorspelling:'',verklaring:null,feedback:'',modelKey:''};
-  if(a.modelKey&&a.modelKey!==modelKey()){a.feedback='Instellingen gewijzigd. Controleer je verklaring opnieuw.';a.modelKey=modelKey();}
+  if(a.modelKey&&a.modelKey!==modelKey()){a.feedback='Opdracht of instellingen gewijzigd. Controleer je verklaring opnieuw.';a.modelKey=modelKey();}
   host.innerHTML=`<h3>Onderzoeksopdrachten</h3><label>Niveau <select id="water-niveau">${Object.entries(NIVEAUS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
   <p><strong>${s.nummer+1}/${lijst.length} · ${v.titel}</strong></p><p>${v.vraag}</p>
   <label>1. Voorspel de ${MEETNAMEN[v.meet]} · ${v.vergelijk?'Amazone vergeleken met Sahara':'Nieuw vergeleken met Basis'} <select id="water-voorspel"><option value="">Kies je voorspelling</option>${opties.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></label>

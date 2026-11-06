@@ -23,7 +23,7 @@ beantwoorden vanuit definities en erg zwakke afleiders. Die zijn direct aangesch
   water; sneeuw blijft deel van de gebiedsbalans. Geen nieuwe bevroren-bodemclaim.
 
 Opdracht-ID's, niveaus, variabelen, goede antwoordindices en lokale antwoordteksten
-blijven compatibel. Geen automatisch tekstcijfer toegevoegd. Een juiste keuze is
+blijven compatibel. Een nieuwe beoordelingsversie maakt oude goedmeldingen ongeldig; voorspellingen, antwoorden en eigen teksten blijven bewaard. Geen automatisch tekstcijfer toegevoegd. Een juiste keuze is
 ondersteund verklaringsbewijs; de zelfgeschreven conclusie blijft docentbeoordeeld.
 De matrix maakt dat verschil expliciet. Hints mogen richting geven; noteren van
 hulp is nodig bij een praktijkbeoordeling van zelfstandigheid.
