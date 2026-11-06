@@ -58,10 +58,13 @@ aanvragen retourneren dezelfde compositie. PR: #353.
 
 Technisch ontwerp vooraf vastgelegd in `ONTWERP.md`, daarna afzonderlijke pure
 kern en onderwijsprofielen voor Amazone/Sahara. Zeven Node-testgroepen slagen,
-inclusief 96 grenscombinaties × 60 dagen, massabalans per dag en over de reeks,
+inclusief 48 grenscombinaties × 60 dagen, massabalans per dag en over de reeks,
 uitdroging, overstroming, sneeuw/dooi, ongeldige invoer en determinisme.
 De kern behoudt de vier voorraden; somfouten blijven onder 10⁻⁸ mm.
 Begroeiing verdeelt in deze eerste kern bodemverdamping en transpiratie; zij
 verhoogt de opgelegde verdampingsvraag niet. Geen vocht-klimaatterugkoppeling.
 De oorspronkelijke 1241 kerncontroles, structuur- en sitecontrole slagen.
 Deze stap is nog niet aan de interface gekoppeld.
+
+PR #353 gemergd als `63bca73`; mergecommit en beide tekenmodules op main
+gecontroleerd. Lichte GitHub-CI groen; browser/zip bewust overgeslagen in CI.
