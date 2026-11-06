@@ -154,3 +154,23 @@ test('Nieuwe Urban-poster houdt het raam vrij; bestaande wanddecoratie blijft ge
  const west={...s.world.rooms[0],id:'west',x:-4,width:4};s.world.rooms.push(west);
  assert.ok(fits(s,i,'room-1',0,2,3),'Zonder westelijk raam is de wand bruikbaar.');
 });
+
+import {presentationRoom} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
+import {floorContent} from '../../../site/wiskunde/rekenhuis/house-renderer.mjs';
+test('Urban-presentatie is gelijk in kamer en huis, zonder opgeslagen stijlen te wijzigen',()=>{
+ const s=urbanReviewState(),before=exportGame(s),room=s.world.rooms[0];
+ assert.equal(room.style,'cozy-nature');
+ assert.match(roomShell(presentationRoom(room,'urban-trial'),s.world,'room','urban-trial'),/-urban-floor"/);
+ assert.match(floorContent(s,'house','urban-trial'),/-urban-floor"/);
+ assert.doesNotMatch(floorContent(s),/-urban-floor"/);
+ assert.equal(exportGame(s),before);
+ for(const style of ['hardcore-gaming','scandinavian','japandi']){
+  const r={...room,style};assert.equal(presentationRoom(r,'urban-trial').style,style);
+  const world={...s.world,rooms:[r]};
+  assert.equal(floorContent({...s,world,inventory:[]},'h','urban-trial'),floorContent({...s,world,inventory:[]},'h','standard'));
+ }
+ const old=importGame(readFileSync(new URL('./fixtures/phase5.json',import.meta.url),'utf8'));
+ const snapshot=exportGame(old);floorContent(old,'old','urban-trial');assert.equal(exportGame(old),snapshot);
+ assert.equal(urbanReviewState().world.rooms[0].width,6);
+ assert.equal(urbanReviewState().world.rooms[0].depth,6);
+});
