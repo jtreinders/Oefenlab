@@ -78,3 +78,9 @@
 #water-verklaar{border:1px solid var(--ol-line);min-width:0}
 #water-verklaar label{display:flex;align-items:flex-start;min-height:44px}
 #water-verklaar input{flex:none;margin-top:.4rem}
+
+.water-vergelijkbeelden{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-block:1rem}
+.water-vergelijkbeelden figure{margin:0;min-width:0}
+.water-vergelijkbeelden figcaption{font-size:15px}
+.water-vergelijk-tabellen table{table-layout:fixed;overflow-wrap:anywhere}
+@media(max-width:600px){.water-vergelijkbeelden{grid-template-columns:minmax(0,1fr)}}

@@ -33,11 +33,22 @@ with sync_playwright() as pw:
       hashes[id+':'+h+':'+layer]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
      }
     }
-   }return {hashes,concurrent};}''',mode)
+   }
+   let cache_lru=null,retry=null;
+   if(mode==='actueel'){
+    const refs={};for(const id of ['amazone','sahara','griekenland-zomer','canada-zomer'])refs[id]=await maakPanorama(1500,SCENES[id]);
+    await maakPanorama(1500,SCENES.amazone);await maakPanorama(1500,SCENES.groenland);
+    cache_lru=(await maakPanorama(1500,SCENES.amazone))===refs.amazone&&(await maakPanorama(1500,SCENES.sahara))!==refs.sahara;
+    const scene={...SCENES.sahara,id:'test-herstel'},fout={...scene,illustratie:{...scene.illustratie,water:{...scene.illustratie.water,soort:'onbekend'}}};
+    let geweigerd=false;try{await maakPanorama(1500,fout);}catch{geweigerd=true;}
+    retry=geweigerd&&!!(await maakPanorama(1500,scene)).water;
+   }
+   return {hashes,concurrent,cache_lru,retry};}''',mode)
   ctx.close();print(mode,len(results[mode]['hashes']),'lagen',flush=True)
  b.close()
 server.shutdown();server.server_close()
 assert results['baseline']['hashes']==results['actueel']['hashes'],'pixelregressie'
+assert results['actueel']['cache_lru'] and results['actueel']['retry'],'cachebegrenzing of herstel mislukt'
 assert results['actueel']['concurrent'] and results['fallback']['concurrent'],'dubbele opbouw'
 assert all(results['actueel']['hashes'][k]==v for k,v in results['fallback']['hashes'].items()),'fallback wijkt af'
 print('Alle lagen bytegelijk, gelijktijdige verzoeken gedeeld, fallback bytegelijk.')

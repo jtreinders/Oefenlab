@@ -12,7 +12,7 @@ export function variabelenVoor(id){
  const ids=id==='groenland'?['neerslag','temperatuur']:id==='canada'?Object.keys(VARIABELEN):['neerslag','vegetatie','doorlatendheid'];
  return Object.fromEntries(ids.map(k=>[k,VARIABELEN[k]]));
 }
-export const GROEPEN=Object.freeze({atmosfeer:'Atmosfeer',oppervlak:'Oppervlaktewater',bodem:'Bodem en grondwater',vegetatie:'Vegetatie',sneeuw:'Sneeuw en ijs'});
+export const GROEPEN=Object.freeze({atmosfeer:'Atmosfeer',oppervlak:'Oppervlak',bodem:'Bodem en grondwater',vegetatie:'Vegetatie',sneeuw:'Sneeuw en ijs'});
 export const PROCESSEN=Object.freeze([
  {id:'waterverdamping',naam:'Verdamping van water',groep:'oppervlak',pad:'M 610 660 Q 540 520 570 375'},
  {id:'bodemverdamping',naam:'Verdamping uit bodem',groep:'bodem',pad:'M 1460 795 Q 1510 650 1460 540'},
@@ -21,7 +21,7 @@ export const PROCESSEN=Object.freeze([
  {id:'regen',naam:'Regen',groep:'atmosfeer',pad:'M 400 315 L 420 555'},
  {id:'infiltratie',naam:'Infiltratie in bodem',groep:'bodem',pad:'M 1080 770 L 1080 850'},
  {id:'afstroming',naam:'Oppervlakkige afstroming',groep:'oppervlak',pad:'M 330 750 Q 520 720 700 710'},
- {id:'grondwaterstroming',naam:'Grondwaterafvoer',groep:'bodem',pad:'M 480 875 L 850 875'},
+ {id:'grondwaterstroming',naam:'Afvoer grond',groep:'bodem',pad:'M 480 875 L 850 875'},
  {id:'sneeuwval',naam:'Sneeuwval',groep:'sneeuw',pad:'M 950 310 L 970 550'},
  {id:'smelt',naam:'Smeltwater',groep:'sneeuw',pad:'M 1000 650 Q 1050 710 1200 740'}
 ]);
@@ -62,7 +62,7 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
  <p>De regio begint met expliciet gekozen onderwijswaarden. Neerslag is opgelegd, niet afgeleid van de jaarlijkse klimaatkaart. Potentiële verdamping is een vaste vraag, geen berekening uit temperatuur. Openwateraandeel verdeelt die vraag; bodemwater begrenst bodemverdamping en transpiratie. Vegetatie verdeelt deze twee verliezen, maar verandert hier hun som niet. Geen berekende terugkoppeling tussen bos en regen.</p>
  <p>Infiltratie is begrensd door aanbod, doorlatendheid en bodemruimte (capaciteit 150 mm). Dagelijks stroomt 20% van bodemwater boven 60% capaciteit naar grondwater; 80% van resterend oppervlaktewater en 3% van grondwater stroomt uit het gebied. Dit zijn onderwijsparameters, geen lokale bodemmetingen.</p>
  <p>Condensatie en wolken blijven schematisch: het model heeft geen atmosfeervoorraad, convectie of vochttransport. Sneeuw/regenverdeling gebruikt −2/4 °C als onderwijsdrempels; graaddagensmelt maximaal 3 mm water per graad boven nul per dag, begrensd door sneeuwvoorraad (Hock 2003, Journal of Hydrology 282, 104–115). Het model berekent geen bevroren bodem, interceptie, capillaire opstijging, sublimatie, irrigatie, rivieraanvoer van buiten het gebied, diepe aquifers, landijsstroming of energiebalans. Het bestaande rivierbeeld is decoratief, geen berekende waterstand. Pijlen tonen richting, geen schaal of snelheid; hun locatie is schematisch.</p></details>`;
- let opdrachten=null;
+ let opdrachten=null,laatsteModelKey=null;
  const bewaar=()=>opslaan({...s,lagen:{...s.lagen},processen:{...s.processen}});
  function invoer(){
   const v=VARIABELEN[s.variabele],p=waterProfiel(id,s.seizoen);
@@ -77,10 +77,10 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
  }
  function teken(){
   const {standaard:a,gewijzigd:b}=berekenOnderzoek(id,s),d=b.dagen[s.dag-1];
-  const regels=[['neerslag','Neerslag'],['waterverdamping','Verdamping van water'],['bodemverdamping','Verdamping uit bodem'],['transpiratie','Transpiratie'],['infiltratie','Infiltratie (interne stroom)'],['afstroming','Oppervlakkige afvoer'],['grondwaterstroming','Grondwaterafvoer'],['sneeuwval','Sneeuwval'],['smelt','Smeltwater']];
-  $('#water-tabel').innerHTML=`<caption>Berekend onderwijsmodel · som over 30 dagen, mm water</caption><thead><tr><th scope="col">Proces</th><th scope="col">Standaard</th><th scope="col">Gewijzigd</th></tr></thead><tbody>${regels.map(([k,n])=>`<tr><th scope="row">${n}</th><td>${getal(a.totaal[k])}</td><td>${getal(b.totaal[k])}</td></tr>`).join('')}</tbody>`;
-  const namen={oppervlak:'Oppervlaktewater',bodem:'Bodemwater',grondwater:'Grondwater',sneeuw:'Sneeuw (mm water)'};
-  $('#water-voorraad').innerHTML=`<caption>Opslag in mm water · dezelfde beginvoorraad</caption><thead><tr><th scope="col">Voorraad</th><th scope="col">Begin</th><th scope="col">Standaard na 30 dagen</th><th scope="col">Gewijzigd na 30 dagen</th></tr></thead><tbody>${Object.entries(namen).map(([k,n])=>`<tr><th scope="row">${n}</th><td>${getal(b.begin[k])}</td><td>${getal(a.eind[k])}</td><td>${getal(b.eind[k])}</td></tr>`).join('')}</tbody>`;
+  const regels=[['neerslag','Neerslag'],['waterverdamping','Verdamping van water'],['bodemverdamping','Verdamping uit bodem'],['transpiratie','Transpiratie'],['infiltratie','Infiltratie (interne stroom)'],['afstroming','Afvoer boven'],['grondwaterstroming','Afvoer grond'],['sneeuwval','Sneeuwval'],['smelt','Smeltwater']];
+  $('#water-tabel').innerHTML=`<caption>Berekend onderwijsmodel · 30 dagen, mm water. Basis = standaard; Nieuw = gewijzigde keuze.</caption><thead><tr><th scope="col">Proces</th><th scope="col">Basis</th><th scope="col">Nieuw</th></tr></thead><tbody>${regels.map(([k,n])=>`<tr><th scope="row">${n}</th><td>${getal(a.totaal[k])}</td><td>${getal(b.totaal[k])}</td></tr>`).join('')}</tbody>`;
+  const namen={oppervlak:'Oppervlak',bodem:'Bodemwater',grondwater:'Grondwater',sneeuw:'Sneeuw (mm water)'};
+  $('#water-voorraad').innerHTML=`<caption>Opslag in mm water · Begin en na 30 dagen. Basis = standaard; Nieuw = gewijzigde keuze.</caption><thead><tr><th scope="col">Voorraad</th><th scope="col">Begin</th><th scope="col">Basis</th><th scope="col">Nieuw</th></tr></thead><tbody>${Object.entries(namen).map(([k,n])=>`<tr><th scope="row">${n}</th><td>${getal(b.begin[k])}</td><td>${getal(a.eind[k])}</td><td>${getal(b.eind[k])}</td></tr>`).join('')}</tbody>`;
   const bal=b.balans;
   $('#water-balans').textContent=`Waterbalans gewijzigd, 30 dagen: neerslag ${getal(bal.neerslag)} = verdamping ${getal(bal.verdamping)} + afvoer ${getal(bal.afvoer)} + opslagverandering ${getal(bal.opslag)} mm. De onafgeronde balans sluit.`;
   const verschil=b.balans.afvoer-a.balans.afvoer;
@@ -91,10 +91,11 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
   // Een unieke marker voorkomt conflicten met kaart-/landschaps-SVG's.
   overlay.innerHTML=`<defs><marker id="water-pijlpunt" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#165e8c"/></marker></defs>${PROCESSEN.map(p=>{
    const actief=p.schematisch?d.flux.neerslag>0:(d.flux[p.id]||0)>1e-9,zichtbaar=actief&&s.lagen[p.groep]&&s.processen[p.id];
-   return `<path data-waterpijl="${p.id}" d="${p.pad}" fill="none" stroke="#165e8c" stroke-width="6" stroke-dasharray="14 9" marker-end="url(#water-pijlpunt)" visibility="${zichtbaar?'visible':'hidden'}" class="${p.schematisch?'water-schematisch':'water-stroom'}"><title>${p.naam}: ${p.schematisch?'schematisch':getal(d.flux[p.id])+' mm op deze dag (berekend onderwijsmodel)'}</title></path>`;
+   return `<path data-waterpijl="${p.id}" d="${p.pad}" fill="none" stroke="#165e8c" stroke-width="6" stroke-dasharray="14 9" marker-end="url(#water-pijlpunt)" visibility="${zichtbaar?'visible':'hidden'}" class="${p.schematisch?'water-schematisch':'water-stroom'}"><title>${p.naam}: ${p.schematisch?'schematisch':(d.flux[p.id]<1?'minder dan 1':getal(d.flux[p.id]))+' mm op deze dag, afgerond (berekend onderwijsmodel)'}</title></path>`;
   }).join('')}`;
   overlay.classList.toggle('water-pauze',s.pauze||reduced.matches);
-  opdrachten?.ververs();
+  const modelKey=JSON.stringify([s.seizoen,s.variabele,s.waarde]);
+  if(modelKey!==laatsteModelKey){laatsteModelKey=modelKey;opdrachten?.ververs();}
   bewaar();
  }
  if($('#water-seizoen'))$('#water-seizoen').onchange=e=>{s.seizoen=e.target.value;s.waarde=waterProfiel(id,s.seizoen).parameters[s.variabele]*VARIABELEN[s.variabele].factor;s.dag=1;invoer();teken();kiesSeizoen(s.seizoen);};

@@ -12,7 +12,7 @@ test('feedback is gebaseerd op berekende waarden, ook bij geen wateraanbod',()=>
 });
 test('opslag herstelt uitsluitend geldige antwoorden; geen feedbackcode uit opslag',()=>{
  const r=herstelOpdrachten({niveau:'ongeldig',nummer:99,antwoorden:{regenwater:{voorspelling:'<img>',verklaring:NaN},planten:{voorspelling:'hoger',verklaring:1,feedback:'<script>'}}});
- assert.equal(r.niveau,'basis');assert.equal(r.nummer,0);assert.deepEqual(r.antwoorden.planten,{voorspelling:'hoger',verklaring:1});assert.equal(r.antwoorden.regenwater.voorspelling,'');assert.deepEqual(herstelOpdrachten(r),r);
+ assert.equal(r.niveau,'basis');assert.equal(r.nummer,0);assert.deepEqual(r.antwoorden.planten,{voorspelling:'hoger',verklaring:1,feedback:'',modelKey:''});assert.equal(r.antwoorden.regenwater.voorspelling,'');assert.deepEqual(herstelOpdrachten(r),r);
 });
 test('koude regio’s hebben passende sneeuwopdrachten met toegestane variabelen',async()=>{
  const {opdrachtenVoor}=await import('../didactiek/regionaal-onderzoek.mjs');const {variabelenVoor}=await import('../regionaal-onderzoek.mjs');
