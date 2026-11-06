@@ -1,0 +1,109 @@
+{
+  "regression": [
+    {
+      "before": "mogelijk",
+      "after": "toetswaarde",
+      "trials": 3000,
+      "leakingOptionSetRemoved": 3000
+    },
+    {
+      "before": "combineren",
+      "after": "combineren",
+      "trials": 3000,
+      "leakingOptionSetRemoved": 3000
+    },
+    {
+      "before": "verschil",
+      "after": "verschil",
+      "trials": 3000,
+      "leakingOptionSetRemoved": 3000
+    },
+    {
+      "before": "instrument",
+      "after": "foutbudget",
+      "trials": 3000,
+      "leakingOptionSetRemoved": 3000
+    }
+  ],
+  "blindStrategies": {
+    "scope": "Volledig antwoord vereist; geen partiële beslissingsscore als beheersing",
+    "baseline": "Empirische volledige antwoordvector uit onafhankelijk trainingsdeel, gestratificeerd naar vorm. Geen uniforme kans op open getallen.",
+    "rows": [
+      {
+        "tier": 1,
+        "trials": 300,
+        "baselineExpectedCorrect": 0.45333333333333276,
+        "strategies": {
+          "eerste": 0,
+          "laatste": 0,
+          "kortste": 0,
+          "langste": 0,
+          "numeriek-kleinste": 0,
+          "numeriek-grootste": 0,
+          "modaal-train": 0,
+          "trek-train": 1
+        }
+      },
+      {
+        "tier": 2,
+        "trials": 300,
+        "baselineExpectedCorrect": 0.12000000000000001,
+        "strategies": {
+          "eerste": 0,
+          "laatste": 0,
+          "kortste": 0,
+          "langste": 0,
+          "numeriek-kleinste": 0,
+          "numeriek-grootste": 0,
+          "modaal-train": 1,
+          "trek-train": 0
+        }
+      },
+      {
+        "tier": 3,
+        "trials": 300,
+        "baselineExpectedCorrect": 0.07333333333333333,
+        "strategies": {
+          "eerste": 0,
+          "laatste": 0,
+          "kortste": 0,
+          "langste": 0,
+          "numeriek-kleinste": 0,
+          "numeriek-grootste": 0,
+          "modaal-train": 0,
+          "trek-train": 0
+        }
+      },
+      {
+        "tier": 4,
+        "trials": 300,
+        "baselineExpectedCorrect": 1.5666666666666673,
+        "strategies": {
+          "eerste": 0,
+          "laatste": 0,
+          "kortste": 0,
+          "langste": 0,
+          "numeriek-kleinste": 0,
+          "numeriek-grootste": 0,
+          "modaal-train": 0,
+          "trek-train": 2
+        }
+      },
+      {
+        "tier": 5,
+        "trials": 300,
+        "baselineExpectedCorrect": 0,
+        "strategies": {
+          "eerste": 0,
+          "laatste": 0,
+          "kortste": 0,
+          "langste": 0,
+          "numeriek-kleinste": 0,
+          "numeriek-grootste": 0,
+          "modaal-train": 0,
+          "trek-train": 0
+        }
+      }
+    ]
+  }
+}
