@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     p.locator('[data-tab='+tab+']').click();p.evaluate("location.hash='regio="+id+"'");ready(p);expect(p.locator('#water-schuif')).to_have_value('49.5')
    p.reload();ready(p);expect(p.locator('#water-schuif')).to_have_value('49.5')
    p.locator('#water-variabele').select_option('vegetatie');expect(p.locator('#water-schuif')).to_have_value('90' if id=='amazone' else '3')
-   p.locator('#water-schuif').fill('0');expect(p.locator('#water-feedback')).to_contain_text('totale verdamping blijft gelijk')
+   p.locator('#water-schuif').fill('0');expect(p.locator('#water-feedback')).to_contain_text('waterbeschikbaarheid begrenst elk verlies')
    p.locator('#water-herstel').click();expect(p.locator('#water-schuif')).to_have_value('90' if id=='amazone' else '3')
    p.locator('#water-variabele').select_option('neerslag');p.locator('#water-herstel').click()
    if id=='sahara':expect(p.locator('[data-waterpijl=regen]')).to_have_attribute('visibility','hidden');expect(p.locator('[data-waterpijl=condensatie]')).to_have_attribute('visibility','hidden')
