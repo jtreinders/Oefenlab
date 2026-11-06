@@ -1,5 +1,7 @@
 # Urban & Street — overdracht en voorstel ronde 4
 
+**Actualisatie ronde 5:** [visuele resultaten, beelden en controles](ronde-5/resultaten.md), [PR #369](https://github.com/jtreinders/Oefenlab/pull/369). Voor de volgende ronde geldt het afzonderlijke [ronde-6-voorstel](ronde-6-voorstel.md); ronde 6 is niet gebouwd. Het onderstaande document bewaart de historische planning uit ronde 3/4.
+
 Uitvoering van de hierna beschreven huisreparatie en tweede indeling: [resultaten ronde 4](ronde-4/resultaten.md). De overige materiaal- en catalogusvoorstellen hieronder zijn niet uitgevoerd.
 
 6 november 2026. **Ronde 2 en ronde 3 zijn afgerond en gemerged. Ronde 4 is niet gebouwd. Geen productiepublicatie uitgevoerd.** Deze overdracht is gebaseerd op de actuele GitHub-main, niet op oudere workspace-zipbestanden of ontbrekende chatbeelden.

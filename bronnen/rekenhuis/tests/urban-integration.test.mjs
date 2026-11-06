@@ -62,6 +62,7 @@ test('Urban-materiaal blijft proefgebonden; Gaming en Cozy-schillen blijven geli
  const shell=roomShell(room,world,'r','urban-trial');
  assert.match(shell,/#ad513c/);assert.match(shell,/#858789/);assert.match(shell,/#39434a/);assert.match(shell,/#9c6744/);
  assert.match(shell,/urban-north-1-91/);assert.match(shell,/door-threshold/);
+ assert.ok(shell.indexOf('class="door-threshold"')>shell.indexOf('urban-daylight'),'Deurdrempel blijft zichtbaar boven de Urban-planken.');
  assert.doesNotMatch(shell,/NaN|undefined/);
 });
 

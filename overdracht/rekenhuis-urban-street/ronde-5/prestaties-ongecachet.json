@@ -1,0 +1,314 @@
+[
+  {
+    "version": "ronde3",
+    "width": 390,
+    "scene": "zes",
+    "times": [
+      50.5,
+      58.5999999998603,
+      60.4000000001397
+    ],
+    "median": 58.5999999998603,
+    "elements": 473,
+    "heap": 7551734
+  },
+  {
+    "version": "ronde3",
+    "width": 390,
+    "scene": "jongerenkamer",
+    "times": [
+      55,
+      58.4000000001397,
+      63.39999999990687
+    ],
+    "median": 58.4000000001397,
+    "elements": 486,
+    "heap": 6828578
+  },
+  {
+    "version": "ronde3",
+    "width": 768,
+    "scene": "zes",
+    "times": [
+      58.699999999953434,
+      61.699999999953434,
+      70.80000000004657
+    ],
+    "median": 61.699999999953434,
+    "elements": 473,
+    "heap": 8165086
+  },
+  {
+    "version": "ronde3",
+    "width": 768,
+    "scene": "jongerenkamer",
+    "times": [
+      53.5,
+      58.299999999813735,
+      58.800000000046566
+    ],
+    "median": 58.299999999813735,
+    "elements": 486,
+    "heap": 6830654
+  },
+  {
+    "version": "ronde3",
+    "width": 1280,
+    "scene": "zes",
+    "times": [
+      45.0999999998603,
+      46.800000000046566,
+      107.20000000018626
+    ],
+    "median": 46.800000000046566,
+    "elements": 473,
+    "heap": 8109538
+  },
+  {
+    "version": "ronde3",
+    "width": 1280,
+    "scene": "jongerenkamer",
+    "times": [
+      53.799999999813735,
+      56.4000000001397,
+      60.60000000009313
+    ],
+    "median": 56.4000000001397,
+    "elements": 486,
+    "heap": 6828578
+  },
+  {
+    "version": "ronde4",
+    "width": 390,
+    "scene": "zes",
+    "times": [
+      52.799999999813735,
+      57.800000000046566,
+      62.300000000046566
+    ],
+    "median": 57.800000000046566,
+    "elements": 473,
+    "heap": 8146881
+  },
+  {
+    "version": "ronde4",
+    "width": 390,
+    "scene": "jongerenkamer",
+    "times": [
+      61,
+      64,
+      68.4000000001397
+    ],
+    "median": 64,
+    "elements": 486,
+    "heap": 7282337
+  },
+  {
+    "version": "ronde4",
+    "width": 390,
+    "scene": "atelier",
+    "times": [
+      67.10000000009313,
+      67.39999999990687,
+      80.19999999995343
+    ],
+    "median": 67.39999999990687,
+    "elements": 612,
+    "heap": 9889173
+  },
+  {
+    "version": "ronde4",
+    "width": 768,
+    "scene": "zes",
+    "times": [
+      53,
+      56.199999999953434,
+      63.60000000009313
+    ],
+    "median": 56.199999999953434,
+    "elements": 473,
+    "heap": 7653797
+  },
+  {
+    "version": "ronde4",
+    "width": 768,
+    "scene": "jongerenkamer",
+    "times": [
+      61.5,
+      63.199999999953434,
+      70.39999999990687
+    ],
+    "median": 63.199999999953434,
+    "elements": 486,
+    "heap": 6836857
+  },
+  {
+    "version": "ronde4",
+    "width": 768,
+    "scene": "atelier",
+    "times": [
+      65.39999999990687,
+      71.19999999995343,
+      73
+    ],
+    "median": 71.19999999995343,
+    "elements": 612,
+    "heap": 11163209
+  },
+  {
+    "version": "ronde4",
+    "width": 1280,
+    "scene": "zes",
+    "times": [
+      51.199999999953434,
+      56.199999999953434,
+      65.30000000004657
+    ],
+    "median": 56.199999999953434,
+    "elements": 473,
+    "heap": 7915213
+  },
+  {
+    "version": "ronde4",
+    "width": 1280,
+    "scene": "jongerenkamer",
+    "times": [
+      56,
+      62,
+      75.5
+    ],
+    "median": 62,
+    "elements": 486,
+    "heap": 6984513
+  },
+  {
+    "version": "ronde4",
+    "width": 1280,
+    "scene": "atelier",
+    "times": [
+      71.89999999990687,
+      75.5,
+      82.10000000009313
+    ],
+    "median": 75.5,
+    "elements": 612,
+    "heap": 11161969
+  },
+  {
+    "version": "ronde5",
+    "width": 390,
+    "scene": "zes",
+    "times": [
+      63.5,
+      63.699999999953434,
+      75
+    ],
+    "median": 63.699999999953434,
+    "elements": 439,
+    "heap": 10118100
+  },
+  {
+    "version": "ronde5",
+    "width": 390,
+    "scene": "jongerenkamer",
+    "times": [
+      68,
+      70.79999999981374,
+      71
+    ],
+    "median": 70.79999999981374,
+    "elements": 452,
+    "heap": 11680132
+  },
+  {
+    "version": "ronde5",
+    "width": 390,
+    "scene": "atelier",
+    "times": [
+      74.60000000009313,
+      75.19999999995343,
+      89.5
+    ],
+    "median": 75.19999999995343,
+    "elements": 571,
+    "heap": 11149160
+  },
+  {
+    "version": "ronde5",
+    "width": 768,
+    "scene": "zes",
+    "times": [
+      52.89999999990687,
+      55.5,
+      60.200000000186265
+    ],
+    "median": 55.5,
+    "elements": 439,
+    "heap": 10086780
+  },
+  {
+    "version": "ronde5",
+    "width": 768,
+    "scene": "jongerenkamer",
+    "times": [
+      63.9000000001397,
+      69,
+      74.79999999981374
+    ],
+    "median": 69,
+    "elements": 452,
+    "heap": 12203772
+  },
+  {
+    "version": "ronde5",
+    "width": 768,
+    "scene": "atelier",
+    "times": [
+      80.5,
+      87.10000000009313,
+      87.69999999995343
+    ],
+    "median": 87.10000000009313,
+    "elements": 571,
+    "heap": 11146272
+  },
+  {
+    "version": "ronde5",
+    "width": 1280,
+    "scene": "zes",
+    "times": [
+      64.69999999995343,
+      65.69999999995343,
+      82.19999999995343
+    ],
+    "median": 65.69999999995343,
+    "elements": 439,
+    "heap": 9518700
+  },
+  {
+    "version": "ronde5",
+    "width": 1280,
+    "scene": "jongerenkamer",
+    "times": [
+      69.39999999990687,
+      73.30000000004657,
+      80.9000000001397
+    ],
+    "median": 73.30000000004657,
+    "elements": 452,
+    "heap": 12138824
+  },
+  {
+    "version": "ronde5",
+    "width": 1280,
+    "scene": "atelier",
+    "times": [
+      78.4000000001397,
+      86,
+      93.39999999990687
+    ],
+    "median": 86,
+    "elements": 571,
+    "heap": 13865416
+  }
+]

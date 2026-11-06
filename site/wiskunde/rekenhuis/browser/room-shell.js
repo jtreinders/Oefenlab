@@ -31,18 +31,20 @@ export function roomShell(room,world,prefix='room',profile='standard'){
    if(side==='north')for(let row=0,z=bottom;z<top;row++,z+=16){
     for(let col=-1,t=start-(row%2)*.42;t<end;col++,t+=.84){
      const a=t+.025,b=t+.815,lo=z+1,hi=Math.min(top,z+15);
-     const color=['#ad513c','#b65a43','#a64d3b','#b15d47','#a65340'][((row*7+col*3)%5+5)%5];
-     texture+=polygon([q(a,lo),q(b,lo),q(b,hi),q(a,hi)],color,'stroke="#733d30" stroke-opacity=".3" stroke-width=".45"');
-     if((row+col)%4===0)texture+=`<path d="M${q(a+.06,hi-2)}L${q(Math.min(b,a+.4),hi-2)}" stroke="#edb398" stroke-width=".6" opacity=".3"/>`;
+     const seed=Math.abs(Math.sin((row+1)*127.1+(col+3)*311.7)*43758.5453)%1;
+     const color=['#ad513c','#b4634c','#a35442','#b15d47','#a65340'][Math.floor(seed*5)];
+     texture+=polygon([q(a,lo),q(b,lo),q(b,hi),q(a,hi)],color,'stroke="#773f32" stroke-opacity=".28" stroke-width=".55"');
+     if(seed>.7)texture+=`<path d="M${q(a+.06,hi-2)}L${q(Math.min(b,a+.18+seed*.35),hi-2)}" stroke="#edb398" stroke-width=".6" opacity=".3"/>`;
     }
    }
    else{
+    texture+=polygon(shape,`url(#${id}-concrete)`);
     // Rustige betonstructuur als hergebruikt patroon, geen filter of honderden DOM-spikkels.
     texture+=polygon(shape,`url(#${id}-grain)`);
-    for(let t=start+.85;t<end;t+=1.65)texture+=`<path d="M${q(t,bottom)}L${q(t,top)}" stroke="#60696e" stroke-width=".7" opacity=".5"/>`;
+    for(let t=start+.85;t<end;t+=1.65)texture+=`<path d="M${q(t,bottom)}L${q(t,top)}" stroke="#60696e" stroke-width=".6" opacity=".25"/>`;
     for(const z of [44,96])if(z>bottom&&z<top)texture+=`<path d="M${q(start,z)}L${q(end,z)}" stroke="#c6c5c0" stroke-width=".65" opacity=".3"/>`;
    }
-   return polygon(shape,side==='north'?'#ad513c':'#858789')+`<defs><clipPath id="${id}">${polygon(shape,'white')}</clipPath><pattern id="${id}-grain" width="23" height="19" patternUnits="userSpaceOnUse"><path d="M2 5l4 1m11 7l3-1M7 17l2-.5" stroke="#e1ded5" stroke-width=".6" opacity=".2"/><path d="M13 3l2 .5m-12 9l3-.5" stroke="#464d50" stroke-width=".7" opacity=".14"/><path d="M0 1h23v18H0Z" fill="#c6c5c0" opacity=".035"/></pattern></defs><g clip-path="url(#${id})">${texture}</g>`;
+   return polygon(shape,side==='north'?'#ad513c':'#858789')+`<defs><linearGradient id="${id}-concrete" x2=".8" y2="1"><stop stop-color="#b0b1ac" stop-opacity=".55"/><stop offset=".5" stop-color="#a4a8a5" stop-opacity=".2"/><stop offset="1" stop-color="#555e63" stop-opacity=".2"/></linearGradient><clipPath id="${id}">${polygon(shape,'white')}</clipPath><pattern id="${id}-grain" width="47" height="41" patternUnits="userSpaceOnUse"><path d="M2 5l4 1m11 7l3-1M7 17l2-.5m22 13l3-.5m-19 3l2 .5m14-28l2-1" stroke="#e1ded5" stroke-width=".6" opacity=".2"/><path d="M13 3l2 .5m-12 9l3-.5" stroke="#464d50" stroke-width=".7" opacity=".14"/><path d="M0 1h23v18H0Z" fill="#c6c5c0" opacity=".035"/></pattern></defs><g clip-path="url(#${id})">${texture}</g>`;
   };
   let cursor=0;
   for(const c of openings){svg+=segment(cursor,c.start)+segment(c.start,c.end,91);svg+=`<path d="M${q(c.start,0)}L${q(c.start,91)}L${q(c.end,91)}L${q(c.end,0)}" stroke="${trim}" stroke-width="5" fill="none"/>`;
@@ -59,15 +61,20 @@ export function roomShell(room,world,prefix='room',profile='standard'){
    svg+=polygon([q(.85,43),q(3.2,43),q(3.2,74),q(2.5,88),q(1.7,62),q(1.25,83),q(.85,72)],'#73967a');
    svg+=`<path d="M${q(2.02,39)}L${q(2.02,117)}M${q(.75,78)}L${q(3.3,78)}" stroke="${trim}" stroke-width="3"/>`;
    if(urban){
+    // Glasreflectie en diepe dagkanten blijven binnen de bestaande raamopening.
+    svg+=polygon([q(.85,44),q(1.04,44),q(2.9,112),q(2.65,112)],'#f6f7e9','opacity=".22"');
+    svg+=polygon([q(.75,39),q(.75,117),q(.88,111),q(.88,44)],'#26343a','opacity=".55"');
+    svg+=polygon([q(.75,117),q(3.3,117),q(3.16,111),q(.88,111)],'#d4d7d2','opacity=".7"');
     svg+=`<path d="M${q(.68,35)}L${q(.68,121)}L${q(3.37,121)}" fill="none" stroke="#20272c" stroke-width="2" opacity=".6"/>`;
     svg+=polygon([q(.65,35),q(3.4,35),p(.2,3.4,33),p(.2,.65,33)],'#a9a9a2','stroke="#55595e" stroke-width=".7"');
+    svg+=polygon([p(.2,.65,33),p(.2,3.4,33),p(.2,3.4,29),p(.2,.65,29)],'#6d7575');
    }
   }
   if(dark)svg+=`<path d="M${q(0,130)}L${q(n,130)}" stroke="#8e2728" stroke-width="2.5"/>`;
  }
  svg+=polygon(outline,floor);
  let boards='';
- for(let row=0;row<d/.4;row++){const y=row*.4;boards+=`<path d="M${p(0,y)}L${p(w,y)}" stroke="#594736" stroke-opacity=".26" stroke-width=".7"/>`;
+ for(let row=0;!urban&&row<d/.4;row++){const y=row*.4;boards+=`<path d="M${p(0,y)}L${p(w,y)}" stroke="#594736" stroke-opacity=".26" stroke-width=".7"/>`;
   for(let n=0;n<Math.ceil(w/2);n++){const x=(row*.73+n*2.1)%w;boards+=`<path d="M${p(x,y)}L${p(x,Math.min(d,y+.4))}" stroke="#594736" stroke-opacity=".2" stroke-width=".7"/>`;}
   for(let line=1;line<4;line++){const a=project(.04,y+line*.08),b=project(w-.04,y+line*.08);boards+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+7} ${(a.y+b.y)/2-2} ${b.x} ${b.y}" stroke="#fff2d2" stroke-opacity=".2" fill="none" stroke-width=".5"/>`;}
  }
