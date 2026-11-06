@@ -181,3 +181,39 @@ schrijft naar `/tmp/weerlab-eindregressie`, zonder hun archiefbeelden te oversch
 vierplaats-LRU, gedeelde opbouw en foutherstel. De prestatieproef gebruikt bij
 voor/na drie afwisselende runs en meet nu ook heap na expliciete GC.
 Volledige resultaten en beperkingen: `overdracht/weerlab/fase-a4c/EINDRAPPORT.md`.
+
+## A4d — wetenschappelijke audit en onderzoekskwaliteit
+
+Alle uitbreidingen blijven in `wereld.html?proef=waterbalans#regio=amazone`
+(ook Sahara, Griekenland, Canada en Groenland). Nieuw bezoek start in Vrij
+proberen; werkvormen behouden de regionale proef en vrije/oefeninvoer.
+Onderbouwing, beperkingen, PR's en resultaten:
+`overdracht/weerlab/fase-a4d/EINDRAPPORT.md` en `AUDIT.md`.
+
+Aanvullende snelle regressies:
+
+```sh
+node --test bronnen/weerlab/tests/regionaal-water.mjs bronnen/weerlab/tests/onderzoek.mjs bronnen/weerlab/tests/onderzoeksopdrachten.mjs bronnen/weerlab/tests/vergelijken.mjs bronnen/weerlab/tests/watergrafiek.mjs bronnen/weerlab/tests/dooi.mjs bronnen/weerlab/tests/sneeuw.mjs
+```
+
+`waterTraject` ontvangt 1–366 expliciete dagparameterobjecten en geeft alle
+voorraden door. `waterReeks` blijft de constante-invoervariant. De winter-dooiproef
+is een afzonderlijk onderzoek; ze verandert het hoofdlandschap niet. De gewone
+Canadese maandroute heeft nu strikte invoercontrole en een expliciete jaarbalans.
+Een aanloopjaar is geen garantie van sneeuw-evenwicht bij blijvende kou.
+
+Browserproeven uitsluitend op expliciet verzoek (zoals in A4d):
+`a4d-browser.py` (daggrafieken, beginbodem, regiografieken), `dooi-browser.py`,
+`regionale-opdrachten-browser.py` en `gebruik-browser.py`.
+`onderzoek-prestaties-browser.py` vergelijkt A4c `2554c5c` en de werkboom met
+identieke onderschepping van lokale tekstbestanden: drie afwisselende koude
+contexten per versie op 390 px. Het meet eerste inhoud, gereed landschap,
+invoerhandler, tweede beeldframe, dagberekeningen, heap na GC en Chromium-RSS.
+Uitvoer `/tmp/weerlab-a4d-onderzoek-prestaties.json`; kies een andere plek via
+`WEERLAB_A4D_PERF_OUT`. Voer zonder andere eigen browserproeven uit.
+Voor de losse landschapmeting: `WEERLAB_PERF_BASELINE=2554c5c`.
+
+De onderzoekscache bevat maximaal zestien onveranderlijke resultaatparen en
+de acht vaste regio-/seizoensreferenties. Nieuwe waarden berekenen alleen de
+gewijzigde reeks; dag/pauze/filterkeuzes en herhaalde waarden rekenen niet opnieuw.
+Geen productiestart of hostingwijziging door deze bouw-/testcommando's.

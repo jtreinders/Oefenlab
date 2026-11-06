@@ -1,6 +1,6 @@
 # Weerlab — ontwerpvoorstel (ontwerpfase)
 
-**Actuele implementatie, 6 november 2026:** zie het [A4c-eindrapport](fase-a4c/EINDRAPPORT.md) voor het regionale onderzoekslab, PR’s, controles en screenshots. Het ontwerp hieronder is het historische besluit van 23 oktober.
+**Actuele implementatie, 6 november 2026:** zie het [A4d-eindrapport](fase-a4d/EINDRAPPORT.md) voor de wetenschappelijke audit, verbeterde verdamping, bodem-/sneeuwonderzoeken, grafieken, opdrachten, toegankelijkheid en eindcontroles. [A4c](fase-a4c/EINDRAPPORT.md) blijft de historische nulmeting. Het ontwerp hieronder is het historische besluit van 23 oktober.
 
 Status: **Goedgekeurd** (scope-akkoord JT, 23 oktober 2026, 21:38: akkoord met alle adviezen B1–B9). Opgesteld op 23 oktober 2026 op branch `ontwerp/weerlab`, vanaf main `b26f77e`.
 Dit is alleen documentatie. Er is geen code geschreven en er is niets aan de site veranderd.

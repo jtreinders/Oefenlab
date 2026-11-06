@@ -30,3 +30,9 @@ test('dag, pauze en filters hergebruiken een onveranderlijke dagreeks; begrensde
  for(let waarde=20;waarde<40;waarde++)berekenOnderzoek('amazone',{...s,waarde});
  assert.notEqual(a,berekenOnderzoek('amazone',s));
 });
+
+test('referentiereeks wordt gedeeld over variabelen; standaardkeuze rekent geen dubbele reeks',()=>{
+ const a=berekenOnderzoek('amazone',herstelOnderzoek('amazone'));
+ const b=berekenOnderzoek('amazone',herstelOnderzoek('amazone',{variabele:'vegetatie',waarde:20}));
+ assert.equal(a.standaard,a.gewijzigd);assert.equal(a.standaard,b.standaard);
+});
