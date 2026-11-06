@@ -55,3 +55,38 @@ landschapselementen zijn als WCAG-vakinhoud beoordeeld. HTTP-tijden in de live-
 proxyomgeving zijn geen fysieke-telefoonbenchmark. Een timeout blijft vermeld,
 ook als een gerichte herhaling slaagt. De historische favicon-404 wordt in matrices
 uitsluitend als 204 testfixture afgehandeld; dit is geen hostingreparatie.
+
+## Live hercontroles en certificaatvertrouwen
+
+De brede live Chromium-route slaagde op drie breedtes. Een aanvullend live
+Firefox-profiel vertrouwde de bestaande cloudproxy-CA niet
+(`SEC_ERROR_UNKNOWN_ISSUER`); lokaal slaagden Firefox en WebKit volledig.
+Voor een gerichte live hercontrole kan `--firefox-profile /tmp/a4e-firefox-profiel`
+worden gebruikt. Dat tijdelijke profiel krijgt met `certutil` uitsluitend de
+reeds door het besturingssysteem vertrouwde publieke CA-bestanden uit
+`/usr/local/share/ca-certificates/`. TLS-verificatie blijft aan; geen
+`ignore_https_errors` of certificaatuitzondering voor jtreinders.nl.
+Zie [Mozilla's CA-instructies](https://support.mozilla.org/en-US/kb/setting-certificate-authorities-firefox).
+
+Een aanvullende live WebKit-run kreeg eenmaal HTTP 503 voor `beeld/regiobeeld.js`,
+`kern/sneeuw.js` en `klimaatnormalen.js`. De brede extra run is gestopt; een gerichte
+HTTPS-hercontrole gaf voor alle drie HTTP 200. Zonder hosting-/proxylogs wordt
+geen oorzaak aan de website of cloudproxy toegeschreven. Deze fout blijft in de
+uiteindelijke resultaten staan; alleen werkelijk uitgevoerde hertests tellen als
+nieuw bewijs.
+
+Eerdere gelijktijdige eigen browserproeven bevatten navigatietime-outs. De
+resterende proeven worden afzonderlijk herhaald; meetprestaties uitsluitend zonder
+andere eigen browserproeven. Een herstart onderbrak ook een onvolledige matrix.
+De nieuwe helper schrijft daarom na ieder regiogeval een checkpoint met
+`complete:false`; uitsluitend een afgeronde reeks krijgt `complete:true`.
+
+De afzonderlijke A4d-grafiekproef is daarna geslaagd op 390, 768 en 1280 px.
+De volledige lokale Firefox/WebKit-matrix is afgerond met 40 geslaagde controles,
+geen fouten en geen ontbrekende engines. Een gerichte live Firefox-hercontrole
+met het tijdelijke CA-profiel slaagde: Groenland op 1280 px, historische routes
+en twee opslagfoutpaden (vier controles). De drie eerder met 503 beantwoorde
+bestanden zijn bij hercontrole ook bytegelijk aan de lokale bestanden.
+De gerichte live WebKit-hercontrole van Griekenland op 390 px, historische routes
+en twee opslagfoutpaden is eveneens geslaagd (vier controles). De eerdere
+503-/TLS-fouten worden hierdoor niet uit de audit verwijderd.

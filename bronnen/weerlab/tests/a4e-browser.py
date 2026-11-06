@@ -6,7 +6,7 @@ from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[3]
-ap=argparse.ArgumentParser();ap.add_argument('--base');ap.add_argument('--widths',default='390,768,1280');ap.add_argument('--regions',default='amazone,sahara,griekenland,canada,groenland');ap.add_argument('--engines',default='chromium,firefox,webkit');ap.add_argument('--out',default='/tmp/weerlab-a4e-browser');a=ap.parse_args();out=Path(a.out);out.mkdir(parents=True,exist_ok=True);rows=[];failures=[];unavailable=[];server=None
+ap=argparse.ArgumentParser();ap.add_argument('--base');ap.add_argument('--firefox-profile',help='Optioneel lokaal Firefox-profiel met de bestaande systeem-CA’s');ap.add_argument('--widths',default='390,768,1280');ap.add_argument('--regions',default='amazone,sahara,griekenland,canada,groenland');ap.add_argument('--engines',default='chromium,firefox,webkit');ap.add_argument('--out',default='/tmp/weerlab-a4e-browser');a=ap.parse_args();out=Path(a.out);out.mkdir(parents=True,exist_ok=True);rows=[];failures=[];unavailable=[];server=None
 if not a.base:
  class Handler(SimpleHTTPRequestHandler):
   def log_message(self,*args):pass
@@ -15,10 +15,16 @@ base=(a.base or 'http://127.0.0.1:8796').rstrip('/');url=base+'/aardrijkskunde/w
 def ready(p,selector='#regio-scene'):
  p.wait_for_function('(s)=>document.querySelector(s)?.dataset.landschap==="klaar"',arg=selector,timeout=60000)
  p.evaluate('document.fonts.ready')
+def save(complete=False):
+ (out/'results.json').write_text(json.dumps(dict(base=base,firefox_profile_used=bool(a.firefox_profile),complete=complete,utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),checks=rows,failures=failures,unavailable=unavailable),indent=2)+'\n')
 def fit(p):assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'horizontale overloop'
 with sync_playwright() as pw:
  for engine in a.engines.split(','):
-  try:b=getattr(pw,engine).launch(**({'executable_path':shutil.which('chromium'),'args':['--no-sandbox']} if engine=='chromium' else {}),**({'proxy':{'server':os.environ['HTTPS_PROXY']}} if a.base and os.environ.get('HTTPS_PROXY') else {}))
+  try:
+   proxy={'proxy':{'server':os.environ['HTTPS_PROXY']}} if a.base and os.environ.get('HTTPS_PROXY') else {}
+   if engine=='firefox' and a.firefox_profile:
+    persistent=pw.firefox.launch_persistent_context(a.firefox_profile,**proxy);b=persistent.browser
+   else:b=getattr(pw,engine).launch(**({'executable_path':shutil.which('chromium'),'args':['--no-sandbox']} if engine=='chromium' else {}),**proxy)
   except Exception as e:unavailable.append(dict(engine=engine,error=str(e)));continue
   for width in map(int,a.widths.split(',')):
    ctx=b.new_context(viewport={'width':width,'height':1000},has_touch=True,reduced_motion='reduce',locale='nl-NL');p=ctx.new_page();errors=[];http=[];external=[]
@@ -52,9 +58,12 @@ with sync_playwright() as pw:
      task=p.evaluate('''async id=>{const {opdrachtenVoor}=await import('./didactiek/regionaal-onderzoek.js');return opdrachtenVoor(id).filter(v=>v.niveau==='basis')[2];}''',region)
      p.locator('#water-voorspel').select_option('lager');p.locator('#water-klaarzetten').click();p.locator('#water-schuif').fill(str(task['waarde']));p.locator('[name=water-verklaring][value=\"'+str(task['goed'])+'\"]').check();p.locator('#water-conclusie').fill('Ik vergelijk de berekende waarden; de beginvoorraad is een onderwijskeuze.');p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
      if region=='amazone':p.locator('#water-opdrachten').screenshot(path=str(out/f'{engine}-opdracht-{width}.png'))
+     p.goto(url+'wereld.html#regio='+region);ready(p);assert p.locator('#water-onderzoek').count()==0;fit(p)
+     if region=='griekenland':p.locator('[data-seizoen=winter]').click();ready(p)
      assert not errors,errors;assert not http,http;assert not external,external
      rows.append(dict(engine=engine,browser=b.version,width=width,region=region,render_ms=round(elapsed),ok=True,parity_days=len(parity['a'])))
     except Exception as e:failures.append(dict(engine=engine,width=width,region=region,error=str(e),console=errors.copy(),http=http.copy()));print(failures[-1],flush=True)
+    save();print(engine,width,region,'gecontroleerd',flush=True)
    try:
     p.goto(url+'wereld.html');expect(p.locator('#wereld-route')).to_be_visible();fit(p)
     p.goto(url+'index.html');p.wait_for_selector('#status');fit(p)
@@ -70,4 +79,4 @@ with sync_playwright() as pw:
    ctx.close()
   b.close()
 if server:server.shutdown();server.server_close()
-(out/'results.json').write_text(json.dumps(dict(base=base,utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),checks=rows,failures=failures,unavailable=unavailable),indent=2)+'\n');print('geslaagd',len(rows),'mislukt',len(failures),'niet beschikbaar',len(unavailable));raise SystemExit(bool(failures))
+save(True);print('geslaagd',len(rows),'mislukt',len(failures),'niet beschikbaar',len(unavailable));raise SystemExit(bool(failures))
