@@ -5,50 +5,50 @@ Basis vereist waterkringloopbegrippen en lezen van mm. Gevorderd vereist voorrad
 Verdieping daarnaast verschilberekening en modelkritiek. Dit is een bronbeoordeling,
 geen onafhankelijke leerlingbeoordeling. De eigen verklaring blijft docentbeoordeeld.
 
-| Regio | Niveau / opdracht | Variabele → uitkomst | Denkhandeling en kwaliteit |
-| --- | --- | --- | --- |
-| amazone | Basis / regenwater | neerslag → afvoer | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| amazone | Basis / planten | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Generieke begripsvraag; hint veel steun, eigen conclusie nodig voor verklaringsbewijs. |
-| amazone | Gevorderd / infiltratie | doorlatendheid → afvoer | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| amazone | Gevorderd / verdamping | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| amazone | Verdieping / balans | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| amazone | Verdieping / modelgrens | vegetatie → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| amazone | Basis / amazone-ontbossing | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| amazone | Gevorderd / amazone-bodem | doorlatendheid → afstroming | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| amazone | Verdieping / amazone-sahara | neerslag → verdamping | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| sahara | Basis / regenwater | neerslag → afvoer | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| sahara | Basis / planten | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Generieke begripsvraag; hint veel steun, eigen conclusie nodig voor verklaringsbewijs. |
-| sahara | Gevorderd / infiltratie | doorlatendheid → afvoer | Vergelijken + proces verklaren. Nulrespons is inhoudelijk juist; gebruik hint over ontbrekend aanbod. |
-| sahara | Gevorderd / verdamping | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| sahara | Verdieping / balans | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| sahara | Verdieping / modelgrens | vegetatie → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| sahara | Basis / sahara-vraag | neerslag → verdamping | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| sahara | Gevorderd / sahara-bui | neerslag → afstroming | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| sahara | Verdieping / sahara-reserve | beginbodem → verdamping | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Basis / regenwater | neerslag → afvoer | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Basis / planten | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Generieke begripsvraag; hint veel steun, eigen conclusie nodig voor verklaringsbewijs. |
-| griekenland | Gevorderd / infiltratie | doorlatendheid → afvoer | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Gevorderd / verdamping | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Verdieping / balans | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Verdieping / modelgrens | vegetatie → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Basis / griekenland-zomerdroog | beginbodem → bodem | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Gevorderd / griekenland-bedekking | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| griekenland | Verdieping / griekenland-opslag | neerslag → opslag | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| canada | Basis / dooi | temperatuur → smelt | Voorspellen + aflezen + eenvoudige verklaring. Zomer kan geen beginsneeuw hebben; nulrespons is toegestaan en wordt benoemd. |
-| canada | Basis / sneeuwopslag | neerslag → sneeuwval | Voorspellen + aflezen + eenvoudige verklaring. Generieke begripsvraag; hint veel steun, eigen conclusie nodig voor verklaringsbewijs. |
-| canada | Gevorderd / koude | temperatuur → opslag | Vergelijken + proces verklaren. Generieke begripsvraag; hint veel steun, eigen conclusie nodig voor verklaringsbewijs. |
-| canada | Gevorderd / smeltgrens | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| canada | Verdieping / sneeuwbalans | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| canada | Verdieping / sneeuwmodelgrens | temperatuur → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| canada | Basis / canada-winterregen | neerslag → sneeuwval | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| canada | Gevorderd / canada-voorjaar | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| canada | Verdieping / canada-zomerbodem | doorlatendheid → afstroming | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| groenland | Basis / dooi | temperatuur → smelt | Voorspellen + aflezen + eenvoudige verklaring. Zomer kan geen beginsneeuw hebben; nulrespons is toegestaan en wordt benoemd. |
-| groenland | Basis / sneeuwopslag | neerslag → sneeuwval | Voorspellen + aflezen + eenvoudige verklaring. Generieke begripsvraag; hint veel steun, eigen conclusie nodig voor verklaringsbewijs. |
-| groenland | Gevorderd / koude | temperatuur → opslag | Vergelijken + proces verklaren. Generieke begripsvraag; hint veel steun, eigen conclusie nodig voor verklaringsbewijs. |
-| groenland | Gevorderd / smeltgrens | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| groenland | Verdieping / sneeuwbalans | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| groenland | Verdieping / sneeuwmodelgrens | temperatuur → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| groenland | Basis / groenland-vriespunt | temperatuur → smelt | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| groenland | Gevorderd / groenland-uitputting | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
-| groenland | Verdieping / groenland-sneeuwbalans | neerslag → opslag | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| Regio | Niveau / opdracht | Leerdoel | Variabele → uitkomst | Denkhandeling en kwaliteit |
+| --- | --- | --- | --- | --- |
+| amazone | Basis / regenwater | Regen verdelen over verlies, afvoer en opslag | neerslag → afvoer | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| amazone | Basis / planten | Plantvraag onderscheiden van beschikbaar bodemwater | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Aangescherpt met waarden en procesverklaring; hint geeft steun, eigen conclusie blijft nodig voor zelfstandig verklaringsbewijs. |
+| amazone | Gevorderd / infiltratie | Infiltratie koppelen aan aanbod en dagdoorlatendheid | doorlatendheid → afvoer | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| amazone | Gevorderd / verdamping | Bodemverdamping onderscheiden van transpiratie | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| amazone | Verdieping / balans | Interne stromen uit de externe waterbalans houden | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| amazone | Verdieping / modelgrens | Een ontbrekende bos-regenrelatie begrenzen | vegetatie → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| amazone | Basis / amazone-ontbossing | Minder transpiratie koppelen aan opslag en afvoer | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| amazone | Gevorderd / amazone-bodem | Snelle en vertraagde afvoer verklaren | doorlatendheid → afstroming | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| amazone | Verdieping / amazone-sahara | Meerdere regioverschillen onderscheiden van één oorzaak | neerslag → verdamping | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| sahara | Basis / regenwater | Regen verdelen over verlies, afvoer en opslag | neerslag → afvoer | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| sahara | Basis / planten | Plantvraag onderscheiden van beschikbaar bodemwater | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Aangescherpt met waarden en procesverklaring; hint geeft steun, eigen conclusie blijft nodig voor zelfstandig verklaringsbewijs. |
+| sahara | Gevorderd / infiltratie | Infiltratie koppelen aan aanbod en dagdoorlatendheid | doorlatendheid → afvoer | Vergelijken + proces verklaren. Nulrespons is inhoudelijk juist; gebruik hint over ontbrekend aanbod. |
+| sahara | Gevorderd / verdamping | Bodemverdamping onderscheiden van transpiratie | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| sahara | Verdieping / balans | Interne stromen uit de externe waterbalans houden | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| sahara | Verdieping / modelgrens | Een ontbrekende bos-regenrelatie begrenzen | vegetatie → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| sahara | Basis / sahara-vraag | Potentiële en werkelijke ET onderscheiden | neerslag → verdamping | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| sahara | Gevorderd / sahara-bui | Opslagruimte onderscheiden van infiltratiesnelheid | neerslag → afstroming | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| sahara | Verdieping / sahara-reserve | Een eindige beginreserve en concurrerende verliezen verklaren | beginbodem → verdamping | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Basis / regenwater | Regen verdelen over verlies, afvoer en opslag | neerslag → afvoer | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Basis / planten | Plantvraag onderscheiden van beschikbaar bodemwater | vegetatie → transpiratie | Voorspellen + aflezen + eenvoudige verklaring. Aangescherpt met waarden en procesverklaring; hint geeft steun, eigen conclusie blijft nodig voor zelfstandig verklaringsbewijs. |
+| griekenland | Gevorderd / infiltratie | Infiltratie koppelen aan aanbod en dagdoorlatendheid | doorlatendheid → afvoer | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Gevorderd / verdamping | Bodemverdamping onderscheiden van transpiratie | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Verdieping / balans | Interne stromen uit de externe waterbalans houden | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Verdieping / modelgrens | Een ontbrekende bos-regenrelatie begrenzen | vegetatie → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Basis / griekenland-zomerdroog | Capaciteit onderscheiden van wateraanvoer | beginbodem → bodem | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Gevorderd / griekenland-bedekking | Een modelrelatie begrenzen als landbouwadvies | vegetatie → verdamping | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| griekenland | Verdieping / griekenland-opslag | Negatieve ΔS inzetten als bron voor ET en Q | neerslag → opslag | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| canada | Basis / dooi | Smelt verklaren uit temperatuur én beschikbare sneeuw | temperatuur → smelt | Voorspellen + aflezen + eenvoudige verklaring. Zomer kan geen beginsneeuw hebben; nulrespons is toegestaan en wordt benoemd. |
+| canada | Basis / sneeuwopslag | Sneeuwval onderscheiden van eindvoorraad | neerslag → sneeuwval | Voorspellen + aflezen + eenvoudige verklaring. Aangescherpt met waarden en procesverklaring; hint geeft steun, eigen conclusie blijft nodig voor zelfstandig verklaringsbewijs. |
+| canada | Gevorderd / koude | Vaste en vloeibare voorraden samen tellen | temperatuur → opslag | Vergelijken + proces verklaren. Aangescherpt met waarden en procesverklaring; hint geeft steun, eigen conclusie blijft nodig voor zelfstandig verklaringsbewijs. |
+| canada | Gevorderd / smeltgrens | Smelt begrenzen door eindige sneeuw | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| canada | Verdieping / sneeuwbalans | Sneeuwval en interne smelt correct tellen | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| canada | Verdieping / sneeuwmodelgrens | Opgelegde neerslag onderscheiden van een voorspelling | temperatuur → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| canada | Basis / canada-winterregen | Afvoer zonder nieuwe neerslag verklaren | neerslag → sneeuwval | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| canada | Gevorderd / canada-voorjaar | Vertraagde vrijgave uit sneeuw verklaren | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| canada | Verdieping / canada-zomerbodem | Snelle afvoer onderscheiden van totale Q | doorlatendheid → afstroming | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| groenland | Basis / dooi | Smelt verklaren uit temperatuur én beschikbare sneeuw | temperatuur → smelt | Voorspellen + aflezen + eenvoudige verklaring. Zomer kan geen beginsneeuw hebben; nulrespons is toegestaan en wordt benoemd. |
+| groenland | Basis / sneeuwopslag | Sneeuwval onderscheiden van eindvoorraad | neerslag → sneeuwval | Voorspellen + aflezen + eenvoudige verklaring. Aangescherpt met waarden en procesverklaring; hint geeft steun, eigen conclusie blijft nodig voor zelfstandig verklaringsbewijs. |
+| groenland | Gevorderd / koude | Vaste en vloeibare voorraden samen tellen | temperatuur → opslag | Vergelijken + proces verklaren. Aangescherpt met waarden en procesverklaring; hint geeft steun, eigen conclusie blijft nodig voor zelfstandig verklaringsbewijs. |
+| groenland | Gevorderd / smeltgrens | Smelt begrenzen door eindige sneeuw | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| groenland | Verdieping / sneeuwbalans | Sneeuwval en interne smelt correct tellen | neerslag → opslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| groenland | Verdieping / sneeuwmodelgrens | Opgelegde neerslag onderscheiden van een voorspelling | temperatuur → neerslag | Balans/modelgrens verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| groenland | Basis / groenland-vriespunt | De modeldrempel onderscheiden van een energiebalans | temperatuur → smelt | Voorspellen + aflezen + eenvoudige verklaring. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| groenland | Gevorderd / groenland-uitputting | Stoppen van smelt verklaren uit voorraaduitputting | temperatuur → smelt | Vergelijken + proces verklaren. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
+| groenland | Verdieping / groenland-sneeuwbalans | Seizoenssneeuw onderscheiden van landijsmassa | neerslag → opslag | Verschil berekenen + verklaren + modelgrens. Uitvoerbaar; hint verwijst naar aanbod/voorraad, feedback sluit aan op kern. |
