@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schaal van het universum</title>
+<meta name="description" content="Zoom per stap tien keer uit: van een mens via de aarde, de zon, de Melkweg en Laniakea tot het hele waarneembare heelal.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Het beeldvak is donker (ruimte), besluit JT 6-11-2026; de rest blijft licht. */
+.stage{background:#05070f;outline:none}
+.stage:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.stage .stage-msg{color:#c9d2e6}
+.stage .stage-msg b{color:#3a4562}
+.zoomrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.zoomrow input[type=range]{flex:1 1 160px;min-height:44px}
+.zoomrow .btn{min-width:64px}
+.caption .vol{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+.caption .f sup{font-size:.62em;line-height:0}
+.reken{width:100%;border-collapse:collapse;font-size:.95rem}
+.reken th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:700}
+.reken td,.reken th{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.reken td:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reken td small{display:block;color:var(--muted);font-weight:400}
+.adres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.adres li{background:var(--wash);border-radius:999px;padding:.15em .75em;font-weight:700}
+.adres li+li::before{content:"→ ";color:var(--vak)}
+</style>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Schaal van het universum <small>steeds 10 × groter</small></h1>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld: het heelal op schaal">
+      <div class="stage" id="stage" tabindex="0" aria-label="Beeld van het heelal. Gebruik + en − om in en uit te zoomen.">
+        <canvas id="cv" role="img" aria-label="Getekend beeld van de ruimte op de gekozen schaal"></canvas>
+        <div class="stage-msg" id="stagemsg" hidden><div><b>?</b>Beantwoord eerst de vraag.</div></div>
+      </div>
+      <div class="vbar">
+        <span class="seg" role="group" aria-label="Weergave"><button type="button" data-mode="afstand" aria-pressed="true">Afstanden</button><button type="button" data-mode="naast" aria-pressed="false">Naast elkaar</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+        <div class="zoomrow">
+          <button type="button" class="btn sec" id="zin" aria-label="Tien keer inzoomen">÷ 10</button>
+          <input type="range" id="zoom" min="0" max="27.3" step="0.01" value="0.5" aria-label="Zoom">
+          <button type="button" class="btn sec" id="zuit" aria-label="Tien keer uitzoomen">× 10</button>
+        </div>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, getallen en bronnen</summary>
+    <p><b>Wat het beeld laat zien.</b> Het beeld is een tekening, geen foto. Groottes en afstanden kloppen op de schaal die onder het beeld staat (afgerond op 2 à 3 cijfers). Richtingen kloppen niet altijd: planeten, sterrenstelsels en superclusters zijn in een plat vlak gezet. De naaste sterren staan in de goede richting, geprojecteerd op het vlak van de evenaar. De Melkweg, Laniakea en het kosmisch web zijn een schets met de juiste maat.</p>
+    <p><b>Onzeker of geschat.</b> De Oortwolk is nooit waargenomen; de maat (±2000–100 000 AE) is een schatting. De rand van Laniakea is onzeker. Uit nieuw onderzoek (Cosmicflows-4, 2024) blijkt dat Laniakea mogelijk deel is van een groter stroomgebied rond de Shapley-concentratie. Het aantal sterrenstelsels in het waarneembare heelal is volgens metingen met New Horizons (2021) honderden miljarden, niet 2 biljoen. De straal van de grootste sterren hangt sterk af van de meting; welke ster de grootste is, staat ter discussie. Daarom staat er "ongeveer" bij Antares, Betelgeuze en VY Canis Majoris.</p>
+    <p><b>Het beeld is donker.</b> Dit lab wijkt bewust af van LABSTIJL (altijd licht): alleen het beeldvak is donker, omdat het de ruimte toont. De rest van de pagina is licht.</p>
+    <p><b>Gebruikte getallen.</b> Aarde 12 742 km; maan 3474 km op 384 400 km; zon 1 392 700 km; 1 AE = 149,6 miljoen km; Neptunus 30 AE; Voyager 1 bereikt 1 lichtdag (25,9 miljard km) rond 18 november 2026 (NASA/JPL); Proxima Centauri 4,24 lj; Melkweg ±100 000 lj, zon op ±26 000 lj van het centrum; Andromeda 2,5 miljoen lj; Lokale Groep ±10 miljoen lj; Virgocluster 54 miljoen lj; Laniakea ±520 miljoen lj, ±100 000 sterrenstelsels (Tully e.a., 2014); waarneembaar heelal 93 miljard lj.</p>
+    <p><b>Inspiratie.</b> De Khan Academy-reeks <i>Scale of the universe</i> (Sal Khan) en vergelijkingsvideo's van planeten en sterren. Er zijn geen beelden of teksten uit die video's gebruikt. Het basketbalvoorbeeld uit de video is nagerekend: met een basketbal van 24 cm als zon ligt Proxima op ongeveer 7000 km, niet op 1900 km.</p>
+    <p><b>Volgende delen.</b> In 3D: zonnestelsel, sterren rond de zon, Lokale Groep en Laniakea, en het heelal.</p>
+  </details>
+</div>
+<script src="../../terug.js" defer></script>
+<script>
+'use strict';
+/* =====================================================================
+   Schaal van het universum
+   - Afstanden: één beeld, je zoomt per stap ×10 uit (beeldbreedte 10^l meter).
+   - Naast elkaar: planeten en sterren als bollen op één lijn.
+   Tekenwerk op <canvas>; alles zelf getekend, niets van buiten.
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='schaal-universum';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rndI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[Math.floor(Math.random()*a.length)];
+const schud=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function zaad(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- getallen in het Nederlands ---------- */
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
+const macht=n=>`10${sup(n)}`;
+function rond(x,sig=3){if(x===0)return 0;return Number(Number(x).toPrecision(sig));}
+function getal(x,sig=3){ // 1 392 700 · 4,24 · 0,0067
+  x=rond(x,sig);const neg=x<0;x=Math.abs(x);
+  let [h,d]=(x>=1e21?x.toExponential():String(x)).split('.');
+  if(/e/.test(h))return x.toExponential(2).replace('.',',');
+  h=h.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+  if(h.length===5&&!d)h=h.replace('\u00a0','');            // 1000 i.p.v. 1 000 (vier cijfers)
+  return (neg?'−':'')+h+(d?','+d:'');
+}
+function woorden(x,eenheid,sig=3){ // 2,5 miljoen lichtjaar
+  const W=[[1e12,'biljoen'],[1e9,'miljard'],[1e6,'miljoen']];
+  for(const [v,w] of W) if(x>=v) return `${getal(x/v,sig)} ${w} ${eenheid}`;
+  return `${getal(x,sig)} ${eenheid}`;
+}
+const AU=1.496e11, LY=9.4607e15, RE=6.371e6, C=2.998e8, JAAR=365.25*86400;
+function lengte(m,sig=3){
+  if(m<0.01)return `${getal(m*1000,sig)} mm`;
+  if(m<1)return `${getal(m*100,sig)} cm`;
+  if(m<1000)return `${getal(m,sig)} m`;
+  if(m<1e7)return `${getal(m/1000,sig)} km`;
+  if(m<0.05*LY)return woorden(m/1000,'km',sig);
+  return woorden(m/LY,'lichtjaar',sig);
+}
+function tijd(s,sig=2){
+  if(s<1e-3)return 'minder dan een duizendste seconde';
+  if(s<1)return `${getal(s,sig)} seconde`;
+  if(s<90)return `${getal(s,sig)} seconden`;
+  if(s<5400)return `${getal(s/60,sig)} minuten`;
+  if(s<2*86400)return `${getal(s/3600,sig)} uur`;
+  if(s<2*JAAR)return `${getal(s/86400,sig)} dagen`;
+  const j=s/JAAR;
+  if(j<1e4)return `${getal(j,sig)} jaar`;
+  if(j<1e6)return `${getal(j/1000,sig)} duizend jaar`;
+  return woorden(j,'jaar',sig);
+}
+function voluit(l){const n=Math.round(l);
+  if(n<=12)return `10${sup(n)} m = ${getal(Math.pow(10,n))} m`;
+  return `10${sup(n)} m = een 1 met ${n} nullen, in meter`;}
+
+/* =====================================================================
+   DE WERELD (meter, 2D). Oorsprong = jij, op het aardoppervlak.
+   ===================================================================== */
+const pol=(o,r,gr)=>({x:o.x+r*Math.cos(gr*Math.PI/180),y:o.y+r*Math.sin(gr*Math.PI/180)});
+const mid=(a,b,t=.5)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+const O={x:0,y:0};
+const E={x:0,y:-RE};                       // middelpunt aarde
+const S={x:E.x-AU,y:E.y};                  // zon (links van de aarde)
+const MAAN=pol(E,3.844e8,38);
+const PLANETEN=[ // naam, a (AE), straal (m), kleur, hoek
+  ['Mercurius',.387,2.44e6,'#b9aea5',140],['Venus',.723,6.05e6,'#e8c27a',220],['Aarde',1,6.371e6,'#4f8fe0',0],
+  ['Mars',1.524,3.39e6,'#d0603a',300],['Jupiter',5.203,6.99e7,'#d9b38c',110],['Saturnus',9.537,5.82e7,'#e3cf9a',200],
+  ['Uranus',19.19,2.54e7,'#a6e0e6',330],['Neptunus',30.07,2.46e7,'#5b7ff0',60]
+].map(([n,a,r,c,h])=>({n,a,r,c,p:n==='Aarde'?E:pol(S,a*AU,h)}));
+const VOYAGER=pol(S,173*AU,35);
+// naaste sterren: [naam, RA (uur), Dec (graad), afstand (lj), kleur, label?]
+const STERREN=[
+  ['Proxima Centauri',14.50,-62.7,4.24,'#ff9b6b',1],['Alfa Centauri A en B',14.66,-60.8,4.37,'#fff1c9',1],['Ster van Barnard',17.96,4.7,5.96,'#ff9b6b',1],
+  ['Wolf 359',10.94,7.0,7.9,'#ff8a5b',1],['Lalande 21185',11.06,35.97,8.3,'#ffa877',0],['Sirius',6.75,-16.7,8.6,'#dfe8ff',1],
+  ['Luyten 726-8',1.65,-17.95,8.7,'#ff8a5b',0],['Ross 154',18.83,-23.8,9.7,'#ff8a5b',0],['Ross 248',23.70,44.2,10.3,'#ff8a5b',0],
+  ['Epsilon Eridani',3.55,-9.46,10.5,'#ffd29a',1],['Lacaille 9352',23.10,-35.85,10.7,'#ffa877',0],['Ross 128',11.80,0.8,11.0,'#ff8a5b',0],
+  ['EZ Aquarii',22.65,-15.3,11.1,'#ff8a5b',0],['Procyon',7.65,5.2,11.5,'#fff6e0',1],['61 Cygni',21.12,38.75,11.4,'#ffc58a',0],
+  ['Groombridge 34',0.30,44.0,11.6,'#ff9b6b',0],['Epsilon Indi',22.05,-56.8,11.9,'#ffc58a',0],['Tau Ceti',1.73,-15.9,11.9,'#ffe2b0',1],
+  ['Altair',19.85,8.9,16.7,'#f4f7ff',1],['Vega',18.62,38.8,25.0,'#e3ecff',1]
+].map(([n,ra,dec,d,c,lab])=>{const a=ra/24*2*Math.PI,b=dec*Math.PI/180;return{n,d,c,lab,p:{x:S.x+d*LY*Math.cos(b)*Math.cos(a),y:S.y+d*LY*Math.cos(b)*Math.sin(a)}};});
+const G={x:S.x+26000*LY,y:S.y};            // centrum Melkweg
+const LMC=pol(S,160000*LY,-100), SMC=pol(S,200000*LY,-112);
+const M31=pol(G,2.5e6*LY,25), M33=pol(M31,0.8e6*LY,-50);
+const LGc=mid(G,M31);
+const VIRGO=pol(G,54e6*LY,72);
+const GA=pol(G,250e6*LY,152);              // Grote Aantrekker
+const LC=mid(G,GA,.5);                     // midden van Laniakea (schets)
+const BUREN=[['Shapley-concentratie',pol(G,650e6*LY,158),110e6],['Perseus-Vissen',pol(G,250e6*LY,-22),70e6],
+  ['Coma-supercluster',pol(G,320e6*LY,78),60e6],['Hercules-supercluster',pol(G,500e6*LY,25),80e6]];
+const SLOAN=pol(G,1.0e9*LY,-75);
+const RAND=46.5e9*LY;                       // straal waarneembaar heelal
+
+/* puntenwolken (één keer, met vast zaad zodat het beeld steeds gelijk is) */
+function wolk(n,f){const r=zaad(n*7+3),out=new Float64Array(n*2);for(let i=0;i<n;i++){const p=f(r,i);out[2*i]=p.x;out[2*i+1]=p.y;}return out;}
+const gauss=r=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+const KUIPER=wolk(500,r=>pol(S,(30+20*r())*AU,360*r()));
+const OORT=wolk(1800,r=>pol(S,Math.pow(10,3.3+1.7*r())*AU,360*r()));
+const MELKWEG=wolk(4200,(r,i)=>{ // 4 spiraalarmen + balk
+  if(i<700){const a=gauss(r)*5000*LY,b=gauss(r)*2000*LY,h=.45;return{x:G.x+a*Math.cos(h)-b*Math.sin(h),y:G.y+a*Math.sin(h)+b*Math.cos(h)};}
+  const arm=i%4,rr=Math.pow(r(),.7)*50000*LY+4000*LY,th=Math.log(rr/(4000*LY))/Math.tan(13*Math.PI/180)+arm*Math.PI/2+gauss(r)*.18;
+  return{x:G.x-rr*Math.cos(th),y:G.y+rr*Math.sin(th)};});
+function stelsel(c,R,n,kant,seed){return wolk(n,(r,i)=>{const rr=Math.pow(r(),.8)*R,th=Math.log(1+rr/(R*.08))*2.4+(i%2)*Math.PI+gauss(r)*.25;
+  return{x:c.x+rr*Math.cos(th),y:c.y+rr*Math.sin(th)*kant};});}
+const ANDROMEDA=stelsel(M31,110000*LY,900,.35), DRIEHOEK=stelsel(M33,30000*LY,250,.6);
+const DWERGEN=wolk(70,(r,i)=>pol(i<40?G:M31,(0.15+1.1*r())*1e6*LY,360*r()));
+const VIRGOWOLK=wolk(500,r=>({x:VIRGO.x+gauss(r)*3e6*LY,y:VIRGO.y+gauss(r)*3e6*LY}));
+const LOKALE_VLEK=wolk(900,r=>({x:G.x+gauss(r)*12e6*LY+20e6*LY*Math.cos(1.2),y:G.y+gauss(r)*30e6*LY+30e6*LY}));
+/* Laniakea: stroomlijnen naar de Grote Aantrekker (schets) */
+const LANI_R=260e6*LY;
+function binnenLaniakea(p){const a=Math.atan2(p.y-LC.y,p.x-LC.x),r=Math.hypot(p.x-LC.x,p.y-LC.y);return r<LANI_R*(1+.18*Math.sin(3*a+1)+.1*Math.sin(5*a+2));}
+const STROMEN=(()=>{const r=zaad(42),lijnen=[];
+  for(let k=0;k<90;k++){let p=pol(LC,LANI_R*Math.sqrt(r())*1.1,360*r());if(!binnenLaniakea(p))continue;
+    const pts=[p],krul=(r()-.5)*1.4;
+    for(let s=0;s<80;s++){const dx=GA.x-p.x,dy=GA.y-p.y,d=Math.hypot(dx,dy);if(d<8e6*LY)break;
+      const a=Math.atan2(dy,dx)+krul*Math.min(1,d/(200e6*LY));p={x:p.x+Math.cos(a)*5e6*LY,y:p.y+Math.sin(a)*5e6*LY};pts.push(p);}
+    lijnen.push(pts);}
+  return lijnen;})();
+const LANI_STIP=(()=>{const r=zaad(7),out=[];for(const l of STROMEN)for(const p of l){if(r()<.55)out.push(p.x+gauss(r)*4e6*LY,p.y+gauss(r)*4e6*LY);}return Float64Array.from(out);})();
+const BUURWOLK=BUREN.map(([n,c,R],k)=>wolk(450,r=>({x:c.x+gauss(r)*R*LY*.5,y:c.y+gauss(r)*R*LY*.5})));
+const SLOANWOLK=wolk(500,r=>{const t=r()-.5;return{x:SLOAN.x+t*1.4e9*LY+gauss(r)*40e6*LY,y:SLOAN.y+t*.25e9*LY+gauss(r)*60e6*LY};});
+/* kosmisch web (schets): knopen op een verschoven rooster, draden van stipjes ertussen */
+function web(R,c,stap,seed){const r=zaad(seed),n=Math.ceil(R/stap),knoop=new Map(),pts=[];
+  for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const p={x:c.x+(i+r()*.8-.4)*stap,y:c.y+(j+r()*.8-.4)*stap};if(Math.hypot(p.x-c.x,p.y-c.y)<R)knoop.set(i+','+j,p);}
+  const draad=(a,b,dik)=>{const m=Math.max(4,Math.round(Math.hypot(b.x-a.x,b.y-a.y)/stap*14));for(let k=0;k<m;k++){const t=r();pts.push(a.x+(b.x-a.x)*t+gauss(r)*stap*dik,a.y+(b.y-a.y)*t+gauss(r)*stap*dik);}};
+  for(const [k,p] of knoop){const [i,j]=k.split(',').map(Number);
+    for(let q=0;q<10;q++)pts.push(p.x+gauss(r)*stap*.07,p.y+gauss(r)*stap*.07);           // knoop = cluster
+    [[1,0,.7],[0,1,.7],[1,1,.25],[1,-1,.25]].forEach(([di,dj,kans])=>{const b=knoop.get((i+di)+','+(j+dj));if(b&&r()<kans)draad(p,b,.035);});}
+  return Float64Array.from(pts);}
+const WEB1=web(2.6e9*LY,LC,130e6*LY,11), WEB2=web(RAND,S,1.1e9*LY,12);
+
+/* ---------- haltes (voor keuzelijst, uitleg en bijschrift) ---------- */
+const HALTES=[
+  {l:.5,n:'Jij',t:'Een mens is ongeveer 1,7 m lang. Dat is ons startpunt: ongeveer 10⁰ m.'},
+  {l:2.6,n:'De Euromast',t:'De Euromast in Rotterdam is 185 m hoog. Dat zijn ongeveer 100 mensen op elkaar.'},
+  {l:4.6,n:'Mount Everest en een vliegtuig',t:'De hoogste berg is 8,8 km hoog. Een vliegtuig vliegt op ongeveer 10 km hoogte.'},
+  {l:6.3,n:'Ruimtestation ISS',t:'Het ruimtestation ISS vliegt op ongeveer 400 km hoogte. Dat is vlak boven de aarde.'},
+  {l:7.4,n:'De aarde',t:'De aarde is 12 742 km breed. Met een vliegtuig van 1000 km/h vlieg je er in 40 uur omheen.'},
+  {l:9.0,n:'De maan',t:'De maan staat 384 400 km ver. Licht doet daar 1,3 seconde over.'},
+  {l:11.6,n:'De baan van de aarde',t:'De aarde draait in een jaar om de zon. De afstand aarde–zon heet 1 AE (astronomische eenheid): 150 miljoen km.'},
+  {l:13.0,n:'Het zonnestelsel',t:'Neptunus staat 30 AE van de zon. Licht doet daar ruim 4 uur over.'},
+  {l:13.8,n:'Voyager 1',t:'Voyager 1 is in 1977 gelanceerd. Rond 18 november 2026 is hij 1 lichtdag ver: 26 miljard km. Dat is het verste wat mensen ooit hebben gestuurd.'},
+  {l:16.3,n:'De Oortwolk',t:'Ver buiten de planeten ligt waarschijnlijk een wolk van ijsbrokken: de Oortwolk. Niemand heeft hem ooit gezien.'},
+  {l:17.4,n:'De naaste sterren',t:'Proxima Centauri is de naaste ster: 4,24 lichtjaar. Een lichtjaar is de afstand die licht in één jaar aflegt.'},
+  {l:21.2,n:'De Melkweg',t:'Onze Melkweg is ongeveer 100 000 lichtjaar breed, met 100 tot 400 miljard sterren. De rode stip: hier zijn wij.'},
+  {l:23.1,n:'De Lokale Groep',t:'De Melkweg, Andromeda en meer dan 80 kleine sterrenstelsels vormen samen de Lokale Groep.'},
+  {l:24.2,n:'De Virgocluster',t:'Op 54 miljoen lichtjaar ligt de Virgocluster: meer dan 1000 sterrenstelsels dicht bij elkaar.'},
+  {l:25.0,n:'Laniakea',t:'Laniakea is ons supercluster: ongeveer 500 miljoen lichtjaar breed, met zo’n 100 000 sterrenstelsels. Ze bewegen allemaal naar de Grote Aantrekker.'},
+  {l:25.6,n:'De buren van Laniakea',t:'Rond Laniakea liggen andere superclusters, zoals Shapley, Perseus-Vissen, Coma en Hercules.'},
+  {l:26.2,n:'Het kosmisch web',t:'Sterrenstelsels liggen in lange draden (filamenten). Daartussen liggen enorme lege gebieden (leegtes).'},
+  {l:27.1,n:'Het waarneembare heelal',t:'Verder dan 46,5 miljard lichtjaar kunnen we niet kijken. Het waarneembare heelal is 93 miljard lichtjaar breed.'}
+];
+const LMIN=0,LMAX=27.3;
+
+/* ---------- naast elkaar: middellijn in km ---------- */
+const ZON_KM=1392700;
+const NAAST=[
+  {n:'Maan',d:3474,c:'#b9b5ae'},{n:'Mercurius',d:4879,c:'#a39588'},{n:'Mars',d:6779,c:'#c8552a'},{n:'Venus',d:12104,c:'#e6c27c'},
+  {n:'Aarde',d:12742,c:'#3d7fd6',aarde:1},{n:'Neptunus',d:49244,c:'#4c72e6'},{n:'Uranus',d:50724,c:'#9fdbe2'},{n:'Saturnus',d:116460,c:'#e2c78f',band:1},
+  {n:'Jupiter',d:139820,c:'#d6ad83',band:1},{n:'Zon',d:ZON_KM,c:'#ffb22e',ster:1},{n:'Sirius A',d:1.71*ZON_KM,c:'#e4ecff',ster:1},
+  {n:'Pollux',d:8.8*ZON_KM,c:'#ffcf8a',ster:1,s:'oranje reus'},{n:'Arcturus',d:25.4*ZON_KM,c:'#ffb066',ster:1,s:'rode reus'},
+  {n:'Aldebaran',d:44*ZON_KM,c:'#ff9a5a',ster:1,s:'rode reus'},{n:'Rigel',d:79*ZON_KM,c:'#cfdcff',ster:1,s:'blauwe superreus'},
+  {n:'Antares A',d:680*ZON_KM,c:'#ff7a4d',ster:1,s:'rode superreus',ong:1},{n:'Betelgeuze',d:760*ZON_KM,c:'#ff6a3d',ster:1,s:'rode superreus',ong:1},
+  {n:'VY Canis Majoris',d:1420*ZON_KM,c:'#ff5a3c',ster:1,s:'rode hyperreus',ong:1}
+];
+{let x=0;NAAST.forEach((o,i)=>{const r=o.d/2;if(i)x+=NAAST[i-1].d/2*.25+NAAST[i-1].d/2;x+=r;o.x=x;o.r=r;});}
+const NLAST=NAAST.length;   // extra stand: op VY Canis Majoris staan
+
+/* =====================================================================
+   HET BEELD
+   ===================================================================== */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+let W=600,H=400,DPR=1;
+const VIEW={mode:'afstand',l:HALTES[0].l,f:9,slot:false};
+const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+function camera(l){
+  let c={x:0,y:Math.pow(10,l)*.22};
+  const stap=(a,b,naar)=>{const t=smooth(a,b,l);c={x:c.x+(naar.x-c.x)*t,y:c.y+(naar.y-c.y)*t};};
+  stap(6.2,7.4,E);stap(10.5,11.5,S);stap(19.6,20.8,G);stap(22.0,22.9,LGc);stap(24.0,24.8,LC);
+  return c;
+}
+function zichtbaar(l,a,b){return Math.min(smooth(a,a+.4,l),1-smooth(b-.4,b,l));}
+let CAM,SCALE,LCUR;
+const sx=p=>W/2+(p.x-CAM.x)*SCALE, sy=p=>H/2-(p.y-CAM.y)*SCALE;
+function sterrenhemel(){const r=zaad(99);ctx.fillStyle='#05070f';ctx.fillRect(0,0,W,H);
+  for(let i=0;i<160;i++){const x=r()*W,y=r()*H,b=r();ctx.fillStyle=`rgba(200,215,255,${.15+.35*b*b})`;ctx.fillRect(x,y,b>.92?2:1,b>.92?2:1);}}
+function cirkel(p,R,fill,stroke,lw=1){ // ook voor heel grote cirkels (boog)
+  const x=sx(p),y=sy(p),r=R*SCALE;
+  if(r<1e5){ctx.beginPath();ctx.arc(x,y,Math.max(r,.01),0,2*Math.PI);}
+  else{const a=Math.atan2(-(H/2-y),(W/2-x)),span=Math.min(Math.PI,3*(W+H)/r);ctx.beginPath();
+    for(let k=0;k<=60;k++){const t=a-span+2*span*k/60;ctx.lineTo(x+r*Math.cos(t),y-r*Math.sin(t));}
+    if(fill){ctx.lineTo(x,y);}}
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+}
+function bol(p,R,kleur,alpha=1,gloed=0,min=1.6){
+  const x=sx(p),y=sy(p),r=Math.max(R*SCALE,min);
+  if(x<-r*1.6||x>W+r*1.6||y<-r*1.6||y>H+r*1.6)return;
+  ctx.globalAlpha=alpha;
+  if(gloed&&r<4e4){const g=ctx.createRadialGradient(x,y,r*.9,x,y,r*1.45);g.addColorStop(0,kleur+'66');g.addColorStop(1,kleur+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*1.45,0,7);ctx.fill();}
+  if(r>3&&r<1e5){let g;
+    if(gloed){g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,licht(kleur,.55));g.addColorStop(.55,licht(kleur,.2));g.addColorStop(.9,kleur);g.addColorStop(1,donker(kleur,.7));}
+    else{g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.05,x-r*.1,y-r*.1,r*1.15);g.addColorStop(0,licht(kleur,.45));g.addColorStop(.35,kleur);g.addColorStop(1,donker(kleur,.3));}
+    ctx.fillStyle=g;}
+  else ctx.fillStyle=kleur;
+  if(r>=1e5)cirkel(p,R,kleur);else{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+}
+function donker(h,k=.35){const n=parseInt(h.slice(1),16);const f=v=>Math.round(v*k).toString(16).padStart(2,'0');return'#'+f(n>>16)+f(n>>8&255)+f(n&255);}
+function licht(h,k){const n=parseInt(h.slice(1),16);const f=v=>Math.round(v+(255-v)*k).toString(16).padStart(2,'0');return'#'+f(n>>16)+f(n>>8&255)+f(n&255);}
+function punten(arr,kleur,alpha,maat=1.4,elke=1){if(alpha<=0)return;ctx.globalAlpha=alpha;ctx.fillStyle=kleur;
+  for(let i=0;i<arr.length;i+=2*elke){const x=W/2+(arr[i]-CAM.x)*SCALE,y=H/2-(arr[i+1]-CAM.y)*SCALE;if(x<-2||x>W+2||y<-2||y>H+2)continue;ctx.fillRect(x-maat/2,y-maat/2,maat,maat);}
+  ctx.globalAlpha=1;}
+const LABELS=[];
+function label(p,tekst,alpha=1,kant=1,kleur='#e7ecf7'){if(alpha<=.05)return;const x=sx(p),y=sy(p);if(x<-40||x>W+40||y<-20||y>H+20)return;LABELS.push({x,y,tekst,alpha,kant,kleur});}
+function tekenLabels(){ctx.font='600 13px "Atkinson Hyperlegible",Verdana,sans-serif';ctx.textBaseline='middle';const bezet=[];
+  for(const L of LABELS){const w=ctx.measureText(L.tekst).width;let tx=L.kant>0?L.x+10:L.x-10-w,ty=L.y-10;
+    if(tx<4)tx=4;if(tx+w>W-4)tx=W-4-w;if(ty<10)ty=10;if(ty>H-10)ty=H-10;
+    if(bezet.some(b=>Math.abs(b.y-ty)<15&&tx<b.x+b.w&&tx+w>b.x))continue;bezet.push({x:tx,y:ty,w});
+    ctx.globalAlpha=L.alpha;ctx.strokeStyle='rgba(5,7,15,.85)';ctx.lineWidth=4;ctx.strokeText(L.tekst,tx,ty);ctx.fillStyle=L.kleur;ctx.fillText(L.tekst,tx,ty);}
+  ctx.globalAlpha=1;LABELS.length=0;}
+function hierZijnWij(alpha){if(alpha<=0)return;const x=sx(S),y=sy(S);ctx.globalAlpha=alpha;ctx.fillStyle='#ff3b30';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;label(S,'Hier zijn wij',alpha,1,'#ffb3ad');}
+
+function tekenAfstand(){
+  const l=VIEW.l;LCUR=l;const L=Math.pow(10,l);SCALE=W/L;CAM=camera(l);
+  sterrenhemel();
+  // --- aarde van dichtbij (zijaanzicht) ---
+  const vA=zichtbaar(l,-1,9.5);
+  if(vA>0){ctx.globalAlpha=vA;
+    if(l<8.6){const g=ctx.createRadialGradient(sx(E),sy(E),Math.max(1,RE*SCALE*.9),sx(E),sy(E),RE*SCALE*1.03);g.addColorStop(0,'rgba(90,150,255,0)');g.addColorStop(1,'rgba(90,150,255,.0)');}
+    cirkel(E,RE+1e5,'rgba(110,170,255,.18)');            // dampkring (±100 km)
+    if(RE*SCALE>4&&RE*SCALE<2e4){const x=sx(E),y=sy(E),r=RE*SCALE,g=ctx.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'#8fc3ff');g.addColorStop(.35,'#2f6fc4');g.addColorStop(1,'#0b1f45');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+      ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='rgba(84,140,70,.75)';
+      [[-.2,.35,.35,.22],[.35,.05,.25,.4],[-.45,-.25,.2,.3],[.1,-.55,.3,.15]].forEach(([a,b,c,d])=>{ctx.beginPath();ctx.ellipse(x+a*r,y-b*r,c*r,d*r,.4,0,7);ctx.fill();});ctx.restore();}
+    else bol(E,RE,'#3d7fd6',vA,0,1.8);
+    if(RE*SCALE>=2e4){cirkel(E,RE,'#2e6a3a');}       // grond van dichtbij
+    ctx.globalAlpha=1;}
+  // dingen op de grond
+  const op=(x,h)=>({x,y:-x*x/(2*RE)+h});
+  const vMens=zichtbaar(l,-1,3.2);
+  if(vMens>0){ctx.globalAlpha=vMens;const x=sx(O),y=sy(O),k=1.7*SCALE;ctx.strokeStyle='#ffe2b8';ctx.lineWidth=Math.max(1,k*.07);ctx.lineCap='round';
+    ctx.beginPath();ctx.arc(x,y-k*.9,k*.09,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y-k*.8);ctx.lineTo(x,y-k*.45);ctx.moveTo(x,y-k*.45);ctx.lineTo(x-k*.12,y);ctx.moveTo(x,y-k*.45);ctx.lineTo(x+k*.12,y);
+    ctx.moveTo(x-k*.18,y-k*.62);ctx.lineTo(x+k*.18,y-k*.62);ctx.stroke();ctx.globalAlpha=1;label({x:.3,y:1.2},'Jij (1,7 m)',zichtbaar(l,-1,2.4));}
+  const vBoom=zichtbaar(l,.3,3.6);
+  if(vBoom>0){ctx.globalAlpha=vBoom;const b=op(6,0),x=sx(b),y=sy(b),k=12*SCALE;ctx.fillStyle='#6b4a2b';ctx.fillRect(x-k*.04,y-k*.55,k*.08,k*.55);ctx.fillStyle='#3f8a46';ctx.beginPath();ctx.arc(x,y-k*.7,k*.3,0,7);ctx.fill();ctx.globalAlpha=1;label(op(6,10),'Boom (12 m)',zichtbaar(l,.8,2.4));}
+  const vMast=zichtbaar(l,1.4,4.6);
+  if(vMast>0){ctx.globalAlpha=vMast;const b=op(110,0),x=sx(b),y=sy(b),k=185*SCALE;ctx.fillStyle='#d9dde6';ctx.fillRect(x-k*.025,y-k*.55,k*.05,k*.55);ctx.fillRect(x-k*.012,y-k,k*.024,k*.45);
+    ctx.fillStyle='#9aa6bd';ctx.beginPath();ctx.ellipse(x,y-k*.52,k*.07,k*.02,0,0,7);ctx.fill();ctx.globalAlpha=1;label(op(110,170),'Euromast (185 m)',zichtbaar(l,1.7,3.9));}
+  const vBerg=zichtbaar(l,3.3,6.6);
+  if(vBerg>0){ctx.globalAlpha=vBerg;const b=op(-14000,0);ctx.fillStyle='#8c8f99';ctx.beginPath();ctx.moveTo(sx(op(-24000,0)),sy(op(-24000,0)));ctx.lineTo(sx(op(-14000,8849)),sy(op(-14000,8849)));ctx.lineTo(sx(op(-4000,0)),sy(op(-4000,0)));ctx.fill();
+    ctx.fillStyle='#f2f4f8';ctx.beginPath();const t=op(-14000,8849);ctx.moveTo(sx(t),sy(t));ctx.lineTo(sx(op(-16200,6900)),sy(op(-16200,6900)));ctx.lineTo(sx(op(-11800,6900)),sy(op(-11800,6900)));ctx.fill();
+    const v=op(9000,10000),vx=sx(v),vy=sy(v),k=Math.max(6,60*SCALE);ctx.fillStyle='#e7ecf7';ctx.beginPath();ctx.moveTo(vx+k,vy);ctx.lineTo(vx-k,vy-k*.15);ctx.lineTo(vx-k,vy+k*.15);ctx.fill();
+    ctx.globalAlpha=1;label(op(-14000,8849),'Mount Everest (8,8 km)',zichtbaar(l,3.6,5.8),-1);label(v,'Vliegtuig (10 km hoog)',zichtbaar(l,3.6,5.8));}
+  const vIss=zichtbaar(l,5.3,8.2);
+  if(vIss>0){cirkel(E,RE+4.1e5,null,`rgba(160,190,255,${.35*vIss})`,1);const p=pol(E,RE+4.1e5,84);bol(p,40,'#f4f6ff',vIss,0,2.5);label(p,'ISS (400 km hoog)',vIss);}
+  label(pol(E,RE,120),'Aarde',zichtbaar(l,6.6,10.8)*(1-smooth(10.4,10.8,l)),-1);
+  // maan
+  const vM=zichtbaar(l,7.6,11.6);
+  if(vM>0){cirkel(E,3.844e8,null,`rgba(200,200,210,${.25*vM})`);bol(MAAN,1.737e6,'#c9c5bd',vM,0,1.8);label(MAAN,'Maan',vM);}
+  // zon en planeten
+  const vZ=zichtbaar(l,8.4,18.5);
+  if(vZ>0){bol(S,6.96e8,'#ffb22e',vZ,1,2.2);label(S,'Zon',zichtbaar(l,8.6,13.6),-1);}
+  const vP=zichtbaar(l,10.3,14.8);
+  if(vP>0){PLANETEN.forEach(p=>{if(p.n!=='Aarde')cirkel(S,p.a*AU,null,`rgba(170,185,220,${.28*vP})`);else cirkel(S,AU,null,`rgba(120,170,255,${.5*vP})`,1.4);
+      if(p.n!=='Aarde'||l>10.8)bol(p.p,p.r,p.c,vP,0,p.a>4?2.2:1.8);
+      label(p.p,p.n,vP*(p.a<2?zichtbaar(l,10.3,12.6):1));});}
+  punten(KUIPER,'#9fb2d6',.6*zichtbaar(l,12.2,15),1.2);
+  const vV=zichtbaar(l,12.8,15.4);if(vV>0){bol(VOYAGER,1,'#7ee0ff',vV,0,2.4);label(VOYAGER,'Voyager 1 (1 lichtdag)',vV);}
+  const vO=zichtbaar(l,14.6,17.3);if(vO>0){punten(OORT,'#a9c4ff',.75*vO,1.5);label(pol(S,4e4*AU,120),'Oortwolk (geschat)',vO,1,'#c9d8ff');}
+  // naaste sterren
+  const vS=zichtbaar(l,15.9,19.6);
+  if(vS>0){[5,10,20].forEach(d=>{cirkel(S,d*LY,null,`rgba(120,150,210,${.3*vS})`);label(pol(S,d*LY,-40),`${d} lichtjaar`,vS*.8,1,'#8fa3c9');});
+    STERREN.forEach(s=>{bol(s.p,1,s.c,vS,0,s.lab?2.6:1.8);if(s.lab)label(s.p,s.n,vS*zichtbaar(l,16,18.6));});
+    label(S,'Zon',vS*zichtbaar(l,15.9,18.6),-1);}
+  // Melkweg
+  const vMW=zichtbaar(l,18.6,24.4);
+  if(vMW>0){const gr=ctx.createRadialGradient(sx(G),sy(G),0,sx(G),sy(G),Math.max(2,50000*LY*SCALE));gr.addColorStop(0,`rgba(255,226,170,${.35*vMW})`);gr.addColorStop(.25,`rgba(170,180,230,${.12*vMW})`);gr.addColorStop(1,'rgba(120,140,220,0)');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(sx(G),sy(G),Math.max(2,50000*LY*SCALE),0,7);ctx.fill();
+    punten(MELKWEG,'#dfe6ff',vMW*(l<22.5?.75:.5),l<21.6?1.3:1);label(pol(G,52000*LY,70),'Melkweg',vMW*zichtbaar(l,19.6,23.6));}
+  hierZijnWij(zichtbaar(l,18.4,26.4));
+  const vLG=zichtbaar(l,20.3,25.2);
+  if(vLG>0){bol(LMC,7000*LY,'#cdd6f5',vLG,0,1.8);bol(SMC,3500*LY,'#cdd6f5',vLG,0,1.5);label(LMC,'Grote Magelhaense Wolk',vLG*zichtbaar(l,20.3,22.4),-1);
+    punten(ANDROMEDA,'#e6e9ff',vLG*.8,l<22.8?1.3:1);punten(DRIEHOEK,'#d6defa',vLG*.8,1);punten(DWERGEN,'#b8c4ea',vLG*zichtbaar(l,21.6,24),1.6);
+    label(M31,'Andromeda',vLG*zichtbaar(l,21.4,24.4));label(M33,'Driehoeksnevel',vLG*zichtbaar(l,21.8,23.6));
+    if(l>22.3){cirkel(LGc,5e6*LY,null,`rgba(150,170,230,${.35*zichtbaar(l,22.3,24.4)})`);label(pol(LGc,5e6*LY,60),'Lokale Groep',zichtbaar(l,22.3,24.4));}}
+  const vVi=zichtbaar(l,22.8,25.8);
+  if(vVi>0){punten(VIRGOWOLK,'#f1e6ff',vVi*.85,1.4);punten(LOKALE_VLEK,'#cfd8f5',vVi*.4,1);label(VIRGO,'Virgocluster',vVi*zichtbaar(l,22.8,25));}
+  // Laniakea
+  const vLa=zichtbaar(l,24.4,26.5);
+  if(vLa>0){ctx.globalAlpha=vLa*.55;ctx.strokeStyle='#f0c987';ctx.lineWidth=1;
+    for(const s of STROMEN){ctx.beginPath();s.forEach((p,i)=>i?ctx.lineTo(sx(p),sy(p)):ctx.moveTo(sx(p),sy(p)));ctx.stroke();}
+    ctx.globalAlpha=1;punten(LANI_STIP,'#ffe9c4',vLa*.7,1.2);
+    ctx.globalAlpha=vLa*.6;ctx.strokeStyle='#ffd27a';ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.beginPath();
+    for(let k=0;k<=120;k++){const a=k/120*2*Math.PI,r=LANI_R*(1+.18*Math.sin(3*a+1)+.1*Math.sin(5*a+2)),p={x:LC.x+r*Math.cos(a),y:LC.y+r*Math.sin(a)};k?ctx.lineTo(sx(p),sy(p)):ctx.moveTo(sx(p),sy(p));}
+    ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+    bol(GA,1,'#ffd27a',vLa,0,3);label(GA,'Grote Aantrekker',vLa*zichtbaar(l,24.2,26));label(pol(LC,LANI_R*1.15,95),'Laniakea',vLa*zichtbaar(l,24.2,26.3),1,'#ffd27a');}
+  const vB=zichtbaar(l,24.6,26.6);
+  if(vB>0){BUURWOLK.forEach((w,k)=>{punten(w,'#ffe0c2',vB*.7,1.2);label(BUREN[k][1],BUREN[k][0],vB*zichtbaar(l,24.8,26.2));});
+    punten(SLOANWOLK,'#ffd9e6',vB*.6,1.1);label(SLOAN,'Sloan Great Wall',vB*zichtbaar(l,25.2,26.4));}
+  // kosmisch web
+  punten(WEB1,'#c9b4ff',.55*zichtbaar(l,25.1,26.1),1.1,l>25.7?2:1);
+  punten(WEB2,'#bfa6ff',(.8-.4*smooth(26.2,27.1,l))*zichtbaar(l,25.8,28),1,l>26.7?3:l>26.3?2:1);
+  const vU=zichtbaar(l,26.1,28);
+  if(vU>0){const x=sx(S),y=sy(S),r=RAND*SCALE;const g=ctx.createRadialGradient(x,y,r*.96,x,y,r*1.06);g.addColorStop(0,'rgba(255,140,90,0)');g.addColorStop(.45,`rgba(255,150,90,${.55*vU})`);g.addColorStop(1,'rgba(255,140,90,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*1.06,0,7);ctx.fill();
+    ctx.globalAlpha=vU;ctx.fillStyle='rgba(5,7,15,.9)';ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(x,y,r*1.06,2*Math.PI,0,true);ctx.fill();ctx.globalAlpha=1;
+    label(pol(S,RAND,70),'Rand van het waarneembare heelal',vU,1,'#ffc4a8');label(pol(S,RAND*.5,-60),'Kosmisch web',vU*.9,1,'#d7c4ff');}
+  if(l>26.4)hierZijnWij(zichtbaar(l,26.4,28));
+  tekenLabels();
+  // schaalstreep
+  ctx.fillStyle='rgba(220,228,245,.9)';ctx.font='600 12px "Atkinson Hyperlegible",Verdana,sans-serif';ctx.textBaseline='alphabetic';
+  if(!VIEW.slot){const bar=W*.2;ctx.fillRect(12,H-14,bar,2);ctx.fillRect(12,H-19,2,7);ctx.fillRect(12+bar-2,H-19,2,7);ctx.fillText(lengte(L*.2,2),12,H-24);}
+}
+
+/* ---------- naast elkaar ---------- */
+function naastCam(i){
+  if(i>=NLAST){const vy=NAAST[NLAST-1],h=40*12742;return{cx:vy.x,cy:2*vy.r+h*.28,h};}
+  const o=NAAST[i],h=Math.max(o.d/.55,30000);return{cx:o.x-.1*h*W/H,cy:h*.42,h};
+}
+function tekenNaast(){
+  const f=Math.min(NLAST,Math.max(0,VIEW.f)),a=Math.floor(f),b=Math.min(NLAST,a+1),t=f-a;
+  const A=naastCam(a),B=naastCam(b);
+  const h=Math.exp(Math.log(A.h)*(1-t)+Math.log(B.h)*t);
+  CAM={x:A.cx+(B.cx-A.cx)*t,y:A.cy+(B.cy-A.cy)*t};SCALE=H/h;
+  sterrenhemel();
+  // grondlijn
+  const gy=H/2+CAM.y*SCALE;ctx.strokeStyle='rgba(200,210,235,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();
+  NAAST.forEach((o,i)=>{const p={x:o.x,y:o.r},r=o.r*SCALE;if(sx(p)+r<-50||sx(p)-r>W+50)return;
+    bol(p,o.r,o.c,1,o.ster?1:0,1.2);
+    if(o.band&&r>6&&r<1e5){const x=sx(p),y=sy(p);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='rgba(120,80,50,.22)';[-.5,-.2,.15,.45].forEach(k=>ctx.fillRect(x-r,y+k*r,2*r,r*.09));ctx.restore();}
+    if(o.aarde&&r>6&&r<1e5){const x=sx(p),y=sy(p);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='rgba(84,150,70,.75)';[[-.3,.2,.3,.18],[.35,-.1,.2,.35]].forEach(([u,v,c,d])=>{ctx.beginPath();ctx.ellipse(x+u*r,y+v*r,c*r,d*r,.4,0,7);ctx.fill();});ctx.restore();}
+    if(r>=3||Math.abs(i-f)<1.2){const tekst=o.n+(o.s?` (${o.s})`:'');label({x:o.x-Math.max(o.r,10/SCALE),y:-30/SCALE},tekst,1);}
+  });
+  if(f>NLAST-1){const vy=NAAST[NLAST-1],t2=Math.min(1,(f-(NLAST-1))*1.4),aarde={x:vy.x,y:2*vy.r+12742/2};
+    ctx.globalAlpha=t2;bol(aarde,12742/2,'#3d7fd6',t2,0,2.2);ctx.globalAlpha=1;
+    const x=sx(aarde),y=sy(aarde);ctx.globalAlpha=t2;ctx.strokeStyle='#e7ecf7';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-70,y-40);ctx.lineTo(x-8,y-6);ctx.stroke();ctx.globalAlpha=1;
+    label({x:aarde.x-70/SCALE,y:aarde.y+40/SCALE},'Zo groot is de aarde',t2,-1);}
+  tekenLabels();
+}
+
+/* ---------- tekenen, animeren, pauzeren ---------- */
+let ANIM=null,PAUZE=false,pauzeT=0;
+function nu(){return performance.now();}
+function teken(){if(VIEW.slot){sterrenhemel();bijschrift();return;}(VIEW.mode==='afstand'?tekenAfstand:tekenNaast)();bijschrift();}
+function gaNaar(doel,mode=VIEW.mode,duur=2600){
+  if(mode!==VIEW.mode){VIEW.mode=mode;modeKnoppen();}
+  const key=mode==='afstand'?'l':'f',van=VIEW[key];
+  if(RM||Math.abs(doel-van)<.01){VIEW[key]=doel;ANIM=null;sync();return;}
+  const d=Math.min(duur,700+Math.abs(doel-van)*(mode==='afstand'?380:520));
+  ANIM={key,van,doel,t0:nu(),d};PAUZE=false;pauzeKnop();lus();
+}
+function lus(){if(!ANIM)return;if(PAUZE){return;}
+  const t=Math.min(1,(nu()-ANIM.t0)/ANIM.d),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  VIEW[ANIM.key]=ANIM.van+(ANIM.doel-ANIM.van)*e;sync(true);
+  if(t<1)requestAnimationFrame(lus);else{ANIM=null;pauzeKnop();sync();}}
+function pauzeKnop(){const b=$('#pauze');b.hidden=!ANIM&&!SPEEL;b.textContent=PAUZE?'Verder':'Pauzeren';b.setAttribute('aria-pressed',String(PAUZE));}
+$('#pauze').onclick=()=>{PAUZE=!PAUZE;if(PAUZE)pauzeT=nu();else{if(ANIM)ANIM.t0+=nu()-pauzeT;if(SPEEL)SPEEL.t0+=nu()-pauzeT;lus();}pauzeKnop();};
+function sync(stil){
+  const z=$('#zoom');
+  if(VIEW.mode==='afstand'){z.min=LMIN;z.max=LMAX;z.step=.01;z.value=VIEW.l;z.setAttribute('aria-valuetext',`beeld 10 tot de macht ${Math.round(VIEW.l)} meter breed`);}
+  else{z.min=0;z.max=NLAST;z.step=.01;z.value=VIEW.f;const i=Math.round(VIEW.f);z.setAttribute('aria-valuetext',i>=NLAST?'Op VY Canis Majoris':NAAST[i].n);}
+  teken();
+  if(!stil&&TAB==='vrij'&&typeof vrijSync==='function')vrijSync();
+}
+function modeKnoppen(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===VIEW.mode)));}
+function bijschrift(){
+  const c=$('#caption');
+  if(VIEW.slot){c.innerHTML=`<div class="f">${VIEW.mode==='afstand'?'Beeld: ? m breed':'Hoe groot?'}</div><div class="hand">De getallen zie je na je antwoord.</div>`;return;}
+  if(VIEW.mode==='afstand'){const l=VIEW.l,L=Math.pow(10,l),n=Math.round(l);
+    const h=HALTES.reduce((a,b)=>Math.abs(b.l-l)<Math.abs(a.l-l)?b:a);
+    c.innerHTML=`<div class="f">Beeld: ${lengte(L,2)} breed</div>
+      <div class="vol">≈ ${voluit(l)} · licht doet hier ${tijd(L/C)} over</div>
+      <div class="hand">${Math.abs(h.l-l)<.8?`<b>${esc(h.n)}.</b> ${esc(h.t)}`:'Zoom verder in of uit.'}</div>`;}
+  else{const i=Math.min(NLAST,Math.round(VIEW.f));
+    if(i>=NLAST){c.innerHTML=`<div class="f">Op VY Canis Majoris</div><div class="hand">Je staat op een van de grootste bekende sterren. De aarde is daar maar een stipje. Deze ster is ongeveer 1400 keer zo breed als de zon.</div>`;return;}
+    const o=NAAST[i],xa=o.d/12742,xz=o.d/ZON_KM;
+    c.innerHTML=`<div class="f">${esc(o.n)}${o.ong?' (ongeveer)':''}</div>
+      <div class="vol">${o.ong?'± ':''}${woorden(o.d,'km',o.ong?2:4)} breed · ${xz>=1.5?`${getal(xz,o.ong?2:3)} × de zon`:`${getal(xa,3)} × de aarde`}</div>
+      <div class="hand">${o.ster?(o.n==='Zon'?'De zon is 109 keer zo breed als de aarde. Er passen ruim een miljoen aardes in.':`Een ster${o.s?`: een ${o.s}`:''}. ${o.ong?'Hoe groot deze ster precies is, weten we niet zeker.':''}`):(o.n==='Aarde'?'Hier woon jij.':'Een '+(o.n==='Maan'?'maan':'planeet')+' in ons zonnestelsel.')}</div>`;}
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(VIEW.slot)return;VIEW.mode=b.dataset.mode;ANIM=null;modeKnoppen();sync();if(TAB==='vrij')renderVrij();});
+$('#zoom').oninput=e=>{if(VIEW.slot)return;ANIM=null;if(VIEW.mode==='afstand')VIEW.l=+e.target.value;else VIEW.f=+e.target.value;sync();};
+const stapZoom=k=>{if(VIEW.slot)return;if(VIEW.mode==='afstand')gaNaar(Math.min(LMAX,Math.max(LMIN,Math.round(VIEW.l)+k)),'afstand',900);else gaNaar(Math.min(NLAST,Math.max(0,Math.round(VIEW.f)+k)),'naast',900);};
+$('#zin').onclick=()=>stapZoom(-1);$('#zuit').onclick=()=>stapZoom(1);
+$('#stage').addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){stapZoom(1);e.preventDefault();}if(e.key==='-'||e.key==='_'){stapZoom(-1);e.preventDefault();}});
+function maat(){const r=$('#stage').getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=Math.max(200,r.width);H=Math.max(140,r.height);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);teken();}
+new ResizeObserver(maat).observe($('#stage'));
+function slot(aan){VIEW.slot=aan;$('#stagemsg').hidden=!aan;['#zin','#zuit','#zoom'].forEach(s=>$(s).disabled=aan);document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=aan);teken();}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+let TAB='vrij';
+const hash=location.hash.replace('#','');if(['oefenen','uitleg','vrij'].includes(hash))TAB=hash==='oefenen'?'oefen':hash;
+function tabKnoppen(){document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{if(TAB===b.dataset.tab)return;stopSpeel();TAB=b.dataset.tab;tabKnoppen();render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=[...document.querySelectorAll('nav.tabs button')],i=bs.findIndex(b=>b.dataset.tab===TAB);const j=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[j].click();bs[j].focus();});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  if(TAB!=='oefen'&&VIEW.slot)slot(false);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Vrij proberen ---------- */
+const BALLEN=[['een knikker',.016],['een tennisbal',.067],['een voetbal',.22],['een basketbal',.24],['een skippybal',.5]];
+const DOELEN=[['De aarde (grootte)',12742e3,'hoe groot'],['Aarde–zon',AU,'hoe ver'],['Zon–Jupiter',5.203*AU,'hoe ver'],['Zon–Neptunus',30.07*AU,'hoe ver'],['Proxima Centauri',4.24*LY,'hoe ver'],['Breedte van de Melkweg',1e5*LY,'hoe groot']];
+const VERGELIJK=[[.002,'een zandkorrel (0,2 cm)'],[.0067,'een speldenknop'],[8,'een klaslokaal'],[30,'een gymzaal'],[105,'een voetbalveld'],[1000,'een kilometer'],[35e3,'Amsterdam–Utrecht'],[285e3,'Groningen–Maastricht'],[430e3,'Amsterdam–Parijs'],[1300e3,'Amsterdam–Rome'],[2150e3,'Amsterdam–Moskou'],[5860e3,'Amsterdam–New York'],[40075e3,'een keer rond de aarde'],[3.844e8,'aarde–maan'],[AU,'aarde–zon']];
+function vergelijk(m){if(m<.0015)return'kleiner dan een zandkorrel';const v=VERGELIJK.reduce((a,b)=>Math.abs(Math.log(b[0]/m))<Math.abs(Math.log(a[0]/m))?b:a),k=m/v[0];
+  return k>.75&&k<1.35?`ongeveer ${v[1]}`:`ongeveer ${getal(k,2)} × ${v[1]}`;}
+const VOERTUIG=[['lopen',5],['fietsen',18],['auto',100],['vliegtuig',1000],['Voyager 1',61000],['licht',C*3.6]];
+const REIZEN=[['Rond de aarde',40075e3],['Naar de maan',3.844e8],['Naar de zon',AU],['Naar Neptunus',30*AU],['Naar Proxima Centauri',4.24*LY],['Naar het midden van de Melkweg',26000*LY],['Naar Andromeda',2.5e6*LY]];
+let VR={bal:1,voertuig:3,voorspel:''};
+function renderVrij(){
+  if(VIEW.slot)slot(false);
+  const af=VIEW.mode==='afstand';
+  const lijst=af?HALTES.map((h,i)=>`<option value="${i}">${i+1}. ${esc(h.n)}</option>`).join(''):NAAST.map((o,i)=>`<option value="${i}">${esc(o.n)}</option>`).join('')+`<option value="${NLAST}">Op VY Canis Majoris staan</option>`;
+  const bal=BALLEN[VR.bal],sch=bal[1]/(ZON_KM*1000);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Hoe werkt het beeld?"><span aria-hidden="true">?</span></summary><div><p>Met <b>× 10</b> zoom je tien keer uit: het beeld wordt tien keer zo breed. Met <b>÷ 10</b> zoom je weer in. Je kunt ook de schuif gebruiken, of + en − als het beeld geselecteerd is.</p><p>Bij <b>Naast elkaar</b> zie je planeten en sterren naast elkaar op de goede schaal.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Zoom steeds tien keer verder uit en kijk wat er in beeld komt.</p>
+    <div class="pick"><div class="picklabel">${af?'Kies een plek':'Kies een hemellichaam'} <span>(${af?HALTES.length+' plekken':(NLAST+1)+' standen'})</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige">←</button>
+        <select id="vkies" aria-label="${af?'Plek':'Hemellichaam'}">${lijst}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende">→</button></div></div>
+    ${af?`<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label><select id="vpred"></select><div class="fb" id="vfb" aria-live="polite"></div>`:''}
+  </section>
+  <section class="card"><div class="kop"><h3>Schaalmodel</h3>
+      <details class="info"><summary aria-label="Hoe reken je dit uit?"><span aria-hidden="true">?</span></summary><div><p>De zon is in het echt 1 392 700 km breed. Is de zon in het model ${esc(bal[0])}, dan wordt alles even veel keer kleiner. Je rekent met een verhoudingstabel.</p></div></details></div>
+    <label class="small" for="vbal">Stel: de zon is…</label>
+    <select id="vbal">${BALLEN.map((b,i)=>`<option value="${i}" ${i===VR.bal?'selected':''}>${esc(b[0])} (${getal(b[1]*100,2)} cm)</option>`).join('')}</select>
+    <table class="reken"><thead><tr><th>In het echt</th><th>In het model</th></tr></thead><tbody>
+      ${DOELEN.map(([n,m])=>`<tr><td>${esc(n)}<small>${lengte(m,5)}</small></td><td>${lengte(m*sch,2)}<small>${esc(vergelijk(m*sch))}</small></td></tr>`).join('')}
+    </tbody></table></section>
+  <section class="card"><div class="kop"><h3>Reistijd</h3>
+      <details class="info"><summary aria-label="Hoe reken je dit uit?"><span aria-hidden="true">?</span></summary><div><p>Tijd = afstand ÷ snelheid. Licht is het snelst: bijna 300 000 km per seconde. Niets gaat sneller.</p></div></details></div>
+    <label class="small" for="vvt">Hoe ga je?</label>
+    <select id="vvt">${VOERTUIG.map((v,i)=>`<option value="${i}" ${i===VR.voertuig?'selected':''}>${esc(v[0])} (${v[0]==='licht'?'300 000 km/s':getal(v[1])+' km/h'})</option>`).join('')}</select>
+    <table class="reken"><thead><tr><th>Reis</th><th>Je doet er over</th></tr></thead><tbody>
+      ${REIZEN.map(([n,m])=>`<tr><td>${esc(n)}<small>${lengte(m,3)}</small></td><td>${tijd(m/1000/VOERTUIG[VR.voertuig][1]*3600)}</td></tr>`).join('')}
+    </tbody></table></section>`;
+  const max=af?HALTES.length-1:NLAST;
+  const naar=i=>{i=Math.max(0,Math.min(max,i));if(af)gaNaar(HALTES[i].l,'afstand');else gaNaar(i,'naast');$('#vkies').value=i;
+    if(af){const fb=$('#vfb'),p=$('#vpred').value;if(p!==''){fb.className=+p===i?'fb good':'fb bad';fb.innerHTML=+p===i?`<b>Goed voorspeld!</b> ${esc(HALTES[i].n)} komt in beeld.`:`<b>Niet goed voorspeld.</b> Na deze plek komt ${esc(HALTES[i].n)}.`;}else{fb.className='fb';fb.textContent='';}vulVoorspel();}};
+  $('#vkies').onchange=e=>naar(+e.target.value);
+  $('#vvor').onclick=()=>naar(+$('#vkies').value-1);$('#vvol').onclick=()=>naar(+$('#vkies').value+1);
+  $('#vbal').onchange=e=>{VR.bal=+e.target.value;renderVrij();$('#vbal').focus();};
+  $('#vvt').onchange=e=>{VR.voertuig=+e.target.value;renderVrij();$('#vvt').focus();};
+  vrijSync();if(af)vulVoorspel();
+}
+function huidigeHalte(){return HALTES.reduce((a,b,i)=>Math.abs(b.l-VIEW.l)<Math.abs(HALTES[a].l-VIEW.l)?i:a,0);}
+function vrijSync(){const s=$('#vkies');if(!s)return;const i=VIEW.mode==='afstand'?huidigeHalte():Math.round(VIEW.f);if(+s.value!==i&&!ANIM)s.value=i;}
+function vulVoorspel(){const p=$('#vpred');if(!p)return;const i=+$('#vkies').value;
+  if(i>=HALTES.length-1){p.innerHTML='<option value="">Je bent bij de laatste plek.</option>';return;}
+  const opties=schud([i+1,...schud(HALTES.map((_,k)=>k).filter(k=>k!==i+1&&k!==i)).slice(0,2)]);
+  p.innerHTML=`<option value="">Wat komt er na de knop → in beeld?</option>`+opties.map(k=>`<option value="${k}">${esc(HALTES[k].n)}</option>`).join('');}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const WALK=[
+  {t:'1. De aarde',mode:'afstand',l:7.4,p:'We beginnen klein: bij jou. Zoom je uit, dan zie je de aarde. Die is <b>12 742 km</b> breed. Met een vliegtuig van 1000 km/h vlieg je er in <b>40 uur</b> omheen.'},
+  {t:'2. De zon',mode:'naast',f:9,p:'De zon is een ster. Hij is <b>109 keer</b> zo breed als de aarde. Met hetzelfde vliegtuig doe je er een <b>half jaar</b> over om eromheen te vliegen.'},
+  {t:'3. Het zonnestelsel',mode:'afstand',l:13.0,p:'De aarde staat 150 miljoen km van de zon. Die afstand heet <b>1 AE</b> (astronomische eenheid). Licht doet er <b>8 minuten</b> over; ons vliegtuig 17 jaar. Neptunus staat op 30 AE.'},
+  {t:'4. De rand van het zonnestelsel',mode:'afstand',l:15.6,p:'<b>Voyager 1</b> is het verste ruimtevaartuig. Rond 18 november 2026 is hij <b>1 lichtdag</b> ver. Daar voorbij ligt waarschijnlijk de <b>Oortwolk</b>, een wolk van ijsbrokken.'},
+  {t:'5. De naaste ster',mode:'afstand',l:17.4,p:'Een <b>lichtjaar</b> is de afstand die licht in een jaar aflegt: ruim 9 biljoen km. De naaste ster, Proxima Centauri, staat op <b>4,24 lichtjaar</b>. Ons vliegtuig zou er 4,6 miljoen jaar over doen.'},
+  {t:'6. De Melkweg',mode:'afstand',l:21.2,p:'De zon is één van de 100 tot 400 miljard sterren in de <b>Melkweg</b>. De Melkweg is ongeveer <b>100 000 lichtjaar</b> breed. Wij wonen in een van de spiraalarmen (rode stip).'},
+  {t:'7. De Lokale Groep en Virgo',mode:'afstand',l:23.6,p:'De Melkweg heeft buren. <b>Andromeda</b> staat op 2,5 miljoen lichtjaar. Samen met kleinere stelsels vormen ze de <b>Lokale Groep</b>. Verderop ligt de <b>Virgocluster</b>.'},
+  {t:'8. Laniakea en de buren',mode:'afstand',l:25.4,p:'Al deze groepen horen bij <b>Laniakea</b> (Hawaïaans voor "onmetelijke hemel"): ongeveer 500 miljoen lichtjaar breed. De sterrenstelsels bewegen naar de <b>Grote Aantrekker</b>. Nieuw onderzoek laat zien dat Laniakea misschien deel is van een nog groter gebied rond <b>Shapley</b>. Wetenschappers zijn daar nog mee bezig.'},
+  {t:'9. Het waarneembare heelal',mode:'afstand',l:27.1,p:'Sterrenstelsels liggen in draden: het <b>kosmisch web</b>. Licht van heel ver weg is heel lang onderweg. Verder kijken is dus <b>terugkijken in de tijd</b>. Het waarneembare heelal is <b>93 miljard lichtjaar</b> breed, met honderden miljarden sterrenstelsels.'}
+];
+let WI=0,SPEEL=null;
+function stopSpeel(){if(SPEEL){clearInterval(SPEEL.timer);SPEEL=null;pauzeKnop();}}
+function renderUitleg(){
+  if(VIEW.slot)slot(false);
+  const w=WALK[WI];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Ons kosmisch adres</h2>
+      <ol class="adres"><li>Aarde</li><li>Zonnestelsel</li><li>Melkweg</li><li>Lokale Groep</li><li>Virgo-supercluster</li><li>Laniakea</li><li>Waarneembaar heelal</li></ol>
+      <p class="small">Elk deel past in het volgende deel.</p></section>
+    <section class="card"><div class="kop"><h2>Machten van tien</h2>
+      <details class="info"><summary aria-label="Wat is een macht van tien?"><span aria-hidden="true">?</span></summary><div><p>10³ = 10 × 10 × 10 = 1000. Het kleine getal zegt hoeveel nullen er achter de 1 staan.</p><p>Is iets 10⁹ m en iets anders 10⁷ m, dan is het eerste 10⁹⁻⁷ = 10² = 100 keer zo groot.</p></div></details></div>
+      <table class="reken"><thead><tr><th>Wat</th><th>Ongeveer</th></tr></thead><tbody>
+      ${[['Een mens',0],['Mount Everest',4],['De aarde',7],['De zon',9],['Baan van de aarde',11],['Zonnestelsel tot Neptunus',13],['Afstand naar de naaste ster',17],['De Melkweg',21],['De Lokale Groep',23],['Laniakea',25],['Waarneembaar heelal',27]].map(([n,e])=>`<tr><td>${n}</td><td>${macht(e)} m</td></tr>`).join('')}
+      </tbody></table></section>`;
+  const ga=(i,doorspelen)=>{if(!doorspelen)stopSpeel();WI=i;const x=WALK[WI];if(x.mode==='afstand')gaNaar(x.l,'afstand',3200);else gaNaar(x.f,'naast',3200);renderUitleg();};
+  $('#wvor').onclick=()=>ga(WI-1);$('#wvol').onclick=()=>ga(WI+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{stopSpeel();ga(0,true);SPEEL={t0:nu(),timer:setInterval(()=>{if(PAUZE||ANIM)return;if(nu()-SPEEL.t0<6500)return;
+      if(WI<WALK.length-1){SPEEL.t0=nu();ga(WI+1,true);}else stopSpeel();},250)};pauzeKnop();};
+  // het beeld loopt mee
+  const x=WALK[WI];if(!ANIM){if(x.mode==='afstand'&&(VIEW.mode!=='afstand'||Math.abs(VIEW.l-x.l)>.05))gaNaar(x.l,'afstand',3200);if(x.mode==='naast'&&(VIEW.mode!=='naast'||Math.abs(VIEW.f-x.f)>.05))gaNaar(x.f,'naast',3200);}
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,#stage'))return;
+  if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const LEVELS=[
+  {id:1,title:'Op volgorde',ex:'mens · aarde · zon',desc:'Wat is het kleinst en wat is het grootst?'},
+  {id:2,title:'Machten van tien',ex:'10⁹ m is 100 × 10⁷ m',desc:'Hoeveel keer groter is het ene dan het andere?'},
+  {id:3,title:'Schaalmodel',ex:'zon = tennisbal → aarde = 0,6 mm',desc:'Reken met een verhoudingstabel. Je mag een rekenmachine gebruiken.'},
+  {id:4,title:'Lichttijd',ex:'zon → aarde: 8 minuten',desc:'Hoe lang doet licht erover?'},
+  {id:5,title:'Ons kosmisch adres',ex:'aarde → … → Laniakea',desc:'Wat is het, en waar hoort het bij?'},
+  {id:6,title:'Alles door elkaar',ex:'1 t/m 5',desc:'Laat zien dat je alles kunt.'}
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const DINGEN=[ // naam, grootte (m), weergave na antwoord
+  ['een mens',1.7,{mode:'afstand',l:.5}],['de Euromast',185,{mode:'afstand',l:2.6}],['Mount Everest',8849,{mode:'afstand',l:4.6}],['de maan',3.474e6,{mode:'naast',f:0}],
+  ['de aarde',1.2742e7,{mode:'afstand',l:7.4}],['Jupiter',1.398e8,{mode:'naast',f:8}],['de zon',1.3927e9,{mode:'naast',f:9}],['VY Canis Majoris',1.98e12,{mode:'naast',f:17}],
+  ['het zonnestelsel tot Neptunus',9e12,{mode:'afstand',l:13}],['de Melkweg',9.5e20,{mode:'afstand',l:21.2}],['de Lokale Groep',9.5e22,{mode:'afstand',l:23.1}],
+  ['Laniakea',4.9e24,{mode:'afstand',l:25}],['het waarneembare heelal',8.8e26,{mode:'afstand',l:27.1}]];
+const EXP=[['een mens',0,.5],['Mount Everest',4,4.6],['de aarde',7,7.4],['de zon',9,9.4],['de baan van de aarde',11,11.6],['het zonnestelsel',13,13],['de afstand naar de naaste ster',17,17.4],['de Melkweg',21,21.2],['de Lokale Groep',23,23.1],['Laniakea',25,25],['het waarneembare heelal',27,27.1]];
+const LICHT=[ // naam, afstand (m), antwoord, foute keuzes, eenheid-index (0 s, 1 min, 2 uur, 3 jaar)
+  ['de maan',3.844e8,'1,3 seconde',['1,3 minuut','13 seconden','1,3 uur'],0,{mode:'afstand',l:9}],
+  ['de zon',AU,'8,3 minuten',['8,3 seconden','8,3 uur','83 minuten'],1,{mode:'afstand',l:11.6}],
+  ['Neptunus',30*AU,'4,2 uur',['4,2 minuten','42 uur','4,2 dagen'],2,{mode:'afstand',l:13}],
+  ['Voyager 1 (op 18 november 2026)',25.9e12,'1 dag',['1 uur','1 jaar','10 dagen'],2,{mode:'afstand',l:13.8}],
+  ['Proxima Centauri (4,24 lichtjaar)',4.24*LY,'4,24 jaar',['4,24 dagen','424 jaar','4,24 miljoen jaar'],3,{mode:'afstand',l:17.4}],
+  ['het midden van de Melkweg (26 000 lichtjaar)',26000*LY,'26 000 jaar',['26 jaar','2,6 miljoen jaar','260 jaar'],3,{mode:'afstand',l:21.2}],
+  ['Andromeda (2,5 miljoen lichtjaar)',2.5e6*LY,'2,5 miljoen jaar',['2,5 jaar','25 000 jaar','2,5 miljard jaar'],3,{mode:'afstand',l:23.1}]];
+const EENHEDEN=['seconden','minuten','uren of dagen','jaren'];
+const ADRES=[['de aarde','een planeet'],['de zon','een ster'],['het zonnestelsel','een ster met planeten eromheen'],['de Melkweg','een sterrenstelsel'],['de Lokale Groep','een groep sterrenstelsels'],['de Virgo-supercluster','een groep van groepen sterrenstelsels'],['Laniakea','een supercluster: een heel grote groep van clusters']];
+const ADRESW=[{mode:'afstand',l:7.4},{mode:'naast',f:9},{mode:'afstand',l:13},{mode:'afstand',l:21.2},{mode:'afstand',l:23.1},{mode:'afstand',l:24.2},{mode:'afstand',l:25}];
+const SOORTEN=['een planeet','een ster','een sterrenstelsel','een groep sterrenstelsels','een supercluster'];
+const opk=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+function maakVraag(lv){
+  if(lv===6)lv=rndI(1,5);
+  if(lv===1){let d;do{d=schud(DINGEN).slice(0,3).sort((a,b)=>a[1]-b[1]);}while(d[1][1]/d[0][1]<4||d[2][1]/d[1][1]<4);
+    const opties=schud(d.map(x=>x[0]));
+    return{lv,tag:'volgorde',ask:'Drie dingen:',big:opties.map(opk).join(' · '),toon:d[2][2],
+      stappen:[{opt:1,titel:'Wat is het kleinst?',hint:'Denk na: wat past in wat? De aarde past in de zon, de zon in het zonnestelsel.',keuzes:opties,goed:opties.indexOf(d[0][0]),uitleg:`${opk(d[0][0])} is ongeveer ${lengte(d[0][1],2)}.`},
+               {titel:'Wat is het grootst?',hint:'Het grootste ding heeft de andere twee "in zich" of is veel breder.',keuzes:opties,goed:opties.indexOf(d[2][0]),uitleg:`${opk(d[2][0])} is ongeveer ${lengte(d[2][1],2)}.`}],
+      res:`${d.map(x=>x[0]).join(' < ')}`};}
+  if(lv===2){let a,b;do{[a,b]=schud(EXP).slice(0,2);}while(Math.abs(a[1]-b[1])<2);if(a[1]<b[1])[a,b]=[b,a];const v=a[1]-b[1];
+    const keuzes=schud([...new Set([`${macht(v)} keer`,`${v} keer`,`${macht(a[1]+b[1])} keer`,`${macht(v+1)} keer`,`${macht(v-1)} keer`])].slice(0,4));if(!keuzes.includes(`${macht(v)} keer`))keuzes[0]=`${macht(v)} keer`;
+    return{lv,tag:'machten',ask:`${opk(a[0])}: ongeveer ${macht(a[1])} m · ${b[0]}: ongeveer ${macht(b[1])} m`,big:`Hoeveel keer groter is ${a[0]} dan ${b[0]}?`,toon:{mode:'afstand',l:a[2]},
+      stappen:[{opt:1,titel:'Trek de exponenten van elkaar af',hint:`De exponenten zijn de kleine getallen: ${a[1]} en ${b[1]}. Bereken ${a[1]} − ${b[1]}.`,num:v,uitleg:`${a[1]} − ${b[1]} = ${v}.`},
+               {titel:'Hoeveel keer groter?',hint:`Elke stap in de exponent is 10 keer groter. ${v} stappen is ${macht(v)} keer.`,keuzes,goed:keuzes.indexOf(`${macht(v)} keer`),uitleg:`${macht(a[1])} ÷ ${macht(b[1])} = ${macht(v)}${v<=12?` = ${getal(Math.pow(10,v))}`:''} keer.`}],
+      res:`${a[0]} is ${macht(v)} × ${b[0]}`};}
+  if(lv===3){const bal=kies(BALLEN.slice(1)),doel=kies(DOELEN.slice(0,5)),fac=doel[1]/(ZON_KM*1000),mod=fac*bal[1];
+    const eenh=mod<.1?['mm',1000]:mod<10?['cm',100]:mod<5000?['m',1]:['km',.001];
+    const ech=doel[1]<1e7?`${getal(doel[1]/1000,5)} km`:doel[1]<.05*LY?`${getal(doel[1]/1000,4)} km`:`${getal(doel[1]/1000,4)} km (${lengte(doel[1])})`;
+    return{lv,tag:'schaalmodel',ask:`De zon (1 392 700 km) is in het model ${bal[0]} van ${getal(bal[1]*100,2)} cm.`,big:`${doel[0]}: ${ech}. Hoe ${doel[2]==='hoe ver'?'ver':'groot'} is dat in het model?`,toon:{mode:'afstand',l:doel[1]<1e8?7.4:doel[1]<1e14?13:17.4},
+      stappen:[{opt:1,titel:'Hoe vaak past de zon erin?',hint:`Deel ${doel[0].toLowerCase()} door de breedte van de zon: ${ech.split(' (')[0]} ÷ 1 392 700 km.`,num:fac,tol:.05,uitleg:`Ongeveer ${getal(fac,3)} keer.`},
+               {titel:`Hoe ${doel[2]==='hoe ver'?'ver':'groot'} in het model? (in ${eenh[0]})`,hint:`Vermenigvuldig met de grootte van de bal: ${getal(fac,3)} × ${getal(bal[1]*100,2)} cm. Reken daarna om naar ${eenh[0]}.`,num:mod*eenh[1],tol:.07,eenheid:eenh[0],uitleg:`Ongeveer ${lengte(mod,2)}. Dat is ${vergelijk(mod)}.`}],
+      res:`${doel[0]} → ${lengte(mod,2)}`};}
+  if(lv===4){const d=kies(LICHT),keuzes=schud([d[2],...d[3]]);
+    return{lv,tag:'lichttijd',ask:'Licht gaat bijna 300 000 km per seconde.',big:`Hoe lang doet licht erover van ${d[0]} naar ons?`,toon:d[5],
+      stappen:[{opt:1,titel:'In welke tijdseenheid?',hint:d[4]===3?'Let op: een lichtjaar is de afstand die licht in een jaar aflegt.':`De afstand is ${lengte(d[1],2)}. Deel door 300 000 km/s en kijk of het getal klein of groot wordt.`,keuzes:EENHEDEN,goed:d[4],uitleg:`Het antwoord is in ${EENHEDEN[d[4]]}.`},
+               {titel:'Hoe lang precies?',hint:d[4]===3?'Staat iets op X lichtjaar, dan doet het licht er X jaar over.':`Tijd = afstand ÷ snelheid = ${lengte(d[1],3)} ÷ 300 000 km/s.`,keuzes,goed:keuzes.indexOf(d[2]),uitleg:`Licht doet ${d[2]} over ${lengte(d[1],2)}.`}],
+      res:`${d[0]}: ${d[2]}`};}
+  // lv 5
+  const i=rndI(0,ADRES.length-2),x=ADRES[i],volgende=ADRES[i+1][0];
+  const soort=SOORTEN.find(s=>x[1].startsWith(s))||x[1],soortKeuzes=schud([...new Set([soort,...schud(SOORTEN.filter(s=>s!==soort)).slice(0,3)])]);
+  const plekKeuzes=schud([volgende,...schud(ADRES.filter((_,k)=>k!==i+1&&k!==i).map(a=>a[0])).slice(0,2)]);
+  const metSoort=i!==2;
+  return{lv,tag:'kosmisch adres',ask:'Ons kosmisch adres',big:`${opk(x[0])}`,toon:ADRESW[i],
+    stappen:[...(metSoort?[{opt:1,titel:`Wat is ${x[0]}?`,hint:'Een ster geeft zelf licht. Een sterrenstelsel bestaat uit miljarden sterren.',keuzes:soortKeuzes,goed:soortKeuzes.indexOf(soort),uitleg:`${opk(x[0])} is ${x[1]}.`}]:[]),
+             {titel:`${opk(x[0])} hoort bij…`,hint:'Kies het eerstvolgende grotere deel: aarde → zonnestelsel → Melkweg → Lokale Groep → Virgo → Laniakea.',keuzes:plekKeuzes,goed:plekKeuzes.indexOf(volgende),uitleg:`${opk(x[0])} ligt in ${volgende}.`}],
+    res:`${x[0]} → ${volgende}`};
+}
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  if(VIEW.slot)slot(false);
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${ROUND_LEN} vragen. ${MASTER} foutloos = beheerst. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){$('#score').textContent='';R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){
+  const q=maakVraag(R.level);
+  q.stappen=q.stappen.filter(s=>!(s.opt&&R.support==='none'));
+  Q={...q,stap:0,fout:false};slot(true);render();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function leesGetal(s){s=String(s).trim().replace(/[\s\u00a0\u202f]/g,'');if(!s)return NaN;
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');s=s.replace(',','.');return Number(s);}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);
+  const html=Q.stappen.map((s,k)=>{if(k>Q.stap)return'';const af=k<Q.stap;
+    const invoer=s.keuzes?`<div class="choices">${s.keuzes.map((t,i)=>`<button type="button" class="choice ${af&&i===s.goed?'ok':''}" data-s="${k}" data-k="${i}" ${af?'disabled':''}>${esc(opk(t))}</button>`).join('')}</div>`
+      :`<form class="inrow" data-f="${k}"><label class="small" for="in${k}" style="width:100%">Jouw antwoord${s.eenheid?` (in ${s.eenheid})`:''}</label><input id="in${k}" inputmode="decimal" autocomplete="off" value="${esc(Q.invoer?.[k]??'')}" ${af?'disabled':''}><button class="btn" ${af?'disabled':''}>Controleer</button></form>`;
+    return `<section class="card step ${af?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${!af?hint(s.hint):''}${invoer}<div class="fb ${af?'good':''}" id="fb${k}" aria-live="polite">${af?`<b>Goed!</b> ${esc(s.uitleg)}`:''}</div>${k===Q.stappen.length-1?'<div id="nextwrap"></div>':''}</section>`;}).join('');
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div></div>${html}`;
+  $('#stop').onclick=()=>{R=null;Q=null;slot(false);render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>{const k=+b.dataset.s,s=Q.stappen[k];
+    if(+b.dataset.k===s.goed)stapGoed(k);else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+k);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(opk(s.keuzes[+b.dataset.k]))} klopt niet. ${R.support==='full'?'Lees de hint en probeer het nog eens.':'Probeer het nog eens.'}`;}});
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const k=+f.dataset.f,s=Q.stappen[k],inp=$('#in'+k),v=leesGetal(inp.value),fb=$('#fb'+k);(Q.invoer||(Q.invoer={}))[k]=inp.value;
+    if(!Number.isFinite(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Een komma mag.';return;}
+    const ok=s.tol?Math.abs(v-s.num)/Math.abs(s.num)<=s.tol:Math.abs(v-s.num)<1e-9;
+    if(ok)stapGoed(k);else{Q.fout=true;fb.className='fb bad';const ver=v>s.num?'te groot':'te klein';fb.innerHTML=`<b>Niet goed.</b> Je antwoord is ${ver}. ${s.tol&&Math.abs(Math.log10(v/s.num))>.8?'Kijk goed naar de eenheid (mm, cm, m of km). ':''}Probeer het nog eens.`;}}));
+  const open=$('#left').querySelector('.step:not(.done) input, .step:not(.done) .choice');if(open&&Q.stap>0)open.focus();
+}
+function stapGoed(k){Q.stap=k+1;
+  if(Q.stap<Q.stappen.length){renderVraag();return;}
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);slot(false);
+  if(Q.toon){if(Q.toon.mode==='afstand')gaNaar(Q.toon.l,'afstand',1800);else gaNaar(Q.toon.f,'naast',1800);}
+  renderVraag();
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+tabKnoppen();pauzeKnop();modeKnoppen();render();maat();sync();
+</script>
+</body>
+</html>
