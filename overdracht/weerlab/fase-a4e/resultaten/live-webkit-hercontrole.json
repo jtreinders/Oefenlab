@@ -1,0 +1,35 @@
+{
+  "base": "https://jtreinders.nl",
+  "firefox_profile_used": false,
+  "complete": true,
+  "utc": "2026-11-06T22:23:39Z",
+  "checks": [
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "griekenland",
+      "render_ms": 9254,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "route": "opslagfout",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "route": "opslagfout",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "unavailable": []
+}

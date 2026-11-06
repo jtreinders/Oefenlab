@@ -2,7 +2,7 @@
 
 `node --test bronnen/weerlab/tests/a4e-eigenschappen.mjs`
 
-Twee nieuwe eigenschapstests, daadwerkelijk groen. Vastgelegde seed 20261106,
+Twee nieuwe eigenschapstests plus een aanvullende invoercontractregressie, daadwerkelijk groen. Vastgelegde seed 20261106,
 alle acht profielen/vijf regio's, drie beginsituaties, elk 366 expliciete dagen:
 **8.784 dagstappen**, naast herhalingen en maandherstarts. Geen willekeurige test
 zonder reproduceerbare seed. Beginvoorraden: profiel, helemaal leeg, verzadigd met

@@ -53,11 +53,11 @@ Hetzelfde geldt voor constante winter- of zomerinstellingen.
 
 | Regio | Potentiële/werkelijke ET | Vegetatie en bodemvocht | Afstroming | Sneeuw en smelt |
 | --- | --- | --- | --- | --- |
-| Amazone | Vraag 4 mm/dag is van juiste orde voor warm bos; werkelijke ET is modelafgeleid. Baker et al. vergelijken stroomgebiedbalans met satellieten/reanalyse en vinden substantiële productverschillen; geen lokale ET-ijking. | 90% bedekking, 110 mm beginbodemwater en 25 mm/dag doorlatendheid zijn keuzes, geen LAI of gemeten wortelvoorraad. | Afvoer wordt vooral door vaste reservoircoëfficiënten bepaald; geen gevalideerde rivierafvoer of externe aanvoer. | Geen sneeuw in warm standaardvoorbeeld; geen claim over Andes. |
-| Sahara | Vraag 7 mm/dag is plausibel als hoge vraag, maar niet berekend uit straling/wind. Werkelijke ET blijft gering door beperkt aanbod; geen oase-/aquifermodel. | 3%, 2 mm en 8 mm/dag zijn keuzes; geen uniforme woestijnbodem. | Droogte geeft geen regenafvoer; zware herhaalde dagregen kan infiltratie overschrijden. Geen subdagelijkse wolkbreuk. | Geen sneeuw in warme proef; niet alle Sahara-/bergwinters uitgesloten. |
+| Amazone | Vraag 4 mm/dag blijft een onderwijskeuze; werkelijke ET is modelafgeleid. Baker et al. vergelijken stroomgebiedbalans met satellieten/reanalyse en vinden substantiële productverschillen; geen lokale ET-ijking. | 90% bedekking, 110 mm beginbodemwater en 25 mm/dag doorlatendheid zijn keuzes, geen LAI of gemeten wortelvoorraad. | Afvoer wordt vooral door vaste reservoircoëfficiënten bepaald; geen gevalideerde rivierafvoer of externe aanvoer. | Geen sneeuw in warm standaardvoorbeeld; geen claim over Andes. |
+| Sahara | Vraag 7 mm/dag is een hoge onderwijskeuze en is niet afzonderlijk uit straling/wind gevalideerd. Werkelijke ET blijft gering door beperkt aanbod; geen oase-/aquifermodel. | 3%, 2 mm en 8 mm/dag zijn keuzes; geen uniforme woestijnbodem. | Droogte geeft geen regenafvoer; zware herhaalde dagregen kan infiltratie overschrijden. Geen subdagelijkse wolkbreuk. | Geen sneeuw in warme proef; niet alle Sahara-/bergwinters uitgesloten. |
 | Griekenland | 5 zomer/1,5 winter volgt seizoensrichting; geen gevalideerde FAO ETo of gewascoëfficiënt. | 45/55%, 25/90 mm zijn voorbeeldverschillen. Geen gewas-, irrigatie- of wortelmodel. | Winteraanvulling en zomeruitputting zijn richtingmatig uitlegbaar; geen lokaal debiet. | Geen standaard-sneeuw; gebergtesneeuw is niet onderzocht. |
 | Canada | 2,5/0,1 is opgelegde vraag. Vloeibaar winterbodemwater laat ET toe: nadrukkelijke beperking bij −18 °C. | 75%, 85/60 mm; geen bevroren actieve laag/permafrost of wortelprofiel. | Vertraging door grondwater is modelgedrag, geen voorspelde voorjaarsafvoerpiek. | 100 mm begin-SWE is keuze. Graaddagen zijn empirisch; dooi +5 °C is opgelegd, geen echt voorjaar. |
-| Groenland | 0,3/0,1 is vraag, geen berekende sublimatie; zonder vloeibaar water is werkelijke ET nul. Nul ET bewijst geen nul dampverlies in werkelijkheid. | Nul vegetatie/bodem past bij ijskapbinnenland; 5% wateraandeel is een teken-/onderwijskeuze, geen gemeten meeroppervlak. | Alleen sneeuwsmeltwater; geen firnretentie, herbevriezing of ijsdynamiek. | 200/300 mm begin-SWE en 3 mm/(°C·dag) zijn keuzes; oud landijs blijft buiten de balans. Geen zeespiegelberekening. |
+| Groenland | 0,3/0,1 is vraag, geen berekende sublimatie; zonder vloeibaar water is werkelijke ET nul. Nul ET bewijst geen nul dampverlies in werkelijkheid. | Nul vegetatie/bodem past bij ijskapbinnenland; 5% wateraandeel verdeelt de modelvraag en is een onderwijskeuze, geen gemeten meeroppervlak. | Alleen sneeuwsmeltwater; geen firnretentie, herbevriezing of ijsdynamiek. | 200/300 mm begin-SWE en 3 mm/(°C·dag) zijn keuzes; oud landijs blijft buiten de balans. Geen zeespiegelberekening. |
 
 Bodemwater in mm kan niet rechtstreeks met volumetrisch bodemvocht (m³/m³)
 worden vergeleken zonder laagdikte en definitie van beschikbaar water.
@@ -105,3 +105,25 @@ proefroute. Voor latere promotie: definieer per punt een periode/hoogte en doelb
 vergelijk ET/afvoer/SWE met onafhankelijke passende producten, leg gevoeligheid en
 onzekerheid vast, en toets de interpretatie met echte leerlingen. Een operationeel
 klimaatmodel of volledige regionale procesuitbreiding is hiervoor niet vereist.
+
+## Onafgerond model, afgerond weergegeven
+
+Onderstaande waarden zijn **berekend**, geen meetwaarden. Alles in mm over 30 dagen,
+behalve begin/eind bodem en sneeuw (mm voorraad). De variatie tussen seizoenen
+is een verschil in gekozen beginsituatie. De ET-vraag wordt niet uit T afgeleid.
+
+| Profiel | P | potentiële bovengrens | werkelijke ET | Q | ΔS | bodem begin → eind | sneeuw begin → eind |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| amazone/standaard | 240.00 | 120.00 | 113.14 | 77.93 | 48.93 | 110.00 → 106.93 | 0.00 → 0.00 |
+| sahara/standaard | 0.00 | 210.00 | 1.47 | 0.00 | -1.47 | 2.00 → 0.53 | 0.00 → 0.00 |
+| griekenland/zomer | 15.00 | 150.00 | 30.65 | 11.98 | -27.63 | 25.00 → 10.35 | 0.00 → 0.00 |
+| griekenland/winter | 120.00 | 45.00 | 32.23 | 47.35 | 40.42 | 90.00 → 101.69 | 0.00 → 0.00 |
+| canada/zomer | 90.00 | 75.00 | 64.64 | 29.75 | -4.39 | 85.00 → 93.38 | 0.00 → 0.00 |
+| canada/winter | 30.00 | 3.00 | 2.10 | 11.98 | 15.92 | 60.00 → 57.90 | 100.00 → 130.00 |
+| groenland/zomer | 15.00 | 9.00 | 0.00 | 0.00 | 15.00 | 0.00 → 0.00 | 200.00 → 215.00 |
+| groenland/winter | 30.00 | 3.00 | 0.00 | 0.00 | 30.00 | 0.00 → 0.00 | 300.00 → 330.00 |
+
+Baker et al. noemen een oudere stroomgebiedschatting van circa 1058 mm ET per jaar;
+afgeleid is dat circa 2,90 mm/dag. De berekende natte Amazoneproef geeft circa
+3,77 mm/dag werkelijke ET. Dit ondersteunt hooguit de orde enkele mm per dag;
+verschillende periode, gebied en tijdschaal laten geen lokale kalibratie toe.

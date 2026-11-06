@@ -217,3 +217,34 @@ De onderzoekscache bevat maximaal zestien onveranderlijke resultaatparen en
 de acht vaste regio-/seizoensreferenties. Nieuwe waarden berekenen alleen de
 gewijzigde reeks; dag/pauze/filterkeuzes en herhaalde waarden rekenen niet opnieuw.
 Geen productiestart of hostingwijziging door deze bouw-/testcommando's.
+
+## A4e — validatie en productievoorbereiding
+
+De regionale onderzoeksomgeving blijft in `?proef=waterbalans`. Er is geen
+promotie naar een gewone route of productiepublicatie. Centrale overdracht:
+`overdracht/weerlab/fase-a4e/EINDRAPPORT.md`, met broncontrole, acceptatiepoorten,
+integratievoorstel en afdrukbare leerlingvalidatie.
+
+```sh
+node --test bronnen/weerlab/tests/a4e-eigenschappen.mjs
+python3 bronnen/weerlab/tests/a4e-live.py       # HTTPS-bestanden vergelijken, geen hostingwijziging
+python3 bronnen/weerlab/tests/a4e-bronnen.py    # NASA-responsen uitsluitend naar /tmp
+python3 bronnen/weerlab/tests/a4e-browser.py   # expliciet browserverzoek vereist
+python3 bronnen/weerlab/tests/a4e-opslag-browser.py # opslagweigering en herstel
+python3 bronnen/weerlab/tests/a4e-route.py     # homepage tot voltooide opdracht + screenshots
+python3 bronnen/weerlab/tests/a4e-toegankelijkheid.py --axe /pad/naar/axe.min.js
+python3 bronnen/weerlab/tests/a4e-prestaties-browser.py
+```
+
+Voer browserproeven en prestatiemetingen afzonderlijk uit. De brede browserhelper
+schrijft checkpoints met `complete:false`; alleen een voltooide reeks krijgt true.
+Een ontbrekend dagobject in `waterTraject` wordt nu geweigerd, in plaats van
+stilzwijgend een standaarddag van +20 °C te maken. Expliciete `{}`-defaults en
+geldige profieluitkomsten blijven behouden. De aangescherpte opdrachtversie
+bewaart antwoorden maar vraagt herbeoordeling van oude goedmeldingen.
+
+Firefox/WebKit-installatie, tijdelijke CA-profielen voor live HTTPS, uitgevoerde
+hercontroles en beperkingen staan in `fase-a4e/BROWSERS.md`. De live helpers
+gebruiken de bestaande netwerkproxy waar geconfigureerd en schakelen TLS-validatie
+niet uit. `a4e-prestaties-browser.py` vergelijkt standaard met A4d `ff368128`
+in zes afwisselende contexten; zorg dat deze git-ref aanwezig is.

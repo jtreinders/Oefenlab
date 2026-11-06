@@ -1,0 +1,82 @@
+[
+  {
+    "test": "a4e-eigenschappen.mjs",
+    "exit": 0,
+    "seconds": 0.533
+  },
+  {
+    "test": "dooi.mjs",
+    "exit": 0,
+    "seconds": 0.209
+  },
+  {
+    "test": "fase.mjs",
+    "exit": 0,
+    "seconds": 0.228
+  },
+  {
+    "test": "illustratie.mjs",
+    "exit": 0,
+    "seconds": 0.373
+  },
+  {
+    "test": "landschap.mjs",
+    "exit": 0,
+    "seconds": 0.299
+  },
+  {
+    "test": "model.mjs",
+    "exit": 0,
+    "seconds": 0.499
+  },
+  {
+    "test": "onderzoek.mjs",
+    "exit": 0,
+    "seconds": 0.274
+  },
+  {
+    "test": "onderzoeksopdrachten.mjs",
+    "exit": 0,
+    "seconds": 0.227
+  },
+  {
+    "test": "regio.mjs",
+    "exit": 0,
+    "seconds": 3.051
+  },
+  {
+    "test": "regionaal-water.mjs",
+    "exit": 0,
+    "seconds": 0.239
+  },
+  {
+    "test": "scene.mjs",
+    "exit": 0,
+    "seconds": 0.411
+  },
+  {
+    "test": "sneeuw.mjs",
+    "exit": 0,
+    "seconds": 0.324
+  },
+  {
+    "test": "vergelijken.mjs",
+    "exit": 0,
+    "seconds": 0.33
+  },
+  {
+    "test": "watergrafiek.mjs",
+    "exit": 0,
+    "seconds": 0.638
+  },
+  {
+    "test": "waterkringloop.mjs",
+    "exit": 0,
+    "seconds": 0.483
+  },
+  {
+    "test": "wereld.mjs",
+    "exit": 0,
+    "seconds": 0.273
+  }
+]
