@@ -46,3 +46,10 @@ Wetenschappelijke kern, landschapskeuzes, fallback en animatiebeleid blijven
 behouden. Node-suites, structuur en sitecontrole zijn uitgevoerd; de sitecontrole
 meldt alleen de bestaande Meetlab-leerhulpwaarschuwing. Browserresultaten en PR's
 worden hieronder na afronding bijgewerkt.
+
+Definitieve A-controle: alle negen Node-suites slagen (kern 1241 controles;
+8/8/4/8/11/5/4/5 aanvullende tests). Regionale browsermatrix 18 geslaagd,
+0 mislukt; Firefox/WebKit ontbreken (2 overgeslagen). `panorama-browser.py`
+vergelijkt 70 lagen, inclusief gematigd op 0/1500/3000 m en alle regioseizoenen:
+alle hashes gelijk. De zeven fallbacklagen zijn eveneens gelijk; gelijktijdige
+aanvragen retourneren dezelfde compositie. PR: #353.
