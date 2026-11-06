@@ -4,6 +4,10 @@ import {urbanArchitecture} from './urban-shell.js';
 import {project,hasWestWindow} from './world.js';
 const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
 const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
+// Alleen een presentatiekopie: opgeslagen stijlen en oude saves blijven intact.
+export function presentationRoom(room,profile,style=room.style){
+ return {...room,style:profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style)?'urban-street':style};
+}
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
 export function roomShell(room,world,prefix='room',profile='standard'){
  const urban=profile==='urban-trial'&&room.style==='urban-street';

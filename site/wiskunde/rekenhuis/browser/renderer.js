@@ -3,7 +3,7 @@ import {objectHitPolygon} from './hit-geometry.js';
 import {resolveVisual} from './visual-resolver.js';
 import {product} from './config.js';
 import {footprint,project,fits} from './world.js';
-import {roomShell} from './room-shell.js';
+import {roomShell,presentationRoom} from './room-shell.js';
 const ns='http://www.w3.org/2000/svg';
 const points=coordinates=>coordinates.map(([x,y])=>`${x},${y}`).join(' ');
 export function floorPolygon(x,y,w=1,d=1){return points([[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(([a,b])=>{const p=project(a,b);return [p.x,p.y];}));}
@@ -65,7 +65,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
  svg.setAttribute('viewBox',`${300-d*40-100} -95 ${40*(w+d)+200} ${20*(w+d)+280}`);
  const urban=profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style);
  const architecture=urban||profile==='cozy-trial'&&style==='cozy-nature'
-  ?roomShell({...room,style:urban?'urban-street':style},board.world,'room',profile)
+  ?roomShell(presentationRoom(room,profile,style),board.world,'room',profile)
   :room.x===undefined?roomSvg(style):roomShell(room,board.world);
  svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${architecture}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
  const scene=svg.querySelector('#scene');
