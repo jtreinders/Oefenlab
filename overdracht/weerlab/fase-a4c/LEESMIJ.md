@@ -1,0 +1,48 @@
+# Weerlab A4c — ontwikkelronde 6 november 2026
+
+Basis: actuele GitHub-main `31f3ae3`, inclusief publicatiecontrole #346.
+Open concepten #308–#310 bekeken: archief/beeldcontrole/implementatiekader, geen
+noodzakelijke voorgangers. Andere open PR's betreffen andere labs.
+Geen hostingwijziging of handmatige publicatie.
+
+## A — prestaties
+
+De Amazone tekent dezelfde 54 basisplanten vooraf in een lokale verliesvrije PNG
+van circa 824 KiB. `tests/maak-sprite-atlas.py` kan deze opnieuw genereren uit de
+bestaande Canvas-tekenaars. Alle 32 kronen, 12 reuzen, 6 palmen en 4 bloeiende
+kronen behouden hun vorm, kleur, bladmozaïek en nevelniveaus. Bij een ontbrekende
+of onleesbare atlas gebruikt de generator de oorspronkelijke tekenfuncties.
+
+De compositiecache bewaart maximaal vier resultaten en deelt ook lopende
+verzoeken; een mislukte opbouw wordt verwijderd zodat opnieuw proberen kan.
+Cachegebruik vernieuwt de positie (LRU). Zeven tijdelijke 1600×900-canvassen zijn
+vervangen door één telkens volledig gereset canvas; na export wordt dit geleegd.
+Het hoogteveld blijft gedeeld. Weerlagen blijven buiten deze generator.
+
+Dezelfde Chromium-instantie, 390×1000, schaal 1, reduced motion, afwisselend oude
+en nieuwe modules, zonder gelijktijdige browserproeven:
+
+| Meting | Voor | Na |
+| --- | --- | --- |
+| Koude generator, twee runs | 1588 / 1440 ms | 972 / 1032 ms |
+| Gemiddelde | 1514 ms | 1002 ms (34% korter) |
+| Vegetatie | 729 / 695 ms | 250 / 288 ms |
+| PNG-export | 168 / 159 ms | 153 / 161 ms |
+| Beelddecodering | 73 / 65 ms | 73 / 61 ms |
+| Cacheherhaling | 0–0,1 ms | 0 ms |
+| JS-heap (momentopname) | 19,4–19,6 MiB | 34,9–35,1 MiB |
+| Chromium-RSS, incl. hulpprocessen | 609–611 MiB | 578–582 MiB |
+
+Heap is geen geforceerde-GC-meting en bevat tijdelijke strings en objecten;
+RSS is geen afzonderlijke GPU-meting. Geen bewijs van stabiel heapverbruik of
+lekvrijheid, geen fysieke telefoonbenchmark. De atlas kost extra download en
+decodeergeheugen. Alle zeven PNG-hashes zijn voor/na identiek: geen verlies van
+beeldkwaliteit. Ruwe metingen staan naast dit document. Een eerste ongewijzigde
+run zonder instrumentatie gaf 1389 / 1428 / 1448 ms; absolute tijden blijven
+belastingsafhankelijk. Gefaseerde terreinweergave is onderzocht maar niet
+ingevoerd: de grootste winst komt zonder tijdelijk incompleet bosbeeld.
+
+Wetenschappelijke kern, landschapskeuzes, fallback en animatiebeleid blijven
+behouden. Node-suites, structuur en sitecontrole zijn uitgevoerd; de sitecontrole
+meldt alleen de bestaande Meetlab-leerhulpwaarschuwing. Browserresultaten en PR's
+worden hieronder na afronding bijgewerkt.

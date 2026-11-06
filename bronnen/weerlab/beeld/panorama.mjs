@@ -2,6 +2,7 @@
 // een tekenaar op basis van `scene.illustratie.<laag>.soort`. Een nieuwe regio levert een
 // scèneprofiel (beeld/scenes.mjs) en zo nodig een nieuwe tekenaar, nooit een kopie van deze file.
 // De generator leest alleen `illustratie`; model, animatie en didactiek blijven buiten beeld.
+import {AMAZONE_VAKKEN} from './sprite-atlas.mjs';
 import {GEMATIGDE_SCENE} from './scenes.mjs';
 import {ruis,klem} from './relief.mjs';
 import {maakHoogteveld,tekenHoogteveld,tekenWaterveld,maakSpritebank,tekenPlantveld,tekenBodemlagen,rgb} from './procedureel.mjs';
@@ -131,8 +132,8 @@ function terreinVeld(c,il,geo){const t=il.terrein;tekenHoogteveld(c,veldVan(geo)
 // Zee, strand en oppervlaktewater gebruiken dezelfde vlaktekenaar: een plekfunctie en een stijl.
 function vlakVeld(c,deel,geo){tekenWaterveld(c,veldVan(geo),deel.plek,{...deel.stijl,nevel:deel.stijl.nevel&&rgb(deel.stijl.nevel)});}
 function waterVeld(c,il,geo){vlakVeld(c,il.water,geo);}
-function plantVeld(c,il,geo){
- const v=il.vegetatie,veld=veldVan(geo),bank=maakSpritebank(v.sprites,rgb(v.nevel));
+function plantVeld(c,il,geo,atlas){
+ const v=il.vegetatie,veld=veldVan(geo),bank=maakSpritebank(v.sprites,rgb(v.nevel),5,atlas);
  tekenPlantveld(c,veld,bank,v.kies,{pogingen:v.pogingen,inWater:(x,d)=>!!(il.water.plek?.(x,d)||il.zee.plek?.(x,d)),schaduw:true});
 }
 
@@ -144,7 +145,7 @@ export const TEKENAARS = {
  relief:{'asset-contour':(c,h,il,geo,a)=>terreinAsset(c,h,il,geo,a.relief),hoogteveld:(c,h,il,geo)=>terreinVeld(c,il,geo)},
  kust:{standaard:(c,h,il,geo,a)=>kust(c,il,a.vegetatie),'hoogteveld-strand':(c,h,il,geo)=>vlakVeld(c,il.kust,geo)},
  water:{rivier:(c,h,il,geo)=>rivier(c,h,il,geo),hoogteveld:(c,h,il,geo)=>waterVeld(c,il,geo),geen:()=>{}},
- vegetatie:{'atlas-zones':(c,h,il,geo,a)=>atlasZones(c,h,il,geo,a.vegetatie),'hoogteveld-planten':(c,h,il,geo)=>plantVeld(c,il,geo),geen:()=>{}},
+ vegetatie:{'atlas-zones':(c,h,il,geo,a)=>atlasZones(c,h,il,geo,a.vegetatie),'hoogteveld-planten':(c,h,il,geo,a)=>plantVeld(c,il,geo,a.atlas),geen:()=>{}},
  bodem:{'asset-lagen':(c,h,il,geo,a)=>bodemLagen(c,il,a.bodem),'procedurele-lagen':(c,h,il)=>tekenBodemlagen(c,il.bodem,il.bodem.zeeTot||0)}
 };
 const SOORT={lucht:il=>il.lucht.soort,zee:il=>il.zee.aanwezig?(il.zee.soort||'standaard'):null,relief:il=>il.terrein.soort,kust:il=>il.kust.aanwezig?(il.kust.soort||'standaard'):null,water:il=>il.water.soort,vegetatie:il=>il.vegetatie.soort,bodem:il=>il.bodem.soort};
@@ -158,18 +159,34 @@ export function laagPlan(scene){
  }));
 }
 
-const cache=new Map();
+const cache=new Map(), lopend=new Map();
+// De optionele atlas bevat exact dezelfde 54 basisplanten, zonder verliescompressie.
+// Bij een ontbrekend bestand blijft de oorspronkelijke deterministische tekenaar beschikbaar.
+let atlasBelofte;
+function laadAtlas(){
+ return atlasBelofte ||= new Promise(resolve=>{const i=new Image();i.onload=()=>resolve({beeld:i,vakken:AMAZONE_VAKKEN});i.onerror=()=>resolve(null);i.src='beeld/assets/amazone-sprites.png';});
+}
 export async function maakPanorama(hoogte,scene=GEMATIGDE_SCENE){
- const key=scene.id+':'+hoogte;if(cache.has(key))return cache.get(key);
+ const key=scene.id+':'+hoogte;
+ if(cache.has(key)){const hit=cache.get(key);cache.delete(key);cache.set(key,hit);return hit;}
+ if(lopend.has(key))return lopend.get(key);
+ const taak=bouw(hoogte,scene).then(exports=>{
+  cache.set(key,exports);if(cache.size>4)cache.delete(cache.keys().next().value);return exports;
+ }).finally(()=>lopend.delete(key));
+ lopend.set(key,taak);return taak;
+}
+async function bouw(hoogte,scene){
  const il=scene.illustratie,geo=il.geometrie,plan=laagPlan(scene);
  const namen=il.assets,sleutels=Object.keys(namen);
- const beelden=await Promise.all(sleutels.map(k=>laad(namen[k])));
- const assets=Object.fromEntries(sleutels.map((k,i)=>[k,beelden[i]])),lagen={};
+ const [beelden,atlas]=await Promise.all([Promise.all(sleutels.map(k=>laad(namen[k]))),scene.id==='amazone'?laadAtlas():null]);
+ const assets={...Object.fromEntries(sleutels.map((k,i)=>[k,beelden[i]])),atlas},exports={};
+ // Eén tijdelijk groot canvas, direct na elke laag exporteren en daarna vrijgeven.
+ const laag=canvas(),c=laag.getContext('2d');
  for(const id of ['lucht','zee','relief','kust','water','vegetatie','bodem']){
-  lagen[id]=canvas();
-  if(plan[id]!==null)TEKENAARS[id][plan[id]](lagen[id].getContext('2d'),hoogte,il,geo,assets);
+  laag.width=W;
+  if(plan[id]!==null)TEKENAARS[id][plan[id]](c,hoogte,il,geo,assets);
+  exports[id]=laag.toDataURL('image/png');
  }
- const exports=Object.fromEntries(Object.entries(lagen).map(([id,c])=>[id,c.toDataURL('image/png')]));
- // Vier composities: genoeg voor twee regio's met elk twee seizoenen (vergelijken) zonder opnieuw tekenen.
- cache.set(key,exports);if(cache.size>4)cache.delete(cache.keys().next().value);return exports;
+ laag.width=laag.height=0;
+ return exports;
 }

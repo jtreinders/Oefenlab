@@ -140,3 +140,12 @@ Geen bronbestanden worden teruggezet. RSS is de som van de door die Chromium-
 instantie gemelde processen op Linux, inclusief browseroverhead; GPU-geheugen is
 niet apart gemeten. Voer voor vergelijkbare absolute tijden zonder gelijktijdige
 browserproeven uit. De meting stelt geen mobiele hardwareprestatie vast.
+
+## A4c-prestaties
+
+De optionele `beeld/assets/amazone-sprites.png` bevat verliesvrije basisplanten
+uit de bestaande tekenaars, geen vereenvoudigde bosweergave. Bij laadfalen blijft
+de procedurele fallback actief. Vernieuwen na bewuste wijziging van de vormen:
+`python3 bronnen/weerlab/tests/maak-sprite-atlas.py`, daarna opnieuw bouwen.
+De prestatieproef meet nu ook lagen, PNG-export, decodering en zeven PNG-hashes.
+`WEERLAB_PERF_BASELINE=31f3ae3` vergelijkt met de A4c-uitgangsversie.
