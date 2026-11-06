@@ -47,7 +47,7 @@ herbeoordeling van de oude goedmelding; eigen teksten blijven staan.
 | G: drie direct bruikbare leerlingtests | [#376](https://github.com/jtreinders/Oefenlab/pull/376) | gemergd `169b189` |
 | B/C: aanvullende correctie ontbrekende dagobjecten | [#377](https://github.com/jtreinders/Oefenlab/pull/377) | gemergd `480333f` |
 | D/H: waarschuwing en herstel bij opslagweigering | [#380](https://github.com/jtreinders/Oefenlab/pull/380) | gemergd `43e570c` |
-| H: eindregressie, metingen, screenshots en centrale overdracht | {{FINAL_PR}} | deze overdracht; definitieve mergestatus via GitHub |
+| H: eindregressie, metingen, screenshots en centrale overdracht | [#381](https://github.com/jtreinders/Oefenlab/pull/381) | deze overdracht; definitieve mergestatus via GitHub |
 
 De extra model- en opslag-PR's zijn afzonderlijk gehouden omdat de fouten later
 in de validatie aantoonbaar werden. Iedere merge volgt controle van actuele main,
