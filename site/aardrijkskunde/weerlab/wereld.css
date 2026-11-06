@@ -55,3 +55,20 @@
 /* Vergelijken moet ook met lange regiobenamingen op een telefoon passen. */
 .atlas-vergelijkkeuze select{max-width:100%;min-width:0}
 .atlas-vergelijk .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
+
+/* A4c: afzonderlijke proceslaag; landschapsbeelden blijven in de bestaande SVG. */
+.water-onderzoek{margin-block:1rem;padding:1rem;border:1px solid var(--ol-line);border-radius:10px;background:var(--ol-bg)}
+.water-bediening,.water-keuzes{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.water-bediening label{display:grid;gap:.3rem;flex:1 1 13rem;min-width:0}
+.water-bediening input[type=range]{width:100%;min-height:44px}
+.water-bediening select{max-width:100%;min-height:44px}
+.water-keuzes{border:1px solid var(--ol-line);margin-block:.75rem}
+.water-keuzes label{display:flex;align-items:center;min-height:44px;gap:.4rem}
+.water-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.water-stroom{animation:water-stroom 2s linear infinite}
+.water-schematisch{stroke:#765b26;opacity:.7}
+.water-pauze .water-stroom{animation-play-state:paused}
+@keyframes water-stroom{to{stroke-dashoffset:-46}}
+@media(prefers-reduced-motion:reduce){.water-stroom{animation:none}}
+.water-onderzoek .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
+.water-onderzoek .atlas-processen th:first-child{width:40%}
