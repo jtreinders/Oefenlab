@@ -50,7 +50,7 @@ export function waterDag(voorraad,invoer={}){
 export function waterTraject(voorraad,dagparameters){
  if(!Array.isArray(dagparameters)||dagparameters.length<1||dagparameters.length>366)throw new RangeError('Dagparameters: 1–366 dagen');
  let stand=voorraad;const reeks=[];
- for(const parameters of dagparameters){const stap=waterDag(stand,parameters);reeks.push(stap);stand=stap.eind;}
+ for(const parameters of dagparameters){if(!object(parameters))throw new TypeError('Elke dag vereist een expliciet parameterobject');const stap=waterDag(stand,parameters);reeks.push(stap);stand=stap.eind;}
  const totaal=Object.fromEntries(Object.keys(reeks[0].flux).map(k=>[k,reeks.reduce((s,r)=>s+r.flux[k],0)]));
  const opslag=som(stand)-som(reeks[0].begin);
  return {dagen:reeks,begin:reeks[0].begin,eind:stand,totaal,balans:{neerslag:totaal.neerslag,verdamping:totaal.verdamping,afvoer:totaal.afvoer,opslag,residu:totaal.neerslag-totaal.verdamping-totaal.afvoer-opslag}};
