@@ -1,3 +1,4 @@
+import {koppelSeizoensproef} from './seizoensproef.mjs';
 import {koppelGrafiek} from './watergrafiek.mjs';
 import {herstelOpdrachten,koppelOpdrachten} from './didactiek/regionaal-onderzoek.mjs';
 // Onderzoeksbediening los van atlas en landschap; alleen in expliciete proefmodus.
@@ -41,7 +42,7 @@ export function herstelOnderzoek(id,bewaard={}){
  const lagen={},processen={};
  for(const k of Object.keys(GROEPEN))lagen[k]=bewaard?.lagen?.[k]!==false;
  for(const p of PROCESSEN)processen[p.id]=bewaard?.processen?.[p.id]!==false;
- return {seizoen,variabele,waarde,lagen,processen,opdrachten:herstelOpdrachten(bewaard?.opdrachten),pauze:bewaard?.pauze===true,dag:Number.isInteger(bewaard?.dag)&&bewaard.dag>=1&&bewaard.dag<=30?bewaard.dag:1};
+ return {dooidag:Number.isInteger(bewaard?.dooidag)&&bewaard.dooidag>=1&&bewaard.dooidag<=30?bewaard.dooidag:16,seizoen,variabele,waarde,lagen,processen,opdrachten:herstelOpdrachten(bewaard?.opdrachten),pauze:bewaard?.pauze===true,dag:Number.isInteger(bewaard?.dag)&&bewaard.dag>=1&&bewaard.dag<=30?bewaard.dag:1};
 }
 // Begrensde gedeelde cache: dag, pijlen en pauze veranderen geen dagreeks.
 const reeksen=new Map();
@@ -72,7 +73,7 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
  <fieldset class="water-keuzes"><legend>Afzonderlijke processen</legend>${PROCESSEN.map(p=>`<label><input type="checkbox" data-waterproces="${p.id}"> ${p.naam}</label>`).join('')}</fieldset></details>
  <div class="atlas-tabelvak"><table class="atlas-processen" id="water-tabel"></table></div>
  <div class="atlas-tabelvak"><table class="atlas-processen" id="water-voorraad"></table></div>
- <p id="water-balans"></p><section id="water-grafiek"></section><section id="water-opdrachten"></section>
+ <p id="water-balans"></p><section id="water-grafiek"></section><section id="water-seizoensproef"></section><section id="water-opdrachten"></section>
  <details><summary>Voor de docent · aannames en grenzen</summary><p>Alle hoeveelheden zijn millimeters water over het hele modelgebied; 1 mm = 1 liter per m². Dagstappen, vier voorraden: oppervlaktewater, bodemwater, grondwater en sneeuw. De tabel toont afgeronde 30-daagse sommen; de massabalans gebruikt onafgeronde waarden. Afronding kan een klein verschil in de getoonde optelling geven.</p>
  <p>De regio begint met expliciet gekozen onderwijswaarden. Neerslag is opgelegd, niet afgeleid van de jaarlijkse klimaatkaart. Potentiële verdamping is een vaste vraag, geen berekening uit temperatuur. Openwateraandeel verdeelt die vraag; bodemwater begrenst bodemverdamping en transpiratie. Vegetatie verdeelt de vraag over bodemverdamping en transpiratie. Kale bodem heeft hier vraagfactor 0,35 en planten factor 1. Onder 40% van de bodemcapaciteit neemt de werkelijke bodem-ET lineair af. Dit zijn onderwijskeuzes, geen gemeten regiocoëfficiënten. Geen berekende terugkoppeling tussen bos en regen.</p>
  <p>Infiltratie is begrensd door aanbod, doorlatendheid en bodemruimte (capaciteit 150 mm). Dagelijks stroomt 20% van bodemwater boven 60% capaciteit naar grondwater; 80% van resterend oppervlaktewater en 3% van grondwater stroomt uit het gebied. Dit zijn onderwijsparameters, geen lokale bodemmetingen.</p>
@@ -122,6 +123,7 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
  for(const e of host.querySelectorAll('[data-watergroep]'))e.onchange=()=>{s.lagen[e.dataset.watergroep]=e.checked;teken();};
  for(const e of host.querySelectorAll('[data-waterproces]'))e.onchange=()=>{s.processen[e.dataset.waterproces]=e.checked;teken();};
  reduced.addEventListener('change',teken);kiesSeizoen(s.seizoen);invoer();teken();
+ if(['canada','groenland'].includes(id))koppelSeizoensproef($('#water-seizoensproef'),id,s.dooidag,dag=>{s.dooidag=dag;bewaar();});
  grafiek=koppelGrafiek($('#water-grafiek'),()=>{const r=berekenOnderzoek(id,s);return [r.standaard,r.gewijzigd];});
  opdrachten=koppelOpdrachten($('#water-opdrachten'),id,s.opdrachten,{lees:()=>s,kies:variabele=>{s.variabele=variabele;s.waarde=standaardWaarde(id,s.seizoen,variabele);invoer();teken();$('#water-schuif').focus();},reken:v=>berekenOnderzoek(id,{...s,variabele:v.variabele,waarde:v.waarde}),bewaar:o=>{s.opdrachten=o;bewaar();}});
  return ()=>{reduced.removeEventListener('change',teken);overlay.remove();};
