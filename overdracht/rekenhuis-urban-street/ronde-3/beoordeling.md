@@ -1,6 +1,6 @@
 # Urban & Street — beoordeling ronde 3
 
-Werkbranch: `feature/rekenhuis-urban-ronde3-20261105`, vanaf de gemergede ronde 2 (#347, `a73059c`). Main `0df19ab` opnieuw gecontroleerd en opgenomen: alleen Weerlab, geen Rekenhuis-overlap. Uitsluitend via `?urbanproef=1`. De complete voorbeeldkamer opent met `?urbanproef=1&urbanvoorbeeld=1` en heeft aparte opslag. Geen productiepublicatie.
+[PR #351](https://github.com/jtreinders/Oefenlab/pull/351). Werkbranch: `feature/rekenhuis-urban-ronde3-20261105`, vanaf de gemergede ronde 2 (#347, `a73059c`). Main `0df19ab` opnieuw gecontroleerd en opgenomen: alleen Weerlab, geen Rekenhuis-overlap. Uitsluitend via `?urbanproef=1`. De complete voorbeeldkamer opent met `?urbanproef=1&urbanvoorbeeld=1` en heeft aparte opslag. Geen productiepublicatie.
 
 Ontwerp, prijzen, lagen, plaatsingskeuzes en opslagafscherming: [ontwerp.md](ontwerp.md). Drie nieuwe artikelen: `urban-skateboard`, `urban-sport-poster`, `urban-floor-lamp`. De zes eerdere Urban-artikelen behouden ID, prijs, voetafdruk en laag. Geen extra decoraties toegevoegd; de negen artikelen vormen samen de gevraagde basisinrichting.
 
@@ -20,7 +20,7 @@ Referenties: de [goedgekeurde concept-JPG](../../../bronnen/rekenhuis/visueel/re
 
 | Criterium | Beoordeling |
 |---|---|
-| Isometrie | Dezelfde 80×40-projectie en ankers. Bed, stoel, kleed en skateboard draaien mee. De ronde lamp is grotendeels rotatiesymmetrisch. Poster volgt uitsluitend de twee ondersteunde achterwanden. |
+| Isometrie | Dezelfde 80×40-projectie en ankers. Bed, stoel, kleed en skateboard draaien mee. De ronde lamp is grotendeels rotatiesymmetrisch. Poster volgt uitsluitend de twee ondersteunde achterwanden en vermijdt de raamopening. |
 | Materialen | Vijf baksteentinten/slijtage, rustig betonpatroon/gietnaden, dieper raam, houtnerf/knopen, stofnaden en stalen randlicht. Meer onderscheid dan ronde 2. |
 | Kleur | Warm baksteen/hout, neutraal beton/staal en petrol; oker/koraal beperkt tot poster/skateprint. Geen RGB- of neonregie. |
 | Licht | Subtiel raamlicht onder meubels; alleen als er werkelijk een raam is. De lamp gebruikt de bestaande aan/uit-, warm-up-, pauze- en reduced-motiontechniek. |
@@ -44,12 +44,20 @@ Geen aanwijzing voor een relevante rendervertraging in deze gecontroleerde proef
 
 ## Technische acceptatie
 
-- Elf gerichte Urban-tests geslaagd: generatorreproductie, catalogus, prijzen, lagen, vier SVG's, plaatsing/rotaties, oude saves, saldo, export/import, aparte voorbeeldopslag en daglicht uitsluitend bij een echt raam.
-- Interactieve proef: 390 en 768 px geslaagd; 1280 px na correctie van de opstart-wachtvoorwaarde opnieuw volledig geslaagd. Negen aankopen, 34 toegestane rotaties per breedte, plaatsen/verplaatsen/opbergen, aan/uit met herladen, echte bestandsdownload/import, afscherming zonder parameter en Cozy/Gaming-voorbeelden.
+- Twaalf gerichte Urban-tests geslaagd: generatorreproductie, catalogus, prijzen, lagen, vier SVG's, plaatsing/rotaties, oude saves, saldo, export/import, aparte voorbeeldopslag en daglicht uitsluitend bij een echt raam. Nieuwe posters blijven vrij van het raam; bestaande wanddecoratie en saves blijven geldig.
+- Definitieve interactieve proef na raambescherming: **390, 768 en 1280 px volledig geslaagd**. Negen aankopen, 34 toegestane rotaties per breedte, plaatsen/verplaatsen/opbergen, aan/uit met herladen, echte bestandsdownload/import, afscherming zonder parameter en Cozy/Gaming-voorbeelden.
 - Voorbeeldspel: op alle breedtes aanraken/draaien/opbergen, extra kopen en plaatsen, herladen en terugkeer; gewone save vóór/na **bytegelijk**. De modeltest laat beschadigde proefopslag en de gewone opslag intact.
+- Vergelijking met `a73059c`: alle 42 bestaande catalogusrecords, spelregels, collecties, stijlen, bouwprijzen en zes sportprojecten inhoudelijk ongewijzigd.
 - Alle 36 SVG's plus manifest komen exact uit `generate-urban.mjs --check`. Geen ontbrekende assets, externe bronverwijzingen of scripts in de SVG's.
 - Browserbouw: 43 Rekenhuis- en 75 Rekenlab-modules in orde. Websitecontrole: geen fouten, bestaande Meetlab-leerhulpwaarschuwing buiten scope.
 
-De eerste posterproef probeerde van wand te wisselen buiten de hoek; het testscript is aangepast aan de bestaande plaatsingsregels. Een latere eerste demo-opslag veroorzaakte een timingfout in de browserproef; die wacht nu op de werkelijke opgeslagen state én gerenderde kamer. Geen time-outs verhoogd. Tijdens de codecontrole is het raamlicht alsnog gekoppeld aan de werkelijk aanwezige raamopening; daarvoor is een extra regressietest toegevoegd.
+De eerste posterproef probeerde van wand te wisselen buiten de hoek. Na visuele controle is raambescherming uitsluitend voor de nieuwe poster toegevoegd; wisselen van wand gaat nu via opbergen/draaien/plaatsen op een vrije wandplek. De test controleert die bediening. Een latere eerste demo-opslag veroorzaakte een timingfout in de browserproef; die wacht nu op de werkelijke opgeslagen state én gerenderde kamer. De algemene suite vond ook een ambigue selector door de extra verborgen voorbeeldlink; die wijst nu expliciet naar de bestaande vergelijkings-/teruglink. Geen time-outs verhoogd. Tijdens de codecontrole is het raamlicht alsnog gekoppeld aan de werkelijk aanwezige raamopening; daarvoor is een extra regressietest toegevoegd.
 
-De volledige modelsuite en algemene/koppelingsbrowsers worden nog afgerond. GitHub Actions en mergecontrole volgen; dit document verklaart nog geen merge. Safari/Firefox, schermlezer en echte telefoons zijn niet getest.
+- Definitieve volledige Rekenhuis-modelsuite: **97 geslaagd, 0 mislukt**, 142 s. De twaalf Urban-tests zijn hierin opgenomen.
+- Snelle Rekenlab-suite: **185 geslaagd, 0 mislukt**, 139 s.
+- Beide 5A/5B-koppelingsbrowsers op 6 november opnieuw volledig geslaagd, met echte antwoorden, hervatten, aankoop/plaatsing, herladen, foutinjectie en precies één betaling na herstel. Geen onverwachte console-/netwerkfouten.
+- Bestaande 4D-module op 6 november afzonderlijk volledig geslaagd op 375/390/430/768/1280, inclusief geblokkeerde opslag. Een eerder onderbroken algemene run is niet als volledig groen geteld.
+
+- `browser.cjs` op 6 november alsnog **onafgebroken volledig geslaagd**, exitcode 0. Munten/opslagversies 1–5, toetsenbord/touch/muis, bouwen/verdiepingen, tuin/sport, 4B/4C/4D, echte bestandsimport/export en geblokkeerde opslag. Afsluitende asserties: geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken.
+
+**Lokale eindacceptatie compleet:** 97 Rekenhuis- en 185 Rekenlab-modeltests, samen **282 geslaagd, 0 mislukt**. Urban-deeltests zijn niet dubbel geteld. Alle vereiste Chromium-gevallen zijn uitgevoerd. GitHub Actions en de definitieve mergecontrole volgen; de PR-status geeft de actuele GitHub-vrijgave. Safari/Firefox, schermlezer en echte telefoons zijn niet getest.

@@ -42,7 +42,7 @@ const urban=[
  item('urban-chair','Petrolkleurige stoel',9,1,1,'seating','urban-chair',79),
  item('urban-rug','Grafisch vloerkleed',8,3,2,'decor','urban-rug',3,'floor'),
  item('urban-skateboard','Street-skateboard',7,1,1,'decor','urban-skateboard',12),
- item('urban-sport-poster','Sportposter',10,2,1,'decor','urban-sport-poster',115,'wall'),
+ {...item('urban-sport-poster','Sportposter',10,2,1,'decor','urban-sport-poster',115,'wall'),avoidWindows:true},
  item('urban-floor-lamp','Industriële vloerlamp',11,1,1,'lighting','urban-floor-lamp',124)
 ];
 export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.map(i=>({...i,style:'hardcore-gaming'})),...urban.map(i=>({...i,style:'urban-street'}))].map(i=>Object.freeze({

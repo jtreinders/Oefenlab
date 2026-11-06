@@ -1,6 +1,6 @@
 import {cozyArchitecture} from './cozy-shell.mjs';
 import {urbanArchitecture} from './urban-shell.mjs';
-import {project} from './world.mjs';
+import {project,hasWestWindow} from './world.mjs';
 const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
 const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
@@ -48,8 +48,7 @@ export function roomShell(room,world,prefix='room',profile='standard'){
   svg+=`<path d="M${q(0,145)}L${q(n,145)}" stroke="${trim}" stroke-width="3"/>`;
   for(const [a,b]of [[0,...openings.map(c=>c.end)],[...openings.map(c=>c.start),n]].reduce((pairs,arr,i)=>i?pairs.map((pair,j)=>[pair[0],arr[j]]):arr.map(a=>[a]),[]))svg+=`<path d="M${q(a,3)}L${q(b,3)}" stroke="${trim}" stroke-width="6"/>`;
   // Een raam staat alleen op een ononderbroken buiten-/achterwand, nooit over een deur.
-  const exteriorWest=!world.rooms.some(other=>other.id!==room.id&&other.floorId===room.floorId&&other.x+other.width===room.x&&other.y<room.y+d&&other.y+other.depth>room.y);
-  if(side==='west'&&!openings.length&&exteriorWest){
+  if(side==='west'&&hasWestWindow(room,world)){
    hasWindow=true;
    const glass=[q(.75,39),q(3.3,39),q(3.3,117),q(.75,117)];svg+=polygon(glass,'#c7dfd7',`stroke="${trim}" stroke-width="7"`);
    svg+=polygon([q(.85,43),q(3.2,43),q(3.2,74),q(2.5,88),q(1.7,62),q(1.25,83),q(.85,72)],'#73967a');

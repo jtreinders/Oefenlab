@@ -44,7 +44,11 @@ async def main():
     if not await page.locator('#tile-x').is_visible():await page.locator('.coordinate-details summary').click()
     await page.locator('#tile-x').fill(str(x));await page.locator('#tile-y').fill(str(y));await page.get_by_role('button',name='Plaats op tegel',exact=True).click();await ready(page)
     for rotation in ([3,0] if id=='urban-sport-poster' else [1,2,3,0]):
+     if id=='urban-sport-poster':await page.locator('#store').click();await ready(page)
      await page.locator('#rotate').click();s=await ready(page)
+     if id=='urban-sport-poster':
+      await page.locator('#tile-x').fill('1' if rotation==3 else '2');await page.locator('#tile-y').fill('5' if rotation==3 else '1')
+      await page.get_by_role('button',name='Plaats op tegel',exact=True).click();s=await ready(page)
      obj=next(i for i in s['inventory'] if i['catalogId']==id);assert obj['placement']['rotation']==rotation
      assert await page.locator(f'#objects [data-catalog="{id}"] image').get_attribute('href')==f'assets/urban-trial/{id}-{rotation}.svg'
      if width==1280 or id in ['urban-skateboard','urban-sport-poster','urban-floor-lamp']:await shot(page,f'{width}-{id}-{rotation}.png','.room-stage')

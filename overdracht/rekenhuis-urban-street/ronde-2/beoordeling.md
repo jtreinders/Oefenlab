@@ -44,3 +44,5 @@ De definitieve beelden zijn visueel bekeken op alle drie breedtes; alle twaalf n
 Actuele main `77deaca` opnieuw gecontroleerd en zonder conflict opgenomen: alleen het ideeënregister (#337) en een Weerlab-bewijsscript (#345), geen gewijzigde appbestanden of noodzakelijke Rekenhuis-voorganger.
 
 Open PR’s #348–350 zijn nieuwe Rekenlab-bronproeven en geen voorgangers voor deze wijziging; #346 betreft Weerlab. Hun werk is ongemoeid gelaten.
+
+Voor exacte reproductie van ronde 2: checkout mergecommit `a73059c`. De actuele generator en browserproef zijn vanaf ronde 3 uitgebreid naar negen artikelen en schrijven uitsluitend in `ronde-3/`; de zestig ronde-2-beelden zijn ongewijzigd bewaard.

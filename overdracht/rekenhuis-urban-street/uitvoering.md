@@ -1,6 +1,8 @@
 # Urban & Street — uitvoeringskader
 
-Status ronde 2, 5 november 2026: zie [ronde-2/beoordeling.md](ronde-2/beoordeling.md) en [PR #347](https://github.com/jtreinders/Oefenlab/pull/347). Bed, stoel en vloerkleed zijn toegevoegd aan de afgeschermde proef. Ronde 3 start pas na volledige technische afronding en merge.
+Status ronde 3: [PR #351](https://github.com/jtreinders/Oefenlab/pull/351), [ontwerp](ronde-3/ontwerp.md) en [beoordeling](ronde-3/beoordeling.md). Negen losse artikelen, materiaalverfijning en een apart opgeslagen voorbeeldspel. De proef blijft optioneel; geen productiepublicatie. De eindcontroles en mergestatus staan in de actuele beoordeling.
+
+Ronde 2 is gemerged via [PR #347](https://github.com/jtreinders/Oefenlab/pull/347), zie [ronde-2/beoordeling.md](ronde-2/beoordeling.md).
 
 Historische status 4 november 2026: **werkende, technisch herstelde proef; uitsluitend via `?urbanproef=1`**. Actuele resultaten en visuele grenzen staan in [beoordeling.md](beoordeling.md). De onderstaande oorspronkelijke opdracht blijft als kader bewaard.
 

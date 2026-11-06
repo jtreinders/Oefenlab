@@ -141,3 +141,16 @@ test('Urban-daglicht komt alleen uit een werkelijk aanwezig raam',()=>{
  const neighbour={...room,id:'west',x:-4,width:4};
  assert.doesNotMatch(roomShell(room,{rooms:[room,neighbour],doors:[]},'r','urban-trial'),/urban-daylight/);
 });
+
+test('Nieuwe Urban-poster houdt het raam vrij; bestaande wanddecoratie blijft geldig',()=>{
+ const s=newGame();reward(s,simulate());const poster=buy(s,'urban-sport-poster','window-poster');
+ const i=s.inventory.find(i=>i.id===poster);
+ assert.equal(fits(s,i,'room-1',0,0,3),false);
+ assert.equal(fits(s,i,'room-1',0,3,3),false);
+ place(s,poster,'room-1',0,4,3);assert.deepEqual(importGame(exportGame(s)),s);
+ const legacy=buy(s,'wall-art','legacy-wall');place(s,legacy,'room-1',0,0,3);
+ assert.deepEqual(importGame(exportGame(s)),s);
+ place(s,poster,'room-1',1,0,0);
+ const west={...s.world.rooms[0],id:'west',x:-4,width:4};s.world.rooms.push(west);
+ assert.ok(fits(s,i,'room-1',0,2,3),'Zonder westelijk raam is de wand bruikbaar.');
+});
