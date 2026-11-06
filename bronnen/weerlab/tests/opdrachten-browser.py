@@ -27,7 +27,7 @@ with sync_playwright() as pw:
      p.locator('#water-pauze').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
      if i==0:p.locator('#water-volgende').click()
    p.reload();p.wait_for_selector('#water-niveau');expect(p.locator('#water-niveau')).to_have_value('modelleren');expect(p.locator('[name=water-verklaring][value="2"]')).to_be_checked();expect(p.locator('#water-voorspel')).to_have_value('hoger');expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
-   p.locator('[data-tab=vrij]').click();p.evaluate("location.hash='regio="+id+"'");p.wait_for_selector('#water-niveau');expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
+   p.locator('[data-tab=vrij]').click();p.locator('[data-tab=oefenen]').click();p.evaluate("location.hash='regio="+id+"'");p.wait_for_selector('#water-niveau');expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');assert not errors,errors
    p.locator('#water-opdrachten').screenshot(path=str(OUT/f'{id}-opdrachten-{width}.png'))
   ctx.close();print(width,'alle zes opdrachten in twee regio’s geslaagd',flush=True)

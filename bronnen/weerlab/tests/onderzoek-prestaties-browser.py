@@ -41,7 +41,8 @@ with sync_playwright() as pw:
   for proc in cdp.send('SystemInfo.getProcessInfo')['processInfo']:
    try:rss+=int(re.search(r'VmRSS:\s+(\d+)',Path('/proc/'+str(proc['id'])+'/status').read_text())[1])*1024
    except (OSError,TypeError):pass
-  row={'run':run+1,'version':version,'render_ms':render,'wijzigingen':changes,'dag_pauze_herberekeningen':unchanged,'heap_na_gc':heap,'chromium_rss':rss,'browser':b.version};rows.append(row);assert not errors,errors
+  fcp=p.evaluate("performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null")
+  row={'fcp_ms':fcp,'run':run+1,'version':version,'render_ms':render,'wijzigingen':changes,'dag_pauze_herberekeningen':unchanged,'heap_na_gc':heap,'chromium_rss':rss,'browser':b.version};rows.append(row);assert not errors,errors
   if version=='a4d':assert unchanged==0;assert changes[-1]['dagberekeningen']==0
   print(version,round(render),'ms; dag/pauze',unchanged,flush=True);ctx.close()
  b.close()
