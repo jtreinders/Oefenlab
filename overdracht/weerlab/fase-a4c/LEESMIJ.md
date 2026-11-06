@@ -112,3 +112,28 @@ klaarzetten, herladen en antwoordbehoud geslaagd (36 opdrachtuitvoeringen).
 Geen scriptfouten; screenshots per regio/breedte gemaakt. De verklaringopties
 zijn radioknoppen met volledige tekst, zodat mobiel geen lange keuzelijsttekst
 wordt afgekapt. Structuur- en algemene controle slagen.
+
+PR #356 gemergd als `e7fb5d3`; didactiekmodule op main gecontroleerd.
+
+## Uitbreiding — Griekenland, Canada en Groenland
+
+Na de werkende Amazone/Saharaproef zijn zes zomer-/winteronderwijsprofielen
+gebouwd. De seizoenen zijn onafhankelijke 30-daagse scenario's, geen doorlopend
+gekalibreerd jaar. Griekenland toont droge zomer/natte winter. Canada heeft
+sneeuwopslag en dooi; temperatuur is daar een extra schuif voor sneeuw/regen en
+smelt, niet voor verdamping. Het Canadese proefbeeld leest de dagsneeuwvoorraad;
+de gewone maandweergave blijft ongewijzigd beschikbaar zonder proefparameter.
+
+Groenland: binnenland ijskap; standaard ook zomers onder nul. Alleen neerslag en
+temperatuur instelbaar. Geen bodem, begroeiing of grondwater onder de ijskap
+verzonnen. Voorraad = voorbeeldseizoenssneeuw; een warm experiment kan die
+smelten, maar rekent niet aan oud landijs, sublimatie, smeltenergie of ijsstroming.
+Zes extra sneeuwopdrachten vervangen daar en in Canada de bodem-/bosopdrachten.
+Bevrorenbodemprocessen ontbreken expliciet, ook in Canada.
+
+Alle twaalf Node-suites slagen; oorspronkelijke kern 1241 controles. De regionale
+suite heeft nu acht groepen, opdrachten vier. Seizoensbrowsertest: 18 scenario/
+breedtecombinaties geslaagd, plus positieve-temperatuurdooi, nulflux na uitputting,
+Canadese beeldkoppeling, koude-regio-opdracht, opslagbehoud en gewone jaarroute.
+Geen script- of assetfouten. Screenshots van alle 18 scenario's gemaakt;
+Canadese winter op mobiel bekeken. Structuur en algemene controle slagen.

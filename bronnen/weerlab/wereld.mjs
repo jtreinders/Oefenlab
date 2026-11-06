@@ -1,4 +1,4 @@
-import {koppelOnderzoek} from './regionaal-onderzoek.mjs';
+import {koppelOnderzoek,berekenOnderzoek} from './regionaal-onderzoek.mjs';
 import {WATERPROFIELEN} from './regionale-profielen.mjs';
 import {LOCATIES,GROEPEN,locatie} from './klimaatlocaties.mjs';
 import {neerslagBij,REGENKLEUREN} from './klimaatdata.mjs';
@@ -88,7 +88,7 @@ function stopSpeler(){if(speler){clearInterval(speler);speler=null;}const b=$('#
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeler();});
 function regioHTML(p){
  const lijst=scenesVoor(p.id),sc=sceneVan(p.id);
- const seizoenen=lijst.length>1&&!jaarModus(p.id)?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
+ const seizoenen=lijst.length>1&&!jaarModus(p.id)&&!waterproef?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
  const andere=LOCATIES.filter(l=>l.id!==p.id);
  return `<a href="#">← Terug naar de wereldkaart</a><p class="atlas-boven">Regionaal onderzoek · ${p.groep} / <span class="atlas-type">${p.type}</span></p><h2>${p.naam}</h2><p class="ol-lead">${p.thema}</p>
  ${sc?`<figure class="atlas-landschap"><div class="atlas-scenekop"><span>${soort('Schematisch')} Getekend landschap</span>${seizoenen}</div>
@@ -96,9 +96,9 @@ function regioHTML(p){
  <figcaption id="regio-onderschrift"></figcaption></figure>
  ${waterproef&&WATERPROFIELEN[p.id]?'<section id="water-onderzoek" class="water-onderzoek"></section>':''}
  ${!waterproef&&WATERPROFIELEN[p.id]?`<p><a href="?proef=waterbalans#regio=${p.id}">Probeer de regionale waterbalans (onderwijsmodel) →</a></p>`:''}
- ${jaarModus(p.id)?jaarHTML(p):''}
+ ${jaarModus(p.id)&&!waterproef?jaarHTML(p):''}
  <details class="atlas-regiolagen"><summary>Lagen in het landschap</summary><div id="regio-lagen"></div></details>
- <div class="atlas-grens"><strong>${GRENS}</strong></div>
+ <div class="atlas-grens"><strong>${waterproef?'Het landschap is schematisch. De afzonderlijke waterbalans rekent met onderwijskeuzes; wolken en stroomroutes zijn getekend.':GRENS}</strong></div>
  <h3>Begroeiing</h3><p id="regio-begroeiing"></p>
  <h3>De waterkringloop hier</h3><table class="atlas-processen"><thead><tr><th scope="col">Proces</th><th scope="col">In dit landschap</th></tr></thead><tbody id="regio-processen"></tbody></table><p class="atlas-bron">${soort('Schematisch')} Wat je hier kunt verwachten. Niet berekend.</p>`:''}
  <h3>Wat ga je onderzoeken?</h3><p>${p.water}</p><p>${p.wind}</p><p>${p.seizoen}</p><dl><dt>Voorbeeldklimaat</dt><dd>${p.type} · ${p.kenmerken}</dd><dt>Ligging</dt><dd>${Math.abs(p.coord[1]).toLocaleString('nl-NL')}° ${p.coord[1]>0?'N':'Z'}, ${Math.abs(p.coord[0]).toLocaleString('nl-NL')}° ${p.coord[0]>0?'O':'W'}</dd><dt>Klimaatgemiddelde</dt><dd>Circa ${regenTekst(p).toLocaleString('nl-NL')} mm neerslag per jaar, GPCP 1991–2020, cel van 2,5°.</dd></dl>
@@ -170,8 +170,15 @@ function vulJaarScene(p){
  $('#regio-lagen').innerHTML=aanwezigeLagen(zomer).map(l=>`<label class="ol-check"><input type="checkbox" data-regiolaag="${l.id}" ${st.regioLagen[l.id]===false?'':'checked'}> ${l.naam}</label>`).join('');
  document.querySelectorAll('[data-regiolaag]').forEach(c=>c.onchange=()=>{st.regioLagen[c.dataset.regiolaag]=c.checked;zetLagen(svg,st.regioLagen);});
  const laden=$('#regio-laden');laden.hidden=false;laden.textContent='Het landschap wordt getekend…';
- koppelJaar(p);
- tekenJaar(svg,zomer,winter,st.regioLagen).then(klaar=>{if(klaar){laden.hidden=true;toonMaand(p);}}).catch(()=>{laden.hidden=false;laden.textContent='Het landschap kon niet worden getekend. De grafiek en de tabel blijven beschikbaar.';});
+ if(!waterproef)koppelJaar(p);
+ tekenJaar(svg,zomer,winter,st.regioLagen).then(klaar=>{if(klaar){laden.hidden=true;if(waterproef)toonWaterSneeuw(p);else toonMaand(p);}}).catch(()=>{laden.hidden=false;laden.textContent='Het landschap kon niet worden getekend. De grafiek en de tabel blijven beschikbaar.';});
+}
+function toonWaterSneeuw(p){
+ if(p.id!=='canada'||!st.water[p.id])return;
+ const svg=$('#regio-scene');if(svg?.dataset.landschap!=='klaar')return;
+ const s=st.water[p.id],r=berekenOnderzoek(p.id,s).gewijzigd.dagen[s.dag-1];
+ zetJaarstand(svg,{sneeuw:glad(0,30,r.eind.sneeuw),ijs:r.parameters.temperatuur<0?1:0});
+ $('#regio-onderschrift').textContent='Sneeuwdek volgt de dagvoorraad van het onderwijsmodel. Dikte en landschap zijn schematisch. Meerijs volgt alleen temperatuur onder nul, niet een berekende ijsvoorraad.';
 }
 function vulVergelijking(p){
  const doel=$('#regio-vergelijking'),q=locatie(st.vergelijk);
@@ -190,7 +197,7 @@ function vulVergelijking(p){
 }
 function koppelRegio(p){
  stopSpeler();vulScene(p);vulVergelijking(p);
- if(waterproef&&WATERPROFIELEN[p.id])stopOnderzoek=koppelOnderzoek($('#water-onderzoek'),document.querySelector('.atlas-scenevak'),p.id,st.water[p.id],s=>{st.water[p.id]=s;bewaar();});
+ if(waterproef&&WATERPROFIELEN[p.id])stopOnderzoek=koppelOnderzoek($('#water-onderzoek'),document.querySelector('.atlas-scenevak'),p.id,st.water[p.id],s=>{st.water[p.id]=s;bewaar();toonWaterSneeuw(p);},seizoen=>{const ander=sceneVan(p.id)?.geo.seizoen!==seizoen;st.seizoen[p.id]=seizoen;if(!jaarModus(p.id)&&scenesVoor(p.id).length>1&&ander)vulScene(p);});
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.onclick=()=>{st.seizoen[p.id]=b.dataset.seizoen;vulScene(p);});
  $('#regio-vergelijk').onchange=e=>{st.vergelijk=e.target.value||null;vulVergelijking(p);};
 }

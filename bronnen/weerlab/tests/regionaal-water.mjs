@@ -44,3 +44,10 @@ test('ongeldige invoer wordt expliciet geweigerd',()=>{
  for(const d of [0,367,1.5,'30',NaN])assert.throws(()=>waterReeks(leeg,{},d));
  assert.throws(()=>waterProfiel('atlantis'));
 });
+test('seizoensprofielen: mediterrane zomerdroogte, Canadese opslag en koude ijskap',()=>{
+ const reeks=(id,seizoen)=>{const p=waterProfiel(id,seizoen);return waterReeks(p.voorraad,p.parameters);};
+ assert.ok(reeks('griekenland','winter').eind.bodem>reeks('griekenland','zomer').eind.bodem);
+ const winter=reeks('canada','winter');assert.ok(winter.eind.sneeuw>winter.begin.sneeuw);nabij(winter.totaal.smelt,0);
+ const p=waterProfiel('canada','winter'),dooi=waterReeks(p.voorraad,{...p.parameters,temperatuur:5});assert.ok(dooi.totaal.smelt>0);assert.ok(dooi.eind.sneeuw<winter.eind.sneeuw);nabij(dooi.balans.residu,0);
+ for(const seizoen of ['zomer','winter']){const g=reeks('groenland',seizoen);for(const d of g.dagen){nabij(d.eind.bodem,0);nabij(d.eind.grondwater,0);nabij(d.flux.infiltratie,0);nabij(d.flux.transpiratie,0);nabij(d.flux.smelt,0);}}
+});

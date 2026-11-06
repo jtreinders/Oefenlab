@@ -164,3 +164,8 @@ Snelle controles: `node bronnen/weerlab/tests/onderzoek.mjs` en
 Browser op expliciet verzoek: `onderzoek-browser.py` en `opdrachten-browser.py`
 in dezelfde testmap. Uitvoer naar `/tmp/weerlab-onderzoek`, instelbaar via
 `WEERLAB_ONDERZOEK_OUT`. De proef bewaart instellingen in de bestaande atlasopslag.
+
+De A4c-proef ondersteunt nu alle vijf regio's; Griekenland, Canada en Groenland
+hebben afzonderlijke zomer-/winteronderwijsvoorbeelden. `seizoenen-browser.py`
+controleert hun processen, dooi en behoud van de gewone Canadese maandroute.
+Canada/Groenland gebruiken sneeuwopdrachten; Groenland biedt geen bodemschuiven.

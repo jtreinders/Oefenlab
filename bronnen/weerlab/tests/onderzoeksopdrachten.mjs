@@ -14,3 +14,10 @@ test('opslag herstelt uitsluitend geldige antwoorden; geen feedbackcode uit opsl
  const r=herstelOpdrachten({niveau:'ongeldig',nummer:99,antwoorden:{regenwater:{voorspelling:'<img>',verklaring:NaN},planten:{voorspelling:'hoger',verklaring:1,feedback:'<script>'}}});
  assert.equal(r.niveau,'basis');assert.equal(r.nummer,0);assert.deepEqual(r.antwoorden.planten,{voorspelling:'hoger',verklaring:1});assert.equal(r.antwoorden.regenwater.voorspelling,'');assert.deepEqual(herstelOpdrachten(r),r);
 });
+test('koude regio’s hebben passende sneeuwopdrachten met toegestane variabelen',async()=>{
+ const {opdrachtenVoor}=await import('../didactiek/regionaal-onderzoek.mjs');const {variabelenVoor}=await import('../regionaal-onderzoek.mjs');
+ for(const id of ['canada','groenland'])for(const v of opdrachtenVoor(id)){
+  assert.ok(Object.hasOwn(variabelenVoor(id),v.variabele));
+  const s={...herstelOnderzoek(id),variabele:v.variabele,waarde:v.waarde};const r=uitkomstOpdracht(berekenOnderzoek(id,s),v);assert.ok(Number.isFinite(r.gewijzigd));
+ }
+});
