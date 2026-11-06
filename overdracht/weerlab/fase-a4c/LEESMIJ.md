@@ -137,3 +137,26 @@ breedtecombinaties geslaagd, plus positieve-temperatuurdooi, nulflux na uitputti
 Canadese beeldkoppeling, koude-regio-opdracht, opslagbehoud en gewone jaarroute.
 Geen script- of assetfouten. Screenshots van alle 18 scenario's gemaakt;
 Canadese winter op mobiel bekeken. Structuur en algemene controle slagen.
+
+PR #357 gemergd als `c61b138`; profielen en atlas op main gecontroleerd.
+
+## F — vergelijken en eindregressie
+
+De proefvergelijking toont beide landschappen naast elkaar (op een telefoon
+onder elkaar) en twee onafhankelijke 30-daagse onderwijsmodellen. De linker
+instellingen volgen het hoofdonderzoek; rechts zijn seizoen en één variabele
+apart bedienbaar. Neerslag, verdamping, vegetatie, bodemvocht, afvoer, sneeuw en
+opslag worden vergeleken. Beginvoorraden en modelaannames staan expliciet bij
+de vergelijking. De bestaande klimaatgemiddelden blijven apart beschikbaar.
+Instellingen rechts blijven behouden als die regio later hoofdonderzoek wordt.
+
+De eindcontrole bewaart ook inhoudelijke feedback bij pauze, herladen en
+werkvormwissels. Veranderde modelinstellingen maken een oud oordeel ongeldig,
+ook wanneer de wijziging vanuit de rechterkant van een vergelijking komt.
+Feedback wordt uitsluitend als tekst hersteld, nooit als HTML uit opslag.
+Definitieve testresultaten, screenshots en PR-overzicht volgen hieronder.
+
+Definitieve resultaten en screenshots: [EINDRAPPORT.md](EINDRAPPORT.md).
+PR #358 rondt vergelijking en eindregressie af; alle lokale matrices slagen.
+De definitieve drierunsmeting is 1580 → 1115 ms (29,4% korter); heap na GC vrijwel
+gelijk, RSS circa 2% hoger. Deze meting gaat vóór de eerste tweerunsvergelijking.

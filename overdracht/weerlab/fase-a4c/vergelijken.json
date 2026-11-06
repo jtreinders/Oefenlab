@@ -1,0 +1,182 @@
+[
+  {
+    "width": 390,
+    "left": "amazone",
+    "right": "sahara",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "amazone",
+    "right": "griekenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "amazone",
+    "right": "canada",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "amazone",
+    "right": "groenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "sahara",
+    "right": "amazone",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "sahara",
+    "right": "griekenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "sahara",
+    "right": "canada",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "sahara",
+    "right": "groenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "griekenland",
+    "right": "amazone",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "griekenland",
+    "right": "sahara",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "griekenland",
+    "right": "canada",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "griekenland",
+    "right": "groenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "canada",
+    "right": "amazone",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "canada",
+    "right": "sahara",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "canada",
+    "right": "griekenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "canada",
+    "right": "groenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "groenland",
+    "right": "amazone",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "groenland",
+    "right": "sahara",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "groenland",
+    "right": "griekenland",
+    "ok": true
+  },
+  {
+    "width": 390,
+    "left": "groenland",
+    "right": "canada",
+    "ok": true
+  },
+  {
+    "width": 768,
+    "left": "amazone",
+    "right": "sahara",
+    "ok": true
+  },
+  {
+    "width": 768,
+    "left": "sahara",
+    "right": "griekenland",
+    "ok": true
+  },
+  {
+    "width": 768,
+    "left": "griekenland",
+    "right": "canada",
+    "ok": true
+  },
+  {
+    "width": 768,
+    "left": "canada",
+    "right": "groenland",
+    "ok": true
+  },
+  {
+    "width": 768,
+    "left": "groenland",
+    "right": "amazone",
+    "ok": true
+  },
+  {
+    "width": 1280,
+    "left": "amazone",
+    "right": "sahara",
+    "ok": true
+  },
+  {
+    "width": 1280,
+    "left": "sahara",
+    "right": "griekenland",
+    "ok": true
+  },
+  {
+    "width": 1280,
+    "left": "griekenland",
+    "right": "canada",
+    "ok": true
+  },
+  {
+    "width": 1280,
+    "left": "canada",
+    "right": "groenland",
+    "ok": true
+  },
+  {
+    "width": 1280,
+    "left": "groenland",
+    "right": "amazone",
+    "ok": true
+  }
+]

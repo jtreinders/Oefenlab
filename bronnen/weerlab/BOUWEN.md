@@ -169,3 +169,15 @@ De A4c-proef ondersteunt nu alle vijf regio's; Griekenland, Canada en Groenland
 hebben afzonderlijke zomer-/winteronderwijsvoorbeelden. `seizoenen-browser.py`
 controleert hun processen, dooi en behoud van de gewone Canadese maandroute.
 Canada/Groenland gebruiken sneeuwopdrachten; Groenland biedt geen bodemschuiven.
+
+## A4c-vergelijking en eindcontrole
+
+`node bronnen/weerlab/tests/vergelijken.mjs` controleert alle 25 modelparen.
+Op expliciet browserverzoek: `vergelijken-browser.py` (30 combinaties) en
+`bewijs-browser.py` (feedbackbehoud, opnieuw beoordelen, screenshots).
+`eindregressie.py` draait de vijf historische browserroutes achtereenvolgens en
+schrijft naar `/tmp/weerlab-eindregressie`, zonder hun archiefbeelden te overschrijven.
+`panorama-browser.py` vergelijkt alle 70 lagen met `31f3ae3`, plus atlasfallback,
+vierplaats-LRU, gedeelde opbouw en foutherstel. De prestatieproef gebruikt bij
+voor/na drie afwisselende runs en meet nu ook heap na expliciete GC.
+Volledige resultaten en beperkingen: `overdracht/weerlab/fase-a4c/EINDRAPPORT.md`.

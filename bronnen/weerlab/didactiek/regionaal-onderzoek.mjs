@@ -19,7 +19,7 @@ export const opdrachtenVoor=id=>['canada','groenland'].includes(id)?SNEEUWOPDRAC
 const opties=['hoger','lager','gelijk'];
 export function herstelOpdrachten(raw){
  const s={niveau:Object.hasOwn(NIVEAUS,raw?.niveau)?raw.niveau:'basis',nummer:Number.isInteger(raw?.nummer)&&raw.nummer>=0&&raw.nummer<2?raw.nummer:0,antwoorden:{}};
- for(const v of [...OPDRACHTEN,...SNEEUWOPDRACHTEN]){const a=raw?.antwoorden?.[v.id];if(!a||typeof a!=='object')continue;s.antwoorden[v.id]={voorspelling:opties.includes(a.voorspelling)?a.voorspelling:'',verklaring:Number.isInteger(a.verklaring)&&a.verklaring>=0&&a.verklaring<3?a.verklaring:null};}
+ for(const v of [...OPDRACHTEN,...SNEEUWOPDRACHTEN]){const a=raw?.antwoorden?.[v.id];if(!a||typeof a!=='object')continue;s.antwoorden[v.id]={voorspelling:opties.includes(a.voorspelling)?a.voorspelling:'',verklaring:Number.isInteger(a.verklaring)&&a.verklaring>=0&&a.verklaring<3?a.verklaring:null,feedback:typeof a.feedback==='string'&&a.feedback.length<=2000&&!/[<>]/.test(a.feedback)?a.feedback:'',modelKey:typeof a.modelKey==='string'&&a.modelKey.length<=100?a.modelKey:''};}
  return s;
 }
 export function uitkomstOpdracht(r,v){
@@ -29,8 +29,10 @@ export function uitkomstOpdracht(r,v){
 export function koppelOpdrachten(host,id,raw,{lees,kies,reken,bewaar}){
  const s=herstelOpdrachten(raw),$=q=>host.querySelector(q);
  const slaOp=()=>bewaar(s);
+ const modelKey=()=>JSON.stringify([lees().seizoen,lees().variabele,lees().waarde]);
  function render(){
-  const lijst=opdrachtenVoor(id).filter(v=>v.niveau===s.niveau),v=lijst[s.nummer],a=s.antwoorden[v.id]||={voorspelling:'',verklaring:null};
+  const lijst=opdrachtenVoor(id).filter(v=>v.niveau===s.niveau),v=lijst[s.nummer],a=s.antwoorden[v.id]||={voorspelling:'',verklaring:null,feedback:'',modelKey:''};
+  if(a.modelKey&&a.modelKey!==modelKey()){a.feedback='Instellingen gewijzigd. Controleer je verklaring opnieuw.';a.modelKey=modelKey();}
   host.innerHTML=`<h3>Onderzoeksopdrachten</h3><label>Niveau <select id="water-niveau">${Object.entries(NIVEAUS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
   <p><strong>${s.nummer+1}/2 · ${v.titel}</strong></p><p>${v.vraag}</p>
   <label>1. Voorspel het verschil <select id="water-voorspel"><option value="">Kies je voorspelling</option>${opties.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></label>
@@ -39,21 +41,23 @@ export function koppelOpdrachten(host,id,raw,{lees,kies,reken,bewaar}){
   <fieldset id="water-verklaar"><legend>4. Welke verklaring past?</legend>${v.opties.map((o,i)=>`<label><input type="radio" name="water-verklaring" value="${i}"> ${o}</label>`).join('')}</fieldset>
   <p><button type="button" class="atlas-actie" id="water-controleer">Controleer</button> <button type="button" id="water-hint">Hint</button> <button type="button" id="water-volgende">Volgende</button></p>
   <p id="water-opdrachtfeedback" class="atlas-feedback" role="status">Voorspel, verander, vergelijk en verklaar. Je eerste voorspelling mag onjuist zijn.</p>`;
+  const meld=tekst=>{a.feedback=tekst;a.modelKey=modelKey();$('#water-opdrachtfeedback').textContent=tekst;slaOp();};
+  if(a.feedback)$('#water-opdrachtfeedback').textContent=a.feedback;
   $('#water-niveau').value=s.niveau;$('#water-voorspel').value=a.voorspelling;for(const e of host.querySelectorAll('[name=water-verklaring]'))e.checked=+e.value===a.verklaring;
   $('#water-niveau').onchange=e=>{s.niveau=e.target.value;s.nummer=0;render();slaOp();};
-  $('#water-voorspel').onchange=e=>{a.voorspelling=e.target.value;slaOp();};
-  for(const e of host.querySelectorAll('[name=water-verklaring]'))e.onchange=()=>{a.verklaring=+e.value;slaOp();};
-  $('#water-klaarzetten').onclick=()=>{if(!a.voorspelling){$('#water-opdrachtfeedback').textContent='! Kies eerst je voorspelling.';return;}kies(v.variabele);$('#water-opdrachtfeedback').textContent='Proef klaar. Verander nu de genoemde schuifregelaar en vergelijk de tabellen.';};
+  $('#water-voorspel').onchange=e=>{a.voorspelling=e.target.value;meld('Voorspelling gekozen. Voer je onderzoek uit en verklaar de uitkomst.');};
+  for(const e of host.querySelectorAll('[name=water-verklaring]'))e.onchange=()=>{a.verklaring=+e.value;meld('Verklaring gekozen. Controleer je antwoord.');};
+  $('#water-klaarzetten').onclick=()=>{if(!a.voorspelling){meld('! Kies eerst je voorspelling.');return;}kies(v.variabele);meld('Proef klaar. Verander nu de genoemde schuifregelaar en vergelijk de tabellen.');};
   $('#water-controleer').onclick=()=>{
    const stand=lees();
-   if(!a.voorspelling){$('#water-opdrachtfeedback').textContent='! Kies eerst een voorspelling.';return;}
-   if(stand.variabele!==v.variabele||Math.abs(stand.waarde-v.waarde)>1e-6){$('#water-opdrachtfeedback').textContent='! Voer eerst de genoemde verandering uit. '+v.vraag;return;}
-   if(a.verklaring===null){$('#water-opdrachtfeedback').textContent='! Kies ook een verklaring bij de getallen.';return;}
+   if(!a.voorspelling){meld('! Kies eerst een voorspelling.');return;}
+   if(stand.variabele!==v.variabele||Math.abs(stand.waarde-v.waarde)>1e-6){meld('! Voer eerst de genoemde verandering uit. '+v.vraag);return;}
+   if(a.verklaring===null){meld('! Kies ook een verklaring bij de getallen.');return;}
    const r=uitkomstOpdracht(reken(v),v),meting=`De uitkomst is ${r.richting}: standaard ${Math.round(r.standaard)} en gewijzigd ${Math.round(r.gewijzigd)} mm over 30 dagen.`;
-   $('#water-opdrachtfeedback').textContent=a.verklaring===v.goed?`✓ Goed verklaard. ${meting} ${a.voorspelling===r.richting?'Je voorspelling past bij de uitkomst.':'Je voorspelling week af. Gebruik dit verschil om je idee bij te stellen.'} ${v.uitleg}`:`✗ Kijk nog eens. ${meting} ${v.hint}`;
+   meld(a.verklaring===v.goed?`✓ Goed verklaard. ${meting} ${a.voorspelling===r.richting?'Je voorspelling past bij de uitkomst.':'Je voorspelling week af. Gebruik dit verschil om je idee bij te stellen.'} ${v.uitleg}`:`✗ Kijk nog eens. ${meting} ${v.hint}`);
   };
-  $('#water-hint').onclick=()=>{$('#water-opdrachtfeedback').textContent='! '+v.hint;};
+  $('#water-hint').onclick=()=>{meld('! '+v.hint);};
   $('#water-volgende').onclick=()=>{s.nummer=(s.nummer+1)%lijst.length;render();slaOp();$('#water-voorspel').focus();};
  }
- render();slaOp();return {ververs(){const e=$('#water-opdrachtfeedback');if(e)e.textContent='Instellingen gewijzigd. Vergelijk de tabellen en controleer je verklaring opnieuw.';}};
+ render();slaOp();return {ververs(){const e=$('#water-opdrachtfeedback');if(e){const v=opdrachtenVoor(id).filter(v=>v.niveau===s.niveau)[s.nummer],a=s.antwoorden[v.id];a.modelKey=modelKey();a.feedback='Instellingen gewijzigd. Vergelijk de tabellen en controleer je verklaring opnieuw.';e.textContent=a.feedback;slaOp();}}};
 }
