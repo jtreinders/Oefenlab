@@ -38,3 +38,14 @@ test('verdubbelde identieke proeven en regiowissels lekken geen toestand',()=>{
  const nul=p.map(s=>waterDag(s.voorraad,s.parameters));
  for(let ronde=0;ronde<10;ronde++)for(let i=p.length-1;i>=0;i--)assert.deepEqual(waterDag(p[i].voorraad,p[i].parameters),nul[i]);
 });
+
+test('ontbrekende dagobjecten maken geen ongekozen warme standaarddag',()=>{
+ const voorraad={oppervlak:0,bodem:0,grondwater:0,sneeuw:100};
+ for(const dagen of [[undefined],new Array(1),[{temperatuur:-18},undefined],[null]]){
+  assert.throws(()=>waterTraject(voorraad,dagen),TypeError);
+  assert.deepEqual(voorraad,{oppervlak:0,bodem:0,grondwater:0,sneeuw:100});
+ }
+ // Een expliciet leeg object mag nog bewust de gedocumenteerde defaults kiezen.
+ assert.equal(waterTraject(voorraad,[{}]).dagen[0].parameters.temperatuur,20);
+ assert.equal(waterTraject(voorraad,[{temperatuur:-18}]).totaal.smelt,0);
+});
