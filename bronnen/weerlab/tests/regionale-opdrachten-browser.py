@@ -15,6 +15,7 @@ with sync_playwright() as pw:
   ctx=b.new_context(viewport={'width':width,'height':1000},reduced_motion='reduce');p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   for id in ['amazone','sahara','griekenland','canada','groenland']:
    p.goto(BASE+'?proef=waterbalans#regio='+id);ready(p)
+   p.locator('[data-tab=oefenen]').click()
    tasks=p.evaluate("async id=>(await import('./didactiek/regionale-opdrachten.js')).REGIONALE_OPDRACHTEN[id]",id)
    for v in tasks:
     p.locator('#water-niveau').select_option(v['niveau']);p.locator('#water-volgende').click();p.locator('#water-volgende').click()

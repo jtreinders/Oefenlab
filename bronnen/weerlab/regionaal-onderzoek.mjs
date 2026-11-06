@@ -1,5 +1,5 @@
 import {koppelSeizoensproef} from './seizoensproef.mjs';
-import {koppelGrafiek} from './watergrafiek.mjs';
+import {koppelGrafiek,GRAFIEKEN} from './watergrafiek.mjs';
 import {herstelOpdrachten,koppelOpdrachten} from './didactiek/regionaal-onderzoek.mjs';
 // Onderzoeksbediening los van atlas en landschap; alleen in expliciete proefmodus.
 import {waterReeks} from './kern/regionaal-water.mjs';
@@ -42,7 +42,7 @@ export function herstelOnderzoek(id,bewaard={}){
  const lagen={},processen={};
  for(const k of Object.keys(GROEPEN))lagen[k]=bewaard?.lagen?.[k]!==false;
  for(const p of PROCESSEN)processen[p.id]=bewaard?.processen?.[p.id]!==false;
- return {dooidag:Number.isInteger(bewaard?.dooidag)&&bewaard.dooidag>=1&&bewaard.dooidag<=30?bewaard.dooidag:16,seizoen,variabele,waarde,lagen,processen,opdrachten:herstelOpdrachten(bewaard?.opdrachten),pauze:bewaard?.pauze===true,dag:Number.isInteger(bewaard?.dag)&&bewaard.dag>=1&&bewaard.dag<=30?bewaard.dag:1};
+ return {onderzoeksvraag:typeof bewaard?.onderzoeksvraag==='string'?bewaard.onderzoeksvraag.slice(0,2000):'',vrijeConclusie:typeof bewaard?.vrijeConclusie==='string'?bewaard.vrijeConclusie.slice(0,2000):'',grafiek:Object.hasOwn(GRAFIEKEN,bewaard?.grafiek)?bewaard.grafiek:'bodem',dooidag:Number.isInteger(bewaard?.dooidag)&&bewaard.dooidag>=1&&bewaard.dooidag<=30?bewaard.dooidag:16,seizoen,variabele,waarde,lagen,processen,opdrachten:herstelOpdrachten(bewaard?.opdrachten),pauze:bewaard?.pauze===true,dag:Number.isInteger(bewaard?.dag)&&bewaard.dag>=1&&bewaard.dag<=30?bewaard.dag:1};
 }
 // Begrensde gedeelde cache: dag, pijlen en pauze veranderen geen dagreeks.
 const reeksen=new Map();
@@ -57,17 +57,18 @@ export function berekenOnderzoek(id,toestand){
  reeksen.set(key,r);if(reeksen.size>16)reeksen.delete(reeksen.keys().next().value);
  return r;
 }
+const REGIO_UITLEG=Object.freeze({amazone:'In deze natte proef gaat veel regen de bodem in. Planten nemen bodemwater op en geven het als waterdamp af: transpiratie. Minder bedekking kan de verdeling tussen verdamping, opslag en afvoer veranderen. Neerslag blijft opgelegd; de invloed van bos op echte regen is complex.',sahara:'Potentiële evapotranspiratie is de mogelijke verdamping bij voldoende water. Werkelijke evapotranspiratie is het berekende waterverlies. In deze droge proef beperkt vooral het wateraanbod de werkelijke verdamping. Ook droge grond kan afstroming geven als regen sneller aankomt dan water infiltreert.',griekenland:'Een mediterrane zomer heeft hier weinig regen en een hoge verdampingsvraag. De bodemvoorraad kan daardoor afnemen. In het wintervoorbeeld valt meer regen en is de vraag lager. Deze seizoensvoorbeelden hebben eigen beginvoorraden: wisselen start een nieuwe proef, geen doorlopend jaar.',canada:'Bij kou valt neerslag als sneeuw. Die voorraad bewaart water tot dooi. Smeltwater kan infiltreren, tijdelijk opgeslagen blijven of afvoeren. De afzonderlijke winter-dooiproef geeft voorraden zonder reset door. Bevroren bodem ontbreekt in dit model.',groenland:'Seizoenssneeuw ligt boven bestaand landijs. De proef rekent alleen aan deze sneeuw en tijdelijk vloeibaar water. Smeltwater kan richting zee afvoeren. De massa en het smelten van oud landijs worden niet berekend; deze proef voorspelt geen verdwijnen van de ijskap.'});
 export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=>{},kiesVergelijking=()=>{}){
  const s=herstelOnderzoek(id,bewaard),$=q=>host.querySelector(q),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.setAttribute('viewBox','0 0 1600 900');overlay.classList.add('water-overlay');overlay.setAttribute('role','img');overlay.setAttribute('aria-label','Schematische procespijlen bij de berekende dag. Richting en plaats zijn getekend; geen stroomsnelheid.');scenevak.append(overlay);
  host.innerHTML=`<h3>Onderzoek de waterbalans · proef</h3>
  <p>Voorspel eerst wat verandert. Vergelijk steeds dezelfde <strong>30 dagen</strong> met één aangepaste variabele. De getallen zijn berekend met een <strong>vereenvoudigd onderwijsmodel</strong>; geen metingen of weersvoorspelling. Het landschap blijft een getekend decor; de zichtbare bomen veranderen niet mee.</p>
  ${Object.keys(WATERPROFIELEN[id].seizoenen).length>1?`<label>Seizoensvoorbeeld <select id="water-seizoen">${Object.entries(WATERPROFIELEN[id].seizoenen).map(([k,p])=>`<option value="${k}">${p.naam}</option>`).join('')}</select></label>`:''}
- <div class="water-bediening"><label>Onderzoek één variabele <select id="water-variabele">${Object.entries(variabelenVoor(id)).map(([k,v])=>`<option value="${k}">${v.naam}</option>`).join('')}</select></label>
- <label id="water-label">Nieuwe waarde <output id="water-waarde" for="water-schuif"></output><input id="water-schuif" type="range"></label>
+ <section id="water-uitleg"><h3>De processen in deze regio</h3><p>${REGIO_UITLEG[id]}</p><p>Infiltratie betekent dat water vanaf het oppervlak de bodem in gaat. Percolatie is doorsijpelen van bodemwater naar grondwater. Deze stromen verplaatsen water binnen het gebied; ze maken geen water aan.</p></section><section id="water-vrij"><p><strong>Vrij proberen: geen opgaven en geen score.</strong> Formuleer je vraag, voorspel een gevolg en verander één variabele. Vergelijk Basis en Nieuw. Gebruik twee berekende waarden in je conclusie.</p><label>Mijn onderzoeksvraag <textarea id="water-eigenvraag" rows="2" maxlength="2000"></textarea></label><label>Mijn conclusie en modelgrens <textarea id="water-vrijeconclusie" rows="3" maxlength="2000"></textarea></label></section><div class="water-bediening"><label>Onderzoek één variabele <select id="water-variabele">${Object.entries(variabelenVoor(id)).map(([k,v])=>`<option value="${k}">${v.naam}</option>`).join('')}</select></label>
+ <label id="water-label" for="water-schuif">Nieuwe waarde <output id="water-waarde" for="water-schuif"></output><input id="water-schuif" type="range"></label>
  <button type="button" id="water-herstel">Herstel standaardwaarden</button></div>
  <p id="water-uitgangspunt"></p>${id==='groenland'?'<p><strong>Ijskapgrens:</strong> alleen een voorbeeldvoorraad seizoenssneeuw en tijdelijk smeltwater. Geen bodemwater, grondwater of smelten van oud landijs. Een positieve temperatuur is een opgelegde warme situatie buiten het normale ijsklimaat.</p>':''}<p id="water-feedback" role="status"></p>
- <div class="water-bediening"><label>Bekijk dag <output id="water-daguit" for="water-dag"></output><input type="range" id="water-dag" min="1" max="30" step="1"></label><button type="button" id="water-pauze" aria-pressed="false">Pauzeren</button></div>
+ <div class="water-bediening"><label for="water-dag">Bekijk dag <output id="water-daguit" for="water-dag"></output><input type="range" id="water-dag" min="1" max="30" step="1"></label><button type="button" id="water-pauze" aria-pressed="false">Pauzeren</button></div>
  <p class="atlas-bron" id="water-beweging"></p>
  <details><summary>Toon of verberg processen</summary><fieldset class="water-keuzes"><legend>Onderdelen</legend>${Object.entries(GROEPEN).map(([k,n])=>`<label><input type="checkbox" data-watergroep="${k}"> ${n}</label>`).join('')}</fieldset>
  <fieldset class="water-keuzes"><legend>Afzonderlijke processen</legend>${PROCESSEN.map(p=>`<label><input type="checkbox" data-waterproces="${p.id}"> ${p.naam}</label>`).join('')}</fieldset></details>
@@ -124,7 +125,8 @@ export function koppelOnderzoek(host,scenevak,id,bewaard,opslaan,kiesSeizoen=()=
  for(const e of host.querySelectorAll('[data-waterproces]'))e.onchange=()=>{s.processen[e.dataset.waterproces]=e.checked;teken();};
  reduced.addEventListener('change',teken);kiesSeizoen(s.seizoen);invoer();teken();
  if(['canada','groenland'].includes(id))koppelSeizoensproef($('#water-seizoensproef'),id,s.dooidag,dag=>{s.dooidag=dag;bewaar();});
- grafiek=koppelGrafiek($('#water-grafiek'),()=>{const r=berekenOnderzoek(id,s);return [r.standaard,r.gewijzigd];});
+ grafiek=koppelGrafiek($('#water-grafiek'),()=>{const r=berekenOnderzoek(id,s);return [r.standaard,r.gewijzigd];},undefined,s.grafiek,keuze=>{s.grafiek=keuze;bewaar();});
+ for(const [selector,key] of [['#water-eigenvraag','onderzoeksvraag'],['#water-vrijeconclusie','vrijeConclusie']]){const veld=$(selector);veld.value=s[key];veld.oninput=()=>{s[key]=veld.value;bewaar();};}
  opdrachten=koppelOpdrachten($('#water-opdrachten'),id,s.opdrachten,{lees:()=>s,kies:(variabele,seizoen,vergelijk)=>{if(seizoen){s.seizoen=seizoen;kiesSeizoen(seizoen);}s.variabele=variabele;s.waarde=standaardWaarde(id,s.seizoen,variabele);invoer();teken();if(vergelijk)kiesVergelijking(vergelijk);$('#water-schuif').focus();},reken:v=>{const r=berekenOnderzoek(id,{...s,seizoen:v.seizoen||s.seizoen,variabele:v.variabele,waarde:v.waarde});return v.vergelijk?{standaard:berekenOnderzoek(v.vergelijk,herstelOnderzoek(v.vergelijk)).standaard,gewijzigd:r.gewijzigd}:r;},bewaar:o=>{s.opdrachten=o;bewaar();}});
  return ()=>{reduced.removeEventListener('change',teken);overlay.remove();};
 }

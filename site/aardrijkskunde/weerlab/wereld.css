@@ -95,3 +95,13 @@
 .water-grafiek .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
 .water-grafiek select,[data-grafiekkeuze]{max-width:100%;min-height:44px}
 .water-grafiek .atlas-processen th:first-child{width:15%}
+
+/* Eigen onderzoek en conclusies blijven leesbaar en bedienbaar op een telefoon. */
+.water-onderzoek textarea,.water-onderzoek input[type=text]{box-sizing:border-box;width:100%;max-width:100%;font:inherit;min-height:44px;border:1px solid var(--ol-line);border-radius:6px;padding:.5rem;background:#fff;color:var(--ol-ink)}
+.water-onderzoek textarea{resize:vertical}
+.water-onderzoek #water-vrij label{display:grid;gap:.4rem;margin-block:1rem}
+.water-onderzoek [hidden]{display:none!important}
+.water-onderzoek :is(button,select,input,textarea,summary):focus-visible{outline:3px solid var(--vak);outline-offset:3px}
+.water-onderzoek summary{min-height:44px;padding-block:.5rem;cursor:pointer}
+.water-onderzoek button{min-height:44px}
+@media(prefers-reduced-motion:reduce){.wl-jaarlaag{transition:none}}

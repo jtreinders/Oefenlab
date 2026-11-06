@@ -14,9 +14,9 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
  for width in [390,768,1280]:
   ctx=b.new_context(viewport={'width':width,'height':1000},reduced_motion='reduce');p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-  p.goto(BASE);ready(p);p.locator('#water-voorspel').select_option('hoger');p.locator('#water-klaarzetten').click();p.locator('#water-schuif').fill('20');p.locator('[name=water-verklaring][value="0"]').check();p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
+  p.goto(BASE);ready(p);p.locator('[data-tab=oefenen]').click();p.locator('#water-voorspel').select_option('hoger');p.locator('#water-klaarzetten').click();p.locator('#water-schuif').fill('20');p.locator('[name=water-verklaring][value="0"]').check();p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
   p.locator('#water-pauze').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard');p.reload();ready(p);expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
-  p.locator('[data-tab=vrij]').click();p.evaluate("location.hash='regio=amazone'");ready(p);expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
+  p.locator('[data-tab=vrij]').click();p.locator('[data-tab=oefenen]').click();p.evaluate("location.hash='regio=amazone'");ready(p);expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
   p.locator('#regio-vergelijk').select_option('sahara');pair(p)
   p.locator('.water-vergelijkbeelden').screenshot(path=str(OUT/f'twee-landschappen-{width}.png'));p.locator('#water-onderzoek').screenshot(path=str(OUT/f'onderzoek-definitief-{width}.png'));p.locator('#water-vergelijk-model').screenshot(path=str(OUT/f'vergelijk-definitief-{width}.png'))
   p.evaluate("location.hash='regio=sahara'");ready(p);p.locator('#regio-vergelijk').select_option('amazone');pair(p);p.locator('#water-rechts-schuif').fill('25')

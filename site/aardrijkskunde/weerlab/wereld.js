@@ -13,7 +13,7 @@ import {PROCESNAMEN,STATUSTEKST,SEIZOENNAAM,GRENS} from './didactiek/regio.js';
 const $=s=>document.querySelector(s);
 const waterproef=new URLSearchParams(location.search).get('proef')==='waterbalans';
 let stopOnderzoek=null,waterVergelijking=null;
-const st={water:{},tab:'uitleg',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
+const st={water:{},tab:'vrij',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
 // Zelfde opslagcontract als het lokale Weerlab; onbekende/ongeldige waarden worden genegeerd.
 try {
  const a=JSON.parse(localStorage.getItem('weerlab_v1')||'null')?.atlas;
@@ -53,7 +53,13 @@ function legenda(){
  $('#laag-info').textContent=[st.lagen.klimaat?'Klimaatclassificatie: Beck et al. (2018), 1980–2016, 0,5°.':'',st.lagen.regen?'Klimaatgemiddelde: GPCP v2.3 / NOAA PSL, 1991–2020, mm/jaar, 2,5° (circa 280 km noord-zuid).':'',st.lagen.wind?'Schematisch: gemiddelde windgordels. ITCZ en drukgordels verschuiven per seizoen en liggen niet overal op dezelfde breedte.':'',st.lagen.klimaat&&st.lagen.regen?'Beide datalagen staan aan: de kleuren mengen. Zet één laag uit om de eigen legenda te gebruiken.':''].filter(Boolean).join(' ');
 }
 function huidigeVragen(){return VRAGEN.filter(v=>v.niveau===st.niveau);}
+function werkvormRegio(){
+ const host=$('#water-onderzoek');if(!host)return;host.dataset.werkvorm=st.tab;
+ const taken=$('#water-opdrachten'),vrij=$('#water-vrij'),uitleg=$('#water-uitleg');
+ if(taken)taken.hidden=st.tab!=='oefenen';if(vrij)vrij.hidden=st.tab!=='vrij';if(uitleg)uitleg.hidden=st.tab!=='uitleg';
+}
 function leerinhoud(){
+ werkvormRegio();
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',st.tab===b.dataset.tab));
  if(st.tab==='uitleg'){$('#leerinhoud').innerHTML='<strong>Van wereldpatroon naar één plek</strong><p>Begin met de klimaatlaag. De vijf letters horen bij vijf hoofdgroepen van Köppen. Kies een onderzoekslocatie. Vergelijk daarna de wind- en neerslaglaag: stijgende lucht koelt af, dalende lucht warmt op.</p>';return;}
  if(st.tab==='vrij'){$('#leerinhoud').innerHTML='<strong>Vrij proberen</strong><p>Hier zijn geen opgaven en geen score. Vergelijk bijvoorbeeld Amazone en Sahara. Zet één laag tegelijk aan. Welke verschillen kun je verklaren? Bekijk ook Griekenland: een jaargemiddelde laat het verschil tussen zomer en winter niet zien.</p>';return;}
@@ -158,6 +164,7 @@ function vulScene(p){
  $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[sc.animatie.processen[id].status]}</td></tr>`).join('');
  $('#regio-lagen').innerHTML=aanwezigeLagen(sc).map(l=>`<label class="ol-check"><input type="checkbox" data-regiolaag="${l.id}" ${st.regioLagen[l.id]===false?'':'checked'}> ${l.naam}</label>`).join('');
  document.querySelectorAll('[data-regiolaag]').forEach(c=>c.onchange=()=>{st.regioLagen[c.dataset.regiolaag]=c.checked;zetLagen(svg,st.regioLagen);});
+ werkvormRegio();
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.seizoen===sc.geo.seizoen));
  const laden=$('#regio-laden');laden.hidden=false;laden.textContent='Het landschap wordt getekend…';
  tekenRegio(svg,sc,st.regioLagen).then(klaar=>{if(klaar)laden.hidden=true;}).catch(()=>{laden.hidden=false;laden.textContent='Het landschap kon niet worden getekend. De tekst hieronder blijft beschikbaar.';});
@@ -205,6 +212,7 @@ function vulVergelijking(p){
 function koppelRegio(p){
  stopSpeler();vulScene(p);vulVergelijking(p);
  if(waterproef&&WATERPROFIELEN[p.id])stopOnderzoek=koppelOnderzoek($('#water-onderzoek'),document.querySelector('.atlas-scenevak'),p.id,st.water[p.id],s=>{st.water[p.id]=s;bewaar();toonWaterSneeuw(p);waterVergelijking?.ververs();},seizoen=>{const ander=sceneVan(p.id)?.geo.seizoen!==seizoen;st.seizoen[p.id]=seizoen;if(!jaarModus(p.id)&&scenesVoor(p.id).length>1&&ander)vulScene(p);if(ander&&st.vergelijk)vulVergelijking(p);},id=>{st.vergelijk=id;st.water[id]=herstelOnderzoek(id);$('#regio-vergelijk').value=id;bewaar();vulVergelijking(p);});
+ werkvormRegio();
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.onclick=()=>{st.seizoen[p.id]=b.dataset.seizoen;vulScene(p);});
  $('#regio-vergelijk').onchange=e=>{st.vergelijk=e.target.value||null;vulVergelijking(p);};
 }
@@ -216,7 +224,7 @@ try{
  document.querySelectorAll('[data-layer]').forEach(b=>b.onchange=()=>{st.lagen[b.dataset.layer]=b.checked;kaart.laag(b.dataset.layer,b.checked);legenda();});
  document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>kaart.actie(b.dataset.map));
  $('#wereldkaart').addEventListener('kaartzoom',e=>{$('#zoom-status').textContent=e.detail<=1.01?'Wereldbeeld':`${e.detail.toFixed(1).replace('.',',')}× ingezoomd`;});
- document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>{st.tab=b.dataset.tab;leerinhoud();if($('#wereld-route').hidden)location.hash='';};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')],i=tabs.indexOf(b),next=tabs[(i+(e.key==='ArrowRight'?1:2))%3];next.click();next.focus();}};});
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>{st.tab=b.dataset.tab;leerinhoud();if(!waterproef&&$('#wereld-route').hidden)location.hash='';bewaar();};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')],i=tabs.indexOf(b),next=tabs[(i+(e.key==='ArrowRight'?1:2))%3];next.click();next.focus();}};});
  for(const k of Object.keys(st.lagen)){document.querySelector(`[data-layer="${k}"]`).checked=st.lagen[k];kaart.laag(k,st.lagen[k]);}
  selecteer(st.gekozen);legenda();leerinhoud();route();window.addEventListener('hashchange',()=>{route();bewaar();});
  // Microtaak bewaart nadat de specifieke bedieningshandler zijn toestand heeft bijgewerkt.

@@ -14,6 +14,7 @@ with sync_playwright() as pw:
   for id in ['amazone','sahara']:
    p.goto('http://127.0.0.1:8787/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio='+id)
    p.wait_for_function("document.querySelector('#regio-scene')?.dataset.landschap==='klaar'",timeout=60000)
+   p.locator('[data-tab=oefenen]').click()
    for niveau,targets,good in [('basis',[('neerslag','20'),('vegetatie','100')],[0,1]),('verklaren',[('doorlatendheid','0'),('vegetatie','0')],[2,0]),('modelleren',[('neerslag','40'),('vegetatie','0')],[1,2])]:
     p.locator('#water-niveau').select_option(niveau)
     for i,(key,value) in enumerate(targets):
