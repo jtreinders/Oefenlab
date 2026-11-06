@@ -31,10 +31,15 @@ try {
   if(a.regioLagen && typeof a.regioLagen==='object')for(const [k,v] of Object.entries(a.regioLagen))if(typeof v==='boolean'&&/^[a-z]+$/.test(k))st.regioLagen[k]=v;
  }
 } catch {} // De kaart blijft werken bij geblokkeerde of beschadigde opslag.
+function meldOpslag(gelukt){
+ const melding=$('#opslag-status');if(!melding)return;
+ if(gelukt){if(!melding.hidden){melding.hidden=true;melding.textContent='';}}
+ else if(melding.hidden){melding.textContent='Lokaal bewaren lukt niet. Je kunt verder werken in dit tabblad. Kopieer je tekst voordat je afsluit.';melding.hidden=false;}
+}
 function bewaar(){
  let oud={};
  try { const o=JSON.parse(localStorage.getItem('weerlab_v1')||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))oud=o; } catch {}
- try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen,jaar:st.jaar,water:st.water}})); } catch {}
+ try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen,jaar:st.jaar,water:st.water}}));meldOpslag(true); } catch {meldOpslag(false);}
 }
 let kaart;
 const regenTekst=p=>Math.round(neerslagBij(p.coord)/10)*10;
