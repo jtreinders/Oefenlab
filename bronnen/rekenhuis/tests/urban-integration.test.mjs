@@ -174,3 +174,49 @@ test('Urban-presentatie is gelijk in kamer en huis, zonder opgeslagen stijlen te
  assert.equal(urbanReviewState().world.rooms[0].width,6);
  assert.equal(urbanReviewState().world.rooms[0].depth,6);
 });
+
+test('Huisoverzicht combineert Urban-proefschil en Gaming zonder andere kamers te veranderen',()=>{
+ const s=urbanReviewState();
+ s.world.rooms.push({...s.world.rooms[0],id:'gaming',x:6,style:'hardcore-gaming',floorFinish:'dark',wallFinish:'charcoal'});
+ const before=JSON.stringify(s),html=floorContent(s,'mixed','urban-trial');
+ const [urban,gaming]=html.split('data-rendered-room="gaming"');
+ assert.match(urban,/-urban-floor"/);assert.doesNotMatch(gaming,/-urban-floor"/);
+ assert.match(gaming,/#41464a/);assert.equal(JSON.stringify(s),before);
+});
+
+import {URBAN_ATELIER_KEY,urbanAtelierLayout,urbanAtelierState,loadUrbanAtelier} from '../../../site/wiskunde/rekenhuis/urban-review.mjs';
+import {doorCells,hasWestWindow} from '../../../site/wiskunde/rekenhuis/world.mjs';
+import {building} from '../../../site/wiskunde/rekenhuis/config.mjs';
+test('Ateliermatrix: betaalde 6×8-kamer, negen losse artikelen, raam en deur vrij',()=>{
+ const s=urbanAtelierState(),room=s.world.rooms.find(r=>r.id===s.design.house.roomId);
+ assert.deepEqual([room.width,room.depth,room.x,room.y],[6,8,0,6]);
+ assert.deepEqual([s.world.rooms[0].width,s.world.rooms[0].depth],[6,6]);
+ assert.equal(s.profile.id,'urban-atelier-v1');assert.equal(building.large.price,1500);
+ assert.equal(s.construction.receipts[0].price,1500);assert.equal(s.spentCoins,1613);
+ assert.equal(s.inventory.length,9);assert.equal(urbanAtelierLayout.length,9);
+ assert.deepEqual(new Set(s.inventory.map(i=>i.catalogId)),new Set(urbanLayout.map(([type])=>type)));
+ assert.deepEqual(doorCells(s.world,room.id),[{x:2,y:0}]);assert.ok(hasWestWindow(room,s.world));
+ for(const i of s.inventory){const p=i.placement;assert.equal(p.roomId,room.id);assert.ok(fits(s,i,p.roomId,p.x,p.y,p.rotation),i.catalogId);}
+ const poster=s.inventory.find(i=>i.catalogId==='urban-sport-poster');
+ assert.equal(fits(s,poster,room.id,2,0,0),false,'De deur blijft beschermd.');
+ assert.equal(fits(s,poster,room.id,0,1,3),false,'Het raam blijft beschermd.');
+ const chair=s.inventory.find(i=>i.catalogId==='urban-chair');
+ assert.equal(fits(s,chair,room.id,0,3,0),false,'Bureau en stoel botsen.');
+ assert.equal(fits(s,chair,room.id,2,0,0),false,'Geen meubel op de deurtegel.');
+ assert.equal((floorContent(s,'atelier','urban-trial').match(/id="atelier-\d-urban-floor"/g)||[]).length,2);
+ assert.deepEqual(importGame(exportGame(s)),s);
+});
+test('Atelieropslag is geïsoleerd van eigen spel en aangepast 6×6-voorbeeld; bestaande saves blijven intact',async()=>{
+ const original=urbanReviewState();store(original,original.inventory[0].id);
+ const normal=exportGame(newGame()),demo=exportGame(original),values=new Map([[KEY,normal],[URBAN_DEMO_KEY,demo]]),reads=[];
+ const storage={getItem:key=>{reads.push(key);return values.get(key)??null;},setItem:(key,value)=>values.set(key,value)};
+ const loaded=loadUrbanAtelier(storage);assert.ok(loaded.writable);assert.deepEqual(new Set(reads),new Set([URBAN_ATELIER_KEY]));
+ const locks={request:(_key,_opts,fn)=>fn()};
+ const saved=await updateGame(storage,s=>{store(s,s.inventory[0].id);return {};},{key:URBAN_ATELIER_KEY,expected:null,initial:loaded.state,locks});
+ assert.deepEqual(loadUrbanAtelier(storage).state,saved.state);assert.equal(saved.state.inventory[0].placement,null);
+ assert.equal(values.get(KEY),normal);assert.equal(values.get(URBAN_DEMO_KEY),demo);
+ assert.deepEqual(loadUrbanExample(storage).state,original);
+ values.set(URBAN_ATELIER_KEY,'beschadigd');assert.equal(loadUrbanAtelier(storage).writable,false);
+ assert.equal(values.get(URBAN_ATELIER_KEY),'beschadigd');assert.equal(values.get(KEY),normal);assert.equal(values.get(URBAN_DEMO_KEY),demo);
+ assert.equal(loadUrbanAtelier({getItem(){throw Error('blocked');}}).writable,false);
+});
