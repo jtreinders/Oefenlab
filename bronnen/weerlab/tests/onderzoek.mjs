@@ -1,8 +1,8 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {herstelOnderzoek,berekenOnderzoek,VARIABELEN,PROCESSEN,GROEPEN} from '../regionaal-onderzoek.mjs';
+import {herstelOnderzoek,berekenOnderzoek,VARIABELEN,variabelenVoor,PROCESSEN,GROEPEN} from '../regionaal-onderzoek.mjs';
 import {waterProfiel,WATERPROFIELEN} from '../regionale-profielen.mjs';
 test('één variabele verandert, identieke beginvoorraad en onveranderde referentie',()=>{
- for(const id of Object.keys(WATERPROFIELEN))for(const [variabele,v] of Object.entries(VARIABELEN)){
+ for(const id of Object.keys(WATERPROFIELEN))for(const [variabele,v] of Object.entries(variabelenVoor(id))){
   const s=herstelOnderzoek(id,{variabele,waarde:v.max}),p=waterProfiel(id),r=berekenOnderzoek(id,s);
   assert.deepEqual(r.standaard.begin,r.gewijzigd.begin);
   for(const k of Object.keys(r.standaard.dagen[0].parameters))if(k!==variabele)assert.equal(r.standaard.dagen[0].parameters[k],r.gewijzigd.dagen[0].parameters[k]);

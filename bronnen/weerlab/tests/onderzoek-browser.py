@@ -22,10 +22,10 @@ with sync_playwright() as pw:
    landscape=p.locator('#regio-scene [data-regiolagen]').evaluate('(e)=>{window.land=e;return true;}')
    p.locator('#water-schuif').fill('50');expect(p.locator('#water-waarde')).to_contain_text('50')
    assert p.evaluate("window.land===document.querySelector('#regio-scene [data-regiolagen]')"),'landschap opnieuw opgebouwd'
-   p.locator('#water-schuif').focus();p.keyboard.press('ArrowLeft');expect(p.locator('#water-schuif')).to_have_value('49')
+   p.locator('#water-schuif').focus();p.keyboard.press('ArrowLeft');expect(p.locator('#water-schuif')).to_have_value('49.5')
    for tab in ['oefenen','vrij','uitleg']:
-    p.locator('[data-tab='+tab+']').click();p.evaluate("location.hash='regio="+id+"'");ready(p);expect(p.locator('#water-schuif')).to_have_value('49')
-   p.reload();ready(p);expect(p.locator('#water-schuif')).to_have_value('49')
+    p.locator('[data-tab='+tab+']').click();p.evaluate("location.hash='regio="+id+"'");ready(p);expect(p.locator('#water-schuif')).to_have_value('49.5')
+   p.reload();ready(p);expect(p.locator('#water-schuif')).to_have_value('49.5')
    p.locator('#water-variabele').select_option('vegetatie');expect(p.locator('#water-schuif')).to_have_value('90' if id=='amazone' else '3')
    p.locator('#water-schuif').fill('0');expect(p.locator('#water-feedback')).to_contain_text('totale verdamping blijft gelijk')
    p.locator('#water-herstel').click();expect(p.locator('#water-schuif')).to_have_value('90' if id=='amazone' else '3')
