@@ -155,3 +155,8 @@ werkvormwissels. Veranderde modelinstellingen maken een oud oordeel ongeldig,
 ook wanneer de wijziging vanuit de rechterkant van een vergelijking komt.
 Feedback wordt uitsluitend als tekst hersteld, nooit als HTML uit opslag.
 Definitieve testresultaten, screenshots en PR-overzicht volgen hieronder.
+
+Definitieve resultaten en screenshots: [EINDRAPPORT.md](EINDRAPPORT.md).
+PR #358 rondt vergelijking en eindregressie af; alle lokale matrices slagen.
+De definitieve drierunsmeting is 1580 → 1115 ms (29,4% korter); heap na GC vrijwel
+gelijk, RSS circa 2% hoger. Deze meting gaat vóór de eerste tweerunsvergelijking.
