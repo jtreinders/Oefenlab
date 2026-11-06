@@ -60,7 +60,7 @@ export function koppelOpdrachten(host,id,raw,{lees,kies,reken,bewaar}){
    if(!a.voorspelling){meld('! Kies eerst een voorspelling.');return;}
    if(stand.variabele!==v.variabele||Math.abs(stand.waarde-v.waarde)>1e-6||(v.seizoen&&stand.seizoen!==v.seizoen)){meld('! Voer eerst de genoemde verandering uit. '+v.vraag);return;}
    if(a.verklaring===null){meld('! Kies ook een verklaring bij de getallen.');return;}
-   const r=uitkomstOpdracht(reken(v),v);
+   const berekend=reken(v);if(berekend.referentieGeldig===false){meld('! Herstel de standaard Sahara rechts via Herstel rechts. Kies Sahara als vergelijkingsregio. Controleer daarna opnieuw.');return;}const r=uitkomstOpdracht(berekend,v);
    if(v.reken){const tekst=(a.berekening||'').trim().replace(',','.').replace('−','-');if(!/^-?\d+(?:\.\d+)?$/.test(tekst)||Math.abs(Number(tekst)-r.verschil)>.51){meld('! Bereken eerst het verschil met de twee getallen: Nieuw minus Basis'+(v.vergelijk?' (Amazone minus Sahara)':'')+'. Rond af op hele mm en controleer het minteken.');return;}}
    const meting=`De uitkomst is ${r.richting}: ${v.vergelijk?'referentie Sahara':'standaard'} ${Math.round(r.standaard)} en gewijzigd ${Math.round(r.gewijzigd)} mm over 30 dagen.`;
    meld(a.verklaring===v.goed?`✓ Goed verklaard. ${meting} ${a.voorspelling===r.richting?'Je voorspelling past bij de uitkomst.':'Je voorspelling week af. Gebruik dit verschil om je idee bij te stellen.'} ${v.uitleg}`:`✗ Kijk nog eens. ${meting} ${v.hint}`);

@@ -15,6 +15,7 @@ with sync_playwright() as pw:
   ctx=b.new_context(viewport={'width':width,'height':1000},reduced_motion='reduce');p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   for id in ['amazone','sahara','griekenland','canada','groenland']:
    p.goto(BASE+'?proef=waterbalans#regio='+id);ready(p)
+   p.locator('[data-tab=oefenen]').click()
    tasks=p.evaluate("async id=>(await import('./didactiek/regionale-opdrachten.js')).REGIONALE_OPDRACHTEN[id]",id)
    for v in tasks:
     p.locator('#water-niveau').select_option(v['niveau']);p.locator('#water-volgende').click();p.locator('#water-volgende').click()
@@ -28,6 +29,8 @@ with sync_playwright() as pw:
      p.locator('#water-berekening').fill(str(number))
     p.locator('#water-conclusie').fill('Ik vergelijk twee waarden en verklaar het verschil. <b>Dit is tekst.</b>')
     p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
+    if v.get('vergelijk'):
+     p.locator('#water-rechts-schuif').fill('1');p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Herstel de standaard Sahara');p.locator('#water-rechts-herstel').click();p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
    p.reload();ready(p);expect(p.locator('#water-conclusie')).to_have_value('Ik vergelijk twee waarden en verklaar het verschil. <b>Dit is tekst.</b>')
    assert p.locator('#water-conclusie b').count()==0;assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   assert not errors,errors;ctx.close();print(width,'15 regionale opdrachten geslaagd',flush=True)

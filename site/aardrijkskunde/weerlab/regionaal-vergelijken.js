@@ -12,7 +12,7 @@ export function koppelWaterVergelijking(host,linksId,rechtsId,{leesLinks,leesRec
  host.innerHTML=`<h3>Vergelijk twee onderwijsmodellen</h3><p>Links volgt je onderzoek hierboven. Pas rechts één variabele aan. Beide regio’s rekenen over 30 dagen, elk met hun eigen expliciete beginvoorraad. De getallen zijn onderwijsuitkomsten, geen gemeten regionale verschillen.</p>
  <div class="water-bediening"><label>Seizoen rechts <select id="water-rechts-seizoen">${Object.entries(WATERPROFIELEN[rechtsId].seizoenen).map(([k,p])=>`<option value="${k}">${p.naam}</option>`).join('')}</select></label>
  <label>Variabele rechts <select id="water-rechts-variabele">${Object.entries(variabelenVoor(rechtsId)).map(([k,v])=>`<option value="${k}">${v.naam}</option>`).join('')}</select></label>
- <label>Nieuwe waarde rechts <output id="water-rechts-waarde" for="water-rechts-schuif"></output><input type="range" id="water-rechts-schuif"></label><button type="button" id="water-rechts-herstel">Herstel rechts</button></div>
+ <label for="water-rechts-schuif">Nieuwe waarde rechts <output id="water-rechts-waarde" for="water-rechts-schuif"></output><input type="range" id="water-rechts-schuif"></label><button type="button" id="water-rechts-herstel">Herstel rechts</button></div>
  <p id="water-vergelijk-keuzes"></p><table class="atlas-processen" id="water-vergelijk-tabel"></table>
  <section id="water-vergelijk-grafiek"></section><p>Verschillende beginvoorraden en aannames beïnvloeden de uitkomst. Houd daarmee rekening bij je verklaring. De klimaatvergelijking hieronder gebruikt andere bronnen en een andere tijdschaal.</p>`;
  let grafiek=null;

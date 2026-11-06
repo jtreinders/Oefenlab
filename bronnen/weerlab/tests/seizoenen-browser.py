@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     p.locator('#water-variabele').select_option('temperatuur');p.locator('#water-schuif').fill('5');p.locator('#water-dag').fill('1');expect(p.locator('[data-waterpijl=smelt]')).to_have_attribute('visibility','visible')
     p.locator('#water-dag').fill('30');expect(p.locator('[data-waterpijl=smelt]')).to_have_attribute('visibility','hidden')
     if id=='canada':p.wait_for_function("+document.querySelector('[data-winter=sneeuw]').getAttribute('opacity')===0")
-    p.locator('#water-niveau').select_option('basis');p.locator('#water-voorspel').select_option('hoger');p.locator('#water-klaarzetten').click();p.locator('#water-schuif').fill('5');p.locator('[name=water-verklaring][value="1"]').check();p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
+    p.locator('[data-tab=oefenen]').click();p.locator('#water-niveau').select_option('basis');p.locator('#water-voorspel').select_option('hoger');p.locator('#water-klaarzetten').click();p.locator('#water-schuif').fill('5');p.locator('[name=water-verklaring][value="1"]').check();p.locator('#water-controleer').click();expect(p.locator('#water-opdrachtfeedback')).to_contain_text('Goed verklaard')
    p.reload();ready(p);expect(p.locator('#water-seizoen')).to_have_value('winter')
    if id in ['canada','groenland']:expect(p.locator('#water-schuif')).to_have_value('5')
    assert not errors,errors;assert not missing,missing
