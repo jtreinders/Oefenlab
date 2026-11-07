@@ -44,7 +44,8 @@ body.mode-3d .bar3d{display:flex}body.mode-3d .zoomrow{display:none}
 .bar3d select{width:auto;flex:0 1 auto}
 .s3scene{position:absolute;inset:0}
 .tijdrij{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
-body.s3-sterren .z-only{display:none!important}body:not(.s3-sterren) .s-only{display:none!important}
+body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-melkweg) .m-only{display:none!important}
+.lb3.arm{color:#c9b4ff;font-style:italic}
 .chiprow{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 #naar3d{display:none}body.toon-naar3d #naar3d{display:inline-flex;align-items:center}
 .viewer-card.groot{position:fixed;inset:0;z-index:60;border-radius:0;display:flex;flex-direction:column;overflow:auto}
@@ -83,7 +84,7 @@ body.s3-sterren .z-only{display:none!important}body:not(.s3-sterren) .s-only{dis
           <button type="button" class="btn sec" id="zuit" aria-label="Tien keer uitzoomen">× 10</button>
         </div>
         <div class="bar3d" role="group" aria-label="Bediening 3D-beeld">
-          <span class="seg" role="group" aria-label="Welk 3D-beeld"><button type="button" data-s3="zonnestelsel" aria-pressed="true">Zonnestelsel</button><button type="button" data-s3="sterren" aria-pressed="false">Sterren rond de zon</button></span>
+          <span class="seg" role="group" aria-label="Welk 3D-beeld"><button type="button" data-s3="zonnestelsel" aria-pressed="true">Zonnestelsel</button><button type="button" data-s3="sterren" aria-pressed="false">Sterren rond de zon</button><button type="button" data-s3="melkweg" aria-pressed="false">Melkweg</button></span>
           <div class="chiprow">
             <button type="button" class="chipbtn z-only" id="t3echt" aria-pressed="false">Echte schaal</button>
             <button type="button" class="chipbtn" id="t3namen" aria-pressed="true">Namen</button>
@@ -93,6 +94,7 @@ body.s3-sterren .z-only{display:none!important}body:not(.s3-sterren) .s-only{dis
             <button type="button" class="chipbtn s-only" id="t3oog" aria-pressed="false">Alleen met het blote oog</button>
             <button type="button" class="chipbtn s-only" id="t3ver" aria-pressed="false">Verre sterren</button>
             <button type="button" class="chipbtn s-only" id="t3zonkijk">Kijk vanaf de zon</button>
+            <button type="button" class="chipbtn m-only" id="t3zij">Van opzij</button>
             <button type="button" class="chipbtn" id="t3wij">Waar zijn wij?</button>
             <button type="button" class="chipbtn" id="t3begin">Beginbeeld</button>
             <button type="button" class="chipbtn" id="t3groot" aria-pressed="false">Groot beeld</button>
@@ -129,6 +131,7 @@ body.s3-sterren .z-only{display:none!important}body:not(.s3-sterren) .s-only{dis
     <p><b>Texturen.</b> Solar System Scope (www.solarsystemscope.com/textures), licentie CC BY 4.0, aangepast voor Oefenlab (zie <code>texturen/BRONNEN.txt</code>).</p>
     <p><b>3D-sterren rond de zon.</b> Alle sterren tot 50 lichtjaar (981) en de heldere sterren met een naam tot 5000 lichtjaar. Posities, helderheid (magnitude), kleurindex en lichtkracht komen uit de HYG-sterrencatalogus v4.1 (astronexus, CC BY-SA 4.0; het bewerkte bestand <code>data/sterren.json</code> valt daarom ook onder CC BY-SA 4.0). De kleur en de oppervlaktetemperatuur zijn berekend uit de kleurindex B−V (benadering). De grootte van een stip zegt iets over de lichtkracht, niet over de echte grootte. Het vlak met de afstandsringen is het hemelequatorvlak. Met de tijdschuif bewegen de sterren in een rechte lijn met hun gemeten snelheid (HYG: vx, vy, vz). Over tienduizenden jaren is dat een benadering. Van een paar sterren is alleen de zijwaartse beweging bekend.</p>
     <p><b>Voyager 1 en 2.</b> Richting (RA/Dec, 2025) en snelheid van NASA/JPL: Voyager 1 17,0 km/s richting Slangendrager, Voyager 2 15,3 km/s richting Pauw. NASA berekent dat Voyager 1 over ongeveer 40 000 jaar op 1,6 lichtjaar van Gliese 445 komt, en Voyager 2 op 1,7 lichtjaar van Ross 248. Met rechte lijnen komt dit model uit op ongeveer 2,1 lichtjaar (na 44 000 jaar) en 1,9 lichtjaar (na 41 000 jaar). Het verschil komt door de vereenvoudiging.</p>
+    <p><b>3D-Melkweg.</b> Dit is een model, geen kaart: we zitten zelf in de Melkweg en kunnen hem niet van buitenaf zien. Gemeten maten: de zon op ±26 000 lj van het centrum; de schijf ±100 000 lj breed en ±1000 lj dik; een balk in het midden (halve lengte ±15 000 lj, ±27° gedraaid). De spiraalarmen zijn logaritmische spiralen (spoed ±12°) die de lijn zon–centrum kruisen op de gemeten afstanden (naar Reid e.a., 2014 en 2019, vereenvoudigd). Aan de verre kant van het centrum is weinig gemeten; daar zijn de armen gespiegeld. De objecten (Sagittarius A*, de Magelhaense Wolken, het Boogschutter-dwergstelsel, Omega Centauri, M13, de Orionnevel en de Krabnevel) staan op hun gemeten richting en afstand. De stippen zijn geen echte sterren: elke stip staat voor miljoenen sterren.</p>
     <p><b>Volgende delen.</b> In 3D: Lokale Groep en Laniakea, en het heelal.</p>
   </details>
 </div>
@@ -450,7 +453,7 @@ function tekenAfstand(){
     label(pol(S,RAND,70),'Rand van het waarneembare heelal',vU,1,'#ffc4a8');label(pol(S,RAND*.5,-60),'Kosmisch web',vU*.9,1,'#d7c4ff');}
   if(l>26.4)hierZijnWij(zichtbaar(l,26.4,28));
   tekenLabels();
-  document.body.classList.toggle('toon-naar3d',l>10.2&&l<19.6);
+  document.body.classList.toggle('toon-naar3d',l>10.2&&l<22.6);
   // schaalstreep
   ctx.fillStyle='rgba(220,228,245,.9)';ctx.font='600 12px "Atkinson Hyperlegible",Verdana,sans-serif';ctx.textBaseline='alphabetic';
   if(!VIEW.slot){const bar=W*.2;ctx.fillRect(12,H-14,bar,2);ctx.fillRect(12,H-19,2,7);ctx.fillRect(12+bar-2,H-19,2,7);ctx.fillText(lengte(L*.2,2),12,H-24);}
@@ -539,8 +542,8 @@ function slot(aan){if(aan&&VIEW.mode==='3d')zetMode('afstand',true);VIEW.slot=aa
    3D (wordt pas geladen als je erom vraagt)
    ===================================================================== */
 const L3=[['zon','Zon'],['mercurius','Mercurius'],['venus','Venus'],['aarde','Aarde'],['maan','Maan'],['mars','Mars'],['jupiter','Jupiter'],['saturnus','Saturnus'],['uranus','Uranus'],['neptunus','Neptunus'],['pluto','Pluto (dwergplaneet)'],['voyager','Voyager 1']];
-const MOD3={zonnestelsel:['./zonnestelsel3d.js','maakZonnestelsel'],sterren:['./sterren3d.js','maakSterren']};
-const ST3={zonnestelsel:{namen:true,banen:true,ringen:false,echt:false},sterren:{namen:true,ringen:true,lijnen:true,ver:false,oog:false}};
+const MOD3={zonnestelsel:['./zonnestelsel3d.js','maakZonnestelsel'],sterren:['./sterren3d.js','maakSterren'],melkweg:['./melkweg3d.js','maakMelkweg']};
+const ST3={zonnestelsel:{namen:true,banen:true,ringen:false,echt:false},sterren:{namen:true,ringen:true,lijnen:true,ver:false,oog:false},melkweg:{namen:true,ringen:false}};
 const Z3S={},LADEN3={};
 let S3='zonnestelsel',Z3=null,INFO3=null,laatsteCap=0;
 const JDNU=Date.now()/86400000+2440587.5;
@@ -559,7 +562,7 @@ function laad3(sc){
 async function open3D(sc=S3){
   if(Z3&&S3!==sc){Z3.stop();}
   S3=sc;Z3=Z3S[sc]||null;INFO3=null;
-  document.body.classList.toggle('s3-sterren',sc==='sterren');
+  ['zonnestelsel','sterren','melkweg'].forEach(x=>document.body.classList.toggle('s3-'+x,sc===x));
   document.querySelectorAll('.s3scene').forEach(b=>b.hidden=b.dataset.s3!==sc);
   chips3();bijschrift();
   if(!Z3){$('#laad3d').hidden=false;$('#laadtekst').textContent='3D-beeld laden…';
@@ -595,16 +598,21 @@ $('#t3j80').onclick=()=>{zetJaar(80000);if(!INFO3)Z3.kies('Voyager 1');};
 $('#t3zonkijk').onclick=()=>{if(!Z3||S3!=='sterren')return;ST3.sterren.ver=true;ST3.sterren.lijnen=false;chips3();Z3.zetVer(true);Z3.zetLijnen(false);Z3.vanafZon('Betelgeuze');};
 $('#t3groot').onclick=()=>groot(!document.querySelector('.viewer-card').classList.contains('groot'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.viewer-card.groot'))groot(false);});
-$('#t3wij').onclick=()=>Z3&&Z3.kies(S3==='sterren'?'Zon':'aarde');$('#t3begin').onclick=()=>Z3&&Z3.beginbeeld();
+$('#t3wij').onclick=()=>Z3&&Z3.kies(S3==='sterren'?'Zon':S3==='melkweg'?'zon':'aarde');
+$('#t3zij').onclick=()=>Z3&&S3==='melkweg'&&Z3.zijaanzicht();$('#t3begin').onclick=()=>Z3&&Z3.beginbeeld();
 $('#t3speel').onclick=()=>{const z=Z3S.zonnestelsel;if(!z)return;z.zetSnelheid(+$('#t3snel').value);z.zetSpelen(!z.spelen);speelKnop();};
 $('#t3snel').onchange=e=>Z3S.zonnestelsel&&Z3S.zonnestelsel.zetSnelheid(+e.target.value);
 const naarInfo=()=>{if(INFO3&&S3==='zonnestelsel'){INFO3=Z3S.zonnestelsel.info(INFO3.id);bijschrift();}};
 $('#t3dag').oninput=e=>{const z=Z3S.zonnestelsel;if(!z)return;z.zetSpelen(false);speelKnop();z.zetJd(JDNU+ +e.target.value);tijdUI(z.jd);naarInfo();};
 $('#t3nu').onclick=()=>{const z=Z3S.zonnestelsel;if(!z)return;z.zetJd(JDNU);tijdUI(JDNU);naarInfo();};
-$('#naar3d').onclick=()=>{const l=VIEW.l;if(l>15.6)toon3D('sterren',l<18.3?'Proxima Centauri':null);else toon3D('zonnestelsel',l>13.3?'voyager':null);};
+$('#naar3d').onclick=()=>{const l=VIEW.l;if(l>19.6)toon3D('melkweg',null);else if(l>15.6)toon3D('sterren',l<18.3?'Proxima Centauri':null);else toon3D('zonnestelsel',l>13.3?'voyager':null);};
 const opk3=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function bijschrift3d(){
   const c=$('#caption');
+  if(S3==='melkweg'){
+    if(!INFO3){c.innerHTML=`<div class="f">De Melkweg in 3D (model)</div><div class="hand">Ongeveer 100 000 lichtjaar breed en maar ongeveer 1000 lichtjaar dik, met 100 tot 400 miljard sterren. Niemand heeft de Melkweg van buitenaf gezien: dit is een model op basis van metingen. De rode stip is de zon.</div>`;return;}
+    const i=INFO3;
+    c.innerHTML=`<div class="f">${esc(i.naam)}</div><div class="vol">${i.id==='zon'?'26 000 lichtjaar van het centrum':`${lengte(i.dZon*LY,2)} van de zon`}${i.id!=='zon'&&i.id!=='centrum'?` · ${lengte(i.dCentrum*LY,2)} van het centrum`:''}</div><div class="hand">${esc(i.tekst)}</div>`;return;}
   if(S3==='sterren'){
     const t=Z3S.sterren&&Z3S.sterren.telling;
     if(!INFO3){c.innerHTML=`<div class="f">De sterren rond de zon${Z3S.sterren&&Z3S.sterren.tijd?` · over ${getal(Z3S.sterren.tijd)} jaar`:''}</div><div class="hand">${t?`${t.binnen50} sterren binnen 50 lichtjaar. Met het blote oog zie je er maar ${t.oog50} van; de meeste zijn rode dwergen. `:''}${ST3.sterren.oog?'Je ziet nu alleen de sterren die je zonder telescoop kunt zien.':'Sleep om te draaien. Klik op een naam om erheen te vliegen.'}</div>`;return;}
@@ -690,17 +698,17 @@ function renderVrij(){
   $('#vvt').onchange=e=>{VR.voertuig=+e.target.value;renderVrij();$('#vvt').focus();};
   vrijSync();if(af)vulVoorspel();
 }
-function lijst3(){if(S3==='sterren'){const z=Z3S.sterren;return z?z.lijst.map(x=>[String(x.i),x.naam+(x.ver?` (${getal(x.d,2)} lichtjaar)`:''),x.ver]):[];}return L3.map(([a,b])=>[a,b,false]);}
+function lijst3(){if(S3==='melkweg'){const z=Z3S.melkweg;return z?z.lijst.map(x=>[x.i,x.naam,false]):[];}if(S3==='sterren'){const z=Z3S.sterren;return z?z.lijst.map(x=>[String(x.i),x.naam+(x.ver?` (${getal(x.d,2)} lichtjaar)`:''),x.ver]):[];}return L3.map(([a,b])=>[a,b,false]);}
 function kaart3d(){
-  const ster=S3==='sterren',lijst=lijst3(),gekozen=INFO3?String(ster?INFO3.i:INFO3.id):'';
+  const ster=S3==='sterren',mw=S3==='melkweg',lijst=lijst3(),gekozen=INFO3?String(ster?(INFO3.voyager?INFO3.id:INFO3.i):INFO3.id):'';
   const opties=ster?`<optgroup label="Ruimtevaartuigen en sterren binnen 50 lichtjaar">${lijst.filter(x=>!x[2]).map(([v,n])=>`<option value="${v}" ${v===gekozen?'selected':''}>${esc(n)}</option>`).join('')}</optgroup><optgroup label="Verder weg (heldere sterren)">${lijst.filter(x=>x[2]).map(([v,n])=>`<option value="${v}" ${v===gekozen?'selected':''}>${esc(n)}</option>`).join('')}</optgroup>`
     :lijst.map(([v,n])=>`<option value="${v}" ${v===gekozen?'selected':''}>${esc(n)}</option>`).join('');
-  const probeer=ster?['Zet <b>Alleen met het blote oog</b> aan. Hoeveel sterren blijven er over?','Kies <b>Proxima Centauri</b>. Hoe lang is het licht onderweg?','Zet <b>Verre sterren</b> aan en kies <b>Kijk vanaf de zon</b>. Zoek Orion: Betelgeuze, Rigel en de drie sterren van de gordel (Alnitak, Alnilam, Mintaka).','Vlieg naar <b>Alnilam</b>, de middelste ster van de gordel. Staan de sterren van Orion echt bij elkaar?','Kies <b>Voyager 1</b> en klik op <b>Over 40 000 jaar</b>. Welke ster is dan het dichtstbij? Bewegen de sterren ook?']
+  const probeer=mw?['Kies <b>Van opzij</b>. Hoe dik is de Melkweg, vergeleken met hoe breed hij is?','Kies <b>Zon</b> en zoom uit. In welke arm wonen wij?','Kies <b>Sagittarius A*</b>. Hoe lang is het licht van het centrum naar ons onderweg?','Zet <b>Afstanden</b> aan. Hoeveel keer zo ver als het centrum staat de Grote Magelhaense Wolk?','Zoek de <b>Orionnevel</b>. Hoe dichtbij is die, vergeleken met de hele Melkweg?']:ster?['Zet <b>Alleen met het blote oog</b> aan. Hoeveel sterren blijven er over?','Kies <b>Proxima Centauri</b>. Hoe lang is het licht onderweg?','Zet <b>Verre sterren</b> aan en kies <b>Kijk vanaf de zon</b>. Zoek Orion: Betelgeuze, Rigel en de drie sterren van de gordel (Alnitak, Alnilam, Mintaka).','Vlieg naar <b>Alnilam</b>, de middelste ster van de gordel. Staan de sterren van Orion echt bij elkaar?','Kies <b>Voyager 1</b> en klik op <b>Over 40 000 jaar</b>. Welke ster is dan het dichtstbij? Bewegen de sterren ook?']
     :['Zet <b>Echte schaal</b> aan. Wat zie je nog van de planeten?','Zet de tijd op <b>1 jaar per seconde</b>. Welke planeet gaat het snelst rond?','Kies <b>Voyager 1</b> en zoom uit. Hoe ver is dat, vergeleken met Neptunus?','Kies <b>Uranus</b>. Wat is er bijzonder aan hoe hij draait?','Zet <b>Afstanden</b> aan. Hoeveel AE staat Saturnus van de zon?'];
-  return `<section class="card"><div class="kop"><h2>${ster?'De sterren rond de zon':'Het zonnestelsel'} in 3D</h2>
+  return `<section class="card"><div class="kop"><h2>${mw?'De Melkweg':ster?'De sterren rond de zon':'Het zonnestelsel'} in 3D</h2>
       <details class="info"><summary aria-label="Hoe bedien je het 3D-beeld?"><span aria-hidden="true">?</span></summary><div><p><b>Draaien:</b> sleep met de muis of met één vinger. <b>Zoomen:</b> scroll, knijp met twee vingers, of gebruik ÷ en × op het toetsenbord (− en +). <b>Schuiven:</b> pijltjestoetsen of slepen met twee vingers.</p><p>Klik op een naam om erheen te vliegen. Het beeld volgt dan dat ${ster?'ster':'hemellichaam'}.</p>${ster?'<p>De lijnen gaan van elke ster naar een plat vlak: het vlak van de evenaar van de aarde, doorgetrokken in de ruimte. Zo zie je of een ster boven of onder dat vlak staat.</p>':''}</div></details></div>
-    <p>Hier zijn geen opgaven en geen score. ${ster?'Vlieg tussen de sterren en ontdek welke sterren onze buren zijn.':'Draai het zonnestelsel, vlieg naar een planeet en laat de tijd lopen.'}</p>
-    <div class="pick"><div class="picklabel">${ster?'Kies een ster':'Kies een hemellichaam'} <span>(${lijst.length||'laden…'})</span></div>
+    <p>Hier zijn geen opgaven en geen score. ${mw?'Dit is een model van onze Melkweg. Vlieg naar de zon, naar het centrum en naar de buren.':ster?'Vlieg tussen de sterren en ontdek welke sterren onze buren zijn.':'Draai het zonnestelsel, vlieg naar een planeet en laat de tijd lopen.'}</p>
+    <div class="pick"><div class="picklabel">${mw?'Kies een object':ster?'Kies een ster':'Kies een hemellichaam'} <span>(${lijst.length||'laden…'})</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="v3vor" aria-label="Vorige">←</button>
         <select id="v3kies" aria-label="${ster?'Ster':'Hemellichaam'}">${opties}</select>
         <button type="button" class="btn sec" id="v3vol" aria-label="Volgende">→</button></div></div>
@@ -721,7 +729,7 @@ const WALK=[
   {t:'3. Het zonnestelsel',mode:'afstand',l:13.0,k3:'aarde',p:'De aarde staat 150 miljoen km van de zon. Die afstand heet <b>1 AE</b> (astronomische eenheid). Licht doet er <b>8 minuten</b> over; ons vliegtuig 17 jaar. Neptunus staat op 30 AE.'},
   {t:'4. De rand van het zonnestelsel',mode:'afstand',l:15.6,k3:'voyager',p:'<b>Voyager 1</b> is het verste ruimtevaartuig. Rond 18 november 2026 is hij <b>1 lichtdag</b> ver. Daar voorbij ligt waarschijnlijk de <b>Oortwolk</b>, een wolk van ijsbrokken.'},
   {t:'5. De naaste ster',mode:'afstand',l:17.4,k3:'sterren:Proxima Centauri',p:'Een <b>lichtjaar</b> is de afstand die licht in een jaar aflegt: ruim 9 biljoen km. De naaste ster, Proxima Centauri, staat op <b>4,24 lichtjaar</b>. Ons vliegtuig zou er 4,6 miljoen jaar over doen.'},
-  {t:'6. De Melkweg',mode:'afstand',l:21.2,p:'De zon is één van de 100 tot 400 miljard sterren in de <b>Melkweg</b>. De Melkweg is ongeveer <b>100 000 lichtjaar</b> breed. Wij wonen in een van de spiraalarmen (rode stip).'},
+  {t:'6. De Melkweg',mode:'afstand',l:21.2,k3:'melkweg:zon',p:'De zon is één van de 100 tot 400 miljard sterren in de <b>Melkweg</b>. De Melkweg is ongeveer <b>100 000 lichtjaar</b> breed. Wij wonen in een van de spiraalarmen (rode stip).'},
   {t:'7. De Lokale Groep en Virgo',mode:'afstand',l:23.6,p:'De Melkweg heeft buren. <b>Andromeda</b> staat op 2,5 miljoen lichtjaar. Samen met kleinere stelsels vormen ze de <b>Lokale Groep</b>. Verderop ligt de <b>Virgocluster</b>.'},
   {t:'8. Laniakea en de buren',mode:'afstand',l:25.4,p:'Al deze groepen horen bij <b>Laniakea</b> (Hawaïaans voor "onmetelijke hemel"): ongeveer 500 miljoen lichtjaar breed. De sterrenstelsels bewegen naar de <b>Grote Aantrekker</b>. Nieuw onderzoek laat zien dat Laniakea misschien deel is van een nog groter gebied rond <b>Shapley</b>. Wetenschappers zijn daar nog mee bezig.'},
   {t:'9. Het waarneembare heelal',mode:'afstand',l:27.1,p:'Sterrenstelsels liggen in draden: het <b>kosmisch web</b>. Licht van heel ver weg is heel lang onderweg. Verder kijken is dus <b>terugkijken in de tijd</b>. Het waarneembare heelal is <b>93 miljard lichtjaar</b> breed, met honderden miljarden sterrenstelsels.'}
