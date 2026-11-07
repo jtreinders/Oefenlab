@@ -11,6 +11,7 @@ async def main():
   for width in [390,768,1280]:
    ctx=await b.new_context(viewport={'width':width,'height':1000},has_touch=engine!='firefox',reduced_motion='reduce');page=await ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
    page.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
+   await page.goto('http://localhost:8099/wiskunde/rekenhuis/');await page.wait_for_function("localStorage.getItem('rekenhuis_v1')!==null");await page.wait_for_load_state('networkidle')
    await page.goto('http://localhost:8099/wiskunde/rekenhuis/?gamingproef=1&gamingvoorbeeld=1');await page.wait_for_load_state('networkidle')
    original=await page.evaluate('Object.fromEntries(Object.entries(localStorage))')
    await page.goto('http://localhost:8099/wiskunde/rekenhuis/gaming-atelier.html');await page.wait_for_load_state('networkidle')

@@ -118,5 +118,17 @@
   },
   "designPR": 391,
   "merged": false,
-  "published": false
+  "published": false,
+  "ordinarySavePresentBeforeAtelier": true,
+  "gameCodeCommit": "c1406d6cb58e9eab2263a7f52300550a9dce32a3",
+  "gameCodeCI": [
+    {
+      "id": 42410430703,
+      "conclusion": "success"
+    },
+    {
+      "id": 42410430681,
+      "conclusion": "success"
+    }
+  ]
 }
