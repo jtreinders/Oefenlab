@@ -41,7 +41,13 @@ export function soort(s) {
 
 export async function maakSterren(houder, opties = {}) {
   const data = await fetch(opties.data || 'data/sterren.json').then(r => { if (!r.ok) throw new Error('data'); return r.json(); });
-  const S0 = data.sterren.map(([x, y, z, mag, absmag, ci, lum, spect, naam], i) => ({i, x, y, z, mag, absmag, ci, lum, spect, naam, d: Math.hypot(x, y, z)}));
+  const S0 = data.sterren.map(([x, y, z, mag, absmag, ci, lum, spect, naam, vx = 0, vy = 0, vz = 0], i) => ({i, x, y, z, vx, vy, vz, mag, absmag, ci, lum, spect, naam, d: Math.hypot(x, y, z)}));
+  /* Voyager 1 en 2: richting (RA/Dec, 2025), afstand eind 2026 (AE) en snelheid (AE per jaar) */
+  const AE_LJ = 1 / 63241.08;
+  const VOY = [['v1', 'Voyager 1', 17 + 15.8 / 60, 12.37, 173.1, 3.57], ['v2', 'Voyager 2', 20 + 14 / 60, -59.52, 142, 3.22]].map(([id, naam, ra, dec, ae, aeJ]) => {
+    const a = ra / 24 * 2 * Math.PI, d = dec * Math.PI / 180;
+    return {id, naam, ae, aeJ, dir: new THREE.Vector3(Math.cos(d) * Math.cos(a), Math.sin(d), -Math.cos(d) * Math.sin(a))};
+  });
 
   const canvas = document.createElement('canvas');
   canvas.className = 'cv3d'; canvas.setAttribute('role', 'img');
@@ -62,9 +68,9 @@ export async function maakSterren(houder, opties = {}) {
   controls.listenToKeyEvents(houder); controls.keyPanSpeed = 14;
 
   /* sterren als lichtpuntjes */
-  const n = S0.length, pos = new Float32Array(n * 3), kleur = new Float32Array(n * 3), maat = new Float32Array(n), zicht = new Float32Array(n);
+  const n = S0.length, snel = new Float32Array(n * 3), pos = new Float32Array(n * 3), kleur = new Float32Array(n * 3), maat = new Float32Array(n), zicht = new Float32Array(n);
   S0.forEach((s, i) => {
-    pos.set([s.x, s.y, s.z], i * 3);
+    pos.set([s.x, s.y, s.z], i * 3); snel.set([s.vx, s.vy, s.vz], i * 3);
     const c = s.naam === 'Zon' ? new THREE.Color(1, .93, .75) : kleurVan(temperatuur(s)); kleur.set([c.r, c.g, c.b], i * 3);
     s.kleur = '#' + c.getHexString();
     maat[i] = Math.min(26, Math.max(3, 5.5 + (4.8 - s.absmag) * 1.05));
@@ -75,10 +81,11 @@ export async function maakSterren(houder, opties = {}) {
   geo.setAttribute('kleur', new THREE.BufferAttribute(kleur, 3));
   geo.setAttribute('maat', new THREE.BufferAttribute(maat, 1));
   geo.setAttribute('zicht', new THREE.BufferAttribute(zicht, 1));
+  geo.setAttribute('snel', new THREE.BufferAttribute(snel, 3));
   const mat = new THREE.ShaderMaterial({
-    uniforms: {pr: {value: PR}},
-    vertexShader: `attribute vec3 kleur; attribute float maat; attribute float zicht; uniform float pr; varying vec3 vK; varying float vZ;
-      void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv;
+    uniforms: {pr: {value: PR}, tijd: {value: 0}},
+    vertexShader: `attribute vec3 kleur; attribute float maat; attribute float zicht; attribute vec3 snel; uniform float pr; uniform float tijd; varying vec3 vK; varying float vZ;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position + snel * tijd, 1.0); gl_Position = projectionMatrix * mv;
         float d = max(-mv.z, 0.0001); gl_PointSize = maat * pr * zicht * clamp(28.0 / d, 0.55, 2.2); vK = kleur; vZ = zicht; }`,
     fragmentShader: `varying vec3 vK; varying float vZ;
       void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
@@ -89,10 +96,28 @@ export async function maakSterren(houder, opties = {}) {
   const punten = new THREE.Points(geo, mat); scene.add(punten);
 
   /* hoogtelijnen: van elke ster naar het vlak */
-  const lp = [], lk = [];
-  S0.forEach(s => { if (s.ver || s.naam === 'Zon' || s.d > 20) return; lp.push(s.x, s.y, s.z, s.x, 0, s.z); const k = s.y >= 0 ? [.45, .55, .8] : [.55, .38, .38]; lk.push(...k, ...k); });
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(lk, 3));
+  const lijnSterren = S0.filter(s => !s.ver && s.naam !== 'Zon' && s.d <= 20), lp = new Float32Array(lijnSterren.length * 6), lk = [];
+  lijnSterren.forEach(s => { const k = s.y >= 0 ? [.45, .55, .8] : [.55, .38, .38]; lk.push(...k, ...k); });
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(lk, 3));
   const lijnen = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: .45})); scene.add(lijnen);
+  /* Voyagers: punt + spoor vanaf de zon */
+  const vGeo = new THREE.BufferGeometry(), vPos = new Float32Array(6); vGeo.setAttribute('position', new THREE.BufferAttribute(vPos, 3));
+  scene.add(new THREE.Points(vGeo, new THREE.PointsMaterial({color: 0x7ee0ff, size: 7, sizeAttenuation: false})));
+  const sGeo = new THREE.BufferGeometry(), sPos = new Float32Array(12); sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+  scene.add(new THREE.LineSegments(sGeo, new THREE.LineBasicMaterial({color: 0x7ee0ff, transparent: true, opacity: .6})));
+  const P = new THREE.Vector3();
+  function plek(id, uit = P) {                     // positie op het huidige moment
+    const vy = VOY.find(x => x.id === id);
+    if (vy) return uit.copy(vy.dir).multiplyScalar((vy.ae + vy.aeJ * T.tijd) * AE_LJ);
+    const s = S0[id]; return uit.set(s.x + s.vx * T.tijd, s.y + s.vy * T.tijd, s.z + s.vz * T.tijd);
+  }
+  function bijwerken() {
+    mat.uniforms.tijd.value = T.tijd;
+    lijnSterren.forEach((s, k) => { plek(s.i); lp.set([P.x, P.y, P.z, P.x, 0, P.z], k * 6); });
+    lg.attributes.position.needsUpdate = true;
+    VOY.forEach((vy, k) => { plek(vy.id); vPos.set([P.x, P.y, P.z], k * 3); sPos.set([0, 0, 0, P.x, P.y, P.z], k * 6); });
+    vGeo.attributes.position.needsUpdate = true; sGeo.attributes.position.needsUpdate = true;
+  }
 
   /* afstandsringen in het vlak */
   const ringen = new THREE.Group(); scene.add(ringen);
@@ -109,32 +134,41 @@ export async function maakSterren(houder, opties = {}) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lb3'; b.textContent = s.naam;
     b.onclick = () => kies(s.i); laag.append(b); L.push({s, el: b, bekend: !/^(Gliese|GJ|LHS|LP|G |Struve|Lacaille|Ross|Wolf|Kruger|EZ|Groombridge|Lalande)/.test(s.naam) || s.d < 9});
   }
+  for (const vy of VOY) { const b = document.createElement('button'); b.type = 'button'; b.className = 'lb3'; b.textContent = vy.naam; b.onclick = () => kies(vy.id); laag.append(b); L.push({vy, el: b}); }
   const RL = RINGEN.map(r => { const e = document.createElement('span'); e.className = 'lb3 afst'; e.textContent = `${r} lichtjaar`; laag.append(e); return {r, el: e}; });
 
-  const T = {namen: true, ringen: true, lijnen: true, ver: false, oog: false, focus: null, afstDoel: null, actief: false};
+  const T = {namen: true, ringen: true, lijnen: true, ver: false, oog: false, focus: null, afstDoel: null, actief: false, tijd: 0};
   function zichtbaarheid() {
     S0.forEach((s, i) => { zicht[i] = (s.ver && !T.ver) || (T.oog && s.mag > 6 && s.naam !== 'Zon') ? 0 : 1; });
     geo.attributes.zicht.needsUpdate = true;
     ringen.children.forEach(l => { l.visible = T.ringen && (l.userData.r <= 50 || T.ver); });
     lijnen.visible = T.lijnen && !T.oog;
   }
-  zichtbaarheid();
+  zichtbaarheid(); bijwerken();
 
   /* kiezen en volgen */
   function kies(i, stil) {
     T.focus = i;
-    if (i !== null && i !== undefined) {
+    const vy = VOY.find(x => x.id === i);
+    if (vy) { T.afstDoel = Math.max(0.012, plek(vy.id).length() * 1.2); L.forEach(o => o.el.classList.toggle('aan', o.vy === vy)); }
+    else if (i !== null && i !== undefined) {
       const s = S0[i];
       if (s.ver && !T.ver) { T.ver = true; zichtbaarheid(); opties.opVer && opties.opVer(true); }
       T.afstDoel = s.naam === 'Zon' ? 12 : Math.max(3, Math.min(40, s.d * .35));
-      L.forEach(o => o.el.classList.toggle('aan', o.s.i === i));
+      L.forEach(o => o.el.classList.toggle('aan', !!o.s && o.s.i === i));
     }
     if (!stil && opties.opKeuze) opties.opKeuze(info(i));
   }
   function info(i) {
     if (i === null || i === undefined) return null;
+    const vy = VOY.find(x => x.id === i);
+    if (vy) {
+      const p = plek(vy.id).clone(); let best = null, bd = 1e9;
+      for (const s of S0) { if (s.naam === 'Zon' || s.ver) continue; const d = plek(s.i).distanceTo(p); if (d < bd) { bd = d; best = s; } }
+      return {voyager: true, id: vy.id, naam: vy.naam, tijd: T.tijd, ae: vy.ae + vy.aeJ * T.tijd, lj: p.length(), dichtst: best ? (best.naam || 'een ster zonder naam') : '', dichtstD: bd};
+    }
     const s = S0[i];
-    return {i, naam: s.naam || 'Ster zonder naam', d: s.d, mag: s.mag, lum: s.lum, spect: s.spect, T: Math.round(temperatuur(s) / 100) * 100,
+    return {i, naam: s.naam || 'Ster zonder naam', d: s.d, dNu: plek(s.i).length(), tijd: T.tijd, mag: s.mag, lum: s.lum, spect: s.spect, T: Math.round(temperatuur(s) / 100) * 100,
       soort: soort(s), oog: s.mag <= 6, vertrok: s.d < JAAR ? Math.round(JAAR - s.d) : null, zon: s.naam === 'Zon'};
   }
   let vlucht = null;
@@ -164,11 +198,15 @@ export async function maakSterren(houder, opties = {}) {
   function labels() {
     const camD = camera.position.length();
     for (const o of L) {
-      const s = o.s, dicht = camera.position.distanceTo(v.set(s.x, s.y, s.z)) < 5;
-      const toon = o.s.i === T.focus || (T.namen && zicht[s.i] > 0 && (dicht || (s.ver ? s.mag < 1.6 || camD > 600 : (o.bekend && (s.d <= 12 || s.mag < 2.5 || camD < 25)))));
-      o.el.style.display = toon ? '' : 'none'; if (!toon) continue;
-      v.set(s.x, s.y, s.z); const d = camera.position.distanceTo(v); v.project(camera);
-      if (v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.1 || d < 0.05) { o.el.style.visibility = 'hidden'; continue; }
+      if (o.vy) { const toon = T.namen || T.focus === o.vy.id; o.el.style.display = toon ? '' : 'none'; if (!toon) continue; v.copy(plek(o.vy.id)); }
+      else {
+        const s = o.s, dicht = camera.position.distanceTo(plek(s.i, v)) < 5;
+        const toon = s.i === T.focus || (T.namen && zicht[s.i] > 0 && (dicht || (s.ver ? s.mag < 1.6 || camD > 600 : (o.bekend && (s.d <= 12 || s.mag < 2.5 || camD < 25)))));
+        o.el.style.display = toon ? '' : 'none'; if (!toon) continue;
+        plek(s.i, v);
+      }
+      const d = camera.position.distanceTo(v); v.project(camera);
+      if (v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.1 || d < 1e-4) { o.el.style.visibility = 'hidden'; continue; }
       o.el.style.visibility = 'visible';
       o.el.style.transform = `translate(${(v.x + 1) / 2 * W + 8}px,${(1 - v.y) / 2 * H - 22}px)`;
     }
@@ -189,7 +227,7 @@ export async function maakSterren(houder, opties = {}) {
       controls.target.lerpVectors(vlucht.vt, vlucht.doelT, e); camera.position.lerpVectors(vlucht.vc, vlucht.doelC, e);
       if (t >= 1) vlucht = null;
     } else if (T.focus !== null && T.focus !== undefined) {
-      const s = S0[T.focus], doel = new THREE.Vector3(s.x, s.y, s.z), k = RM ? 1 : Math.min(1, dt * 4);
+      const doel = plek(T.focus).clone(), k = RM ? 1 : Math.min(1, dt * 4);
       const oud = controls.target.clone(), nieuw = oud.clone().lerp(doel, k);
       camera.position.add(nieuw.clone().sub(oud)); controls.target.copy(nieuw);
       if (T.afstDoel) {
@@ -211,7 +249,7 @@ export async function maakSterren(houder, opties = {}) {
     if (!neer || Math.hypot(e.clientX - neer[0], e.clientY - neer[1]) > 5) return;
     const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
     let best = null, bd = 16;
-    for (const s of S0) { if (!zicht[s.i]) continue; v.set(s.x, s.y, s.z).project(camera); if (v.z > 1) continue;
+    for (const s of S0) { if (!zicht[s.i]) continue; plek(s.i, v).project(camera); if (v.z > 1) continue;
       const dx = (v.x + 1) / 2 * W - mx, dy = (1 - v.y) / 2 * H - my, d = Math.hypot(dx, dy); if (d < bd) { bd = d; best = s.i; } }
     if (best !== null) kies(best);
   });
@@ -221,9 +259,12 @@ export async function maakSterren(houder, opties = {}) {
   return {
     start() { if (T.actief) return; T.actief = true; vorige = performance.now(); maatZet(); id = requestAnimationFrame(stap); },
     stop() { T.actief = false; cancelAnimationFrame(id); },
-    kies(naamOfI) { const i = typeof naamOfI === 'number' ? naamOfI : (S0.find(s => s.naam === naamOfI) || {}).i; if (i !== undefined) kies(i); },
+    kies(naamOfI) { const vy = VOY.find(x => x.id === naamOfI || x.naam === naamOfI); if (vy) return kies(vy.id);
+      const i = typeof naamOfI === 'number' ? naamOfI : (S0.find(s => s.naam === naamOfI) || {}).i; if (i !== undefined) kies(i); },
+    zetTijd(j) { T.tijd = j; bijwerken(); if (!T.actief) teken(); if (T.focus !== null && opties.opKeuze) opties.opKeuze(info(T.focus)); },
+    get tijd() { return T.tijd; },
     beginbeeld, info, vanafZon, telling,
-    lijst: S0.filter(s => s.naam).map(s => ({i: s.i, naam: s.naam, d: s.d, ver: s.ver})),
+    lijst: [...VOY.map(x => ({i: x.id, naam: x.naam, d: 0, ver: false})), ...S0.filter(s => s.naam).map(s => ({i: s.i, naam: s.naam, d: s.d, ver: s.ver}))],
     zoom(f) { T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
     zetNamen(a) { T.namen = a; }, zetRingen(a) { T.ringen = a; zichtbaarheid(); }, zetLijnen(a) { T.lijnen = a; zichtbaarheid(); },
     zetVer(a) { T.ver = a; zichtbaarheid(); if (a && T.focus === null) vlieg(BEGIN.t.clone(), new THREE.Vector3(0, 900, 1700)); },

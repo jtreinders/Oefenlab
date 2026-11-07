@@ -5,6 +5,7 @@ Bron:     HYG-Database v4.1, https://github.com/astronexus/HYG-Database (CC BY-S
 Het uitvoerbestand is een bewerking en valt daarom ook onder CC BY-SA 4.0.
 
 Selectie: alle sterren tot 50 lichtjaar, plus heldere sterren met een naam (magnitude < 2,6) tot 5000 lichtjaar.
+Snelheden (vx, vy, vz) in lichtjaar per jaar, langs dezelfde assen; 0 als de snelheid niet bekend is.
 Coördinaten: lichtjaar, scène-assen (x = RA 0h, y = noordpool van de hemel, z = −(RA 6h)), dus het vlak y = 0 is het hemelequatorvlak.
 """
 import csv, json, sys, os
@@ -29,11 +30,13 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')):
     naam = {'Gliese 71': 'Tau Ceti', 'Gliese 820A': '61 Cygni A', 'Gliese 820B': '61 Cygni B', 'Ran': 'Epsilon Eridani (Ran)',
             'Gliese 280B': 'Procyon B', 'Gliese 244B': 'Sirius B'}.get(naam, naam)
     x, y, z = (getal(r[k], 0) * PC for k in ('x', 'y', 'z'))
+    vx, vy, vz = (getal(r['v' + k], 0) * PC for k in ('x', 'y', 'z'))   # lichtjaar per jaar
     rijen.append([round(x, 3), round(z, 3), round(-y, 3), round(mag, 2), round(getal(r['absmag'], 99), 2),
-                  round(getal(r['ci'], 0.65), 3), float('%.3g' % getal(r['lum'], 0)), (r['spect'] or '').strip()[:8], naam])
+                  round(getal(r['ci'], 0.65), 3), float('%.3g' % getal(r['lum'], 0)), (r['spect'] or '').strip()[:8], naam,
+                  round(vx, 7), round(vz, 7), round(-vy, 7)])
 rijen.sort(key=lambda s: s[0]**2 + s[1]**2 + s[2]**2)
 uit = os.path.join(os.path.dirname(__file__), '..', '..', 'site', 'natuurkunde', 'schaal-universum', 'data', 'sterren.json')
 json.dump({'bron': 'HYG-Database v4.1 (astronexus), CC BY-SA 4.0; bewerkt voor Oefenlab',
-           'velden': ['x', 'y', 'z', 'mag', 'absmag', 'ci', 'lum', 'spect', 'naam'], 'sterren': rijen},
+           'velden': ['x', 'y', 'z', 'mag', 'absmag', 'ci', 'lum', 'spect', 'naam', 'vx', 'vy', 'vz'], 'sterren': rijen},
           open(uit, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(rijen), 'sterren,', sum(1 for s in rijen if s[8]), 'met naam,', os.path.getsize(uit), 'bytes')
