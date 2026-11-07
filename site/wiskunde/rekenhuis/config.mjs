@@ -31,7 +31,9 @@ const gaming=[
  item('gaming-led','LED-verlichting',9,1,1,'lighting','gaming-led',110),
  item('gaming-rig','Simracecockpit',24,2,2,'equipment','gaming-rig',95),
  item('gaming-sofa','Gamingbank',18,2,1,'seating','gaming-sofa',65),
- item('gaming-wall-art','E-sports-wanddecoratie',10,2,1,'decor','gaming-wall-art',115,'wall')
+ item('gaming-wall-art','E-sports-wanddecoratie',10,2,1,'decor','gaming-wall-art',115,'wall'),
+ {...item('gaming-bed','Gamingbed',22,1,2,'sleep','gaming-bed',68),trial:'gaming'},
+ {...item('gaming-rug','Gamingvloerkleed',9,3,2,'decor','gaming-rug',3,'floor'),trial:'gaming'}
 ];
 const urban=[
  item('urban-desk','Industrieel bureau',16,2,1,'tables','urban-desk',86),
@@ -46,7 +48,7 @@ const urban=[
 ];
 export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.map(i=>({...i,style:'hardcore-gaming'})),...urban.map(i=>({...i,style:'urban-street'}))].map(i=>Object.freeze({
  ...i,kind:'furniture',locations:['indoor'],rotations:i.layer==='wall'?[0,3]:[0,1,2,3],variants:['standaard'],assetVersion:2,
- visual:{views:[0,1,2,3].map(r=>i.style==='urban-street'?`assets/urban-trial/${i.asset}-${r}.svg`:`assets/${i.asset}-${r}.svg`),size:{width:320,height:320},anchor:{x:160,y:180},
+ visual:{views:[0,1,2,3].map(r=>i.trial==='gaming'?`assets/gaming-trial/${i.asset}-${r}.svg`:i.style==='urban-street'?`assets/urban-trial/${i.asset}-${r}.svg`:`assets/${i.asset}-${r}.svg`),size:{width:320,height:320},anchor:{x:160,y:180},
  animation:i.category==='lighting'?{kind:'light',duration:1200}:null}
 }));
 catalog.push(...outdoorCatalog);

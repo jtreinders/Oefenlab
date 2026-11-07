@@ -5,6 +5,7 @@ export const visualProfiles=Object.freeze({'garden-4d':gardenAssets});
 export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0}={}){
  if(profile==='cozy-trial'&&item.style==='cozy-nature')return {href:`assets/cozy-trial/${item.asset}-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  if(profile==='cozy-trial'&&item.id==='garden-path')return {href:`assets/cozy-trial/cozy-garden-path-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
+ if(profile==='gaming-trial'&&item.style==='hardcore-gaming')return {href:`assets/gaming-trial/${item.asset}-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  const view=visualProfiles[profile]?.[item.id]?.[rotation];
  if(view)return view;
  const v=item.visual;

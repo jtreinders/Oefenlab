@@ -1,3 +1,4 @@
+import './gaming.test.mjs';
 import './urban-assets.test.mjs';
 import './urban-integration.test.mjs';
 import './cozy.test.mjs';

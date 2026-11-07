@@ -63,7 +63,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
  const room=board.world.rooms.find(r=>r.id===roomId),w=room.width,d=room.depth;
  svg.setAttribute('viewBox',`${300-d*40-100} -95 ${40*(w+d)+200} ${20*(w+d)+280}`);
  const urban=profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style);
- const architecture=urban||profile==='cozy-trial'&&style==='cozy-nature'
+ const architecture=profile==='gaming-trial'&&style==='hardcore-gaming'||urban||profile==='cozy-trial'&&style==='cozy-nature'
   ?roomShell(presentationRoom(room,profile,style),board.world,'room',profile)
   :room.x===undefined?roomSvg(style):roomShell(room,board.world);
  svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${architecture}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
@@ -82,8 +82,10 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
   const a=project(p.x,p.y),b=project(p.x+w,p.y),c=project(p.x+w,p.y+d),e=project(p.x,p.y+d);
   make('polygon',{points:objectHitPolygon(item,p),class:'object-hit'},g);
   make('polygon',{points:floorPolygon(p.x,p.y,w,d),class:'selection-ring'},g);
-  if(item.visual.animation?.kind==='light')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2,rx:42,ry:21,class:'light-glow',fill:style==='hardcore-gaming'?'#f5fcff':'#ffe3a0'},g);
+  if(item.visual.animation?.kind==='light')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2,rx:42,ry:21,class:'light-glow',fill:profile==='gaming-trial'&&style==='hardcore-gaming'?'#ff3947':style==='hardcore-gaming'?'#f5fcff':'#ffe3a0'},g);
+
   make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);
+  if(profile==='gaming-trial'&&item.id==='gaming-led'){const center=project(p.x+.5,p.y+.5);for(const width of [12,5,1.5])make('path',{d:`M${center.x} ${center.y-10}V${center.y-102}`,fill:'none',stroke:width===1.5?'#ffd0d5':'#ff3947','stroke-width':width,class:'light-glow'},g);}
  }
  if(instance&&preview){const item=product(instance.catalogId),v=resolveVisual(item,rotation,profile),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
   make('polygon',{points:floorPolygon(preview.x,preview.y,w,d),class:'ghost-base '+(preview.valid?'is-valid':'is-invalid')},group);

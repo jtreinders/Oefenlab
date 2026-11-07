@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {GAMING_KEY,loadGamingExample} from './gaming-review.js';
 import {factorText,multiplierBps} from './permanent-bonus.js';
 import {renderAlbum} from './album-ui.js';
 import {updateGame,receiveResult,mergeRewardHistory} from './transactions.js';
@@ -28,7 +29,9 @@ const urbanTrial=new URLSearchParams(location.search).get('urbanproef')==='1';
 const urbanExampleChoice=new URLSearchParams(location.search).get('urbanvoorbeeld');
 const urbanExample=urbanTrial&&!gardenTrial&&['1','atelier'].includes(urbanExampleChoice);
 const urbanAtelier=urbanExample&&urbanExampleChoice==='atelier';
-const profile=urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
+const gamingTrial=!urbanTrial&&!cozyTrial&&!gardenTrial&&new URLSearchParams(location.search).get('gamingproef')==='1';
+const gamingExample=gamingTrial&&new URLSearchParams(location.search).get('gamingvoorbeeld')==='1';
+const profile=gamingTrial?'gaming-trial':urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
 const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
 const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
 const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
@@ -36,8 +39,8 @@ const $=id=>document.getElementById(id);
 if(urbanTrial){const option=document.createElement('option');option.value='urban-street';option.textContent='Urban & Street';$('filter-style').append(option);$('room-style').querySelector('option[value="cozy-nature"]').textContent='Urban & Street';}
 
 let storage;try{storage=window.localStorage;}catch{}
-const loaded=urbanAtelier?loadUrbanAtelier(storage):urbanExample?loadUrbanExample(storage):gardenTrial?loadGardenTrial(storage):load(storage);
-const gameKey=urbanAtelier?URBAN_ATELIER_KEY:urbanExample?URBAN_DEMO_KEY:gardenTrial?GARDEN_KEY:KEY;
+const loaded=gamingExample?loadGamingExample(storage):urbanAtelier?loadUrbanAtelier(storage):urbanExample?loadUrbanExample(storage):gardenTrial?loadGardenTrial(storage):load(storage);
+const gameKey=gamingExample?GAMING_KEY:urbanAtelier?URBAN_ATELIER_KEY:urbanExample?URBAN_DEMO_KEY:gardenTrial?GARDEN_KEY:KEY;
 let state=loaded.state,writable=loaded.writable,selected=null,rotation=0,lastResult=null,externalChange=false;
 let expectedRaw;try{expectedRaw=storage.getItem(gameKey);}catch{}
 const shopProgress=document.createElement('p');shopProgress.id='shop-progress';shopProgress.className='shop-progress';shopProgress.setAttribute('role','status');shopProgress.textContent='Aankoop verwerken…';shopProgress.hidden=true;document.querySelector('main').before(shopProgress);
@@ -98,7 +101,7 @@ function openPanel(kind){
  if(location.hash==='#winkel')location.hash='';
  panel=panel===kind?null:kind;render();if(panel&&innerWidth<760)$('collection-panel').scrollIntoView({block:'nearest'});
 }
-function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return (urbanTrial||p.style!=='urban-street'||!!i.catalogId)&&(!gardenTrial||!outside()||gardenIds.includes(p.id))&&p.locations.includes(outside()?'outdoor':'indoor')&&($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
+function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return (!p.trial||gamingTrial||!!i.catalogId)&&(urbanTrial||p.style!=='urban-street'||!!i.catalogId)&&(!gardenTrial||!outside()||gardenIds.includes(p.id))&&p.locations.includes(outside()?'outdoor':'indoor')&&($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
 function renderLists(){
  $('collection-panel').hidden=!panel;$('builder-layout').classList.toggle('has-panel',!!panel);$('shop-panel').hidden=panel!=='shop';$('inventory-panel').hidden=panel!=='inventory';$('panel-title').textContent=panel==='inventory'?'Jouw inventaris':'Winkel';
  for(const [id,kind]of [['open-shop','shop'],['open-inventory','inventory']])$(id).setAttribute('aria-expanded',String(panel===kind));
@@ -177,11 +180,12 @@ function render(){
  document.querySelector('.coordinate-details').hidden=overview();
  document.querySelector('.coordinate-details > p').textContent=outside()?'Tab naar het perceel en gebruik de pijltjes. Enter of spatie plaatst het gekozen object. Rij en kolom horen bij de gekozen buitenkavel. Een project past alleen op een sportkavel. Tuinpaden mogen onder tuinmeubels liggen.':'Tab naar de vloer en gebruik de pijltjes. Enter of spatie plaatst je gekozen meubel. Je kunt ook de vakjes gebruiken. Wanddecoratie past aan een achterwand; een vloerkleed kan onder meubels liggen.';
  if(urbanTrial&&style==='cozy-nature')$('room-kicker').textContent='Urban & Street';
+ $('gaming-example').hidden=!gamingTrial;if(gamingTrial){$('gaming-example').href=gamingExample?'?gamingproef=1':'?gamingproef=1&gamingvoorbeeld=1';$('gaming-example').textContent=gamingExample?'Terug naar je eigen kamer':'Open Hardcore Gaming 2.0';}
  $('urban-example').hidden=!urbanTrial;$('urban-atelier').hidden=!urbanTrial;
  if(urbanTrial){$('urban-atelier').href=urbanAtelier?'?urbanproef=1&urbanvoorbeeld=1':'?urbanproef=1&urbanvoorbeeld=atelier';$('urban-atelier').textContent=urbanAtelier?'Open 6×6-voorbeeldkamer':'Open 6×8-atelier';}
  if(urbanTrial){$('urban-example').href=urbanExample?'?urbanproef=1':'?urbanproef=1&urbanvoorbeeld=1';$('urban-example').textContent=urbanExample?'Terug naar je eigen kamer':'Open ingerichte voorbeeldkamer';}
  $('garden-trial').hidden=!gardenTrial;
- $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial&&!urbanTrial;if(urbanTrial){$('visual-trial').querySelector('strong').textContent='Urban & Street · meubelproef';$('visual-trial').querySelector('p').textContent=urbanAtelier?'Een atelier van 6 bij 8 tegels om zelf te veranderen. Dit voorbeeld bewaart zijn eigen voortgang. Je gewone spel en de andere voorbeeldkamer blijven apart.':urbanExample?'Een ingerichte jongerenkamer om zelf te veranderen. Dit voorbeeld bewaart zijn eigen voortgang. Je gewone spel blijft apart.':'Baksteen, beton, hout en staal met losse Urban-meubels. Alleen zichtbaar via deze proeflink. Je voortgang wordt normaal bewaard.';}if(cozyTrial&&!urbanTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
+ $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial&&!urbanTrial&&!gamingTrial;if(gamingTrial){$('visual-trial').querySelector('strong').textContent='Hardcore Gaming 2.0 · visuele proef';$('visual-trial').querySelector('p').textContent=gamingExample?'Een ingerichte kamer met eigen voortgang. Je gewone spel blijft apart. Deze vormgeving is nog niet visueel goedgekeurd.':'Bekijk de nieuwe meubels en materialen. De ingerichte proefkamer bewaart zijn eigen voortgang. Deze vormgeving is nog niet visueel goedgekeurd.';}if(urbanTrial){$('visual-trial').querySelector('strong').textContent='Urban & Street · meubelproef';$('visual-trial').querySelector('p').textContent=urbanAtelier?'Een atelier van 6 bij 8 tegels om zelf te veranderen. Dit voorbeeld bewaart zijn eigen voortgang. Je gewone spel en de andere voorbeeldkamer blijven apart.':urbanExample?'Een ingerichte jongerenkamer om zelf te veranderen. Dit voorbeeld bewaart zijn eigen voortgang. Je gewone spel blijft apart.':'Baksteen, beton, hout en staal met losse Urban-meubels. Alleen zichtbaar via deze proeflink. Je voortgang wordt normaal bewaard.';}if(cozyTrial&&!urbanTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
  houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeCandidate||(treeTrial&&outside()&&zone().id==='garden-1'))treeThumbnails($('collection-panel'));renderSceneOnly();
  if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
  if(focusedObject)[...$('world').querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===focusedObject)?.focus({preventScroll:true});
