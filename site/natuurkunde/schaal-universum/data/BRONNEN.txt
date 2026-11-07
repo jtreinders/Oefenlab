@@ -5,6 +5,11 @@ Bewerkt voor Oefenlab met bronnen/schaal-universum/maak-sterren.py:
 selectie (tot 50 lichtjaar, plus heldere benoemde sterren tot 5000 lichtjaar),
 omgerekend naar lichtjaar, enkele namen in het Nederlands. Dit bewerkte bestand valt ook onder CC BY-SA 4.0.
 
+oogsterren.json
+Bron: dezelfde HYG-Database v4.1, CC BY-SA 4.0. Alle sterren met magnitude 6,0 of helderder (zonder de zon),
+omgerekend naar galactische coördinaten in 1000 lichtjaar vanaf de zon. Gemaakt met hetzelfde script.
+Dit bewerkte bestand valt ook onder CC BY-SA 4.0.
+
 lokalegroep.json
 Bron: Local Volume Database (A. B. Pace 2024), https://github.com/apace7/local_volume_database
 Licentie: CC0 1.0 (publiek domein). Aangevuld met de Melkweg, Andromeda (M31) en de Driehoeksnevel (M33).
