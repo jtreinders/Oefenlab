@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sgRichting = (sgl, sgb, d) => { const a = sgl * Math.PI / 180, b = sgb * Math.PI / 180;   // supergalactisch → scène
+export const sgRichting = (sgl, sgb, d) => { const a = sgl * Math.PI / 180, b = sgb * Math.PI / 180;   // supergalactisch → scène
   return new THREE.Vector3(Math.cos(b) * Math.cos(a), Math.sin(b), -Math.cos(b) * Math.sin(a)).multiplyScalar(d); };
 
 function puntMateriaal(PR, schaal, max = 5) {
@@ -31,10 +31,10 @@ function wolk(pts, kleuren, maten, mat) {
   g.setAttribute('maat', new THREE.Float32BufferAttribute(maten, 1));
   return new THREE.Points(g, mat);
 }
-function rnd(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+export function rnd(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
 
 /* gemeenschappelijke basis: renderer, camera, labels, kiezen, volgen */
-function basis(houder, opties, cfg) {
+export function basis(houder, opties, cfg) {
   const canvas = document.createElement('canvas'); canvas.className = 'cv3d'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', cfg.aria);
   const laag = document.createElement('div'); laag.className = 'lbl3d'; houder.append(canvas, laag);
   let renderer;
@@ -58,7 +58,7 @@ function basis(houder, opties, cfg) {
   let vlucht = null;
   function vlieg(doelT, doelC) { T.afstDoel = null; if (RM) { controls.target.copy(doelT); camera.position.copy(doelC); return; } vlucht = {t0: performance.now(), d: 1500, vt: controls.target.clone(), vc: camera.position.clone(), doelT, doelC}; }
   function kies(id, stil) { T.focus = id; const o = O.find(x => x.id === id); if (o) { T.afstDoel = o.afst; L.forEach(x => x.el.classList.toggle('aan', x.o.id === id)); } if (!stil && opties.opKeuze) opties.opKeuze(info(id)); }
-  function info(id) { const o = O.find(x => x.id === id); if (!o) return null; return {id, naam: o.naam, tekst: o.tekst, d: o.p.distanceTo(cfg.wij) * cfg.eenheid, groep: o.groep, soort: cfg.soort}; }
+  function info(id) { const o = O.find(x => x.id === id); if (!o) return null; return {id, naam: o.naam, tekst: o.tekst, d: o.p.distanceTo(cfg.wij) * cfg.eenheid, groep: o.groep, soort: cfg.soort, extra: o.extra}; }
   function beginbeeld() { T.focus = null; L.forEach(x => x.el.classList.remove('aan')); vlieg(cfg.begin.t.clone(), cfg.begin.c.clone()); opties.opKeuze && opties.opKeuze(null); }
   let W = 1, H = 1;
   function maatZet() { const b = houder.getBoundingClientRect(); W = Math.max(50, b.width); H = Math.max(50, b.height); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); }
@@ -94,7 +94,7 @@ function basis(houder, opties, cfg) {
     for (const o of O) { v.copy(o.p).project(camera); if (v.z > 1) continue; const d = Math.hypot((v.x + 1) / 2 * W - mx, (1 - v.y) / 2 * H - my); if (d < bd) { bd = d; best = o.id; } }
     if (best) kies(best);
   });
-  return {scene, camera, renderer, maatZet, teken, T, ringen, api: {
+  return {scene, camera, renderer, controls, maatZet, teken, T, ringen, RL, vlieg, api: {
     start() { if (T.actief) return; T.actief = true; vorige = performance.now(); maatZet(); id = requestAnimationFrame(stap); },
     stop() { T.actief = false; cancelAnimationFrame(id); },
     kies, beginbeeld, info,
