@@ -1,0 +1,6 @@
+sterren.json
+Bron: HYG-Database v4.1 (David Nash / astronexus), https://github.com/astronexus/HYG-Database
+Licentie: Creative Commons Naamsvermelding-GelijkDelen 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+Bewerkt voor Oefenlab met bronnen/schaal-universum/maak-sterren.py:
+selectie (tot 50 lichtjaar, plus heldere benoemde sterren tot 5000 lichtjaar),
+omgerekend naar lichtjaar, enkele namen in het Nederlands. Dit bewerkte bestand valt ook onder CC BY-SA 4.0.
