@@ -24,3 +24,5 @@ Schaal 1–5; dit zijn ontwerpbeoordelingen, geen automatische bewijzen. Volgord
 Prioriteit: (1) blokvormige stoffering en stoelrug, (2) losse apparatuur en ontbrekend bed/kleed, (3) vlak staal/glas, (4) kastvariatie, (5) donkere samenhangende architectuur en gericht licht, (6) leesbaarheid van kleine accessoires. Alle tien bestaande objecten zijn daadwerkelijk hertekend; de uitkomst staat naast de nulmeting in visuele-vergelijking.md.
 
 Lessen Urban 2–5: generator en output bytegelijk controleren; vlakdetails expliciet boven hun drager houden; kleden gebruiken de vloerlaag; raam/deur blijven uit bestaande geometrie volgen; nieuwe voorbeelden krijgen eigen opslag; geen rechthoek als enige stoffering; meet kosten na detaillering. De nieuwe Gaming-generator wijzigt geen Urban- of Cozy-bron of asset.
+
+Referentiehashes opnieuw geverifieerd: concept `7ac5fc23c71ab5e2b99a43e36668cb60392621883cf242d46a0cd1af19e1437a`; ZIP `cba3450c66144a7fd65e057f06fe308145fa950b95ac9e650a96672ada242bdd`. Losse bureau-, stoel- en drieschermenreferenties zijn ook rechtstreeks naast de nieuwe aanzichten bekeken.

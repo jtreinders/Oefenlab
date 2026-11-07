@@ -1,0 +1,90 @@
+{
+  "baseline": "d9d398be01f265c7af5026dd17afd9f9d69b29ed",
+  "productionCommit": "37e535b",
+  "tests": {
+    "model": {
+      "exit": 0,
+      "logTail": [
+        "\u2139 tests 105",
+        "\u2139 suites 0",
+        "\u2139 pass 105",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0",
+        "\u2139 todo 0",
+        "\u2139 duration_ms 151892.038607"
+      ]
+    },
+    "browser": {
+      "exit": 0,
+      "logTail": [
+        "Opstart: munten v\u00f3\u00f3r eerste opslag, bevestigde save en bytegelijk herstel zonder vaste wachttijd",
+        "4D 375px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde",
+        "4D 390px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde",
+        "4D 430px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde",
+        "4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde",
+        "4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde",
+        "4D: geblokkeerde opslag blijft speelbaar en exporteerbaar",
+        "Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken."
+      ]
+    },
+    "5a": {
+      "exit": 0,
+      "logTail": [
+        "Afgebroken reeks ontvangt geen munten",
+        "quota: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen",
+        "locks: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen",
+        "corrupt: geen onbevestigde munten; waar herstelbaar werkt opnieuw overdragen",
+        "Meerdere tabbladen en stale huis-tab: geen dubbele bonnen of overschreven beloning",
+        "Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol",
+        "Twee echte ontvangers tegelijk: exact \u00e9\u00e9n betaling",
+        "Geen consolefouten, externe verzoeken, 404 of runtime-.mjs; fout MIME bewust actief."
+      ]
+    },
+    "5b": {
+      "exit": 0,
+      "logTail": [
+        "{\"mode\":\"silent\",\"stage\":\"retry-bevestigd\",\"browserErrors\":[],\"status\":\"\u2713 Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus \u00d71: +0 munten. Tijdelijke booster: +0 munten. Deze extra\u2019s zijn apart over de antwoordbasis berekend.\",\"receipts\":[{\"requestId\":\"1b23b1b1-c5a1-4f44-ba4f-0750f985ad77\",\"sessionId\":\"c9099d69-b138-4622-a7a6-a3b954fec2ee\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"},{\"requestId\":\"e9aade2b-db69-4b83-9185-18ea86c23fef\",\"sessionId\":\"c9099d69-b138-4622-a7a6-a3b954fec2ee\",\"ok\":true,\"alreadyProcessed\":false,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"c9099d69-b138-4622-a7a6-a3b954fec2ee\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+        "{\"mode\":\"silent\",\"stage\":\"herladen\",\"browserErrors\":[],\"status\":\"\u2713 Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus \u00d71: +0 munten. Tijdelijke booster: +0 munten. Deze extra\u2019s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten \u00e9\u00e9n keer.\",\"receipts\":[{\"requestId\":\"c944f3dd-308b-4849-a9b3-27662a3bfe73\",\"sessionId\":\"c9099d69-b138-4622-a7a6-a3b954fec2ee\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"c9099d69-b138-4622-a7a6-a3b954fec2ee\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+        "silent: geen succes zonder leesbewijs; herstel en retry exact \u00e9\u00e9n bon / 30 verdiend",
+        "{\"mode\":\"readback\",\"stage\":\"mislukte-poging\",\"browserErrors\":[],\"status\":\"! Beloning niet bevestigd. Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond. Klik op Probeer overdracht opnieuw. Lukt dat niet? Bewaar resultaten als JSON voordat je een nieuwe reeks start. Vraag je docent om hulp; dit bestand kan in Rekenhuis bij Bewaren & meenemen worden ingelezen.\",\"receipts\":[{\"requestId\":\"199de01b-1f6b-4653-9b03-73e9c7c81d24\",\"sessionId\":\"cb8a98ba-01de-4ebe-a9c0-35996ed1c399\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"cb8a98ba-01de-4ebe-a9c0-35996ed1c399\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+        "{\"mode\":\"readback\",\"stage\":\"retry-bevestigd\",\"browserErrors\":[],\"status\":\"\u2713 Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus \u00d71: +0 munten. Tijdelijke booster: +0 munten. Deze extra\u2019s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten \u00e9\u00e9n keer.\",\"receipts\":[{\"requestId\":\"199de01b-1f6b-4653-9b03-73e9c7c81d24\",\"sessionId\":\"cb8a98ba-01de-4ebe-a9c0-35996ed1c399\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"},{\"requestId\":\"8a4af678-49b1-4db9-b716-cfc5103abcc4\",\"sessionId\":\"cb8a98ba-01de-4ebe-a9c0-35996ed1c399\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"cb8a98ba-01de-4ebe-a9c0-35996ed1c399\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+        "{\"mode\":\"readback\",\"stage\":\"herladen\",\"browserErrors\":[],\"status\":\"\u2713 Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus \u00d71: +0 munten. Tijdelijke booster: +0 munten. Deze extra\u2019s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten \u00e9\u00e9n keer.\",\"receipts\":[{\"requestId\":\"772bbc23-6558-46ed-9734-5c9b2cb37c60\",\"sessionId\":\"cb8a98ba-01de-4ebe-a9c0-35996ed1c399\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"cb8a98ba-01de-4ebe-a9c0-35996ed1c399\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+        "readback: geen succes zonder leesbewijs; herstel en retry exact \u00e9\u00e9n bon / 30 verdiend",
+        "Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes."
+      ]
+    },
+    "gaming": {
+      "exit": 0,
+      "logTail": [
+        "chromium 390 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "chromium 768 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "chromium 1280 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "Geen console- of HTTP-fouten."
+      ]
+    },
+    "firefox": {
+      "exit": 0,
+      "logTail": [
+        "firefox 390 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "firefox 768 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "firefox 1280 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "Geen console- of HTTP-fouten."
+      ]
+    }
+  },
+  "rekenlab": {
+    "passed": 185,
+    "failed": 0,
+    "suite": "snel.sh"
+  },
+  "webkit": {
+    "status": "blocked",
+    "reason": "missing system libraries; launch attempted"
+  },
+  "assets": {
+    "views": 48,
+    "bounds": "all within original 320x320 frame",
+    "reproduction": "generate-gaming.mjs --check passed"
+  }
+}

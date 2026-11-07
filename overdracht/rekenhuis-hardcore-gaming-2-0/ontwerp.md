@@ -21,3 +21,5 @@ De bestaande 80×40-isometrie kan scherpe constructie, materiaalranden en geomet
 **Hybride vervolgvoorstel, niet geïmplementeerd:** proef eerst stoel en bank met vier samenhangende transparante rasteraanzichten en dezelfde SVG-ankers/voetafdrukken. Vergelijk WebP/PNG bij 320 en 640 pixels op materiaal, silhouet, randkwaliteit, decodeertijd en bytes. De aangeleverde PNG-uitsneden zijn door achtergrond, ontbrekende achteraanzichten en ontbrekende ankers ongeschikt als directe vervanging. Een volledige rasteruitrol is in deze PR niet stilzwijgend ingevoerd. Er is geen vergelijkende rasterbenchmark uitgevoerd; SVG-superioriteit wordt niet geclaimd.
 
 Open PR's bij start: #370/#348–350 Rekenlab, #308–310 Weerlab. Geen Rekenhuis-voorganger. Actuele main wordt vóór oplevering opnieuw gecontroleerd. De proef wijzigt alleen Rekenhuis, bijbehorende tests en overdracht.
+
+PR: [#390](https://github.com/jtreinders/Oefenlab/pull/390), proef ter technische beoordeling; nog niet visueel goedgekeurd. Main op 7 november opnieuw gecontroleerd: nog steeds `d9d398b`, geen nieuwe Rekenhuis-afhankelijkheden.

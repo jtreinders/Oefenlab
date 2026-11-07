@@ -3,25 +3,25 @@
     "timings": [
       {
         "width": 390,
-        "loadMs": 1014,
-        "renderMs": 9.703333333332557,
-        "rotateMoveMs": 10.380000000000775,
+        "loadMs": 117,
+        "renderMs": 1.06333333333799,
+        "rotateMoveMs": 0.7833333333333333,
         "domElements": 207,
         "objects": 10
       },
       {
         "width": 768,
-        "loadMs": 380.0999999999767,
-        "renderMs": 19.120000000003106,
-        "rotateMoveMs": 16.303333333336436,
+        "loadMs": 95.60000000009313,
+        "renderMs": 0.7100000000015522,
+        "rotateMoveMs": 0.8466666666635623,
         "domElements": 207,
         "objects": 10
       },
       {
         "width": 1280,
-        "loadMs": 510.4000000000233,
-        "renderMs": 5.7800000000007765,
-        "rotateMoveMs": 2.7133333333341096,
+        "loadMs": 177.20000000018626,
+        "renderMs": 0.93666666666201,
+        "rotateMoveMs": 0.8766666666682189,
         "domElements": 207,
         "objects": 10
       }
@@ -41,27 +41,65 @@
     "timings": [
       {
         "width": 390,
-        "loadMs": 372.0999999999767,
-        "renderMs": 7.236666666665891,
-        "rotateMoveMs": 8.143333333334885,
+        "loadMs": 150.29999999981374,
+        "renderMs": 1.1699999999953434,
+        "rotateMoveMs": 1.0299999999968956,
         "domElements": 266,
         "objects": 10
       },
       {
         "width": 768,
-        "loadMs": 724.9000000000233,
-        "renderMs": 16.293333333331006,
-        "rotateMoveMs": 13.133333333333333,
+        "loadMs": 168.30000000004657,
+        "renderMs": 0.9066666666651144,
+        "rotateMoveMs": 1.0166666666666666,
         "domElements": 266,
         "objects": 10
       },
       {
         "width": 1280,
-        "loadMs": 610,
-        "renderMs": 8.740000000002329,
-        "rotateMoveMs": 5.85,
+        "loadMs": 106.10000000009313,
+        "renderMs": 1.0066666666651145,
+        "rotateMoveMs": 0.9100000000015522,
         "domElements": 266,
         "objects": 10
+      }
+    ],
+    "existingAssets": {
+      "bytes": 430965,
+      "elements": 3252,
+      "views": 40
+    },
+    "allGamingAssets": {
+      "bytes": 482868,
+      "elements": 3676,
+      "views": 48
+    }
+  },
+  "proef12": {
+    "timings": [
+      {
+        "width": 390,
+        "loadMs": 92.19999999995343,
+        "renderMs": 1.2133333333379899,
+        "rotateMoveMs": 1.4,
+        "domElements": 353,
+        "objects": 12
+      },
+      {
+        "width": 768,
+        "loadMs": 117,
+        "renderMs": 1.3399999999984478,
+        "rotateMoveMs": 1.41333333333799,
+        "domElements": 353,
+        "objects": 12
+      },
+      {
+        "width": 1280,
+        "loadMs": 93.69999999995343,
+        "renderMs": 1.2066666666651145,
+        "rotateMoveMs": 1.1933333333348854,
+        "domElements": 353,
+        "objects": 12
       }
     ],
     "existingAssets": {
