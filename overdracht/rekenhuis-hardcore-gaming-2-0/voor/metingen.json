@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "render30": 79.60000000009313,
+    "overflow": false,
+    "errors": [
+      "Cannot read properties of null (reading 'firstChild')"
+    ]
+  },
+  {
+    "width": 768,
+    "render30": 106.5,
+    "overflow": false,
+    "errors": [
+      "Cannot read properties of null (reading 'firstChild')"
+    ]
+  },
+  {
+    "width": 1280,
+    "render30": 72.29999999993015,
+    "overflow": false,
+    "errors": [
+      "Cannot read properties of null (reading 'firstChild')"
+    ]
+  }
+]
