@@ -77,6 +77,25 @@ de bestaande **maandkern**, geen gewijzigde dagkern.
    genoemde misinterpretaties. Geen GO op grond van fictieve leerlinguitkomsten.
 5. Herbeoordeel daarna per regio de acceptatiepoorten vóór reguliere activering.
 
-Exacte PR, actuele-maincontrole en uitgevoerde regressies worden bij de
-definitieve oplevering hieronder vastgelegd. Tot die controle is dit rapport
-geen merge- of vrijgavebewijs.
+## Oplevering en controles
+
+[PR #384](https://github.com/jtreinders/Oefenlab/pull/384) bevat deze volledige
+ronde. Uitgangspunt en opnieuw gecontroleerde main: `f404168`. De open PR's
+#308–#310 betreffen beeldarchief/beeldkwaliteit en zijn geen voorganger van deze
+modelvalidatie. #348–#350/#370 betreffen Rekenlab; #382 een ander lab. Geen
+inhoudelijke afhankelijkheid of overlap met de negen gewijzigde bestanden.
+
+- Alle zestien bestaande relevante Node-testbestanden: 89 tests geslaagd,
+  inclusief de vier nieuwe A4f-regressies via `regionaal-water.mjs`.
+- De oorspronkelijke kern rapporteert daarnaast 1241 eigen controles; deze
+  controle-eenheid wordt niet bij Node-tests opgeteld.
+- `a4f-gevoeligheid.mjs --check`: ruwe uitvoer exact reproduceerbaar.
+- `python3 bronnen/weerlab/tests/structure.py`: in orde, bron/site gelijk.
+- `python3 tools/controleer.py`: geen fouten, alleen bestaande Meetlab-melding.
+- `git diff --check`: geen witruimtefouten.
+
+Geen browserproeven uitgevoerd: geen browsercode gewijzigd en geen expliciet
+browserverzoek in deze opdracht (conform AGENTS.md). Geen fysieke apparaten,
+echte leerlingen, lokale ET/Q/SWE-validatie of productiepublicatie geclaimd.
+De definitieve GitHub-CI- en mergestatus zijn via PR #384 te controleren;
+conceptjobs of overgeslagen jobs gelden niet als geslaagde controle.
