@@ -8,6 +8,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {maakMarkering} from './markering.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const JAAR = new Date().getFullYear();
@@ -217,7 +218,8 @@ export async function maakSterren(houder, opties = {}) {
       o.el.style.visibility = 'visible'; o.el.style.transform = `translate(${(v.x + 1) / 2 * W}px,${(1 - v.y) / 2 * H}px)`;
     }
   }
-  function teken() { labels(); renderer.render(scene, camera); }
+  const mark = maakMarkering(laag); mark.zet(new THREE.Vector3(), 30 * AE_LJ, 'Zonnestelsel tot Neptunus (60 AE breed)');
+  function teken() { labels(); mark.teken(camera, W, H); renderer.render(scene, camera); }
   let vorige = performance.now(), id = 0;
   function stap(nu) {
     if (!T.actief) return;
@@ -269,6 +271,7 @@ export async function maakSterren(houder, opties = {}) {
     zetNamen(a) { T.namen = a; }, zetRingen(a) { T.ringen = a; zichtbaarheid(); }, zetLijnen(a) { T.lijnen = a; zichtbaarheid(); },
     zetVer(a) { T.ver = a; zichtbaarheid(); if (a && T.focus === null) vlieg(BEGIN.t.clone(), new THREE.Vector3(0, 900, 1700)); },
     zetOog(a) { T.oog = a; zichtbaarheid(); },
+    zetVorige(a) { mark.aan(a); if (!T.actief) teken(); },
     get toestand() { return {namen: T.namen, ringen: T.ringen, lijnen: T.lijnen, ver: T.ver, oog: T.oog}; },
     get focus() { return T.focus; }
   };

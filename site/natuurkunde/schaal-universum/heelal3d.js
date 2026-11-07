@@ -120,6 +120,7 @@ export async function maakHeelal(houder, opties = {}) {
     ringen: [[1, '1 miljard lichtjaar'], [10, '10 miljard lichtjaar'], [RAND, '46,5 miljard lichtjaar']]};
   const b = basis(houder, opties, CFG);
   const RL0 = b.RL.map(x => x.p.clone());
+  b.mark.zet(O[1].p, () => .26 * Math.max(S.a, 2e-6), 'Laniakea (ongeveer 520 miljoen lichtjaar breed)');
   const PR = b.renderer.getPixelRatio();
   const heel = new THREE.Group(); b.scene.add(heel);
   const S = {jaar: NU, a: 1, cmb: true};
