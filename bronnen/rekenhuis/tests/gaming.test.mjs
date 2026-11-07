@@ -10,7 +10,7 @@ import {reward} from '../../../site/wiskunde/rekenhuis/rewards.mjs';
 import {simulate} from '../../../site/wiskunde/rekenhuis/results.mjs';
 import {buy} from '../../../site/wiskunde/rekenhuis/shop.mjs';
 import {place,store,fits} from '../../../site/wiskunde/rekenhuis/world.mjs';
-import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
+import {roomShell,presentationRoom} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
 import {orderedInstances} from '../../../site/wiskunde/rekenhuis/renderer.mjs';
 const old=JSON.parse(readFileSync(new URL('../../../overdracht/rekenhuis-hardcore-gaming-2-0/contracten.json',import.meta.url)));
 test('Gaming: bestaande productcontracten en voorbeelden blijven intact',()=>{
@@ -34,6 +34,7 @@ test('Gaming: alle artikelen kopen/draaien/opbergen, vloerlaag en export/import'
  const rug2=buy(s,'gaming-rug');assert.equal(fits(s,s.inventory.find(i=>i.id===rug2),'room-1',1,1,0),false);
 });
 test('Gaming: proefkamer en foutopslag raken gewone saves niet',()=>{
+ const original={id:'r',width:6,depth:6};const presented=presentationRoom(original,'gaming-trial','hardcore-gaming');assert.equal(presented.wallFinish,'charcoal');assert.equal(original.wallFinish,undefined);
  const s=gamingReviewState();assert.equal(s.inventory.length,12);assert.deepEqual(importGame(exportGame(s)),s);
  const room=s.world.rooms.find(r=>r.id===s.design.house.roomId);assert.deepEqual([room.width,room.depth],[6,8]);
  const read=[];const storage={getItem(k){read.push(k);return null;}};assert.equal(loadGamingExample(storage).writable,true);assert.deepEqual(read,[GAMING_KEY]);

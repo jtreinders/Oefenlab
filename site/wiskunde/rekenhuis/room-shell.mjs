@@ -6,6 +6,7 @@ const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
 const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
 // Alleen een presentatiekopie: opgeslagen stijlen en oude saves blijven intact.
 export function presentationRoom(room,profile,style=room.style){
+ if(profile==='gaming-trial'&&style==='hardcore-gaming')return {...room,style,floorFinish:room.floorFinish??'dark',wallFinish:room.wallFinish??'charcoal'};
  return {...room,style:profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style)?'urban-street':style};
 }
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
