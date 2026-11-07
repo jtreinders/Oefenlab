@@ -1,5 +1,17 @@
 # Weerlab — bron, bouwen en controleren
 
+## A4f — regionale validatie en gevoeligheid
+
+`node --test bronnen/weerlab/tests/a4f-gevoeligheid.mjs` controleert de acht
+profielen met afzonderlijke variabelen, combinaties, fasegrenzen en doorlopende dooi.
+Deze regressies draaien ook via de bestaande ingang `tests/regionaal-water.mjs`.
+`node bronnen/weerlab/tests/a4f-gevoeligheid.mjs --write` vernieuwt uitsluitend
+`overdracht/weerlab/fase-a4f/resultaten.json`; `--check` controleert reproduceerbaarheid.
+Geen netwerk nodig: de maandvergelijking gebruikt de vastgelegde A4e-bronrespons.
+Methode, bronregister, onzekerheden en regionale besluiten staan in
+`overdracht/weerlab/fase-a4f/EINDRAPPORT.md`. Geen wijziging van profielen,
+rekenkern, gewone route of publicatie.
+
 Stand: normale route fase 2; **A3-waterkringloop met A3.1-landschap in proefmodus** via `?proef=landschap`. Zie `overdracht/weerlab/fase-a3/LEESMIJ.md` en `overdracht/weerlab/fase-a3-1/implementatie/LEESMIJ.md` voor afbakening en resultaten. Publicatiekopie: `site/aardrijkskunde/weerlab/`. Ontwerp: `overdracht/weerlab/`.
 
 Geen npm, geen framework, geen bouwstap op de hosting. Node is alleen nodig om de tests te draaien.
