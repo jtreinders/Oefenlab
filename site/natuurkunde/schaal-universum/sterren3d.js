@@ -142,7 +142,7 @@ export async function maakSterren(houder, opties = {}) {
     S0.forEach((s, i) => { zicht[i] = (s.ver && !T.ver) || (T.oog && s.mag > 6 && s.naam !== 'Zon') ? 0 : 1; });
     geo.attributes.zicht.needsUpdate = true;
     ringen.children.forEach(l => { l.visible = T.ringen && (l.userData.r <= 50 || T.ver); });
-    lijnen.visible = T.lijnen && !T.oog;
+    lijnen.visible = T.lijnen && !T.oog && T.tijd <= 1e5;   // na lange tijd staan de sterren te ver uit elkaar
   }
   zichtbaarheid(); bijwerken();
 
@@ -261,7 +261,7 @@ export async function maakSterren(houder, opties = {}) {
     stop() { T.actief = false; cancelAnimationFrame(id); },
     kies(naamOfI) { const vy = VOY.find(x => x.id === naamOfI || x.naam === naamOfI); if (vy) return kies(vy.id);
       const i = typeof naamOfI === 'number' ? naamOfI : (S0.find(s => s.naam === naamOfI) || {}).i; if (i !== undefined) kies(i); },
-    zetTijd(j) { T.tijd = j; bijwerken(); if (!T.actief) teken(); if (T.focus !== null && opties.opKeuze) opties.opKeuze(info(T.focus)); },
+    zetTijd(j) { T.tijd = j; bijwerken(); zichtbaarheid(); if (!T.actief) teken(); if (T.focus !== null && opties.opKeuze) opties.opKeuze(info(T.focus)); },
     get tijd() { return T.tijd; },
     beginbeeld, info, vanafZon, telling,
     lijst: [...VOY.map(x => ({i: x.id, naam: x.naam, d: 0, ver: false})), ...S0.filter(s => s.naam).map(s => ({i: s.i, naam: s.naam, d: s.d, ver: s.ver}))],
