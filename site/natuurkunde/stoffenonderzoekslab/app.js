@@ -234,6 +234,6 @@ $('#activity').addEventListener('input',e=>{if(tab!=='Vrij proberen'||!s.researc
 
 if(tab==='Vrij proberen')restoreLab();
 render();
-function fixReturn(){const a=document.querySelector('.wrap>a');if(!a)return false;const url=new URL(a.href);url.hash='scheikunde';a.href=url.href;a.style.fontSize='17px';a.style.minHeight='44px';return true;}
+function fixReturn(){const a=document.querySelector('.wrap>a');if(!a)return false;const url=new URL(a.href);url.hash='vak-scheikunde';a.href=url.href;a.textContent='← Terug naar Scheikunde';a.style.fontSize='17px';a.style.minHeight='44px';return true;}
 if(!fixReturn()){const backObserver=new MutationObserver(()=>{if(fixReturn())backObserver.disconnect();});backObserver.observe($('.wrap'),{childList:true});}
 
