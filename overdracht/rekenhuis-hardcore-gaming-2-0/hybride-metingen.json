@@ -1,0 +1,42 @@
+{
+  "gaming-chair": {
+    "svg": {
+      "bytes": 97229,
+      "medianFourDecodeMs": 0.10000000009313226,
+      "firstFourDecodeMs": 42,
+      "drawFourMs": 0.5129999999981374
+    },
+    "png": {
+      "bytes": 168830,
+      "medianFourDecodeMs": 0.8000000000465661,
+      "firstFourDecodeMs": 48.60000000009313,
+      "drawFourMs": 0.015
+    },
+    "webp": {
+      "bytes": 45042,
+      "medianFourDecodeMs": 1.2000000001862645,
+      "firstFourDecodeMs": 73.10000000009313,
+      "drawFourMs": 0.01699999999953434
+    }
+  },
+  "gaming-sofa": {
+    "svg": {
+      "bytes": 74138,
+      "medianFourDecodeMs": 0.09999999986030161,
+      "firstFourDecodeMs": 20.399999999906868,
+      "drawFourMs": 0.22699999999953435
+    },
+    "png": {
+      "bytes": 280129,
+      "medianFourDecodeMs": 0.2999999998137355,
+      "firstFourDecodeMs": 27.5999999998603,
+      "drawFourMs": 0.02199999999953434
+    },
+    "webp": {
+      "bytes": 44798,
+      "medianFourDecodeMs": 0.30000000004656613,
+      "firstFourDecodeMs": 55.300000000046566,
+      "drawFourMs": 0.011999999999534338
+    }
+  }
+}

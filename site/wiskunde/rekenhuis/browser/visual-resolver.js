@@ -2,9 +2,10 @@
 // Pure presentatiekeuze. Geen spelregels, opslag of DOM-nabewerking.
 import {gardenAssets} from './visual-assets.js';
 export const visualProfiles=Object.freeze({'garden-4d':gardenAssets});
-export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0}={}){
+export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0,vector=false}={}){
  if(profile==='cozy-trial'&&item.style==='cozy-nature')return {href:`assets/cozy-trial/${item.asset}-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  if(profile==='cozy-trial'&&item.id==='garden-path')return {href:`assets/cozy-trial/cozy-garden-path-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
+ if(profile==='gaming-trial'&&!vector&&['gaming-chair','gaming-sofa'].includes(item.id))return {href:`assets/gaming-hybrid/${item.id}-${rotation}.webp`,size:item.visual.size,anchor:item.visual.anchor};
  if(profile==='gaming-trial'&&item.style==='hardcore-gaming')return {href:`assets/gaming-trial/${item.asset}-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  const view=visualProfiles[profile]?.[item.id]?.[rotation];
  if(view)return view;

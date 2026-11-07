@@ -1,0 +1,110 @@
+{
+  "voor": {
+    "timings": [
+      {
+        "width": 390,
+        "loadMs": 233.39999999990687,
+        "renderMs": 2.8066666666651146,
+        "rotateMoveMs": 1.8833333333333333,
+        "domElements": 266,
+        "objects": 10
+      },
+      {
+        "width": 768,
+        "loadMs": 263.5,
+        "renderMs": 2.4,
+        "rotateMoveMs": 1.8233333333317812,
+        "domElements": 266,
+        "objects": 10
+      },
+      {
+        "width": 1280,
+        "loadMs": 171.0999999998603,
+        "renderMs": 1.9,
+        "rotateMoveMs": 1.68666666666201,
+        "domElements": 266,
+        "objects": 10
+      }
+    ],
+    "existingAssets": {
+      "bytes": 430965,
+      "views": 40
+    },
+    "allGamingAssets": {
+      "bytes": 482868,
+      "views": 48
+    }
+  },
+  "na": {
+    "timings": [
+      {
+        "width": 390,
+        "loadMs": 174.20000000018626,
+        "renderMs": 1.6966666666713233,
+        "rotateMoveMs": 1.7466666666635622,
+        "domElements": 268,
+        "objects": 10
+      },
+      {
+        "width": 768,
+        "loadMs": 159.19999999995343,
+        "renderMs": 1.8533333333364377,
+        "rotateMoveMs": 1.6166666666666667,
+        "domElements": 268,
+        "objects": 10
+      },
+      {
+        "width": 1280,
+        "loadMs": 207.5,
+        "renderMs": 2.560000000001552,
+        "rotateMoveMs": 1.6699999999953434,
+        "domElements": 268,
+        "objects": 10
+      }
+    ],
+    "existingAssets": {
+      "bytes": 385544,
+      "views": 40
+    },
+    "allGamingAssets": {
+      "bytes": 471136,
+      "views": 48
+    }
+  },
+  "proef12": {
+    "timings": [
+      {
+        "width": 390,
+        "loadMs": 158,
+        "renderMs": 2.0766666666682188,
+        "rotateMoveMs": 2.0900000000062087,
+        "domElements": 355,
+        "objects": 12
+      },
+      {
+        "width": 768,
+        "loadMs": 232.30000000004657,
+        "renderMs": 2.316666666666667,
+        "rotateMoveMs": 2.3399999999984478,
+        "domElements": 355,
+        "objects": 12
+      },
+      {
+        "width": 1280,
+        "loadMs": 199.80000000004657,
+        "renderMs": 2.1166666666666667,
+        "rotateMoveMs": 2.1300000000046566,
+        "domElements": 355,
+        "objects": 12
+      }
+    ],
+    "existingAssets": {
+      "bytes": 385544,
+      "views": 40
+    },
+    "allGamingAssets": {
+      "bytes": 471136,
+      "views": 48
+    }
+  }
+}

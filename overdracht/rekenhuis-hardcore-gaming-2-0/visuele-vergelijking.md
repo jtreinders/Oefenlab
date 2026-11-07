@@ -1,3 +1,5 @@
+> Historie: dit document beschrijft de eerste ronde. Zie de [verdiepingsvergelijking](verdieping-vergelijking.html), [nieuwe beoordeling](visuele-beoordeling-verdieping.md) en [vervolgronde](vervolgronde.md) voor de actuele status.
+
 # Visuele vergelijking
 
 **Niet visueel goedgekeurd.** De nieuwe kamer is rijker en vollediger, maar haalt voor de meeste materialen/lichtcompositie nog geen 4. De goedgekeurde JPG blijft de meetlat; nette vectorgeometrie is geen bewijs van conceptkwaliteit.

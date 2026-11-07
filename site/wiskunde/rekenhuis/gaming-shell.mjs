@@ -15,7 +15,7 @@ export function gamingArchitecture(room,base,prefix){
   boards+=`<polygon points="${[p(x,y),p(end,y),p(end,edge),p(x,edge)].join(' ')}" fill="${tone}" stroke="#1b222a" stroke-width=".65"/><path d="M${p(x+.06,y+.07)}L${p(end-.07,y+.07)}" stroke="#a4adb8" stroke-width=".5" opacity=".17"/>`;
  }
  // Ambient seam is deliberately faint: the purchasable LED remains the key light.
- const top=(q,n)=>`<path d="M${q(0,141)}L${q(n,141)}" stroke="#bc2830" stroke-width="5" opacity=".12"/><path d="M${q(0,141)}L${q(n,141)}" stroke="#bc5560" stroke-width=".8" opacity=".7"/>`;
+ const top=(q,n)=>`<path d="M${q(0,141)}L${q(n,141)}" stroke="#bc2830" stroke-width="9" opacity=".045"/><path d="M${q(0,141)}L${q(n,141)}" stroke="#ff4152" stroke-width="4" opacity=".13"/><path d="M${q(0,141)}L${q(n,141)}" stroke="#ee7d86" stroke-width=".85" opacity=".8"/>`;
  base=base.replace(/<path[^>]*stroke="#8e2728"[^>]*\/>/g,'');
  const thresholds=(base.match(/<polygon[^>]*class="door-threshold"[^>]*\/>/g)??[]).join('');
  base=base.replace(/<polygon[^>]*class="door-threshold"[^>]*\/>/g,'');

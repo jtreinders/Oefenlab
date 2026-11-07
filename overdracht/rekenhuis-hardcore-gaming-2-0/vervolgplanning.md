@@ -1,3 +1,5 @@
+> Historie: dit document beschrijft de eerste ronde. Zie de [verdiepingsvergelijking](verdieping-vergelijking.html), [nieuwe beoordeling](visuele-beoordeling-verdieping.md) en [vervolgronde](vervolgronde.md) voor de actuele status.
+
 # Volgende ontwikkelronde
 
 1. **Hardcore Gaming eerst:** vergelijk één hybride stoel- en bankproef met de huidige vectorversie. Maak vier transparante aanzichten met exact dezelfde vloerankers. Beoordeel mobiel, materiaal, licht en bytes vóór catalogusuitrol. Werk daarna pc-interieur en schermlicht uit. Doel: minstens 4 op materiaal/volume/licht voor de hoofdobjecten.

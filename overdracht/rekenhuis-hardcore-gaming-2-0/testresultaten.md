@@ -1,3 +1,5 @@
+> Historie: dit document beschrijft de eerste ronde. Zie de [verdiepingsvergelijking](verdieping-vergelijking.html), [nieuwe beoordeling](visuele-beoordeling-verdieping.md) en [vervolgronde](vervolgronde.md) voor de actuele status.
+
 # Testresultaten en oplevering
 
 Productiecode: commit `37e535b` (latere commits voegen alleen bewijs/documentatie toe). Basis main `d9d398b`. Geen productiepublicatie. PR #390 blijft open als niet visueel goedgekeurde proef; de GitHub-CI wordt na afronding gecontroleerd.

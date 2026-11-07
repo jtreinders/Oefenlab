@@ -1,3 +1,5 @@
+> Historie: dit document beschrijft de eerste ronde. Zie de [verdiepingsvergelijking](verdieping-vergelijking.html), [nieuwe beoordeling](visuele-beoordeling-verdieping.md) en [vervolgronde](vervolgronde.md) voor de actuele status.
+
 # Hardcore Gaming 2.0 — zelfstandige visuele proef
 
 Status: **nog niet visueel goedgekeurd**. Dit is een speelbare vectorproef, geen bewijs dat het schilderachtige einddoel gehaald is. Geen productiepublicatie. De oorspronkelijke vormgeving blijft standaard.

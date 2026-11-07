@@ -1,3 +1,5 @@
+> Historie: dit document beschrijft de eerste ronde. Zie de [verdiepingsvergelijking](verdieping-vergelijking.html), [nieuwe beoordeling](visuele-beoordeling-verdieping.md) en [vervolgronde](vervolgronde.md) voor de actuele status.
+
 # Materiaal- en productiestandaard
 
 Bron: `bronnen/rekenhuis/assets/generate-gaming.mjs`; 48 zelfstandige SVG-aanzichten en een manifest. `--check` vergelijkt de volledige uitvoer byte voor byte. Projectie, 320×320-kader en anker (160,180) blijven gelijk. Vier geometrisch gedraaide aanzichten per model; wanddecoratie blijft alleen bij 0 en 3 plaatsbaar.

@@ -1,0 +1,122 @@
+{
+  "baseline": "70d4dc3e281bba370e4e69f0fa8e55d6dab4206b",
+  "main": "d9d398be01f265c7af5026dd17afd9f9d69b29ed",
+  "date": "2026-11-07",
+  "tests": {
+    "model": {
+      "exit": 0,
+      "summary": [
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 83846.119686"
+      ]
+    },
+    "rekenlab": {
+      "exit": 0,
+      "summary": [
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 279597.522027"
+      ]
+    },
+    "browser": {
+      "exit": 0,
+      "summary": [
+        "4D 768px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde",
+        "4D 1280px: acht aankopen, vier rotaties, plaatsing/verplaatsen/opbergen, echte export/import, eigen opslag en 32 aanzichten in orde",
+        "4D: geblokkeerde opslag blijft speelbaar en exporteerbaar",
+        "Geen JavaScript-fouten, ontbrekende bronnen of externe verzoeken."
+      ]
+    },
+    "koppeling5a": {
+      "exit": 0,
+      "summary": [
+        "Meerdere tabbladen en stale huis-tab: geen dubbele bonnen of overschreven beloning",
+        "Verkeerde origin/source genegeerd, transporttimeout betaalt niets, dezelfde overdracht daarna succesvol",
+        "Twee echte ontvangers tegelijk: exact één betaling",
+        "Geen consolefouten, externe verzoeken, 404 of runtime-.mjs; fout MIME bewust actief."
+      ]
+    },
+    "koppeling5b": {
+      "exit": 0,
+      "summary": [
+        "{\"mode\":\"readback\",\"stage\":\"retry-bevestigd\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.\",\"receipts\":[{\"requestId\":\"ed8ce30e-0a92-4a18-9f76-2330c05a801f\",\"sessionId\":\"056bc4a3-6fca-47e9-835b-e5cd20f1e3d4\",\"ok\":false,\"message\":\"Opslaan kon niet worden bevestigd. Probeer de overdracht opnieuw; dezelfde reeks wordt nooit dubbel beloond.\"},{\"requestId\":\"84355ebe-fad7-4eff-8075-4739442bf76f\",\"sessionId\":\"056bc4a3-6fca-47e9-835b-e5cd20f1e3d4\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"056bc4a3-6fca-47e9-835b-e5cd20f1e3d4\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+        "{\"mode\":\"readback\",\"stage\":\"herladen\",\"browserErrors\":[],\"status\":\"✓ Beloning verwerkt en opgeslagen in je Rekenhuis: 30 munten verdiend. Beheersingsbonus: 0 munten. Permanente muntbonus ×1: +0 munten. Tijdelijke booster: +0 munten. Deze extra’s zijn apart over de antwoordbasis berekend. Deze reeks was al verwerkt. Je krijgt de munten één keer.\",\"receipts\":[{\"requestId\":\"de65a9d0-5b51-40f3-b672-62c023a8b39f\",\"sessionId\":\"056bc4a3-6fca-47e9-835b-e5cd20f1e3d4\",\"ok\":true,\"alreadyProcessed\":true,\"total\":30,\"mastery\":0}],\"stored\":{\"coins\":55,\"earnedCoins\":30,\"receipts\":[{\"sessionId\":\"056bc4a3-6fca-47e9-835b-e5cd20f1e3d4\",\"total\":30}]},\"locks\":{\"held\":[],\"pending\":[]}}",
+        "readback: geen succes zonder leesbewijs; herstel en retry exact één bon / 30 verdiend",
+        "Geen consolefouten in de opslagproeven; geen 404 of externe verzoeken in de volledige routes."
+      ]
+    },
+    "gamingChromium": {
+      "exit": 0,
+      "summary": [
+        "chromium 390 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "chromium 768 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "chromium 1280 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "Geen console- of HTTP-fouten."
+      ]
+    },
+    "gamingFirefox": {
+      "exit": 0,
+      "summary": [
+        "firefox 390 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "firefox 768 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "firefox 1280 px: aankoop, licht, reduced motion, pauze, toetsenbord, draaien, opbergen, herladen, huis, export/import en afscherming geslaagd",
+        "Geen console- of HTTP-fouten."
+      ]
+    },
+    "atelierChromium": {
+      "exit": 0,
+      "summary": [
+        "chromium 390 atelier: plaatsen, draaien, bureau verplaatsen/opbergen, eigendom, herladen, export/import, oude save, afscherming en touch geslaagd",
+        "chromium 768 atelier: plaatsen, draaien, bureau verplaatsen/opbergen, eigendom, herladen, export/import, oude save, afscherming en touch geslaagd",
+        "chromium 1280 atelier: plaatsen, draaien, bureau verplaatsen/opbergen, eigendom, herladen, export/import, oude save, afscherming en touch geslaagd"
+      ]
+    },
+    "atelierFirefox": {
+      "exit": 0,
+      "summary": [
+        "firefox 390 atelier: plaatsen, draaien, bureau verplaatsen/opbergen, eigendom, herladen, export/import, oude save, afscherming en touch geslaagd",
+        "firefox 768 atelier: plaatsen, draaien, bureau verplaatsen/opbergen, eigendom, herladen, export/import, oude save, afscherming en touch geslaagd",
+        "firefox 1280 atelier: plaatsen, draaien, bureau verplaatsen/opbergen, eigendom, herladen, export/import, oude save, afscherming en touch geslaagd"
+      ]
+    },
+    "website": {
+      "exit": 0,
+      "summary": [
+        "onderdelen.js: 50 onderdelen in 9 vakken",
+        "122 html-bestanden gecontroleerd",
+        "LET OP  scheikunde/meetlab.html: labstijl: staat in leren/labs.js maar mist de knop \"Zo leer je dit\"",
+        "Geen fouten, 1 punt(en) om op te letten."
+      ]
+    },
+    "review": {
+      "exit": 0,
+      "summary": [
+        "Vergelijkingspagina 390/768/1280: alle beelden geladen, geen overloop of fouten."
+      ]
+    },
+    "bounds": {
+      "exit": 0,
+      "summary": [
+        "80 SVG-contouren binnen 320×320"
+      ]
+    }
+  },
+  "webkit": {
+    "attempted": true,
+    "passed": false,
+    "missing": [
+      "libgtk-4",
+      "libgraphene",
+      "libharfbuzz-icu",
+      "libmanette",
+      "libhyphen",
+      "libGLESv2"
+    ]
+  },
+  "designPR": 391,
+  "merged": false,
+  "published": false
+}

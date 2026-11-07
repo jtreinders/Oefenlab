@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="-160 -180 320 320" role="img" aria-label="gaming-rug, aanzicht 3"><defs>
- 
- 
- 
- 
+
+
+
+
+
+
  </defs><defs><pattern id="rug" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h7v5H0Z" fill="#303237"/><path d="M0 1h7M2 0v5" stroke="#6d7076" stroke-width=".35" opacity=".22"/></pattern></defs><polygon points="-116.8,60 0,1.6 76.8,40 -40,98.4" transform="translate(2 3)" fill="#101820" opacity=".035"/><polygon points="-116.8,60 0,1.6 76.8,40 -40,98.4" fill="#101820" opacity=".04"/><polygon points="-116.8,59.6 0,1.2 76.8,39.6 -40,98" fill="#25292e" stroke="#15191e" stroke-width=".65" stroke-linejoin="round"/><polygon points="-111.2,59 0,3.4 71.2,39 -40,94.6" fill="url(#rug)" stroke="#15191e" stroke-width=".65" stroke-linejoin="round"/><path d="M-111.2,59 0,3.4 71.2,39 -40,94.6 -111.2,59" fill="none" stroke="#777b81" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/><path d="M-98.4,56.8 -84,64 -68,64.8" fill="none" stroke="#bc2830" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><path d="M-5.6,10.4 8.8,17.6 24.8,18.4" fill="none" stroke="#bc2830" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><path d="M-94,57.7 -56,38.7 -32,38.7 8,18.7" fill="none" stroke="#a73742" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><path d="M-40,84.7 -6,67.7 -6,55.7 40,32.7" fill="none" stroke="#a73742" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></svg>
