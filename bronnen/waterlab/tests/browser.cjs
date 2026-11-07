@@ -1,0 +1,59 @@
+/* Browsertest Waterlab (alleen op verzoek van JT of door een agent vóór een merge).
+   node bronnen/waterlab/tests/browser.cjs   — CHROME=/pad/naar/chrome als Playwright er geen eigen heeft.
+   Doet per onderdeel een ronde van 6 vragen foutloos, opent Vrij proberen en loopt alle uitlegstappen door,
+   op 1280 en 390 px. Faalt bij JavaScript-fouten, verzoeken naar buiten, horizontaal scrollen of een vastgelopen ronde. */
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), http = require('http');
+const ROOT = path.resolve(__dirname, '../../../site');
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.jpg': 'image/jpeg'};
+const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.writeHead(404); s.end(); return; }
+  s.writeHead(200, {'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream'}); fs.createReadStream(p).pipe(s); });
+
+(async () => {
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const BASE = `http://127.0.0.1:${srv.address().port}/natuurkunde/waterlab/index.html`;
+  const b = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {});
+  const fout = [];
+  for (const w of [1280, 390]) {
+    const p = await b.newPage({viewport: {width: w, height: 900}});
+    p.on('pageerror', e => fout.push(`${w}: JS-fout ${e.message}`));
+    p.on('console', m => { if (m.type() === 'error') fout.push(`${w}: console ${m.text()}`); });
+    p.on('request', r => { const u = r.url(); if (!u.startsWith('http://127.0.0.1') && !u.startsWith('data:')) fout.push(`${w}: verzoek naar buiten ${u}`); });
+    await p.goto(BASE + '?tab=oefen'); await p.waitForFunction(() => window.WATERLAB);
+    const ids = await p.evaluate(() => WATERLAB.ONDERDELEN.map(o => o.id));
+    // Oefenen: per onderdeel een ronde foutloos
+    for (const id of ids) {
+      await p.click(`[data-start="${id}"]`);
+      for (let v = 0; v < 6; v++) {
+        for (let k = 0; k < 4; k++) {
+          const st = await p.evaluate(() => { const Q = WATERLAB.Q; if (!Q || Q.si >= Q.stappen.length) return 'klaar'; return {i: Q.si, ...Q.stappen[Q.si]}; });
+          if (st === 'klaar') break;
+          if (st.soort === 'kies') await p.locator(`.choice[data-i="${st.i}"]`).filter({hasText: st.goed}).first().click();
+          else { await p.fill(`#in${st.i}`, String(st.goed).replace('.', ',')); await p.click(`form[data-form="${st.i}"] button`); }
+        }
+        const ok = await p.evaluate(() => WATERLAB.Q && WATERLAB.Q.si >= WATERLAB.Q.stappen.length && !WATERLAB.Q.fout);
+        if (!ok) { fout.push(`${w}: ${id} vraag ${v + 1} niet foutloos af te ronden: ${await p.evaluate(() => JSON.stringify(WATERLAB.Q && {big: WATERLAB.Q.big, si: WATERLAB.Q.si}))}`); break; }
+        await p.click('#verder');
+      }
+      const res = await p.evaluate(() => document.querySelector('.sumgrid b')?.textContent);
+      if (res !== '6') fout.push(`${w}: ${id} resultaat ${res}`);
+      await p.click('#terugpad');
+    }
+    const beheerst = await p.evaluate(() => document.querySelectorAll('ol.path li.mastered').length);
+    if (beheerst !== ids.length) fout.push(`${w}: ${beheerst} van ${ids.length} onderdelen beheerst`);
+    // Vrij proberen en Uitleg per onderdeel
+    for (const id of ids.filter(x => x !== 'door')) {
+      await p.goto(`${BASE}?tab=vrij&onderdeel=${id}`); await p.waitForTimeout(300);
+      for (const sel of ['#gas', '[data-n="2"]', '[data-o="3"]', '[data-d="reservoir"]', '[data-a="ijs"]', '#zout']) { const el = await p.$(sel); if (el && await el.isEnabled()) { await el.click(); await p.waitForTimeout(150); } }
+      await p.goto(`${BASE}?tab=uitleg&onderdeel=${id}`); await p.waitForTimeout(200);
+      for (let s = 0; s < 8; s++) { const nx = await p.$('#wvol'); if (!nx || !(await nx.isEnabled())) break; await nx.click(); await p.waitForTimeout(120); }
+      const sw = await p.evaluate(() => document.documentElement.scrollWidth);
+      if (sw > w + 1) fout.push(`${w}: ${id} horizontaal scrollen (${sw} px)`);
+    }
+    await p.close();
+  }
+  await b.close(); srv.close();
+  if (fout.length) { console.log(fout.join('\n')); process.exit(1); }
+  console.log('Waterlab browsertest in orde: 8 rondes foutloos, Vrij proberen en Uitleg per onderdeel, 1280 en 390 px.');
+})();

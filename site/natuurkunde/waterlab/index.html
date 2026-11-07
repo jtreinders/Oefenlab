@@ -1,13 +1,79 @@
 <!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Waterlab</title><meta name="description" content="Onderzoek watermoleculen in drie fasen en leer een thermometer ijken en aflezen."><link rel="stylesheet" href="../../gedeeld/oefenlab.css"><link rel="stylesheet" href="../../gedeeld/ruimte.css"><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}</script></head>
-<body data-vak="natuurkunde"><main class="ol-wrap"><header><p class="eyebrow">Natuurkunde · vmbo-KGT · leerjaar 1</p><h1>Waterlab</h1><p>Bekijk water van dichtbij. Onderzoek drie fasen en maak je eigen temperatuurschaal.</p><details><summary>Hulp</summary><p>Begin bij Uitleg. Onderzoek daarna bij Vrij proberen en controleer je kennis bij Oefenen. Alles werkt met Tab en Enter. Met pijltjestoetsen stel je schuifregelaars in. Je voortgang blijft op dit apparaat. Twee verschillende zelfstandig goede vraagfamilies geven een vinkje. Na een hint of fout telt die vraag niet als zelfstandig.</p></details></header>
-<nav aria-label="Onderdeel"><button data-unit="W1" aria-pressed="true">W1 · Water in drie fasen</button><button data-unit="W2" aria-pressed="false">W2 · Temperatuur onderzoeken</button></nav>
-<div class="workspace"><aside class="ol-card"><h2>Je leerpad</h2><p id="progress" role="status"></p><div id="goals"></div><p class="small">✓ = voldoende zelfstandig geoefend. Dit is geen garantie dat je alles beheerst.</p></aside><section class="main"><nav aria-label="Werkvorm"><button data-tab="explain" aria-pressed="true">Uitleg</button><button data-tab="practice" aria-pressed="false">Oefenen</button><button data-tab="free" aria-pressed="false">Vrij proberen</button></nav><section id="lesson" class="ol-card"><p class="eyebrow" id="goal-kind"></p><h2 id="lesson-title"></h2><p id="lesson-text"></p><button id="try">Onderzoek dit zelf</button></section>
-<section id="practice" class="ol-card" hidden><h2>Oefenen</h2><p id="q-count"></p><form id="answer-form"><fieldset><legend id="prompt"></legend><div id="options"></div></fieldset><div class="actions"><button class="primary" id="check">Controleer</button><button type="button" id="hint">Hint</button><button type="button" id="retry">Opnieuw</button><button type="button" id="next">Volgende</button></div></form><div id="feedback" role="status"></div></section>
-<section id="lab" class="ol-card"><h2 id="activity-title">Water in drie fasen</h2><label id="activity-label" hidden>Activiteit <select id="activity"><option value="parts">Onderdelen herkennen</option><option value="heat">Verwarmen en afkoelen</option><option value="calibrate">Zelf ijken</option><option value="read">Aflezen en thermometers kiezen</option><option value="repair">Een foute schaal herstellen</option></select></label>
-<div id="phase-lab"><div class="actions"><button data-phase="ice" aria-pressed="true">IJs · −10 °C</button><button data-phase="liquid" aria-pressed="false">Vloeibaar water · 20 °C</button><button data-phase="gas" aria-pressed="false">Waterdamp · 120 °C</button></div><fieldset><legend>Voorspel vóór je afspeelt</legend><label>Afstand tussen de moleculen <select id="prediction-distance"><option value="">Kies…</option><option value="open">Regelmatig en open</option><option value="close">Dichtbij en onregelmatig</option><option value="far">Ver uit elkaar</option></select></label><label>Bewegingsvrijheid <select id="prediction-motion"><option value="">Kies…</option><option value="vibrate">Trillen rond een vaste plaats</option><option value="slide">Langs elkaar bewegen</option><option value="free">Vrij door de ruimte bewegen</option></select></label><button id="predict">Controleer voorspelling</button><p id="prediction-feedback" role="status"></p></fieldset>
-<div id="scene"></div><div class="actions"><button id="play">Afspelen</button><button id="reset">Opnieuw</button><label>Animatiesnelheid <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><p id="phase-description"></p><p class="small">Rood: zuurstof (O). Wit: waterstof (H). Elk groepje is één H₂O-molecuul. Schematisch, niet op werkelijke schaal. De stippellijnen bij ijs zijn hulplijnen tussen moleculen, geen O–H-bindingen. Het is een vereenvoudigde open kristalstructuur. In 2D zie je de lagen schuin geprojecteerd; in 3D zie je hun diepte. De animatiesnelheid is geen echte molecuulsnelheid. De voorbeelden hebben verschillende temperaturen; de fase alleen bepaalt de snelheid niet.</p><details><summary>Vergelijk de fasen</summary><div class="table-scroll"><table><thead><tr><th>Fase</th><th>Structuur en afstand</th><th>Bewegingsvrijheid</th></tr></thead><tbody><tr><td>IJs</td><td>Regelmatig, relatief open</td><td>Trillen rond vaste plaatsen</td></tr><tr><td>Vloeibaar</td><td>Onregelmatig, gemiddeld dichter</td><td>Langs elkaar bewegen en draaien</td></tr><tr><td>Waterdamp</td><td>Veel grotere afstanden</td><td>Vrij bewegen en botsen</td></tr></tbody></table></div><p>Alle fasen bestaan uit dezelfde H₂O-moleculen. O–H-bindingen breken hier niet.</p></details>
-<section class="float"><h3>Waarom drijft ijs?</h3><label>Voorspel: welk deel van het blok zit onder water? <input id="float-guess" type="number" min="0" max="100" value="50"> %</label><button id="float-check">Onderzoek drijven</button><div id="float-image"></div><p id="float-feedback" role="status"></p><p>Vergelijk hierboven de open ijsstructuur met vloeibaar water. Bij gelijke massa neemt ijs meer ruimte in. Dat geeft een kleinere dichtheid. Dit geldt niet voor alle stoffen.</p></section></div>
-<div id="thermo-lab" hidden><div class="thermo-grid"><div><div id="thermometer"></div><p id="thermo-description"></p></div><div id="thermo-controls"></div></div><p class="small">Virtuele vloeistofthermometer met gekleurde modelvloeistof, geen kwik. Lineaire uitzetting in dit meetbereik; afmetingen en uitzetting zijn schematisch vergroot. De thermometer meet temperatuur en neemt geen afzonderlijke moleculen waar.</p><div id="thermo-feedback" role="status"></div></div>
-</section></section></div><footer><p>Je antwoorden blijven alleen in deze browser. Geen account nodig.</p></footer></main><script src="../../gedeeld/animatie-bediening.js"></script><script type="module" src="start.js"></script><script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
-<script src="../../terug.js" defer></script></body></html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterlab</title>
+<meta name="description" content="IJs, water en waterdamp: fasen, neerslag, de thermometer, faseovergangen, koken, smeltpunt en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0}
+.stage svg{display:block;width:100%;height:auto}
+.diagram{border-top:2px dashed var(--line);padding:6px 10px 2px}
+.diagram svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.meter{display:flex;gap:8px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.meter span{background:var(--wash);border-radius:8px;padding:3px 10px}
+.meter b{font-size:1.1rem}
+.walkdots{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.walkdots button{width:16px;height:16px;min-height:0;border-radius:50%;border:2px solid var(--green);background:#fff;padding:0;cursor:pointer}
+.walkdots button[aria-current="step"]{background:var(--green)}
+.schuif{display:grid;gap:4px;margin:10px 0}
+.schuif input{width:100%;min-height:44px}
+.kaartjes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.kaartjes button{min-height:44px}
+.stoftabel td,.stoftabel th{padding:4px 8px;font-variant-numeric:tabular-nums}
+.stoftabel td:not(:first-child){text-align:right}
+@media (max-width:880px){
+  body.vraag-actief .stage svg{height:100%;width:auto;max-width:100%;margin:0 auto}
+  body.vraag-actief .diagram.verberg-mobiel{display:none}
+  body.vraag-actief .viewer-card .vbar{display:none}
+}
+</style>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Waterlab <small>ijs, water &amp; waterdamp</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het beeld">
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn" id="snel" aria-pressed="false">Tijd ×1</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="loep" aria-pressed="true">Vergrootglas</button>
+        <button type="button" class="chipbtn" id="namen" aria-pressed="true">Namen</button>
+      </div>
+      <div class="stage" id="stage"><svg id="scene" viewBox="0 0 540 470" role="img" aria-label="Het beeld"></svg></div>
+      <div class="diagram" id="diagramvak"><svg id="grafiek" viewBox="0 0 540 190" role="img" aria-label="Temperatuur-tijddiagram"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Inhoud.</b> Sluit aan bij de leerdoelen van hoofdstuk 3 <i>Water</i> van Nova NaSk 1-2 vmbo-KGT (§3.1 IJs – water – waterdamp, §3.2 Temperatuur meten, §3.3 Veranderen van fase, §3.4 Kookpunt en smeltpunt), met de PLUS-doelen. Uitleg, opgaven en tekeningen zijn eigen werk.</p>
+    <p><b>Warmtemodel.</b> 150 g water of ijs, een brander die ongeveer 400 W aan het water afgeeft en een klein warmteverlies naar de kamer (20 °C). Soortelijke warmte ijs 2,1 J/(g·°C), water 4,18 J/(g·°C); smeltwarmte 334 J/g; verdampingswarmte 2260 J/g. De tijd in het diagram is modeltijd, niet de tijd op het scherm (versnelling ×8 of ×40). Bij 30 g water gaat de brander vanzelf uit.</p>
+    <p><b>Koken.</b> Luchtbelletjes: opgeloste lucht komt vrij bij het opwarmen (vanaf ongeveer 35 °C). Dampbellen ontstaan onderin vanaf ongeveer 90 °C en verdwijnen in het koelere water erboven; bij 100 °C bereiken ze het oppervlak. Het wolkje boven het glas bestaat uit druppeltjes; de waterdamp zelf is onzichtbaar.</p>
+    <p><b>Zout.</b> In het model verlaagt zout het smeltpunt naar −10 °C. Echt pekelwater kan tot ongeveer −21 °C, afhankelijk van hoeveel zout er is opgelost. IJs dat smelt zonder brander haalt de warmte uit het mengsel zelf: zo ontstaat een koudmakend mengsel.</p>
+    <p><b>Vergrootglas.</b> Het deeltjesmodel gaat verder dan hoofdstuk 3; het is een hulpmiddel. Het ijsrooster is een tweedimensionale schets van de zeshoekige structuur, geen echte kristalstructuur. De snelheid van de moleculen is niet op schaal.</p>
+    <p><b>Thermometer.</b> Schematische vloeistofthermometer; in het model zet de vloeistof gelijkmatig uit, zodat de schaal lineair is. Smelt- en kookpunten: Binas-waarden afgerond op hele graden bij normale luchtdruk.</p>
+    <p><b>Voortgang.</b> Alleen in deze browser (<code>localStorage</code>, sleutels <code>waterlab-…</code>). Voortgang uit de vorige versie van dit lab (<code>waterlab_v1</code>) blijft bewaard maar wordt niet meer gebruikt: die vragen bestaan niet meer.</p>
+  </details>
+</div>
+<script type="module" src="waterlab.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

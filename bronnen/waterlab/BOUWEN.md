@@ -1,18 +1,34 @@
-# Waterlab bouwen en controleren
+# Waterlab — zo zit het in elkaar
 
-Geen npm, framework of bouwstap op de hosting. Node is alleen nodig voor modeltests; Python kopieert de eigen bestanden en vertaalt `.mjs` naar `.js` voor de bestaande Plesk-hosting.
+Het Waterlab (`site/natuurkunde/waterlab/`) hoort bij hoofdstuk 3 *Water* van Nova NaSk 1-2 vmbo-KGT
+(§3.1–3.4, met de PLUS-doelen). Herbouwd in november 2026 in de labstijl (LABSTIJL.md).
+
+Er is **geen bouwstap**: de bestanden in `site/natuurkunde/waterlab/` zijn de bron.
+
+| Bestand | Inhoud |
+|---|---|
+| `index.html` | De pagina: kop, tabs, beeldkaart, *Voor de docent*. Laadt `oefenlab.css` en `lab.css`. |
+| `warmte.js` | Het warmtemodel: ijs, water en damp, brander, warmteverlies, zout (smeltpunt −10 °C), ijken. Geen DOM. |
+| `waterlab.js` | Alles op het scherm: vijf beelden (bekerglas op de brander, thermometer, faseovergangen, neerslag, fasebalk), het diagram, het vergrootglas, en Oefenen, Vrij proberen en Uitleg. |
+
+## Waar je wat aanpast
+
+- **Onderdelen van het leerpad**: `ONDERDELEN` bovenin `waterlab.js`.
+- **Opgaven**: `GEN.<onderdeel>()` in `waterlab.js`. Een opgave heeft `ask`, `big`, `tag`, `beeld()` (zet het beeld klaar),
+  `stappen` (met `kies(...)` of `getal(...)`) en eventueel `na()` (het beeld na een goed antwoord).
+- **Uitleg**: `WALKS.<onderdeel>`, een lijst stappen met titel `t`, tekst `p` en `zet()` voor het beeld.
+- **Vrij proberen**: `vrijPan`, `vrijNeerslag`, `vrijThermo`, `vrijSchaal`, `vrijOvergang`, `vrijPunten`.
+- **Gegevens**: `OVERGANGEN`, `NEERSLAG`, `STOFFEN` (smelt- en kookpunten), `DELEN` (onderdelen van de thermometer).
+
+Links: `index.html?tab=uitleg&onderdeel=koken` opent direct een tab en een onderdeel.
+Voortgang: `localStorage` met sleutels `waterlab-…`. De oude sleutel `waterlab_v1` wordt niet meer gebruikt.
+
+## Testen
 
 ```sh
-node bronnen/waterlab/tests/model.mjs
-python3 bronnen/waterlab/build.py
-python3 bronnen/waterlab/tests/structure.py
-python3 tools/controleer.py
-python3 bronnen/waterlab/tests/run-browser.py
-python3 tools/browsertest.py
+node --test bronnen/waterlab/tests/warmte.test.mjs     # warmtemodel, < 1 s
+node bronnen/waterlab/tests/browser.cjs                # alleen op verzoek van JT of vóór een merge
+python3 bronnen/waterlab/tests/card.py                  # kaartplaatje opnieuw maken
 ```
-
-Voor browsercontroles: Python met Playwright en Chromium. `browser.py` gebruikt systeem-Chromium wanneer aanwezig, anders het door Playwright geïnstalleerde Chromium. `run-browser.py` start zelf een tijdelijke lokale HTTP-server op 127.0.0.1:8770. De screenshots en machineleesbare resultaten staan in `overdracht/waterlab-beelden/`.
-
-De automatische testprogramma’s testen modellen, bron/site-overeenstemming, methode-onafhankelijkheid, goedgekeurde herkenningsbeelden en echte browserbediening. Volgens de actuele afspraken is geen nieuwe GitHub-workflow toegevoegd. De bestaande sitecontroles blijven van toepassing; deze scripts kunnen lokaal worden uitgevoerd en publiceren niets.
-
-De centrale toestand staat in `app.mjs`. `model.mjs` definieert star H₂O, faseposities, botsingen, ijking, drijfvolume en zelfstandig oefenbewijs. De renderer wijzigt geen modelgegevens. `thermometer.mjs` bezit één thermometerobject. `view3d.mjs` gebruikt uitsluitend lokale gedeelde bouwstenen. Oude labs worden niet geladen of gewijzigd.
+De browsertest doet per onderdeel een ronde van 6 vragen foutloos, opent Vrij proberen en alle uitlegstappen,
+op 1280 en 390 px. Zet `CHROME=/pad/naar/chrome` als Playwright geen eigen Chromium heeft.

@@ -168,7 +168,7 @@ window.ONDERDELEN = [
     titel: "Waterlab",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Leerpad",
-    tekst: "Vergelijk ijs, vloeibaar water en waterdamp met H₂O-moleculen. Leer een thermometer ijken, aflezen en een foute schaal herstellen.",
+    tekst: "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
     plaatje: "img/waterlab.jpg",
     bestand: "natuurkunde/waterlab/index.html"
   },
