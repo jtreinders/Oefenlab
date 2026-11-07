@@ -13,6 +13,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {maakMarkering} from './markering.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R0 = 26;                                   // zon tot centrum (1000 lj)
@@ -224,7 +225,8 @@ export async function maakMelkweg(houder, opties = {}) {
     for (const x of OOGLAB) { const toon = T.oog && camera.position.distanceTo(x.p) < 40; x.el.style.display = toon ? '' : 'none'; if (toon) zet(x.el, x.p, 0, 0); }
     for (const x of RLAB) { x.el.style.display = T.ringen ? '' : 'none'; if (T.ringen) zet(x.el, x.p, 0, 0); }
   }
-  function teken() { labels(); renderer.render(scene, camera); }
+  const mark = maakMarkering(laag); mark.zet(L.find(x => x.o.id === 'zon').p, .05, 'Sterren rond de zon (100 lichtjaar breed)');
+  function teken() { labels(); mark.teken(camera, W, H); renderer.render(scene, camera); }
   let vorige = performance.now(), id = 0;
   function stap(nu) {
     if (!T.actief) return;
@@ -259,6 +261,7 @@ export async function maakMelkweg(houder, opties = {}) {
     zoom(f) { T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
     zetNamen(a) { T.namen = a; }, zetRingen(a) { T.ringen = a; ringen.visible = a; },
     zetOog, oog,
+    zetVorige(a) { mark.aan(a); if (!T.actief) teken(); },
     zetTijd(m) { zetMyr(m); if (!T.actief) teken(); },
     get tijd() { return T.myr; },
     get focus() { return T.focus; }

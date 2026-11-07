@@ -9,6 +9,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {maakMarkering} from './markering.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const sgRichting = (sgl, sgb, d) => { const a = sgl * Math.PI / 180, b = sgb * Math.PI / 180;   // supergalactisch → scène
@@ -70,7 +71,8 @@ export function basis(houder, opties, cfg) {
     for (const x of L) { const cd = camera.position.distanceTo(x.o.p), dicht = cd < cfg.dichtbij; const toon = x.o.id === T.focus || (T.namen && (x.o.altijd || dicht || (x.o.half && cd < cfg.dichtbij * 3))); x.el.style.display = toon ? '' : 'none'; if (toon) zet(x.el, x.o.p); }
     for (const x of RL) { x.el.style.display = T.ringen ? '' : 'none'; if (T.ringen) zet(x.el, x.p, 0, 0); }
   }
-  function teken() { labels(); renderer.render(scene, camera); }
+  const mark = maakMarkering(laag);
+  function teken() { labels(); mark.teken(camera, W, H); renderer.render(scene, camera); }
   let vorige = performance.now(), id = 0;
   function stap(nu) {
     if (!T.actief) return;
@@ -94,13 +96,14 @@ export function basis(houder, opties, cfg) {
     for (const o of O) { v.copy(o.p).project(camera); if (v.z > 1) continue; const d = Math.hypot((v.x + 1) / 2 * W - mx, (1 - v.y) / 2 * H - my); if (d < bd) { bd = d; best = o.id; } }
     if (best) kies(best);
   });
-  return {scene, camera, renderer, controls, maatZet, teken, T, ringen, RL, vlieg, api: {
+  return {mark, scene, camera, renderer, controls, maatZet, teken, T, ringen, RL, vlieg, api: {
     start() { if (T.actief) return; T.actief = true; vorige = performance.now(); maatZet(); id = requestAnimationFrame(stap); },
     stop() { T.actief = false; cancelAnimationFrame(id); },
     kies, beginbeeld, info,
     lijst: O.map(o => ({i: o.id, naam: o.naam})),
     zoom(f) { T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
     zetNamen(a) { T.namen = a; }, zetRingen(a) { T.ringen = a; ringen.visible = a; },
+    zetVorige(a) { mark.aan(a); if (!T.actief) teken(); },
     get focus() { return T.focus; }
   }};
 }
@@ -151,6 +154,7 @@ export async function maakLokaleGroep(houder, opties = {}) {
   b.scene.add(wolk(p, k, m, mat));
   b.scene.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-26, 0, 0)]), new THREE.PointsMaterial({color: 0xff3b30, size: 8, sizeAttenuation: false})));
   b.ringen.position.copy(MW.p);
+  b.mark.zet(MW.p, 50, 'Melkweg (100 000 lichtjaar breed)');
   b.maatZet(); b.teken();
   b.api.aantal = S.length; b.api.wij = 'g' + S.indexOf(MW);
   return b.api;
@@ -191,6 +195,7 @@ export async function maakLaniakea(houder, opties = {}) {
   /* lijnen: de Melkweg stroomt naar de Grote Aantrekker */
   const pijl = new THREE.ArrowHelper(GA.clone().normalize(), new THREE.Vector3(), GA.length() * .92, 0xffd27a, 14, 8); b.scene.add(pijl);
   b.maatZet(); b.teken();
+  b.mark.zet(new THREE.Vector3(), 5, 'Lokale Groep (ongeveer 10 miljoen lichtjaar breed)');
   b.api.aantal = n; b.api.wij = 'mw';
   b.api.zetGrens = a => { grens.visible = a; pijl.visible = a; };
   return b.api;
