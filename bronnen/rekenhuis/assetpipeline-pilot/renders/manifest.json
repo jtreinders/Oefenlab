@@ -1,0 +1,705 @@
+{
+  "exportSeconds": 23.882419292999884,
+  "schema": 1,
+  "generator": "chair-pilot-1.0",
+  "pillow": "13.0.0",
+  "webp": "1.6.0",
+  "projection": "80x40 dimetric, fixed azimuth 45deg, elevation 30deg",
+  "buildScriptSha256": "4927bf00eb400787016e2e2b0b70bcdef492d3ad38742a9b0f09936adccd6990",
+  "blendSha256": "545132a2d953c58aeb920316951abf7e9457480d6e63bf9d9af0419c867673c4",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "anchor": [
+    160,
+    180
+  ],
+  "floorCenter": [
+    160,
+    200
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "scene": {
+    "generator": "chair-pilot-1.0",
+    "blender": "4.3.2",
+    "samples": 96,
+    "seed": 117,
+    "renderSettings": {
+      "adaptive": true,
+      "adaptiveThreshold": 0.03,
+      "minimumSamples": 8,
+      "denoiser": false,
+      "viewTransform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": 0.5,
+      "transparentFilm": true,
+      "threadsCommand": 3
+    },
+    "engine": "CYCLES CPU",
+    "sourceSize": [
+      1280,
+      1280
+    ],
+    "logicalSize": [
+      320,
+      320
+    ],
+    "anchor": [
+      160,
+      180
+    ],
+    "floorCenter": [
+      160,
+      200
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "footprint": [
+      1,
+      1
+    ],
+    "camera": {
+      "position": [
+        6.0,
+        -6.0,
+        5.476329803466797
+      ],
+      "rotation": [
+        1.0471975803375244,
+        4.647866092000186e-09,
+        0.7853982448577881
+      ],
+      "orthoScale": 4,
+      "groundRatio": 2
+    },
+    "objectScale": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "lighting": "stationary key/fill/rim; raytraced AO contact receiver, distance .18, opacity .65; no cast room shadow",
+    "projectionBasis": {
+      "origin": [
+        160.00005722045898,
+        200.00003814697266
+      ],
+      "x": [
+        216.568603515625,
+        228.28431129455566
+      ],
+      "y": [
+        216.568603515625,
+        171.7157745361328
+      ]
+    },
+    "buildSeconds": 0.4473733049999282,
+    "views": [
+      {
+        "rotation": 0,
+        "radians": 0.0,
+        "floorCenter": [
+          160.000057,
+          200.000038
+        ],
+        "camera": {
+          "position": [
+            6.0,
+            -6.0,
+            5.476329803466797
+          ],
+          "rotation": [
+            1.0471975803375244,
+            4.647866092000186e-09,
+            0.7853982448577881
+          ],
+          "orthoScale": 4.0
+        },
+        "renderSeconds": 20.42762493300006
+      },
+      {
+        "rotation": 1,
+        "radians": -1.5707963267948966,
+        "floorCenter": [
+          160.000057,
+          200.000038
+        ],
+        "camera": {
+          "position": [
+            6.0,
+            -6.0,
+            5.476329803466797
+          ],
+          "rotation": [
+            1.0471975803375244,
+            4.647866092000186e-09,
+            0.7853982448577881
+          ],
+          "orthoScale": 4.0
+        },
+        "renderSeconds": 19.907630736999863
+      },
+      {
+        "rotation": 2,
+        "radians": -3.141592653589793,
+        "floorCenter": [
+          160.000057,
+          200.000038
+        ],
+        "camera": {
+          "position": [
+            6.0,
+            -6.0,
+            5.476329803466797
+          ],
+          "rotation": [
+            1.0471975803375244,
+            4.647866092000186e-09,
+            0.7853982448577881
+          ],
+          "orthoScale": 4.0
+        },
+        "renderSeconds": 19.644760441000017
+      },
+      {
+        "rotation": 3,
+        "radians": -4.71238898038469,
+        "floorCenter": [
+          160.000057,
+          200.000038
+        ],
+        "camera": {
+          "position": [
+            6.0,
+            -6.0,
+            5.476329803466797
+          ],
+          "rotation": [
+            1.0471975803375244,
+            4.647866092000186e-09,
+            0.7853982448577881
+          ],
+          "orthoScale": 4.0
+        },
+        "renderSeconds": 20.688460404999887
+      }
+    ]
+  },
+  "assets": [
+    {
+      "file": "chair-0-320.png",
+      "rotation": 0,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        133,
+        103,
+        191,
+        213
+      ],
+      "bytes": 16044,
+      "sha256": "f1900f3809aa0023b1b4c173798b34bcbd811c493cc3a1fe258534ef969ab5c1",
+      "rgbaSha256": "789717e9af7f3c827e8f60b22a8f62cd37c6c6ec6c9b7cd72489cdde5840b0e6"
+    },
+    {
+      "file": "chair-0-320.webp",
+      "rotation": 0,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        133,
+        103,
+        191,
+        213
+      ],
+      "bytes": 5512,
+      "sha256": "eff32f81c520072ceab2f95a809fa632f1540043355157507d11c270fa063ace",
+      "rgbaSha256": "c4b4fbcc756c3eacebcc3a72594e3e4986efa3f3982df25fef86c3aed3680865"
+    },
+    {
+      "file": "chair-0-640.png",
+      "rotation": 0,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        266,
+        205,
+        382,
+        425
+      ],
+      "bytes": 52405,
+      "sha256": "a258aea2c488e292df3c02f2775d5996857911155f31c3e6e7ea48b2a2549629",
+      "rgbaSha256": "c1ee9d03b8827569b15fa62fb88ceb3537b4899f568c0817f11ecdec3d0a81b4"
+    },
+    {
+      "file": "chair-0-640.webp",
+      "rotation": 0,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        266,
+        205,
+        382,
+        425
+      ],
+      "bytes": 13524,
+      "sha256": "5c708970217ef6b1febb1cd076ce51f77f372e0a010f4487f352f659c78f49b5",
+      "rgbaSha256": "4c34a51f128102d5f94819d1974d2c2a89e25f032cfa57b2afc8ff298841c5bc"
+    },
+    {
+      "file": "source-0.png",
+      "rotation": 0,
+      "size": [
+        1280,
+        1280
+      ],
+      "bytes": 533166,
+      "sha256": "9e193f02b1174cebbc7b5e75845a95c637065b00302618a6f21702c4bbb51218",
+      "rgbaSha256": "595b563b128dd45cda04e7dc410aa797cf1077cc259cb588f1965737d6b93b41"
+    },
+    {
+      "file": "chair-1-320.png",
+      "rotation": 1,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        134,
+        120,
+        191,
+        211
+      ],
+      "bytes": 13009,
+      "sha256": "3042c6a21cc4cae30e2e2c6c5342945e96d652b9e255e6ec54e8bb1bdd29056f",
+      "rgbaSha256": "e9df529cfb2b301bfdc151f5cc813d12c4770b93f7abec4b942d4ed87d973a70"
+    },
+    {
+      "file": "chair-1-320.webp",
+      "rotation": 1,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        134,
+        120,
+        191,
+        211
+      ],
+      "bytes": 4818,
+      "sha256": "b3b8d95dc9fb982ea4403e5c3a174f1b691571adeab78a3eaf4c6e22e1c6145b",
+      "rgbaSha256": "8a0bf40ac981fbdac2f75edf7dd43ab5e77e7efbaa06f807ae1fdd0f34235efe"
+    },
+    {
+      "file": "chair-1-640.png",
+      "rotation": 1,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        267,
+        240,
+        382,
+        422
+      ],
+      "bytes": 42894,
+      "sha256": "99774447285084351ee64765b3572112b8a4d8c1207caf0e0085a9f2a2ab3c43",
+      "rgbaSha256": "406a9deba150c966798377f02dfc8e4d9be503166ac4b586aa5d8420907dccd6"
+    },
+    {
+      "file": "chair-1-640.webp",
+      "rotation": 1,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        267,
+        240,
+        382,
+        422
+      ],
+      "bytes": 11904,
+      "sha256": "b866e30301176815fbe82a504edd4a0e2803345241f73a5a857b75ddaaa9be56",
+      "rgbaSha256": "727d578e0a101f432997e006b62ab4623f0e0b8fb710c68ed7568d6b5075c0d8"
+    },
+    {
+      "file": "source-1.png",
+      "rotation": 1,
+      "size": [
+        1280,
+        1280
+      ],
+      "bytes": 493560,
+      "sha256": "f5f4b602d5ef5f38d9274d821654c38d46ae872ec77bf683108d4ea6e206ab42",
+      "rgbaSha256": "4df2d9b00bf65ad8b7fc3023e0537ab1a23948d3050fc78810f8a8babd65e5e2"
+    },
+    {
+      "file": "chair-2-320.png",
+      "rotation": 2,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        129,
+        120,
+        187,
+        212
+      ],
+      "bytes": 13136,
+      "sha256": "c87a662672308a868e6a07b9a5d907e0e7ea6be8aced39273c2a8d9a6ca49b67",
+      "rgbaSha256": "96dc1496991147dd63f4d48ab43ad7c67b6651bcf5753697313c9105a1493ada"
+    },
+    {
+      "file": "chair-2-320.webp",
+      "rotation": 2,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        129,
+        120,
+        187,
+        212
+      ],
+      "bytes": 4730,
+      "sha256": "ed5412446a6a7509e0594d01bb9b991e392113f2f466ccaa97811519c335a8b1",
+      "rgbaSha256": "0e996306a653b83b17466cad67ff1e8863bcd12cb4a03f42689306d52a40ebf7"
+    },
+    {
+      "file": "chair-2-640.png",
+      "rotation": 2,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        258,
+        240,
+        374,
+        425
+      ],
+      "bytes": 43531,
+      "sha256": "b00ed294d79f6ef4d5a48fce165da7cfe4a4ead23a6a1a9c0d726d660154aa6e",
+      "rgbaSha256": "248fed57bfc6e05f96d543c6255f5fd673e5d301fbef5786aff40365760ba91a"
+    },
+    {
+      "file": "chair-2-640.webp",
+      "rotation": 2,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        258,
+        240,
+        374,
+        425
+      ],
+      "bytes": 11732,
+      "sha256": "81ce04dc7c495848b79175a269ffbd26e4f708032f8d3f46de1f3e3cc81fa5e6",
+      "rgbaSha256": "be1bbfafdddbb924e18909d401aede43fcac6338810acf40e4bca92415c40348"
+    },
+    {
+      "file": "source-2.png",
+      "rotation": 2,
+      "size": [
+        1280,
+        1280
+      ],
+      "bytes": 493589,
+      "sha256": "099b0d0a74213198fb8c83412a17de2c604607844ef3f07d72bf6cd4725f92dc",
+      "rgbaSha256": "9d78ff34ad7e7bf2f6dd5d5923ceee6ebd91c2047b48d70ec9196d399d325c06"
+    },
+    {
+      "file": "chair-3-320.png",
+      "rotation": 3,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        129,
+        103,
+        186,
+        213
+      ],
+      "bytes": 16267,
+      "sha256": "6ddcb2165b956fb236ec8610242e2f7b82278d1d12a765705e672ce019cdf144",
+      "rgbaSha256": "d59cce2ef5c959dfab31b027313aa9d29d445bdf3ef4a8679792d1130c1026c9"
+    },
+    {
+      "file": "chair-3-320.webp",
+      "rotation": 3,
+      "size": [
+        320,
+        320
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "floorCenter": [
+        160.0,
+        200.0
+      ],
+      "bboxAlpha30": [
+        129,
+        103,
+        186,
+        213
+      ],
+      "bytes": 5534,
+      "sha256": "0c211865849e883c1d4e146ec4e76ad67854cb195050d1a9cb40604a4ee37d3c",
+      "rgbaSha256": "3b9e7996c655ab9f518f58a89b4200d381b4d790eb003f3cbfbb6388589808ca"
+    },
+    {
+      "file": "chair-3-640.png",
+      "rotation": 3,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        258,
+        205,
+        373,
+        426
+      ],
+      "bytes": 52739,
+      "sha256": "67fe2b6fa986b50ab82d2784b84370c06b61a7e7bc91fd2ac76eb85c09e9d68b",
+      "rgbaSha256": "8462899362037bf61fc58b2da1a40971243c7a19c7a8cc0f91ebdc28f3f377a6"
+    },
+    {
+      "file": "chair-3-640.webp",
+      "rotation": 3,
+      "size": [
+        640,
+        640
+      ],
+      "logicalSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "floorCenter": [
+        320.0,
+        400.0
+      ],
+      "bboxAlpha30": [
+        258,
+        205,
+        373,
+        426
+      ],
+      "bytes": 13966,
+      "sha256": "5400557ad80b04ca06db79d9d5934f172164005fb540e8c0dcd1a376beca8e4b",
+      "rgbaSha256": "5ec3f95fa25e6c04001e5564670744f3636b3d1e66ff2c8302b3ad12830b314e"
+    },
+    {
+      "file": "source-3.png",
+      "rotation": 3,
+      "size": [
+        1280,
+        1280
+      ],
+      "bytes": 532859,
+      "sha256": "4bf8c9886e4fa45caf7dbf20e45171320fd0062b07fd166ea089c6b822343263",
+      "rgbaSha256": "c9a8f017d097c4d2169f654595b7ae1261c87cf301402f01241e0808ff9506c0"
+    }
+  ]
+}

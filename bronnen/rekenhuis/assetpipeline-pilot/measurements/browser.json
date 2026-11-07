@@ -1,0 +1,843 @@
+{
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "browser": "Chromium /usr/bin/chromium",
+  "runs": [
+    {
+      "width": 390,
+      "dpr": 1,
+      "pageReadyMs": 412.98634600002515,
+      "noOverflow": true,
+      "fourRotations": true,
+      "keyboard": true,
+      "storageUnchanged": true,
+      "errors": [],
+      "external": [],
+      "badResponses": [],
+      "measurements": {
+        "variants": {
+          "svg": {
+            "decodeFourMs": [
+              13.600000000093132,
+              0.5,
+              0.30000000004656613,
+              0.2999999998137355,
+              0.30000000004656613,
+              0.19999999995343387,
+              0.19999999995343387,
+              0.19999999995343387,
+              0.19999999995343387
+            ],
+            "drawFourWithReadbackMs": [
+              0.8539999999990687,
+              0.9019999999995343,
+              0.9440000000013969,
+              0.9680000000004657,
+              0.865999999998603,
+              0.8460000000009313,
+              0.8170000000018627,
+              0.8460000000009313,
+              0.8419999999995343
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  134,
+                  94,
+                  187.5,
+                  210
+                ],
+                "widthAtRoomPx": 34.36588235294117
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  132,
+                  107.5,
+                  187.5,
+                  207.5
+                ],
+                "widthAtRoomPx": 35.650588235294116
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  132.5,
+                  107.5,
+                  186,
+                  208
+                ],
+                "widthAtRoomPx": 34.36588235294117
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  132.5,
+                  94,
+                  188,
+                  208
+                ],
+                "widthAtRoomPx": 35.650588235294116
+              }
+            ]
+          },
+          "webp": {
+            "decodeFourMs": [
+              28.700000000186265,
+              21,
+              1.2000000001862645,
+              1.3000000000465661,
+              0.8000000000465661,
+              0.6000000000931323,
+              0.6999999999534339,
+              0.8000000000465661,
+              0.5
+            ],
+            "drawFourWithReadbackMs": [
+              0.275,
+              0.27699999999953434,
+              0.10599999999860302,
+              0.10399999999906867,
+              0.105,
+              0.11200000000186265,
+              0.11099999999860302,
+              0.11,
+              0.10599999999860302
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  132,
+                  107.5,
+                  188.5,
+                  213
+                ],
+                "widthAtRoomPx": 36.292941176470585
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  133.5,
+                  117,
+                  188.5,
+                  211.5
+                ],
+                "widthAtRoomPx": 35.32941176470588
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  131.5,
+                  115.5,
+                  188,
+                  212.5
+                ],
+                "widthAtRoomPx": 36.292941176470585
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  131.5,
+                  112,
+                  186.5,
+                  214
+                ],
+                "widthAtRoomPx": 35.32941176470588
+              }
+            ]
+          },
+          "blender": {
+            "decodeFourMs": [
+              31.300000000046566,
+              18,
+              0.8000000000465661,
+              1,
+              0.39999999990686774,
+              0.4000000001396984,
+              0.8000000000465661,
+              0.8000000000465661,
+              0.8000000000465661
+            ],
+            "drawFourWithReadbackMs": [
+              0.24800000000046565,
+              0.26,
+              0.10100000000093132,
+              0.10300000000046566,
+              0.09899999999906868,
+              0.14099999999860302,
+              0.13699999999953433,
+              0.10800000000046567,
+              0.10099999999860301
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  133,
+                  102.5,
+                  191,
+                  212.5
+                ],
+                "widthAtRoomPx": 37.256470588235295
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  133.5,
+                  120,
+                  191,
+                  211
+                ],
+                "widthAtRoomPx": 36.93529411764706
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  129,
+                  120,
+                  187,
+                  212.5
+                ],
+                "widthAtRoomPx": 37.256470588235295
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  129,
+                  102.5,
+                  186.5,
+                  213
+                ],
+                "widthAtRoomPx": 36.93529411764706
+              }
+            ]
+          }
+        },
+        "threeRoomsDomRenderMs": [
+          1.65,
+          1.663333333330229,
+          1.5566666666651146,
+          1.9533333333364378,
+          2.4200000000031046,
+          1.7699999999953433,
+          1.6166666666666667,
+          1.6433333333348856,
+          1.58666666666201
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:8000/bronnen/rekenhuis/assetpipeline-pilot/comparison.html",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 48.5,
+          "navigationId": 8680,
+          "initiatorType": "navigation",
+          "deliveryType": "cache",
+          "nextHopProtocol": "",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.39999999990686774,
+          "domainLookupStart": 0.39999999990686774,
+          "domainLookupEnd": 0.39999999990686774,
+          "connectStart": 0.39999999990686774,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.39999999990686774,
+          "requestStart": 1.1999999999534339,
+          "responseStart": 1.6999999999534339,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 1.6999999999534339,
+          "responseEnd": 2.199999999953434,
+          "transferSize": 300,
+          "encodedBodySize": 3064,
+          "decodedBodySize": 3064,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 11.399999999906868,
+          "unloadEventEnd": 11.399999999906868,
+          "domInteractive": 21.5,
+          "domContentLoadedEventStart": 34.89999999990687,
+          "domContentLoadedEventEnd": 35.299999999813735,
+          "domComplete": 48.5,
+          "loadEventStart": 48.5,
+          "loadEventEnd": 48.5,
+          "type": "reload",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "low"
+          }
+        }
+      }
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "pageReadyMs": 290.50336200020865,
+      "noOverflow": true,
+      "fourRotations": true,
+      "keyboard": true,
+      "storageUnchanged": true,
+      "errors": [],
+      "external": [],
+      "badResponses": [],
+      "measurements": {
+        "variants": {
+          "svg": {
+            "decodeFourMs": [
+              18.399999999906868,
+              0.6000000000931323,
+              0.19999999995343387,
+              0.20000000018626451,
+              0.19999999995343387,
+              0.10000000009313226,
+              0.19999999995343387,
+              0.30000000004656613,
+              0.19999999995343387
+            ],
+            "drawFourWithReadbackMs": [
+              0.9480000000004657,
+              0.8330000000004657,
+              0.8159999999986031,
+              0.815,
+              0.800999999998603,
+              0.7710000000009313,
+              0.7789999999990687,
+              0.7730000000004656,
+              0.7760000000009313
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  134,
+                  94,
+                  187.5,
+                  210
+                ],
+                "widthAtRoomPx": 21.714705882352938
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  132,
+                  107.5,
+                  187.5,
+                  207.5
+                ],
+                "widthAtRoomPx": 22.526470588235295
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  132.5,
+                  107.5,
+                  186,
+                  208
+                ],
+                "widthAtRoomPx": 21.714705882352938
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  132.5,
+                  94,
+                  188,
+                  208
+                ],
+                "widthAtRoomPx": 22.526470588235295
+              }
+            ]
+          },
+          "webp": {
+            "decodeFourMs": [
+              27.600000000093132,
+              12.5,
+              0.5999999998603016,
+              0.5,
+              0.39999999990686774,
+              0.8000000000465661,
+              0.6000000000931323,
+              0.39999999990686774,
+              0.39999999990686774
+            ],
+            "drawFourWithReadbackMs": [
+              0.259000000001397,
+              0.255,
+              0.095,
+              0.09399999999906868,
+              0.09300000000046565,
+              0.09399999999906868,
+              0.095,
+              0.09300000000046565,
+              0.09300000000046565
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  132,
+                  107.5,
+                  188.5,
+                  213
+                ],
+                "widthAtRoomPx": 22.932352941176468
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  133.5,
+                  117,
+                  188.5,
+                  211.5
+                ],
+                "widthAtRoomPx": 22.323529411764703
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  131.5,
+                  115.5,
+                  188,
+                  212.5
+                ],
+                "widthAtRoomPx": 22.932352941176468
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  131.5,
+                  112,
+                  186.5,
+                  214
+                ],
+                "widthAtRoomPx": 22.323529411764703
+              }
+            ]
+          },
+          "blender": {
+            "decodeFourMs": [
+              30.300000000046566,
+              0.8000000000465661,
+              0.8000000000465661,
+              0.6000000000931323,
+              0.5,
+              0.5,
+              0.5999999998603016,
+              0.5,
+              0.5
+            ],
+            "drawFourWithReadbackMs": [
+              0.32299999999813733,
+              0.26,
+              0.09899999999906868,
+              0.10099999999860301,
+              0.10199999999953434,
+              0.10100000000093132,
+              0.10100000000093132,
+              0.10699999999953434,
+              0.10300000000046566
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  133,
+                  102.5,
+                  191,
+                  212.5
+                ],
+                "widthAtRoomPx": 23.541176470588233
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  133.5,
+                  120,
+                  191,
+                  211
+                ],
+                "widthAtRoomPx": 23.33823529411765
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  129,
+                  120,
+                  187,
+                  212.5
+                ],
+                "widthAtRoomPx": 23.541176470588233
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  129,
+                  102.5,
+                  186.5,
+                  213
+                ],
+                "widthAtRoomPx": 23.33823529411765
+              }
+            ]
+          }
+        },
+        "threeRoomsDomRenderMs": [
+          1.6833333333333333,
+          1.6399999999984478,
+          1.6766666666682188,
+          2.2133333333302287,
+          2.6200000000031043,
+          1.6966666666635624,
+          1.5433333333348855,
+          1.6799999999968955,
+          1.5700000000031045
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:8000/bronnen/rekenhuis/assetpipeline-pilot/comparison.html",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 31.0999999998603,
+          "navigationId": 9760,
+          "initiatorType": "navigation",
+          "deliveryType": "cache",
+          "nextHopProtocol": "",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.5999999998603016,
+          "domainLookupStart": 0.5999999998603016,
+          "domainLookupEnd": 0.5999999998603016,
+          "connectStart": 0.5999999998603016,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.5999999998603016,
+          "requestStart": 2,
+          "responseStart": 2.5,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 2.5,
+          "responseEnd": 2.8999999999068677,
+          "transferSize": 300,
+          "encodedBodySize": 3064,
+          "decodedBodySize": 3064,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 6.899999999906868,
+          "unloadEventEnd": 6.899999999906868,
+          "domInteractive": 14.300000000046566,
+          "domContentLoadedEventStart": 22,
+          "domContentLoadedEventEnd": 22.0999999998603,
+          "domComplete": 31,
+          "loadEventStart": 31,
+          "loadEventEnd": 31.0999999998603,
+          "type": "reload",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "low"
+          }
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "dpr": 1,
+      "pageReadyMs": 271.8138909999652,
+      "noOverflow": true,
+      "fourRotations": true,
+      "keyboard": true,
+      "storageUnchanged": true,
+      "errors": [],
+      "external": [],
+      "badResponses": [],
+      "measurements": {
+        "variants": {
+          "svg": {
+            "decodeFourMs": [
+              21.399999999906868,
+              5.699999999953434,
+              0.19999999995343387,
+              0.30000000004656613,
+              0.19999999995343387,
+              0.30000000004656613,
+              0.2999999998137355,
+              0.30000000004656613,
+              0.19999999995343387
+            ],
+            "drawFourWithReadbackMs": [
+              1.0310000000009314,
+              0.974000000001397,
+              0.8879999999981374,
+              1.1739999999990687,
+              0.9130000000004657,
+              0.905,
+              1.0930000000004656,
+              0.9340000000013969,
+              0.9330000000004657
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  134,
+                  94,
+                  187.5,
+                  210
+                ],
+                "widthAtRoomPx": 37.826663602941174
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  132,
+                  107.5,
+                  187.5,
+                  207.5
+                ],
+                "widthAtRoomPx": 39.240744485294115
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  132.5,
+                  107.5,
+                  186,
+                  208
+                ],
+                "widthAtRoomPx": 37.826663602941174
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  132.5,
+                  94,
+                  188,
+                  208
+                ],
+                "widthAtRoomPx": 39.240744485294115
+              }
+            ]
+          },
+          "webp": {
+            "decodeFourMs": [
+              35.39999999990687,
+              13.5,
+              1.3999999999068677,
+              0.5999999998603016,
+              0.8000000000465661,
+              1.3999999999068677,
+              0.4000000001396984,
+              1,
+              1
+            ],
+            "drawFourWithReadbackMs": [
+              0.24699999999953434,
+              0.26800000000046564,
+              0.09699999999953433,
+              0.10699999999953434,
+              0.10399999999906867,
+              0.10300000000046566,
+              0.12100000000093132,
+              0.11200000000186265,
+              0.10399999999906867
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  132,
+                  107.5,
+                  188.5,
+                  213
+                ],
+                "widthAtRoomPx": 39.94778492647059
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  133.5,
+                  117,
+                  188.5,
+                  211.5
+                ],
+                "widthAtRoomPx": 38.88722426470588
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  131.5,
+                  115.5,
+                  188,
+                  212.5
+                ],
+                "widthAtRoomPx": 39.94778492647059
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  131.5,
+                  112,
+                  186.5,
+                  214
+                ],
+                "widthAtRoomPx": 38.88722426470588
+              }
+            ]
+          },
+          "blender": {
+            "decodeFourMs": [
+              47.5999999998603,
+              1,
+              0.8999999999068677,
+              0.6000000000931323,
+              0.8999999999068677,
+              0.4000000001396984,
+              0.8000000000465661,
+              0.7999999998137355,
+              0.4000000001396984
+            ],
+            "drawFourWithReadbackMs": [
+              0.28,
+              0.2530000000004657,
+              0.09899999999906868,
+              0.1,
+              0.09800000000046566,
+              0.10100000000093132,
+              0.09900000000139698,
+              0.1,
+              0.10200000000186264
+            ],
+            "bounds": [
+              {
+                "rotation": 0,
+                "logicalBbox": [
+                  133,
+                  102.5,
+                  191,
+                  212.5
+                ],
+                "widthAtRoomPx": 41.008345588235294
+              },
+              {
+                "rotation": 1,
+                "logicalBbox": [
+                  133.5,
+                  120,
+                  191,
+                  211
+                ],
+                "widthAtRoomPx": 40.65482536764706
+              },
+              {
+                "rotation": 2,
+                "logicalBbox": [
+                  129,
+                  120,
+                  187,
+                  212.5
+                ],
+                "widthAtRoomPx": 41.008345588235294
+              },
+              {
+                "rotation": 3,
+                "logicalBbox": [
+                  129,
+                  102.5,
+                  186.5,
+                  213
+                ],
+                "widthAtRoomPx": 40.65482536764706
+              }
+            ]
+          }
+        },
+        "threeRoomsDomRenderMs": [
+          1.7066666666728756,
+          1.7766666666604578,
+          1.6600000000015522,
+          1.760000000001552,
+          1.8066666666651146,
+          2.7433333333348857,
+          1.8866666666697711,
+          1.6566666666651144,
+          1.576666666668219
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:8000/bronnen/rekenhuis/assetpipeline-pilot/comparison.html",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 40.4000000001397,
+          "navigationId": 5090,
+          "initiatorType": "navigation",
+          "deliveryType": "cache",
+          "nextHopProtocol": "",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 1.3000000000465661,
+          "domainLookupStart": 1.3000000000465661,
+          "domainLookupEnd": 1.3000000000465661,
+          "connectStart": 1.3000000000465661,
+          "secureConnectionStart": 0,
+          "connectEnd": 1.3000000000465661,
+          "requestStart": 2.300000000046566,
+          "responseStart": 2.9000000001396984,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 2.9000000001396984,
+          "responseEnd": 3.300000000046566,
+          "transferSize": 300,
+          "encodedBodySize": 3064,
+          "decodedBodySize": 3064,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 6.7000000001862645,
+          "unloadEventEnd": 6.7000000001862645,
+          "domInteractive": 18.200000000186265,
+          "domContentLoadedEventStart": 27.600000000093132,
+          "domContentLoadedEventEnd": 28,
+          "domComplete": 40.300000000046566,
+          "loadEventStart": 40.4000000001397,
+          "loadEventEnd": 40.4000000001397,
+          "type": "reload",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "low"
+          }
+        }
+      }
+    }
+  ],
+  "limits": "Desktop host, emulated viewport; no physical phone, Safari or independent recognition study.",
+  "browserVersion": "156.0.8078.79",
+  "blockedStoragePass": true
+}
