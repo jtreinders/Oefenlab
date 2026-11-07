@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {waterDag,waterReeks,VOORRADEN,valideerParameters} from '../kern/regionaal-water.mjs';
 import {WATERPROFIELEN,waterProfiel} from '../regionale-profielen.mjs';
+// De bestaande snelle ingang neemt ook de regionale A4f-regressies mee.
+import './a4f-gevoeligheid.mjs';
 const leeg={oppervlak:0,bodem:0,grondwater:0,sneeuw:0};
 const nabij=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
 test('dag- en reeksbalans voor regio’s en grenscombinaties; voorraden nooit negatief',()=>{
