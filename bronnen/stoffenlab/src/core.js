@@ -116,7 +116,14 @@ function renderQuestion(){
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
-function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
+/* Afbeeldingenbibliotheek (site/afbeeldingen/): lege plekken onder het beeld; koppelingen.js vult ze.
+   Stoffenlab: foto's bij een grote stofkaart (categorie stoffen) of een mengsel (v.afbeelding, categorie mengsels).
+   Scheidingslab: lijntekening van de opstelling (v.afbeelding, categorie proefopstellingen). */
+const AFB_LABS=['stoffenlab','scheidingslab'];
+function toonAfbeeldingen(st,v){ let extra=document.querySelector('#lab-afbeeldingen'); if(!extra){ extra=document.createElement('div'); extra.id='lab-afbeeldingen'; extra.className='ol-afbeeldingen-extra'; st.after(extra); } extra.replaceChildren();
+  const voorbeelden=v.afbeelding?[[v.afbeelding,v.afbCat||'mengsels',v.afbType]]:window.APP_ID==='stoffenlab'?[...st.querySelectorAll('[data-stof-voorbeeld]')].filter(el=>el.dataset.stofVoorbeeld).map(el=>[el.dataset.stofVoorbeeld,'stoffen']):[];
+  for(const [onderwerp,categorie,type] of voorbeelden){ const plek=document.createElement('div'); plek.className='ol-afbeelding-host'; plek.hidden=true; plek.dataset.afbeeldingOnderwerp=onderwerp; plek.dataset.afbeeldingCategorie=categorie; if(type) plek.dataset.afbeeldingType=type; extra.append(plek); } }
+function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; if(AFB_LABS.includes(window.APP_ID)) toonAfbeeldingen(st,v); $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
 const stepDone=i=>i<Q.si||Q.done;
 function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&window.OefenlabAnimatie.timeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
 function revealBtn(wrap,fn){ if(Q.mist>=3&&!wrap.querySelector('.reveal')){ const b=document.createElement('button'); b.className='link reveal'; b.type='button'; b.textContent='Toon het antwoord'; b.onclick=fn; wrap.querySelector('.actions').appendChild(b);} }

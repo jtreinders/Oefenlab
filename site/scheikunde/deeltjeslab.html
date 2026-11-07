@@ -1348,7 +1348,7 @@ const STOF=[
 const EKEYS={kleur:'kleur',fase:'fase bij kamertemperatuur',geur:'geur',brand:'brandbaarheid',stroom:'stroom geleiden',mag:'magnetisch',opl:'oplosbaarheid in water',door:'doorzichtigheid'};
 const stFase=s=>s.s==='korrels'?'vast':s.s;
 const val=(s,k)=>k==='fase'?stFase(s):s[k];
-function stofCard(s,{props=null,big=false,foto=true}={}){ return `<figure class="stofkaart${big?' big':''}">${foto&&typeof FOTO!=='undefined'&&FOTO[s.n]?`<img class="stoffoto" src="${FOTO[s.n]}" alt="foto van ${esc(s.n)}" width="${big?150:110}" height="${big?150:110}">`:jarSVG(s.c,s.s,{w:big?96:70})}<figcaption><b>${esc(s.n)}</b>${props?`<span class="small">${props.map(k=>esc(val(s,k))).join(' · ')}</span>`:''}</figcaption></figure>`; }
+function stofCard(s,{props=null,big=false,foto=true}={}){ return `<figure class="stofkaart${big?' big':''}" data-stof-voorbeeld="${big&&foto?esc(s.n):''}">${foto&&typeof FOTO!=='undefined'&&FOTO[s.n]?`<img class="stoffoto" src="${FOTO[s.n]}" alt="foto van ${esc(s.n)}" width="${big?150:110}" height="${big?150:110}">`:jarSVG(s.c,s.s,{w:big?96:70})}<figcaption><b>${esc(s.n)}</b>${props?`<span class="small">${props.map(k=>esc(val(s,k))).join(' · ')}</span>`:''}</figcaption></figure>`; }
 
 GEN.eig=(sup,niv)=>{
   const v=pick(['is','is','wie','wie','samen']);
@@ -2093,7 +2093,14 @@ function renderQuestion(){
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
-function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
+/* Afbeeldingenbibliotheek (site/afbeeldingen/): lege plekken onder het beeld; koppelingen.js vult ze.
+   Stoffenlab: foto's bij een grote stofkaart (categorie stoffen) of een mengsel (v.afbeelding, categorie mengsels).
+   Scheidingslab: lijntekening van de opstelling (v.afbeelding, categorie proefopstellingen). */
+const AFB_LABS=['stoffenlab','scheidingslab'];
+function toonAfbeeldingen(st,v){ let extra=document.querySelector('#lab-afbeeldingen'); if(!extra){ extra=document.createElement('div'); extra.id='lab-afbeeldingen'; extra.className='ol-afbeeldingen-extra'; st.after(extra); } extra.replaceChildren();
+  const voorbeelden=v.afbeelding?[[v.afbeelding,v.afbCat||'mengsels',v.afbType]]:window.APP_ID==='stoffenlab'?[...st.querySelectorAll('[data-stof-voorbeeld]')].filter(el=>el.dataset.stofVoorbeeld).map(el=>[el.dataset.stofVoorbeeld,'stoffen']):[];
+  for(const [onderwerp,categorie,type] of voorbeelden){ const plek=document.createElement('div'); plek.className='ol-afbeelding-host'; plek.hidden=true; plek.dataset.afbeeldingOnderwerp=onderwerp; plek.dataset.afbeeldingCategorie=categorie; if(type) plek.dataset.afbeeldingType=type; extra.append(plek); } }
+function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; if(AFB_LABS.includes(window.APP_ID)) toonAfbeeldingen(st,v); $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
 const stepDone=i=>i<Q.si||Q.done;
 function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&window.OefenlabAnimatie.timeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
 function revealBtn(wrap,fn){ if(Q.mist>=3&&!wrap.querySelector('.reveal')){ const b=document.createElement('button'); b.className='link reveal'; b.type='button'; b.textContent='Toon het antwoord'; b.onclick=fn; wrap.querySelector('.actions').appendChild(b);} }
@@ -3277,7 +3284,7 @@ function renderUitleg(){
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
-  const v=s.v(); const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  const v=s.v(); if(L.id==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);

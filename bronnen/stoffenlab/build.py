@@ -8,6 +8,23 @@ css=OL.replace('@import url("lettertypen.css");','')+'\n'+base+'\n'+(d/'extra.cs
 css=css.replace('#1f8a4c','#17703f')
 # Labs met een knop naar Zo leer je dit. Voeg een lab toe als het ook in site/leren/labs.js staat.
 LEREN={'stoffenlab','deeltjeslab','scheidingslab'}
+# Labs die de afbeeldingenbibliotheek (site/afbeeldingen/) gebruiken.
+AFB_CSS={'stoffenlab','scheidingslab','deeltjeslab'}
+AFB_JS={'stoffenlab','scheidingslab'}
+ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-titel">
+<details class="card">
+<summary id="atoomvoorbeelden-titel">Vergelijk goedgekeurde stilstaande atoommodellen</summary>
+<p>Het Bohr-model toont elektronen in schillen. De Rutherford-weergave toont een ruimtelijk baanmodel. Beide zijn vereenvoudigingen. Gebruik de interactieve modellen hierboven om zelf de aantallen deeltjes te veranderen.</p>
+<label for="atoomvoorbeeld-element">Element</label>
+<select id="atoomvoorbeeld-element"><option value="waterstof">Waterstof</option><option value="helium">Helium</option><option value="lithium">Lithium</option><option value="stikstof">Stikstof</option></select>
+<label for="atoomvoorbeeld-type">Stilstaande weergave</label>
+<select id="atoomvoorbeeld-type"><option value="bohr-2d">Bohr · 2D</option><option value="rutherford-3d">Rutherford · 3D-afbeelding</option></select>
+<p id="atoomvoorbeeld-status" role="status"></p>
+<div id="atoomvoorbeeld-beeld" class="ol-afbeelding-host" hidden></div>
+</details>
+</section>
+<script type="module" src="../afbeeldingen/atoomvoorbeelden.js"></script>
+'''
 LEREN_STYLE='<style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
 jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','deeltjes.js','deel3d.js']
 js='\n'.join((d/f).read_text() for f in jsfiles)
@@ -28,6 +45,8 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
   h=h.replace('Stoffenlab <small>stoffen, mengsels &amp; fasen</small>',f'{t} <small>{sub}</small>')
   h=h.replace('<body>',f'<body data-vak="{vak}">')
+  if aid in AFB_CSS:   # afbeeldingenbibliotheek (site/afbeeldingen/)
+    h=h.replace('</head>','<link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">\n</head>',1)
   if aid in LEREN:   # knop naar Zo leer je dit (site/leren/); het lab moet in site/leren/labs.js staan
     h=h.replace('    </nav>\n  </header>',f'    </nav>\n    <a class="leren-link" href="../leren/index.html?lab={aid}">Zo leer je dit</a>\n  </header>')
     h=h.replace('</head>',LEREN_STYLE+'</head>',1)
@@ -47,6 +66,7 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   site=site.replace('<script>\n','<script>\nwindow.SITE_NAV='+json.dumps(nav,ensure_ascii=False)+';\n',1)
   if aid!='meetlab': site=site.replace('</body>','<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>\n</body>')
   LANDEN = '<script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>'
-  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+LANDEN+'\n<script src="../terug.js" defer></script>\n</body>')
+  AFB_EXTRA=('<script type="module" src="../afbeeldingen/koppelingen.js"></script>\n' if aid in AFB_JS else '')+(ATOOMVOORBEELDEN if aid=='deeltjeslab' else '')
+  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+AFB_EXTRA+LANDEN+'\n<script src="../terug.js" defer></script>\n</body>')
   (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(site)
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))
