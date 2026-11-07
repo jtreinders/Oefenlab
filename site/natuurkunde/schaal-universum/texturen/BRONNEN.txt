@@ -1,0 +1,7 @@
+Texturen van planeten, zon, maan en sterrenhemel
+Bron: Solar System Scope, www.solarsystemscope.com/textures
+Copyright (c) 2010-2017 Solar System Scope
+Licentie: Creative Commons Naamsvermelding 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Overgenomen via het Qt 3D-voorbeeld planets-qml (zelfde licentie).
+Aangepast voor Oefenlab: opnieuw opgeslagen als jpg, sterrenhemel verkleind,
+wolkenlaag omgezet naar een grijswaardenkaart, Saturnusring omgezet naar een strook.
