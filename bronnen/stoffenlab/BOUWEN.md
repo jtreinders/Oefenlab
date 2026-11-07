@@ -22,6 +22,8 @@ Nodig: Python 3. Voor de tests ook Node met Playwright en Chromium.
 - **Uitleg-stappen**: `buildWalks()`. Die wordt per bestand uitgebreid, onder meer in `rekenen.js` en `deel3d.js`.
 - **Samenvattingen**: `SAMV`.
 - **Vrij proberen**: `LABFN[id]`.
+- **Afbeeldingenbibliotheek** (`site/afbeeldingen/`): welke labs de stijl en `koppelingen.js` laden staat in `AFB_CSS` en `AFB_JS` in `build.py`; de lege plekken onder het beeld maakt `toonAfbeeldingen()` in `src/core.js`. Het blok met atoomvoorbeelden van het Deeltjeslab staat in `ATOOMVOORBEELDEN` in `build.py`.
+- **Let op:** pas nooit alleen de html in `site/` aan. Verander de bron en bouw opnieuw; anders gaat je wijziging bij de volgende bouw verloren.
 
 ## Bouwen
 
