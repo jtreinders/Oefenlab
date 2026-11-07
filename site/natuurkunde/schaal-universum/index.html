@@ -44,7 +44,7 @@ body.mode-3d .bar3d{display:flex}body.mode-3d .zoomrow{display:none}
 .bar3d select{width:auto;flex:0 1 auto}
 .s3scene{position:absolute;inset:0}
 .tijdrij{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
-body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-melkweg) .m-only,body:not(.s3-laniakea) .l-only{display:none!important}
+body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-melkweg) .m-only,body:not(.s3-laniakea) .l-only,body:not(.s3-heelal) .h-only{display:none!important}
 .lb3.arm{color:#c9b4ff;font-style:italic}
 .chiprow{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 #naar3d{display:none}body.toon-naar3d #naar3d{display:inline-flex;align-items:center}
@@ -84,7 +84,7 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
           <button type="button" class="btn sec" id="zuit" aria-label="Tien keer uitzoomen">× 10</button>
         </div>
         <div class="bar3d" role="group" aria-label="Bediening 3D-beeld">
-          <span class="seg" role="group" aria-label="Welk 3D-beeld"><button type="button" data-s3="zonnestelsel" aria-pressed="true">Zonnestelsel</button><button type="button" data-s3="sterren" aria-pressed="false">Sterren rond de zon</button><button type="button" data-s3="melkweg" aria-pressed="false">Melkweg</button><button type="button" data-s3="lokalegroep" aria-pressed="false">Lokale Groep</button><button type="button" data-s3="laniakea" aria-pressed="false">Laniakea</button></span>
+          <span class="seg" role="group" aria-label="Welk 3D-beeld"><button type="button" data-s3="zonnestelsel" aria-pressed="true">Zonnestelsel</button><button type="button" data-s3="sterren" aria-pressed="false">Sterren rond de zon</button><button type="button" data-s3="melkweg" aria-pressed="false">Melkweg</button><button type="button" data-s3="lokalegroep" aria-pressed="false">Lokale Groep</button><button type="button" data-s3="laniakea" aria-pressed="false">Laniakea</button><button type="button" data-s3="heelal" aria-pressed="false">Heelal</button></span>
           <div class="chiprow">
             <button type="button" class="chipbtn z-only" id="t3echt" aria-pressed="false">Echte schaal</button>
             <button type="button" class="chipbtn" id="t3namen" aria-pressed="true">Namen</button>
@@ -97,6 +97,7 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
             <button type="button" class="chipbtn m-only" id="t3moog" aria-pressed="false">Alleen met het blote oog</button>
             <button type="button" class="chipbtn m-only" id="t3zij">Van opzij</button>
             <button type="button" class="chipbtn l-only" id="t3grens" aria-pressed="true">Grens van Laniakea</button>
+            <button type="button" class="chipbtn h-only" id="t3cmb" aria-pressed="true">Achtergrondstraling</button>
             <button type="button" class="chipbtn" id="t3wij">Waar zijn wij?</button>
             <button type="button" class="chipbtn" id="t3begin">Beginbeeld</button>
             <button type="button" class="chipbtn" id="t3groot" aria-pressed="false">Groot beeld</button>
@@ -116,6 +117,15 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
             <span class="datum" id="t3myrtekst">nu</span>
             <button type="button" class="btn sec" id="t3mnu">Nu</button>
             <button type="button" class="btn sec" id="t3m230">Eén rondje: 230 miljoen jaar</button>
+          </div>
+          <div class="tijdrij h-only">
+            <label for="t3gj" class="small" style="font-weight:700">Tijd:</label>
+            <input type="range" id="t3gj" min="0" max="1379" step="1" value="1379" aria-label="Tijd na de oerknal, in miljarden jaren" aria-valuetext="nu">
+            <span class="datum" id="t3gjtekst">nu</span>
+            <button type="button" class="btn sec" id="t3hoer">Oerknal</button>
+            <button type="button" class="btn sec" id="t3hlicht">Eerste licht</button>
+            <button type="button" class="btn sec" id="t3hster">Eerste sterren</button>
+            <button type="button" class="btn sec" id="t3hnu">Nu</button>
           </div>
           <div class="tijdrij z-only">
           <button type="button" class="btn sec" id="t3speel" aria-pressed="false">▶ Laat de tijd lopen</button>
@@ -145,6 +155,8 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
     <p><b>Tijd in de 3D-Melkweg.</b> De zon draait met ongeveer 230 km/s in ongeveer 230 miljoen jaar rond het centrum (een galactisch jaar; schattingen lopen van ongeveer 220 tot 250 miljoen jaar). De spiraalarmen zijn geen vaste groepen sterren, maar een patroon: een soort file waar sterren en gas doorheen trekken. Dat patroon draait langzamer dan de zon. In het model draait het patroon van de armen in 250 miljoen jaar rond en de balk in 160 miljoen jaar; metingen van die snelheden lopen sterk uiteen. In het echt draaien sterren dicht bij het centrum in kortere tijd rond dan sterren ver weg; dat laat het model niet zien. De Orionnevel en de Krabnevel draaien mee met de zon. Bolhopen en dwergstelsels hebben eigen banen; die staan in het model stil. Het tijdstip van de eerste dinosaurussen (Trias, ongeveer 230 miljoen jaar geleden) is afgerond.</p>
     <p><b>Alleen met het blote oog (Melkweg).</b> De 4965 sterren met magnitude 6,0 of helderder uit de HYG-catalogus v4.1 (CC BY-SA 4.0), op hun echte plek. Zo veel kun je ongeveer zien bij een heel donkere hemel; in een stad veel minder. Ongeveer 90 % staat binnen 1000 lichtjaar en 98 % binnen 2000 lichtjaar. De verste afstanden in de catalogus zijn onzeker.</p>
     <p><b>Lange tijden bij de sterren.</b> De tijdschuif bij de sterren loopt tot 1 miljoen jaar. Sterren bewegen in het model in een rechte lijn met hun gemeten snelheid; over 1 miljoen jaar is dat een redelijke benadering. Sterren die nu verder dan 50 lichtjaar staan, zitten niet in het beeld. Na honderdduizenden jaren zijn sommige daarvan dichterbij gekomen. Bekend voorbeeld: Gliese 710 komt over ongeveer 1,3 miljoen jaar op ongeveer 0,2 lichtjaar van de zon (Gaia).</p>
+    <p><b>3D-heelal.</b> Het kosmisch web is een <i>simulatie</i>, geen kaart: knopen op een verschoven rooster met draden van stipjes ertussen. Tot 2 miljard lichtjaar hebben de leegtes ongeveer de echte maat (een paar honderd miljoen lichtjaar); verder weg is het patroon grover getekend, anders zijn het te veel stipjes. Elk stipje staat voor heel veel sterrenstelsels. Echte plekken: de Melkweg (midden), Laniakea, de Shapley-concentratie, MoM-z14 (z = 14,44; nu 33,8 miljard lj; Naidu e.a., 2026, James Webb-telescoop) en de achtergrondstraling (ruim 45 miljard lj). De rand van het waarneembare heelal ligt op 46,5 miljard lj (meebewegende afstand nu). Het vlekkenpatroon op de achtergrondstraling is een schets, niet de echte Planck-kaart.</p>
+    <p><b>Tijd in het 3D-heelal.</b> De tijdschuif laat zien hoe het stuk heelal dat wij nu kunnen zien, vroeger kleiner was. Alle afstanden zijn vermenigvuldigd met de schaalfactor a(t) uit het standaardmodel van de kosmologie (Planck 2018: H₀ = 67,7 km/s per Mpc; materie 31 %, donkere energie 69 %, plus straling). Voorbeelden: na 1 miljard jaar was alles ongeveer 7 keer zo klein, bij het eerste licht (380 000 jaar) ongeveer 1100 keer. Het groeien van het web en het oplichten van de eerste sterren (±100 tot 200 miljoen jaar) zijn vereenvoudigd. Let op een misverstand: de oerknal was geen ontploffing vanuit één punt. Het heelal kan oneindig groot zijn; alleen het stuk dat wij nu zien, was ooit heel klein. Over wat er vóór het eerste licht precies gebeurde, kunnen we niet direct kijken.</p>
     <p><b>3D Lokale Groep.</b> 124 bevestigde sterrenstelsels binnen 5 miljoen lichtjaar uit de Local Volume Database (A. B. Pace, 2024; CC0), plus de Melkweg, Andromeda (M31, 2,54 miljoen lj) en de Driehoeksnevel (M33, 2,73 miljoen lj). Afstanden uit de afstandsmodulus. De Melkweg, M31 en M33 zijn getekend als schijven van stipjes; de stand van de schijven van M31 en M33 is benaderd. Elk ander stipje is een dwergstelsel; groter = helderder.</p>
     <p><b>3D Laniakea.</b> 39 652 sterrenstelsels uit de 2MASS Redshift Survey (Huchra e.a., 2012), met een snelheid van 500 tot 16 000 km/s. Afstand = snelheid ÷ 70 km/s per megaparsec; dat geeft vooral in rijke clusters vertekening (uitgerekte "vingers"). Assen: het supergalactisch vlak ligt horizontaal. De lege band is de zone die achter de Melkweg ligt. De gele bol is een <i>schatting</i> van de grens van Laniakea (ongeveer 520 miljoen lj); de echte grens is bepaald uit snelheden (Tully e.a., 2014) en heeft een grillige vorm.</p>
     <p><b>Volgende deel.</b> In 3D: het hele waarneembare heelal.</p>
@@ -468,7 +480,7 @@ function tekenAfstand(){
     label(pol(S,RAND,70),'Rand van het waarneembare heelal',vU,1,'#ffc4a8');label(pol(S,RAND*.5,-60),'Kosmisch web',vU*.9,1,'#d7c4ff');}
   if(l>26.4)hierZijnWij(zichtbaar(l,26.4,28));
   tekenLabels();
-  document.body.classList.toggle('toon-naar3d',l>10.2&&l<26.3);
+  document.body.classList.toggle('toon-naar3d',l>10.2);
   // schaalstreep
   ctx.fillStyle='rgba(220,228,245,.9)';ctx.font='600 12px "Atkinson Hyperlegible",Verdana,sans-serif';ctx.textBaseline='alphabetic';
   if(!VIEW.slot){const bar=W*.2;ctx.fillRect(12,H-14,bar,2);ctx.fillRect(12,H-19,2,7);ctx.fillRect(12+bar-2,H-19,2,7);ctx.fillText(lengte(L*.2,2),12,H-24);}
@@ -557,8 +569,8 @@ function slot(aan){if(aan&&VIEW.mode==='3d')zetMode('afstand',true);VIEW.slot=aa
    3D (wordt pas geladen als je erom vraagt)
    ===================================================================== */
 const L3=[['zon','Zon'],['mercurius','Mercurius'],['venus','Venus'],['aarde','Aarde'],['maan','Maan'],['mars','Mars'],['jupiter','Jupiter'],['saturnus','Saturnus'],['uranus','Uranus'],['neptunus','Neptunus'],['pluto','Pluto (dwergplaneet)'],['voyager','Voyager 1']];
-const MOD3={zonnestelsel:['./zonnestelsel3d.js','maakZonnestelsel'],sterren:['./sterren3d.js','maakSterren'],melkweg:['./melkweg3d.js','maakMelkweg'],lokalegroep:['./stelsels3d.js','maakLokaleGroep'],laniakea:['./stelsels3d.js','maakLaniakea']};
-const ST3={zonnestelsel:{namen:true,banen:true,ringen:false,echt:false},sterren:{namen:true,ringen:true,lijnen:true,ver:false,oog:false},melkweg:{namen:true,ringen:false,oog:false},lokalegroep:{namen:true,ringen:false},laniakea:{namen:true,ringen:false,grens:true}};
+const MOD3={zonnestelsel:['./zonnestelsel3d.js','maakZonnestelsel'],sterren:['./sterren3d.js','maakSterren'],melkweg:['./melkweg3d.js','maakMelkweg'],lokalegroep:['./stelsels3d.js','maakLokaleGroep'],laniakea:['./stelsels3d.js','maakLaniakea'],heelal:['./heelal3d.js','maakHeelal']};
+const ST3={zonnestelsel:{namen:true,banen:true,ringen:false,echt:false},sterren:{namen:true,ringen:true,lijnen:true,ver:false,oog:false},melkweg:{namen:true,ringen:false,oog:false},lokalegroep:{namen:true,ringen:false},laniakea:{namen:true,ringen:false,grens:true},heelal:{namen:true,ringen:false,cmb:true}};
 const Z3S={},LADEN3={};
 let S3='zonnestelsel',Z3=null,INFO3=null,laatsteCap=0;
 const JDNU=Date.now()/86400000+2440587.5;
@@ -597,13 +609,13 @@ function tijdUI(jd){const d=new Date((jd-2440587.5)*86400000);$('#t3datum').text
 function speelKnop(){const b=$('#t3speel'),z=Z3S.zonnestelsel,aan=!!(z&&z.spelen);b.textContent=aan?'Pauzeren':'▶ Laat de tijd lopen';b.setAttribute('aria-pressed',String(aan));}
 function groot(aan){const v=document.querySelector('.viewer-card');v.classList.toggle('groot',aan);$('#t3groot').setAttribute('aria-pressed',String(aan));}
 {const max=Math.floor(Date.UTC(2050,11,31)/86400000+2440587.5-JDNU),min=Math.ceil(Date.UTC(1900,0,1)/86400000+2440587.5-JDNU);$('#t3dag').max=max;$('#t3dag').min=min;}
-const CHIP3={t3grens:'grens',t3echt:'echt',t3namen:'namen',t3banen:'banen',t3ringen:'ringen',t3lijnen:'lijnen',t3ver:'ver',t3oog:'oog',t3moog:'oog'};
+const CHIP3={t3grens:'grens',t3echt:'echt',t3namen:'namen',t3banen:'banen',t3ringen:'ringen',t3lijnen:'lijnen',t3ver:'ver',t3oog:'oog',t3moog:'oog',t3cmb:'cmb'};
 function chips3(){const st=ST3[S3];for(const [id,k] of Object.entries(CHIP3))if(k in st)$('#'+id).setAttribute('aria-pressed',String(!!st[k]));
   document.querySelectorAll('[data-s3]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.s3===S3));});}
 const knop3=(id,f)=>$('#'+id).onclick=()=>{if(!Z3)return;const st=ST3[S3],k=CHIP3[id];st[k]=!st[k];chips3();f(st[k]);};
 knop3('t3echt',a=>{Z3.zetEcht(a);bijschrift();});
 knop3('t3namen',a=>Z3.zetNamen(a));knop3('t3banen',a=>Z3.zetBanen(a));knop3('t3ringen',a=>Z3.zetRingen(a));
-knop3('t3grens',a=>Z3.zetGrens(a));knop3('t3lijnen',a=>Z3.zetLijnen(a));knop3('t3ver',a=>Z3.zetVer(a));knop3('t3oog',a=>{Z3.zetOog(a);bijschrift();});knop3('t3moog',a=>{Z3.zetOog(a);INFO3=null;bijschrift();});
+knop3('t3grens',a=>Z3.zetGrens(a));knop3('t3lijnen',a=>Z3.zetLijnen(a));knop3('t3ver',a=>Z3.zetVer(a));knop3('t3oog',a=>{Z3.zetOog(a);bijschrift();});knop3('t3cmb',a=>Z3.zetCmb(a));knop3('t3moog',a=>{Z3.zetOog(a);INFO3=null;bijschrift();});
 document.querySelectorAll('button[data-s3]').forEach(b=>b.onclick=()=>{if(S3!==b.dataset.s3){open3D(b.dataset.s3);if(TAB==='vrij')renderVrij();}});
 /* sterrenschuif: kwadratisch, zodat de eerste 100 000 jaar genoeg ruimte krijgen (schuif 1000 = 1 miljoen jaar) */
 const jaarTekst=j=>j?`over ${j>=1e6?'1 miljoen':getal(j)} jaar`:'nu';
@@ -613,6 +625,13 @@ $('#t3jaar').oninput=e=>{const v=+e.target.value,j=v*v;zetJaar(j<1e5?Math.round(
 $('#t3j1m').onclick=()=>{zetJaar(1e6);if(!INFO3)Z3.kies('Voyager 1');};
 const myrTekst=m=>m?`over ${getal(m)} miljoen jaar`:'nu';
 function zetMyr(m){if(!Z3||S3!=='melkweg')return;Z3.zetTijd(m);const r=$('#t3myr');if(document.activeElement!==r)r.value=m;$('#t3myrtekst').textContent=myrTekst(m);r.setAttribute('aria-valuetext',myrTekst(m));if(INFO3)INFO3=Z3.info(INFO3.id);bijschrift();}
+/* heelal: schuif in stappen van 10 miljoen jaar; de knoppen kiezen vaste momenten */
+const GJNU=13.79e9;
+const gjTekst=j=>j<=0?'de oerknal':j>=GJNU?'nu':j<1e6?`${getal(j)} jaar na de oerknal`:j<1e9?`${getal(j/1e6,2)} miljoen jaar na de oerknal`:`${getal(j/1e9,3)} miljard jaar na de oerknal`;
+function zetGj(j,pas){if(!Z3||S3!=='heelal')return;Z3.zetTijd(j);const r=$('#t3gj');if(document.activeElement!==r)r.value=Math.round(j/1e7);const t=gjTekst(j);$('#t3gjtekst').textContent=t;r.setAttribute('aria-valuetext',t);
+  if(INFO3)INFO3=Z3.info(INFO3.id);if(pas)Z3.pasBeeld();bijschrift();}
+$('#t3gj').oninput=e=>zetGj(+e.target.value>=1379?GJNU:+e.target.value*1e7);
+$('#t3hoer').onclick=()=>zetGj(0,true);$('#t3hlicht').onclick=()=>zetGj(380000,true);$('#t3hster').onclick=()=>zetGj(2e8,true);$('#t3hnu').onclick=()=>zetGj(GJNU,true);
 $('#t3myr').oninput=e=>zetMyr(+e.target.value);$('#t3mnu').onclick=()=>zetMyr(0);$('#t3m230').onclick=()=>{zetMyr(230);if(!INFO3&&!ST3.melkweg.oog)Z3.beginbeeld();};
 $('#t3j40').onclick=()=>{zetJaar(40000);if(!INFO3)Z3.kies('Voyager 1');};
 $('#t3j80').onclick=()=>{zetJaar(80000);if(!INFO3)Z3.kies('Voyager 1');};
@@ -626,10 +645,23 @@ $('#t3snel').onchange=e=>Z3S.zonnestelsel&&Z3S.zonnestelsel.zetSnelheid(+e.targe
 const naarInfo=()=>{if(INFO3&&S3==='zonnestelsel'){INFO3=Z3S.zonnestelsel.info(INFO3.id);bijschrift();}};
 $('#t3dag').oninput=e=>{const z=Z3S.zonnestelsel;if(!z)return;z.zetSpelen(false);speelKnop();z.zetJd(JDNU+ +e.target.value);tijdUI(z.jd);naarInfo();};
 $('#t3nu').onclick=()=>{const z=Z3S.zonnestelsel;if(!z)return;z.zetJd(JDNU);tijdUI(JDNU);naarInfo();};
-$('#naar3d').onclick=()=>{const l=VIEW.l;if(l>24.6)toon3D('laniakea',null);else if(l>22.6)toon3D('lokalegroep',null);else if(l>19.6)toon3D('melkweg',null);else if(l>15.6)toon3D('sterren',l<18.3?'Proxima Centauri':null);else toon3D('zonnestelsel',l>13.3?'voyager':null);};
+$('#naar3d').onclick=()=>{const l=VIEW.l;if(l>25.9)toon3D('heelal',null);else if(l>24.6)toon3D('laniakea',null);else if(l>22.6)toon3D('lokalegroep',null);else if(l>19.6)toon3D('melkweg',null);else if(l>15.6)toon3D('sterren',l<18.3?'Proxima Centauri':null);else toon3D('zonnestelsel',l>13.3?'voyager':null);};
 const opk3=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function bijschrift3d(){
   const c=$('#caption');
+  if(S3==='heelal'){
+    const z=Z3S.heelal,j=z?z.tijd:GJNU,a=z?z.a:1,k=a>0?1/a:0;
+    if(INFO3){const i=INFO3,nu=j>=GJNU,t=i.extra&&i.extra.terug;
+      c.innerHTML=`<div class="f">${esc(i.naam)}</div><div class="vol">${i.d<1e6?'hier zijn wij':`${lengte(i.d*LY,3)} van de Melkweg${nu?'':` (${gjTekst(j)})`}`}${nu&&t>.5?` · het licht was ${getal(t,3)} miljard jaar onderweg`:''}</div><div class="hand">${esc(i.tekst)}</div>`;return;}
+    if(j>=GJNU){c.innerHTML=`<div class="f">Het waarneembare heelal (simulatie)</div><div class="hand">Het stuk heelal dat wij kunnen zien: 93 miljard lichtjaar breed. Elk stipje staat voor heel veel sterrenstelsels; samen vormen ze het kosmisch web. Dit is een simulatie, geen kaart. De rand is de achtergrondstraling: het oudste licht. Verder weg kijken is terugkijken in de tijd.</div>`;return;}
+    let zin;
+    if(j<=0)zin='De oerknal: het begin van ruimte en tijd. Het gebeurde niet op één plek, maar overal tegelijk. Wat er precies gebeurde, weet niemand.';
+    else if(j<380000)zin='Het heelal is heet en dicht: een gloeiende mist van geladen deeltjes. Licht kan er niet doorheen.';
+    else if(j<1.5e8)zin='Het heelal is doorzichtig geworden. Het licht van toen zien wij nu als achtergrondstraling. Er zijn nog geen sterren: het donkere tijdperk. Het gas klontert langzaam samen door de zwaartekracht.';
+    else if(j<1e9)zin='De eerste sterren en sterrenstelsels gaan stralen. Het kosmisch web begint te groeien.';
+    else if(j>=9e9&&j<=9.4e9)zin='Rond deze tijd ontstaan de zon en de aarde, 4,6 miljard jaar geleden.';
+    else zin='Sterrenstelsels groeien en klonteren samen in draden en clusters: het kosmisch web wordt steeds duidelijker.'+(j>=8.8e9?' De uitdijing gaat sinds ongeveer 5 miljard jaar geleden steeds sneller (donkere energie).':'');
+    c.innerHTML=`<div class="f">Het heelal · ${gjTekst(j)}</div><div class="hand">${zin}${j>0?` Alle afstanden waren toen ${getal(k,2)} keer zo klein.`:''} Je ziet het stuk heelal dat wij nu kunnen zien. Er is geen middelpunt: de ruimte zelf rekt overal uit.</div>`;return;}
   if(S3==='lokalegroep'||S3==='laniakea'){
     const lg=S3==='lokalegroep',z=Z3S[S3];
     if(!INFO3){c.innerHTML=lg?`<div class="f">De Lokale Groep in 3D</div><div class="hand">${z?`${z.aantal} bekende sterrenstelsels binnen 5 miljoen lichtjaar, op hun gemeten plek. `:''}De meeste zijn kleine dwergstelsels rond de Melkweg (blauw) en Andromeda (rood). De rode stip is de zon.</div>`
@@ -765,7 +797,7 @@ const WALK=[
   {t:'6. De Melkweg',mode:'afstand',l:21.2,k3:'melkweg:zon',p:'De zon is één van de 100 tot 400 miljard sterren in de <b>Melkweg</b>. De Melkweg is ongeveer <b>100 000 lichtjaar</b> breed. Wij wonen in een van de spiraalarmen (rode stip).'},
   {t:'7. De Lokale Groep en Virgo',mode:'afstand',l:23.6,k3:'lokalegroep:',p:'De Melkweg heeft buren. <b>Andromeda</b> staat op 2,5 miljoen lichtjaar. Samen met kleinere stelsels vormen ze de <b>Lokale Groep</b>. Verderop ligt de <b>Virgocluster</b>.'},
   {t:'8. Laniakea en de buren',mode:'afstand',l:25.4,k3:'laniakea:',p:'Al deze groepen horen bij <b>Laniakea</b> (Hawaïaans voor "onmetelijke hemel"): ongeveer 500 miljoen lichtjaar breed. De sterrenstelsels bewegen naar de <b>Grote Aantrekker</b>. Nieuw onderzoek laat zien dat Laniakea misschien deel is van een nog groter gebied rond <b>Shapley</b>. Wetenschappers zijn daar nog mee bezig.'},
-  {t:'9. Het waarneembare heelal',mode:'afstand',l:27.1,p:'Sterrenstelsels liggen in draden: het <b>kosmisch web</b>. Licht van heel ver weg is heel lang onderweg. Verder kijken is dus <b>terugkijken in de tijd</b>. Het waarneembare heelal is <b>93 miljard lichtjaar</b> breed, met honderden miljarden sterrenstelsels.'}
+  {t:'9. Het waarneembare heelal',mode:'afstand',l:27.1,k3:'heelal:',p:'Sterrenstelsels liggen in draden: het <b>kosmisch web</b>. Licht van heel ver weg is heel lang onderweg. Verder kijken is dus <b>terugkijken in de tijd</b>. Het waarneembare heelal is <b>93 miljard lichtjaar</b> breed, met honderden miljarden sterrenstelsels.'}
 ];
 let WI=0,SPEEL=null;
 function stopSpeel(){if(SPEEL){clearInterval(SPEEL.timer);SPEEL=null;pauzeKnop();}}
