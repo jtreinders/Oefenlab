@@ -1,0 +1,4 @@
+variant,silhouette,material,light,detail,mobile,geometry,footprint,anchor,alpha,decision
+AI main reference,4,4,4,4,4 provisional estimated scale,unproven,unproven,unproven,colored fringe observed,reference only
+3D desk,3,3,3,3,3,5,pass,pass,object border pass; shadow border fail,NO-GO
+conditioned AI route B,,,,,,unavailable,,,,BLOCKED

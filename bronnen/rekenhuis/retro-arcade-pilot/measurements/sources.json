@@ -1,0 +1,372 @@
+{
+  "catalogCommit": "9bc10407d3e98f04e6cab889645e3002caf4bec4",
+  "checkedMain": "68ea0e0c2450a38287a382d91d00943531fc9df9",
+  "sources": [
+    {
+      "path": "references/desk-main-crop.png",
+      "bytes": 824979,
+      "sha256": "013c71ab47464abfc1247173b0bb81e660b6d9ab290fc4c32033db505e891ea5",
+      "size": [
+        1773,
+        870
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/desk-main.png",
+      "bytes": 860367,
+      "sha256": "63836a7cb9d8a105e301e169448a49f09c9743e46a0a7d4598648698e341227b",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/pc-main-crop.png",
+      "bytes": 931063,
+      "sha256": "bc116caff978b3f5c5e6dd899c4390698e4e76920affae8103af3957c5a60bbf",
+      "size": [
+        1744,
+        885
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/pc-main.png",
+      "bytes": 964291,
+      "sha256": "f938ac0c1fa596c2eac518f323e4b540b00919b989b3a973799fe4c16040a93f",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/phase-a-arcade-contact.png",
+      "bytes": 1693057,
+      "sha256": "9a8d48d4bc302ea007288b5263c83726c67fd858a0b5f6aba7611c4da5e5b2ab",
+      "size": [
+        1600,
+        1160
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "references/phase-a-contact.png",
+      "bytes": 1804687,
+      "sha256": "06685339c03d03dd95a8f05329b11f5e05a138a8f565d43c7f51423954b61610",
+      "size": [
+        1600,
+        1160
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "references/sofa-main-crop.png",
+      "bytes": 1840262,
+      "sha256": "177f8ce1cbabac684df397eab20ce10f965948d146ed2e7af196864e62e1633c",
+      "size": [
+        1746,
+        878
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/sofa-main.png",
+      "bytes": 2014076,
+      "sha256": "43029a5cccc4347829baaa54d7f5fbc5db51915c0c7506785b7f9734178c8a14",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "references/style-arcade-revision.png",
+      "bytes": 2485582,
+      "sha256": "a5d8be7e049dbd0cd01a13cdeecc239b0a0626d1583e97050aba1f3e88aad2db",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "references/style-room.png",
+      "bytes": 2798503,
+      "sha256": "bf693d2f366a0fd6ddfa19dd2a4ada1c92f388c5354eb27303b5c8ed6f493275",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "renders/contact-sheet.png",
+      "bytes": 209408,
+      "sha256": "591ae3481f38dc6d6e193da3cc998b7f8a8a9fcbe69e383b59c4f6646d62738d",
+      "size": [
+        1600,
+        660
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "renders/desk-0-1280.png",
+      "bytes": 903933,
+      "sha256": "e041d4f8468ed2e29c9bfe6ae82671520d355a2c1ff5bba33c86abcfe24da7bb",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/desk-0-presentation.png",
+      "bytes": 259967,
+      "sha256": "16ae202a18d45953ea05c3ec814e73bef0263e0f1f83c050efc4f6c84ad933e1",
+      "size": [
+        659,
+        483
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/desk-1-1280.png",
+      "bytes": 902612,
+      "sha256": "cc471b52ebd69244ad29a0fb520d387887356005c226dbe1ef068c31ea7bf323",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/desk-1-presentation.png",
+      "bytes": 256225,
+      "sha256": "83db56f984e09d9297453823cf8ae6e6dd778b47f89b8609e9af49439f172ad8",
+      "size": [
+        659,
+        483
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/desk-2-1280.png",
+      "bytes": 899264,
+      "sha256": "75c338c6dd2828342b00425351426bfc9d70ef1ac322045c45a6e4200a54064e",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/desk-2-presentation.png",
+      "bytes": 254866,
+      "sha256": "cd76b90078ad87565e2cad204feeecf7e660aa65a0a46f1dde2695cef003f6fe",
+      "size": [
+        659,
+        483
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/desk-3-1280.png",
+      "bytes": 908262,
+      "sha256": "6c5f046abaa9dbcc2a128107f7a4a5f6a8f8d63b8a9f8de473dc09900054d9f1",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/desk-3-presentation.png",
+      "bytes": 260565,
+      "sha256": "8d7ad0e2e6d0ab8a15b38607c5dbf176a1b794c85a8f8ae6067069ef5f964d66",
+      "size": [
+        659,
+        483
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/reference-comparison.png",
+      "bytes": 267368,
+      "sha256": "6421cc192822993be3b898ffdde6cdf8a88837ea1b14455f2dfced75a9a21380",
+      "size": [
+        1400,
+        650
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "renders/retro-arcade-desk.blend",
+      "bytes": 975888,
+      "sha256": "fe092e549513e095a35a292f359407f3c0b1600d360ff95dbd8ba09dcb8cb353"
+    },
+    {
+      "path": "renders/shadow-0-1280.png",
+      "bytes": 1383040,
+      "sha256": "503b76bb2739571a81a893c5e13a5204faed035d6874f4ee6de970b2d02af281",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/shadow-1-1280.png",
+      "bytes": 1357705,
+      "sha256": "822876d2396a2a68b7108b342fe87b74f32e9ac02263782cbd291e44faf47a4e",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/shadow-2-1280.png",
+      "bytes": 1384584,
+      "sha256": "c14bd7b445b224aac67e0c1f3f340cc1e812c0e749337a3f169e9dace7dcd24f",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "renders/shadow-3-1280.png",
+      "bytes": 1359834,
+      "sha256": "61c13a51036e40485499feb2abe4a9d099dcf0b0c3688eb04150f8e56cfb68d7",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/camera-35deg/desk-0-1280.png",
+      "bytes": 931358,
+      "sha256": "2e150e5ae846b4956ce62bfec003195e78d7de4799afa84d987250835b340445",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/camera-35deg/desk-1-1280.png",
+      "bytes": 930024,
+      "sha256": "012aa2d29067c8f6257693587a4824d5e356108b2c24201b43be0e2241ec3447",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/camera-35deg/desk-2-1280.png",
+      "bytes": 926335,
+      "sha256": "9cf812e488400ee67286fb24b044acd8986027dd9a97f878bc9c782a722d82e1",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/camera-35deg/desk-3-1280.png",
+      "bytes": 935864,
+      "sha256": "b72ebba77b3a9ed6bbc07f6d44442fa31e9161e2a29dc6f1dc09cb6e84e784e5",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/camera-35deg/scene.json",
+      "bytes": 1612,
+      "sha256": "10f57711ff26deb0d1cbf8f6159ba608b95ee7ae9d21b31922985502125359a8"
+    },
+    {
+      "path": "iterations/knob-clearance/desk-0-1280.png",
+      "bytes": 915195,
+      "sha256": "92687e7e3395e54b616d91bc965d5e6b454396d627c67c2cfbbb2eb6f90dd62f",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/knob-clearance/desk-1-1280.png",
+      "bytes": 912544,
+      "sha256": "83a0178cbf7c6f85db521c7159fbcbe56c2ecea58490215ce9f4e19edef1750f",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/knob-clearance/desk-2-1280.png",
+      "bytes": 910236,
+      "sha256": "b003ca10c0afc6c9c7aae56bd3de1d1fc915a52eb35b8a07aaa284ef3105e280",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/knob-clearance/desk-3-1280.png",
+      "bytes": 918410,
+      "sha256": "2ddfea6014e34ce55fb8d3dbe8d9a5122593c05980e238e992f8529a22623a83",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "iterations/knob-clearance/failed-validation.txt",
+      "bytes": 387,
+      "sha256": "37a908ccca68973390589498ffaaeeb1bc1ab8b69b45a3a752526e88b5c5ffcd"
+    },
+    {
+      "path": "iterations/knob-clearance/scene.json",
+      "bytes": 1598,
+      "sha256": "56d897ecebe72753a0647e5450e46bfa0771f0f897e3f59743875c05ab7e39fb"
+    },
+    {
+      "path": "prompts/desk-main.txt",
+      "bytes": 985,
+      "sha256": "49bed0b9d31f4eb1f1dac5e4bc3568ed221365742ef14238d9b0f4ad6fc40900"
+    },
+    {
+      "path": "prompts/pc-main.txt",
+      "bytes": 1187,
+      "sha256": "63dd8a2ba9e86078b5e42462c38f94cd8f2e20804626956e24cde9a3c0b8a047"
+    },
+    {
+      "path": "prompts/sofa-main.txt",
+      "bytes": 858,
+      "sha256": "cca12a3b0b9c43dbabd908d0b2968db432d3925d04e39f8674ce9a9af8cdfa68"
+    },
+    {
+      "path": "prompts/style-arcade-revision.txt",
+      "bytes": 2000,
+      "sha256": "650d0454c3e0c3865b94f4c343a2ced98e9d40f68ff795f2be1856c0fa7e52b7"
+    },
+    {
+      "path": "prompts/style-room.txt",
+      "bytes": 1972,
+      "sha256": "df4e968618ce422d9067da7dabb00bd697471499b2d67a64ff824c017aee20f3"
+    }
+  ],
+  "unavailableOriginals": "Two user arcade attachments visible and used via conversation; no local originals or hashes available."
+}

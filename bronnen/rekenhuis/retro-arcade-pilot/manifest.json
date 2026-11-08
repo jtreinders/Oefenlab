@@ -1,0 +1,1166 @@
+{
+  "files": [
+    {
+      "path": "exports/desk-0-1280.png",
+      "bytes": 615174,
+      "sha256": "41cb37f551afbae747e81cc81c3a34bde54688f131f4aea2ea6f47803b464d86",
+      "decodedSHA256": "8ac638ff49866c641f2f9d99688a6a4c963f368e9c9a0660c29590e9258558f8",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        495,
+        503,
+        945,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 0
+    },
+    {
+      "path": "exports/desk-0-1280.webp",
+      "bytes": 188200,
+      "sha256": "ccb782ff62acbdb5e4d8aba536300a949598fbc18891392c55c40ead72d682dc",
+      "decodedSHA256": "8ac638ff49866c641f2f9d99688a6a4c963f368e9c9a0660c29590e9258558f8",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        495,
+        503,
+        945,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 0
+    },
+    {
+      "path": "exports/desk-0-640.png",
+      "bytes": 55901,
+      "sha256": "a979da13219fbc8e6398731776b4ea3d09fa31abbc8d75b21d37eec06acda2c9",
+      "decodedSHA256": "db0030a4cad1f4a7ceea9fe1272865b21c73c9807c46c88f91491ab55d87c9f8",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        245,
+        249,
+        475,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 0
+    },
+    {
+      "path": "exports/desk-0-640.webp",
+      "bytes": 33974,
+      "sha256": "31d1dc25a9561cfce80de7ced1ebc7897af3685ee51d23a7624ea9f8e8564772",
+      "decodedSHA256": "db0030a4cad1f4a7ceea9fe1272865b21c73c9807c46c88f91491ab55d87c9f8",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        245,
+        249,
+        475,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 0
+    },
+    {
+      "path": "exports/desk-0-320.png",
+      "bytes": 17103,
+      "sha256": "1b65b2044e24321e1eb0eb94679202a0266b0bbcdede9dd91e37a2b9878bd575",
+      "decodedSHA256": "9cb2fabc1a43eda306dab8fe1fd1108fd04e79c461902028e442c336d0183590",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        121,
+        123,
+        239,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 0
+    },
+    {
+      "path": "exports/desk-0-320.webp",
+      "bytes": 12146,
+      "sha256": "c5f7a63939a170f6ea2ca44040c8b02d941645e53c7add00a676d6e166fe5873",
+      "decodedSHA256": "9cb2fabc1a43eda306dab8fe1fd1108fd04e79c461902028e442c336d0183590",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        121,
+        123,
+        239,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 0
+    },
+    {
+      "path": "exports/desk-1-1280.png",
+      "bytes": 611682,
+      "sha256": "efe222c49d53cf55b89b1a2879604a30c0854b59ad3dca0dfa9e76cae3bef658",
+      "decodedSHA256": "acf249edd0c996b77a9f2929214708b8acccc0c4b3e8be1936f7c9bf200c1f53",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        334,
+        503,
+        785,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 1
+    },
+    {
+      "path": "exports/desk-1-1280.webp",
+      "bytes": 190084,
+      "sha256": "df3b92e8740c233c07e926b9737f4494071ec353d6ca3f714cb04ce9db9fc34a",
+      "decodedSHA256": "acf249edd0c996b77a9f2929214708b8acccc0c4b3e8be1936f7c9bf200c1f53",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        334,
+        503,
+        785,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 1
+    },
+    {
+      "path": "exports/desk-1-640.png",
+      "bytes": 54978,
+      "sha256": "1d78f4786962540a38798b13786ea1ec5bcc54e909847906661a7515418c0d27",
+      "decodedSHA256": "5688a461246705cfd57fa4049a04b367d194e727b40184da965d2aaf8e2b2966",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        165,
+        249,
+        395,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 1
+    },
+    {
+      "path": "exports/desk-1-640.webp",
+      "bytes": 35684,
+      "sha256": "a32a45f8e3c8ae20e7c21d4ac3c6699bdcff7dc4f41fa5e14eb472bebcb4df80",
+      "decodedSHA256": "5688a461246705cfd57fa4049a04b367d194e727b40184da965d2aaf8e2b2966",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        165,
+        249,
+        395,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 1
+    },
+    {
+      "path": "exports/desk-1-320.png",
+      "bytes": 16851,
+      "sha256": "9942a928086257868dbc885de931a3ba9a73ad84e58f2da0607e213ae7228abe",
+      "decodedSHA256": "4f3f83a2db4c1ffbc695d891bab538b53bd2b2e51f21223738f73ed60809d8a8",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        81,
+        123,
+        199,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 1
+    },
+    {
+      "path": "exports/desk-1-320.webp",
+      "bytes": 12336,
+      "sha256": "a0c0f3a1df3ef817997efe40d79ebceb924893ffb6959b053e272abf8be72db7",
+      "decodedSHA256": "4f3f83a2db4c1ffbc695d891bab538b53bd2b2e51f21223738f73ed60809d8a8",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        81,
+        123,
+        199,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 1
+    },
+    {
+      "path": "exports/desk-2-1280.png",
+      "bytes": 609061,
+      "sha256": "27d6884c10fb3a3b85b7e565d6659303793333f104b854440901adaa1bf4b9fa",
+      "decodedSHA256": "4386c27cc0d1635054e2d406e59b972ee4b67856f1c8e00ee17b02b6aedecf65",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        495,
+        503,
+        945,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 2
+    },
+    {
+      "path": "exports/desk-2-1280.webp",
+      "bytes": 186292,
+      "sha256": "debdb35ebf6f6d6623a4bb96729fb8607177d0b74365d865a800e145acebda0b",
+      "decodedSHA256": "4386c27cc0d1635054e2d406e59b972ee4b67856f1c8e00ee17b02b6aedecf65",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        495,
+        503,
+        945,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 2
+    },
+    {
+      "path": "exports/desk-2-640.png",
+      "bytes": 54207,
+      "sha256": "1d23f58a9e2291a687473cd20a6f92a1545194e48afb7f3f71e22124e662037e",
+      "decodedSHA256": "8e0477d7448cd93d520a3f1cbccf2d2c47eb2609c7388dbe2476448236c1b6aa",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        245,
+        249,
+        475,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 2
+    },
+    {
+      "path": "exports/desk-2-640.webp",
+      "bytes": 34212,
+      "sha256": "e524c7099a7605e4693bfef909dea2f7d99833638b91357e24717c72f2999da1",
+      "decodedSHA256": "8e0477d7448cd93d520a3f1cbccf2d2c47eb2609c7388dbe2476448236c1b6aa",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        245,
+        249,
+        475,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 2
+    },
+    {
+      "path": "exports/desk-2-320.png",
+      "bytes": 16582,
+      "sha256": "248a81467ffe7bc238159e1c73038d37d0388cac3272290ab7f32d7854888f4a",
+      "decodedSHA256": "78a3a58bd9ed2cb0c4e33195aa4e7cf8395b629985b3bbeca8db140fcaf42930",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        121,
+        123,
+        239,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 2
+    },
+    {
+      "path": "exports/desk-2-320.webp",
+      "bytes": 11920,
+      "sha256": "631dff27bc065b3309bb585cfbeae57a6319b4ea531f2ea74c29c49a0e5dd992",
+      "decodedSHA256": "78a3a58bd9ed2cb0c4e33195aa4e7cf8395b629985b3bbeca8db140fcaf42930",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        121,
+        123,
+        239,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 2
+    },
+    {
+      "path": "exports/desk-3-1280.png",
+      "bytes": 617905,
+      "sha256": "e7f9ce7f2ceae7de2d884511a1389a53ff8c457ef2121583d3e965419a0fd47f",
+      "decodedSHA256": "b36a90b95aa0c22c362811b0d6d16aa3955e75ea646046de4d6b6a82c576c11c",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        334,
+        503,
+        785,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 3
+    },
+    {
+      "path": "exports/desk-3-1280.webp",
+      "bytes": 192192,
+      "sha256": "b5f847bb4f37a86de2b1822c7681930fb6b9333fc51e2022fdf8fc9ca8df4fd1",
+      "decodedSHA256": "b36a90b95aa0c22c362811b0d6d16aa3955e75ea646046de4d6b6a82c576c11c",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        334,
+        503,
+        785,
+        938
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 3
+    },
+    {
+      "path": "exports/desk-3-640.png",
+      "bytes": 56346,
+      "sha256": "63780a572fb1686c3fb10509383dc4210717664da3274117519ffaba21746d51",
+      "decodedSHA256": "70ef94961b77a2a200aee05363320b6bf8a33e76ec1174b505d2ced2efa367cf",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        165,
+        249,
+        395,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 3
+    },
+    {
+      "path": "exports/desk-3-640.webp",
+      "bytes": 36638,
+      "sha256": "b5155e0c1dbd69d0e3aef9f19d9f3902df6ad7783e28874ae1765f4dcb5aeff9",
+      "decodedSHA256": "70ef94961b77a2a200aee05363320b6bf8a33e76ec1174b505d2ced2efa367cf",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        165,
+        249,
+        395,
+        471
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 3
+    },
+    {
+      "path": "exports/desk-3-320.png",
+      "bytes": 17270,
+      "sha256": "4784268dbb7eff31b11a7a96c2cdc16e41c6defe7a98f9148f6e78e79a7e7d2b",
+      "decodedSHA256": "2995310eab1baaf1fe621c77def25245083147b43b8e07a39ab396392fd97caf",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        81,
+        123,
+        199,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 3
+    },
+    {
+      "path": "exports/desk-3-320.webp",
+      "bytes": 12646,
+      "sha256": "804a3ab17d7889c0acd36277b0cad53e079184adfc9973c789fe3f150c3ed2f6",
+      "decodedSHA256": "2995310eab1baaf1fe621c77def25245083147b43b8e07a39ab396392fd97caf",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        81,
+        123,
+        199,
+        237
+      ],
+      "borderAlphaMax": 0,
+      "colorProfile": "sRGB",
+      "family": "desk",
+      "rotation": 3
+    },
+    {
+      "path": "exports/shadow-0-1280.png",
+      "bytes": 1078946,
+      "sha256": "a13dd3245b26c0bc5c63e7514a52c43531e29e040686fd12b415740ce8202abd",
+      "decodedSHA256": "b4a025e23e54e838fb9010353b1521e26dd7c8e4ea1975568b46e117263576cd",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 25,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 0
+    },
+    {
+      "path": "exports/shadow-0-1280.webp",
+      "bytes": 636096,
+      "sha256": "b3696b6ebdb7a6a7bb9208e6cdb2361cdbd1f5cbfb914b05d1115b3b49fc9e38",
+      "decodedSHA256": "b4a025e23e54e838fb9010353b1521e26dd7c8e4ea1975568b46e117263576cd",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 25,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 0
+    },
+    {
+      "path": "exports/shadow-0-640.png",
+      "bytes": 144675,
+      "sha256": "bb08efbabca3c90c8760bfcc98400bbf4f2841f0bb1f02db35d12b44d0ea4cc6",
+      "decodedSHA256": "19ca54befae8980eacda3ff4ed0d9324d73bbde190b714973e9431dd490ff1b0",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        19,
+        640,
+        640
+      ],
+      "borderAlphaMax": 12,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 0
+    },
+    {
+      "path": "exports/shadow-0-640.webp",
+      "bytes": 81188,
+      "sha256": "bc99bcc9f911fca90367cd222e18d87ff1c4eeb5220bf6f82d4f7e25f282770e",
+      "decodedSHA256": "19ca54befae8980eacda3ff4ed0d9324d73bbde190b714973e9431dd490ff1b0",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        19,
+        640,
+        640
+      ],
+      "borderAlphaMax": 12,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 0
+    },
+    {
+      "path": "exports/shadow-0-320.png",
+      "bytes": 28190,
+      "sha256": "681847fc8feabb277af9ebb3af0d56c08d67b0ff05f85c6b9aa9a98e5a8bb2ce",
+      "decodedSHA256": "fdaec9de34ec88dfb2d0c33bf4c5a5be741df3ce57313d224a83120d4bf3eeea",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        125,
+        320,
+        320
+      ],
+      "borderAlphaMax": 9,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 0
+    },
+    {
+      "path": "exports/shadow-0-320.webp",
+      "bytes": 15926,
+      "sha256": "e260bdd9cbd8d5842a470c497aee2ed81d2dadd359f0d4c86d2b5711cf0f48a8",
+      "decodedSHA256": "fdaec9de34ec88dfb2d0c33bf4c5a5be741df3ce57313d224a83120d4bf3eeea",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        125,
+        320,
+        320
+      ],
+      "borderAlphaMax": 9,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 0
+    },
+    {
+      "path": "exports/shadow-1-1280.png",
+      "bytes": 1058009,
+      "sha256": "f4762bf8f1081df2f151ac72e1e699a1de10591626e530cec9353fc957b63e54",
+      "decodedSHA256": "e7e4f96e112fa956188a85addb261f94d893396086adc5ff29473ab31adb707b",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 50,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 1
+    },
+    {
+      "path": "exports/shadow-1-1280.webp",
+      "bytes": 620334,
+      "sha256": "26ef1f41bd43bb272f8929eca9d41251f82026da6832671d98e974a6122c2c7e",
+      "decodedSHA256": "e7e4f96e112fa956188a85addb261f94d893396086adc5ff29473ab31adb707b",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 50,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 1
+    },
+    {
+      "path": "exports/shadow-1-640.png",
+      "bytes": 133096,
+      "sha256": "e2271c7cc2e0bfb6cb9e2ecd65a9bbfb48da907c7de918045d956d0bc2f1ea7a",
+      "decodedSHA256": "7590ed45f4d25e14ae0e58de15638de04238008b5df69a0d33dfa84ccb1f730b",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        9,
+        639,
+        640
+      ],
+      "borderAlphaMax": 24,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 1
+    },
+    {
+      "path": "exports/shadow-1-640.webp",
+      "bytes": 74846,
+      "sha256": "dfa82c777a32d27c34c4a74e92271938181a92d634ee9fe523ea2e4cad307691",
+      "decodedSHA256": "7590ed45f4d25e14ae0e58de15638de04238008b5df69a0d33dfa84ccb1f730b",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        9,
+        639,
+        640
+      ],
+      "borderAlphaMax": 24,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 1
+    },
+    {
+      "path": "exports/shadow-1-320.png",
+      "bytes": 25889,
+      "sha256": "7321d59652e05ed979c3d8b8c2e4b85063d64bc9220562a968cdb94dcd553f42",
+      "decodedSHA256": "bd34797aaa455ccd2e55734004b08a171ee664ba8bc1ac54f3537d3e1a67791d",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        127,
+        318,
+        320
+      ],
+      "borderAlphaMax": 20,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 1
+    },
+    {
+      "path": "exports/shadow-1-320.webp",
+      "bytes": 14746,
+      "sha256": "c6007bb3f9eb5346f6e8d9016d9e1c06e663c480c081c4074dea7e24da3dba6a",
+      "decodedSHA256": "bd34797aaa455ccd2e55734004b08a171ee664ba8bc1ac54f3537d3e1a67791d",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        127,
+        318,
+        320
+      ],
+      "borderAlphaMax": 20,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 1
+    },
+    {
+      "path": "exports/shadow-2-1280.png",
+      "bytes": 1081502,
+      "sha256": "2c1e5b9ad24446e2f49ac6ea9dbe84ca0988760614e308cc0ad558f7e2a2e3ca",
+      "decodedSHA256": "3f03306923ac0082ee11980095f015272418543f39943d0227c774a25670462c",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 26,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 2
+    },
+    {
+      "path": "exports/shadow-2-1280.webp",
+      "bytes": 637514,
+      "sha256": "a70214936b9a4cd4e5cd350e4d43849e4bec329c1c7921c63e0ecf6616515493",
+      "decodedSHA256": "3f03306923ac0082ee11980095f015272418543f39943d0227c774a25670462c",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 26,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 2
+    },
+    {
+      "path": "exports/shadow-2-640.png",
+      "bytes": 146314,
+      "sha256": "2e2606c55d8996aaf885ce7ff719da8506344fc3a047e3baf756b7fd83570c3c",
+      "decodedSHA256": "41bbbfd657097e59e67bddf070f84867145a283a6daeb348b64e4d6a1562c050",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        19,
+        640,
+        640
+      ],
+      "borderAlphaMax": 12,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 2
+    },
+    {
+      "path": "exports/shadow-2-640.webp",
+      "bytes": 82450,
+      "sha256": "aac428aeaf277212434f9bff6125e03e707273a29ff8ef1799e2f18305dce381",
+      "decodedSHA256": "41bbbfd657097e59e67bddf070f84867145a283a6daeb348b64e4d6a1562c050",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        19,
+        640,
+        640
+      ],
+      "borderAlphaMax": 12,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 2
+    },
+    {
+      "path": "exports/shadow-2-320.png",
+      "bytes": 28638,
+      "sha256": "0ea84bf5c140a39554d3583bcc1d24e0f88d87be2ad0bf57ea8177a1e92c7187",
+      "decodedSHA256": "8a4da8da1be2faebd60eb601d10ee94d60af75bd7cb6ee36585c07a4f01fede1",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        125,
+        320,
+        320
+      ],
+      "borderAlphaMax": 9,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 2
+    },
+    {
+      "path": "exports/shadow-2-320.webp",
+      "bytes": 16136,
+      "sha256": "aef00818715dd034aef399c1b0395c19b3baf56ebc71067d706e22b773c9dcaa",
+      "decodedSHA256": "8a4da8da1be2faebd60eb601d10ee94d60af75bd7cb6ee36585c07a4f01fede1",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        125,
+        320,
+        320
+      ],
+      "borderAlphaMax": 9,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 2
+    },
+    {
+      "path": "exports/shadow-3-1280.png",
+      "bytes": 1058844,
+      "sha256": "aed38f427e243c1308e93b9dcf6537fe91c6ee53a53cacfccef46bb46e4465e6",
+      "decodedSHA256": "bc1e882736879aa1f501e387665b473588fda6d4012566981948177d30a75aed",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 50,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 3
+    },
+    {
+      "path": "exports/shadow-3-1280.webp",
+      "bytes": 620430,
+      "sha256": "554d91a128422c588b997b77fbe1129a88d6aebc06f18bc86e679cacf3627005",
+      "decodedSHA256": "bc1e882736879aa1f501e387665b473588fda6d4012566981948177d30a75aed",
+      "size": [
+        1280,
+        1280
+      ],
+      "anchor": [
+        640.0,
+        720.0
+      ],
+      "bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "borderAlphaMax": 50,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 3
+    },
+    {
+      "path": "exports/shadow-3-640.png",
+      "bytes": 133116,
+      "sha256": "fbaff760f67a4fde483ce466fe6ac07ba9a3e98bf5c828559fa3df1ba55264b6",
+      "decodedSHA256": "ade707b5b6e766b93c93be23036ed17655dff5186ddad3853b3bc65bb15e830e",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        9,
+        638,
+        640
+      ],
+      "borderAlphaMax": 24,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 3
+    },
+    {
+      "path": "exports/shadow-3-640.webp",
+      "bytes": 74896,
+      "sha256": "ae442cedd7e1cd38a86e4167095f388770a3afdcf5c6ab4a2cdead9958173bbe",
+      "decodedSHA256": "ade707b5b6e766b93c93be23036ed17655dff5186ddad3853b3bc65bb15e830e",
+      "size": [
+        640,
+        640
+      ],
+      "anchor": [
+        320.0,
+        360.0
+      ],
+      "bbox": [
+        0,
+        9,
+        638,
+        640
+      ],
+      "borderAlphaMax": 24,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 3
+    },
+    {
+      "path": "exports/shadow-3-320.png",
+      "bytes": 25938,
+      "sha256": "343287ca88eeeb44ce4bddd92786c5a616710d0c77c0db09b2b332b6f164464c",
+      "decodedSHA256": "429a5713fe045b435a726535528c574a3c7be7c60975b6ff6dacb51de39fe4ca",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        127,
+        318,
+        320
+      ],
+      "borderAlphaMax": 20,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 3
+    },
+    {
+      "path": "exports/shadow-3-320.webp",
+      "bytes": 14784,
+      "sha256": "78cbc101c3e1fadad89049c5156d5fe3fb4a1f60f20575d23afa80dc732f31b4",
+      "decodedSHA256": "429a5713fe045b435a726535528c574a3c7be7c60975b6ff6dacb51de39fe4ca",
+      "size": [
+        320,
+        320
+      ],
+      "anchor": [
+        160.0,
+        180.0
+      ],
+      "bbox": [
+        0,
+        127,
+        318,
+        320
+      ],
+      "borderAlphaMax": 20,
+      "colorProfile": "sRGB",
+      "family": "shadow",
+      "rotation": 3
+    }
+  ],
+  "exportSeconds": 16.47163795099982,
+  "contactCrop": [
+    310,
+    479,
+    969,
+    962
+  ],
+  "contactUsesSameScaleForAllViews": true,
+  "comparison": "Art presentation only; both sources contained within 620\u00d7530, no geometric identity claimed. Source art unchanged.",
+  "routeB": "Unavailable: tool has no exposed geometry/depth/normal-conditioning."
+}

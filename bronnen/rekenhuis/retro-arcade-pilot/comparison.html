@@ -1,0 +1,25 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Retro Arcade — geïsoleerde beoordeling</title>
+<style>body{margin:0;background:#f8f2e8;color:#153c47;font:16px/1.5 system-ui}main{max-width:1150px;margin:auto;padding:20px}h1{font-size:26px}h2{font-size:21px}button{min-width:64px;min-height:44px;margin:4px;background:#fff9ed;color:#153c47;border:1px solid #2b8c88;border-radius:8px;font:inherit}button[aria-pressed=true]{background:#153c47;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}figure{margin:0;background:#fffaf2;border:1px solid #dccbb1;border-radius:12px;padding:12px;overflow:hidden}figcaption{font-size:14px}svg{display:block;width:100%;height:auto}img.room{width:100%}.raw{width:100%;height:260px;object-fit:contain}.sample{height:150px;display:flex;align-items:center;justify-content:center}.sample img{object-fit:contain}.notice{padding:12px;background:#f4dfb4;border-radius:8px}small{display:block}</style>
+<main><h1>Retro Arcade — referentie en echte 3D-proef</h1><p class="notice">Onderzoek buiten het spel. Geen catalogus of opgeslagen spel gewijzigd. AI-hoofdbeelden hebben geschatte schaal en geen bewezen vloeranker. De 3D-kamer gebruikt de oorspronkelijke footprint 2 × 1 en vloerorigin. Route B: geometrische AI-conditioning ontbreekt.</p>
+<h2>Fase A: stijlrichting</h2><img class="room" src="references/style-arcade-revision.png" alt="Aanvullende retro-speelhalrichting"><p>Speelautomaten en decoratie zijn sfeerreferenties zonder nieuwe catalogusartikelen.</p>
+<div class="grid" id="refs"></div>
+<h2>Fase B: bureau</h2><div id="buttons" role="group" aria-label="3D-rotatie"></div><div class="grid"><figure><img class="raw" src="references/desk-main.png" alt="Ongewijzigde AI-hoofdbeeldreferentie"><figcaption>AI-hoofdbeeld, alleen richting 0. Presentatievergelijking; geen bewezen projectie/anker.</figcaption></figure><figure><img id="raw3d" class="raw" alt="Echte 3D-bureaurender"><figcaption>Blender: vaste geometrie, vaste camera, kwartslagrotatie.</figcaption></figure></div>
+<h2>Geïsoleerde 4 × 4-kamer · 2:1-projectie</h2><p>Vloerraster en groene 2 × 1 / 1 × 2-contour tonen de oorspronkelijke logische footprint. Schaduw is een echte Cycles-kandidaat: ruis en niet geheel transparante buitenrand, dus afgekeurd voor productie. Rode kruis: oorspronkelijke plaatsingsorigin; geen geschatte alpha-bbox-registratie voor 3D.</p><figure id="room"></figure><p id="status"></p></main>
+<script type="module">
+import {project,footprint} from '../../../site/wiskunde/rekenhuis/world.mjs';
+import {product} from '../../../site/wiskunde/rekenhuis/config.mjs';
+let r=0;
+const names=[['sofa','sofa-main',120],['desk','desk-main',120],['gaming-pc','pc-main',80]];
+document.querySelector('#refs').innerHTML=names.map(([id,file,w])=>`<figure><img class="raw" src="references/${file}.png" alt="${id} hoofdbeeld"><figcaption>${id}: ${product(id).width} × ${product(id).depth}, hoogte ${product(id).height}. Geschatte spelbreedte ${w}px; bronbeeld bevat transparante marges.</figcaption><div class="sample"><img src="references/${file}-crop.png" style="width:${w}px" alt="Kleine schaalproef ${id}"></div><small>Voorlopige schaalproef, geen geregistreerd spelasset.</small></figure>`).join('');
+const pt=(x,y)=>{const p=project(x,y);return `${p.x},${p.y}`};
+const poly=(x,y,w,d)=>`${pt(x,y)} ${pt(x+w,y)} ${pt(x+w,y+d)} ${pt(x,y+d)}`;
+function draw(){
+ const [w,d]=footprint(product('desk'),r),p=project(1,1);let floor='';
+ for(let x=0;x<4;x++)for(let y=0;y<4;y++)floor+=`<polygon points="${poly(x,y,1,1)}" fill="${(x+y)%2?'#b78658':'#be9368'}" stroke="#91653e" stroke-width=".6"/>`;
+ document.querySelector('#room').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="125 -55 350 350" aria-label="Geïsoleerde kamer met bureau rotatie ${r}"><path d="M140 180V35L300 -45L460 35V180L300 100Z" fill="#f4dfb4" stroke="#b18a4e"/>${floor}<polygon points="${poly(1,1,w,d)}" fill="#2b8c88" fill-opacity=".12" stroke="#17703f" stroke-width="1.2"/><image href="renders/shadow-${r}-1280.png" x="${p.x-160}" y="${p.y-180}" width="320" height="320"/><image href="renders/desk-${r}-1280.png" x="${p.x-160}" y="${p.y-180}" width="320" height="320"/><path d="M${p.x-4} ${p.y}h8M${p.x} ${p.y-4}v8" stroke="#b3261e" stroke-width="1"/></svg><figcaption>Broncanvas 1280² → 320²; anker (640,720) → (160,180). Rotatie ${r}; footprint ${w} × ${d}.</figcaption>`;
+ document.querySelector('#raw3d').src=`renders/desk-${r}-presentation.png`;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.dataset.r)===r);
+ document.querySelector('#status').textContent=`Werkelijke 3D-richting ${r}; licht en camera blijven in de wereld vast. Geen alternatieve AI-richtingen beschikbaar.`;
+}
+for(let i=0;i<4;i++){const b=document.createElement('button');b.textContent=`${i*90}°`;b.dataset.r=i;b.onclick=()=>{r=i;draw()};document.querySelector('#buttons').append(b)}draw();
+</script></html>

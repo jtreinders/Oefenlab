@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/Oefenlab/bronnen/rekenhuis/retro-arcade-pilot/scripts/validate_scene.py", line 21, in <module>
+    assert mins[1]>=-d-1e-5 and maxs[1]<=1e-5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Blender 4.3.2
+Read blend: "/workspace/Oefenlab/bronnen/rekenhuis/retro-arcade-pilot/renders/retro-arcade-desk.blend"
+
+Blender quit

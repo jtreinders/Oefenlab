@@ -1,1 +1,58 @@
-{"tool":"image_gen.imagegen","modelVersion":null,"seed":null,"parametersExposed":["prompt","referenced_image_paths","transparent_background"],"runs":[{"id":"style","seconds":31.435,"transparent_background":false,"references":[],"attempt":1},{"id":"sofa","seconds":32.01,"transparent_background":true,"references":["references/style-room.png"],"attempt":1},{"id":"desk","seconds":35.004,"transparent_background":true,"references":["references/style-room.png"],"attempt":1},{"id":"pc","seconds":33.933,"transparent_background":true,"references":["references/style-room.png"],"attempt":1}],"rights":"Nieuwe AI-generaties op gebruikersopdracht. Geen externe stock of textures gebruikt. De tool verstrekt geen afzonderlijke licentieverklaring; geen exclusiviteit of aanvullende rechten geclaimd."}
+{
+  "tool": "image_gen.imagegen",
+  "modelVersion": null,
+  "seed": null,
+  "parametersExposed": [
+    "prompt",
+    "referenced_image_paths",
+    "transparent_background"
+  ],
+  "runs": [
+    {
+      "id": "style",
+      "seconds": 31.435,
+      "transparent_background": false,
+      "references": [],
+      "attempt": 1
+    },
+    {
+      "id": "sofa",
+      "seconds": 32.01,
+      "transparent_background": true,
+      "references": [
+        "references/style-room.png"
+      ],
+      "attempt": 1
+    },
+    {
+      "id": "desk",
+      "seconds": 35.004,
+      "transparent_background": true,
+      "references": [
+        "references/style-room.png"
+      ],
+      "attempt": 1
+    },
+    {
+      "id": "pc",
+      "seconds": 33.933,
+      "transparent_background": true,
+      "references": [
+        "references/style-room.png"
+      ],
+      "attempt": 1
+    },
+    {
+      "id": "arcade-revision",
+      "seconds": 37.9,
+      "transparent_background": false,
+      "references": [
+        "laatste vijf gespreksbeelden: drie eigen hoofdbeelden en twee gebruikersreferenties"
+      ],
+      "attempt": 1,
+      "source_images_on_disk": false,
+      "note": "Gebruikersbijlagen niet als lokale bestanden aangeboden. Direct in imagegen gebruikt; oorspronkelijke bestanden/hashes niet beschikbaar."
+    }
+  ],
+  "rights": "Nieuwe AI-generaties op gebruikersopdracht. Geen externe stock of textures gebruikt. De tool verstrekt geen afzonderlijke licentieverklaring; geen exclusiviteit of aanvullende rechten geclaimd."
+}

@@ -1,0 +1,55 @@
+{
+  "imageGenerationSeconds": 170.28199999999998,
+  "imageGenerationCalls": 5,
+  "completedObjectAttempts": [
+    {
+      "measurement": "iterations/camera-35deg/scene.json",
+      "totalSeconds": 97.02,
+      "viewSeconds": [
+        24.581,
+        23.622,
+        23.934,
+        24.689
+      ]
+    },
+    {
+      "measurement": "iterations/knob-clearance/scene.json",
+      "totalSeconds": 114.809,
+      "viewSeconds": [
+        30.995,
+        27.383,
+        28.31,
+        27.798
+      ]
+    },
+    {
+      "measurement": "measurements/scene.json",
+      "totalSeconds": 91.561,
+      "viewSeconds": [
+        23.17,
+        22.711,
+        22.308,
+        23.192
+      ]
+    }
+  ],
+  "finalShadows": {
+    "seconds": [
+      61.20604824599991,
+      59.79141090100006,
+      57.52512658700016,
+      59.04172586799996
+    ],
+    "method": "Cycles true shadow catcher, camera-hidden rigid desk, fixed lighting/camera. No painted ellipse."
+  },
+  "abortedShadowAttempt": {
+    "samples": 96,
+    "completedViews": 0,
+    "seconds": null,
+    "note": "Stopped after sampling began because projected per-view time exceeded 6 min; elapsed active waiting not separately clocked. No completed image claimed."
+  },
+  "activeLaborSeconds": null,
+  "approvedFourViewObjects": 0,
+  "costPerApprovedObject": null,
+  "recordedAtUTC": "2026-11-08T11:09:41.355283+00:00"
+}

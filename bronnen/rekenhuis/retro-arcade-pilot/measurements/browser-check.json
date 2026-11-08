@@ -1,0 +1,62 @@
+[
+  {
+    "width": 390,
+    "height": 900,
+    "DPR": 1,
+    "browser": "156.0.8078.79",
+    "overflow": false,
+    "missing": [],
+    "svgImages": [
+      {
+        "href": "renders/shadow-3-1280.png",
+        "ok": true
+      },
+      {
+        "href": "renders/desk-3-1280.png",
+        "ok": true
+      }
+    ],
+    "pageOrHTTPerrors": [],
+    "externalRequests": []
+  },
+  {
+    "width": 768,
+    "height": 900,
+    "DPR": 1,
+    "browser": "156.0.8078.79",
+    "overflow": false,
+    "missing": [],
+    "svgImages": [
+      {
+        "href": "renders/shadow-3-1280.png",
+        "ok": true
+      },
+      {
+        "href": "renders/desk-3-1280.png",
+        "ok": true
+      }
+    ],
+    "pageOrHTTPerrors": [],
+    "externalRequests": []
+  },
+  {
+    "width": 1280,
+    "height": 900,
+    "DPR": 1,
+    "browser": "156.0.8078.79",
+    "overflow": false,
+    "missing": [],
+    "svgImages": [
+      {
+        "href": "renders/shadow-3-1280.png",
+        "ok": true
+      },
+      {
+        "href": "renders/desk-3-1280.png",
+        "ok": true
+      }
+    ],
+    "pageOrHTTPerrors": [],
+    "externalRequests": []
+  }
+]

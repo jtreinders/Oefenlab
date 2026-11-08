@@ -1,0 +1,113 @@
+{
+  "sourceSize": [
+    1280,
+    1280
+  ],
+  "sourceAnchor": [
+    640,
+    720
+  ],
+  "displaySize": [
+    320,
+    320
+  ],
+  "displayAnchor": [
+    160,
+    180
+  ],
+  "pixelsPerTileAxes": [
+    40,
+    20
+  ],
+  "elevationDegrees": 35.264389682754654,
+  "origin": [
+    640.00015,
+    719.99989
+  ],
+  "u": [
+    800.00008,
+    812.37598
+  ],
+  "v": [
+    480.00011,
+    812.37591
+  ],
+  "height": 1.234086200392825,
+  "parts": 32,
+  "views": [
+    {
+      "rotation": 0,
+      "degrees": 0,
+      "footprint": [
+        2,
+        1
+      ],
+      "rootLocation": [
+        1.0,
+        -0.5,
+        0.0
+      ],
+      "anchor": [
+        640,
+        720
+      ],
+      "renderSeconds": 24.581
+    },
+    {
+      "rotation": 1,
+      "degrees": -90,
+      "footprint": [
+        1,
+        2
+      ],
+      "rootLocation": [
+        0.5,
+        -1.0,
+        0.0
+      ],
+      "anchor": [
+        640,
+        720
+      ],
+      "renderSeconds": 23.622
+    },
+    {
+      "rotation": 2,
+      "degrees": -180,
+      "footprint": [
+        2,
+        1
+      ],
+      "rootLocation": [
+        1.0,
+        -0.5,
+        0.0
+      ],
+      "anchor": [
+        640,
+        720
+      ],
+      "renderSeconds": 23.934
+    },
+    {
+      "rotation": 3,
+      "degrees": -270,
+      "footprint": [
+        1,
+        2
+      ],
+      "rootLocation": [
+        0.5,
+        -1.0,
+        0.0
+      ],
+      "anchor": [
+        640,
+        720
+      ],
+      "renderSeconds": 24.689
+    }
+  ],
+  "localMeshSHA256": "11a2691d870b83a4a38180bf5d1cd5ba8e8cc949d6313418558a4c2b3081747e",
+  "totalSeconds": 97.02
+}
