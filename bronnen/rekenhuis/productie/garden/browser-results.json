@@ -4,41 +4,41 @@
     {
       "width": 390,
       "items": 16,
+      "pointerSelection": true,
+      "keyboardSelection": true,
       "placedSelectedRotatedStored": true,
       "reloaded": true,
       "exportImport": true,
       "normalSaveUnchanged": true,
       "errors": [],
       "http": [],
-      "external": [],
-      "pointerSelection": true,
-      "keyboardSelection": true
+      "external": []
     },
     {
       "width": 768,
       "items": 16,
+      "pointerSelection": true,
+      "keyboardSelection": true,
       "placedSelectedRotatedStored": true,
       "reloaded": true,
       "exportImport": true,
       "normalSaveUnchanged": true,
       "errors": [],
       "http": [],
-      "external": [],
-      "pointerSelection": true,
-      "keyboardSelection": true
+      "external": []
     },
     {
       "width": 1280,
       "items": 16,
+      "pointerSelection": true,
+      "keyboardSelection": true,
       "placedSelectedRotatedStored": true,
       "reloaded": true,
       "exportImport": true,
       "normalSaveUnchanged": true,
       "errors": [],
       "http": [],
-      "external": [],
-      "pointerSelection": true,
-      "keyboardSelection": true
+      "external": []
     },
     {
       "mode": "corrupt",
