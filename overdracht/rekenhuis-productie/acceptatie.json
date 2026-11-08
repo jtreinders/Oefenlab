@@ -4,7 +4,7 @@
   "conflictCheck": {
     "allCandidates": true,
     "conflicts": 0,
-    "unreferencedTree": "1034b52309640930c0031ad1d43e97c2b3f1427f",
+    "unreferencedTree": "ad249ef7a3e625c25fc4aa535d268d7d42cff383",
     "noBranchMerged": true
   },
   "models": {
@@ -194,48 +194,48 @@
     },
     "garden": {
       "branch": "production/rekenhuis-tuin-compleet-20261108",
-      "head": "771f520be89747d41aa3ebab6beae820dca6f32c",
+      "head": "fd321642915b62ed31d4f77f4b23d0ea86256dd1",
       "browser": {
         "browser": "156.0.8078.79",
         "results": [
           {
             "width": 390,
             "items": 16,
+            "pointerSelection": true,
+            "keyboardSelection": true,
             "placedSelectedRotatedStored": true,
             "reloaded": true,
             "exportImport": true,
             "normalSaveUnchanged": true,
             "errors": [],
             "http": [],
-            "external": [],
-            "pointerSelection": true,
-            "keyboardSelection": true
+            "external": []
           },
           {
             "width": 768,
             "items": 16,
+            "pointerSelection": true,
+            "keyboardSelection": true,
             "placedSelectedRotatedStored": true,
             "reloaded": true,
             "exportImport": true,
             "normalSaveUnchanged": true,
             "errors": [],
             "http": [],
-            "external": [],
-            "pointerSelection": true,
-            "keyboardSelection": true
+            "external": []
           },
           {
             "width": 1280,
             "items": 16,
+            "pointerSelection": true,
+            "keyboardSelection": true,
             "placedSelectedRotatedStored": true,
             "reloaded": true,
             "exportImport": true,
             "normalSaveUnchanged": true,
             "errors": [],
             "http": [],
-            "external": [],
-            "pointerSelection": true,
-            "keyboardSelection": true
+            "external": []
           },
           {
             "mode": "corrupt",
@@ -328,5 +328,12 @@
     ],
     "normalSaveUnchanged": true,
     "errors": []
+  },
+  "visualCorrections": {
+    "gaming": 1,
+    "cozy-nature": 1,
+    "urban-street": 1,
+    "garden": 2,
+    "retro": 0
   }
 }

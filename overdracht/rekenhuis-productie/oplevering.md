@@ -21,7 +21,7 @@ Gaming behoudt de hybride stoel en bank uit #390; het bed hergebruikt bestaande 
 
 De generieke pipeline leest echte catalogus-ID’s, footprints, vloer-/wandlagen en rotaties; exporteert WebP, bronhashes, materiaalaanduiding en vloerankers. Alle nieuwe exports zijn bytegelijk herhaalbaar vanuit de bewaarde bronnen. De AI-generatie zelf is niet seed-reproduceerbaar. Geen nieuwe runtimeafhankelijkheid, externe afbeeldingsdienst of netwerkverzoek tijdens spelen.
 
-Correctierondes: Gaming één (kadering), Cozy één (contactschaduwen), Urban één (echte alpha na afgewezen witte achtergrond), Tuin één (kadering en contact), Retro nul nieuwe rondes op de behouden beelden. Functionele fouten zijn afzonderlijk hersteld, waaronder de wandrotatie in het bestaande Gaming-atelier en pointerselectie na een korte klik.
+Correctierondes: Gaming één (kadering), Cozy één (contactschaduwen), Urban één (echte alpha na afgewezen witte achtergrond), Tuin twee (kadering/contact en volledige mobiele moestuin), Retro nul nieuwe rondes op de behouden beelden. Functionele fouten zijn afzonderlijk hersteld, waaronder de wandrotatie in het bestaande Gaming-atelier en pointerselectie na een korte klik.
 
 ## Spelwerking en gegevens
 
