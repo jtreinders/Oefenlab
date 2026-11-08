@@ -3,8 +3,10 @@
    ============================================================ */
 const loadJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].includes(NIV)) NIV='vmbo';
-const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo'};
+/* onderbouw (klas 1-2): alleen in een lab met onderdelen met de tag :o (Stoffenlab, Nova H2 Stoffen) */
+const HAS_ONDER=APPCFG.groups.some(([g,ids])=>ids.some(x=>/:[a-z]*o/.test(x)));
+let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(NIV)) NIV='vmbo';
+const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo',onder:'onderbouw'};
 let PROG=loadJ(APPID+'-voortgang',{vmbo:{},havo:{}});
 let CIRK=loadJ(APPID+'-cirkels',0);
 const ROUND_LEN=6, MASTER=5;
@@ -12,6 +14,9 @@ const SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minde
 
 /* groep = kopje in het leerpad */
 /* alle onderdelen; welke in een app komen en onder welk kopje staat in APPS (apps.js) */
+/* eigen teksten voor de onderbouw-onderdelen (de rest komt van het vmbo-onderdeel) */
+const ONDER_TEKST={};
+const EXTRA_WALKS={};
 const ALL_LEVELS={
  vw:{title:'Veilig werken',desc:'Gevarensymbolen, de chemiekaart, veiligheidsregels, glaswerk en de brander.',ex:'vlammetje op het etiket → ontvlambaar'},
  eig:{title:'Stofeigenschappen',desc:'Wat is een stofeigenschap en wat niet? Herken een stof aan zijn eigenschappen.',ex:'kleur, geur, brandbaarheid … maar niet vorm of volume'},
@@ -47,12 +52,15 @@ const ALL_LEVELS={
  sz:{title:'Metaal, moleculaire stof of zout?',desc:'Kleur de atomen: geel + blauw is een zout, alleen geel een moleculaire stof, alleen blauw een metaal. Ionen of moleculen?',ex:'CaNO₃ → zout · PCl₅ → moleculaire stof'},
  door:{title:'Alles door elkaar',desc:'Opgaven uit alle onderdelen hierboven, door elkaar. Zo onthoud je het beter.',ex:'een stof herkennen, dan dichtheid, dan een faseovergang …'},
 };
-const LEVELS=APPCFG.groups.flatMap(([g,ids])=>ids.map(x=>{ const [id,niv='vh']=x.split(':'); return Object.assign({id,g,niv:niv==='v'?['vmbo']:niv==='h'?['havo']:['vmbo','havo']},ALL_LEVELS[id]); }));
+/* onderbouw-onderdelen: dezelfde opgaven als het vmbo-onderdeel waar ze naar verwijzen (zie onderbouw.js) */
+const ONDER_ALIAS={ovw:'vw',oeig:'eig',ozm:'zm',omg:'mg',oev:'ev',orho:'rho'};
+for(const [o,b] of Object.entries(ONDER_ALIAS)) ALL_LEVELS[o]=Object.assign({},ALL_LEVELS[b],ONDER_TEKST[o]||{});
+const LEVELS=APPCFG.groups.flatMap(([g,ids])=>ids.map(x=>{ const [id,niv='vh']=x.split(':'); return Object.assign({id,g,niv:niv==='v'?['vmbo']:niv==='h'?['havo']:niv==='vh'?['vmbo','havo']:[...niv].map(c=>({o:'onder',v:'vmbo',h:'havo'})[c])},ALL_LEVELS[id]); }));
 /* door elkaar: elke opgave uit een ander onderdeel */
 GEN.door=(sup,niv)=>{ const L=LEVELS.filter(l=>l.id!=='door'&&!l.extra&&l.niv.includes(niv)); const last=GEN.door.last; let l; do{ l=pick(L); } while(L.length>1&&l.id===last); GEN.door.last=l.id; const it=GEN[l.id](sup,niv); it.label=`${l.title}: ${it.label}`; it.key='mix'+it.key; it.from=l; return it; };
 const lvls=()=>LEVELS.filter(l=>l.niv.includes(NIV));
 const lvNum=l=>lvls().indexOf(l)+1;
-let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door').slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
+let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door'&&l.niv.some(n=>n!=='onder')).slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
 let tab='oefen', round=null, Q=null; const tally={ok:0,tot:0};
 
 /* ============================================================
@@ -285,4 +293,5 @@ function render(){ if(tab!=='uitleg'){ stopStap(); vplay(null); } if(tab==='oefe
 for(const t of ['oefen','verken','uitleg']) $('#tab-'+t).onclick=()=>{ stopStap(); tab=t; paintTabs(); render(); };
 function setNiv(n){ if(n===NIV) return; NIV=n; saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
 function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV)); }
+if(HAS_ONDER&&!document.querySelector('#niv [data-n="onder"]')) document.querySelector('#niv').insertAdjacentHTML('afterbegin','<button type="button" data-n="onder">onderbouw</button>');
 document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>setNiv(b.dataset.n));

@@ -1241,12 +1241,13 @@ function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=Math.min(150,120
 
 /* ============================================================
    DE APPS: één broncode, zes labs (plus links naar Formulelab en Massalab). De build zet window.APP_ID.
-   groups: [kopje, ['id' | 'id:v' (alleen vmbo) | 'id:h' (alleen havo/vwo)]]
+   groups: [kopje, ['id' | 'id:v' (alleen vmbo) | 'id:h' (alleen havo/vwo) | 'id:o' (alleen onderbouw) | 'id:ovh' (alle drie)]]
    ============================================================ */
 const APPS={
  stoffenlab:{title:'Stoffenlab',sub:'stoffen, mengsels &amp; reacties',vak:'scheikunde',
   desc:'Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',
-  home:'water',groups:[['Stoffen herkennen',['vw','eig','rho']],['Fasen',['fa']],['Zuivere stoffen en mengsels',['zm','kt','mg']],['Reacties',['re']],['Herhalen',['door']]]},
+  home:'water',groups:[['Stoffen herkennen',['ovw:o','oeig:o']],['Zuivere stoffen en mengsels',['ozm:o','omg:o']],['Massa en volume',['oev:o']],['Dichtheid',['orho:o']],
+   ['Stoffen herkennen',['vw','eig','rho']],['Fasen',['fa']],['Zuivere stoffen en mengsels',['zm','kt','mg']],['Reacties',['re']],['Herhalen',['door:ovh']]]},
  scheidingslab:{title:'Scheidingslab',sub:'mengsels scheiden',vak:'scheikunde',
   desc:'Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.',
   home:'scheid',groups:[['Methoden',['sf','se','sk']],['Kiezen',['sch']]]},
@@ -1980,8 +1981,10 @@ GEN.pv=(sup,niv)=>{
    ============================================================ */
 const loadJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].includes(NIV)) NIV='vmbo';
-const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo'};
+/* onderbouw (klas 1-2): alleen in een lab met onderdelen met de tag :o (Stoffenlab, Nova H2 Stoffen) */
+const HAS_ONDER=APPCFG.groups.some(([g,ids])=>ids.some(x=>/:[a-z]*o/.test(x)));
+let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(NIV)) NIV='vmbo';
+const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo',onder:'onderbouw'};
 let PROG=loadJ(APPID+'-voortgang',{vmbo:{},havo:{}});
 let CIRK=loadJ(APPID+'-cirkels',0);
 const ROUND_LEN=6, MASTER=5;
@@ -1989,6 +1992,9 @@ const SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minde
 
 /* groep = kopje in het leerpad */
 /* alle onderdelen; welke in een app komen en onder welk kopje staat in APPS (apps.js) */
+/* eigen teksten voor de onderbouw-onderdelen (de rest komt van het vmbo-onderdeel) */
+const ONDER_TEKST={};
+const EXTRA_WALKS={};
 const ALL_LEVELS={
  vw:{title:'Veilig werken',desc:'Gevarensymbolen, de chemiekaart, veiligheidsregels, glaswerk en de brander.',ex:'vlammetje op het etiket → ontvlambaar'},
  eig:{title:'Stofeigenschappen',desc:'Wat is een stofeigenschap en wat niet? Herken een stof aan zijn eigenschappen.',ex:'kleur, geur, brandbaarheid … maar niet vorm of volume'},
@@ -2024,12 +2030,15 @@ const ALL_LEVELS={
  sz:{title:'Metaal, moleculaire stof of zout?',desc:'Kleur de atomen: geel + blauw is een zout, alleen geel een moleculaire stof, alleen blauw een metaal. Ionen of moleculen?',ex:'CaNO₃ → zout · PCl₅ → moleculaire stof'},
  door:{title:'Alles door elkaar',desc:'Opgaven uit alle onderdelen hierboven, door elkaar. Zo onthoud je het beter.',ex:'een stof herkennen, dan dichtheid, dan een faseovergang …'},
 };
-const LEVELS=APPCFG.groups.flatMap(([g,ids])=>ids.map(x=>{ const [id,niv='vh']=x.split(':'); return Object.assign({id,g,niv:niv==='v'?['vmbo']:niv==='h'?['havo']:['vmbo','havo']},ALL_LEVELS[id]); }));
+/* onderbouw-onderdelen: dezelfde opgaven als het vmbo-onderdeel waar ze naar verwijzen (zie onderbouw.js) */
+const ONDER_ALIAS={ovw:'vw',oeig:'eig',ozm:'zm',omg:'mg',oev:'ev',orho:'rho'};
+for(const [o,b] of Object.entries(ONDER_ALIAS)) ALL_LEVELS[o]=Object.assign({},ALL_LEVELS[b],ONDER_TEKST[o]||{});
+const LEVELS=APPCFG.groups.flatMap(([g,ids])=>ids.map(x=>{ const [id,niv='vh']=x.split(':'); return Object.assign({id,g,niv:niv==='v'?['vmbo']:niv==='h'?['havo']:niv==='vh'?['vmbo','havo']:[...niv].map(c=>({o:'onder',v:'vmbo',h:'havo'})[c])},ALL_LEVELS[id]); }));
 /* door elkaar: elke opgave uit een ander onderdeel */
 GEN.door=(sup,niv)=>{ const L=LEVELS.filter(l=>l.id!=='door'&&!l.extra&&l.niv.includes(niv)); const last=GEN.door.last; let l; do{ l=pick(L); } while(L.length>1&&l.id===last); GEN.door.last=l.id; const it=GEN[l.id](sup,niv); it.label=`${l.title}: ${it.label}`; it.key='mix'+it.key; it.from=l; return it; };
 const lvls=()=>LEVELS.filter(l=>l.niv.includes(NIV));
 const lvNum=l=>lvls().indexOf(l)+1;
-let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door').slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
+let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door'&&l.niv.some(n=>n!=='onder')).slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
 let tab='oefen', round=null, Q=null; const tally={ok:0,tot:0};
 
 /* ============================================================
@@ -2262,6 +2271,7 @@ function render(){ if(tab!=='uitleg'){ stopStap(); vplay(null); } if(tab==='oefe
 for(const t of ['oefen','verken','uitleg']) $('#tab-'+t).onclick=()=>{ stopStap(); tab=t; paintTabs(); render(); };
 function setNiv(n){ if(n===NIV) return; NIV=n; saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
 function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV)); }
+if(HAS_ONDER&&!document.querySelector('#niv [data-n="onder"]')) document.querySelector('#niv').insertAdjacentHTML('afterbegin','<button type="button" data-n="onder">onderbouw</button>');
 document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>setNiv(b.dataset.n));
 
 /* ============================================================
@@ -3248,10 +3258,10 @@ function siteNav(){ const S=window.SITE_NAV; if(!S) return ''; return `<nav clas
 
 /* ---------- VRIJ PROBEREN ---------- */
 function renderVerken(){ vplay(null);
-  const L=curPart(), [fn,d]=LABFN[L.id]||[labMeng,''];
+  const L=curPart(), [fn,d]=LABFN[L.id]||LABFN[ONDER_ALIAS[L.id]]||[labMeng,''];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><div class="parthead"><h2>Vrij proberen</h2>${partSelect()}</div>
     <p style="margin:0"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>
-    <div id="labui" style="display:grid;gap:12px"></div><div class="actions golinks">${crossLinks(L,'verken')}</div>${moreLinks(L.id)}</section>${bottomNav()}`;
+    <div id="labui" style="display:grid;gap:12px"></div><div class="actions golinks">${crossLinks(L,'verken')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}</section>${bottomNav()}`;
   $('#partsel').onchange=e=>{ setCur(e.target.value); renderVerken(); };
   wireGo(left); wireNav(); fn($('#labui'));
 }
@@ -3265,7 +3275,7 @@ const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l1
 function vplay(state){ const b=$('#vplay'); if(!b) return; if(!state){ b.hidden=true; return; } b.hidden=false; b.dataset.state=state; b.innerHTML=ICON[state];
   const lab={play:'Uitleg afspelen',pause:'Pauze',replay:'Uitleg opnieuw afspelen'}[state]; b.setAttribute('aria-label',lab); b.title=lab; }
 function renderUitleg(){
-  const L=curPart(), W=buildWalks(), steps=W[L.id]||[]; const n=steps.length; STAP.i=Math.max(0,Math.min(STAP.i||0,n-1)); saveJ(APPID+'-stap',STAP);
+  const L=curPart(), W=buildWalks(), steps=W[L.id]||W[ONDER_ALIAS[L.id]]||(EXTRA_WALKS[L.id]?EXTRA_WALKS[L.id]():[]); const n=steps.length; STAP.i=Math.max(0,Math.min(STAP.i||0,n-1)); saveJ(APPID+'-stap',STAP);
   const i=STAP.i, s=steps[i]; let st=0; for(let k=i;k>=0;k--) if(steps[k].clr||k===0){ st=k; break; }
   const lines=steps.slice(st,i+1).flatMap((x,k)=>[].concat(x.c||[]).map(c=>({c,now:st+k===i})));
   const last=i===n-1;
@@ -3275,8 +3285,8 @@ function renderUitleg(){
      <div aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}</span></h3><p class="stappar">${s.p}</p></div>
      <div class="actions stapnav"><button class="btn sec" id="sprev" type="button" ${i===0?'disabled':''}>◀ Vorige</button><button class="btn" id="snext" type="button" ${last?'disabled':''}>Volgende ▶</button></div>
      <p class="small" style="margin:0">Met de knop rechtsboven in het beeld speel je de hele uitleg achter elkaar af. Pijltjestoetsen werken ook.</p>
-     ${last?`<div class="fb good" style="margin:0"><b>Klaar met de uitleg.</b> Probeer het nu zelf of ga oefenen.</div><div class="actions golinks">${crossLinks(L,'uitleg-end')}</div>${moreLinks(L.id)}`:`<div class="actions golinks">${crossLinks(L,'uitleg')}</div>`}</section>
-   ${SAMV[L.id]?`<details class="card sam" ${loadJ(APPID+'-samopen',0)?'open':''}><summary><b>Samenvatting</b> <span class="small">alles van dit onderdeel op een rij</span></summary><div class="uitleg" style="display:grid;gap:8px;margin-top:8px">${SAMV[L.id]()}</div></details>`:''}
+     ${last?`<div class="fb good" style="margin:0"><b>Klaar met de uitleg.</b> Probeer het nu zelf of ga oefenen.</div><div class="actions golinks">${crossLinks(L,'uitleg-end')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}`:`<div class="actions golinks">${crossLinks(L,'uitleg')}</div>`}</section>
+   ${SAMV[ONDER_ALIAS[L.id]||L.id]?`<details class="card sam" ${loadJ(APPID+'-samopen',0)?'open':''}><summary><b>Samenvatting</b> <span class="small">alles van dit onderdeel op een rij</span></summary><div class="uitleg" style="display:grid;gap:8px;margin-top:8px">${SAMV[ONDER_ALIAS[L.id]||L.id]()}</div></details>`:''}
    ${bottomNav()}`;
   $('#partsel').onchange=e=>{ stopStap(); setCur(e.target.value); renderUitleg(); };
   left.querySelectorAll('.dot2').forEach(b=>b.onclick=()=>{ stopStap(); STAP.i=+b.dataset.k; renderUitleg(); });
@@ -3284,7 +3294,7 @@ function renderUitleg(){
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
-  const v=s.v(); if(L.id==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  const v=s.v(); if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);
@@ -4180,6 +4190,15 @@ buildWalks=function(){ const W=_bwDeel3();
   {h:'Delen of geven: het verschil',p:'Dit is het grote verschil. Bij een moleculaire stof <b>delen</b> de atomen elektronen. Bij een zout <b>geeft</b> het metaal elektronen en <b>neemt</b> het niet-metaal ze <b>op</b>. Bij een metaal bewegen de elektronen <b>vrij</b>.',clr:1,c:['moleculair: delen · zout: geven en nemen','metaal: vrij bewegen'],v:()=>({html:`<div class="tablewrap">${smallTable(['soort stof','atomen','elektronen','deeltjes'],[['metaal','alleen metaal','bewegen vrij','metaalatomen'],['moleculaire stof','alleen niet-metalen','worden gedeeld','moleculen'],['zout','metaal + niet-metaal','gegeven en opgenomen','ionen']])}</div>`,cap:cap('Drie soorten stoffen, drie manieren')})},
   {h:'Naamgeving in het kort',p:'Moleculaire stof: met telwoorden, NO₂ = stikstof<b>di</b>oxide. Zout: zonder telwoorden. Mg²⁺ en Cl⁻ geeft (Mg²⁺)(Cl⁻)₂ = MgCl₂: magnesiumchloride. Kan een metaal meer ladingen hebben, dan komt er een Romeins cijfer bij: lood(IV)sulfaat bevat Pb⁴⁺. Dit oefen je in het <b>Formulelab</b>.',clr:1,c:['NO₂ = stikstofdioxide','(Mg²⁺)(Cl⁻)₂ → MgCl₂ = magnesiumchloride'],v:()=>({html:`<div class="bigformula small2"><div>NO₂ → stikstof<b>di</b>oxide</div><div>(Mg<sup>2+</sup>)(Cl<sup>−</sup>)<sub>2</sub> → MgCl<sub>2</sub></div><div>magnesiumchloride</div></div>`,cap:cap('Uitgebreid oefenen: Formulelab.')})}];
  return W; };
+
+/* ============================================================
+   ONDERBOUW (klas 1-2, Nova NaSk 1-2 vmbo-KGT hoofdstuk 2 Stoffen)
+   Alleen in het Stoffenlab (tag :o in apps.js). Een onderbouw-onderdeel (ovw, oeig, …) gebruikt de
+   opgaven, Vrij proberen en Uitleg van het vmbo-onderdeel waar het naar verwijst (ONDER_ALIAS in core.js).
+   De opgaven krijgen daarom altijd niveau 'vmbo' mee: zo blijven ze precies gelijk aan die van vmbo.
+   Nieuwe onderdelen die alleen bij de onderbouw horen, staan ook in dit bestand.
+   ============================================================ */
+for(const [o,b] of Object.entries(ONDER_ALIAS)) if(!GEN[o]) GEN[o]=(sup)=>GEN[b](sup,'vmbo');
 
 $('#vplay').onclick=onVplay;
 paintNiv(); render();

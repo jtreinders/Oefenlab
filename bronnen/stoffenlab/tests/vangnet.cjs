@@ -82,7 +82,9 @@ function vat(lijst) {
     const oud = JSON.parse(fs.readFileSync(bestand, 'utf8'));
     for (const k of Object.keys(oud)) {
       if (k === '__onderdelen') {
-        const weg = oud[k].filter(x => !nu[k].includes(x));
+        // een onderdeel mag er een niveau bij krijgen (bijvoorbeeld onderbouw), maar geen niveau kwijtraken
+        const deel = x => { const [id, niv, ...t] = x.split(':'); return {id, niv: niv.split('+'), t: t.join(':')}; };
+        const weg = oud[k].filter(x => { const a = deel(x); return !nu[k].some(y => { const c = deel(y); return c.id === a.id && c.t === a.t && a.niv.every(n => c.niv.includes(n)); }); });
         if (weg.length) { fouten++; console.log(`FOUT  ${lab}: onderdeel veranderd of weg: ${weg.join(', ')}`); }
         continue;
       }
