@@ -180,7 +180,7 @@ export const theory = {
     mistakes:
       "In “De leerling krijgt een boek” is De leerling onderwerp, geen meewerkend voorwerp. Een plaatsbepaling met aan is geen meewerkend voorwerp.",
     exceptions:
-      "Een aan- of voor-groep is niet vanzelf een meewerkend voorwerp. Vooral voor-constructies verschillen per betekenis en schoolmethode. Dit lab gebruikt alleen duidelijke ontvangers zonder voorzetsel bij geven, tonen en sturen.",
+      "Een aan- of voor-groep is niet vanzelf een meewerkend voorwerp. Vooral voor-constructies verschillen per betekenis en schoolmethode. Dit lab gebruikt duidelijke ontvangers zonder voorzetsel bij geven, tonen, sturen, lenen, schenken en brengen. Een plaatsgroep met in is een bepaling, geen ontvanger.",
     hint: "Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan.",
     steps: ["pv", "subject", "wg", "lv", "mv"],
   },

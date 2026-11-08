@@ -111,7 +111,20 @@ function question(mode) {
     ex = expected(s, target),
     th = theory[r.topic];
   const label = target === "subject" ? "Onderwerp" : name(target);
-  return `<section class="card"><div class="qhead"><span class="progress">Opgave ${r.index + 1} van ${r.sentences.length}</span><span>${esc(name(r.topic))} · ${r.level}</span>${mode === "oefen" ? `<span class="sup">${["●●●", "●●○", "●○○"][r.support]} ${supports[r.support]}</span>` : ""}<button class="link" data-action="stop">Stoppen</button></div><div class="question-layout"><div class="left"><h2>${mode === "oefen" ? `Stap ${q.step + 1} van ${r.route.length}` : "Jouw opdracht"}</h2><p><b>${target === "og" ? "Selecteer het onderwerp en het werkwoordelijk gezegde in de aparte vakken." : `Selecteer ${["zn", "bn", "vn", "lw"].includes(target) ? "alle woorden van de woordsoort" : "het zinsdeel"} ${label.toLowerCase()}.`}</b></p><p>${topics.find((t) => t.id === target)?.kind === "woordsoort" ? "Bekijk de hele zin." : "Ontleed alleen de hoofdzin."} ${s.clauses.length > 1 ? "De bijzin begint met nadat; de andere deelzin is de hoofdzin." : ""}</p><details class="info"><summary aria-label="Hulp bij woorden selecteren">? Hulp bij selecteren</summary><p>Klik op ieder woord dat erbij hoort. Klik nogmaals om het weg te halen. Met Tab ga je naar een woord; met spatie of Enter kies je het. Je kunt woorden overslaan. Staat het gevraagde zinsdeel er niet? Laat de selectie leeg.</p></details>${mode === "oefen" && r.support === 0 ? `<ol class="strategy">${th.strategy.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}<div class="actions"><button class="btn" data-action="check" ${q.checked ? "disabled" : ""}>Controleer</button><button class="btn sec" data-action="hint" ${q.checked ? "disabled" : ""}>Hint</button>${q.checked ? `<button class="btn sec" data-action="next">${q.step < r.route.length - 1 ? "Volgende stap" : r.index === r.sentences.length - 1 ? "Bekijk resultaat" : "Volgende opgave"}</button>` : ""}</div></div><div class="viewer-card" aria-label="Interactieve zin">${Object.entries(
+  return `<section class="card"><div class="qhead"><span class="progress">Opgave ${r.index + 1} van ${r.sentences.length}</span><span>${esc(name(r.topic))} · ${r.level}</span>${mode === "oefen" ? `<span class="sup">${["●●●", "●●○", "●○○"][r.support]} ${supports[r.support]}</span>` : ""}<button class="link" data-action="stop">Stoppen</button></div><div class="question-layout"><div class="left"><h2>${mode === "oefen" ? `Stap ${q.step + 1} van ${r.route.length}` : "Jouw opdracht"}</h2><p><b>${target === "og" ? "Selecteer het onderwerp en het werkwoordelijk gezegde in de aparte vakken." : `Selecteer ${["zn", "bn", "vn", "lw"].includes(target) ? "alle woorden van de woordsoort" : "het zinsdeel"} ${label.toLowerCase()}.`}</b></p><p>${
+    topics.find((t) => t.id === target)?.kind === "woordsoort"
+      ? "Bekijk de hele zin."
+      : `Ontleed alleen deze hoofdzin: “${esc(
+          words(
+            s,
+            s.clauses
+              .find((c) => c.id === s.targetClause)
+              .tokens.filter(
+                (id) => s.tokens.find((t) => t.id === id).pos !== "vw",
+              ),
+          ),
+        )}”.`
+  } </p><details class="info"><summary aria-label="Hulp bij woorden selecteren">? Hulp bij selecteren</summary><p>Klik op ieder woord dat erbij hoort. Klik nogmaals om het weg te halen. Met Tab ga je naar een woord; met spatie of Enter kies je het. Je kunt woorden overslaan. Staat het gevraagde zinsdeel er niet? Laat de selectie leeg.</p></details>${mode === "oefen" && r.support === 0 ? `<ol class="strategy">${th.strategy.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}<div class="actions"><button class="btn" data-action="check" ${q.checked ? "disabled" : ""}>Controleer</button><button class="btn sec" data-action="hint" ${q.checked ? "disabled" : ""}>Hint</button>${q.checked ? `<button class="btn sec" data-action="next">${q.step < r.route.length - 1 ? "Volgende stap" : r.index === r.sentences.length - 1 ? "Bekijk resultaat" : "Volgende opgave"}</button>` : ""}</div></div><div class="viewer-card" aria-label="Interactieve zin">${Object.entries(
     ex,
   )
     .map(([k, ids]) =>
@@ -140,7 +153,21 @@ function summary(r) {
 function renderTheory() {
   const u = state.uitleg,
     t = theory[u.topic],
-    s = generate({ seed: 17, patternId: u.topic === "vn" ? "p6" : "p15" }),
+    s = generate({
+      seed: 17,
+      patternId: "p17",
+      lexemes: {
+        verb: "geven",
+        subject: "leerling",
+        object: "boek",
+        recipient: "docent",
+        subjectDeterminer: "de",
+        recipientDeterminer: "de",
+        determiner: "mijn",
+        adjectives: ["nieuw"],
+        number: "sg",
+      },
+    }),
     ex = answer(s, u.topic),
     ids = Object.values(ex).flat();
   return `<section class="card"><h2>Uitleg</h2><label>Grammaticaonderwerp<select id="theory-topic">${opts(
@@ -205,12 +232,12 @@ function explanation(s, target) {
     return `De persoonsvorm hoort bij het onderwerp ${sub}. Het werkwoordelijk gezegde is ${wg}.`;
   if (target === "lv")
     return c.lv.length
-      ? `Wat ${wg} ${sub}? De geselecteerde woordgroep is de aanvulling bij het werkwoord.`
-      : "De hoofdzin bevat hier geen lijdend voorwerp: lachen heeft in deze zin geen aanvulling die de handeling ondergaat.";
+      ? `Bij “${wg}” is “${words(s, c.lv)}” het lijdend voorwerp.`
+      : "De hoofdzin bevat hier geen lijdend voorwerp: het gebruikte werkwoord heeft in deze zin geen lijdend voorwerp.";
   if (target === "mv")
     return c.mv.length
       ? `De ontvanger is ${words(s, c.mv)}; wat ontvangen wordt, is ${words(s, c.lv)}.`
-      : "Er is geen ontvanger bij geven, tonen of sturen in deze hoofdzin; dus geen meewerkend voorwerp.";
+      : "Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord.";
   return {
     zn: "Deze woorden noemen personen of dingen. De lidwoorden en kenmerken horen niet bij deze woordsoort.",
     lw: "Deze woorden horen als bepaald of onbepaald lidwoord bij een zelfstandig naamwoord.",

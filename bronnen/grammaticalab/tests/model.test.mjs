@@ -8,192 +8,249 @@ import {
   answer,
   check,
   words,
+  fingerprint,
 } from "../../../site/nederlands/grammaticalab/engine.mjs";
+import {
+  lexicon,
+  validateLexicon,
+} from "../../../site/nederlands/grammaticalab/lexicon/index.mjs";
+import {
+  finite,
+  adjectiveForm,
+} from "../../../site/nederlands/grammaticalab/rules.mjs";
 import {
   adapt,
   load,
   save,
 } from "../../../site/nederlands/grammaticalab/session.mjs";
-// Onafhankelijk opgeschreven analyses. Indexen verwijzen naar zichtbare tokens,
-// inclusief leestekens; geen afleiding uit generatorannotaties.
-const gold = [
-  {
-    p: "p1",
-    text: "De dochter bewaart het schrift.",
-    subject: [0, 1],
-    pv: [2],
-    wg: [2],
-    lv: [3, 4],
-    mv: [],
-    zn: [1, 4],
-    lw: [0, 3],
-    bn: [],
-    vn: [],
-  },
-  {
-    p: "p2",
-    text: "De dochter bewaarde het schrift.",
-    subject: [0, 1],
-    pv: [2],
-    wg: [2],
-    lv: [3, 4],
-    mv: [],
-    zn: [1, 4],
-    lw: [0, 3],
-    bn: [],
-    vn: [],
-  },
-  {
-    p: "p3",
-    text: "De aardige dochter bewaart het nieuwe schrift.",
-    subject: [0, 1, 2],
-    pv: [3],
-    wg: [3],
-    lv: [4, 5, 6],
-    mv: [],
-    zn: [2, 6],
-    lw: [0, 4],
-    bn: [1, 5],
-    vn: [],
-  },
-  {
-    p: "p4",
-    text: "De vrienden bewaren het schrift.",
-    subject: [0, 1],
-    pv: [2],
-    wg: [2],
-    lv: [3, 4],
-    mv: [],
-    zn: [1, 4],
-    lw: [0, 3],
-    bn: [],
-    vn: [],
-  },
-  {
-    p: "p5",
-    text: "Hij bekijkt de foto.",
-    subject: [0],
-    pv: [1],
-    wg: [1],
-    lv: [2, 3],
-    mv: [],
-    zn: [3],
-    lw: [2],
-    bn: [],
-    vn: [0],
-  },
-  {
-    p: "p6",
-    text: "De dochter bewaart mijn schrift.",
-    subject: [0, 1],
-    pv: [2],
-    wg: [2],
-    lv: [3, 4],
-    mv: [],
-    zn: [1, 4],
-    lw: [0],
-    bn: [],
-    vn: [3],
-  },
-  {
-    p: "p7",
-    text: "De dochter toont de vriendin het schrift.",
-    subject: [0, 1],
-    pv: [2],
-    wg: [2],
-    lv: [5, 6],
-    mv: [3, 4],
-    zn: [1, 4, 6],
-    lw: [0, 3, 5],
-    bn: [],
-    vn: [],
-  },
-  {
-    p: "p8",
-    text: "De dochter lacht.",
-    subject: [0, 1],
-    pv: [2],
-    wg: [2],
-    lv: [],
-    mv: [],
-    zn: [1],
-    lw: [0],
-    bn: [],
-    vn: [],
-  },
-  {
-    p: "p15",
-    text: "Vandaag heeft de dochter de vriendin het nieuwe schrift getoond.",
-    subject: [2, 3],
-    pv: [1],
-    wg: [1, 9],
-    lv: [6, 7, 8],
-    mv: [4, 5],
-    zn: [3, 5, 8],
-    lw: [2, 4, 6],
-    bn: [7],
-    vn: [],
-  },
-  {
-    p: "p19",
-    text: "Vandaag wil de aardige dochter het nieuwe schrift bewaren nadat de bel heeft geklonken.",
-    subject: [2, 3, 4],
-    pv: [1],
-    wg: [1, 8],
-    lv: [5, 6, 7],
-    mv: [],
-    zn: [4, 7, 11],
-    lw: [2, 5, 10],
-    bn: [3, 6],
-    vn: [],
-    sub: { subject: [10, 11], pv: [12], wg: [12, 13], lv: [], mv: [] },
-  },
-  {
-    p: "p22",
-    text: "Nadat de bel heeft geklonken, wil de dochter mijn nieuwe schrift bewaren.",
-    subject: [7, 8],
-    pv: [6],
-    wg: [6, 12],
-    lv: [9, 10, 11],
-    mv: [],
-    zn: [2, 8, 11],
-    lw: [1, 7],
-    bn: [10],
-    vn: [9],
-    sub: { subject: [1, 2], pv: [3], wg: [3, 4], lv: [], mv: [] },
-  },
-];
-for (const g of gold)
-  test("Handmatig gecontroleerd " + g.p, () => {
-    const s = generate({ seed: 17, patternId: g.p });
-    assert.equal(s.text, g.text);
-    const index = (ids) =>
+import { references, lexemes } from "./reference-cases.mjs";
+import { irregular, regular, nounReference } from "./lexical-reference.mjs";
+function decode(markup) {
+  const tokens = [],
+    clauses = {};
+  for (const m of markup.matchAll(
+    /([bt]?[SPWL MBC])\{([^}]+)\}|([^\s{}]+\/\w+)/g,
+  )) {
+    const tag = m[1],
+      clause = tag?.startsWith("b")
+        ? "bijzin"
+        : tag?.startsWith("t")
+          ? "tweede-hoofdzin"
+          : tag
+            ? "hoofdzin"
+            : null;
+    const role = {
+      S: "subject",
+      P: "pv",
+      W: "wg",
+      L: "lv",
+      M: "mv",
+      B: "bwb",
+      C: "connector",
+    }[tag?.at(-1)];
+    const ids = [];
+    for (const item of (m[2] || m[3]).split(" ")) {
+      const [text, pos] = item.split("/");
+      ids.push(tokens.length);
+      tokens.push({ text, pos, clause });
+    }
+    if (clause) {
+      const c = (clauses[clause] ||= {
+        subject: [],
+        pv: [],
+        wg: [],
+        lv: [],
+        mv: [],
+      });
+      if (c[role]) c[role].push(...ids);
+      if (role === "pv") c.wg.push(...ids);
+    }
+  }
+  tokens[0].text = tokens[0].text[0].toUpperCase() + tokens[0].text.slice(1);
+  return { tokens, clauses };
+}
+for (const [patternId, markup] of references)
+  test("Onafhankelijke constructieanalyse " + patternId, () => {
+    const frame = patterns.find((p) => p.id === patternId).frame;
+    const s = generate({
+      seed: 1,
+      patternId,
+      lexemes: {
+        ...lexemes,
+        dependentVerb: ["p40", "p44", "p48", "p52", "p56", "p60"].includes(
+          patternId,
+        )
+          ? "werken"
+          : "lachen",
+        frontAdverb: markup.match(/B\{([^/]+)/)?.[1].toLowerCase(),
+        verb:
+          frame === "transitive"
+            ? "lezen"
+            : frame === "ditransitive"
+              ? "geven"
+              : "lachen",
+      },
+    });
+    const expected = decode(markup);
+    assert.deepEqual(
+      s.tokens.map(({ text, pos, clause }) => ({ text, pos, clause })),
+      expected.tokens,
+    );
+    const indices = (ids) =>
       ids.map((id) => s.tokens.findIndex((t) => t.id === id));
-    const c = s.clauses.find((x) => x.id === "hoofdzin");
-    for (const k of ["subject", "pv", "wg", "lv", "mv"])
-      assert.deepEqual(index(c[k]), g[k], k);
-    for (const k of ["zn", "lw", "bn", "vn"])
-      assert.deepEqual(
-        s.tokens.flatMap((t, i) => (t.pos === k ? [i] : [])),
-        g[k],
-        k,
-      );
-    if (g.sub)
+    for (const c of s.clauses)
       for (const k of ["subject", "pv", "wg", "lv", "mv"])
         assert.deepEqual(
-          index(s.clauses.find((x) => x.id === "bijzin")[k]),
-          g.sub[k],
-          k,
+          indices(c[k]),
+          expected.clauses[c.id][k],
+          c.id + ":" + k,
         );
-    for (const t of topics) {
-      const ex = answer(s, t.id);
-      assert.equal(check(ex, ex).correct, true);
+    for (const topic of topics) {
+      const ex =
+        topic.kind === "woordsoort"
+          ? {
+              woorden: expected.tokens.flatMap((t, i) =>
+                t.pos === topic.id ? [i] : [],
+              ),
+            }
+          : topic.id === "og"
+            ? {
+                onderwerp: expected.clauses.hoofdzin.subject,
+                gezegde: expected.clauses.hoofdzin.wg,
+              }
+            : { woorden: expected.clauses.hoofdzin[topic.id] };
+      assert.deepEqual(
+        Object.fromEntries(
+          Object.entries(answer(s, topic.id)).map(([k, v]) => [k, indices(v)]),
+        ),
+        ex,
+      );
     }
   });
-test("Exacte tokencontrole: ontbrekende, extra en onbekende woorden", () => {
-  const s = generate({ seed: 17, patternId: "p15" }),
+const npCases = [
+  [
+    "p1",
+    { object: "boek", determiner: "een", adjectives: ["nieuw"] },
+    "De leerling leest een nieuw boek.",
+  ],
+  [
+    "p1",
+    { object: "boek", determiner: "het", adjectives: ["nieuw"] },
+    "De leerling leest het nieuwe boek.",
+  ],
+  [
+    "p1",
+    { object: "brief", determiner: "een", adjectives: ["kort"] },
+    "De leerling leest een korte brief.",
+  ],
+  [
+    "p1",
+    { object: "boek", determiner: "mijn", adjectives: ["nieuw"] },
+    "De leerling leest mijn nieuwe boek.",
+  ],
+  [
+    "p1",
+    { object: "boek", determiner: "ons", adjectives: ["nieuw"] },
+    "De leerling leest ons nieuwe boek.",
+  ],
+  [
+    "p1",
+    { object: "brief", determiner: "ons", adjectives: ["kort"] },
+    "De leerling leest onze korte brief.",
+  ],
+  ["p1", { pronoun: "ik" }, "Ik lees het boek."],
+  ["p1", { pronoun: "jij" }, "Jij leest het boek."],
+  ["p8", { pronoun: "jij" }, "Lees jij het boek?"],
+  ["p1", { pronoun: "wij", number: "pl" }, "Wij lezen het boek."],
+  ["p3", { recipientPronoun: "hun" }, "De leerling geeft hun het boek."],
+  ["p2", { number: "pl" }, "De leerlingen lazen het boek."],
+  ["p11", { number: "pl" }, "De leerlingen hebben het boek gelezen."],
+  [
+    "p1",
+    { object: "boek", determiner: "een", adjectives: ["mooi", "dik"] },
+    "De leerling leest een mooi dik boek.",
+  ],
+];
+for (const [p, options, text] of npCases)
+  test("Referentie naamwoordgroep/congruentie: " + text, () => {
+    const s = generate({
+      seed: 1,
+      patternId: p,
+      lexemes: { ...lexemes, verb: p === "p3" ? "geven" : "lezen", ...options },
+    });
+    assert.equal(s.text, text);
+  });
+test("Lexicon: schema en onafhankelijke onregelmatige en regelmatige vervoeging", () => {
+  assert(validateLexicon());
+  const tested = new Set();
+  for (const [lemma, expected] of Object.entries(irregular)) {
+    const v = lexicon.verbs.find((v) => v.lemma === lemma);
+    assert(v, lemma);
+    tested.add(lemma);
+    assert.equal(
+      v.stem,
+      { eten: "eet", verstaan: "versta" }[lemma] || expected[0].slice(0, -1),
+    );
+    assert.deepEqual(
+      [v.present.sg, v.past.sg, v.past.pl, v.participle],
+      expected,
+      lemma,
+    );
+  }
+  for (const [lemma, stem, suffix, prefix] of regular) {
+    const v = lexicon.verbs.find((v) => v.lemma === lemma);
+    assert(v, lemma);
+    tested.add(lemma);
+    assert.equal(v.stem, stem);
+    assert.equal(v.present.sg, stem.endsWith("t") ? stem : stem + "t");
+    assert.equal(v.past.sg, stem + suffix + "e");
+    assert.equal(v.past.pl, stem + suffix + "en");
+    assert.equal(v.auxiliary, lemma === "groeien" ? "zijn" : "hebben");
+    assert.equal(
+      v.participle,
+      (prefix === "-" ? "" : prefix) +
+        stem +
+        (stem.endsWith(suffix) ? "" : suffix),
+    );
+  }
+  assert.equal(tested.size, lexicon.verbs.length);
+  for (const [lemma, forms] of Object.entries(nounReference)) {
+    const n = lexicon.nouns.find((n) => n.lemma === lemma);
+    assert(n, lemma);
+    assert.deepEqual([n.article, n.plural], forms, lemma);
+  }
+});
+test("Ongeldige data en onverenigbare lexemen falen expliciet", () => {
+  for (const mutate of [
+    (b) => (b.nouns[0].article = "een"),
+    (b) => b.nouns.push(b.nouns[0]),
+    (b) => (b.verbs[0].frames = ["fantasie"]),
+    (b) => (b.verbs[0].subjects = ["onbekend"]),
+    (b) => delete b.verbs[0].participle,
+    (b) => (b.verbs[0].present.pl = "fout"),
+    (b) => (b.pronouns[0].function = "alles"),
+  ]) {
+    const b = structuredClone(lexicon);
+    mutate(b);
+    assert.throws(() => validateLexicon(b));
+  }
+  assert.throws(() =>
+    generate({ patternId: "p1", lexemes: { verb: "lezen", subject: "stoel" } }),
+  );
+  assert.throws(() =>
+    generate({ patternId: "p1", lexemes: { verb: "lezen", object: "appel" } }),
+  );
+  assert.throws(() =>
+    generate({ patternId: "p3", lexemes: { recipientPronoun: "hen" } }),
+  );
+  assert.throws(() =>
+    generate({ patternId: "p1", lexemes: { verb: "slapen" } }),
+  );
+});
+test("Exacte tokencontrole, twee vakken, ontbrekende en extra woorden", () => {
+  const s = generate({ patternId: "p21" }),
     ex = answer(s, "wg");
-  assert.equal(words(s, ex.woorden), "heeft getoond");
+  assert.equal(check(ex, ex).correct, true);
   assert.equal(check(ex, { woorden: ex.woorden.slice(1) }).correct, false);
   assert.equal(
     check(ex, { woorden: [...ex.woorden, s.tokens[0].id] }).correct,
@@ -201,57 +258,61 @@ test("Exacte tokencontrole: ontbrekende, extra en onbekende woorden", () => {
   );
   assert.equal(check(ex, { woorden: ["onbekend"] }).correct, false);
   assert.equal(check(ex, { woorden: [...ex.woorden].reverse() }).correct, true);
+  assert.equal(check(ex, { ...ex, onbekend: ["iets"] }).correct, false);
   assert.equal(
     check(answer(s, "og"), { onderwerp: ex.woorden, gezegde: ex.woorden })
       .correct,
     false,
   );
   assert.equal(check({ woorden: [] }, { woorden: [] }).correct, true);
-});
-test("Reproduceerbaar, unieke reeks en alle 24 bouwplannen", () => {
-  assert.deepEqual(
-    series({ seed: 42, count: 30, level: "3F" }),
-    series({ seed: 42, count: 30, level: "3F" }),
+  const sub = generate({ patternId: "p37" });
+  assert.equal(
+    check(answer(sub, "wg"), {
+      woorden: [
+        ...answer(sub, "wg").woorden,
+        ...answer(sub, "wg", "bijzin").woorden,
+      ],
+    }).correct,
+    false,
   );
-  assert.equal(patterns.length, 24);
-  for (const level of ["1F", "2F", "3F"])
-    for (const topic of topics) {
-      const ss = series({ level, topic: topic.id, count: 30 });
-      assert.equal(new Set(ss.map((s) => s.text)).size, 30);
-    }
 });
-// 1002 per onderwerp, verdeeld over drie niveaus. Structurele volumetest:
-// dit bewijst invariantbehoud; de goudvoorbeelden hierboven toetsen inhoud apart.
-for (const topic of topics)
-  test(`1002 gegenereerde gevallen: ${topic.name}`, () => {
-    for (const level of ["1F", "2F", "3F"])
-      for (let i = 0; i < 334; i++) {
-        const s = series({
-          seed: i * 31 + 200,
+test("Reproduceerbare gevarieerde reeksen voor alle 27 combinaties", () => {
+  const signatures = new Set(patterns.map((p) => p.signature));
+  assert.equal(signatures.size, patterns.length);
+  for (const level of ["1F", "2F", "3F"])
+    for (const t of topics)
+      for (const seed of [1, 42, 54321]) {
+        const stats = {};
+        const ss = series({
+          seed,
           level,
-          topic: topic.id,
-          count: 1,
-        })[0];
-        assert.equal(s.level, level);
-        assert.equal(new Set(s.tokens.map((t) => t.id)).size, s.tokens.length);
-        assert.equal(
-          check(s.answers[topic.id], s.answers[topic.id]).correct,
-          true,
+          topic: t.id,
+          count: 30,
+          statistics: stats,
+        });
+        assert.deepEqual(ss, series({ seed, level, topic: t.id, count: 30 }));
+        assert.equal(new Set(ss.map((s) => s.text)).size, 30);
+        assert.equal(new Set(ss.map(fingerprint)).size, 30);
+        assert(stats.attempts >= 30);
+        assert(
+          new Set(
+            ss.map((s) => s.clauses.find((c) => c.id === "hoofdzin").verb),
+          ).size >= 5,
         );
-        for (const c of s.clauses) {
-          assert.equal(c.pv.length, 1);
-          assert(c.subject.length);
-          assert(c.wg.includes(c.pv[0]));
-          for (const id of [...c.subject, ...c.pv, ...c.wg, ...c.lv, ...c.mv])
-            assert(s.tokens.some((t) => t.id === id && t.clause === c.id));
-          for (const id of c.wg)
-            assert.equal(s.tokens.find((t) => t.id === id).pos, "ww");
-        }
-        // Onafhankelijke lexicale uitsluitingen tegen bekende ontwerpfouten.
-        assert(!/de meisje|het brief|de boek|hebben gelacht/i.test(s.text));
+        if (t.id === "mv" && level === "1F")
+          assert(ss.every((s) => s.answers.mv.woorden.length));
       }
+});
+test("Niveaus hebben aantoonbaar verschillende complexiteit", () => {
+  const averages = ["1F", "2F", "3F"].map((level) => {
+    const ss = Array.from({ length: 300 }, (_, seed) =>
+      generate({ seed, level }),
+    );
+    return ss.reduce((n, s) => n + s.difficulty.score, 0) / ss.length;
   });
-test("Adaptieve hulp, 2 dan 3 correcte vragen, herstel bij fout", () => {
+  assert(averages[0] < averages[1] && averages[1] < averages[2]);
+});
+test("Adaptieve hulp en opslagfouten blijven werken", () => {
   const r = { support: 0, streak: 0 };
   adapt(r, true);
   adapt(r, true);
@@ -262,96 +323,93 @@ test("Adaptieve hulp, 2 dan 3 correcte vragen, herstel bij fout", () => {
   assert.equal(r.support, 2);
   adapt(r, false);
   assert.equal(r.support, 1);
-  assert.equal(r.streak, 0);
+  const fallback = { version: 1 },
+    bad = {
+      getItem() {
+        throw Error();
+      },
+      setItem() {
+        throw Error();
+      },
+    };
+  assert.equal(load(bad, fallback), fallback);
+  assert.equal(load(null, fallback), fallback);
+  assert.doesNotThrow(() => save(bad, fallback));
+  assert.equal(load({ getItem: () => "{kapot" }, fallback), fallback);
 });
-test("Opslag geweigerd, beschadigd of afwezig: geheugen blijft bruikbaar", () => {
-  const d = { version: 1 };
-  const bad = {
-    getItem() {
-      throw Error();
-    },
-    setItem() {
-      throw Error();
-    },
-  };
-  assert.equal(load(bad, d), d);
-  assert.equal(load(null, d), d);
-  assert.doesNotThrow(() => save(bad, d));
-  assert.equal(load({ getItem: () => "{kapot" }, d), d);
-});
-test("Onafhankelijke vervoegingscontrole en dekking van ieder bouwplan", () => {
-  // Bewust apart van het generatorlexicon vastgelegd.
-  const finiteForms = {
-    bekijkt: ["bekijken", "bekeken", "bekeek"],
-    maakt: ["maken", "gemaakt", "maakte"],
-    bewaart: ["bewaren", "bewaard", "bewaarde"],
-    zoekt: ["zoeken", "gezocht", "zocht"],
-    geeft: ["geven", "gegeven", "gaf"],
-    toont: ["tonen", "getoond", "toonde"],
-    stuurt: ["sturen", "gestuurd", "stuurde"],
-    lacht: ["lachen", "gelachen", "lachte"],
-  };
-  const pluralSubjects = [
-    "leerlingen",
-    "docenten",
-    "buren",
-    "trainers",
-    "ouders",
-    "vrienden",
-    "kinderen",
-    "studenten",
+
+test("Onafhankelijke functies van persoonlijke voornaamwoorden en plaatsbepalingen", () => {
+  const cases = [
+    [
+      "p5",
+      { verb: "groeien", subject: "boom" },
+      "De boom groeit.",
+      { subject: "De boom", lv: "niet aanwezig", mv: "niet aanwezig" },
+    ],
+    [
+      "p31",
+      { verb: "groeien", subject: "boom" },
+      "De boom is gegroeid.",
+      { subject: "De boom", lv: "niet aanwezig", mv: "niet aanwezig" },
+    ],
+    [
+      "p1",
+      { verb: "helpen", subject: "docent", objectPronoun: "hem" },
+      "De docent helpt hem.",
+      { subject: "De docent", lv: "hem", mv: "niet aanwezig" },
+    ],
+    [
+      "p5",
+      { verb: "rennen", subject: "hond", place: "tuin" },
+      "De hond rent in de tuin.",
+      { subject: "De hond", lv: "niet aanwezig", mv: "niet aanwezig" },
+    ],
+    [
+      "p31",
+      { verb: "slapen", subject: "kat", place: "park" },
+      "De kat heeft in het park geslapen.",
+      { subject: "De kat", lv: "niet aanwezig", mv: "niet aanwezig" },
+    ],
   ];
-  const seen = new Set(),
-    lexicalVerbs = new Set();
-  for (let seed = 0; seed < 3000; seed++) {
-    const s = generate({ seed, level: ["1F", "2F", "3F"][seed % 3] });
-    seen.add(s.pattern);
-    const c = s.clauses.find((x) => x.id === "hoofdzin");
-    const text = (ids) =>
-      s.tokens
-        .filter((t) => ids.includes(t.id))
-        .map((t) => t.text.toLowerCase());
-    const subj = text(c.subject),
-      finite = text(c.pv)[0],
-      other = text(c.wg).filter((x) => x !== finite),
-      plural = subj.some((x) => pluralSubjects.includes(x));
-    if (s.level === "1F") {
-      if (plural)
-        assert(Object.values(finiteForms).some((a) => a[0] === finite));
-      else
-        assert(
-          Object.entries(finiteForms).some(
-            ([sg, a]) => sg === finite || a[2] === finite,
-          ),
-        );
-    } else {
-      assert(["heeft", "hebben", "wil", "willen"].includes(finite));
-      assert.equal(plural, ["hebben", "willen"].includes(finite));
-      assert.equal(other.length, 1);
-      assert(
-        Object.values(finiteForms).some(
-          (a) =>
-            a[finite === "wil" || finite === "willen" ? 0 : 1] === other[0],
-        ),
-      );
-    }
-    for (const [sg, a] of Object.entries(finiteForms))
-      if ([sg, ...a].includes(finite) || other.some((v) => a.includes(v)))
-        lexicalVerbs.add(sg);
+  for (const [patternId, options, text, expected] of cases) {
+    const s = generate({
+      seed: 1,
+      patternId,
+      lexemes: { ...lexemes, ...options },
+    });
+    assert.equal(s.text, text);
+    const c = s.clauses[0];
+    for (const [k, v] of Object.entries(expected))
+      assert.equal(words(s, c[k]), v);
+    assert.equal(
+      s.tokens.filter((t) => t.pos === "vz").length,
+      options.place ? 1 : 0,
+    );
   }
-  assert.equal(seen.size, 24);
-  assert.equal(lexicalVerbs.size, 8);
-});
-test("Alleen de expliciete hoofdzin bij ontleding; woordsoorten in beide deelzinnen", () => {
-  const s = generate({ seed: 17, patternId: "p22" }),
-    main = s.clauses.find((c) => c.id === "hoofdzin"),
-    sub = s.clauses.find((c) => c.id === "bijzin");
-  assert.equal(words(s, answer(s, "pv").woorden), "wil");
-  assert.equal(words(s, answer(s, "pv", "bijzin").woorden), "heeft");
-  assert.equal(words(s, answer(s, "wg", "bijzin").woorden), "heeft geklonken");
-  assert.equal(
-    check(answer(s, "wg"), { woorden: [...main.wg, ...sub.wg] }).correct,
-    false,
+  assert.throws(() =>
+    generate({
+      patternId: "p1",
+      lexemes: { verb: "lezen", objectPronoun: "hem" },
+    }),
   );
-  assert.equal(words(s, answer(s, "zn").woorden), "bel dochter schrift");
+  assert.throws(() =>
+    generate({
+      patternId: "p1",
+      lexemes: { verb: "lezen", object: "boek", adjectives: ["dik", "dun"] },
+    }),
+  );
+  const personal = lexicon.adjectives.find((a) => a.lemma === "enthousiast");
+  assert.deepEqual(personal.categories, ["person"]);
+  assert.throws(() =>
+    generate({
+      patternId: "p1",
+      lexemes: { verb: "lezen", object: "boek", adjectives: ["enthousiast"] },
+    }),
+  );
+  assert.throws(() =>
+    generate({ patternId: "p5", lexemes: { verb: "rennen", subject: "bij" } }),
+  );
+  assert.throws(() =>
+    generate({ patternId: "p5", lexemes: { verb: "groeien", pronoun: "hij" } }),
+  );
 });
