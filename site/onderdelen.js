@@ -166,7 +166,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Waterlab",
-    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
     soort: "Leerpad",
     tekst: "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
     plaatje: "img/waterlab.jpg",
@@ -346,12 +346,12 @@ window.ONDERDELEN = [
   /* ================= Scheikunde ================= */
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Stoffenonderzoekslab",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "beta",
+    titel: "Stoffenlab onderbouw",
+    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
     soort: "Leerpad",
-    tekst: "Onderzoek eigenschappen van stoffen, maak en scheid mengsels, meet massa en volume en ontdek waarom voorwerpen zinken, zweven of drijven.",
-    plaatje: "img/stoffenonderzoekslab.jpg",
-    bestand: "natuurkunde/stoffenonderzoekslab/index.html"
+    tekst: "Stoffen herkennen, veilig werken, mengsels, oplossen en filtreren, massa en volume meten, eerlijk vergelijken en dichtheid. Het Stoffenlab op niveau onderbouw.",
+    plaatje: "img/stoffenlab-onderbouw.jpg",
+    bestand: "scheikunde/stoffenlab.html?niveau=onder"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
