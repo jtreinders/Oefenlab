@@ -1,5 +1,12 @@
 # Zo bouw je het Toetslab opnieuw
 
+## Onderbouw: Stoffen en Water (8 november 2026)
+
+`stoffen-onderbouw.vragen.js` (36 vragen) en `water.vragen.js` (42 vragen) horen bij het Stoffenlab
+(niveau onderbouw) en het Waterlab, leerjaar 1–2, vmbo basis en kader/TL. Eigen vragen, naar de leerdoelen
+van de methode; geen tekst uit het boek. `build.py` zet nu ook de canonical-link in de siteversie, zodat een
+herbouw precies gelijk is aan `site/toetslab/toetslab.html`.
+
 Nodig: Python 3 en Node. De browsertests gebruiken Python Playwright en Chromium.
 
 ## Krachten — fase 4 (20 oktober 2026)

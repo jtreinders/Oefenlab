@@ -1990,6 +1990,8 @@ const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 /* onderbouw (klas 1-2): alleen in een lab met onderdelen met de tag :o (Stoffenlab, Nova H2 Stoffen) */
 const HAS_ONDER=APPCFG.groups.some(([g,ids])=>ids.some(x=>/:[a-z]*o/.test(x)));
 let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(NIV)) NIV='vmbo';
+/* niveau uit de link: ?niveau=onder|vmbo|havo (bijvoorbeeld vanuit Zo leer je dit of de oude Stoffenonderzoekslab-link) */
+try{ const u=new URLSearchParams(location.search).get('niveau'); if(u&&['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(u)){ NIV=u; saveJ(APPID+'-niveau',NIV); } }catch(e){}
 const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo',onder:'onderbouw'};
 let PROG=loadJ(APPID+'-voortgang',{vmbo:{},havo:{}});
 let CIRK=loadJ(APPID+'-cirkels',0);
@@ -2280,7 +2282,8 @@ const left=$('#left');
 function render(){ if(tab!=='uitleg'){ stopStap(); vplay(null); } if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const t of ['oefen','verken','uitleg']) $('#tab-'+t).onclick=()=>{ stopStap(); tab=t; paintTabs(); render(); };
 function setNiv(n){ if(n===NIV) return; NIV=n; saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
-function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV)); }
+function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV));
+  const ll=document.querySelector('.leren-link'); if(ll&&APPID==='stoffenlab') ll.href='../leren/index.html?lab='+(NIV==='onder'?'stoffenlab-onderbouw':'stoffenlab'); }
 if(HAS_ONDER&&!document.querySelector('#niv [data-n="onder"]')) document.querySelector('#niv').insertAdjacentHTML('afterbegin','<button type="button" data-n="onder">onderbouw</button>');
 document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>setNiv(b.dataset.n));
 
