@@ -47,3 +47,6 @@ import "../open-antwoorden/tests/contract.test.mjs";
 // Inactieve bronkandidaat: snelle proeven en afzonderlijk gemarkeerde volledige proef.
 import "../bouwronde4h/tests/generatoren.test.mjs";
 import "../bouwronde4h/tests/antipatronen.test.mjs";
+
+// Inactieve getallen-/breukkandidaten; geen activering.
+import "../bouwronde4j/tests/model.test.mjs";
