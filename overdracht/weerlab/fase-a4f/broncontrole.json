@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.fao.org/4/X0490E/x0490e04.htm",
+    "opgehaald_utc": "2026-11-07T07:00:49.360880+00:00",
+    "sha256": "5fbf685d9ce49fde886fac68f554c7e62cec8ad1625d2ea71803ea0e06ba1e34",
+    "bytes": 41854
+  },
+  {
+    "url": "https://hess.copernicus.org/articles/25/2279/2021/hess-25-2279-2021.xml",
+    "opgehaald_utc": "2026-11-07T07:00:49.362098+00:00",
+    "sha256": "63c7343c13bc8953bb3ff8ca2d78a4659559844a9732c793c540d79b5139b623",
+    "bytes": 270336
+  }
+]

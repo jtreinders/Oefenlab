@@ -1,0 +1,21 @@
+{
+ "date":"2026-11-08", "tool":"image_gen.imagegen", "availability":"actually called successfully", "modelVersion":null, "seed":null, "parametersExposed":["prompt","referenced_image_paths","transparent_background"],
+ "timingMethod":"Observed tool-call wall_time_seconds; includes service overhead, not pure GPU time; one call per row, no repeats",
+ "runs":[
+ {"object":"chair","step":"main","seconds":41.9,"file":"raw/chair-main.png","prompt":"prompts/chair-main.txt"},
+ {"object":"desk","step":"main","seconds":39.1,"file":"raw/desk-main.png","prompt":"prompts/desk-main.txt"},
+ {"object":"bed","step":"main","seconds":29.4,"file":"raw/bed-main.png","prompt":"prompts/bed-main.txt"},
+ {"object":"chair","step":"view-conditioned three-cell sheet","seconds":34.3,"file":"raw/chair-views.png","prompt":"prompts/chair-views.txt"},
+ {"object":"desk","step":"view-conditioned three-cell sheet","seconds":26.2,"file":"raw/desk-views.png","prompt":"prompts/desk-views.txt"},
+ {"object":"bed","step":"view-conditioned three-cell sheet","seconds":27.7,"file":"raw/bed-views.png","prompt":"prompts/bed-views.txt"},
+ {"object":"desk","step":"alpha correction","seconds":20.4,"file":"raw/desk-views-corrected.png","prompt":"prompts/desk-alpha-correction.txt"},
+ {"object":"chair","step":"geometry-guided three-cell sheet","seconds":26.9,"file":"raw/chair-hybrid.png","prompt":"prompts/chair-hybrid.txt"},
+ {"object":"desk","step":"geometry-guided three-cell sheet","seconds":27.8,"file":"raw/desk-hybrid.png","prompt":"prompts/desk-hybrid.txt"},
+ {"object":"bed","step":"geometry-guided three-cell sheet","seconds":27.3,"file":"raw/bed-hybrid.png","prompt":"prompts/bed-hybrid.txt"}
+ ],
+ "design":"One main image per object; gate 1 before sheet editing; one joint sheet per method with three requested new views, NOT three independent generations. Main is shared by both routes.",
+ "manualRetouchCount":0,"independentUserReview":"not performed","approvedObjects":0,
+ "humanActiveDevelopmentSeconds":null,"humanActiveTimingNote":"No separately running active-time stopwatch; do not infer active human labor from wall time or service time. All production operations here performed by assistant; user review remains unmeasured.",
+ "productionWindowStartUTC":"2026-11-08T07:45:51Z","rawGenerationCompleteByUTC":"2026-11-08T07:54:43Z",
+ "productionWindowNote":"532 seconds includes script work, review, waits and overlap with Blender; excludes repository setup yesterday and subsequent export/report/testing. Not a total cost per approved object."
+}

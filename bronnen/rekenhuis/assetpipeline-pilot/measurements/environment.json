@@ -1,0 +1,10 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cpuCount": 3,
+  "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+  "renderThreads": 3,
+  "blender": "4.3.2",
+  "node": "v24.22.1",
+  "hostNotes": "3 visible CPU threads, CPU-only Cycles; initial canonical run had a brief preliminary browser smoke-check, repeat render isolated from model tests."
+}

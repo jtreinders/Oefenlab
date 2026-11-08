@@ -1,5 +1,17 @@
 # Weerlab — bron, bouwen en controleren
 
+## A4f — regionale validatie en gevoeligheid
+
+`node --test bronnen/weerlab/tests/a4f-gevoeligheid.mjs` controleert de acht
+profielen met afzonderlijke variabelen, combinaties, fasegrenzen en doorlopende dooi.
+Deze regressies draaien ook via de bestaande ingang `tests/regionaal-water.mjs`.
+`node bronnen/weerlab/tests/a4f-gevoeligheid.mjs --write` vernieuwt uitsluitend
+`overdracht/weerlab/fase-a4f/resultaten.json`; `--check` controleert reproduceerbaarheid.
+Geen netwerk nodig: de maandvergelijking gebruikt de vastgelegde A4e-bronrespons.
+Methode, bronregister, onzekerheden en regionale besluiten staan in
+`overdracht/weerlab/fase-a4f/EINDRAPPORT.md`. Geen wijziging van profielen,
+rekenkern, gewone route of publicatie.
+
 Stand: normale route fase 2; **A3-waterkringloop met A3.1-landschap in proefmodus** via `?proef=landschap`. Zie `overdracht/weerlab/fase-a3/LEESMIJ.md` en `overdracht/weerlab/fase-a3-1/implementatie/LEESMIJ.md` voor afbakening en resultaten. Publicatiekopie: `site/aardrijkskunde/weerlab/`. Ontwerp: `overdracht/weerlab/`.
 
 Geen npm, geen framework, geen bouwstap op de hosting. Node is alleen nodig om de tests te draaien.
@@ -105,3 +117,146 @@ Aanvullende snelle controle: `node bronnen/weerlab/tests/wereld.mjs`. Browsercon
 Wijzig je een tekenaar die het gematigde voorbeeld gebruikt, controleer dan dat dat beeld pixelgelijk blijft (zie `overdracht/weerlab/fase-a4b/ARCHITECTUUR.md` §3). Snelle controle: `node bronnen/weerlab/tests/scene.mjs`.
 
 Regio's: `beeld/regioscenes.mjs` (profielen), `beeld/procedureel.mjs` (hoogteveld, water, planten, bodem), `beeld/regiobeeld.mjs` (weergave in de atlas), `didactiek/regio.mjs` (teksten). De regiopagina is `wereld.html#regio=<id>`. Snelle controle: `node bronnen/weerlab/tests/regio.mjs`.
+
+
+## Publicatieregressie regio’s (5 november 2026)
+
+`python3 bronnen/weerlab/tests/regio-browser.py` start zelf een lokale server op
+poort 8783. De proef controleert alle vijf regio’s, zomer/winter in Griekenland en
+Canada, afzonderlijke landschapslagen, vergelijken zonder horizontale overflow,
+terugnavigatie, Canadese jaarbediening en het oorspronkelijke A3.1-landschap op
+390, 768 en 1280 px. Canada gebruikt juli (zomer) en februari (winter) uit het
+bestaande sneeuwmodel. Screenshots en `results.json` staan standaard in
+`/tmp/weerlab-regiomatrix`; kies een andere map met `WEERLAB_BROWSER_OUT`.
+Chromium gebruikt waar beschikbaar de systeembrowser. Firefox en WebKit worden
+alleen uitgevoerd als hun Playwright-binaries aanwezig zijn; ontbrekende browsers
+worden expliciet als overgeslagen gerapporteerd. De meting `render_ms` omvat
+navigatie, landschap, lettertypen en beelddecodering; heap is uitsluitend de
+JavaScript-heap, geen volledig proces- of GPU-geheugen. Dit is geen meting op een
+fysieke telefoon.
+
+De oude browserproeven blijven nodig voor de volledige regressie. Gebruik
+`regressie-a4a.py normaal`, `proef`, `a3` en `a31` om de historische A2/A3-archieven
+te behouden. Ook die helper schrijft naar bestaande A4a-uitvoermappen: commit
+gegenereerde historische screenshots niet opnieuw. `card.py`, `rapport.mjs` en
+`maak-werelddata.py` zijn uitvoergeneratoren, geen aanvullende acceptatietests;
+vernieuw kaartplaatje of brondata alleen wanneer dat inhoudelijk nodig is.
+
+Reproduceerbare Amazone-prestatiemeting (Chromium):
+`python3 bronnen/weerlab/tests/prestaties-browser.py` (eigen server, poort 8784).
+Deze meet driemaal de koude generator en cacheherhaling op een 390px-viewport.
+Uitvoer: `/tmp/weerlab-prestaties.json`; overschrijf met `WEERLAB_PERF_OUT`.
+Vergelijk desgewenst met vóór #313 via `WEERLAB_PERF_BASELINE=ab14886^`:
+alleen de twee historische tekenmodules worden in de testbrowser onderschept.
+Geen bronbestanden worden teruggezet. RSS is de som van de door die Chromium-
+instantie gemelde processen op Linux, inclusief browseroverhead; GPU-geheugen is
+niet apart gemeten. Voer voor vergelijkbare absolute tijden zonder gelijktijdige
+browserproeven uit. De meting stelt geen mobiele hardwareprestatie vast.
+
+## A4c-prestaties
+
+De optionele `beeld/assets/amazone-sprites.png` bevat verliesvrije basisplanten
+uit de bestaande tekenaars, geen vereenvoudigde bosweergave. Bij laadfalen blijft
+de procedurele fallback actief. Vernieuwen na bewuste wijziging van de vormen:
+`python3 bronnen/weerlab/tests/maak-sprite-atlas.py`, daarna opnieuw bouwen.
+De prestatieproef meet nu ook lagen, PNG-export, decodering en zeven PNG-hashes.
+`WEERLAB_PERF_BASELINE=31f3ae3` vergelijkt met de A4c-uitgangsversie.
+
+## Afzonderlijke regionale waterbalans (A4c)
+
+`node bronnen/weerlab/tests/regionaal-water.mjs` bewaakt de dag- en reeksbalans,
+voorraden, grenzen, ongeldige invoer en reproduceerbaarheid. Deze kern gebruikt
+uitsluitend expliciete onderwijsparameters uit `regionale-profielen.mjs`.
+Geen lokale klimaatvoorspelling en geen vervanging van de regenschaduwkern.
+Ontwerp en uitgesloten processen: `overdracht/weerlab/fase-a4c/ONTWERP.md`.
+
+A4c-proef: `wereld.html?proef=waterbalans#regio=amazone` (ook Sahara).
+Snelle controles: `node bronnen/weerlab/tests/onderzoek.mjs` en
+`node bronnen/weerlab/tests/onderzoeksopdrachten.mjs`.
+Browser op expliciet verzoek: `onderzoek-browser.py` en `opdrachten-browser.py`
+in dezelfde testmap. Uitvoer naar `/tmp/weerlab-onderzoek`, instelbaar via
+`WEERLAB_ONDERZOEK_OUT`. De proef bewaart instellingen in de bestaande atlasopslag.
+
+De A4c-proef ondersteunt nu alle vijf regio's; Griekenland, Canada en Groenland
+hebben afzonderlijke zomer-/winteronderwijsvoorbeelden. `seizoenen-browser.py`
+controleert hun processen, dooi en behoud van de gewone Canadese maandroute.
+Canada/Groenland gebruiken sneeuwopdrachten; Groenland biedt geen bodemschuiven.
+
+## A4c-vergelijking en eindcontrole
+
+`node bronnen/weerlab/tests/vergelijken.mjs` controleert alle 25 modelparen.
+Op expliciet browserverzoek: `vergelijken-browser.py` (30 combinaties) en
+`bewijs-browser.py` (feedbackbehoud, opnieuw beoordelen, screenshots).
+`eindregressie.py` draait de vijf historische browserroutes achtereenvolgens en
+schrijft naar `/tmp/weerlab-eindregressie`, zonder hun archiefbeelden te overschrijven.
+`panorama-browser.py` vergelijkt alle 70 lagen met `31f3ae3`, plus atlasfallback,
+vierplaats-LRU, gedeelde opbouw en foutherstel. De prestatieproef gebruikt bij
+voor/na drie afwisselende runs en meet nu ook heap na expliciete GC.
+Volledige resultaten en beperkingen: `overdracht/weerlab/fase-a4c/EINDRAPPORT.md`.
+
+## A4d — wetenschappelijke audit en onderzoekskwaliteit
+
+Alle uitbreidingen blijven in `wereld.html?proef=waterbalans#regio=amazone`
+(ook Sahara, Griekenland, Canada en Groenland). Nieuw bezoek start in Vrij
+proberen; werkvormen behouden de regionale proef en vrije/oefeninvoer.
+Onderbouwing, beperkingen, PR's en resultaten:
+`overdracht/weerlab/fase-a4d/EINDRAPPORT.md` en `AUDIT.md`.
+
+Aanvullende snelle regressies:
+
+```sh
+node --test bronnen/weerlab/tests/regionaal-water.mjs bronnen/weerlab/tests/onderzoek.mjs bronnen/weerlab/tests/onderzoeksopdrachten.mjs bronnen/weerlab/tests/vergelijken.mjs bronnen/weerlab/tests/watergrafiek.mjs bronnen/weerlab/tests/dooi.mjs bronnen/weerlab/tests/sneeuw.mjs
+```
+
+`waterTraject` ontvangt 1–366 expliciete dagparameterobjecten en geeft alle
+voorraden door. `waterReeks` blijft de constante-invoervariant. De winter-dooiproef
+is een afzonderlijk onderzoek; ze verandert het hoofdlandschap niet. De gewone
+Canadese maandroute heeft nu strikte invoercontrole en een expliciete jaarbalans.
+Een aanloopjaar is geen garantie van sneeuw-evenwicht bij blijvende kou.
+
+Browserproeven uitsluitend op expliciet verzoek (zoals in A4d):
+`a4d-browser.py` (daggrafieken, beginbodem, regiografieken), `dooi-browser.py`,
+`regionale-opdrachten-browser.py` en `gebruik-browser.py`.
+`onderzoek-prestaties-browser.py` vergelijkt A4c `2554c5c` en de werkboom met
+identieke onderschepping van lokale tekstbestanden: drie afwisselende koude
+contexten per versie op 390 px. Het meet eerste inhoud, gereed landschap,
+invoerhandler, tweede beeldframe, dagberekeningen, heap na GC en Chromium-RSS.
+Uitvoer `/tmp/weerlab-a4d-onderzoek-prestaties.json`; kies een andere plek via
+`WEERLAB_A4D_PERF_OUT`. Voer zonder andere eigen browserproeven uit.
+Voor de losse landschapmeting: `WEERLAB_PERF_BASELINE=2554c5c`.
+
+De onderzoekscache bevat maximaal zestien onveranderlijke resultaatparen en
+de acht vaste regio-/seizoensreferenties. Nieuwe waarden berekenen alleen de
+gewijzigde reeks; dag/pauze/filterkeuzes en herhaalde waarden rekenen niet opnieuw.
+Geen productiestart of hostingwijziging door deze bouw-/testcommando's.
+
+## A4e — validatie en productievoorbereiding
+
+De regionale onderzoeksomgeving blijft in `?proef=waterbalans`. Er is geen
+promotie naar een gewone route of productiepublicatie. Centrale overdracht:
+`overdracht/weerlab/fase-a4e/EINDRAPPORT.md`, met broncontrole, acceptatiepoorten,
+integratievoorstel en afdrukbare leerlingvalidatie.
+
+```sh
+node --test bronnen/weerlab/tests/a4e-eigenschappen.mjs
+python3 bronnen/weerlab/tests/a4e-live.py       # HTTPS-bestanden vergelijken, geen hostingwijziging
+python3 bronnen/weerlab/tests/a4e-bronnen.py    # NASA-responsen uitsluitend naar /tmp
+python3 bronnen/weerlab/tests/a4e-browser.py   # expliciet browserverzoek vereist
+python3 bronnen/weerlab/tests/a4e-opslag-browser.py # opslagweigering en herstel
+python3 bronnen/weerlab/tests/a4e-route.py     # homepage tot voltooide opdracht + screenshots
+python3 bronnen/weerlab/tests/a4e-toegankelijkheid.py --axe /pad/naar/axe.min.js
+python3 bronnen/weerlab/tests/a4e-prestaties-browser.py
+```
+
+Voer browserproeven en prestatiemetingen afzonderlijk uit. De brede browserhelper
+schrijft checkpoints met `complete:false`; alleen een voltooide reeks krijgt true.
+Een ontbrekend dagobject in `waterTraject` wordt nu geweigerd, in plaats van
+stilzwijgend een standaarddag van +20 °C te maken. Expliciete `{}`-defaults en
+geldige profieluitkomsten blijven behouden. De aangescherpte opdrachtversie
+bewaart antwoorden maar vraagt herbeoordeling van oude goedmeldingen.
+
+Firefox/WebKit-installatie, tijdelijke CA-profielen voor live HTTPS, uitgevoerde
+hercontroles en beperkingen staan in `fase-a4e/BROWSERS.md`. De live helpers
+gebruiken de bestaande netwerkproxy waar geconfigureerd en schakelen TLS-validatie
+niet uit. `a4e-prestaties-browser.py` vergelijkt standaard met A4d `ff368128`
+in zes afwisselende contexten; zorg dat deze git-ref aanwezig is.

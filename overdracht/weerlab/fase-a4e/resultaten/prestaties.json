@@ -1,0 +1,705 @@
+{
+  "baseline": "ff36812831eb3de0d74b25c879ac08ee6794e4b4",
+  "viewport": [
+    390,
+    1000
+  ],
+  "runs": [
+    {
+      "fcp_ms": 432,
+      "grafieken": [
+        {
+          "key": "water",
+          "handler_ms": 4.900000000372529,
+          "paint_ms": 19.699999999254942
+        },
+        {
+          "key": "afvoer",
+          "handler_ms": 3.700000001117587,
+          "paint_ms": 29.800000000745058
+        },
+        {
+          "key": "sneeuw",
+          "handler_ms": 2.699999999254942,
+          "paint_ms": 33.40000000037253
+        },
+        {
+          "key": "bodem",
+          "handler_ms": 2.799999998882413,
+          "paint_ms": 32.79999999888241
+        }
+      ],
+      "navigaties": [
+        {
+          "regio": "sahara",
+          "ms": 1659.6573310016538,
+          "heap": 24177684
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1706.0813210009655,
+          "heap": 34039618
+        },
+        {
+          "regio": "canada",
+          "ms": 3043.365220997657,
+          "heap": 51181188
+        },
+        {
+          "regio": "groenland",
+          "ms": 845.704207997187,
+          "heap": 56081050
+        },
+        {
+          "regio": "amazone",
+          "ms": 1614.4783009985986,
+          "heap": 57985268
+        },
+        {
+          "regio": "sahara",
+          "ms": 983.2033040001988,
+          "heap": 55768627
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1444.4549129984807,
+          "heap": 54170792
+        },
+        {
+          "regio": "canada",
+          "ms": 2661.305331999756,
+          "heap": 57069755
+        },
+        {
+          "regio": "groenland",
+          "ms": 679.1098050016444,
+          "heap": 56167162
+        },
+        {
+          "regio": "amazone",
+          "ms": 1685.6849899995723,
+          "heap": 58107140
+        }
+      ],
+      "run": 1,
+      "version": "baseline",
+      "render_ms": 2576.3386610015004,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 7.599999999627471,
+          "paint_ms": 24,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 6.199999999254942,
+          "paint_ms": 32.80000000074506,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 5.199999999254942,
+          "paint_ms": 33.29999999888241,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 4.800000000745058,
+          "paint_ms": 35.20000000111759,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 5.299999998882413,
+          "paint_ms": 48.69999999925494,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15119243,
+      "chromium_rss": 582479872,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 428,
+      "grafieken": [
+        {
+          "key": "water",
+          "handler_ms": 5.699999999254942,
+          "paint_ms": 17.59999999962747
+        },
+        {
+          "key": "afvoer",
+          "handler_ms": 2.699999999254942,
+          "paint_ms": 33
+        },
+        {
+          "key": "sneeuw",
+          "handler_ms": 1.900000000372529,
+          "paint_ms": 33.40000000037253
+        },
+        {
+          "key": "bodem",
+          "handler_ms": 2.199999999254942,
+          "paint_ms": 33.19999999925494
+        }
+      ],
+      "navigaties": [
+        {
+          "regio": "sahara",
+          "ms": 1802.9188990003604,
+          "heap": 24185997
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1703.98841199858,
+          "heap": 34047467
+        },
+        {
+          "regio": "canada",
+          "ms": 3338.5547989964834,
+          "heap": 51186401
+        },
+        {
+          "regio": "groenland",
+          "ms": 735.893387998658,
+          "heap": 56084927
+        },
+        {
+          "regio": "amazone",
+          "ms": 1412.4617269990267,
+          "heap": 57992689
+        },
+        {
+          "regio": "sahara",
+          "ms": 1063.6444709998614,
+          "heap": 55776068
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1512.405265999405,
+          "heap": 54179549
+        },
+        {
+          "regio": "canada",
+          "ms": 2495.366835999448,
+          "heap": 57081832
+        },
+        {
+          "regio": "groenland",
+          "ms": 830.4705980008293,
+          "heap": 56180055
+        },
+        {
+          "regio": "amazone",
+          "ms": 1618.2328869981575,
+          "heap": 58093485
+        }
+      ],
+      "run": 2,
+      "version": "current",
+      "render_ms": 2432.1614709988353,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 6.299999998882413,
+          "paint_ms": 23,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 7.099999999627471,
+          "paint_ms": 40,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 7.699999999254942,
+          "paint_ms": 26.699999999254942,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 5.300000000745058,
+          "paint_ms": 33.5,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 6.700000001117587,
+          "paint_ms": 33.100000001490116,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15125408,
+      "chromium_rss": 586657792,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 540,
+      "grafieken": [
+        {
+          "key": "water",
+          "handler_ms": 3.600000001490116,
+          "paint_ms": 25.200000001117587
+        },
+        {
+          "key": "afvoer",
+          "handler_ms": 7,
+          "paint_ms": 33.19999999925494
+        },
+        {
+          "key": "sneeuw",
+          "handler_ms": 3.599999999627471,
+          "paint_ms": 33.40000000037253
+        },
+        {
+          "key": "bodem",
+          "handler_ms": 2.199999999254942,
+          "paint_ms": 33.30000000074506
+        }
+      ],
+      "navigaties": [
+        {
+          "regio": "sahara",
+          "ms": 1641.8229090013483,
+          "heap": 24176616
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1590.9276319980563,
+          "heap": 34038054
+        },
+        {
+          "regio": "canada",
+          "ms": 2690.749530996982,
+          "heap": 51179296
+        },
+        {
+          "regio": "groenland",
+          "ms": 715.6856649999099,
+          "heap": 56078582
+        },
+        {
+          "regio": "amazone",
+          "ms": 1350.3394129984372,
+          "heap": 57983416
+        },
+        {
+          "regio": "sahara",
+          "ms": 949.6731300023384,
+          "heap": 55766639
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1201.0246220015688,
+          "heap": 54169668
+        },
+        {
+          "regio": "canada",
+          "ms": 2220.044424997468,
+          "heap": 57071835
+        },
+        {
+          "regio": "groenland",
+          "ms": 580.5152089997136,
+          "heap": 56169706
+        },
+        {
+          "regio": "amazone",
+          "ms": 1377.9460149999068,
+          "heap": 58082888
+        }
+      ],
+      "run": 3,
+      "version": "baseline",
+      "render_ms": 3072.0118780009216,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 11.599999999627471,
+          "paint_ms": 21,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 11.199999999254942,
+          "paint_ms": 44,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 4.199999999254942,
+          "paint_ms": 35.30000000074506,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 9.099999999627471,
+          "paint_ms": 31.299999998882413,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 5.300000000745058,
+          "paint_ms": 33.5,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15118923,
+      "chromium_rss": 592089088,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 408,
+      "grafieken": [
+        {
+          "key": "water",
+          "handler_ms": 3.699999999254942,
+          "paint_ms": 23.59999999962747
+        },
+        {
+          "key": "afvoer",
+          "handler_ms": 3.199999999254942,
+          "paint_ms": 33.40000000037253
+        },
+        {
+          "key": "sneeuw",
+          "handler_ms": 2.699999999254942,
+          "paint_ms": 33.59999999962747
+        },
+        {
+          "key": "bodem",
+          "handler_ms": 2,
+          "paint_ms": 33.40000000037253
+        }
+      ],
+      "navigaties": [
+        {
+          "regio": "sahara",
+          "ms": 1581.5251789972535,
+          "heap": 24182489
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1667.33144400132,
+          "heap": 34044703
+        },
+        {
+          "regio": "canada",
+          "ms": 2770.606311998563,
+          "heap": 51186949
+        },
+        {
+          "regio": "groenland",
+          "ms": 687.0422259999032,
+          "heap": 56085463
+        },
+        {
+          "regio": "amazone",
+          "ms": 1430.6281250028405,
+          "heap": 57988813
+        },
+        {
+          "regio": "sahara",
+          "ms": 942.5423070024408,
+          "heap": 55774308
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1246.4200359972892,
+          "heap": 54176577
+        },
+        {
+          "regio": "canada",
+          "ms": 2557.3688019976544,
+          "heap": 57079044
+        },
+        {
+          "regio": "groenland",
+          "ms": 677.3816570021154,
+          "heap": 56176475
+        },
+        {
+          "regio": "amazone",
+          "ms": 2035.7386560026498,
+          "heap": 58091485
+        }
+      ],
+      "run": 4,
+      "version": "current",
+      "render_ms": 2446.406068000215,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 8.800000000745058,
+          "paint_ms": 21.90000000037253,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 9,
+          "paint_ms": 29.699999999254942,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 4.800000000745058,
+          "paint_ms": 37,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 5,
+          "paint_ms": 29.600000001490116,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 4.699999999254942,
+          "paint_ms": 33.399999998509884,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15124552,
+      "chromium_rss": 587915264,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 424,
+      "grafieken": [
+        {
+          "key": "water",
+          "handler_ms": 4.099999999627471,
+          "paint_ms": 24.699999999254942
+        },
+        {
+          "key": "afvoer",
+          "handler_ms": 2.700000001117587,
+          "paint_ms": 33.40000000037253
+        },
+        {
+          "key": "sneeuw",
+          "handler_ms": 2.300000000745058,
+          "paint_ms": 33.20000000111759
+        },
+        {
+          "key": "bodem",
+          "handler_ms": 2.699999999254942,
+          "paint_ms": 33.29999999888241
+        }
+      ],
+      "navigaties": [
+        {
+          "regio": "sahara",
+          "ms": 1595.0744669971755,
+          "heap": 24176576
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1566.6914419998648,
+          "heap": 34038698
+        },
+        {
+          "regio": "canada",
+          "ms": 2793.5813129988674,
+          "heap": 51179460
+        },
+        {
+          "regio": "groenland",
+          "ms": 870.8320100013225,
+          "heap": 56078662
+        },
+        {
+          "regio": "amazone",
+          "ms": 1466.8759609994595,
+          "heap": 57983480
+        },
+        {
+          "regio": "sahara",
+          "ms": 921.9315049995203,
+          "heap": 55766287
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1338.921335998748,
+          "heap": 54169852
+        },
+        {
+          "regio": "canada",
+          "ms": 2384.060693999345,
+          "heap": 57071959
+        },
+        {
+          "regio": "groenland",
+          "ms": 578.461190998496,
+          "heap": 56169342
+        },
+        {
+          "regio": "amazone",
+          "ms": 1422.2693230003642,
+          "heap": 58081868
+        }
+      ],
+      "run": 5,
+      "version": "baseline",
+      "render_ms": 2339.201119997597,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 5.200000001117587,
+          "paint_ms": 30.200000001117587,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 4.799999998882413,
+          "paint_ms": 33.29999999888241,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 4.600000001490116,
+          "paint_ms": 36.70000000111759,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 4.299999998882413,
+          "paint_ms": 30.09999999962747,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 3.599999999627471,
+          "paint_ms": 33.30000000074506,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15119159,
+      "chromium_rss": 587960320,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 248,
+      "grafieken": [
+        {
+          "key": "water",
+          "handler_ms": 6.400000000372529,
+          "paint_ms": 24.59999999962747
+        },
+        {
+          "key": "afvoer",
+          "handler_ms": 3.800000000745058,
+          "paint_ms": 33.30000000074506
+        },
+        {
+          "key": "sneeuw",
+          "handler_ms": 2.900000000372529,
+          "paint_ms": 33.5
+        },
+        {
+          "key": "bodem",
+          "handler_ms": 2.799999998882413,
+          "paint_ms": 34
+        }
+      ],
+      "navigaties": [
+        {
+          "regio": "sahara",
+          "ms": 1780.9244559975923,
+          "heap": 24183941
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1750.074160998338,
+          "heap": 34045799
+        },
+        {
+          "regio": "canada",
+          "ms": 3037.0690670024487,
+          "heap": 51189025
+        },
+        {
+          "regio": "groenland",
+          "ms": 940.7658810014254,
+          "heap": 56087175
+        },
+        {
+          "regio": "amazone",
+          "ms": 1674.8864799992589,
+          "heap": 57992501
+        },
+        {
+          "regio": "sahara",
+          "ms": 967.6974470021378,
+          "heap": 55775760
+        },
+        {
+          "regio": "griekenland",
+          "ms": 1425.8658190010465,
+          "heap": 54178861
+        },
+        {
+          "regio": "canada",
+          "ms": 2580.278861998522,
+          "heap": 57081132
+        },
+        {
+          "regio": "groenland",
+          "ms": 608.3512519981014,
+          "heap": 56179443
+        },
+        {
+          "regio": "amazone",
+          "ms": 1499.5600450019992,
+          "heap": 58114161
+        }
+      ],
+      "run": 6,
+      "version": "current",
+      "render_ms": 2425.8171080000466,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 5.800000000745058,
+          "paint_ms": 25.699999999254942,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 8.700000001117587,
+          "paint_ms": 22.600000001490116,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 7.599999999627471,
+          "paint_ms": 40.79999999888241,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 5.700000001117587,
+          "paint_ms": 25.200000001117587,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 7.699999999254942,
+          "paint_ms": 33.09999999962747,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15124756,
+      "chromium_rss": 589148160,
+      "browser": "156.0.8078.79"
+    }
+  ]
+}

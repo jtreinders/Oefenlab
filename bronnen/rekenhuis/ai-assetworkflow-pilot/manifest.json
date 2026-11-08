@@ -1,0 +1,2847 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "file": "assets/ai-chair-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 50057,
+      "sha256": "1e1de0faf7efddde793e87fd1e1ac754fb2be40d811897f9aa60870acce5b1fe",
+      "rgbaSha256": "72b71ed8a9d347b470057cc9701dca1b6b291857e85154e6b8ac778e21566e33",
+      "bboxAlpha30": [
+        264,
+        168,
+        376,
+        399
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 0,
+      "source": "raw/chair-main.png",
+      "sourceBBoxAlpha30": [
+        311,
+        30,
+        901,
+        1256
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.18923327895595432,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-chair-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 34720,
+      "sha256": "36449ae60fe5edaca61fb7f955ed04bfbb4ab6d2254a7c13b53d1766cf7e93c8",
+      "rgbaSha256": "72b71ed8a9d347b470057cc9701dca1b6b291857e85154e6b8ac778e21566e33",
+      "bboxAlpha30": [
+        264,
+        168,
+        376,
+        399
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 0,
+      "source": "raw/chair-main.png",
+      "sourceBBoxAlpha30": [
+        311,
+        30,
+        901,
+        1256
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.18923327895595432,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-chair-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 47520,
+      "sha256": "a7e07f7428ad5081dae2a7c3387bfb56f1e83d19802db00e0be2c0fd6452b229",
+      "rgbaSha256": "d5fe377df6e69ca2f6a3211b91bf084c02d7b6c59dea39d24c755ec9c3d7cd79",
+      "bboxAlpha30": [
+        263,
+        168,
+        377,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 1,
+      "source": "raw/chair-views.png",
+      "sourceBBoxAlpha30": [
+        192,
+        21,
+        527,
+        703
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.34017595307917886,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-chair-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 33442,
+      "sha256": "7ce6b3ebfdf8aaf8360f7512e149056dd9588214127b2ee64c08842a3b50296e",
+      "rgbaSha256": "d5fe377df6e69ca2f6a3211b91bf084c02d7b6c59dea39d24c755ec9c3d7cd79",
+      "bboxAlpha30": [
+        263,
+        168,
+        377,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 1,
+      "source": "raw/chair-views.png",
+      "sourceBBoxAlpha30": [
+        192,
+        21,
+        527,
+        703
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.34017595307917886,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-chair-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 50580,
+      "sha256": "ef907dd8ab9eaaf0b700896c333e6d1b38e4e504a3bc61d461eaaf5cff52318e",
+      "rgbaSha256": "c8fba7d988c4de613ecd37376227bb2922742743880171cac02ff05442392e63",
+      "bboxAlpha30": [
+        255,
+        169,
+        384,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 2,
+      "source": "raw/chair-views.png",
+      "sourceBBoxAlpha30": [
+        178,
+        23,
+        556,
+        703
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.34017595307917886,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-chair-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 35330,
+      "sha256": "b9fd4021f16fc07ccc237bcf9cfb2289ecc927e25d72cf87717efa52578e9c66",
+      "rgbaSha256": "c8fba7d988c4de613ecd37376227bb2922742743880171cac02ff05442392e63",
+      "bboxAlpha30": [
+        255,
+        169,
+        384,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 2,
+      "source": "raw/chair-views.png",
+      "sourceBBoxAlpha30": [
+        178,
+        23,
+        556,
+        703
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.34017595307917886,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-chair-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 50086,
+      "sha256": "5d4fcd6da43c2e3b1bee2fc747f7d10948821c4e379c17dad6e415e3fbf60960",
+      "rgbaSha256": "392c2569f43b59fb937fb9d3e16c1b7d5ed55ef41a41d191ff8fc531827ec47a",
+      "bboxAlpha30": [
+        263,
+        167,
+        376,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 3,
+      "source": "raw/chair-views.png",
+      "sourceBBoxAlpha30": [
+        194,
+        20,
+        528,
+        703
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.34017595307917886,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-chair-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 35086,
+      "sha256": "d503078f8eb0c7118925f471b37bdce4aaf7ba6d9fb37e14fd7f6e592ffd3274",
+      "rgbaSha256": "392c2569f43b59fb937fb9d3e16c1b7d5ed55ef41a41d191ff8fc531827ec47a",
+      "bboxAlpha30": [
+        263,
+        167,
+        376,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "ai",
+      "view": 3,
+      "source": "raw/chair-views.png",
+      "sourceBBoxAlpha30": [
+        194,
+        20,
+        528,
+        703
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.34017595307917886,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 50057,
+      "sha256": "1e1de0faf7efddde793e87fd1e1ac754fb2be40d811897f9aa60870acce5b1fe",
+      "rgbaSha256": "72b71ed8a9d347b470057cc9701dca1b6b291857e85154e6b8ac778e21566e33",
+      "bboxAlpha30": [
+        264,
+        168,
+        376,
+        399
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 0,
+      "source": "raw/chair-main.png",
+      "sourceBBoxAlpha30": [
+        311,
+        30,
+        901,
+        1256
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.18923327895595432,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 34720,
+      "sha256": "36449ae60fe5edaca61fb7f955ed04bfbb4ab6d2254a7c13b53d1766cf7e93c8",
+      "rgbaSha256": "72b71ed8a9d347b470057cc9701dca1b6b291857e85154e6b8ac778e21566e33",
+      "bboxAlpha30": [
+        264,
+        168,
+        376,
+        399
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 0,
+      "source": "raw/chair-main.png",
+      "sourceBBoxAlpha30": [
+        311,
+        30,
+        901,
+        1256
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.18923327895595432,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 45696,
+      "sha256": "131cde66ecf002d0fb837ebe97ebbb7f761e3877daf9e144c9634c8db8d718c2",
+      "rgbaSha256": "97c637655d47e96551b67249d821b32efe87518fa34c987d5820803607e57a55",
+      "bboxAlpha30": [
+        263,
+        169,
+        377,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 1,
+      "source": "raw/chair-hybrid.png",
+      "sourceBBoxAlpha30": [
+        213,
+        83,
+        497,
+        658
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.4006908462867012,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 31474,
+      "sha256": "8b06aa586509ecffeae4cb9d345a171ed11900cb386b7af6f2e43b9e38c53022",
+      "rgbaSha256": "97c637655d47e96551b67249d821b32efe87518fa34c987d5820803607e57a55",
+      "bboxAlpha30": [
+        263,
+        169,
+        377,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 1,
+      "source": "raw/chair-hybrid.png",
+      "sourceBBoxAlpha30": [
+        213,
+        83,
+        497,
+        658
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.4006908462867012,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 46708,
+      "sha256": "78caee3124319a3bce1652e82effcc2be967cbcc9a1014d82850149b870ae99d",
+      "rgbaSha256": "f38b31de53387af71600a140674d2322b4072a0dc3c1f4574870696570a20895",
+      "bboxAlpha30": [
+        263,
+        168,
+        378,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 2,
+      "source": "raw/chair-hybrid.png",
+      "sourceBBoxAlpha30": [
+        230,
+        79,
+        517,
+        658
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.4006908462867012,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 31512,
+      "sha256": "112f495e1c62cf37448d05f688e74504d1f25973e7cc6d0812e0181a126a8386",
+      "rgbaSha256": "f38b31de53387af71600a140674d2322b4072a0dc3c1f4574870696570a20895",
+      "bboxAlpha30": [
+        263,
+        168,
+        378,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 2,
+      "source": "raw/chair-hybrid.png",
+      "sourceBBoxAlpha30": [
+        230,
+        79,
+        517,
+        658
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.4006908462867012,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 53214,
+      "sha256": "9e522f575f64e4074bc265c82011ab69e01c2768f82bdb1972777ce9e8ed033e",
+      "rgbaSha256": "5e19236abd6bbd43b6399444fed567e5a5b1f1d8c7ded1be8f9a72185a1e124a",
+      "bboxAlpha30": [
+        261,
+        165,
+        378,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 3,
+      "source": "raw/chair-hybrid.png",
+      "sourceBBoxAlpha30": [
+        245,
+        72,
+        538,
+        658
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.4006908462867012,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-chair-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 37746,
+      "sha256": "a33494cc0812f02c7dfff96c923d201c3dcb8a7a3f5111d3bcb7b9eda35f67b9",
+      "rgbaSha256": "5e19236abd6bbd43b6399444fed567e5a5b1f1d8c7ded1be8f9a72185a1e124a",
+      "bboxAlpha30": [
+        261,
+        165,
+        378,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "hybrid",
+      "view": 3,
+      "source": "raw/chair-hybrid.png",
+      "sourceBBoxAlpha30": [
+        245,
+        72,
+        538,
+        658
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.4006908462867012,
+      "footprint": [
+        1,
+        1
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/base-chair-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 163990,
+      "sha256": "0bdb9f865aa66cac6a2f296a64231de0988b8ab88287a1749052900afea94161",
+      "rgbaSha256": "2a6375952096fedc859b0485c08f9c8a0b66b31cab2f1a41a748bada50a22d54",
+      "bboxAlpha30": [
+        254,
+        153,
+        386,
+        424
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 0,
+      "source": "bases/chair-0.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-chair-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 58122,
+      "sha256": "ea8277ca00c1271b89fb589e66d157fce6e7f41ba3076d14c3626d59bcc48d60",
+      "rgbaSha256": "2a6375952096fedc859b0485c08f9c8a0b66b31cab2f1a41a748bada50a22d54",
+      "bboxAlpha30": [
+        254,
+        153,
+        386,
+        424
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 0,
+      "source": "bases/chair-0.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-chair-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 149778,
+      "sha256": "61bee6150801625548ee54427c654f06842e87f74d00a7b5ccee4fae5deb0bca",
+      "rgbaSha256": "81e526b5fbb33ac77ca07cae1cce15f762d3e5a63d39bae7e64d1018034244d7",
+      "bboxAlpha30": [
+        254,
+        177,
+        386,
+        424
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 1,
+      "source": "bases/chair-1.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-chair-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 48396,
+      "sha256": "5035ac1c8279a348f19f234c1a3b07161df86e1214367bd8706126ffec4ce179",
+      "rgbaSha256": "81e526b5fbb33ac77ca07cae1cce15f762d3e5a63d39bae7e64d1018034244d7",
+      "bboxAlpha30": [
+        254,
+        177,
+        386,
+        424
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 1,
+      "source": "bases/chair-1.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-chair-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 150573,
+      "sha256": "7f034f07fce4516b655932de95600ee3ca1730e73d56ed03e12d9c4cd1ed5dce",
+      "rgbaSha256": "06ba4ff6145ea38e945e4afe3561fd7401f88ae6beb3e0186dca4d043ea78c79",
+      "bboxAlpha30": [
+        254,
+        177,
+        386,
+        427
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 2,
+      "source": "bases/chair-2.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-chair-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 50048,
+      "sha256": "c9e5eb35060bbef5163a50ef705ade78d4e7ec65338beae9e27eb31f7d3d304d",
+      "rgbaSha256": "06ba4ff6145ea38e945e4afe3561fd7401f88ae6beb3e0186dca4d043ea78c79",
+      "bboxAlpha30": [
+        254,
+        177,
+        386,
+        427
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 2,
+      "source": "bases/chair-2.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-chair-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 163978,
+      "sha256": "e411db7d5dd578e9a6817da38ef6aff7de6c8b18a85c8d80a734d081d4affe8d",
+      "rgbaSha256": "e73f9c6834f9664db10d4610ab4ddaa7b9655f065985aebe5990112d9fe28c79",
+      "bboxAlpha30": [
+        254,
+        154,
+        386,
+        426
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 3,
+      "source": "bases/chair-3.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-chair-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 59678,
+      "sha256": "733f92dd0c6ec553e243c67d1bc82e53d2c6dd713b4869113ce6a5e1bbdfa36c",
+      "rgbaSha256": "e73f9c6834f9664db10d4610ab4ddaa7b9655f065985aebe5990112d9fe28c79",
+      "bboxAlpha30": [
+        254,
+        154,
+        386,
+        426
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "chair",
+      "route": "base",
+      "view": 3,
+      "source": "bases/chair-3.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/ai-desk-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 60713,
+      "sha256": "8f3bb6e28d43ae0a478dc8339e1560abb6dce500974f1e86058394d86f754bb4",
+      "rgbaSha256": "c123b37a95c5160c2708e6ad2aea743b2ee52038270d39b8cbf17c16fa974665",
+      "bboxAlpha30": [
+        205,
+        246,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 0,
+      "source": "raw/desk-main.png",
+      "sourceBBoxAlpha30": [
+        270,
+        40,
+        1505,
+        868
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.1854251012145749,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-desk-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 43348,
+      "sha256": "cb1174a8d8d249dbbe966f14cc5de1d12e4eefdcf3483c6af840bce6fc93b8e7",
+      "rgbaSha256": "c123b37a95c5160c2708e6ad2aea743b2ee52038270d39b8cbf17c16fa974665",
+      "bboxAlpha30": [
+        205,
+        246,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 0,
+      "source": "raw/desk-main.png",
+      "sourceBBoxAlpha30": [
+        270,
+        40,
+        1505,
+        868
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.1854251012145749,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-desk-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 99945,
+      "sha256": "5c2323bc48a8c6a80d0a8d155728ad1b9207e9f48a8d98b496b0ff79963c57bc",
+      "rgbaSha256": "ea12d42a87d8f9cf20ee77ed9e5a7b573877e7af95409eb66a36ad9801cf9ae6",
+      "bboxAlpha30": [
+        207,
+        137,
+        433,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 1,
+      "source": "raw/desk-views-corrected.png",
+      "sourceBBoxAlpha30": [
+        108,
+        63,
+        641,
+        683
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.424860853432282,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-desk-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 68722,
+      "sha256": "165a1dc8fcdfdb7785fe419b007558ddaa3b0c154c0a66e587c27867591fd0cd",
+      "rgbaSha256": "ea12d42a87d8f9cf20ee77ed9e5a7b573877e7af95409eb66a36ad9801cf9ae6",
+      "bboxAlpha30": [
+        207,
+        137,
+        433,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 1,
+      "source": "raw/desk-views-corrected.png",
+      "sourceBBoxAlpha30": [
+        108,
+        63,
+        641,
+        683
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.424860853432282,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-desk-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 86617,
+      "sha256": "3b8d50881bce5d255d1c706f07cee4eb4bdf173dcc0cb0f4dd5aec361427bf68",
+      "rgbaSha256": "23ebb20c234fb52b52c7d7ef1f7f55e775f97dfe16c0e376a44da587e27db76c",
+      "bboxAlpha30": [
+        178,
+        168,
+        462,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 2,
+      "source": "raw/desk-views-corrected.png",
+      "sourceBBoxAlpha30": [
+        29,
+        103,
+        696,
+        650
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.424860853432282,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-desk-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 56594,
+      "sha256": "52af1630728ad2a29901d0b8196df25396d027c70df746e4287c49b347326ccb",
+      "rgbaSha256": "23ebb20c234fb52b52c7d7ef1f7f55e775f97dfe16c0e376a44da587e27db76c",
+      "bboxAlpha30": [
+        178,
+        168,
+        462,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 2,
+      "source": "raw/desk-views-corrected.png",
+      "sourceBBoxAlpha30": [
+        29,
+        103,
+        696,
+        650
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.424860853432282,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-desk-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 99202,
+      "sha256": "75cd7cc85937680d411fcf771a81190c75c124648d02de50c9f7367fb63f6bb8",
+      "rgbaSha256": "785b729c7c609407d42a50f1e8511e74a6e6b67ebfc6b075557859f122686a98",
+      "bboxAlpha30": [
+        206,
+        134,
+        435,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 3,
+      "source": "raw/desk-views-corrected.png",
+      "sourceBBoxAlpha30": [
+        83,
+        63,
+        622,
+        689
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.424860853432282,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-desk-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 68372,
+      "sha256": "71cbf4df0a1d5cbc378ab421d135dd17569a8b5f079f17c4959afd86efdcc722",
+      "rgbaSha256": "785b729c7c609407d42a50f1e8511e74a6e6b67ebfc6b075557859f122686a98",
+      "bboxAlpha30": [
+        206,
+        134,
+        435,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "ai",
+      "view": 3,
+      "source": "raw/desk-views-corrected.png",
+      "sourceBBoxAlpha30": [
+        83,
+        63,
+        622,
+        689
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.424860853432282,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 60713,
+      "sha256": "8f3bb6e28d43ae0a478dc8339e1560abb6dce500974f1e86058394d86f754bb4",
+      "rgbaSha256": "c123b37a95c5160c2708e6ad2aea743b2ee52038270d39b8cbf17c16fa974665",
+      "bboxAlpha30": [
+        205,
+        246,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 0,
+      "source": "raw/desk-main.png",
+      "sourceBBoxAlpha30": [
+        270,
+        40,
+        1505,
+        868
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.1854251012145749,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 43348,
+      "sha256": "cb1174a8d8d249dbbe966f14cc5de1d12e4eefdcf3483c6af840bce6fc93b8e7",
+      "rgbaSha256": "c123b37a95c5160c2708e6ad2aea743b2ee52038270d39b8cbf17c16fa974665",
+      "bboxAlpha30": [
+        205,
+        246,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 0,
+      "source": "raw/desk-main.png",
+      "sourceBBoxAlpha30": [
+        270,
+        40,
+        1505,
+        868
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.1854251012145749,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 69709,
+      "sha256": "8bca5bc6d60b4c47056709c6cd9d75c7da2c53278470e719da52e57ae117de62",
+      "rgbaSha256": "d16d1b6f405050396124ed53886a56afd005e0398a901212931ddbe5314399ca",
+      "bboxAlpha30": [
+        212,
+        176,
+        428,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 1,
+      "source": "raw/desk-hybrid.png",
+      "sourceBBoxAlpha30": [
+        127,
+        145,
+        560,
+        596
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.4967462039045553,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 44636,
+      "sha256": "423a8a038e15017dda89bffdf73b4bbfcc30e2ee2a05436a8b2529edb416dc04",
+      "rgbaSha256": "d16d1b6f405050396124ed53886a56afd005e0398a901212931ddbe5314399ca",
+      "bboxAlpha30": [
+        212,
+        176,
+        428,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 1,
+      "source": "raw/desk-hybrid.png",
+      "sourceBBoxAlpha30": [
+        127,
+        145,
+        560,
+        596
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.4967462039045553,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 70961,
+      "sha256": "3b88ee1ef5a8441537849e5c29a137e215d3793d60077811efc53ee3ea1791d4",
+      "rgbaSha256": "95d80ef0653eca417ecd87bbd62616de2615643dfa3ac9faa2d8a9237626521e",
+      "bboxAlpha30": [
+        198,
+        177,
+        442,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 2,
+      "source": "raw/desk-hybrid.png",
+      "sourceBBoxAlpha30": [
+        123,
+        148,
+        616,
+        598
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.4967462039045553,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 44682,
+      "sha256": "42f5c928a9bf92e8ebf15a8f42f7b439c8a0ac14f0f28e57ac81f5c2e5feea7f",
+      "rgbaSha256": "95d80ef0653eca417ecd87bbd62616de2615643dfa3ac9faa2d8a9237626521e",
+      "bboxAlpha30": [
+        198,
+        177,
+        442,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 2,
+      "source": "raw/desk-hybrid.png",
+      "sourceBBoxAlpha30": [
+        123,
+        148,
+        616,
+        598
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.4967462039045553,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 82909,
+      "sha256": "f8f723ce3f604a8441ae90c03e1b4edfca389d05ce19351c49464ff559983717",
+      "rgbaSha256": "0cb74c4ff7d0e55f4d782248421d9aa51d9e82a37c9421b8ad8c79ee68f81d87",
+      "bboxAlpha30": [
+        206,
+        168,
+        435,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 3,
+      "source": "raw/desk-hybrid.png",
+      "sourceBBoxAlpha30": [
+        166,
+        130,
+        627,
+        597
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.4967462039045553,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-desk-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 58024,
+      "sha256": "95702eb691a8f759d3813cad8d231f8ffc93b412850efae3b34485c92a22f3be",
+      "rgbaSha256": "0cb74c4ff7d0e55f4d782248421d9aa51d9e82a37c9421b8ad8c79ee68f81d87",
+      "bboxAlpha30": [
+        206,
+        168,
+        435,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "hybrid",
+      "view": 3,
+      "source": "raw/desk-hybrid.png",
+      "sourceBBoxAlpha30": [
+        166,
+        130,
+        627,
+        597
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.4967462039045553,
+      "footprint": [
+        2,
+        2
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/base-desk-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 235155,
+      "sha256": "0998efddc5f796c4ac67897da5b6c3600c900a37e1f5ac76580237760a900fdd",
+      "rgbaSha256": "b0b6dbba72dd3bc131a2a06f29d6b9bd8ee52cafb60b17c839eb13073e3d3dd3",
+      "bboxAlpha30": [
+        111,
+        127,
+        481,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 0,
+      "source": "bases/desk-0.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-desk-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 117336,
+      "sha256": "f46db6095fc71ef41ac3a04840dd2ee242d5ee7d9e476f3a20fecbc094143c33",
+      "rgbaSha256": "b0b6dbba72dd3bc131a2a06f29d6b9bd8ee52cafb60b17c839eb13073e3d3dd3",
+      "bboxAlpha30": [
+        111,
+        127,
+        481,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 0,
+      "source": "bases/desk-0.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-desk-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 209485,
+      "sha256": "f2425669282f9e827d0eecbda3398b516f655a664bec575b31449f7fe20c8088",
+      "rgbaSha256": "1b2fa6c74ce3434df90b7ac6a09e4b625e90f76bf39f432e96a779f5d440cd85",
+      "bboxAlpha30": [
+        159,
+        161,
+        481,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 1,
+      "source": "bases/desk-1.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-desk-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 93632,
+      "sha256": "60794b68ee2acb6d89c7fd1d73b6b0bd3579552505519157903817e3d2ee5e72",
+      "rgbaSha256": "1b2fa6c74ce3434df90b7ac6a09e4b625e90f76bf39f432e96a779f5d440cd85",
+      "bboxAlpha30": [
+        159,
+        161,
+        481,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 1,
+      "source": "bases/desk-1.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-desk-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 208432,
+      "sha256": "fec93e09f80aca56bd16931e6c7b1359710f7c8d3fb54f4032c06d39de0aaa5b",
+      "rgbaSha256": "5158116ca3b191afae308ca159c874f7e291d7374d0bcdf7c496f93780b537b1",
+      "bboxAlpha30": [
+        159,
+        161,
+        529,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 2,
+      "source": "bases/desk-2.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-desk-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 95570,
+      "sha256": "b8a141604f7d07bb76836c500fd7e4d727ec419a35ec8117d45dec92c54f5fb0",
+      "rgbaSha256": "5158116ca3b191afae308ca159c874f7e291d7374d0bcdf7c496f93780b537b1",
+      "bboxAlpha30": [
+        159,
+        161,
+        529,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 2,
+      "source": "bases/desk-2.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-desk-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 236542,
+      "sha256": "e52a6b40194d15ff969062ae8acc03ee698d797cbecabbe3a76ccc86a9ee4108",
+      "rgbaSha256": "0a3226ebc496b29844c9c46819ad2b06c274ba7b6ac45308a20599e0d96f2bd9",
+      "bboxAlpha30": [
+        159,
+        127,
+        481,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 3,
+      "source": "bases/desk-3.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-desk-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 115026,
+      "sha256": "eab1fe73b5a2c7ded39bc48e8f469ef2e5775e787befc1c1f77dec5f422c5981",
+      "rgbaSha256": "0a3226ebc496b29844c9c46819ad2b06c274ba7b6ac45308a20599e0d96f2bd9",
+      "bboxAlpha30": [
+        159,
+        127,
+        481,
+        466
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "desk",
+      "route": "base",
+      "view": 3,
+      "source": "bases/desk-3.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/ai-bed-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 54151,
+      "sha256": "0fbf859f13096c429751e60033c3bf3d1508dcc7e8441bda88f5a60b92ce0891",
+      "rgbaSha256": "e62046dea9ddde28411f736e80a84394c9572ab5a63af53fdbfd8a93ccd29cc8",
+      "bboxAlpha30": [
+        206,
+        244,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 0,
+      "source": "raw/bed-main.png",
+      "sourceBBoxAlpha30": [
+        259,
+        18,
+        1527,
+        885
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.17981072555205047,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-bed-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 33242,
+      "sha256": "e076dca1af41229d9c435b5d2626e3358241ee0185b381314dd08a05701f31e4",
+      "rgbaSha256": "e62046dea9ddde28411f736e80a84394c9572ab5a63af53fdbfd8a93ccd29cc8",
+      "bboxAlpha30": [
+        206,
+        244,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 0,
+      "source": "raw/bed-main.png",
+      "sourceBBoxAlpha30": [
+        259,
+        18,
+        1527,
+        885
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.17981072555205047,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-bed-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 60322,
+      "sha256": "4371327047d4d9eeec1259f64a87d886af7d8d245bf254d86c75d1301a38320b",
+      "rgbaSha256": "b9b3737a43eda0ceed1acc5aae0ed192c206cc7c72c46df85c92ed3b75907294",
+      "bboxAlpha30": [
+        206,
+        205,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 1,
+      "source": "raw/bed-views.png",
+      "sourceBBoxAlpha30": [
+        60,
+        126,
+        655,
+        634
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.3831932773109244,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-bed-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 35274,
+      "sha256": "b8a0c2b36e860954fadddd7f78922775ba53b0f6f45fb42d235454b91e794ed8",
+      "rgbaSha256": "b9b3737a43eda0ceed1acc5aae0ed192c206cc7c72c46df85c92ed3b75907294",
+      "bboxAlpha30": [
+        206,
+        205,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 1,
+      "source": "raw/bed-views.png",
+      "sourceBBoxAlpha30": [
+        60,
+        126,
+        655,
+        634
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.3831932773109244,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-bed-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 47976,
+      "sha256": "be69d30207d1b2b1e3b382f1da98a94da827c927517a6115f86c787ffab67c8a",
+      "rgbaSha256": "4342a9b3b05081dfac8cd0397d325e82cfbf4588835aef5db8859ffe8f60903e",
+      "bboxAlpha30": [
+        228,
+        246,
+        411,
+        399
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 2,
+      "source": "raw/bed-views.png",
+      "sourceBBoxAlpha30": [
+        123,
+        182,
+        602,
+        581
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.3831932773109244,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-bed-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 28830,
+      "sha256": "5bb84d77d4eef125146de73e3d7da54cdb7ad449d8b16e63e51634d5c5032c6f",
+      "rgbaSha256": "4342a9b3b05081dfac8cd0397d325e82cfbf4588835aef5db8859ffe8f60903e",
+      "bboxAlpha30": [
+        228,
+        246,
+        411,
+        399
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 2,
+      "source": "raw/bed-views.png",
+      "sourceBBoxAlpha30": [
+        123,
+        182,
+        602,
+        581
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.3831932773109244,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-bed-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 61083,
+      "sha256": "666602516078f2e2fa1b6b84c29758cd5181ce35a9e65ee37fbf56d12bf7d276",
+      "rgbaSha256": "06c6f7233886d9628fac82de5f69d7509615403088a4d93c876a5fada22332a9",
+      "bboxAlpha30": [
+        205,
+        205,
+        435,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 3,
+      "source": "raw/bed-views.png",
+      "sourceBBoxAlpha30": [
+        68,
+        126,
+        667,
+        636
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.3831932773109244,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/ai-bed-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 35810,
+      "sha256": "fe96139bdcc4ca29c026a98d4aea7f9211861f90cfb70739e30e5e5e2af8bbf3",
+      "rgbaSha256": "06c6f7233886d9628fac82de5f69d7509615403088a4d93c876a5fada22332a9",
+      "bboxAlpha30": [
+        205,
+        205,
+        435,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "ai",
+      "view": 3,
+      "source": "raw/bed-views.png",
+      "sourceBBoxAlpha30": [
+        68,
+        126,
+        667,
+        636
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.3831932773109244,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 54151,
+      "sha256": "0fbf859f13096c429751e60033c3bf3d1508dcc7e8441bda88f5a60b92ce0891",
+      "rgbaSha256": "e62046dea9ddde28411f736e80a84394c9572ab5a63af53fdbfd8a93ccd29cc8",
+      "bboxAlpha30": [
+        206,
+        244,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 0,
+      "source": "raw/bed-main.png",
+      "sourceBBoxAlpha30": [
+        259,
+        18,
+        1527,
+        885
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.17981072555205047,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 33242,
+      "sha256": "e076dca1af41229d9c435b5d2626e3358241ee0185b381314dd08a05701f31e4",
+      "rgbaSha256": "e62046dea9ddde28411f736e80a84394c9572ab5a63af53fdbfd8a93ccd29cc8",
+      "bboxAlpha30": [
+        206,
+        244,
+        434,
+        401
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 0,
+      "source": "raw/bed-main.png",
+      "sourceBBoxAlpha30": [
+        259,
+        18,
+        1527,
+        885
+      ],
+      "sourceCell": null,
+      "uniformSourceScale": 0.17981072555205047,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 51250,
+      "sha256": "1478b3924a3504633058050aa6814b385049b9b05dc053caec877f142182f5e4",
+      "rgbaSha256": "6bfda23e3ce07443f3199e92421f7f3b6117f605fa766f9d0c033a2b54636694",
+      "bboxAlpha30": [
+        208,
+        249,
+        431,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 1,
+      "source": "raw/bed-hybrid.png",
+      "sourceBBoxAlpha30": [
+        83,
+        209,
+        617,
+        572
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.41605839416058393,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 31096,
+      "sha256": "7d53003846f55895ab58f010b071fd4e36e8963340bc6c95db1786653d948ab0",
+      "rgbaSha256": "6bfda23e3ce07443f3199e92421f7f3b6117f605fa766f9d0c033a2b54636694",
+      "bboxAlpha30": [
+        208,
+        249,
+        431,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 1,
+      "source": "raw/bed-hybrid.png",
+      "sourceBBoxAlpha30": [
+        83,
+        209,
+        617,
+        572
+      ],
+      "sourceCell": [
+        0,
+        3
+      ],
+      "uniformSourceScale": 0.41605839416058393,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 52592,
+      "sha256": "8c582608cf8cd9028573a3e741e398805d6dbada95754c931bc082971b1d2d56",
+      "rgbaSha256": "87fe31e7e881ee58a5da0897d6b281f2c5c8599a589a8994cc9ad3e91ba904a7",
+      "bboxAlpha30": [
+        206,
+        248,
+        434,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 2,
+      "source": "raw/bed-hybrid.png",
+      "sourceBBoxAlpha30": [
+        78,
+        210,
+        626,
+        573
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.41605839416058393,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 31378,
+      "sha256": "d3291c3e47f729b51e53ca824cfcfd97d0082e9ebde1e58aabffbdde4e3c2505",
+      "rgbaSha256": "87fe31e7e881ee58a5da0897d6b281f2c5c8599a589a8994cc9ad3e91ba904a7",
+      "bboxAlpha30": [
+        206,
+        248,
+        434,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 2,
+      "source": "raw/bed-hybrid.png",
+      "sourceBBoxAlpha30": [
+        78,
+        210,
+        626,
+        573
+      ],
+      "sourceCell": [
+        1,
+        3
+      ],
+      "uniformSourceScale": 0.41605839416058393,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 63708,
+      "sha256": "a691a14fecd837338ecb903eb56945a540a0452fa902662417a6e98143c0df80",
+      "rgbaSha256": "315022efe90ed01f8bca2182c89b5cd50dfd613bc7ca388b8e085db12cfcf63d",
+      "bboxAlpha30": [
+        203,
+        216,
+        438,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 3,
+      "source": "raw/bed-hybrid.png",
+      "sourceBBoxAlpha30": [
+        103,
+        143,
+        666,
+        587
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.41605839416058393,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/hybrid-bed-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 39372,
+      "sha256": "f89cdcc73f0c303810d725cdc209d7489a6dad164e70194a6d65f58d38d0a5f7",
+      "rgbaSha256": "315022efe90ed01f8bca2182c89b5cd50dfd613bc7ca388b8e085db12cfcf63d",
+      "bboxAlpha30": [
+        203,
+        216,
+        438,
+        400
+      ],
+      "anchor": [
+        320,
+        360
+      ],
+      "floorRegistration": [
+        320,
+        400
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "hybrid",
+      "view": 3,
+      "source": "raw/bed-hybrid.png",
+      "sourceBBoxAlpha30": [
+        103,
+        143,
+        666,
+        587
+      ],
+      "sourceCell": [
+        2,
+        3
+      ],
+      "uniformSourceScale": 0.41605839416058393,
+      "footprint": [
+        2,
+        3
+      ],
+      "registration": "visual bbox bottom; estimated, not geometric pivot"
+    },
+    {
+      "file": "assets/base-bed-0.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 238234,
+      "sha256": "b64c0511a50b6dc2e73743184c003d8ed3d494360cb6ffc37d43a08697a304ca",
+      "rgbaSha256": "6e8e69947ae71e542c7e66d1e5febc73acea72449b3d877957f4219321986066",
+      "bboxAlpha30": [
+        107,
+        131,
+        544,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 0,
+      "source": "bases/bed-0.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-bed-0.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 113492,
+      "sha256": "57e185c4bba11c7088b5b800a6028989ed07914c48df30338f8a09fc3a584c55",
+      "rgbaSha256": "6e8e69947ae71e542c7e66d1e5febc73acea72449b3d877957f4219321986066",
+      "bboxAlpha30": [
+        107,
+        131,
+        544,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 0,
+      "source": "bases/bed-0.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-bed-1.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 207862,
+      "sha256": "3abb33afd7d7ddf3ba748aa6821d5bf1923d2583a2b977145923ca43c5cf885e",
+      "rgbaSha256": "7a561acb15ca5590c833283d679cee8c3cd8eb03bab1e7023c7feeee82a3ddfb",
+      "bboxAlpha30": [
+        107,
+        196,
+        544,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 1,
+      "source": "bases/bed-1.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-bed-1.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 90580,
+      "sha256": "d25c8bb9d51e00e4627ed875889c7c40607fc867eea56a1bf461f52b81449506",
+      "rgbaSha256": "7a561acb15ca5590c833283d679cee8c3cd8eb03bab1e7023c7feeee82a3ddfb",
+      "bboxAlpha30": [
+        107,
+        196,
+        544,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 1,
+      "source": "bases/bed-1.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-bed-2.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 203506,
+      "sha256": "d5a942c8921ed2b2f4793240e2b4c4278a3b93b136d110327da2166025ff285c",
+      "rgbaSha256": "b6f282eae46618c6c6e0a53a6c18015f02a4ef289385d183a700feefc24696e7",
+      "bboxAlpha30": [
+        96,
+        196,
+        533,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 2,
+      "source": "bases/bed-2.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-bed-2.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 89350,
+      "sha256": "d257b6e6e37eadfed0bd93f85c64126083f33cab360b9f6e62ee9eb4b8d2f001",
+      "rgbaSha256": "b6f282eae46618c6c6e0a53a6c18015f02a4ef289385d183a700feefc24696e7",
+      "bboxAlpha30": [
+        96,
+        196,
+        533,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 2,
+      "source": "bases/bed-2.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-bed-3.png",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 239691,
+      "sha256": "bcb8615c7a39e8e372d6e4c6b8884dea2ea36f46424c7039fae901023d622ef4",
+      "rgbaSha256": "11dacd8c59ac670743dce698d72a79960c9a2162abf46641c59e22c71a9e0c1f",
+      "bboxAlpha30": [
+        96,
+        131,
+        533,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 3,
+      "source": "bases/bed-3.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    },
+    {
+      "file": "assets/base-bed-3.webp",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 114564,
+      "sha256": "4639639eba224f420b930a88ead3ccba751d4d2658f99ded6da5fadd0fa8550c",
+      "rgbaSha256": "11dacd8c59ac670743dce698d72a79960c9a2162abf46641c59e22c71a9e0c1f",
+      "bboxAlpha30": [
+        96,
+        131,
+        533,
+        490
+      ],
+      "anchor": null,
+      "floorRegistration": [
+        320.0001525878906,
+        394.89959716796875
+      ],
+      "colorProfile": "sRGB embedded",
+      "object": "bed",
+      "route": "base",
+      "view": 3,
+      "source": "bases/bed-3.png",
+      "registration": "actual fixed camera floor pivot; no engine anchor defined"
+    }
+  ],
+  "registrationWarning": "AI alignment is visual bottom alignment; does not prove floor pivot/footprint acceptance",
+  "processingSeconds": 8.388533689000042,
+  "sourceScaleGroups": [
+    {
+      "object": "chair",
+      "route": "ai",
+      "cellExtents": [
+        682,
+        680,
+        683
+      ],
+      "cellScale": 0.34017595307917886,
+      "scaleSpreadRatio": 1.0044117647058823
+    },
+    {
+      "object": "chair",
+      "route": "hybrid",
+      "cellExtents": [
+        575,
+        579,
+        586
+      ],
+      "cellScale": 0.4006908462867012,
+      "scaleSpreadRatio": 1.0191304347826087
+    },
+    {
+      "object": "desk",
+      "route": "ai",
+      "cellExtents": [
+        533,
+        667,
+        539
+      ],
+      "cellScale": 0.424860853432282,
+      "scaleSpreadRatio": 1.25140712945591
+    },
+    {
+      "object": "desk",
+      "route": "hybrid",
+      "cellExtents": [
+        433,
+        493,
+        461
+      ],
+      "cellScale": 0.4967462039045553,
+      "scaleSpreadRatio": 1.138568129330254
+    },
+    {
+      "object": "bed",
+      "route": "ai",
+      "cellExtents": [
+        595,
+        479,
+        599
+      ],
+      "cellScale": 0.3831932773109244,
+      "scaleSpreadRatio": 1.2505219206680585
+    },
+    {
+      "object": "bed",
+      "route": "hybrid",
+      "cellExtents": [
+        534,
+        548,
+        563
+      ],
+      "cellScale": 0.41605839416058393,
+      "scaleSpreadRatio": 1.054307116104869
+    }
+  ]
+}

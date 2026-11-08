@@ -1,0 +1,160 @@
+{
+  "kern": {
+    "controles": 1241,
+    "rastergevallen": 216,
+    "geslaagd": true
+  },
+  "node": {
+    "tests": 81,
+    "geslaagd": true
+  },
+  "historische_routes": {
+    "normaal": {
+      "geslaagd": true,
+      "laatste_regel": "}"
+    },
+    "proef": {
+      "geslaagd": true,
+      "laatste_regel": "Geblokkeerde opslag, reduced motion en ontbrekende sneeuw: model blijft bruikbaar"
+    },
+    "a3": {
+      "geslaagd": true,
+      "laatste_regel": "Geblokkeerde opslag en verminderde beweging: bruikbaar, geen actieve animaties"
+    },
+    "a31": {
+      "geslaagd": true,
+      "laatste_regel": "Reduced motion zonder actieve animaties; ontbrekend reliëf geeft bruikbare modeldoorsnede"
+    },
+    "wereld": {
+      "geslaagd": true,
+      "laatste_regel": "A4a browser: drie breedtes, vijf locaties, acht laagcombinaties, zes vragen, toetsenbord, touch en navigatie geslaagd"
+    }
+  },
+  "browsers": {
+    "chromium": "156.0.8078.79",
+    "firefox": "niet beschikbaar",
+    "webkit": "niet beschikbaar"
+  },
+  "opdrachten_bestaand": 36,
+  "opdrachten_regionaal": 45,
+  "seizoenen": 18,
+  "winter_dooi": 6,
+  "regiovergelijkingen": 30,
+  "regio_matrix": {
+    "geslaagd": 18,
+    "overgeslagen": 2
+  },
+  "landschaplagen_bytegelijk": 70,
+  "fallbacklagen_bytegelijk": 7,
+  "gebruik": [
+    {
+      "width": 390,
+      "controls": 13,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "controls": 13,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "controls": 13,
+      "ok": true
+    }
+  ],
+  "grafieken": [
+    {
+      "width": 390,
+      "region": "amazone",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "region": "sahara",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "region": "griekenland",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "region": "canada",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "region": "groenland",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "region": "amazone",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "region": "sahara",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "region": "griekenland",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "region": "canada",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "region": "groenland",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "region": "amazone",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "region": "sahara",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "region": "griekenland",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "region": "canada",
+      "graphs": 7,
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "region": "groenland",
+      "graphs": 7,
+      "ok": true
+    }
+  ],
+  "gecontroleerde_maanduitkomsten_gelijk_a4c": 48,
+  "onverwachte_browserfouten": 0
+}

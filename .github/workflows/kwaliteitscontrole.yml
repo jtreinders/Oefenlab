@@ -1,4 +1,5 @@
 name: Leerinhoud en laadherstel
+# Het Stoffenonderzoekslab is opgegaan in het Stoffenlab (niveau onderbouw, 8-11-2026); het oude adres verwijst door.
 # Zuinig met minuten:
 # - Pull request (niet als concept) die deze apps of iets gedeelds verandert: alleen bouw, modellen en
 #   catalogus controleren, zonder browser (seconden).
@@ -8,8 +9,6 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'bronnen/stoffenonderzoekslab/**'
-      - 'site/natuurkunde/stoffenonderzoekslab/**'
       - 'bronnen/nask-startlab/**'
       - 'site/natuurkunde/nask-startlab/**'
       - 'controles/afbeeldingen/**'
@@ -40,9 +39,6 @@ jobs:
         run: |
           python3 tools/controleer.py
           python3 bronnen/nask-startlab/build.py --check
-          python3 bronnen/stoffenonderzoekslab/build.py
-          git diff --exit-code -- site/natuurkunde/stoffenonderzoekslab/
-          node bronnen/stoffenonderzoekslab/tests/model.mjs
           python3 controles/afbeeldingen/controleer.py
           node controles/afbeeldingen/selectie.test.mjs
       - name: Browser klaarzetten
@@ -59,8 +55,5 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/oefenlab-http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
-          node bronnen/stoffenonderzoekslab/tests/loading.cjs
-          node bronnen/stoffenonderzoekslab/tests/browser.cjs
-          node bronnen/stoffenonderzoekslab/tests/animation.cjs
           python3 bronnen/nask-startlab/tests/uitlegcontroles.py
           python3 bronnen/tests/kooktraject-browser.py

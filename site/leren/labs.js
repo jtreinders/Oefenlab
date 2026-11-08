@@ -22,6 +22,9 @@ window.LEREN_LABS = [
   { id: 'stoffenlab', titel: 'Stoffenlab', vak: 'scheikunde', bestand: '../scheikunde/stoffenlab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-mengsels', ld: ['eig', 'veilig', 'rho', 'deeltjes', 'fasen', 'zuiver', 'traject', 'mengsels', 'reactie'] }] },
 
+  { id: 'stoffenlab-onderbouw', titel: 'Stoffenlab (onderbouw)', vak: 'scheikunde', bestand: '../scheikunde/stoffenlab.html?niveau=onder', oefen: 'tab',
+    banken: [{ bank: 'stoffen-onderbouw', ld: ['herk', 'veilig', 'zuiver', 'helder', 'oplos', 'massa', 'volume', 'eerlijk', 'dicht', 'uitzet'] }] },
+
   { id: 'scheidingslab', titel: 'Scheidingslab', vak: 'scheikunde', bestand: '../scheikunde/scheidingslab.html',
     banken: [{ bank: 'stoffen-en-mengsels', ld: ['zuiver', 'mengsels', 'scheiden'] }] },
 
@@ -52,6 +55,9 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
+  { id: 'waterlab', titel: 'Waterlab', vak: 'natuurkunde', bestand: '../natuurkunde/waterlab/index.html', oefen: 'tab',
+    banken: [{ bank: 'water', ld: ['fasen', 'kristal', 'drijf', 'neerslag', 'thermo', 'soorten', 'ijken', 'overgang', 'koken', 'punten', 'zout', 'diagram'] }] },
+
   { id: 'bewegingslab', titel: 'Bewegingslab', vak: 'natuurkunde', bestand: '../natuurkunde/bewegingslab/index.html',
     banken: [{ bank: 'bewegingen', ld: ['vastleggen', 'stdiagram', 'eenheden', 'eenparig', 'versnelling', 'versneld', 'val', 'vertraagd', 'grafieken'] }] },
 

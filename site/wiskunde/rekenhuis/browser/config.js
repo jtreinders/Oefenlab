@@ -37,7 +37,13 @@ const gaming=[
 const urban=[
  item('urban-desk','Industrieel bureau',16,2,1,'tables','urban-desk',86),
  item('urban-shelf','Stalen boekenkast',14,2,1,'storage','urban-shelf',118),
- item('urban-sofa','Petrolkleurige bank',20,2,1,'seating','urban-sofa',70)
+ item('urban-sofa','Petrolkleurige bank',20,2,1,'seating','urban-sofa',70),
+ item('urban-bed','Industrieel bed',18,1,2,'sleep','urban-bed',66),
+ item('urban-chair','Petrolkleurige stoel',9,1,1,'seating','urban-chair',79),
+ item('urban-rug','Grafisch vloerkleed',8,3,2,'decor','urban-rug',3,'floor'),
+ item('urban-skateboard','Street-skateboard',7,1,1,'decor','urban-skateboard',12),
+ {...item('urban-sport-poster','Sportposter',10,2,1,'decor','urban-sport-poster',115,'wall'),avoidWindows:true},
+ item('urban-floor-lamp','Industriële vloerlamp',11,1,1,'lighting','urban-floor-lamp',124)
 ];
 export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.map(i=>({...i,style:'hardcore-gaming'})),...urban.map(i=>({...i,style:'urban-street'}))].map(i=>Object.freeze({
  ...i,kind:'furniture',locations:['indoor'],rotations:i.layer==='wall'?[0,3]:[0,1,2,3],variants:['standaard'],assetVersion:2,

@@ -18,6 +18,7 @@ for pad,f in [('../biologie/spijsvertering/spijsvertering-plaat.jpg','spijsverte
 (out/'toetslab.html').write_text(solo)
 # siteversie: motor in de pagina, banken als losse bestanden
 site=shell.replace('/*CSS*/',(d/'style.css').read_text()).replace('/*JS*/',eng).replace('<!--CSSLINK-->','<link rel="stylesheet" href="../gedeeld/oefenlab.css">')
+site=site.replace('</style>\n</head>','</style>\n  <link rel="canonical" href="https://jtreinders.nl/toetslab/toetslab.html">\n</head>',1)  # zoals op de site
 site=site.replace('<!--BANKS-->','\n'.join(f'<script src="banken/{b}"></script>' for b in banks)).replace('<!--TERUG-->','<script src="../terug.js" defer></script>')
 (out/'site/toetslab/toetslab.html').write_text(site)
 for b in banks: (out/'site/toetslab/banken'/b).write_text((d/'banken'/b).read_text())

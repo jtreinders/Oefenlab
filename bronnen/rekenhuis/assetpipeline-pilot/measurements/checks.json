@@ -1,0 +1,44 @@
+{
+  "siteCheck": "121 HTML, geen fouten; bestaande Meetlab-waarschuwing",
+  "rekenhuisModel": {
+    "tests": 101,
+    "pass": 101,
+    "fail": 0,
+    "durationMs": 75931.082806
+  },
+  "buildChecks": {
+    "rekenhuisModules": 43,
+    "rekenlabModules": 75
+  },
+  "validatorTests": {
+    "positive": 1,
+    "faultInjections": 5,
+    "pass": 6
+  },
+  "independentRenderRebuild": {
+    "pass": true,
+    "assets": 20,
+    "byteIdenticalRebuilds": 20,
+    "checks": [
+      "sizes",
+      "full transparent border",
+      "nonempty unclipped body",
+      "manifest and decoded hashes",
+      "four unique views",
+      "fixed camera and projected floor pivot",
+      "anchor and footprint"
+    ]
+  },
+  "browserSummary": {
+    "pass": true,
+    "viewports": [
+      390,
+      768,
+      1280
+    ],
+    "screenshots": 6,
+    "blockedStoragePass": true
+  },
+  "scope": "Only bronnen/rekenhuis/assetpipeline-pilot and overdracht/rekenhuis-assetpipeline-pilot added; site unchanged",
+  "limits": "Chromium only; no Safari/Firefox/physical devices/independent participant recognition"
+}

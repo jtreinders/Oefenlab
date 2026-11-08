@@ -1,0 +1,335 @@
+{
+  "base": "http://127.0.0.1:8796",
+  "complete": true,
+  "utc": "2026-11-06T18:54:26Z",
+  "checks": [
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 390,
+      "region": "amazone",
+      "render_ms": 2787,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 390,
+      "region": "sahara",
+      "render_ms": 78,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 390,
+      "region": "griekenland",
+      "render_ms": 1566,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 390,
+      "region": "canada",
+      "render_ms": 2619,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 390,
+      "region": "groenland",
+      "render_ms": 682,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 768,
+      "region": "amazone",
+      "render_ms": 3489,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 768,
+      "region": "sahara",
+      "render_ms": 77,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 768,
+      "region": "griekenland",
+      "render_ms": 1611,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 768,
+      "region": "canada",
+      "render_ms": 2565,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 768,
+      "region": "groenland",
+      "render_ms": 652,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 1280,
+      "region": "amazone",
+      "render_ms": 1760,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 1280,
+      "region": "sahara",
+      "render_ms": 58,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 1280,
+      "region": "griekenland",
+      "render_ms": 1563,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 1280,
+      "region": "canada",
+      "render_ms": 2327,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "width": 1280,
+      "region": "groenland",
+      "render_ms": 678,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "firefox",
+      "route": "opslagfout",
+      "ok": true
+    },
+    {
+      "engine": "firefox",
+      "route": "opslagfout",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "amazone",
+      "render_ms": 5336,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "sahara",
+      "render_ms": 248,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "griekenland",
+      "render_ms": 3655,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "canada",
+      "render_ms": 8048,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "groenland",
+      "render_ms": 1683,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 768,
+      "region": "amazone",
+      "render_ms": 6771,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 768,
+      "region": "sahara",
+      "render_ms": 251,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 768,
+      "region": "griekenland",
+      "render_ms": 3305,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 768,
+      "region": "canada",
+      "render_ms": 9742,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 768,
+      "region": "groenland",
+      "render_ms": 1868,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 1280,
+      "region": "amazone",
+      "render_ms": 5779,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 1280,
+      "region": "sahara",
+      "render_ms": 291,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 1280,
+      "region": "griekenland",
+      "render_ms": 4733,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 1280,
+      "region": "canada",
+      "render_ms": 8771,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 1280,
+      "region": "groenland",
+      "render_ms": 1627,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "width": 1280,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "route": "opslagfout",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "route": "opslagfout",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "unavailable": []
+}

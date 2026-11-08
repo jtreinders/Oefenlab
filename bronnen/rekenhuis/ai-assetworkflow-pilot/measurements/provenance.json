@@ -1,0 +1,472 @@
+[
+  {
+    "file": "raw/bed-hybrid.png",
+    "bytes": 854009,
+    "sha256": "6e4f949633037b241577a8ae827dd4dcefa9476671b4c00a427aa62ed7461052"
+  },
+  {
+    "file": "raw/bed-main.png",
+    "bytes": 1543553,
+    "sha256": "d511c991b410f3db7afdd5d9284ee68b52553b76b2ccc22d18a9a3137c6d7fb1"
+  },
+  {
+    "file": "raw/bed-views.png",
+    "bytes": 1013786,
+    "sha256": "e0e2f1267ece94c874e040e221c7abd716df3d155df6f158b0a05a73532e187e"
+  },
+  {
+    "file": "raw/chair-hybrid.png",
+    "bytes": 728985,
+    "sha256": "ed211435ddb80f0d1c4a8a30f61bb534ae5d746b52e2dfa8cf5e4a1699274375"
+  },
+  {
+    "file": "raw/chair-main.png",
+    "bytes": 989225,
+    "sha256": "1915792ca26a83c2a3b677ef53b30f41485d63f393bc558143eb130c3552a7e7"
+  },
+  {
+    "file": "raw/chair-views.png",
+    "bytes": 969034,
+    "sha256": "6ad63072a8405d354c6d07e40e1b2c02e452f97eb594315cfbcf79a38ea2e951"
+  },
+  {
+    "file": "raw/desk-base-before-fix.png",
+    "bytes": 568364,
+    "sha256": "4ffd51b210a5e55190937caa58ad0ce0e6160c26263f0d1f81ebffdf9c30d6cf"
+  },
+  {
+    "file": "raw/desk-hybrid.png",
+    "bytes": 790577,
+    "sha256": "c49b6d4fb64aa5cab1884a1f4ddd423d83c06cb6f0c812659529812ccfb16fc6"
+  },
+  {
+    "file": "raw/desk-main.png",
+    "bytes": 1258239,
+    "sha256": "b31da313a509f2eee01f32e0e1317840cb41c4254570433f0c1315c3740e3153"
+  },
+  {
+    "file": "raw/desk-views-corrected.png",
+    "bytes": 1305522,
+    "sha256": "d7495d2fe0b7a57ebe6155f1a3939f752b55b2371bc5c0089285983573e45734"
+  },
+  {
+    "file": "raw/desk-views.png",
+    "bytes": 2331392,
+    "sha256": "e944fb3be0ed3764d618a2e98530a90952a08e5d351554d039b5092c7a5c2213"
+  },
+  {
+    "file": "prompts/bed-hybrid.txt",
+    "bytes": 930,
+    "sha256": "74351336245d9c1b21e949ac61d300e11289267e94c4ce27fcb13815c98b29dd"
+  },
+  {
+    "file": "prompts/bed-main.txt",
+    "bytes": 791,
+    "sha256": "7c691f6614cdc0a81311dc2f12fe3cc131f67cf186e9ed9acc8a089eef538538"
+  },
+  {
+    "file": "prompts/bed-views.txt",
+    "bytes": 769,
+    "sha256": "2cbdcbb5e70992d7668a6a08e3fc1917842ba893864fc05c6bbe87b4a9148d04"
+  },
+  {
+    "file": "prompts/briefs.md",
+    "bytes": 2439,
+    "sha256": "d7567b5afa9f7479b763ada17a7f027c8e38308f603543559396769e05ff83d9"
+  },
+  {
+    "file": "prompts/chair-hybrid.txt",
+    "bytes": 984,
+    "sha256": "a2871b17e59f15ee7d48501f72e4cb1d7cae9ffb856aed17022abaf1f5d13327"
+  },
+  {
+    "file": "prompts/chair-main.txt",
+    "bytes": 823,
+    "sha256": "3a95ce28974624bf8f41b63ede3418534b4d4c45929c37e5ac9aa2430ceba3f9"
+  },
+  {
+    "file": "prompts/chair-views.txt",
+    "bytes": 921,
+    "sha256": "d3b42c422eff2d9f7ee572fcf0ab48dccf47b3dfa05a2f1f536215eb676b7ae5"
+  },
+  {
+    "file": "prompts/desk-alpha-correction.txt",
+    "bytes": 429,
+    "sha256": "ea8f40b6fccb8553b1c1bac3eb4931afcd8d5fc6b2bbe245e1aa32b2b60f16e9"
+  },
+  {
+    "file": "prompts/desk-hybrid.txt",
+    "bytes": 964,
+    "sha256": "c291f2c3eb4ac744ef120e5437ecb0cc0936c48cfc7b7a8a821b02d840af3241"
+  },
+  {
+    "file": "prompts/desk-main.txt",
+    "bytes": 819,
+    "sha256": "dc54c57186f22fdecbfba645717ff636448035f6852a5516f4e6ac12aab30b24"
+  },
+  {
+    "file": "prompts/desk-views.txt",
+    "bytes": 787,
+    "sha256": "779a10171c5c911e13de76bfcc1c7005d869a74a056f29cd7cdb51ba1c52c0b3"
+  },
+  {
+    "file": "reference/allowed-sources.json",
+    "bytes": 1553,
+    "sha256": "cdd3ff8674adc28799b97aa2f1f283130a0367cb55853c7f306bc77ab75a6d60"
+  },
+  {
+    "file": "reference/blender-chair-0.png",
+    "bytes": 52405,
+    "sha256": "a258aea2c488e292df3c02f2775d5996857911155f31c3e6e7ea48b2a2549629"
+  },
+  {
+    "file": "reference/blender-chair-1.png",
+    "bytes": 42894,
+    "sha256": "99774447285084351ee64765b3572112b8a4d8c1207caf0e0085a9f2a2ab3c43"
+  },
+  {
+    "file": "reference/blender-chair-2.png",
+    "bytes": 43531,
+    "sha256": "b00ed294d79f6ef4d5a48fce165da7cfe4a4ead23a6a1a9c0d726d660154aa6e"
+  },
+  {
+    "file": "reference/blender-chair-3.png",
+    "bytes": 52739,
+    "sha256": "67fe2b6fa986b50ab82d2784b84370c06b61a7e7bc91fd2ac76eb85c09e9d68b"
+  },
+  {
+    "file": "reference/build_scene.py",
+    "bytes": 14196,
+    "sha256": "4927bf00eb400787016e2e2b0b70bcdef492d3ad38742a9b0f09936adccd6990"
+  },
+  {
+    "file": "reference/crop-bed.png",
+    "bytes": 62384,
+    "sha256": "e2d0866ac4caf8432e975f26f604d02477c2e78faf555201fba2b53a0c38c6a0"
+  },
+  {
+    "file": "reference/crop-chair.png",
+    "bytes": 33196,
+    "sha256": "87776f36da8dd0a91cd9e2e33e7605125dbf9804acb5fdeacd26d118ce5bc938"
+  },
+  {
+    "file": "reference/crop-desk.png",
+    "bytes": 76306,
+    "sha256": "66ef916bdfe86698a3821e6f147a59d8b5f23707f749f6be8d09f31b3e98c1c0"
+  },
+  {
+    "file": "reference/illustrations-390.json",
+    "bytes": 3880,
+    "sha256": "82806d14e3fd74ebfceca73995ac1b2c209423a2a94feea1aba25ad5bb8b69bb"
+  },
+  {
+    "file": "reference/sources.json",
+    "bytes": 8033,
+    "sha256": "26a4c27f7eafaf256798c6325f23bedfd0d372c53b85badba4d3d94f4096d2b0"
+  },
+  {
+    "file": "reference/srgb.icc",
+    "bytes": 588,
+    "sha256": "8f12e199eeadbdb5a5dfc4058ee7bc58447aeb2c5f894e7d803190402e9e6760"
+  },
+  {
+    "file": "reference/svg-bed-0.png",
+    "bytes": 52978,
+    "sha256": "d2282ae8b1e11d8d6aa6175800e8685e5b615f878d7c40874cd231e6d88a72ad"
+  },
+  {
+    "file": "reference/svg-bed-0.svg",
+    "bytes": 19942,
+    "sha256": "ff2179e04e9de8ae3c89942ffd77b78ef5ed69d17fdf8346b2d4ccdd29877482"
+  },
+  {
+    "file": "reference/svg-bed-1.png",
+    "bytes": 45225,
+    "sha256": "a780bc3c3fcd715bbc582489b18fe1a7440efd9fff2dd9ac8e927485ca436690"
+  },
+  {
+    "file": "reference/svg-bed-1.svg",
+    "bytes": 19514,
+    "sha256": "ee9cc472ac0da28a1ec847e5ae2f34bdbc61bd64e60fdfb569f71d30ee61ad25"
+  },
+  {
+    "file": "reference/svg-bed-2.png",
+    "bytes": 45556,
+    "sha256": "51452205af6a152c39a10d78bd4ba97f96388fc67a3d36dc50c3b883e334571c"
+  },
+  {
+    "file": "reference/svg-bed-2.svg",
+    "bytes": 19975,
+    "sha256": "606e19fa75efee5a11b73d5cb28d9a3da4d7c774637894603cee4153321af86d"
+  },
+  {
+    "file": "reference/svg-bed-3.png",
+    "bytes": 52161,
+    "sha256": "d5d92c6f09987e4a4f9bf72a2b1e77dbc1546b79b020fbeac27f60cc52660ab5"
+  },
+  {
+    "file": "reference/svg-bed-3.svg",
+    "bytes": 19837,
+    "sha256": "c6def24d13d728624cf7b5472d259b609dd40fc403342ba6f1746e9f7063eb4e"
+  },
+  {
+    "file": "reference/svg-chair-0.png",
+    "bytes": 31015,
+    "sha256": "045162729bd0cc768343b95b776b2ca51342f19a9038441b656c992883a0fbee"
+  },
+  {
+    "file": "reference/svg-chair-0.svg",
+    "bytes": 12681,
+    "sha256": "4ca13e83f29e652a9fc9f368327bf23739666c02c70f893a9399ba0c8d8a2f6a"
+  },
+  {
+    "file": "reference/svg-chair-1.png",
+    "bytes": 30419,
+    "sha256": "4b81a22a43e891f11fbbf3a7ebb0822560d4046ec083d35c91dd919e78501085"
+  },
+  {
+    "file": "reference/svg-chair-1.svg",
+    "bytes": 12686,
+    "sha256": "eee5a0cee57dd0e655857fc4c926a32873487d6c2f08a0138913ae91f052714b"
+  },
+  {
+    "file": "reference/svg-chair-2.png",
+    "bytes": 30090,
+    "sha256": "cd4bb228c4d6b0cc55937beab85aa2ef9a58bde0534f63b8cef3db0b7c5c736f"
+  },
+  {
+    "file": "reference/svg-chair-2.svg",
+    "bytes": 12764,
+    "sha256": "d229847a0170b58cd8139f5285b759819a53d73adbb3b300c578b08ad14ed4b5"
+  },
+  {
+    "file": "reference/svg-chair-3.png",
+    "bytes": 31527,
+    "sha256": "528673c939b88d08691337d49086f0e4a212000d3106e54012b5aad0f5ed015d"
+  },
+  {
+    "file": "reference/svg-chair-3.svg",
+    "bytes": 12742,
+    "sha256": "239a6bbf59aa6cd9f110843283ef3dd67b4b94303e0d7be73bbfbad5e4b9e08a"
+  },
+  {
+    "file": "reference/svg-desk-0.png",
+    "bytes": 32544,
+    "sha256": "082e608dc45d75d0b07e62368ccff17772a9c261561b40a104113a9b85c12ba9"
+  },
+  {
+    "file": "reference/svg-desk-0.svg",
+    "bytes": 21709,
+    "sha256": "2a3be9f439b73cc4067667b6032644713e4c3206858cbe4e937bf5dcd2111e62"
+  },
+  {
+    "file": "reference/svg-desk-1.png",
+    "bytes": 32531,
+    "sha256": "6385afbf1c667ed514bf3a5691b3c2e382facb60c599d9d09f03f4803dadd117"
+  },
+  {
+    "file": "reference/svg-desk-1.svg",
+    "bytes": 22085,
+    "sha256": "0638618f8f8ea4c9d0bc6da4fe060a949fc51bc5c98ebd1f271cbfcfbe45ac36"
+  },
+  {
+    "file": "reference/svg-desk-2.png",
+    "bytes": 34060,
+    "sha256": "bd6291502a3e58206e5db3d0d1c673b8759e9a754757eeffd2097d0ea1760c1b"
+  },
+  {
+    "file": "reference/svg-desk-2.svg",
+    "bytes": 21780,
+    "sha256": "6a96df83f4f544ed6dbdc79fad582e7f33f01664c4272ae33d647797ab068c3a"
+  },
+  {
+    "file": "reference/svg-desk-3.png",
+    "bytes": 33812,
+    "sha256": "d97a6f67a51c70aff7703274670c1069ca42d7925f2f5af571de2ad09f181998"
+  },
+  {
+    "file": "reference/svg-desk-3.svg",
+    "bytes": 22290,
+    "sha256": "6316a489cda133967a98891aa65258de918eff6393505538a428a03934bca214"
+  },
+  {
+    "file": "reference/svg-monitors-0.png",
+    "bytes": 39747,
+    "sha256": "0931042353ab3640bc0aee4b576fe2cfd90792af6dc37f54b5e44fe9b7d01062"
+  },
+  {
+    "file": "reference/svg-monitors-0.svg",
+    "bytes": 8370,
+    "sha256": "324b9de5b4e99646c994e252e96ea716023d33e3c9348d1b845339a716b0a047"
+  },
+  {
+    "file": "reference/svg-monitors-1.png",
+    "bytes": 32657,
+    "sha256": "5b81aa4105eca6f4004351debfabc4030a3fda340e70beeef6765db614183e28"
+  },
+  {
+    "file": "reference/svg-monitors-1.svg",
+    "bytes": 6827,
+    "sha256": "d53c675b3e2c48d3fe766f6b34b9e5e151d6a6d619eecefcdc65b115cc991f89"
+  },
+  {
+    "file": "reference/svg-monitors-2.png",
+    "bytes": 32345,
+    "sha256": "61183318ad415594657020dfae0a28595795373ca2d601ab5066f9fa1c5eb698"
+  },
+  {
+    "file": "reference/svg-monitors-2.svg",
+    "bytes": 6664,
+    "sha256": "2a35033c5c1eee763bcf95291c0f970d2b233aa03eb5ae196b96bfd89e306164"
+  },
+  {
+    "file": "reference/svg-monitors-3.png",
+    "bytes": 40397,
+    "sha256": "8074930ab7ad4c5b508c3c9122fe96dea1785233f491bfef57ecb0afb232e0de"
+  },
+  {
+    "file": "reference/svg-monitors-3.svg",
+    "bytes": 8485,
+    "sha256": "e6d03bf9345d5cd53dbb1c355d31a8550cd64754a4a1af641f722e469c290eef"
+  },
+  {
+    "file": "reference/validate_assets.py",
+    "bytes": 3349,
+    "sha256": "fea4fddf2de0f9af052b96bad26a028bc7581676687791b6a1f3f7530fa2f18c"
+  },
+  {
+    "file": "reference/webp-chair-0.webp",
+    "bytes": 12306,
+    "sha256": "c087ebff1cfdd3221b500de84012a9a080125705b1af647f7df30c146c5a5979"
+  },
+  {
+    "file": "reference/webp-chair-1.webp",
+    "bytes": 10238,
+    "sha256": "f5051dfa9d517c7fb23093170b4ae9f40638ede5d1652be7c23054d8add3467b"
+  },
+  {
+    "file": "reference/webp-chair-2.webp",
+    "bytes": 10694,
+    "sha256": "b31be05a50f8606ccdac9a92251f1406ef21f36bef7590a967833dfa123626c4"
+  },
+  {
+    "file": "reference/webp-chair-3.webp",
+    "bytes": 11804,
+    "sha256": "122659ffb71699dfe3337c887516d60a7f928bf5fd64446b9c2c4bf82d934dc7"
+  },
+  {
+    "file": "scripts/build-bases.py",
+    "bytes": 4634,
+    "sha256": "cd09a26a5df4d1fd5b9f87d17d23e2455c50115849e7e4bc28652d264b2c13c2"
+  },
+  {
+    "file": "scripts/capture.py",
+    "bytes": 2395,
+    "sha256": "d165eead8329eac40c16f034b8c78ed138b9684e6256847a8d18be1b8015ee2f"
+  },
+  {
+    "file": "scripts/make-contact.py",
+    "bytes": 677,
+    "sha256": "7a8eb3103b14e284a45a1d525a531b7a55c18248aa3eaac47e1cc8360dd25d0b"
+  },
+  {
+    "file": "scripts/process.py",
+    "bytes": 4482,
+    "sha256": "ec4c3e17f56f58d6c49a73181d7316916d32af880c28194d2021293b6192800d"
+  },
+  {
+    "file": "scripts/validate.py",
+    "bytes": 1807,
+    "sha256": "5988261054495b2e7184e01921b21a3530c749ae1ec14a1878203e7aac4b305a"
+  },
+  {
+    "file": "bases/bed-0.png",
+    "bytes": 308585,
+    "sha256": "b92aac57aac65ee4416ad093c9fad8050c351aff4476f98c5b8a66056336fa36"
+  },
+  {
+    "file": "bases/bed-1.png",
+    "bytes": 278028,
+    "sha256": "6816f059234bc7dbef32a019c8bd3c50d12c52498d2df21d14bcd42e30820aeb"
+  },
+  {
+    "file": "bases/bed-2.png",
+    "bytes": 277966,
+    "sha256": "de408a8e9f2e43b64eb58b68db92655b24a3860317b5bc8f60fb69c32aac7e89"
+  },
+  {
+    "file": "bases/bed-3.png",
+    "bytes": 311805,
+    "sha256": "8ade0c59e5ae7a312ce620b4571c0be48880ceb94136572347d6f11d848be33c"
+  },
+  {
+    "file": "bases/bed-directions.png",
+    "bytes": 588072,
+    "sha256": "edd40d43e39b9bdae62ccb013380b3f2fb766544bf7d2749b441ed021262467a"
+  },
+  {
+    "file": "bases/bed.blend",
+    "bytes": 783252,
+    "sha256": "32b74a363ed702ff7d3fb0dae80cd53cd94b3b426b555b5c17d689fc7236bd22"
+  },
+  {
+    "file": "bases/chair-0.png",
+    "bytes": 234693,
+    "sha256": "48313fc125372bcb9264e3a7152d6572ab515b0c93dab14f17f6d24b20b6d9d2"
+  },
+  {
+    "file": "bases/chair-1.png",
+    "bytes": 220821,
+    "sha256": "ef640d0d5264439d496341c1c9c33f0ab1c260860a6800ac7f160b96289fa6c7"
+  },
+  {
+    "file": "bases/chair-2.png",
+    "bytes": 221311,
+    "sha256": "6a284632225cb086682df93a8fba0040b002361fa80457d1034f41153b65de4c"
+  },
+  {
+    "file": "bases/chair-3.png",
+    "bytes": 233961,
+    "sha256": "86bae7b61f3c32d9f36b82c5c4192b8331cb2048625c20c6789f024a0f6d3bea"
+  },
+  {
+    "file": "bases/chair-directions.png",
+    "bytes": 423113,
+    "sha256": "6c0e0fa9011f0993fc010577b1256dcaacfc173a31938b11547a2e4822dcb8a5"
+  },
+  {
+    "file": "bases/chair.blend",
+    "bytes": 639936,
+    "sha256": "c078cf38103b94d0ea76ee07b93ff3bb11cfad4a61cf2cf0238d6011cce79c20"
+  },
+  {
+    "file": "bases/desk-0.png",
+    "bytes": 307700,
+    "sha256": "bbe2509414f8b25fe7262049b180cc01d128aeb30c13953437068d0f7634458d"
+  },
+  {
+    "file": "bases/desk-1.png",
+    "bytes": 280355,
+    "sha256": "cc591d798daecafb5be7851daafbf3bf2edb9bc549a1aebc6787a86d51a9b18c"
+  },
+  {
+    "file": "bases/desk-2.png",
+    "bytes": 279281,
+    "sha256": "e360ce1331c90e75b3d7d3ab0a07e10701689f0505ff0f375bd19bfac7c2e6e1"
+  },
+  {
+    "file": "bases/desk-3.png",
+    "bytes": 309209,
+    "sha256": "ff403922faef1e560b81496c7740c4f5f2e683d2951e9ba85d771978e2023c1d"
+  },
+  {
+    "file": "bases/desk-directions.png",
+    "bytes": 575837,
+    "sha256": "31b30178cd1c11ac86f86ed46631c72e28482627201ec727c5a9859c918e668c"
+  },
+  {
+    "file": "bases/desk.blend",
+    "bytes": 705132,
+    "sha256": "8fc4418731b0af2e91f2d9a72111b54c9f57abe60462bc445545a3b16a0655ed"
+  }
+]

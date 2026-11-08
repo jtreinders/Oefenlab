@@ -1,0 +1,981 @@
+/* Waterlab — ijs, water en waterdamp (Nova NaSk 1-2 vmbo-KGT, hoofdstuk 3 Water).
+   Eén module: beelden (bekerglas op de brander, thermometer, faseovergangen, neerslag, fasebalk),
+   het temperatuur-tijddiagram, het vergrootglas, en de drie werkvormen Oefenen, Vrij proberen en Uitleg.
+   Het warmtemodel staat in warmte.js (met tests in bronnen/waterlab/tests/). */
+import {branderSVG} from '../../gedeeld/brander.js';
+import {maakWater, stap, M, vloeibaar, smeltpunt, KAMER, temperatuurBij, positieBij} from './warmte.js';
+
+/* ================= hulpjes ================= */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const klem = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const fmt = (x, d = 0) => { const s = (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace('.', ','); return /^-0(,0+)?$/.test(s) ? s.slice(1) : s.replace('-', '−'); };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const schud = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const INK = '#1d211c', GRIJS = '#5b6558';
+const APP = 'waterlab';
+const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) {} };
+const stil = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const vakKleur = () => getComputedStyle(document.body).getPropertyValue('--vak').trim() || '#c2410c';
+
+/* ================= gegevens ================= */
+const ONDERDELEN = [
+  {id: 'fasen', t: 'IJs, water, waterdamp', d: 'De drie fasen in de praktijk. Waarom een sneeuwkristal een zeshoek is.', ex: 'ijsblokje → vast'},
+  {id: 'neerslag', t: 'Neerslag', d: 'Regen, dauw, sneeuw, hagel, rijp en ijzel herkennen.', ex: 'rijp op het gras → vast'},
+  {id: 'thermo', t: 'De thermometer', d: 'Reservoir, stijgbuis en schaalverdeling. Waarom de vloeistof stijgt. Soorten thermometers.', ex: 'warmer → vloeistof zet uit'},
+  {id: 'schaal', t: 'Een schaal maken en aflezen', d: 'IJken met smeltend ijs en kokend water. Aflezen, ook onder 0 °C.', ex: '0 °C en 100 °C, tien gelijke stappen'},
+  {id: 'overgang', t: 'Zes faseovergangen', d: 'Smelten, stollen, verdampen, condenseren, rijpen en vervluchtigen. Ook bij het weer.', ex: 'dauw → condenseren'},
+  {id: 'koken', t: 'Water koken', d: 'Luchtbelletjes, dampbellen en koken bij 100 °C.', ex: 'dampbellen halen het oppervlak → koken'},
+  {id: 'punten', t: 'Kookpunt en smeltpunt', d: 'Stofeigenschappen, zout op de weg en het temperatuur-tijddiagram.', ex: 'vlak stuk = smelten of koken'},
+  {id: 'door', t: 'Alles door elkaar', d: 'Opgaven uit alle onderdelen door elkaar. Zo onthoud je het beter.', ex: ''},
+];
+const OVERGANGEN = [
+  {n: 'smelten', van: 'vast', naar: 'vloeibaar', w: 'erbij', vb: 'IJs smelt als de temperatuur boven 0 °C komt.'},
+  {n: 'stollen', van: 'vloeibaar', naar: 'vast', w: 'eraf', vb: 'Water bevriest tot ijs onder 0 °C. Bij water zeg je ook: bevriezen.'},
+  {n: 'verdampen', van: 'vloeibaar', naar: 'gas', w: 'erbij', vb: 'Een plas regenwater verdwijnt langzaam.'},
+  {n: 'condenseren', van: 'gas', naar: 'vloeibaar', w: 'eraf', vb: 'In een koude nacht ontstaan druppels op het gras: dauw.'},
+  {n: 'rijpen', van: 'gas', naar: 'vast', w: 'eraf', vb: 'Bij strenge kou ontstaan ijskristallen op takken: rijp.'},
+  {n: 'vervluchtigen', van: 'vast', naar: 'gas', w: 'erbij', vb: 'Een laag sneeuw verdwijnt langzaam, ook als het vriest.'},
+];
+const NEERSLAG = [
+  {n: 'regen', f: 'vloeibaar', b: 'druppels water die uit de wolken vallen', o: 'Waterdamp condenseert in de wolk tot druppels. Zijn ze zwaar genoeg, dan vallen ze.'},
+  {n: 'dauw', f: 'vloeibaar', b: 'kleine waterdruppeltjes die ’s ochtends op grassprieten en bladeren zitten', o: 'In een koele nacht condenseert waterdamp uit de lucht op het gras.'},
+  {n: 'sneeuw', f: 'vast', b: 'zeshoekige ijskristallen die uit de wolken dwarrelen', o: 'Hoog in een koude wolk rijpt waterdamp tot ijskristallen.'},
+  {n: 'hagel', f: 'vast', b: 'harde bolletjes ijs die uit een buienwolk vallen', o: 'Druppels gaan in een buienwolk op en neer en bevriezen laag voor laag.'},
+  {n: 'rijp', f: 'vast', b: 'heel veel kleine ijskristallen op takken en stengels', o: 'Bij strenge kou rijpt waterdamp direct tot ijskristallen.'},
+  {n: 'ijzel', f: 'vast', b: 'een glad laagje ijs dat ontstaat als zeer koude regen op bevroren grond valt', o: 'De regen stolt zodra hij de bevroren grond raakt.'},
+];
+const STOFFEN = [
+  {n: 'water', s: 0, k: 100}, {n: 'alcohol', s: -114, k: 78}, {n: 'kwik', s: -39, k: 357},
+  {n: 'aceton', s: -95, k: 56}, {n: 'zuurstof', s: -218, k: -183}, {n: 'stikstof', s: -210, k: -196},
+  {n: 'kalium', s: 63, k: 759}, {n: 'zwavel', s: 113, k: 445}, {n: 'tin', s: 232, k: 2602}, {n: 'lood', s: 327, k: 1749},
+];
+const DELEN = {
+  reservoir: ['reservoir', 'de ruimte onderin met een voorraad vloeistof'],
+  stijgbuis: ['stijgbuis', 'het smalle, doorzichtige buisje waarin de vloeistof stijgt en daalt'],
+  vloeistof: ['thermometervloeistof', 'de gekleurde vloeistof, meestal alcohol'],
+  schaal: ['schaalverdeling', 'de streepjes met getallen waarop je de temperatuur afleest'],
+};
+
+/* ================= toestand van het beeld ================= */
+const V = {
+  beeld: 'pan', houd: null, namen: true, loep: true, kijk: 'water', pauze: false, snel: 8,
+  th: {T: 20, Ts: 20, schaal: 'normaal', stapT: 10, min: -20, max: 110, p0: 40, p100: 220, merk0: null, merk100: null, verdeeld: false,
+       fout: null, licht: null, bad: null, soort: 'vloeistof', toonWaarde: true},
+  ov: {licht: null, naamVerborgen: false},
+  ns: {licht: null, namenVerborgen: false},
+  fb: {stof: STOFFEN[0], T: 20, verberg: false},
+  graf: {modus: 'live', curve: null, plateauNamen: true, verberg: false},
+};
+let S = maakWater('ijs');
+let plateau = {};
+const BELLEN = [], PLOF = [], WOLK = [];
+let luchtVoorraad = 1;
+function nieuwWater(soort) {
+  S = maakWater(soort); plateau = {}; BELLEN.length = 0; PLOF.length = 0; WOLK.length = 0;
+  luchtVoorraad = soort === 'water' || soort === 'ijs' || soort === 'ijs0' ? 1 : 0.15;
+}
+
+/* ================= beeld: bekerglas op de brander ================= */
+const G = {x0: 130, x1: 300, bodem: 286, top: 120};
+const ML_PER_PX = 250 / (G.bodem - G.top);            // glas van 250 mL
+const TH = {x: 246, top: 44, bol: 262, yMin: 238, yMax: 62};
+const tY = T => TH.yMin - (T + 20) / 130 * (TH.yMin - TH.yMax);
+const heeftWater = () => vloeibaar(S) > 0.5;
+function niveau() { const vol = heeftWater() ? vloeibaar(S) + S.ijs : 0; return G.bodem - vol / ML_PER_PX; }
+function ijsblokken() {
+  const f = S.ijs / M; if (f <= 0.002) return [];
+  const z = Math.cbrt(f) * 30, y = niveau(), alleenIjs = !heeftWater(), t = performance.now();
+  return [0, 1, 2, 3, 4].map(i => {
+    if (alleenIjs) { const rij = i < 4 ? 0 : 1; return {x: 148 + (i % 4) * 36 + (rij ? 20 : 0), y: G.bodem - z - (rij ? z + 2 : 0) - 2, z}; }
+    return {x: 150 + i * 30 + (i % 2 ? 4 : -2), y: y - z * 0.12 + Math.sin(t / 900 + i) * 1.2, z};
+  });
+}
+function nieuweBel(soort) {
+  const x = G.x0 + 12 + Math.random() * (G.x1 - G.x0 - 24);
+  if (soort === 'lucht') { const wand = Math.random() < .35;
+    return {soort, x: wand ? (Math.random() < .5 ? G.x0 + 3 : G.x1 - 3) : x, y: wand ? G.bodem - Math.random() * (G.bodem - niveau()) * .8 : G.bodem - 2, r: 1 + Math.random() * 1.2, vast: 2 + Math.random() * 5, vy: 0}; }
+  return {soort, x, y: G.bodem - 3, r: 1.5, groei: true, vy: 0, max: 4 + Math.random() * 2.5};
+}
+function bellenStap(dt) {
+  const lvl = niveau(), T = S.T, water = heeftWater();
+  if (water && T > 35 && T < 99.9 && luchtVoorraad > 0.05 && Math.random() < dt * (T - 35) / 12 * luchtVoorraad) { BELLEN.push(nieuweBel('lucht')); luchtVoorraad = Math.max(0, luchtVoorraad - 0.004); }
+  if (water && T >= 90 && S.gas && Math.random() < dt * (T >= 99.9 ? 14 : (T - 88) / 1.5)) BELLEN.push(nieuweBel('damp'));
+  for (let i = BELLEN.length - 1; i >= 0; i--) {
+    const b = BELLEN[i];
+    if (!water) { BELLEN.splice(i, 1); continue; }
+    if (b.soort === 'lucht') {
+      if (b.vast > 0) { b.vast -= dt; if (T >= 99.9) b.vast = 0; continue; }
+      b.vy = Math.min(40, b.vy + 60 * dt); b.y -= b.vy * dt; b.x += Math.sin(b.y / 9) * .2;
+      if (b.y <= lvl + 1) { PLOF.push({x: b.x, y: lvl, r: b.r, t: 0}); BELLEN.splice(i, 1); }
+    } else {
+      if (b.groei) { b.r += dt * 9; if (b.r > b.max) b.groei = false; continue; }
+      b.vy = Math.min(90, b.vy + 160 * dt); b.y -= b.vy * dt; b.x += Math.sin(b.y / 7) * .35;
+      if (T < 99.9) {                                      // in koeler water krimpt de dampbel en verdwijnt
+        const hoog = (G.bodem - b.y) / Math.max(1, G.bodem - lvl), grens = klem((T - 90) / 10) * .85;
+        if (hoog > grens * .6) b.r -= dt * 14;
+        if (b.r <= .4) { BELLEN.splice(i, 1); continue; }
+      } else b.r = Math.min(9, b.r + dt * 3);
+      if (b.y <= lvl + 1) { PLOF.push({x: b.x, y: lvl, r: b.r, t: 0}); BELLEN.splice(i, 1); if (T >= 99.9 && Math.random() < .3) WOLK.push({x: b.x, y: G.top - 22, r: 6 + Math.random() * 6, t: 0}); }
+    }
+  }
+  if (BELLEN.length > 160) BELLEN.splice(0, BELLEN.length - 160);
+  for (let i = PLOF.length - 1; i >= 0; i--) { PLOF[i].t += dt; if (PLOF[i].t > .35) PLOF.splice(i, 1); }
+  if (water && T >= 99.9 && S.gas && Math.random() < dt * 4) WOLK.push({x: G.x0 + 20 + Math.random() * (G.x1 - G.x0 - 40), y: G.top - 22, r: 7 + Math.random() * 7, t: 0});
+  for (let i = WOLK.length - 1; i >= 0; i--) { const w = WOLK[i]; w.t += dt; w.y -= dt * 28; w.r += dt * 7; w.x += Math.sin(w.t * 2 + i) * .3; if (w.t > 2.6) WOLK.splice(i, 1); }
+}
+let branderG = '', branderKey = '';
+function branderLaag() {
+  const key = String(S.gas);
+  if (key !== branderKey) { branderKey = key; branderG = branderSVG({lucht: .55, gas: S.gas ? 1 : 0, los: true, x: 215, y: 462, schaal: .6}); }
+  return branderG;
+}
+function lbl(x1, y1, x2, y2, t, anchor = 'start') {
+  if (!V.namen) return '';
+  return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2}" y2="${y2.toFixed ? y2.toFixed(1) : y2}" stroke="${GRIJS}" stroke-width="1"/><text x="${x2 + (anchor === 'start' ? 4 : -4)}" y="${(+y2 + 4).toFixed(1)}" font-size="12" text-anchor="${anchor}" fill="${INK}">${t}</text>`;
+}
+function tekenPan() {
+  const lvl = niveau(), water = heeftWater(), T = S.T;
+  let s = `<defs>
+    <linearGradient id="wtr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f7"/><stop offset="1" stop-color="#a9d1ef"/></linearGradient>
+    <linearGradient id="ijsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7ecf8"/></linearGradient>
+    <clipPath id="glasclip"><rect x="${G.x0}" y="${G.top - 60}" width="${G.x1 - G.x0}" height="${G.bodem - G.top + 60}"/></clipPath>
+    <clipPath id="loepclip"><circle cx="${LC.x}" cy="${LC.y}" r="${LC.r}"/></clipPath></defs>`;
+  s += branderLaag();
+  s += `<g stroke="${INK}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M110 300 L92 460 M320 300 L338 460"/></g>`;
+  s += `<rect x="98" y="292" width="234" height="8" rx="2" fill="#8e99a6" stroke="${INK}" stroke-width="1.4"/><path d="M112 296 h206" stroke="#c9d1d9" stroke-width="2" stroke-dasharray="3 3"/>`;
+  if (water) {
+    s += `<g clip-path="url(#glasclip)"><rect x="${G.x0}" y="${lvl.toFixed(1)}" width="${G.x1 - G.x0}" height="${(G.bodem - lvl).toFixed(1)}" fill="url(#wtr)"/>`;
+    const golf = T >= 99.9 && S.gas && !stil() ? 2.2 : .6, t = performance.now() / 260;
+    let d = `M${G.x0} ${lvl.toFixed(1)}`; for (let x = G.x0; x <= G.x1; x += 6) d += ` L${x} ${(lvl + Math.sin(x / 11 + t) * golf).toFixed(1)}`;
+    s += `<path d="${d}" stroke="#5c9fd1" stroke-width="1.6" fill="none"/></g>`;
+  }
+  if (S.zout) for (let i = 0; i < 26; i++) { const x = G.x0 + 8 + (i * 37) % (G.x1 - G.x0 - 16), y = G.bodem - 3 - (i * 13) % 7; s += `<rect x="${x}" y="${y}" width="3" height="3" fill="#fff" stroke="#8a95a3" stroke-width=".7"/>`; }
+  for (const b of ijsblokken()) s += `<rect x="${(b.x - b.z / 2).toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.z.toFixed(1)}" height="${b.z.toFixed(1)}" rx="${(b.z * .18).toFixed(1)}" fill="url(#ijsg)" stroke="#7fa9c9" stroke-width="1.3"/>`;
+  for (const b of BELLEN) {
+    if (b.soort === 'lucht') s += `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="#fff" stroke="#6f9cc2" stroke-width=".8"/>`;
+    else s += `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${Math.max(.3, b.r).toFixed(1)}" fill="#f4fbff" fill-opacity=".85" stroke="#4c86b8" stroke-width="1.1"/>`;
+  }
+  for (const p of PLOF) { const f = p.t / .35; s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.r + f * 6).toFixed(1)}" fill="none" stroke="#4c86b8" stroke-width="1" opacity="${(1 - f).toFixed(2)}"/>`; }
+  for (const w of WOLK) { const o = Math.min(1, w.t * 2) * (1 - w.t / 2.6) * .75; s += `<circle cx="${w.x.toFixed(1)}" cy="${w.y.toFixed(1)}" r="${w.r.toFixed(1)}" fill="#fff" stroke="#c9d4df" stroke-width=".6" opacity="${o.toFixed(2)}"/>`; }
+  s += `<path d="M${G.x0 - 4} ${G.top - 14} q-6 -6 -12 -4 M${G.x0} ${G.top - 16} L${G.x0} ${G.bodem} q0 6 6 6 L${G.x1 - 6} ${G.bodem + 6} q6 0 6 -6 L${G.x1} ${G.top - 16}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (let ml = 50; ml <= 200; ml += 50) { const y = G.bodem - ml / ML_PER_PX; s += `<line x1="${G.x0 + 4}" y1="${y}" x2="${G.x0 + 18}" y2="${y}" stroke="#8a95a3" stroke-width="1.2"/><text x="${G.x0 + 22}" y="${y + 4}" font-size="10" fill="${GRIJS}">${ml}</text>`; }
+  // thermometer in het glas
+  const kol = tY(klem(T, -20, 110));
+  s += `<rect x="${TH.x - 6}" y="${TH.top}" width="12" height="${TH.bol - TH.top}" rx="6" fill="#fbfdff" stroke="${INK}" stroke-width="1.6"/>`;
+  s += `<rect x="${TH.x - 2}" y="${kol.toFixed(1)}" width="4" height="${(TH.bol - kol).toFixed(1)}" fill="#d0342c"/><circle cx="${TH.x}" cy="${TH.bol + 4}" r="9" fill="#d0342c" stroke="${INK}" stroke-width="1.6"/>`;
+  for (let t = -20; t <= 110; t += 10) { const y = tY(t), groot = t % 50 === 0;
+    s += `<line x1="${TH.x + 6}" y1="${y}" x2="${TH.x + (groot ? 16 : 11)}" y2="${y}" stroke="${INK}" stroke-width="${groot ? 1.4 : 1}"/>`;
+    if (t % 20 === 0 || t === 100) s += `<text x="${TH.x + 19}" y="${y + 4}" font-size="10" fill="${INK}">${t < 0 ? '−' + (-t) : t}</text>`; }
+  s += `<text x="${TH.x + 19}" y="${TH.top + 4}" font-size="11" fill="${INK}">°C</text>`;
+  s += lbl(G.x0, G.bodem - 30, 70, G.bodem - 30, 'bekerglas', 'end') + lbl(TH.x, TH.top + 30, TH.x - 30, TH.top + 6, 'thermometer', 'end') + lbl(110, 296, 62, 320, 'gaasje', 'end') + lbl(100, 380, 62, 400, 'driepoot', 'end');
+  if (V.namen) {
+    if (water && T >= 99.9 && S.gas) s += `<text x="${G.x0 + 44}" y="${(lvl - 22).toFixed(1)}" font-size="11" fill="${GRIJS}">onzichtbare</text><text x="${G.x0 + 44}" y="${(lvl - 9).toFixed(1)}" font-size="11" fill="${GRIJS}">waterdamp</text><line x1="${G.x0 + 20}" y1="${G.top - 38}" x2="60" y2="${G.top - 62}" stroke="${GRIJS}" stroke-width="1"/><text x="8" y="${G.top - 80}" font-size="12" fill="${INK}">wolkje: kleine</text><text x="8" y="${G.top - 66}" font-size="12" fill="${INK}">waterdruppeltjes</text>`;
+    const lb = BELLEN.find(b => b.soort === 'lucht' && b.vast > 0), db = BELLEN.find(b => b.soort === 'damp' && !b.groei);
+    if (lb) s += lbl(lb.x, lb.y, 330, 248, 'luchtbelletje');
+    if (db) s += lbl(db.x, db.y, 330, 272, 'dampbel');
+    if (S.ijs > .5) { const b = ijsblokken()[3]; if (b) s += lbl(b.x + b.z / 2, b.y + b.z / 2, 330, b.y - 14, 'ijs'); }
+  }
+  if (V.loep) s += loep();
+  return s;
+}
+
+/* ================= vergrootglas met watermoleculen ================= */
+const LC = {x: 440, y: 150, r: 82}, HA = 15;
+const HEX = [];
+(function () { const seen = new Set();
+  for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) { const cx = i * HA * 1.5, cy = (j + (i & 1 ? .5 : 0)) * HA * Math.sqrt(3);
+    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, x = cx + HA * Math.cos(a), y = cy + HA * Math.sin(a), key = Math.round(x * 10) + ',' + Math.round(y * 10);
+      if (!seen.has(key) && Math.hypot(x, y) < LC.r / 1.45 + 4) { seen.add(key); HEX.push({x, y, k: k % 2}); } } } })();
+const BURES = []; for (let i = 0; i < HEX.length; i++) for (let j = i + 1; j < HEX.length; j++) if (Math.abs(Math.hypot(HEX[i].x - HEX[j].x, HEX[i].y - HEX[j].y) - HA) < 1) BURES.push([i, j]);
+const VL = Array.from({length: 26}, () => ({x: (Math.random() - .5) * 110, y: (Math.random() - .5) * 110, vx: 0, vy: 0, h: Math.random() * 6.28, w: (Math.random() - .5) * 2}));
+const GASM = Array.from({length: 4}, () => ({x: (Math.random() - .5) * 100, y: (Math.random() - .5) * 100, vx: Math.random() - .5, vy: Math.random() - .5, h: Math.random() * 6.28, w: (Math.random() - .5) * 4}));
+function molecuul(x, y, h, sch = 1) {
+  const d = 7.6 * sch, a = 104.5 / 2 * Math.PI / 180, p = [[x + Math.cos(h - a) * d, y + Math.sin(h - a) * d], [x + Math.cos(h + a) * d, y + Math.sin(h + a) * d]];
+  return p.map(([u, v]) => `<circle cx="${u.toFixed(1)}" cy="${v.toFixed(1)}" r="${(4.2 * sch).toFixed(1)}" fill="#f4f4f0" stroke="${INK}" stroke-width="1.2"/>`).join('') +
+    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6.6 * sch).toFixed(1)}" fill="#ef6a6a" stroke="${INK}" stroke-width="1.3"/>`;
+}
+function loepStap(dt) {
+  const v = Math.sqrt((S.T + 273) / 293);
+  for (const m of VL) { m.vx += (Math.random() - .5) * 60 * dt * v; m.vy += (Math.random() - .5) * 60 * dt * v; m.vx *= .96; m.vy *= .96;
+    m.x += m.vx * dt * 10; m.y += m.vy * dt * 10; m.h += m.w * dt * v; const r = Math.hypot(m.x, m.y);
+    if (r > LC.r - 10) { m.x *= (LC.r - 10) / r; m.y *= (LC.r - 10) / r; m.vx *= -.6; m.vy *= -.6; } }
+  for (let i = 0; i < VL.length; i++) for (let j = i + 1; j < VL.length; j++) { const a = VL[i], b = VL[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+    if (d < 17) { const f = (17 - d) / 2; a.x -= dx / d * f; a.y -= dy / d * f; b.x += dx / d * f; b.y += dy / d * f; } }
+  for (const m of GASM) { m.x += m.vx * dt * 110 * v; m.y += m.vy * dt * 110 * v; m.h += m.w * dt; const r = Math.hypot(m.x, m.y);
+    if (r > LC.r - 10) { const nx = m.x / r, ny = m.y / r, dot = m.vx * nx + m.vy * ny; m.vx -= 2 * dot * nx; m.vy -= 2 * dot * ny; m.x = nx * (LC.r - 11); m.y = ny * (LC.r - 11); } }
+}
+function loep() {
+  const t = performance.now() / 1000, T = S.T, water = heeftWater();
+  const ijsKijk = V.kijk === 'water' && S.ijs / (M - S.damp) > .5;
+  const doel = V.kijk === 'water' ? [196, Math.min(G.bodem - 20, niveau() + 25)] : [196, Math.max(G.top - 6, niveau() - 30)];
+  let s = `<line x1="${doel[0]}" y1="${doel[1].toFixed(1)}" x2="${(LC.x - LC.r * .7).toFixed(1)}" y2="${(LC.y + LC.r * .7).toFixed(1)}" stroke="#8a95a3" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="${doel[0]}" cy="${doel[1].toFixed(1)}" r="9" fill="none" stroke="#8a95a3" stroke-width="1.4"/>`;
+  s += `<circle cx="${LC.x}" cy="${LC.y}" r="${LC.r}" fill="${V.kijk === 'lucht' ? '#fbfdff' : ijsKijk ? '#eef6fc' : '#e2f0fa'}" stroke="${INK}" stroke-width="2.5"/><g clip-path="url(#loepclip)">`;
+  const tril = stil() ? 0 : klem((T + 40) / 60, .15, 1) * 1.6;
+  if (V.kijk === 'lucht') { if (water) for (const m of GASM.slice(0, T >= 99.9 ? 4 : T > 60 ? 2 : 1)) s += molecuul(LC.x + m.x, LC.y + m.y, m.h, .9); }
+  else if (ijsKijk) {
+    for (const [i, j] of BURES) { const a = HEX[i], b = HEX[j]; s += `<line x1="${(LC.x + a.x * 1.45).toFixed(1)}" y1="${(LC.y + a.y * 1.45).toFixed(1)}" x2="${(LC.x + b.x * 1.45).toFixed(1)}" y2="${(LC.y + b.y * 1.45).toFixed(1)}" stroke="#6f8aa3" stroke-width="1.5" stroke-dasharray="3 2.5"/>`; }
+    HEX.forEach((p, i) => { const x = LC.x + p.x * 1.45 + Math.sin(t * 9 + i * 1.7) * tril, y = LC.y + p.y * 1.45 + Math.cos(t * 8 + i * 2.3) * tril;
+      if (Math.hypot(x - LC.x, y - LC.y) < LC.r - 6) s += molecuul(x, y, p.k ? Math.PI / 6 : Math.PI * 7 / 6, .7); });
+  } else if (water || S.ijs > 0) for (const m of VL) s += molecuul(LC.x + m.x, LC.y + m.y, m.h, .85);
+  s += `</g><text x="${LC.x}" y="${LC.y + LC.r + 18}" font-size="12" text-anchor="middle" fill="${GRIJS}">${V.kijk === 'lucht' ? 'ingezoomd: boven het water' : ijsKijk ? 'ingezoomd: ijs' : 'ingezoomd: water'}</text>`;
+  if (V.namen && V.kijk === 'water' && ijsKijk) s += `<text x="${LC.x}" y="${LC.y + LC.r + 33}" font-size="11" text-anchor="middle" fill="${GRIJS}">vaste plaatsen, zeshoekig patroon</text>`;
+  return s;
+}
+
+/* ================= beeld: grote thermometer ================= */
+const BT = {x: 170, top: 40, bol: 392, vrij: 380};     // stijgbuis van y=380 (onder) tot y=56 (boven)
+const posY = p => BT.vrij - p * 1.35;                   // p in mm boven het reservoir
+function schaalPos(T) { const t = V.th; return positieBij(T, t.p0, t.p100); }
+function tekenThermo() {
+  const t = V.th, uit = [];
+  t.Ts += (t.T - t.Ts) * (stil() ? 1 : .12);
+  const kolY = posY(klem(schaalPos(t.Ts), 0, 240));
+  const licht = (k, d) => t.licht === k ? `<g fill="none" stroke="#f0b414" stroke-width="5" opacity=".85">${d}</g>` : '';
+  // bad onderaan
+  if (t.bad) {
+    uit.push(`<path d="M${BT.x - 70} ${BT.bol - 60} L${BT.x - 70} 450 q0 6 6 6 L${BT.x + 64} 456 q6 0 6 -6 L${BT.x + 70} ${BT.bol - 60}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`);
+    uit.push(`<rect x="${BT.x - 68}" y="${BT.bol - 40}" width="136" height="${456 - BT.bol + 40}" fill="${t.bad === 'kook' ? '#bfe0f5' : '#dcefff'}" opacity=".9"/>`);
+    if (t.bad === 'ijs') for (let i = 0; i < 7; i++) uit.push(`<rect x="${BT.x - 62 + (i * 19) % 120}" y="${BT.bol - 36 + (i * 23) % 50}" width="22" height="22" rx="4" fill="#fff" stroke="#7fa9c9" stroke-width="1.2"/>`);
+    if (t.bad === 'kook') for (let i = 0; i < 12; i++) { const y = 452 - ((performance.now() / 12 + i * 37) % 90); uit.push(`<circle cx="${BT.x - 55 + (i * 29) % 110}" cy="${y.toFixed(1)}" r="${3 + i % 3}" fill="#f4fbff" stroke="#4c86b8" stroke-width="1"/>`); }
+    if (V.namen) uit.push(`<text x="${BT.x}" y="468" font-size="12" text-anchor="middle" fill="${INK}">${t.bad === 'ijs' ? 'smeltend ijs' : t.bad === 'kook' ? 'kokend water' : 'lauw water'}</text>`);
+  }
+  // glas en vloeistof
+  uit.push(`<rect x="${BT.x - 11}" y="${BT.top}" width="22" height="${BT.bol - BT.top}" rx="11" fill="#f5fafe" stroke="${INK}" stroke-width="2"/>`);
+  uit.push(`<rect x="${BT.x - 4}" y="${kolY.toFixed(1)}" width="8" height="${(BT.bol - kolY).toFixed(1)}" fill="#d0342c"/>`);
+  uit.push(`<circle cx="${BT.x}" cy="${BT.bol + 14}" r="22" fill="#d0342c" stroke="${INK}" stroke-width="2"/>`);
+  uit.push(licht('reservoir', `<circle cx="${BT.x}" cy="${BT.bol + 14}" r="27"/>`) + licht('stijgbuis', `<rect x="${BT.x - 15}" y="${BT.top - 4}" width="30" height="${BT.bol - BT.top - 10}" rx="14"/>`) +
+    licht('vloeistof', `<rect x="${BT.x - 8}" y="${(kolY - 4).toFixed(1)}" width="16" height="${(BT.bol - kolY + 4).toFixed(1)}" rx="6"/>`) + licht('schaal', `<rect x="${BT.x + 14}" y="${BT.top + 6}" width="80" height="${BT.vrij - BT.top}" rx="8"/>`));
+  // schaal
+  const tekst = (x, y, s, sz = 13) => `<text x="${x}" y="${(y + 4).toFixed(1)}" font-size="${sz}" fill="${INK}" font-variant-numeric="tabular-nums">${s}</text>`;
+  const streep = (y, l, w = 1.3) => `<line x1="${BT.x + 12}" y1="${y.toFixed(1)}" x2="${BT.x + 12 + l}" y2="${y.toFixed(1)}" stroke="${INK}" stroke-width="${w}"/>`;
+  if (t.schaal === 'normaal' || t.schaal === 'fout') {
+    const lab = Math.max(t.stapT * (t.stapT === 1 ? 10 : t.stapT === 2 ? 5 : t.stapT === 5 ? 2 : 1), 10);
+    for (let T = Math.ceil(t.min / t.stapT) * t.stapT; T <= t.max + 1e-9; T += t.stapT) {
+      let p = schaalPos(T);
+      if (t.fout === 'ongelijk') p = schaalPos(T) + Math.sin(T / 13) * 9 * (T > 0 && T < 100 ? 1 : 0);
+      const y = posY(p), groot = Math.abs(T % lab) < 1e-9;
+      uit.push(streep(y, groot ? 20 : t.stapT < 10 && Math.abs(T % (lab / 2)) < 1e-9 ? 14 : 10, groot ? 1.6 : 1));
+      if (groot) { const shown = t.fout === 'verschoven' ? T + 10 : T; uit.push(tekst(BT.x + 38, y, shown < 0 ? '−' + (-shown) : shown)); }
+    }
+    uit.push(tekst(BT.x + 38, BT.top - 2, '°C'));
+  } else if (t.schaal === 'blanco') {
+    if (t.merk0 != null) uit.push(`<line x1="${BT.x - 30}" y1="${posY(t.merk0)}" x2="${BT.x + 40}" y2="${posY(t.merk0)}" stroke="#2766ad" stroke-width="3"/>` + tekst(BT.x + 46, posY(t.merk0), '0 °C'));
+    if (t.merk100 != null) uit.push(`<line x1="${BT.x - 30}" y1="${posY(t.merk100)}" x2="${BT.x + 40}" y2="${posY(t.merk100)}" stroke="#2766ad" stroke-width="3"/>` + tekst(BT.x + 46, posY(t.merk100), '100 °C'));
+    if (t.verdeeld && t.merk0 != null && t.merk100 != null) for (let i = 1; i < 10; i++) { const p = t.merk0 + (t.merk100 - t.merk0) * i / 10; uit.push(streep(posY(p), i === 5 ? 18 : 12) + tekst(BT.x + 46, posY(p), i * 10, 12)); }
+    if (t.toonWaarde) uit.push(`<line x1="${BT.x - 18}" y1="${kolY.toFixed(1)}" x2="${BT.x - 4}" y2="${kolY.toFixed(1)}" stroke="#17703f" stroke-width="2"/>`);
+  }
+  if (t.licht === 'schaal' || t.licht === 'stijgbuis' || t.licht === 'reservoir' || t.licht === 'vloeistof') {}
+  if (V.namen && t.toonDelen) {
+    uit.push(lbl(BT.x - 22, BT.bol + 14, 132, BT.bol + 14, 'reservoir', 'end') + lbl(BT.x - 11, 120, 132, 110, 'stijgbuis', 'end') +
+      lbl(BT.x - 4, Math.min(BT.bol - 30, kolY + 40), 132, Math.min(BT.bol - 60, kolY + 30), 'vloeistof', 'end') + lbl(BT.x + 40, 200, 300, 160, 'schaalverdeling'));
+  }
+  // andere soorten thermometers
+  if (t.soort && t.soort !== 'vloeistof') uit.push(andereThermometer(t.soort, t.T));
+  if (t.toonWaarde && t.schaal === 'normaal' && !t.fout) uit.push(`<text x="${BT.x + 120}" y="40" font-size="13" fill="${GRIJS}">${V.namen ? '' : ''}</text>`);
+  return uit.join('');
+}
+function andereThermometer(soort, T) {
+  const x = 400, y = 240; let s = `<g>`;
+  if (soort === 'oven') {
+    const a = -210 + klem(T, 0, 300) / 300 * 240;
+    s += `<circle cx="${x}" cy="${y}" r="70" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
+    for (let v = 0; v <= 300; v += 50) { const r = (-210 + v / 300 * 240) * Math.PI / 180; s += `<line x1="${x + Math.cos(r) * 56}" y1="${y + Math.sin(r) * 56}" x2="${x + Math.cos(r) * 66}" y2="${y + Math.sin(r) * 66}" stroke="${INK}" stroke-width="2"/><text x="${(x + Math.cos(r) * 43).toFixed(1)}" y="${(y + Math.sin(r) * 43 + 4).toFixed(1)}" font-size="11" text-anchor="middle">${v}</text>`; }
+    const r = a * Math.PI / 180; s += `<line x1="${x}" y1="${y}" x2="${(x + Math.cos(r) * 52).toFixed(1)}" y2="${(y + Math.sin(r) * 52).toFixed(1)}" stroke="#d0342c" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="${INK}"/>`;
+    s += `<text x="${x}" y="${y + 100}" font-size="13" text-anchor="middle">oventhermometer: met een wijzer</text>`;
+  } else if (soort === 'koorts') {
+    s += `<rect x="${x - 22}" y="${y - 110}" width="44" height="200" rx="20" fill="#eef3f8" stroke="${INK}" stroke-width="2.5"/><rect x="${x - 6}" y="${y + 90}" width="12" height="40" rx="6" fill="#c3cbd4" stroke="${INK}" stroke-width="2"/>`;
+    s += `<rect x="${x - 16}" y="${y - 80}" width="32" height="56" rx="4" fill="#cfe8c8" stroke="${INK}" stroke-width="1.5"/><text x="${x}" y="${y - 46}" font-size="13" text-anchor="middle" font-family="Share Tech Mono, monospace" transform="rotate(-90 ${x} ${y - 52})">${fmt(klem(T, 32, 42), 1)}</text>`;
+    s += `<text x="${x}" y="${y + 150}" font-size="13" text-anchor="middle">koortsthermometer: elektronisch</text>`;
+  } else if (soort === 'bimetaal') {
+    const buig = klem((T - 20) / 100, -.5, 1) * 50;
+    s += `<rect x="${x - 70}" y="${y - 60}" width="16" height="120" fill="#8e99a6" stroke="${INK}" stroke-width="1.5"/>`;
+    s += `<path d="M${x - 54} ${y - 4} Q${x + 10} ${y - 4 - buig * .3} ${x + 70} ${y - 4 - buig}" fill="none" stroke="#c98a4a" stroke-width="7"/>`;
+    s += `<path d="M${x - 54} ${y + 4} Q${x + 10} ${y + 4 - buig * .3} ${x + 70} ${y + 4 - buig}" fill="none" stroke="#a9b4bf" stroke-width="7"/>`;
+    if (V.namen) s += `<text x="${x + 76}" y="${y - buig - 8}" font-size="11">koper</text><text x="${x + 76}" y="${y - buig + 14}" font-size="11">ijzer</text>`;
+    s += `<text x="${x}" y="${y + 90}" font-size="13" text-anchor="middle">bimetaal: buigt bij verwarmen</text>`;
+  }
+  return s + `</g>`;
+}
+
+/* ================= beeld: zes faseovergangen ================= */
+const KNOOP = {vast: [92, 392], vloeibaar: [448, 392], gas: [270, 92]};
+function tekenOvergang() {
+  const ov = V.ov; let s = `<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+  const kleur = w => w === 'erbij' ? '#c2410c' : '#2766ad';
+  OVERGANGEN.forEach((o, i) => {
+    const [x1, y1] = KNOOP[o.van], [x2, y2] = KNOOP[o.naar];
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, sch = 24;
+    const sx = x1 + dx / L * 62 + nx * sch, sy = y1 + dy / L * 62 + ny * sch, ex = x2 - dx / L * 62 + nx * sch, ey = y2 - dy / L * 62 + ny * sch;
+    const cx = (sx + ex) / 2 + nx * 22, cy = (sy + ey) / 2 + ny * 22, licht = ov.licht === i;
+    s += `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${kleur(o.w)}" stroke-width="${licht ? 6 : 3}" marker-end="url(#pijl)" opacity="${ov.licht == null || licht ? 1 : .35}"/>`;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, binnen = nx * (270 - mx) + ny * (300 - my) > 0;
+    const lx = binnen ? mx : cx + nx * 16, ly = binnen ? my : cy + ny * 16;   // binnenste pijl: naam tussen de twee pijlen
+    if (V.namen && !(ov.naamVerborgen && licht)) {
+      s += `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" font-size="${licht ? 16 : 13}" font-weight="${licht ? 700 : 400}" text-anchor="middle" fill="${INK}" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${ov.licht == null || licht ? 1 : .45}">${o.n}</text>`;
+    } else if (ov.naamVerborgen && licht) { s += `<text x="${lx.toFixed(1)}" y="${(ly + 6).toFixed(1)}" font-size="20" font-weight="700" text-anchor="middle" fill="${INK}">?</text>`; }
+  });
+  // knopen
+  const [vx, vy] = KNOOP.vast, [lx, ly] = KNOOP.vloeibaar, [gx, gy] = KNOOP.gas;
+  s += `<circle cx="${vx}" cy="${vy}" r="56" fill="#eef6fc" stroke="${INK}" stroke-width="2"/><rect x="${vx - 22}" y="${vy - 30}" width="44" height="44" rx="8" fill="#fff" stroke="#7fa9c9" stroke-width="2"/><text x="${vx}" y="${vy + 36}" font-size="15" font-weight="700" text-anchor="middle">vast</text>`;
+  s += `<circle cx="${lx}" cy="${ly}" r="56" fill="#e2f0fa" stroke="${INK}" stroke-width="2"/><path d="M${lx} ${ly - 34} C${lx + 18} ${ly - 10} ${lx + 20} ${ly + 6} ${lx} ${ly + 10} C${lx - 20} ${ly + 6} ${lx - 18} ${ly - 10} ${lx} ${ly - 34}Z" fill="#a9d1ef" stroke="#4c86b8" stroke-width="2"/><text x="${lx}" y="${ly + 36}" font-size="15" font-weight="700" text-anchor="middle">vloeibaar</text>`;
+  s += `<circle cx="${gx}" cy="${gy}" r="56" fill="#fbfdff" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  [[-22, -20], [16, -26], [-6, 0], [24, 6]].forEach(([dx, dy], i) => s += molecuul(gx + dx, gy + dy, i * 1.7, .7));
+  s += `<text x="${gx}" y="${gy + 36}" font-size="15" font-weight="700" text-anchor="middle">gas</text>`;
+  if (V.namen) s += `<text x="20" y="455" font-size="12" fill="#c2410c">━ warmte erbij</text><text x="140" y="455" font-size="12" fill="#2766ad">━ warmte eraf</text>`;
+  return s;
+}
+
+/* ================= beeld: neerslag ================= */
+function neerslagIcoon(n, x, y) {
+  let s = '';
+  if (n === 'regen') { s += `<path d="M${x - 40} ${y - 30} q10 -26 36 -18 q14 -20 36 -4 q24 0 18 22 z" fill="#d4dbe3" stroke="${INK}" stroke-width="1.5"/>`; for (let i = 0; i < 6; i++) s += `<path d="M${x - 30 + i * 12} ${y - 6 + (i % 2) * 10} l-4 12" stroke="#2766ad" stroke-width="2.5" stroke-linecap="round"/>`; }
+  if (n === 'dauw') { s += `<path d="M${x - 50} ${y + 34} h100" stroke="#3f7a2a" stroke-width="3"/>`; for (let i = 0; i < 5; i++) s += `<path d="M${x - 40 + i * 20} ${y + 34} q${4 - i} -30 ${i % 2 ? 10 : -8} -52" fill="none" stroke="#3f7a2a" stroke-width="3"/>`; [[-30, 0], [-6, -10], [14, 4], [32, -14]].forEach(([dx, dy]) => s += `<circle cx="${x + dx}" cy="${y + dy}" r="4" fill="#a9d1ef" stroke="#2766ad" stroke-width="1.2"/>`); }
+  if (n === 'sneeuw') { for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, ex = x + Math.cos(a) * 34, ey = y + Math.sin(a) * 34; s += `<line x1="${x}" y1="${y}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#2766ad" stroke-width="3" stroke-linecap="round"/>`;
+      for (const f of [.55, .8]) { const bx = x + Math.cos(a) * 34 * f, by = y + Math.sin(a) * 34 * f; for (const z of [-1, 1]) { const b = a + z * .7; s += `<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${(bx + Math.cos(b) * 9).toFixed(1)}" y2="${(by + Math.sin(b) * 9).toFixed(1)}" stroke="#2766ad" stroke-width="2" stroke-linecap="round"/>`; } } } }
+  if (n === 'hagel') { [[-24, -10, 11], [10, -20, 9], [24, 12, 12], [-8, 18, 8]].forEach(([dx, dy, r]) => s += `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#f2f8fc" stroke="#6f8aa3" stroke-width="2"/><circle cx="${x + dx}" cy="${y + dy}" r="${r * .5}" fill="none" stroke="#a9bccd" stroke-width="1"/>`); }
+  if (n === 'rijp') { s += `<path d="M${x - 50} ${y + 20} q40 -20 100 -40 M${x - 10} ${y + 6} q10 -20 4 -40 M${x + 20} ${y - 4} q16 0 26 18" fill="none" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"/>`; for (let i = 0; i < 18; i++) { const t = i / 18, px = x - 46 + t * 96, py = y + 18 - t * 38; s += `<path d="M${px.toFixed(1)} ${py.toFixed(1)} l${(i % 3 - 1) * 3} -7 m0 0 l3 -4 m-3 4 l-3 -4" stroke="#9fb3c4" stroke-width="1.6" fill="none"/>`; } }
+  if (n === 'ijzel') { s += `<rect x="${x - 54}" y="${y + 10}" width="108" height="24" fill="#8a7f72"/><rect x="${x - 54}" y="${y + 2}" width="108" height="9" fill="#d7ecf8" stroke="#6f9cc2" stroke-width="1.5"/><path d="M${x - 40} ${y + 6} l20 0 M${x + 6} ${y + 5} l26 0" stroke="#fff" stroke-width="2"/>`; for (let i = 0; i < 4; i++) s += `<path d="M${x - 30 + i * 20} ${y - 40 + (i % 2) * 8} l-3 10" stroke="#2766ad" stroke-width="2.5" stroke-linecap="round"/>`; }
+  return s;
+}
+function tekenNeerslag() {
+  let s = '';
+  NEERSLAG.forEach((n, i) => {
+    const kx = 20 + (i % 3) * 172, ky = 20 + Math.floor(i / 3) * 220, licht = V.ns.licht === i;
+    s += `<rect x="${kx}" y="${ky}" width="160" height="200" rx="12" fill="${licht ? '#fff7e0' : '#fff'}" stroke="${licht ? '#f0b414' : '#c9d4df'}" stroke-width="${licht ? 4 : 1.5}" opacity="${V.ns.licht == null || licht ? 1 : .45}"/>`;
+    s += `<g opacity="${V.ns.licht == null || licht ? 1 : .45}">${neerslagIcoon(n.n, kx + 80, ky + 90)}</g>`;
+    if (V.namen && !V.ns.namenVerborgen) s += `<text x="${kx + 80}" y="${ky + 172}" font-size="17" font-weight="700" text-anchor="middle">${n.n}</text><text x="${kx + 80}" y="${ky + 190}" font-size="12" text-anchor="middle" fill="${GRIJS}">${n.f}</text>`;
+    else if (licht) s += `<text x="${kx + 80}" y="${ky + 180}" font-size="22" font-weight="700" text-anchor="middle">?</text>`;
+  });
+  return s;
+}
+
+/* ================= beeld: fasebalk (smeltpunt en kookpunt van een stof) ================= */
+function tekenFasebalk() {
+  const f = V.fb, st = f.stof, lo = Math.min(st.s - 60, f.T - 20), hi = Math.max(st.k + 60, f.T + 20);
+  const y = T => 430 - (T - lo) / (hi - lo) * 390, x = 230;
+  let s = '';
+  const zone = (a, b, kl, naam) => { const y1 = y(b), y2 = y(a); s += `<rect x="${x - 40}" y="${y1.toFixed(1)}" width="80" height="${(y2 - y1).toFixed(1)}" fill="${kl}"/>`; if (!f.verberg) s += `<text x="${x}" y="${((y1 + y2) / 2 + 5).toFixed(1)}" font-size="15" font-weight="700" text-anchor="middle">${naam}</text>`; };
+  zone(lo, st.s, f.verberg ? '#f3f5f8' : '#e6f1fa', 'vast'); zone(st.s, st.k, f.verberg ? '#eef1f5' : '#cfe6f7', 'vloeibaar'); zone(st.k, hi, f.verberg ? '#f7f8fa' : '#fbfdff', 'gas');
+  s += `<rect x="${x - 40}" y="40" width="80" height="390" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  for (const [T, naam] of [[st.s, 'smeltpunt'], [st.k, 'kookpunt']]) s += `<line x1="${x - 52}" y1="${y(T)}" x2="${x + 52}" y2="${y(T)}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 3"/><text x="${x + 60}" y="${y(T) + 5}" font-size="14">${naam}: ${fmt(T)} °C</text>`;
+  const ty = y(f.T); s += `<path d="M${x - 70} ${ty} l-14 -8 v16 z" fill="#d0342c"/><text x="${x - 90}" y="${ty + 5}" font-size="15" font-weight="700" text-anchor="end">${fmt(f.T)} °C</text>`;
+  s += `<text x="${x}" y="28" font-size="16" font-weight="700" text-anchor="middle">${st.n}</text>`;
+  return s;
+}
+
+/* ================= het diagram ================= */
+const D = {x0: 46, x1: 528, y0: 160, y1: 14};
+function tekenGrafiek() {
+  const g = V.graf;
+  $('#diagramvak').hidden = g.verberg;
+  if (g.verberg) return;
+  let pts, tMax, lo = -20, hi = 110, nu = null;
+  if (g.modus === 'vast' && g.curve) { pts = g.curve.pts; tMax = g.curve.tMax; lo = g.curve.lo; hi = g.curve.hi; }
+  else { pts = S.hist.concat([[S.tijd, S.T]]); tMax = Math.max(600, Math.ceil((S.tijd + 60) / 300) * 300); nu = [S.tijd, S.T]; }
+  const X = t => D.x0 + t / tMax * (D.x1 - D.x0), Y = T => D.y0 - (T - lo) / (hi - lo) * (D.y0 - D.y1);
+  const stapT = (hi - lo) > 200 ? 50 : 20;
+  let s = `<g font-size="11" fill="${GRIJS}">`;
+  for (let T = Math.ceil(lo / stapT) * stapT; T <= hi; T += stapT) { const yy = Y(T), sterk = g.modus === 'live' && (T === 0 || T === 100);
+    s += `<line x1="${D.x0}" y1="${yy}" x2="${D.x1}" y2="${yy}" stroke="${sterk ? '#b9c4d0' : '#e5eaf0'}" stroke-width="1" ${sterk ? 'stroke-dasharray="4 3"' : ''}/><text x="${D.x0 - 6}" y="${yy + 4}" text-anchor="end">${T < 0 ? '−' + (-T) : T}</text>`; }
+  const stapM = Math.max(1, Math.round(tMax / 60 / 8));
+  for (let m = 0; m < tMax / 60; m += stapM) s += `<text x="${X(m * 60)}" y="${D.y0 + 16}" text-anchor="middle">${m}</text>`;
+  s += `<text x="${D.x0 - 6}" y="${D.y1 - 2}" text-anchor="end">°C</text><text x="${D.x1}" y="${D.y0 - 6}" text-anchor="end">tijd (min) →</text></g>`;
+  s += `<line x1="${D.x0}" y1="${D.y0}" x2="${D.x1}" y2="${D.y0}" stroke="${INK}" stroke-width="1.4"/><line x1="${D.x0}" y1="${D.y0}" x2="${D.x0}" y2="${D.y1}" stroke="${INK}" stroke-width="1.4"/>`;
+  if (pts.length > 1) s += `<polyline points="${pts.map(([t, T]) => `${X(t).toFixed(1)},${Y(T).toFixed(1)}`).join(' ')}" fill="none" stroke="${vakKleur()}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if (nu) s += `<circle cx="${X(nu[0]).toFixed(1)}" cy="${Y(nu[1]).toFixed(1)}" r="4" fill="#d0342c" stroke="${INK}" stroke-width="1"/>`;
+  if (g.modus === 'live' && g.plateauNamen) for (const T of Object.keys(plateau).map(Number)) { const p = plateau[T]; if (p.eind - p.begin > 40) {
+    const naam = T >= 99 ? 'koken' : 'smelten', xx = (X(p.begin) + X(p.eind)) / 2;
+    s += `<text x="${xx}" y="${T >= 99 ? Y(T) + 16 : Y(T) - 7}" font-size="12" text-anchor="middle" fill="${INK}" font-weight="700">${naam}: ${fmt(T)} °C</text>`; } }
+  $('#grafiek').innerHTML = s;
+}
+function volgPlateau() { for (const T of [smeltpunt(S), 100]) if (Math.abs(S.T - T) < .02) { const p = plateau[T] || (plateau[T] = {begin: S.tijd, eind: S.tijd}); p.eind = S.tijd; } }
+/* curve voor een vast diagram: opwarmen van een stof met smeltpunt s en kookpunt k */
+function maakCurve(st, {begin, eind} = {}) {
+  const lo = begin ?? Math.floor((st.s - 30) / 10) * 10, hi = eind ?? Math.ceil((st.k + 20) / 10) * 10;
+  const pts = [[0, lo]]; let t = 0;
+  const op = (a, b, sn) => { t += (b - a) / sn; pts.push([t, b]); };
+  op(lo, st.s, 1.2); t += 90; pts.push([t, st.s]); op(st.s, st.k, .5); t += 160; pts.push([t, st.k]); op(st.k, hi, 1.5);
+  return {pts, tMax: Math.ceil(t / 60) * 60 + 60, lo: Math.min(lo, -20), hi: Math.max(hi, st.k + 10)};
+}
+
+/* ================= bijschrift ================= */
+let CAP = null;   // vast bijschrift (bij een vraag of een uitlegstap); null = automatisch
+function panTekst() {
+  const T = S.T;
+  if (!heeftWater()) return ['IJs', `Vast water. De temperatuur van het ijs stijgt tot ${fmt(smeltpunt(S))} °C.`];
+  if (S.droog && !S.gas) return ['Brander uit', 'Er is bijna geen water meer. Daarom is de brander uitgezet. Kies Opnieuw.'];
+  if (S.ijs > .5) return S.zout ? ['IJs met zout', 'Zout maakt het smeltpunt lager. Het ijs smelt en haalt de warmte uit het mengsel zelf: de temperatuur zakt onder 0 °C.']
+    : ['IJs smelt bij 0 °C', S.gas ? 'Het ijs smelt. De temperatuur blijft 0 °C tot al het ijs gesmolten is. Het ijs drijft.' : 'IJs en water. Zonder brander smelt het ijs langzaam.'];
+  if (T >= 99.9 && S.gas) return ['Het water kookt bij 100 °C', 'Dampbellen komen boven en barsten. De temperatuur blijft 100 °C zolang het water kookt.'];
+  if (T >= 90 && S.gas) return ['Bijna 100 °C', 'Onderin ontstaan dampbellen. Ze verdwijnen voordat ze het oppervlak halen.'];
+  if (T > 35 && BELLEN.some(b => b.soort === 'lucht')) return ['Luchtbelletjes', 'Er ontstaan kleine luchtbelletjes. De lucht gaat uit het water. Het water kookt nog niet.'];
+  return ['Vloeibaar water', S.gas ? 'Het water wordt warmer.' : T > KAMER + 1 ? 'Het water koelt langzaam af.' : T < KAMER - 1 ? 'Het water warmt langzaam op tot kamertemperatuur.' : 'Water op kamertemperatuur.'];
+}
+function tekenCaption() {
+  if (CAP) { $('#caption').innerHTML = CAP.html || `<div class="f">${CAP[0]}</div><div class="hand">${CAP[1]}</div>`; return; }
+  if (V.beeld !== 'pan') return;
+  const [f, t] = panTekst();
+  $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>
+   <div class="meter"><span>temperatuur <b>${fmt(S.T)} °C</b></span><span>ijs <b>${fmt(S.ijs)} g</b></span><span>water <b>${fmt(vloeibaar(S))} g</b></span><span>verdampt <b>${fmt(S.damp)} g</b></span></div>`;
+}
+function zetCaption(f, t) { CAP = f == null ? null : [f, t]; tekenCaption(); }
+
+/* ================= animatielus ================= */
+let vorige = performance.now(), capT = 0, vraagGeluk = 0;
+function tekenScene() {
+  const svg = $('#scene');
+  const html = V.beeld === 'pan' ? tekenPan() : V.beeld === 'thermo' ? tekenThermo() : V.beeld === 'overgang' ? tekenOvergang() : V.beeld === 'neerslag' ? tekenNeerslag() : tekenFasebalk();
+  svg.innerHTML = html;
+  svg.setAttribute('aria-label', ({pan: 'Bekerglas met water op een driepoot boven een brander, met een thermometer. ' + panTekst().join('. '),
+    thermo: 'Vloeistofthermometer', overgang: 'Schema van de drie fasen met de zes faseovergangen', neerslag: 'Zes soorten neerslag', fasebalk: 'Smeltpunt en kookpunt van ' + V.fb.stof.n})[V.beeld]);
+}
+function lus(nu) {
+  const dt = Math.min(.05, (nu - vorige) / 1000); vorige = nu;
+  if (!V.pauze && !document.hidden) {
+    if (V.beeld === 'pan') {
+      if (V.houd == null) { stap(S, dt * V.snel); volgPlateau(); } else S.T = V.houd;
+      if (!stil()) { bellenStap(dt); loepStap(dt); }
+      tekenScene(); tekenGrafiek();
+      capT += dt; if (capT > .25) { capT = 0; tekenCaption(); haak(); }
+    } else if (V.beeld === 'thermo') { tekenScene(); }
+  }
+  requestAnimationFrame(lus);
+}
+let haken = [];   // functies die af en toe kijken of iets gebeurd is (voorspellen)
+function haak() { haken.forEach(f => f()); }
+function zetBeeld(b, opt = {}) {
+  V.beeld = b; CAP = null; V.houd = null;
+  V.graf.verberg = !(b === 'pan' || opt.grafiek);
+  if (opt.grafiek) { V.graf.modus = 'vast'; V.graf.curve = opt.grafiek; } else V.graf.modus = 'live';
+  $('#diagramvak').classList.toggle('verberg-mobiel', !opt.grafiek);
+  document.querySelector('#loep').hidden = b !== 'pan';
+  document.querySelector('#snel').hidden = b !== 'pan';
+  tekenScene(); tekenGrafiek(); tekenCaption();
+}
+
+/* ================= tabbladen ================= */
+let TAB = lees('tab', 'vrij'), OND = lees('onderdeel', 'fasen');
+const par = new URLSearchParams(location.search);
+if (['oefen', 'vrij', 'uitleg'].includes(par.get('tab'))) TAB = par.get('tab');
+if (ONDERDELEN.some(o => o.id === par.get('onderdeel'))) OND = par.get('onderdeel');
+if (!ONDERDELEN.some(o => o.id === OND)) OND = 'fasen';
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
+document.querySelector('nav.tabs').addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const bs = [...document.querySelectorAll('nav.tabs button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
+  const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); kiesTab(n.dataset.tab);
+});
+function kiesTab(t) { TAB = t; bewaar('tab', t); stopSpeel(); haken = [];
+  document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t)));
+  if (t === 'uitleg') { if (OND === 'door') OND = 'fasen'; zetWalk(); } else render(); }
+function render() {
+  document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q);
+  $('#score').hidden = !(TAB === 'oefen' && Q);
+  ({oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg})[TAB]();
+}
+function kiesOnderdeelSelect(huidig, opties = ONDERDELEN.filter(o => o.id !== 'door')) {
+  return `<label class="small" for="ondkies">Onderdeel</label><select id="ondkies">${opties.map((o, i) => `<option value="${o.id}" ${o.id === huidig ? 'selected' : ''}>${i + 1}. ${o.t}</option>`).join('')}</select>`;
+}
+function bindOnderdeel(fn) { const el = $('#ondkies'); if (el) el.onchange = e => { OND = e.target.value; bewaar('onderdeel', OND); fn(); }; }
+function ondNav(fn) {
+  const lijst = ONDERDELEN.filter(o => o.id !== 'door'), i = lijst.findIndex(o => o.id === OND);
+  const v = lijst[i - 1], n = lijst[i + 1];
+  return `<div class="actions" style="justify-content:space-between;margin-top:4px">${v ? `<button type="button" class="btn sec" id="ondvor">← ${i}. ${v.t}</button>` : '<span></span>'}${n ? `<button type="button" class="btn" id="ondvol">${i + 2}. ${n.t} →</button>` : ''}</div>`;
+}
+function bindNav(fn) {
+  const lijst = ONDERDELEN.filter(o => o.id !== 'door'), i = lijst.findIndex(o => o.id === OND);
+  if ($('#ondvor')) $('#ondvor').onclick = () => { OND = lijst[i - 1].id; bewaar('onderdeel', OND); fn(); };
+  if ($('#ondvol')) $('#ondvol').onclick = () => { OND = lijst[i + 1].id; bewaar('onderdeel', OND); fn(); };
+}
+
+/* =====================================================================
+   OEFENEN — leerpad, rondes van 6 (5 foutloos = beheerst), aanpasbare hulp
+   ===================================================================== */
+const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
+let PROG = lees('voortgang', {}), R = null, Q = null;
+
+/* vraagbouwers: kies(...) en getal(...) zijn stappen */
+const kies = (vraag, opties, goed, hint, uitleg) => ({soort: 'kies', vraag, opties: schud(opties), goed, hint, uitleg});
+const getal = (vraag, goed, eenheid, hint, uitleg, marge = 0) => ({soort: 'getal', vraag, goed, eenheid, hint, uitleg, marge});
+const zonder = (a, x) => a.filter(y => y !== x);
+
+const GEN = {
+  fasen() {
+    const SIT = [['een ijsblokje in je limonade', 'vast'], ['een plas regenwater op straat', 'vloeibaar'], ['de onzichtbare waterdamp in de lucht', 'gas', 'Waterdamp is een gas. Je kunt het niet zien.'],
+      ['het witte wolkje boven een pan met kokend water', 'vloeibaar', 'Het wolkje bestaat uit kleine waterdruppeltjes. Echte waterdamp zie je niet.'], ['sneeuw op het dak', 'vast'], ['mist boven een weiland', 'vloeibaar', 'Mist bestaat uit heel kleine waterdruppeltjes.'],
+      ['de bellen in kokend water', 'gas', 'In de dampbellen zit waterdamp.'], ['een ijspegel aan de dakgoot', 'vast'], ['water uit de kraan', 'vloeibaar'], ['hagelstenen', 'vast'], ['dauw op het gras', 'vloeibaar']];
+    const soort = rnd(0, 9);
+    if (soort <= 5) { const [s, f, u] = pick(SIT);
+      return {tag: 'fase herkennen', ask: 'In welke fase is het water?', big: s, beeld: () => panVraag('water'),
+        stappen: [kies(`In welke fase is het water in ${s}?`, ['vast', 'vloeibaar', 'gas'], f, 'Vast heeft een eigen vorm. Vloeibaar neemt de vorm van de bak aan. Gas zie je niet en vult de hele ruimte.', u || `Het water is ${f}.`)]}; }
+    if (soort === 6) return {tag: 'begrip', ask: 'Vul in', big: 'De drie toestanden van een stof heten …', beeld: () => panVraag('water'),
+      stappen: [kies('De drie toestanden (vast, vloeibaar, gas) heten …', ['fasen', 'mengsels', 'stoffen', 'temperaturen'], 'fasen', 'Vast, vloeibaar en gas: zo kan een stof voorkomen.', 'Vast, vloeibaar en gas zijn de drie fasen.')]};
+    if (soort === 7) return {tag: 'kristal', ask: 'Sneeuwkristallen', big: 'Welke vorm heeft een sneeuwkristal altijd?', beeld: () => panVraag('water'),
+      stappen: [kies('Een sneeuwkristal heeft altijd een …', ['zeshoekige vorm', 'vierkante vorm', 'driehoekige vorm', 'ronde vorm'], 'zeshoekige vorm', 'Tel de armen van een sneeuwvlok.', 'Sneeuwkristallen zijn altijd zeshoekig.')]};
+    if (soort === 8) return {tag: 'kristal', ask: 'Vul in', big: 'Veel vaste stoffen hebben een kenmerkende, regelmatige …', beeld: () => panVraag('ijs0', {kijk: 'water'}),
+      stappen: [kies('Veel vaste stoffen hebben een kenmerkende, regelmatige …', ['kristalstructuur', 'kookpunt', 'oplossing', 'dichtheid'], 'kristalstructuur', 'Kijk in het vergrootglas naar het ijs.', 'Een regelmatige structuur van een vaste stof heet een kristalstructuur.')]};
+    return {tag: 'PLUS', ask: 'IJs drijft', big: 'Waarom blijft ijs drijven op water?', beeld: () => panVraag('ijs0'),
+      stappen: [kies('IJs drijft op water, omdat …', ['ijs een kleinere dichtheid heeft dan water', 'ijs kouder is dan water', 'er altijd lucht in ijs zit', 'ijs een grotere dichtheid heeft dan water'], 'ijs een kleinere dichtheid heeft dan water', 'In ijs zitten de moleculen in een open patroon. Dezelfde massa neemt dan meer ruimte in.', 'IJs heeft een open structuur. Daardoor is de dichtheid van ijs kleiner dan die van water.')]};
+  },
+  neerslag() {
+    const n = pick(NEERSLAG), i = NEERSLAG.indexOf(n), soort = rnd(0, 2);
+    const naamOpties = [n.n, ...schud(zonder(NEERSLAG.map(x => x.n), n.n)).slice(0, 3)];
+    if (soort === 0) return {tag: 'beschrijving → naam', ask: 'Welke soort neerslag is dit?', big: n.b, beeld: () => { zetBeeld('neerslag'); V.ns.licht = null; V.ns.namenVerborgen = false; tekenScene(); },
+      stappen: [kies('Welke soort neerslag is dit?', naamOpties, n.n, 'Is het vast of vloeibaar? Valt het uit de lucht of ontstaat het op de grond?', `Dit is ${n.n}. ${n.o}`)]};
+    if (soort === 1) return {tag: 'plaatje → naam', ask: 'Welke soort neerslag zie je in het gele vak?', big: 'Kijk naar het beeld', beeld: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = true; tekenScene(); },
+      stappen: [kies('Welke soort neerslag zie je in het gele vak?', naamOpties, n.n, 'Kijk goed: druppels of ijs? In de lucht of op de grond?', `Dit is ${n.n}: ${n.b}.`)], na: () => { V.ns.namenVerborgen = false; tekenScene(); }};
+    return {tag: 'fase', ask: 'Vast of vloeibaar?', big: n.n, beeld: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = true; tekenScene(); },
+      stappen: [kies(`Is ${n.n} water in de vaste of in de vloeibare fase?`, ['vast', 'vloeibaar'], n.f, 'Regen en dauw zijn druppels. De andere soorten zijn ijs.', `${n.n[0].toUpperCase() + n.n.slice(1)} is ${n.f}.`)], na: () => { V.ns.namenVerborgen = false; tekenScene(); }};
+  },
+  thermo() {
+    const soort = rnd(0, 7), keys = Object.keys(DELEN);
+    if (soort <= 1) { const k = pick(keys);
+      return {tag: 'onderdeel aanwijzen', ask: 'Welk onderdeel is geel omlijnd?', big: 'Kijk naar de thermometer', beeld: () => thermoVraag({licht: k, toonDelen: false}),
+        stappen: [kies('Welk onderdeel van de thermometer is geel omlijnd?', keys.map(x => DELEN[x][0]), DELEN[k][0], 'Reservoir onderin, stijgbuis erboven, de vloeistof erin, de streepjes ernaast.', `Dat is de ${DELEN[k][0]}: ${DELEN[k][1]}.`)], na: () => { V.th.toonDelen = true; }}; }
+    if (soort === 2) { const k = pick(keys);
+      return {tag: 'beschrijving → onderdeel', ask: 'Welk onderdeel is dit?', big: DELEN[k][1], beeld: () => thermoVraag({toonDelen: false}),
+        stappen: [kies('Welk onderdeel van de thermometer is dit?', keys.map(x => DELEN[x][0]), DELEN[k][0], 'Lees de beschrijving en kijk dan naar de thermometer.', `Dat is de ${DELEN[k][0]}.`)], na: () => { V.th.licht = k; V.th.toonDelen = true; }}; }
+    if (soort <= 4) { const warm = Math.random() < .5;
+      return {tag: 'werking', ask: warm ? 'Je zet de thermometer in warm water.' : 'Je haalt de thermometer uit warm water.', big: 'Wat doet de vloeistof?', beeld: () => thermoVraag({T: warm ? 20 : 60}),
+        stappen: [kies('Wat gebeurt er met de vloeistof in de thermometer?', ['hij zet uit en stijgt', 'hij krimpt en daalt', 'hij blijft even hoog'], warm ? 'hij zet uit en stijgt' : 'hij krimpt en daalt', 'Een vloeistof neemt meer ruimte in als hij warmer wordt.', warm ? 'Warmer: de vloeistof zet uit. In de smalle stijgbuis stijgt hij dan.' : 'Kouder: de vloeistof krimpt. Het niveau in de stijgbuis daalt.')],
+        na: () => { V.th.T = warm ? 60 : 20; }}; }
+    if (soort <= 6) { const SIT = [['de temperatuur in een oven meten', 'oventhermometer', 'oven'], ['meten of je koorts hebt', 'koortsthermometer', 'koorts'], ['de temperatuur van water bij een proef meten', 'vloeistofthermometer', 'vloeistof']];
+      const [s, g, k] = pick(SIT);
+      return {tag: 'soorten', ask: 'Welke thermometer gebruik je?', big: s, beeld: () => thermoVraag({}),
+        stappen: [kies(`Welke thermometer gebruik je voor ${s}?`, SIT.map(x => x[1]), g, 'Een oven is heel heet. Koorts meet je op je lichaam.', g === 'oventhermometer' ? 'Een oventhermometer werkt met een wijzer en kan hoge temperaturen aan.' : g === 'koortsthermometer' ? 'Een koortsthermometer werkt elektronisch.' : 'Bij een proef gebruik je meestal een vloeistofthermometer.')],
+        na: () => { V.th.soort = k; V.th.T = k === 'oven' ? 180 : k === 'koorts' ? 38.2 : 20; }}; }
+    return {tag: 'PLUS', ask: 'Bimetaal', big: 'Waarom buigt een bimetaal als het warmer wordt?', beeld: () => thermoVraag({soort: 'bimetaal', T: 20}),
+      stappen: [kies('Een bimetaal buigt bij verwarmen, omdat …', ['de twee metalen niet even veel uitzetten', 'de twee metalen smelten', 'het metaal krimpt bij verwarmen', 'er een vloeistof in zit'], 'de twee metalen niet even veel uitzetten', 'Een bimetaal is een strip van twee metalen die op elkaar vastzitten.', 'Het ene metaal zet meer uit dan het andere. Daardoor buigt de strip. Een wijzer laat dat zien.')],
+      na: () => { V.th.T = 100; }};
+  },
+  schaal() {
+    const soort = rnd(0, 6);
+    if (soort <= 2) {       // aflezen, ook onder 0
+      const stapT = pick([1, 2, 5]), T = stapT * rnd(Math.ceil(-18 / stapT), Math.floor(98 / stapT));
+      return {tag: 'aflezen', ask: 'Lees de thermometer af.', big: 'Hoeveel graden is het?', beeld: () => thermoVraag({T, stapT}),
+        stappen: [getal('Hoeveel graden is één klein streepje?', stapT, '°C', 'Tussen twee getallen staan een paar streepjes. Deel het verschil door het aantal stapjes.', `Eén klein streepje is ${stapT} °C.`),
+                  getal('Welke temperatuur geeft de thermometer aan?', T, '°C', 'Zoek het getal net onder de bovenkant van de vloeistof. Tel dan de streepjes erbij.' + (T < 0 ? ' Onder 0 tel je naar beneden: het getal wordt negatief.' : ''), `De thermometer geeft ${fmt(T)} °C aan.`)]}; }
+    if (soort === 3) { const p0 = 10 * rnd(2, 5), p100 = p0 + 10 * pick([16, 18, 20]), T = 10 * rnd(1, 9), pos = positieBij(T, p0, p100), per10 = (p100 - p0) / 10;
+      return {tag: 'ijken', ask: `Het nulpunt staat op ${p0} mm, het honderdpunt op ${p100} mm.`, big: `Waar zet je het streepje voor ${T} °C?`, beeld: () => thermoVraag({schaal: 'blanco', merk0: p0 * 1.2, merk100: p100 * 1.2, T: -40, toonWaarde: false}),
+        stappen: [getal('Hoeveel mm is 10 °C op deze schaal?', per10, 'mm', `Verdeel de afstand tussen 0 °C en 100 °C (${p100 - p0} mm) in tien gelijke delen.`, `${p100 - p0} mm : 10 = ${per10} mm per 10 °C.`),
+                  getal(`Op welke hoogte (in mm) zet je het streepje voor ${T} °C?`, pos, 'mm', `Begin bij het nulpunt (${p0} mm) en tel ${T / 10} × ${per10} mm erbij.`, `${p0} + ${T / 10} × ${per10} = ${pos} mm.`)]}; }
+    if (soort === 4) return {tag: 'ijkpunten', ask: 'Je maakt zelf een schaal.', big: pick([0, 100]) === 0 ? 'Waar zet je de thermometer voor het nulpunt (0 °C)?' : 'Waar zet je de thermometer voor het honderdpunt (100 °C)?',
+      beeld: () => thermoVraag({schaal: 'blanco', toonWaarde: false}), stappen: [], dyn: true};
+    if (soort === 5) return {tag: 'verdelen', ask: 'Je hebt de streepjes voor 0 °C en 100 °C gezet.', big: 'Je verdeelt de afstand in tien gelijke delen. Hoeveel graden is één deel?', beeld: () => thermoVraag({schaal: 'blanco', merk0: 48, merk100: 264, T: -40, toonWaarde: false}),
+      stappen: [getal('Hoeveel graden is één deel?', 10, '°C', 'Van 0 tot 100 °C is 100 graden. Deel door het aantal delen.', '100 : 10 = 10 °C per deel.')], na: () => { V.th.verdeeld = true; }};
+    const fout = pick(['verschoven', 'ongelijk']);
+    return {tag: 'schaal herstellen', ask: 'Deze schaal is fout gemaakt.', big: 'Wat is er mis?', beeld: () => thermoVraag({fout, stapT: 10, T: 50}),
+      stappen: [kies('Wat is er mis met deze schaal?', ['het nulpunt zit op de verkeerde plek', 'de streepjes staan niet even ver uit elkaar', 'er is niets mis'], fout === 'verschoven' ? 'het nulpunt zit op de verkeerde plek' : 'de streepjes staan niet even ver uit elkaar',
+        fout === 'verschoven' ? 'Staat de 0 bij smeltend ijs? Kijk naar de onderste getallen.' : 'Meet de afstand tussen de streepjes. Is die overal gelijk?',
+        fout === 'verschoven' ? 'Alle getallen zijn 10 graden verschoven: de thermometer geeft overal 10 °C te veel aan. Zet het nulpunt opnieuw in smeltend ijs.' : 'Gelijke temperatuurverschillen horen bij gelijke afstanden. Verdeel de afstand opnieuw in tien gelijke delen.')]};
+  },
+  overgang() {
+    const SIT = [['Een ijsblokje in de zon wordt een plasje water.', 'smelten'], ['Water in de vriezer wordt ijs.', 'stollen'], ['Een plas regenwater verdwijnt in de zon.', 'verdampen'],
+      ['De badkamerspiegel beslaat na het douchen.', 'condenseren'], ['Een laag sneeuw verdwijnt op een koude, zonnige dag zonder te smelten.', 'vervluchtigen'], ['Op een koude nacht ontstaan ijskristallen op de autoruit.', 'rijpen'],
+      ['’s Ochtends zitten er druppeltjes op het gras: dauw.', 'condenseren'], ['Op de takken ontstaat rijp.', 'rijpen'], ['Hoog in de lucht koelt waterdamp af en vormt een wolk.', 'condenseren'], ['Natte was droogt aan de lijn.', 'verdampen'],
+      ['Koude regen wordt ijs op de bevroren weg: ijzel.', 'stollen'], ['Een sneeuwpop wordt kleiner terwijl het vriest.', 'vervluchtigen'], ['Kaarsvet loopt langs de kaars naar beneden.', 'smelten'], ['Er komen druppels op een koud blikje uit de koelkast.', 'condenseren']];
+    const soort = rnd(0, 7), namen = OVERGANGEN.map(o => o.n);
+    if (soort <= 2) { const o = pick(OVERGANGEN), i = OVERGANGEN.indexOf(o);
+      return {tag: 'van → naar', ask: `Van ${o.van} naar ${o.naar}.`, big: 'Hoe heet deze faseovergang?', beeld: () => { zetBeeld('overgang'); V.ov.licht = i; V.ov.naamVerborgen = true; tekenScene(); },
+        stappen: [kies(`Hoe heet de overgang van ${o.van} naar ${o.naar}?`, namen, o.n, 'Kijk naar de pijl in het beeld.', `Van ${o.van} naar ${o.naar} heet ${o.n}. ${o.vb}`)], na: () => { V.ov.naamVerborgen = false; tekenScene(); }}; }
+    if (soort <= 5) { const [s, n] = pick(SIT), o = OVERGANGEN.find(x => x.n === n);
+      return {tag: 'situatie', ask: s, big: 'Welke faseovergang is dit?', beeld: () => { zetBeeld('overgang'); V.ov.licht = null; tekenScene(); },
+        stappen: [kies('Welke faseovergang is dit?', namen, n, 'Wat was het eerst: vast, vloeibaar of gas? En wat wordt het?', `Van ${o.van} naar ${o.naar}: ${n}.`)], na: () => { V.ov.licht = OVERGANGEN.indexOf(o); tekenScene(); }}; }
+    if (soort === 6) { const o = pick(OVERGANGEN);
+      return {tag: 'warmte', ask: `Bij ${o.n} …`, big: 'Moet er warmte bij of gaat er warmte af?', beeld: () => { zetBeeld('overgang'); V.ov.licht = null; tekenScene(); },
+        stappen: [kies(`Moet er bij ${o.n} warmte bij, of gaat er warmte af?`, ['er moet warmte bij', 'er gaat warmte af'], o.w === 'erbij' ? 'er moet warmte bij' : 'er gaat warmte af', 'Van vast naar vloeibaar naar gas kost warmte. Andersom komt warmte vrij.', `Bij ${o.n} ${o.w === 'erbij' ? 'moet er warmte bij' : 'gaat er warmte af'}.`)], na: () => { V.ov.licht = OVERGANGEN.indexOf(o); tekenScene(); }}; }
+    return {tag: 'PLUS', ask: 'Vriesdrogen', big: 'Bevroren voedsel wordt droog in een ruimte met heel weinig lucht. Wat gebeurt er met het ijs?', beeld: () => { zetBeeld('overgang'); V.ov.licht = null; tekenScene(); },
+      stappen: [kies('Wat gebeurt er met het ijs bij vriesdrogen?', ['het vervluchtigt', 'het smelt', 'het condenseert', 'het rijpt'], 'het vervluchtigt', 'Het ijs wordt niet eerst water.', 'Bij vriesdrogen gaat het ijs direct over in waterdamp: vervluchtigen. Het voedsel blijft droog over.')],
+      na: () => { V.ov.licht = 5; tekenScene(); }};
+  },
+  koken() {
+    const soort = rnd(0, 6);
+    if (soort <= 2) { const [T, goed] = pick([[60, 'kleine luchtbelletjes'], [95, 'dampbellen die verdwijnen'], [100, 'het water kookt']]);
+      return {tag: 'kijken', ask: 'Kijk naar het bekerglas.', big: 'Wat zie je?', beeld: () => { panVraag(T >= 95 ? 'heet' : 'water', {T, gas: true, houd: true}); V.graf.verberg = true; tekenGrafiek(); },
+        stappen: [kies('Wat zie je in het bekerglas?', ['kleine luchtbelletjes', 'dampbellen die verdwijnen', 'het water kookt'], goed, 'Kijk waar de bellen ontstaan en of ze het oppervlak halen.',
+          goed === 'kleine luchtbelletjes' ? 'Kleine belletjes op de bodem en tegen de wand: er gaat lucht uit het water.' : goed === 'dampbellen die verdwijnen' ? 'Grote bellen onderin die verdwijnen: het water is bijna 100 °C.' : 'De dampbellen halen het oppervlak en barsten: het water kookt.')], na: () => { V.graf.verberg = false; zetCaption(null); }}; }
+    if (soort === 3) return {tag: 'dampbel', ask: 'Koken', big: 'Wat zit er in een dampbel?', beeld: () => panVraag('koken', {gas: true}),
+      stappen: [kies('Wat zit er in een dampbel?', ['waterdamp', 'lucht', 'niets', 'zuurstof'], 'waterdamp', 'Bij koken wordt water een gas.', 'In een dampbel zit waterdamp: water in de gasfase.')]};
+    if (soort === 4) return {tag: 'verklaren', ask: 'Het water is 95 °C.', big: 'Waarom verdwijnen de dampbellen voordat ze boven zijn?', beeld: () => panVraag('heet', {T: 95, gas: true, houd: true}),
+      stappen: [kies('Waarom verdwijnen de dampbellen?', ['bovenin is het water nog iets koeler: de damp wordt weer water', 'de bellen lossen op in de lucht', 'de bellen ontploffen', 'de brander is te zwak'], 'bovenin is het water nog iets koeler: de damp wordt weer water', 'Waar is het water het warmst: bij de bodem of bovenin?', 'Onderin, vlak boven de vlam, is het water het warmst. Bovenin is het nog geen 100 °C. Daar condenseert de damp weer.')]};
+    if (soort === 5) return {tag: 'kookpunt', ask: 'Water koken', big: 'Bij welke temperatuur kookt water?', beeld: () => panVraag('heet', {gas: true}),
+      stappen: [getal('Bij welke temperatuur kookt water?', 100, '°C', 'Kijk naar het honderdpunt van een thermometer.', 'Water kookt bij 100 °C. Dat is het kookpunt van water.')]};
+    return {tag: 'voorspellen', ask: 'Het water kookt. De brander blijft aan.', big: 'Wat doet de temperatuur?', beeld: () => panVraag('koken', {gas: true}),
+      stappen: [kies('Wat doet de temperatuur als je blijft verwarmen?', ['die blijft 100 °C', 'die stijgt verder', 'die daalt'], 'die blijft 100 °C', 'Kijk naar het diagram onder het beeld.', 'De temperatuur blijft 100 °C. De warmte gaat naar het verdampen van het water.')]};
+  },
+  punten() {
+    const soort = rnd(0, 8);
+    if (soort === 0) return {tag: 'begrippen', ask: 'Vul in', big: pick(['De temperatuur waarbij water bevriest, heet het …', 'De temperatuur waarbij een vaste stof gaat smelten, heet het …', 'De temperatuur waarbij een vloeistof gaat koken, heet het …']), beeld: () => panVraag('water'), stappen: [], dyn: true};
+    if (soort <= 2) { const st = pick(STOFFEN.filter(x => x.n !== 'water')), T = pick([st.s - 20, Math.round((st.s + st.k) / 2), st.k + 30]), f = T < st.s ? 'vast' : T < st.k ? 'vloeibaar' : 'gas';
+      return {tag: 'fase bij temperatuur', ask: `${st.n[0].toUpperCase() + st.n.slice(1)}: smeltpunt ${fmt(st.s)} °C, kookpunt ${fmt(st.k)} °C.`, big: `In welke fase is ${st.n} bij ${fmt(T)} °C?`,
+        beeld: () => fasebalkVraag(st, T, true), stappen: [kies(`In welke fase is ${st.n} bij ${fmt(T)} °C?`, ['vast', 'vloeibaar', 'gas'], f, 'Onder het smeltpunt: vast. Tussen smeltpunt en kookpunt: vloeibaar. Boven het kookpunt: gas.', `${fmt(T)} °C ligt ${f === 'vast' ? 'onder het smeltpunt' : f === 'gas' ? 'boven het kookpunt' : 'tussen smeltpunt en kookpunt'}: ${st.n} is ${f}.`)],
+        na: () => { V.fb.verberg = false; tekenScene(); }}; }
+    if (soort === 3) { const vl = STOFFEN.filter(x => x.s < 20 && x.k > 20), st = pick(vl), opts = [st.n, ...schud(vl.filter(x => x !== st)).slice(0, 2).map(x => x.n)];
+      return {tag: 'stofeigenschap', ask: `Een onbekende vloeistof kookt bij ${fmt(st.k)} °C.`, big: 'Welke stof kan het zijn?', beeld: () => { zetBeeld('pan'); toonTabelCaption(); },
+        extra: true, stappen: [kies('Welke stof kan het zijn? Kijk in de tabel.', opts, st.n, 'Elke stof heeft een eigen kookpunt.', `${st.n[0].toUpperCase() + st.n.slice(1)} kookt bij ${fmt(st.k)} °C. Het kookpunt is een stofeigenschap: zo kun je een stof herkennen.`)]}; }
+    if (soort === 4) { const st = pick(STOFFEN), d = st.k - st.s;
+      return {tag: 'rekenen', ask: `${st.n[0].toUpperCase() + st.n.slice(1)} smelt bij ${fmt(st.s)} °C en kookt bij ${fmt(st.k)} °C.`, big: 'Hoeveel graden zit er tussen smeltpunt en kookpunt?', beeld: () => fasebalkVraag(st, Math.round((st.s + st.k) / 2), false),
+        stappen: [getal('Hoeveel graden zit ertussen?', d, '°C', st.s < 0 ? `Van ${fmt(st.s)} naar 0 is ${-st.s} graden. Tel daar het stuk van 0 tot ${fmt(st.k)} bij.` : 'Trek het smeltpunt af van het kookpunt.', `${fmt(st.k)} − (${fmt(st.s)}) = ${d} °C.`)]}; }
+    if (soort === 5) return {tag: 'zout', ask: 'In de winter strooien ze zout op de weg.', big: 'Waarom?', beeld: () => panVraag('ijs0', {zout: true}),
+      stappen: [kies('Waarom strooien ze zout op de weg?', ['zout maakt het vriespunt van water lager', 'zout maakt het ijs warmer', 'zout maakt het kookpunt lager', 'zout lost het ijs op zonder dat het smelt'], 'zout maakt het vriespunt van water lager', 'Bij welke temperatuur bevriest zout water?', 'Met zout bevriest water pas bij een lagere temperatuur. Antivries in een auto werkt net zo.')]};
+    if (soort === 6) return {tag: 'stofeigenschap', ask: 'Kookpunt en smeltpunt', big: 'Waarom zijn kookpunt en smeltpunt stofeigenschappen?', beeld: () => { zetBeeld('pan'); toonTabelCaption(); },
+      extra: true, stappen: [kies('Kookpunt en smeltpunt zijn stofeigenschappen, omdat …', ['elke stof een eigen kookpunt en smeltpunt heeft', 'alle stoffen bij 100 °C koken', 'ze afhangen van hoeveel stof je hebt', 'ze afhangen van de vorm van de stof'], 'elke stof een eigen kookpunt en smeltpunt heeft', 'Kijk in de tabel: hebben stoffen dezelfde waarden?', 'Elke stof heeft een eigen kookpunt en smeltpunt. Daarmee kun je stoffen herkennen.')]};
+    const st = pick(STOFFEN.filter(x => x.k <= 400 && x.s > -150)), c = maakCurve(st);
+    return {tag: 'PLUS diagram', ask: 'Een stof wordt verwarmd.', big: 'Lees het diagram af.', beeld: () => { zetBeeld('pan', {grafiek: c}); V.graf.plateauNamen = false; zetCaption('Temperatuur-tijddiagram', 'Een onbekende stof wordt verwarmd. Kijk naar de vlakke stukken.'); },
+      stappen: [getal('Bij welke temperatuur smelt deze stof?', st.s, '°C', 'Het eerste vlakke stuk is het smelten.', `Op het eerste vlakke stuk smelt de stof: ${fmt(st.s)} °C.`),
+                kies('Wat gebeurt er op het tweede vlakke stuk?', ['de stof kookt', 'de stof smelt', 'de stof stolt', 'er gebeurt niets'], 'de stof kookt', 'Het tweede vlakke stuk ligt bij een hogere temperatuur.', `Op het tweede vlakke stuk kookt de stof: ${fmt(st.k)} °C. De temperatuur blijft gelijk tot alles verdampt is.`)]};
+  },
+};
+/* vragen die een keuze vooraf vragen (dyn) worden hier afgemaakt */
+function maakDyn(q) {
+  if (q.tag === 'ijkpunten') { const nul = q.big.includes('0 °C)'); q.stappen = [kies(q.big, ['in smeltend ijs', 'in kokend water', 'in water van kamertemperatuur'], nul ? 'in smeltend ijs' : 'in kokend water', 'Welke twee temperaturen zijn altijd hetzelfde?', nul ? 'Smeltend ijs is altijd 0 °C. Daar zet je het nulpunt.' : 'Kokend zuiver water is altijd 100 °C (bij normale luchtdruk). Daar zet je het honderdpunt.')];
+    q.na = () => { V.th.bad = nul ? 'ijs' : 'kook'; V.th.T = nul ? 0 : 100; V.th.toonWaarde = true; }; }
+  if (q.tag === 'begrippen') { const g = q.big.includes('bevriest') ? 'vriespunt' : q.big.includes('smelten') ? 'smeltpunt' : 'kookpunt';
+    q.stappen = [kies(q.big.replace(' …', ':'), ['vriespunt', 'smeltpunt', 'kookpunt', 'stolpunt'].filter(x => !(g === 'vriespunt' && x === 'stolpunt')), g, 'Smelten → smeltpunt, koken → kookpunt, bevriezen → vriespunt.', g === 'vriespunt' ? 'Het vriespunt van water is 0 °C. Bij andere stoffen zeg je stolpunt.' : g === 'smeltpunt' ? 'Het smeltpunt van ijs is 0 °C.' : 'Het kookpunt van water is 100 °C.')]; }
+  return q;
+}
+function panVraag(soort, o = {}) {
+  zetBeeld('pan'); nieuwWater(soort);
+  if (o.T != null) S.T = o.T; if (o.gas) S.gas = true; if (o.zout) S.zout = true; if (o.kijk) V.kijk = o.kijk;
+  if (S.T >= 95) luchtVoorraad = 0;
+  if (o.houd) V.houd = S.T;
+  S.hist = [[0, S.T]]; V.snel = 8; zetSnel(); V.graf.plateauNamen = true;
+}
+function zoom(min, max) { const d = 224 * 100 / (max - min); return {min, max, p0: 8 - d * min / 100, p100: 8 - d * min / 100 + d}; }
+function zoomVoor(T, stapT) { const R = stapT === 1 ? 40 : stapT === 2 ? 80 : 130; let min = Math.floor((T - R / 2) / 10) * 10; min = klem(min, -20, 110 - R); return zoom(min, min + R); }
+function thermoVraag(o) {
+  if (o.stapT && o.T != null && !o.min) Object.assign(o, zoomVoor(o.T, o.stapT));
+  Object.assign(V.th, {T: 20, schaal: 'normaal', stapT: 10, min: -20, max: 110, p0: 40, p100: 220, merk0: null, merk100: null, verdeeld: false, fout: null, licht: null, bad: null, soort: 'vloeistof', toonWaarde: true, toonDelen: true}, o);
+  V.th.Ts = V.th.T; zetBeeld('thermo'); zetCaption('Vloeistofthermometer', V.th.schaal === 'blanco' ? 'Een thermometer zonder schaal.' : 'Lees af waar de vloeistof ophoudt.');
+}
+function fasebalkVraag(st, T, verberg) { V.fb = {stof: st, T, verberg}; zetBeeld('fasebalk'); zetCaption(st.n, `Smeltpunt ${fmt(st.s)} °C, kookpunt ${fmt(st.k)} °C.`); }
+const stofTabel = () => `<table class="stoftabel"><thead><tr><th>stof</th><th>smeltpunt</th><th>kookpunt</th></tr></thead><tbody>${STOFFEN.filter(x => x.k < 800).map(x => `<tr><td>${x.n}</td><td>${fmt(x.s)} °C</td><td>${fmt(x.k)} °C</td></tr>`).join('')}</tbody></table>`;
+function toonTabelCaption() { CAP = {html: `<div class="f">Smeltpunt en kookpunt</div>${stofTabel()}`}; tekenCaption(); }
+
+function renderOefen() {
+  if (R && R.klaar) return renderResultaat();
+  if (Q) return renderVraag();
+  zetBeeld('pan'); if (S.tijd === 0 && !S.gas) nieuwWater('water');
+  const next = ONDERDELEN.find(l => !PROG[l.id]?.mastered) || ONDERDELEN.at(-1);
+  $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${ONDERDELEN.map((l, i) => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : i + 1}</span>
+      <div class="lvtxt"><strong>${l.t}</strong><span class="small">${l.d}</span>${l.ex ? `<span class="ex">${l.ex}</span>` : ''}</div>
+      <div class="lvact"><button type="button" class="btn ${l === next ? '' : 'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p>
+    <div class="actions"><button type="button" class="btn sec" id="wis">Voortgang wissen</button></div></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(b.dataset.start));
+  $('#wis').onclick = () => { if (confirmWis()) { PROG = {}; bewaar('voortgang', PROG); renderOefen(); } };
+}
+let wisKlik = 0; function confirmWis() { if (++wisKlik >= 2) { wisKlik = 0; return true; } $('#wis').textContent = 'Klik nog een keer om te wissen'; setTimeout(() => { wisKlik = 0; if ($('#wis')) $('#wis').textContent = 'Voortgang wissen'; }, 3000); return false; }
+const sleutel = q => q.ask + '|' + q.big + '|' + q.stappen.map(s => s.goed).join('|');
+function startRonde(id) { R = {ond: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: [], gezien: new Set()}; nieuweVraag(); }
+function nieuweVraag() {
+  let q, k = 0;
+  do { const id = R.ond === 'door' ? pick(ONDERDELEN.filter(o => o.id !== 'door')).id : R.ond; q = maakDyn(GEN[id]()); q.van = id; k++; }
+  while (R.gezien.has(sleutel(q)) && k < 25);
+  R.gezien.add(sleutel(q));
+  Q = {...q, si: 0, fout: false, gekozen: {}};
+  document.body.classList.add('vraag-actief');
+  q.beeld && q.beeld();
+  render();
+}
+function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
+function hintHTML(tekst) {
+  if (R.support === 'none') return '';
+  if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function renderVraag() {
+  const L = ONDERDELEN.find(o => o.id === R.ond);
+  const stappen = Q.stappen.map((st, i) => {
+    if (i > Q.si) return '';
+    const klaar = i < Q.si, nr = Q.stappen.length > 1 ? `<span class="num">${i + 1}</span>` : '';
+    let inv = '';
+    if (st.soort === 'kies') inv = `<div class="choices">${st.opties.map(o => `<button type="button" class="choice ${klaar && o === st.goed ? 'ok' : ''} ${Q.gekozen[i]?.includes(o) && o !== st.goed ? 'no' : ''}" data-i="${i}" data-o="${esc(o)}" ${klaar ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+    else inv = `<form class="inrow" data-form="${i}"><input id="in${i}" inputmode="decimal" autocomplete="off" aria-label="${esc(st.vraag)}" ${klaar ? `disabled value="${fmt(st.goed, st.goed % 1 ? 1 : 0)}"` : ''}><span class="small">${st.eenheid}</span><button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form>`;
+    return `<section class="card step ${klaar ? 'done' : ''}"><h3>${nr}${esc(st.vraag)}</h3>${klaar ? '' : hintHTML(st.hint)}${inv}<div class="fb ${klaar ? 'good' : ''}" id="fb${i}" aria-live="polite">${klaar ? `<b>Goed!</b> ${st.uitleg}` : ''}</div></section>`;
+  }).join('');
+  $('#left').innerHTML = `<div class="qhead"><span>${ONDERDELEN.indexOf(L) + 1}. ${L.t} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.25rem,3.4vw,1.7rem)">${esc(Q.big)}</div></div>${Q.extra ? `<section class="card">${stofTabel()}</section>` : ''}${stappen}<div id="nextwrap"></div>`;
+  $('#stop').onclick = () => { R = null; Q = null; document.body.classList.remove('vraag-actief'); render(); };
+  $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  $('#left').querySelectorAll('.choice:not([disabled])').forEach(b => b.onclick = () => antwoord(+b.dataset.i, b.dataset.o));
+  $('#left').querySelectorAll('form[data-form]').forEach(f => f.onsubmit = e => { e.preventDefault(); const i = +f.dataset.form, v = $('#in' + i).value.trim();
+    if (!v) { const fb = $('#fb' + i); fb.className = 'fb hint'; fb.textContent = 'Vul een getal in.'; return; }
+    antwoord(i, Number(v.replace(',', '.').replace('−', '-').replace(/\s/g, ''))); });
+  const open = $('#left').querySelector('form[data-form] input:not([disabled])'); if (open) open.focus();
+}
+function antwoord(i, v) {
+  const st = Q.stappen[i], goed = st.soort === 'kies' ? v === st.goed : Number.isFinite(v) && Math.abs(v - st.goed) <= st.marge + 1e-9;
+  if (!goed) {
+    Q.fout = true; (Q.gekozen[i] = Q.gekozen[i] || []).push(v);
+    if (st.soort === 'kies') { const b = [...$('#left').querySelectorAll(`.choice[data-i="${i}"]`)].find(x => x.dataset.o === v); if (b) { b.classList.add('no'); b.disabled = true; } }
+    const fb = $('#fb' + i); fb.className = 'fb bad';
+    fb.innerHTML = `<b>Niet goed.</b> ${st.soort === 'getal' && !Number.isFinite(v) ? 'Dat is geen getal.' : 'Kijk nog eens.'} ${st.hint}`;
+    return;
+  }
+  Q.si = i + 1;
+  if (Q.si < Q.stappen.length) { renderVraag(); return; }
+  const schoon = !Q.fout; R.res.push({ok: schoon, t: Q.big}); schoon ? R.goed++ : R.fout++;
+  Q.na && Q.na(); if (V.beeld !== 'pan') tekenScene();
+  const melding = aanpassen(schoon); renderVraag();
+  const laatste = R.i === ROUND_LEN - 1;
+  $('#nextwrap').innerHTML = `${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; Q = null; document.body.classList.remove('vraag-actief'); bewaarRonde(); render(); } else nieuweVraag(); };
+  $('#verder').focus();
+  $('#score').textContent = `${R.goed} van ${R.i + 1} foutloos`;
+}
+function aanpassen(schoon) {
+  const i = SUPPORT.indexOf(R.support);
+  if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  return '';
+}
+function bewaarRonde() { const p = PROG[R.ond] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; PROG[R.ond] = p; bewaar('voortgang', PROG); }
+function renderResultaat() {
+  $('#score').textContent = '';
+  $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed >= MASTER ? '<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>' : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terugpad">Naar het leerpad</button><button class="btn sec" id="nogeens">Nog een ronde</button></div></section>`;
+  $('#terugpad').onclick = () => { R = null; render(); };
+  $('#nogeens').onclick = () => startRonde(R.ond);
+}
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+const BEGIN = [['ijs', 'IJs van −20 °C'], ['water', 'Water van 20 °C'], ['heet', 'Heet water van 95 °C'], ['ijs0', 'IJs en water van 0 °C']];
+let BEGINKEUZE = 'ijs', VOORSPEL = lees('voorspel', ''), VOORSPEL_KLAAR = false;
+function vrijKop(titel, uitleg, info) {
+  return `<section class="card"><div class="kop" style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><h2 style="margin-right:auto">Vrij proberen</h2><div style="min-width:220px">${kiesOnderdeelSelect(OND)}</div></div>
+    <p><b>${titel}.</b> ${uitleg} <span class="small">Hier zijn geen opgaven en geen score.</span></p>${info ? `<details class="info"><summary aria-label="Meer uitleg"><span aria-hidden="true">?</span></summary><div><p>${info}</p></div></details>` : ''}`;
+}
+function renderVrij() {
+  haken = [];
+  ({fasen: vrijPan, koken: vrijPan, door: vrijPan, punten: vrijPunten, neerslag: vrijNeerslag, thermo: vrijThermo, schaal: vrijSchaal, overgang: vrijOvergang})[OND]();
+}
+function vrijPan() {
+  if (V.beeld !== 'pan') { zetBeeld('pan'); nieuwWater(BEGINKEUZE); }
+  CAP = null; V.graf.plateauNamen = true;
+  const koken = OND === 'koken';
+  $('#left').innerHTML = vrijKop(koken ? 'Water koken' : 'IJs, water en waterdamp', 'Verwarm ijs of water. Kijk naar de thermometer, het diagram en het vergrootglas.', 'Met <b>Tijd ×5</b> boven het beeld gaat het sneller. Met het vergrootglas zie je de watermoleculen: in ijs op vaste plaatsen, in water door elkaar.') + `
+    <div class="pick"><div class="picklabel">Waar begin je mee? <span>(${BEGIN.length} keuzes)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige keuze">←</button>
+        <select id="vkies" aria-label="Begin met">${BEGIN.map(([k, t]) => `<option value="${k}" ${k === BEGINKEUZE ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende keuze">→</button></div></div>
+    <div class="ctrl"><button type="button" class="btn" id="gas" aria-pressed="${S.gas}">${S.gas ? 'Brander uit' : 'Brander aan'}</button><button type="button" class="btn sec" id="opnieuw">Opnieuw</button></div>
+    <div class="ctrl"><span class="small">Vergrootglas kijkt in:</span><span class="seg" role="group" aria-label="Vergrootglas kijkt in">
+      <button type="button" data-k="water" aria-pressed="${V.kijk === 'water'}">het water</button><button type="button" data-k="lucht" aria-pressed="${V.kijk === 'lucht'}">de lucht erboven</button></span></div>
+  </section>
+  <section class="card"><h3><span class="num">?</span>Voorspel eerst</h3>
+    <p>Het water kookt. Je laat de brander aan. Wat doet de temperatuur?</p>
+    <div class="choices" id="vsp">${['Die stijgt verder', 'Die blijft 100 °C', 'Die daalt'].map((t, i) => `<button type="button" class="choice" data-v="${i}" aria-pressed="${VOORSPEL === String(i)}">${t}</button>`).join('')}</div>
+    <div class="fb" id="vfb" aria-live="polite"></div><p class="small">Voorspellen mag, maar hoeft niet.</p></section>${ondNav(renderVrij)}`;
+  const kiesB = k => { BEGINKEUZE = k; nieuwWater(k); VOORSPEL_KLAAR = false; vrijPan(); };
+  $('#vkies').onchange = e => kiesB(e.target.value);
+  const i = BEGIN.findIndex(([k]) => k === BEGINKEUZE);
+  $('#vvor').onclick = () => kiesB(BEGIN[(i - 1 + BEGIN.length) % BEGIN.length][0]); $('#vvol').onclick = () => kiesB(BEGIN[(i + 1) % BEGIN.length][0]);
+  $('#gas').onclick = () => { S.gas = !S.gas; S.droog = false; vrijPan(); $('#gas').focus(); };
+  $('#opnieuw').onclick = () => kiesB(BEGINKEUZE);
+  document.querySelectorAll('.seg [data-k]').forEach(b => b.onclick = () => { V.kijk = b.dataset.k; vrijPan(); });
+  document.querySelectorAll('#vsp .choice').forEach(b => b.onclick = () => { VOORSPEL = b.dataset.v; bewaar('voorspel', VOORSPEL); VOORSPEL_KLAAR = false;
+    document.querySelectorAll('#vsp .choice').forEach(x => x.setAttribute('aria-pressed', String(x === b))); voorspelCheck(true); });
+  haken = [() => voorspelCheck(false)]; voorspelCheck(true);
+  bindOnderdeel(renderVrij); bindNav(renderVrij);
+}
+function voorspelCheck(direct) {
+  const fb = $('#vfb'); if (!fb) return;
+  const p = plateau[100], kookt = p && p.eind - p.begin > 90;
+  if (VOORSPEL === '') { fb.className = 'fb'; fb.innerHTML = ''; return; }
+  if (!kookt) { if (direct || !fb.innerHTML) { fb.className = 'fb info'; fb.innerHTML = 'Laat het water koken en kijk naar de thermometer en het diagram.'; } return; }
+  if (VOORSPEL_KLAAR && !direct) return; VOORSPEL_KLAAR = true;
+  if (VOORSPEL === '1') { fb.className = 'fb good'; fb.innerHTML = '<b>Goed voorspeld!</b> De temperatuur blijft 100 °C. De warmte van de brander gaat naar het verdampen van het water.'; }
+  else { fb.className = 'fb bad'; fb.innerHTML = '<b>Kijk naar het diagram.</b> Het vlakke stuk laat zien dat de temperatuur 100 °C blijft. De warmte gaat naar het verdampen van het water.'; }
+}
+function vrijPunten() {
+  const modus = lees('puntenmodus', 'zout');
+  if (modus === 'zout') { if (V.beeld !== 'pan' || !S.zout) { zetBeeld('pan'); nieuwWater('ijs0'); } }
+  else { V.fb.verberg = false; zetBeeld('fasebalk'); }
+  $('#left').innerHTML = vrijKop('Kookpunt en smeltpunt', 'Doe zout bij ijs, of kijk bij welke temperatuur een stof smelt en kookt.', 'Elke stof heeft een eigen smeltpunt en kookpunt. Daarom zijn het stofeigenschappen.') + `
+    <div class="ctrl"><span class="seg" role="group" aria-label="Proef"><button type="button" data-m="zout" aria-pressed="${modus === 'zout'}">Zout bij ijs</button><button type="button" data-m="stof" aria-pressed="${modus === 'stof'}">Smeltpunt en kookpunt</button></span></div>
+    ${modus === 'zout' ? `<p>Je hebt ijs en water van 0 °C. Er staat geen brander onder. Doe er zout bij en kijk naar de thermometer.</p>
+      <div class="ctrl"><button type="button" class="btn" id="zout" ${S.zout ? 'disabled' : ''}>Zout erbij</button><button type="button" class="btn sec" id="opn">Opnieuw</button></div>
+      <p class="small">Zo maak je een koudmakend mengsel. Zout op de weg werkt net zo: het vriespunt wordt lager.</p>`
+    : `<div class="pick"><div class="picklabel">Kies een stof <span>(${STOFFEN.length} stoffen)</span></div><div class="pickrow"><select id="stof" aria-label="Stof">${STOFFEN.map((s, i) => `<option value="${i}" ${s === V.fb.stof ? 'selected' : ''}>${s.n}</option>`).join('')}</select></div></div>
+      <div class="schuif"><label for="tschuif">Temperatuur: <b id="tlab">${fmt(V.fb.T)} °C</b></label><input type="range" id="tschuif" min="${V.fb.stof.s - 60}" max="${V.fb.stof.k + 60}" step="1" value="${V.fb.T}"></div>
+      <div class="fb info" id="fasemelding" aria-live="polite"></div>`}
+    </section>${ondNav(renderVrij)}`;
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { bewaar('puntenmodus', b.dataset.m); if (b.dataset.m === 'stof') { V.fb.T = 20; } vrijPunten(); });
+  if (modus === 'zout') { $('#zout').onclick = () => { S.zout = true; vrijPunten(); }; $('#opn').onclick = () => { nieuwWater('ijs0'); vrijPunten(); }; }
+  else {
+    const melding = () => { const st = V.fb.stof, T = V.fb.T, f = T < st.s ? 'vast' : T < st.k ? 'vloeibaar' : 'gas'; $('#fasemelding').innerHTML = `Bij ${fmt(T)} °C is ${st.n} <b>${f}</b>.`; $('#tlab').textContent = fmt(T) + ' °C'; zetCaption(st.n, `Smeltpunt ${fmt(st.s)} °C, kookpunt ${fmt(st.k)} °C.`); tekenScene(); };
+    $('#stof').onchange = e => { V.fb.stof = STOFFEN[+e.target.value]; V.fb.T = Math.round((V.fb.stof.s + V.fb.stof.k) / 2); vrijPunten(); };
+    $('#tschuif').oninput = e => { V.fb.T = +e.target.value; melding(); }; melding();
+  }
+  bindOnderdeel(renderVrij); bindNav(renderVrij);
+}
+function vrijNeerslag() {
+  zetBeeld('neerslag'); V.ns.namenVerborgen = false;
+  const i = V.ns.licht, n = NEERSLAG[i];
+  $('#left').innerHTML = vrijKop('Neerslag', 'Klik op een soort neerslag. Je ziet hoe het ontstaat en of het vast of vloeibaar is.') + `
+    <div class="kaartjes" role="group" aria-label="Soort neerslag">${NEERSLAG.map((x, k) => `<button type="button" class="btn sec" data-n="${k}" aria-pressed="${k === i}">${x.n}</button>`).join('')}</div>
+    <div class="fb info" aria-live="polite">${n ? `<b>${n.n[0].toUpperCase() + n.n.slice(1)}</b> (${n.f}): ${n.b}. ${n.o}` : 'Kies een soort neerslag.'}</div></section>${ondNav(renderVrij)}`;
+  document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { V.ns.licht = +b.dataset.n; vrijNeerslag(); });
+  zetCaption('Neerslag', 'Regen en dauw zijn vloeibaar. Sneeuw, hagel, rijp en ijzel zijn vast.');
+  tekenScene(); bindOnderdeel(renderVrij); bindNav(renderVrij);
+}
+function vrijThermo() {
+  if (V.beeld !== 'thermo') thermoVraag({toonDelen: true});
+  const t = V.th;
+  $('#left').innerHTML = vrijKop('De thermometer', 'Verander de temperatuur en kijk wat de vloeistof doet. Klik op een onderdeel.', 'De vloeistof zet uit als hij warmer wordt. Omdat de stijgbuis heel smal is, zie je een klein beetje uitzetten toch goed.') + `
+    <div class="schuif"><label for="tschuif">Temperatuur: <b id="tlab">${fmt(t.T)} °C</b></label><input type="range" id="tschuif" min="-20" max="${t.soort === 'oven' ? 300 : 110}" step="1" value="${t.T}"></div>
+    <div class="ctrl"><span class="small">Onderdeel:</span>${Object.entries(DELEN).map(([k, [n]]) => `<button type="button" class="btn sec" data-d="${k}" aria-pressed="${t.licht === k}">${n}</button>`).join('')}</div>
+    <div class="fb info" aria-live="polite">${t.licht ? `<b>${DELEN[t.licht][0]}</b>: ${DELEN[t.licht][1]}.` : 'Kies een onderdeel om het aan te wijzen.'}</div>
+    <div class="ctrl"><span class="small">Andere thermometers:</span><span class="seg" role="group" aria-label="Soort thermometer">${[['vloeistof', 'alleen deze'], ['oven', 'oven'], ['koorts', 'koorts'], ['bimetaal', 'bimetaal (PLUS)']].map(([k, n]) => `<button type="button" data-s="${k}" aria-pressed="${t.soort === k}">${n}</button>`).join('')}</span></div>
+    </section>${ondNav(renderVrij)}`;
+  $('#tschuif').oninput = e => { t.T = +e.target.value; $('#tlab').textContent = fmt(t.T) + ' °C'; };
+  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { t.licht = t.licht === b.dataset.d ? null : b.dataset.d; vrijThermo(); });
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { t.soort = b.dataset.s; if (t.soort !== 'oven' && t.T > 110) t.T = 100; vrijThermo(); });
+  zetCaption('Vloeistofthermometer', 'Warmer: de vloeistof zet uit en stijgt. Kouder: de vloeistof krimpt en daalt.');
+  bindOnderdeel(renderVrij); bindNav(renderVrij);
+}
+let IJK = {stap: 0};
+function vrijSchaal() {
+  const modus = lees('schaalmodus', 'ijken'), t = V.th;
+  if (V.beeld !== 'thermo' || IJK.modus !== modus) {
+    IJK = {stap: 0, modus};
+    if (modus === 'ijken') thermoVraag({schaal: 'blanco', T: 20, toonWaarde: true});
+    else if (modus === 'aflezen') thermoVraag({T: rnd(-15, 95), stapT: pick([1, 2, 5])});
+    else thermoVraag({fout: pick(['verschoven', 'ongelijk']), T: 40});
+  }
+  const knoppen = {ijken: `<ol class="small" style="margin:6px 0 10px;padding-left:20px"><li>Zet de thermometer in smeltend ijs en zet een streepje: dat is 0 °C.</li><li>Zet hem in kokend water en zet een streepje: dat is 100 °C.</li><li>Verdeel de afstand in tien gelijke delen.</li><li>Meet daarna een bekerglas met lauw water.</li></ol>
+      <div class="ctrl"><button type="button" class="btn sec" data-a="ijs">In smeltend ijs</button><button type="button" class="btn sec" data-a="kook">In kokend water</button><button type="button" class="btn sec" data-a="lauw">In lauw water</button></div>
+      <div class="ctrl"><button type="button" class="btn" data-a="merk">Zet een streepje</button><button type="button" class="btn sec" data-a="verdeel" ${t.merk0 != null && t.merk100 != null ? '' : 'disabled'}>Verdeel in tien delen</button><button type="button" class="btn sec" data-a="opnieuw">Opnieuw</button></div>`,
+    aflezen: `<p>Lees de thermometer af. Bepaal eerst hoeveel graden één klein streepje is.</p><div class="ctrl"><button type="button" class="btn" data-a="nieuw">Andere thermometer</button><button type="button" class="btn sec" data-a="toon">Toon de temperatuur</button></div>`,
+    herstellen: `<p>Deze schaal is fout gemaakt. Wat is er mis? Vergelijk met smeltend ijs en kokend water.</p><div class="ctrl"><button type="button" class="btn sec" data-a="ijs">In smeltend ijs</button><button type="button" class="btn sec" data-a="kook">In kokend water</button><button type="button" class="btn" data-a="nieuwfout">Andere fout</button><button type="button" class="btn sec" data-a="toonfout">Wat is er mis?</button></div>`}[modus];
+  $('#left').innerHTML = vrijKop('Een schaal maken en aflezen', 'Maak zelf een schaal, lees een thermometer af of zoek de fout in een schaal.') + `
+    <div class="ctrl"><span class="seg" role="group" aria-label="Wat wil je doen?">${[['ijken', 'Zelf ijken'], ['aflezen', 'Aflezen'], ['herstellen', 'Fout zoeken']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${modus === k}">${n}</button>`).join('')}</span></div>
+    ${knoppen}<div class="fb info" id="ijkfb" aria-live="polite">${IJK.melding || ''}</div></section>${ondNav(renderVrij)}`;
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { bewaar('schaalmodus', b.dataset.m); IJK.modus = null; vrijSchaal(); });
+  const zeg = m => { IJK.melding = m; $('#ijkfb').innerHTML = m; };
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === 'ijs' || a === 'kook' || a === 'lauw') { t.bad = a; t.T = a === 'ijs' ? 0 : a === 'kook' ? 100 : 37;
+      if (modus === 'ijken' && a === 'lauw') { if (t.verdeeld) setTimeout(() => zeg(`Lees af op je eigen schaal. Het water is <b>37 °C</b>. Klopt jouw aflezing?`), 600); else zeg('Maak eerst de schaal af.'); }
+      else if (modus === 'herstellen') zeg(a === 'ijs' ? 'In smeltend ijs moet de thermometer 0 °C aanwijzen. Wat wijst hij aan?' : 'In kokend water moet hij 100 °C aanwijzen.');
+      else zeg(a === 'ijs' ? 'De thermometer staat in smeltend ijs: precies 0 °C. Wacht tot de vloeistof stilstaat.' : 'De thermometer staat in kokend water: 100 °C.'); }
+    if (a === 'merk') { if (t.bad === 'ijs') { t.merk0 = schaalPos(0); zeg('<b>Nulpunt gezet.</b> Dit streepje is 0 °C.'); } else if (t.bad === 'kook') { t.merk100 = schaalPos(100); zeg('<b>Honderdpunt gezet.</b> Dit streepje is 100 °C.'); } else zeg('Zet de thermometer eerst in smeltend ijs of in kokend water.'); vrijSchaal(); return; }
+    if (a === 'verdeel') { t.verdeeld = true; zeg('<b>Klaar!</b> Tussen twee streepjes zit nu 10 °C. Meet nu het lauwe water.'); vrijSchaal(); return; }
+    if (a === 'opnieuw') { IJK.modus = null; IJK.melding = ''; vrijSchaal(); return; }
+    if (a === 'nieuw') { const T = rnd(-15, 95), st = pick([1, 2, 5]); Object.assign(t, {T, Ts: T, stapT: st}, zoomVoor(T, st)); zeg(''); vrijSchaal(); return; }
+    if (a === 'toon') zeg(`Eén klein streepje is <b>${t.stapT} °C</b>. De thermometer wijst <b>${fmt(t.T)} °C</b> aan.`);
+    if (a === 'nieuwfout') { t.fout = t.fout === 'verschoven' ? 'ongelijk' : 'verschoven'; t.bad = null; t.T = 40; zeg(''); }
+    if (a === 'toonfout') zeg(t.fout === 'verschoven' ? 'Het nulpunt zit op de verkeerde plek: alle getallen zijn 10 °C te hoog. Zet het nulpunt opnieuw in smeltend ijs.' : 'De streepjes staan niet even ver uit elkaar. Gelijke stappen in temperatuur horen bij gelijke afstanden.');
+  });
+  zetCaption('Vloeistofthermometer', modus === 'ijken' ? 'IJken: een betrouwbare schaal maken met twee vaste punten.' : modus === 'aflezen' ? 'Lees recht van voren af, waar de vloeistof ophoudt.' : 'Een schaal klopt als de ijkpunten goed zijn én de streepjes even ver uit elkaar staan.');
+  bindOnderdeel(renderVrij); bindNav(renderVrij);
+}
+function vrijOvergang() {
+  zetBeeld('overgang'); V.ov.naamVerborgen = false;
+  const i = V.ov.licht, o = OVERGANGEN[i];
+  $('#left').innerHTML = vrijKop('Zes faseovergangen', 'Klik op een overgang. Je ziet van welke fase naar welke fase het gaat, en een voorbeeld bij het weer.') + `
+    <div class="kaartjes" role="group" aria-label="Faseovergang">${OVERGANGEN.map((x, k) => `<button type="button" class="btn sec" data-o="${k}" aria-pressed="${k === i}">${x.n}</button>`).join('')}</div>
+    <div class="fb info" aria-live="polite">${o ? `<b>${o.n[0].toUpperCase() + o.n.slice(1)}</b>: van ${o.van} naar ${o.naar}. Er ${o.w === 'erbij' ? 'moet warmte bij' : 'gaat warmte af'}. ${o.vb}` : 'Kies een overgang.'}</div></section>${ondNav(renderVrij)}`;
+  document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { V.ov.licht = +b.dataset.o; vrijOvergang(); });
+  zetCaption('Faseovergangen', 'Oranje pijlen: er moet warmte bij. Blauwe pijlen: er gaat warmte af.');
+  tekenScene(); bindOnderdeel(renderVrij); bindNav(renderVrij);
+}
+
+/* =====================================================================
+   UITLEG — stap voor stap, het beeld loopt mee
+   ===================================================================== */
+const WALKS = {
+  fasen: [
+    {t: 'Drie fasen', p: 'Water kan <b>vast</b> zijn (ijs), <b>vloeibaar</b> (water) of een <b>gas</b> (waterdamp). Deze drie toestanden heten <b>fasen</b>.', zet: () => { panVraag('ijs0'); }},
+    {t: 'Vast: ijs', p: 'IJs heeft een eigen vorm. In het vergrootglas zie je: de moleculen zitten op <b>vaste plaatsen</b>, in een regelmatig patroon. Ze trillen een beetje.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
+    {t: 'Vloeibaar: water', p: 'Water heeft geen eigen vorm: het neemt de vorm van het glas aan. De moleculen bewegen <b>langs elkaar</b>.', zet: () => { panVraag('water'); V.kijk = 'water'; }},
+    {t: 'Gas: waterdamp', p: 'Waterdamp is <b>onzichtbaar</b>. De moleculen zitten ver uit elkaar en bewegen vrij. Het witte wolkje boven kokend water is géén damp: dat zijn kleine <b>druppeltjes</b>.', zet: () => { panVraag('koken', {gas: true}); V.kijk = 'lucht'; }},
+    {t: 'Kristalstructuur', p: 'Veel vaste stoffen hebben een <b>kristalstructuur</b>: een vast, regelmatig patroon. Bij ijs is dat een <b>zeshoek</b>. Daarom heeft een sneeuwkristal altijd zes armen.', zet: () => { panVraag('ijs'); V.kijk = 'water'; }},
+    {t: 'PLUS: ijs drijft', p: 'Het zeshoekige patroon is <b>open</b>. Daardoor neemt ijs meer ruimte in dan dezelfde massa water. De <b>dichtheid</b> van ijs is kleiner: ijs drijft.', zet: () => { panVraag('ijs0'); V.kijk = 'water'; }},
+  ],
+  neerslag: NEERSLAG.map((n, i) => ({t: n.n[0].toUpperCase() + n.n.slice(1), p: `${n.n[0].toUpperCase() + n.n.slice(1)}: ${n.b}. ${n.o} ${n.n[0].toUpperCase() + n.n.slice(1)} is <b>${n.f}</b>.`, zet: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = false; tekenScene(); }})),
+  thermo: [
+    {t: 'Reservoir', p: 'Onderin zit het <b>reservoir</b>: een ruimte met een voorraad vloeistof, meestal gekleurde alcohol.', zet: () => thermoVraag({licht: 'reservoir'})},
+    {t: 'Stijgbuis', p: 'Daarboven zit de <b>stijgbuis</b>: een heel smal, doorzichtig buisje.', zet: () => thermoVraag({licht: 'stijgbuis'})},
+    {t: 'Schaalverdeling', p: 'Naast de buis staat de <b>schaalverdeling</b>: streepjes met getallen in graden Celsius (°C).', zet: () => thermoVraag({licht: 'schaal'})},
+    {t: 'Warmer: uitzetten', p: 'Wordt de vloeistof warmer, dan <b>zet hij uit</b>: hij neemt meer ruimte in. In de smalle stijgbuis zie je het niveau dan <b>stijgen</b>.', zet: () => { thermoVraag({T: 10}); setTimeout(() => { V.th.T = 80; }, 400); }},
+    {t: 'Kouder: krimpen', p: 'Wordt de vloeistof kouder, dan <b>krimpt</b> hij. Het niveau <b>daalt</b>.', zet: () => { thermoVraag({T: 80}); setTimeout(() => { V.th.T = 5; }, 400); }},
+    {t: 'Andere thermometers', p: 'Een <b>oventhermometer</b> werkt met een wijzer. Een <b>koortsthermometer</b> werkt elektronisch.', zet: () => thermoVraag({soort: 'oven', T: 180})},
+    {t: 'PLUS: bimetaal', p: 'Een <b>bimetaal</b> is een strip van twee metalen die vastzitten. Het ene metaal zet meer uit dan het andere. Bij verwarmen <b>buigt</b> de strip.', zet: () => { thermoVraag({soort: 'bimetaal', T: 20}); setTimeout(() => { V.th.T = 100; }, 500); }},
+  ],
+  schaal: [
+    {t: 'Een lege thermometer', p: 'Een thermometer zonder schaal vertelt je nog niets. Je maakt de schaal zelf. Dat heet <b>ijken</b>.', zet: () => thermoVraag({schaal: 'blanco', T: 20})},
+    {t: 'Het nulpunt', p: 'Zet de thermometer in <b>smeltend ijs</b>. Wacht tot de vloeistof stilstaat en zet een streepje: dat is <b>0 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 0, bad: 'ijs'}); V.th.merk0 = schaalPos(0); }},
+    {t: 'Het honderdpunt', p: 'Zet de thermometer in <b>kokend water</b>. Het streepje dat je nu zet is <b>100 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 100, bad: 'kook'}); V.th.merk0 = schaalPos(0); V.th.merk100 = schaalPos(100); }},
+    {t: 'Tien gelijke delen', p: 'Verdeel de afstand tussen 0 en 100 °C in <b>tien gelijke delen</b>. Tussen twee streepjes zit dan <b>10 °C</b>.', zet: () => { thermoVraag({schaal: 'blanco', T: 37}); V.th.merk0 = schaalPos(0); V.th.merk100 = schaalPos(100); V.th.verdeeld = true; }},
+    {t: 'Aflezen', p: 'Kijk <b>recht van voren</b>. Bepaal eerst hoeveel graden één klein streepje is. Onder 0 °C tel je naar beneden: <b>−5 °C</b> is 5 graden onder nul.', zet: () => thermoVraag({T: -5, stapT: 1})},
+  ],
+  overgang: OVERGANGEN.map((o, i) => ({t: o.n[0].toUpperCase() + o.n.slice(1), p: `Van <b>${o.van}</b> naar <b>${o.naar}</b> heet <b>${o.n}</b>. Er ${o.w === 'erbij' ? 'moet warmte bij' : 'gaat warmte af'}. ${o.vb}`, zet: () => { zetBeeld('overgang'); V.ov.licht = i; V.ov.naamVerborgen = false; tekenScene(); }}))
+    .concat([{t: 'PLUS: vriesdrogen', p: 'Bij <b>vriesdrogen</b> wordt voedsel eerst bevroren. In een ruimte met heel weinig lucht <b>vervluchtigt</b> het ijs. Het voedsel blijft droog over.', zet: () => { zetBeeld('overgang'); V.ov.licht = 5; tekenScene(); }}]),
+  koken: [
+    {t: 'Je verwarmt water', p: 'Het bekerglas staat op een gaasje boven de brander. De thermometer staat in het water. Het water wordt steeds warmer.', zet: () => panVraag('water', {T: 24, gas: true})},
+    {t: 'Luchtbelletjes', p: 'Bij ongeveer 40 °C zie je <b>kleine luchtbelletjes</b> op de bodem en tegen de wand. Er zit lucht opgelost in water. Die lucht gaat eruit. Het water kookt nog niet.', zet: () => panVraag('water', {T: 58, gas: true, houd: true})},
+    {t: 'Dampbellen die verdwijnen', p: 'Bij bijna 100 °C ontstaan onderin <b>grote dampbellen</b>. Daarin zit waterdamp. Bovenin is het water nog iets koeler. Daar worden de bellen weer water: ze verdwijnen.', zet: () => panVraag('heet', {T: 93, gas: true, houd: true})},
+    {t: 'Het water kookt', p: 'Bij <b>100 °C</b> halen de dampbellen het oppervlak. Ze barsten open. Het water <b>kookt</b>. Waterdamp is onzichtbaar. Het witte wolkje erboven bestaat uit kleine waterdruppeltjes.', zet: () => panVraag('koken', {gas: true})},
+    {t: 'De temperatuur blijft 100 °C', p: 'Je laat de brander aan. Toch blijft de temperatuur 100 °C. In het diagram zie je een <b>vlak stuk</b>. De warmte gaat naar het verdampen.', zet: () => { panVraag('koken', {gas: true}); V.snel = 40; zetSnel(); }},
+  ],
+  punten: [
+    {t: 'Kookpunt', p: 'De temperatuur waarbij een vloeistof kookt, heet het <b>kookpunt</b>. Het kookpunt van water is <b>100 °C</b>.', zet: () => { panVraag('heet', {gas: true}); V.snel = 40; zetSnel(); }},
+    {t: 'Smeltpunt en vriespunt', p: 'IJs smelt bij <b>0 °C</b>: het <b>smeltpunt</b> van ijs. Water bevriest ook bij 0 °C: het <b>vriespunt</b>. Bij andere stoffen zeg je <b>stolpunt</b>.', zet: () => { panVraag('ijs', {gas: true}); V.snel = 40; zetSnel(); }},
+    {t: 'Een stofeigenschap', p: 'Elke stof heeft een <b>eigen</b> smeltpunt en kookpunt. Daarom zijn het <b>stofeigenschappen</b>: je kunt er een stof mee herkennen.', zet: () => { zetBeeld('pan'); toonTabelCaption(); }},
+    {t: 'Fase bij een temperatuur', p: 'Onder het smeltpunt is een stof <b>vast</b>. Tussen smeltpunt en kookpunt is hij <b>vloeibaar</b>. Boven het kookpunt is hij een <b>gas</b>.', zet: () => fasebalkVraag(STOFFEN[1], 20, false)},
+    {t: 'Zout op de weg', p: 'Met <b>zout</b> of <b>antivries</b> wordt het vriespunt van water <b>lager</b>. Het water bevriest dan pas bij een lagere temperatuur. IJs met zout wordt zelfs kouder dan 0 °C.', zet: () => { panVraag('ijs0', {zout: true}); }},
+    {t: 'PLUS: het diagram', p: 'In een temperatuur-tijddiagram zie je twee <b>vlakke stukken</b>. Op het eerste <b>smelt</b> de stof, op het tweede <b>kookt</b> hij. Zolang dat duurt, blijft de temperatuur gelijk.', zet: () => { zetBeeld('pan', {grafiek: maakCurve(STOFFEN[0], {begin: -20, eind: 120})}); V.graf.plateauNamen = false; zetCaption('Temperatuur-tijddiagram van water', 'Eerst ijs, dan water, dan waterdamp.'); }},
+  ],
+};
+let WI = 0, SPEEL = null;
+function renderUitleg() {
+  if (OND === 'door') OND = 'fasen';
+  const W = WALKS[OND]; WI = klem(WI, 0, W.length - 1); const w = W[WI];
+  $('#left').innerHTML = `<section class="card walk"><div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><h2 style="margin-right:auto">Uitleg</h2><div style="min-width:220px">${kiesOnderdeelSelect(OND)}</div></div>
+    <div class="small">Stap ${WI + 1} van ${W.length}</div>
+    <div class="walkdots" role="group" aria-label="Stappen">${W.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" ${i === WI ? 'aria-current="step"' : ''} data-i="${i}"></button>`).join('')}</div>
+    <div class="wstep"><h3><span class="num">${WI + 1}</span>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI === W.length - 1 ? 'disabled' : ''}>Volgende →</button>
+      <button type="button" class="btn sec" id="wspeel">${SPEEL ? '■ Stoppen' : '▶ Speel alles af'}</button></div>
+    <p class="small">Pijltjestoetsen werken ook.</p></section>${ondNav(() => { WI = 0; zetWalk(); })}`;
+  $('#wvor').onclick = () => { stopSpeel(); ga(WI - 1); }; $('#wvol').onclick = () => { stopSpeel(); ga(WI + 1); };
+  document.querySelectorAll('.walkdots [data-i]').forEach(b => b.onclick = () => { stopSpeel(); ga(+b.dataset.i); });
+  $('#wspeel').onclick = () => { if (SPEEL) { stopSpeel(); renderUitleg(); return; } ga(0); SPEEL = setInterval(() => { if (V.pauze) return; if (WI >= WALKS[OND].length - 1) { stopSpeel(); renderUitleg(); return; } ga(WI + 1); }, 7000); renderUitleg(); };
+  bindOnderdeel(() => { WI = 0; zetWalk(); }); bindNav(() => { WI = 0; zetWalk(); });
+}
+function ga(i) { WI = klem(i, 0, WALKS[OND].length - 1); zetWalk(); }
+function zetWalk() { V.snel = 8; zetSnel(); const w = WALKS[OND][WI]; w.zet(); if (!CAP && V.beeld !== 'pan') zetCaption(w.t, ''); renderUitleg(); }
+function stopSpeel() { if (SPEEL) { clearInterval(SPEEL); SPEEL = null; } }
+document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,nav')) return;
+  if (e.key === 'ArrowRight') { stopSpeel(); ga(WI + 1); } if (e.key === 'ArrowLeft') { stopSpeel(); ga(WI - 1); } });
+
+/* ================= knoppen bij het beeld ================= */
+function zetSnel() { $('#snel').textContent = V.snel === 8 ? 'Tijd ×1' : 'Tijd ×5'; $('#snel').setAttribute('aria-pressed', String(V.snel !== 8)); }
+$('#snel').onclick = () => { V.snel = V.snel === 8 ? 40 : 8; zetSnel(); };
+$('#pauze').onclick = () => { V.pauze = !V.pauze; $('#pauze').textContent = V.pauze ? 'Verder' : 'Pauzeren'; $('#pauze').setAttribute('aria-pressed', String(V.pauze)); vorige = performance.now(); };
+$('#loep').onclick = () => { V.loep = !V.loep; $('#loep').setAttribute('aria-pressed', String(V.loep)); tekenScene(); };
+$('#namen').onclick = () => { V.namen = !V.namen; $('#namen').setAttribute('aria-pressed', String(V.namen)); tekenScene(); };
+
+/* ================= start ================= */
+document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB)));
+nieuwWater(BEGINKEUZE); zetBeeld('pan');
+if (TAB === 'uitleg') { WI = 0; WALKS[OND === 'door' ? 'fasen' : OND][0].zet(); }
+render(); tekenScene(); tekenGrafiek(); tekenCaption();
+requestAnimationFrame(lus);
+/* 3D-moleculen bij het vergrootglas (knoppen 2D · 3D boven het beeld). Pas na het eerste beeld laden: three.js is groot. */
+const RUIMTE = {V, get S() { return S; }, VL, GASM, HEX, BURES, M, heeftWater, stil, viewer: null};
+setTimeout(() => import('./ruimte3d.js').then(m => { RUIMTE.viewer = m.mount($('#scene'), RUIMTE); }).catch(() => {}), 300);
+window.WATERLAB = {GEN, ONDERDELEN, maakDyn, V, RUIMTE, get S() { return S; }, get Q() { return Q; }, get R() { return R; }};   // voor de tests
