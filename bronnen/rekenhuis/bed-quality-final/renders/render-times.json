@@ -1,0 +1,31 @@
+{
+  "seconds": 413.80188985399997,
+  "views": [
+    {
+      "view": 0,
+      "object_seconds": 31.60255518599996,
+      "shadow_seconds": 88.00472844199999
+    },
+    {
+      "view": 1,
+      "object_seconds": 26.184966141000018,
+      "shadow_seconds": 74.84214662
+    },
+    {
+      "view": 2,
+      "object_seconds": 21.034092056999953,
+      "shadow_seconds": 75.16892857300002
+    },
+    {
+      "view": 3,
+      "object_seconds": 21.170673607000026,
+      "shadow_seconds": 75.62162616700004
+    }
+  ],
+  "input_blend_sha256": "c6047bd15b7b6af1eb3a3fd76281e3da666ded08a7a3efe3405cf05354e819d3",
+  "script_sha256": "a23d264850428cb103b7ae838475abbda0aff0f1c6cfc44e4594125ff79b7c98",
+  "camera_elevation": 30,
+  "projection": "2:1",
+  "samples": 48,
+  "seed": 399
+}

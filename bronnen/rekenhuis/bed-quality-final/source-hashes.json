@@ -1,0 +1,43 @@
+{
+  "repository_head_before": "5afc3b0e8ab03359efb006a4e1c1d84c0a6b7bf5",
+  "pr398": "30d83804e035b9263c36f831a13b981a45b588ad",
+  "pr394": "a27dd32bd3aa2208dbc155ef115072eed086f3a9",
+  "sources": [
+    {
+      "path": "bronnen/rekenhuis/ai-assetworkflow-pilot/bases/bed.blend",
+      "sha256": "32b74a363ed702ff7d3fb0dae80cd53cd94b3b426b555b5c17d689fc7236bd22"
+    },
+    {
+      "path": "bronnen/rekenhuis/ai-assetworkflow-pilot/raw/bed-main.png",
+      "sha256": "d511c991b410f3db7afdd5d9284ee68b52553b76b2ccc22d18a9a3137c6d7fb1"
+    },
+    {
+      "path": "bronnen/rekenhuis/ai-to-3d-pilot/renders/gaming-bed.blend",
+      "sha256": "c6047bd15b7b6af1eb3a3fd76281e3da666ded08a7a3efe3405cf05354e819d3"
+    },
+    {
+      "path": "site/wiskunde/rekenhuis/config.mjs",
+      "sha256": "6e1871408af213f3328d51654eac82dbe1e7dd19c99c474b21271c439e8e7eea"
+    },
+    {
+      "path": "overdracht/REKENHUIS-ONTWERPKOMPAS.md",
+      "sha256": "ba78c57ccff923a1cbb5c86391716a9aef587c7e6f635c768afaefdb39cae8d2"
+    },
+    {
+      "path": "bronnen/rekenhuis/ai-to-3d-pilot/renders/bed-view-0.png",
+      "sha256": "679fa11008c0a3b45668507cb18f356c45d3752c017b55bbb21e41b330d65d94"
+    },
+    {
+      "path": "bronnen/rekenhuis/ai-to-3d-pilot/renders/bed-view-1.png",
+      "sha256": "e929c4e8118ac029cae07083d6eb0091ddca769b152b232c5a2a70584060f25f"
+    },
+    {
+      "path": "bronnen/rekenhuis/ai-to-3d-pilot/renders/bed-view-2.png",
+      "sha256": "3c4307abcb12f6e53c31757d2e3e4152a79c0e7f77769eed98dec509ed4221d4"
+    },
+    {
+      "path": "bronnen/rekenhuis/ai-to-3d-pilot/renders/bed-view-3.png",
+      "sha256": "be55ec3da38abbce7791c0da9298732345543e70361287ba71f9a5e73fd7f8ef"
+    }
+  ]
+}

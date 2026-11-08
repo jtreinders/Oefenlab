@@ -1,0 +1,85 @@
+{
+  "artifacts": [
+    {
+      "path": "renders/bed-view-0.png",
+      "bytes": 1195394,
+      "sha256": "c74ee6074e7881bfb72eab7e36de23971e5c66d638f5cde55f636e18bba21017"
+    },
+    {
+      "path": "renders/bed-view-1.png",
+      "bytes": 1198049,
+      "sha256": "c2497d26bc6773b0299585cbd8c680b6eefe6fa1694258fdc13bc5bde492e7ba"
+    },
+    {
+      "path": "renders/bed-view-2.png",
+      "bytes": 1065430,
+      "sha256": "9068aa73a3f2c16532f4a23d31966088240cd4a754f7b1884a038cf6efc31156"
+    },
+    {
+      "path": "renders/bed-view-3.png",
+      "bytes": 1077182,
+      "sha256": "83900951dea40a51097bef6a088eaec00438c1aa8c8d0caa321bdb10514a49be"
+    },
+    {
+      "path": "renders/gaming-bed.blend",
+      "bytes": 3360684,
+      "sha256": "e73150f8675300f4a167a98cfc5ff6509b099021bcb00a2674859e224c0f9bb7"
+    },
+    {
+      "path": "renders/render-times.json",
+      "bytes": 769,
+      "sha256": "431b7e9e70970d8bd631a9cc434a3367c39e529c800df5d3b94a2544afcaf9d7"
+    },
+    {
+      "path": "renders/scene-validation.json",
+      "bytes": 1395,
+      "sha256": "dce9cbaeef04da851b8fb5372e8ee12107bbb12015f8bd76953ad8f5e5ad06f1"
+    },
+    {
+      "path": "renders/shadow-view-0.png",
+      "bytes": 1517776,
+      "sha256": "feb57fc9c4ade1bf17be3457cd7f30c811f6e971e5cf80e4fb2ad786407ee212"
+    },
+    {
+      "path": "renders/shadow-view-1.png",
+      "bytes": 1482936,
+      "sha256": "6464b8dcdaf123bade4d72c4fe6b2437d9592d0a26e4c9d6e2ec5d65013c5b2f"
+    },
+    {
+      "path": "renders/shadow-view-2.png",
+      "bytes": 1430126,
+      "sha256": "f762bb6029a88eb838fe32b1df63b14510f466d3effe7a6ac6bdea63e7b46893"
+    },
+    {
+      "path": "renders/shadow-view-3.png",
+      "bytes": 1439974,
+      "sha256": "85180605024ce78a8e26de81e0c694b0ee726c2017a299dee8b2d53d3562c70b"
+    },
+    {
+      "path": "screenshots/before-1280.png",
+      "bytes": 355380,
+      "sha256": "88958de47d3aeaff2bf6dacfc727c166989c3d4a465fa5d10a230be12650727b"
+    },
+    {
+      "path": "screenshots/comparison-1280.png",
+      "bytes": 698645,
+      "sha256": "b4344f5d4001e7d00e14ecab0014155b6e66765b218d813f40156e04dc252852"
+    },
+    {
+      "path": "screenshots/room-1280.png",
+      "bytes": 152237,
+      "sha256": "cb48d2663c5c7dcf96f4ea2f70da2fa5f39c3b65f1932e4dea3da858a92816a7"
+    },
+    {
+      "path": "screenshots/room-390.png",
+      "bytes": 131747,
+      "sha256": "64c257e8b4ccccbb743f2414fecaffc381d43e92b6c6440a612225d399218ef9"
+    },
+    {
+      "path": "screenshots/room-768.png",
+      "bytes": 116522,
+      "sha256": "ef161c2e41262eac755f8db1fcd3d1517246faf1487b64e69ebc17b15030c13b"
+    }
+  ],
+  "note": "Original source hashes in source-hashes.json; all derived export hashes in exports/manifest.json."
+}

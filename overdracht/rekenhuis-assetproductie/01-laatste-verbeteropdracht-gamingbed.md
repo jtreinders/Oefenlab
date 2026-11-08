@@ -1,6 +1,6 @@
 # Codexopdracht — laatste kwaliteitsronde gamingbed (beslisproef)
 
-**Status:** uitvoeropdracht, nog niet uitgevoerd. **Maximaal één gerichte kwaliteitsronde**. Werk op `research/rekenhuis-assetstandaard-en-nieuwe-stijl-20261108`, voortbouwend op de echte Blender-resultaten van #398. Lees eerst `overdracht/rekenhuis-ai-to-3d-pilot/resultaten.md`, de feitelijke renders en het ontwerpkompas. Geen nieuwe gamingbureau-/stoelmodellen in deze ronde.
+**Status:** fase 1 uitgevoerd; voorlopig **NO-GO**. Zie [resultaten en beoordeling](fase-1/resultaten.md). Fase 2 en 3 wachten op gebruikersbeoordeling. **Maximaal één gerichte kwaliteitsronde**. Werk op `research/rekenhuis-assetstandaard-en-nieuwe-stijl-20261108`, voortbouwend op de echte Blender-resultaten van #398. Lees eerst `overdracht/rekenhuis-ai-to-3d-pilot/resultaten.md`, de feitelijke renders en het ontwerpkompas. Geen nieuwe gamingbureau-/stoelmodellen in deze ronde.
 
 ## Doel
 De huidige 3D-bedproef is technisch consistent (5/5), maar scoort 3/5 op silhouet, stof en licht en 2/5 op detail tegenover het 4/5 AI-hoofdbeeld. Verbeter de beeldkwaliteit **zonder de vaste geometrische identiteit, rotaties en transparantie te verliezen**. Deze ronde bepaalt of 3D met rijkere materialen bruikbaar is als schaalbare productiemethode.

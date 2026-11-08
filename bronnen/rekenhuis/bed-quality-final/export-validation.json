@@ -1,0 +1,1092 @@
+{
+  "passed_technical_exports": true,
+  "object_png_validator": {
+    "passed": true,
+    "errors": [],
+    "views": [
+      {
+        "view": 0,
+        "file": "bed-view-0.png",
+        "sha256": "56881ab8bcc2e6bcb73e7faecca56494bda3cd86438fe517a83e14051f33684f",
+        "bbox": [
+          85,
+          101,
+          559,
+          473
+        ],
+        "margin": 81,
+        "size": [
+          640,
+          640
+        ]
+      },
+      {
+        "view": 1,
+        "file": "bed-view-1.png",
+        "sha256": "f50875a88df562f400f28a1420fab921a5ada1e367be869dadba4e595374dcef",
+        "bbox": [
+          81,
+          101,
+          555,
+          473
+        ],
+        "margin": 81,
+        "size": [
+          640,
+          640
+        ]
+      },
+      {
+        "view": 2,
+        "file": "bed-view-2.png",
+        "sha256": "794f90174befa46f55b68fe234f98f860355f024f6b5161ccd01f449de3c745f",
+        "bbox": [
+          81,
+          180,
+          555,
+          471
+        ],
+        "margin": 81,
+        "size": [
+          640,
+          640
+        ]
+      },
+      {
+        "view": 3,
+        "file": "bed-view-3.png",
+        "sha256": "3eccdfd8fe7d0fe66f77925ec902fc626c5b6cabf416c87216ecd8654222e098",
+        "bbox": [
+          85,
+          179,
+          559,
+          471
+        ],
+        "margin": 81,
+        "size": [
+          640,
+          640
+        ]
+      }
+    ],
+    "limitations": [
+      "Different images do not prove object consistency.",
+      "Alpha bounding box does not validate floor anchor.",
+      "Human comparison to the AI reference remains necessary."
+    ]
+  },
+  "exports": [
+    {
+      "file": "bed-view-0-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        174,
+        206,
+        1113,
+        941
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "dc6fde6eeee2e04e545a2453a4a80fbe03dabe90a8551fa36ba1ca86c34d849b"
+    },
+    {
+      "file": "bed-view-0-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        174,
+        206,
+        1113,
+        941
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "dc6fde6eeee2e04e545a2453a4a80fbe03dabe90a8551fa36ba1ca86c34d849b"
+    },
+    {
+      "file": "bed-view-0-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        85,
+        101,
+        559,
+        473
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "8f6ce16636e9aabae8e54bdb98790c6a9f0d57de69b1bdc884577a78b35ed5fb"
+    },
+    {
+      "file": "bed-view-0-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        85,
+        101,
+        559,
+        473
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "8f6ce16636e9aabae8e54bdb98790c6a9f0d57de69b1bdc884577a78b35ed5fb"
+    },
+    {
+      "file": "bed-view-0-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        41,
+        49,
+        281,
+        238
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "d0cb314a15bc883b110f7b070a6da6eeda43bc2dbf91c8d3acf9fd5167fa7e27"
+    },
+    {
+      "file": "bed-view-0-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        41,
+        49,
+        281,
+        238
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "d0cb314a15bc883b110f7b070a6da6eeda43bc2dbf91c8d3acf9fd5167fa7e27"
+    },
+    {
+      "file": "bed-view-1-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        167,
+        206,
+        1106,
+        941
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "2dcd30988a7604c489b274abe435dc9bb13e904ca8345af46edadc9a0bc1e7fa"
+    },
+    {
+      "file": "bed-view-1-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        167,
+        206,
+        1106,
+        941
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "2dcd30988a7604c489b274abe435dc9bb13e904ca8345af46edadc9a0bc1e7fa"
+    },
+    {
+      "file": "bed-view-1-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        81,
+        101,
+        555,
+        473
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "73ab038b407a836d22999424ceed9781200a2c3e606b90fec6d543622ddf7e32"
+    },
+    {
+      "file": "bed-view-1-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        81,
+        101,
+        555,
+        473
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "73ab038b407a836d22999424ceed9781200a2c3e606b90fec6d543622ddf7e32"
+    },
+    {
+      "file": "bed-view-1-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        39,
+        49,
+        279,
+        238
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "575f4dcd524c5f9ddc5426526582ab4c05628536a5ea112b8946b0b084e761d1"
+    },
+    {
+      "file": "bed-view-1-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        39,
+        49,
+        279,
+        238
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "575f4dcd524c5f9ddc5426526582ab4c05628536a5ea112b8946b0b084e761d1"
+    },
+    {
+      "file": "bed-view-2-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        167,
+        364,
+        1105,
+        938
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "b992a8635b88053d258173dd43dda95aa1efc6854aeb66bc4fb57d71bb4f60cf"
+    },
+    {
+      "file": "bed-view-2-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        167,
+        364,
+        1105,
+        938
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "b992a8635b88053d258173dd43dda95aa1efc6854aeb66bc4fb57d71bb4f60cf"
+    },
+    {
+      "file": "bed-view-2-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        81,
+        180,
+        555,
+        471
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "56369f3e6442a07a210513220ba0dbd801c8de73023cb094fb6a1d790c1e4f3b"
+    },
+    {
+      "file": "bed-view-2-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        81,
+        180,
+        555,
+        471
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "56369f3e6442a07a210513220ba0dbd801c8de73023cb094fb6a1d790c1e4f3b"
+    },
+    {
+      "file": "bed-view-2-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        39,
+        89,
+        279,
+        237
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "1dd9b331ce7b6df7a9e9e23e34202499286fbaa9eb4067818525c627389c65b1"
+    },
+    {
+      "file": "bed-view-2-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        39,
+        89,
+        279,
+        237
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "1dd9b331ce7b6df7a9e9e23e34202499286fbaa9eb4067818525c627389c65b1"
+    },
+    {
+      "file": "bed-view-3-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        175,
+        362,
+        1113,
+        938
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "af68a43c5d2f71eea038d6351628994edc14633dbe03078d63bd0a1629a46615"
+    },
+    {
+      "file": "bed-view-3-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        175,
+        362,
+        1113,
+        938
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "af68a43c5d2f71eea038d6351628994edc14633dbe03078d63bd0a1629a46615"
+    },
+    {
+      "file": "bed-view-3-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        85,
+        179,
+        559,
+        471
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "3b6c8fdb6ccfc787c9b7e704fa7d291bb55678b4275bc072a11162a6b2cc525f"
+    },
+    {
+      "file": "bed-view-3-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        85,
+        179,
+        559,
+        471
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "3b6c8fdb6ccfc787c9b7e704fa7d291bb55678b4275bc072a11162a6b2cc525f"
+    },
+    {
+      "file": "bed-view-3-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        41,
+        88,
+        281,
+        237
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "822d2c49e0f3286aa613d5b1c1f0af53d70ad2bd00e98f9747f013c0c62dab6e"
+    },
+    {
+      "file": "bed-view-3-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        41,
+        88,
+        281,
+        237
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "822d2c49e0f3286aa613d5b1c1f0af53d70ad2bd00e98f9747f013c0c62dab6e"
+    },
+    {
+      "file": "shadow-view-0-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "073ad0bdbab1beae0a485db781a0ddc8c7afd3509808c1d2805c1b361520602a"
+    },
+    {
+      "file": "shadow-view-0-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "073ad0bdbab1beae0a485db781a0ddc8c7afd3509808c1d2805c1b361520602a"
+    },
+    {
+      "file": "shadow-view-0-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        1,
+        640,
+        549
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "fde48f2caf7a866301f76a5391cce4a506c6729c2cf35cc05e07a0a1663f1917"
+    },
+    {
+      "file": "shadow-view-0-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        1,
+        640,
+        549
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "fde48f2caf7a866301f76a5391cce4a506c6729c2cf35cc05e07a0a1663f1917"
+    },
+    {
+      "file": "shadow-view-0-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        40,
+        320,
+        271
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "e730dfce58c308e4a0054018457743a97e537c9f8a756412dba31c5b3d9e3e1b"
+    },
+    {
+      "file": "shadow-view-0-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        40,
+        320,
+        271
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "e730dfce58c308e4a0054018457743a97e537c9f8a756412dba31c5b3d9e3e1b"
+    },
+    {
+      "file": "shadow-view-1-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "b06e9c769e12bbb1929952724e498f877475110d4dca43891c8ba71bca326079"
+    },
+    {
+      "file": "shadow-view-1-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "b06e9c769e12bbb1929952724e498f877475110d4dca43891c8ba71bca326079"
+    },
+    {
+      "file": "shadow-view-1-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        6,
+        640,
+        560
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "cf1e6c4f864735b97569158c527e306d23530a24b6b545cd84a91431a009e2c0"
+    },
+    {
+      "file": "shadow-view-1-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        6,
+        640,
+        560
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "cf1e6c4f864735b97569158c527e306d23530a24b6b545cd84a91431a009e2c0"
+    },
+    {
+      "file": "shadow-view-1-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        48,
+        320,
+        270
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "3b69fd6d68badcc7b652b90c87e66024232448dd12243f79c26c7b776fe6f873"
+    },
+    {
+      "file": "shadow-view-1-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        48,
+        320,
+        270
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "3b69fd6d68badcc7b652b90c87e66024232448dd12243f79c26c7b776fe6f873"
+    },
+    {
+      "file": "shadow-view-2-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "1d0634bbc578051a4b54133ad6c02118fc651181ae3ae00452b30afb8e3d3ede"
+    },
+    {
+      "file": "shadow-view-2-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "1d0634bbc578051a4b54133ad6c02118fc651181ae3ae00452b30afb8e3d3ede"
+    },
+    {
+      "file": "shadow-view-2-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        13,
+        640,
+        549
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "25811ba2a40f1c13e1dc6eee8d6b91026f386896cd9426e0e91bfdb898c6e6c1"
+    },
+    {
+      "file": "shadow-view-2-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        13,
+        640,
+        549
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "25811ba2a40f1c13e1dc6eee8d6b91026f386896cd9426e0e91bfdb898c6e6c1"
+    },
+    {
+      "file": "shadow-view-2-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        90,
+        320,
+        267
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "38e608c8dd0eee759900b1fc3474c2ce1c74733b7f107e6f1ecc7280334d98ee"
+    },
+    {
+      "file": "shadow-view-2-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        90,
+        320,
+        267
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "38e608c8dd0eee759900b1fc3474c2ce1c74733b7f107e6f1ecc7280334d98ee"
+    },
+    {
+      "file": "shadow-view-3-1280.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "e2c5288fde4f98c4b3ad3cfcb1fee78e0739cd9a863ca89ca33a817f748642d5"
+    },
+    {
+      "file": "shadow-view-3-1280.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1280,
+        1280
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "e2c5288fde4f98c4b3ad3cfcb1fee78e0739cd9a863ca89ca33a817f748642d5"
+    },
+    {
+      "file": "shadow-view-3-640.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        1,
+        640,
+        548
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "5458c9f51fb08055495111297186385e3bda94cc07b576f018e68dad3f7b8ecc"
+    },
+    {
+      "file": "shadow-view-3-640.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        1,
+        640,
+        548
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "5458c9f51fb08055495111297186385e3bda94cc07b576f018e68dad3f7b8ecc"
+    },
+    {
+      "file": "shadow-view-3-320.png",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        91,
+        320,
+        267
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "4ae02411eb4ab4c0a7347613ce5160e68063d8388b6c1f446d68b58dcf76d749"
+    },
+    {
+      "file": "shadow-view-3-320.webp",
+      "passed_lossless_rgba_profile": true,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        91,
+        320,
+        267
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rgba_sha256": "4ae02411eb4ab4c0a7347613ce5160e68063d8388b6c1f446d68b58dcf76d749"
+    }
+  ],
+  "shadow_game_ready": false,
+  "shadow_limitations": [
+    "Low-alpha noisy tails can reach canvas edges; separate render is a rejected candidate, not a production-ready shadow."
+  ]
+}

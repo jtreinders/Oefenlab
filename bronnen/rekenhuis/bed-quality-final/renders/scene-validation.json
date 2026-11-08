@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "objects": 221,
+  "legs_on_floor": 4,
+  "geometry_sha256_per_yaw": [
+    "92c6d127084833edb3278c44eef0623591e4530f7870d64d53f9cf903b380be0",
+    "92c6d127084833edb3278c44eef0623591e4530f7870d64d53f9cf903b380be0",
+    "92c6d127084833edb3278c44eef0623591e4530f7870d64d53f9cf903b380be0",
+    "92c6d127084833edb3278c44eef0623591e4530f7870d64d53f9cf903b380be0"
+  ],
+  "floor_anchor_1280": [
+    [
+      640.0003051757812,
+      729.2568969726562
+    ],
+    [
+      640.0003051757812,
+      729.2568969726562
+    ],
+    [
+      640.0003051757812,
+      729.2568969726562
+    ],
+    [
+      640.0003051757812,
+      729.2568969726562
+    ]
+  ],
+  "camera_elevation": 29.999996056588525,
+  "floor_slope": 0.4999999403953552,
+  "bounds_in_model_space": [
+    [
+      -0.93796,
+      0.93798
+    ],
+    [
+      -1.09578,
+      1.11
+    ],
+    [
+      0.0,
+      1.03033
+    ]
+  ],
+  "footprint": {
+    "catalogue": [
+      1,
+      2
+    ],
+    "metres_per_tile": 1.87594,
+    "occupied_tiles": [
+      1,
+      1.175826518971822
+    ],
+    "length_coverage": 0.587913259485911,
+    "uniform_fit_possible": true,
+    "caveat": "Fits isotropically, but double-bed proportions leave unused length. No production registration."
+  },
+  "limitations": [
+    "No complete cloth self-intersection test.",
+    "Four legs exist; occlusion means not all four are visible from every yaw."
+  ]
+}
