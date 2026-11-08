@@ -67,3 +67,16 @@ node bronnen/stoffenlab/tests/vangnet.cjs
 
 Faalt het, dan is een bestaande vraag veranderd. Dat mag alleen met akkoord van JT; leg daarna opnieuw
 vast met `--bijwerken`. Nieuwe niveaus en nieuwe onderdelen tellen niet mee. Duur: een paar seconden.
+
+## Niveau onderbouw (Stoffenlab)
+
+Het Stoffenlab heeft drie niveaus: **onderbouw | vmbo | havo/vwo**. De onderbouw volgt Nova NaSk 1-2 vmbo-KGT
+hoofdstuk 2 *Stoffen*. Een onderdeel met de tag `:o` in `apps.js` hoort alleen bij de onderbouw.
+
+- Onderbouw-onderdelen die een vmbo-onderdeel hergebruiken staan in `ONDER_ALIAS` (core.js), bijvoorbeeld
+  `orho → rho`. Ze krijgen dezelfde opgaven (altijd met niveau `vmbo`), hetzelfde Vrij proberen en dezelfde Uitleg.
+  Eigen titels of beschrijvingen zet je in `ONDER_TEKST`.
+- Nieuwe onderdelen die alleen bij de onderbouw horen, staan in `src/onderbouw.js` (opgaven in `GEN`, Vrij proberen
+  in `LABFN`, Uitleg in `EXTRA_WALKS`).
+- De niveauknop *onderbouw* verschijnt alleen in een lab met `:o`-onderdelen. Voortgang staat apart (`PROG.onder`).
+- Het vangnet (`tests/vangnet.cjs`) bewaakt dat vmbo en havo/vwo gelijk blijven.

@@ -1,11 +1,12 @@
 /* ============================================================
    DE APPS: één broncode, zes labs (plus links naar Formulelab en Massalab). De build zet window.APP_ID.
-   groups: [kopje, ['id' | 'id:v' (alleen vmbo) | 'id:h' (alleen havo/vwo)]]
+   groups: [kopje, ['id' | 'id:v' (alleen vmbo) | 'id:h' (alleen havo/vwo) | 'id:o' (alleen onderbouw) | 'id:ovh' (alle drie)]]
    ============================================================ */
 const APPS={
  stoffenlab:{title:'Stoffenlab',sub:'stoffen, mengsels &amp; reacties',vak:'scheikunde',
   desc:'Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',
-  home:'water',groups:[['Stoffen herkennen',['vw','eig','rho']],['Fasen',['fa']],['Zuivere stoffen en mengsels',['zm','kt','mg']],['Reacties',['re']],['Herhalen',['door']]]},
+  home:'water',groups:[['Stoffen herkennen',['ovw:o','oeig:o']],['Zuivere stoffen en mengsels',['ozm:o','omg:o']],['Massa en volume',['oev:o']],['Dichtheid',['orho:o']],
+   ['Stoffen herkennen',['vw','eig','rho']],['Fasen',['fa']],['Zuivere stoffen en mengsels',['zm','kt','mg']],['Reacties',['re']],['Herhalen',['door:ovh']]]},
  scheidingslab:{title:'Scheidingslab',sub:'mengsels scheiden',vak:'scheikunde',
   desc:'Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.',
   home:'scheid',groups:[['Methoden',['sf','se','sk']],['Kiezen',['sch']]]},
