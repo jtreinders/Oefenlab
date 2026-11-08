@@ -20,7 +20,7 @@ const key='rekenhuis_gaming_productie_v1',base=process.env.REKENHUIS_URL||'http:
   for(const id of ids){
    await page.selectOption('#item','gaming-2:'+id);await page.fill('#x','1');await page.fill('#y','1');await page.click('#place');
    assert.equal((await read()).game.inventory.find(i=>i.catalogId===id).placement.x,0);
-   const obj=page.locator(`#world [data-catalog="${id}"]`);await obj.focus();await page.keyboard.press('Enter');
+   const obj=page.locator(`#world [data-catalog="${id}"]`);await page.click('#cancel');await obj.locator('.object-hit').click();assert.equal(await page.locator('#item').inputValue(),'gaming-2:'+id);await obj.focus();await page.keyboard.press('Enter');
    for(let n=1;n<=(id==='gaming-wall-art'?2:4);n++){await page.click('#rotate');assert.equal((await read()).game.inventory.find(i=>i.catalogId===id).placement.rotation,id==='gaming-wall-art'?(n%2?3:0):n%4)}
    await page.click('#store');assert.equal((await read()).game.inventory.find(i=>i.catalogId===id).placement,null);
   }
