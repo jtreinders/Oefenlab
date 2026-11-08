@@ -11,7 +11,7 @@
 
 window.SITE = {
   titel: "Oefenlab",
-  ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde en Engels. Alles werkt direct in je browser.",
+  ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde, Engels en Nederlands. Alles werkt direct in je browser.",
   voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boerenlab (Sahel) is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
@@ -28,6 +28,9 @@ window.SITE = {
    Een vak of onderwerp zonder onderdelen wordt niet getoond.
    --------------------------------------------------------------------- */
 window.VAKKEN = [
+  { id: "nederlands", naam: "Nederlands", kleur: "#9a3412", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" }
+  ]},
   { id: "wiskunde", naam: "Wiskunde", kleur: "#1d4fd8", onderwerpen: [
     { id: "vergelijkingen", naam: "Vergelijkingen", icoon: "balans" },
     { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
@@ -94,6 +97,12 @@ window.VAKKEN = [
    slot: true       (mag weg) toont een slotje: er is een vraag nodig
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
+  {
+    vak: "nederlands", onderwerp: "grammatica", titel: "Grammaticlab",
+    soort: "Oefenen", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Ontdek woordsoorten en zinsdelen. Klik woorden aan, lees uitleg en oefen stap voor stap op drie niveaus.",
+    plaatje: "img/grammaticalab.jpg", bestand: "nederlands/grammaticalab/index.html"
+  },
 
   {
     vak: "rekenen", onderwerp: "rekenen",

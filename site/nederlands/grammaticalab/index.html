@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grammaticlab — Oefenlab</title>
+    <meta
+      name="description"
+      content="Ontdek Nederlandse woordsoorten en zinsdelen. Oefen met klikbare zinnen, uitleg en stapsgewijze begeleiding."
+    />
+    <link rel="stylesheet" href="../../gedeeld/oefenlab.css" />
+    <link rel="stylesheet" href="../../gedeeld/lab.css" />
+    <link rel="stylesheet" href="grammaticalab.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body data-vak="nederlands">
+    <div class="wrap">
+      <header class="top">
+        <h1 class="logo">
+          Grammaticlab <small>Nederlands · proefversie</small>
+        </h1>
+        <nav class="tabs" role="tablist" aria-label="Werkvorm">
+          <button
+            id="tab-oefen"
+            role="tab"
+            data-tab="oefen"
+            aria-controls="panel-oefen"
+            aria-selected="false"
+          >
+            Oefenen
+          </button>
+          <button
+            id="tab-vrij"
+            role="tab"
+            data-tab="vrij"
+            aria-controls="panel-vrij"
+            aria-selected="true"
+          >
+            Vrij proberen
+          </button>
+          <button
+            id="tab-uitleg"
+            role="tab"
+            data-tab="uitleg"
+            aria-controls="panel-uitleg"
+            aria-selected="false"
+          >
+            Uitleg
+          </button>
+        </nav>
+      </header>
+      <main id="panels"></main>
+      <details class="card docent uitklap">
+        <summary>Voor de docent: aanpak en grenzen</summary>
+        <p>
+          Woordsoorten benoem je in de hele zin. Zinsdelen benoem je in de
+          aangegeven hoofdzin. De zinnen hebben uitsluitend werkwoordelijke
+          gezegdes. De labels 1F, 2F en 3F zijn onze praktische
+          moeilijkheidslabels, geen officiële grammaticale referentieniveaus.
+        </p>
+        <p>
+          1F: één persoonsvorm, eenvoudige woordgroepen. 2F: voltooide tijden en
+          inversie. 3F: ook een redengevende bijzin, hoofdzin na een bijzin en
+          modale werkwoorden. Niet ondersteund: lijdende vorm, naamwoordelijk
+          gezegde, scheidbare werkwoorden, betrekkelijke bijzinnen en ambigue
+          voor-constructies. Voornaamwoorden: persoonlijk en bezittelijk.
+        </p>
+        <p>
+          Oefenen: tien opgaven, acht volledig foutloos zonder opgevraagde hint
+          betekent onderdeel gehaald in deze ronde. Dat is een oefenindicatie.
+          Instellingen en voortgang staan alleen in deze browser. Er worden geen
+          leerlinggegevens verstuurd. De uitleg sluit aan bij de gebruikelijke
+          schoolgrammatica; laat de proefversie inhoudelijk beoordelen vóór
+          breed gebruik.
+        </p>
+        <button class="btn sec" id="wissen">Wis mijn lokale voortgang</button>
+      </details>
+    </div>
+    <script src="../../terug.js" defer></script>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

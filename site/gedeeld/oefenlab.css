@@ -38,6 +38,7 @@ body[data-vak="natuurkunde"]{--vak:#c2410c;--vak-soft:#fbe9df}
 body[data-vak="scheikunde"]{--vak:#6d28d9;--vak-soft:#eee6fb}
 body[data-vak="biologie"]{--vak:#15803d;--vak-soft:#e3f3e8}
 body[data-vak="aardrijkskunde"]{--vak:#7a5a12;--vak-soft:#f4ecd9}
+body[data-vak="nederlands"]{--vak:#9a3412;--vak-soft:#fff0e5}
 body[data-vak="engels"]{--vak:#be185d;--vak-soft:#fbe7f0}
 
 *,*::before,*::after{box-sizing:border-box}

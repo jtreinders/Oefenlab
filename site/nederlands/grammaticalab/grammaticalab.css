@@ -1,0 +1,132 @@
+/* Alleen vakregistratie en de interactieve zinsweergave zijn labspecifiek. */
+#panels {
+  margin-bottom: 18px;
+}
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.settings label {
+  min-width: 0;
+}
+.settings .actions {
+  grid-column: 1/-1;
+}
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0;
+  line-height: 1.6;
+}
+.token {
+  min-width: 44px;
+  min-height: 48px;
+  font-size: 1.35rem;
+  padding: 5px 9px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.token[aria-pressed="true"] {
+  background: var(--wash);
+  border-color: var(--vak);
+  box-shadow: inset 0 -4px var(--vak);
+  font-weight: 700;
+}
+.token.correct {
+  border-style: dashed;
+  border-color: var(--good);
+  background: var(--ol-good-bg);
+}
+.token.correct::after {
+  content: " ✓";
+  font-size: 0.8rem;
+}
+.token:disabled {
+  color: var(--ink);
+  cursor: default;
+}
+.punct {
+  font-size: 1.4rem;
+}
+.selection {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+.selection legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+.question-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 18px;
+  align-items: start;
+}
+.question-layout .viewer-card {
+  padding: 18px;
+}
+.strategy {
+  padding-left: 24px;
+}
+.strategy li {
+  margin-bottom: 10px;
+}
+.summary-list {
+  padding-left: 22px;
+}
+.marked {
+  background: var(--wash);
+  font-weight: 700;
+}
+.example-line {
+  font-size: 1.2rem;
+  line-height: 2;
+}
+.info summary {
+  min-width: 44px;
+  min-height: 44px;
+}
+.progress {
+  font-weight: 700;
+  color: var(--vak);
+}
+@media (max-width: 880px) {
+  .question-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .question-layout .viewer-card {
+    order: 0;
+  }
+}
+@media (max-width: 520px) {
+  .settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .token {
+    font-size: 1.18rem;
+  }
+  .card {
+    padding: 14px;
+  }
+  .wrap {
+    padding-inline: 12px;
+  }
+  .question-layout .viewer-card {
+    padding: 12px;
+  }
+}
+
+.wrap > a:first-child {
+  min-height: 44px;
+  display: inline-flex !important;
+  align-items: center;
+}
