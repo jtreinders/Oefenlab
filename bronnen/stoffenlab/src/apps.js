@@ -5,7 +5,7 @@
 const APPS={
  stoffenlab:{title:'Stoffenlab',sub:'stoffen, mengsels &amp; reacties',vak:'scheikunde',
   desc:'Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',
-  home:'water',groups:[['Stoffen herkennen',['ovw:o','oeig:o']],['Zuivere stoffen en mengsels',['ozm:o','omg:o']],['Massa en volume',['omas:o','oev:o']],['Dichtheid',['over:o','orho:o','ouit:o']],
+  home:'water',groups:[['Stoffen herkennen',['ovw:o','oeig:o']],['Zuivere stoffen en mengsels',['ozm:o','omg:o','oopl:o']],['Massa en volume',['omas:o','oev:o']],['Dichtheid',['over:o','orho:o','ouit:o']],
    ['Stoffen herkennen',['vw','eig','rho']],['Fasen',['fa']],['Zuivere stoffen en mengsels',['zm','kt','mg']],['Reacties',['re']],['Herhalen',['door:ovh']]]},
  scheidingslab:{title:'Scheidingslab',sub:'mengsels scheiden',vak:'scheikunde',
   desc:'Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.',
