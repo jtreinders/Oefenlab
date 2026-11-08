@@ -1,0 +1,155 @@
+{
+  "sourceCommit": "9bc10407d3e98f04e6cab889645e3002caf4bec4",
+  "styles": [
+    "cozy-nature",
+    "scandinavisch",
+    "industrieel",
+    "modern",
+    "klassiek",
+    "bohemian",
+    "landelijk",
+    "retro",
+    "japandi",
+    "hardcore-gaming",
+    "neon-cyber",
+    "urban-street"
+  ],
+  "catalogCollections": {
+    "cozy-nature": "Cozy & Nature",
+    "hardcore-gaming": "Hardcore Gaming",
+    "urban-street": "Urban & Street",
+    "garden": "Tuin & buiten"
+  },
+  "researchStyle": "retro-arcade",
+  "items": [
+    {
+      "id": "desk",
+      "name": "Bureau",
+      "price": 12,
+      "width": 2,
+      "depth": 1,
+      "category": "tables",
+      "asset": "cozy-desk",
+      "height": 57,
+      "layer": "furniture",
+      "style": "cozy-nature",
+      "kind": "furniture",
+      "locations": [
+        "indoor"
+      ],
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "variants": [
+        "standaard"
+      ],
+      "assetVersion": 2,
+      "visual": {
+        "views": [
+          "assets/cozy-desk-0.svg",
+          "assets/cozy-desk-1.svg",
+          "assets/cozy-desk-2.svg",
+          "assets/cozy-desk-3.svg"
+        ],
+        "size": {
+          "width": 320,
+          "height": 320
+        },
+        "anchor": {
+          "x": 160,
+          "y": 180
+        },
+        "animation": null
+      }
+    },
+    {
+      "id": "sofa",
+      "name": "Zachte bank",
+      "price": 18,
+      "width": 2,
+      "depth": 1,
+      "category": "seating",
+      "asset": "cozy-sofa",
+      "height": 65,
+      "layer": "furniture",
+      "style": "cozy-nature",
+      "kind": "furniture",
+      "locations": [
+        "indoor"
+      ],
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "variants": [
+        "standaard"
+      ],
+      "assetVersion": 2,
+      "visual": {
+        "views": [
+          "assets/cozy-sofa-0.svg",
+          "assets/cozy-sofa-1.svg",
+          "assets/cozy-sofa-2.svg",
+          "assets/cozy-sofa-3.svg"
+        ],
+        "size": {
+          "width": 320,
+          "height": 320
+        },
+        "anchor": {
+          "x": 160,
+          "y": 180
+        },
+        "animation": null
+      }
+    },
+    {
+      "id": "gaming-pc",
+      "name": "Gaming-pc",
+      "price": 19,
+      "width": 1,
+      "depth": 1,
+      "category": "equipment",
+      "asset": "gaming-pc",
+      "height": 70,
+      "layer": "furniture",
+      "style": "hardcore-gaming",
+      "kind": "furniture",
+      "locations": [
+        "indoor"
+      ],
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "variants": [
+        "standaard"
+      ],
+      "assetVersion": 2,
+      "visual": {
+        "views": [
+          "assets/gaming-pc-0.svg",
+          "assets/gaming-pc-1.svg",
+          "assets/gaming-pc-2.svg",
+          "assets/gaming-pc-3.svg"
+        ],
+        "size": {
+          "width": 320,
+          "height": 320
+        },
+        "anchor": {
+          "x": 160,
+          "y": 180
+        },
+        "animation": null
+      }
+    }
+  ]
+}
