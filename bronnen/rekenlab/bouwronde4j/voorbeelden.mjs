@@ -1,0 +1,4 @@
+import fs from 'node:fs';import {generate,definitions} from './index.mjs';
+const rows=[];for(const skillId of Object.keys(definitions))for(let tier=1;tier<=5;tier++)for(const variant of definitions[skillId].variants)for(const seed of [0,17,271]){const q=generate({skillId,tier,variant,seed});rows.push({skillId,tier,variant,seed,prompt:q.prompt,fields:q.fields,expected:q.expected,hints:q.hints,solution:q.solution});}
+const output=JSON.stringify({generatorVersion:'ontwerp-4j-1',status:'inactieve_docentvoorbeelden',examples:rows},null,2)+'\n',target=new URL('./voorbeelden.json',import.meta.url);
+if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==output)throw Error('Voorbeelden verouderd');}else fs.writeFileSync(target,output);console.log(rows.length+' docentvoorbeelden actueel');
