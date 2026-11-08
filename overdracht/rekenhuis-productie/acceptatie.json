@@ -1,0 +1,332 @@
+{
+  "date": "2026-11-08",
+  "verifiedMain": "21595e06f36be80e21caedc85222833985b70e98",
+  "conflictCheck": {
+    "allCandidates": true,
+    "conflicts": 0,
+    "unreferencedTree": "1034b52309640930c0031ad1d43e97c2b3f1427f",
+    "noBranchMerged": true
+  },
+  "models": {
+    "passed": 116,
+    "failed": 0,
+    "durationMs": 158126.246851
+  },
+  "browserModules": 60,
+  "siteCheck": "onderdelen.js: 50 onderdelen in 9 vakken\n126 html-bestanden gecontroleerd\nAlles in orde.",
+  "styles": {
+    "gaming": {
+      "branch": "production/rekenhuis-gaming-compleet-20261108",
+      "head": "e321ea592c8dbebd7ac46075abdd98b371c117f1",
+      "browser": {
+        "browser": "156.0.8078.79",
+        "results": [
+          {
+            "width": 390,
+            "items": 12,
+            "rotations": true,
+            "mounts": true,
+            "storeReplace": true,
+            "drag": true,
+            "reload": true,
+            "oldSavesUnchanged": true,
+            "errors": [],
+            "http": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 768,
+            "items": 12,
+            "rotations": true,
+            "mounts": true,
+            "storeReplace": true,
+            "drag": true,
+            "reload": true,
+            "oldSavesUnchanged": true,
+            "errors": [],
+            "http": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 1280,
+            "items": 12,
+            "rotations": true,
+            "mounts": true,
+            "storeReplace": true,
+            "drag": true,
+            "reload": true,
+            "oldSavesUnchanged": true,
+            "errors": [],
+            "http": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "mode": "corrupt",
+            "playable": true,
+            "noOverwrite": true
+          },
+          {
+            "mode": "blocked",
+            "playable": true,
+            "noOverwrite": true
+          }
+        ]
+      }
+    },
+    "cozy-nature": {
+      "branch": "production/rekenhuis-cozy-compleet-20261108",
+      "head": "2bfad61a29800c2cf6b8fea79b8217db2c78e7c9",
+      "browser": {
+        "browser": "156.0.8078.79",
+        "results": [
+          {
+            "width": 390,
+            "items": 10,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 768,
+            "items": 10,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 1280,
+            "items": 10,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "mode": "corrupt",
+            "playable": true,
+            "noOverwrite": true
+          },
+          {
+            "mode": "blocked",
+            "playable": true,
+            "noOverwrite": true
+          }
+        ]
+      }
+    },
+    "urban-street": {
+      "branch": "production/rekenhuis-urban-compleet-20261108",
+      "head": "56924fbcffab76da06b95bb7c6ec2e376e9598d9",
+      "browser": {
+        "browser": "156.0.8078.79",
+        "results": [
+          {
+            "width": 390,
+            "items": 9,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 768,
+            "items": 9,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 1280,
+            "items": 9,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "mode": "corrupt",
+            "playable": true,
+            "noOverwrite": true
+          },
+          {
+            "mode": "blocked",
+            "playable": true,
+            "noOverwrite": true
+          }
+        ]
+      }
+    },
+    "garden": {
+      "branch": "production/rekenhuis-tuin-compleet-20261108",
+      "head": "771f520be89747d41aa3ebab6beae820dca6f32c",
+      "browser": {
+        "browser": "156.0.8078.79",
+        "results": [
+          {
+            "width": 390,
+            "items": 16,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 768,
+            "items": 16,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 1280,
+            "items": 16,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "mode": "corrupt",
+            "playable": true,
+            "noOverwrite": true
+          },
+          {
+            "mode": "blocked",
+            "playable": true,
+            "noOverwrite": true
+          }
+        ]
+      }
+    },
+    "retro": {
+      "branch": "production/rekenhuis-retro-kandidaat-20261108",
+      "head": "6ca48a1a938ec401aaf4113c03cf0a0ea4f8fac9",
+      "browser": {
+        "browser": "156.0.8078.79",
+        "results": [
+          {
+            "width": 390,
+            "items": 3,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 768,
+            "items": 3,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "width": 1280,
+            "items": 3,
+            "placedSelectedRotatedStored": true,
+            "reloaded": true,
+            "exportImport": true,
+            "normalSaveUnchanged": true,
+            "errors": [],
+            "http": [],
+            "external": [],
+            "pointerSelection": true,
+            "keyboardSelection": true
+          },
+          {
+            "mode": "corrupt",
+            "playable": true,
+            "noOverwrite": true
+          },
+          {
+            "mode": "blocked",
+            "playable": true,
+            "noOverwrite": true
+          }
+        ]
+      }
+    }
+  },
+  "gamingActualTouch": {
+    "browser": "156.0.8078.79",
+    "width": 390,
+    "actualTouchSelection": [
+      "gaming-2:gaming-desk",
+      "gaming-2:gaming-monitors",
+      "gaming-2:gaming-chair",
+      "gaming-2:gaming-pc",
+      "gaming-2:gaming-headset",
+      "gaming-2:gaming-cabinet",
+      "gaming-2:gaming-led",
+      "gaming-2:gaming-sofa",
+      "gaming-2:gaming-bed",
+      "gaming-2:gaming-rug",
+      "gaming-2:gaming-wall-art",
+      "gaming-2:gaming-rig"
+    ],
+    "normalSaveUnchanged": true,
+    "errors": []
+  }
+}
