@@ -57,13 +57,13 @@ function roomSvg(style){
  <path d="M300 -44L60 76M300 -44L540 76" stroke="${dark?'#717a7f':'#fffaf0'}" stroke-width="4"/>
  <path d="M300 341L540 221" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
 }
-export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false,profile='standard',vector=false}={}){
+export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false,profile='standard',vector=false,visualResolver=resolveVisual,architectureResolver=null}={}){
  const active=document.activeElement?.getAttribute('data-instance');
  const activeTile=document.activeElement?.closest('svg')===svg&&document.activeElement.dataset.x!==undefined?{x:document.activeElement.dataset.x,y:document.activeElement.dataset.y}:null;
  const room=board.world.rooms.find(r=>r.id===roomId),w=room.width,d=room.depth;
  svg.setAttribute('viewBox',`${300-d*40-100} -95 ${40*(w+d)+200} ${20*(w+d)+280}`);
  const urban=profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style);
- const architecture=profile==='gaming-trial'&&style==='hardcore-gaming'||urban||profile==='cozy-trial'&&style==='cozy-nature'
+ const architecture=architectureResolver?architectureResolver(room,board.world,'room',profile):profile==='gaming-trial'&&style==='hardcore-gaming'||urban||profile==='cozy-trial'&&style==='cozy-nature'
   ?roomShell(presentationRoom(room,profile,style),board.world,'room',profile)
   :room.x===undefined?roomSvg(style):roomShell(room,board.world);
  svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${architecture}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
@@ -77,7 +77,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
  }
  const objects=svg.querySelector('#objects');
  for(const i of orderedInstances(board.inventory.filter(i=>i.placement?.roomId===roomId))){
-  const item=product(i.catalogId),p=i.placement,v=resolveVisual(item,p.rotation,profile,{vector}),origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
+  const item=product(i.catalogId),p=i.placement,v=visualResolver(item,p.rotation,profile,{vector}),origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
   const g=make('g',{'data-instance':i.id,'data-catalog':i.catalogId,class:'furniture'+(selected===i.id?' selected':'')+(i.powered===false?' powered-off':' powered-on'),role:'button',tabindex:'0','aria-label':`${item.name}, kolom ${p.x+1}, rij ${p.y+1}. Kies om te verplaatsen.`, 'aria-pressed':String(selected===i.id)},objects);
   const a=project(p.x,p.y),b=project(p.x+w,p.y),c=project(p.x+w,p.y+d),e=project(p.x,p.y+d);
   make('polygon',{points:objectHitPolygon(item,p),class:'object-hit'},g);
@@ -87,7 +87,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
   make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);
   if(profile==='gaming-trial'&&item.id==='gaming-led'){const center=project(p.x+.5,p.y+.5);for(const width of [12,5,1.5])make('path',{d:`M${center.x} ${center.y-10}V${center.y-102}`,fill:'none',stroke:width===1.5?'#ffd0d5':'#ff3947','stroke-width':width,class:'light-glow'},g);}
  }
- if(instance&&preview){const item=product(instance.catalogId),v=resolveVisual(item,rotation,profile,{vector}),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
+ if(instance&&preview){const item=product(instance.catalogId),v=visualResolver(item,rotation,profile,{vector}),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
   make('polygon',{points:floorPolygon(preview.x,preview.y,w,d),class:'ghost-base '+(preview.valid?'is-valid':'is-invalid')},group);
   make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,opacity:'.52'},group);
   const center=project(preview.x+w/2,preview.y+d/2);const label=make('text',{x:center.x,y:center.y+5,'text-anchor':'middle',class:'placement-symbol'},group);label.textContent=preview.valid?'✓':'×';
