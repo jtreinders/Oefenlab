@@ -57,7 +57,7 @@ function roomSvg(style){
  <path d="M300 -44L60 76M300 -44L540 76" stroke="${dark?'#717a7f':'#fffaf0'}" stroke-width="4"/>
  <path d="M300 341L540 221" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
 }
-export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false,profile='standard'}={}){
+export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotation=0,preview=null,camera,showGrid=false,cell={x:0,y:0},paused=false,profile='standard',visualResolver=resolveVisual}={}){
  const active=document.activeElement?.getAttribute('data-instance');
  const activeTile=document.activeElement?.closest('svg')===svg&&document.activeElement.dataset.x!==undefined?{x:document.activeElement.dataset.x,y:document.activeElement.dataset.y}:null;
  const room=board.world.rooms.find(r=>r.id===roomId),w=room.width,d=room.depth;
@@ -77,7 +77,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
  }
  const objects=svg.querySelector('#objects');
  for(const i of orderedInstances(board.inventory.filter(i=>i.placement?.roomId===roomId))){
-  const item=product(i.catalogId),p=i.placement,v=resolveVisual(item,p.rotation,profile),origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
+  const item=product(i.catalogId),p=i.placement,v=visualResolver(item,p.rotation,profile),origin=project(p.x,p.y),[w,d]=footprint(item,p.rotation),h=item.height;
   const g=make('g',{'data-instance':i.id,'data-catalog':i.catalogId,class:'furniture'+(selected===i.id?' selected':'')+(i.powered===false?' powered-off':' powered-on'),role:'button',tabindex:'0','aria-label':`${item.name}, kolom ${p.x+1}, rij ${p.y+1}. Kies om te verplaatsen.`, 'aria-pressed':String(selected===i.id)},objects);
   const a=project(p.x,p.y),b=project(p.x+w,p.y),c=project(p.x+w,p.y+d),e=project(p.x,p.y+d);
   make('polygon',{points:objectHitPolygon(item,p),class:'object-hit'},g);
@@ -85,7 +85,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
   if(item.visual.animation?.kind==='light')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2,rx:42,ry:21,class:'light-glow',fill:style==='hardcore-gaming'?'#f5fcff':'#ffe3a0'},g);
   make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);
  }
- if(instance&&preview){const item=product(instance.catalogId),v=resolveVisual(item,rotation,profile),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
+ if(instance&&preview){const item=product(instance.catalogId),v=visualResolver(item,rotation,profile),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
   make('polygon',{points:floorPolygon(preview.x,preview.y,w,d),class:'ghost-base '+(preview.valid?'is-valid':'is-invalid')},group);
   make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,opacity:'.52'},group);
   const center=project(preview.x+w/2,preview.y+d/2);const label=make('text',{x:center.x,y:center.y+5,'text-anchor':'middle',class:'placement-symbol'},group);label.textContent=preview.valid?'✓':'×';

@@ -1,0 +1,479 @@
+{
+  "method": "direct-ai-hybrid-v1",
+  "sources": {
+    "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png": "67ed6a7bafc1e12244fdac6d3164592b43b7b393913519fc34ce7beceb13a7b0"
+  },
+  "limitations": "Twee bronaanzichten plus spiegelingen; grafisch kleed, skateboard en poster behouden uit ronde 5.",
+  "views": {
+    "urban-desk": [
+      {
+        "href": "assets/urban-production/urban-desk-0.webp",
+        "size": {
+          "width": 128,
+          "height": 126.17142857142858
+        },
+        "anchor": {
+          "x": 44.0,
+          "y": 71.17142857142858
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "verweerd hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-desk-1.webp",
+        "size": {
+          "width": 128,
+          "height": 126.17142857142858
+        },
+        "anchor": {
+          "x": 84.0,
+          "y": 71.17142857142858
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "verweerd hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-desk-2.webp",
+        "size": {
+          "width": 128,
+          "height": 128.0
+        },
+        "anchor": {
+          "x": 44.0,
+          "y": 73.0
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "verweerd hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-desk-3.webp",
+        "size": {
+          "width": 128,
+          "height": 128.0
+        },
+        "anchor": {
+          "x": 84.0,
+          "y": 73.0
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "verweerd hout/staal"
+      }
+    ],
+    "urban-shelf": [
+      {
+        "href": "assets/urban-production/urban-shelf-0.webp",
+        "size": {
+          "width": 107,
+          "height": 167.54634146341462
+        },
+        "anchor": {
+          "x": 33.5,
+          "y": 112.54634146341462
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "verweerd hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-shelf-1.webp",
+        "size": {
+          "width": 107,
+          "height": 167.54634146341462
+        },
+        "anchor": {
+          "x": 73.5,
+          "y": 112.54634146341462
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "verweerd hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-shelf-2.webp",
+        "size": {
+          "width": 107,
+          "height": 170.1560975609756
+        },
+        "anchor": {
+          "x": 33.5,
+          "y": 115.15609756097561
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "verweerd hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-shelf-3.webp",
+        "size": {
+          "width": 107,
+          "height": 170.1560975609756
+        },
+        "anchor": {
+          "x": 73.5,
+          "y": 115.15609756097561
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "verweerd hout/staal"
+      }
+    ],
+    "urban-sofa": [
+      {
+        "href": "assets/urban-production/urban-sofa-0.webp",
+        "size": {
+          "width": 138,
+          "height": 107.18867924528301
+        },
+        "anchor": {
+          "x": 49.0,
+          "y": 52.18867924528301
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "petrolweefsel/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-sofa-1.webp",
+        "size": {
+          "width": 138,
+          "height": 107.18867924528301
+        },
+        "anchor": {
+          "x": 89.0,
+          "y": 52.18867924528301
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "petrolweefsel/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-sofa-2.webp",
+        "size": {
+          "width": 138,
+          "height": 103.39184952978056
+        },
+        "anchor": {
+          "x": 49.0,
+          "y": 48.39184952978056
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "petrolweefsel/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-sofa-3.webp",
+        "size": {
+          "width": 138,
+          "height": 103.39184952978056
+        },
+        "anchor": {
+          "x": 89.0,
+          "y": 48.39184952978056
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "petrolweefsel/staal"
+      }
+    ],
+    "urban-bed": [
+      {
+        "href": "assets/urban-production/urban-bed-0.webp",
+        "size": {
+          "width": 112,
+          "height": 106.20064724919094
+        },
+        "anchor": {
+          "x": 76.0,
+          "y": 51.200647249190936
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "linnen/hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-bed-1.webp",
+        "size": {
+          "width": 112,
+          "height": 106.20064724919094
+        },
+        "anchor": {
+          "x": 36.0,
+          "y": 51.200647249190936
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "linnen/hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-bed-2.webp",
+        "size": {
+          "width": 112,
+          "height": 84.0
+        },
+        "anchor": {
+          "x": 76.0,
+          "y": 29.0
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "linnen/hout/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-bed-3.webp",
+        "size": {
+          "width": 112,
+          "height": 84.0
+        },
+        "anchor": {
+          "x": 36.0,
+          "y": 29.0
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "linnen/hout/staal"
+      }
+    ],
+    "urban-chair": [
+      {
+        "href": "assets/urban-production/urban-chair-0.webp",
+        "size": {
+          "width": 65,
+          "height": 105.67039106145252
+        },
+        "anchor": {
+          "x": 32.5,
+          "y": 70.67039106145252
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "petrolweefsel/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-chair-1.webp",
+        "size": {
+          "width": 65,
+          "height": 105.67039106145252
+        },
+        "anchor": {
+          "x": 32.5,
+          "y": 70.67039106145252
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "petrolweefsel/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-chair-2.webp",
+        "size": {
+          "width": 65,
+          "height": 92.60752688172043
+        },
+        "anchor": {
+          "x": 32.5,
+          "y": 57.60752688172043
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "petrolweefsel/staal"
+      },
+      {
+        "href": "assets/urban-production/urban-chair-3.webp",
+        "size": {
+          "width": 65,
+          "height": 92.60752688172043
+        },
+        "anchor": {
+          "x": 32.5,
+          "y": 57.60752688172043
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "petrolweefsel/staal"
+      }
+    ],
+    "urban-floor-lamp": [
+      {
+        "href": "assets/urban-production/urban-floor-lamp-0.webp",
+        "size": {
+          "width": 42,
+          "height": 152.86046511627907
+        },
+        "anchor": {
+          "x": 21.0,
+          "y": 117.86046511627907
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal"
+      },
+      {
+        "href": "assets/urban-production/urban-floor-lamp-1.webp",
+        "size": {
+          "width": 42,
+          "height": 152.86046511627907
+        },
+        "anchor": {
+          "x": 21.0,
+          "y": 117.86046511627907
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal"
+      },
+      {
+        "href": "assets/urban-production/urban-floor-lamp-2.webp",
+        "size": {
+          "width": 42,
+          "height": 151.58620689655172
+        },
+        "anchor": {
+          "x": 21.0,
+          "y": 116.58620689655172
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal"
+      },
+      {
+        "href": "assets/urban-production/urban-floor-lamp-3.webp",
+        "size": {
+          "width": 42,
+          "height": 151.58620689655172
+        },
+        "anchor": {
+          "x": 21.0,
+          "y": 116.58620689655172
+        },
+        "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal"
+      }
+    ]
+  },
+  "exports": {
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-desk-0.webp": "7a99311e8feedb7b8f3cee78e551315ce4e2aff443086d1a6490c167c2cb1ec8",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-desk-1.webp": "3cccfbb855066638e67c413f326d5754b3a39387e8e97f1a8567fd308d6feb06",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-desk-2.webp": "01174ee52db9299bbd153f21991adb191bf9e2a03da35b9dcd8f5dbc44044c8a",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-desk-3.webp": "caa235e0cef9b7608536beb328119ee88010f1d97cc5c0cfaaf1627e339dd015",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-shelf-0.webp": "c22dccfadae393111d4f9867a90a95185efced837ad282ee150fe196223c7ad2",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-shelf-1.webp": "da5b4021219f86a330fe55db5f14c3ec51b846eb9d4ff4ab02741ce04967eac6",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-shelf-2.webp": "10fe6ab4c0bfadfce52aea5cf6fbcc6397fd001e3ee02b0c6d6cbd7425967495",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-shelf-3.webp": "92faf04e8cec8eb40772d83d73d09ea02a3700c2b23443e48c02748e8086090c",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-sofa-0.webp": "322c835e2467785b74d30a58e8b00ad598061beb45efd04d79beb42491409aa1",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-sofa-1.webp": "ab35a734a7aab8ef3476c75a4aa4667d2da501e4be3ddf4227792472045a2b93",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-sofa-2.webp": "50536ea920d9b7a3c27c1a82a7b6c3e742adebde8eb3962471c857ceb66f17f3",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-sofa-3.webp": "df2b90a13ba1e2a2cc50723dcf356a4ec3347c69cab9ebad51459abc38c87eac",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-bed-0.webp": "5254bb7c5abea70480434b36dca141b8a33f9d8684def28ddae67b28b3e233d4",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-bed-1.webp": "daa78f96171f835257994f1c44608572e9d7904736e710786bb24cd5f14b591c",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-bed-2.webp": "528bda40014245769d54d7a6c347fe4cc04713879875fb36a7ec333cc0287cc2",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-bed-3.webp": "7fd6bcdbfab4b4a155954067a9e9eca994c4f340c55b752cf95af5f77dd9268a",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-chair-0.webp": "574eed8e797d60f9b2649b9c8283b00b74becb8040d7f90ffd4d281c553e078a",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-chair-1.webp": "fe24db72711538e831987045bf1cecc2aa993ea25858aa23f50b97b4284d8279",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-chair-2.webp": "5453f24b9997342918ebcfd7ccbb5d80b83d562b91b410b82a998528b55404bb",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-chair-3.webp": "cf805dd0a50f59949ca7d18b93966c0c2f249b80638a8dceb4c17e21d600e2f6",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-floor-lamp-0.webp": "d840f38c2a2a4da27e21674a82aaf95385b21abf5d8a7525a970293fae61ed41",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-floor-lamp-1.webp": "a72f3c88d2c01e2e0776fb2a93195b7b78b201392ebe638b266cd43f343f8d8c",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-floor-lamp-2.webp": "a1a6b6c839bc3b0458ec807d3a185519ff039f3c5e2394108474002097dde7d5",
+    "site/wiskunde/rekenhuis/assets/urban-production/urban-floor-lamp-3.webp": "b0f78a57035ed82772ff8e5d33cbfabbf1281b3aaa5acf0a8e046d7e48e4ee69"
+  }
+}
