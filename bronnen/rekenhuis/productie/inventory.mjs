@@ -1,5 +1,6 @@
 import fs from 'node:fs';import cp from 'node:child_process';
 const run=(...args)=>cp.execFileSync(args[0],args.slice(1),{encoding:'utf8',maxBuffer:20*1024*1024});
+const previous=fs.existsSync('overdracht/rekenhuis-productie/inventaris.json')?JSON.parse(fs.readFileSync('overdracht/rekenhuis-productie/inventaris.json')):{};
 const c=JSON.parse(run('node','bronnen/rekenhuis/productie/catalog.mjs'));
 const refs=['main','origin/pr390','origin/pr391','origin/pr398','origin/pr399','origin/pr402','origin/pr407'];
 const trees=Object.fromEntries(refs.map(r=>[r,run('git','ls-tree','-r','--name-only',r,'bronnen/rekenhuis','site/wiskunde/rekenhuis','overdracht').trim().split('\n')]));
@@ -17,6 +18,10 @@ const items=c.items.map(i=>{
 const planned=[{id:'gaming-bed',price:22,footprint:[1,2]},{id:'gaming-rug',price:9,footprint:[3,2]}].map(i=>({...i,style:'hardcore-gaming',status:'aanpassen',source:'PR #390, alleen proef; geen nieuwe prijs',availableDirections:4,quality:'verzorgde proefvector; AI-bedbronnen op main in ai-assetworkflow-pilot',placeability:'proefcatalogus #390; reguliere saves behouden',improvement:'AI-bronnen direct inzetten; stof/vezels',reuse:'bestaande ID en prijs uit #390'}));
 const report={date:'2026-11-08',main:run('git','rev-parse','main').trim(),refs:Object.fromEntries(refs.map(r=>[r,run('git','rev-parse',r).trim()])),pullRequests:prs,items,planned,
  registeredWithoutArticles:c.styles.filter(s=>!c.items.some(i=>i.style===s)),historicalProposals:['Cute & Pastel','Luxury & Modern','Fantasy & Magic','Tropical & Beach','Space & Future','Sport & Stadion','groen-witte voetbalstijl'],retro:{source:407,ids:['sofa','desk','gaming-pc'],status:'speelbare driestuksproef; geen actieve collectie of arcadekast-ID'}};
+for(const key of ['verifiedMainAfterProduction','mainChangesDuringProduction','deliveries'])if(previous[key])report[key]=previous[key];
+for(const item of report.items){const old=previous.items?.find(i=>i.id===item.id);if(old?.production)item.production=old.production;}
+for(const item of report.planned){const old=previous.planned?.find(i=>i.id===item.id);if(old?.production)item.production=old.production;}
+if(previous.retro?.publicationCandidate){report.retro.publicationCandidate=previous.retro.publicationCandidate;report.retro.status=previous.retro.status;}
 fs.writeFileSync('overdracht/rekenhuis-productie/inventaris.json',JSON.stringify(report,null,2)+'\n');
 let md='# Catalogus en productie-inventaris\n\nPeildatum 8 november 2026; main `'+report.main+'`. Machineleesbare bron: [inventaris.json](inventaris.json), inclusief alle beeldpaden, gevonden bronvarianten, modellen, footprints, prijzen en GitHub-status. Beeldkwaliteit beoordeeld naast actuele contactweergave en eerdere overdrachten; geen formeel visueel akkoord.\n\n| Stijl | ID | Richtingen | Kwaliteit / verbetering | Besluit |\n|---|---|---:|---|---|\n';
 for(const i of items)md+=`| ${i.style} | ${i.id} | ${i.availableDirections} (${i.rotations.join(',')}) | ${i.quality}; ${i.improvement} | ${i.status} |\n`;

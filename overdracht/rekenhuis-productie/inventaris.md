@@ -71,3 +71,7 @@ Alleen geregistreerd zonder artikelen: scandinavisch, industrieel, modern, klass
 #390: hybride stoel/bank, veertig overige SVG-aanzichten, apart bureauatelier. #391: uitvoerbaar dragercontract; niet in gewone saves toepassen. #393 (gemergd): Blender-stoel en vier richtingen; #394 (gemergd): AI-bed/bureau/stoel en hybride exports. #398 en #399 (open): Blender-bedvarianten; stoffering onvoldoende, geen reden de reconstructie te herhalen. #402 (open): rijke Retro-PNG’s en Blender-bureau dat visueel achterblijft. #407 (open): directe PNG-pixels, achteraanzichten, lossless exports, geïsoleerde echte speelkamer; productiemethode. Alle precieze heads en status staan in JSON.
 
 Hergebruik bestaande SVG’s voor rustige vlakke decoratie wanneer ze in de uiteindelijke kamer overtuigen. Gevonden bronpaden zijn kandidaten, geen automatisch goedgekeurde assets. Gaming-zip bevat uitsneden met ondoorzichtige achtergrond, geen direct plaatsbare richtingsreeks.
+
+## Afgeronde productieronde
+
+Zie [oplevering.md](oplevering.md) voor alle vijf speelbare kandidaten en hun afzonderlijke PR’s. `inventaris.json` bevat nu per artikel het werkelijke productie-/hergebruikbesluit en de bijbehorende kandidaat. De tabel hierboven blijft de oorspronkelijke nulmeting. De zes sportprojecten blijven bestaande projecten; geregistreerde namen zonder catalogus worden niet als ontbrekende gerealiseerde stijl voorgesteld.
