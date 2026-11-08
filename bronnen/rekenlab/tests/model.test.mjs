@@ -48,5 +48,8 @@ import "../open-antwoorden/tests/contract.test.mjs";
 import "../bouwronde4h/tests/generatoren.test.mjs";
 import "../bouwronde4h/tests/antipatronen.test.mjs";
 
+import '../fase1-review/risicos.test.mjs';
+
+import '../bouwronde4j-review/review.test.mjs';
 // Inactieve getallen-/breukkandidaten; geen activering.
 import "../bouwronde4j/tests/model.test.mjs";
