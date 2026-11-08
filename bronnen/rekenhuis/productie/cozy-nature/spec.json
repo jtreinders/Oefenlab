@@ -1,0 +1,472 @@
+{
+  "output": "site/wiskunde/rekenhuis/assets/cozy-production",
+  "module": "site/wiskunde/rekenhuis/production-cozy-nature.mjs",
+  "export": "assets",
+  "limitations": "Twee bronaanzichten plus spiegelingen. Kleed en wanddecoratie behouden.",
+  "items": {
+    "chair": {
+      "width": 62,
+      "material": "eiken/linnen",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            0,
+            444,
+            222
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            0,
+            444,
+            222
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            222,
+            444,
+            444
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            222,
+            444,
+            444
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "desk": {
+      "width": 125,
+      "material": "eiken",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            0,
+            887,
+            222
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            0,
+            887,
+            222
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            222,
+            887,
+            444
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            222,
+            887,
+            444
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "plant": {
+      "width": 70,
+      "material": "bladeren/terracotta",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            0,
+            1330,
+            222
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            0,
+            1330,
+            222
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            222,
+            1330,
+            444
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            222,
+            1330,
+            444
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "bed": {
+      "width": 116,
+      "material": "eiken/linnen",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            0,
+            1774,
+            222
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            0,
+            1774,
+            222
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            222,
+            1774,
+            444
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            222,
+            1774,
+            444
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "cabinet": {
+      "width": 94,
+      "material": "eiken/boeken",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            444,
+            444,
+            665
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            444,
+            444,
+            665
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            665,
+            444,
+            887
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            0,
+            665,
+            444,
+            887
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "sofa": {
+      "width": 136,
+      "material": "linnen/eiken",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            444,
+            887,
+            665
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            444,
+            887,
+            665
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            665,
+            887,
+            887
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            444,
+            665,
+            887,
+            887
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "side-table": {
+      "width": 61,
+      "material": "eiken",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            444,
+            1330,
+            665
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            444,
+            1330,
+            665
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            665,
+            1330,
+            887
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            887,
+            665,
+            1330,
+            887
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "lamp": {
+      "width": 48,
+      "material": "linnen/messing",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            444,
+            1774,
+            665
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            444,
+            1774,
+            665
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            665,
+            1774,
+            887
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+          "crop": [
+            1330,
+            665,
+            1774,
+            887
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    }
+  }
+}

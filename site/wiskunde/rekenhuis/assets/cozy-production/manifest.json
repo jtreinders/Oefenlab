@@ -1,0 +1,635 @@
+{
+  "method": "direct-ai-hybrid-v1",
+  "sources": {
+    "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png": "883c146ec5ca2b33511c81908737fd1adda4e8270c5a4fe86d3dabd5f1195097"
+  },
+  "limitations": "Twee bronaanzichten plus spiegelingen. Kleed en wanddecoratie behouden.",
+  "views": {
+    "chair": [
+      {
+        "href": "assets/cozy-production/chair-0.webp",
+        "size": {
+          "width": 62,
+          "height": 78.45679012345678
+        },
+        "anchor": {
+          "x": 31.0,
+          "y": 43.456790123456784
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken/linnen"
+      },
+      {
+        "href": "assets/cozy-production/chair-1.webp",
+        "size": {
+          "width": 62,
+          "height": 78.45679012345678
+        },
+        "anchor": {
+          "x": 31.0,
+          "y": 43.456790123456784
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken/linnen"
+      },
+      {
+        "href": "assets/cozy-production/chair-2.webp",
+        "size": {
+          "width": 62,
+          "height": 79.04093567251462
+        },
+        "anchor": {
+          "x": 31.0,
+          "y": 44.04093567251462
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken/linnen"
+      },
+      {
+        "href": "assets/cozy-production/chair-3.webp",
+        "size": {
+          "width": 62,
+          "height": 79.04093567251462
+        },
+        "anchor": {
+          "x": 31.0,
+          "y": 44.04093567251462
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken/linnen"
+      }
+    ],
+    "desk": [
+      {
+        "href": "assets/cozy-production/desk-0.webp",
+        "size": {
+          "width": 125,
+          "height": 98.89558232931726
+        },
+        "anchor": {
+          "x": 42.5,
+          "y": 43.895582329317264
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/cozy-production/desk-1.webp",
+        "size": {
+          "width": 125,
+          "height": 98.89558232931726
+        },
+        "anchor": {
+          "x": 82.5,
+          "y": 43.895582329317264
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/cozy-production/desk-2.webp",
+        "size": {
+          "width": 125,
+          "height": 109.43775100401606
+        },
+        "anchor": {
+          "x": 42.5,
+          "y": 54.437751004016064
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/cozy-production/desk-3.webp",
+        "size": {
+          "width": 125,
+          "height": 109.43775100401606
+        },
+        "anchor": {
+          "x": 82.5,
+          "y": 54.437751004016064
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "eiken"
+      }
+    ],
+    "plant": [
+      {
+        "href": "assets/cozy-production/plant-0.webp",
+        "size": {
+          "width": 70,
+          "height": 65.95555555555555
+        },
+        "anchor": {
+          "x": 35.0,
+          "y": 30.95555555555555
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "bladeren/terracotta"
+      },
+      {
+        "href": "assets/cozy-production/plant-1.webp",
+        "size": {
+          "width": 70,
+          "height": 65.95555555555555
+        },
+        "anchor": {
+          "x": 35.0,
+          "y": 30.95555555555555
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "bladeren/terracotta"
+      },
+      {
+        "href": "assets/cozy-production/plant-2.webp",
+        "size": {
+          "width": 70,
+          "height": 67.08333333333333
+        },
+        "anchor": {
+          "x": 35.0,
+          "y": 32.08333333333333
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "bladeren/terracotta"
+      },
+      {
+        "href": "assets/cozy-production/plant-3.webp",
+        "size": {
+          "width": 70,
+          "height": 67.08333333333333
+        },
+        "anchor": {
+          "x": 35.0,
+          "y": 32.08333333333333
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "bladeren/terracotta"
+      }
+    ],
+    "bed": [
+      {
+        "href": "assets/cozy-production/bed-0.webp",
+        "size": {
+          "width": 116,
+          "height": 91.78021978021978
+        },
+        "anchor": {
+          "x": 78.0,
+          "y": 36.78021978021978
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "eiken/linnen"
+      },
+      {
+        "href": "assets/cozy-production/bed-1.webp",
+        "size": {
+          "width": 116,
+          "height": 91.78021978021978
+        },
+        "anchor": {
+          "x": 38.0,
+          "y": 36.78021978021978
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "eiken/linnen"
+      },
+      {
+        "href": "assets/cozy-production/bed-2.webp",
+        "size": {
+          "width": 116,
+          "height": 95.78787878787878
+        },
+        "anchor": {
+          "x": 78.0,
+          "y": 40.78787878787878
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "eiken/linnen"
+      },
+      {
+        "href": "assets/cozy-production/bed-3.webp",
+        "size": {
+          "width": 116,
+          "height": 95.78787878787878
+        },
+        "anchor": {
+          "x": 38.0,
+          "y": 40.78787878787878
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "eiken/linnen"
+      }
+    ],
+    "cabinet": [
+      {
+        "href": "assets/cozy-production/cabinet-0.webp",
+        "size": {
+          "width": 94,
+          "height": 141.98601398601397
+        },
+        "anchor": {
+          "x": 27.0,
+          "y": 86.98601398601397
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "eiken/boeken"
+      },
+      {
+        "href": "assets/cozy-production/cabinet-1.webp",
+        "size": {
+          "width": 94,
+          "height": 141.98601398601397
+        },
+        "anchor": {
+          "x": 67.0,
+          "y": 86.98601398601397
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "eiken/boeken"
+      },
+      {
+        "href": "assets/cozy-production/cabinet-2.webp",
+        "size": {
+          "width": 94,
+          "height": 143.3006993006993
+        },
+        "anchor": {
+          "x": 27.0,
+          "y": 88.3006993006993
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "eiken/boeken"
+      },
+      {
+        "href": "assets/cozy-production/cabinet-3.webp",
+        "size": {
+          "width": 94,
+          "height": 143.3006993006993
+        },
+        "anchor": {
+          "x": 67.0,
+          "y": 88.3006993006993
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "eiken/boeken"
+      }
+    ],
+    "sofa": [
+      {
+        "href": "assets/cozy-production/sofa-0.webp",
+        "size": {
+          "width": 136,
+          "height": 89.93548387096774
+        },
+        "anchor": {
+          "x": 48.0,
+          "y": 34.935483870967744
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "linnen/eiken"
+      },
+      {
+        "href": "assets/cozy-production/sofa-1.webp",
+        "size": {
+          "width": 136,
+          "height": 89.93548387096774
+        },
+        "anchor": {
+          "x": 88.0,
+          "y": 34.935483870967744
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "linnen/eiken"
+      },
+      {
+        "href": "assets/cozy-production/sofa-2.webp",
+        "size": {
+          "width": 136,
+          "height": 87.20265780730897
+        },
+        "anchor": {
+          "x": 48.0,
+          "y": 32.20265780730897
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "linnen/eiken"
+      },
+      {
+        "href": "assets/cozy-production/sofa-3.webp",
+        "size": {
+          "width": 136,
+          "height": 87.20265780730897
+        },
+        "anchor": {
+          "x": 88.0,
+          "y": 32.20265780730897
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "linnen/eiken"
+      }
+    ],
+    "side-table": [
+      {
+        "href": "assets/cozy-production/side-table-0.webp",
+        "size": {
+          "width": 61,
+          "height": 70.79012345679013
+        },
+        "anchor": {
+          "x": 30.5,
+          "y": 35.79012345679013
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/cozy-production/side-table-1.webp",
+        "size": {
+          "width": 61,
+          "height": 70.79012345679013
+        },
+        "anchor": {
+          "x": 30.5,
+          "y": 35.79012345679013
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/cozy-production/side-table-2.webp",
+        "size": {
+          "width": 61,
+          "height": 70.41358024691358
+        },
+        "anchor": {
+          "x": 30.5,
+          "y": 35.41358024691358
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/cozy-production/side-table-3.webp",
+        "size": {
+          "width": 61,
+          "height": 70.41358024691358
+        },
+        "anchor": {
+          "x": 30.5,
+          "y": 35.41358024691358
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "eiken"
+      }
+    ],
+    "lamp": [
+      {
+        "href": "assets/cozy-production/lamp-0.webp",
+        "size": {
+          "width": 48,
+          "height": 103.5
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 68.5
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "linnen/messing"
+      },
+      {
+        "href": "assets/cozy-production/lamp-1.webp",
+        "size": {
+          "width": 48,
+          "height": 103.5
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 68.5
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "linnen/messing"
+      },
+      {
+        "href": "assets/cozy-production/lamp-2.webp",
+        "size": {
+          "width": 48,
+          "height": 102.43298969072166
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 67.43298969072166
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "linnen/messing"
+      },
+      {
+        "href": "assets/cozy-production/lamp-3.webp",
+        "size": {
+          "width": 48,
+          "height": 102.43298969072166
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 67.43298969072166
+        },
+        "source": "bronnen/rekenhuis/productie/cozy-nature/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "linnen/messing"
+      }
+    ]
+  },
+  "exports": {
+    "site/wiskunde/rekenhuis/assets/cozy-production/chair-0.webp": "ef3b11143aabf4721af508b6a3f8e87890985d67416f55446b1158ce50930e7a",
+    "site/wiskunde/rekenhuis/assets/cozy-production/chair-1.webp": "e5575dc21b0aa46d3f532762d6ad1010d9b2aacb0afaa6fefe8c8cb08ce3ac4c",
+    "site/wiskunde/rekenhuis/assets/cozy-production/chair-2.webp": "601953e3c4e89b41d087c317751c196e305cfcf2912d61a53ac24428c68935dc",
+    "site/wiskunde/rekenhuis/assets/cozy-production/chair-3.webp": "420d033bb5a5081e24f1ddd61e0b8b86a9f0a693f1f951ee8c6b5a716631989d",
+    "site/wiskunde/rekenhuis/assets/cozy-production/desk-0.webp": "4e0aba998f948333cacb10b1f2f94ad4c25fcd4ddd710f5e6ca874aea852cea4",
+    "site/wiskunde/rekenhuis/assets/cozy-production/desk-1.webp": "b7a13d5ef57aae13e0c180bab4fd561c50f5c7ce7bacce3bc061d0e41dc25d6a",
+    "site/wiskunde/rekenhuis/assets/cozy-production/desk-2.webp": "78da72b176194e383fcc316db184e7eaf5d236ad8c923e1acf8ba65a0d0ab0d8",
+    "site/wiskunde/rekenhuis/assets/cozy-production/desk-3.webp": "b36f295662e37b11643e110acf5578980765dbb1a2c457099794f05463c10afe",
+    "site/wiskunde/rekenhuis/assets/cozy-production/plant-0.webp": "ab896500f89d3ae06bc672ad94eb9742a5610722d9e275d766549c83c4c1836a",
+    "site/wiskunde/rekenhuis/assets/cozy-production/plant-1.webp": "658ab4d11f2935363941a3cc2f11b6c7e10d8d472f3049a856eb32b4f7f9207a",
+    "site/wiskunde/rekenhuis/assets/cozy-production/plant-2.webp": "50db3e1064b5e7334819695f2f2c0fe79437f6924c70e7b12bebe55f92cce93b",
+    "site/wiskunde/rekenhuis/assets/cozy-production/plant-3.webp": "22ca5af6584c4a5acfec2ad1cdd2f622dfef67dc168167f9cd619dd316f5c083",
+    "site/wiskunde/rekenhuis/assets/cozy-production/bed-0.webp": "dbf07a0d429bfe4c88610435dd82d3a1e8a12549cf227acd46a4fc01f23a5d30",
+    "site/wiskunde/rekenhuis/assets/cozy-production/bed-1.webp": "85494ee894496adc1060df824bab3280e9c8b07292033fa13c2e62905f0635e6",
+    "site/wiskunde/rekenhuis/assets/cozy-production/bed-2.webp": "c2a41b7b07178d14986c8154ad405f10affd1e052f3004b9449d6f71a834fc34",
+    "site/wiskunde/rekenhuis/assets/cozy-production/bed-3.webp": "3f64363ea99032696f18e955b1880b079d1f7d3957363834af50a8db70f0537b",
+    "site/wiskunde/rekenhuis/assets/cozy-production/cabinet-0.webp": "75a4a1b73b187678e6e00423a9bff53243193ed0949e57a49d2d34f382517402",
+    "site/wiskunde/rekenhuis/assets/cozy-production/cabinet-1.webp": "5f5f24e9218d30e8cf0ed206f3d4838a51ed838f285ffb9dcde10f015e85a751",
+    "site/wiskunde/rekenhuis/assets/cozy-production/cabinet-2.webp": "fd2cb552a0caa4007608ed37f430821e7b1b348df7642a5af257b339865bff1b",
+    "site/wiskunde/rekenhuis/assets/cozy-production/cabinet-3.webp": "f582d5e6baaf9f16c9f29b428bcffc3f08e5783d51070b09110c46f5577c68e0",
+    "site/wiskunde/rekenhuis/assets/cozy-production/sofa-0.webp": "b172e541251bfc27d038c9f89a6d7c556c9342a6d93af8e4ea4c6402b015aa8d",
+    "site/wiskunde/rekenhuis/assets/cozy-production/sofa-1.webp": "a0de613095a2d3750f4256ce90e66b7c490b860ebf539f9cde28e8db81290921",
+    "site/wiskunde/rekenhuis/assets/cozy-production/sofa-2.webp": "7013602462495af115eaf9bd19df7aa5f2b1ef92e561fbd05fe903a3e50d407c",
+    "site/wiskunde/rekenhuis/assets/cozy-production/sofa-3.webp": "9a203bf5a5ef6f3302b8d70a4048a66feafc186a5b70b9acd881d4fdd9751399",
+    "site/wiskunde/rekenhuis/assets/cozy-production/side-table-0.webp": "a822a2820ef4365148b5a442ddab1a9c7402cd8a0b9bf04749c3dfa666f21404",
+    "site/wiskunde/rekenhuis/assets/cozy-production/side-table-1.webp": "468c8ed8794b4d68b9c212bedb4b9b4d8a240f3b42ca617f635b52fcfddcf884",
+    "site/wiskunde/rekenhuis/assets/cozy-production/side-table-2.webp": "dd391ba40fa7e6d0d8ccbf2bd628533ee518799b78386345c854b67b39b61164",
+    "site/wiskunde/rekenhuis/assets/cozy-production/side-table-3.webp": "1e08f5623b8d1c48c9c2bd5a0a5f9d172a08b47ec077242bbf833a4a92b617c8",
+    "site/wiskunde/rekenhuis/assets/cozy-production/lamp-0.webp": "d5bf8c7bd96f5c928ade89327823a79b56c605101c83339b1a2ea0c189e44c66",
+    "site/wiskunde/rekenhuis/assets/cozy-production/lamp-1.webp": "d63c1b9ae5f41a11e051775460381559ce25bb3db8e647e7935097317811d656",
+    "site/wiskunde/rekenhuis/assets/cozy-production/lamp-2.webp": "a856822f2e638d9bb75be033357f873e722abb056b8cff6a61414f925ea8e4de",
+    "site/wiskunde/rekenhuis/assets/cozy-production/lamp-3.webp": "2be35a6d476203bd9ce215e6bbf18bfc55c45781457940831aebc7500177bfab"
+  }
+}
