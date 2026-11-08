@@ -80,3 +80,10 @@ hoofdstuk 2 *Stoffen*. Een onderdeel met de tag `:o` in `apps.js` hoort alleen b
   in `LABFN`, Uitleg in `EXTRA_WALKS`).
 - De niveauknop *onderbouw* verschijnt alleen in een lab met `:o`-onderdelen. Voortgang staat apart (`PROG.onder`).
 - Het vangnet (`tests/vangnet.cjs`) bewaakt dat vmbo en havo/vwo gelijk blijven.
+
+### Niveau uit de link
+
+`?niveau=onder|vmbo|havo` kiest het niveau bij openen (en bewaart het). Zo linken *Zo leer je dit*
+(`lab=stoffenlab-onderbouw`) en de oude Stoffenonderzoekslab-link naar de onderbouw. De knop
+*Zo leer je dit* wijst bij onderbouw naar `leren/index.html?lab=stoffenlab-onderbouw`, anders naar `lab=stoffenlab`
+(zie `paintNiv()` in `src/core.js`).
