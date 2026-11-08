@@ -44,3 +44,6 @@ import "../bouwronde4i/tests/model.test.mjs";
 
 // Lokale open-antwoorddossiers; geen resultaatcontractwijziging.
 import "../open-antwoorden/tests/contract.test.mjs";
+// Inactieve bronkandidaat: snelle proeven en afzonderlijk gemarkeerde volledige proef.
+import "../bouwronde4h/tests/generatoren.test.mjs";
+import "../bouwronde4h/tests/antipatronen.test.mjs";
