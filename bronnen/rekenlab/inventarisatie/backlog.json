@@ -1,0 +1,2158 @@
+{
+  "schemaVersion": 1,
+  "selection": [
+    "rk.g.012",
+    "rk.g.014",
+    "rk.g.022",
+    "rk.g.023",
+    "rk.g.026",
+    "rk.g.033",
+    "rk.g.034",
+    "rk.g.035"
+  ],
+  "selectionReason": "Ontbrekende product-/deelprocedures en breukbewerkingen sluiten aan op tafel-, equivalentie- en getalbasis. Delers/veelvouden ondersteunen noemerkeuze. Bestaande exacte number/fraction/sequence-corrector volstaat; geen nieuwe visuele invoer of G1/G2/G3-herontwerp. G.026 wordt expliciet gebouwd: herkenning boven één is geen omzettingsbewijs. G.033 blijft herhaald nemen van een breukwaarde, los van v.006 deel-van en v.008 schaalfactor.",
+  "items": [
+    {
+      "id": "rk.g.010",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 94,
+      "prerequisiteDependents": 13,
+      "poVmboRelevance": "basis",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Tafel/contextuitkomst bewijst geen vertaling van rechthoekige ordening.",
+      "dependencies": [
+        "rk.g.001",
+        "rk.g.008"
+      ]
+    },
+    {
+      "id": "rk.g.012",
+      "status": "bronprototype",
+      "score": 94,
+      "prerequisiteDependents": 11,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.003",
+        "rk.g.010",
+        "rk.g.011"
+      ]
+    },
+    {
+      "id": "rk.g.013",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 94,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "basis",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "a.divide toetst quotiënt, niet beide betekenissen verdelen/groeperen afzonderlijk.",
+      "dependencies": [
+        "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.g.014",
+      "status": "bronprototype",
+      "score": 94,
+      "prerequisiteDependents": 12,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.013",
+        "rk.g.011"
+      ]
+    },
+    {
+      "id": "rk.g.024",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 94,
+      "prerequisiteDependents": 13,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt.",
+      "dependencies": [
+        "rk.g.013"
+      ]
+    },
+    {
+      "id": "rk.g.019",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 78,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Begrensde product-/haakjesstructuren; geen volledige catalogusdekking.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.009",
+        "rk.g.012",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.g.020",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 78,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Numerieke contextuitkomst maakt zelfstandige modelkeuze niet apart observeerbaar.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.009",
+        "rk.g.010",
+        "rk.g.013"
+      ]
+    },
+    {
+      "id": "rk.g.027",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 74,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Componenten en voorgeschreven noemer beschikbaar, zonder volledige curriculumclaim.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.012",
+        "rk.g.011"
+      ]
+    },
+    {
+      "id": "rk.g.047",
+      "status": "ontbreekt",
+      "score": 74,
+      "prerequisiteDependents": 6,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.012",
+        "rk.g.019"
+      ]
+    },
+    {
+      "id": "rk.g.016",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 70,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Exact q/r-contract beschikbaar voor positieve gehele delers; geen brede contextclaim.",
+      "dependencies": [
+        "rk.g.014",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.g.044",
+      "status": "ontbreekt",
+      "score": 70,
+      "prerequisiteDependents": 5,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.004",
+        "rk.g.005"
+      ]
+    },
+    {
+      "id": "rk.g.001",
+      "status": "ontbreekt",
+      "score": 66,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "basis",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": []
+    },
+    {
+      "id": "rk.g.021",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 66,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Enkelvoudige a.context-uitkomst bewijst geen zelfgekozen meerstappenplan.",
+      "dependencies": [
+        "rk.g.020"
+      ]
+    },
+    {
+      "id": "rk.g.029",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 66,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Vier vergelijkingsstructuren; geen strategieclaim uit eindantwoord.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.027",
+        "rk.g.025",
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.g.031",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 66,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.008",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.g.045",
+      "status": "ontbreekt",
+      "score": 66,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.044",
+        "rk.g.008",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.b.005",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 64,
+      "prerequisiteDependents": 7,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Assen worden aangeboden/gevalideerd bij grafiek; schaalinterpreteren niet altijd primair.",
+      "dependencies": [
+        "rk.g.005"
+      ]
+    },
+    {
+      "id": "rk.v.006",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 64,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "b.quantity berekent een deel; discrete/continue betekenis niet volledig apart getoetst.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.014",
+        "rk.g.012",
+        "rk.g.011",
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.g.008",
+      "status": "gedeeltelijk_actief",
+      "score": 62,
+      "prerequisiteDependents": 14,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Eindantwoord observeert geen gekozen optelstrategie.",
+      "dependencies": [
+        "rk.g.003",
+        "rk.g.007"
+      ]
+    },
+    {
+      "id": "rk.g.011",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 62,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Correctheid van tafelantwoord meet geen memoriseren of automatiseringssnelheid.",
+      "dependencies": [
+        "rk.g.010",
+        "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.g.015",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 62,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Beide factorposities beschikbaar; geen strategie- of procedurebewijs.",
+      "dependencies": [
+        "rk.g.010",
+        "rk.g.013"
+      ]
+    },
+    {
+      "id": "rk.g.017",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 62,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Contexten rest/capaciteit beschikbaar; volledige variatie van restbetekenissen niet bewezen.",
+      "dependencies": [
+        "rk.g.016"
+      ]
+    },
+    {
+      "id": "rk.g.026",
+      "status": "bronprototype",
+      "score": 62,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.016"
+      ]
+    },
+    {
+      "id": "rk.g.028",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 62,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Waarde en irreducibele notatie gecontroleerd; geen waargenomen factorstrategie.",
+      "dependencies": [
+        "rk.g.027",
+        "rk.g.022",
+        "rk.g.023"
+      ]
+    },
+    {
+      "id": "rk.g.030",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 62,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling.",
+      "dependencies": [
+        "rk.g.029"
+      ]
+    },
+    {
+      "id": "rk.g.032",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 62,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Begrensde positieve breukbewerkingen; geen algemene getekende breukalgebra.",
+      "dependencies": [
+        "rk.g.027",
+        "rk.g.031",
+        "rk.g.023",
+        "rk.g.027"
+      ]
+    },
+    {
+      "id": "rk.g.050",
+      "status": "bronprototype",
+      "score": 62,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Herbruikbare grootte-/afrondhulp; estimate rondt het exacte product af en bewijst geen schatting vóór exacte uitvoering.",
+      "dependencies": [
+        "rk.g.006",
+        "rk.g.008",
+        "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.g.052",
+      "status": "ontbreekt",
+      "score": 62,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.019",
+        "rk.g.050"
+      ]
+    },
+    {
+      "id": "rk.b.001",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 60,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Begrensde tabellen; onregelmatige meetdatasets en eenheidsinterpretatie niet volledig getoetst.",
+      "dependencies": [
+        "rk.g.002"
+      ]
+    },
+    {
+      "id": "rk.b.008",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 60,
+      "prerequisiteDependents": 6,
+      "poVmboRelevance": "vo12",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Alleen lineaire formules; catalogus beschrijft ruimer gegeven formules.",
+      "dependencies": [
+        "rk.g.019",
+        "rk.g.045",
+        "rk.b.004",
+        "rk.g.019"
+      ]
+    },
+    {
+      "id": "rk.g.022",
+      "status": "bronprototype",
+      "score": 58,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.g.048",
+      "status": "ontbreekt",
+      "score": 58,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.047",
+        "rk.g.037"
+      ]
+    },
+    {
+      "id": "rk.m.012",
+      "status": "ontbreekt",
+      "score": 56,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.010",
+        "rk.m.006"
+      ]
+    },
+    {
+      "id": "rk.m.025",
+      "status": "ontbreekt",
+      "score": 56,
+      "prerequisiteDependents": 6,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": []
+    },
+    {
+      "id": "rk.m.026",
+      "status": "ontbreekt",
+      "score": 56,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.025"
+      ]
+    },
+    {
+      "id": "rk.v.008",
+      "status": "bronprototype",
+      "score": 56,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po8",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen.",
+      "dependencies": [
+        "rk.v.006",
+        "rk.g.033"
+      ]
+    },
+    {
+      "id": "rk.g.025",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 54,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.005"
+      ]
+    },
+    {
+      "id": "rk.g.033",
+      "status": "bronprototype",
+      "score": 54,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.g.034",
+      "status": "bronprototype",
+      "score": 54,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.027",
+        "rk.g.012"
+      ]
+    },
+    {
+      "id": "rk.g.046",
+      "status": "ontbreekt",
+      "score": 54,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.044",
+        "rk.g.012",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.b.011",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 52,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Alleen lineaire grafiek; extrema bij niet-lineaire vormen ontbreken.",
+      "dependencies": [
+        "rk.b.005"
+      ]
+    },
+    {
+      "id": "rk.m.001",
+      "status": "bronprototype",
+      "score": 52,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "4G T1–T3; 4I T4 en docentgestuurde T5 in PR #349",
+      "dependencies": []
+    },
+    {
+      "id": "rk.v.020",
+      "status": "ontbreekt",
+      "score": 52,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.003",
+        "rk.m.025"
+      ]
+    },
+    {
+      "id": "rk.g.023",
+      "status": "bronprototype",
+      "score": 50,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.022"
+      ]
+    },
+    {
+      "id": "rk.g.035",
+      "status": "bronprototype",
+      "score": 50,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": true,
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "dependencies": [
+        "rk.g.034",
+        "rk.g.013",
+        "rk.g.027"
+      ]
+    },
+    {
+      "id": "rk.g.049",
+      "status": "ontbreekt",
+      "score": 50,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.003",
+        "rk.g.042",
+        "rk.g.047"
+      ]
+    },
+    {
+      "id": "rk.g.053",
+      "status": "ontbreekt",
+      "score": 50,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.038",
+        "rk.g.020"
+      ]
+    },
+    {
+      "id": "rk.g.054",
+      "status": "ontbreekt",
+      "score": 50,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.013",
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.b.002",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 48,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po5",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Verschil/extremum beschikbaar; conclusiebereik vraagt aanvullende vormen.",
+      "dependencies": [
+        "rk.b.001",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.b.003",
+      "status": "ontbreekt",
+      "score": 48,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.001",
+        "rk.g.008"
+      ]
+    },
+    {
+      "id": "rk.b.004",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 48,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Lineaire regelmatige tabellen; regelrechtvaardiging niet zelfstandig geobserveerd.",
+      "dependencies": [
+        "rk.b.001",
+        "rk.g.012"
+      ]
+    },
+    {
+      "id": "rk.m.017",
+      "status": "ontbreekt",
+      "score": 48,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po8",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.007",
+        "rk.m.012",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.m.008",
+      "status": "bronprototype",
+      "score": 44,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "T1-overlap uit .010; afzonderlijke .008-generator ontbreekt, geen dubbele credit.",
+      "dependencies": [
+        "rk.g.005",
+        "rk.m.001"
+      ]
+    },
+    {
+      "id": "rk.v.001",
+      "status": "gedeeltelijk_actief",
+      "score": 44,
+      "prerequisiteDependents": 5,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Begrensde verhoudingsinterpretatie; vrije toelichting vraagt docent.",
+      "dependencies": [
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.v.019",
+      "status": "ontbreekt",
+      "score": 44,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.003",
+        "rk.m.003"
+      ]
+    },
+    {
+      "id": "rk.v.021",
+      "status": "ontbreekt",
+      "score": 44,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.020",
+        "rk.m.012",
+        "rk.m.017",
+        "rk.g.047"
+      ]
+    },
+    {
+      "id": "rk.v.022",
+      "status": "ontbreekt",
+      "score": 44,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.003",
+        "rk.v.001"
+      ]
+    },
+    {
+      "id": "rk.v.023",
+      "status": "ontbreekt",
+      "score": 44,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.004",
+        "rk.v.014"
+      ]
+    },
+    {
+      "id": "rk.v.026",
+      "status": "ontbreekt",
+      "score": 44,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.004",
+        "rk.g.021"
+      ]
+    },
+    {
+      "id": "rk.g.002",
+      "status": "gedeeltelijk_actief",
+      "score": 42,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Getalnaam kiezen is geen vrije spellingproductie.",
+      "dependencies": [
+        "rk.g.001"
+      ]
+    },
+    {
+      "id": "rk.g.005",
+      "status": "gedeeltelijk_actief",
+      "score": 42,
+      "prerequisiteDependents": 5,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Aflezen en ontbrekend label; niet iedere vorm vraagt zelfstandig plaatsen.",
+      "dependencies": [
+        "rk.g.004"
+      ]
+    },
+    {
+      "id": "rk.g.018",
+      "status": "bronprototype",
+      "score": 42,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Voorgeschreven compensatie/herordening in g008-handig en g039-handig; herbruikbare overlap, geen zelfstandig eigenschappenbewijs of centrale credit.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.009",
+        "rk.g.010",
+        "rk.g.013"
+      ]
+    },
+    {
+      "id": "rk.g.039",
+      "status": "gedeeltelijk_actief",
+      "score": 42,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Exacte som/verschil; uitlijnen van plaatswaarden niet waarneembaar uit eindantwoord.",
+      "dependencies": [
+        "rk.g.036",
+        "rk.g.008",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.g.040",
+      "status": "gedeeltelijk_actief",
+      "score": 42,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd.",
+      "dependencies": [
+        "rk.g.036",
+        "rk.g.012"
+      ]
+    },
+    {
+      "id": "rk.b.007",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 40,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Punten plaatsen beschikbaar; grafiekbewijs wordt niet naar dit ID overgedragen.",
+      "dependencies": [
+        "rk.b.005",
+        "rk.g.044"
+      ]
+    },
+    {
+      "id": "rk.b.012",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 40,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Alleen lineair; periodiek gedrag ontbreekt (eerder fase38 F02).",
+      "dependencies": [
+        "rk.b.011"
+      ]
+    },
+    {
+      "id": "rk.b.026",
+      "status": "ontbreekt",
+      "score": 40,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.014",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.m.011",
+      "status": "ontbreekt",
+      "score": 40,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.003",
+        "rk.g.008"
+      ]
+    },
+    {
+      "id": "rk.m.030",
+      "status": "ontbreekt",
+      "score": 40,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.025"
+      ]
+    },
+    {
+      "id": "rk.g.042",
+      "status": "gedeeltelijk_actief",
+      "score": 38,
+      "prerequisiteDependents": 5,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Schalen numeriek getoetst; zelf plaatswaarde-effect verklaren niet automatisch beoordeeld.",
+      "dependencies": [
+        "rk.g.036",
+        "rk.g.010",
+        "rk.g.013"
+      ]
+    },
+    {
+      "id": "rk.g.051",
+      "status": "ontbreekt",
+      "score": 38,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.020",
+        "rk.g.050"
+      ]
+    },
+    {
+      "id": "rk.b.009",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 36,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "c.fill vult tabel aan maar vraagt geen zelfstandige formuleproductie.",
+      "dependencies": [
+        "rk.b.004",
+        "rk.g.045"
+      ]
+    },
+    {
+      "id": "rk.b.013",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 36,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Lineaire waarde/verandering; geen volledige algemene intervalinterpretatie.",
+      "dependencies": [
+        "rk.b.011",
+        "rk.g.045",
+        "rk.g.041"
+      ]
+    },
+    {
+      "id": "rk.b.028",
+      "status": "ontbreekt",
+      "score": 36,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.004",
+        "rk.b.003"
+      ]
+    },
+    {
+      "id": "rk.b.030",
+      "status": "ontbreekt",
+      "score": 36,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.010"
+      ]
+    },
+    {
+      "id": "rk.b.031",
+      "status": "ontbreekt",
+      "score": 36,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.030",
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.m.023",
+      "status": "ontbreekt",
+      "score": 36,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.039"
+      ]
+    },
+    {
+      "id": "rk.m.029",
+      "status": "ontbreekt",
+      "score": 36,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.025"
+      ]
+    },
+    {
+      "id": "rk.m.039",
+      "status": "ontbreekt",
+      "score": 36,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.029",
+        "rk.m.012",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.g.043",
+      "status": "gedeeltelijk_actief",
+      "score": 34,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.036",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.b.014",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.008",
+        "rk.b.011",
+        "rk.b.001"
+      ]
+    },
+    {
+      "id": "rk.b.016",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34kg",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.017",
+        "rk.g.047",
+        "rk.b.008"
+      ]
+    },
+    {
+      "id": "rk.b.017",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34kg",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.047",
+        "rk.g.048",
+        "rk.b.008"
+      ]
+    },
+    {
+      "id": "rk.b.018",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34kg",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.003",
+        "rk.b.008",
+        "rk.g.041"
+      ]
+    },
+    {
+      "id": "rk.b.019",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34kg",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.012"
+      ]
+    },
+    {
+      "id": "rk.b.024",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.021",
+        "rk.b.022",
+        "rk.b.023"
+      ]
+    },
+    {
+      "id": "rk.b.025",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.005",
+        "rk.v.001"
+      ]
+    },
+    {
+      "id": "rk.b.027",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.026",
+        "rk.g.012"
+      ]
+    },
+    {
+      "id": "rk.b.029",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.002",
+        "rk.b.026",
+        "rk.b.028"
+      ]
+    },
+    {
+      "id": "rk.b.032",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.031",
+        "rk.g.040"
+      ]
+    },
+    {
+      "id": "rk.b.035",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.019",
+        "rk.g.045",
+        "rk.g.046"
+      ]
+    },
+    {
+      "id": "rk.b.036",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.020",
+        "rk.b.035"
+      ]
+    },
+    {
+      "id": "rk.b.037",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.021",
+        "rk.b.014"
+      ]
+    },
+    {
+      "id": "rk.b.038",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34kg",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.008",
+        "rk.g.018"
+      ]
+    },
+    {
+      "id": "rk.m.009",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.008",
+        "rk.g.044"
+      ]
+    },
+    {
+      "id": "rk.m.010",
+      "status": "bronprototype",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Bron-GO ontwerp-4h-2; productie-integratie en G2/G3-bewijsbeleid ontbreken.",
+      "dependencies": [
+        "rk.m.008",
+        "rk.g.038"
+      ]
+    },
+    {
+      "id": "rk.m.014",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po8",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.012",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.m.015",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.011",
+        "rk.m.012",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.m.018",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.017",
+        "rk.m.013"
+      ]
+    },
+    {
+      "id": "rk.m.019",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.012",
+        "rk.m.017",
+        "rk.m.032"
+      ]
+    },
+    {
+      "id": "rk.m.020",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.002"
+      ]
+    },
+    {
+      "id": "rk.m.022",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.020",
+        "rk.m.021"
+      ]
+    },
+    {
+      "id": "rk.m.024",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.023",
+        "rk.g.021"
+      ]
+    },
+    {
+      "id": "rk.m.037",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34kg",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.026",
+        "rk.g.047",
+        "rk.g.048",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.m.038",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34kg",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.026",
+        "rk.v.003",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.m.040",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.017",
+        "rk.m.039",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.m.041",
+      "status": "ontbreekt",
+      "score": 32,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po8",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.001",
+        "rk.g.042"
+      ]
+    },
+    {
+      "id": "rk.v.010",
+      "status": "gedeeltelijk_actief",
+      "score": 32,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk.",
+      "dependencies": [
+        "rk.g.043",
+        "rk.v.009"
+      ]
+    },
+    {
+      "id": "rk.b.021",
+      "status": "ontbreekt",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.003",
+        "rk.b.005"
+      ]
+    },
+    {
+      "id": "rk.b.022",
+      "status": "ontbreekt",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.005",
+        "rk.b.003"
+      ]
+    },
+    {
+      "id": "rk.b.023",
+      "status": "ontbreekt",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po8",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.v.010",
+        "rk.v.011"
+      ]
+    },
+    {
+      "id": "rk.m.013",
+      "status": "ontbreekt",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.012",
+        "rk.m.026",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.m.027",
+      "status": "ontbreekt",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.026",
+        "rk.m.008"
+      ]
+    },
+    {
+      "id": "rk.m.032",
+      "status": "ontbreekt",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.030"
+      ]
+    },
+    {
+      "id": "rk.m.033",
+      "status": "ontbreekt",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.003"
+      ]
+    },
+    {
+      "id": "rk.b.006",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.005",
+        "rk.g.044"
+      ]
+    },
+    {
+      "id": "rk.b.010",
+      "status": "gedeeltelijke_runtimeoverlap",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "gedeeltelijke bestaande maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Lineaire grafiekcomponenten beschikbaar; geen automatische centrale-ID-credit.",
+      "dependencies": [
+        "rk.b.005",
+        "rk.b.007",
+        "rk.b.008",
+        "rk.b.009",
+        "rk.b.005"
+      ]
+    },
+    {
+      "id": "rk.b.015",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.011",
+        "rk.b.014"
+      ]
+    },
+    {
+      "id": "rk.b.020",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.010",
+        "rk.b.001"
+      ]
+    },
+    {
+      "id": "rk.b.040",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.008"
+      ]
+    },
+    {
+      "id": "rk.m.028",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.026",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.m.031",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.030"
+      ]
+    },
+    {
+      "id": "rk.m.035",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.026",
+        "rk.m.033"
+      ]
+    },
+    {
+      "id": "rk.m.036",
+      "status": "ontbreekt",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.025",
+        "rk.v.020"
+      ]
+    },
+    {
+      "id": "rk.v.025",
+      "status": "gedeeltelijk_actief",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Prijs/tariefvormen; overige samengestelde grootheden niet uitputtend.",
+      "dependencies": [
+        "rk.v.004",
+        "rk.m.001"
+      ]
+    },
+    {
+      "id": "rk.b.034",
+      "status": "ontbreekt",
+      "score": 20,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.021"
+      ]
+    },
+    {
+      "id": "rk.b.039",
+      "status": "ontbreekt",
+      "score": 20,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.b.003"
+      ]
+    },
+    {
+      "id": "rk.m.002",
+      "status": "bronprototype",
+      "score": 20,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Open schattingen vereisen docentbeoordeling; geen automatische schattingsbeheersing.",
+      "dependencies": [
+        "rk.m.001",
+        "rk.g.050"
+      ]
+    },
+    {
+      "id": "rk.m.016",
+      "status": "ontbreekt",
+      "score": 20,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.011",
+        "rk.m.012"
+      ]
+    },
+    {
+      "id": "rk.b.033",
+      "status": "ontbreekt",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po5",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.m.034",
+      "status": "ontbreekt",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.026"
+      ]
+    },
+    {
+      "id": "rk.m.042",
+      "status": "ontbreekt",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "nieuwe maker nodig",
+      "newPresentation": true,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "dependencies": [
+        "rk.m.025",
+        "rk.m.026",
+        "rk.m.027"
+      ]
+    },
+    {
+      "id": "rk.v.005",
+      "status": "gedeeltelijk_actief",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "selectedForNextRound": false,
+      "needed": "Getalscriteria; vrije contextrechtvaardiging niet automatisch beoordeeld.",
+      "dependencies": [
+        "rk.v.003"
+      ]
+    }
+  ]
+}
