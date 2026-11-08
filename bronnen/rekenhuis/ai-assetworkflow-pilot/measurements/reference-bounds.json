@@ -1,0 +1,301 @@
+[
+  {
+    "file": "blender-chair-0.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      266,
+      205,
+      382,
+      425
+    ]
+  },
+  {
+    "file": "blender-chair-1.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      267,
+      240,
+      382,
+      422
+    ]
+  },
+  {
+    "file": "blender-chair-2.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      258,
+      240,
+      374,
+      425
+    ]
+  },
+  {
+    "file": "blender-chair-3.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      258,
+      205,
+      373,
+      426
+    ]
+  },
+  {
+    "file": "crop-bed.png",
+    "size": [
+      273,
+      168
+    ],
+    "bboxAlpha30": [
+      0,
+      0,
+      273,
+      168
+    ]
+  },
+  {
+    "file": "crop-chair.png",
+    "size": [
+      143,
+      181
+    ],
+    "bboxAlpha30": [
+      0,
+      0,
+      143,
+      181
+    ]
+  },
+  {
+    "file": "crop-desk.png",
+    "size": [
+      275,
+      188
+    ],
+    "bboxAlpha30": [
+      0,
+      0,
+      275,
+      188
+    ]
+  },
+  {
+    "file": "svg-bed-0.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      166,
+      231,
+      394,
+      476
+    ]
+  },
+  {
+    "file": "svg-bed-1.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      246,
+      289,
+      473,
+      472
+    ]
+  },
+  {
+    "file": "svg-bed-2.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      167,
+      289,
+      394,
+      471
+    ]
+  },
+  {
+    "file": "svg-bed-3.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      246,
+      231,
+      474,
+      474
+    ]
+  },
+  {
+    "file": "svg-chair-0.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      268,
+      188,
+      375,
+      420
+    ]
+  },
+  {
+    "file": "svg-chair-1.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      264,
+      215,
+      375,
+      415
+    ]
+  },
+  {
+    "file": "svg-chair-2.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      265,
+      215,
+      372,
+      416
+    ]
+  },
+  {
+    "file": "svg-chair-3.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      265,
+      188,
+      376,
+      416
+    ]
+  },
+  {
+    "file": "svg-desk-0.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      245,
+      239,
+      474,
+      470
+    ]
+  },
+  {
+    "file": "svg-desk-1.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      165,
+      239,
+      394,
+      471
+    ]
+  },
+  {
+    "file": "svg-desk-2.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      246,
+      239,
+      475,
+      471
+    ]
+  },
+  {
+    "file": "svg-desk-3.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      166,
+      239,
+      395,
+      470
+    ]
+  },
+  {
+    "file": "svg-monitors-0.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      283,
+      212,
+      432,
+      455
+    ]
+  },
+  {
+    "file": "svg-monitors-1.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      203,
+      209,
+      352,
+      452
+    ]
+  },
+  {
+    "file": "svg-monitors-2.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      288,
+      209,
+      437,
+      452
+    ]
+  },
+  {
+    "file": "svg-monitors-3.png",
+    "size": [
+      640,
+      640
+    ],
+    "bboxAlpha30": [
+      208,
+      212,
+      357,
+      455
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+object,variant,silhouette,materiaal,licht,detail,rotatieconsistentie,schaal,mobiele_leesbaarheid
+chair,SVG main,2,2,2,2,4,4,3
+chair,WebP #390,4,4,4,4,3,4,4
+chair,Blender #393,4,3,3,4,5,4,4
+chair,AI beeldreferentie,4,4,4,4,2,3,4
+chair,AI 3D-referentie,4,4,4,4,3,3,4
+chair,eenvoudige Blender basis,2,2,3,2,5,4,3
+desk,SVG los bureau,3,2,3,2,4,4,3
+desk,AI beeldreferentie,4,4,4,4,2,2,4
+desk,AI 3D-referentie,3,4,4,4,2,3,4
+desk,eenvoudige Blender basis,3,2,3,2,5,4,3
+bed,SVG #390,3,3,3,3,4,4,3
+bed,AI beeldreferentie,4,4,4,4,2,2,4
+bed,AI 3D-referentie,4,4,4,4,3,3,4
+bed,eenvoudige Blender basis,3,2,3,2,5,4,3
