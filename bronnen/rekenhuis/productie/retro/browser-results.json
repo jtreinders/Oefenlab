@@ -10,7 +10,9 @@
       "normalSaveUnchanged": true,
       "errors": [],
       "http": [],
-      "external": []
+      "external": [],
+      "pointerSelection": true,
+      "keyboardSelection": true
     },
     {
       "width": 768,
@@ -21,7 +23,9 @@
       "normalSaveUnchanged": true,
       "errors": [],
       "http": [],
-      "external": []
+      "external": [],
+      "pointerSelection": true,
+      "keyboardSelection": true
     },
     {
       "width": 1280,
@@ -32,7 +36,9 @@
       "normalSaveUnchanged": true,
       "errors": [],
       "http": [],
-      "external": []
+      "external": [],
+      "pointerSelection": true,
+      "keyboardSelection": true
     },
     {
       "mode": "corrupt",

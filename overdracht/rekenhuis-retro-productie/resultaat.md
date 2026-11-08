@@ -35,3 +35,6 @@ Chromium op 390/768/1280: drie artikelen plaatsen, selecteren, vier rotaties, op
 Kleine geometrie-, naad- en lichtverschillen tussen AI-richtingen en spiegelingen blijven zoals in #407. De pc heeft de bestaande retro-radioachtige voorzijde; geen nieuw ontwerp aan begonnen. Alleen drie vastgestelde hergebruikte IDs; geen complete nieuwe Retro-winkel met verzonnen prijzen. Geen fysieke telefoons of Safari getest. Niet gemergd of gepubliceerd.
 
 Definitieve controles: 101/101 bestaande modeltests groen; 47 browsermodules actueel; algemene sitecontrole Alles in orde. Alle zestien exportbestanden (twaalf meubelbeelden, twee materialen, manifest en ES-module) zijn bytegelijk aan PR #407 gecontroleerd.
+
+
+Laatste samenloopcontrole: alle vijf stijlkandidaten combineren zonder conflicten met actuele main `21595e06`; 116 modeltests groen, 60 browsermodules actueel, sitecontrole Alles in orde. Dezelfde gedeelde renderer is in Gaming/Cozy/Urban/Retro opgenomen. Een aanvullende korte-klikfout door pointercapture is opgelost; definitieve browseracceptatie op 390/768/1280 bevestigt ook echte muis-/aanraakselectie per artikel naast toetsenbordselectie. Zie [centraal opleverrapport](https://github.com/jtreinders/Oefenlab/blob/production/rekenhuis-pipeline-inventaris-20261108/overdracht/rekenhuis-productie/oplevering.md).
