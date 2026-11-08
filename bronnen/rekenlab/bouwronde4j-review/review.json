@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-08",
+  "reviewer": "Onafhankelijke reviewagent; niet de generatorbouwer",
+  "baselineMain": "cc469815a774e27198da7e90d4a80d59c57a80c7",
+  "generatorVersion": "ontwerp-4j-1",
+  "sourceHashes": {
+    "index.mjs": "1ebb164101a8573d9b03aa09b1d578fea81af181c340bfd41238932104595433",
+    "contract.mjs": "8ddfade849fc1d99ad47b6b2f4d3a607cd853be9376bbf1008119920ce51d931",
+    "ui.mjs": "f294899876f946c143bf0d7a77ad85d8ff39425fd35bdcf3c4c7cbf7b10ec9f9",
+    "LEESMIJ.md": "7886de8ccd90ebd97a5dcb4d7349ff9783956d7e04ffd4ac0704b746d9053d61"
+  },
+  "overall": {
+    "source": "GO",
+    "production": "NO-GO",
+    "activationAllowed": false,
+    "reason": "Bronkandidaten met begrensde rekenuitkomstclaims; bewijsbeleid, historische compatibiliteit, runtime en toegankelijke integratie zijn niet vrijgegeven."
+  },
+  "independentTests": {
+    "testCount": 13,
+    "passed": 13,
+    "visiblePromptCases": 320,
+    "oracle": "Eigen BigInt-breuken en brute-force delers/veelvouden; uitsluitend zichtbare opgave en veldlabels; geen makerorakel, expected, solution, data of rekenkern als antwoordoracle.",
+    "additionalChecks": [
+      "Verplichte veldmutaties",
+      "Vaste 2:3-ratioaanval op g023T2",
+      "Minstens twee vermenigvuldigoverdrachten in g012T5",
+      "Geen private tussenuitkomsttotal in g014T5 of whole/remainder-hulpvelden in g026",
+      "Negatieve gemengde waarde en gescheiden teken",
+      "Nulproduct en nuldeeltal",
+      "Verplichte omkeerfactor",
+      "Behouden oorspronkelijke 370-handankers met uitsluitend lowerMargin-aanvullingen",
+      "Equivalent grotere teller/noemer geaccepteerd; afgewezen als noemer of vereenvoudiging expliciet vereist is"
+    ],
+    "fastModelRun": {
+      "passed": 213,
+      "failed": 0,
+      "durationMs": 37128,
+      "sourceOverride": "Lokale 4J-werkboom; op reviewbasis zijn de kandidaatbronnen nog niet aanwezig"
+    },
+    "buildChecks": {
+      "sourceFiles": 57,
+      "browserModules": 75,
+      "repository": "Alles in orde"
+    }
+  },
+  "suppliedEvidence": {
+    "independentlyExecutedByReviewer": false,
+    "source": "Bouwagent meldt werkelijke resultaten; geen eigen browsercampagne van reviewer",
+    "model": "320 makerankers en afzonderlijke 8000-volumegevallen groen, 240 voorbeelden actueel",
+    "browser": "32 Chromium-scenario’s: 8 vaardigheden × T1/T5 × 390/1280; toetsenbord/Enter, drie hints, eerste antwoord behouden, geen gemelde pagina-/HTTP-fouten, externe verzoeken of overloop"
+  },
+  "findings": [
+    {
+      "id": "R4J-01",
+      "finding": "g023T2 had uitsluitend vaste 2:3-verhouding; min/2 en max×2 losten de tier blind op.",
+      "resolution": "Hersteld met vijf coprime basisparen. Onafhankelijke vaste-ratioaanval en ratio-spreiding groen."
+    },
+    {
+      "id": "R4J-02",
+      "finding": "g012T5 beloofde meerdere overdrachten maar seed187 gaf 112×42 met slechts één standaardoverdracht.",
+      "resolution": "Hersteld: nu minstens twee overdrachten in het eerste vermenigvuldigdeelproduct; onafhankelijk getoetst."
+    },
+    {
+      "id": "R4J-03",
+      "finding": "Volledige hulpuitwerking liet enkele verplichte deelvelden onvermeld.",
+      "resolution": "Hersteld: deelproducten, teller-/noemerproduct, T5-tussenuitkomst en omkeerfactor expliciet in hulp3."
+    }
+  ],
+  "skills": [
+    {
+      "id": "rk.g.012",
+      "label": "Producten buiten de tafels",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Een juist eerste antwoord bewijst het product en expliciet gevraagde deelproducten. Gegeven splitsingen bewijzen geen zelfstandig gekozen distributieve strategie, kolomalgoritme of snelheid. T1 heeft één niet-nul plaatswaardedeel; de twee vormen leveren daar geen onafhankelijke structuurdekking.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "Tientallen maal een cijfer: plaatswaarde koppelen aan tafelproduct.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "deelproducten"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Eenheden maal een cijfer met overdracht.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "deelproducten"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Twee niet-ronde tweecijferige factoren: distributiviteit over twee deelproducten.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "deelproducten"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Interne nul in een factor: lege plaats behouden.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "deelproducten"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Drie deelproducten en meerdere overdrachten; geen strategieclaim uit de uitkomst.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "deelproducten"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    },
+    {
+      "id": "rk.g.014",
+      "label": "Exact delen buiten de tafels",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Een juist eerste antwoord bewijst het exacte quotiënt, en op T5 de gevraagde eerste bewerking. De terugcontrole kan uit de opgave worden overgeschreven en bewijst op zichzelf geen berekening, gekozen deelprocedure of deelsnelheid.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "Ronde tientallen verdelen met ééncijferige deler.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "controle"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Tientaloverschrijding binnen de deelprocedure.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "controle"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Nul binnen het quotiënt behouden.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "controle"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Tweecijferige deler: passend veelvoud bepalen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "controle"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Eerst een gegeven som of verschil berekenen, daarna exact delen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "controle"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    },
+    {
+      "id": "rk.g.022",
+      "label": "Deelbaarheid en veelvouden",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Resterende waarde en besluit moeten samen kloppen. Een volgend veelvoud is inclusief de grens. Een passend eindantwoord bewijst geen gebruik of begrip van een specifieke deelbaarheidsregel; T5 vraagt beide relaties apart.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "Delers 2, 5 en 10.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "deelbaar",
+            "volgend-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Delers 3 en 9: som van cijfers kan helpen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "deelbaar",
+            "volgend-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Delers 4 en 8: eindcijfers bepalen de relatie.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "deelbaar",
+            "volgend-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Samengestelde delers 6 en 12: alle voorwaarden gelden.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "deelbaar",
+            "volgend-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Twee delers apart controleren bij dezelfde waarde; geen enkel criterium vervangen door het andere.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "deelbaar",
+            "volgend-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    },
+    {
+      "id": "rk.g.023",
+      "label": "Gemeenschappelijke delers en veelvouden",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Een juist antwoord bewijst de gevraagde grootste deler of het kleinste positieve veelvoud in deze getalstructuur. T1 kan rechtmatig met min/max worden opgelost; dit bewijst geen algemene ggd/kgv-procedure. Contexten geven de groeps-/periodieke structuur vooraf en bewijzen geen vrije modelkeuze.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "De ene waarde is een veelvoud van de andere.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "grootste-deler",
+            "kleinste-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Twee waarden met een gedeelde factor zonder volledige deelbaarheid.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "grootste-deler",
+            "kleinste-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Ook onderling ondeelbare waarden, afgewisseld met gedeelde factoren.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "grootste-deler",
+            "kleinste-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Drie waarden; combineer alle relaties.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "grootste-deler",
+            "kleinste-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Context: grootste gelijke groepsgrootte of eerste gezamenlijk terugkeermoment.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "grootste-deler",
+            "kleinste-veelvoud"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    },
+    {
+      "id": "rk.g.026",
+      "label": "Gemengde en onechte breuken omzetten",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Een voorgeschreven noemer en gescheiden teken/gehelen/rest voorkomen alleen herhalen van de invoerbreuk. Een juist antwoord bewijst de gevraagde omzetting en waar gevraagd vereenvoudiging; geen brede representatie- of beeldmodelbeheersing.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "Een geheel en een eenheidsbreuk.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "naar-breuk",
+            "naar-gemengd"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Meerdere gehelen met een echte breuk.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "naar-breuk",
+            "naar-gemengd"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Ook exacte gehele uitkomsten en rest nul.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "naar-breuk",
+            "naar-gemengd"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Een verkleinbare rest vereenvoudigen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "naar-breuk",
+            "naar-gemengd"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Negatieve gemengde waarden: teken geldt voor het hele getal.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "naar-breuk",
+            "naar-gemengd"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    },
+    {
+      "id": "rk.g.033",
+      "label": "Een breuk herhaald nemen",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Een juist antwoord bewijst herhaald nemen van de gegeven breukwaarde, op T5 na optellen van de aantallen. Geen dubbele credit voor v.006 deel-van of v.008 schaalfactor. De gegeven litersituatie bewijst geen zelfstandig gekozen vermenigvuldigmodel.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "Eenheidsbreuk enkele keren nemen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "herhaling"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Meerdere delen per herhaling, verkorten mogelijk.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "herhaling"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Onechte breuk als herhaalde waarde, resultaat kan boven één liggen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "herhaling"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Gemengde waarde herhaald nemen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "herhaling"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Twee aantallen herhalingen combineren vóór het product.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "herhaling"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    },
+    {
+      "id": "rk.g.034",
+      "label": "Breuken vermenigvuldigen",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Een juist antwoord bewijst het exacte breukproduct; de ontleden-vorm geeft teller-/noemerprocedure al aan. Geen bewijs van zelfstandig gekozen kruislings verkorten, deel-van-deelmodel of algemene begripsbeheersing.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "Product van twee eenheidsbreuken.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "ontleden"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Twee echte breuken met verschillende tellers.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "ontleden"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Kruislings verkorten mogelijk.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "ontleden"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Onechte en gemengde breukwaarden.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "ontleden"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Getekende breukwaarden; twee negatieve factoren kunnen positief geven.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "product",
+            "ontleden"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    },
+    {
+      "id": "rk.g.035",
+      "label": "Breuken delen",
+      "source": "GO",
+      "production": "NO-GO",
+      "primaryClaimBoundary": "Een juist antwoord bewijst het exacte quotiënt en, waar expliciet gevraagd, de omgekeerde deler. De omkeerfactorvorm geeft de procedure vooraf. Algemene hoe-vaakbetekenis, eigen modelkeuze en begrip van delen vragen aanvullend bewijs.",
+      "tiers": [
+        {
+          "tier": 1,
+          "description": "Hoeveel eenheidsbreuken passen in een breukwaarde; geheel quotiënt.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "omkeerfactor"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 2,
+          "description": "Een geheel delen door een echte breuk.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "omkeerfactor"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 3,
+          "description": "Echte breuken met een niet-geheel quotiënt.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "omkeerfactor"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 4,
+          "description": "Onechte en gemengde waarden delen.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "omkeerfactor"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        },
+        {
+          "tier": 5,
+          "description": "Getekende breukwaarden; teken en omkeren afzonderlijk onderscheiden.",
+          "source": "GO",
+          "production": "NO-GO",
+          "variants": [
+            "quotiënt",
+            "omkeerfactor"
+          ],
+          "mathematics": "Getoetst uit zichtbare opgave met onafhankelijke antwoordberekening en veldmutaties",
+          "difficulty": "Inhoudelijke structuur volgens descriptor; geen empirische moeilijkheids- of leerjaarclaim",
+          "evidence": "Alle primaire credit en automatische beheersing blijven uitgeschakeld"
+        }
+      ]
+    }
+  ],
+  "remainingGates": [
+    "Nieuwe bronversie afzonderlijk behouden; geen automatische activering",
+    "Bewijssignalen en representatiegrenzen per vaardigheid/tier formeel aansluiten op bestaande G2/G3",
+    "Hulp en eerste antwoorden in geïntegreerde sessies behouden",
+    "Volledige historische model- en relevante browser-/toegankelijkheidsacceptatie op stabiele integratiekandidaat",
+    "Resultaatcontract en technische Rekenhuis-ontvanger intact; geen economieaanpassing",
+    "Werkelijke verplichte GitHub-CI op definitieve PR-heads"
+  ]
+}
