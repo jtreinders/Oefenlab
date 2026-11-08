@@ -32,3 +32,10 @@ test('4I: hulpinhoud en feedback zijn bewaard zonder eerste antwoord te herschri
  assert.deepEqual(s.events,[{kind:'hint',text:'Controleer de totale stapelhoogte.',afterAttempt:1}]);
  const next=submit(s,{methode:'Verbeterd plan'});assert.equal(next.attempts[0].helped,false);assert.equal(next.attempts[1].helped,true);assert.equal(next.attempts[0].response.methode,'Eerste eigen plan');
 });
+
+test('4I: volle log blijft ongewijzigd en exporteerbaar',()=>{
+ let s=createRecord('plan');for(let i=0;i<100;i++)s=submit(s,{methode:'Eigen plan'});
+ const before=structuredClone(s);assert.throws(()=>submit(s,{methode:'101'}),/Dossier vol/);assert.deepEqual(s,before);
+ let events=createRecord('plan');for(let i=0;i<500;i++)events=markHelp(events,'hulp');assert.throws(()=>markHelp(events,'extra'),/Dossier vol/);assert.equal(events.events.length,500);
+ assert.throws(()=>submit(createRecord('plan'),{methode:'x'.repeat(900000)}),/Dossier vol/);
+});
