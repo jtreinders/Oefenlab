@@ -18,7 +18,7 @@ for f in [P/'iterations/camera-35deg/scene.json',P/'iterations/knob-clearance/sc
 time={'imageGenerationSeconds':sum(x['seconds'] for x in generation['runs']),'imageGenerationCalls':len(generation['runs']),'completedObjectAttempts':attempts,'finalShadows':json.loads((P/'measurements/shadow-runs.json').read_text()),'abortedShadowAttempt':{'samples':96,'completedViews':0,'seconds':None,'note':'Stopped after sampling began because projected per-view time exceeded 6 min; elapsed active waiting not separately clocked. No completed image claimed.'},'activeLaborSeconds':None,'approvedFourViewObjects':0,'costPerApprovedObject':None,'recordedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat()}
 (P/'measurements/time.json').write_text(json.dumps(time,indent=2))
 with (P/'measurements/scores.csv').open('w') as f:
- w=csv.writer(f);w.writerow(['variant','silhouette','material','light','detail','mobile','geometry','footprint','anchor','alpha','decision'])
+ w=csv.writer(f,lineterminator="\n");w.writerow(['variant','silhouette','material','light','detail','mobile','geometry','footprint','anchor','alpha','decision'])
  w.writerow(['AI main reference',4,4,4,4,'4 provisional estimated scale','unproven','unproven','unproven','colored fringe observed','reference only'])
  w.writerow(['3D desk',3,3,3,3,3,5,'pass','pass','object border pass; shadow border fail','NO-GO'])
  w.writerow(['conditioned AI route B','','','','','','unavailable','','','','BLOCKED'])
