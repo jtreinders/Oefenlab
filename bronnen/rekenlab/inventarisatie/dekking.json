@@ -863,10 +863,17 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "a.mul beperkt zich tot tafelnetwerk; producten buiten tafelgebied ontbreken."
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        },
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         }
       ],
-      "missing": "a.mul beperkt zich tot tafelnetwerk; producten buiten tafelgebied ontbreken.",
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "product berekenen",
         "ontleding controleren"
@@ -917,7 +924,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "a.mul beperkt zich tot tafelnetwerk; producten buiten tafelgebied ontbreken."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.06"
@@ -1027,10 +1034,17 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "a.divide bevat geen brede deelprocedure buiten tafelgebied."
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        },
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         }
       ],
-      "missing": "a.divide bevat geen brede deelprocedure buiten tafelgebied.",
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "exact quotiënt",
         "splitsdeling"
@@ -1075,7 +1089,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "a.divide bevat geen brede deelprocedure buiten tafelgebied."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.06"
@@ -2034,10 +2048,17 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "b.recognize herkent waarden boven één; beide omzettingsrichtingen niet zelfstandig bevraagd."
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        },
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         }
       ],
-      "missing": "b.recognize herkent waarden boven één; beide omzettingsrichtingen niet zelfstandig bevraagd.",
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "gemengd naar onecht",
         "onecht naar gemengd"
@@ -2082,7 +2103,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "b.recognize herkent waarden boven één; beide omzettingsrichtingen niet zelfstandig bevraagd."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.09"
@@ -4950,10 +4971,17 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken."
+          "boundary": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen."
+        },
+        {
+          "source": "bronnen/rekenlab/bouwronde4b/rk-v-008.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4b/tests/generatoren.test.mjs"
+          ],
+          "boundary": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen."
         }
       ],
-      "missing": "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken.",
+      "missing": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen.",
       "requiredTaskTypes": [
         "factor boven één",
         "factor onder één"
@@ -4998,7 +5026,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken."
+          "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen."
         ],
         "candidateFamilies": [
           "gf.v.04"

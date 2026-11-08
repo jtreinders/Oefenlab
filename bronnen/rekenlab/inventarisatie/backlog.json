@@ -38,7 +38,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "middel",
       "selectedForNextRound": true,
-      "needed": "a.mul beperkt zich tot tafelnetwerk; producten buiten tafelgebied ontbreken.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.003",
         "rk.g.010",
@@ -70,7 +70,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "middel",
       "selectedForNextRound": true,
-      "needed": "a.divide bevat geen brede deelprocedure buiten tafelgebied.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.013",
         "rk.g.011"
@@ -379,7 +379,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "middel",
       "selectedForNextRound": true,
-      "needed": "b.recognize herkent waarden boven één; beide omzettingsrichtingen niet zelfstandig bevraagd.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.024",
         "rk.g.016"
@@ -586,7 +586,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "middel",
       "selectedForNextRound": false,
-      "needed": "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken.",
+      "needed": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen.",
       "dependencies": [
         "rk.v.006",
         "rk.g.033"
