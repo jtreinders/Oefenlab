@@ -11,7 +11,9 @@
       "reload": true,
       "oldSavesUnchanged": true,
       "errors": [],
-      "http": []
+      "http": [],
+      "pointerSelection": true,
+      "keyboardSelection": true
     },
     {
       "width": 768,
@@ -23,7 +25,9 @@
       "reload": true,
       "oldSavesUnchanged": true,
       "errors": [],
-      "http": []
+      "http": [],
+      "pointerSelection": true,
+      "keyboardSelection": true
     },
     {
       "width": 1280,
@@ -35,7 +39,9 @@
       "reload": true,
       "oldSavesUnchanged": true,
       "errors": [],
-      "http": []
+      "http": [],
+      "pointerSelection": true,
+      "keyboardSelection": true
     },
     {
       "mode": "corrupt",
