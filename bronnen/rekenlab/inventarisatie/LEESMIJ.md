@@ -1,6 +1,6 @@
 # Actuele rekendekking en ontwikkelbacklog
 
-Momentopname na de zelfstandige bronmerge #348, main `ae1b514`.
+Momentopname na de afzonderlijke bronmerges #348/#349/#350, main `cc46981`.
 60 actieve runtimevaardigheden, generator 2.8.0. De 162 ontwerpvaardigheden zijn
 54 Getallen, 26 Verhoudingen, 42 Meten/meetkunde en 40 Verbanden. Dit blijft een
 voorstel; geen gevalideerde volledige curriculumdekking of officiële jaarindeling.
