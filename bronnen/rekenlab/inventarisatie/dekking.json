@@ -79,9 +79,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/getallen/getalbegrip/rk-g-002-lezen-schrijven.mjs",
+          "source": "bronnen/rekenlab/getalbegrip/rk-g-002-lezen-schrijven.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs"
           ],
           "boundary": "Getalnaam kiezen is geen vrije spellingproductie."
         }
@@ -155,9 +155,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/getallen/getalbegrip/rk-g-003-plaatswaarde.mjs",
+          "source": "bronnen/rekenlab/getalbegrip/rk-g-003-plaatswaarde.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -229,9 +229,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/getallen/getalbegrip/rk-g-004-vergelijken-ordenen.mjs",
+          "source": "bronnen/rekenlab/getalbegrip/rk-g-004-vergelijken-ordenen.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -303,9 +303,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/getallen/getalbegrip/rk-g-005-getallenlijn.mjs",
+          "source": "bronnen/rekenlab/getalbegrip/rk-g-005-getallenlijn.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs"
           ],
           "boundary": "Aflezen en ontbrekend label; niet iedere vorm vraagt zelfstandig plaatsen."
         }
@@ -379,9 +379,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/getallen/getalbegrip/rk-g-006-afronden.mjs",
+          "source": "bronnen/rekenlab/getalbegrip/rk-g-006-afronden.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/getalbegrip/tests/getalbegrip.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -2848,9 +2848,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2a/rk-g-036-plaatswaarde.mjs",
+          "source": "bronnen/rekenlab/bouwronde2a/rk-g-036-plaatswaarde.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -2928,9 +2928,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2a/rk-g-037-vergelijken-plaatsen.mjs",
+          "source": "bronnen/rekenlab/bouwronde2a/rk-g-037-vergelijken-plaatsen.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -3008,9 +3008,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2a/rk-g-038-afronden.mjs",
+          "source": "bronnen/rekenlab/bouwronde2a/rk-g-038-afronden.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -3088,9 +3088,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2a/rk-g-039-optellen-aftrekken.mjs",
+          "source": "bronnen/rekenlab/bouwronde2a/rk-g-039-optellen-aftrekken.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs"
           ],
           "boundary": "Exacte som/verschil; uitlijnen van plaatswaarden niet waarneembaar uit eindantwoord."
         }
@@ -3176,9 +3176,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2b/rk-g-040.mjs",
+          "source": "bronnen/rekenlab/bouwronde2b/rk-g-040.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
           ],
           "boundary": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd."
         }
@@ -3258,9 +3258,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2b/rk-g-041.mjs",
+          "source": "bronnen/rekenlab/bouwronde2b/rk-g-041.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -3338,9 +3338,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2a/rk-g-042-machten-van-tien.mjs",
+          "source": "bronnen/rekenlab/bouwronde2a/rk-g-042-machten-van-tien.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs"
           ],
           "boundary": "Schalen numeriek getoetst; zelf plaatswaarde-effect verklaren niet automatisch beoordeeld."
         }
@@ -3426,9 +3426,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/kommagetallen/bouwronde2b/rk-g-043.mjs",
+          "source": "bronnen/rekenlab/bouwronde2b/rk-g-043.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
           ],
           "boundary": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
         }
@@ -4329,9 +4329,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/verhoudingen/rk-v-001.mjs",
+          "source": "bronnen/rekenlab/bouwronde4a/rk-v-001.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4a/tests/generatoren.test.mjs"
           ],
           "boundary": "Begrensde verhoudingsinterpretatie; vrije toelichting vraagt docent."
         }
@@ -4405,9 +4405,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/verhoudingen/rk-v-002.mjs",
+          "source": "bronnen/rekenlab/bouwronde4a/rk-v-002.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4a/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -4485,9 +4485,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/verhoudingen/rk-v-003.mjs",
+          "source": "bronnen/rekenlab/bouwronde4a/rk-v-003.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4a/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -4565,9 +4565,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/verhoudingen/rk-v-004.mjs",
+          "source": "bronnen/rekenlab/bouwronde4a/rk-v-004.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4a/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -4988,9 +4988,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procenten4c/rk-v-009.mjs",
+          "source": "bronnen/rekenlab/bouwronde4c/rk-v-009.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4c/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5068,9 +5068,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procenten4c/rk-v-010.mjs",
+          "source": "bronnen/rekenlab/bouwronde4c/rk-v-010.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4c/tests/generatoren.test.mjs"
           ],
           "boundary": "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk."
         }
@@ -5150,9 +5150,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procenten4c/rk-v-011.mjs",
+          "source": "bronnen/rekenlab/bouwronde4c/rk-v-011.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4c/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5236,9 +5236,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procenten4c/rk-v-012.mjs",
+          "source": "bronnen/rekenlab/bouwronde4c/rk-v-012.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4c/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5316,9 +5316,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procenten4c/rk-v-013.mjs",
+          "source": "bronnen/rekenlab/bouwronde4c/rk-v-013.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4c/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5396,9 +5396,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procentverandering4d/rk-v-014.mjs",
+          "source": "bronnen/rekenlab/bouwronde4d/rk-v-014.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4d/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5483,9 +5483,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procentverandering4d/rk-v-015.mjs",
+          "source": "bronnen/rekenlab/bouwronde4d/rk-v-015.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4d/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5558,9 +5558,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procentverandering4d/rk-v-016.mjs",
+          "source": "bronnen/rekenlab/bouwronde4d/rk-v-016.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4d/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5633,9 +5633,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procentverandering4d/rk-v-017.mjs",
+          "source": "bronnen/rekenlab/bouwronde4d/rk-v-017.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4d/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -5713,9 +5713,9 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/procentverandering4d/rk-v-018.mjs",
+          "source": "bronnen/rekenlab/bouwronde4d/rk-v-018.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4d/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -6159,9 +6159,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-v-024.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-v-024.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -6251,9 +6252,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-v-025.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-v-025.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Prijs/tariefvormen; overige samengestelde grootheden niet uitputtend."
         }
@@ -6552,9 +6554,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-m-003.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-m-003.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -6632,9 +6635,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-m-004.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-m-004.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -6712,9 +6716,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-m-005.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-m-005.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -6792,9 +6797,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-m-006.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-m-006.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -6878,9 +6884,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-m-007.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-m-007.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
@@ -6958,8 +6965,8 @@
         {
           "source": "bronnen/rekenlab/bouwronde4h/meetprecisie.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4h/tests/generatoren.test.mjs",
-            "bronnen/rekenlab/bouwronde4h/tests/antipatronen.test.mjs"
+            "bronnen/rekenlab/bouwronde4h/tests/antipatronen.test.mjs",
+            "bronnen/rekenlab/bouwronde4h/tests/generatoren.test.mjs"
           ],
           "boundary": "T1-overlap uit .010; afzonderlijke .008-generator ontbreekt, geen dubbele credit."
         }
@@ -7116,8 +7123,8 @@
         {
           "source": "bronnen/rekenlab/bouwronde4h/index.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4h/tests/generatoren.test.mjs",
-            "bronnen/rekenlab/bouwronde4h/tests/antipatronen.test.mjs"
+            "bronnen/rekenlab/bouwronde4h/tests/antipatronen.test.mjs",
+            "bronnen/rekenlab/bouwronde4h/tests/generatoren.test.mjs"
           ],
           "boundary": "Bron-GO ontwerp-4h-2; productie-integratie en G2/G3-bewijsbeleid ontbreken."
         }
@@ -7937,9 +7944,10 @@
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/meten4e/rk-m-021.mjs",
+          "source": "bronnen/rekenlab/bouwronde4e/rk-m-021.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/bouwronde4e/tests/didactiek-herstel.test.mjs",
+            "bronnen/rekenlab/bouwronde4e/tests/generatoren.test.mjs"
           ],
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }

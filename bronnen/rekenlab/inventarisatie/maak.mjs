@@ -3,7 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';import {generatorVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'overdracht/rekenlab-vaardighedenbank-ontwerp/vaardigheden.json'))).skills;
-const files=execFileSync('rg',['--files','bronnen/rekenlab','site/wiskunde/rekenlab'],{cwd:root,encoding:'utf8'}).trim().split('\n');
+const files=execFileSync('rg',['--files','bronnen/rekenlab','site/wiskunde/rekenlab'],{cwd:root,encoding:'utf8'}).trim().split('\n').sort();
 const legacyGaps={
  'rk.g.010':'Tafel/contextuitkomst bewijst geen vertaling van rechthoekige ordening.',
  'rk.g.011':'Correctheid van tafelantwoord meet geen memoriseren of automatiseringssnelheid.',
