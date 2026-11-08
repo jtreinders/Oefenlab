@@ -41,3 +41,9 @@ het kommagetalveld. Beide zijn als gedeeltelijk aangemerkt; productiecode is
 niet gewijzigd. Ook g.039 vermeldt de niet-waarneembare procedure. Voor g.018
 en g.050 is concreet herbruikbaar bronmateriaal opgenomen zonder primaire
 dekking te claimen. De selectie is door de tweede agent inhoudelijk beoordeeld.
+
+Na bronbouw 4J is de matrix in dezelfde bron-PR bijgewerkt: acht geselecteerde
+IDs staan nu als bronkandidaat vermeld. De telling wordt 29 binnen broncontract,
+11 gedeeltelijk actief, 29 legacyrelaties, 15 prototypes/overlaproutes en 78
+ontbrekend. De oorspronkelijke inventarisatie-PR #416 blijft de momentopname
+vóór deze bouw. Geen van de acht nieuwe kandidaten is daardoor actief.
