@@ -1,0 +1,27 @@
+{
+  "engine": "Chromium",
+  "widths": [
+    390,
+    1280
+  ],
+  "cases": 28,
+  "screenshots": [
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/schaal-aflezen-390.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/verticale-schaal-390.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/afronden-390.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/meetinterval-390.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/foutbudget-390.png",
+    "rekenlab-4i/bronnen/rekenlab/bouwronde4i/beelden/instrumentvergelijking-390.png",
+    "rekenlab-4i/bronnen/rekenlab/bouwronde4i/beelden/zelfstandig-meetplan-390.png",
+    "rekenlab-open/bronnen/rekenlab/open-antwoorden/beelden/open-schatting-390.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/schaal-aflezen-1280.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/afronden-1280.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/meetinterval-1280.png",
+    "Oefenlab/bronnen/rekenlab/bouwronde4h/beelden/foutbudget-1280.png",
+    "rekenlab-4i/bronnen/rekenlab/bouwronde4i/beelden/instrumentvergelijking-1280.png",
+    "rekenlab-4i/bronnen/rekenlab/bouwronde4i/beelden/zelfstandig-meetplan-1280.png",
+    "rekenlab-open/bronnen/rekenlab/open-antwoorden/beelden/open-schatting-1280.png"
+  ],
+  "errors": [],
+  "limits": "Geen WebKit, fysieke apparaten of schermlezer; geen productiematrix"
+}

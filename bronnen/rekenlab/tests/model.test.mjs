@@ -41,3 +41,6 @@ import '../bouwronde4e-integratie/planner-seeds.test.mjs';
 
 // Inactieve instrument- en bewijsproef; geen productieplannerwijziging.
 import "../bouwronde4i/tests/model.test.mjs";
+// Inactieve bronkandidaat: snelle proeven en afzonderlijk gemarkeerde volledige proef.
+import "../bouwronde4h/tests/generatoren.test.mjs";
+import "../bouwronde4h/tests/antipatronen.test.mjs";
