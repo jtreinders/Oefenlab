@@ -1,5 +1,3 @@
-> Hercontrole 6 november 2026: zie [fase-1-review](../fase1-review/LEESMIJ.md). Deze herstelbranch gebruikt `local-review-2`, met taakversie, hulplog en ongeverifieerde importnotities. De oudere testtellingen hieronder beschrijven de oorspronkelijke oplevering. Geen productie- of mergevrijgave.
-
 # Open antwoorden — lokaal antwoorddossier
 
 Zelfstandige verbetering op het schattingsprototype uit #289. Deze PR bouwt op
@@ -30,7 +28,7 @@ docentoordeel staan apart; nooit automatisch volledig beheersingsbewijs.
 
 Download een JSON-dossier op het eigen apparaat en lees het later lokaal in.
 Geen accounts, database, externe server of automatische verzending. Herladen
-zonder download wist deze proef. Inlezen overschrijft geen bestaand lokaal
+bewaart antwoorden, hulp, feedback en concepten via lokale opslag indien beschikbaar. Inlezen overschrijft geen bestaand lokaal
 antwoorddossier van dezelfde taak. De bestandsgrootte, structuur, taak-ID,
 versie-IDs, tekstlengten, hulpstatus en notitiekoppelingen worden begrensd en
 gecontroleerd. Meegeleverde automatische beoordelingen worden niet overgenomen;
@@ -89,3 +87,28 @@ het dossier en de docentpreview. De hele mobiele rubric vraagt verticaal scrolle
 De compacte overzichtsafbeelding staat in 4H. De testscripts en compacte
 browseruitkomsten staan eveneens bij 4H; deze PR hangt alleen inhoudelijk van
 4I af. Alle drie PR's blijven concept. Skipped CI is geen groen bewijs.
+
+## Herstel en herladen, 8 november 2026
+
+De correcties uit #370 zijn per afhankelijkheid overgenomen. `local-review-2`
+controleert taakinhoudsversie, antwoordvelden, hulpgebeurtenissen en
+versiegebonden notities. Importnotities blijven ongeverifieerd; automatische
+claims worden verwijderd en getalcontroles opnieuw uit het taakmodel berekend.
+Onbekende/geërfde eenheden leveren foutfeedback in plaats van een crash.
+
+Lokale opslag bewaart nu ook concepten, antwoorden, hints en feedback bij
+herladen. Zij gebruikt hetzelfde gevalideerde dossiercontract. Beschadigde
+opslag wordt niet overschreven; bij geblokkeerde/volle opslag blijft lokaal
+werken en downloaden mogelijk. Er wordt niets verstuurd. Na opnieuw lezen
+blijven ook eerder lokale notities ongeverifieerd. Een download is een eigen
+kopie, geen geauthenticeerde docentbeoordeling. De vaste grens aan aantallen
+versies en omvang wordt vóór mutatie bewaakt zodat het vorige dossier
+exporteerbaar blijft. Geen productiesessies of resultaatcontract veranderd.
+
+Gerichte browserproef `tests/browser-dossier.cjs`: tien scenario's, Chromium
+390/1280, zelfstandig instrumenten vergelijken met drie marges, eerste antwoord,
+hulp/feedback, docentnotitie, download, reload, import, weigering overschrijven,
+fout bestand en behoud beschadigde opslag. Geen pagina-/HTTP-fouten, externe
+verzoeken of overloop. Mobiel screenshot bekeken. Geen fysieke schermlezer,
+WebKit, leerlingvalidatie of volledige historische browsermatrix geclaimd.
+De oudere tellingen hierboven zijn historische oorspronkelijke resultaten.

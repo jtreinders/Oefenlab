@@ -13,7 +13,9 @@ export function readArchive(text,allowedTaskIds){
   if(event.kind!=='feedback'&&(!x.helped||x.attempts.slice(event.afterAttempt).some(a=>!a.helped)))throw Error('Hulpstatus ontbreekt na hulp');
  }
  // Extra velden en meegeleverde automatische beoordelingen worden niet vertrouwd.
- return {contractVersion,taskId:x.taskId,taskVersion:x.taskVersion,events:x.events.map(e=>({kind:e.kind,text:e.text,afterAttempt:e.afterAttempt})),helped:x.helped,attempts:x.attempts.map(a=>({id:a.id,helped:a.helped,response:structuredClone(a.response)})),reviews:x.reviews.map(r=>({attemptId:r.attemptId,ratings:structuredClone(r.ratings),feedback:r.feedback,evidenceEligible:false,origin:'import-unverified'}))};
+ const cleaned={contractVersion,taskId:x.taskId,taskVersion:x.taskVersion,events:x.events.map(e=>({kind:e.kind,text:e.text,afterAttempt:e.afterAttempt})),helped:x.helped,attempts:x.attempts.map(a=>({id:a.id,helped:a.helped,response:structuredClone(a.response)})),reviews:x.reviews.map(r=>({attemptId:r.attemptId,ratings:structuredClone(r.ratings),feedback:r.feedback,evidenceEligible:false,origin:'import-unverified'}))};
+ if(JSON.stringify(cleaned,null,2).length>900000)throw Error('Dossier te groot om veilig opnieuw te bewaren');
+ return cleaned;
 }
 function validateResponse(response,depth=0){if(depth>3||Object.keys(response).length>20)throw Error('Te grote antwoordstructuur');for(const [key,value]of Object.entries(response)){if(key.length>80||['__proto__','constructor','prototype'].includes(key))throw Error('Ongeldig veld');if(typeof value==='string'){if(value.length>4000)throw Error('Te lange tekst');}else if(value&&typeof value==='object'&&!Array.isArray(value))validateResponse(value,depth+1);else throw Error('Antwoordvelden moeten tekst bevatten');}}
 export function writeArchive(record){const text=serialize(record);readArchive(text,[record.taskId]);return text;}
