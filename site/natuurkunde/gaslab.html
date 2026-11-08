@@ -1243,7 +1243,7 @@ function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=Math.min(150,120
 const APPS={
  stoffenlab:{title:'Stoffenlab',sub:'stoffen, mengsels &amp; reacties',vak:'scheikunde',
   desc:'Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',
-  home:'water',groups:[['Stoffen herkennen',['ovw:o','oeig:o']],['Zuivere stoffen en mengsels',['ozm:o','omg:o']],['Massa en volume',['omas:o','oev:o']],['Dichtheid',['over:o','orho:o','ouit:o']],
+  home:'water',groups:[['Stoffen herkennen',['ovw:o','oeig:o']],['Zuivere stoffen en mengsels',['ozm:o','omg:o','oopl:o']],['Massa en volume',['omas:o','oev:o']],['Dichtheid',['over:o','orho:o','ouit:o']],
    ['Stoffen herkennen',['vw','eig','rho']],['Fasen',['fa']],['Zuivere stoffen en mengsels',['zm','kt','mg']],['Reacties',['re']],['Herhalen',['door:ovh']]]},
  scheidingslab:{title:'Scheidingslab',sub:'mengsels scheiden',vak:'scheikunde',
   desc:'Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.',
@@ -2025,6 +2025,7 @@ const ALL_LEVELS={
  at:{title:'Het atoommodel',desc:'Protonen, neutronen en elektronen. Atoomnummer, massagetal en de massa in u. Een tekening van een atoom aflezen.',ex:'Mn: 25 protonen, 55 − 25 = 30 neutronen'},
  io:{title:'Ionen',desc:'Elektronen afstaan of opnemen. De lading uit de groep, namen van ionen (-ide) en samengestelde ionen.',ex:'Na → Na⁺ · Cl → Cl⁻ (chloride-ion) · SO₄²⁻'},
  sz:{title:'Metaal, moleculaire stof of zout?',desc:'Kleur de atomen: geel + blauw is een zout, alleen geel een moleculaire stof, alleen blauw een metaal. Ionen of moleculen?',ex:'CaNO₃ → zout · PCl₅ → moleculaire stof'},
+ oopl:{title:'Oplossen en filteren',desc:'Haal zout uit een mengsel van zand en zout: oplossen, filtreren, indampen. PLUS: alcohol als oplosmiddel.',ex:'zand blijft in het filter, zout zit in het filtraat'},
  omas:{title:'Massa meten',desc:'Weeg een leeg bekerglas en daarna met inhoud. Trek af, of gebruik de tarra-knop.',ex:'163,5 g − 85,0 g = 78,5 g vloeistof'},
  over:{title:'Eerlijk vergelijken',desc:'Welke stof is zwaarder? Vergelijk blokjes die even groot zijn: de massa van 1 cm³.',ex:'1 cm³ koper 8,96 g · 1 cm³ aluminium 2,70 g'},
  ouit:{title:'Uitzetten (PLUS)',desc:'Wat gebeurt er met massa, volume en dichtheid als je een stof verwarmt?',ex:'warmer → volume groter → dichtheid kleiner'},
@@ -4347,6 +4348,59 @@ EXTRA_WALKS.ouit=()=>[
   {h:'Verwarmen: de stof zet uit',p:'Verwarm je de kogel, dan bewegen de deeltjes meer en gaan ze iets verder uit elkaar. Het <b>volume</b> wordt groter: de kogel <b>zet uit</b>. Hij past niet meer door de ring.',v:()=>vSVG(obKogel(500),cap('Heet: de kogel past niet meer (overdreven getekend).'))},
   {h:'Massa gelijk, dichtheid kleiner',p:'De <b>massa</b> blijft gelijk: er komt niets bij. Dezelfde massa in een groter volume: de <b>dichtheid</b> wordt kleiner.',v:()=>vPair(obKogel(20),obKogel(500),cap('78,7 g · 10,00 cm³ → 78,7 g · 10,17 cm³'))},
   {h:'In de praktijk',p:'Bruggen en spoorrails hebben naden: zo kan het metaal uitzetten als het warm is. Warme lucht heeft een kleinere dichtheid dan koude lucht: daarom stijgt een heteluchtballon op.',v:()=>vSVG(obKogel(300),cap('Stoffen zetten uit als ze warmer worden.'))},
+];
+
+/* ------------------------------------------------------------
+   OPLOSSEN EN FILTEREN (2.2.3) — met PLUS alcohol als oplosmiddel (2.2.4)
+   ------------------------------------------------------------ */
+const OB_OPL={ // stof: [lost op in water?, lost op in alcohol?, kleur van de oplossing]
+  'keukenzout':[1,0,'#e9f3fb'], 'suiker':[1,0,'#eef5fb'], 'jodium':[0,1,'#b5652b'], 'balpeninkt':[0,1,'#3b4fb8'], 'zand':[0,0,'#e9f3fb']};
+function oplGlas(stof,middel){ const [w,a,kl]=OB_OPL[stof], los=middel==='water'?w:a;
+  return `<svg viewBox="0 0 200 170" role="img" aria-label="${stof} in ${middel}: ${los?'lost op':'lost niet op'}"><path d="M55 30 L60 150 Q60 156 66 156 L134 156 Q140 156 140 150 L145 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
+   <path d="M58 70 L61 148 Q61 153 66 153 L134 153 Q139 153 139 148 L142 70Z" fill="${los?kl:(middel==='water'?'#e9f3fb':'#f1f5f9')}" opacity="${los?.85:1}"/>
+   ${los?'':Array.from({length:14},(_,i)=>`<circle cx="${70+(i*13)%62}" cy="${146-(i%3)*4}" r="3.2" fill="${stof==='zand'?'#c9a272':stof==='jodium'?'#4b3b4f':stof==='balpeninkt'?'#2b3a8a':'#fff'}" stroke="var(--ink)" stroke-width=".8"/>`).join('')}
+   <text x="100" y="22" text-anchor="middle" font-size="13" fill="#1d211c">${stof} in ${middel}</text><text x="100" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#1d211c">${los?'lost op':'lost niet op'}</text></svg>`; }
+function oplDroog(){ return `<svg viewBox="0 0 200 170" role="img" aria-label="droog mengsel van zand en zout"><path d="M55 30 L60 150 Q60 156 66 156 L134 156 Q140 156 140 150 L145 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
+   ${Array.from({length:30},(_,i)=>`<circle cx="${68+(i*37)%64}" cy="${149-(i*11)%16}" r="3.2" fill="${i%2?'#c9a272':'#ffffff'}" stroke="var(--ink)" stroke-width=".8"/>`).join('')}
+   <text x="100" y="22" text-anchor="middle" font-size="13" fill="#1d211c">zand en zout</text></svg>`; }
+GEN.oopl=(sup)=>{
+  const v=pick(['stappen','stappen','termen','plus','plus']);
+  if(v==='stappen'){ const steps=[];
+    steps.push(ch('Wat doe je eerst?',['water erbij doen en roeren','filtreren','indampen'],'water erbij doen en roeren',{hint:'Welke stof lost op in water?',why:'Eerst los je het zout op in water. Het zand lost niet op.'}));
+    steps.push(ch('Je filtreert. Wat blijft er in het filter achter?',['het zand','het zout','het water'],'het zand',{hint:'De korrels die niet zijn opgelost, gaan niet door het filter.',why:'Het zand blijft in het filter: dat is het residu. Het zoute water gaat erdoor: dat is het filtraat.'}));
+    if(sup!=='none') steps.push(ch('Hoe krijg je het zout terug uit het zoute water?',['indampen','nog een keer filtreren','bezinken'],'indampen',{hint:'Het water moet weg, het zout moet blijven.',why:'Bij indampen verdampt het water. Het zout blijft achter.'}));
+    return {key:'os'+ri(0,9),label:'Zand en zout scheiden',prompt:'<div class="ask">Je hebt een mengsel van zand en zout. Je wilt het zout terug.</div>',steps,
+      view:()=>vSVG(APP.filtreren({t:1,labels:true}),cap('Filtreren: het residu blijft in het filter, het filtraat gaat erdoor.'))}; }
+  if(v==='termen'){ const [vr,g,why]=pick([['Hoe heet wat in het filter achterblijft?','residu','Wat in het filter achterblijft, heet het residu.'],['Hoe heet de vloeistof die door het filter gaat?','filtraat','Wat door het filter gaat, heet het filtraat.'],['Een stof lost op in een vloeistof. Hoe heet die vloeistof?','oplosmiddel','De vloeistof waarin een stof oplost, heet het oplosmiddel.']]);
+    return {key:'ot'+g,label:'Begrippen',prompt:`<div class="ask">${vr}</div>`,steps:[ch(vr,['residu','filtraat','oplosmiddel','oplossing'],g,{hint:'Residu blijft achter, filtraat gaat erdoor, in een oplosmiddel los je iets op.',why})],
+      view:()=>vSVG(APP.filtreren({t:1,labels:true}),cap('Filtreren'))}; }
+  const stof=pick(['jodium','balpeninkt','keukenzout','suiker']), [w,a]=OB_OPL[stof], g=w?'in water':'in alcohol';
+  return {key:'oa'+stof,label:'PLUS: water of alcohol',prompt:`<div class="ask">Waarin lost ${stof} goed op?</div>`,
+    steps:[ch(`Waarin lost ${stof} goed op?`,['in water','in alcohol'],g,{hint:'Niet elke stof lost op in water. Alcohol is ook een oplosmiddel.',why:`${stof[0].toUpperCase()+stof.slice(1)} lost goed op ${g}${w?'.':', niet in water. Een balpenvlek of jodium krijg je weg met alcohol (spiritus).'}`})],
+    view:Q=>Q&&Q.done?vPair(oplGlas(stof,'water'),oplGlas(stof,'alcohol'),cap('Links water, rechts alcohol.')):vSVG(`<svg viewBox="0 0 200 170" role="img" aria-label="flesjes water en alcohol"><rect x="40" y="60" width="50" height="90" rx="8" fill="#e9f3fb" stroke="var(--ink)" stroke-width="2.5"/><rect x="110" y="60" width="50" height="90" rx="8" fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.5"/><text x="65" y="165" text-anchor="middle" font-size="12">water</text><text x="135" y="165" text-anchor="middle" font-size="12">alcohol</text></svg>`,cap('Water en alcohol zijn allebei oplosmiddelen.'))};
+};
+const obO={stap:0,stof:'jodium',middel:'water'};
+function labOplos(ui){
+  const STAP=[['Zand en zout','Een mengsel van zand en zout. Je wilt het zout terug.'],['Water erbij en roeren','Het zout lost op. Het zand lost niet op.'],['Filtreren','Het zand blijft in het filter (residu). Het zoute water gaat erdoor (filtraat).'],['Indampen','Het water verdampt. Het zout blijft achter.']];
+  ui.innerHTML=`<div class="small"><b>Zand en zout scheiden</b> (stap ${obO.stap+1} van 4)</div><div class="actions"><button class="btn sec" id="ovor" type="button" ${obO.stap?'':'disabled'}>← Vorige</button><button class="btn" id="ovol" type="button" ${obO.stap<3?'':'disabled'}>Volgende stap →</button></div>
+   <div class="fb info" id="ofb">${STAP[obO.stap][1]}</div>
+   <div class="small" style="margin-top:6px"><b>PLUS: water of alcohol?</b></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="small">Stof<select id="ostof">${Object.keys(OB_OPL).map(s=>`<option ${s===obO.stof?'selected':''}>${s}</option>`).join('')}</select></label>
+   <div>${segHTML('omid',[['water','water'],['alcohol','alcohol']],obO.middel)}</div></div><div class="actions"><button class="btn sec" id="oprob" type="button">Probeer</button></div>`;
+  const toonStap=()=>{ const s=obO.stap; const html=s===0?oplDroog():s===1?vPair(oplGlas('keukenzout','water'),oplGlas('zand','water'),'').html:s===2?APP.filtreren({t:1,labels:true}):APP.indampen({t:1,labels:true});
+    showView({html:s===1?html:`<div class="svgwrap">${html}</div>`,cap:cap(STAP[s][0]+': '+STAP[s][1])}); };
+  $('#ovor').onclick=()=>{ obO.stap--; labOplos(ui); }; $('#ovol').onclick=()=>{ obO.stap++; labOplos(ui); };
+  $('#ostof').onchange=e=>{ obO.stof=e.target.value; }; wireSeg('omid',v=>{ obO.middel=v; });
+  $('#oprob').onclick=()=>{ const los=obO.middel==='water'?OB_OPL[obO.stof][0]:OB_OPL[obO.stof][1]; showView(vSVG(oplGlas(obO.stof,obO.middel),cap(`${obO.stof} ${los?'lost op':'lost niet op'} in ${obO.middel}.`))); fbSet($('#ofb'),'info',`${obO.stof[0].toUpperCase()+obO.stof.slice(1)} ${los?'lost op':'lost niet op'} in ${obO.middel}. ${obO.middel==='alcohol'?'Alcohol is ook een oplosmiddel.':''}`); };
+  toonStap();
+}
+LABFN.oopl=[labOplos,'Scheid zand en zout in stappen. PLUS: lost een stof op in water of in alcohol?'];
+EXTRA_WALKS.oopl=()=>[
+  {h:'Een mengsel van zand en zout',p:'Zand en zout zijn allebei korrels. Uitzoeken met een pincet duurt veel te lang. Hoe krijg je het zout terug?',v:()=>vSVG(oplDroog(),cap('Een droog mengsel van zand en zout.'))},
+  {h:'Eerst oplossen',p:'Doe er water bij en roer. Het <b>zout lost op</b>: je ziet het niet meer. Het <b>zand lost niet op</b>.',v:()=>vPair(oplGlas('keukenzout','water'),oplGlas('zand','water'),cap('Het verschil in oplosbaarheid gebruik je om te scheiden.'))},
+  {h:'Dan filtreren',p:'Giet het mengsel door een filter. Het zand blijft achter: het <b>residu</b>. Het zoute water gaat erdoor: het <b>filtraat</b>.',v:()=>vSVG(APP.filtreren({t:1,labels:true}),cap('Residu en filtraat.'))},
+  {h:'Dan indampen',p:'Verwarm het filtraat. Het water verdampt en het <b>zout</b> blijft achter.',v:()=>vSVG(APP.indampen({t:1,labels:true}),cap('Indampen: het zout blijft over.'))},
+  {h:'PLUS: alcohol als oplosmiddel',p:'Niet elke stof lost op in water. <b>Jodium</b> en <b>balpeninkt</b> lossen wel op in <b>alcohol</b>. Water en alcohol zijn allebei een <b>oplosmiddel</b>.',v:()=>vPair(oplGlas('jodium','water'),oplGlas('jodium','alcohol'),cap('Jodium: niet in water, wel in alcohol.'))},
 ];
 
 $('#vplay').onclick=onVplay;
