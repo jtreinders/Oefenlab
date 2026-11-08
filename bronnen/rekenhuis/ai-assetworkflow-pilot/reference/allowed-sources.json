@@ -1,0 +1,36 @@
+{
+  "scope": "Supplied/approved research references only; no third-party stock or textures; no public license inferred",
+  "sources": [
+    {
+      "source": "bronnen/rekenhuis/visueel/rekenhuis-goedgekeurd-concept.jpg",
+      "role": "approved style target, not game background",
+      "sha256": "7ac5fc23c71ab5e2b99a43e36668cb60392621883cf242d46a0cd1af19e1437a"
+    },
+    {
+      "source": "bronnen/rekenhuis/visueel/hardcore-gaming-losse-assets.zip",
+      "role": "user supplied registered reference package",
+      "sha256": "cba3450c66144a7fd65e057f06fe308145fa950b95ac9e650a96672ada242bdd"
+    },
+    {
+      "file": "reference/crop-chair.png",
+      "archive": "bronnen/rekenhuis/visueel/hardcore-gaming-losse-assets.zip",
+      "entry": "meubels/gamingstoel.png",
+      "extraction": "exact archived bytes, no repainting",
+      "sha256": "87776f36da8dd0a91cd9e2e33e7605125dbf9804acb5fdeacd26d118ce5bc938"
+    },
+    {
+      "file": "reference/crop-desk.png",
+      "archive": "bronnen/rekenhuis/visueel/hardcore-gaming-losse-assets.zip",
+      "entry": "meubels/gamingbureau.png",
+      "extraction": "exact archived bytes, no repainting",
+      "sha256": "66ef916bdfe86698a3821e6f147a59d8b5f23707f749f6be8d09f31b3e98c1c0"
+    },
+    {
+      "file": "reference/crop-bed.png",
+      "archive": "bronnen/rekenhuis/visueel/hardcore-gaming-losse-assets.zip",
+      "entry": "meubels/bed.png",
+      "extraction": "exact archived bytes, no repainting",
+      "sha256": "e2d0866ac4caf8432e975f26f604d02477c2e78faf555201fba2b53a0c38c6a0"
+    }
+  ]
+}

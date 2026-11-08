@@ -1,0 +1,866 @@
+[
+  {
+    "object": "chair",
+    "route": "ai",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.48587953313880783,
+    "rgbaDifferenceBBox": [
+      237,
+      166,
+      444,
+      406
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "ai",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.5427230046948357,
+    "rgbaDifferenceBBox": [
+      196,
+      167,
+      439,
+      406
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "ai",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.7008032128514057,
+    "rgbaDifferenceBBox": [
+      198,
+      166,
+      425,
+      406
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "ai",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.6929535912856009,
+    "rgbaDifferenceBBox": [
+      196,
+      166,
+      444,
+      404
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "ai",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.5341365461847389,
+    "rgbaDifferenceBBox": [
+      198,
+      166,
+      444,
+      403
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "ai",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.5049081543395859,
+    "rgbaDifferenceBBox": [
+      196,
+      166,
+      439,
+      404
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "hybrid",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.5165980648954936,
+    "rgbaDifferenceBBox": [
+      198,
+      153,
+      467,
+      415
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "hybrid",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.7426350984999096,
+    "rgbaDifferenceBBox": [
+      184,
+      158,
+      452,
+      420
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "hybrid",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.8722198262583944,
+    "rgbaDifferenceBBox": [
+      190,
+      161,
+      442,
+      413
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "hybrid",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.46453957565068676,
+    "rgbaDifferenceBBox": [
+      184,
+      153,
+      467,
+      420
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "hybrid",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.5362712225238171,
+    "rgbaDifferenceBBox": [
+      190,
+      153,
+      467,
+      415
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "hybrid",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.7409314160601219,
+    "rgbaDifferenceBBox": [
+      184,
+      158,
+      452,
+      420
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "base",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.6945229681978798,
+    "rgbaDifferenceBBox": [
+      253,
+      153,
+      387,
+      424
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "base",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.43331968585997693,
+    "rgbaDifferenceBBox": [
+      253,
+      153,
+      387,
+      427
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "base",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.5361088455549788,
+    "rgbaDifferenceBBox": [
+      253,
+      153,
+      387,
+      427
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "base",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.46567557550549765,
+    "rgbaDifferenceBBox": [
+      254,
+      176,
+      387,
+      427
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "base",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.43335069961298006,
+    "rgbaDifferenceBBox": [
+      253,
+      153,
+      387,
+      427
+    ]
+  },
+  {
+    "object": "chair",
+    "route": "base",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.6865294015006107,
+    "rgbaDifferenceBBox": [
+      253,
+      153,
+      387,
+      427
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "ai",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.4251707112091606,
+    "rgbaDifferenceBBox": [
+      179,
+      121,
+      461,
+      404
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "ai",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.48854728475664344,
+    "rgbaDifferenceBBox": [
+      175,
+      128,
+      466,
+      424
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "ai",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.3775477257133632,
+    "rgbaDifferenceBBox": [
+      179,
+      132,
+      437,
+      404
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "ai",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.5186669479012866,
+    "rgbaDifferenceBBox": [
+      175,
+      121,
+      466,
+      424
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "ai",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.6228914532320106,
+    "rgbaDifferenceBBox": [
+      201,
+      121,
+      461,
+      404
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "ai",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.4837750551084226,
+    "rgbaDifferenceBBox": [
+      175,
+      128,
+      466,
+      424
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "hybrid",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.4775965137717191,
+    "rgbaDifferenceBBox": [
+      166,
+      139,
+      507,
+      452
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "hybrid",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.5032081178100003,
+    "rgbaDifferenceBBox": [
+      145,
+      159,
+      457,
+      422
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "hybrid",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.47329530723360125,
+    "rgbaDifferenceBBox": [
+      134,
+      115,
+      447,
+      446
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "hybrid",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.41676283176960516,
+    "rgbaDifferenceBBox": [
+      145,
+      139,
+      507,
+      452
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "hybrid",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.7701027588846686,
+    "rgbaDifferenceBBox": [
+      134,
+      115,
+      507,
+      452
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "hybrid",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.4712831254871395,
+    "rgbaDifferenceBBox": [
+      134,
+      115,
+      457,
+      446
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "base",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.5137826115103257,
+    "rgbaDifferenceBBox": [
+      110,
+      126,
+      481,
+      467
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "base",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.7253313696612665,
+    "rgbaDifferenceBBox": [
+      110,
+      126,
+      530,
+      431
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "base",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.5826929244980434,
+    "rgbaDifferenceBBox": [
+      110,
+      126,
+      481,
+      467
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "base",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.42084768416182594,
+    "rgbaDifferenceBBox": [
+      159,
+      160,
+      530,
+      467
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "base",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.796437032706686,
+    "rgbaDifferenceBBox": [
+      172,
+      126,
+      468,
+      405
+    ]
+  },
+  {
+    "object": "desk",
+    "route": "base",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.4912694366556207,
+    "rgbaDifferenceBBox": [
+      159,
+      126,
+      530,
+      467
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "ai",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.5474814764461967,
+    "rgbaDifferenceBBox": [
+      183,
+      164,
+      458,
+      427
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "ai",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.6484865589501164,
+    "rgbaDifferenceBBox": [
+      193,
+      177,
+      451,
+      451
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "ai",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.6330776092774308,
+    "rgbaDifferenceBBox": [
+      180,
+      161,
+      446,
+      429
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "ai",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.6303864654171505,
+    "rgbaDifferenceBBox": [
+      183,
+      164,
+      458,
+      451
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "ai",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.5762323770893985,
+    "rgbaDifferenceBBox": [
+      180,
+      161,
+      458,
+      429
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "ai",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.6357523765360538,
+    "rgbaDifferenceBBox": [
+      180,
+      161,
+      451,
+      451
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "hybrid",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.73594905505341,
+    "rgbaDifferenceBBox": [
+      174,
+      184,
+      437,
+      447
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "hybrid",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.6909441840311971,
+    "rgbaDifferenceBBox": [
+      203,
+      191,
+      437,
+      431
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "hybrid",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.7121184225061679,
+    "rgbaDifferenceBBox": [
+      164,
+      206,
+      441,
+      414
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "hybrid",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.7685064525621086,
+    "rgbaDifferenceBBox": [
+      174,
+      184,
+      437,
+      447
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "hybrid",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.7749387469373469,
+    "rgbaDifferenceBBox": [
+      164,
+      184,
+      441,
+      447
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "hybrid",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.6975405930432871,
+    "rgbaDifferenceBBox": [
+      164,
+      191,
+      441,
+      431
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "base",
+    "views": [
+      0,
+      1
+    ],
+    "identical": false,
+    "alphaIoU": 0.6608816044772481,
+    "rgbaDifferenceBBox": [
+      106,
+      131,
+      545,
+      490
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "base",
+    "views": [
+      0,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.803796798238184,
+    "rgbaDifferenceBBox": [
+      95,
+      131,
+      545,
+      388
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "base",
+    "views": [
+      0,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.5525743042711514,
+    "rgbaDifferenceBBox": [
+      95,
+      131,
+      545,
+      490
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "base",
+    "views": [
+      1,
+      2
+    ],
+    "identical": false,
+    "alphaIoU": 0.7275854260790805,
+    "rgbaDifferenceBBox": [
+      95,
+      196,
+      544,
+      490
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "base",
+    "views": [
+      1,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.8037529650965775,
+    "rgbaDifferenceBBox": [
+      95,
+      131,
+      544,
+      388
+    ]
+  },
+  {
+    "object": "bed",
+    "route": "base",
+    "views": [
+      2,
+      3
+    ],
+    "identical": false,
+    "alphaIoU": 0.6608203098341636,
+    "rgbaDifferenceBBox": [
+      95,
+      131,
+      534,
+      490
+    ]
+  }
+]

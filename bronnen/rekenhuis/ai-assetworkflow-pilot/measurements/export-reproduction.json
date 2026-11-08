@@ -1,0 +1,8 @@
+{
+  "byteIdenticalExports": 72,
+  "passed": true,
+  "initialFailure": "72 file hashes changed because dynamically constructed ICC profile includes creation timestamp",
+  "correction": "Store fixed reference/srgb.icc; repeat export now byte-identical",
+  "scope": "stored raw export only; not AI regeneration",
+  "finalFilesMatchVerifiedRepeat": true
+}
