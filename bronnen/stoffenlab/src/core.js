@@ -50,6 +50,9 @@ const ALL_LEVELS={
  at:{title:'Het atoommodel',desc:'Protonen, neutronen en elektronen. Atoomnummer, massagetal en de massa in u. Een tekening van een atoom aflezen.',ex:'Mn: 25 protonen, 55 − 25 = 30 neutronen'},
  io:{title:'Ionen',desc:'Elektronen afstaan of opnemen. De lading uit de groep, namen van ionen (-ide) en samengestelde ionen.',ex:'Na → Na⁺ · Cl → Cl⁻ (chloride-ion) · SO₄²⁻'},
  sz:{title:'Metaal, moleculaire stof of zout?',desc:'Kleur de atomen: geel + blauw is een zout, alleen geel een moleculaire stof, alleen blauw een metaal. Ionen of moleculen?',ex:'CaNO₃ → zout · PCl₅ → moleculaire stof'},
+ omas:{title:'Massa meten',desc:'Weeg een leeg bekerglas en daarna met inhoud. Trek af, of gebruik de tarra-knop.',ex:'163,5 g − 85,0 g = 78,5 g vloeistof'},
+ over:{title:'Eerlijk vergelijken',desc:'Welke stof is zwaarder? Vergelijk blokjes die even groot zijn: de massa van 1 cm³.',ex:'1 cm³ koper 8,96 g · 1 cm³ aluminium 2,70 g'},
+ ouit:{title:'Uitzetten (PLUS)',desc:'Wat gebeurt er met massa, volume en dichtheid als je een stof verwarmt?',ex:'warmer → volume groter → dichtheid kleiner'},
  door:{title:'Alles door elkaar',desc:'Opgaven uit alle onderdelen hierboven, door elkaar. Zo onthoud je het beter.',ex:'een stof herkennen, dan dichtheid, dan een faseovergang …'},
 };
 /* onderbouw-onderdelen: dezelfde opgaven als het vmbo-onderdeel waar ze naar verwijzen (zie onderbouw.js) */
