@@ -3,7 +3,7 @@ import {random} from '../../../site/wiskunde/rekenlab/random.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
 import {make,variantsByTier} from './meetprecisie.mjs';
 export {variantsByTier};
-export const generatorVersion='ontwerp-4h-1';
+export const generatorVersion='ontwerp-4h-2';
 export function generate({tier=1,variant,structure='lengte',seed=1}={}) {
  if(!Number.isInteger(tier)||tier<1||tier>5||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!['lengte','massa','inhoud'].includes(structure))throw Error('Ongeldige parameters');
  variant??=variantsByTier[tier-1][seed%2];

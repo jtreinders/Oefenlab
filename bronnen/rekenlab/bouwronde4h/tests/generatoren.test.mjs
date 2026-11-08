@@ -1,5 +1,23 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {generate,publicQuestion,feedback,variantsByTier} from '../index.mjs';import {solve} from './orakel.mjs';
+import {scaleStops} from '../schaalgegevens.mjs';
+test('4H: seriële schaal behoudt labels en wijzer zonder berekend antwoord',()=>{
+ for(const variant of variantsByTier[0])for(const seed of [0,1,17,271]){
+  const q=generate({tier:1,variant,seed}),s=q.data.scale,stops=scaleStops(s);
+  assert.equal(stops.length,s.count+1);
+  assert.equal(stops.filter(x=>x.pointer).length,1);
+  assert.deepEqual(stops.map((x,i)=>x.label===null?null:i).filter(x=>x!==null),[0,s.count/2,s.count]);
+  assert.equal(stops[0].label,s.start);assert.equal(stops.at(-1).label,s.end);
+  assert.equal(stops[s.mark].pointer,true);assert.equal(stops[s.mark].label,null);
+  assert.ok(stops.every(x=>Object.keys(x).join(',')==='label,pointer'));
+  // Onafhankelijke reconstructie uit de aangeboden streepjes, zonder expected.
+  const number=x=>Number(x.replace(',','.'));
+  const step=(number(stops.at(-1).label)-number(stops[0].label))/(stops.length-1);
+  const value=number(stops[0].label)+stops.findIndex(x=>x.pointer)*step;
+  assert.equal(feedback(q,{step:String(Math.round(step*1000)/1000),value:String(Math.round(value*1000)/1000)}).correct,true);
+  assert.equal(q.features.primaryEvidenceEligible,false);
+ }
+});
 function matrix(dimensions,seeds){
  for(let tier=1;tier<=5;tier++)for(const variant of variantsByTier[tier-1])for(const structure of dimensions)for(const seed of seeds){
   const args={tier,variant,structure,seed},q=generate(args),p=publicQuestion(q),answer=solve(p);assert.deepEqual(q,generate(args));assert.ok(feedback(q,answer).correct,JSON.stringify(args));assert.equal(feedback(q,answer).primaryEvidenceEligible,false);

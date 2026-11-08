@@ -15,7 +15,7 @@ is openbaar: dit is geen beveiligde toets. Seeds zijn unsigned 32-bit integers.
 
 | Tier | Zelfstandige vormen | Vereiste handelingen | Rekenkundig bewijs / grens | Bronbesluit |
 |---|---|---|---|---|
-| 1 | horizontale wijzer; verticale verschoven schaal | intervalschaal bepalen én pijlwaarde aflezen | twee eigen getallen; geen tekst die het aantal stappen naar de pijl geeft | GO voor visuele bronproef; schermlezerroute nog NO-GO |
+| 1 | horizontale wijzer; verticale verschoven schaal | intervalschaal bepalen én pijlwaarde aflezen | twee eigen getallen; geen tekst die het aantal stappen naar de pijl geeft | Afbeelding en seriële schaal afzonderlijk; onafhankelijke herbeoordeling vereist |
 | 2 | directe afronding; bekende systematische afwijking corrigeren vóór afronden | aangrenzende stappen, eventueel correctie, rapportage | geen notatie-/significantecijferclaim | GO bron |
 | 3 | interval en breedte; interval en toetswaarde | grenzen uit totale fout afleiden; interpreteren | Ja/Nee alléén nooit voldoende | GO bron |
 | 4 | afrondband plus instrumentfout; maximaal toegestane stap | grenzen combineren inclusief grensconventie; inverse budgetberekening | open bovengrens apart; geen statistische onzekerheid | GO bron |
@@ -58,9 +58,16 @@ R02/R03/R04: geen aangeboden berekende intervalopties, minderheidsgroep of vaste
 instrumentrang. Eigen grenzen plus aparte beslissingen zijn verplicht.
 R05: uitsluitend de laatste waarde wordt afgerond; geen “Rond niet af”-conflict.
 R06: SVG-schaal met variabel begin, stap, pijl en oriëntering. De afbeelding is
-statisch; alle invoer en bediening gebruikt native toetsenbordbediening. De SVG
-heeft een globale toegankelijke naam, maar **nog geen gelijkwaardige niet-visuele
-afleesopgave**. Een tekst die de pijlpositie voorrekent is geen oplossing hiervoor.
+statisch; alle invoer en bediening gebruikt native toetsenbordbediening. Naast de SVG staat de vorm **Streep voor streep lezen**. Deze toont in volgorde
+alle streepjes, uitsluitend de oorspronkelijke drie labels en de wijzer. Geen
+berekende stap, pijlwaarde of afstandsaantal wordt toegevoegd. De leerling telt
+zelf intervallen. Dit beoordeelt seriële schaalinterpretatie en rekenkundig
+afleiden; het bewijst geen visuele plaatswaarneming. Vormwissels worden bij het
+eerste antwoord als meerdere gebruikte representaties vastgelegd. De beide
+vormen geven geen automatisch uitwisselbaar beheersingsbewijs. Alle primaire
+credit blijft uitgeschakeld. Native select en een semantische lijst maken de
+route bruikbaar met toetsenbord en toegankelijkheidsboom; echte schermlezer- en
+leerlingacceptatie moeten afzonderlijk worden vastgesteld.
 R08 is geen generatorfix: zie het afzonderlijke bewijsontwerp in 4I.
 
 Het eigen fixed-point-orakel leest alleen publieke gegevens en importeert geen
@@ -84,3 +91,26 @@ node bronnen/rekenlab/bouwronde4h/voorbeelden.mjs --check
 De volledige gerichte test heeft `(volledig)` in de naam en wordt via een import
 in de bestaande modeltest-ingang aan de volledige workflow aangeboden. De
 snelle set slaat deze over. Er zijn geen workflow- of timeoutwijzigingen.
+
+## Herstel en onafhankelijke hercontrole 8 november 2026
+
+Bronversie `ontwerp-4h-2` sluit pijlposities op hoofdlabels uit; de 120 voorbeelden
+zijn opnieuw gegenereerd. De productieversie blijft 2.8.0. De drie hints zijn nu
+achtereenvolgens bereikbaar; het eerste antwoord bewaart ook alle gebruikte
+schaalrepresentaties. Een latere vormwisseling herschrijft dat antwoord niet.
+
+Een afzonderlijke reviewagent beoordeelde de concrete code en gaf **bron-GO**
+voor alle vijf tiers binnen bovenstaande grenzen. Eigen reconstructie vanuit
+uitsluitend seriële labels en rijposities: 200 T1-gevallen groen, nul pijlen op
+hoofdlabels. Vijf gerichte tests en voorbeeldencheck door deze reviewer groen;
+mobiele screenshot daadwerkelijk bekeken. Dit is geen leerlingvalidatie.
+
+Uitgevoerd door de implementatieagent: snelle modelingang 190/190; gerichte
+4H-tests 5/5; 12.000 historische aanvalstuples en acht blinde strategieën per tier;
+57 bronbestanden en 75 browsermodules met `--check`; repositorycontrole zonder
+fouten. `tests/browser-schaal.cjs`: vier Chromium-gevallen op 390/1280 met beide
+schaalvormen, toetsenbordindiening, toegankelijkheidsboom, eerste antwoord en
+geen pagina-/HTTP-fouten, externe verzoeken of overloop. Mobiel beeld bekeken.
+Geen fysieke schermlezer-/leerlingproef, WebKit of volledige historische
+browsermatrix uitgevoerd. Bron-GO is geen productie-GO: G2/G3-bewijsbeleid,
+versiebehoud, runtime-interface en volledige integratieacceptatie blijven nodig.

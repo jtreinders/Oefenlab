@@ -4,18 +4,18 @@ Tien inhoudelijke vormen; getalvarianten tellen niet als nieuwe vorm. Schaalvoor
 
 ## T1 wijzer · lengte · seed 2
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"79,5","end":"84,5","count":10,"mark":5,"labelEvery":5,"orientation":"horizontal"}
+Schaalgegevens voor reproductie: {"start":"79,5","end":"84,5","count":10,"mark":6,"labelEvery":5,"orientation":"horizontal"}
 
 - Tussen 79,5 en 84,5 liggen 10 intervallen: stap (84,5 − 79,5) / 10 = 0,5.
-- De pijl staat 5 stappen vanaf het begin: 79,5 + 5 × 0,5 = 82 mm.
+- De pijl staat 6 stappen vanaf het begin: 79,5 + 6 × 0,5 = 82,5 mm.
 
-Antwoordvelden: {"step":"0,5","value":"82"}
+Antwoordvelden: {"step":"0,5","value":"82,5"}
 
 ## T1 wijzer · lengte · seed 17
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"94","end":"110","count":8,"mark":5,"labelEvery":4,"orientation":"horizontal"}
 
@@ -26,7 +26,7 @@ Antwoordvelden: {"step":"2","value":"104"}
 
 ## T1 wijzer · lengte · seed 81
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"262","end":"286","count":12,"mark":2,"labelEvery":6,"orientation":"horizontal"}
 
@@ -37,29 +37,29 @@ Antwoordvelden: {"step":"2","value":"266"}
 
 ## T1 wijzer · lengte · seed 271
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"20,4","end":"22","count":8,"mark":3,"labelEvery":4,"orientation":"horizontal"}
+Schaalgegevens voor reproductie: {"start":"20,4","end":"22","count":8,"mark":2,"labelEvery":4,"orientation":"horizontal"}
 
 - Tussen 20,4 en 22 liggen 8 intervallen: stap (22 − 20,4) / 8 = 0,2.
-- De pijl staat 3 stappen vanaf het begin: 20,4 + 3 × 0,2 = 21 mm.
+- De pijl staat 2 stappen vanaf het begin: 20,4 + 2 × 0,2 = 20,8 mm.
 
-Antwoordvelden: {"step":"0,2","value":"21"}
+Antwoordvelden: {"step":"0,2","value":"20,8"}
 
 ## T1 wijzer · massa · seed 2
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"79,5","end":"84,5","count":10,"mark":5,"labelEvery":5,"orientation":"horizontal"}
+Schaalgegevens voor reproductie: {"start":"79,5","end":"84,5","count":10,"mark":6,"labelEvery":5,"orientation":"horizontal"}
 
 - Tussen 79,5 en 84,5 liggen 10 intervallen: stap (84,5 − 79,5) / 10 = 0,5.
-- De pijl staat 5 stappen vanaf het begin: 79,5 + 5 × 0,5 = 82 g.
+- De pijl staat 6 stappen vanaf het begin: 79,5 + 6 × 0,5 = 82,5 g.
 
-Antwoordvelden: {"step":"0,5","value":"82"}
+Antwoordvelden: {"step":"0,5","value":"82,5"}
 
 ## T1 wijzer · massa · seed 17
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"94","end":"110","count":8,"mark":5,"labelEvery":4,"orientation":"horizontal"}
 
@@ -70,7 +70,7 @@ Antwoordvelden: {"step":"2","value":"104"}
 
 ## T1 wijzer · massa · seed 81
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"262","end":"286","count":12,"mark":2,"labelEvery":6,"orientation":"horizontal"}
 
@@ -81,29 +81,29 @@ Antwoordvelden: {"step":"2","value":"266"}
 
 ## T1 wijzer · massa · seed 271
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"20,4","end":"22","count":8,"mark":3,"labelEvery":4,"orientation":"horizontal"}
+Schaalgegevens voor reproductie: {"start":"20,4","end":"22","count":8,"mark":2,"labelEvery":4,"orientation":"horizontal"}
 
 - Tussen 20,4 en 22 liggen 8 intervallen: stap (22 − 20,4) / 8 = 0,2.
-- De pijl staat 3 stappen vanaf het begin: 20,4 + 3 × 0,2 = 21 g.
+- De pijl staat 2 stappen vanaf het begin: 20,4 + 2 × 0,2 = 20,8 g.
 
-Antwoordvelden: {"step":"0,2","value":"21"}
+Antwoordvelden: {"step":"0,2","value":"20,8"}
 
 ## T1 wijzer · inhoud · seed 2
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"79,5","end":"84,5","count":10,"mark":5,"labelEvery":5,"orientation":"horizontal"}
+Schaalgegevens voor reproductie: {"start":"79,5","end":"84,5","count":10,"mark":6,"labelEvery":5,"orientation":"horizontal"}
 
 - Tussen 79,5 en 84,5 liggen 10 intervallen: stap (84,5 − 79,5) / 10 = 0,5.
-- De pijl staat 5 stappen vanaf het begin: 79,5 + 5 × 0,5 = 82 ml.
+- De pijl staat 6 stappen vanaf het begin: 79,5 + 6 × 0,5 = 82,5 ml.
 
-Antwoordvelden: {"step":"0,5","value":"82"}
+Antwoordvelden: {"step":"0,5","value":"82,5"}
 
 ## T1 wijzer · inhoud · seed 17
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"94","end":"110","count":8,"mark":5,"labelEvery":4,"orientation":"horizontal"}
 
@@ -114,7 +114,7 @@ Antwoordvelden: {"step":"2","value":"104"}
 
 ## T1 wijzer · inhoud · seed 81
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"262","end":"286","count":12,"mark":2,"labelEvery":6,"orientation":"horizontal"}
 
@@ -125,29 +125,29 @@ Antwoordvelden: {"step":"2","value":"266"}
 
 ## T1 wijzer · inhoud · seed 271
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"20,4","end":"22","count":8,"mark":3,"labelEvery":4,"orientation":"horizontal"}
+Schaalgegevens voor reproductie: {"start":"20,4","end":"22","count":8,"mark":2,"labelEvery":4,"orientation":"horizontal"}
 
 - Tussen 20,4 en 22 liggen 8 intervallen: stap (22 − 20,4) / 8 = 0,2.
-- De pijl staat 3 stappen vanaf het begin: 20,4 + 3 × 0,2 = 21 ml.
+- De pijl staat 2 stappen vanaf het begin: 20,4 + 2 × 0,2 = 20,8 ml.
 
-Antwoordvelden: {"step":"0,2","value":"21"}
+Antwoordvelden: {"step":"0,2","value":"20,8"}
 
 ## T1 verschoven · lengte · seed 2
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"74,5","end":"79,5","count":10,"mark":5,"labelEvery":5,"orientation":"vertical"}
+Schaalgegevens voor reproductie: {"start":"74,5","end":"79,5","count":10,"mark":6,"labelEvery":5,"orientation":"vertical"}
 
 - Tussen 74,5 en 79,5 liggen 10 intervallen: stap (79,5 − 74,5) / 10 = 0,5.
-- De pijl staat 5 stappen vanaf het begin: 74,5 + 5 × 0,5 = 77 mm.
+- De pijl staat 6 stappen vanaf het begin: 74,5 + 6 × 0,5 = 77,5 mm.
 
-Antwoordvelden: {"step":"0,5","value":"77"}
+Antwoordvelden: {"step":"0,5","value":"77,5"}
 
 ## T1 verschoven · lengte · seed 17
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"78","end":"94","count":8,"mark":5,"labelEvery":4,"orientation":"vertical"}
 
@@ -158,7 +158,7 @@ Antwoordvelden: {"step":"2","value":"88"}
 
 ## T1 verschoven · lengte · seed 81
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"238","end":"262","count":12,"mark":2,"labelEvery":6,"orientation":"vertical"}
 
@@ -169,29 +169,29 @@ Antwoordvelden: {"step":"2","value":"242"}
 
 ## T1 verschoven · lengte · seed 271
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"18,8","end":"20,4","count":8,"mark":3,"labelEvery":4,"orientation":"vertical"}
+Schaalgegevens voor reproductie: {"start":"18,8","end":"20,4","count":8,"mark":2,"labelEvery":4,"orientation":"vertical"}
 
 - Tussen 18,8 en 20,4 liggen 8 intervallen: stap (20,4 − 18,8) / 8 = 0,2.
-- De pijl staat 3 stappen vanaf het begin: 18,8 + 3 × 0,2 = 19,4 mm.
+- De pijl staat 2 stappen vanaf het begin: 18,8 + 2 × 0,2 = 19,2 mm.
 
-Antwoordvelden: {"step":"0,2","value":"19,4"}
+Antwoordvelden: {"step":"0,2","value":"19,2"}
 
 ## T1 verschoven · massa · seed 2
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"74,5","end":"79,5","count":10,"mark":5,"labelEvery":5,"orientation":"vertical"}
+Schaalgegevens voor reproductie: {"start":"74,5","end":"79,5","count":10,"mark":6,"labelEvery":5,"orientation":"vertical"}
 
 - Tussen 74,5 en 79,5 liggen 10 intervallen: stap (79,5 − 74,5) / 10 = 0,5.
-- De pijl staat 5 stappen vanaf het begin: 74,5 + 5 × 0,5 = 77 g.
+- De pijl staat 6 stappen vanaf het begin: 74,5 + 6 × 0,5 = 77,5 g.
 
-Antwoordvelden: {"step":"0,5","value":"77"}
+Antwoordvelden: {"step":"0,5","value":"77,5"}
 
 ## T1 verschoven · massa · seed 17
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"78","end":"94","count":8,"mark":5,"labelEvery":4,"orientation":"vertical"}
 
@@ -202,7 +202,7 @@ Antwoordvelden: {"step":"2","value":"88"}
 
 ## T1 verschoven · massa · seed 81
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"238","end":"262","count":12,"mark":2,"labelEvery":6,"orientation":"vertical"}
 
@@ -213,29 +213,29 @@ Antwoordvelden: {"step":"2","value":"242"}
 
 ## T1 verschoven · massa · seed 271
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"18,8","end":"20,4","count":8,"mark":3,"labelEvery":4,"orientation":"vertical"}
+Schaalgegevens voor reproductie: {"start":"18,8","end":"20,4","count":8,"mark":2,"labelEvery":4,"orientation":"vertical"}
 
 - Tussen 18,8 en 20,4 liggen 8 intervallen: stap (20,4 − 18,8) / 8 = 0,2.
-- De pijl staat 3 stappen vanaf het begin: 18,8 + 3 × 0,2 = 19,4 g.
+- De pijl staat 2 stappen vanaf het begin: 18,8 + 2 × 0,2 = 19,2 g.
 
-Antwoordvelden: {"step":"0,2","value":"19,4"}
+Antwoordvelden: {"step":"0,2","value":"19,2"}
 
 ## T1 verschoven · inhoud · seed 2
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"74,5","end":"79,5","count":10,"mark":5,"labelEvery":5,"orientation":"vertical"}
+Schaalgegevens voor reproductie: {"start":"74,5","end":"79,5","count":10,"mark":6,"labelEvery":5,"orientation":"vertical"}
 
 - Tussen 74,5 en 79,5 liggen 10 intervallen: stap (79,5 − 74,5) / 10 = 0,5.
-- De pijl staat 5 stappen vanaf het begin: 74,5 + 5 × 0,5 = 77 ml.
+- De pijl staat 6 stappen vanaf het begin: 74,5 + 6 × 0,5 = 77,5 ml.
 
-Antwoordvelden: {"step":"0,5","value":"77"}
+Antwoordvelden: {"step":"0,5","value":"77,5"}
 
 ## T1 verschoven · inhoud · seed 17
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"78","end":"94","count":8,"mark":5,"labelEvery":4,"orientation":"vertical"}
 
@@ -246,7 +246,7 @@ Antwoordvelden: {"step":"2","value":"88"}
 
 ## T1 verschoven · inhoud · seed 81
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
 Schaalgegevens voor reproductie: {"start":"238","end":"262","count":12,"mark":2,"labelEvery":6,"orientation":"vertical"}
 
@@ -257,14 +257,14 @@ Antwoordvelden: {"step":"2","value":"242"}
 
 ## T1 verschoven · inhoud · seed 271
 
-Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.
+Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.
 
-Schaalgegevens voor reproductie: {"start":"18,8","end":"20,4","count":8,"mark":3,"labelEvery":4,"orientation":"vertical"}
+Schaalgegevens voor reproductie: {"start":"18,8","end":"20,4","count":8,"mark":2,"labelEvery":4,"orientation":"vertical"}
 
 - Tussen 18,8 en 20,4 liggen 8 intervallen: stap (20,4 − 18,8) / 8 = 0,2.
-- De pijl staat 3 stappen vanaf het begin: 18,8 + 3 × 0,2 = 19,4 ml.
+- De pijl staat 2 stappen vanaf het begin: 18,8 + 2 × 0,2 = 19,2 ml.
 
-Antwoordvelden: {"step":"0,2","value":"19,4"}
+Antwoordvelden: {"step":"0,2","value":"19,2"}
 
 ## T2 afronden · lengte · seed 2
 

@@ -32,7 +32,7 @@
       {
         "tier": 1,
         "trials": 300,
-        "baselineExpectedCorrect": 0.45333333333333276,
+        "baselineExpectedCorrect": 0.39333333333333287,
         "strategies": {
           "eerste": 0,
           "laatste": 0,
@@ -40,8 +40,8 @@
           "langste": 0,
           "numeriek-kleinste": 0,
           "numeriek-grootste": 0,
-          "modaal-train": 0,
-          "trek-train": 1
+          "modaal-train": 2,
+          "trek-train": 0
         }
       },
       {

@@ -1,7 +1,8 @@
+import {scaleStops} from './schaalgegevens.mjs';
 // Alleen de zichtbare schaalgeometrie. Geen verwijzing naar antwoordmodel.
 export function renderScale(host,scale,unit){
  const ns='http://www.w3.org/2000/svg',vertical=scale.orientation==='vertical';
- const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',vertical?'0 0 240 350':'0 0 400 160');svg.setAttribute('role','img');svg.setAttribute('aria-label',`Meetschaal in ${unit}. Pijl bij een ongemarkeerd streepje. Gebruik de labels en tel de intervallen.`);
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',vertical?'0 0 240 350':'0 0 400 160');svg.setAttribute('role','img');svg.setAttribute('aria-label',`Meetschaal in ${unit}. Pijl bij een streepje. Gebruik de labels en tel de intervallen.`);
  const draw=(name,attrs,text)=>{const el=document.createElementNS(ns,name);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;svg.append(el);};
  const start=Number(scale.start.replace(',','.')),end=Number(scale.end.replace(',','.'));
  for(let i=0;i<=scale.count;i++){
@@ -12,4 +13,17 @@ export function renderScale(host,scale,unit){
  const p=vertical?310-scale.mark*270/scale.count:30+scale.mark*340/scale.count;
  draw('path',vertical?{d:`M 35 ${p} L 80 ${p} m -12 -7 l 12 7 -12 7`,stroke:'var(--vak)','stroke-width':4,fill:'none'}:{d:`M ${p} 15 L ${p} 52 m -7 -12 l 7 12 7 -12`,stroke:'var(--vak)','stroke-width':4,fill:'none'});
  host.replaceChildren(svg);
+}
+
+export function renderSequentialScale(host,scale,unit){
+ const box=document.createElement('section'),heading=document.createElement('h3'),intro=document.createElement('p');
+ heading.textContent='Schaal streep voor streep';
+ intro.textContent=`Lees de streepjes van de laagste naar de hoogste waarde. Twee opeenvolgende regels zijn twee aangrenzende streepjes. Bepaal zelf de stap en de waarde bij de wijzer. Eenheid: ${unit}.`;
+ const list=document.createElement('ul');list.setAttribute('aria-label','Schaalstreepjes van laag naar hoog');
+ for(const stop of scaleStops(scale)){
+  const row=document.createElement('li');
+  row.textContent=`${stop.label===null?'Streepje zonder getallabel':`Streepje met label ${stop.label} ${unit}`}${stop.pointer?' — hier staat de wijzer':''}.`;
+  list.append(row);
+ }
+ box.append(heading,intro,list);host.replaceChildren(box);
 }

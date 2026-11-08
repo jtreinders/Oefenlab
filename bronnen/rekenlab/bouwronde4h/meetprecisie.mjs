@@ -10,8 +10,8 @@ export function make(t,v,r,dimension){
  const num=(id,label,x,help='Gebruik de meetgegevens en reken exact.')=>field(number(id,`${label} (${unit})`,help),x);
  const dec=(id,label,x,opts=['ja','nee'],help='Vergelijk de berekende grenzen met de voorwaarde.')=>field(decision(id,label,opts,help),x);
  if(t===1){
-  const count=[8,10,12][r(0,2)],mark=r(1,count-1),start=v==='verschoven'?sub(a,mul(step,R(count))):a,end=add(start,mul(step,R(count))),value=add(start,mul(step,R(mark)));
-  q.prompt='Lees de getekende schaal. Bepaal de kleinste schaalstap en de waarde bij de pijl.';
+  const count=[8,10,12][r(0,2)],mark=Array.from({length:count-1},(_,i)=>i+1).filter(i=>i!==count/2)[r(0,count-3)],start=v==='verschoven'?sub(a,mul(step,R(count))):a,end=add(start,mul(step,R(count))),value=add(start,mul(step,R(mark)));
+  q.prompt='Lees de schaal in de gekozen vorm. Bepaal de kleinste schaalstap en de waarde bij de pijl.';
   q.data.scale={start:show(start),end:show(end),count,mark,labelEvery:count/2,orientation:v==='verschoven'?'vertical':'horizontal'};
   num('step','Kleinste schaalstap',step,'Tel de ruimtes tussen twee gelabelde streepjes.');num('value','Waarde bij de pijl',value,'Begin bij het linker of onderste label.');
   q.solution=[`Tussen ${show(start)} en ${show(end)} liggen ${count} intervallen: stap (${show(end)} − ${show(start)}) / ${count} = ${show(step)}.`,`De pijl staat ${mark} stappen vanaf het begin: ${show(start)} + ${mark} × ${show(step)} = ${show(value)} ${unit}.`];
