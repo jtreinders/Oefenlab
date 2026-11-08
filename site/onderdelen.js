@@ -44,7 +44,8 @@ window.VAKKEN = [
     { id: "licht",         naam: "Licht",         icoon: "lichtstraal" },
     { id: "straling",      naam: "Straling",      icoon: "straling" },
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
-    { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" }
+    { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
+    { id: "heelal",        naam: "Heelal",        icoon: "ster" }
   ]},
   { id: "scheikunde", naam: "Scheikunde", kleur: "#0f766e", onderwerpen: [
     { id: "stoffen",     naam: "Stoffen en mengsels", icoon: "deeltjes" },
@@ -165,9 +166,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Waterlab",
-    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
     soort: "Leerpad",
-    tekst: "Vergelijk ijs, vloeibaar water en waterdamp met H₂O-moleculen. Leer een thermometer ijken, aflezen en een foute schaal herstellen.",
+    tekst: "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
     plaatje: "img/waterlab.jpg",
     bestand: "natuurkunde/waterlab/index.html"
   },
@@ -324,6 +325,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/materialenlab.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "heelal",
+    titel: "Schaal van het universum",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Leerpad",
+    tekst: "Zoom steeds tien keer verder uit: van jezelf via de aarde, de zon en de Melkweg naar Laniakea en het hele waarneembare heelal. Met schaalmodellen, reistijden en lichttijd.",
+    plaatje: "img/schaal-universum.jpg",
+    bestand: "natuurkunde/schaal-universum/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "gravitatie",
     titel: "Gravitatielab",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
@@ -336,12 +346,12 @@ window.ONDERDELEN = [
   /* ================= Scheikunde ================= */
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Stoffenonderzoekslab",
-    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "beta",
+    titel: "Stoffenlab onderbouw",
+    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
     soort: "Leerpad",
-    tekst: "Onderzoek eigenschappen van stoffen, maak en scheid mengsels, meet massa en volume en ontdek waarom voorwerpen zinken, zweven of drijven.",
-    plaatje: "img/stoffenonderzoekslab.jpg",
-    bestand: "natuurkunde/stoffenonderzoekslab/index.html"
+    tekst: "Stoffen herkennen, veilig werken, mengsels, oplossen en filtreren, massa en volume meten, eerlijk vergelijken en dichtheid. Het Stoffenlab op niveau onderbouw.",
+    plaatje: "img/stoffenlab-onderbouw.jpg",
+    bestand: "scheikunde/stoffenlab.html?niveau=onder"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",

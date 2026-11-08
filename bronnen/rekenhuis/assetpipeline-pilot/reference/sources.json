@@ -1,0 +1,58 @@
+[
+  {
+    "file": "svg-0.svg",
+    "commit": "17b672328d96157b93d44b0de0b1df414119fad7",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-0.svg",
+    "bytes": 12681,
+    "sha256": "4ca13e83f29e652a9fc9f368327bf23739666c02c70f893a9399ba0c8d8a2f6a"
+  },
+  {
+    "file": "webp-0.webp",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-0.webp",
+    "bytes": 12306,
+    "sha256": "c087ebff1cfdd3221b500de84012a9a080125705b1af647f7df30c146c5a5979"
+  },
+  {
+    "file": "svg-1.svg",
+    "commit": "17b672328d96157b93d44b0de0b1df414119fad7",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-1.svg",
+    "bytes": 12686,
+    "sha256": "eee5a0cee57dd0e655857fc4c926a32873487d6c2f08a0138913ae91f052714b"
+  },
+  {
+    "file": "webp-1.webp",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-1.webp",
+    "bytes": 10238,
+    "sha256": "f5051dfa9d517c7fb23093170b4ae9f40638ede5d1652be7c23054d8add3467b"
+  },
+  {
+    "file": "svg-2.svg",
+    "commit": "17b672328d96157b93d44b0de0b1df414119fad7",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-2.svg",
+    "bytes": 12764,
+    "sha256": "d229847a0170b58cd8139f5285b759819a53d73adbb3b300c578b08ad14ed4b5"
+  },
+  {
+    "file": "webp-2.webp",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-2.webp",
+    "bytes": 10694,
+    "sha256": "b31be05a50f8606ccdac9a92251f1406ef21f36bef7590a967833dfa123626c4"
+  },
+  {
+    "file": "svg-3.svg",
+    "commit": "17b672328d96157b93d44b0de0b1df414119fad7",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-3.svg",
+    "bytes": 12742,
+    "sha256": "239a6bbf59aa6cd9f110843283ef3dd67b4b94303e0d7be73bbfbad5e4b9e08a"
+  },
+  {
+    "file": "webp-3.webp",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-3.webp",
+    "bytes": 11804,
+    "sha256": "122659ffb71699dfe3337c887516d60a7f928bf5fd64446b9c2c4bf82d934dc7"
+  }
+]

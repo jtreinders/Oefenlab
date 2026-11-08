@@ -31,11 +31,11 @@
 .atlas-processen th,.atlas-processen td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--ol-line)}
 .atlas-processen thead th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ol-soft)}
 .atlas-vergelijkkeuze{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.atlas-vergelijk{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}.atlas-vergelijk figure{max-width:620px}
+.atlas-vergelijk{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}.atlas-vergelijk figure{max-width:620px}
 .atlas-vergelijk figure{margin:0;border:1px solid var(--ol-line);border-radius:10px;overflow:hidden;background:#e8eef1}
 .atlas-vergelijk figure svg{aspect-ratio:16/9;height:auto}
 .atlas-vergelijk figcaption{padding:8px 12px;font-size:15px;background:#fff}
-@media(max-width:760px){.atlas-vergelijk{grid-template-columns:1fr}.atlas-processen{font-size:15px}.atlas-processen th,.atlas-processen td{padding:6px}}
+@media(max-width:760px){.atlas-vergelijk{grid-template-columns:minmax(0,1fr)}.atlas-processen{font-size:15px}.atlas-processen th,.atlas-processen td{padding:6px}}
 /* Een jaar sneeuw (Canada) */
 .wl-jaarlaag{transition:opacity .6s ease}
 .atlas-jaar{border:1px solid var(--ol-line);border-radius:10px;padding:14px 16px;background:#fff}
@@ -51,3 +51,57 @@
 .atlas-tabelvak{overflow-x:auto}
 .atlas-processen caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--ol-soft);padding-top:6px}
 .atlas-processen tr[aria-current=true]{background:var(--vak-soft)}
+
+/* Vergelijken moet ook met lange regiobenamingen op een telefoon passen. */
+.atlas-vergelijkkeuze select{max-width:100%;min-width:0}
+.atlas-vergelijk .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
+
+/* A4c: afzonderlijke proceslaag; landschapsbeelden blijven in de bestaande SVG. */
+.water-onderzoek{margin-block:1rem;padding:1rem;border:1px solid var(--ol-line);border-radius:10px;background:var(--ol-bg)}
+.water-bediening,.water-keuzes{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.water-bediening label{display:grid;gap:.3rem;flex:1 1 13rem;min-width:0}
+.water-bediening input[type=range]{width:100%;min-height:44px}
+.water-bediening select{max-width:100%;min-height:44px}
+.water-keuzes{border:1px solid var(--ol-line);margin-block:.75rem}
+.water-keuzes label{display:flex;align-items:center;min-height:44px;gap:.4rem}
+.water-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.water-stroom{animation:water-stroom 2s linear infinite}
+.water-schematisch{stroke:#765b26;opacity:.7}
+.water-pauze .water-stroom{animation-play-state:paused}
+@keyframes water-stroom{to{stroke-dashoffset:-46}}
+@media(prefers-reduced-motion:reduce){.water-stroom{animation:none}}
+.water-onderzoek .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
+.water-onderzoek .atlas-processen th:first-child{width:40%}
+#water-opdrachten{margin-block:1rem;padding-top:.5rem;border-top:1px solid var(--ol-line)}
+#water-opdrachten label{display:grid;gap:.4rem;margin-block:.7rem}
+#water-opdrachten select{max-width:100%;width:100%;min-height:44px;white-space:normal}
+#water-verklaar{border:1px solid var(--ol-line);min-width:0}
+#water-verklaar label{display:flex;align-items:flex-start;min-height:44px}
+#water-verklaar input{flex:none;margin-top:.4rem}
+
+.water-vergelijkbeelden{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-block:1rem}
+.water-vergelijkbeelden figure{margin:0;min-width:0}
+.water-vergelijkbeelden figcaption{font-size:15px}
+.water-vergelijk-tabellen table{table-layout:fixed;overflow-wrap:anywhere}
+@media(max-width:600px){.water-vergelijkbeelden{grid-template-columns:minmax(0,1fr)}}
+
+/* A4d: dezelfde nulas en eenheid voor vergelijkbare dagreeksen. */
+.water-grafiek{margin:1rem 0;max-width:640px;min-width:0}
+.water-grafiek svg{display:block;width:100%;max-width:560px;height:auto;background:#fff}
+.water-grafiek svg text{font-size:18px;fill:var(--ol-ink)}
+.water-grafieklegenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;padding:0}
+.water-grafieklegenda span{font-size:22px;font-weight:700}
+.water-grafiek details{max-width:100%}
+.water-grafiek .atlas-processen{table-layout:fixed;overflow-wrap:anywhere}
+.water-grafiek select,[data-grafiekkeuze]{max-width:100%;min-height:44px}
+.water-grafiek .atlas-processen th:first-child{width:15%}
+
+/* Eigen onderzoek en conclusies blijven leesbaar en bedienbaar op een telefoon. */
+.water-onderzoek textarea,.water-onderzoek input[type=text]{box-sizing:border-box;width:100%;max-width:100%;font:inherit;min-height:44px;border:1px solid var(--ol-line);border-radius:6px;padding:.5rem;background:#fff;color:var(--ol-ink)}
+.water-onderzoek textarea{resize:vertical}
+.water-onderzoek #water-vrij label{display:grid;gap:.4rem;margin-block:1rem}
+.water-onderzoek [hidden]{display:none!important}
+.water-onderzoek :is(button,select,input,textarea,summary):focus-visible{outline:3px solid var(--vak);outline-offset:3px}
+.water-onderzoek summary{min-height:44px;padding-block:.5rem;cursor:pointer}
+.water-onderzoek button{min-height:44px}
+@media(prefers-reduced-motion:reduce){.wl-jaarlaag{transition:none}}

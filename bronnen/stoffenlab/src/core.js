@@ -3,8 +3,12 @@
    ============================================================ */
 const loadJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
 const saveJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].includes(NIV)) NIV='vmbo';
-const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo'};
+/* onderbouw (klas 1-2): alleen in een lab met onderdelen met de tag :o (Stoffenlab, Nova H2 Stoffen) */
+const HAS_ONDER=APPCFG.groups.some(([g,ids])=>ids.some(x=>/:[a-z]*o/.test(x)));
+let NIV=loadJ(APPID+'-niveau','vmbo'); if(!['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(NIV)) NIV='vmbo';
+/* niveau uit de link: ?niveau=onder|vmbo|havo (bijvoorbeeld vanuit Zo leer je dit of de oude Stoffenonderzoekslab-link) */
+try{ const u=new URLSearchParams(location.search).get('niveau'); if(u&&['vmbo','havo'].concat(HAS_ONDER?['onder']:[]).includes(u)){ NIV=u; saveJ(APPID+'-niveau',NIV); } }catch(e){}
+const NIV_LABEL={vmbo:'vmbo',havo:'havo/vwo',onder:'onderbouw'};
 let PROG=loadJ(APPID+'-voortgang',{vmbo:{},havo:{}});
 let CIRK=loadJ(APPID+'-cirkels',0);
 const ROUND_LEN=6, MASTER=5;
@@ -12,6 +16,9 @@ const SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minde
 
 /* groep = kopje in het leerpad */
 /* alle onderdelen; welke in een app komen en onder welk kopje staat in APPS (apps.js) */
+/* eigen teksten voor de onderbouw-onderdelen (de rest komt van het vmbo-onderdeel) */
+const ONDER_TEKST={};
+const EXTRA_WALKS={};
 const ALL_LEVELS={
  vw:{title:'Veilig werken',desc:'Gevarensymbolen, de chemiekaart, veiligheidsregels, glaswerk en de brander.',ex:'vlammetje op het etiket → ontvlambaar'},
  eig:{title:'Stofeigenschappen',desc:'Wat is een stofeigenschap en wat niet? Herken een stof aan zijn eigenschappen.',ex:'kleur, geur, brandbaarheid … maar niet vorm of volume'},
@@ -45,14 +52,21 @@ const ALL_LEVELS={
  at:{title:'Het atoommodel',desc:'Protonen, neutronen en elektronen. Atoomnummer, massagetal en de massa in u. Een tekening van een atoom aflezen.',ex:'Mn: 25 protonen, 55 − 25 = 30 neutronen'},
  io:{title:'Ionen',desc:'Elektronen afstaan of opnemen. De lading uit de groep, namen van ionen (-ide) en samengestelde ionen.',ex:'Na → Na⁺ · Cl → Cl⁻ (chloride-ion) · SO₄²⁻'},
  sz:{title:'Metaal, moleculaire stof of zout?',desc:'Kleur de atomen: geel + blauw is een zout, alleen geel een moleculaire stof, alleen blauw een metaal. Ionen of moleculen?',ex:'CaNO₃ → zout · PCl₅ → moleculaire stof'},
+ oopl:{title:'Oplossen en filteren',desc:'Haal zout uit een mengsel van zand en zout: oplossen, filtreren, indampen. PLUS: alcohol als oplosmiddel.',ex:'zand blijft in het filter, zout zit in het filtraat'},
+ omas:{title:'Massa meten',desc:'Weeg een leeg bekerglas en daarna met inhoud. Trek af, of gebruik de tarra-knop.',ex:'163,5 g − 85,0 g = 78,5 g vloeistof'},
+ over:{title:'Eerlijk vergelijken',desc:'Welke stof is zwaarder? Vergelijk blokjes die even groot zijn: de massa van 1 cm³.',ex:'1 cm³ koper 8,96 g · 1 cm³ aluminium 2,70 g'},
+ ouit:{title:'Uitzetten (PLUS)',desc:'Wat gebeurt er met massa, volume en dichtheid als je een stof verwarmt?',ex:'warmer → volume groter → dichtheid kleiner'},
  door:{title:'Alles door elkaar',desc:'Opgaven uit alle onderdelen hierboven, door elkaar. Zo onthoud je het beter.',ex:'een stof herkennen, dan dichtheid, dan een faseovergang …'},
 };
-const LEVELS=APPCFG.groups.flatMap(([g,ids])=>ids.map(x=>{ const [id,niv='vh']=x.split(':'); return Object.assign({id,g,niv:niv==='v'?['vmbo']:niv==='h'?['havo']:['vmbo','havo']},ALL_LEVELS[id]); }));
+/* onderbouw-onderdelen: dezelfde opgaven als het vmbo-onderdeel waar ze naar verwijzen (zie onderbouw.js) */
+const ONDER_ALIAS={ovw:'vw',oeig:'eig',ozm:'zm',omg:'mg',oev:'ev',orho:'rho'};
+for(const [o,b] of Object.entries(ONDER_ALIAS)) ALL_LEVELS[o]=Object.assign({},ALL_LEVELS[b],ONDER_TEKST[o]||{});
+const LEVELS=APPCFG.groups.flatMap(([g,ids])=>ids.map(x=>{ const [id,niv='vh']=x.split(':'); return Object.assign({id,g,niv:niv==='v'?['vmbo']:niv==='h'?['havo']:niv==='vh'?['vmbo','havo']:[...niv].map(c=>({o:'onder',v:'vmbo',h:'havo'})[c])},ALL_LEVELS[id]); }));
 /* door elkaar: elke opgave uit een ander onderdeel */
 GEN.door=(sup,niv)=>{ const L=LEVELS.filter(l=>l.id!=='door'&&!l.extra&&l.niv.includes(niv)); const last=GEN.door.last; let l; do{ l=pick(L); } while(L.length>1&&l.id===last); GEN.door.last=l.id; const it=GEN[l.id](sup,niv); it.label=`${l.title}: ${it.label}`; it.key='mix'+it.key; it.from=l; return it; };
 const lvls=()=>LEVELS.filter(l=>l.niv.includes(NIV));
 const lvNum=l=>lvls().indexOf(l)+1;
-let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door').slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
+let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door'&&l.niv.some(n=>n!=='onder')).slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
 let tab='oefen', round=null, Q=null; const tally={ok:0,tot:0};
 
 /* ============================================================
@@ -116,7 +130,14 @@ function renderQuestion(){
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
-function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
+/* Afbeeldingenbibliotheek (site/afbeeldingen/): lege plekken onder het beeld; koppelingen.js vult ze.
+   Stoffenlab: foto's bij een grote stofkaart (categorie stoffen) of een mengsel (v.afbeelding, categorie mengsels).
+   Scheidingslab: lijntekening van de opstelling (v.afbeelding, categorie proefopstellingen). */
+const AFB_LABS=['stoffenlab','scheidingslab'];
+function toonAfbeeldingen(st,v){ let extra=document.querySelector('#lab-afbeeldingen'); if(!extra){ extra=document.createElement('div'); extra.id='lab-afbeeldingen'; extra.className='ol-afbeeldingen-extra'; st.after(extra); } extra.replaceChildren();
+  const voorbeelden=v.afbeelding?[[v.afbeelding,v.afbCat||'mengsels',v.afbType]]:window.APP_ID==='stoffenlab'?[...st.querySelectorAll('[data-stof-voorbeeld]')].filter(el=>el.dataset.stofVoorbeeld).map(el=>[el.dataset.stofVoorbeeld,'stoffen']):[];
+  for(const [onderwerp,categorie,type] of voorbeelden){ const plek=document.createElement('div'); plek.className='ol-afbeelding-host'; plek.hidden=true; plek.dataset.afbeeldingOnderwerp=onderwerp; plek.dataset.afbeeldingCategorie=categorie; if(type) plek.dataset.afbeeldingType=type; extra.append(plek); } }
+function showView(v){ const st=$('#view'), tok=++VIEWTOK; st.innerHTML=v.html||''; if(AFB_LABS.includes(window.APP_ID)) toonAfbeeldingen(st,v); $('#caption').innerHTML=v.cap||''; st.className=v.cls||''; if(v.after) window.OefenlabAnimatie.frame(()=>{ if(tok===VIEWTOK) v.after(st); }); }
 const stepDone=i=>i<Q.si||Q.done;
 function advance(){ Q.si++; renderView(); if(Q.si>=Q.steps.length){ finish(); return; } renderStep(Q.si); const el=$('#wrap-'+Q.si); el&&window.OefenlabAnimatie.timeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60); }
 function revealBtn(wrap,fn){ if(Q.mist>=3&&!wrap.querySelector('.reveal')){ const b=document.createElement('button'); b.className='link reveal'; b.type='button'; b.textContent='Toon het antwoord'; b.onclick=fn; wrap.querySelector('.actions').appendChild(b);} }
@@ -277,5 +298,7 @@ const left=$('#left');
 function render(){ if(tab!=='uitleg'){ stopStap(); vplay(null); } if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const t of ['oefen','verken','uitleg']) $('#tab-'+t).onclick=()=>{ stopStap(); tab=t; paintTabs(); render(); };
 function setNiv(n){ if(n===NIV) return; NIV=n; saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
-function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV)); }
+function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV));
+  const ll=document.querySelector('.leren-link'); if(ll&&APPID==='stoffenlab') ll.href='../leren/index.html?lab='+(NIV==='onder'?'stoffenlab-onderbouw':'stoffenlab'); }
+if(HAS_ONDER&&!document.querySelector('#niv [data-n="onder"]')) document.querySelector('#niv').insertAdjacentHTML('afterbegin','<button type="button" data-n="onder">onderbouw</button>');
 document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>setNiv(b.dataset.n));

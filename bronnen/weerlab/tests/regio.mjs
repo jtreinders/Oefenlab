@@ -54,7 +54,15 @@ test('Sahara: plateau, tafelbergen en duinen; geen permanent water; planten alle
   for (let x = 100; x < 1600; x += 150) { const r = SA.rand(x); assert.ok(v.punt(x, r - .05).z > v.punt(x, r + .1).z + 80, `plateaurand bij x=${x}`); }
   // Duinen: grote hoogteverschillen in de zandzee, vlak op de grindvlakte.
   const spreiding = (x0, x1, d) => { const h = []; for (let x = x0; x < x1; x += 5) h.push(v.punt(x, d).z); return Math.max(...h) - Math.min(...h); };
-  assert.ok(saErg(1400, .7) > .9 && spreiding(1300, 1600, .7) > 25, 'duinen in de zandzee');
+  // Sinds #314 lopen de gevarieerde ruggen bij d=.70 grotendeels langs deze
+  // doorsnede (18,26 tekeneenheden). Meet ook dwars op de ruggen; een vlak of
+  // verdwenen duinveld moet blijven falen. Dit zijn tekenwaarden, geen meters.
+  assert.ok(saErg(1400, .7) > .9, 'doorsnede ligt in de zandzee');
+  assert.ok(spreiding(1300, 1600, .7) > 15, 'ook langs de ruggen blijft reliëf aanwezig');
+  for (const d of [.65, .72, .75, .8]) {
+    const verschil = spreiding(1300, 1600, d);
+    assert.ok(verschil > 25, `duinruggen bij diepte ${d}: ${verschil}`);
+  }
   assert.ok(spreiding(100, 300, .75) < 15, 'grindvlakte is vlak');
   // Alle oppervlaktewater is een droog bed.
   let wadi = 0;

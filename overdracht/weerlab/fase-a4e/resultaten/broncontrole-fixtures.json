@@ -1,0 +1,14 @@
+[
+  {
+    "recorded_real_responses": true,
+    "missing_month_fixture": false,
+    "expected_exit": 0,
+    "actual_exit": 0
+  },
+  {
+    "recorded_real_responses": true,
+    "missing_month_fixture": true,
+    "expected_exit": 1,
+    "actual_exit": 1
+  }
+]

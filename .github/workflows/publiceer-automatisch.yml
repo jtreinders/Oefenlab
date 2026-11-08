@@ -94,7 +94,7 @@ jobs:
           grep -qE '^(\.github/|site/gedeeld/|site/terug\.js$)' gewijzigd.txt && alles "Er is iets gedeelds of aan de workflows veranderd."
           past() { if grep -qE "$2" gewijzigd.txt; then echo "$1=ja" >> "$GITHUB_OUTPUT"; echo "- $1: ja"; else echo "- $1: niet nodig"; fi; }
           past browser    '^(site/|tools/|bronnen/tests/)'
-          past leerinhoud '^(bronnen/stoffenonderzoekslab/|site/natuurkunde/stoffenonderzoekslab/|bronnen/nask-startlab/|site/natuurkunde/nask-startlab/|controles/afbeeldingen/|site/img/|site/scheikunde/stoffenlab\.html$|bronnen/tests/kooktraject-browser\.py$|tools/controleer\.py$)'
+          past leerinhoud '^(bronnen/nask-startlab/|site/natuurkunde/nask-startlab/|controles/afbeeldingen/|site/img/|site/scheikunde/stoffenlab\.html$|bronnen/tests/kooktraject-browser\.py$|tools/controleer\.py$)'
           past rekenlab   '^(bronnen/rekenlab/|site/wiskunde/rekenlab/)'
           past rekenhuis  '^(bronnen/rekenhuis/|site/wiskunde/rekenhuis/|bronnen/rekenlab/|site/wiskunde/rekenlab/)'
           past nask       '^(bronnen/nask-startlab/|site/natuurkunde/nask-startlab/)'

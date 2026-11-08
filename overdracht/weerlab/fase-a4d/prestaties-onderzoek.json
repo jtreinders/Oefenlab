@@ -1,0 +1,261 @@
+{
+  "baseline": "2554c5c",
+  "viewport": [
+    390,
+    1000
+  ],
+  "runs": [
+    {
+      "fcp_ms": 368,
+      "run": 1,
+      "version": "a4c",
+      "render_ms": 1838.0708989998311,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 3.1000000000931323,
+          "paint_ms": 27.9000000001397,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 40,
+          "handler_ms": 2.300000000046566,
+          "paint_ms": 33.4000000001397,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 60,
+          "handler_ms": 2.5,
+          "paint_ms": 33.199999999953434,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 80,
+          "handler_ms": 2.199999999953434,
+          "paint_ms": 33.300000000046566,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 20,
+          "handler_ms": 2.3999999999068677,
+          "paint_ms": 33.5,
+          "dagberekeningen": 60
+        }
+      ],
+      "dag_pauze_herberekeningen": 120,
+      "heap_na_gc": 14893785,
+      "chromium_rss": 580005888,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 292,
+      "run": 2,
+      "version": "a4d",
+      "render_ms": 1912.574831000029,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 6.099999999860302,
+          "paint_ms": 26.399999999906868,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 5.399999999906868,
+          "paint_ms": 34,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 4.899999999906868,
+          "paint_ms": 32.39999999990687,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 4.599999999860302,
+          "paint_ms": 33.5,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 3.699999999953434,
+          "paint_ms": 33.5,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15104862,
+      "chromium_rss": 585723904,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 276,
+      "run": 3,
+      "version": "a4c",
+      "render_ms": 1806.5031260000524,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 4.300000000046566,
+          "paint_ms": 27.800000000046566,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 40,
+          "handler_ms": 3,
+          "paint_ms": 33,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 60,
+          "handler_ms": 2.699999999953434,
+          "paint_ms": 33.800000000046566,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 80,
+          "handler_ms": 2.2999999998137355,
+          "paint_ms": 32.199999999953434,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 20,
+          "handler_ms": 2.3999999999068677,
+          "paint_ms": 33.199999999953434,
+          "dagberekeningen": 60
+        }
+      ],
+      "dag_pauze_herberekeningen": 120,
+      "heap_na_gc": 14894641,
+      "chromium_rss": 586366976,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 316,
+      "run": 4,
+      "version": "a4d",
+      "render_ms": 1740.6381230000534,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 4.599999999860302,
+          "paint_ms": 19.899999999906868,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 5.5,
+          "paint_ms": 31.100000000093132,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 5.599999999860302,
+          "paint_ms": 34.5,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 4.199999999953434,
+          "paint_ms": 32.199999999953434,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 3.5,
+          "paint_ms": 33.60000000009313,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15104822,
+      "chromium_rss": 587313152,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 236,
+      "run": 5,
+      "version": "a4c",
+      "render_ms": 1691.933211000105,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 3.3999999999068677,
+          "paint_ms": 15.5,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 40,
+          "handler_ms": 2.8999999999068677,
+          "paint_ms": 33.60000000009313,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 60,
+          "handler_ms": 2.699999999953434,
+          "paint_ms": 33.299999999813735,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 80,
+          "handler_ms": 2.9000000001396984,
+          "paint_ms": 33.10000000009313,
+          "dagberekeningen": 60
+        },
+        {
+          "value": 20,
+          "handler_ms": 2.5,
+          "paint_ms": 33.39999999990687,
+          "dagberekeningen": 60
+        }
+      ],
+      "dag_pauze_herberekeningen": 120,
+      "heap_na_gc": 14893973,
+      "chromium_rss": 586641408,
+      "browser": "156.0.8078.79"
+    },
+    {
+      "fcp_ms": 284,
+      "run": 6,
+      "version": "a4d",
+      "render_ms": 1839.5148230001723,
+      "wijzigingen": [
+        {
+          "value": 20,
+          "handler_ms": 4.600000000093132,
+          "paint_ms": 23.300000000046566,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 40,
+          "handler_ms": 5.199999999953434,
+          "paint_ms": 33.199999999953434,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 60,
+          "handler_ms": 4.699999999953434,
+          "paint_ms": 36.39999999990687,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 80,
+          "handler_ms": 6,
+          "paint_ms": 29.300000000046566,
+          "dagberekeningen": 30
+        },
+        {
+          "value": 20,
+          "handler_ms": 3.6000000000931323,
+          "paint_ms": 33.60000000009313,
+          "dagberekeningen": 0
+        }
+      ],
+      "dag_pauze_herberekeningen": 0,
+      "heap_na_gc": 15104110,
+      "chromium_rss": 589504512,
+      "browser": "156.0.8078.79"
+    }
+  ]
+}

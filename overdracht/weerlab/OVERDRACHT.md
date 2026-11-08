@@ -1,5 +1,22 @@
 # Weerlab — overdracht (stand 31 oktober 2026)
 
+
+## Actueel: A4d, 6 november 2026
+
+Zie [A4d-eindrapport](fase-a4d/EINDRAPPORT.md) voor de afgeronde ontwikkelronde,
+PR’s, wetenschappelijke grenzen, tests, prestatievergelijking en drie screenshotbladen.
+De regionale functies blijven in de expliciete waterbalansproef. Geen handmatige
+productiepublicatie gestart; main en de live hosting zijn afzonderlijk benoemd.
+
+## Publicatiecontrole 5 november 2026
+
+Zie [publicatierapport, resultaten en vergelijkingsbeelden](publicatie-2026-11-05/LEESMIJ.md).
+#313 en #314 zijn aanwezig; #345 is daadwerkelijk getest en gemergd. #346
+herstelt de mobiele regiovergelijking en voegt reproduceerbare regionale
+browser- en prestatiecontroles toe. Oudere fasebeschrijvingen hieronder zijn
+historische context. De automatische nachtpublicatie staat uit; een merge
+publiceert niet vanzelf. Handmatige productiepublicatie is niet gestart.
+
 ## Actueel: A4b regionale scènegenerator (Claude)
 
 A4a (#293) is gemerged. A4b.1 legt een profielcontract en een scènegenerator vast: één scène met vijf gescheiden delen (geo, illustratie, model, animatie, didactiek); de bestaande lagen kiezen per regio een tekenaar. Het gematigde landschap is pixelgelijk gebleven. Daarna (ronde 2–4) vijf regio's (Griekenland en Canada met zomer en winter) als getekende, schematische landschappen, en de route wereldkaart → regiopagina met landschap, seizoen, lagen en vergelijken → terug. Het model rekent in de regio's niet. Zie [architectuur en open vragen](fase-a4b/ARCHITECTUUR.md), [ronde 2](fase-a4b/RONDE2-AMAZONE-SAHARA.md), [ronde 3](fase-a4b/RONDE3-GRIEKENLAND-CANADA-GROENLAND.md) en [ronde 4](fase-a4b/RONDE4-INTEGRATIE.md). Draft-PR's #298 → #299 → #300 → ronde 4, in die volgorde.

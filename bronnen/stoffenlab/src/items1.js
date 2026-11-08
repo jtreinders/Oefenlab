@@ -57,7 +57,7 @@ const STOF=[
 const EKEYS={kleur:'kleur',fase:'fase bij kamertemperatuur',geur:'geur',brand:'brandbaarheid',stroom:'stroom geleiden',mag:'magnetisch',opl:'oplosbaarheid in water',door:'doorzichtigheid'};
 const stFase=s=>s.s==='korrels'?'vast':s.s;
 const val=(s,k)=>k==='fase'?stFase(s):s[k];
-function stofCard(s,{props=null,big=false,foto=true}={}){ return `<figure class="stofkaart${big?' big':''}">${foto&&typeof FOTO!=='undefined'&&FOTO[s.n]?`<img class="stoffoto" src="${FOTO[s.n]}" alt="foto van ${esc(s.n)}" width="${big?150:110}" height="${big?150:110}">`:jarSVG(s.c,s.s,{w:big?96:70})}<figcaption><b>${esc(s.n)}</b>${props?`<span class="small">${props.map(k=>esc(val(s,k))).join(' · ')}</span>`:''}</figcaption></figure>`; }
+function stofCard(s,{props=null,big=false,foto=true}={}){ return `<figure class="stofkaart${big?' big':''}" data-stof-voorbeeld="${big&&foto?esc(s.n):''}">${foto&&typeof FOTO!=='undefined'&&FOTO[s.n]?`<img class="stoffoto" src="${FOTO[s.n]}" alt="foto van ${esc(s.n)}" width="${big?150:110}" height="${big?150:110}">`:jarSVG(s.c,s.s,{w:big?96:70})}<figcaption><b>${esc(s.n)}</b>${props?`<span class="small">${props.map(k=>esc(val(s,k))).join(' · ')}</span>`:''}</figcaption></figure>`; }
 
 GEN.eig=(sup,niv)=>{
   const v=pick(['is','is','wie','wie','samen']);

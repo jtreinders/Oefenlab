@@ -1,0 +1,146 @@
+{
+  "profile": "gaming-trial",
+  "source": "generate-gaming.mjs",
+  "size": {
+    "width": 320,
+    "height": 320
+  },
+  "anchor": {
+    "x": 160,
+    "y": 180
+  },
+  "models": {
+    "gaming-desk": {
+      "width": 2,
+      "depth": 1,
+      "height": 65,
+      "views": [
+        "assets/gaming-trial/gaming-desk-0.svg",
+        "assets/gaming-trial/gaming-desk-1.svg",
+        "assets/gaming-trial/gaming-desk-2.svg",
+        "assets/gaming-trial/gaming-desk-3.svg"
+      ]
+    },
+    "gaming-chair": {
+      "width": 1,
+      "depth": 1,
+      "height": 88,
+      "views": [
+        "assets/gaming-trial/gaming-chair-0.svg",
+        "assets/gaming-trial/gaming-chair-1.svg",
+        "assets/gaming-trial/gaming-chair-2.svg",
+        "assets/gaming-trial/gaming-chair-3.svg"
+      ]
+    },
+    "gaming-pc": {
+      "width": 1,
+      "depth": 1,
+      "height": 70,
+      "views": [
+        "assets/gaming-trial/gaming-pc-0.svg",
+        "assets/gaming-trial/gaming-pc-1.svg",
+        "assets/gaming-trial/gaming-pc-2.svg",
+        "assets/gaming-trial/gaming-pc-3.svg"
+      ]
+    },
+    "gaming-monitors": {
+      "width": 2,
+      "depth": 1,
+      "height": 100,
+      "views": [
+        "assets/gaming-trial/gaming-monitors-0.svg",
+        "assets/gaming-trial/gaming-monitors-1.svg",
+        "assets/gaming-trial/gaming-monitors-2.svg",
+        "assets/gaming-trial/gaming-monitors-3.svg"
+      ]
+    },
+    "gaming-headset": {
+      "width": 1,
+      "depth": 1,
+      "height": 80,
+      "views": [
+        "assets/gaming-trial/gaming-headset-0.svg",
+        "assets/gaming-trial/gaming-headset-1.svg",
+        "assets/gaming-trial/gaming-headset-2.svg",
+        "assets/gaming-trial/gaming-headset-3.svg"
+      ]
+    },
+    "gaming-cabinet": {
+      "width": 2,
+      "depth": 1,
+      "height": 115,
+      "views": [
+        "assets/gaming-trial/gaming-cabinet-0.svg",
+        "assets/gaming-trial/gaming-cabinet-1.svg",
+        "assets/gaming-trial/gaming-cabinet-2.svg",
+        "assets/gaming-trial/gaming-cabinet-3.svg"
+      ]
+    },
+    "gaming-led": {
+      "width": 1,
+      "depth": 1,
+      "height": 110,
+      "views": [
+        "assets/gaming-trial/gaming-led-0.svg",
+        "assets/gaming-trial/gaming-led-1.svg",
+        "assets/gaming-trial/gaming-led-2.svg",
+        "assets/gaming-trial/gaming-led-3.svg"
+      ]
+    },
+    "gaming-rig": {
+      "width": 2,
+      "depth": 2,
+      "height": 95,
+      "views": [
+        "assets/gaming-trial/gaming-rig-0.svg",
+        "assets/gaming-trial/gaming-rig-1.svg",
+        "assets/gaming-trial/gaming-rig-2.svg",
+        "assets/gaming-trial/gaming-rig-3.svg"
+      ]
+    },
+    "gaming-sofa": {
+      "width": 2,
+      "depth": 1,
+      "height": 65,
+      "views": [
+        "assets/gaming-trial/gaming-sofa-0.svg",
+        "assets/gaming-trial/gaming-sofa-1.svg",
+        "assets/gaming-trial/gaming-sofa-2.svg",
+        "assets/gaming-trial/gaming-sofa-3.svg"
+      ]
+    },
+    "gaming-wall-art": {
+      "width": 2,
+      "depth": 1,
+      "height": 115,
+      "views": [
+        "assets/gaming-trial/gaming-wall-art-0.svg",
+        "assets/gaming-trial/gaming-wall-art-1.svg",
+        "assets/gaming-trial/gaming-wall-art-2.svg",
+        "assets/gaming-trial/gaming-wall-art-3.svg"
+      ]
+    },
+    "gaming-bed": {
+      "width": 1,
+      "depth": 2,
+      "height": 68,
+      "views": [
+        "assets/gaming-trial/gaming-bed-0.svg",
+        "assets/gaming-trial/gaming-bed-1.svg",
+        "assets/gaming-trial/gaming-bed-2.svg",
+        "assets/gaming-trial/gaming-bed-3.svg"
+      ]
+    },
+    "gaming-rug": {
+      "width": 3,
+      "depth": 2,
+      "height": 3,
+      "views": [
+        "assets/gaming-trial/gaming-rug-0.svg",
+        "assets/gaming-trial/gaming-rug-1.svg",
+        "assets/gaming-trial/gaming-rug-2.svg",
+        "assets/gaming-trial/gaming-rug-3.svg"
+      ]
+    }
+  }
+}

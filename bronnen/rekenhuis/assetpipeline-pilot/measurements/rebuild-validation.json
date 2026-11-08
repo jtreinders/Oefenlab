@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "assets": 20,
+  "byteIdenticalRebuilds": 20,
+  "checks": [
+    "sizes",
+    "full transparent border",
+    "nonempty unclipped body",
+    "manifest and decoded hashes",
+    "four unique views",
+    "fixed camera and projected floor pivot",
+    "anchor and footprint"
+  ]
+}

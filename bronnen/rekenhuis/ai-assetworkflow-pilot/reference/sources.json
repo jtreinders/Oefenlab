@@ -1,0 +1,191 @@
+[
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-0.svg",
+    "file": "svg-chair-0.svg",
+    "sha256": "4ca13e83f29e652a9fc9f368327bf23739666c02c70f893a9399ba0c8d8a2f6a"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-1.svg",
+    "file": "svg-chair-1.svg",
+    "sha256": "eee5a0cee57dd0e655857fc4c926a32873487d6c2f08a0138913ae91f052714b"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-2.svg",
+    "file": "svg-chair-2.svg",
+    "sha256": "d229847a0170b58cd8139f5285b759819a53d73adbb3b300c578b08ad14ed4b5"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-chair-3.svg",
+    "file": "svg-chair-3.svg",
+    "sha256": "239a6bbf59aa6cd9f110843283ef3dd67b4b94303e0d7be73bbfbad5e4b9e08a"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-desk-0.svg",
+    "file": "svg-desk-0.svg",
+    "sha256": "2a3be9f439b73cc4067667b6032644713e4c3206858cbe4e937bf5dcd2111e62"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-desk-1.svg",
+    "file": "svg-desk-1.svg",
+    "sha256": "0638618f8f8ea4c9d0bc6da4fe060a949fc51bc5c98ebd1f271cbfcfbe45ac36"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-desk-2.svg",
+    "file": "svg-desk-2.svg",
+    "sha256": "6a96df83f4f544ed6dbdc79fad582e7f33f01664c4272ae33d647797ab068c3a"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-desk-3.svg",
+    "file": "svg-desk-3.svg",
+    "sha256": "6316a489cda133967a98891aa65258de918eff6393505538a428a03934bca214"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-trial/gaming-bed-0.svg",
+    "file": "svg-bed-0.svg",
+    "sha256": "ff2179e04e9de8ae3c89942ffd77b78ef5ed69d17fdf8346b2d4ccdd29877482"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-trial/gaming-bed-1.svg",
+    "file": "svg-bed-1.svg",
+    "sha256": "ee9cc472ac0da28a1ec847e5ae2f34bdbc61bd64e60fdfb569f71d30ee61ad25"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-trial/gaming-bed-2.svg",
+    "file": "svg-bed-2.svg",
+    "sha256": "606e19fa75efee5a11b73d5cb28d9a3da4d7c774637894603cee4153321af86d"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-trial/gaming-bed-3.svg",
+    "file": "svg-bed-3.svg",
+    "sha256": "c6def24d13d728624cf7b5472d259b609dd40fc403342ba6f1746e9f7063eb4e"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-monitors-0.svg",
+    "file": "svg-monitors-0.svg",
+    "sha256": "324b9de5b4e99646c994e252e96ea716023d33e3c9348d1b845339a716b0a047"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-monitors-1.svg",
+    "file": "svg-monitors-1.svg",
+    "sha256": "d53c675b3e2c48d3fe766f6b34b9e5e151d6a6d619eecefcdc65b115cc991f89"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-monitors-2.svg",
+    "file": "svg-monitors-2.svg",
+    "sha256": "2a35033c5c1eee763bcf95291c0f970d2b233aa03eb5ae196b96bfd89e306164"
+  },
+  {
+    "ref": "HEAD",
+    "commit": "e37508a9a08e927c213faf0159a2623eafbd480c",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-monitors-3.svg",
+    "file": "svg-monitors-3.svg",
+    "sha256": "e6d03bf9345d5cd53dbb1c355d31a8550cd64754a4a1af641f722e469c290eef"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-0.webp",
+    "file": "webp-chair-0.webp",
+    "sha256": "c087ebff1cfdd3221b500de84012a9a080125705b1af647f7df30c146c5a5979"
+  },
+  {
+    "ref": "origin/research/rekenhuis-assetpipeline-pilot-20261107",
+    "commit": "b9a3ab6d2c9d8c2dd6b2afb21651adfa99ceb02f",
+    "source": "bronnen/rekenhuis/assetpipeline-pilot/renders/chair-0-640.png",
+    "file": "blender-chair-0.png",
+    "sha256": "a258aea2c488e292df3c02f2775d5996857911155f31c3e6e7ea48b2a2549629"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-1.webp",
+    "file": "webp-chair-1.webp",
+    "sha256": "f5051dfa9d517c7fb23093170b4ae9f40638ede5d1652be7c23054d8add3467b"
+  },
+  {
+    "ref": "origin/research/rekenhuis-assetpipeline-pilot-20261107",
+    "commit": "b9a3ab6d2c9d8c2dd6b2afb21651adfa99ceb02f",
+    "source": "bronnen/rekenhuis/assetpipeline-pilot/renders/chair-1-640.png",
+    "file": "blender-chair-1.png",
+    "sha256": "99774447285084351ee64765b3572112b8a4d8c1207caf0e0085a9f2a2ab3c43"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-2.webp",
+    "file": "webp-chair-2.webp",
+    "sha256": "b31be05a50f8606ccdac9a92251f1406ef21f36bef7590a967833dfa123626c4"
+  },
+  {
+    "ref": "origin/research/rekenhuis-assetpipeline-pilot-20261107",
+    "commit": "b9a3ab6d2c9d8c2dd6b2afb21651adfa99ceb02f",
+    "source": "bronnen/rekenhuis/assetpipeline-pilot/renders/chair-2-640.png",
+    "file": "blender-chair-2.png",
+    "sha256": "b00ed294d79f6ef4d5a48fce165da7cfe4a4ead23a6a1a9c0d726d660154aa6e"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-hybrid/gaming-chair-3.webp",
+    "file": "webp-chair-3.webp",
+    "sha256": "122659ffb71699dfe3337c887516d60a7f928bf5fd64446b9c2c4bf82d934dc7"
+  },
+  {
+    "ref": "origin/research/rekenhuis-assetpipeline-pilot-20261107",
+    "commit": "b9a3ab6d2c9d8c2dd6b2afb21651adfa99ceb02f",
+    "source": "bronnen/rekenhuis/assetpipeline-pilot/renders/chair-3-640.png",
+    "file": "blender-chair-3.png",
+    "sha256": "67fe2b6fa986b50ab82d2784b84370c06b61a7e7bc91fd2ac76eb85c09e9d68b"
+  },
+  {
+    "ref": "origin/research/rekenhuis-assetpipeline-pilot-20261107",
+    "commit": "b9a3ab6d2c9d8c2dd6b2afb21651adfa99ceb02f",
+    "source": "bronnen/rekenhuis/assetpipeline-pilot/build_scene.py",
+    "file": "build_scene.py",
+    "sha256": "4927bf00eb400787016e2e2b0b70bcdef492d3ad38742a9b0f09936adccd6990"
+  },
+  {
+    "ref": "origin/research/rekenhuis-assetpipeline-pilot-20261107",
+    "commit": "b9a3ab6d2c9d8c2dd6b2afb21651adfa99ceb02f",
+    "source": "bronnen/rekenhuis/assetpipeline-pilot/validate_assets.py",
+    "file": "validate_assets.py",
+    "sha256": "fea4fddf2de0f9af052b96bad26a028bc7581676687791b6a1f3f7530fa2f18c"
+  },
+  {
+    "ref": "origin/feature/rekenhuis-hardcore-gaming-2-0",
+    "commit": "9a92313ee218d577274145fc396ac883da37624e",
+    "source": "site/wiskunde/rekenhuis/assets/gaming-trial/illustrations.json",
+    "file": "illustrations-390.json",
+    "sha256": "82806d14e3fd74ebfceca73995ac1b2c209423a2a94feea1aba25ad5bb8b69bb"
+  }
+]

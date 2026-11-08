@@ -15,8 +15,8 @@ snelste geschikte instrumenten als beste worden gemarkeerd. Zonder tijdvoorwaard
 is geen unieke beste keuze geforceerd. Het zijn specificatie-instrumenten A/B/C;
 geen claim van herkenning of bediening van echt glaswerk of schuifmaten.
 
-Per instrument produceert de leerling twee getallen: ruimte boven de hoogste
-doelwaarde en resolutiemarge. Daarna toetst die bereik, resolutie, geschiktheid
+Per instrument produceert de leerling drie getallen: ruimte onder de laagste
+doelwaarde, boven de hoogste doelwaarde en resolutiemarge. Daarna toetst die bereik, resolutie, geschiktheid
 en eventueel snelst geschikt afzonderlijk. Negatieve marges kunnen nodig zijn;
 een positief maximumoverschot alleen bewijst nog geen voldoende onderbereik.
 De centrale exacte corrector beoordeelt de getallen. Alle verplichte onderdelen
@@ -123,3 +123,18 @@ Volledig browserresultaat staat bij 4H; de scriptinvoer kan afzonderlijke
 checkouts A/B/C gebruiken. Geen WebKit, fysieke apparaten, schermlezer of
 onafhankelijke docent-/leerlingvrijgave geclaimd. Draft-CI is geen groen bewijs.
 Zie [integratievoorstel](integratievoorstel.md) voor D en de vrijgavevoorwaarden.
+
+## Afzonderlijk herstel uit #370, 8 november 2026
+
+Alleen de 4I-correcties zijn overgenomen: hulp- en feedbackinhoud met
+antwoordgrens, taakversie en logboek `local-review-2`, rubricratings per versie,
+conceptbehoud bij taakwissels, portietekst in de controleberekening en expliciet
+primair bewijs in het bewijsvoorstel. De importcorrecties horen bij #350;
+#348 en de gecombineerde reviewbranch zijn niet in deze branch opgenomen.
+
+Bronversie `ontwerp-4i-2` vereist drie eigen marges: ook de ruimte onder de
+laagste doelwaarde. Daardoor moet een leerling een tekort aan onderbereik
+zelf numeriek onderbouwen. Alle bestaande beslissingen blijven verplicht.
+De gerichte onafhankelijke specificatietoets berekent dit uit publieke kaarten,
+inclusief nul tot drie geschikte instrumenten en twee/drie gelijke winnaars.
+Geen automatische beoordeling van het eigen meetplan of geverifieerde identiteit.

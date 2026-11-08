@@ -58,3 +58,19 @@ test('normalen horen bij een locatie uit het register met een zomer- en een wint
     n.regen.forEach((r, i) => assert.ok(r <= n.neerslag[i] + 1e-9, 'regen ≤ neerslag'));
   }
 });
+
+test('jaarbalans gebruikt de echte beginvoorraad, ook bij blijvend accumulerende sneeuw',()=>{
+ for(const verschil of [-50,-18,0,6,45]){
+  const r=jaar({verschil});assert.ok(Math.abs(r.balans.residu)<1e-8);
+  for(const [i,m] of r.maanden.entries()){
+   if(i)assert.equal(m.beginvoorraad,r.maanden[i-1].voorraad);
+   assert.ok(Math.abs(m.beginvoorraad+m.sneeuwval-m.smelt-m.voorraad)<1e-8);
+  }
+ }
+ const koud=jaar({verschil:-50});assert.ok(koud.balans.opslag>0);assert.ok(koud.maanden[0].beginvoorraad>0);
+});
+test('sneeuwjaar weigert ongeldige niet-eindige gegevens en onmogelijke maandinstellingen',()=>{
+ for(const v of [NaN,Infinity,'5',null]){assert.throws(()=>simuleerJaar(Array(12).fill(v),C.neerslag));assert.throws(()=>simuleerJaar(C.temperatuur,Array(12).fill(v)));assert.throws(()=>sneeuwdeel(v));}
+ assert.throws(()=>simuleerJaar(C.temperatuur,Array(12).fill(-1)));
+ for(const o of [{startMaand:12},{startMaand:-1},{startMaand:1.5},{ddf:Infinity},{verschil:NaN},{regenBoven:-2},{onbekend:1},null])assert.throws(()=>jaar(o));
+});
