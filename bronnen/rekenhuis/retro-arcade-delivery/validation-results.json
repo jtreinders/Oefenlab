@@ -1,0 +1,15 @@
+{
+  "modelTests": {
+    "passed": 105,
+    "failed": 0,
+    "durationMs": 50979.802771
+  },
+  "browserBuild": 46,
+  "siteCheck": "121 html-bestanden gecontroleerd; Alles in orde.",
+  "rgbaViews": 12,
+  "repeatedExportByteIdentical": true,
+  "pillow": "13.0.0",
+  "node": "24.22.1",
+  "python": "3.12.14",
+  "visualCorrectionRounds": 2
+}

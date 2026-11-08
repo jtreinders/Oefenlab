@@ -1,3 +1,4 @@
+import {RETRO_KEY,loadRetroTrial} from './retro-review.mjs';
 import {factorText,multiplierBps} from './permanent-bonus.mjs';
 import {renderAlbum} from './album-ui.mjs';
 import {updateGame,receiveResult,mergeRewardHistory} from './transactions.mjs';
@@ -21,22 +22,23 @@ import {renderEstate} from './estate-renderer.mjs';
 import {bindEstateUI} from './estate-ui.mjs';
 import {applyVisualQuality,qualityThumbnails,qualityApplies} from './visual-quality.mjs';
 import {applyTreeQuality,treeThumbnails} from './tree-quality.mjs';
-const gardenTrial=new URLSearchParams(location.search).get('tuinproef')==='1';
-const cozyTrial=new URLSearchParams(location.search).get('cozyproef')==='1';
-const urbanTrial=new URLSearchParams(location.search).get('urbanproef')==='1';
+const retroTrial=new URLSearchParams(location.search).get('retroproef')==='1';
+const gardenTrial=!retroTrial&&new URLSearchParams(location.search).get('tuinproef')==='1';
+const cozyTrial=!retroTrial&&new URLSearchParams(location.search).get('cozyproef')==='1';
+const urbanTrial=!retroTrial&&new URLSearchParams(location.search).get('urbanproef')==='1';
 const urbanExampleChoice=new URLSearchParams(location.search).get('urbanvoorbeeld');
 const urbanExample=urbanTrial&&!gardenTrial&&['1','atelier'].includes(urbanExampleChoice);
 const urbanAtelier=urbanExample&&urbanExampleChoice==='atelier';
-const profile=urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
-const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
-const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
-const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
+const profile=retroTrial?(new URLSearchParams(location.search).get('retrovergelijk')==='1'?'standard':'retro-trial'):urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
+const treeCandidate=!retroTrial&&!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
+const treeTrial=!retroTrial&&!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
+const visualTrial=!retroTrial&&!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
 const $=id=>document.getElementById(id);
 if(urbanTrial){const option=document.createElement('option');option.value='urban-street';option.textContent='Urban & Street';$('filter-style').append(option);$('room-style').querySelector('option[value="cozy-nature"]').textContent='Urban & Street';}
 
 let storage;try{storage=window.localStorage;}catch{}
-const loaded=urbanAtelier?loadUrbanAtelier(storage):urbanExample?loadUrbanExample(storage):gardenTrial?loadGardenTrial(storage):load(storage);
-const gameKey=urbanAtelier?URBAN_ATELIER_KEY:urbanExample?URBAN_DEMO_KEY:gardenTrial?GARDEN_KEY:KEY;
+const loaded=retroTrial?loadRetroTrial(storage):urbanAtelier?loadUrbanAtelier(storage):urbanExample?loadUrbanExample(storage):gardenTrial?loadGardenTrial(storage):load(storage);
+const gameKey=retroTrial?RETRO_KEY:urbanAtelier?URBAN_ATELIER_KEY:urbanExample?URBAN_DEMO_KEY:gardenTrial?GARDEN_KEY:KEY;
 let state=loaded.state,writable=loaded.writable,selected=null,rotation=0,lastResult=null,externalChange=false;
 let expectedRaw;try{expectedRaw=storage.getItem(gameKey);}catch{}
 const shopProgress=document.createElement('p');shopProgress.id='shop-progress';shopProgress.className='shop-progress';shopProgress.setAttribute('role','status');shopProgress.textContent='Aankoop verwerken…';shopProgress.hidden=true;document.querySelector('main').before(shopProgress);
@@ -180,6 +182,8 @@ function render(){
  if(urbanTrial){$('urban-atelier').href=urbanAtelier?'?urbanproef=1&urbanvoorbeeld=1':'?urbanproef=1&urbanvoorbeeld=atelier';$('urban-atelier').textContent=urbanAtelier?'Open 6×6-voorbeeldkamer':'Open 6×8-atelier';}
  if(urbanTrial){$('urban-example').href=urbanExample?'?urbanproef=1':'?urbanproef=1&urbanvoorbeeld=1';$('urban-example').textContent=urbanExample?'Terug naar je eigen kamer':'Open ingerichte voorbeeldkamer';}
  $('garden-trial').hidden=!gardenTrial;
+ $('retro-trial').hidden=!retroTrial;
+ if(retroTrial){$('room-kicker').textContent='RETRO ARCADE · GEÏSOLEERDE PROEF';$('retro-compare').href=profile==='standard'?'?retroproef=1':'?retroproef=1&retrovergelijk=1';$('retro-compare').textContent=profile==='standard'?'Terug naar Retro Arcade':'Vergelijk dezelfde kamer met bestaande beelden';}
  $('visual-trial').hidden=(!visualTrial||treeTrial)&&!cozyTrial&&!urbanTrial;if(urbanTrial){$('visual-trial').querySelector('strong').textContent='Urban & Street · meubelproef';$('visual-trial').querySelector('p').textContent=urbanAtelier?'Een atelier van 6 bij 8 tegels om zelf te veranderen. Dit voorbeeld bewaart zijn eigen voortgang. Je gewone spel en de andere voorbeeldkamer blijven apart.':urbanExample?'Een ingerichte jongerenkamer om zelf te veranderen. Dit voorbeeld bewaart zijn eigen voortgang. Je gewone spel blijft apart.':'Baksteen, beton, hout en staal met losse Urban-meubels. Alleen zichtbaar via deze proeflink. Je voortgang wordt normaal bewaard.';}if(cozyTrial&&!urbanTrial){$('visual-trial').querySelector('strong').textContent='Cozy & Nature · visuele proef';$('visual-trial').querySelector('p').textContent='Beoordeel materialen, meubels en kamer. Je voortgang wordt op de gebruikelijke manier bewaard.';}$('tree-trial').hidden=!(treeTrial||treeCandidate);if(treeCandidate){$('tree-trial').querySelector('strong').textContent='Boomkandidaat 4C';$('tree-trial').querySelector('p').textContent='De bestaande 4C-boom is ter beoordeling zichtbaar in winkel, inventaris en alle tuinkavels. Je spelgegevens blijven hetzelfde.';}document.querySelector('.studio').classList.toggle('quality-trial',visualTrial);document.querySelector('.studio').classList.toggle('quality-active',visualTrial&&qualityApplies(state,outside(),roomId()));
  houseUI.render();estateUI.render();renderLists();if(visualTrial)qualityThumbnails($('collection-panel'),state,qualityApplies(state,outside(),roomId()));if(treeCandidate||(treeTrial&&outside()&&zone().id==='garden-1'))treeThumbnails($('collection-panel'));renderSceneOnly();
  if(focus)[...document.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===focus&&!el.disabled)?.focus({preventScroll:true});
@@ -247,10 +251,11 @@ const houseUI=bindHouseUI({getState:()=>state,transact,tell,navigate:openRoom,cl
 const estateUI=bindEstateUI({getState:()=>state,getSelected:chosen,transact,tell,location:changeLocation,selectZone,clear:clearNavigation,planProject,selectExisting:select});
 if(outside())cell={x:zone().x,y:zone().y};
 bindTouchActions(document);
-window.RekenBouwNavigatie?.configure({busy:()=>initializing||transactionBusy,failure:()=>navigationFailures,risk:()=>{
+window.RekenBouwNavigatie?.configure({busy:()=>initializing||transactionBusy,failure:()=>navigationFailures,risk:url=>{
  if(unsavedChanges)return {unsafe:true,message:'Je huiswijzigingen zijn niet veilig opgeslagen. Exporteer je voortgang bij Bewaren & meenemen voordat je weggaat. Blijf hier om je werk te bewaren.'};
  if(draft||!$('building-panel').hidden&&$('build-buy').textContent!=='Gebouwd')return {unsafe:true,message:'Je onbetaalde bouwplan wordt niet bewaard. Als je weggaat, moet je dit plan opnieuw kiezen.'};
- if(gardenTrial||visualTrial)return {unsafe:true,message:'Je verlaat een proefomgeving. Gewone winkel en album horen bij je gewone spel. De proef blijft apart.'};
+ if(retroTrial&&url){const next=new URL(url,location.href);if(next.origin===location.origin&&next.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'')&&next.searchParams.get('retroproef')==='1')return;}
+ if(retroTrial||gardenTrial||visualTrial)return {unsafe:true,message:'Je verlaat een proefomgeving. Gewone winkel en album horen bij je gewone spel. De proef blijft apart.'};
 }});
 
 try{

@@ -61,9 +61,9 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
  const active=document.activeElement?.getAttribute('data-instance');
  const activeTile=document.activeElement?.closest('svg')===svg&&document.activeElement.dataset.x!==undefined?{x:document.activeElement.dataset.x,y:document.activeElement.dataset.y}:null;
  const room=board.world.rooms.find(r=>r.id===roomId),w=room.width,d=room.depth;
- svg.setAttribute('viewBox',`${300-d*40-100} -95 ${40*(w+d)+200} ${20*(w+d)+280}`);
+ svg.setAttribute('viewBox',profile==='retro-trial'?`${300-d*40-30} -65 ${40*(w+d)+60} ${20*(w+d)+180}`:`${300-d*40-100} -95 ${40*(w+d)+200} ${20*(w+d)+280}`);
  const urban=profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style);
- const architecture=urban||profile==='cozy-trial'&&style==='cozy-nature'
+ const architecture=profile==='retro-trial'||urban||profile==='cozy-trial'&&style==='cozy-nature'
   ?roomShell(presentationRoom(room,profile,style),board.world,'room',profile)
   :room.x===undefined?roomSvg(style):roomShell(room,board.world);
  svg.innerHTML=`<g id="scene" transform="translate(${camera.x} ${camera.y}) translate(300 160) scale(${camera.zoom}) translate(-300 -160)">${architecture}<g id="tiles"></g><g id="objects"></g><g id="placement-preview" pointer-events="none"></g></g>`;
@@ -81,6 +81,7 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
   const g=make('g',{'data-instance':i.id,'data-catalog':i.catalogId,class:'furniture'+(selected===i.id?' selected':'')+(i.powered===false?' powered-off':' powered-on'),role:'button',tabindex:'0','aria-label':`${item.name}, kolom ${p.x+1}, rij ${p.y+1}. Kies om te verplaatsen.`, 'aria-pressed':String(selected===i.id)},objects);
   const a=project(p.x,p.y),b=project(p.x+w,p.y),c=project(p.x+w,p.y+d),e=project(p.x,p.y+d);
   make('polygon',{points:objectHitPolygon(item,p),class:'object-hit'},g);
+  if(profile==='retro-trial')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2+5,rx:20*(w+d)-6,ry:9*(w+d)-5,fill:'#151b17',opacity:'.42',filter:'url(#room-contact)','pointer-events':'none'},g);
   make('polygon',{points:floorPolygon(p.x,p.y,w,d),class:'selection-ring'},g);
   if(item.visual.animation?.kind==='light')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2,rx:42,ry:21,class:'light-glow',fill:style==='hardcore-gaming'?'#f5fcff':'#ffe3a0'},g);
   make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);

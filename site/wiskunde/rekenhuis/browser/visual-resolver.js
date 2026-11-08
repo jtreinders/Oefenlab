@@ -1,7 +1,8 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
 // Pure presentatiekeuze. Geen spelregels, opslag of DOM-nabewerking.
+import {retroAssets} from './retro-assets.js';
 import {gardenAssets} from './visual-assets.js';
-export const visualProfiles=Object.freeze({'garden-4d':gardenAssets});
+export const visualProfiles=Object.freeze({'garden-4d':gardenAssets,'retro-trial':retroAssets});
 export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0}={}){
  if(profile==='cozy-trial'&&item.style==='cozy-nature')return {href:`assets/cozy-trial/${item.asset}-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  if(profile==='cozy-trial'&&item.id==='garden-path')return {href:`assets/cozy-trial/cozy-garden-path-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};

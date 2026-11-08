@@ -1,0 +1,57 @@
+{
+  "browser": "156.0.8078.79",
+  "report": [
+    {
+      "width": 390,
+      "normalSaveUnchanged": true,
+      "selectedByPointerAndKeyboard": true,
+      "fourRotationsPerItem": true,
+      "threeItemsMoved": true,
+      "drag": true,
+      "storedAndReplaced": true,
+      "reloaded": true,
+      "overflow": false,
+      "errors": [],
+      "http": [],
+      "external": []
+    },
+    {
+      "width": 768,
+      "normalSaveUnchanged": true,
+      "selectedByPointerAndKeyboard": true,
+      "fourRotationsPerItem": true,
+      "threeItemsMoved": true,
+      "drag": true,
+      "storedAndReplaced": true,
+      "reloaded": true,
+      "overflow": false,
+      "errors": [],
+      "http": [],
+      "external": []
+    },
+    {
+      "width": 1280,
+      "normalSaveUnchanged": true,
+      "selectedByPointerAndKeyboard": true,
+      "fourRotationsPerItem": true,
+      "threeItemsMoved": true,
+      "drag": true,
+      "storedAndReplaced": true,
+      "reloaded": true,
+      "overflow": false,
+      "errors": [],
+      "http": [],
+      "external": []
+    },
+    {
+      "mode": "blocked",
+      "windowInteraction": true,
+      "noOverwrite": true
+    },
+    {
+      "mode": "corrupt",
+      "windowInteraction": true,
+      "noOverwrite": true
+    }
+  ]
+}

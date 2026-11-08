@@ -1,3 +1,4 @@
+import {retroArchitecture} from './retro-shell.mjs';
 import {cozyArchitecture} from './cozy-shell.mjs';
 import {urbanArchitecture} from './urban-shell.mjs';
 import {project,hasWestWindow} from './world.mjs';
@@ -9,6 +10,7 @@ export function presentationRoom(room,profile,style=room.style){
 }
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
 export function roomShell(room,world,prefix='room',profile='standard'){
+ if(profile==='retro-trial')return retroArchitecture(room,prefix);
  const urban=profile==='urban-trial'&&room.style==='urban-street';
  const {width:w,depth:d}=room,dark=room.style==='hardcore-gaming';
  const floor={oak:'#c6a27b',ash:'#ded3b9',dark:'#696763'}[room.floorFinish]??'#c6a27b';
