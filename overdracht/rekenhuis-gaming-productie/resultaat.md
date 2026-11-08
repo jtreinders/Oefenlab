@@ -59,3 +59,5 @@ Chromium 156 op 390/768/1280: alle twaalf artikelen geplaatst, met toetsenbord g
 
 
 Laatste samenloopcontrole: alle vijf stijlkandidaten combineren zonder conflicten met actuele main `21595e06`; 116 modeltests groen, 60 browsermodules actueel, sitecontrole Alles in orde. Dezelfde gedeelde renderer is in Gaming/Cozy/Urban/Retro opgenomen. Een aanvullende korte-klikfout door pointercapture is opgelost; definitieve browseracceptatie op 390/768/1280 bevestigt ook echte muis-/aanraakselectie per artikel naast toetsenbordselectie. Zie [centraal opleverrapport](https://github.com/jtreinders/Oefenlab/blob/production/rekenhuis-pipeline-inventaris-20261108/overdracht/rekenhuis-productie/oplevering.md).
+
+Aanvullend mobiel bewijs: `touch.cjs` heeft alle twaalf artikelen met echte `touchscreen.tap` geselecteerd op 390 px; gewone save bytegelijk. [Touchresultaten](../../bronnen/rekenhuis/productie/gaming/touch-results.json). Wanddecoratie gebruikt haar werkelijke lijstvlak; de andere artikelen een bereikbaar punt in hun vaste raakvlak.
