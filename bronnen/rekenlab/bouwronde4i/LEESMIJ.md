@@ -138,3 +138,12 @@ zelf numeriek onderbouwen. Alle bestaande beslissingen blijven verplicht.
 De gerichte onafhankelijke specificatietoets berekent dit uit publieke kaarten,
 inclusief nul tot drie geschikte instrumenten en twee/drie gelijke winnaars.
 Geen automatische beoordeling van het eigen meetplan of geverifieerde identiteit.
+
+Herstelacceptatie: snelle modelingang na samenvoegen van actuele main 195/195
+(44,37 s), vijf gerichte modeltests groen, 6.000 aanvalstuples opnieuw uitgevoerd,
+beide bouwcontroles 57/75 en repositorycontrole zonder fouten. De gerichte
+Chromium-proef op de bytegelijke instrumentmodule in de dossierwerkboom slaagt
+op 390/1280: drie marges, alle geschiktheidskeuzes en toetsenbordindiening.
+Een onafhankelijke review vond de logboeklimiet; die wordt nu vóór mutatie bewaakt
+(100 antwoorden, 200 notities, 500 gebeurtenissen, omvangsgrens). Bij weigering
+blijft de vorige versie downloadbaar. Het eigen meetplan blijft docentgestuurd.
