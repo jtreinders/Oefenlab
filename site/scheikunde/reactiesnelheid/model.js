@@ -5,20 +5,33 @@
    Proef 'mg': zuurdeeltjes + metaal (magnesium of ijzer) → gas (waterstof).
    Proef 'h2o2': waterstofperoxide ontleedt; bruinsteen (katalysator) versnelt dat en raakt niet op.
    Eén getekend deeltje = een hoeveelheid stof; één belletje = een beetje gas. Geen echte aantallen.
+   Watermoleculen (oplosmiddel) vullen de vloeistof aan tot een vast aantal deeltjes. Zo zie je bij een
+   hoge concentratie méér reagerende deeltjes tussen minder water. Water reageert hier niet.
+   Poeder: losse korreltjes die langzaam door de vloeistof zweven; elke korrel is helemaal buitenkant.
    ===================================================================== */
 export const W = 360, H = 230, BODEM = H - 12;
-export const TEMP = {koud: {v: .6, p: .45, t: '10 °C'}, kamer: {v: 1, p: 1, t: '20 °C'}, warm: {v: 1.6, p: 2.1, t: '40 °C'}};
-export const STOF = {mg: {p: 1.3, naam: 'magnesium', kleur: '#a9d86e'}, fe: {p: .09, naam: 'ijzer', kleur: '#d9824f'}};
-export const R = {a: 6.5, m: 7, k: 7, p: 6, g: 4};
+export const TEMP = {koud: {v: .45, p: .45, t: '10 °C'}, kamer: {v: 1, p: 1, t: '20 °C'}, warm: {v: 2.1, p: 2.1, t: '40 °C'}};
+export const STOF = {mg: {p: 1.3, naam: 'magnesium', kleur: '#a9d86e', sym: 'Mg'}, fe: {p: .09, naam: 'ijzer', kleur: '#9aa3ad', sym: 'Fe'}};
+export const VLOEISTOF = 60; // aantal bewegende deeltjes in de vloeistof (reagerend + water)
+export const R = {a: 6.5, m: 7, k: 7, p: 6, g: 4, w: 4.5};
 const GRID = 14; // afstand tussen atomen in de vaste stof
 
 export function standaard() { return {proef: 'mg', stof: 'mg', verdeling: 'lint', conc: 'laag', temp: 'kamer', kat: 'geen'}; }
 
 /* vaste stof als blokjes; poeder = veel kleine blokjes (meer buitenkant) */
-function vasteStof(kind, blokken) {
+/* rooster = 'vierkant' (ijzer) of 'zeshoek' (magnesium: rijen schuiven een half atoom op) */
+function vasteStof(kind, blokken, rooster = 'vierkant') {
   const out = []; const n = blokken.length, ruimte = (W - 40) / n;
   blokken.forEach(([bw, bh], i) => { const x0 = 20 + ruimte * (i + .5) - (bw - 1) * GRID / 2;
-    for (let gx = 0; gx < bw; gx++) for (let gy = 0; gy < bh; gy++) out.push({type: kind, x: x0 + gx * GRID, y: BODEM - 6 - gy * GRID, vast: true, ring: 0, gi: i, gx, gy}); });
+    for (let gx = 0; gx < bw; gx++) for (let gy = 0; gy < bh; gy++) {
+      const zes = rooster === 'zeshoek', sx = zes && gy % 2 ? GRID / 2 : 0, dy = zes ? GRID * .87 : GRID;
+      out.push({type: kind, x: x0 + gx * GRID + sx, y: BODEM - 6 - gy * dy, vast: true, ring: 0, gi: i, gx, gy}); } });
+  return out;
+}
+/* poeder: losse korrels verspreid door de onderste twee derde van de vloeistof */
+function poeder(kind, n, rng) {
+  const out = []; for (let i = 0; i < n; i++) out.push({type: kind, x: 16 + rng() * (W - 32), y: H * .3 + rng() * (BODEM - 10 - H * .3),
+    vx: (rng() - .5) * 8, vy: (rng() - .5) * 8, vast: true, zweeft: true, ring: 0, gi: i, gx: 0, gy: 0});
   return out;
 }
 
@@ -27,13 +40,15 @@ export class Model {
   reset(opt) {
     this.opt = Object.assign(standaard(), opt); const o = this.opt; this.t = 0; this.gas = 0; this.P = []; this.punten = [[0, 0]];
     if (o.proef === 'mg') {
-      this.P.push(...vasteStof('m', o.verdeling === 'poeder' ? Array(8).fill([2, 1]) : [[4, 4]]));
+      this.P.push(...(o.verdeling === 'poeder' ? poeder('m', 16, this.rng) : vasteStof('m', [[4, 4]], o.stof === 'mg' ? 'zeshoek' : 'vierkant')));
       this.totaal = 16;
-      const na = o.conc === 'hoog' ? 44 : 22; for (let i = 0; i < na; i++) this.voeg('a');
+      const na = o.conc === 'hoog' ? 40 : 20; for (let i = 0; i < na; i++) this.voeg('a');
+      for (let i = na; i < VLOEISTOF; i++) this.voeg('w');
     } else {
       const korrels = o.kat === 'veel' ? 6 : o.kat === 'weinig' ? 2 : 0;
       this.P.push(...vasteStof('k', Array(korrels).fill([2, 1])));
-      const np = o.conc === 'hoog' ? 36 : 22; for (let i = 0; i < np; i++) this.voeg('p');
+      const np = o.conc === 'hoog' ? 36 : 18; for (let i = 0; i < np; i++) this.voeg('p');
+      for (let i = np; i < VLOEISTOF - 6; i++) this.voeg('w');
       this.totaal = np;
     }
     this.k0 = this.aantal('k');
@@ -50,6 +65,13 @@ export class Model {
     const vast = this.P.filter(p => p.vast);
     for (const p of [...this.P]) {
       p.ring = Math.max(0, p.ring - dt * .4);
+      if (p.zweeft) { // poederkorrel: zweeft langzaam en blijft in de vloeistof
+        const vz = 9 * T.v; p.vx += (rng() - .5) * 30 * T.v * dt; p.vy += (rng() - .5) * 30 * T.v * dt;
+        const v = Math.hypot(p.vx, p.vy); if (v > vz) { p.vx *= vz / v; p.vy *= vz / v; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.x < 12) { p.x = 12; p.vx = Math.abs(p.vx); } if (p.x > W - 12) { p.x = W - 12; p.vx = -Math.abs(p.vx); }
+        if (p.y < H * .25) { p.y = H * .25; p.vy = Math.abs(p.vy); } if (p.y > BODEM - 8) { p.y = BODEM - 8; p.vy = -Math.abs(p.vy); }
+        continue; }
       if (p.vast) continue;
       if (p.type === 'g') { p.y -= 34 * dt; p.x += Math.sin(p.y * .08) * .3; if (p.y < 8) this.P.splice(this.P.indexOf(p), 1); continue; }
       p.vx += (rng() - .5) * 90 * T.v * dt; p.vy += (rng() - .5) * 90 * T.v * dt;
@@ -77,6 +99,7 @@ export class Model {
     this.P.splice(this.P.indexOf(p), 1);
     if (m) this.P.splice(this.P.indexOf(m), 1);
     if (k) k.ring = 1;
+    if (!m && this.opt.proef === 'h2o2') { const w = this.voeg('w'); w.x = p.x; w.y = p.y; } // H₂O₂ → water + zuurstof
     const g = {type: 'g', soort: this.opt.proef === 'mg' ? 'h2' : 'o2', x, y, ring: 1, vast: false};
     this.P.push(g); this.gas++;
   }

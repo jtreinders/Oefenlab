@@ -62,6 +62,7 @@
     <summary>Voor de docent: model en aansluiting</summary>
     <p><b>Aansluiting.</b> Nova nask 4TL H8 §8.6 Reactiesnelheid: 8.6.1 (vijf factoren: soort stof, verdelingsgraad, concentratie, temperatuur, katalysator) en 8.6.2 (bederven en conserveren van voedsel). De proeven volgen de practica van het hoofdstuk: spijker of staalwol, magnesium in natuur- of schoonmaakazijn, waterstofperoxide met mangaan(IV)oxide.</p>
     <p><b>Model.</b> Schematisch botsingsmodel: bewegende deeltjes botsen op een vaste stof onderin; alleen deeltjes aan de buitenkant kunnen reageren. Eén getekend deeltje staat voor een hoeveelheid stof; één belletje voor een beetje gas. Reactievergelijkingen en aantallen kloppen niet één op één (zo geeft één botsing hier één belletje). Nova TL gebruikt het botsingsmodel niet; het lab laat het zien als verklaring achter de vijf factoren. Activeringsenergie zit er bewust niet in.</p>
+    <p><b>Vloeistof.</b> Er bewegen altijd 60 deeltjes. Wat geen zuur (of waterstofperoxide) is, wordt getekend als watermolecuul: het oplosmiddel. Natuurazijn heeft 20 zuurdeeltjes, schoonmaakazijn 40. De verhouding is schematisch; echte natuurazijn bevat ongeveer 4 % azijnzuur. Water botst niet met de andere deeltjes en remt de reactie dus niet af. Bij poeder zweven 16 losse korrels door de vloeistof; bij een lint zitten ze in één blok op de bodem (magnesium in zeshoekige stapeling, ijzer in vierkante).</p>
     <p><b>Zelfde grafiek, ander tempo.</b> In de magnesiumproef is er altijd genoeg zuur. Daarom eindigen alle metingen even hoog (alle magnesium reageert); alleen de helling verschilt.</p>
   </details>
 </div>
@@ -87,9 +88,10 @@ class Vat extends Box{
     c.fillStyle='#e9eef2';c.fillRect(0,BODEM,W,H-BODEM);c.strokeStyle='#9aa6b8';c.lineWidth=1;c.beginPath();c.moveTo(0,BODEM);c.lineTo(W,BODEM);c.stroke();
     const ball=(x,y,r,f,s='#1d211c')=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();c.lineWidth=1.3;c.strokeStyle=s;c.stroke();};
     const hb=(x,y)=>ball(x,y,2.8,'#fff');
-    for(const p of P){const {x,y}=p,a=p.a||0,off=(ang,d)=>[x+Math.cos(a+ang)*d,y+Math.sin(a+ang)*d];
+    for(const p of [...P].sort((a,b)=>(b.type==='w')-(a.type==='w'))){const {x,y}=p,a=p.a||0,off=(ang,d)=>[x+Math.cos(a+ang)*d,y+Math.sin(a+ang)*d];
       switch(p.type){
-        case 'm':ball(x,y,R.m,STOF[this.model.opt.stof].kleur);break;
+        case 'm':{const st=STOF[this.model.opt.stof];ball(x,y,R.m,st.kleur);c.fillStyle='#1d211c';c.font='700 7px "Atkinson Hyperlegible",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(st.sym,x,y+.5);break;}
+        case 'w':ball(x,y,R.w,'#f3a0a4','#9b5a5d');hb(...off(Math.PI*.7,R.w+1.2));hb(...off(-Math.PI*.7+Math.PI,R.w+1.2));break;
         case 'k':c.beginPath();c.roundRect?c.roundRect(x-R.k,y-R.k,R.k*2,R.k*2,3):c.rect(x-R.k,y-R.k,R.k*2,R.k*2);c.fillStyle='#5a3a22';c.fill();c.lineWidth=1.3;c.strokeStyle='#1d211c';c.stroke();break;
         case 'a':ball(...off(Math.PI,5),R.a-1,'#2aa6d6','#17708f');ball(x,y,R.a-1,'#2aa6d6','#17708f');hb(...off(0,R.a+1.5));break;
         case 'p':ball(...off(Math.PI,4),4.6,'#e8343c');ball(...off(0,4),4.6,'#e8343c');hb(...off(Math.PI*.6,8));hb(...off(-Math.PI*.4,8));break;
@@ -120,8 +122,8 @@ function start(o,{bewaarVorige=true}={}){
 }
 function legenda(){const m=vat.model,o=m.opt;
   const item=(sw,t)=>`<span>${sw}${t}</span>`, sw=(bg,ex='')=>`<i class="pk" style="background:${bg};${ex}"></i>`;
-  $('#legenda').innerHTML=o.proef==='mg'?item(sw('#2aa6d6'),'zuurdeeltje')+item(sw(STOF[o.stof].kleur),STOF[o.stof].naam+'atoom')+item(sw('#fff','border-color:#4d8fe0'),'belletje waterstofgas')
-    :item(sw('#e8343c'),'waterstofperoxide')+item(sw('#5a3a22','border-radius:3px'),'bruinsteen (katalysator)')+item(sw('#fff','border-color:#4d8fe0'),'belletje zuurstofgas');}
+  $('#legenda').innerHTML=o.proef==='mg'?item(sw('#2aa6d6'),'zuurdeeltje')+item(sw(STOF[o.stof].kleur),STOF[o.stof].naam+'atoom')+item(sw('#fff','border-color:#4d8fe0'),'belletje waterstofgas')+item(sw('#f3a0a4','border-color:#9b5a5d'),'watermolecuul')
+    :item(sw('#e8343c'),'waterstofperoxide')+item(sw('#5a3a22','border-radius:3px'),'bruinsteen (katalysator)')+item(sw('#fff','border-color:#4d8fe0'),'belletje zuurstofgas')+item(sw('#f3a0a4','border-color:#9b5a5d'),'watermolecuul');}
 function tekenGraf(){
   const m=vat.model,T=60,Y=Math.max(m.totaal,(vat.vorig||[]).reduce((a,p)=>Math.max(a,p[1]),0)),x=t=>40+t/T*305,y=g=>140-g/Y*125;
   const lijn=pts=>pts.map(([t,g],i)=>`${i?'L':'M'}${x(Math.min(t,T)).toFixed(1)} ${y(g).toFixed(1)}`).join('');
@@ -131,7 +133,7 @@ function tekenGraf(){
   if(vat.vorig)s+=`<path class="vorig" d="${lijn(vat.vorig)}"/>`;
   s+=`<path class="nu" d="${lijn([...m.punten,[m.t,m.gas]])}"/>`;
   $('#graf').innerHTML=s;
-  $('#klok').textContent=`${Math.min(60,Math.floor(m.t))} s · ${m.gas} ${m.gas===1?'belletje':'belletjes'} gas`;
+  $('#klok').textContent=`${Math.min(60,Math.floor(m.t))} s · ${m.gas} ${m.gas===1?'belletje':'belletjes'} gas · ${TEMP[m.opt.temp].t}`;
   $('#graf').setAttribute('aria-label',`Grafiek: na ${Math.floor(m.t)} seconden ${m.gas} belletjes gas.${vat.vorig?' Stippellijn: de vorige meting ('+vat.vorigNaam+').':''}`);
 }
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
@@ -139,7 +141,7 @@ function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div cla
 /* ---------- tabbladen ---------- */
 let TAB='oefen';
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;
-  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));onTick=null;clearTimeout(speel);renderUitleg.gestart=false;render();});
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));onTick=null;clearTimeout(speel);renderUitleg.gestart=false;renderVrij.nieuw=true;render();});
 function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
 
 /* ============================================================
@@ -295,22 +297,26 @@ function renderVrij(){
         :seg('kat','Katalysator',[['geen','geen bruinsteen'],['weinig','spatelpunt'],['veel','theelepel']])+seg('conc','Concentratie',[['laag','laag'],['hoog','hoog']])}
       ${seg('temp','Temperatuur',[['koud','10 °C'],['kamer','20 °C'],['warm','40 °C']])}
     </div>
-    <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <label class="small" for="vpred">Voorspel eerst (mag ook overslaan). Kies daarna een andere instelling: de meting start meteen.</label>
     <select id="vpred"><option value="">Gaat het sneller of langzamer dan je vorige meting?</option><option value="sneller">sneller</option><option value="langzamer">langzamer</option><option value="gelijk">ongeveer even snel</option></select>
-    <div class="actions"><button type="button" class="btn" id="vstart">Start de meting</button></div>
+    <div class="actions"><button type="button" class="btn sec" id="vstart">Meet opnieuw</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div>
   </section>`;
   $('#left').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=Object.keys(b.dataset)[0];VO[k]=b.dataset[k];bewaar('instelling',VO);
-    if(k==='proef'){start(VO,{bewaarVorige:false});caption(naam(VO),'Nieuwe proef: er is nog geen vorige meting.');}renderVrij();});
-  $('#vstart').onclick=()=>{const voor=vat.model.opt.proef===VO.proef&&vat.model.t>1?{pts:vat.model.punten,n:naam(vat.model.opt)}:null,pred=$('#vpred').value;
+    const pred=$('#vpred').value;
+    if(k==='proef'){start(VO,{bewaarVorige:false});caption(naam(VO),'Nieuwe proef: er is nog geen vorige meting.');renderVrij();}
+    else{renderVrij();$('#vpred').value=pred;meet();$(`[data-${k}="${VO[k]}"]`)?.focus();}});
+  $('#vstart').onclick=meet;
+  if(renderVrij.nieuw){renderVrij.nieuw=false;if(naam(vat.model.opt)!==naam(VO)||vat.model.opt.proef!==VO.proef)start(VO,{bewaarVorige:false});caption(naam(VO),'Kies een andere instelling. Dan zie je meteen het verschil.');}
+}
+function meet(){const voor=vat.model.opt.proef===VO.proef&&vat.model.t>1?{pts:vat.model.punten,n:naam(vat.model.opt)}:null,pred=$('#vpred').value;
     start(VO);caption(naam(VO),voor?'Stippellijn: je vorige meting. Doorgetrokken lijn: deze meting.':'Kijk naar de grafiek: hoe steiler, hoe sneller.');
     const fb=$('#vfb');fb.className='fb info';fb.textContent='De meting loopt…';
     onTick=m=>{if(m.t<20)return;onTick=null;
       if(!voor){fb.textContent='Verander nu één ding en start opnieuw. Dan kun je vergelijken.';return;}
       const bij=(pts,t)=>{let g=0;for(const [tt,gg] of pts){if(tt<=t)g=gg;}return g;},a=m.gas,b=bij(voor.pts,m.t);
       const uit=a>b*1.3+1?'sneller':a<b/1.3-1?'langzamer':'gelijk';
-      fb.innerHTML=`Na ${Math.floor(m.t)} s: nu ${a} belletjes, vorige meting ${b}. Deze reactie gaat <b>${uit==='gelijk'?'ongeveer even snel':uit}</b>.${pred?(pred===uit?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):''}`;};};
-}
+      fb.innerHTML=`Na ${Math.floor(m.t)} s: nu ${a} belletjes, vorige meting ${b}. Deze reactie gaat <b>${uit==='gelijk'?'ongeveer even snel':uit}</b>.${pred?(pred===uit?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):''}`;};}
 
 /* ============================================================
    UITLEG: stap voor stap
@@ -318,10 +324,10 @@ function renderVrij(){
 const WALK=[
  {t:'1. Wat is reactiesnelheid?',p:'Reactiesnelheid is het tempo waarmee beginstoffen verdwijnen en reactieproducten ontstaan. Hier reageert magnesium met azijn. Er ontstaat waterstofgas: de belletjes. Hoe steiler de grafiek, hoe sneller de reactie.',o:{proef:'mg'}},
  {t:'2. Deeltjes moeten botsen',p:'Een reactie gebeurt als deeltjes tegen elkaar botsen. Alleen de atomen aan de buitenkant van het magnesium kunnen geraakt worden. Bij het gele kringetje ontstaat een belletje gas.',o:{proef:'mg'}},
- {t:'3. Verdelingsgraad',p:'Poeder heeft veel meer buitenkant dan een lint. Er zijn meer plekken om te botsen, dus de reactie gaat sneller. De stippellijn is de vorige meting met een lint.',o:{proef:'mg',verdeling:'poeder'},vorig:{proef:'mg'}},
- {t:'4. Concentratie',p:'In schoonmaakazijn zitten meer zuurdeeltjes in dezelfde ruimte dan in natuurazijn. Ze botsen vaker op het magnesium: de reactie gaat sneller.',o:{proef:'mg',conc:'hoog'},vorig:{proef:'mg'}},
- {t:'5. Temperatuur',p:'Bij 40 °C bewegen de deeltjes sneller dan bij 20 °C. Ze botsen vaker en harder: de reactie gaat sneller. In de kou gaat alles juist langzamer.',o:{proef:'mg',temp:'warm'},vorig:{proef:'mg'}},
- {t:'6. Soort stof',p:'IJzer reageert veel langzamer met azijn dan magnesium. Elke stof heeft zijn eigen snelheid. Daarom moet je bij de pomp ook de goede brandstof tanken.',o:{proef:'mg',stof:'fe'},vorig:{proef:'mg'}},
+ {t:'3. Verdelingsgraad',p:'Poeder bestaat uit losse korreltjes die door de vloeistof zweven. Elke korrel is helemaal buitenkant. Er zijn meer plekken om te botsen, dus de reactie gaat sneller. De stippellijn is de vorige meting met een lint.',o:{proef:'mg',verdeling:'poeder'},vorig:{proef:'mg'}},
+ {t:'4. Concentratie',p:'Azijn is vooral water. In schoonmaakazijn zitten meer zuurdeeltjes tussen de watermoleculen dan in natuurazijn. De zuurdeeltjes botsen vaker op het magnesium: de reactie gaat sneller.',o:{proef:'mg',conc:'hoog'},vorig:{proef:'mg'}},
+ {t:'5. Temperatuur',p:'Bij 40 °C bewegen de deeltjes ongeveer twee keer zo snel als bij 20 °C. Ze botsen vaker en harder: de reactie gaat sneller. In de kou gaat alles juist langzamer.',o:{proef:'mg',temp:'warm'},vorig:{proef:'mg'}},
+ {t:'6. Soort stof',p:'IJzer reageert veel langzamer met azijn dan magnesium. Je ziet andere atomen: grijze Fe in plaats van groene Mg. Elke stof heeft zijn eigen snelheid. Daarom moet je bij de pomp ook de goede brandstof tanken.',o:{proef:'mg',stof:'fe'},vorig:{proef:'mg'}},
  {t:'7. Katalysator',p:'Waterstofperoxide ontleedt vanzelf heel langzaam. Met bruinsteen gaat het snel: er ontstaat zuurstofgas. Het bruinsteen raakt niet op: tel maar, er blijven evenveel blokjes. Zo’n stof heet een katalysator.',o:{proef:'h2o2',kat:'veel'},vorig:{proef:'h2o2',kat:'geen'}},
  {t:'8. Voedsel bewaren',p:'Bederf komt door micro-organismen, zoals bacteriën. In de koelkast (laag) groeien ze langzamer, in de diepvries niet. Een hoge concentratie zout, suiker, zuur of alcohol remt ze. In een vacuümverpakking komt geen zuurstof.',o:{proef:'mg',temp:'koud'},vorig:{proef:'mg'}},
 ];
@@ -353,6 +359,7 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
   if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
 
 start({proef:'mg',verdeling:'poeder'},{bewaarVorige:false});
+renderVrij.nieuw=true;
 render();
 </script>
 <script src="../../terug.js" defer></script>

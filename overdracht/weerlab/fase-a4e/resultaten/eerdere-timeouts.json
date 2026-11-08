@@ -1,0 +1,76 @@
+{
+  "note": "Eerdere gelijktijdige runs, niet als geslaagd beschouwd; afzonderlijke hercontroles staan apart.",
+  "cases": [
+    {
+      "log": "a4e-live-browser-eerste.log",
+      "engine": "chromium",
+      "width": 1280,
+      "region": "amazone",
+      "error": "Page.wait_for_function: Timeout 60000ms exceeded."
+    },
+    {
+      "log": "a4e-live-browser-eerste.log",
+      "engine": "chromium",
+      "width": 1280,
+      "region": "sahara",
+      "error": "Page.wait_for_function: Timeout 60000ms exceeded."
+    },
+    {
+      "log": "a4e-live-browser-eerste.log",
+      "engine": "chromium",
+      "width": 1280,
+      "region": "griekenland",
+      "error": "Page.wait_for_function: Timeout 60000ms exceeded."
+    },
+    {
+      "log": "a4e-live-browser-eerste.log",
+      "engine": "chromium",
+      "width": 1280,
+      "region": "canada",
+      "error": "Page.wait_for_function: Timeout 60000ms exceeded."
+    },
+    {
+      "log": "a4e-live-browser-eerste.log",
+      "engine": "chromium",
+      "width": 1280,
+      "region": "groenland",
+      "error": "Page.wait_for_function: Timeout 60000ms exceeded."
+    },
+    {
+      "log": "a4e-lokaal-gelijktijdig.log",
+      "engine": "firefox",
+      "width": 390,
+      "region": "groenland",
+      "error": "Page.reload: Timeout 30000ms exceeded.\nCall log:\n  - waiting for navigation until \"load\"\n    - navigated to \"http://127.0.0.1:8796/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=groenland\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "log": "a4e-lokaal-gelijktijdig.log",
+      "engine": "firefox",
+      "width": 768,
+      "region": "amazone",
+      "error": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:8796/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=amazone\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "log": "a4e-lokaal-gelijktijdig.log",
+      "engine": "firefox",
+      "width": 768,
+      "region": "sahara",
+      "error": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:8796/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=sahara\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "log": "a4e-lokaal-gelijktijdig.log",
+      "engine": "firefox",
+      "width": 768,
+      "region": "griekenland",
+      "error": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:8796/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=griekenland\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    }
+  ]
+}

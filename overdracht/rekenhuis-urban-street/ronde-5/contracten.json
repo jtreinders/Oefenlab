@@ -1,0 +1,12 @@
+{
+  "basis": "3b9049f",
+  "ongewijzigd_sha256": {
+    "config.mjs": "6e1871408af213f3328d51654eac82dbe1e7dd19c99c474b21271c439e8e7eea",
+    "storage.mjs": "dd2e28c1fd22a00c65eebf0fffea560edb10cdc3879de082bcbee2f2be4e0db1",
+    "world.mjs": "6c8a400ac4b2213f52cba15aeed80fe9dd0432f6f352b0fc2146e80c757bd109",
+    "urban-review.mjs": "f03650691d4efae2ca1abba506620598e0356541e0137ddc4f011be47d25d2cc",
+    "rewards.mjs": "c096276ec1bf63f4d7d9193091b347a0741e4a3364d40e84b96caeec3e1305ec",
+    "results.mjs": "e85dafbae365c6d988ef6b8745bce6fceb2a91ce8c0d69d5cb3a9c82d8083c0f",
+    "assets/urban-trial/illustrations.json": "9910a7ac953ea23ad504443888b154aa8856284d91a16209a958ec1eddaa029c"
+  }
+}

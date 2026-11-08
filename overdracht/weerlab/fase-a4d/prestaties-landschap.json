@@ -1,0 +1,182 @@
+[
+  {
+    "cold_ms": 1307.3999999999069,
+    "warm_ms": 0.10000000009313226,
+    "decode_ms": 112.19999999995343,
+    "layers": {
+      "lucht": 3.1000000000931323,
+      "relief": 502.20000000018626,
+      "water": 191.30000000004657,
+      "vegetatie": 338.10000000009313,
+      "bodem": 3.8999999999068677
+    },
+    "encode_ms": 224,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "concurrent_same": false,
+    "heap": 37868455,
+    "heap_after_gc": 15436618,
+    "run": 1,
+    "version": "baseline",
+    "browser_rss_bytes": 587624448,
+    "browser_version": "156.0.8078.79"
+  },
+  {
+    "cold_ms": 1120.2000000001863,
+    "warm_ms": 0,
+    "decode_ms": 82.5999999998603,
+    "layers": {
+      "lucht": 3.300000000046566,
+      "relief": 465.5,
+      "water": 159.39999999990687,
+      "vegetatie": 298.5999999998603,
+      "bodem": 3.6000000000931323
+    },
+    "encode_ms": 177.5,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "concurrent_same": true,
+    "heap": 36542867,
+    "heap_after_gc": 15437154,
+    "run": 2,
+    "version": "actueel",
+    "browser_rss_bytes": 590311424,
+    "browser_version": "156.0.8078.79"
+  },
+  {
+    "cold_ms": 1152.6000000000931,
+    "warm_ms": 0.09999999986030161,
+    "decode_ms": 83.19999999995343,
+    "layers": {
+      "lucht": 3,
+      "relief": 445.30000000004657,
+      "water": 182.5999999998603,
+      "vegetatie": 311,
+      "bodem": 3.4000000001396984
+    },
+    "encode_ms": 191.10000000009313,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "concurrent_same": false,
+    "heap": 37914159,
+    "heap_after_gc": 15436910,
+    "run": 3,
+    "version": "baseline",
+    "browser_rss_bytes": 590962688,
+    "browser_version": "156.0.8078.79"
+  },
+  {
+    "cold_ms": 1148.1999999999534,
+    "warm_ms": 0.10000000009313226,
+    "decode_ms": 96.19999999995343,
+    "layers": {
+      "lucht": 2.5,
+      "relief": 464.5999999998603,
+      "water": 172.80000000004657,
+      "vegetatie": 312,
+      "bodem": 4.600000000093132
+    },
+    "encode_ms": 180.40000000037253,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "concurrent_same": true,
+    "heap": 37217599,
+    "heap_after_gc": 15436538,
+    "run": 4,
+    "version": "actueel",
+    "browser_rss_bytes": 591179776,
+    "browser_version": "156.0.8078.79"
+  },
+  {
+    "cold_ms": 1010.8000000000466,
+    "warm_ms": 0,
+    "decode_ms": 69.4000000001397,
+    "layers": {
+      "lucht": 2,
+      "relief": 401.0999999998603,
+      "water": 149.10000000009313,
+      "vegetatie": 280.30000000004657,
+      "bodem": 3.5
+    },
+    "encode_ms": 162.30000000004657,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "concurrent_same": false,
+    "heap": 37026239,
+    "heap_after_gc": 15436850,
+    "run": 5,
+    "version": "baseline",
+    "browser_rss_bytes": 590172160,
+    "browser_version": "156.0.8078.79"
+  },
+  {
+    "cold_ms": 1205.2999999998137,
+    "warm_ms": 0,
+    "decode_ms": 75.9000000001397,
+    "layers": {
+      "lucht": 3.6000000000931323,
+      "relief": 469.0999999998603,
+      "water": 198,
+      "vegetatie": 338.5999999998603,
+      "bodem": 2.9000000001396984
+    },
+    "encode_ms": 181.8000000002794,
+    "hashes": {
+      "lucht": "0f25636168ba365354b31efdc0ad7a6907e2295a162f9746d2ffdcbb2f0527f0",
+      "zee": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "relief": "dd716af00280de07a682b351d6d80d5e5331b5f9b87df4eaabb5fcd3c080cd5b",
+      "kust": "ed0679bfdfe051d19580729a90c26bccae34f89bcb0417f370714e59459cc388",
+      "water": "23b8f8a864ec978ec4411544d11fa7422d7145f2269e14f5d999099957ea8548",
+      "vegetatie": "3b17136016e169c92a3542d710d247b69521e548e492ba1420a372ad5c8df3a2",
+      "bodem": "916bc4380fc067c3670313d99c38deaba97be0049d9e2f1e17fd3e48c98e7b6f"
+    },
+    "same": true,
+    "concurrent_same": true,
+    "heap": 37354047,
+    "heap_after_gc": 15436810,
+    "run": 6,
+    "version": "actueel",
+    "browser_rss_bytes": 591527936,
+    "browser_version": "156.0.8078.79"
+  }
+]

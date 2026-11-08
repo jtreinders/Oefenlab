@@ -1,0 +1,372 @@
+{
+  "base": "https://jtreinders.nl",
+  "complete": false,
+  "utc": "2026-11-06T19:04:58Z",
+  "checks": [
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 390,
+      "region": "amazone",
+      "render_ms": 6943,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 390,
+      "region": "sahara",
+      "render_ms": 4061,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 390,
+      "region": "griekenland",
+      "render_ms": 8100,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 390,
+      "region": "canada",
+      "render_ms": 7498,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 390,
+      "region": "groenland",
+      "render_ms": 4363,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 768,
+      "region": "amazone",
+      "render_ms": 6539,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 768,
+      "region": "sahara",
+      "render_ms": 3817,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 768,
+      "region": "griekenland",
+      "render_ms": 5788,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 768,
+      "region": "canada",
+      "render_ms": 7747,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 768,
+      "region": "groenland",
+      "render_ms": 4934,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 1280,
+      "region": "amazone",
+      "render_ms": 4807,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 1280,
+      "region": "sahara",
+      "render_ms": 3726,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 1280,
+      "region": "griekenland",
+      "render_ms": 6153,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 1280,
+      "region": "canada",
+      "render_ms": 10002,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "browser": "156.0.8078.79",
+      "width": 1280,
+      "region": "groenland",
+      "render_ms": 4327,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "route": "atlas/normaal/landschap/canada-maand",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "route": "opslagfout",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "route": "opslagfout",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "amazone",
+      "render_ms": 9545,
+      "ok": true,
+      "parity_days": 30
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.5",
+      "width": 390,
+      "region": "sahara",
+      "render_ms": 5223,
+      "ok": true,
+      "parity_days": 30
+    }
+  ],
+  "failures": [
+    {
+      "engine": "firefox",
+      "width": 390,
+      "region": "amazone",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=amazone\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "region": "sahara",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=sahara\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "region": "griekenland",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=griekenland\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "region": "canada",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=canada\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "region": "groenland",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=groenland\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "route": "historisch",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html\", waiting until \"load\"\n"
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "region": "amazone",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=amazone\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "region": "sahara",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=sahara\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "region": "griekenland",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=griekenland\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "region": "canada",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=canada\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "region": "groenland",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=groenland\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "route": "historisch",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html\", waiting until \"load\"\n"
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "region": "amazone",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=amazone\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "region": "sahara",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=sahara\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "region": "griekenland",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=griekenland\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "region": "canada",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=canada\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "region": "groenland",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=groenland\", waiting until \"load\"\n",
+      "console": [],
+      "http": []
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "route": "historisch",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html\", waiting until \"load\"\n"
+    },
+    {
+      "engine": "firefox",
+      "route": "opslagfout",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=sahara\", waiting until \"load\"\n"
+    },
+    {
+      "engine": "firefox",
+      "route": "opslagfout",
+      "error": "Page.goto: SEC_ERROR_UNKNOWN_ISSUER\nCall log:\n  - navigating to \"https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html?proef=waterbalans#regio=sahara\", waiting until \"load\"\n"
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "region": "griekenland",
+      "error": "Page.wait_for_function: Timeout 60000ms exceeded.",
+      "console": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "http": [
+        {
+          "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/regiobeeld.js",
+          "status": 503
+        },
+        {
+          "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/sneeuw.js",
+          "status": 503
+        },
+        {
+          "url": "https://jtreinders.nl/aardrijkskunde/weerlab/klimaatnormalen.js",
+          "status": 503
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "region": "canada",
+      "error": "Page.wait_for_function: Timeout 60000ms exceeded.",
+      "console": [],
+      "http": []
+    }
+  ],
+  "unavailable": []
+}

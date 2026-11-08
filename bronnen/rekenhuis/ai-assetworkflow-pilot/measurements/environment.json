@@ -1,0 +1,7 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "pillow": "13.0.0",
+  "blender": "Blender 4.3.2",
+  "baseCommit": "e37508a9a08e927c213faf0159a2623eafbd480c"
+}

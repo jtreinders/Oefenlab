@@ -1,0 +1,168 @@
+{
+  "generator": "chair-pilot-1.0",
+  "blender": "4.3.2",
+  "samples": 96,
+  "seed": 117,
+  "renderSettings": {
+    "adaptive": true,
+    "adaptiveThreshold": 0.03,
+    "minimumSamples": 8,
+    "denoiser": false,
+    "viewTransform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.5,
+    "transparentFilm": true,
+    "threadsCommand": 3
+  },
+  "engine": "CYCLES CPU",
+  "sourceSize": [
+    1280,
+    1280
+  ],
+  "logicalSize": [
+    320,
+    320
+  ],
+  "anchor": [
+    160,
+    180
+  ],
+  "floorCenter": [
+    160,
+    200
+  ],
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "camera": {
+    "position": [
+      6.0,
+      -6.0,
+      5.476329803466797
+    ],
+    "rotation": [
+      1.0471975803375244,
+      4.647866092000186e-09,
+      0.7853982448577881
+    ],
+    "orthoScale": 4,
+    "groundRatio": 2
+  },
+  "objectScale": [
+    0.9,
+    0.9,
+    0.9
+  ],
+  "lighting": "stationary key/fill/rim; raytraced AO contact receiver, distance .18, opacity .65; no cast room shadow",
+  "projectionBasis": {
+    "origin": [
+      160.00005722045898,
+      200.00003814697266
+    ],
+    "x": [
+      216.568603515625,
+      228.28431129455566
+    ],
+    "y": [
+      216.568603515625,
+      171.7157745361328
+    ]
+  },
+  "buildSeconds": 0.4473733049999282,
+  "views": [
+    {
+      "rotation": 0,
+      "radians": 0.0,
+      "floorCenter": [
+        160.000057,
+        200.000038
+      ],
+      "camera": {
+        "position": [
+          6.0,
+          -6.0,
+          5.476329803466797
+        ],
+        "rotation": [
+          1.0471975803375244,
+          4.647866092000186e-09,
+          0.7853982448577881
+        ],
+        "orthoScale": 4.0
+      },
+      "renderSeconds": 20.42762493300006
+    },
+    {
+      "rotation": 1,
+      "radians": -1.5707963267948966,
+      "floorCenter": [
+        160.000057,
+        200.000038
+      ],
+      "camera": {
+        "position": [
+          6.0,
+          -6.0,
+          5.476329803466797
+        ],
+        "rotation": [
+          1.0471975803375244,
+          4.647866092000186e-09,
+          0.7853982448577881
+        ],
+        "orthoScale": 4.0
+      },
+      "renderSeconds": 19.907630736999863
+    },
+    {
+      "rotation": 2,
+      "radians": -3.141592653589793,
+      "floorCenter": [
+        160.000057,
+        200.000038
+      ],
+      "camera": {
+        "position": [
+          6.0,
+          -6.0,
+          5.476329803466797
+        ],
+        "rotation": [
+          1.0471975803375244,
+          4.647866092000186e-09,
+          0.7853982448577881
+        ],
+        "orthoScale": 4.0
+      },
+      "renderSeconds": 19.644760441000017
+    },
+    {
+      "rotation": 3,
+      "radians": -4.71238898038469,
+      "floorCenter": [
+        160.000057,
+        200.000038
+      ],
+      "camera": {
+        "position": [
+          6.0,
+          -6.0,
+          5.476329803466797
+        ],
+        "rotation": [
+          1.0471975803375244,
+          4.647866092000186e-09,
+          0.7853982448577881
+        ],
+        "orthoScale": 4.0
+      },
+      "renderSeconds": 20.688460404999887
+    }
+  ]
+}

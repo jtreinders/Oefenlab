@@ -32,10 +32,10 @@ function siteNav(){ const S=window.SITE_NAV; if(!S) return ''; return `<nav clas
 
 /* ---------- VRIJ PROBEREN ---------- */
 function renderVerken(){ vplay(null);
-  const L=curPart(), [fn,d]=LABFN[L.id]||[labMeng,''];
+  const L=curPart(), [fn,d]=LABFN[L.id]||LABFN[ONDER_ALIAS[L.id]]||[labMeng,''];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><div class="parthead"><h2>Vrij proberen</h2>${partSelect()}</div>
     <p style="margin:0"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>
-    <div id="labui" style="display:grid;gap:12px"></div><div class="actions golinks">${crossLinks(L,'verken')}</div>${moreLinks(L.id)}</section>${bottomNav()}`;
+    <div id="labui" style="display:grid;gap:12px"></div><div class="actions golinks">${crossLinks(L,'verken')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}</section>${bottomNav()}`;
   $('#partsel').onchange=e=>{ setCur(e.target.value); renderVerken(); };
   wireGo(left); wireNav(); fn($('#labui'));
 }
@@ -49,7 +49,7 @@ const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l1
 function vplay(state){ const b=$('#vplay'); if(!b) return; if(!state){ b.hidden=true; return; } b.hidden=false; b.dataset.state=state; b.innerHTML=ICON[state];
   const lab={play:'Uitleg afspelen',pause:'Pauze',replay:'Uitleg opnieuw afspelen'}[state]; b.setAttribute('aria-label',lab); b.title=lab; }
 function renderUitleg(){
-  const L=curPart(), W=buildWalks(), steps=W[L.id]||[]; const n=steps.length; STAP.i=Math.max(0,Math.min(STAP.i||0,n-1)); saveJ(APPID+'-stap',STAP);
+  const L=curPart(), W=buildWalks(), steps=W[L.id]||W[ONDER_ALIAS[L.id]]||(EXTRA_WALKS[L.id]?EXTRA_WALKS[L.id]():[]); const n=steps.length; STAP.i=Math.max(0,Math.min(STAP.i||0,n-1)); saveJ(APPID+'-stap',STAP);
   const i=STAP.i, s=steps[i]; let st=0; for(let k=i;k>=0;k--) if(steps[k].clr||k===0){ st=k; break; }
   const lines=steps.slice(st,i+1).flatMap((x,k)=>[].concat(x.c||[]).map(c=>({c,now:st+k===i})));
   const last=i===n-1;
@@ -59,8 +59,8 @@ function renderUitleg(){
      <div aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}</span></h3><p class="stappar">${s.p}</p></div>
      <div class="actions stapnav"><button class="btn sec" id="sprev" type="button" ${i===0?'disabled':''}>◀ Vorige</button><button class="btn" id="snext" type="button" ${last?'disabled':''}>Volgende ▶</button></div>
      <p class="small" style="margin:0">Met de knop rechtsboven in het beeld speel je de hele uitleg achter elkaar af. Pijltjestoetsen werken ook.</p>
-     ${last?`<div class="fb good" style="margin:0"><b>Klaar met de uitleg.</b> Probeer het nu zelf of ga oefenen.</div><div class="actions golinks">${crossLinks(L,'uitleg-end')}</div>${moreLinks(L.id)}`:`<div class="actions golinks">${crossLinks(L,'uitleg')}</div>`}</section>
-   ${SAMV[L.id]?`<details class="card sam" ${loadJ(APPID+'-samopen',0)?'open':''}><summary><b>Samenvatting</b> <span class="small">alles van dit onderdeel op een rij</span></summary><div class="uitleg" style="display:grid;gap:8px;margin-top:8px">${SAMV[L.id]()}</div></details>`:''}
+     ${last?`<div class="fb good" style="margin:0"><b>Klaar met de uitleg.</b> Probeer het nu zelf of ga oefenen.</div><div class="actions golinks">${crossLinks(L,'uitleg-end')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}`:`<div class="actions golinks">${crossLinks(L,'uitleg')}</div>`}</section>
+   ${SAMV[ONDER_ALIAS[L.id]||L.id]?`<details class="card sam" ${loadJ(APPID+'-samopen',0)?'open':''}><summary><b>Samenvatting</b> <span class="small">alles van dit onderdeel op een rij</span></summary><div class="uitleg" style="display:grid;gap:8px;margin-top:8px">${SAMV[ONDER_ALIAS[L.id]||L.id]()}</div></details>`:''}
    ${bottomNav()}`;
   $('#partsel').onchange=e=>{ stopStap(); setCur(e.target.value); renderUitleg(); };
   left.querySelectorAll('.dot2').forEach(b=>b.onclick=()=>{ stopStap(); STAP.i=+b.dataset.k; renderUitleg(); });
@@ -68,7 +68,7 @@ function renderUitleg(){
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
-  const v=s.v(); const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  const v=s.v(); if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);

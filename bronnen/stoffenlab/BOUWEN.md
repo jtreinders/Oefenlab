@@ -22,6 +22,8 @@ Nodig: Python 3. Voor de tests ook Node met Playwright en Chromium.
 - **Uitleg-stappen**: `buildWalks()`. Die wordt per bestand uitgebreid, onder meer in `rekenen.js` en `deel3d.js`.
 - **Samenvattingen**: `SAMV`.
 - **Vrij proberen**: `LABFN[id]`.
+- **Afbeeldingenbibliotheek** (`site/afbeeldingen/`): welke labs de stijl en `koppelingen.js` laden staat in `AFB_CSS` en `AFB_JS` in `build.py`; de lege plekken onder het beeld maakt `toonAfbeeldingen()` in `src/core.js`. Het blok met atoomvoorbeelden van het Deeltjeslab staat in `ATOOMVOORBEELDEN` in `build.py`.
+- **Let op:** pas nooit alleen de html in `site/` aan. Verander de bron en bouw opnieuw; anders gaat je wijziging bij de volgende bouw verloren.
 
 ## Bouwen
 
@@ -53,3 +55,35 @@ NODE_PATH=$(npm root -g) node tests/t13.js meetlab        # telefoonbreedte, hor
   python3 -m http.server 8765
   ```
   Draai daarna `tests/shot3d.js`. Chromium heeft software-WebGL nodig (`--use-gl=swiftshader`).
+
+## Vangnet: bestaande vragen blijven gelijk
+
+`tests/vangnet.cjs` legt van elk onderdeel (vmbo en havo/vwo, alle drie de hulpstanden) een vaste reeks
+vragen vast in `tests/vangnet/`. Draai het na elke wijziging aan de bron en de herbouw:
+
+```sh
+node bronnen/stoffenlab/tests/vangnet.cjs
+```
+
+Faalt het, dan is een bestaande vraag veranderd. Dat mag alleen met akkoord van JT; leg daarna opnieuw
+vast met `--bijwerken`. Nieuwe niveaus en nieuwe onderdelen tellen niet mee. Duur: een paar seconden.
+
+## Niveau onderbouw (Stoffenlab)
+
+Het Stoffenlab heeft drie niveaus: **onderbouw | vmbo | havo/vwo**. De onderbouw volgt Nova NaSk 1-2 vmbo-KGT
+hoofdstuk 2 *Stoffen*. Een onderdeel met de tag `:o` in `apps.js` hoort alleen bij de onderbouw.
+
+- Onderbouw-onderdelen die een vmbo-onderdeel hergebruiken staan in `ONDER_ALIAS` (core.js), bijvoorbeeld
+  `orho → rho`. Ze krijgen dezelfde opgaven (altijd met niveau `vmbo`), hetzelfde Vrij proberen en dezelfde Uitleg.
+  Eigen titels of beschrijvingen zet je in `ONDER_TEKST`.
+- Nieuwe onderdelen die alleen bij de onderbouw horen, staan in `src/onderbouw.js` (opgaven in `GEN`, Vrij proberen
+  in `LABFN`, Uitleg in `EXTRA_WALKS`).
+- De niveauknop *onderbouw* verschijnt alleen in een lab met `:o`-onderdelen. Voortgang staat apart (`PROG.onder`).
+- Het vangnet (`tests/vangnet.cjs`) bewaakt dat vmbo en havo/vwo gelijk blijven.
+
+### Niveau uit de link
+
+`?niveau=onder|vmbo|havo` kiest het niveau bij openen (en bewaart het). Zo linken *Zo leer je dit*
+(`lab=stoffenlab-onderbouw`) en de oude Stoffenonderzoekslab-link naar de onderbouw. De knop
+*Zo leer je dit* wijst bij onderbouw naar `leren/index.html?lab=stoffenlab-onderbouw`, anders naar `lab=stoffenlab`
+(zie `paintNiv()` in `src/core.js`).

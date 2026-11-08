@@ -1,0 +1,36 @@
+{
+  "startedUTC": "2026-11-07T21:46:18+00:00",
+  "completedResearchCheckpointUTC": "2026-11-07T22:10:25.628895+00:00",
+  "measuredWallSeconds": 1447.628895,
+  "definition": "Repositorywerk vanaf git-initialisatie tot complete lokale onderzoeksoplevering; inclusief ophalen, renderwachttijd, herwerk, tests, screenshots en rapportage. Geen menselijke actieve uren. Opstart vóór git en latere push/CI niet inbegrepen.",
+  "stagesUTC": [
+    {
+      "name": "Repository ophalen",
+      "start": "21:46:18",
+      "end": "21:51:18"
+    },
+    {
+      "name": "Brononderzoek en nulmeting",
+      "start": "21:51:18",
+      "end": "21:53:40"
+    },
+    {
+      "name": "Model, materiaal, schaduw en projectieherwerk",
+      "start": "21:53:40",
+      "end": "22:03:12"
+    },
+    {
+      "name": "Herbouw, PNG-verpakking, browser, metingen en rapportage",
+      "start": "22:03:12",
+      "end": "22:10:25"
+    }
+  ],
+  "rework": [
+    "Denoiser niet beschikbaar: expliciet uitgeschakeld",
+    "Uniforme schaal .9; rood matter; shadow catcher vervangen door lokaal AO-contact",
+    "Camerarichtpunt gecorrigeerd na echte validatorfout",
+    "Volatiele Blender PNG-metadata verliesloos genormaliseerd na mislukte bytevergelijking"
+  ],
+  "render4Seconds": 80.66847651599983,
+  "export20Seconds": 23.954195546999927
+}

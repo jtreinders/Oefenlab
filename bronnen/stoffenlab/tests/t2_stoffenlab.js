@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
  await p.goto('file:///home/claude/stoffenlab/out/los/stoffenlab.html');
  await p.evaluate(()=>localStorage.setItem('stoffenlab-geenvoorspelling','1'));
  const dir='/home/claude/shots'; require('fs').mkdirSync(dir,{recursive:true});
- for(const niv of ['vmbo','havo']){
+ for(const niv of ['onder','vmbo','havo']){
   await p.evaluate(n=>{localStorage.setItem('stoffenlab-niveau',JSON.stringify(n));},niv);
   await p.reload(); await p.waitForTimeout(500);
   const ids=await p.evaluate(n=>SL.LEVELS.filter(l=>l.niv.includes(n)).map(l=>l.id),niv);

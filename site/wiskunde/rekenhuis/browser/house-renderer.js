@@ -3,7 +3,7 @@ import {resolveVisual} from './visual-resolver.js';
 import {product} from './config.js';
 import {project,footprint} from './world.js';
 import {orderedInstances,floorPolygon} from './renderer.js';
-import {roomShell} from './room-shell.js';
+import {roomShell,presentationRoom} from './room-shell.js';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function floorBounds(world,floorId){
  const rooms=world.rooms.filter(r=>r.floorId===floorId),points=rooms.flatMap(r=>[[r.x,r.y],[r.x+r.width,r.y],[r.x+r.width,r.y+r.depth],[r.x,r.y+r.depth]].map(([x,y])=>project(x,y)));
@@ -15,7 +15,7 @@ export function floorContent(state,prefix='house',profile='standard'){
  let content='';
  for(const [index,r]of rooms.entries()){
   const dx=(r.x-r.y)*40,dy=(r.x+r.y)*20,inventory=state.inventory.filter(i=>i.placement?.roomId===r.id);
-  content+=`<g transform="translate(${dx} ${dy})" class="house-room" data-rendered-room="${escape(r.id)}">${roomShell(r,state.world,prefix+'-'+index,profile)}`;
+  content+=`<g transform="translate(${dx} ${dy})" class="house-room" data-rendered-room="${escape(r.id)}">${roomShell(presentationRoom(r,profile),state.world,prefix+'-'+index,profile)}`;
   for(const i of orderedInstances(inventory)){const item=product(i.catalogId),p=i.placement,o=project(p.x,p.y),v=resolveVisual(item,p.rotation,profile);content+=`<image href="${v.href}" x="${o.x-v.anchor.x}" y="${o.y-v.anchor.y}" width="${v.size.width}" height="${v.size.height}" pointer-events="none"/>`;}
   content+=`</g>`;
  }

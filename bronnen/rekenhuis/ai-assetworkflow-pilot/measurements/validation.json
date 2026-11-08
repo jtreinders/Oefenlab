@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "assets": 72,
+  "checks": [
+    "file and decoded SHA",
+    "bbox alpha 30%",
+    "640x640",
+    "full transparent border",
+    "nonempty alpha",
+    "embedded sRGB",
+    "lossless visible RGBA WebP",
+    "four unique views"
+  ],
+  "semanticAcceptance": false,
+  "remaining": [
+    "AI geometric pivot",
+    "exact quarter-turns",
+    "physical scale",
+    "part identity"
+  ]
+}

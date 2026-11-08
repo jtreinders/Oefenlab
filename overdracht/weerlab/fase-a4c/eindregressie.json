@@ -1,0 +1,66 @@
+{
+  "normaal": {
+    "geslaagd": 20,
+    "fouten": [],
+    "ontbrekend": [],
+    "extern": []
+  },
+  "proef": {
+    "geslaagd": 16,
+    "fouten": [],
+    "ontbrekend": [],
+    "extern": []
+  },
+  "a3": {
+    "geslaagd": 9,
+    "fouten": [],
+    "ontbrekend": [],
+    "extern": []
+  },
+  "a31": {
+    "geslaagd": 4,
+    "fouten": [],
+    "ontbrekend": [],
+    "extern": []
+  },
+  "wereld": {
+    "geslaagd": 4,
+    "fouten": [],
+    "ontbrekend": [],
+    "extern": []
+  },
+  "regio": {
+    "checks": 18,
+    "failures": 0,
+    "skipped": 2
+  },
+  "onderzoek": {
+    "combinaties": 6,
+    "opslagfoutpaden": 2
+  },
+  "opdrachten": {
+    "uitvoeringen": 36
+  },
+  "seizoenen": {
+    "combinaties": 18
+  },
+  "vergelijken": {
+    "combinaties": 30
+  },
+  "feedbackherstel": {
+    "breedtes": [
+      390,
+      768,
+      1280
+    ],
+    "geslaagd": true
+  },
+  "pixels": {
+    "lagen": 70,
+    "fallbacklagen": 7,
+    "bytegelijk": true,
+    "LRU4": true,
+    "herstel_na_fout": true,
+    "gedeelde_opbouw": true
+  }
+}

@@ -1,0 +1,637 @@
+{
+  "main": "7554cfc750b6012c180f74caa01724ca1ca87ec7",
+  "utc": "2026-11-06T18:18:17Z",
+  "base": "https://jtreinders.nl/",
+  "files": [
+    {
+      "path": "aardrijkskunde/weerlab/app.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/app.js",
+      "seconds": 0.803,
+      "bytes": 9697,
+      "sha256": "a4bc8078a6f249a13496e01c210b2e8c65862b4694793577c61bc9346cb0125c",
+      "local_sha256": "a4bc8078a6f249a13496e01c210b2e8c65862b4694793577c61bc9346cb0125c",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/amazone-sprites.png",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/amazone-sprites.png",
+      "seconds": 2.032,
+      "bytes": 841930,
+      "sha256": "9c8487ec7a75390fe72d233582f2e3890045bb685892b856c14b3dc51fda8251",
+      "local_sha256": "9c8487ec7a75390fe72d233582f2e3890045bb685892b856c14b3dc51fda8251",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/begroeiing-atlas.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/begroeiing-atlas.webp",
+      "seconds": 2.007,
+      "bytes": 800880,
+      "sha256": "18f275d5685c04a5977794fdaa86d10fcd960b8b3a7b9942f5586c5834f2aeed",
+      "local_sha256": "18f275d5685c04a5977794fdaa86d10fcd960b8b3a7b9942f5586c5834f2aeed",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/bodem.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/bodem.webp",
+      "seconds": 2.002,
+      "bytes": 290672,
+      "sha256": "822b1e84024950d769ae47bd766f60c93557e3b6ea770382933bcbd15b36cdbc",
+      "local_sha256": "822b1e84024950d769ae47bd766f60c93557e3b6ea770382933bcbd15b36cdbc",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/lucht.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/lucht.webp",
+      "seconds": 0.798,
+      "bytes": 18088,
+      "sha256": "f816e361eb7b3554c8d902e1036261dbdde3741178a32e6a9a2ff8d6edb924fd",
+      "local_sha256": "f816e361eb7b3554c8d902e1036261dbdde3741178a32e6a9a2ff8d6edb924fd",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/regen.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/regen.webp",
+      "seconds": 0.858,
+      "bytes": 2714,
+      "sha256": "ec7482b9c248d714f9898482892d4e2a2405a6d276dd8af12b9b24418ab0e29f",
+      "local_sha256": "ec7482b9c248d714f9898482892d4e2a2405a6d276dd8af12b9b24418ab0e29f",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/relief-3000.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/relief-3000.webp",
+      "seconds": 0.454,
+      "bytes": 137236,
+      "sha256": "da4c06c302fb141412ccdc67875ab8003f81095987dab9192fbd0ec26163f78b",
+      "local_sha256": "da4c06c302fb141412ccdc67875ab8003f81095987dab9192fbd0ec26163f78b",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/relief-500.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/relief-500.webp",
+      "seconds": 0.261,
+      "bytes": 30038,
+      "sha256": "ed6caa647a725ac5404f3a6b96d859e85fa9bf342e792181aada241ac0098a6d",
+      "local_sha256": "ed6caa647a725ac5404f3a6b96d859e85fa9bf342e792181aada241ac0098a6d",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/relief-gematigd.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/relief-gematigd.webp",
+      "seconds": 0.601,
+      "bytes": 385590,
+      "sha256": "01d8cf4abe5df4c2fb05f09f6338cf76522a730ff56931c231b8623b1f182d9a",
+      "local_sha256": "01d8cf4abe5df4c2fb05f09f6338cf76522a730ff56931c231b8623b1f182d9a",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/sneeuw.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/sneeuw.webp",
+      "seconds": 0.327,
+      "bytes": 3112,
+      "sha256": "2c121275393e8c0e1d83a1c32749d953e63628b101534950b4b3a8d0cbdc62e8",
+      "local_sha256": "2c121275393e8c0e1d83a1c32749d953e63628b101534950b4b3a8d0cbdc62e8",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/vegetatie-3000.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/vegetatie-3000.webp",
+      "seconds": 0.324,
+      "bytes": 71628,
+      "sha256": "4e3b4a6731b8c02a963e7df792da422cddf40f32a15d20ed30d109cc910dd006",
+      "local_sha256": "4e3b4a6731b8c02a963e7df792da422cddf40f32a15d20ed30d109cc910dd006",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/vegetatie-500.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/vegetatie-500.webp",
+      "seconds": 0.481,
+      "bytes": 47170,
+      "sha256": "99254ec5905b7dd643946bc0a7cf648c7fcb27fb5a8c33e230f6d90743687588",
+      "local_sha256": "99254ec5905b7dd643946bc0a7cf648c7fcb27fb5a8c33e230f6d90743687588",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/water-3000.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/water-3000.webp",
+      "seconds": 0.534,
+      "bytes": 48816,
+      "sha256": "74c82407c8e43203454701a83d12e2b8c5b28f91b67f37d978846183f5fc3fc5",
+      "local_sha256": "74c82407c8e43203454701a83d12e2b8c5b28f91b67f37d978846183f5fc3fc5",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/water-500.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/water-500.webp",
+      "seconds": 0.557,
+      "bytes": 48816,
+      "sha256": "74c82407c8e43203454701a83d12e2b8c5b28f91b67f37d978846183f5fc3fc5",
+      "local_sha256": "74c82407c8e43203454701a83d12e2b8c5b28f91b67f37d978846183f5fc3fc5",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/wereld-klimaat.png",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/wereld-klimaat.png",
+      "seconds": 0.231,
+      "bytes": 16923,
+      "sha256": "4ea75a53af120752d07798225d452c8a4806ea70baab7cb39269d3d0410bccc6",
+      "local_sha256": "4ea75a53af120752d07798225d452c8a4806ea70baab7cb39269d3d0410bccc6",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/wereld-neerslag.png",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/wereld-neerslag.png",
+      "seconds": 0.258,
+      "bytes": 2305,
+      "sha256": "ae408c57708115c16c4608c7a8d0a7c9de4a536d5b8432e3db2497ec26083e00",
+      "local_sha256": "ae408c57708115c16c4608c7a8d0a7c9de4a536d5b8432e3db2497ec26083e00",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/wolk.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/wolk.webp",
+      "seconds": 0.302,
+      "bytes": 26262,
+      "sha256": "cd8f7f654dbf362199dcf41ecfe57ec20b332ab73798215d0ed10639f1c3f0a1",
+      "local_sha256": "cd8f7f654dbf362199dcf41ecfe57ec20b332ab73798215d0ed10639f1c3f0a1",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets/zee-kust.webp",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets/zee-kust.webp",
+      "seconds": 0.564,
+      "bytes": 26182,
+      "sha256": "2aab37b909098544547f84eb4c9f7ec85c8a1825f5a3be08f7dbe865a146704c",
+      "local_sha256": "2aab37b909098544547f84eb4c9f7ec85c8a1825f5a3be08f7dbe865a146704c",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/assets.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/assets.js",
+      "seconds": 0.235,
+      "bytes": 2919,
+      "sha256": "7db3a8223f9728674b36ebe3035a3cac8372e2bead5d74cf87ab9fd74d55946b",
+      "local_sha256": "7db3a8223f9728674b36ebe3035a3cac8372e2bead5d74cf87ab9fd74d55946b",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/illustratie.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/illustratie.js",
+      "seconds": 0.311,
+      "bytes": 7809,
+      "sha256": "97a28625fd1e8fea8343b24c7dda4826549e66bcda8186f3e8275b134b265584",
+      "local_sha256": "97a28625fd1e8fea8343b24c7dda4826549e66bcda8186f3e8275b134b265584",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/klimaatprofielen.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/klimaatprofielen.js",
+      "seconds": 0.385,
+      "bytes": 1643,
+      "sha256": "7e54e6d4f33fad999c6b25aa9d00807b751cea368ccd9cb258d4ebae189f1116",
+      "local_sha256": "7e54e6d4f33fad999c6b25aa9d00807b751cea368ccd9cb258d4ebae189f1116",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/landschap.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/landschap.js",
+      "seconds": 0.252,
+      "bytes": 12017,
+      "sha256": "9e14fb5140ce572ca8bc446a5da4d072fcc3a521e53a5bf5d671a7d17dd0e24c",
+      "local_sha256": "9e14fb5140ce572ca8bc446a5da4d072fcc3a521e53a5bf5d671a7d17dd0e24c",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/modeladapter.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/modeladapter.js",
+      "seconds": 0.349,
+      "bytes": 1694,
+      "sha256": "4c7b977fe778f306f4d94ec1232813661157e1af2263b5019724219b2e965c52",
+      "local_sha256": "4c7b977fe778f306f4d94ec1232813661157e1af2263b5019724219b2e965c52",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/panorama.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/panorama.js",
+      "seconds": 0.375,
+      "bytes": 11574,
+      "sha256": "3ababe627b8dbfa355b933f73dfb4ae831479794bde6ceb8093a39696d86d9f9",
+      "local_sha256": "3ababe627b8dbfa355b933f73dfb4ae831479794bde6ceb8093a39696d86d9f9",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/procedureel.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/procedureel.js",
+      "seconds": 0.264,
+      "bytes": 22869,
+      "sha256": "aa81c49181b9f11416a0493423058bf588e37ba26e6f9b2a094f04f5c41c2be1",
+      "local_sha256": "aa81c49181b9f11416a0493423058bf588e37ba26e6f9b2a094f04f5c41c2be1",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/regiobeeld.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/regiobeeld.js",
+      "seconds": 0.544,
+      "bytes": 4236,
+      "sha256": "e40af4bacc3935cf196975c28915757209f139a412b136c7b7b472c8315030f7",
+      "local_sha256": "e40af4bacc3935cf196975c28915757209f139a412b136c7b7b472c8315030f7",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/regioscenes.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/regioscenes.js",
+      "seconds": 0.293,
+      "bytes": 29950,
+      "sha256": "06fcc4f5b8c90cb02210c14310daa47d5811db9f6ef25c66f9bff022bedcb98b",
+      "local_sha256": "06fcc4f5b8c90cb02210c14310daa47d5811db9f6ef25c66f9bff022bedcb98b",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/relief-data.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/relief-data.js",
+      "seconds": 0.387,
+      "bytes": 7689,
+      "sha256": "fc3160725aa7ef3f5c6b8961f37f415a0460a78af60f18522aa9a86788ed4267",
+      "local_sha256": "fc3160725aa7ef3f5c6b8961f37f415a0460a78af60f18522aa9a86788ed4267",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/relief.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/relief.js",
+      "seconds": 0.368,
+      "bytes": 2359,
+      "sha256": "577435166bf387612dd68c9faaf7a2367aa8af15df8aab50c39f30938d6c3409",
+      "local_sha256": "577435166bf387612dd68c9faaf7a2367aa8af15df8aab50c39f30938d6c3409",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/scene-contract.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/scene-contract.js",
+      "seconds": 0.278,
+      "bytes": 9198,
+      "sha256": "556b2a575578aee3174ce41ca42031f713277356142de49cb7b665f5e5f117cb",
+      "local_sha256": "556b2a575578aee3174ce41ca42031f713277356142de49cb7b665f5e5f117cb",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/scenes.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/scenes.js",
+      "seconds": 0.302,
+      "bytes": 4671,
+      "sha256": "11166c1f42132b05a71f244da411b6f2463c24dffb7b4d6abf845b6c4c090dfa",
+      "local_sha256": "11166c1f42132b05a71f244da411b6f2463c24dffb7b4d6abf845b6c4c090dfa",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/sprite-atlas.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/sprite-atlas.js",
+      "seconds": 0.41,
+      "bytes": 1341,
+      "sha256": "b66ebe24186b7ff66c0a1895b704f942d6a2d61787e71d2cb3b88dd4e266c518",
+      "local_sha256": "b66ebe24186b7ff66c0a1895b704f942d6a2d61787e71d2cb3b88dd4e266c518",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/waterkringloop.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/waterkringloop.js",
+      "seconds": 0.326,
+      "bytes": 4603,
+      "sha256": "502bd81cb260bff83801dbfd9d01172d981bace0ed2435eff9d2818f99b0f6e7",
+      "local_sha256": "502bd81cb260bff83801dbfd9d01172d981bace0ed2435eff9d2818f99b0f6e7",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/werelddata.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/werelddata.js",
+      "seconds": 0.335,
+      "bytes": 205454,
+      "sha256": "d5d6044da538e131ffa116d4fae452e86f9c71d8012eb93be41d8f491562dc52",
+      "local_sha256": "d5d6044da538e131ffa116d4fae452e86f9c71d8012eb93be41d8f491562dc52",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/beeld/wereldkaart.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/beeld/wereldkaart.js",
+      "seconds": 0.406,
+      "bytes": 8569,
+      "sha256": "27cd413048f45748f1804ebed367d2c0a9bfed92260e5f1589261331f2644531",
+      "local_sha256": "27cd413048f45748f1804ebed367d2c0a9bfed92260e5f1589261331f2644531",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/didactiek/basis.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/didactiek/basis.js",
+      "seconds": 0.388,
+      "bytes": 4207,
+      "sha256": "776f270ce393d28c4d2c07606fa5912939db53a5f80d520c8ae706ff13e85ac5",
+      "local_sha256": "776f270ce393d28c4d2c07606fa5912939db53a5f80d520c8ae706ff13e85ac5",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/didactiek/regio.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/didactiek/regio.js",
+      "seconds": 0.381,
+      "bytes": 849,
+      "sha256": "c5d56489a7108d06548fd7259597c4227b7cf88f8c3af9fa9fd078edad3a76d2",
+      "local_sha256": "c5d56489a7108d06548fd7259597c4227b7cf88f8c3af9fa9fd078edad3a76d2",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/didactiek/regionaal-onderzoek.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/didactiek/regionaal-onderzoek.js",
+      "seconds": 0.263,
+      "bytes": 15382,
+      "sha256": "e8059e7d2fa505c8cc6e8a23c8921a11e0013ceaa8a3d70de613193232738ebf",
+      "local_sha256": "e8059e7d2fa505c8cc6e8a23c8921a11e0013ceaa8a3d70de613193232738ebf",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/didactiek/regionale-opdrachten.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/didactiek/regionale-opdrachten.js",
+      "seconds": 0.375,
+      "bytes": 9356,
+      "sha256": "45c62824f8906ebda3cbc7f9a37b20d29dd2724c4f231ed4e8e031380f976852",
+      "local_sha256": "45c62824f8906ebda3cbc7f9a37b20d29dd2724c4f231ed4e8e031380f976852",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/didactiek/waterkringloop.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/didactiek/waterkringloop.js",
+      "seconds": 0.215,
+      "bytes": 4906,
+      "sha256": "8ab71ed73bd63cd54d3423fb2be6f07ef24a7f18d3ac2c52e816452c7ddc5d12",
+      "local_sha256": "8ab71ed73bd63cd54d3423fb2be6f07ef24a7f18d3ac2c52e816452c7ddc5d12",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/didactiek/wereld.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/didactiek/wereld.js",
+      "seconds": 0.38,
+      "bytes": 2546,
+      "sha256": "b4eb741935986b3b9290ced5df96b163e57f87bbad5f44cfcee33d91e52c9acf",
+      "local_sha256": "b4eb741935986b3b9290ced5df96b163e57f87bbad5f44cfcee33d91e52c9acf",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/index.html",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/index.html",
+      "seconds": 0.255,
+      "bytes": 5524,
+      "sha256": "e84afb0a37427ac91a043fcf3744fe515992ca776f04c34ba83b5d21dfff7b31",
+      "local_sha256": "e84afb0a37427ac91a043fcf3744fe515992ca776f04c34ba83b5d21dfff7b31",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/kern/eenheden.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/eenheden.js",
+      "seconds": 0.279,
+      "bytes": 1310,
+      "sha256": "bf5bfa71d714e8fc67b9decdec49f434e0d2d952c5b1f9168b3237f341be2ce2",
+      "local_sha256": "bf5bfa71d714e8fc67b9decdec49f434e0d2d952c5b1f9168b3237f341be2ce2",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/kern/fase.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/fase.js",
+      "seconds": 0.384,
+      "bytes": 2372,
+      "sha256": "e8ecc44b01a734c10f079f6360d21fd4ec14838d51219cd19cace137195d390c",
+      "local_sha256": "e8ecc44b01a734c10f079f6360d21fd4ec14838d51219cd19cace137195d390c",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/kern/landschap.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/landschap.js",
+      "seconds": 0.209,
+      "bytes": 1809,
+      "sha256": "774cd17c1c2af4b2f016cd7984f447f72807fca13d794bdc80fee55a3af4e2be",
+      "local_sha256": "774cd17c1c2af4b2f016cd7984f447f72807fca13d794bdc80fee55a3af4e2be",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/kern/pakketje.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/pakketje.js",
+      "seconds": 0.38,
+      "bytes": 5547,
+      "sha256": "aaa0669df8c283b91dc85c6c7ab4a96c54728998db3ece7105d80036effeea50",
+      "local_sha256": "aaa0669df8c283b91dc85c6c7ab4a96c54728998db3ece7105d80036effeea50",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/kern/regionaal-water.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/regionaal-water.js",
+      "seconds": 0.389,
+      "bytes": 5000,
+      "sha256": "1d256b4999ed79f251134c43a7a9322bbc80c8032939ce406631d4162ee322b6",
+      "local_sha256": "1d256b4999ed79f251134c43a7a9322bbc80c8032939ce406631d4162ee322b6",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/kern/sneeuw.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/sneeuw.js",
+      "seconds": 0.315,
+      "bytes": 4262,
+      "sha256": "fd466ad0df192166c36b8c5d882502b75dfedcf182b520c555521d258c5c0840",
+      "local_sha256": "fd466ad0df192166c36b8c5d882502b75dfedcf182b520c555521d258c5c0840",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/kern/thermo.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/kern/thermo.js",
+      "seconds": 0.232,
+      "bytes": 1732,
+      "sha256": "23773c8aa9889052d0737de0f492164f553c86430c53a10e0b00dcc6f85314b5",
+      "local_sha256": "23773c8aa9889052d0737de0f492164f553c86430c53a10e0b00dcc6f85314b5",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/klimaatdata.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/klimaatdata.js",
+      "seconds": 0.246,
+      "bytes": 667,
+      "sha256": "8bcdb5d6111f82a9502e10bf222bbf2504a36ca45862979e5364abd422ffabd1",
+      "local_sha256": "8bcdb5d6111f82a9502e10bf222bbf2504a36ca45862979e5364abd422ffabd1",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/klimaatlocaties.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/klimaatlocaties.js",
+      "seconds": 0.262,
+      "bytes": 4382,
+      "sha256": "9e35998e3543046077953b904355aabc04df9aa7d9693cf0ccba2c4b22241ee6",
+      "local_sha256": "9e35998e3543046077953b904355aabc04df9aa7d9693cf0ccba2c4b22241ee6",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/klimaatnormalen.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/klimaatnormalen.js",
+      "seconds": 0.442,
+      "bytes": 1165,
+      "sha256": "36c1b0f888e5be076f719c718febb951860ebf82b9f77b10d88f6a99477b6d36",
+      "local_sha256": "36c1b0f888e5be076f719c718febb951860ebf82b9f77b10d88f6a99477b6d36",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/regionaal-onderzoek.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/regionaal-onderzoek.js",
+      "seconds": 0.417,
+      "bytes": 20499,
+      "sha256": "3a04ac1d746b692f2836eaf3cd640ee9f08b9f808940808f8e13688a4144a8d1",
+      "local_sha256": "3a04ac1d746b692f2836eaf3cd640ee9f08b9f808940808f8e13688a4144a8d1",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/regionaal-vergelijken.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/regionaal-vergelijken.js",
+      "seconds": 0.241,
+      "bytes": 4980,
+      "sha256": "32be4674819787fbb260c4ce90dc539863b86162046799f8e3c3e045d8abddbf",
+      "local_sha256": "32be4674819787fbb260c4ce90dc539863b86162046799f8e3c3e045d8abddbf",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/regionale-profielen.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/regionale-profielen.js",
+      "seconds": 0.38,
+      "bytes": 2436,
+      "sha256": "6d2b8392ac0a83b5eb3bd354ff8c54c8a6efe7351be21d779915106188faa748",
+      "local_sha256": "6d2b8392ac0a83b5eb3bd354ff8c54c8a6efe7351be21d779915106188faa748",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/seizoensproef.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/seizoensproef.js",
+      "seconds": 0.379,
+      "bytes": 2988,
+      "sha256": "963a298d774fe7feab36b5dc29341524bcb26002bd0f2e1a017004e495137f80",
+      "local_sha256": "963a298d774fe7feab36b5dc29341524bcb26002bd0f2e1a017004e495137f80",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/start.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/start.js",
+      "seconds": 0.374,
+      "bytes": 1238,
+      "sha256": "6b16d80c6b16c89eadaab7f742989e53730820d92b105f0ad8e7772a373c51d7",
+      "local_sha256": "6b16d80c6b16c89eadaab7f742989e53730820d92b105f0ad8e7772a373c51d7",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/style.css",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/style.css",
+      "seconds": 0.352,
+      "bytes": 8912,
+      "sha256": "c28274641a6b29022be5f12044a5eaa23a8a9448d14d696bc89035ccbe79526d",
+      "local_sha256": "c28274641a6b29022be5f12044a5eaa23a8a9448d14d696bc89035ccbe79526d",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/watergrafiek.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/watergrafiek.js",
+      "seconds": 0.237,
+      "bytes": 4631,
+      "sha256": "3660b7c28127130382a448b3cb86f453015e4b2578a2693f7d557c99ce8fbc1f",
+      "local_sha256": "3660b7c28127130382a448b3cb86f453015e4b2578a2693f7d557c99ce8fbc1f",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/waterkringloop.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/waterkringloop.js",
+      "seconds": 0.414,
+      "bytes": 10508,
+      "sha256": "db96592833323c2b804627e8550781b483681c50136b834ca14a5a8b6dca7fbe",
+      "local_sha256": "db96592833323c2b804627e8550781b483681c50136b834ca14a5a8b6dca7fbe",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/wereld.css",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/wereld.css",
+      "seconds": 0.238,
+      "bytes": 12711,
+      "sha256": "1360b2114cc415689f10bbbf57db69023e9ec6ba089009a5d3af4b7bd2c59f58",
+      "local_sha256": "1360b2114cc415689f10bbbf57db69023e9ec6ba089009a5d3af4b7bd2c59f58",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/wereld.html",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/wereld.html",
+      "seconds": 0.256,
+      "bytes": 5123,
+      "sha256": "32d0b77b6ab2cb71da38925352d1aa1b1de3c95189b8b5d52050ba20496cfd11",
+      "local_sha256": "32d0b77b6ab2cb71da38925352d1aa1b1de3c95189b8b5d52050ba20496cfd11",
+      "equal": true
+    },
+    {
+      "path": "aardrijkskunde/weerlab/wereld.js",
+      "status": 200,
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/wereld.js",
+      "seconds": 0.393,
+      "bytes": 28049,
+      "sha256": "c0fdb114290c84c7aeeaf95dc76ec784881c7747c5dc2a9472ed3aadbb966e9a",
+      "local_sha256": "c0fdb114290c84c7aeeaf95dc76ec784881c7747c5dc2a9472ed3aadbb966e9a",
+      "equal": true
+    }
+  ]
+}

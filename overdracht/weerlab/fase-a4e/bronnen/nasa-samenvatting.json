@@ -1,0 +1,361 @@
+{
+  "utc": "2026-11-06T18:21:37Z",
+  "period": "1991-2020",
+  "results": [
+    {
+      "id": "amazone",
+      "coord": [
+        -64.75,
+        -3.25
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-64.75&latitude=-3.25&start=1991&end=2020&format=JSON",
+      "sha256": "746aba981a8809653a9fa19cb48596a816c0551cf33ce7c32aee9c89d4918c10",
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Monthly and Annual",
+        "api": {
+          "version": "v2.10.0",
+          "name": "POWER Monthly and Annual API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "LST",
+        "start": "19910101",
+        "end": "20201231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.75,
+          -3.25,
+          52.94
+        ]
+      },
+      "monthly_means": {
+        "PRECTOTCORR": [
+          8.705,
+          8.899,
+          9.953,
+          10.577,
+          9.343,
+          6.228,
+          4.88,
+          4.027,
+          4.662,
+          5.624,
+          6.559,
+          7.457
+        ],
+        "T2M": [
+          26.077,
+          26.051,
+          26.008,
+          25.917,
+          25.781,
+          25.617,
+          25.662,
+          26.35,
+          26.674,
+          26.72,
+          26.499,
+          26.231
+        ]
+      }
+    },
+    {
+      "id": "sahara",
+      "coord": [
+        13.25,
+        24.75
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=13.25&latitude=24.75&start=1991&end=2020&format=JSON",
+      "sha256": "50d1501e3d1d5118af83d80a876e560c7409c0b3f8a4ab45df14cb7bb493a3ab",
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Monthly and Annual",
+        "api": {
+          "version": "v2.10.0",
+          "name": "POWER Monthly and Annual API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "LST",
+        "start": "19910101",
+        "end": "20201231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.25,
+          24.75,
+          664.29
+        ]
+      },
+      "monthly_means": {
+        "PRECTOTCORR": [
+          0.12,
+          0.077,
+          0.026,
+          0.05,
+          0.194,
+          0.172,
+          0.001,
+          0.007,
+          0.024,
+          0.112,
+          0.022,
+          0.028
+        ],
+        "T2M": [
+          9.325,
+          11.833,
+          16.88,
+          22.812,
+          27.224,
+          29.921,
+          29.856,
+          29.869,
+          28.114,
+          22.909,
+          16.224,
+          10.904
+        ]
+      }
+    },
+    {
+      "id": "griekenland",
+      "coord": [
+        22.75,
+        37.75
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=22.75&latitude=37.75&start=1991&end=2020&format=JSON",
+      "sha256": "ca3e8cb516de3d51197e5b2379f2e36d27a98cca62c51048352d549f132a768c",
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Monthly and Annual",
+        "api": {
+          "version": "v2.10.0",
+          "name": "POWER Monthly and Annual API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "LST",
+        "start": "19910101",
+        "end": "20201231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.75,
+          37.75,
+          598.31
+        ]
+      },
+      "monthly_means": {
+        "PRECTOTCORR": [
+          2.544,
+          2.39,
+          2.056,
+          1.246,
+          0.946,
+          0.762,
+          0.567,
+          0.586,
+          1.117,
+          1.825,
+          2.968,
+          2.843
+        ],
+        "T2M": [
+          5.29,
+          5.838,
+          8.205,
+          11.8,
+          17.028,
+          22.559,
+          25.386,
+          25.147,
+          20.771,
+          15.91,
+          10.967,
+          6.736
+        ]
+      }
+    },
+    {
+      "id": "canada",
+      "coord": [
+        -105.25,
+        58.75
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-105.25&latitude=58.75&start=1991&end=2020&format=JSON",
+      "sha256": "82b2e28b6c91dc7ce5aa6722b128b1327abeac1af0bc894dcd0f726cdafbc942",
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Monthly and Annual",
+        "api": {
+          "version": "v2.10.0",
+          "name": "POWER Monthly and Annual API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "LST",
+        "start": "19910101",
+        "end": "20201231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.25,
+          58.75,
+          340.71
+        ]
+      },
+      "monthly_means": {
+        "PRECTOTCORR": [
+          0.774,
+          0.682,
+          0.981,
+          1.341,
+          1.842,
+          2.495,
+          2.944,
+          2.883,
+          2.234,
+          1.609,
+          1.051,
+          0.741
+        ],
+        "T2M": [
+          -27.478,
+          -23.683,
+          -15.292,
+          -5.559,
+          4.841,
+          12.956,
+          15.551,
+          13.213,
+          6.296,
+          -2.797,
+          -15.634,
+          -24.426
+        ]
+      }
+    },
+    {
+      "id": "groenland",
+      "coord": [
+        -42.25,
+        75.25
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-42.25&latitude=75.25&start=1991&end=2020&format=JSON",
+      "sha256": "62a209295f2d50fef8adf2615b02fe7b7d2eeabe77b7cf31e558b7876b973308",
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Monthly and Annual",
+        "api": {
+          "version": "v2.10.0",
+          "name": "POWER Monthly and Annual API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "LST",
+        "start": "19910101",
+        "end": "20201231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.25,
+          75.25,
+          2870.78
+        ]
+      },
+      "monthly_means": {
+        "PRECTOTCORR": [
+          0.277,
+          0.258,
+          0.234,
+          0.335,
+          0.394,
+          0.506,
+          0.505,
+          0.676,
+          0.497,
+          0.437,
+          0.364,
+          0.29
+        ],
+        "T2M": [
+          -39.679,
+          -40.164,
+          -39.189,
+          -30.61,
+          -21.218,
+          -13.718,
+          -12.023,
+          -16.236,
+          -23.942,
+          -31.292,
+          -36.232,
+          -38.943
+        ]
+      }
+    }
+  ]
+}
