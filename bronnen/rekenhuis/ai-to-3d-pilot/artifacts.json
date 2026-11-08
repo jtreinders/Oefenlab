@@ -1,0 +1,144 @@
+{
+  "reference": {
+    "file": "bronnen/rekenhuis/ai-assetworkflow-pilot/raw/bed-main.png",
+    "sha256": "d511c991b410f3db7afdd5d9284ee68b52553b76b2ccc22d18a9a3137c6d7fb1"
+  },
+  "rebuild_comparison": [
+    {
+      "view": 0,
+      "rgba_pixel_sha256": "dc02a66c12ae1eebead865536156639d2160bf0aff5e5f4a37cbd670bff6b9ab",
+      "pixels_identical_to_previous_build": true,
+      "png_bytes_identical": false
+    },
+    {
+      "view": 1,
+      "rgba_pixel_sha256": "9d228785598972c54e595eef9324c98ec78cbf5f05f68264ba42416e384a7379",
+      "pixels_identical_to_previous_build": true,
+      "png_bytes_identical": false
+    },
+    {
+      "view": 2,
+      "rgba_pixel_sha256": "3ec09307029d354b7f69df028711c2482c47ff135215c0ce2189df5664beca9d",
+      "pixels_identical_to_previous_build": true,
+      "png_bytes_identical": false
+    },
+    {
+      "view": 3,
+      "rgba_pixel_sha256": "5d47eca50811ab19770ac207c61a4b5bbd218869cde03ba454b5b6b9bdb06b4b",
+      "pixels_identical_to_previous_build": true,
+      "png_bytes_identical": false
+    }
+  ],
+  "files": [
+    {
+      "file": "baseline/bed-view-0.png",
+      "bytes": 310197,
+      "sha256": "cbebf174336c76562a9bd6315111045be81a74a455c618a658a95ffcedc8850b"
+    },
+    {
+      "file": "baseline/bed-view-1.png",
+      "bytes": 306564,
+      "sha256": "d28ab6d2c529f183577ecb764dfc80bf69191cbaede3709fde30eb02f9e73c1a"
+    },
+    {
+      "file": "baseline/bed-view-2.png",
+      "bytes": 271821,
+      "sha256": "5c75c04b057e7eccc01e2d9d35e4f508b3d170d7a05dddbb967cc96a5e1a9a13"
+    },
+    {
+      "file": "baseline/bed-view-3.png",
+      "bytes": 274608,
+      "sha256": "eaee58d48c976f6ae5bdf16764cebaef60dd7caf0febbe30ad84a62d441cb8f2"
+    },
+    {
+      "file": "baseline/build_bed.py",
+      "bytes": 4709,
+      "sha256": "d4b0e56415b20faee7d34d61b9b6d1d3b319706c0094a4b13c42963d12525d99"
+    },
+    {
+      "file": "baseline/validation.json",
+      "bytes": 1416,
+      "sha256": "151e3f519d4a1130277fbda5eea83bac43d640fa66241b6a8f99fb983728f8de"
+    },
+    {
+      "file": "build_bed.py",
+      "bytes": 7720,
+      "sha256": "a04c5b391afdd7192418e73a98733a518c6019e3c9700293678b09a743e86054"
+    },
+    {
+      "file": "check_scene.py",
+      "bytes": 2500,
+      "sha256": "ba0729e7e5cf8e2101c33d93be2881e9cc73e6102793ecf051327d2f713d2106"
+    },
+    {
+      "file": "make_contact.py",
+      "bytes": 1460,
+      "sha256": "6c80d7c956549c8333fcd67cc0044411161f3f74d654c344d1765209caeacc08"
+    },
+    {
+      "file": "renders/bed-view-0.png",
+      "bytes": 308791,
+      "sha256": "679fa11008c0a3b45668507cb18f356c45d3752c017b55bbb21e41b330d65d94"
+    },
+    {
+      "file": "renders/bed-view-1.png",
+      "bytes": 310064,
+      "sha256": "e929c4e8118ac029cae07083d6eb0091ddca769b152b232c5a2a70584060f25f"
+    },
+    {
+      "file": "renders/bed-view-2.png",
+      "bytes": 278640,
+      "sha256": "3c4307abcb12f6e53c31757d2e3e4152a79c0e7f77769eed98dec509ed4221d4"
+    },
+    {
+      "file": "renders/bed-view-3.png",
+      "bytes": 280128,
+      "sha256": "be55ec3da38abbce7791c0da9298732345543e70361287ba71f9a5e73fd7f8ef"
+    },
+    {
+      "file": "renders/before-after.png",
+      "bytes": 885981,
+      "sha256": "e12f0cc194bf82a5dbc6738fb0265c4899ed72f5017d3332d705b6cbb6b85e53"
+    },
+    {
+      "file": "renders/contact-sheet.png",
+      "bytes": 460268,
+      "sha256": "bcddc06970655a7264449567a2aec0305330577a538e0587551d3133258b9da8"
+    },
+    {
+      "file": "renders/gaming-bed.blend",
+      "bytes": 2221704,
+      "sha256": "c6047bd15b7b6af1eb3a3fd76281e3da666ded08a7a3efe3405cf05354e819d3"
+    },
+    {
+      "file": "renders/reference-comparison.png",
+      "bytes": 280653,
+      "sha256": "15bc1408a4c674cd2313f394565570d3362a5d6797490dfd11a936b53df5b94f"
+    },
+    {
+      "file": "renders/scene-manifest.json",
+      "bytes": 4044,
+      "sha256": "639ba840c19b3e3546721b3d6f14af4ca0c263addc607ba96005e6fa41ffb25a"
+    },
+    {
+      "file": "renders/scene-validation.json",
+      "bytes": 851,
+      "sha256": "f3506ad69bc55f48770e0a5fa9e281484abb4981e9b8432ce4fa7d3bc38a1e8b"
+    },
+    {
+      "file": "renders/validation.json",
+      "bytes": 1413,
+      "sha256": "7073f8d5d060b56ef2abe2778cac73e664a7da723e1f0f99b72e58f59f7499c8"
+    },
+    {
+      "file": "test_validate_bed.py",
+      "bytes": 1146,
+      "sha256": "0fbc709a86e6355568b63eace7718e77ec4d88dfd52dcbb7326a219a4bd9ab7e"
+    },
+    {
+      "file": "validate_bed.py",
+      "bytes": 2899,
+      "sha256": "4e81ea01d731f619f86e65301ded432dc556044a1f1a62cf051847928994e4fa"
+    }
+  ]
+}

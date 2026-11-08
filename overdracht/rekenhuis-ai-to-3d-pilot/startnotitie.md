@@ -1,6 +1,6 @@
 # Startnotitie — gamingbed als eerste AI-naar-3D-proef
 
-Start: 8 november 2026. Onderzoekspoor #398, afhankelijk van de inmiddels gemergde onderzoeks-PR #394. **Nog geen nieuwe 3D-renders.**
+Start: 8 november 2026. Onderzoekspoor #398, afhankelijk van de inmiddels gemergde onderzoeks-PR #394. **Startnotitie; inmiddels zijn vier echte renders en correcties uitgevoerd: zie [resultaten](resultaten.md) en [uitvoerstatus](uitvoerstatus.md).**
 
 ## Vaststaande nulmeting uit #394
 - AI-hoofdbeeld bed: silhouet, materiaal, licht, detail en mobiel elk 4/5 volgens auteur; rotatie 2/5 (beeldreferentie) en 3/5 (RGB-3D-referentie).

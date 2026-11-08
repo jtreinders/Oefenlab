@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "errors": [],
+  "views": [
+    {
+      "view": 0,
+      "file": "bed-view-0.png",
+      "sha256": "cbebf174336c76562a9bd6315111045be81a74a455c618a658a95ffcedc8850b",
+      "bbox": [
+        103,
+        101,
+        544,
+        479
+      ],
+      "margin": 96,
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "view": 1,
+      "file": "bed-view-1.png",
+      "sha256": "d28ab6d2c529f183577ecb764dfc80bf69191cbaede3709fde30eb02f9e73c1a",
+      "bbox": [
+        87,
+        106,
+        546,
+        475
+      ],
+      "margin": 87,
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "view": 2,
+      "file": "bed-view-2.png",
+      "sha256": "5c75c04b057e7eccc01e2d9d35e4f508b3d170d7a05dddbb967cc96a5e1a9a13",
+      "bbox": [
+        96,
+        188,
+        537,
+        479
+      ],
+      "margin": 96,
+      "size": [
+        640,
+        640
+      ]
+    },
+    {
+      "view": 3,
+      "file": "bed-view-3.png",
+      "sha256": "eaee58d48c976f6ae5bdf16764cebaef60dd7caf0febbe30ad84a62d441cb8f2",
+      "bbox": [
+        94,
+        192,
+        553,
+        475
+      ],
+      "margin": 87,
+      "size": [
+        640,
+        640
+      ]
+    }
+  ],
+  "limitations": [
+    "Different images do not prove object consistency.",
+    "Alpha bounding box does not validate floor anchor.",
+    "Human comparison to the AI reference remains necessary."
+  ]
+}

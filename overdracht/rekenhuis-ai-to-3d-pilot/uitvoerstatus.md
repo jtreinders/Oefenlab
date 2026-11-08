@@ -1,45 +1,17 @@
-# Gamingbed — uitvoerstatus en eerste technische levering
+# Gamingbed — daadwerkelijk uitgevoerd op 8 november 2026
 
-Datum: 8 november 2026. Branch `research/rekenhuis-ai-to-3d-single-model-20261108` / PR #398.
+Branch `research/rekenhuis-ai-to-3d-single-model-20261108`, PR #398. De eerdere blokkade (geen Blender) is opgelost: in deze omgeving is Blender 4.3.2 beschikbaar. Geen installatie nodig. De Blender-build mist OpenImageDenoise; het script schakelt denoising expliciet uit.
 
-## Uitgevoerd
-- Het onderzoeksplan en de gemeten nulmeting zijn vastgelegd.
-- Eerste **reproduceerbare Blender-bouwscript** toegevoegd: `bronnen/rekenhuis/ai-to-3d-pilot/build_bed.py`.
-- Het script bouwt één samenhangend bed uit losse bewerkbare onderdelen (frame, matras, dekbed, hoofdbord, inzetpaneel, kussens, poten, stofbanen en naden), met één vloer-pivot en één vaste orthografische camera. Het slaat een .blend op en rendert dezelfde scène op 0°, 90°, 180° en 270°.
-- De eerste versie is **geometrieproef**, niet de definitieve AI-naar-3D-kwaliteit. Stoffering, echte plooigeometrie, AI-referentieprojectie, footprintregistratie en exportvalidator moeten nog worden ontwikkeld.
+**Vier renders en één bewerkbaar Blender-model geproduceerd en technisch gecontroleerd.** Alle vier eindaanzichten zijn visueel bekeken. Twee visuele correcties uitgevoerd na de nulmeting: constructie/camera/stof, daarna doorsnijding bij het voeteneinde. Het definitieve script is vanuit de repository uitgevoerd. Vier RGBA-pixelhashes zijn identiek aan de voorafgaande eindrun.
 
-## Uitvoering
-Vanaf repositoryroot in een omgeving met Blender:
+[Resultaten en resterende verbeterpunten](resultaten.md) · [Vier aanzichten](../../bronnen/rekenhuis/ai-to-3d-pilot/renders/contact-sheet.png) · [AI-vergelijking](../../bronnen/rekenhuis/ai-to-3d-pilot/renders/reference-comparison.png) · [Model](../../bronnen/rekenhuis/ai-to-3d-pilot/renders/gaming-bed.blend)
 
-```sh
-blender -b --python bronnen/rekenhuis/ai-to-3d-pilot/build_bed.py -- --out /tmp/rekenhuis-bed
-```
+- `validate_bed.py`: geslaagd op vier echte 640×640 RGBA-renders, minimaal 75 px marge.
+- `pytest test_validate_bed.py`: 4/4 geslaagd.
+- `check_scene.py`: geslaagd; 15 meshes, vier poten op z=0, identieke geëvalueerde geometrie bij vier kwartslagen, exact isometrische camera, vast vloeranker.
+- `python3 tools/controleer.py`: geen fouten; één bestaande Meetlab-waarschuwing.
+- `node --test bronnen/rekenhuis/tests/model.test.mjs`: 101/101 geslaagd (circa 106 seconden).
 
-Verwachte artefacten: `gaming-bed.blend` en `bed-view-0.png` tot en met `bed-view-3.png`. Deze bestanden zijn **nog niet gegenereerd of geverifieerd in deze sessie**: Blender is niet beschikbaar in de huidige uitvoeromgeving. De opdracht mag daarom niet als visueel geslaagd worden aangemerkt. Er zijn geen nieuwe renders, screenshots of scores.
+**Visueel NO-GO voor productie/opschaling.** Geometrische consistentie is bewezen binnen deze scène, maar stof/licht blijven voorlopig 3/5 tegenover 4/5 van het AI-hoofdbeeld uit #394. Natuurlijke plooien, kussenranden, stiksels, zoom/hoeken, contactschaduw en verhoudingen vragen verdere uitwerking. Spelfootprint 1×2 blijft onveranderd en is nog niet op deze brongeometrie geregistreerd. Geen bureau- of stoelproef gestart.
 
-## Openstaande kwaliteitscontrole
-1. Script werkelijk uitvoeren in Codex/Blender-omgeving; API-compatibiliteit en renderfouten herstellen.
-2. Vergelijk echte vier aanzichten met AI-hoofdbeeld; check dat geen objecten of poten verdwijnen of zweven.
-3. Corrigeer silhouet, dekbedplooien, belichting en materialen; streef naar >=4/5 op licht en materiaal.
-4. Leg correcte koppeling tussen bronfootprint 1×2 en 3D-proefmaat vast; geen cataloguswijziging.
-5. Voeg transparantie-/anker-validator, exports, contactblad en mobiele browservergelijking toe.
-6. Geef pas daarna GO/NO-GO voor het bureau.
-
-Geen reguliere websitecode, saves of bestaande productassets gewijzigd; geen merge of publicatie.
-
-## Vervolgcontrole — 8 november
-
-- De renderomgeving is opnieuw gecontroleerd: `blender` en de Python-module `bpy` zijn niet beschikbaar. De vier daadwerkelijke renders konden hier dus **niet** worden gemaakt; geen visuele score toegekend.
-- De broncode is statisch nagekeken. Voor de eerste render zijn vooral Blender-API-compatibiliteit, camerakadrering en de geometrische ligging van het hoofdbord en de kussens te verifiëren.
-- Een afzonderlijke PNG-validator toegevoegd: `bronnen/rekenhuis/ai-to-3d-pilot/validate_bed.py`. Controleert vier bestanden, 640×640 RGBA, lege/afgekapte alpha, transparante hoeken, unieke beelden en hashes. **Verschillende beelden bewijzen geen identiek 3D-object.**
-- Vier unit-tests toegevoegd in `test_validate_bed.py`: geldig, ontbrekend, afgeknipt en dubbel aanzicht. Alle vier zijn lokaal met pytest geslaagd, op synthetische testbeelden; dit zijn **geen Blender-renders**.
-
-### Direct uitvoerbaar in Codex met Blender
-
-```sh
-blender -b --python bronnen/rekenhuis/ai-to-3d-pilot/build_bed.py -- --out /tmp/rekenhuis-bed
-python bronnen/rekenhuis/ai-to-3d-pilot/validate_bed.py /tmp/rekenhuis-bed --report /tmp/rekenhuis-bed/validation.json
-pytest -q bronnen/rekenhuis/ai-to-3d-pilot/test_validate_bed.py
-```
-
-Stop bij foutmeldingen; controleer de daadwerkelijke vier beelden visueel voordat materialen worden verbeterd. Houd #398 open, zonder merge of productiepublicatie.
+Alleen de twee onderzoeksmappen gewijzigd. Geen nieuwe spelkamer-/mobiele browsertests of browserscreenshots; de beelden zijn echte Blender-stills/contactbladen. De bredere uitvoeropdracht (1280-bronexports, WebP/320, spelcamera/footprint en mobiele vergelijking) blijft open. Geen merge of publicatie.
