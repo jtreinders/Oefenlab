@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "cc469815a774e27198da7e90d4a80d59c57a80c7",
+  "baseline": "f8402d6104410edd49e0e1c6b7d8a386bf27318b",
   "generatorVersion": "2.8.0",
   "activeSkillCount": 60,
   "catalogCount": 162,
@@ -850,13 +850,13 @@
       "label": "Producten met gehele getallen berekenen",
       "domain": "Getallen",
       "learningGoal": "Gebruik splitsen en standaardprocedures voor producten buiten directe tafelkennis",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "bronprototype",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
         "a.mul"
       ],
-      "sourcePrototype": null,
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/generators-v2.mjs",
@@ -1014,13 +1014,13 @@
       "label": "Exact delen met gehele getallen",
       "domain": "Getallen",
       "learningGoal": "Bereken een geheel quotiënt via inverse, splitsen of deelprocedure",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "bronprototype",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
         "a.divide"
       ],
-      "sourcePrototype": null,
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/generators-v2.mjs",
@@ -1715,13 +1715,21 @@
       "label": "Deelbaarheid en veelvouden herkennen",
       "domain": "Getallen",
       "learningGoal": "Gebruik deelbaarheidsrelaties bij positieve gehele getallen; geen priemfactorbewijs",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        }
+      ],
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "deelbaarheidsbeslissing",
         "veelvoud zoeken"
@@ -1765,7 +1773,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.06"
@@ -1786,13 +1794,21 @@
       "label": "Gemeenschappelijke delers en veelvouden bepalen",
       "domain": "Getallen",
       "learningGoal": "Zoek geschikte gemeenschappelijke factoren/noemers; niet alleen rekenregel reproduceren",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        }
+      ],
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "gemeenschappelijke deler",
         "gemeenschappelijk veelvoud"
@@ -1826,7 +1842,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.06"
@@ -2005,13 +2021,13 @@
       "label": "Gemengde en onechte breuken omzetten",
       "domain": "Getallen",
       "learningGoal": "Zet heel plus breuk om naar één breuk en omgekeerd, zonder waarde te veranderen",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "bronprototype",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
         "b.recognize"
       ],
-      "sourcePrototype": null,
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/generators-v2.mjs",
@@ -2621,13 +2637,21 @@
       "label": "Breuk vermenigvuldigen met geheel getal",
       "domain": "Getallen",
       "learningGoal": "Herhaald nemen van een breukwaarde; geen deel-van-hoeveelheid-taak dubbel tellen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        }
+      ],
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "herhaalde breukhoeveelheid",
         "productnotatie"
@@ -2672,7 +2696,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.12"
@@ -2693,13 +2717,21 @@
       "label": "Breuken vermenigvuldigen",
       "domain": "Getallen",
       "learningGoal": "Bereken product van twee breukwaarden met model of procedure",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        }
+      ],
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "deel-van-deelmodel",
         "productprocedure"
@@ -2745,7 +2777,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.12"
@@ -2766,13 +2798,21 @@
       "label": "Breuken delen",
       "domain": "Getallen",
       "learningGoal": "Interpreteer hoeveel keer een breuk past en bereken quotiënten; deler niet nul",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+          ],
+          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+        }
+      ],
+      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "requiredTaskTypes": [
         "hoeveel keer past een breuk",
         "quotiëntprocedure"
@@ -2818,7 +2858,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
         ],
         "candidateFamilies": [
           "gf.g.12"

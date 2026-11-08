@@ -30,7 +30,7 @@
     },
     {
       "id": "rk.g.012",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "bronprototype",
       "score": 94,
       "prerequisiteDependents": 11,
       "poVmboRelevance": "po6",
@@ -62,7 +62,7 @@
     },
     {
       "id": "rk.g.014",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "bronprototype",
       "score": 94,
       "prerequisiteDependents": 12,
       "poVmboRelevance": "po5",
@@ -371,7 +371,7 @@
     },
     {
       "id": "rk.g.026",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "bronprototype",
       "score": 62,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "po7",
@@ -503,7 +503,7 @@
     },
     {
       "id": "rk.g.022",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 58,
       "prerequisiteDependents": 2,
       "poVmboRelevance": "po7",
@@ -511,7 +511,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.014"
       ]
@@ -610,7 +610,7 @@
     },
     {
       "id": "rk.g.033",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 54,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "po7",
@@ -618,7 +618,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.024",
         "rk.g.010"
@@ -626,7 +626,7 @@
     },
     {
       "id": "rk.g.034",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 54,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "vo12",
@@ -634,7 +634,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.024",
         "rk.g.027",
@@ -704,7 +704,7 @@
     },
     {
       "id": "rk.g.023",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 50,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
@@ -712,14 +712,14 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.022"
       ]
     },
     {
       "id": "rk.g.035",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 50,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
@@ -727,7 +727,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
       "dependencies": [
         "rk.g.034",
         "rk.g.013",
