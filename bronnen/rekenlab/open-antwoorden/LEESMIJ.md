@@ -1,3 +1,5 @@
+> Hercontrole 6 november 2026: zie [fase-1-review](../fase1-review/LEESMIJ.md). Deze herstelbranch gebruikt `local-review-2`, met taakversie, hulplog en ongeverifieerde importnotities. De oudere testtellingen hieronder beschrijven de oorspronkelijke oplevering. Geen productie- of mergevrijgave.
+
 # Open antwoorden — lokaal antwoorddossier
 
 Zelfstandige verbetering op het schattingsprototype uit #289. Deze PR bouwt op
@@ -46,7 +48,7 @@ meerdere verdedigbare aannamen accepteren.
 - Schatting behoudt `estimate-prototype-1`: `estimate`, `reference`, `explanation`.
   Taakbanden, dimensies, referentiemodellen en coherentie komen uit #289.
 - Meetplan heeft zeven vrije tekstvelden. Geen automatische inhoudsscore.
-- `local-review-1` is het kleine 4I-logboek: taak-ID, hulpstatus, antwoordversies
+- `local-review-2` is het kleine 4I-logboek: taak-ID, hulpstatus, antwoordversies
   en versiegebonden docentnotities. Het is nadrukkelijk geen resultaat 1.0.
 - Archivelezing vertrouwt geen `correct`- of `evidenceEligible:true`-claim uit een
   bestand. Alle reviewnotities blijven niet-geautoriseerde formatieve feedback.
