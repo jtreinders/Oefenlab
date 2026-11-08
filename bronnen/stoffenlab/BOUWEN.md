@@ -55,3 +55,15 @@ NODE_PATH=$(npm root -g) node tests/t13.js meetlab        # telefoonbreedte, hor
   python3 -m http.server 8765
   ```
   Draai daarna `tests/shot3d.js`. Chromium heeft software-WebGL nodig (`--use-gl=swiftshader`).
+
+## Vangnet: bestaande vragen blijven gelijk
+
+`tests/vangnet.cjs` legt van elk onderdeel (vmbo en havo/vwo, alle drie de hulpstanden) een vaste reeks
+vragen vast in `tests/vangnet/`. Draai het na elke wijziging aan de bron en de herbouw:
+
+```sh
+node bronnen/stoffenlab/tests/vangnet.cjs
+```
+
+Faalt het, dan is een bestaande vraag veranderd. Dat mag alleen met akkoord van JT; leg daarna opnieuw
+vast met `--bijwerken`. Nieuwe niveaus en nieuwe onderdelen tellen niet mee. Duur: een paar seconden.
