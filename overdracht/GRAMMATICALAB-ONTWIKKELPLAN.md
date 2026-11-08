@@ -1,6 +1,6 @@
 # Grammaticlab Nederlands — implementatieplan
 
-Status: werkende eerste proefversie; zie implementatieverslag ontwikkelfase 1 onderaan. De oorspronkelijke specificatie hieronder blijft als uitgangspunt bewaard.
+Status: uitgebreide proefversie; de actuele aantallen, architectuur, testresultaten en beperkingen staan bij **Ontwikkelronde 2** onderaan. Ontwikkelfase 1 blijft als historie bewaard. De oorspronkelijke specificatie hieronder blijft als uitgangspunt bewaard.
 Branch: `feat/nederlands-grammaticalab`.
 
 ## Doel
@@ -262,3 +262,183 @@ deelzinannotaties en vooraf geschreven onafhankelijke goudvoorbeelden.
 
 De DOM-simulatie vervangt geen browsercontrole. De eerste versie is daarom
 **proefversie**, geen stabiele bèta en geen volledige Nederlandse ontleedmachine.
+
+---
+
+## Ontwikkelronde 2 — centrale woordenbank en uitbreiding (8 november 2026)
+
+Dit verslag is de actuele stand; de beschrijving van ontwikkelfase 1 hierboven
+is historisch. Voortgezet op de bestaande branch en concept-PR #420. Bij aanvang
+was de PR open, concept en conflictvrij, met head `a8c444e`. De drie recente
+commits en open PR's zijn gecontroleerd: geen andere open Grammaticlab-PR of
+besproken parallelle wijziging aangetroffen. Andere labs, gedeelde bestanden,
+catalogus en workflows zijn in deze ronde niet aangepast. Geen merge/publicatie.
+
+### Gemeten beginsituatie en resultaat
+
+De beginsituatie is gemeten op de actuele oorspronkelijke PR-head: alle 24
+bouwplannen, ieder met 1.000 seeds. Die generator had losse vormlijsten en geen
+centraal lemmamodel. Daarom worden vormen en lemma's hieronder onderscheiden.
+
+| Onderdeel | Beginsituatie | Nieuwe situatie |
+| --- | --- | --- |
+| Zelfstandige naamwoorden | 35 verschillende zichtbare vormen, zonder volledig lemmamodel | 223 lemma's met lidwoord, getal, categorieën, domein en rollen; alle 223 gebruikt |
+| Werkwoorden | 8 hoofdwerkwoorden + 4 vaste lexicale bijzinwerkwoorden | 66 hoofdwerkwoordlemma's met volledige ondersteunde vormen; alle 66 gebruikt; hulpwerkwoorden apart |
+| Bijvoeglijke naamwoorden | 7 verbogen vormen (7 lemma's) | 103 lemma's met basisvorm, verbuiging, categorieën en dimensie; alle 103 gebruikt |
+| Overige woordsoorten | 7 gebruikte vormen: 2 VN, 2 BW, 2 LW, 1 VW | 68 verschillende bank-/verbindingsvormen; 39 daadwerkelijk gebruikt: 17 VN, 15 BW, 1 VZ, 3 LW, 3 VW |
+| Grammaticale constructies | 24 bouwplannen, na uitsluiting cosmetische verschillen 14 structurele configuraties | 60 unieke configuraties: 3 valenties × expliciete combinaties van tijd/gezegde, volgorde en deelzinverband; geen aparte telling voor adjectieven, getal of woordkeus |
+| Ondersteunde onderwerpen | 9 | 9, in alle drie de werkvormen |
+| Geautomatiseerde tests | 26 snelle tests; 9.018 onderwerpgevallen en aparte 3.000 vervoegingsgevallen | 81 snelle tests; aparte volledige controle van 101.250 geaccepteerde gevallen in 3.375 reeksen |
+| Onafhankelijke grammaticale referentiegevallen | 11 apart vastgelegde zinsanalyses | 79 apart vastgelegde zinsgevallen: 60 volledige constructieanalyses, 14 naamwoordgroep-/congruentiegevallen en 5 voorwerp-/plaats-/zijn-gevallen |
+
+De 60 configuraties zijn **geen 60 onafhankelijke Nederlandse syntaxisregels**.
+De grammatica hergebruikt zeven constructiefamilies en drie valentieframes.
+Wel verschillen alle configuraties structureel in valentie, werkwoordsvorm,
+volgorde of deelzinverband. De vorige telling van 24 bevatte ook varianten met
+alleen bijvoorbeeld een bezittelijk voornaamwoord of meervoud. Die tellen nu
+niet als aparte constructie. Alle 60 hebben een eigen vastgelegde analyse.
+
+Streefgetallen zijn gedeeltelijk niet gehaald: 223/500 zelfstandige naamwoorden,
+66/200 werkwoorden, 103/150 adjectieven, 15/100 bijwoorden, 30/40 voorzetsels en
+17/50 unieke voornaamwoordvormen. De 27 voornaamwoordrecords onderscheiden
+functie/getal en mogen niet als 27 verschillende vormen worden gepresenteerd.
+Voorzetsels zijn grotendeels een expliciete reserve; alleen `in` wordt gebruikt.
+Een volledige uitbreiding vraagt meer afzonderlijk gecontroleerde vormen en
+selectiebeperkingen dan deze intern beoordeelde set biedt. Ongetoetste lemma's,
+voorzetselverbindingen en ambigue voornaamwoorden zijn niet toegevoegd om de
+streefcijfers te vullen. De bank is aanzienlijk uitgebreid, maar deze ronde
+claimt geen volledig extern taalkundig gecontroleerd lexicon op die schaal.
+
+### Architectuur en uitbreiding
+
+`lexicon/` bevat negen afzonderlijke gegevensbestanden: naamwoorden, werkwoorden,
+adjectieven, voornaamwoorden, bijwoorden, voorzetsels, determinatoren, semantiek
+(15 categorieën) en valentie (3 frames). `lexicon/index.mjs` valideert schema,
+woordsoort, uniciteit, lidwoord/genus, verplichte vormen, rollen, categorieën,
+valenties en bereikbaarheid van kernrollen. Een ongeldige bank faalt bij import;
+zij wordt niet stilzwijgend gebruikt. Meervoudsvormen zijn expliciet vastgelegd;
+`pluralSpellingChange` is een spellingkenmerk, geen onregelmatigheidsclassificatie.
+
+`rules.mjs` bevat congruentie en adjectiefverbuiging. `constructions.mjs` bevat
+de bouwplannen. `engine.mjs` kiest semantisch passende lexemen en maakt tokens,
+rollen, deelzinnen en zinsdeelgroepen. `answers.mjs` bevat antwoordmodellen en
+setcontrole. Didactiek, sessie en interface blijven in hun eigen modules.
+De bestaande engine-exports blijven beschikbaar. `lexemes` maakt gecontroleerde,
+expliciete woordkeus voor hergebruik en referentietests mogelijk; onverenigbare
+keuzen geven een fout. Er zijn geen nieuwe labs gebouwd.
+
+Nieuw of verbreed: verleden tijd in alle drie valenties, inversie en ja/nee-vragen,
+perfectum met hebben/zijn, modale gezegdes, meerdere naamwoordgroeptypen,
+meerdere passende adjectieven, persoonlijke voornaamwoorden met persoons-/getals-
+congruentie, bezittelijke vormen met ons/onze, persoonlijke LV/MV-vormen,
+plaatsbepalingen met in, nadat-/terwijl-bijzinnen en twee nevengeschikte hoofdzinnen.
+Ook de bestaande combinatie modaal + bijzin blijft beschikbaar.
+
+Tokens hebben ID, woordsoort, deelzin en rollen, plus waar relevant lemma,
+voornaamwoordfunctie/subtype, persoon/getal en semantische gegevens. Iedere
+deelzin bewaart onderwerp, PV, WG, LV, MV, tokens en zinsdeelgroepen. Gescheiden
+gezegdes blijven token-ID-sets. De vraag citeert bij zinsontleding de **hele
+gevraagde hoofdzin**, zodat ook twee hoofdzinnen ondubbelzinnig worden onderscheiden.
+Dat citaat markeert geen afzonderlijk antwoord. Woordsoorten gelden voor de hele zin.
+Oude opgeslagen reeksen bewaren hun oorspronkelijke tokens/antwoorden.
+
+### Kwaliteit, gevonden fouten en herstel
+
+Selectie gebeurt via categorieën en rollen. Mensen lezen teksten, eten voedsel,
+helpen mensen of geven voorwerpen aan ontvangers. Alleen geschikte dieren
+kunnen rennen; planten kunnen groeien en gebruiken daarbij zijn. Abstracte teksten
+zijn niet automatisch draagbare voorwerpen. Dik/dun horen bij geschikte fysieke
+leesproducten. Eigenschappen van personen worden niet op boeken toegepast.
+Adjectieven uit dezelfde dimensie worden niet gecombineerd, zodat bijvoorbeeld
+nieuw/oud en dik/dun niet samen verschijnen.
+
+Tijdens de controles zijn hersteld:
+
+- expliciete objectadjectieven werden onterecht tegen het onderwerp gevalideerd;
+- gedeelde categorielijsten maakten persoonlijke adjectieven ook voor zaken beschikbaar;
+- menselijke voornaamwoorden konden bij een uitsluitend plantaardig onderwerp terechtkomen;
+- het gemengde lachen hoorde in de uitzonderingsreferentie, niet in de regelmatige afleiding;
+- een naamwoord bleef in de eerste steekproef onbenut; passende bezoekbare bestemmingen
+  en plaatsbepalingen verbeteren nu zowel bereik als domeinverdeling;
+- vaste bijzinwerkwoorden maakten de werkwoordverdeling te eenzijdig; ook bijzin en
+  tweede hoofdzin kiezen nu uit passende onovergankelijke werkwoorden;
+- uitleg en feedback veronderstelden altijd een nadat-bijzin, lachen of slechts drie
+  ontvangerwerkwoorden; die aannames zijn verwijderd;
+- tijdkeuze bij terwijl sluit aan op het hoofdgezegde: verleden tijd bij perfectum,
+  tegenwoordige tijd bij een modale hoofdzin.
+
+De referentiegegevens zijn afzonderlijk van de gegenereerde antwoorden geschreven.
+Alle 66 hoofdwerkwoorden hebben een onafhankelijke interne vormreferentie:
+expliciete onregelmatige vormen of een apart regelmatig vervoegingsmodel. Een
+kleinere naamwoordreferentie toetst risicovolle lidwoorden/meervouden.
+Dit zijn geen door een externe docent/neerlandicus gevalideerde gegevens.
+Ook automatische semantische filters bewijzen niet dat elke combinatie in iedere
+context even natuurlijk is. De status blijft daarom proefversie.
+
+### Variatiemeting en niveauverschillen
+
+Reproduceerbaar resultaat: [volledige compacte meetgegevens](../bronnen/grammaticalab/variatierapport.json).
+Het testprogramma schrijft aantallen per woordsoort, gebruikte lemma's,
+werkwoorden (alle deelzinnen en hoofdzin apart), domeinen, alle 60 configuraties,
+voornaamwoordfuncties, niveaus en afwijzingen weg.
+
+| Niveau | Gevallen | Gemiddeld aantal woorden | Werkwoorden | Deelzinnen | Moeilijkheidsscore |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1F | 33.750 | 5,411 | 1,000 | 1,000 | 10,578 |
+| 2F | 33.750 | 6,941 | 1,600 | 1,000 | 19,023 |
+| 3F | 33.750 | 12,321 | 3,500 | 2,000 | 38,739 |
+
+De score gebruikt lengte, zinsdeelgroepen, werkwoordaantal, deelzinnen,
+werkwoordafstand en volgorde. Woordmoeilijkheid heeft een eenvoudige interne
+selectie; er is geen betrouwbare frequentiebron toegevoegd en er wordt geen
+verzonnen corpusfrequentie gebruikt. De scores verschillen gemiddeld; er is
+geen claim dat de scorebereiken nooit overlappen of officieel gecertificeerd zijn.
+
+Binnen alle 3.375 reeksen van 30: **0% exacte herhaling en 0% bijna-herhaling**
+volgens de fingerprintdefinitie. Die vervangt naamwoorden door hun categorieën
+en adjectieven door een woordsoortmarker; zij detecteert geen algemene semantische
+parafrases. Minst gebruikte geschikte constructies krijgen voorrang. Hetzelfde
+hoofdwerkwoord wordt niet direct herhaald. Een vaste seed geeft dezelfde reeks.
+
+Over het volledige corpus, dus **tussen afzonderlijke reeksen**, is de exacte
+herhaling 6,202% en fingerprint-herhaling 26,244%. Er is geen globale leerlinghistorie
+of garantie tegen herhaling tussen nieuwe sessies toegevoegd. Alle 223 naamwoorden,
+66 hoofdwerkwoorden en 103 adjectieven zijn gebruikt, evenals alle 27
+voornaamwoordfunctierecords en 15 bijwoorden. Domeinen zijn gevarieerder maar
+niet uniform verdeeld; verkeer/natuur blijven kleiner dan dagelijkse contexten.
+
+141.030 voorstellen leveren 101.250 geaccepteerde gevallen op. Afgewezen:
+35.598 zonder het gevraagde instapdoel, 69 exacte duplicaten, 471 gelijke
+fingerprints en 3.642 wegens een direct herhaald hoofdwerkwoord. Deze afwijzingen
+zijn selectiebeslissingen, geen 39.780 gevonden grammaticale fouten.
+
+### Regressie, reproduceerbaarheid en publicatierisico
+
+Uitgevoerd en geslaagd:
+
+- `node --test bronnen/grammaticalab/tests/model.test.mjs`: **81 tests**, circa 0,5 seconde;
+- `node bronnen/grammaticalab/tests/volume.mjs bronnen/grammaticalab/variatierapport.json`:
+  **101.250 gevallen**, alle onderwerpen/niveaus, alle 60 configuraties;
+- bestaande DOM-simulatie met tijdelijk extern geïnstalleerd LinkeDOM: alle 27
+  combinaties, meerdere antwoordvakken, tussenstappen, adaptatie, complete ronde,
+  tabs, stoppen/hervatten, herladen en geblokkeerde opslag;
+- `python3 tools/controleer.py`: Alles in orde; `git diff --check`: geslaagd.
+
+De volumetest controleert congruentie, vervoegingsreferenties, lidwoorden,
+woordvolgorde, valentie/semantiek, zinsdeelrollen, tokenverwijzingen, antwoorden,
+negatieve selecties, bereikbaarheid en herhaling. Een groot deel blijft een
+consistentiecontrole van het eigen model. **101.250 onafhankelijk taalkundig
+gevalideerde zinnen worden niet geclaimd.**
+
+Geen browser gestart, conform AGENTS.md §3/§9. De DOM-test bewijst geen layout,
+Safari, echte focus, schermlezer of browsernetwerkgedrag. Voor publicatie blijven
+inhoudelijke docentbeoordeling, de browsermatrix uit de README en toegankelijkheid
+nodig. De workflow voor nachtpublicatie is niet gewijzigd of gestart; automatische
+uitvoering van deze controles wordt niet verondersteld.
+
+Nog uitgesloten: naamwoordelijk gezegde/worden, lijdende vorm, scheidbare en
+wederkerende werkwoorden, voorzetselvoorwerpen, ambigue voor-/aan-groepen,
+betrekkelijke of ingebedde bijzinnen, meer dan twee deelzinnen, trappen van
+vergelijking en algemene analyse van vrij ingevoerde zinnen. De voorzetselreserve
+is geen ondersteunde constructieverzameling. De grotere streefwoordenaantallen,
+corpusgebaseerde frequentie en externe inhoudelijke validatie blijven open.

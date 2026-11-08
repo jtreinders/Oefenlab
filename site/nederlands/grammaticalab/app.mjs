@@ -155,7 +155,7 @@ function renderTheory() {
     t = theory[u.topic],
     s = generate({
       seed: 17,
-      patternId: "p17",
+      patternId: "p21",
       lexemes: {
         verb: "geven",
         subject: "leerling",
