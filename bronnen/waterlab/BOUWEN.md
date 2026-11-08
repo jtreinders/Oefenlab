@@ -32,3 +32,10 @@ python3 bronnen/waterlab/tests/card.py                  # kaartplaatje opnieuw m
 ```
 De browsertest doet per onderdeel een ronde van 6 vragen foutloos, opent Vrij proberen en alle uitlegstappen,
 op 1280 en 390 px. Zet `CHROME=/pad/naar/chrome` als Playwright geen eigen Chromium heeft.
+
+## 3D-moleculen
+
+`site/natuurkunde/waterlab/ruimte3d.js` laat de moleculen uit het vergrootglas in 3D zien, met de gedeelde
+`gedeeld/ruimte-viewer.js` (three.js 0.160 uit `gedeeld/three/`). Het wordt pas na het eerste beeld geladen.
+De knoppen 2D · 3D verschijnen alleen bij het bekerglas met het vergrootglas aan. Bij een ander beeld gaat het terug naar 2D.
+De browsertest (`tests/browser.cjs`) controleert ijs, water, lucht en de terugval naar 2D. Zonder WebGL slaat hij dat deel over.

@@ -13,7 +13,7 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
 (async () => {
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const BASE = `http://127.0.0.1:${srv.address().port}/natuurkunde/waterlab/index.html`;
-  const b = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {});
+  const b = await chromium.launch({...(process.env.CHROME ? {executablePath: process.env.CHROME} : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   const fout = [];
   for (const w of [1280, 390]) {
     const p = await b.newPage({viewport: {width: w, height: 900}});
@@ -50,6 +50,21 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
       for (let s = 0; s < 8; s++) { const nx = await p.$('#wvol'); if (!nx || !(await nx.isEnabled())) break; await nx.click(); await p.waitForTimeout(120); }
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
       if (sw > w + 1) fout.push(`${w}: ${id} horizontaal scrollen (${sw} px)`);
+    }
+    // 3D-moleculen: ijs, water, lucht en terug naar 2D bij een ander beeld
+    await p.goto(`${BASE}?tab=vrij&onderdeel=fasen`); await p.waitForSelector('.ol-ruimte [data-view="3d"]', {state: 'visible'});
+    await p.click('.ol-ruimte [data-view="3d"]'); await p.waitForTimeout(600);
+    const drie = async () => p.evaluate(() => { const e = document.querySelector('.ol-ruimte'); return {m: e.dataset.mode, k: e.dataset.sceneKey, f: e.dataset.error || '', s: e.querySelector('[data-status]').textContent}; });
+    let d = await drie();
+    if (/niet beschikbaar/.test(d.s)) console.log(`${w}: 3D niet beschikbaar in deze browser (geen WebGL); 3D-controle overgeslagen`);
+    else {
+      if (d.k !== 'ijs' || d.f) fout.push(`${w}: 3D ijs ${JSON.stringify(d)}`);
+      await p.locator('#left select').nth(1).selectOption('water'); await p.waitForTimeout(600); d = await drie();
+      if (d.k !== 'water' || d.f) fout.push(`${w}: 3D water ${JSON.stringify(d)}`);
+      await p.click('text=de lucht erboven'); await p.waitForTimeout(600); d = await drie();
+      if (!/^lucht/.test(d.k || '') || d.f) fout.push(`${w}: 3D lucht ${JSON.stringify(d)}`);
+      await p.locator('#left select').first().selectOption('neerslag'); await p.waitForTimeout(600); d = await drie();
+      if (d.m !== '2d') fout.push(`${w}: 3D blijft aan bij neerslag`);
     }
     await p.close();
   }
