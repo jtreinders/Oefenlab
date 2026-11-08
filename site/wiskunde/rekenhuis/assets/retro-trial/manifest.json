@@ -1,0 +1,174 @@
+{
+  "sources": {
+    "bronnen/rekenhuis/retro-arcade-pilot/references/desk-main.png": "63836a7cb9d8a105e301e169448a49f09c9743e46a0a7d4598648698e341227b",
+    "bronnen/rekenhuis/retro-arcade-pilot/references/pc-main.png": "f938ac0c1fa596c2eac518f323e4b540b00919b989b3a973799fe4c16040a93f",
+    "bronnen/rekenhuis/retro-arcade-pilot/references/sofa-main.png": "43029a5cccc4347829baaa54d7f5fbc5db51915c0c7506785b7f9734178c8a14",
+    "bronnen/rekenhuis/retro-arcade-pilot/references/style-arcade-revision.png": "a5d8be7e049dbd0cd01a13cdeecc239b0a0626d1583e97050aba1f3e88aad2db",
+    "bronnen/rekenhuis/retro-arcade-delivery/rear-source.png": "6b421bf35e088a67a38ce0331813d6698a0f4135616675580a8d271e10a8ff9c"
+  },
+  "views": {
+    "sofa": [
+      {
+        "href": "assets/retro-trial/sofa-0.webp",
+        "size": {
+          "width": 134,
+          "height": 83.33125
+        },
+        "anchor": {
+          "x": 47.0,
+          "y": 28.331249999999997
+        },
+        "source": "front",
+        "mirrored": false
+      },
+      {
+        "href": "assets/retro-trial/sofa-1.webp",
+        "size": {
+          "width": 134,
+          "height": 83.33125
+        },
+        "anchor": {
+          "x": 87.0,
+          "y": 28.331249999999997
+        },
+        "source": "front",
+        "mirrored": true
+      },
+      {
+        "href": "assets/retro-trial/sofa-2.webp",
+        "size": {
+          "width": 134,
+          "height": 104.38557993730407
+        },
+        "anchor": {
+          "x": 47.0,
+          "y": 49.38557993730407
+        },
+        "source": "rear",
+        "mirrored": true
+      },
+      {
+        "href": "assets/retro-trial/sofa-3.webp",
+        "size": {
+          "width": 134,
+          "height": 104.38557993730407
+        },
+        "anchor": {
+          "x": 87.0,
+          "y": 49.38557993730407
+        },
+        "source": "rear",
+        "mirrored": false
+      }
+    ],
+    "desk": [
+      {
+        "href": "assets/retro-trial/desk-0.webp",
+        "size": {
+          "width": 128,
+          "height": 97.8
+        },
+        "anchor": {
+          "x": 44.0,
+          "y": 42.8
+        },
+        "source": "front",
+        "mirrored": false
+      },
+      {
+        "href": "assets/retro-trial/desk-1.webp",
+        "size": {
+          "width": 128,
+          "height": 97.8
+        },
+        "anchor": {
+          "x": 84.0,
+          "y": 42.8
+        },
+        "source": "front",
+        "mirrored": true
+      },
+      {
+        "href": "assets/retro-trial/desk-2.webp",
+        "size": {
+          "width": 128,
+          "height": 119.97359735973598
+        },
+        "anchor": {
+          "x": 44.0,
+          "y": 64.97359735973598
+        },
+        "source": "rear",
+        "mirrored": true
+      },
+      {
+        "href": "assets/retro-trial/desk-3.webp",
+        "size": {
+          "width": 128,
+          "height": 119.97359735973598
+        },
+        "anchor": {
+          "x": 84.0,
+          "y": 64.97359735973598
+        },
+        "source": "rear",
+        "mirrored": false
+      }
+    ],
+    "gaming-pc": [
+      {
+        "href": "assets/retro-trial/gaming-pc-0.webp",
+        "size": {
+          "width": 71,
+          "height": 94.07867494824016
+        },
+        "anchor": {
+          "x": 35.5,
+          "y": 59.07867494824016
+        },
+        "source": "front",
+        "mirrored": false
+      },
+      {
+        "href": "assets/retro-trial/gaming-pc-1.webp",
+        "size": {
+          "width": 71,
+          "height": 94.07867494824016
+        },
+        "anchor": {
+          "x": 35.5,
+          "y": 59.07867494824016
+        },
+        "source": "front",
+        "mirrored": true
+      },
+      {
+        "href": "assets/retro-trial/gaming-pc-2.webp",
+        "size": {
+          "width": 71,
+          "height": 102.59174311926606
+        },
+        "anchor": {
+          "x": 35.5,
+          "y": 67.59174311926606
+        },
+        "source": "rear",
+        "mirrored": true
+      },
+      {
+        "href": "assets/retro-trial/gaming-pc-3.webp",
+        "size": {
+          "width": 71,
+          "height": 102.59174311926606
+        },
+        "anchor": {
+          "x": 35.5,
+          "y": 67.59174311926606
+        },
+        "source": "rear",
+        "mirrored": false
+      }
+    ]
+  },
+  "limitations": "Achteraanzichten AI; richtingen 1 en 2 gespiegeld. Geen geometrisch identieke vier-view-reconstructie."
+}
