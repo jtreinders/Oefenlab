@@ -1,0 +1,635 @@
+{
+  "method": "direct-ai-hybrid-v1",
+  "sources": {
+    "bronnen/rekenhuis/productie/garden/voor-achter-bron.png": "ffca476291b9bd8518681c64a28c0e77e148bea7ea3f4323f30ab09340dfd688"
+  },
+  "limitations": "Twee bronaanzichten plus spiegelingen. Acht bestaande 4C/4D-artikelen ongewijzigd behouden.",
+  "views": {
+    "garden-table": [
+      {
+        "href": "assets/garden-production/garden-table-0.webp",
+        "size": {
+          "width": 140,
+          "height": 128.6178861788618
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 53.617886178861795
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/garden-production/garden-table-1.webp",
+        "size": {
+          "width": 140,
+          "height": 128.6178861788618
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 53.617886178861795
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/garden-production/garden-table-2.webp",
+        "size": {
+          "width": 140,
+          "height": 146.80161943319837
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 71.80161943319837
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "eiken"
+      },
+      {
+        "href": "assets/garden-production/garden-table-3.webp",
+        "size": {
+          "width": 140,
+          "height": 146.80161943319837
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 71.80161943319837
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "eiken"
+      }
+    ],
+    "garden-swing": [
+      {
+        "href": "assets/garden-production/garden-swing-0.webp",
+        "size": {
+          "width": 178,
+          "height": 179.86713286713288
+        },
+        "anchor": {
+          "x": 69.0,
+          "y": 84.86713286713288
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          3,
+          2
+        ],
+        "material": "hout/staal"
+      },
+      {
+        "href": "assets/garden-production/garden-swing-1.webp",
+        "size": {
+          "width": 178,
+          "height": 179.86713286713288
+        },
+        "anchor": {
+          "x": 109.0,
+          "y": 84.86713286713288
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          3
+        ],
+        "material": "hout/staal"
+      },
+      {
+        "href": "assets/garden-production/garden-swing-2.webp",
+        "size": {
+          "width": 178,
+          "height": 179.8736842105263
+        },
+        "anchor": {
+          "x": 69.0,
+          "y": 84.8736842105263
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          3,
+          2
+        ],
+        "material": "hout/staal"
+      },
+      {
+        "href": "assets/garden-production/garden-swing-3.webp",
+        "size": {
+          "width": 178,
+          "height": 179.8736842105263
+        },
+        "anchor": {
+          "x": 109.0,
+          "y": 84.8736842105263
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          3
+        ],
+        "material": "hout/staal"
+      }
+    ],
+    "garden-trampoline": [
+      {
+        "href": "assets/garden-production/garden-trampoline-0.webp",
+        "size": {
+          "width": 180,
+          "height": 204.7058823529412
+        },
+        "anchor": {
+          "x": 90.0,
+          "y": 89.70588235294119
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "staal/net/kunststof"
+      },
+      {
+        "href": "assets/garden-production/garden-trampoline-1.webp",
+        "size": {
+          "width": 180,
+          "height": 204.7058823529412
+        },
+        "anchor": {
+          "x": 90.0,
+          "y": 89.70588235294119
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "staal/net/kunststof"
+      },
+      {
+        "href": "assets/garden-production/garden-trampoline-2.webp",
+        "size": {
+          "width": 180,
+          "height": 205.0996015936255
+        },
+        "anchor": {
+          "x": 90.0,
+          "y": 90.0996015936255
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "staal/net/kunststof"
+      },
+      {
+        "href": "assets/garden-production/garden-trampoline-3.webp",
+        "size": {
+          "width": 180,
+          "height": 205.0996015936255
+        },
+        "anchor": {
+          "x": 90.0,
+          "y": 90.0996015936255
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "staal/net/kunststof"
+      }
+    ],
+    "garden-fountain": [
+      {
+        "href": "assets/garden-production/garden-fountain-0.webp",
+        "size": {
+          "width": 138,
+          "height": 154.744769874477
+        },
+        "anchor": {
+          "x": 69.0,
+          "y": 79.74476987447699
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "steen/water"
+      },
+      {
+        "href": "assets/garden-production/garden-fountain-1.webp",
+        "size": {
+          "width": 138,
+          "height": 154.744769874477
+        },
+        "anchor": {
+          "x": 69.0,
+          "y": 79.74476987447699
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "steen/water"
+      },
+      {
+        "href": "assets/garden-production/garden-fountain-2.webp",
+        "size": {
+          "width": 138,
+          "height": 157.05439330543933
+        },
+        "anchor": {
+          "x": 69.0,
+          "y": 82.05439330543933
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "steen/water"
+      },
+      {
+        "href": "assets/garden-production/garden-fountain-3.webp",
+        "size": {
+          "width": 138,
+          "height": 157.05439330543933
+        },
+        "anchor": {
+          "x": 69.0,
+          "y": 82.05439330543933
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "steen/water"
+      }
+    ],
+    "garden-shed": [
+      {
+        "href": "assets/garden-production/garden-shed-0.webp",
+        "size": {
+          "width": 190,
+          "height": 196.69014084507043
+        },
+        "anchor": {
+          "x": 95.0,
+          "y": 81.69014084507043
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "hout/dakpannen/groen"
+      },
+      {
+        "href": "assets/garden-production/garden-shed-1.webp",
+        "size": {
+          "width": 190,
+          "height": 196.69014084507043
+        },
+        "anchor": {
+          "x": 95.0,
+          "y": 81.69014084507043
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "hout/dakpannen/groen"
+      },
+      {
+        "href": "assets/garden-production/garden-shed-2.webp",
+        "size": {
+          "width": 190,
+          "height": 195.42857142857142
+        },
+        "anchor": {
+          "x": 95.0,
+          "y": 80.42857142857142
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "hout/dakpannen/groen"
+      },
+      {
+        "href": "assets/garden-production/garden-shed-3.webp",
+        "size": {
+          "width": 190,
+          "height": 195.42857142857142
+        },
+        "anchor": {
+          "x": 95.0,
+          "y": 80.42857142857142
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          3,
+          3
+        ],
+        "material": "hout/dakpannen/groen"
+      }
+    ],
+    "garden-light": [
+      {
+        "href": "assets/garden-production/garden-light-0.webp",
+        "size": {
+          "width": 48,
+          "height": 155.1627906976744
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 120.16279069767441
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal/glas/steen"
+      },
+      {
+        "href": "assets/garden-production/garden-light-1.webp",
+        "size": {
+          "width": 48,
+          "height": 155.1627906976744
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 120.16279069767441
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal/glas/steen"
+      },
+      {
+        "href": "assets/garden-production/garden-light-2.webp",
+        "size": {
+          "width": 48,
+          "height": 153.8181818181818
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 118.81818181818181
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal/glas/steen"
+      },
+      {
+        "href": "assets/garden-production/garden-light-3.webp",
+        "size": {
+          "width": 48,
+          "height": 153.8181818181818
+        },
+        "anchor": {
+          "x": 24.0,
+          "y": 118.81818181818181
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "staal/glas/steen"
+      }
+    ],
+    "garden-vegetables": [
+      {
+        "href": "assets/garden-production/garden-vegetables-0.webp",
+        "size": {
+          "width": 140,
+          "height": 135.08771929824562
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 60.08771929824562
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "hout/aarde/groen"
+      },
+      {
+        "href": "assets/garden-production/garden-vegetables-1.webp",
+        "size": {
+          "width": 140,
+          "height": 135.08771929824562
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 60.08771929824562
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "hout/aarde/groen"
+      },
+      {
+        "href": "assets/garden-production/garden-vegetables-2.webp",
+        "size": {
+          "width": 140,
+          "height": 130.27777777777777
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 55.27777777777777
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "hout/aarde/groen"
+      },
+      {
+        "href": "assets/garden-production/garden-vegetables-3.webp",
+        "size": {
+          "width": 140,
+          "height": 130.27777777777777
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 55.27777777777777
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "hout/aarde/groen"
+      }
+    ],
+    "garden-path": [
+      {
+        "href": "assets/garden-production/garden-path-0.webp",
+        "size": {
+          "width": 75,
+          "height": 54.14798206278027
+        },
+        "anchor": {
+          "x": 37.5,
+          "y": 19.147982062780272
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "natuursteen"
+      },
+      {
+        "href": "assets/garden-production/garden-path-1.webp",
+        "size": {
+          "width": 75,
+          "height": 54.14798206278027
+        },
+        "anchor": {
+          "x": 37.5,
+          "y": 19.147982062780272
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "natuursteen"
+      },
+      {
+        "href": "assets/garden-production/garden-path-2.webp",
+        "size": {
+          "width": 75,
+          "height": 50.0
+        },
+        "anchor": {
+          "x": 37.5,
+          "y": 15.0
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "natuursteen"
+      },
+      {
+        "href": "assets/garden-production/garden-path-3.webp",
+        "size": {
+          "width": 75,
+          "height": 50.0
+        },
+        "anchor": {
+          "x": 37.5,
+          "y": 15.0
+        },
+        "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "natuursteen"
+      }
+    ]
+  },
+  "exports": {
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-table-0.webp": "e7121584d4e4792f6272f478882a7a296b23f991e959797b595e951c42f8e38e",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-table-1.webp": "6fd34f9d05be7623a36664d88af5d9b78c2518ba936a9700b464846cb3f5cf13",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-table-2.webp": "94ec1567d50400714432eff53826469366abe18286efd13d0b096583723385a8",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-table-3.webp": "70c0b4cb67cdac830881bfbdc69740a1e2ac086d8a66f42e45e4513f792be61f",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-swing-0.webp": "dbeb7322082824cc7f48cae57f9cf2ceeef4d399ee8076b63f5e42a7bd808095",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-swing-1.webp": "b29584b0c934ed7e908d2a8b8d7897619f174b17447972371a13fce4e6ece8bd",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-swing-2.webp": "73097ec8d1cccd544516a356edff2b35d3e267a723bbe6de0a064cb957199b34",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-swing-3.webp": "1fae039df7d0353535ffb6983f81668b95fe0f0d9ca3763801e0b7c528ef9896",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-trampoline-0.webp": "e12a411482e727652bea1a95586916422a8ba64169a365d49842cce73b118169",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-trampoline-1.webp": "c93d8306da55bffb19879821fe52d5c97332b2f344a73ec799389a784b693b85",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-trampoline-2.webp": "3a852c2484f4d5302e6ae30c9d08dfbea85f3440cf76974e0fcdc342b84c5482",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-trampoline-3.webp": "218a78e42718c3b874adc5df32ce4556bf87c0a32119d6bdb58d7bde1bcdf866",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-fountain-0.webp": "5d2be04b05764829f27f7ac8411923f25f0baab41262a00bcc11f51e18207876",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-fountain-1.webp": "c04ac6550d38c3ff84b83a74083586beb9da74d000a26171511474312110da59",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-fountain-2.webp": "4fa579887770d72807ffbfb0c1f2ca63ed09ad959587f8d972d9126b9436ab31",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-fountain-3.webp": "b7e250351b8e142aefb8c62bf88d1e2faabb6e7379c512358c0f9e526c3f59ad",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-shed-0.webp": "f17f41b686a3c213c59f6ea5636f0459558cfb38c911ed15a11f1a5f6bbd3d01",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-shed-1.webp": "1291534ee48726fc7c37c7789d01641f3d0ba6c7b79816b88a1838bfc3efe512",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-shed-2.webp": "9c2ac017475938b2be771f35612db1a1a24b4c9b868876f3797d8b6a476836ad",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-shed-3.webp": "138e26ecf14f0a76d2d64118868206c926f147476535073a51b60e94f55d86a8",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-light-0.webp": "5d758abd84a090d0f6d749cbda8d294b0f28c0ef9151bbb7dd83fc70f363e145",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-light-1.webp": "7d2852a3979595b9e464866dc9eecf2a4860f137781a7b9a685cb9c0d583f89c",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-light-2.webp": "a625fd0b5a251c4d9c8555b7e693aa2e2a173d5c1872877296f9c7087a7f7ad9",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-light-3.webp": "0e22d84d33c1a075e0cccc076c2e9b26f1db1d14df97620252042124acbf9a4b",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-vegetables-0.webp": "f204f83da3cf5c5bac2baeeae06576a55b678d67dae5954de3c8a3f56fe52715",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-vegetables-1.webp": "b6d0404d70e70cf79736531a7eafc36dabbe67538b55a4854c87179361f5c4b6",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-vegetables-2.webp": "1a24306bc9620fff782255e5aa25c19b5b5cb270f9fd7cd4bbf695d4551727c6",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-vegetables-3.webp": "e91d274ae7a3138a2c086948e008636c6b4ea607868557ddbffa25ad4b8474f5",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-path-0.webp": "1802e6ad46f97cee98c1daa221597229bdcff00a433e85558629773c61d21c12",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-path-1.webp": "dbc49f32676f1285a72d0ea68417e127b9f8c413f090d59ebde3e1d88dc80a58",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-path-2.webp": "3688d1c2f7889b280d83ea232251098717c9bcb378c96ebc461715508646af06",
+    "site/wiskunde/rekenhuis/assets/garden-production/garden-path-3.webp": "ca369a1f21d3dd802ebbca105a262535ac70d12e97bd9881202c295667b11a7b"
+  }
+}

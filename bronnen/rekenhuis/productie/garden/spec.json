@@ -1,0 +1,472 @@
+{
+  "output": "site/wiskunde/rekenhuis/assets/garden-production",
+  "module": "site/wiskunde/rekenhuis/garden-production-assets.mjs",
+  "export": "gardenNewAssets",
+  "limitations": "Twee bronaanzichten plus spiegelingen. Acht bestaande 4C/4D-artikelen ongewijzigd behouden.",
+  "items": {
+    "garden-table": {
+      "width": 140,
+      "material": "eiken",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            0,
+            316,
+            312
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            0,
+            316,
+            312
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            312,
+            316,
+            623
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            312,
+            316,
+            623
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    },
+    "garden-swing": {
+      "width": 178,
+      "material": "hout/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            0,
+            631,
+            312
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            0,
+            631,
+            312
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            312,
+            631,
+            623
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            312,
+            631,
+            623
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    },
+    "garden-trampoline": {
+      "width": 180,
+      "material": "staal/net/kunststof",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            0,
+            946,
+            312
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            0,
+            946,
+            312
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            312,
+            946,
+            623
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            312,
+            946,
+            623
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    },
+    "garden-fountain": {
+      "width": 138,
+      "material": "steen/water",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            0,
+            1262,
+            312
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            0,
+            1262,
+            312
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            312,
+            1262,
+            623
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            312,
+            1262,
+            623
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    },
+    "garden-shed": {
+      "width": 190,
+      "material": "hout/dakpannen/groen",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            623,
+            316,
+            934
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            623,
+            316,
+            934
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            934,
+            316,
+            1246
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            0,
+            934,
+            316,
+            1246
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    },
+    "garden-light": {
+      "width": 48,
+      "material": "staal/glas/steen",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            623,
+            631,
+            934
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            623,
+            631,
+            934
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            934,
+            631,
+            1246
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            316,
+            934,
+            631,
+            1246
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    },
+    "garden-vegetables": {
+      "width": 140,
+      "material": "hout/aarde/groen",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            623,
+            946,
+            934
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            623,
+            946,
+            934
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            934,
+            946,
+            1246
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            631,
+            934,
+            946,
+            1246
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    },
+    "garden-path": {
+      "width": 75,
+      "material": "natuursteen",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            623,
+            1262,
+            934
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            623,
+            1262,
+            934
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            934,
+            1262,
+            1246
+          ],
+          "mirror": true,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/garden/voor-achter-bron.png",
+          "crop": [
+            946,
+            934,
+            1262,
+            1246
+          ],
+          "mirror": false,
+          "alphaLow": 100,
+          "alphaHigh": 240,
+          "erode": 0
+        }
+      ]
+    }
+  }
+}
