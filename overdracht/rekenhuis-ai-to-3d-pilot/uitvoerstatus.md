@@ -26,3 +26,20 @@ Verwachte artefacten: `gaming-bed.blend` en `bed-view-0.png` tot en met `bed-vie
 6. Geef pas daarna GO/NO-GO voor het bureau.
 
 Geen reguliere websitecode, saves of bestaande productassets gewijzigd; geen merge of publicatie.
+
+## Vervolgcontrole — 8 november
+
+- De renderomgeving is opnieuw gecontroleerd: `blender` en de Python-module `bpy` zijn niet beschikbaar. De vier daadwerkelijke renders konden hier dus **niet** worden gemaakt; geen visuele score toegekend.
+- De broncode is statisch nagekeken. Voor de eerste render zijn vooral Blender-API-compatibiliteit, camerakadrering en de geometrische ligging van het hoofdbord en de kussens te verifiëren.
+- Een afzonderlijke PNG-validator toegevoegd: `bronnen/rekenhuis/ai-to-3d-pilot/validate_bed.py`. Controleert vier bestanden, 640×640 RGBA, lege/afgekapte alpha, transparante hoeken, unieke beelden en hashes. **Verschillende beelden bewijzen geen identiek 3D-object.**
+- Vier unit-tests toegevoegd in `test_validate_bed.py`: geldig, ontbrekend, afgeknipt en dubbel aanzicht. Alle vier zijn lokaal met pytest geslaagd, op synthetische testbeelden; dit zijn **geen Blender-renders**.
+
+### Direct uitvoerbaar in Codex met Blender
+
+```sh
+blender -b --python bronnen/rekenhuis/ai-to-3d-pilot/build_bed.py -- --out /tmp/rekenhuis-bed
+python bronnen/rekenhuis/ai-to-3d-pilot/validate_bed.py /tmp/rekenhuis-bed --report /tmp/rekenhuis-bed/validation.json
+pytest -q bronnen/rekenhuis/ai-to-3d-pilot/test_validate_bed.py
+```
+
+Stop bij foutmeldingen; controleer de daadwerkelijke vier beelden visueel voordat materialen worden verbeterd. Houd #398 open, zonder merge of productiepublicatie.
