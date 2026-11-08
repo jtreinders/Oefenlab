@@ -1,0 +1,382 @@
+{
+  "output": "site/wiskunde/rekenhuis/assets/gaming-production",
+  "module": "site/wiskunde/rekenhuis/gaming-assets.mjs",
+  "export": "gamingAssets",
+  "limitations": "Voor- en achterbron plus spiegeling; kleine verschillen in licht en details. Stoel/bank #390 blijven ongewijzigd. Bed uit #394.",
+  "items": {
+    "gaming-desk": {
+      "width": 130,
+      "material": "staal/laminaat",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            0,
+            0,
+            362,
+            362
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            0,
+            0,
+            362,
+            362
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            0,
+            362,
+            362,
+            724
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            0,
+            362,
+            362,
+            724
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        }
+      ]
+    },
+    "gaming-pc": {
+      "width": 56,
+      "material": "glas/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            362,
+            0,
+            724,
+            362
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            362,
+            0,
+            724,
+            362
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            362,
+            362,
+            724,
+            724
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            362,
+            362,
+            724,
+            724
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        }
+      ]
+    },
+    "gaming-cabinet": {
+      "width": 105,
+      "material": "staal/boeken",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            724,
+            0,
+            1086,
+            362
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            724,
+            0,
+            1086,
+            362
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        }
+      ]
+    },
+    "gaming-rig": {
+      "width": 142,
+      "material": "leer/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1086,
+            0,
+            1448,
+            362
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1086,
+            0,
+            1448,
+            362
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1086,
+            362,
+            1448,
+            724
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1086,
+            362,
+            1448,
+            724
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        }
+      ]
+    },
+    "gaming-monitors": {
+      "width": 100,
+      "material": "glas/kunststof",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1448,
+            0,
+            1810,
+            362
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1448,
+            0,
+            1810,
+            362
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1448,
+            362,
+            1810,
+            724
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1448,
+            362,
+            1810,
+            724
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        }
+      ]
+    },
+    "gaming-headset": {
+      "width": 35,
+      "material": "leer/kunststof",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1810,
+            0,
+            2172,
+            362
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1810,
+            0,
+            2172,
+            362
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1810,
+            362,
+            2172,
+            724
+          ],
+          "mirror": true,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+          "crop": [
+            1810,
+            362,
+            2172,
+            724
+          ],
+          "mirror": false,
+          "erode": 1,
+          "alphaLow": 160,
+          "alphaHigh": 240
+        }
+      ]
+    },
+    "gaming-bed": {
+      "width": 112,
+      "material": "geweven stof/leer/hout",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-0.png",
+          "alphaLow": 80,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-1.png",
+          "alphaLow": 80,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-2.png",
+          "alphaLow": 80,
+          "alphaHigh": 240
+        },
+        {
+          "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-3.png",
+          "alphaLow": 80,
+          "alphaHigh": 240
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "method": "direct-ai-hybrid-v1",
+  "sources": {
+    "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png": "cdd6fd941b915e2568f9a0ed8d4ae0846697b72e606b27c05c68054bdf90bf2d",
+    "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-0.png": "0fbf859f13096c429751e60033c3bf3d1508dcc7e8441bda88f5a60b92ce0891",
+    "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-1.png": "1478b3924a3504633058050aa6814b385049b9b05dc053caec877f142182f5e4",
+    "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-2.png": "8c582608cf8cd9028573a3e741e398805d6dbada95754c931bc082971b1d2d56",
+    "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-3.png": "a691a14fecd837338ecb903eb56945a540a0452fa902662417a6e98143c0df80"
+  },
+  "limitations": "Voor- en achterbron plus spiegeling; kleine verschillen in licht en details. Stoel/bank #390 blijven ongewijzigd. Bed uit #394.",
+  "views": {
+    "gaming-desk": [
+      {
+        "href": "assets/gaming-production/gaming-desk-0.webp",
+        "size": {
+          "width": 130,
+          "height": 119.2
+        },
+        "anchor": {
+          "x": 45.0,
+          "y": 64.2
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "staal/laminaat"
+      },
+      {
+        "href": "assets/gaming-production/gaming-desk-1.webp",
+        "size": {
+          "width": 130,
+          "height": 119.2
+        },
+        "anchor": {
+          "x": 85.0,
+          "y": 64.2
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "staal/laminaat"
+      },
+      {
+        "href": "assets/gaming-production/gaming-desk-2.webp",
+        "size": {
+          "width": 130,
+          "height": 122.75541795665634
+        },
+        "anchor": {
+          "x": 45.0,
+          "y": 67.75541795665634
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "staal/laminaat"
+      },
+      {
+        "href": "assets/gaming-production/gaming-desk-3.webp",
+        "size": {
+          "width": 130,
+          "height": 122.75541795665634
+        },
+        "anchor": {
+          "x": 85.0,
+          "y": 67.75541795665634
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "staal/laminaat"
+      }
+    ],
+    "gaming-pc": [
+      {
+        "href": "assets/gaming-production/gaming-pc-0.webp",
+        "size": {
+          "width": 56,
+          "height": 79.48387096774194
+        },
+        "anchor": {
+          "x": 28.0,
+          "y": 44.483870967741936
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "glas/staal"
+      },
+      {
+        "href": "assets/gaming-production/gaming-pc-1.webp",
+        "size": {
+          "width": 56,
+          "height": 79.48387096774194
+        },
+        "anchor": {
+          "x": 28.0,
+          "y": 44.483870967741936
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "glas/staal"
+      },
+      {
+        "href": "assets/gaming-production/gaming-pc-2.webp",
+        "size": {
+          "width": 56,
+          "height": 86.86829268292684
+        },
+        "anchor": {
+          "x": 28.0,
+          "y": 51.868292682926835
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "glas/staal"
+      },
+      {
+        "href": "assets/gaming-production/gaming-pc-3.webp",
+        "size": {
+          "width": 56,
+          "height": 86.86829268292684
+        },
+        "anchor": {
+          "x": 28.0,
+          "y": 51.868292682926835
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "glas/staal"
+      }
+    ],
+    "gaming-cabinet": [
+      {
+        "href": "assets/gaming-production/gaming-cabinet-0.webp",
+        "size": {
+          "width": 105,
+          "height": 146.31147540983608
+        },
+        "anchor": {
+          "x": 32.5,
+          "y": 91.31147540983608
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "staal/boeken"
+      },
+      {
+        "href": "assets/gaming-production/gaming-cabinet-1.webp",
+        "size": {
+          "width": 105,
+          "height": 146.31147540983608
+        },
+        "anchor": {
+          "x": 72.5,
+          "y": 91.31147540983608
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "staal/boeken"
+      },
+      {
+        "href": "assets/gaming-production/gaming-cabinet-2.webp",
+        "size": {
+          "width": 105,
+          "height": 156.8122270742358
+        },
+        "anchor": {
+          "x": 32.5,
+          "y": 101.8122270742358
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "staal/boeken"
+      },
+      {
+        "href": "assets/gaming-production/gaming-cabinet-3.webp",
+        "size": {
+          "width": 105,
+          "height": 156.8122270742358
+        },
+        "anchor": {
+          "x": 72.5,
+          "y": 101.8122270742358
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "staal/boeken"
+      }
+    ],
+    "gaming-rig": [
+      {
+        "href": "assets/gaming-production/gaming-rig-0.webp",
+        "size": {
+          "width": 142,
+          "height": 137.36498516320475
+        },
+        "anchor": {
+          "x": 71.0,
+          "y": 62.36498516320475
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "leer/staal"
+      },
+      {
+        "href": "assets/gaming-production/gaming-rig-1.webp",
+        "size": {
+          "width": 142,
+          "height": 137.36498516320475
+        },
+        "anchor": {
+          "x": 71.0,
+          "y": 62.36498516320475
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "leer/staal"
+      },
+      {
+        "href": "assets/gaming-production/gaming-rig-2.webp",
+        "size": {
+          "width": 142,
+          "height": 123.38414634146342
+        },
+        "anchor": {
+          "x": 71.0,
+          "y": 48.38414634146342
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "leer/staal"
+      },
+      {
+        "href": "assets/gaming-production/gaming-rig-3.webp",
+        "size": {
+          "width": 142,
+          "height": 123.38414634146342
+        },
+        "anchor": {
+          "x": 71.0,
+          "y": 48.38414634146342
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          2
+        ],
+        "material": "leer/staal"
+      }
+    ],
+    "gaming-monitors": [
+      {
+        "href": "assets/gaming-production/gaming-monitors-0.webp",
+        "size": {
+          "width": 100,
+          "height": 57.84615384615385
+        },
+        "anchor": {
+          "x": 30.0,
+          "y": 2.8461538461538467
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "glas/kunststof"
+      },
+      {
+        "href": "assets/gaming-production/gaming-monitors-1.webp",
+        "size": {
+          "width": 100,
+          "height": 57.84615384615385
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 2.8461538461538467
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "glas/kunststof"
+      },
+      {
+        "href": "assets/gaming-production/gaming-monitors-2.webp",
+        "size": {
+          "width": 100,
+          "height": 79.38461538461539
+        },
+        "anchor": {
+          "x": 30.0,
+          "y": 24.384615384615387
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "glas/kunststof"
+      },
+      {
+        "href": "assets/gaming-production/gaming-monitors-3.webp",
+        "size": {
+          "width": 100,
+          "height": 79.38461538461539
+        },
+        "anchor": {
+          "x": 70.0,
+          "y": 24.384615384615387
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "glas/kunststof"
+      }
+    ],
+    "gaming-headset": [
+      {
+        "href": "assets/gaming-production/gaming-headset-0.webp",
+        "size": {
+          "width": 35,
+          "height": 60.23255813953488
+        },
+        "anchor": {
+          "x": 17.5,
+          "y": 25.23255813953488
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "leer/kunststof"
+      },
+      {
+        "href": "assets/gaming-production/gaming-headset-1.webp",
+        "size": {
+          "width": 35,
+          "height": 60.23255813953488
+        },
+        "anchor": {
+          "x": 17.5,
+          "y": 25.23255813953488
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "leer/kunststof"
+      },
+      {
+        "href": "assets/gaming-production/gaming-headset-2.webp",
+        "size": {
+          "width": 35,
+          "height": 59.01162790697674
+        },
+        "anchor": {
+          "x": 17.5,
+          "y": 24.01162790697674
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": true,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "leer/kunststof"
+      },
+      {
+        "href": "assets/gaming-production/gaming-headset-3.webp",
+        "size": {
+          "width": 35,
+          "height": 59.01162790697674
+        },
+        "anchor": {
+          "x": 17.5,
+          "y": 24.01162790697674
+        },
+        "source": "bronnen/rekenhuis/productie/gaming/voor-achter-bron.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          1
+        ],
+        "material": "leer/kunststof"
+      }
+    ],
+    "gaming-bed": [
+      {
+        "href": "assets/gaming-production/gaming-bed-0.webp",
+        "size": {
+          "width": 112,
+          "height": 77.12280701754386
+        },
+        "anchor": {
+          "x": 76.0,
+          "y": 22.122807017543863
+        },
+        "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-0.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "geweven stof/leer/hout"
+      },
+      {
+        "href": "assets/gaming-production/gaming-bed-1.webp",
+        "size": {
+          "width": 112,
+          "height": 76.18018018018019
+        },
+        "anchor": {
+          "x": 36.0,
+          "y": 21.180180180180187
+        },
+        "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-1.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "geweven stof/leer/hout"
+      },
+      {
+        "href": "assets/gaming-production/gaming-bed-2.webp",
+        "size": {
+          "width": 112,
+          "height": 74.17543859649123
+        },
+        "anchor": {
+          "x": 76.0,
+          "y": 19.175438596491233
+        },
+        "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-2.png",
+        "mirrored": false,
+        "footprint": [
+          1,
+          2
+        ],
+        "material": "geweven stof/leer/hout"
+      },
+      {
+        "href": "assets/gaming-production/gaming-bed-3.webp",
+        "size": {
+          "width": 112,
+          "height": 87.6936170212766
+        },
+        "anchor": {
+          "x": 36.0,
+          "y": 32.693617021276594
+        },
+        "source": "bronnen/rekenhuis/ai-assetworkflow-pilot/assets/hybrid-bed-3.png",
+        "mirrored": false,
+        "footprint": [
+          2,
+          1
+        ],
+        "material": "geweven stof/leer/hout"
+      }
+    ]
+  },
+  "exports": {
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-desk-0.webp": "775e1ac99d6329163134ba2f04b33802edafaec5e592b0e3e3ae39e8cd7367cd",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-desk-1.webp": "29680bee513fe2d5b5cd258569e62d8d46f9b1d3300872f5f6ae8372331c79d7",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-desk-2.webp": "2e5bc7b00f7ae14ce43bd0e3fd4e3848a3132daadec95ee960116f3c04e25a69",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-desk-3.webp": "54eef2bd7ee15da382b3386812b42341f9570acbe830d558dbc711334da5315d",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-pc-0.webp": "e81f292603ddccb4f7aa177ba8c1c0d83b5e9b5189237e48745b5f7ea48953aa",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-pc-1.webp": "ed5330ab8ec95c1ab2a89975954a7f5930d5fbeb26518b4967b6169072adbb5d",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-pc-2.webp": "e383b29c8883a86a1afc0ee688b7d392f411fd739a2818e04e993428254a39e9",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-pc-3.webp": "e3231128d21995d383a658cc8735c9f6f7a3fb73462a26a7970f38e27e52ffad",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-cabinet-0.webp": "485cd5a7bd400158d66d52ed6411c60ab68e6f8888c28b2296c648328a0fa3fb",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-cabinet-1.webp": "2d41411deb0fbea6beac838f9d6c7f5664839e8b55b8181192e597080b73ff6f",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-cabinet-2.webp": "3e99b733c42abc04eef616954940d2283541d049a4cceccc0e1d8146d202e707",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-cabinet-3.webp": "d49879042bae7e98ae8cfad5d1059e2e3431839d85c91b427522e762c6050e5d",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-rig-0.webp": "ce8b097cb506922696cb1c1191d2a149990b362223e64b2e6ab6af1e2c9a453c",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-rig-1.webp": "8c69594c44dbb7e21feaef8edb5db4c7442df23e4c2167722817b46b9bf17efd",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-rig-2.webp": "edab06574801b751ed27ab27b68ea1ea28c799cee7173b764e9b04d45c2c97c4",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-rig-3.webp": "d89757278740ca16df4d928d61644046e38f220d3c0b522779672d07db7b76bf",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-monitors-0.webp": "76d84d52f02a3c0ae013d8338dc0803fc0d39d581a2719b66ed65507d9d2b72b",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-monitors-1.webp": "8e101f751f6252b07df7d6a86ec975b37961649ed3f9979d2b719cbf7604c9e6",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-monitors-2.webp": "3ccc321f81247feb26d7a74e060e41502351eb88bce1f322b4727dc68ccd729f",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-monitors-3.webp": "0806c0d73720f91405125d632450c92369a9b1682a846fb86e7424b6b6a69a93",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-headset-0.webp": "59190d15d212926142c0c5e503e5dc354cffacecfe97ee65b4fd4e6d56d56f2b",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-headset-1.webp": "ef8ced5c05b2a6c6205ad329f83954715457b185a94e8cdb20da319612125ada",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-headset-2.webp": "56b5101503b76e945ef46920f57699d472083db10c8c8248a57866fed3ef6e23",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-headset-3.webp": "d9e7a4f85c59b3c034011a51c169cf5e1b9082ebd7934dec9df4482229fe15f1",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-bed-0.webp": "9bad7ffc1882f8509ebdce51fc79b666912481a7b21cfe82cdef508dd5d3d24e",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-bed-1.webp": "12feb3738e740ff1d06cba1d6a653d081c4549c0f1c9dc95f5526a96fe4efe79",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-bed-2.webp": "79ab680ce89738ed7ecedd02836c616768ba54e931471570bb045003e925197e",
+    "site/wiskunde/rekenhuis/assets/gaming-production/gaming-bed-3.webp": "04a3293ffd5413915d7f62e996ee6038c18dcfec0fdbd34c9857dce2fee7a168"
+  }
+}

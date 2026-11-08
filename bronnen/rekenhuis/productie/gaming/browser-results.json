@@ -1,0 +1,51 @@
+{
+  "browser": "156.0.8078.79",
+  "results": [
+    {
+      "width": 390,
+      "items": 12,
+      "rotations": true,
+      "mounts": true,
+      "storeReplace": true,
+      "drag": true,
+      "reload": true,
+      "oldSavesUnchanged": true,
+      "errors": [],
+      "http": []
+    },
+    {
+      "width": 768,
+      "items": 12,
+      "rotations": true,
+      "mounts": true,
+      "storeReplace": true,
+      "drag": true,
+      "reload": true,
+      "oldSavesUnchanged": true,
+      "errors": [],
+      "http": []
+    },
+    {
+      "width": 1280,
+      "items": 12,
+      "rotations": true,
+      "mounts": true,
+      "storeReplace": true,
+      "drag": true,
+      "reload": true,
+      "oldSavesUnchanged": true,
+      "errors": [],
+      "http": []
+    },
+    {
+      "mode": "corrupt",
+      "playable": true,
+      "noOverwrite": true
+    },
+    {
+      "mode": "blocked",
+      "playable": true,
+      "noOverwrite": true
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {gamingWall,gamingArchitecture} from './gaming-shell.mjs';
 import {cozyArchitecture} from './cozy-shell.mjs';
 import {urbanArchitecture} from './urban-shell.mjs';
 import {project,hasWestWindow} from './world.mjs';
@@ -5,10 +6,12 @@ const p=(x,y,z=0)=>{const q=project(x,y);return `${q.x},${q.y-z}`;};
 const polygon=(points,fill,extra='')=>`<polygon points="${points.join(' ')}" fill="${fill}" ${extra}/>`;
 // Alleen een presentatiekopie: opgeslagen stijlen en oude saves blijven intact.
 export function presentationRoom(room,profile,style=room.style){
+ if(profile==='gaming-trial'&&style==='hardcore-gaming')return {...room,style,floorFinish:room.floorFinish??'dark',wallFinish:room.wallFinish??'charcoal'};
  return {...room,style:profile==='urban-trial'&&['cozy-nature','urban-street'].includes(style)?'urban-street':style};
 }
 // Architectuurtekening op dezelfde 80 × 40-projectie; meubelafbeeldingen worden nooit meegeschaald.
 export function roomShell(room,world,prefix='room',profile='standard'){
+ const gaming=profile==='gaming-trial'&&room.style==='hardcore-gaming';
  const urban=profile==='urban-trial'&&room.style==='urban-street';
  const {width:w,depth:d}=room,dark=room.style==='hardcore-gaming';
  const floor={oak:'#c6a27b',ash:'#ded3b9',dark:'#696763'}[room.floorFinish]??'#c6a27b';
@@ -23,6 +26,7 @@ export function roomShell(room,world,prefix='room',profile='standard'){
   const q=(t,z)=>side==='west'?p(0,t,z):p(t,0,z);
   const segment=(start,end,bottom=0,top=145)=>{
    const shape=[q(start,bottom),q(end,bottom),q(end,top),q(start,top)];
+   if(gaming)return gamingWall(shape,q,start,end,bottom,top,`${prefix}-gaming-${side}-${start}-${bottom}`);
    if(!urban)return polygon(shape,`url(#${prefix}-wall)`,'stroke="'+wall+'" stroke-width=".6"');
    // Texture belongs to each solid wall segment, before window and door trim.
    const id=`${prefix}-urban-${side}-${start}-${bottom}`;
@@ -59,7 +63,7 @@ export function roomShell(room,world,prefix='room',profile='standard'){
    const glass=[q(.75,39),q(3.3,39),q(3.3,117),q(.75,117)];svg+=polygon(glass,'#c7dfd7',`stroke="${trim}" stroke-width="7"`);
    svg+=polygon([q(.85,43),q(3.2,43),q(3.2,74),q(2.5,88),q(1.7,62),q(1.25,83),q(.85,72)],'#73967a');
    svg+=`<path d="M${q(2.02,39)}L${q(2.02,117)}M${q(.75,78)}L${q(3.3,78)}" stroke="${trim}" stroke-width="3"/>`;
-   if(urban){
+   if(urban||gaming){
     // Glasreflectie en diepe dagkanten blijven binnen de bestaande raamopening.
     svg+=polygon([q(.85,44),q(1.04,44),q(2.9,112),q(2.65,112)],'#f6f7e9','opacity=".22"');
     svg+=polygon([q(.75,39),q(.75,117),q(.88,111),q(.88,44)],'#26343a','opacity=".55"');
@@ -73,12 +77,12 @@ export function roomShell(room,world,prefix='room',profile='standard'){
  }
  svg+=polygon(outline,floor);
  let boards='';
- for(let row=0;!urban&&row<d/.4;row++){const y=row*.4;boards+=`<path d="M${p(0,y)}L${p(w,y)}" stroke="#594736" stroke-opacity=".26" stroke-width=".7"/>`;
+ for(let row=0;!gaming&&!urban&&row<d/.4;row++){const y=row*.4;boards+=`<path d="M${p(0,y)}L${p(w,y)}" stroke="#594736" stroke-opacity=".26" stroke-width=".7"/>`;
   for(let n=0;n<Math.ceil(w/2);n++){const x=(row*.73+n*2.1)%w;boards+=`<path d="M${p(x,y)}L${p(x,Math.min(d,y+.4))}" stroke="#594736" stroke-opacity=".2" stroke-width=".7"/>`;}
   for(let line=1;line<4;line++){const a=project(.04,y+line*.08),b=project(w-.04,y+line*.08);boards+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+7} ${(a.y+b.y)/2-2} ${b.x} ${b.y}" stroke="#fff2d2" stroke-opacity=".2" fill="none" stroke-width=".5"/>`;}
  }
  svg+=`<g clip-path="url(#${prefix}-floor)">${boards}</g>`;
  for(const c of doors){const a=c.at-(c.axis==='x'?room.y:room.x),x=c.axis==='x'?(c.line===room.x?0:w-.1):a,y=c.axis==='y'?(c.line===room.y?0:d-.1):a;svg+=polygon([p(x,y),p(x+(c.axis==='y'?c.width:.1),y),p(x+(c.axis==='y'?c.width:.1),y+(c.axis==='x'?c.width:.1)),p(x,y+(c.axis==='x'?c.width:.1))],dark?'#c1c9cc':'#e8d3a8','class="door-threshold"');}
  svg+=`<path d="M${p(0,d)}L${p(w,d)}L${p(w,0)}" fill="none" stroke="${dark?'#8b9295':'#e2c5a1'}" stroke-width="2"/>`;
- return profile==='urban-trial'&&room.style==='urban-street'?urbanArchitecture(room,svg,prefix,{hasWindow}):profile==='cozy-trial'&&room.style==='cozy-nature'?cozyArchitecture(room,svg,prefix):svg;
+ return gaming?gamingArchitecture(room,svg,prefix):profile==='urban-trial'&&room.style==='urban-street'?urbanArchitecture(room,svg,prefix,{hasWindow}):profile==='cozy-trial'&&room.style==='cozy-nature'?cozyArchitecture(room,svg,prefix):svg;
 }

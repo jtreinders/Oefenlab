@@ -15,8 +15,8 @@ test('fase 1 migreren: alle financiële gegevens, ID’s, posities en actieve bo
  assert.deepEqual(old,fixture);assert.deepEqual(importGame(exportGame(s)),s);assert.throws(()=>migrateGame({...old,coins:1}));
 });
 test('bestaande collecties blijven compleet; catalogus-ID’s en lokale SVG-aanzichten zijn geldig',()=>{
- assert.equal(catalog.filter(i=>Object.hasOwn(collections,i.style)).length,20);assert.equal(new Set(catalog.map(i=>i.id)).size,catalog.length);assert.ok(styles.includes('urban-street'));
- for(const style of Object.keys(collections))assert.equal(catalog.filter(p=>p.style===style).length,10);
+ assert.equal(catalog.filter(i=>!i.trial&&Object.hasOwn(collections,i.style)).length,20);assert.equal(new Set(catalog.map(i=>i.id)).size,catalog.length);assert.ok(styles.includes('urban-street'));
+ for(const style of Object.keys(collections))assert.equal(catalog.filter(p=>!p.trial&&p.style===style).length,10);
  for(const item of catalog.filter(i=>i.locations.includes('indoor'))){assert.equal(item.visual.views.length,4);for(let r=0;r<4;r++){const file=new URL('../../../site/wiskunde/rekenhuis/'+assetView(item,r),import.meta.url);assert.ok(existsSync(file));const svg=readFileSync(file,'utf8');assert.match(svg,/viewBox="-160 -180 320 320"/);assert.doesNotMatch(svg,/<script|(?:href|src)="https?:|@import/);}}
 });
 test('beide voorbeelden zijn geldig en daadwerkelijk bewerkbaar; geleende meubels geven geen muntwaarde',()=>{

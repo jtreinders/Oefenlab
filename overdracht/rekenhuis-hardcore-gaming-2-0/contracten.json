@@ -1,0 +1,585 @@
+{
+  "baseline": "d9d398be01f265c7af5026dd17afd9f9d69b29ed",
+  "existing": [
+    {
+      "id": "chair",
+      "price": 5,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "desk",
+      "price": 12,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "plant",
+      "price": 4,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "bed",
+      "price": 15,
+      "width": 1,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "cabinet",
+      "price": 9,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "lamp",
+      "price": 6,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "sofa",
+      "price": 18,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "rug",
+      "price": 7,
+      "width": 3,
+      "depth": 2,
+      "layer": "floor",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "side-table",
+      "price": 6,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "wall-art",
+      "price": 8,
+      "width": 2,
+      "depth": 1,
+      "layer": "wall",
+      "rotations": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "gaming-desk",
+      "price": 18,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-chair",
+      "price": 14,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-pc",
+      "price": 19,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-monitors",
+      "price": 20,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-headset",
+      "price": 8,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-cabinet",
+      "price": 15,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-led",
+      "price": 9,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-rig",
+      "price": 24,
+      "width": 2,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-sofa",
+      "price": 18,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "gaming-wall-art",
+      "price": 10,
+      "width": 2,
+      "depth": 1,
+      "layer": "wall",
+      "rotations": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "urban-desk",
+      "price": 16,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "urban-shelf",
+      "price": 14,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "urban-sofa",
+      "price": 20,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "urban-bed",
+      "price": 18,
+      "width": 1,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "urban-chair",
+      "price": 9,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "urban-rug",
+      "price": 8,
+      "width": 3,
+      "depth": 2,
+      "layer": "floor",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "urban-skateboard",
+      "price": 7,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "urban-sport-poster",
+      "price": 10,
+      "width": 2,
+      "depth": 1,
+      "layer": "wall",
+      "rotations": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "urban-floor-lamp",
+      "price": 11,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-tree",
+      "price": 80,
+      "width": 2,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-shrub",
+      "price": 25,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-flowers",
+      "price": 20,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-bench",
+      "price": 60,
+      "width": 2,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-table",
+      "price": 90,
+      "width": 2,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-swing",
+      "price": 250,
+      "width": 3,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-trampoline",
+      "price": 300,
+      "width": 3,
+      "depth": 3,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-pond",
+      "price": 450,
+      "width": 3,
+      "depth": 3,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-fountain",
+      "price": 600,
+      "width": 2,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-path",
+      "price": 10,
+      "width": 1,
+      "depth": 1,
+      "layer": "floor",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-fence",
+      "price": 30,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-umbrella",
+      "price": 150,
+      "width": 2,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-lounger",
+      "price": 180,
+      "width": 1,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-shed",
+      "price": 750,
+      "width": 3,
+      "depth": 3,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-light",
+      "price": 50,
+      "width": 1,
+      "depth": 1,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "garden-vegetables",
+      "price": 65,
+      "width": 2,
+      "depth": 2,
+      "layer": "furniture",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "unchanged": true
+}
