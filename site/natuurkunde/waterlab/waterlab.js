@@ -975,4 +975,7 @@ nieuwWater(BEGINKEUZE); zetBeeld('pan');
 if (TAB === 'uitleg') { WI = 0; WALKS[OND === 'door' ? 'fasen' : OND][0].zet(); }
 render(); tekenScene(); tekenGrafiek(); tekenCaption();
 requestAnimationFrame(lus);
-window.WATERLAB = {GEN, ONDERDELEN, maakDyn, V, get S() { return S; }, get Q() { return Q; }, get R() { return R; }};   // voor de tests
+/* 3D-moleculen bij het vergrootglas (knoppen 2D · 3D boven het beeld). Pas na het eerste beeld laden: three.js is groot. */
+const RUIMTE = {V, get S() { return S; }, VL, GASM, HEX, BURES, M, heeftWater, stil, viewer: null};
+setTimeout(() => import('./ruimte3d.js').then(m => { RUIMTE.viewer = m.mount($('#scene'), RUIMTE); }).catch(() => {}), 300);
+window.WATERLAB = {GEN, ONDERDELEN, maakDyn, V, RUIMTE, get S() { return S; }, get Q() { return Q; }, get R() { return R; }};   // voor de tests
