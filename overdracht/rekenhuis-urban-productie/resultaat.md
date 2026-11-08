@@ -39,3 +39,6 @@ Chromium 156 op 390/768/1280: alle negen artikelen geplaatst, geselecteerd, in a
 Kleine materiaal-/lichtverschillen tussen AI-richtingen blijven; spiegeling behoudt de bronlichtzijde. Zachte vaste contactschaduwen zijn spelpresentatie. De oorspronkelijke ronde-5-architectuur houdt beton en baksteen herkenbaar en vrij licht. Geen fysiek toestel of Safari getest. Eén gerichte visuele correctieronde voor alpha; klaar voor gebruikersbeoordeling, niet gemergd of gepubliceerd.
 
 Definitief: 103/103 modeltests (101 bestaande + twee gedeelde fixture-/opslagregressies) groen; 24 lossless WebP’s en metadata bytegelijk bij herexport; 46 browsermodules actueel; algemene sitecontrole Alles in orde.
+
+
+Laatste samenloopcontrole: alle vijf stijlkandidaten combineren zonder conflicten met actuele main `21595e06`; 116 modeltests groen, 60 browsermodules actueel, sitecontrole Alles in orde. Dezelfde gedeelde renderer is in Gaming/Cozy/Urban/Retro opgenomen. Een aanvullende korte-klikfout door pointercapture is opgelost; definitieve browseracceptatie op 390/768/1280 bevestigt ook echte muis-/aanraakselectie per artikel naast toetsenbordselectie. Zie [centraal opleverrapport](https://github.com/jtreinders/Oefenlab/blob/production/rekenhuis-pipeline-inventaris-20261108/overdracht/rekenhuis-productie/oplevering.md).
