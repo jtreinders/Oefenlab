@@ -1,0 +1,9 @@
+{
+  "requested": 10000,
+  "attempts": 80120,
+  "duplicates": 3472,
+  "nearRejected": 825,
+  "balanceRejected": 65823,
+  "invalid": 0,
+  "added": 10000
+}

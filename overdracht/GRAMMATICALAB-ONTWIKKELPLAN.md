@@ -442,3 +442,27 @@ betrekkelijke of ingebedde bijzinnen, meer dan twee deelzinnen, trappen van
 vergelijking en algemene analyse van vrij ingevoerde zinnen. De voorzetselreserve
 is geen ondersteunde constructieverzameling. De grotere streefwoordenaantallen,
 corpusgebaseerde frequentie en externe inhoudelijke validatie blijven open.
+
+---
+
+## Actuele stand — fase 3 (8–9 november 2026)
+
+De fase-2-beschrijving hierboven is historisch voor livegeneratie. De engine is
+behouden als productiemiddel, maar de leerlingcontroller gebruikt nu uitsluitend
+een afzonderlijke export van individueel goedgekeurde zinnen. Er zijn 10.000
+automatisch gevalideerde kandidaten en 270 reviewkandidaten (90 per niveau), maar
+**nul menselijke goedkeuringen en nul productiezinnen**. Oefenen meldt daarom
+zichtbaar dat de gecontroleerde dekking ontbreekt. Geen kandidaatfallback.
+
+Nieuw: schema/versies/statuslogboek, kwaliteitsvalidator, lokale beoordelingsomgeving
+en dashboard, scorevrije meldknop met vervanging, lokale meldingenexport en
+ontwikkelaarsimport, begrensde veiligheidsuitsluiting en onderhouds-CLI. Bestaande
+voortgang en functionaliteit blijven behouden; oude niet-toegelaten reeksen blijven
+als snapshot bewaard. Geen lexiconuitbreiding zonder aangetoonde noodzaak en
+vorm-/betekeniscontrole. Geen merge of publicatie; PR #420 blijft concept.
+
+De volledige actuele architectuur, exacte aantallen, testresultaten, menselijke
+beoordelingsvragen en veilige vervolgstappen staan in
+[GRAMMATICALAB-FASE3.md](GRAMMATICALAB-FASE3.md). Daadwerkelijke commando's staan in
+de [README](../bronnen/grammaticalab/README.md); dekking in
+[bank/dekking.md](../bronnen/grammaticalab/bank/dekking.md).

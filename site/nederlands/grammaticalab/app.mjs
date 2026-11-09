@@ -1,4 +1,14 @@
-import { topics, series, answer, check, words, generate } from "./engine.mjs";
+import { topics } from "./catalog.mjs";
+import { answer, check, words } from "./answers.mjs";
+import production from "./production.mjs";
+import {
+  assertProduction,
+  selectSentences,
+  reportStore,
+  reportTypes,
+  replaceReported,
+} from "./bank-runtime.mjs";
+import theorySentence from "./theory-example.mjs";
 import { theory } from "./theory.mjs";
 import { supports, adapt, load, save } from "./session.mjs";
 const $ = (s) => document.querySelector(s),
@@ -28,7 +38,34 @@ try {
 } catch {
   storage = null;
 }
+let bankError = "";
+try {
+  assertProduction(production);
+} catch {
+  production.sentences = [];
+  bankError = "De zinnenbank kon niet veilig worden geladen.";
+}
+const reports = reportStore(storage);
 let state = load(storage, defaults());
+state.history ||= [];
+const allowed = new Set(production.sentences.map((s) => s.id));
+// Oude generatorreeksen blijven als snapshot opgeslagen, maar worden niet meer
+// aan leerlingen aangeboden. Voortgangslabels en instellingen blijven bestaan.
+for (const mode of ["vrij", "oefen"])
+  for (const key of ["round", "paused"]) {
+    const r = state[mode][key];
+    if (r && !r.sentences.every((s) => allowed.has(s.id))) {
+      state[mode].legacySnapshot = r;
+      state[mode][key] = null;
+      state[mode].notice =
+        "Je eerdere reeks is bewaard. Nieuwe oefeningen wachten op individueel goedgekeurde zinnen.";
+    } else if (r) {
+      // Lees hervatte oefeningen opnieuw uit de actuele toegelaten bank.
+      r.sentences = r.sentences.map((s) =>
+        structuredClone(production.sentences.find((x) => x.id === s.id)),
+      );
+    }
+  }
 const explicit = new URLSearchParams(location.search).get("tab");
 if (["vrij", "oefen", "uitleg"].includes(explicit)) state.tab = explicit;
 const persist = () => save(storage, state);
@@ -71,7 +108,7 @@ function settings(mode) {
             .join(", ") || "nog geen onderdelen"
         }.</p>`
       : ""
-  }</section>`;
+  }${state[mode].notice || bankError ? `<p role="status">${esc(state[mode].notice || bankError)}</p>` : ""}<p class="small">Deze oefenomgeving gebruikt alleen afzonderlijk inhoudelijk goedgekeurde zinnen. Beschikbaar voor deze keuze: ${production.sentences.filter((x) => x.level === s.level && x.supportedTopics.includes(s.topic)).length}.</p></section>`;
 }
 function route(r) {
   const t = r.topic;
@@ -105,6 +142,8 @@ function question(mode) {
   const r = state[mode].round;
   if (!r) return "";
   if (r.index >= r.sentences.length) return summary(r);
+  if (r.waitingReplacement)
+    return `<section class="card"><p role="status">${esc(r.waitingReplacement)}</p><button class="btn sec" data-action="stop">Stoppen en voortgang bewaren</button></section>`;
   const q = r.question,
     s = r.sentences[r.index],
     target = r.route[q.step],
@@ -143,7 +182,16 @@ function question(mode) {
     )
     .join(
       "",
-    )}<div class="fb ${q.feedback?.type || ""}" role="status" aria-live="polite">${q.feedback?.html || ""}</div></div></div></section>`;
+    )}<details class="report-box"><summary>Zin klopt niet?</summary><p>Je melding blijft in deze browser en wordt niet automatisch naar de beheerder gestuurd. Je score en hulpstand veranderen niet. Schrijf geen namen of andere persoonsgegevens.</p><label>Wat klopt er niet?<select data-report-type>${Object.entries(
+    reportTypes,
+  )
+    .map(
+      ([id, text]) =>
+        `<option value="${id}" ${id === "logic" ? "selected" : ""}>${esc(text)}</option>`,
+    )
+    .join(
+      "",
+    )}</select></label><label>Opmerking (mag leeg blijven)<textarea data-report-note maxlength="300" rows="2"></textarea></label><button class="btn sec" data-action="report" data-sentence="${s.id}">Melden en andere zin</button></details><div class="fb ${q.feedback?.type || ""}" role="status" aria-live="polite">${q.feedback?.html || ""}</div></div></div></section>`;
 }
 function summary(r) {
   const correct = r.results.filter((x) => x.correct).length,
@@ -153,21 +201,7 @@ function summary(r) {
 function renderTheory() {
   const u = state.uitleg,
     t = theory[u.topic],
-    s = generate({
-      seed: 17,
-      patternId: "p21",
-      lexemes: {
-        verb: "geven",
-        subject: "leerling",
-        object: "boek",
-        recipient: "docent",
-        subjectDeterminer: "de",
-        recipientDeterminer: "de",
-        determiner: "mijn",
-        adjectives: ["nieuw"],
-        number: "sg",
-      },
-    }),
+    s = theorySentence,
     ex = answer(s, u.topic),
     ids = Object.values(ex).flat();
   return `<section class="card"><h2>Uitleg</h2><label>Grammaticaonderwerp<select id="theory-topic">${opts(
@@ -185,6 +219,27 @@ function renderTheory() {
   }<h3>Veelgemaakte fouten</h3><p>${esc(t.mistakes)}</p><h3>Let ook hierop</h3><p>${esc(t.exceptions)}</p></section>`;
 }
 function render() {
+  for (const mode of ["vrij", "oefen"]) {
+    const r = state[mode].round;
+    if (
+      r &&
+      r.index < r.sentences.length &&
+      !r.waitingReplacement &&
+      reports.reports.some((m) => m.sentenceId === r.sentences[r.index].id)
+    ) {
+      try {
+        replaceReported(
+          production,
+          r,
+          reports.reports.map((m) => m.sentenceId),
+          state.history,
+        );
+        initQuestion(r);
+      } catch (e) {
+        r.waitingReplacement = e.message;
+      }
+    }
+  }
   for (const b of document.querySelectorAll("[data-tab]")) {
     const active = b.dataset.tab === state.tab;
     b.setAttribute("aria-selected", active);
@@ -200,21 +255,38 @@ function render() {
 }
 function start(mode) {
   const s = state[mode].settings;
+  const seed = Date.now() >>> 0;
+  let sentences;
+  try {
+    sentences = selectSentences(production, {
+      seed,
+      level: s.level,
+      topic: s.topic,
+      count: mode === "oefen" ? 10 : Number(s.count),
+      exclude: reports.reports.map((r) => r.sentenceId),
+      history: state.history,
+    });
+  } catch (e) {
+    state[mode].notice = e.message;
+    render();
+    return;
+  }
   const r = {
     mode,
     topic: s.topic,
     level: s.level,
-    sentences: series({
-      seed: Date.now() >>> 0,
-      level: s.level,
-      topic: s.topic,
-      count: mode === "oefen" ? 10 : Number(s.count),
-    }),
+    seed,
+    sentences,
     index: 0,
     support: 0,
     streak: 0,
     results: [],
   };
+  state[mode].notice = "";
+  state.history = [
+    ...state.history,
+    ...sentences.map((s) => ({ id: s.id, fingerprint: s.fingerprint })),
+  ].slice(-150);
   state[mode].paused = null;
   state[mode].round = r;
   initQuestion(r);
@@ -245,7 +317,7 @@ function explanation(s, target) {
     vn: "Deze woorden verwijzen naar een persoon of geven bezit aan.",
   }[target];
 }
-function action(a) {
+function action(a, button) {
   const mode = state.tab;
   if (!["vrij", "oefen"].includes(mode)) return;
   if (a === "start") return start(mode);
@@ -257,9 +329,42 @@ function action(a) {
   }
   const r = state[mode].round;
   if (!r || r.index >= r.sentences.length) return;
+  if (r.waitingReplacement && a !== "stop") return;
   const q = r.question,
     s = r.sentences[r.index],
     target = r.route[q.step];
+  if (a === "report") {
+    // De knop draagt het oude ID: een tweede klik op een losgeraakte knop
+    // kan nooit per ongeluk de vervangende zin melden.
+    if (button.dataset.sentence !== s.id) return;
+    button.disabled = true;
+    try {
+      const type = $(`#panel-${mode} [data-report-type]`).value;
+      const note = $(`#panel-${mode} [data-report-note]`).value;
+      reports.add(s, type, note);
+      replaceReported(
+        production,
+        r,
+        reports.reports.map((m) => m.sentenceId),
+        state.history,
+      );
+      state.history = [
+        ...state.history,
+        {
+          id: r.sentences[r.index].id,
+          fingerprint: r.sentences[r.index].fingerprint,
+        },
+      ].slice(-150);
+      initQuestion(r);
+      state[mode].notice = reports.durable
+        ? "Melding lokaal bewaard. Exporteer meldingen om ze met de beheerder te delen."
+        : "Opslag is niet beschikbaar. Exporteer je melding vóór je deze pagina sluit.";
+    } catch (e) {
+      r.waitingReplacement = e.message;
+    }
+    render();
+    return;
+  }
   if (a === "stop") {
     state[mode].paused = r;
     state[mode].round = null;
@@ -363,7 +468,22 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (b.dataset.action) {
-    action(b.dataset.action);
+    action(b.dataset.action, b);
+    return;
+  }
+  if (b.id === "export-reports") {
+    const blob = new Blob([reports.export()], { type: "application/json" });
+    const url = URL.createObjectURL(blob),
+      a = document.createElement("a");
+    a.href = url;
+    a.download = "grammaticalab-meldingen.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    return;
+  }
+  if (b.id === "clear-reports") {
+    reports.clear();
+    $("#report-status").textContent = "Lokale meldingen gewist.";
     return;
   }
   if (b.id === "reveal") {

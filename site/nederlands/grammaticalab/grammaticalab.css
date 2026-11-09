@@ -130,3 +130,8 @@
   display: inline-flex !important;
   align-items: center;
 }
+
+.report-box { margin-block: 12px; }
+.report-box summary { cursor: pointer; min-height: 44px; display: list-item; }
+.report-box label { display: grid; margin-block: 8px; }
+.report-box textarea { width: 100%; max-width: 100%; font: inherit; }

@@ -9,7 +9,28 @@ const appRoot = new URL(
 );
 import assert from "node:assert/strict";
 import { answer } from "../../../site/nederlands/grammaticalab/engine.mjs";
+// Synthetische goedkeuringen bestaan uitsluitend in het testproces, nooit
+// in de opgeleverde productiebank of kandidatenbestanden.
+import production from "../../../site/nederlands/grammaticalab/production.mjs";
+import {
+  produce,
+  transition,
+  exportProduction,
+  timestamp,
+} from "../bank/model.mjs";
+const fixture = produce({ count: 2400 }).bank;
+for (const r of fixture.records)
+  transition(r, "approved", {
+    actor: "DOM-testfixture",
+    basis: "uitsluitend synthetisch testbesluit",
+    at: timestamp,
+    reviewedTopics: Object.keys(r.checks.supported).filter(
+      (t) => r.checks.supported[t],
+    ),
+  });
+production.sentences.push(...exportProduction(fixture).sentences);
 let memory = null;
+const localData = new Map();
 async function boot(suffix, { blocked = false } = {}) {
   const { window } = parseHTML(
     readFileSync(new URL("index.html", appRoot), "utf8"),
@@ -20,13 +41,14 @@ async function boot(suffix, { blocked = false } = {}) {
   Object.defineProperty(window, "localStorage", {
     configurable: true,
     value: {
-      getItem() {
+      getItem(k) {
         if (blocked) throw Error("blocked");
-        return memory;
+        return k === "grammaticalab-sessie-v1" ? memory : localData.get(k);
       },
       setItem(k, v) {
         if (blocked) throw Error("blocked");
-        memory = v;
+        if (k === "grammaticalab-sessie-v1") memory = v;
+        else localData.set(k, v);
       },
     },
   });
@@ -144,6 +166,52 @@ for (const topic of ["wg", "zn", "lw", "bn", "vn", "og", "pv", "lv", "mv"])
     click('[data-action="start"]');
     while (state().oefen.round.index === 0) solve();
   }
+// Melden na een fout op een tussenstap moet de fout van deze vervallen
+// opgave verwijderen, terwijl eerder behaalde resultaten en hulp gelijk blijven.
+tab("oefen");
+set("topic", "wg");
+set("level", "2F");
+click('[data-action="start"]');
+click('[data-action="check"]');
+const beforeReport = state().oefen.round,
+  reportButton = panel().querySelector('[data-action="report"]');
+panel().querySelector("[data-report-note]").value = "test";
+click(reportButton);
+const afterReport = state().oefen.round;
+assert.notEqual(
+  afterReport.sentences[0].id,
+  beforeReport.sentences[0].id,
+  afterReport.waitingReplacement,
+);
+for (const k of ["results", "support", "streak", "index"])
+  assert.deepEqual(afterReport[k], beforeReport[k]);
+assert.equal(afterReport.question.failed, false);
+assert.equal(afterReport.question.hinted, false);
+assert.equal(
+  JSON.parse(localData.get("grammaticalab-meldingen-v1")).reports.length,
+  1,
+);
+reportButton.click(); // Losgeraakte knop / herhaald klikken.
+assert.equal(
+  JSON.parse(localData.get("grammaticalab-meldingen-v1")).reports.length,
+  1,
+);
+const current = state().oefen.round;
+win = await boot("report-reload");
+assert.deepEqual(state().oefen.round, current);
+// Echte exportknop: bestand bevat het gemelde stabiele ID.
+let exported;
+const originalURL = URL.createObjectURL;
+URL.createObjectURL = (blob) => {
+  exported = blob;
+  return "blob:test";
+};
+document.querySelector("#export-reports").click();
+URL.createObjectURL = originalURL;
+assert.equal(
+  JSON.parse(await exported.text()).reports[0].sentenceId,
+  beforeReport.sentences[0].id,
+);
 win = await boot("blocked", { blocked: true });
 tab("vrij");
 click('[data-action="start"]');
@@ -155,4 +223,18 @@ assert(
 );
 console.log(
   "DOM-controle zonder browser geslaagd: 27 combinaties, selectie, twee vakken, routes, adaptatie, ronde, tabs, hervatten, herladen en geblokkeerde opslag.",
+);
+
+// Lege echte productie: geen kandidatenfallback; bestaande voortgang behouden.
+const finalSnapshot = state();
+production.sentences.length = 0;
+win = await boot("empty-bank");
+tab("vrij");
+click('[data-action="start"]');
+assert(panel().textContent.includes("onvoldoende individueel goedgekeurde"));
+assert.equal(state().vrij.round, null);
+assert.deepEqual(state().progress, finalSnapshot.progress);
+assert(state().vrij.legacySnapshot);
+console.log(
+  "Meldknop, export, herladen, scorebehoud en lege productiebank geslaagd.",
 );
