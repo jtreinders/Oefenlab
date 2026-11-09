@@ -1,3 +1,5 @@
+import { topicState, sentenceReview } from "./annotation-review.mjs";
+import { grammarTopics, suitable } from "../../../site/nederlands/grammaticalab/annotations.mjs";
 import { admitted } from "../../../site/nederlands/grammaticalab/quality.mjs";
 import { topics } from "../../../site/nederlands/grammaticalab/catalog.mjs";
 import { fingerprint } from "../../../site/nederlands/grammaticalab/engine.mjs";
@@ -71,7 +73,7 @@ export function report(bank) {
           10 - suitable.filter((r) => qualities.get(r) === "individual").length,
         ),
         qualities: Object.fromEntries(["teacher","ai","experimental"].map(q=>[q,{
-          available: production.sentences.filter(s=>s.level===level && s.supportedTopics.includes(t.id) && admitted(s,q)).length,
+          available: production.sentences.filter(s=>s.level===level && s.supportedTopics.includes(t.id) && admitted(s,q,t.id)).length,
           series: Object.fromEntries([5,10,15,20,30].map(count=>{try{selectSentences(production,{level,topic:t.id,count,quality:q});return [count,true];}catch{return [count,false];}}))
         }])),
         series: Object.fromEntries(
@@ -89,13 +91,21 @@ export function report(bank) {
   return {
     schemaVersion: 1,
     statuses: counts,
+    annotationVersion: bank.annotationVersion || null,
+    inventoried: bank.records.filter(r=>r.annotations).length,
+    independentlyInventoried: bank.records.filter(r=>r.annotatedAIReviews?.length).length,
+    annotationCoverage: grammarTopics.map(t=>({topic:t,
+      suitable:bank.records.filter(r=>suitable(r,t)).length,
+      aiApproved:bank.records.filter(r=>{const a=getAdmission(r),p=a.topics[t];return a.technical&&a.aiApproved&&!a.aiRejected&&!a.teacherRejected&&p.available&&p.aiApproved&&!p.aiRejected&&!p.teacherRejected&&!['blocked','risk'].includes(a.safety.status);}).length,
+      teacherApproved:bank.records.filter(r=>{const a=getAdmission(r),p=a.topics[t];return a.technical&&a.teacherApproved&&!a.aiRejected&&!a.teacherRejected&&p.available&&p.teacherApproved&&!p.aiRejected&&!p.teacherRejected&&!['blocked','risk'].includes(a.safety.status);}).length,
+      independentComponentReviews:bank.records.filter(r=>r.componentReviews?.length).length})),
     dimensions: {
       generated: bank.records.length,
       technicallyValidated: bank.records.filter(r=>getAdmission(r).technical).length,
-      aiReviewed: bank.records.filter(r=>currentAI(r)).length,
-      aiApproved: bank.records.filter(r=>currentAI(r)?.verdict === "approved").length,
-      aiRejected: bank.records.filter(r=>currentAI(r)?.verdict === "rejected").length,
-      doubtful: bank.records.filter(r=>currentAI(r)?.verdict === "doubtful").length,
+      aiReviewed: bank.records.filter(r=>currentAI(r)||r.annotatedAIReviews?.length).length,
+      aiApproved: bank.records.filter(r=>sentenceReview(r,"ai")?.verdict === "approved" || (!r.sentenceReviews?.length && currentAI(r)?.verdict === "approved")).length,
+      aiRejected: bank.records.filter(r=>(sentenceReview(r,"ai")||currentAI(r))?.verdict === "rejected").length,
+      doubtful: bank.records.filter(r=>(sentenceReview(r,"ai")||currentAI(r))?.verdict === "doubtful").length,
       teacherApproved: bank.records.filter(r=>getAdmission(r).teacherApproved).length,
       teacherRejected: bank.records.filter(r=>getAdmission(r).teacherRejected).length,
       safetyBlocked: bank.records.filter(r=>["risk","blocked"].includes(getAdmission(r).safety.status)).length,
@@ -104,7 +114,7 @@ export function report(bank) {
       studentReports: bank.records.reduce((n,r)=>n+r.reports.length,0),
       available: Object.fromEntries(["teacher","ai","experimental"].map(q=>[q,production.sentences.filter(s=>admitted(s,q)).length])),
     },
-    reviewInvocations: [...new Set(bank.records.flatMap(r=>(r.aiReviews||[]).map(d=>JSON.stringify(d.invocation))))].map(JSON.parse),
+    reviewInvocations: [...new Set(bank.records.flatMap(r=>[...(r.aiReviews||[]),...(r.annotatedAIReviews||[])].map(d=>JSON.stringify(d.invocation))))].map(JSON.parse),
     targetedReviewCategories: Object.fromEntries([...new Set(bank.records.flatMap(r=>r.reviewRisks||[]))].map(k=>[k,bank.records.filter(r=>r.reviewRisks?.includes(k)).length])),
     aiErrorCategories: (()=>{
       const counts={};

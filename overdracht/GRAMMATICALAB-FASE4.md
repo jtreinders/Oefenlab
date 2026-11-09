@@ -1,3 +1,5 @@
+> De aanvullende volledige annotatie en goedkeuring per onderwerp zijn daarna voltooid: [GRAMMATICALAB-ANNOTATIE.md](GRAMMATICALAB-ANNOTATIE.md). De basis hieronder is als afzonderlijke commit e615090 bewaard; actuele gecombineerde tests: 159.
+
 # Grammaticlab fase 4 — kwaliteit, veiligheid en onafhankelijke beoordeling
 
 Voortgezet vanaf `8f08ba1` op `feat/nederlands-grammaticalab`, concept-PR
@@ -150,5 +152,5 @@ Dit is **geen meting van een echte telefoon** en sluit JS-parse/netwerk uit.
 
 Commando's en toekomstige werkwijze staan bovenaan de
 [README](../bronnen/grammaticalab/README.md). PR #420 blijft concept; niet mergen
-of publiceren. De aanvullende annotatieopdracht wordt hierna op dezelfde
-ontwikkellijn verwerkt vóór nieuwe grote definitieve AI-goedkeuringen.
+of publiceren. De aanvullende annotatieopdracht is vervolgens op dezelfde ontwikkellijn verwerkt;
+nieuwe beoordelingen vereisen het volledige v2-protocol.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { migrateAnnotations, assertAnnotations, reviewAnnotation, correctTopic } from "./annotation-review.mjs";
 import { amend } from "./amend.mjs";
 import { importAI, packageBatch, planBatches, checkpoint } from "./ai-review.mjs";
 import { gzipSync, gunzipSync } from "node:zlib";
@@ -139,12 +140,27 @@ try {
       existing:
         options.append === "yes" ? assertBank(read(bankPath)) : emptyBank(),
     });
+    migrateAnnotations(bank);
     write(bankPath, bank);
     write(bankPath + ".generation.json", stats);
     console.log(stats);
   } else {
     const bank = assertBank(read(bankPath));
-    if (command === "amend") {
+    if (command === "migrate-annotations") {
+      migrateAnnotations(bank); assertAnnotations(bank);write(bankPath,bank);
+      console.log({migrated:bank.records.length,annotationVersion:bank.annotationVersion});
+    } else if (command === "annotation-review") {
+      const input=read(options.input);
+      if(Array.isArray(input.annotationDecisions))input.decisions=input.annotationDecisions;
+      if(input?.schemaVersion!==1 || !Array.isArray(input.decisions) || input.decisions.length>500)throw Error("Ongeldig annotatiebesluitenbestand");
+      for(const d of input.decisions) {
+        const r=bank.records.find(r=>r.id===d.id);if(!r)throw Error("Onbekende zin");
+        if(d.action==="correct")correctTopic(r,d);
+        else if(d.action==="review")reviewAnnotation(r,{...d,kind:"teacher"});
+        else throw Error("Onbekende annotatieactie");
+      }
+      write(bankPath,bank);
+    } else if (command === "amend") {
       const result=amend(bank,read(options.input));
       write(bankPath,bank); console.log(result);
     } else if (command === "ai-packages") {
@@ -153,11 +169,11 @@ try {
       for (const [letter, records] of planBatches(bank, first)) {
         const revision=Number(options.revision || 1);
         if(!Number.isInteger(revision)||revision<1||revision>1000) throw Error("Ongeldige batchrevisie");
-        const batchId = `${letter}-${records.length}-v${revision}`, packed = packageBatch(records, batchId);
+        const batchId = `${letter}-${records.length}-v${revision}`, packed = packageBatch(records, batchId, options["review-version"] || "independent-nl-2");
         const manifestPath=`${folder}/${letter}/manifest.json`;
         if(existsSync(local(manifestPath))) {
           const previous=read(manifestPath);
-          if(previous.batchId!==batchId || hash(previous.items)!==hash(packed.items))
+          if(previous.batchId!==batchId || previous.reviewVersion!==packed.reviewVersion || hash(previous.items)!==hash(packed.items))
             throw Error("Bestaand batchpakket wijkt af. Bewaar het en kies nieuwe --out map en --revision.");
         }
         write(`${folder}/${letter}/manifest.json`, {schemaVersion:1,batchId,reviewVersion:packed.reviewVersion,items:packed.items,procedure:packed.procedure});

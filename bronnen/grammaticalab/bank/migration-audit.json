@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e615090dc5b3fd33f5c36d7bc35177f433fbc3dc",
+  "records": 10000,
+  "unchangedIDs": 10000,
+  "unchangedContent": 10000,
+  "unchangedAudit": 10000,
+  "unchangedLegacyReviewedSentences": 370,
+  "inventoried": 10000,
+  "translatedExistingTopicApprovals": 2808,
+  "newIndependentInventoryReviews": 0
+}

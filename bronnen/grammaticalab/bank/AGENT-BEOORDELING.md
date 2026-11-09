@@ -1,3 +1,53 @@
+# Actueel: volledige inventarisbeoordeling, versie independent-nl-2
+
+Na de annotatiemigratie worden **geen nieuwe v1-goedkeuringen** geaccepteerd.
+De v1-opdracht hieronder blijft historische documentatie van de 370 echte beoordelingen.
+Bestaande identieke v1-imports dedupliceren; een nieuwe beoordeling vereist v2.
+
+1. Lees eerst het blinde tekstdeel en de bedoelde hoofdzin. Bepaal zelfstandig
+   alle acht woordsoorten (inclusief werkwoordsvormen en voornaamwoordsubtypen),
+   alle deelzinnen, zinsgrenzen, nevenschikking, onderwerp/PV/WG/LV/MV en betrouwbaar
+   analyseerbare bijwoordelijke bepalingen. Noteer aanwezig, afwezig, niet van
+   toepassing of onzeker. Leg ook niet-aaneengesloten delen als tokenreeksen vast.
+2. Lees daarna comparison. Koppel de eigen analyse aan stabiele token-ID's en
+   exacte nulgebaseerde token-/tekenposities. `generatorInventory` is het formaat,
+   niet de waarheid. Gebruik een eigen `independentInventory` met dezelfde velden.
+   Behoud verschillen, ook als de eigen zinsstructuur afwijkt; ontbrekende/extra
+   deelzinnen krijgen afzonderlijke onderdeelbesluiten in de unie van beide analyses.
+3. Lever naast de volledige inventaris een expliciet oordeel per onderdeel en
+   per oefenonderwerp. Overeenstemming bewijst geen juistheid. Alleen expliciete
+   goedkeuring, zonder onzekerheid en met overeenstemming met het gebruikte model,
+   geeft toelating voor dat onderwerp. Een afwijkend antwoord moet eerst expliciet
+   worden gecorrigeerd; de AI mag het generatorantwoord niet overschrijven.
+4. Beoordeel de volledige zin afzonderlijk op grammatica, natuurlijkheid en veiligheid.
+   Een veiligheidsblokkade sluit alle onderwerpen en kwaliteitskeuzes uit.
+
+V2-bovenkant: `{schemaVersion:1,batchId,reviewVersion:"independent-nl-2",model,
+invocation:{kind:"agent"|"model-api",count,reference},decisions:[...]}`.
+Per zin:
+
+- `id`, `contentHash`, echte `at`, individuele `rationale`;
+- `independentInventory`: volledige eigen inventaris, zoals `generatorInventory`
+  qua veldstructuur; neem nooit de generatoranalyse over zonder eigen lezing;
+- `componentVerdicts`: alle sleutels uit `inventoryComponents` van beide analyses
+  (unie), met approved/rejected/doubtful/unreviewed;
+- `componentUncertainties`: concrete motiveringen per sleutel bij ieder doubtful-onderdeel;
+- `sentence:{hash:sentenceHash,verdict:"approved"|"rejected"|"doubtful",safety:"safe"|"risk"|"blocked"}`;
+- `topics`: exact negen records, ieder met `topic`, eigen scope-`hash` uit
+  `topicHashes`, `analysis` (eigen antwoord in token-ID's), `verdict`
+  (approved/rejected/doubtful/unreviewed), `differences:[]`, `uncertainties:[]`.
+
+Oordelen met eigen analyseverschillen mogen worden opgeslagen als afkeur/twijfel,
+maar niet als goedkeuring. Zinsgoedkeuring kan naast een onzeker onderwerp bestaan.
+De leerling krijgt alleen het daadwerkelijk goedgekeurde onderwerp aangeboden.
+
+Een **onbeoordeeld** pakket van 25 nieuwe kandidaten staat in `annotation-pilot/`.
+Import: `cli.mjs ai-import --input /pad/echt-v2-resultaat.json --manifest
+bronnen/grammaticalab/bank/annotation-pilot/manifest.json`. Alle v2-testoordelen
+in de tests zijn synthetisch en blijven buiten de echte gegevens.
+
+---
+
 # Opdracht voor de onafhankelijke beoordelingsagent
 
 Werk alleen als taalbeoordelaar; wijzig geen engine, antwoordmodel of docentbesluit.

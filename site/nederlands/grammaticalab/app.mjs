@@ -88,7 +88,7 @@ function settings(mode) {
           s.count,
         )}</select></label>`
       : ""
-  }<label>Welke zinnen wil je gebruiken?<select data-quality>${opts(Object.entries(qualityLevels), state.quality)}</select></label><p class="small">${qualityDescriptions[state.quality]}</p><div class="actions"><button class="btn" data-action="start">${state[mode].round ? "Start een nieuwe reeks" : "Start oefenreeks"}</button>${state[mode].paused ? '<button class="btn sec" data-action="resume">Hervat gestopte reeks</button>' : ""}${state[mode].round ? '<span class="small">Een nieuwe reeks vervangt de lopende reeks in deze werkvorm.</span>' : ""}</div></div>${
+  }<label>Welke zinnen wil je gebruiken?<select data-quality>${opts(Object.entries(qualityLevels), state.quality)}</select></label><p class="small">${qualityDescriptions[state.quality]}</p><p class="small">Je keuze geldt voor nieuwe opgaven en tussenstappen. Eerder beantwoorde opgaven blijven bewaard.</p><div class="actions"><button class="btn" data-action="start">${state[mode].round ? "Start een nieuwe reeks" : "Start oefenreeks"}</button>${state[mode].paused ? '<button class="btn sec" data-action="resume">Hervat gestopte reeks</button>' : ""}${state[mode].round ? '<span class="small">Een nieuwe reeks vervangt de lopende reeks in deze werkvorm.</span>' : ""}</div></div>${
     mode === "oefen"
       ? `<p class="small">Gehaald in deze browser: ${
           Object.keys(state.progress)
@@ -100,20 +100,20 @@ function settings(mode) {
             .join(", ") || "nog geen onderdelen"
         }.</p>`
       : ""
-  }${state[mode].notice || bankError ? `<p role="status">${esc(state[mode].notice || bankError)}</p>` : ""}<p class="small">Beschikbaar binnen jouw kwaliteitskeuze: ${production.sentences.filter((x) => admitted(x, state.quality) && x.level === s.level && x.supportedTopics.includes(s.topic)).length}.</p></section>`;
+  }${state[mode].notice || bankError ? `<p role="status">${esc(state[mode].notice || bankError)}</p>` : ""}<p class="small">Beschikbaar binnen jouw kwaliteitskeuze: ${production.sentences.filter((x) => admitted(x, state.quality, s.topic) && x.level === s.level && x.supportedTopics.includes(s.topic)).length}.</p></section>`;
 }
 function route(r) {
   const t = r.topic;
   const steps = theory[t].steps;
   if (r.support === 2) return [t];
   if (r.support === 1)
-    return [...new Set(steps.filter((x) => ["pv", t].includes(x)).concat(t))];
-  return [...new Set(steps.concat(t))];
+    return [...new Set(steps.filter((x) => ["pv", t].includes(x)).concat(t))].filter(target=>admitted(r.sentences[r.index],r.quality,target));
+  return [...new Set(steps.concat(t))].filter(target=>admitted(r.sentences[r.index],r.quality,target==="subject"?"og":target));
 }
 function expected(s, target) {
   return target === "subject"
-    ? { woorden: s.clauses.find((c) => c.id === s.targetClause).subject }
-    : answer(s, target);
+    ? { woorden: s.answers.og.onderwerp }
+    : s.answers[target];
 }
 function initQuestion(r) {
   r.question = {
@@ -220,13 +220,22 @@ function refreshPending(r) {
   const from = r.index + (r.question?.checked && active && admitted(active,"experimental") ? 1 : 0);
   for (let i=from;i<r.sentences.length;i++) {
     const fresh=current.get(r.sentences[i].id);
-    if (fresh && admitted(fresh,state.quality)) { r.sentences[i]=structuredClone(fresh); continue; }
+    if (fresh && admitted(fresh,state.quality,r.topic)) { r.sentences[i]=structuredClone(fresh); continue; }
     try {
       const replacement=selectSentences(production,{topic:r.topic,level:r.level,count:1,quality:state.quality,
         seed:r.seed+i,exclude:[...r.sentences.map(s=>s.id),...reports.reports.map(m=>m.sentenceId)],history:state.history})[0];
       r.sentences[i]=replacement;
       if(i===r.index) initQuestion(r);
     } catch(e) { r.waitingReplacement=e.message; return; }
+  }
+  if (!r.question?.checked) {
+    const target=r.route?.[r.question?.step || 0];
+    if(!target || !admitted(r.sentences[r.index],r.quality,target==="subject"?"og":target)) {
+      const previous=r.question, completed=new Set((r.route||[]).slice(0,previous?.step||0));
+      initQuestion(r);
+      r.route=r.route.filter(t=>!completed.has(t)||t===r.topic);
+      if(previous){r.question.failed=previous.failed;r.question.hinted=previous.hinted;r.question.stepResults=previous.stepResults||[];}
+    }
   }
   r.waitingReplacement=null;
 }
@@ -309,8 +318,8 @@ function start(mode) {
 }
 function explanation(s, target) {
   const c = s.clauses.find((x) => x.id === s.targetClause),
-    sub = words(s, c.subject),
-    wg = words(s, c.wg);
+    sub = words(s, s.answers.og.onderwerp),
+    wg = words(s, s.answers.wg.woorden);
   if (target === "pv")
     return "Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet.";
   if (target === "wg")
@@ -318,12 +327,12 @@ function explanation(s, target) {
   if (target === "subject" || target === "og")
     return `De persoonsvorm hoort bij het onderwerp ${sub}. Het werkwoordelijk gezegde is ${wg}.`;
   if (target === "lv")
-    return c.lv.length
-      ? `Bij “${wg}” is “${words(s, c.lv)}” het lijdend voorwerp.`
+    return s.answers.lv.woorden.length
+      ? `Bij “${wg}” is “${words(s, s.answers.lv.woorden)}” het lijdend voorwerp.`
       : "De hoofdzin bevat hier geen lijdend voorwerp: het gebruikte werkwoord heeft in deze zin geen lijdend voorwerp.";
   if (target === "mv")
-    return c.mv.length
-      ? `De ontvanger is ${words(s, c.mv)}; wat ontvangen wordt, is ${words(s, c.lv)}.`
+    return s.answers.mv.woorden.length
+      ? `De ontvanger is ${words(s, s.answers.mv.woorden)}; wat ontvangen wordt, is ${words(s, s.answers.lv.woorden)}.`
       : "Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord.";
   return {
     zn: "Deze woorden noemen personen of dingen. De lidwoorden en kenmerken horen niet bij deze woordsoort.",

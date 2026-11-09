@@ -45,18 +45,26 @@ export function freezeSentence(s) {
   if(s && typeof s === "object" && !sealed.has(s)) {Object.values(s).forEach(freezeSentence);Object.freeze(s);sealed.add(s);}
   return s;
 }
-export function admitted(s, level = 'ai') {
-  if (!Object.hasOwn(qualityLevels, level)) return false;
+export function admitted(s, level = 'ai', topic) {
+  if (!Object.hasOwn(qualityLevels, level) || (topic && !s.supportedTopics?.includes(topic))) return false;
   const a=s.admission;
   const integrity = cache.has(s) ? cache.get(s) : !!a && a.payloadHash === payloadHash(s) && safetyAllowed(s.text,a.safety);
   if (sealed.has(s)) cache.set(s,integrity);
   if (!a || !a.technical || !integrity || !a.safety?.rulesPassed ||
       ['rejected','flagged','retired'].includes(a.status) || a.aiRejected || a.teacherRejected) return false;
-  return level === 'experimental' || a.teacherApproved === true || (level === 'ai' && a.aiApproved === true && a.safety.independent === true && a.safety.status === 'safe');
+  const topics=topic?[topic]:(s.supportedTopics || []);
+  return topics.some(t=>{
+    const part=a.topics?.[t];
+    if(part && (!part.available || part.teacherRejected || part.aiRejected))return false;
+    if(level==='experimental')return true;
+    const teacher=part?part.teacherApproved:a.teacherApproved;
+    const ai=part?part.aiApproved:a.aiApproved;
+    return (a.teacherApproved===true && teacher===true) || (level==='ai' && a.aiApproved===true && ai===true && a.safety.independent===true && a.safety.status==='safe');
+  });
 }
 export function defaultQuality(bank) {
   // Voldoende = alle 27 onderwerp/niveaucellen kunnen een reeks van 10 leveren.
   const ids=['pv','wg','og','lv','mv','zn','lw','bn','vn'];
-  return ['1F','2F','3F'].every(l=>ids.every(t=>new Set(bank.sentences.filter(s=>s.level===l && s.supportedTopics.includes(t) && admitted(s,'ai')).map(s=>s.fingerprint)).size>=10)) ? 'ai' : 'experimental';
+  return ['1F','2F','3F'].every(l=>ids.every(t=>new Set(bank.sentences.filter(s=>s.level===l && s.supportedTopics.includes(t) && admitted(s,'ai',t)).map(s=>s.fingerprint)).size>=10)) ? 'ai' : 'experimental';
 }
 export { inspectSafety };

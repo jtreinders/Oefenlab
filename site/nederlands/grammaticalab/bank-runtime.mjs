@@ -68,7 +68,9 @@ export function assertProduction(bank) {
     for (const t of s.supportedTopics) {
       if (
         !topics.some((x) => x.id === t) ||
-        JSON.stringify(answer(s, t)) !== JSON.stringify(s.answers[t]) ||
+        !s.answers[t] ||
+        JSON.stringify(Object.keys(s.answers[t]).sort()) !== JSON.stringify(t === "og" ? ["gezegde","onderwerp"] : ["woorden"]) ||
+        Object.values(s.answers[t]).some(v=>!Array.isArray(v)) ||
         Object.values(s.answers[t])
           .flat()
           .some((id) => !ids.has(id))
@@ -81,10 +83,11 @@ export function assertProduction(bank) {
 }
 export function selectSentences(
   bank,
-  { topic, level, count = 10, seed = 1, exclude = [], history = [], quality = "ai" } = {},
+  { topic, level, count = 10, seed = 1, exclude = [], history = [], quality = "ai", features = [], construction, safety } = {},
 ) {
   if (
     !Object.hasOwn(qualityLevels, quality) ||
+    !Array.isArray(features) || features.some(f=>typeof f!=="string") ||
     !topics.some((t) => t.id === topic) ||
     !["1F", "2F", "3F"].includes(level) ||
     !Number.isInteger(count) ||
@@ -104,8 +107,11 @@ export function selectSentences(
   const r = random(seed);
   let pool = bank.sentences.filter(
     (s) =>
-      admitted(s, quality) &&
+      admitted(s, quality, topic) &&
       s.level === level &&
+      (!construction || s.pattern === construction) &&
+      (!safety || s.admission.safety.status === safety) &&
+      features.every(f=>s.features?.includes(f)) &&
       s.supportedTopics.includes(topic) &&
       !denied.has(s.id),
   );

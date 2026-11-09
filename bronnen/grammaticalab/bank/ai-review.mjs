@@ -1,8 +1,11 @@
+import { importAnnotatedAI } from "./ai-annotation-review.mjs";
+import { inventory, topicHash, grammarTopics, sentenceHash } from "../../../site/nederlands/grammaticalab/annotations.mjs";
 import { contentHash, hash } from './model.mjs';
 import { validate } from './validate.mjs';
 export const REVIEW_VERSION='independent-nl-1';
 const text=(v,max=4000)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 export function importAI(bank,input,manifest) {
+  if(input?.reviewVersion==="independent-nl-2")return importAnnotatedAI(bank,input,manifest);
   if(input?.schemaVersion!==1 || input.reviewVersion!==REVIEW_VERSION || !text(input.batchId,100) || !text(input.model,200) ||
     !['agent','model-api'].includes(input.invocation?.kind) || !Number.isInteger(input.invocation.count) || input.invocation.count<1 ||
     !text(input.invocation.reference,500) || !Array.isArray(input.decisions) || !input.decisions.length || input.decisions.length>500)
@@ -33,18 +36,20 @@ export function importAI(bank,input,manifest) {
     if(previous && hash(previous)!==hash(entry)) throw Error('Conflicterende dubbele beoordeling');
     if(!previous) pending.push([r,entry]);
   }
+  if(bank.annotationVersion && pending.length)throw Error("Nieuwe beoordelingen vereisen independent-nl-2 met volledige inventaris en onderwerpbesluiten");
   for(const [r,d] of pending) {
     (r.aiReviews||=[]).push(d);
     if(d.safety === "blocked") (r.safetyReviews||=[]).push({status:"blocked",contentHash:d.contentHash,actor:"ai:"+d.model,at:d.at,basis:d.rationale,batchId:d.batchId});
   }
   return {imported:pending.length,duplicates:input.decisions.length-pending.length,invocation:input.invocation};
 }
-export function packageBatch(records,batchId) {
-  return {schemaVersion:1,batchId,reviewVersion:REVIEW_VERSION,
+export function packageBatch(records,batchId,reviewVersion=REVIEW_VERSION) {
+  if(![REVIEW_VERSION,"independent-nl-2"].includes(reviewVersion))throw Error("Onbekende beoordelingsversie");
+  return {schemaVersion:1,batchId,reviewVersion,
     procedure:'Lees blind.json eerst. Bepaal zelfstandig alle negen analyses. Open daarna comparison.json en leg verschillen vast. Bij twijfel nooit goedkeuren.',
-    items:records.map(r=>({id:r.id,contentHash:contentHash(r)})),
-    blind:records.map(r=>({id:r.id,text:r.sentence.text,level:r.sentence.level,targetClause:r.sentence.targetClause})),
-    comparison:records.map(r=>({id:r.id,contentHash:contentHash(r),tokens:r.sentence.tokens.map(({id,text})=>({id,text})),answers:r.sentence.answers,supported:r.checks.supported}))};
+    items:records.map(r=>({id:r.id,contentHash:contentHash(r),...(reviewVersion==="independent-nl-2"?{topicHashes:Object.fromEntries(grammarTopics.map(t=>[t,topicHash(r,t)]))}:{})})),
+    blind:records.map(r=>({id:r.id,text:r.sentence.text,level:r.sentence.level,targetClause:r.sentence.targetClause,targetText:r.sentence.tokens.filter(t=>r.sentence.clauses.find(c=>c.id===r.sentence.targetClause).tokens.includes(t.id)&&t.pos!=="vw").map(t=>t.text).join(" ")})),
+    comparison:records.map(r=>({id:r.id,contentHash:contentHash(r),tokens:r.sentence.tokens.map(({id,text})=>({id,text})),answers:r.sentence.answers,supported:r.checks.supported,...(reviewVersion==="independent-nl-2"?{generatorInventory:inventory(r.sentence),sentenceHash:sentenceHash(r.sentence),topicHashes:Object.fromEntries(grammarTopics.map(t=>[t,topicHash(r,t)])),effectiveAnswers:Object.fromEntries(grammarTopics.map(t=>[t,r.topicOverrides?.[t]?.answer||r.sentence.answers[t]]))}: {})}))};
 }
 export function planBatches(bank,first) {
   const ids=new Set(bank.records.map(r=>r.id));
@@ -58,8 +63,9 @@ export function planBatches(bank,first) {
 }
 export function checkpoint(bank,manifest) {
   const byId=new Map(bank.records.map(r=>[r.id,r]));
-  const done=manifest.items.filter(i=>byId.get(i.id)?.aiReviews?.some(d=>d.batchId===manifest.batchId&&d.contentHash===i.contentHash));
+  const current=i=>!i.topicHashes || Object.entries(i.topicHashes).every(([t,h])=>byId.get(i.id)&&topicHash(byId.get(i.id),t)===h);
+  const done=manifest.items.filter(i=>current(i) && byId.get(i.id) && [...(byId.get(i.id).aiReviews||[]),...(byId.get(i.id).annotatedAIReviews||[])].some(d=>d.batchId===manifest.batchId&&d.contentHash===i.contentHash));
   const ids=new Set(done.map(d=>d.id));
-  return {schemaVersion:1,batchId:manifest.batchId,completed:done.length,pending:manifest.items.filter(i=>!ids.has(i.id)),
-    invocations:[...new Set(bank.records.flatMap(r=>(r.aiReviews||[]).filter(d=>d.batchId===manifest.batchId).map(d=>JSON.stringify(d.invocation))))].map(JSON.parse)};
+  return {schemaVersion:1,batchId:manifest.batchId,completed:done.length,stale:manifest.items.filter(i=>!current(i)).map(i=>i.id),pending:manifest.items.filter(i=>!ids.has(i.id)),
+    invocations:[...new Set(bank.records.flatMap(r=>[...(r.aiReviews||[]),...(r.annotatedAIReviews||[])].filter(d=>d.batchId===manifest.batchId).map(d=>JSON.stringify(d.invocation))))].map(JSON.parse)};
 }

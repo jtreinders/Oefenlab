@@ -33,6 +33,12 @@ for (const box of document.querySelectorAll("[data-reviewed]"))
   box.setAttribute("checked", "");
 $('#review [data-decision="approved"]').click();
 assert($("#message").textContent.includes("1 afzonderlijke"));
+assert($("#review").textContent.includes("Volledige grammaticale inventaris"));
+$("#note").value="Synthetische gedeeltelijke docentcontrole, geen echt besluit.";
+for(const [sel,value]of [["#sentence-verdict","approved"],['[data-topic-verdict="pv"]',"approved"]])
+  for(const o of $(sel).querySelectorAll("option")){o.removeAttribute("selected");if(o.value===value)o.setAttribute("selected","");}
+$("[data-annotation-review]").click();
+assert($("#message").textContent.includes("annotatiebesluiten"));
 let blob;
 const original = URL.createObjectURL;
 URL.createObjectURL = (b) => {
@@ -43,6 +49,8 @@ $("#download").click();
 URL.createObjectURL = original;
 const exported = JSON.parse(await blob.text());
 assert.equal(exported.decisions.length, 1);
+assert.equal(exported.annotationDecisions.length,1);
+assert.deepEqual(exported.annotationDecisions[0].topics.map(t=>t.topic),["pv"]);
 assert.equal(exported.decisions[0].id, bank.records[0].id);
 assert.equal(
   exported.decisions[0].contentHash,

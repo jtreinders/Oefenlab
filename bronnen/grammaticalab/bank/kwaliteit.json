@@ -8,6 +8,74 @@
     "flagged": 0,
     "retired": 0
   },
+  "annotationVersion": "grammar-inventory-1",
+  "inventoried": 10000,
+  "independentlyInventoried": 0,
+  "annotationCoverage": [
+    {
+      "topic": "pv",
+      "suitable": 10000,
+      "aiApproved": 312,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "wg",
+      "suitable": 10000,
+      "aiApproved": 312,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "og",
+      "suitable": 10000,
+      "aiApproved": 312,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "lv",
+      "suitable": 8890,
+      "aiApproved": 278,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "mv",
+      "suitable": 7778,
+      "aiApproved": 250,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "zn",
+      "suitable": 10000,
+      "aiApproved": 312,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "lw",
+      "suitable": 10000,
+      "aiApproved": 312,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "bn",
+      "suitable": 4780,
+      "aiApproved": 141,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    },
+    {
+      "topic": "vn",
+      "suitable": 8408,
+      "aiApproved": 266,
+      "teacherApproved": 0,
+      "independentComponentReviews": 0
+    }
+  ],
   "dimensions": {
     "generated": 10000,
     "technicallyValidated": 10000,

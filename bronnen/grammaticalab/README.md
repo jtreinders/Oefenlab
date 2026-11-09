@@ -1,3 +1,68 @@
+# Aanvullende annotatiearchitectuur (actueel)
+
+De fase-4-basissectie hieronder bewaart de voorafgaande v1-werkwijze. Gebruik voor
+nieuwe beoordelingen de v2-pakketopdracht en annotatiecommando’s in deze sectie.
+
+Alle 10.000 kandidaten hebben `grammar-inventory-1`: acht woordsoorten,
+werkwoordsvormen/voornaamwoordsubtypen, alle deelzinnen en zes zinsdeelrollen,
+exacte token- en tekenposities, grenzen, nevenschikking en niet-aaneengesloten delen.
+De vier aanwezigheidsstaten zijn `present`, `absent`, `not-applicable`, `uncertain`.
+Deze inventaris komt uit het bestaande generatorgegevensmodel en is **geen nieuwe
+onafhankelijke grammaticale goedkeuring**. De 370 echte oude beoordelingen blijven
+bewaard; uitsluitend hun werkelijk beoordeelde negen antwoordsets zijn naar losse
+onderwerpbesluiten vertaald. Volledige onafhankelijke v2-inventarisbeoordelingen: 0.
+
+Zinsoordelen (`sentenceReviews`), antwoordbesluiten (`topicReviews`), gedetailleerde
+inventarisoordelen (`componentReviews`) en veiligheid blijven gescheiden.
+`annotation-review.mjs` biedt `annotationIndex`: één ID kan in meerdere onderwerpindexen
+voorkomen zonder zinsduplicatie. Selectie ondersteunt onderwerp, niveau, aanwezige
+woordsoorten (`features`), constructie, kwaliteit en veiligheidsstatus; de verplichte
+veiligheidscontrole blijft vóór alle filters gelden.
+
+Een zinsoordeel is aan de teksthash gebonden. Ieder onderwerp heeft een eigen hash
+over tekst/tokens, doeldeelzin, niveau, antwoord en relevante woordsoortmetadata.
+`topicOverrides` bewaart een correctie naast de oorspronkelijke generatoranalyse.
+De correctie invalideert alleen eerdere goedkeuringen voor dat onderwerp, ook bij
+terugzetten naar een oud antwoord. Tot expliciete herbeoordeling wordt het aangepaste
+antwoord ook experimenteel niet gebruikt. Andere goedgekeurde onderwerpen blijven
+bruikbaar. Oefenen toont geen onbeoordeelde tussenstap bij een gedeeltelijk toegelaten zin.
+De productie-export bevat het effectieve antwoordmodel; de volledige inventaris en
+beoordelingsgeschiedenis blijven buiten de website. Gelijke goedkeuringen voor alle
+ondersteunde onderwerpen worden compact opgeslagen als `uniform-supported-topics`;
+gedeeltelijke beoordelingen krijgen `per-topic`-metadata.
+
+```sh
+node bronnen/grammaticalab/bank/cli.mjs migrate-annotations
+# Reviewerdownload bevat afzonderlijk annotationDecisions; oude besluiten staan in decisions.
+node bronnen/grammaticalab/bank/cli.mjs annotation-review --input /pad/beoordelingen.json
+node bronnen/grammaticalab/bank/cli.mjs export
+node bronnen/grammaticalab/bank/cli.mjs report
+# Nieuwe volledige pakketten (bewaar oude v1-pakketten):
+node bronnen/grammaticalab/bank/cli.mjs ai-packages --out /pad/batches-v2 --revision 2 --review-version independent-nl-2
+node --test bronnen/grammaticalab/tests/model.test.mjs bronnen/grammaticalab/tests/bank.test.mjs bronnen/grammaticalab/tests/phase4.test.mjs bronnen/grammaticalab/tests/annotations.test.mjs
+```
+
+De reviewer toont de volledige inventaris en aparte zin-/onderwerpbesluiten. Via
+“Per onderwerp beoordelen of antwoord corrigeren” kies je expliciet het oordeel;
+correcties gebruiken nulgebaseerde tokenposities en worden apart gedownload.
+Importeer, laad de bank opnieuw en beoordeel pas daarna het gecorrigeerde antwoord.
+Een correctie en een goedkeuring in één stap worden niet automatisch gecombineerd.
+De nieuwe import schrijft het hele bestand atomair of weigert het helemaal.
+
+De AI-v2-import vereist een eigen volledige inventaris, alle onderdeelbesluiten,
+negen expliciete onderwerpbesluiten en een onafhankelijk veiligheidsoordeel.
+Ontbrekende gegevens, verkeerde posities of goedkeuring van een afwijkend model
+worden geweigerd. Echte analyses mogen verschillen in zinsstructuur; die afwijking
+wordt bewaard als afkeur/twijfel en forceert geen overschrijving van de engine.
+Gebruik de bijgewerkte [agentopdracht](bank/AGENT-BEOORDELING.md).
+Nieuwe v1-goedkeuringen zijn na migratie geblokkeerd; oude identieke import blijft
+idempotent. `annotation-pilot/` bevat 25 nog **onbeoordeelde** v2-kandidaten, geen
+extra AI-aanroepen of goedkeuringen. De oude pakketten blijven herleidbare historie.
+
+[Volledig aanvullingsrapport](../../overdracht/GRAMMATICALAB-ANNOTATIE.md).
+
+---
+
 # Actueel: Grammaticlab fase 4
 
 De oudere fasebeschrijvingen hieronder zijn historisch. De huidige toepassing heeft

@@ -32,3 +32,19 @@ Kwaliteitsselectie gebruikt tevens unieke fingerprints binnen een reeks; lokale 
 | pv | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
 | lv | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
 | mv | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
+
+## Volledige kandidaatbank per onderwerp
+
+| Onderwerp | Technisch geschikt | Werkelijk AI-goedgekeurd en geschikt | Docent |
+| --- | ---: | ---: | ---: |
+| pv | 10.000 | 312 | 0 |
+| wg | 10.000 | 312 | 0 |
+| og | 10.000 | 312 | 0 |
+| lv | 8.890 | 278 | 0 |
+| mv | 7.778 | 250 | 0 |
+| zn | 10.000 | 312 | 0 |
+| lw | 10.000 | 312 | 0 |
+| bn | 4.780 | 141 | 0 |
+| vn | 8.408 | 266 | 0 |
+
+10.000 generatorinventarissen; 0 volledige onafhankelijke v2-inventarisreviews.

@@ -111,9 +111,56 @@
           "amendments": {
             "type": "array",
             "description": "Wijzigingsvoorstellen: vereisen nieuw zinsrecord en nieuwe controles."
+          },
+          "annotations": {
+            "type": "object",
+            "required": [
+              "version",
+              "tokens",
+              "wordClasses",
+              "clauses",
+              "structure",
+              "topics"
+            ],
+            "properties": {
+              "version": {
+                "const": "grammar-inventory-1"
+              }
+            }
+          },
+          "topicReviews": {
+            "type": "array",
+            "description": "Onafhankelijke AI- of docentbesluiten per onderwerp, gebonden aan eigen scopehash."
+          },
+          "sentenceReviews": {
+            "type": "array",
+            "description": "Inhoudelijk zinsoordeel, onafhankelijk van de antwoordmodellen."
+          },
+          "topicOverrides": {
+            "type": "object",
+            "description": "Gecorrigeerde effectieve antwoorden; oorspronkelijke generatoranalyse blijft intact."
+          },
+          "topicCorrectionHistory": {
+            "type": "array",
+            "description": "Herleidbare antwoordcorrecties; eerdere relevante goedkeuring ongeldig."
+          },
+          "componentReviews": {
+            "type": "array",
+            "description": "Generator- en onafhankelijke inventarisanalyses met overeenkomst, verschillen en expliciet onderdeelbesluit."
+          },
+          "annotatedAIReviews": {
+            "type": "array",
+            "description": "Werkelijke v2-inventarisbeoordelingsherkomst; geen automatisch uit generator afgeleide goedkeuring."
+          },
+          "safetyAssessments": {
+            "type": "array",
+            "description": "Afzonderlijke inhoudelijke veiligheidsbeoordelingen op teksthash."
           }
         }
       }
+    },
+    "annotationVersion": {
+      "const": "grammar-inventory-1"
     }
   }
 }
