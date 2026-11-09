@@ -60,5 +60,5 @@ for(const [i,r]of selected.entries()){
  for(const [t,a]of Object.entries(r.sentence.answers))md+=`- ${t}: ${Object.entries(a).map(([k,ids])=>k+' = '+(r.sentence.tokens.filter(w=>ids.includes(w.id)).map(w=>w.text).join(' ')||'afwezig')).join('; ')}\n`;
  md+='\nDocentoordeel: … · Opmerking: …\n\n';
 }
-writeFileSync(new URL('SELECTIE-50.md',dir),md);
+writeFileSync(new URL('SELECTIE-50.md',dir),md.trimEnd()+'\n');
 console.log(readFileSync(new URL('summary.json',dir),'utf8'));
