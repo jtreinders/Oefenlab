@@ -1,0 +1,21 @@
+// Zelfstandig geschreven ontwerpvoorstellen; niet geïmporteerd door de leerlingapp.
+export const proposals = [
+ {id:'wordvorming',status:'proposal',release:false,
+  objective:'Herken vrije en gebonden morfemen; onderscheid samenstelling en afleiding.',
+  definition:'Een morfeem is een kleinste woorddeel met een betekenis of grammaticale functie. Een samenstelling verbindt woorden; een afleiding gebruikt een voor- of achtervoegsel.',
+  progression:{'1F':'Herken twee vrije woorden in een samenstelling.','2F':'Onderscheid samenstelling en afleiding.','3F':'Leg de bijdrage van een gebonden morfeem uit en bespreek onzekere woordgrenzen.'},
+  examples:[{word:'tuindeur',segments:['tuin','deur'],types:['vrij','vrij'],formation:'samenstelling',reason:'Beide delen kunnen zelfstandig een woord zijn.'},{word:'onzeker',segments:['on','zeker'],types:['gebonden','vrij'],formation:'afleiding',reason:'On- kan hier niet los staan en verandert de betekenis van zeker.'}],
+  answerSchema:{segments:'geordende tekenbereiken binnen één woord',morphemeTypes:'vrij of gebonden per segment',formation:'samenstelling of afleiding',reason:'apart te beoordelen uitleg'},
+  controls:[{prompt:'Hoe is tuindeur opgebouwd?',expected:['tuin','deur'],feedback:'Tuin en deur zijn vrije morfemen; samen vormen ze een samenstelling.'}],
+  pitfalls:['Lettergrepen zijn niet automatisch morfemen.','Tussenklanken en historische herkomst vragen om expliciete conventies.'],
+  gates:['Een eigen woordmodel en tekenbereikcontrole zijn vereist.','Geen tokenselectie van de negen grammaticaonderwerpen hergebruiken.','Onafhankelijke segmentatiereferentie en docentafstemming vóór oefenexport.']},
+ {id:'modaliteit',status:'proposal',release:false,
+  objective:'Onderscheid zekerheid, mogelijkheid, wenselijkheid en verplichting in context.',
+  definition:'Modaliteit laat zien hoe een spreker een uitspraak beoordeelt, bijvoorbeeld als mogelijk, waarschijnlijk of verplicht. Het is een betekenisfunctie, geen woordsoort.',
+  progression:{'1F':'Herken een signaal van onzekerheid.','2F':'Vergelijk mogelijkheid en verplichting in context.','3F':'Beredeneer verschillende lezingen van kunnen of moeten.'},
+  examples:[{text:'Misschien rijdt de veerboot vanavond.',signal:'Misschien',reading:'mogelijkheid',reason:'De spreker laat open of de boot rijdt.'},{text:'Volgens de huisregel moeten bezoekers hun jas ophangen.',signal:'moeten',reading:'verplichting',reason:'De genoemde regel maakt duidelijk dat het om een verplichting gaat.'}],
+  answerSchema:{signal:'tekenbereik in de uitspraak',reading:'één of meer toegestane contextlezingen',contextEvidence:'gegeven aanwijzing',uncertainty:'expliciet bij meerdere mogelijke lezingen'},
+  controls:[{prompt:'Wat betekent moeten in: Volgens de huisregel moeten bezoekers hun jas ophangen?',expected:['verplichting'],feedback:'De huisregel geeft een verplichting aan; moeten betekent hier geen gevolgtrekking.'}],
+  pitfalls:['Hij moet thuis zijn kan een gevolgtrekking of een verplichting betekenen.','Een modaal hulpwerkwoord heeft ook een grammaticale rol; dat bewijst nog geen unieke betekenislezing.'],
+  gates:['Een eigen context- en meerduidigheidsmodel vóór oefenexport.','Geen koppeling aan woordsoort vn of gezegde wg als semantisch antwoord.','Blinde contextbeoordeling en expliciete docentvrijgave vereist.']},
+];

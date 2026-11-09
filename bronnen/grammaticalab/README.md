@@ -1,3 +1,15 @@
+# Actueel: brongeïnformeerde fase 6
+
+Zie [de actuele overdracht](../../overdracht/GRAMMATICALAB-FASE6.md),
+[inhoudsmatrix en rapport](bank/phase6-source/RAPPORT.md) en
+[50 blinde docentbeoordelingszinnen](bank/phase6-source/BLIND-50.md).
+De negen uitlegonderwerpen hebben 1F/2F/3F-uitwerkingen. Het expliciete
+`source-v1`-generatorprofiel en de nieuwe uitbreidingseditie leveren uitsluitend
+kandidaten; de leerlingexport en veiligheidswoordenbank blijven ongewijzigd.
+Alle oudere secties hieronder beschrijven eerdere fasen en blijven als geschiedenis.
+
+---
+
 # Actueel: semantische generator
 
 De nieuwe generator gebruikt scenario's, gekoppelde verhaalschema's en afzonderlijke

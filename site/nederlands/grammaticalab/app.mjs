@@ -9,9 +9,8 @@ import {
   reportTypes,
   replaceReported,
 } from "./bank-runtime.mjs";
-import theorySentence from "./theory-example.mjs";
 import { theory } from "./theory.mjs";
-import {extensionTheory, checkControl} from "./theory-modules.mjs";
+import {renderLesson} from "./lesson-view.mjs";
 import { supports, adapt, load, save } from "./session.mjs";
 const $ = (s) => document.querySelector(s),
   esc = (s) =>
@@ -191,14 +190,7 @@ function summary(r) {
     clean = r.results.filter((x) => x.clean).length;
   return `<section class="card"><h2>Reeks afgerond</h2><p>${correct} van ${r.sentences.length} eindantwoorden goed.</p>${r.mode === "oefen" ? `<div class="fb ${clean >= 8 ? "good" : "info"}"><b>${clean >= 8 ? "Onderdeel gehaald in deze ronde." : "Oefen dit onderdeel nog een keer."}</b> ${clean} van 10 opgaven volledig foutloos en zonder opgevraagde hint; voor gehaald zijn er 8 nodig.</div>` : "<p>Dit is een oefenteller, geen beheersingsdiagnose.</p>"}<ol class="summary-list">${r.results.map((x, i) => `<li>${x.correct ? "✓" : "✗"} ${esc(production.sentences.find(s=>s.id===r.sentences[i].id) ? production.sentences.find(s=>s.id===r.sentences[i].id).text : "Deze zin is niet meer beschikbaar.")}${r.mode === "oefen" && !x.clean ? " — met fout of extra hulp" : ""}</li>`).join("")}</ol><button class="btn" data-action="start">Nieuwe reeks</button></section>`;
 }
-const lessonTopics = [...topics, ...Object.entries(extensionTheory).map(([id,t])=>({id,name:t.name,kind:"uitbreiding"}))];
-const lesson = id => theory[id] || extensionTheory[id];
-const markedExample = text => text.split(/(\[\[.*?\]\])/g).map(x=>x.startsWith("[[")?`<mark>${esc(x.slice(2,-2))}</mark>`:esc(x)).join("");
-function renderTheory() {
- const u=state.uitleg, t=lesson(u.topic), title=lessonTopics.find(x=>x.id===u.topic);
- const feedback=u.controlChoice===undefined?null:checkControl(t,u.controlChoice);
- return `<section class="card"><h2>Uitleg</h2><label>Grammaticaonderwerp<select id="theory-topic">${opts(lessonTopics.map(t=>[t.id,t.name]),u.topic)}</select></label><p class="tag">${title.kind==='uitbreiding'?'Uitbreidingsmodule':title.kind==='woordsoort'?'Woordsoort — benoem losse woorden':'Zinsdeel — benoem woordgroepen'}</p><h2>${esc(title.name)}</h2><p>${esc(t.definition)}</p><h3>Herkennen en aanpakken</h3><ol>${t.strategy.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><section class="walk"><h3>Stap voor stap</h3><p>Stap ${u.step+1} van ${t.strategy.length}</p><p>${esc(t.strategy[u.step])}</p><div class="actions"><button class="btn sec" data-walk="-1" ${u.step===0?'disabled':''}>Vorige</button><button class="btn sec" data-walk="1" ${u.step===t.strategy.length-1?'disabled':''}>Volgende</button></div></section><h3>Voorbeelden</h3><p>De gemarkeerde delen laten het onderwerp van deze uitleg zien.</p><ul>${t.markedExamples.map(x=>`<li>${markedExample(x)}</li>`).join('')}</ul>${theory[u.topic]?`<h3>Zelf bekijken</h3><p>Bekijk de woorden en zinsdelen in dit vaste voorbeeld.</p><div class="example-line">${theorySentence.tokens.map(x=>`<span class="${u.revealed&&Object.values(answer(theorySentence,u.topic)).flat().includes(x.id)?'marked':''}">${esc(x.text)}</span>`).join(' ')}</div><button class="btn sec" id="reveal" aria-pressed="${u.revealed}">${u.revealed?'Verberg onderdelen':'Maak onderdelen zichtbaar'}</button>${u.revealed?`<p>${Object.entries(answer(theorySentence,u.topic)).map(([key,ids])=>`${esc(key==='woorden'?name(u.topic):key)}: <b>${esc(words(theorySentence,ids))}</b>`).join('<br>')}</p>`:''}`:''}<h3>Veelgemaakte fouten</h3><p>${esc(t.mistakes)}</p><h3>Let ook hierop</h3><p>${esc(t.exceptions)}</p><h3>Controleer jezelf</h3><p>${esc(t.control.question)}</p><div class="actions">${t.control.options.map((x,i)=>`<button class="btn sec" data-control="${i}" aria-pressed="${u.controlChoice===i}">${esc(x)}</button>`).join('')}</div><div class="fb ${feedback?(feedback.correct?'good':'bad'):''}" role="status" aria-live="polite">${feedback?`<b>${feedback.correct?'✓ Goed.':'✗ Probeer opnieuw.'}</b> ${esc(feedback.feedback)}`:''}</div></section>`;
-}
+function renderTheory() { return renderLesson(state.uitleg); }
 
 function refreshPending(r) {
   if (!r || r.index >= r.sentences.length) return;
@@ -503,7 +495,8 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (b.hasAttribute("data-control")) {
-    state.uitleg.controlChoice=Number(b.dataset.control); render(); return;
+    const choice=Number(b.dataset.control);state.uitleg.controlChoice=choice; render();
+    document.querySelector(`#panel-uitleg [data-control="${choice}"]`)?.focus();return;
   }
   if (b.id === "reveal") {
     state.uitleg.revealed = !state.uitleg.revealed;
@@ -533,9 +526,13 @@ document.addEventListener("change", (e) => {
     state[state.tab].notice="";
     render();
   }
-  if (e.target.id === "theory-topic") {
-    state.uitleg = { topic: e.target.value, revealed: false, step: 0 };
-    render();
+  if (e.target.id === "theory-topic" || e.target.id === "theory-level") {
+    const current=state.uitleg, history=current.history||{};
+    history[`${current.topic}:${current.level||'1F'}`]={...current,history:undefined};
+    const topic=e.target.id==='theory-topic'?e.target.value:current.topic;
+    const level=e.target.id==='theory-level'?e.target.value:current.level||'1F';
+    state.uitleg = {...(history[`${topic}:${level}`]||{revealed:false,step:0}),topic,level,history};
+    const focusId=e.target.id;render();document.getElementById(focusId)?.focus();
   }
 });
 $("nav.tabs").addEventListener("keydown", (e) => {
@@ -553,3 +550,12 @@ $("nav.tabs").addEventListener("keydown", (e) => {
   }
 });
 render();
+
+// Native details blijven met toetsenbord bedienbaar; bewaar de gekozen voorbeeldstap.
+document.addEventListener('toggle',e=>{
+ const d=e.target;
+ if(!d.hasAttribute?.('data-lesson-example')||!d.isConnected||d.dataset.lessonTopic!==state.uitleg.topic||d.dataset.lessonLevel!==(state.uitleg.level||'1F'))return;
+ const opened=new Set(state.uitleg.openExamples||[]),i=Number(d.dataset.lessonExample);
+ if(d.open)opened.add(i);else opened.delete(i);
+ state.uitleg.openExamples=[...opened];persist();
+},true);

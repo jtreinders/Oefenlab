@@ -1,0 +1,184 @@
+{
+  "schema": "grammaticalab-source-map-1",
+  "sources": [
+    {
+      "id": "theorie",
+      "title": "Grammatica theorie",
+      "pdf_pages": 44
+    },
+    {
+      "id": "opdrachten",
+      "title": "Grammatica opdrachten",
+      "pdf_pages": 16
+    }
+  ],
+  "copyright_policy": "Only original explanations and newly written exercises; no verbatim textbook import",
+  "topics": [
+    {
+      "id": "pv",
+      "title": "Persoonsvorm",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "wg",
+      "title": "Werkwoordelijk gezegde",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "og",
+      "title": "Onderwerp",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "lv",
+      "title": "Lijdend voorwerp",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "mv",
+      "title": "Meewerkend voorwerp",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "zn",
+      "title": "Zelfstandig naamwoord",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "lw",
+      "title": "Lidwoord",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "bn",
+      "title": "Bijvoeglijk naamwoord",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "vn",
+      "title": "Voornaamwoord",
+      "status": "bestaand",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:8-42"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "wordvorming",
+      "title": "Morfemen en woordvorming",
+      "status": "uitbreiding",
+      "source_pages": [
+        "opdrachten:1-2",
+        "theorie:5-7"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "samengesteld",
+      "title": "Hoofdzin, bijzin en nevenschikking",
+      "status": "uitbreiding",
+      "source_pages": [
+        "opdrachten:7-10",
+        "theorie:28-32"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "betrekkelijk",
+      "title": "Betrekkelijke bijzin",
+      "status": "uitbreiding",
+      "source_pages": [
+        "opdrachten:9-10",
+        "theorie:28-32"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "beknopt",
+      "title": "Beknopte bijzin",
+      "status": "uitbreiding",
+      "source_pages": [
+        "opdrachten:11-12"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "passief",
+      "title": "Actieve en passieve zin",
+      "status": "uitbreiding",
+      "source_pages": [
+        "opdrachten:13-14"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "modaliteit",
+      "title": "Modaliteit",
+      "status": "uitbreiding",
+      "source_pages": [
+        "opdrachten:15-16"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "ng",
+      "title": "Naamwoordelijk gezegde",
+      "status": "uitbreiding",
+      "source_pages": [
+        "theorie:8-19"
+      ],
+      "require_independent_answer_validation": true
+    },
+    {
+      "id": "vzv",
+      "title": "Voorzetselvoorwerp",
+      "status": "uitbreiding",
+      "source_pages": [
+        "opdrachten:3-6",
+        "theorie:20-24"
+      ],
+      "require_independent_answer_validation": true
+    }
+  ]
+}

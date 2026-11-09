@@ -1,0 +1,1456 @@
+{
+  "version": "phase6-source-blind-1",
+  "instruction": "Beoordeel eerst de tekst zonder antwoordbestand of auteursoordelen. Raadpleeg antwoorden-50.json pas bij de antwoordcontrole.",
+  "records": [
+    {
+      "id": "gl-f85b7b251fdd8d6bf53b15de9807cf72",
+      "contentHash": "f1bbf4b9ef1d6dc59999a6de7d0e7679b1e32e0f8bf55d8370071cd29717d0cd",
+      "artifactHash": "ad7fb3c054c0e2fe7eeb8f6265c196ae0121424207b100c7264c9389c2928db6",
+      "textHash": "79831c2791920aa17f8999453fc0a3d51b7c6d8fb941a1f3bab32112a0efb415",
+      "text": "De zanger zong in de school.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p6",
+          "seed": 9205000
+        },
+        "seed": 9205000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "og"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-90c4ff21e4f88dd4ed451b17a228a2da",
+      "contentHash": "3873c99116703b1a87c301b0ba6724f2ed4f97afa46cf761e459b4b419e191e3",
+      "artifactHash": "3873c99116703b1a87c301b0ba6724f2ed4f97afa46cf761e459b4b419e191e3",
+      "textHash": "ba3a5ca4c47c420490420224ca49d0f11549c0d2a2155ed3ca1ed605e4e473da",
+      "text": "De monteur controleert de fiets om de veiligheid te beoordelen.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "beknopt",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "beknopt"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-c02e66d84c76a20a7561fe62940c763d",
+      "contentHash": "b309b35ed6b034eb51b67889117b5eac8f30f2b0d01a2b989d90d94eedb70921",
+      "artifactHash": "574e5ef2a3e86741fe1cd0e9d8cf05b37d0c5f4546f752add4f0a7a7a6db8171",
+      "textHash": "f3e0f50d11d3224c2def18302585640b3929db72e1e44c3fa00ee4ab16a025b1",
+      "text": "Ik speel in het park.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p5",
+          "seed": 9204000
+        },
+        "seed": 9204000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "vn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-e5971966ec3e2af77dc06f07685c4b83",
+      "contentHash": "31ed9af3b90df6823e786322c5bdce9ab25ac1ba03cfa4a214ff2d438ccb5a3f",
+      "artifactHash": "0ee20157732801197fe32bf1377f7c6dbe87789b6f2a7498fc5367f680d00606",
+      "textHash": "ea33f51f0f5bef8b5b05920dca9b46cd3727b03ec9a34fce3781d037eb379357",
+      "text": "Schreef de dichter het korte verhaal?",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p10",
+          "seed": 9303021
+        },
+        "seed": 9303021,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "bn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-38c9756f804709f082dd3a65b25d025d",
+      "contentHash": "3cc89d46765f054f50bfd8c20774992645cfd3c2bef60c65e61cb4276fdd4ee1",
+      "artifactHash": "b44054448515f468a2a2629384d914e5e250f3bed5adb904029d6b4f150efe1e",
+      "textHash": "4e62056384c68b167231a551bc3dbe2acd58252dd58687a7aca9b713732ee81f",
+      "text": "De plant is gegroeid terwijl de tuinman die verzorgde.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p46",
+          "seed": 9409000
+        },
+        "seed": 9409000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "wg"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-75cc9fb7723eaddd4ba429282e494ec5",
+      "contentHash": "f272791d7eceec80ec371c3ff170ff30c7dfbb5fe4dd396eabcc1a99d86be818",
+      "artifactHash": "f272791d7eceec80ec371c3ff170ff30c7dfbb5fe4dd396eabcc1a99d86be818",
+      "textHash": "0c04fceffbdb19cc20feb12eec1d1f638a77d94d963af77a9647af952c6f481a",
+      "text": "De kok maakt vandaag de soep en de pan pruttelt.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "nevenschikking",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "nevenschikking"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-4e503be338b25f36d49eed6ab0b270cd",
+      "contentHash": "151ff53f285e43dd533900fd0c95395a6d3f91964300778a6eb4f0a1afc28310",
+      "artifactHash": "8bc2aea37289903c4c39c5e3a43d159c2b26b4c30501d59d8978c83b7a43f995",
+      "textHash": "5a23b4efcae4f20d01264948bfd74826d1fdd245baa6c55c062afaf8a918ab3f",
+      "text": "Ik zoek het instrument.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p1",
+          "seed": 9206000
+        },
+        "seed": 9206000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "pv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-a6ec9b4243de4a29bbbd5a69285a9d4a",
+      "contentHash": "6ed2314a1eedd659d9f7cc2f14389137cbd001abcf51b5ae4b1c99b9f8795d39",
+      "artifactHash": "6ed2314a1eedd659d9f7cc2f14389137cbd001abcf51b5ae4b1c99b9f8795d39",
+      "textHash": "19023a571e5fc319ad25e2205a370387df90973f93c1010871016d1269388426",
+      "text": "De soep is door de kok gemaakt.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "actief-passief",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "actief-passief"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-4f052773f1aa4f77ac83712130f5b070",
+      "contentHash": "3d0d78bf9aa88ab3f628e517cfa1c1502e6bbf77be3a89579dab090563beac8c",
+      "artifactHash": "9901294d3b30b1c554c3ab63a6d250725728dd32d110b1be3654f6140d983ac2",
+      "textHash": "2954a7789f5ba671dea110fa883b7201f9426d0a9d26ca58c72a165d98b4be3d",
+      "text": "Vanmiddag verzamelt de onderzoeker de documenten.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p7",
+          "seed": 9300000
+        },
+        "seed": 9300000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "wg"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-eaed239758d777e83f0e9666e5788b3c",
+      "contentHash": "cdeb92382110e934dca1580af7958b19a1cfc6d09d527143078759b3413ee46d",
+      "artifactHash": "aebb5b31d9e6192f674d40f7f7516d1d0facc68e154f956ce0dea94f9c3b63df",
+      "textHash": "143f4b1861e4eac9c8703fd32e7495ee136a294c31527119fc8d167693d8a68d",
+      "text": "Eergisteren heeft de vader de handleiding begrepen.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p12",
+          "seed": 9305000
+        },
+        "seed": 9305000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "og"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-916b97213da18e522da9bcd80d4f87ad",
+      "contentHash": "2a4a52eb90edab373c19d695035842a87d5efd3de96b4f877198979ebe5ec868",
+      "artifactHash": "2a4a52eb90edab373c19d695035842a87d5efd3de96b4f877198979ebe5ec868",
+      "textHash": "438e39ac145a4c0ca278532ca4998d387019407a8a05892d6560580e749b0471",
+      "text": "De leerling schrijft het verslag om de resultaten te beschrijven.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "beknopt",
+          "variant": 2,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "beknopt"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-09909926e94069023ddddd1f6e1f06b9",
+      "contentHash": "70818f79c99b04e914ce1614ecd85c12df2097c555cbf35280300be64940e7db",
+      "artifactHash": "70818f79c99b04e914ce1614ecd85c12df2097c555cbf35280300be64940e7db",
+      "textHash": "66173bec4bd4b5312d1ea0877e34b08e5747bb0b7da80b27a705d29c5d37b60f",
+      "text": "De monteur was tevreden.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "naamwoordelijk",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "naamwoordelijk"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-039bcce53a62fe9444c32235191d9422",
+      "contentHash": "3e85ea4eba102959aa3fbe25fed10617eb065dc9b1460d5997e05464e5441efc",
+      "artifactHash": "c7fe1697287cf0ef85e1539222d645525e154d235b4a3b92e79ca182c33074d9",
+      "textHash": "adef75b867cd802edc5003520cb8dca9b437c58dd95bdece6e6b007b0f313615",
+      "text": "Jij tekende de plattegrond.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p2",
+          "seed": 9207000
+        },
+        "seed": 9207000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "lv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-85d18a1fdd6b7508765eeefca9dddeef",
+      "contentHash": "4e9d3bc6c3184f5aa3d522698d5f8e8a1297f3493dc004baa136bef6517588ce",
+      "artifactHash": "1b1f58786fcd3c6d12ec924aa181b4a1c172bbe14bd63ed81dd7068eaa59c5d7",
+      "textHash": "bc58de0e4ba4b1495a9828d127c713d837b0dcf0c230cfb95205e5633408ed4e",
+      "text": "Eergisteren plantte jij de struik.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p9",
+          "seed": 9302000
+        },
+        "seed": 9302000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "lw"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-0b4050ee2a520b216432b3694d30184c",
+      "contentHash": "175a10720313285df8039781578edb8668c332667a3ae5ca46f607b70caefa32",
+      "artifactHash": "175a10720313285df8039781578edb8668c332667a3ae5ca46f607b70caefa32",
+      "textHash": "d322b42dbe30918d6751fb6eff0605821e90d23fa24b627bf8de0b66b3f2f108",
+      "text": "De kok was tevreden.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "naamwoordelijk",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "naamwoordelijk"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-9a89361af6d76ec1c6c8c3928aa0575e",
+      "contentHash": "75af59522920a629aa19ee536e9d21812a6a74d396e5fab2dd2dfbcb55f06c8d",
+      "artifactHash": "75af59522920a629aa19ee536e9d21812a6a74d396e5fab2dd2dfbcb55f06c8d",
+      "textHash": "9fbdf57340a11e1c5ac61edd3cae7f2af7e02af3a4be62302ac6690f1351fa48",
+      "text": "De kok maakt de soep om de gasten te voeden.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "beknopt",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "beknopt"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-8c21939a350b85710f41be07f079eabb",
+      "contentHash": "718ef0d3e0df3d50d96dff3dcbd56d5440909efcf4b56d3cf1927e1d218b6c7b",
+      "artifactHash": "16ec35d2a51c02157478ff7bf1eb3ca26085c1336228ef47e0b5d4c29ffcefa2",
+      "textHash": "15cda91e0eb7c590b0cf79ab03c0fe206c4e632062d2eacccaaef381ab8c7eea",
+      "text": "De postbode brengt de buurman het pakket.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p3",
+          "seed": 9208000
+        },
+        "seed": 9208000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "mv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-31b926010a218b3cbbb9fb21b63e447d",
+      "contentHash": "245d8a64a58d393f35ef65d1ca1e5280fc28237267f4ec91a06fdab815453db0",
+      "artifactHash": "245d8a64a58d393f35ef65d1ca1e5280fc28237267f4ec91a06fdab815453db0",
+      "textHash": "f78c03df510beca600c094b0f863bc0685783e384a434f9791030c3fa01115ac",
+      "text": "De fiets is door de monteur gecontroleerd.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "actief-passief",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "actief-passief"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-93846133933d670d45b3cebfd76ddf7c",
+      "contentHash": "e9d9748264cd2851b240fee23b56ab2bdbc7f9fd077f5b5ef2788222254b1fb4",
+      "artifactHash": "aef2189e7abad60a691536dd32edc92b1e9e1edae55b966f5b8e4b2534f85458",
+      "textHash": "c1a13a33fb481224365da148f3cf48966fea1fb9f3381bc2a36b44cc8c3bb0ed",
+      "text": "De timmerman wil de tafel maken.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p14",
+          "seed": 9307000
+        },
+        "seed": 9307000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "lv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-6bfbce439a9f1fe04ae5afec13440054",
+      "contentHash": "0d316342a2b9fa0451575bc82a6bbf628c0e94f833364ca672b40a930ebdb638",
+      "artifactHash": "abb68aa09dc8c88c569bde8d88ca8bbc57207e44dcf386949aa73edee782d2e5",
+      "textHash": "150a1d16b9479f5eb56d90e808da31002e64813ef20027154567666f146ac1e8",
+      "text": "Ik heb het heldere artikel herlezen en daarna heb ik dat begrepen.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p40",
+          "seed": 9403007
+        },
+        "seed": 9403007,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "bn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-c3c921497256b555c481b7fb881a6df1",
+      "contentHash": "fe5e0e01b890ea3436adfe74c230db85c636695e528938fa04762e7744a3ea5c",
+      "artifactHash": "eeda4fece3fbecd0ec0af40d89c7dece505d6734f5e3836d652929980097b445",
+      "textHash": "fa0579ac81c60b73e68dea2818620704aba68d15c48d1acba9bc8eac3f1ea284",
+      "text": "Nadat de trainer de speler heeft ontmoet, heeft de trainer de speler begeleid.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p39",
+          "seed": 9402000
+        },
+        "seed": 9402000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "lw"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-6fc2fed396a55504f89324f061338bd3",
+      "contentHash": "30ee3bcbf1ae87cc69c8ff7f582672abd989da181befff9269812273f4abdc3e",
+      "artifactHash": "30ee3bcbf1ae87cc69c8ff7f582672abd989da181befff9269812273f4abdc3e",
+      "textHash": "faf0a401e68b8e40588c8da05ab26b2d148f56a1e1eeb6243de5816898f642dc",
+      "text": "De kok maakt vandaag de soep omdat de gast wacht.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "onderschikking",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "onderschikking"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-8aa6da4b3b36929c0552ad6243d21285",
+      "contentHash": "2e19b8df47e364f40de9a3efe8bc4d73f52254d31b8f6e9b815481c1f135133b",
+      "artifactHash": "ef91d1d199bcfbba8b047d681fcef2caec55967443e53932ffdc13b98852f05d",
+      "textHash": "7e1b9196fc7ca1e545c9dffbc9ecdbffb1843526b4df67fe7083fb3f9989b756",
+      "text": "De moeder wil de nieuwe jas kopen nadat de verkoper de moeder die heeft getoond.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p49",
+          "seed": 9412005
+        },
+        "seed": 9412005,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "bn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-661fe14698ae99802230f796c0a837a5",
+      "contentHash": "5ff51ab8f9c8494caa041d6765ee9a1974fc9039bf7f83c4d43e5ef8a19d9533",
+      "artifactHash": "44fca59a1a31746d63ffb7dd0c43a8266e90587efb5e452163925edd39b59d77",
+      "textHash": "3b36167a80494c1dba885c6caef6d2b4eda30d7e68fbe75311c276baab6719d2",
+      "text": "Ik wil de speler begeleiden terwijl de speler rent.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p50",
+          "seed": 9413000
+        },
+        "seed": 9413000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "vn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-15255a8847fd48f6dbaa58cd187df9b2",
+      "contentHash": "cb56a1156e2b92bf2f3348e96cfd6b46199ef510a4de799f15a0f60b73ca61b3",
+      "artifactHash": "969d36465a1785d17f53b4d02473f77856628e70b8d6b402bb1b6a935235dbb5",
+      "textHash": "2379365e6b6d14a3fd3159998d6735c0e9ed51cd6b6aa4b7c36c34743a739a55",
+      "text": "Ik heb de buurman het pakket gegeven nadat ik dat heb gepakt.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p41",
+          "seed": 9404001
+        },
+        "seed": 9404001,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "vn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-3fcf5638f0814e3bdcc8c6e119e62962",
+      "contentHash": "f6e4cb50767f2a3c66f220cfc1429debc42a3c825f189d451c39ff819547881c",
+      "artifactHash": "f6e4cb50767f2a3c66f220cfc1429debc42a3c825f189d451c39ff819547881c",
+      "textHash": "48d178be93d3da5cfa998473eef37c5de583c081f6c1244c4333996e78c44cf7",
+      "text": "De monteur, die de handleiding bekijkt, controleert de fiets.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "betrekkelijk",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "betrekkelijk"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-74af4d4b82dce725d75b90c49791abe7",
+      "contentHash": "0da62e230a3e74f50ebe7244a936a4749e841b4624a9935b7e37b6c707d44a21",
+      "artifactHash": "217b37b23484d75e2702914ca355b7e0a52ab8ed6e561beb9e82fe7a3f557498",
+      "textHash": "acfed8a69f538c8c7a5f8248b4f74fecfa6768a871aab9812c4407be1f29c5c5",
+      "text": "De student heeft het artikel herlezen nadat hij dat heeft gelezen.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p37",
+          "seed": 9400000
+        },
+        "seed": 9400000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "wg"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-a02d4019b5eca68c2d022694ce268dfe",
+      "contentHash": "2008309d4c644320ad9064c6fa88b14851c11754678483b49310d9979f810386",
+      "artifactHash": "2008309d4c644320ad9064c6fa88b14851c11754678483b49310d9979f810386",
+      "textHash": "0a9e82ca1b6a3f4f27450cad7727cc95f1b2f1137b6b9b688a9e629ecb79206d",
+      "text": "De kok, die het recept bekijkt, maakt de soep.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "betrekkelijk",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "betrekkelijk"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-927771a54a06fd6818674b0413a09251",
+      "contentHash": "5b22623c66c17e70132170198f7207104065418c6ae16b026ab332800a3c0e9a",
+      "artifactHash": "f63c18adf68b62da0eff805bec4d7f1b1f05031aaeb009dcbc4c180da0149ae0",
+      "textHash": "c10d3275334fd9755688f83b4a8999a455312d35a7b800825c8df135034a8ba8",
+      "text": "Jij hebt gewerkt en daarna heb jij de bus gecontroleerd.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p48",
+          "seed": 9411000
+        },
+        "seed": 9411000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "lw"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-f8befb5a54a0a3b359056cb52cb15252",
+      "contentHash": "ae7e7cdffd1ab2a2125dd2ba5a69dc3e6fb2b71c6968c5942ccfee288efc5b8f",
+      "artifactHash": "ae7e7cdffd1ab2a2125dd2ba5a69dc3e6fb2b71c6968c5942ccfee288efc5b8f",
+      "textHash": "0c0c2a473238a094db9230841a9bc43255d6642d31b32fca064547d98bf09d10",
+      "text": "De kok maakt vandaag de soep terwijl de pan pruttelt.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "hoofd-bijzin",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "hoofd-bijzin"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-f296460a1caab9fe43f68d00a2cc9e23",
+      "contentHash": "82b6da6647a3a35292cfc270c4eaf2d1f756cb6254ce07ec9a293f9ad4e76f36",
+      "artifactHash": "82b6da6647a3a35292cfc270c4eaf2d1f756cb6254ce07ec9a293f9ad4e76f36",
+      "textHash": "e77533e6e896afff4164fb40a4be6c3be6d7669be4cd1f3fc6febcd29c06cbb3",
+      "text": "Het verslag is door de leerling geschreven.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "actief-passief",
+          "variant": 2,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "actief-passief"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-b10ea99284c5ebfa0c0bd33b95394ff4",
+      "contentHash": "d2e0141bd9c4572029e5c5416b760c7b5ffbbac44e852f733b973dd26b79d8af",
+      "artifactHash": "d2e0141bd9c4572029e5c5416b760c7b5ffbbac44e852f733b973dd26b79d8af",
+      "textHash": "6d1eff20659e72cfbce266315c812119087448d7f7efc79855ad20cd64524ad2",
+      "text": "De monteur rekent op hulp in de garage.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "voorzetsel-bepaling",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "voorzetsel-bepaling"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-0f48df5285006b2f3142f50e74f632d9",
+      "contentHash": "ab521665f1e0d7da2dff7a8d30a55a84883c863d35ff834eb71fb0de29470687",
+      "artifactHash": "ab521665f1e0d7da2dff7a8d30a55a84883c863d35ff834eb71fb0de29470687",
+      "textHash": "97913afc9e2026bc30994312aa7a5bad98362b35922cc7b56ad46a68d67cb376",
+      "text": "De monteur controleert vandaag de fiets en het wiel draait.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "nevenschikking",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "nevenschikking"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-6d93211c0b0bb2b7a254ca716c4a7893",
+      "contentHash": "ef660bb4cda662d90b2b94b627f6c8b47ae43255c6683225547698eb05f9f913",
+      "artifactHash": "2c0d36e6cd1ca0e4361ad145c502f3bc54f115b94927fb6287cedb21f338dfa0",
+      "textHash": "8744019f39c94f2c38dcf181e383d81d35d74921880f746061677e19bf5e6069",
+      "text": "Heeft de verkoper de buurvrouw begroet?",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p13",
+          "seed": 9306000
+        },
+        "seed": 9306000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "pv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-3c0bc8ac19f6ca61fbaa70802078cabc",
+      "contentHash": "52739153b4bd6e45e199a6167d17d1fbb60fd283953c28e6531b3de17d4957af",
+      "artifactHash": "25bf09cdaa1a5b79115e6224bf2f9e796f4ab6c6fbb0538135875ec9d2e4fe83",
+      "textHash": "fa85e160d4b0defb3a4da6b2d9aa3fd61e7d26726cdc6c7bdeb174728b365b05",
+      "text": "Nadat de postbode het pakket heeft gepakt, heeft hij de buurman dat gegeven.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p43",
+          "seed": 9406000
+        },
+        "seed": 9406000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "pv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-a848c6b251a27132b6ede3109189d31c",
+      "contentHash": "59d8764544dd147ad7a025059aa4b6903c28674d1baefbd8f46b0527bfa3bfee",
+      "artifactHash": "2195dcdd875262c0d23776288578e9cb6cbdc9e933192b8bd4d6df7698f27bc2",
+      "textHash": "0002e4b8139e6a4b047d17c181106cf6aed427989dce4166b1e329bbcf95ccc8",
+      "text": "De verkoper telde de dozen.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p2",
+          "seed": 9201000
+        },
+        "seed": 9201000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "zn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-4bf07b04ab3de451b7d1bd7f12690668",
+      "contentHash": "ed0d2611413f9956051ec9522975bffc36c519361c0db65f117a96b3e6de4e7e",
+      "artifactHash": "099b94d05293924325aac1180aa06053f5596e5d20c9847430b76fb339f59fcc",
+      "textHash": "578de0b4677eae5be02305eacd787ab2d26b5287e237208eafb700e9e2e322c2",
+      "text": "Jij hebt gewerkt nadat de timmerman jou het werktuig heeft gebracht.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p45",
+          "seed": 9408000
+        },
+        "seed": 9408000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "mv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-bf03125a3c28a96115f7ecf58389a1a3",
+      "contentHash": "bb10752604e7b7ad0de6dff403882ea7865fc7e26f787ebab2ccc0d9a4318ea5",
+      "artifactHash": "bb10752604e7b7ad0de6dff403882ea7865fc7e26f787ebab2ccc0d9a4318ea5",
+      "textHash": "421752e514893421912691afcb19989d5614d8461cd990104ea5a8596bab6ae8",
+      "text": "De monteur controleert vandaag de fiets terwijl het wiel draait.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "hoofd-bijzin",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "hoofd-bijzin"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-797f7c2259a4550bded900ef84684c4c",
+      "contentHash": "5edae4f9d280e4cc6854fa1101ef0eb2038dff2fd4a3bbd3e0947878b3319bf9",
+      "artifactHash": "5edae4f9d280e4cc6854fa1101ef0eb2038dff2fd4a3bbd3e0947878b3319bf9",
+      "textHash": "da781476398ed5d5a46e45cb085a4cf0c23efaf6ebbb22245e2d56740481c609",
+      "text": "De monteur controleert vandaag de fiets omdat de rem hapert.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "onderschikking",
+          "variant": 1,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "onderschikking"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-dde6228793ba3f48d34dd9887dfb3e7d",
+      "contentHash": "954c3bc278bdb8dfed4b6120d67f38136bd87a6bb2567498cf408da9c2833129",
+      "artifactHash": "4083e014f763176a8fd11a84fda981584e8d3bb88d27e2169802b6200efb7eb6",
+      "textHash": "97e87026ace8382b5b9d18be4c0e8482ed53e617a504ef22f14affef4d531d06",
+      "text": "De kunstenaar heeft de buurvrouw het schilderij getoond en daarna heeft de buurvrouw dat bekeken.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p44",
+          "seed": 9407000
+        },
+        "seed": 9407000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "lv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "glx-dca56be1504c5af7bce4ea9ba19d7bba",
+      "contentHash": "33ec637d141d3927d756f62a60553498cc8ee0eefab7cdac7f323340fccb946a",
+      "artifactHash": "33ec637d141d3927d756f62a60553498cc8ee0eefab7cdac7f323340fccb946a",
+      "textHash": "c24b8d510562b864bf33ffee62d64d88d72a17c954eb4d3ebf455600c0909fd1",
+      "text": "De kok rekent op hulp in de keuken.",
+      "provenance": {
+        "generatorVersion": "extensions-source-1",
+        "parameters": {
+          "kind": "voorzetsel-bepaling",
+          "variant": 0,
+          "edition": "source-v1"
+        },
+        "seed": null,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "voorzetsel-bepaling"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-93a34036447508db12fd9b2894fcaebc",
+      "contentHash": "132ad713f16fd22e722014bd76679d22adc374eca93a84c3bab0086bb57e6700",
+      "artifactHash": "89f989ef834523ff400ca7fd6ddbe1b397723c3bb5aa4d2de173b8c8410818f3",
+      "textHash": "e285686f41b512aa63309cbd5fe5fa074aeccc1f27eb63fc63c49631e3e4ea78",
+      "text": "Ik schonk de buurman het dikke boek.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p4",
+          "seed": 9203022
+        },
+        "seed": 9203022,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "bn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-a2ddda8e8a2f87f522c824659e65b84d",
+      "contentHash": "19571d19478d135f95c5d8296aa87c962bc63859f95b083c521eb47959cc11c3",
+      "artifactHash": "452331244a1527e5ffbb20132ffe0260aef758eb4eee57b223f69e672862c9e5",
+      "textHash": "b0c5f0800fb9720cfd1a305e798990aff357856940b32eeec2bc1bdb89c2fb47",
+      "text": "Vindt de buurman de sleutel?",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p8",
+          "seed": 9301000
+        },
+        "seed": 9301000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "zn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-2a11668d7b1262f1554304e756fb03c7",
+      "contentHash": "5a97120276ffda91097d0851ca5bd58f228fdea0d97cda7d9f5aac77917c36e7",
+      "artifactHash": "b4b7e52527d000f094df509be753d6b0b78bb5fa3c46d3926c6e1c3c7d843bc6",
+      "textHash": "a98403f9400e95c35ed1422d95162c7918fd046c0a8f2cd3702c234c4e4b0a87",
+      "text": "De arts bestudeert het artikel.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p1",
+          "seed": 9200000
+        },
+        "seed": 9200000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "wg"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-1584652c93be0291e28873ff675c1cf6",
+      "contentHash": "e6d477be5bd2e85103759e8ccc45f3c9d66a037f6e4eecf7613582c7de9cd60d",
+      "artifactHash": "7b4312e88d0a3d1605b2d3617b064c0051daf9ddf04d2db9b3145dd26cd8202c",
+      "textHash": "ba93db475dae81d0fb2b1e3e1b1e04eb6cf11638b5caa368c08c68e8837fdc4e",
+      "text": "Nadat de trainer jou heeft begeleid, heb jij gerend.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p47",
+          "seed": 9410000
+        },
+        "seed": 9410000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "zn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-423bdb47fa2af129b5b350e8fe1cece9",
+      "contentHash": "762a23091f4f229ddde10177a0411e46c7d287fb5f39bc3a650f3a02554a56e1",
+      "artifactHash": "81c86c13423faff5be2e45129cbec8ee8e040038af67dc93a28534145dce317a",
+      "textHash": "8f2ce19f1b659bdc54339f042096898ba4c866c5a0b8a95dde08dfb6217ddb55",
+      "text": "Ik heb de hardloper geadviseerd.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p11",
+          "seed": 9304001
+        },
+        "seed": 9304001,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "vn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-12c857987cd7e70d7842d1bcdecc95d4",
+      "contentHash": "982fb03dfbc1f9247e36a0956dd025cae75cb3088a70118232bf62a9925a66c7",
+      "artifactHash": "8bc8ef007d0f3b1d209bd7c7d27e4a0998f6488095f49e3b85ce938dad6d7952",
+      "textHash": "e7e034742d887f07d041fb5452ad8ef7afec7eb4f7a21216ddaa105d77824656",
+      "text": "De postbode heeft de buurman het pakket gegeven terwijl de buurman praatte.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p42",
+          "seed": 9405000
+        },
+        "seed": 9405000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "og"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-3db22556f17e8e66fb314c660b4c0eae",
+      "contentHash": "7e845a01efb3f65387b027242e88b2b4944cb13e62297b29ea3b99446d4e1e8d",
+      "artifactHash": "13e4e5f019d8860eb7529158f61980481b5bfa82ac819ca58764eac7d62eefb8",
+      "textHash": "4f20b82f6cfce134dc9e0981bd6f1f52257f8ea76383e43a9ac5790dd3a08c0a",
+      "text": "Vandaag wil ik de zwemmer feliciteren.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p15",
+          "seed": 9308000
+        },
+        "seed": 9308000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "2F",
+        "topic": "mv"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-c502d9ba90179c051a8c2a5084827a82",
+      "contentHash": "6628c690d338669f5b6b6c7fba0b2eb570ba453150b897d0e8a44e2daee155f8",
+      "artifactHash": "d509398773b9475a30062bd0d33a887f364dbf1af33f5900583d74baf81a241f",
+      "textHash": "222cd21af936d5887766f35d464dd978332938fa7dad810484b624a7f37c5531",
+      "text": "De kunstenaar toont de buurvrouw het schilderij.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p3",
+          "seed": 9202000
+        },
+        "seed": 9202000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "1F",
+        "topic": "lw"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    },
+    {
+      "id": "gl-fe3022db1fb4b5bbfc512163c83e0681",
+      "contentHash": "e0321818131b67446745103e6012a0eeb7e062865b29e5b45ed486ff618b4278",
+      "artifactHash": "f3b3bb979681cab84d7f2fcaca111c1fa8a6ec169a9697aec18f01570f53a922",
+      "textHash": "a81c69f5b57bd3dd29e4bc5ed666bf6fd1043f681280bcaeb9a31ef29a6d6273",
+      "text": "Ik heb de verse boterham gegeten terwijl de moeder de maaltijd bereidde.",
+      "provenance": {
+        "generatorVersion": "grammaticalab-4.0-scenario-nl-4",
+        "parameters": {
+          "profile": "source-v1",
+          "patternId": "p38",
+          "seed": 9401000
+        },
+        "seed": 9401000,
+        "generatedAt": "2026-11-09T18:30:00.000Z"
+      },
+      "assignment": {
+        "level": "3F",
+        "topic": "zn"
+      },
+      "teacherReview": {
+        "grammar": null,
+        "meaning": null,
+        "naturalness": null,
+        "answerModels": null,
+        "safety": null,
+        "comment": ""
+      }
+    }
+  ]
+}

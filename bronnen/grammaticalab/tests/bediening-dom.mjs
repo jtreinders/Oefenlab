@@ -139,6 +139,26 @@ for (const topic of [...topics.map(t=>t.id), ...Object.keys(extensionTheory)]) {
   assert.equal(state().uitleg.controlChoice,0);
 }
 tab("vrij");
+// Bronopdracht: 27 uitlegcellen, native voorbeeldbediening en opgeslagen niveaukeuze.
+function chooseTheory(id,value) {
+ const e=panel().querySelector('#'+id);assert(e);
+ for(const o of e.options){o.removeAttribute('selected');if(o.value===value)o.setAttribute('selected','');}
+ e.dispatchEvent(new win.Event('change',{bubbles:true}));
+}
+for(const topic of topics.map(t=>t.id))for(const level of ['1F','2F','3F']){
+ tab('uitleg');chooseTheory('theory-topic',topic);chooseTheory('theory-level',level);
+ assert.equal(state().uitleg.level,level);
+ const example=panel().querySelector('[data-lesson-example]');assert(example&&example.querySelector('summary'));
+ example.open=true;example.dispatchEvent(new win.Event('toggle',{bubbles:true}));
+ click('[data-control="1"]');assert(panel().querySelector('.fb.bad'));
+ click('[data-control="0"]');assert(panel().querySelector('.fb.good'));
+ tab('vrij');tab('uitleg');assert(panel().querySelector('[data-lesson-example]').hasAttribute('open'));
+ assert.equal(state().uitleg.controlChoice,0);
+}
+chooseTheory('theory-topic','pv');chooseTheory('theory-level','2F');
+click('[data-control="1"]');chooseTheory('theory-level','3F');chooseTheory('theory-level','2F');
+assert.equal(state().uitleg.controlChoice,1);
+tab('vrij');
 // Deselectie en twee aparte selecties, inclusief niet-aaneengesloten werkwoorden.
 click("[data-token]");
 for (let i = 0; i < 5; i++) solve();
@@ -273,7 +293,7 @@ assert(
     panel().textContent.includes("Goed!"),
 );
 console.log(
-  "DOM-controle zonder browser geslaagd: 27 combinaties, selectie, twee vakken, routes, adaptatie, ronde, tabs, hervatten, herladen en geblokkeerde opslag.",
+  "DOM-controle met 27 uitlegcellen en bewaarde voorbeeld-/niveaukeuze zonder browser geslaagd: 27 combinaties, selectie, twee vakken, routes, adaptatie, ronde, tabs, hervatten, herladen en geblokkeerde opslag.",
 );
 
 // Lege echte productie: geen kandidatenfallback; bestaande voortgang behouden.

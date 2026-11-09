@@ -15,7 +15,7 @@ export function component(s,ids,{applicable=true,uncertain=false}={}) {
   for(const p of ps){if(!segments.length || p.index!==segments.at(-1).at(-1).index+1)segments.push([]);segments.at(-1).push(p);}
   return {state:!applicable?'not-applicable':uncertain?'uncertain':ids.length?'present':'absent',tokenIds:ids,positions:ps,segments:segments.map(a=>a.map(p=>p.id)),discontinuous:segments.length>1};
 }
-export function inventory(s, { subordinateAdverbials = s.semanticPlan?.version === "scenario-nl-3" } = {}) {
+export function inventory(s, { subordinateAdverbials = ["scenario-nl-3","scenario-nl-4"].includes(s.semanticPlan?.version) } = {}) {
   const wordClasses=Object.fromEntries(['zn','lw','bn','ww','vn','bw','vz','vw'].map(pos=>[pos,component(s,s.tokens.filter(t=>t.pos===pos).map(t=>t.id))]));
   const clauses=s.clauses.map(c=>({id:c.id,type:c.type||'uncertain',boundary:component(s,c.tokens),
     roles:Object.fromEntries(['subject','pv','wg','lv','mv','bwb'].map(role=>{

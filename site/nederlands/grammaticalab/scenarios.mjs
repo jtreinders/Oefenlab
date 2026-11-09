@@ -100,9 +100,12 @@ export function adjectiveFits(a,n) {
   return (!specific[a.lemma] || specific[a.lemma].includes(n.lemma)) &&
     n.categories.some(c => a.categories.includes(c));
 }
-export function semanticPlan(p,r,verbs) {
+export const SOURCE_VERSION = 'scenario-nl-4';
+export function semanticPlan(p,r,verbs,{profile='classic'}={}) {
+  const selectedEvents=profile==='source-v1'?sourceEvents:events;
+  const selectedStories=profile==='source-v1'?sourceStorylines:storylines;
   if (p.link) {
-    const pool=storylines.filter(e=>e.frame===p.frame &&
+    const pool=selectedStories.filter(e=>e.frame===p.frame &&
       (p.tense!=='modal'||e.main[0]!=='lachen'&&verbs.find(v=>v.lemma===e.main[0]).subjects.includes('person')));
     const story=pool[Math.floor(r()*pool.length)];
     const relation=p.link.startsWith('nadat')?'before':p.link==='terwijl'?'overlap':'next';
@@ -112,7 +115,7 @@ export function semanticPlan(p,r,verbs) {
       agent:[subject], dependentVerb,dependentSubject,dependentObject,dependentRecipient,
       dependentFrame:verbs.find(v=>v.lemma===dependentVerb).frames[0], story:story.main, relation};
   }
-  const pool = events.filter(e => verbs.some(v => v.lemma === e.verb && v.frames.includes(p.frame) &&
+  const pool = selectedEvents.filter(e => verbs.some(v => v.lemma === e.verb && v.frames.includes(p.frame) &&
     (p.level !== '1F' || v.level === '1F') && (p.tense !== 'modal' || e.verb!=='lachen' && v.subjects.includes('person'))) && (!p.link || e.verb !== 'groeien' && e.verb !== 'slapen'));
   const e = pool[Math.floor(r()*pool.length)];
   if (!e) throw Error('Geen scenario voor constructie');
@@ -125,9 +128,11 @@ export function semanticQuality(s) {
   const errors=[];
   const plan=s.semanticPlan;
   const fail=code=>errors.push(code);
-  if (!plan || !['scenario-nl-2',SEMANTIC_VERSION].includes(plan.version)) fail('missing-situation');
-  const story=storylines.find(e=>`story:${e.scenario}:${e.main[0]}`===plan?.event);
-  const event=events.find(e=>e.id===plan?.event);
+  if (!plan || !['scenario-nl-2',SEMANTIC_VERSION,SOURCE_VERSION].includes(plan.version)) fail('missing-situation');
+  const selectedStories=plan?.version===SOURCE_VERSION?sourceStorylines:storylines;
+  const selectedEvents=plan?.version===SOURCE_VERSION?sourceEvents:events;
+  const story=selectedStories.find(e=>`story:${e.scenario}:${e.main[0]}`===plan?.event);
+  const event=selectedEvents.find(e=>e.id===plan?.event);
   const relation=s.construction.link?.startsWith('nadat')?'before':s.construction.link==='terwijl'?'overlap':s.construction.link?'next':'same-situation';
   if (plan && (plan.relation!==relation || plan.causalClaim!==false)) fail('relation-mismatch');
   if (!event&&!story) fail('unknown-event');
@@ -156,11 +161,16 @@ export function semanticQuality(s) {
         if(t.pos==='vn' && ['hij','zij'].includes(t.text.toLowerCase())) {
           const prior=s.tokens.slice(0,s.tokens.indexOf(t)).filter(t=>t.pos==='zn'&&t.categories?.includes('person'));
           if(role!=='subject'||new Set(prior.map(t=>t.lemma)).size!==1||!expected.agent.includes(prior[0]?.lemma))fail('unbound-reference');
+          if(plan?.version===SOURCE_VERSION){const antecedent=s.tokens.find(x=>x.id===t.antecedent);if(!antecedent||!prior.includes(antecedent)||!expected.agent.includes(antecedent.lemma))fail('unbound-subject-reference');}
         }
         if(t.pos==='vn' && !['hij','zij'].includes(t.text.toLowerCase()) && (!primary && (!expected[key].includes(mainAgent) ||
           t.text.toLowerCase()!==(role==='subject'?pron:pron==='ik'?'mij':pron==='jij'?'jou':null)))) fail('reference:'+role);
         if(primary && role==='lv'&&['sorteren','verzamelen','tellen','vergelijken'].includes(c.verb)&&t.number!=='pl') fail('plural-patient');
       }
+    }
+    if(plan?.version===SOURCE_VERSION && primary && event?.place){
+      const places=s.tokens.filter(t=>t.pos==='zn'&&(c.groups||[]).some(g=>g.role==='bwb'&&g.ids.includes(t.id)));
+      if(places.length!==1||places[0].lemma!==event.place)fail('situation-place');
     }
     for (const g of c.groups) {
       const ts=s.tokens.filter(t=>g.ids.includes(t.id)), n=ts.find(t=>t.pos==='zn');
@@ -222,3 +232,56 @@ export const verbRoles = Object.fromEntries(events.map(e=>[e.verb, {
   mv:{role:roleNames(e.verb).mv,allowed:e.recipient}, scenario:e.scenario,
   numberConstraint:['sorteren','verzamelen','tellen','vergelijken'].includes(e.verb)?'plural-patient':null,
 }]));
+
+// Opt-in schrijfprofiel; historische scenario's en reproduceerbare batches blijven gelijk.
+const sourceOverrides = {
+ lezen:['onderzoeker|muzikant','rapport|handleiding'], herlezen:['schrijver|onderzoeker','verhaal|rapport'],
+ begrijpen:['vader','handleiding'],
+ schrijven:['schrijver|dichter','verhaal|gedicht'], bestuderen:['arts|onderzoeker','rapport|artikel'],
+ bekijken:['kunstenaar|fotograaf','schilderij|foto'], maken:['timmerman','tafel|kast'],
+ bewaren:['vader','koffer|paraplu'], zoeken:['muzikant','instrument'], vinden:['buurman','sleutel'],
+ pakken:['postbode','pakket'], dragen:['vader','koffer'], verplaatsen:['timmerman','tafel|kast'],
+ verzamelen:['onderzoeker','document|kaart'], sorteren:['postbode','brief|pakket'],
+ tellen:['verkoper','doos|munt'], vergelijken:['fotograaf','foto'],
+ fotograferen:['fotograaf','standbeeld|schilderij'], tekenen:['kunstenaar','portret|plattegrond'],
+ eten:['wielrenner','boterham|broodje'], proeven:['kok','gerecht|salade'],
+ bereiden:['kok','maaltijd|salade'], delen:['vriend|vriendin','broodje|pannenkoek'],
+ planten:['boer|tuinman','boom|struik'], verzorgen:['buurvrouw','plant|roos'],
+ repareren:['monteur','computer|printer'], controleren:['chauffeur','bus|auto'], gebruiken:['fotograaf','camera'],
+ geven:['postbode','pakket','buurvrouw'], tonen:['kunstenaar','schilderij','buurvrouw'],
+ sturen:['schrijver','brief','vriend'], lenen:['muzikant','instrument','vriend'],
+ schenken:['buurvrouw','boek','buurman'], brengen:['postbode','pakket','buurman'],
+ lachen:['vriend|vriendin'], slapen:['hond|kat'], werken:['bakker|kunstenaar'],
+ zingen:['zanger|zangeres'], dansen:['danser|actrice'], spelen:['muzikant'],
+ praten:['buurman|buurvrouw'], rennen:['hardloper|hond'], wandelen:['buurman|buurvrouw'],
+ helpen:['verpleegkundige','arts'], begroeten:['verkoper','buurvrouw'], bedanken:['muzikant','vriend'],
+ bezoeken:['buurvrouw','vriendin'], begeleiden:['trainer','zwemmer'], adviseren:['arts','hardloper'],
+ waarschuwen:['chauffeur','wielrenner'], feliciteren:['coach','zwemmer'], ontmoeten:['schrijver','kunstenaar'],
+ vertrouwen:['zoon','vader'], herkennen:['actrice','danser'], horen:['vader','zanger'],
+ zien:['moeder','schilder'], verstaan:['buurman','buurvrouw'], ondervragen:['agent','chauffeur'],
+ informeren:['verpleegkundige','arts'], bellen:['buurvrouw','kapper'], volgen:['trainer','zwemmer'],
+ steunen:['coach','keeper'], troosten:['moeder','dochter'], groeien:['boom|plant|struik'],
+};
+// Gebruik alleen bestaande, expliciet gecontroleerde lexemen; geen stilzwijgende toevoegingen.
+export const sourceEvents=events.map(e=>{
+ const o=sourceOverrides[e.verb];
+ return o?{...e,agent:list(o[0]),patient:o[1]?list(o[1]):[],recipient:o[2]?list(o[2]):[],place:({lachen:'tuin',slapen:'tuin',werken:'winkel',zingen:'school',dansen:'park',spelen:'park',praten:'tuin',rennen:'park',wandelen:'bos',groeien:'tuin'})[e.verb]}:e;
+});
+export const sourceStorylines=storylines.map(s=>{
+ const next=structuredClone(s);
+ if(s.scenario==='sport'&&s.main[0]==='begeleiden'){
+  next.before=['ontmoeten','trainer','speler'];next.next=['bedanken','speler','trainer'];
+ }
+ if(s.scenario==='werk'&&s.main[0]==='werken')next.next=['controleren','monteur','bus'];
+ if(s.scenario==='thuis'&&s.main[0]==='lachen')next.next=['praten','kind'];
+ if(s.scenario==='natuur'&&s.main[0]==='verzorgen')next.next=['bekijken','tuinman','plant'];
+ if(s.scenario==='school'&&s.main[0]==='tonen'){
+  next.main=['tonen','kunstenaar','schilderij','buurvrouw'];
+  next.before=['pakken','kunstenaar','schilderij'];next.overlap=['praten','buurvrouw'];next.next=['bekijken','buurvrouw','schilderij'];
+ }
+ if(s.scenario==='school'&&s.main[0]==='geven'){
+  next.main=['geven','postbode','pakket','buurman'];next.before=['pakken','postbode','pakket'];
+  next.overlap=['praten','buurman'];next.next=['bekijken','buurman','pakket'];
+ }
+ return next;
+});

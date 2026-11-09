@@ -1,0 +1,84 @@
+{
+  "total": 200,
+  "byLevel": {
+    "1F": 50,
+    "2F": 50,
+    "3F": 100
+  },
+  "byTopic": {
+    "1F:wg": 6,
+    "1F:zn": 6,
+    "1F:lw": 6,
+    "1F:bn": 6,
+    "1F:vn": 6,
+    "1F:og": 5,
+    "1F:pv": 5,
+    "1F:lv": 5,
+    "1F:mv": 5,
+    "2F:wg": 6,
+    "2F:zn": 6,
+    "2F:lw": 6,
+    "2F:bn": 5,
+    "2F:vn": 6,
+    "2F:og": 5,
+    "2F:pv": 6,
+    "2F:lv": 5,
+    "2F:mv": 5,
+    "3F:wg": 6,
+    "3F:zn": 6,
+    "3F:lw": 6,
+    "3F:bn": 5,
+    "3F:vn": 6,
+    "3F:og": 5,
+    "3F:pv": 6,
+    "3F:lv": 5,
+    "3F:mv": 5,
+    "3F:hoofd-bijzin": 7,
+    "3F:nevenschikking": 7,
+    "3F:onderschikking": 6,
+    "3F:betrekkelijk": 6,
+    "3F:beknopt": 6,
+    "3F:actief-passief": 6,
+    "3F:naamwoordelijk": 6,
+    "3F:voorzetsel-bepaling": 6
+  },
+  "coreConstructions": 60,
+  "extensionKinds": {
+    "hoofd-bijzin": 7,
+    "nevenschikking": 7,
+    "onderschikking": 6,
+    "betrekkelijk": 6,
+    "beknopt": 6,
+    "actief-passief": 6,
+    "naamwoordelijk": 6,
+    "voorzetsel-bepaling": 6
+  },
+  "selected": 50,
+  "selectedByLevel": {
+    "1F": 9,
+    "3F": 32,
+    "2F": 9
+  },
+  "selectedBySource": {
+    "core-source-v1": 32,
+    "extension-source-v1": 18
+  },
+  "contentAccepted": 193,
+  "doubt": 7,
+  "safetyRulesPassed": 153,
+  "answers": 2100,
+  "answerDifferences": 0,
+  "comparison": {
+    "method": "Zelfde 150 seeds en constructies, andere schrijfprofielen; geen blinde of causale effectmeting.",
+    "classic": {
+      "adjectives": 62,
+      "distinctNouns": 43,
+      "repeatedNouns": 31
+    },
+    "source": {
+      "adjectives": 22,
+      "distinctNouns": 69,
+      "repeatedNouns": 23
+    }
+  }
+}

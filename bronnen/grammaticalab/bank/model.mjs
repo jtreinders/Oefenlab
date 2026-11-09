@@ -40,7 +40,7 @@ export const emptyBank = () => ({
 });
 export function makeRecord(sentence, at = timestamp) {
   const s = structuredClone(sentence);
-  const generator = s.semanticPlan ? "grammaticalab-4.0-"+SEMANTIC_VERSION : GENERATOR;
+  const generator = s.semanticPlan ? "grammaticalab-4.0-"+s.semanticPlan.version : GENERATOR;
   const id =
     "gl-" +
     hash([SCHEMA, generator, LEXICON, s.text.normalize("NFC")]).slice(0, 32);
@@ -180,7 +180,7 @@ export function assertBank(bank) {
     if (
       !r ||
       r.schemaVersion !== SCHEMA ||
-      ![GENERATOR, "grammaticalab-4.0-scenario-nl-1", "grammaticalab-4.0-scenario-nl-2", "grammaticalab-4.0-scenario-nl-3"].includes(r.generatorVersion) ||
+      ![GENERATOR, "grammaticalab-4.0-scenario-nl-1", "grammaticalab-4.0-scenario-nl-2", "grammaticalab-4.0-scenario-nl-3", "grammaticalab-4.0-scenario-nl-4"].includes(r.generatorVersion) ||
       !supportedLexicons.has(r.lexiconVersion) ||
       (bank.annotationVersion && r.annotations?.version !== bank.annotationVersion) ||
       !statuses.includes(r.status) ||
@@ -315,7 +315,7 @@ export function exportProduction(bank, { compact = true } = {}) {
     schemaVersion: 1,
     policy: "quality-safety-v1",
     sentences: bank.records
-      .filter(r => { const a=eligibility.get(r); return a.technical && a.semantic.status!=="rejected" && !a.aiRejected && !a.teacherRejected && !["flagged","retired"].includes(r.status) && a.safety.rulesPassed && !["blocked","risk"].includes(a.safety.status); })
+      .filter(r => { const a=eligibility.get(r); return r.sentence.release!=="candidate-only" && a.technical && a.semantic.status!=="rejected" && !a.aiRejected && !a.teacherRejected && !["flagged","retired"].includes(r.status) && a.safety.rulesPassed && !["blocked","risk"].includes(a.safety.status); })
       .sort((a, b) => a.id.localeCompare(b.id))
       .filter(r => {
         // Beperkte mobiele download: alle inhoudelijk goedgekeurde zinnen plus

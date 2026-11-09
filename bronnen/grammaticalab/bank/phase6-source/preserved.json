@@ -1,0 +1,22 @@
+[
+  {
+    "path": "bronnen/grammaticalab/bank/kandidaten.json.gz",
+    "sha256": "f6dcda2c721876c01053712abb8eab204bf711a365a9994d23c4d7c2a70b8d1c"
+  },
+  {
+    "path": "bronnen/grammaticalab/bank/phase6/candidates.json",
+    "sha256": "1237085026b2bd88063848defab07e1d39117890b32dffa7a6c135198e4318a5"
+  },
+  {
+    "path": "bronnen/grammaticalab/bank/semantic-review-v2/candidates.json.gz",
+    "sha256": "c518c0e700d7a353f7132cbf4e82c9efdca0c5a28ee3d5a2228bce11f18a8218"
+  },
+  {
+    "path": "bronnen/grammaticalab/bank/semantic-review-v3/candidates.json.gz",
+    "sha256": "4937856d5903743c507fa291ad7015a8ec1565bcecbf6bc59c2b15c06d65a3f1"
+  },
+  {
+    "path": "bronnen/grammaticalab/bank/semantic-review/candidates.json.gz",
+    "sha256": "c91bea773d97d18ee38c9469d2b947773f2de180d1d5900e285bf3e4c380dda6"
+  }
+]

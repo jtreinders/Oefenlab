@@ -1,4 +1,4 @@
-import { semanticPlan, semanticQuality, adjectiveFits, usefulAdjective, objectAntecedent, SEMANTIC_VERSION } from "./scenarios.mjs";
+import { semanticPlan, semanticQuality, adjectiveFits, usefulAdjective, objectAntecedent, SEMANTIC_VERSION, SOURCE_VERSION } from "./scenarios.mjs";
 import { topics, random } from "./catalog.mjs";
 export { topics, random } from "./catalog.mjs";
 import {
@@ -25,7 +25,9 @@ export function generate({
   level = "1F",
   patternId,
   lexemes = {},
+  profile = "classic",
 } = {}) {
+  if (!["classic","source-v1"].includes(profile)) throw Error("Onbekend schrijfprofiel");
   if (!["1F", "2F", "3F"].includes(level)) throw Error("Onbekend niveau");
   if (lexemes.number && !["sg", "pl"].includes(lexemes.number))
     throw Error("Onjuist getal");
@@ -37,10 +39,10 @@ export function generate({
           patterns.filter((p) => p.level === level),
         );
   if (!p) throw Error("Onbekend patroon");
-  const plan = Object.keys(lexemes).length ? null : semanticPlan(p, r, verbs);
+  const plan = Object.keys(lexemes).length ? null : semanticPlan(p, r, verbs, {profile});
   if (plan) lexemes = {...plan, dependentSubject: plan.dependentSubject,
     subjectDeterminer: undefined, determiner: undefined, recipientDeterminer: undefined,
-    pronoun: plan.agent.some(x => nouns.find(n => n.lemma === x)?.categories.includes("person")) && r()<0.3 ? pick(r,["ik","jij"]) : undefined};
+    pronoun: plan.agent.some(x => nouns.find(n => n.lemma === x)?.categories.includes("person")) && r()<(profile==="source-v1"&&p.link?0.6:0.3) ? pick(r,profile==="source-v1"&&p.order==="question"&&p.tense==="modal"?["jij"]:["ik","jij"]) : undefined};
   if (plan) plan.subjectNumber = p.level !== "1F" && p.frame === "intransitive" && !lexemes.pronoun && r() < 0.25 ? "pl" : "sg";
   const chooseNoun = (categories, role, lemma) => {
     const pool = nouns.filter(
@@ -111,6 +113,8 @@ export function generate({
           if (available[j].dimension === a.dimension) available.splice(j, 1);
       }
     }
+    if (plan && profile==='source-v1' && r()>0.25) chosen=[];
+    if (plan && profile==='source-v1' && n.lemma==='uitnodiging') chosen=[];
     if (plan && tokens.some(t=>t.pos==="zn" && t.lemma===n.lemma)) chosen=[];
     if (plan && chosen.length) {
       if (adjectiveCache.has(n.lemma)) chosen = adjectiveCache.get(n.lemma);
@@ -188,10 +192,10 @@ export function generate({
     let person = 3;
     const mentioned = plan && tokens.some(t=>t.pos==="zn" && t.lemma===n.lemma && t.roles.includes("subject"));
     const priorHumans = new Set(tokens.filter(t=>t.pos==="zn" && t.categories?.includes("person")).map(t=>t.lemma));
-    const referBack = mentioned && priorHumans.size===1 && n.article==="de" && number==="sg" && !lexemes.pronoun;
-    const thirdPerson = ["moeder","buurvrouw","oma"].includes(n.lemma) ? "zij" : "hij";
+    const referBack = mentioned && priorHumans.size===1 && n.article==="de" && (number==="sg" || profile==="source-v1"&&number==="pl") && !lexemes.pronoun;
+    const thirdPerson = number==="pl" ? "zij" : ["moeder","buurvrouw","oma"].includes(n.lemma) ? "zij" : "hij";
     const subjectPronoun =
-      referBack ? pronouns.find(x=>x.lemma===thirdPerson && x.function==="subject" && x.number==="sg") :
+      referBack ? pronouns.find(x=>x.lemma===thirdPerson && x.function==="subject" && x.number===number) :
       !forced && plan && lexemes.pronoun && plan.subject === plan.dependentSubject
         ? pronouns.find(x=>x.lemma===lexemes.pronoun && x.function==="subject" && x.number==="sg")
         : forced && lexemes.pronoun
@@ -226,6 +230,7 @@ export function generate({
             person,
             number,
             function: "subject",
+            ...(referBack && profile==="source-v1" ? {antecedent:tokens.find(t=>t.pos==="zn"&&t.lemma===n.lemma).id} : {}),
           }),
         ]
       : nounGroup(n, "subject", {
@@ -359,7 +364,7 @@ export function generate({
         }),
       ];
     } else if (tense === "modal") {
-      finiteText = number === "pl" ? "willen" : "wil";
+      finiteText = number === "pl" ? "willen" : profile==="source-v1" && person===2 && !inv ? "wilt" : "wil";
       tail = [w(v.lemma, "ww", { subtype: "infinitief", lemma: v.lemma })];
     } else finiteText = finite(v, { person, number, tense, inversion: inv });
     c.person = person;
@@ -387,7 +392,7 @@ export function generate({
           : pick(
               r,
               adverbs.filter(
-                (a) => a.kind!=="sequence" && (
+                (a) => a.kind!=="sequence" && (profile!=="source-v1" || a.kind!=="frequency") && (
                   (!plan || !["geven","schenken","tonen","lenen"].includes(v.lemma)) && a.kind === "frequency" ||
                   (tense === "past"
                     ? ["gisteren", "eergisteren", "vandaag"].includes(a.lemma)
@@ -523,7 +528,8 @@ export function generate({
     text,
     targetClause: "hoofdzin",
   };
-  if (plan) result.semanticPlan = {version: SEMANTIC_VERSION, event:plan.id,
+  if(profile==="source-v1")result.release="candidate-only";
+  if (plan) result.semanticPlan = {version: profile==="source-v1" ? SOURCE_VERSION : SEMANTIC_VERSION, event:plan.id,
     scenario:plan.scenario, relation:plan.relation || "single",
     causalClaim:false};
   result.semanticQuality = semanticQuality(result);

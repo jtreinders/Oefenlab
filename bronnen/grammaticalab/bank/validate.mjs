@@ -161,7 +161,7 @@ export function validate(s) {
           inversion: c.order !== "normal",
         });
       else fail("tijdmodel", "onvoldoende-ondersteund");
-      if (pv !== form) fail("werkwoordvervoeging");
+      if (pv !== form && !(c.tense === "modal" && c.person === 2 && c.number === "sg" && c.order === "normal" && pv === "wilt")) fail("werkwoordvervoeging");
       const tail = get(c.wg).filter((t) => !c.pv.includes(t.id));
       if (["perfect", "modal"].includes(c.tense)) {
         if (

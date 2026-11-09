@@ -333,5 +333,5 @@ export const extensionTheory = {
 };
 export function checkControl(lesson,choice) {
  if(!Number.isInteger(choice)||choice<0||choice>=lesson.control.options.length) throw Error("Kies een antwoord");
- return {correct:choice===lesson.control.correct, feedback:lesson.control.feedback};
+ return {correct:choice===lesson.control.correct, feedback:lesson.control.feedbackByChoice?.[choice] || lesson.control.feedback};
 }
