@@ -5,8 +5,8 @@ De app staat in `site/nederlands/grammaticalab/`:
 | Bestand | Wat |
 |---|---|
 | `index.html`, `grammaticalab.css` | pagina en lab-eigen opmaak (verder `gedeeld/lab.css`) |
-| `app.mjs` | bediening: Oefenen, Vrij proberen, Uitleg, voortgang, meldingen |
-| `uitleg.mjs` | vakinhoud: onderwerpen, stappenplannen, eigen voorbeeldzinnen, stap-voor-stap-teksten |
+| `app.js` | bediening: Oefenen, Vrij proberen, Uitleg, voortgang, meldingen |
+| `uitleg.js` | vakinhoud: onderwerpen, stappenplannen, eigen voorbeeldzinnen, stap-voor-stap-teksten |
 | `zinnen-1F.js`, `zinnen-2F.js`, `zinnen-3F.js` | de zinnenbank, **gebouwd**; niet met de hand aanpassen |
 
 ## Zinnenbank bouwen

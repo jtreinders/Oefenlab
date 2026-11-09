@@ -1,6 +1,6 @@
-// Grammaticalab — bediening. Inhoud staat in uitleg.mjs, de zinnen in zinnen-<niveau>.js.
+// Grammaticalab — bediening. Inhoud staat in uitleg.js, de zinnen in zinnen-<niveau>.js.
 import { ONDERWERPEN, PER_ID, VOORBEELDEN, VNSOORT, ROUTE, maakZin, antwoord, woorden, waarom, stappen,
-  vraagOnderwerp, vraagLv, vraagMv } from './uitleg.mjs';
+  vraagOnderwerp, vraagLv, vraagMv } from './uitleg.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
