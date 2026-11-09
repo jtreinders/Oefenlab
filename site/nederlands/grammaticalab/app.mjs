@@ -1,7 +1,8 @@
 import { admitted, qualityLevels, qualityDescriptions, defaultQuality } from "./quality.mjs";
 import { topics } from "./catalog.mjs";
 import { answer, check, words } from "./answers.mjs";
-import production from "./production.mjs";
+import baseProduction from "./production.mjs";
+import corpusSentences from "./corpus-production.mjs";
 import {
   assertProduction,
   selectSentences,
@@ -12,6 +13,11 @@ import {
 import { theory } from "./theory.mjs";
 import {renderLesson} from "./lesson-view.mjs";
 import { supports, adapt, load, save } from "./session.mjs";
+// Geef een docentgoedgekeurd corpusrecord voorrang bij een gelijke tekst.
+const corpusTexts = new Set(corpusSentences.map(s => s.text));
+const production = {...baseProduction, sentences:[
+  ...baseProduction.sentences.filter(s => !corpusTexts.has(s.text)), ...corpusSentences,
+]};
 const $ = (s) => document.querySelector(s),
   esc = (s) =>
     String(s).replace(
@@ -299,9 +305,8 @@ function start(mode) {
   render();
 }
 function explanation(s, target) {
-  const c = s.clauses.find((x) => x.id === s.targetClause),
-    sub = words(s, s.answers.og.onderwerp),
-    wg = words(s, s.answers.wg.woorden);
+  const sub = words(s, s.answers.og?.onderwerp || []),
+    wg = words(s, s.answers.wg?.woorden || []);
   if (target === "pv")
     return "Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet.";
   if (target === "wg")
@@ -310,17 +315,17 @@ function explanation(s, target) {
     return `De persoonsvorm hoort bij het onderwerp ${sub}. Het werkwoordelijk gezegde is ${wg}.`;
   if (target === "lv")
     return s.answers.lv.woorden.length
-      ? `Bij “${wg}” is “${words(s, s.answers.lv.woorden)}” het lijdend voorwerp.`
+      ? `“${words(s, s.answers.lv.woorden)}” is het lijdend voorwerp in deze hoofdzin.`
       : "De hoofdzin bevat hier geen lijdend voorwerp: het gebruikte werkwoord heeft in deze zin geen lijdend voorwerp.";
   if (target === "mv")
     return s.answers.mv.woorden.length
-      ? `De ontvanger is ${words(s, s.answers.mv.woorden)}; wat ontvangen wordt, is ${words(s, s.answers.lv.woorden)}.`
+      ? `“${words(s, s.answers.mv.woorden)}” is het meewerkend voorwerp in deze hoofdzin.`
       : "Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord.";
   return {
     zn: "Deze woorden noemen personen of dingen. De lidwoorden en kenmerken horen niet bij deze woordsoort.",
     lw: "Deze woorden horen als bepaald of onbepaald lidwoord bij een zelfstandig naamwoord.",
     bn: "Deze woorden noemen een kenmerk van een zelfstandig naamwoord.",
-    vn: "Deze woorden verwijzen naar een persoon of geven bezit aan.",
+    vn: "Deze voornaamwoorden verwijzen naar personen of zaken, geven bezit aan of vragen ergens naar.",
   }[target];
 }
 function action(a, button) {

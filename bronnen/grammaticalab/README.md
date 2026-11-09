@@ -1,3 +1,16 @@
+# Actueel: koppeling met het docentgoedgekeurde corpus
+
+De CSV-goedkeuring van JT en de reproduceerbare leerlingexport staan beschreven
+in [corpus/LEESMIJ.md](corpus/LEESMIJ.md). De leerlingbank krijgt 839 aanvullende
+corpuszinnen; alle 27 onderwerp/niveaucombinaties leveren daarmee een reeks van tien
+op de keuze ‘Alleen door docent gecontroleerd’. De bestaande generatorbank blijft
+behouden. Alleen geschikte onderwerpen worden aangeboden; lesmateriaal wordt
+uitgesloten, ook bij duplicaten in de verzamel-CSV.
+
+De onderstaande fasebeschrijvingen zijn de geschiedenis vóór deze koppeling.
+
+---
+
 # Actueel: brongeïnformeerde fase 6
 
 Zie [de actuele overdracht](../../overdracht/GRAMMATICALAB-FASE6.md),
