@@ -1,0 +1,439 @@
+{
+  "mobileStart": {
+    "buttons": {
+      "top": 1580.8125,
+      "bottom": 1625.59375,
+      "height": 44.78125
+    },
+    "sentence": {
+      "top": 1694.09375,
+      "bottom": 1890.09375,
+      "height": 196
+    },
+    "viewport": 844
+  },
+  "settingsWhileActive": {
+    "roundPreserved": true,
+    "settings": {
+      "topic": "bn",
+      "level": "1F",
+      "count": 10
+    },
+    "roundTopic": "mv",
+    "roundLevel": "3F"
+  },
+  "hintThenAdjust": true,
+  "mobileAfterCheck": {
+    "feedback": {
+      "top": 729.484375,
+      "bottom": 961.265625,
+      "height": 231.78125
+    },
+    "next": {
+      "top": 317.59375,
+      "bottom": 362.375,
+      "height": 44.78125
+    },
+    "viewport": 844,
+    "text": "Nog niet goed. Je mist 1 woord. Je koos 2 woorden te veel. Persoonsvorm: wil. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg.",
+    "focus": "<button class=\"btn sec\" data-action=\"next\">Volgende stap</button>"
+  },
+  "duplicateCheck": true,
+  "duplicateNext": {
+    "step": 1,
+    "focus": "<h2 tabindex=\"-1\">Begeleid oefenen</h2>"
+  },
+  "stopReloadResume": true,
+  "tabArrow": true,
+  "tabEnd": true,
+  "tabHome": true,
+  "tokenKeyboard": {
+    "spaceToggles": true,
+    "enterTogglesBack": true,
+    "outline": {
+      "width": "3px",
+      "style": "solid",
+      "color": "rgb(22, 35, 59)"
+    }
+  },
+  "theoryToPractice": {
+    "theory": {
+      "revealed": false,
+      "step": 0,
+      "topic": "vn",
+      "level": "3F",
+      "history": {
+        "wg:1F": {
+          "topic": "wg",
+          "revealed": false,
+          "step": 0
+        },
+        "vn:1F": {
+          "revealed": false,
+          "step": 0,
+          "topic": "vn",
+          "level": "1F"
+        }
+      }
+    },
+    "practiceSettings": {
+      "topic": "bn",
+      "level": "1F",
+      "count": 10
+    },
+    "freeSettings": {
+      "topic": "wg",
+      "level": "1F",
+      "count": 10
+    },
+    "directPracticeLinks": 0
+  },
+  "walkBefore": "De leerling heeft de docent mijn nieuwe boek gegeven .",
+  "walkAfter": {
+    "example": "De leerling heeft de docent mijn nieuwe boek gegeven .",
+    "focus": "BODY",
+    "step": "Stap voor stap\n\nStap 2 van 3\n\nZoek bezit bij een zelfstandig naamwoord: mijn, jouw, zijn.\n\nVorige\nVolgende"
+  },
+  "axe": [
+    {
+      "width": 390,
+      "tab": "uitleg",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              "small"
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-in-text-block",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "summary-name",
+        "target-size"
+      ]
+    },
+    {
+      "width": 390,
+      "tab": "oefen",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".viewer-card"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              "small"
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-in-text-block",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "summary-name",
+        "target-size"
+      ]
+    },
+    {
+      "width": 768,
+      "tab": "uitleg",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              "small"
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-in-text-block",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "summary-name",
+        "target-size"
+      ]
+    },
+    {
+      "width": 768,
+      "tab": "oefen",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".viewer-card"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              "small"
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-in-text-block",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "summary-name",
+        "target-size"
+      ]
+    },
+    {
+      "width": 1280,
+      "tab": "uitleg",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              "small"
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-in-text-block",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "summary-name",
+        "target-size"
+      ]
+    },
+    {
+      "width": 1280,
+      "tab": "oefen",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": [
+            [
+              ".viewer-card"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              "small"
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-in-text-block",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "summary-name",
+        "target-size"
+      ]
+    }
+  ],
+  "teacherEmpty": {
+    "notice": "Begeleid oefenen\n\nWerk in tien opgaven van veel naar weinig hulp. Voer de tussenstappen zelf uit. Twee goede antwoorden op rij geven minder hulp; daarna zijn er drie nodig. Na een fout krijg je meer hulp.\n\nGrammaticaonderwerp\nWerkwoordelijk gezegde\nZelfstandig naamwoord\nLidwoord\nBijvoeglijk naamwoord\nVoornaamwoord\nOnderwerp en gezegde\nPersoonsvorm\nLijdend voorwerp\nMeewerkend voorwerp\nNiveau\n1F — Basis\n2F — Gemiddeld\n3F — Gevorderd\nWelke zinnen wil je gebruiken?\nAlleen door docent gecontroleerd\nDoor AI of docent gecontroleerd\nExperimentele zinnen toestaan\n\nDeze zinnen zijn inhoudelijk door een docent goedgekeurd.\n\nJe keuze geldt voor nieuwe opgaven en tussenstappen. Eerder beantwoorde opgaven blijven bewaard.\n\nStart een nieuwe reeks\nEen nieuwe reeks vervangt de lopende reeks in deze werkvorm.\n\nGehaald in deze browser: nog geen onderdelen.\n\nBeschikbaar binnen jouw kwaliteitskeuze: 0.\n\nEr zijn onvoldoende toegelaten, nog niet gebruikte zinnen voor dit kwaliteitsniveau voor mv op 3F. Kies bewust een ander kwaliteitsniveau, een kortere reeks of wacht op aanvulling.\n\nStoppen en voortgang bewaren",
+    "roundIndex": 0
+  },
+  "errors": [],
+  "blockedStorage": {
+    "tabPreserved": true,
+    "noticeBeforeReload": "Begeleid oefenen\n\nWerk in tien opgaven van veel naar weinig hulp. Voer de tussenstappen zelf uit. Twee goede antwoorden op rij geven minder hulp; daarna zijn er drie nodig. Na een fout krijg je meer hulp.\n\nGrammaticaonderwerp\nWerkwoordelijk gezegde\nZelfstandig naamwoord\nLidwoord\nBijvoeglijk naamwoord\nVoornaamwoord\nOnderwerp en gezegde\nPersoonsvorm\nLijdend voorwerp\nMeewerkend voorwerp\nNiveau\n1F — Basis\n2F — Gemiddeld\n3F — Gevorderd\nWelke zinnen wil je gebruiken?\nAlleen door docent gecontroleerd\nDoor AI of docent gecontroleerd\nExperimentele zinnen toestaan\n\nDeze zinnen zijn door AI beoordeeld. Er kunnen nog fouten voorkomen.\n\nJe keuze geldt voor nieuwe opgaven en tussenstappen. Eerder beantwoorde opgaven blijven bewaard.\n\nStart een nieuwe reeks\nEen nieuwe reeks vervangt de lopende reeks in deze werkvorm.\n\nGehaald in deze browser: nog geen onderdelen.\n\nBeschikbaar binnen jouw kwaliteitskeuze: 92.\n\nOpgave 1 van 10\nPersoonsvorm · 1F\n●●● Volledige begeleiding\nStoppen\nStap 1 van 1\n\nSelecteer het zinsdeel persoonsvorm.\n\nOntleed alleen deze hoofdzin: “Hij schenkt een schrijver de brochure”.\n\n? Hulp bij selecteren\nZet de deelzin in een andere tijd.\nHet werkwoord dat verandert, is de persoonsvorm.\nControleer met enkelvoud en meervoud van het onderwerp.\nControleer\nHint\nPersoonsvorm\nHij\nschenkt\neen\nschrijver\nde\nbrochure\n.\n\nJouw selectie: Hij\n\nZin klopt niet?\nAanwijzing Welk werkwoord verandert als je deze deelzin in een andere tijd zet?",
+    "errors": [],
+    "afterReloadActiveRound": 0,
+    "afterReloadTab": "Vrij proberen"
+  },
+  "invalidSession": {
+    "errors": [
+      "Onbekende uitleg"
+    ],
+    "panelText": ""
+  },
+  "webkitProbe": {
+    "launched": false,
+    "reason": "BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/webkit-2336/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+  }
+}

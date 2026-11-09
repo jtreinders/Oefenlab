@@ -1,0 +1,377 @@
+{
+  "averageProfile": {
+    "trace": [
+      {
+        "index": 0,
+        "step": 0,
+        "support": 0,
+        "feedback": "Goed! Persoonsvorm: Wil. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 0,
+        "step": 1,
+        "support": 0,
+        "feedback": "Goed! Onderwerp: de leerling. De persoonsvorm hoort bij het onderwerp de leerling. Het werkwoordelijk gezegde is Wil informeren. Zoek wat met de persoonsvorm overeenkomt. Kies daarna de werkwoorden in het tweede selectievak. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 0,
+        "step": 2,
+        "support": 0,
+        "feedback": "Goed! Werkwoordelijk gezegde: Wil informeren. Deze werkwoordsvormen drukken samen de handeling uit: Wil informeren. De persoonsvorm hoort erbij. Zoek eerst de persoonsvorm en daarna de overige werkwoorden in de gevraagde deelzin. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 0,
+        "step": 3,
+        "support": 0,
+        "feedback": "Goed! Lijdend voorwerp: ons. Bij “Wil informeren” is “ons” het lijdend voorwerp. Zoek eerst onderwerp en gezegde. Wat wordt bekeken, gemaakt, bewaard, gezocht, gegeven, getoond of gestuurd? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 0,
+        "step": 4,
+        "support": 0,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 1,
+        "step": 0,
+        "support": 0,
+        "feedback": "Goed! Persoonsvorm: hebben. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 1,
+        "step": 1,
+        "support": 0,
+        "feedback": "Goed! Onderwerp: Wij. De persoonsvorm hoort bij het onderwerp Wij. Het werkwoordelijk gezegde is hebben gevolgd. Zoek wat met de persoonsvorm overeenkomt. Kies daarna de werkwoorden in het tweede selectievak. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 1,
+        "step": 2,
+        "support": 0,
+        "feedback": "Goed! Werkwoordelijk gezegde: hebben gevolgd. Deze werkwoordsvormen drukken samen de handeling uit: hebben gevolgd. De persoonsvorm hoort erbij. Zoek eerst de persoonsvorm en daarna de overige werkwoorden in de gevraagde deelzin. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 1,
+        "step": 3,
+        "support": 0,
+        "feedback": "Goed! Lijdend voorwerp: het opgewekte meisje. Bij “hebben gevolgd” is “het opgewekte meisje” het lijdend voorwerp. Zoek eerst onderwerp en gezegde. Wat wordt bekeken, gemaakt, bewaard, gezocht, gegeven, getoond of gestuurd? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 1,
+        "step": 4,
+        "support": 0,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 2,
+        "step": 0,
+        "support": 1,
+        "feedback": "Goed! Persoonsvorm: Heeft. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 2,
+        "step": 1,
+        "support": 1,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 3,
+        "step": 0,
+        "support": 1,
+        "feedback": "Goed! Persoonsvorm: Heeft. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 3,
+        "step": 1,
+        "support": 1,
+        "feedback": "Goed! Meewerkend voorwerp: hem. De ontvanger is hem; wat ontvangen wordt, is jouw witte foto. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 4,
+        "step": 0,
+        "support": 0,
+        "feedback": "Goed! Persoonsvorm: wil. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 4,
+        "step": 1,
+        "support": 0,
+        "feedback": "Goed! Onderwerp: Hij. De persoonsvorm hoort bij het onderwerp Hij. Het werkwoordelijk gezegde is wil bereiden. Zoek wat met de persoonsvorm overeenkomt. Kies daarna de werkwoorden in het tweede selectievak. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 4,
+        "step": 2,
+        "support": 0,
+        "feedback": "Goed! Werkwoordelijk gezegde: wil bereiden. Deze werkwoordsvormen drukken samen de handeling uit: wil bereiden. De persoonsvorm hoort erbij. Zoek eerst de persoonsvorm en daarna de overige werkwoorden in de gevraagde deelzin. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 4,
+        "step": 3,
+        "support": 0,
+        "feedback": "Goed! Lijdend voorwerp: de lekkere koek. Bij “wil bereiden” is “de lekkere koek” het lijdend voorwerp. Zoek eerst onderwerp en gezegde. Wat wordt bekeken, gemaakt, bewaard, gezocht, gegeven, getoond of gestuurd? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 4,
+        "step": 4,
+        "support": 0,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 5,
+        "step": 0,
+        "support": 0,
+        "feedback": "Goed! Persoonsvorm: heeft. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 5,
+        "step": 1,
+        "support": 0,
+        "feedback": "Goed! Onderwerp: Hij. De persoonsvorm hoort bij het onderwerp Hij. Het werkwoordelijk gezegde is heeft gedanst. Zoek wat met de persoonsvorm overeenkomt. Kies daarna de werkwoorden in het tweede selectievak. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 5,
+        "step": 2,
+        "support": 0,
+        "feedback": "Goed! Werkwoordelijk gezegde: heeft gedanst. Deze werkwoordsvormen drukken samen de handeling uit: heeft gedanst. De persoonsvorm hoort erbij. Zoek eerst de persoonsvorm en daarna de overige werkwoorden in de gevraagde deelzin. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 5,
+        "step": 3,
+        "support": 0,
+        "feedback": "Goed! Lijdend voorwerp: niet aanwezig. De hoofdzin bevat hier geen lijdend voorwerp: het gebruikte werkwoord heeft in deze zin geen lijdend voorwerp. Zoek eerst onderwerp en gezegde. Wat wordt bekeken, gemaakt, bewaard, gezocht, gegeven, getoond of gestuurd? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 5,
+        "step": 4,
+        "support": 0,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 6,
+        "step": 0,
+        "support": 1,
+        "feedback": "Nog niet goed. Je mist 1 woord. Persoonsvorm: wandel. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 6,
+        "step": 1,
+        "support": 1,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 7,
+        "step": 0,
+        "support": 0,
+        "feedback": "Goed! Persoonsvorm: wil. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 7,
+        "step": 1,
+        "support": 0,
+        "feedback": "Goed! Onderwerp: zij. De persoonsvorm hoort bij het onderwerp zij. Het werkwoordelijk gezegde is wil slapen. Zoek wat met de persoonsvorm overeenkomt. Kies daarna de werkwoorden in het tweede selectievak. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 7,
+        "step": 2,
+        "support": 0,
+        "feedback": "Goed! Werkwoordelijk gezegde: wil slapen. Deze werkwoordsvormen drukken samen de handeling uit: wil slapen. De persoonsvorm hoort erbij. Zoek eerst de persoonsvorm en daarna de overige werkwoorden in de gevraagde deelzin. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 7,
+        "step": 3,
+        "support": 0,
+        "feedback": "Goed! Lijdend voorwerp: niet aanwezig. De hoofdzin bevat hier geen lijdend voorwerp: het gebruikte werkwoord heeft in deze zin geen lijdend voorwerp. Zoek eerst onderwerp en gezegde. Wat wordt bekeken, gemaakt, bewaard, gezocht, gegeven, getoond of gestuurd? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 7,
+        "step": 4,
+        "support": 0,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 8,
+        "step": 0,
+        "support": 0,
+        "feedback": "Goed! Persoonsvorm: Werken. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 8,
+        "step": 1,
+        "support": 0,
+        "feedback": "Goed! Onderwerp: wij. De persoonsvorm hoort bij het onderwerp wij. Het werkwoordelijk gezegde is Werken. Zoek wat met de persoonsvorm overeenkomt. Kies daarna de werkwoorden in het tweede selectievak. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 8,
+        "step": 2,
+        "support": 0,
+        "feedback": "Goed! Werkwoordelijk gezegde: Werken. Deze werkwoordsvormen drukken samen de handeling uit: Werken. De persoonsvorm hoort erbij. Zoek eerst de persoonsvorm en daarna de overige werkwoorden in de gevraagde deelzin. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 8,
+        "step": 3,
+        "support": 0,
+        "feedback": "Goed! Lijdend voorwerp: niet aanwezig. De hoofdzin bevat hier geen lijdend voorwerp: het gebruikte werkwoord heeft in deze zin geen lijdend voorwerp. Zoek eerst onderwerp en gezegde. Wat wordt bekeken, gemaakt, bewaard, gezocht, gegeven, getoond of gestuurd? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 8,
+        "step": 4,
+        "support": 0,
+        "feedback": "Goed! Meewerkend voorwerp: niet aanwezig. Deze hoofdzin bevat geen meewerkend voorwerp. Niet iedere persoon is een ontvanger bij het werkwoord. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 9,
+        "step": 0,
+        "support": 1,
+        "feedback": "Goed! Persoonsvorm: geeft. Dit is het werkwoord dat verandert bij de tijdproef. De andere werkwoordsvormen veranderen daarbij niet. Welk werkwoord verandert als je deze deelzin in een andere tijd zet? Ga verder of lees de oplossingsstrategie in Uitleg."
+      },
+      {
+        "index": 9,
+        "step": 1,
+        "support": 1,
+        "feedback": "Goed! Meewerkend voorwerp: haar. De ontvanger is haar; wat ontvangen wordt, is de vuile munt. Wie ontvangt wat gegeven, getoond of gestuurd wordt? Er hoeft geen ontvanger in de zin te staan. Ga verder of lees de oplossingsstrategie in Uitleg."
+      }
+    ],
+    "results": [
+      {
+        "correct": true,
+        "clean": true
+      },
+      {
+        "correct": true,
+        "clean": true
+      },
+      {
+        "correct": true,
+        "clean": true
+      },
+      {
+        "correct": true,
+        "clean": false
+      },
+      {
+        "correct": true,
+        "clean": true
+      },
+      {
+        "correct": true,
+        "clean": true
+      },
+      {
+        "correct": true,
+        "clean": false
+      },
+      {
+        "correct": true,
+        "clean": true
+      },
+      {
+        "correct": true,
+        "clean": true
+      },
+      {
+        "correct": true,
+        "clean": true
+      }
+    ],
+    "progress": {
+      "mv:2F": true
+    }
+  },
+  "longSentence": {
+    "id": "gl-063a1ac77263d207095ec9e196751cb0",
+    "text": "Nadat de enthousiaste agent heeft gedanst, willen wij een jongen een dure waardevolle strip brengen.",
+    "fixture": "existing admitted production sentence, first session slot only",
+    "sizes": [
+      {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280
+      }
+    ]
+  },
+  "styles": [
+    {
+      "selector": "body",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgb(243, 246, 251)",
+      "backgroundImage": "none",
+      "fontSize": "17px",
+      "lineHeight": "25.5px",
+      "width": 1280
+    },
+    {
+      "selector": "h1",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(rgba(0, 0, 0, 0) 62%, rgb(255, 240, 229) 62%)",
+      "fontSize": "33.6px",
+      "lineHeight": "33.6px",
+      "width": 516.125
+    },
+    {
+      "selector": ".logo small",
+      "color": "rgb(154, 52, 18)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "fontSize": "16.8px",
+      "lineHeight": "16.8px",
+      "width": 279.5625
+    },
+    {
+      "selector": "#panel-uitleg p",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "fontSize": "17px",
+      "lineHeight": "25.5px",
+      "width": 749.078125
+    },
+    {
+      "selector": "#panel-uitleg mark",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgb(255, 240, 229)",
+      "backgroundImage": "none",
+      "fontSize": "17px",
+      "lineHeight": "25.5px",
+      "width": 56.0625
+    },
+    {
+      "selector": "[role=tab][aria-selected=true]",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(154, 52, 18)",
+      "backgroundImage": "none",
+      "fontSize": "17px",
+      "lineHeight": "25.5px",
+      "width": 88.65625
+    },
+    {
+      "selector": "#panel-uitleg .btn",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgb(255, 255, 255)",
+      "backgroundImage": "none",
+      "fontSize": "17px",
+      "lineHeight": "25.5px",
+      "width": 93.1875
+    },
+    {
+      "selector": "#panel-uitleg .tag",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgb(255, 240, 229)",
+      "backgroundImage": "none",
+      "fontSize": "13.6px",
+      "lineHeight": "20.4px",
+      "width": 602.6875
+    }
+  ],
+  "bodyBackground": "rgb(243, 246, 251)",
+  "screenReader": {
+    "tested": false,
+    "reason": "No NVDA/VoiceOver session or human screen-reader user available; ARIA and axe only."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "repeatedStart": [
+    {
+      "attempt": 1,
+      "history": 10,
+      "notice": "",
+      "activeSentenceIds": [
+        "gl-028773d57b943afbd71f5678ac131c19",
+        "gl-05a93fc24f7f2ac504ee6f5358ec5d87",
+        "gl-0022d26b9017246a660056e112ad5fbe",
+        "gl-068e428bb81c323f55f2bb526751d50f",
+        "gl-00070c145ac67f7a32e01f18ea29f1ca",
+        "gl-037870fbfe1088617488ca23ffa1563a",
+        "gl-0ab7392fbd4d53a7ef04a818e22c066d",
+        "gl-01967c3f6b5739357973af104ab4ba39",
+        "gl-00a98bc1534659f0cf0af28db7aab40b",
+        "gl-00e690fc85230892cae02bdc82b8392b"
+      ]
+    },
+    {
+      "attempt": 2,
+      "history": 20,
+      "notice": "",
+      "activeSentenceIds": [
+        "gl-04e578364399d66cc9a75639813f44fb",
+        "gl-0026c274214b41f39b5168566fd2d728",
+        "gl-06c019ad8dc7b83584f0539472064f94",
+        "gl-04dd604ef5698dc81fc6540e30f3ab25",
+        "gl-02b7a3ffe96de7dcb542a22d9ea8ec95",
+        "gl-06fb107b07dd08074ab89861edff46a6",
+        "gl-01b649aaa767df8389f52783186f401c",
+        "gl-024cfffbfe78d30feb7d9cc4f3a9656c",
+        "gl-0233ca6f75639813fe8ff358a47e8420",
+        "gl-04e6f6a52a1dde3e0e5ddde4813a2caa"
+      ]
+    },
+    {
+      "attempt": 3,
+      "history": 20,
+      "notice": "Er zijn onvoldoende toegelaten, nog niet gebruikte zinnen voor dit kwaliteitsniveau voor bn op 1F. Kies bewust een ander kwaliteitsniveau, een kortere reeks of wacht op aanvulling.",
+      "activeSentenceIds": [
+        "gl-04e578364399d66cc9a75639813f44fb",
+        "gl-0026c274214b41f39b5168566fd2d728",
+        "gl-06c019ad8dc7b83584f0539472064f94",
+        "gl-04dd604ef5698dc81fc6540e30f3ab25",
+        "gl-02b7a3ffe96de7dcb542a22d9ea8ec95",
+        "gl-06fb107b07dd08074ab89861edff46a6",
+        "gl-01b649aaa767df8389f52783186f401c",
+        "gl-024cfffbfe78d30feb7d9cc4f3a9656c",
+        "gl-0233ca6f75639813fe8ff358a47e8420",
+        "gl-04e6f6a52a1dde3e0e5ddde4813a2caa"
+      ]
+    }
+  ],
+  "settingsFocus": "BODY",
+  "explanationColors": [
+    {
+      "text": "hebben",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgb(255, 240, 229)"
+    },
+    {
+      "text": "de vrijwilligers",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgb(255, 240, 229)"
+    },
+    {
+      "text": "geveegd",
+      "color": "rgb(22, 35, 59)",
+      "background": "rgb(255, 240, 229)"
+    }
+  ]
+}

@@ -1,0 +1,3383 @@
+{
+  "basis": "717086946842fedbbd868703aac5762acf603819",
+  "regularTests": {
+    "total": 190,
+    "passed": 190,
+    "failed": 0
+  },
+  "siteControl": "Alles in orde; 122 html-bestanden",
+  "dom": [
+    "bediening-dom.mjs: geslaagd",
+    "beoordelen-dom.mjs: geslaagd",
+    "partial-dom.mjs: geslaagd"
+  ],
+  "reproductionChecks": [
+    "phase6-source/generate.mjs --check",
+    "phase6-source/audit.mjs --check",
+    "phase6-source/review.mjs --check",
+    "phase6/generate.mjs --check",
+    "phase6/review.mjs --check",
+    "answer-review-v5/audit.mjs --check"
+  ],
+  "reproductionResult": "all passed",
+  "capacity": {
+    "environment": "Node; geen echte mobiele browser of layoutmeting",
+    "checks": 405,
+    "passed": 405,
+    "defaultQuality": "ai",
+    "exportBytes": 6275449,
+    "loadMilliseconds": 375,
+    "heapDeltaBytes": 20302264,
+    "maxSelectionMilliseconds": 185.13,
+    "series": [
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "pv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 185.13
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "pv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.92
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "pv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.3
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "pv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.84
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "pv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.37
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "wg",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.31
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "wg",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "wg",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.27
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "wg",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.32
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "wg",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "og",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "og",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "og",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.28
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "og",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.46
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "og",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.41
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 1.76
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.28
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "mv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.36
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "mv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.27
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "mv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "mv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.3
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "mv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "zn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.28
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "zn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.31
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "zn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.28
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "zn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.28
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "zn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.34
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lw",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.56
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lw",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.28
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lw",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lw",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "lw",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.52
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "bn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "bn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "bn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "bn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "bn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "vn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.24
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "vn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.25
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "vn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "vn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "1F",
+        "topic": "vn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "pv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "pv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "pv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "pv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "pv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "wg",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "wg",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "wg",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "wg",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "wg",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "og",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.4
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "og",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "og",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "og",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "og",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "mv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "mv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "mv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "mv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "mv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "zn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.24
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "zn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "zn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "zn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "zn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.81
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lw",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.29
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lw",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lw",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lw",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "lw",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.24
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "bn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "bn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "bn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "bn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "bn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "vn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.27
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "vn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "vn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.25
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "vn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.33
+      },
+      {
+        "quality": "teacher",
+        "level": "2F",
+        "topic": "vn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "pv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.47
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "pv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "pv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "pv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "pv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "wg",
+        "count": 5,
+        "available": false,
+        "milliseconds": 21.05
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "wg",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.31
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "wg",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "wg",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.19
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "wg",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "og",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "og",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "og",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.24
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "og",
+        "count": 20,
+        "available": false,
+        "milliseconds": 3.45
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "og",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.25
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "mv",
+        "count": 5,
+        "available": false,
+        "milliseconds": 2.49
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "mv",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "mv",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.25
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "mv",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.33
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "mv",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.42
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "zn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.27
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "zn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "zn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "zn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "zn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.21
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lw",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lw",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lw",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lw",
+        "count": 20,
+        "available": false,
+        "milliseconds": 1.59
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "lw",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.24
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "bn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "bn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.29
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "bn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.31
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "bn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.22
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "bn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.2
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "vn",
+        "count": 5,
+        "available": false,
+        "milliseconds": 0.33
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "vn",
+        "count": 10,
+        "available": false,
+        "milliseconds": 0.24
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "vn",
+        "count": 15,
+        "available": false,
+        "milliseconds": 0.23
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "vn",
+        "count": 20,
+        "available": false,
+        "milliseconds": 0.26
+      },
+      {
+        "quality": "teacher",
+        "level": "3F",
+        "topic": "vn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 0.24
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "pv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 2.73
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "pv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.15
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "pv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.96
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "pv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.45
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "pv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.25
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "wg",
+        "count": 5,
+        "available": true,
+        "milliseconds": 7.59
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "wg",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.48
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "wg",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.88
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "wg",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.06
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "wg",
+        "count": 30,
+        "available": true,
+        "milliseconds": 2.75
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "og",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.13
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "og",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.38
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "og",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.44
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "og",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.14
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "og",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.22
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.86
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.64
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.65
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.11
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 2.84
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "mv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.76
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "mv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.55
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "mv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.05
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "mv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.23
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "mv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.25
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "zn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.03
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "zn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.67
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "zn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.91
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "zn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.96
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "zn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 2.99
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lw",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.93
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lw",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.25
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lw",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.2
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lw",
+        "count": 20,
+        "available": true,
+        "milliseconds": 1.99
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "lw",
+        "count": 30,
+        "available": true,
+        "milliseconds": 4.21
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "bn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.77
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "bn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.06
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "bn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.67
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "bn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.16
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "bn",
+        "count": 30,
+        "available": false,
+        "milliseconds": 1.25
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "vn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.82
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "vn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.29
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "vn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.65
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "vn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.06
+      },
+      {
+        "quality": "ai",
+        "level": "1F",
+        "topic": "vn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.49
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "pv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.93
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "pv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.26
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "pv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.57
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "pv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.01
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "pv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.95
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "wg",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.88
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "wg",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.11
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "wg",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.5
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "wg",
+        "count": 20,
+        "available": true,
+        "milliseconds": 1.96
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "wg",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.79
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "og",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.83
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "og",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.09
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "og",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.5
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "og",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.05
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "og",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.78
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.75
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.29
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.64
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.62
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.91
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "mv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.86
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "mv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.09
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "mv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.51
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "mv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 1.93
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "mv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.57
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "zn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.76
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "zn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.1
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "zn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.53
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "zn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 1.95
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "zn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.56
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lw",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.77
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lw",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.08
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lw",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.5
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lw",
+        "count": 20,
+        "available": true,
+        "milliseconds": 1.98
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "lw",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.63
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "bn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.86
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "bn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.46
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "bn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.69
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "bn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.21
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "bn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 8.82
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "vn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.03
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "vn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.26
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "vn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 6
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "vn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.68
+      },
+      {
+        "quality": "ai",
+        "level": "2F",
+        "topic": "vn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.87
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "pv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.24
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "pv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.73
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "pv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.15
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "pv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 3.39
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "pv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.87
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "wg",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.97
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "wg",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.48
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "wg",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.79
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "wg",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.66
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "wg",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.78
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "og",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.9
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "og",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.93
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "og",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.03
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "og",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.65
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "og",
+        "count": 30,
+        "available": true,
+        "milliseconds": 4.85
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.25
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.9
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.5
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.88
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 4.62
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "mv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.46
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "mv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.58
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "mv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.11
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "mv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 3.53
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "mv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 4.25
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "zn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.03
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "zn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.54
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "zn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.57
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "zn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 18.58
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "zn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 4.64
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lw",
+        "count": 5,
+        "available": true,
+        "milliseconds": 2.51
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lw",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.73
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lw",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.04
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lw",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.69
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "lw",
+        "count": 30,
+        "available": true,
+        "milliseconds": 5.06
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "bn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.07
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "bn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.56
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "bn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.14
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "bn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 3.65
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "bn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 4.1
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "vn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.08
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "vn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.49
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "vn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.87
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "vn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.73
+      },
+      {
+        "quality": "ai",
+        "level": "3F",
+        "topic": "vn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.79
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "pv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.91
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "pv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.85
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "pv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.96
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "pv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.42
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "pv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.55
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "wg",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.03
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "wg",
+        "count": 10,
+        "available": true,
+        "milliseconds": 4.78
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "wg",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.98
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "wg",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.39
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "wg",
+        "count": 30,
+        "available": true,
+        "milliseconds": 4.25
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "og",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "og",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.85
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "og",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.89
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "og",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.71
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "og",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.13
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.93
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.38
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.75
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.15
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.23
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "mv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.86
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "mv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.69
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "mv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.66
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "mv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.04
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "mv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.01
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "zn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.13
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "zn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.43
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "zn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.66
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "zn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.43
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "zn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.2
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lw",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.51
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lw",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.22
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lw",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.78
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lw",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.13
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "lw",
+        "count": 30,
+        "available": true,
+        "milliseconds": 3.65
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "bn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 0.8
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "bn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.11
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "bn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.5
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "bn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 1.96
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "bn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 2.79
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "vn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.37
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "vn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.15
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "vn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 1.56
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "vn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 2.03
+      },
+      {
+        "quality": "experimental",
+        "level": "1F",
+        "topic": "vn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 2.84
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "pv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.94
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "pv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.07
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "pv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.88
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "pv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.52
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "pv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.32
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "wg",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.33
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "wg",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.75
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "wg",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.04
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "wg",
+        "count": 20,
+        "available": true,
+        "milliseconds": 3.85
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "wg",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.47
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "og",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.39
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "og",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.08
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "og",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.19
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "og",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.43
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "og",
+        "count": 30,
+        "available": true,
+        "milliseconds": 5.86
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.84
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.13
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.91
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.21
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 5.87
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "mv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.2
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "mv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.96
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "mv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.17
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "mv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 3.8
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "mv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.45
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "zn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.66
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "zn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.18
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "zn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.96
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "zn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 5.11
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "zn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.1
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lw",
+        "count": 5,
+        "available": true,
+        "milliseconds": 2.07
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lw",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.67
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lw",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.64
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lw",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.27
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "lw",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.44
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "bn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.19
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "bn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 1.83
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "bn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.5
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "bn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 3.93
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "bn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 5.05
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "vn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 3.49
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "vn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.28
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "vn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 2.99
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "vn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 3.73
+      },
+      {
+        "quality": "experimental",
+        "level": "2F",
+        "topic": "vn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.58
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "pv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 2.06
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "pv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 3.13
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "pv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 4.61
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "pv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.41
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "pv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 7.07
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "wg",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.81
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "wg",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.95
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "wg",
+        "count": 15,
+        "available": true,
+        "milliseconds": 4.19
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "wg",
+        "count": 20,
+        "available": true,
+        "milliseconds": 5.63
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "wg",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.61
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "og",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.53
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "og",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.36
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "og",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.24
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "og",
+        "count": 20,
+        "available": true,
+        "milliseconds": 5.02
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "og",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.48
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.39
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.31
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.16
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.19
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 7.56
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "mv",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.74
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "mv",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.5
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "mv",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.35
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "mv",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.29
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "mv",
+        "count": 30,
+        "available": true,
+        "milliseconds": 7.53
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "zn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.68
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "zn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.29
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "zn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.48
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "zn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 12.31
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "zn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.63
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lw",
+        "count": 5,
+        "available": true,
+        "milliseconds": 2.06
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lw",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.76
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lw",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.5
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lw",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.27
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "lw",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.31
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "bn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.49
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "bn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.23
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "bn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 4.21
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "bn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 4.12
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "bn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 5.3
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "vn",
+        "count": 5,
+        "available": true,
+        "milliseconds": 1.84
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "vn",
+        "count": 10,
+        "available": true,
+        "milliseconds": 2.34
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "vn",
+        "count": 15,
+        "available": true,
+        "milliseconds": 3.29
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "vn",
+        "count": 20,
+        "available": true,
+        "milliseconds": 5.22
+      },
+      {
+        "quality": "experimental",
+        "level": "3F",
+        "topic": "vn",
+        "count": 30,
+        "available": true,
+        "milliseconds": 6.42
+      }
+    ]
+  },
+  "volume": {
+    "passed": false,
+    "failure": "AssertionError: nouns onbereikbaar; 164 !== 0",
+    "casesBeforeFailure": 101250,
+    "series": 3375,
+    "constructsReached": 60,
+    "duplicateWithinSeries": 0,
+    "nearWithinSeries": 0,
+    "unusedCounts": {
+      "nouns": 164,
+      "verbs": 0,
+      "adjectives": 93,
+      "pronouns": 11,
+      "adverbs": 0,
+      "prepositions": 30,
+      "determiners": 1
+    },
+    "interpretation": "Scenario selection narrows the active lexicon; the historical whole-lexicon reachability assertion fails. Do not claim the suite passed."
+  },
+  "browserSummary": {
+    "engine": "Chromium",
+    "version": "156.0.8078.79",
+    "cells": 27,
+    "completeGuidedRounds": 54,
+    "questions": 540,
+    "checkedSteps": 972,
+    "cleanRoundsAllCorrectAndClean": 27,
+    "freeFirstCorrect": 27,
+    "theoryReloadPreserved": 27,
+    "matrixPageErrors": [],
+    "matrixFailedOrExternalResponses": [],
+    "guidedLayoutMeasurements": 162,
+    "guidedOverflowCount": 0,
+    "guidedSmallTargetsCount": 0,
+    "screenshotCount": 18
+  },
+  "contrast": [
+    {
+      "pair": "ink on white",
+      "foreground": [
+        22,
+        35,
+        59
+      ],
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 15.7
+    },
+    {
+      "pair": "ink on wash",
+      "foreground": [
+        22,
+        35,
+        59
+      ],
+      "background": [
+        255,
+        240,
+        229
+      ],
+      "ratio": 14.09
+    },
+    {
+      "pair": "white on subject color",
+      "foreground": [
+        255,
+        255,
+        255
+      ],
+      "background": [
+        154,
+        52,
+        18
+      ],
+      "ratio": 7.31
+    },
+    {
+      "pair": "subject color on background",
+      "foreground": [
+        154,
+        52,
+        18
+      ],
+      "background": [
+        243,
+        246,
+        251
+      ],
+      "ratio": 6.75
+    },
+    {
+      "pair": "subject color on wash",
+      "foreground": [
+        154,
+        52,
+        18
+      ],
+      "background": [
+        255,
+        240,
+        229
+      ],
+      "ratio": 6.56
+    }
+  ]
+}
